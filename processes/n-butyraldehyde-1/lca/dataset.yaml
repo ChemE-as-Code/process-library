@@ -19,6 +19,19 @@ technology: Propylene hydroformylation at 5 MPa and 393 K with an aqueous Rh/TPP
   bottoms with the heavies; 120 kt/a of n-butanal in 8000 h; the oxo section of 2-ethylhexanol-1
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
+- key: cutoff:tppts-make-up
+  title: TPPTS ligand make-up of the aqueous catalyst phase
+  reason: 'make-up rate not sourced (D-009): no open source read gives the ligand''s oxidation or loss
+    per tonne of aldehyde; should connect to the sulfonation of triphenylphosphine and the spent ligand''s
+    treatment'
+  catalyst: true
+  contains:
+  - C
+  - H
+  - O
+  - P
+  - S
+  - Na
 - key: emission-excluded:fugitive-losses
   title: equipment-leaks emissions of the plant
   direction: output
@@ -308,6 +321,24 @@ exchanges:
     kind: cold
     temperature: 25.0
     source: utility of CW in process/flowsheet.yaml
+- key: consumable:rhodium-loss
+  title: Rhodium lost from the aqueous catalyst phase (upper bound)
+  type: input
+  amount: 1.5975e-05
+  unit: kg
+  link:
+    source: 'D-009: < 1 ppb Rh lost (Wikipedia, Hydroformylation, Ruhrchemie/Rhone-Poulenc process, read
+      2026-12-12); the basis per kg of aldehyde made ASSUMED; an upper bound'
+    missing: linked in the Atlas LCI to rhodium (lca/mappings.yaml); the rhodium recovered from a spent
+      charge is not credited (D-009)
+  source: 'D-009: < 1 ppb Rh lost (Wikipedia, Hydroformylation, Ruhrchemie/Rhone-Poulenc process, read
+    2026-12-12); the basis per kg of aldehyde made ASSUMED; an upper bound'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  metals:
+    Rh: 1.0
 allocation:
   method: shares
   coproducts:
@@ -333,8 +364,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:bff504a3b70df3b30d008e2eadc68f0dd8a614f2480222914df7896f549665d5
-    lca/lca.yaml: sha256:8f68007b93dca381d99d84377a9f273b81410813be83562033a4b69c13f45219
-    process.yaml: sha256:93c0d0fdd2dbbac1fdcf4e4db452d835d536da0a1148fbc2616d08e69335592f
+    lca/lca.yaml: sha256:1c2748ca3574356df3185a151e52b0dfdd551bb615b82e55aee6b6c0fb126455
+    process.yaml: sha256:451059387a8b3069b89886b509bc34914a0239107cdb42a7d896f2c36f1d732e
     process/flowsheet.yaml: sha256:d374b00212599c33fd0fea3479e54e1f52f60db10aa2e953d26e28bb14372b80
     process/materials.yaml: sha256:020c49670365c5278045d834dab33e11a0eff0e651939e14f82a142a78dc0730
-    process/simulation.yaml: sha256:780a0f3a47ab46ae51807f317e7f0f6c8c1bb2c79f7e26388cbbc0b93c4ae705
+    process/simulation.yaml: sha256:c27b39ebc46d0850b9060ef238f03229eb3b2fc80175a77eb111104f24e1fb20

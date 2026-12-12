@@ -4,7 +4,8 @@
 # exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
 #
 # Linked here, as 2-ethylhexanol-1 links the same oxo section: the propylene to its Atlas
-# producer and the make-up water to deionised water. Electricity, cooling water and the decanted
+# producer and the make-up water to deionised water; the rhodium lost from the catalyst phase
+# (a consumable, an upper bound) to the shared rhodium entry. Electricity, cooling water and the decanted
 # water are linked by the shared lci/mappings.yaml (its electricity, cooling-water and wastewater
 # proxies). The synthesis gas (no library producer of a 1:1 H2/CO gas) and the off-gas to the
 # site's fuel gas stay gaps; lca/lca.yaml names the activity each should connect to (DESIGN.md
@@ -13,3 +14,4 @@ schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:C3": {dataset: {path: processes/propylene-pdh-1/lca/dataset.yaml, product: "product:propylene"}, source: "the Atlas producer propylene-pdh-1, propylene by propane dehydrogenation; this plant takes chemical grade with 0.5 mol% propane, counted kg for kg with the propylene, as acrylic-acid-1 and 2-ethylhexanol-1 link it (D-003)"}
   "feed:DMW": {use: water, source: "demineralised make-up water of the aqueous catalyst phase by mass: the shared entry is water, deionised (D-004)"}
+  "consumable:rhodium-loss": {use: rhodium, source: "rhodium metal lost from the aqueous Rh/TPPTS catalyst phase, kg for kg: the shared entry is rhodium (market for rhodium); the amount is the upper bound of D-009"}

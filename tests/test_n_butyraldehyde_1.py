@@ -142,6 +142,25 @@ def test_allocation_and_gaps(streams):
     assert "feed:SYN" not in maps and "product:OFFGAS" not in maps
 
 
+def test_rhodium_consumable_and_ligand_cutoff(streams):
+    """D-009 amendment: rhodium at the open upper bound of 1 ppb of the aldehyde made, linked to
+    rhodium; the TPPTS make-up an unsourced catalyst cut-off."""
+    lca = _load("lca/lca.yaml")
+    rh = next(c for c in lca["consumables"] if c["id"] == "rhodium-loss")
+    aldehydes = (_flow(streams, "S21") + _flow(streams, "S19")) * lca["operation"]["hours_per_year"]
+    assert rh["per_year"] == pytest.approx(1e-9 * aldehydes, rel=1e-3)
+    assert rh["metals"] == {"Rh": 1.0} and rh["catalyst"] is True
+    assert _load("lca/mappings.yaml")["exchanges"]["consumable:rhodium-loss"]["use"] == "rhodium"
+    assert any(c["id"] == "tppts-make-up" and c.get("catalyst") for c in lca["cutoff"])
+
+
+def test_property_package_substitution_recorded():
+    """D-008 amendment: NRTL recorded as the accepted substitute for UNIFAC."""
+    sim = _load("process/simulation.yaml")
+    assert sim["property_package"] == "NRTL"
+    assert "accepted by the owner" in sim["method_selection"]["substitution"]
+
+
 def test_consumer_trimethylolpropane_links_the_n_butanal_content():
     """D-009, ADR 0043: trimethylolpropane-1's feed:BA links to product:NBAL with the n-butanal
     fraction the dataset's product carries."""

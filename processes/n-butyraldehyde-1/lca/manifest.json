@@ -5,15 +5,15 @@
   "boundary": "cradle-to-gate",
   "allocation": "shares",
   "inputs": {
-    "process.yaml": "sha256:93c0d0fdd2dbbac1fdcf4e4db452d835d536da0a1148fbc2616d08e69335592f",
+    "process.yaml": "sha256:451059387a8b3069b89886b509bc34914a0239107cdb42a7d896f2c36f1d732e",
     "process/materials.yaml": "sha256:020c49670365c5278045d834dab33e11a0eff0e651939e14f82a142a78dc0730",
     "process/flowsheet.yaml": "sha256:d374b00212599c33fd0fea3479e54e1f52f60db10aa2e953d26e28bb14372b80",
-    "lca/lca.yaml": "sha256:8f68007b93dca381d99d84377a9f273b81410813be83562033a4b69c13f45219",
+    "lca/lca.yaml": "sha256:1c2748ca3574356df3185a151e52b0dfdd551bb615b82e55aee6b6c0fb126455",
     "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847",
-    "process/simulation.yaml": "sha256:780a0f3a47ab46ae51807f317e7f0f6c8c1bb2c79f7e26388cbbc0b93c4ae705"
+    "process/simulation.yaml": "sha256:c27b39ebc46d0850b9060ef238f03229eb3b2fc80175a77eb111104f24e1fb20"
   },
   "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
-  "mapping": "sha256:128e0d3679bb7a208eb6cabf5187c1ca8cc317e71f5d8024234e042dd2fe5eb6",
+  "mapping": "sha256:8359650eee589b06ddb09c669069b4ec2d6823276442c49f0910c3b1fb881a4c",
   "background": {
     "backend": "factors",
     "profiles": [
@@ -43,7 +43,7 @@
   "result": {
     "classification": "partial",
     "label": "partial screening carbon footprint",
-    "gaps": 7,
+    "gaps": 8,
     "publication": "public",
     "publishable": true,
     "factors_published": false,
@@ -56,7 +56,8 @@
       "product:IBAL": "none",
       "product:OFFGAS": "gap",
       "product:WW": "gap",
-      "product:CW": "gap"
+      "product:CW": "gap",
+      "consumable:rhodium-loss": "gap"
     }
   },
   "data_quality": {
@@ -64,14 +65,14 @@
     "GeR": 3.0,
     "TiR": 1.0,
     "dqr": 2.3333,
-    "P": 3.7143,
+    "P": 3.75,
     "C": 4.0,
-    "dqr_pef": 2.6786,
+    "dqr_pef": 2.6875,
     "primary_share": 0.0,
     "weighted": false,
     "basis": "unit process (unweighted)",
     "weakest": "TeR",
-    "exchanges": 7
+    "exchanges": 8
   },
   "balance": {
     "dataset": "n-butyraldehyde-by-propylene-hydroformylation-aqueous-rh-tppts-and-n-iso-butanal-distillation-120-kt-a",
@@ -80,15 +81,18 @@
     "tolerance_basis": "design maturity concept (sourced screening)",
     "status": {
       "lci-mass-balance": "closed",
-      "lci-element-balance": "closed",
-      "lci-carbon-origin": "closed"
+      "lci-element-balance": "not-assessable",
+      "lci-carbon-origin": "not-assessable"
     },
-    "problems": [],
+    "problems": [
+      "element balance not assessable: no composition for consumable:rhodium-loss (no composition)",
+      "carbon balance not assessable: no composition for consumable:rhodium-loss (no composition)"
+    ],
     "mass": {
       "unit": "kg",
-      "in": 16619.808,
+      "in": 16619.80802,
       "out": 16619.725,
-      "residual": 0.083,
+      "residual": 0.083015975,
       "relative": 5e-06,
       "closed": true
     },
@@ -123,7 +127,9 @@
         "closed": true
       }
     },
-    "no_composition": {},
+    "no_composition": {
+      "consumable:rhodium-loss": "no composition"
+    },
     "carbon": {
       "unit": "kg C",
       "inputs": {
@@ -160,6 +166,11 @@
       "product:CW": "energy: in the energy closure"
     },
     "cutoff": {
+      "cutoff:tppts-make-up": {
+        "direction": "input",
+        "amount": null,
+        "unit": "kg"
+      },
       "emission-excluded:fugitive-losses": {
         "direction": "output",
         "amount": null,

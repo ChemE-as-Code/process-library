@@ -32,16 +32,20 @@ Headline numbers and their caveats:
   electricity (before allocation).
 - 99.3 % of the propylene fed goes to aldehydes, n/iso 18.8 : 1 by mole. The per-pass
   conversion (90 %), the gas composition and the purges are ASSUMED, as in 2-ethylhexanol-1
-  (D-004); the crude's n/iso/heavies split and the column's purities are the patent's.
+  (D-004); the crude's n/iso/heavies split and the column's purities are the patent's. The
+  propylene and vent per kg lie below the one open LP oxo plant balance found (US 7 935 850 B2):
+  an open review item of the per-pass conversion and the propylene recovery, shared with
+  2-ethylhexanol-1 (D-009, #1764).
 - The n/iso column: DWSIM's shortcut gives a minimum reflux of 63.6; at 70 it needs 84 of the
   patent's 100 theoretical plates, a 4.8 MW reboiler covered by the reactor's heat and a
   6.6 MW condenser. The patent's column pressure is inconsistent with its temperatures; the
-  temperatures are kept (D-005).
-- DWSIM runs NRTL; core recommends UNIFAC for this system, which the DWSIM route does not run.
-  That warning is left open for review, not approved (D-008).
+  temperatures are kept (D-005). The product grade is the integrated feed grade; a merchant
+  grade of 99.5 wt% with a rerun column is a named variant, not modelled (D-005).
+- DWSIM runs NRTL, recorded as an accepted substitution for the recommended UNIFAC, which the
+  DWSIM route does not run (D-008).
 - The LCI allocates by mass between n-butanal and isobutanal (95.14 : 4.86). The synthesis gas
-  has no library producer (a gap), the off-gas to fuel is a gap, and the rhodium and catalyst
-  make-up are open inputs (D-009).
+  has no library producer (a gap), the off-gas to fuel is a gap; the rhodium lost is counted at
+  an open upper bound (< 1 ppb), the TPPTS make-up is an unsourced cut-off (D-009).
 - trimethylolpropane-1 links its n-butyraldehyde feed to this dataset's `product:NBAL`, counting
   the n-butanal content (D-009).
 

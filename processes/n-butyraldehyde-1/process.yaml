@@ -50,8 +50,8 @@ validation:
     column; 1.5 mol CO per mol propylene in R-101's feed; 1.0 wt% water in the crude) together
     with two tear streams (the strip gas S3 and the cycle gas S11), the conversion steps and
     three component separators with ASSUMED splits inside the purities of US 4 684 750 A, all
-    taken from 2-ethylhexanol-1. DWSIM 9.0.5 (NRTL, not the recommended UNIFAC, which the
-    route does not run: an open review item) solves the n/iso column as a shortcut column for
+    taken from 2-ethylhexanol-1. DWSIM 9.0.5 (NRTL as a recorded substitution for the
+    recommended UNIFAC, which the route does not run, accepted by the owner) solves the n/iso column as a shortcut column for
     the patent's product purities (minimum reflux 63.6, reflux 70, 84 theoretical stages) and
     the coolers. scripts/balance.py gives the oxo section's duties and powers on a
     formation-enthalpy basis (chemicals 1.5.2 and thermo 0.6.1, single facts) and checks that
@@ -59,8 +59,9 @@ validation:
     between n-butanal and isobutanal; in the Atlas build the propylene is linked to
     propylene-pdh-1, the make-up water as deionised water, electricity, cooling water and the
     decanted water's treatment through the shared proxies; the synthesis gas (no library
-    producer of a 1:1 H2/CO gas) and the off-gas are the gaps. The rhodium and ligand make-up
-    are open inputs (no open rate). No thermal screening by core applies to continuous
+    producer of a 1:1 H2/CO gas) and the off-gas are the gaps. The rhodium lost is a consumable
+    at an open upper bound (< 1 ppb, its basis ASSUMED) linked to rhodium; the ligand make-up
+    is an unsourced catalyst cut-off. No thermal screening by core applies to continuous
     conversion reactors without kinetics. Not reviewed. Needs cheme-as-code 1.17.0.
 chemistry:
   inputs:
@@ -84,6 +85,7 @@ references:
   - {title: "Cornils, B.; Hibbel, J.; Lieder, B.; Much, J.; Schmidt, V.; Wiebus, E.; Konkol, W. (Ruhrchemie AG, priority 1982) US 4 523 036 A: Process for the preparation of aldehydes (aqueous Rh catalyst; crude separated uncooled, its dissolved olefin stripped by synthesis gas; cycle gas compressor; reaction heat used for the aldehyde distillation)", url: "https://patents.google.com/patent/US4523036"}
   - {title: "Pruett, R. L.; Smith, J. A. (Union Carbide, priority 1975) US 4 148 830 A: Hydroformylation of olefins (homogeneous Rh/triphenylphosphine at low pressure, the rejected alternative of D-001)", url: "https://patents.google.com/patent/US4148830A/en"}
   - {title: "Caers, R. F.; Van Driessche, E. T. A. (ExxonMobil Chemical Patents Inc., priority 2004) US 7 935 850 B2: Process for hydroformylation of propylene (Table 1, a calculated low-pressure oxo plant balance: the benchmark of D-009)", url: "https://patents.google.com/patent/US7935850"}
+  - {title: "Wikipedia, Hydroformylation (the Ruhrchemie/Rhone-Poulenc process: less than 1 ppb rhodium lost over a catalyst charge's life, the upper bound of D-009's rhodium consumable)", url: "https://en.wikipedia.org/wiki/Hydroformylation"}
   - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies (ATcT, CRC, Yaws), heat capacities, vapour pressures, critical constants; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
   - {title: "DWSIM 9.0.5 (D. Medeiros, GPL-3.0): NRTL property package with its own compound data, shortcut column (Fenske-Underwood-Gilliland)", url: "https://dwsim.org"}
 lca:

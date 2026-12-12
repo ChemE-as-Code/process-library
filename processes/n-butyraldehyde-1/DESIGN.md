@@ -16,7 +16,7 @@ is the boundary (D-001), the product (D-005) and the column model (D-008).
 Facts are restated in our own words; nothing is copied. "Read" means the passage named was read
 in this work or in 2-ethylhexanol-1's (its source register, whose rows SRC-1 to SRC-7 are the
 same works). The ids keep 2-ethylhexanol-1's numbering; its SRC-4 (registry identifiers) is not
-needed here, and SRC-8 and SRC-9 are new.
+needed here, and SRC-8 to SRC-10 are new.
 
 | id | source | locator | access / terms | used for |
 |---|---|---|---|---|
@@ -28,6 +28,7 @@ needed here, and SRC-8 and SRC-9 are new.
 | SRC-7 | Ullmann's Encyclopedia of Industrial Chemistry, "Butanals"; Cornils and Kuntz's reviews of the Ruhrchemie/Rhone-Poulenc process | - | not read (licensed); leads for the per-pass conversion, the rhodium losses and the merchant n-butanal grade | route lead only |
 | SRC-8 | DWSIM 9.0.5 (GPL-3.0), in cheme-as-code's Docker image | its NRTL package and compound data (n-butanal, 2-methylpropanal, n-hexyl acetate), its shortcut column (Fenske-Underwood-Gilliland) | open-source software, run here | D-005, D-008 |
 | SRC-9 | US 7 935 850 B2, R. F. Caers, E. T. A. Van Driessche (ExxonMobil Chemical Patents Inc.), priority 2004-03-22: Process for hydroformylation of propylene, https://patents.google.com/patent/US7935850 | Table 1, a calculated material balance of a low-pressure Rh oxo plant with gas recycle and vent to fuel: propylene feed 0.642 and 0.683 kg, vent 0.078 and 0.120 kg per kg of n- plus isobutyraldehyde at 99.5 and 95.0 mol% propylene; syngas H2/CO 1.18 with 2 mol% methane and CO2; the loss mainly the propane purge, which takes propylene with it | read 2026-12-12 (Google Patents); patent, facts only | D-009 (benchmark) |
+| SRC-10 | Wikipedia, Hydroformylation, https://en.wikipedia.org/wiki/Hydroformylation, section on the Ruhrchemie/Rhone-Poulenc process (it cites Baerns et al., Technische Chemie, Wiley-VCH 2006, and Wiebus and Cornils, Chem. Ing. Tech. 66 (1994) 916, neither read) | less than 1 ppb rhodium lost over a catalyst charge's life; TPPTS in about 50-fold excess; n/iso 96 : 4 | read 2026-12-12; CC BY-SA text, facts only | D-009 (rhodium consumable) |
 
 ## D-001 Route, boundary and why a process of its own (2026-12-12)
 
@@ -133,6 +134,15 @@ decanted from the reflux drum: only the organic phase is refluxed (as 2-ethylhex
 model takes both out ahead of the simulated column in the component split C102V (L-5), the vent
 and the water cooled to 313 K in the overhead (Q4).
 
+Amendment (2026-12-12, owner's decision on the review of the first version): the product grade
+stays 98.7 wt%. It is the integrated feed grade of the library's consumers of n-butanal (the
+aldol step of 2-ethylhexanol-1, and trimethylolpropane-1, which links this product at its
+n-butanal content, D-009), and no open source read gives a merchant specification. A merchant
+grade of 99.5 wt% or more, with a rerun column taking the n-butanal overhead from the heavies, is
+a named variant that is not modelled; the DWSIM trial above gives the order of its steam. The
+pressures stay the temperature-consistent 100/170 kPa(a) chosen above; the same inconsistency of
+SRC-1's pressure in 2-ethylhexanol-1 is raised in its follow-up issue (D-009).
+
 ## D-006 Product coolers (2026-12-12)
 
 The isobutanal distillate (E-102) and the n-butanal bottoms (E-103) are cooled to 313 K for
@@ -176,10 +186,13 @@ the plant's energy closure is 9e-7 kW.
 - **Property package.** NRTL, with DWSIM's own parameters where it has them and Raoult's law
   otherwise. The recorded facts (polar, parameters not known, no liquid-liquid split, low
   pressure) make core recommend UNIFAC, which the DWSIM route does not run; NRTL is the closest
-  package it runs. No substitution is recorded: `cheme.process-sim-method-not-recommended`
-  stays visible as an open review item, not an approved choice. The two butanals are isomers of
-  one functional group, so their mixture is close to ideal; the column's reflux and duties
-  rest on their vapour pressures.
+  package it runs. The two butanals are isomers of one functional group, so their mixture is
+  close to ideal; the column's reflux and duties rest on their vapour pressures. Amendment
+  (2026-12-12): the owner accepted NRTL as the substitute for UNIFAC; it is recorded as
+  `method_selection.substitution` in `process/simulation.yaml` with this reason and its known
+  limitation (no check of the n/iso pair against measured VLE, which the minimum reflux of 63.6
+  carries), so core reports it as an accepted substitution (`process-sim-method-substituted`)
+  instead of the warning.
 - **Heavies surrogate.** DWSIM has no butyl butyrate: n-hexyl acetate stands in (its isomer,
   C8H16O2, normal boiling point 444.7 K against 438.1 K). It stays in the bottoms either way.
 - The coolers' outlet temperatures and the column's pressures are ASSUMED (D-005, D-006).
@@ -214,9 +227,29 @@ ASSUMED, where the reference vents propane with propylene and converts about 94.
 difference is a review item of D-004 (and of 2-ethylhexanol-1's D-004), not a sourced advantage
 of the aqueous process.
 
-Open inputs (not inventoried, not cut off): the rhodium lost from the catalyst phase (R-101
-holds about 33 kg) and the TPPTS make-up. No open source read here gives their rates; a
-precious-metal catalyst is never cut off.
+Amendment (2026-12-12, purge): the owner asked to replace the ASSUMED 5 % purge with a sourced
+one if an open source cited here gives it. None does. SRC-9 gives only the total vent mass per kg
+of an LP oxo plant whose gas recycle carries the unconverted propylene, with no purge fraction,
+no vent composition and no propylene loss; SRC-2 says only that part of the cycle gas is vented.
+A trial on a copy of this folder (propagate only) shows the purge is not what separates the two:
+a 20 % purge brings the vent to 0.077 kg/kg (inside SRC-9's range) but moves the propylene only
+from 0.591 to 0.595 kg/kg, since the cycle gas holds about 1 mol% propylene, and it vents
+synthesis gas instead (0.482 against 0.439 kg/kg). Fitting the purge to SRC-9's vent would
+therefore make the vent benchmark agree by construction and leave the propylene gap. The 5 %
+purge stays ASSUMED and both benchmark results stay `explained`; the per-pass conversion and the
+propylene recovery, which set the gap, are the open review item, raised for both oxo entries in
+ChemE-as-Code/process-library#1764 (with SRC-1's column pressure of D-005).
+
+Amendment (2026-12-12, catalyst): the rhodium lost from the catalyst phase is a consumable,
+0.1278 kg/a (1.0e-9 kg per kg of product), linked to the shared `rhodium` entry. The value is the
+upper bound of the one open statement found, less than 1 ppb of rhodium lost over a catalyst
+charge's life (SRC-10); its basis, mass
+of rhodium per mass of aldehyde made, is ASSUMED, as the statement names none. R-101 holds about
+33 kg. No credit is taken for the rhodium recovered from a spent charge. The TPPTS ligand's
+make-up stays unsourced: the same source gives the ligand's excess over rhodium (about 50-fold),
+a charge, not a loss, and US 4 523 036 A says only that catalyst damage is acceptable. It is
+listed in `lca.yaml` as a catalyst cut-off with that reason (as nitric-acid-1 lists its
+unsourced catalysts); it holds no metal but sodium (C, H, O, P, S, Na).
 
 ## Core features used and limits
 

@@ -1,7 +1,7 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:780a0f3a47ab46ae51807f317e7f0f6c8c1bb2c79f7e26388cbbc0b93c4ae705
+# cheme-derived-from: process/simulation.yaml sha256:c27b39ebc46d0850b9060ef238f03229eb3b2fc80175a77eb111104f24e1fb20
 # cheme-derived-from: process/flowsheet.yaml sha256:d374b00212599c33fd0fea3479e54e1f52f60db10aa2e953d26e28bb14372b80
 # cheme-derived-from: process/materials.yaml sha256:020c49670365c5278045d834dab33e11a0eff0e651939e14f82a142a78dc0730
 #
@@ -31,6 +31,7 @@ property_method:
       interaction_parameters_available: false
       liquid_liquid_expected: false
       vapor_association_expected: false
+    substitution: 'NRTL for UNIFAC: the selection recommends UNIFAC (or its Lyngby and Dortmund forms) for this polar mixture without known interaction parameters at 1-2 bar(a), and the DWSIM route runs none of them. The simulated part holds only n-butanal, isobutanal and about 1 wt% heavies (n-hexyl acetate as their surrogate): two isomeric aldehydes of one functional group, whose mixture is close to ideal, so the column''s split, reflux and duties rest on the pure components'' vapour pressures, which NRTL with zero or DWSIM''s own parameters keeps. Known limitation: no activity-coefficient check of the n/iso pair against measured VLE; the minimum reflux (63.6) carries that uncertainty. The water and the dissolved gases are taken out ahead of the column (C102V), so no liquid-liquid split is simulated. Proposed by the agent in D-008; accepted by the owner on 2026-12-12 (D-008 amendment).'
 
 cases:
   - id: design

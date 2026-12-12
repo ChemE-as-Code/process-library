@@ -10,9 +10,8 @@ schema: cheme/simulation/v1
 kind: simulation
 simulator: dwsim
 # NRTL with DWSIM's own parameters, and Raoult's law for a pair it holds none for: the closest
-# package the DWSIM route runs to the recommended UNIFAC (not run by it). Not recorded as an
-# approved substitution: cheme.process-sim-method-not-recommended stays visible until a
-# reviewer accepts or replaces it (DESIGN.md D-008).
+# package the DWSIM route runs to the recommended UNIFAC (not run by it). Kept as a recorded
+# substitution, accepted by the owner on 2026-12-12 (DESIGN.md D-008).
 property_package: NRTL
 method_selection:
   facts:
@@ -24,6 +23,17 @@ method_selection:
     interaction_parameters_available: false  # not checked which pairs DWSIM's NRTL set covers (n-/isobutanal, butanal/ester); uncertain, so the conservative answer
     liquid_liquid_expected: false     # the water is decanted ahead of the column (C102V, L-5); aldehydes and the ester are miscible
     vapor_association_expected: false # no carboxylic acids or HF
+  substitution: >-
+    NRTL for UNIFAC: the selection recommends UNIFAC (or its Lyngby and Dortmund forms) for this
+    polar mixture without known interaction parameters at 1-2 bar(a), and the DWSIM route runs
+    none of them. The simulated part holds only n-butanal, isobutanal and about 1 wt% heavies
+    (n-hexyl acetate as their surrogate): two isomeric aldehydes of one functional group, whose
+    mixture is close to ideal, so the column's split, reflux and duties rest on the pure
+    components' vapour pressures, which NRTL with zero or DWSIM's own parameters keeps. Known
+    limitation: no activity-coefficient check of the n/iso pair against measured VLE; the
+    minimum reflux (63.6) carries that uncertainty. The water and the dissolved gases are taken
+    out ahead of the column (C102V), so no liquid-liquid split is simulated. Proposed by the
+    agent in D-008; accepted by the owner on 2026-12-12 (D-008 amendment).
 # DWSIM has no n-butyl butyrate: it stands in with its isomer n-hexyl acetate (C8H16O2, molar
 # mass 144.21 as butyl butyrate's, normal boiling point 444.7 K against 438.1 K), itself a
 # stand-in for the heavies (L-4). A property surrogate for about 1 wt% of the crude; D-008.
