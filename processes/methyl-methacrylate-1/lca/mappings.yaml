@@ -3,13 +3,15 @@
 # (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, links an
 # Atlas producer (`dataset:`), gives the exchange's `chemical` slug, or `atlas: false`.
 #
-# What stays unmapped is a gap (lci/gaps.json) and marks this process preliminary (ADR 0026):
-# feed:HCNF (no library producer of hydrogen cyanide). product:WW, the weak acid condensate, links
+# What stays unmapped is a gap (lci/gaps.json) and marks this process preliminary (ADR 0026).
+# feed:HCNF links the Atlas producer hydrogen-cyanide-1 at its HCN content (since 2026-12-12; it
+# was a gap before). product:WW, the weak acid condensate, links
 # by its slug wastewater to the Atlas utility-wwtp (the library default), which does not count
 # its neutralisation: an understatement recorded in DESIGN.md D-012.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:ACEF": {dataset: {path: processes/acetone-1/lca/dataset.yaml, product: "product:ACETONE"}, source: "the Atlas producer acetone-1 (cumene-phenol), acetone kg for kg, which this feed names (D-003, D-012)"}
+  "feed:HCNF": {dataset: {path: processes/hydrogen-cyanide-1/lca/dataset.yaml, product: "product:HCNP"}, content: {component: HCN, fraction: 0.995}, source: "the Atlas producer hydrogen-cyanide-1 (Andrussow, concept), at its HCN content: this feed is taken as pure HCN (D-003), hydrogen-cyanide-1's product is 99.5 wt% liquid HCN (HCN 0.995 in its dataset's composition), so the build links 1/0.995 = 1.005 kg of product per kg of HCN (`content`, ADR 0043; D-012)"}
   "feed:MEOHF": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, grade AA methanol kg for kg (D-003, D-012)"}
   "feed:ACIDF": {dataset: {path: processes/sulfuric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer sulfuric-acid-1, 98.5 wt% acid counted by mass of the acid, the basis of this feed (D-003, D-012)"}
   "feed:PW": {use: water, source: "demineralised process water by mass (D-003)"}

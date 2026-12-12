@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-12 | lca/mappings.yaml, lca/lca.yaml, process.yaml, README.md, DESIGN.md D-003, D-012 | feed:HCNF linked to the new producer hydrogen-cyanide-1 in the Atlas build at its HCN content (ADR 0043, fraction 0.995); dataset version 0.2.0; LCA files regenerated (text only, local result unchanged) | issue #1445: HCN was a gap |
 | 2026-11-19 | lca/dataset.yaml, lca/manifest.json, DESIGN.md L-4 | LCA outputs rewritten after the last lca.yaml wording edit (ACH residue); L-4 says no stream now triggers the pyDEXPI sum warning | `cheme assess lca --check` current; `cheme validate` 0 warnings |
 | 2026-11-19 | library: REFERENCE.md | the folder counts corrected to the table (109 public folders, 69 engineering projects) and the missing wwtp-a2o row added | review of PR #525: the count was stale on main and the PR had only added one |
 | 2026-11-19 | README.md, process.yaml | the `cheme init` licence and skills text replaced by the library's (data CC BY 4.0, skills and scripts AGPL, public; skills not in git); SRC-1's assignee is Röhm GmbH (not Evonik) in process.yaml, DESIGN.md and reactions.yaml | review of PR #525 |

@@ -4,8 +4,8 @@
 #
 # PRELIMINARY GATE-TO-GATE LCI. Every foreground exchange comes from the balanced flowsheet
 # (process/flowsheet.yaml, case design). The backgrounds are left unmapped here (`missing:`):
-# the Atlas LCI build links acetone, methanol, the sulfuric acid make-up, natural gas and water
-# through lca/mappings.yaml; liquid HCN has no library producer and stays a gap. The plant's own
+# the Atlas LCI build links acetone, methanol, the sulfuric acid make-up, liquid HCN
+# (hydrogen-cyanide-1), natural gas and water through lca/mappings.yaml. The plant's own
 # emissions to air (the SAR tail gas) are elementary flows from the flowsheet.
 schema: cheme/lca/v1
 kind: lca
@@ -45,12 +45,12 @@ flows:
     missing: "background not mapped here; the Atlas build links acetone-1 (lca/mappings.yaml)"
     source: "Acetone (S1, 0.633 kg per kg MMA): the library process acetone-1 (cumene-phenol), product:ACETONE, which allocates between acetone and phenol"
   - key: feed:HCNF
-    missing: "no background: no library process exports hydrogen cyanide (sodium-cyanide-1 makes it internally and does not export it); a gap"
+    missing: "background not mapped here; the Atlas build links hydrogen-cyanide-1 at its HCN content (lca/mappings.yaml)"
     source: >-
-      Liquid HCN (S2, 0.295 kg per kg MMA): connect to an Andrussow HCN plant (methane, ammonia
-      and air over Pt/Rh; the converter and HCN refining of sodium-cyanide-1 without its
-      neutralisation) or to the HCN co-product of an acrylonitrile plant (issue #460), once a
-      library dataset exports it.
+      Liquid HCN (S2, 0.295 kg per kg MMA): the library process hydrogen-cyanide-1 (Andrussow:
+      the converter and HCN refining of sodium-cyanide-1 without its neutralisation),
+      product:HCNP, 99.5 wt% HCN, counted at its HCN content. Not acrylonitrile-1's HCN
+      co-product, which its allocation leaves burden-free (D-003).
   - key: feed:MEOHF
     missing: "background not mapped here; the Atlas build links methanol-1 (lca/mappings.yaml)"
     source: "Fresh methanol (S10, 0.327 kg per kg MMA): the library process methanol-1, product:MEOH"
@@ -135,7 +135,7 @@ operation:
   life_years: 25
   source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED"
 dataset:
-  version: 0.1.0
+  version: 0.2.0   # MINOR (docs/governance.md) over 0.1.0: new background link, feed:HCNF to hydrogen-cyanide-1
   geography: {description: "One generic concept design; no site chosen, no country-specific data"}
   classification: {isic: "2011"}
   system_model: cutoff

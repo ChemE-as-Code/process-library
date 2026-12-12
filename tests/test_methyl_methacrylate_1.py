@@ -174,7 +174,10 @@ def test_the_lci_links_existing_library_producers():
         assert mappings[key]["dataset"] == {"path": path, "product": product}
         text = (KIT / path).read_text(encoding="utf-8")
         assert f"key: {product}" in text, key
-    assert "feed:HCNF" not in mappings, "HCN has no library producer: a gap, never a guess"
+    # HCN: hydrogen-cyanide-1 at its HCN content (ADR 0043, D-012), not acrylonitrile-1's
+    # burden-free by-product
+    assert mappings["feed:HCNF"]["dataset"] == {"path": "processes/hydrogen-cyanide-1/lca/dataset.yaml", "product": "product:HCNP"}
+    assert mappings["feed:HCNF"]["content"] == {"component": "HCN", "fraction": 0.995}
     lca = _load("lca/lca.yaml")
     assert lca["functional_unit"]["product"] == "MMAP"
     assert lca["allocation"]["shares"] == {"MMAP": 1.0, "MPSX": 0.0}

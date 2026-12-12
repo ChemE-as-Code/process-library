@@ -61,7 +61,8 @@ Headline numbers and their caveats (per kg MMA):
 - Steam export 1.30 kWh: an upper bound (no furnace or boiler loss, D-009).
 - The heats of the amidation and the esterification in the acid are not sourced; the amidation
   cooling is a lower bound and the runaway case is open (D-009, D-011).
-- HCN has no library producer: a gap in the LCI (D-003, D-012).
+- HCN comes from hydrogen-cyanide-1 (Andrussow), linked in the Atlas LCI at its HCN content
+  (D-003, D-012).
 
 DESIGN.md holds the sources (SRC-n), decisions (D-nnn), the core features used and the core
 limits hit (L-n).

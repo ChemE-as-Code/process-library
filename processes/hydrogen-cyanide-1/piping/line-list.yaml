@@ -1,0 +1,152 @@
+# Line list. Schema: `cheme schema lines`.
+# Concept stage: one line per material stream of the PFD (stream id in the notes), no P&ID yet.
+# The lines of sodium-cyanide-1's HCN section (DESIGN.md D-001) with their sizes, which this
+# plant's flows (2-3 % higher) do not change, and the product line HCN-113/HCN-124 through E-203.
+# DN: first-pass size from velocity (DESIGN.md D-010, ASSUMED): gas 20 m/s, liquid 1.5 m/s;
+# ideal-gas density, liquid densities ASSUMED (water 1000, liquid HCN 700, liquid NH3 610
+# kg/m3); inside diameter rounded up to the next DN, minimum DN25. The converter outlet S6 has no
+# line: R-101 is close-coupled to E-101. The internal ammonium phosphate and HCN reflux loops are
+# inside the lumped columns. Pressure classes come with the pipe specs.
+schema: pac/line-list/0.2
+lines:
+  - id: ln_ng_101
+    LineNumber: NG-101
+    NominalDiameterRepresentation: DN150
+    from: battery_limit
+    to: eq_m101
+    service: Natural gas
+    note: 'S1, 400 kPa(a)'
+    x-cheme: {from: B/L}
+  - id: ln_nh3_102
+    LineNumber: NH3-102
+    NominalDiameterRepresentation: DN40
+    from: battery_limit
+    to: eq_e001
+    service: Liquid ammonia
+    note: S2 from ammonia-1
+    x-cheme: {from: B/L}
+  - id: ln_nh3_103
+    LineNumber: NH3-103
+    NominalDiameterRepresentation: DN100
+    from: eq_e001
+    to: eq_m101
+    service: Ammonia vapour
+    note: S2B
+  - id: ln_pa_104
+    LineNumber: PA-104
+    NominalDiameterRepresentation: DN700
+    from: battery_limit
+    to: eq_k101
+    service: Air
+    note: S3 blower intake
+    x-cheme: {from: B/L}
+  - id: ln_pa_105
+    LineNumber: PA-105
+    NominalDiameterRepresentation: DN600
+    from: eq_k101
+    to: eq_m101
+    service: Air
+    note: S4
+  - id: ln_nh3_106
+    LineNumber: NH3-106
+    NominalDiameterRepresentation: DN100
+    from: eq_c101
+    to: eq_m101
+    service: Recycle ammonia
+    note: S9
+  - id: ln_pg_107
+    LineNumber: PG-107
+    NominalDiameterRepresentation: DN700
+    from: eq_m101
+    to: eq_r101
+    service: Converter feed
+    note: 'S5, flammable mixture (D-005)'
+  - id: ln_pg_108
+    LineNumber: PG-108
+    NominalDiameterRepresentation: DN1000
+    from: eq_e101
+    to: eq_c101
+    service: Converter gas
+    note: 'S7, 523 K'
+  - id: ln_pg_109
+    LineNumber: PG-109
+    NominalDiameterRepresentation: DN800
+    from: eq_c101
+    to: eq_c201
+    service: HCN gas
+    note: 'S8, 8.5 mol% HCN'
+  - id: ln_pw_110
+    LineNumber: PW-110
+    NominalDiameterRepresentation: DN25
+    from: eq_c101
+    to: battery_limit
+    service: Process water
+    note: S10 to wastewater treatment
+    x-cheme: {to: B/L}
+  - id: ln_tg_111
+    LineNumber: TG-111
+    NominalDiameterRepresentation: DN600
+    from: eq_c201
+    to: eq_b301
+    service: Tail gas
+    note: S11
+  - id: ln_hw_112
+    LineNumber: HW-112
+    NominalDiameterRepresentation: DN200
+    from: eq_c201
+    to: eq_c202
+    service: Rich HCN water
+    note: S12
+  - id: ln_hcn_113
+    LineNumber: HCN-113
+    NominalDiameterRepresentation: DN40
+    from: eq_c202
+    to: eq_e203
+    service: Liquid HCN
+    note: 'S13, stabilised'
+  - id: ln_lw_114
+    LineNumber: LW-114
+    NominalDiameterRepresentation: DN200
+    from: eq_c202
+    to: eq_e202
+    service: Stripper bottoms
+    note: S14
+  - id: ln_lw_115
+    LineNumber: LW-115
+    NominalDiameterRepresentation: DN200
+    from: eq_e202
+    to: eq_c201
+    service: Lean water
+    note: S14B and S15 (purge take-off on this line)
+  - id: ln_pw_116
+    LineNumber: PW-116
+    NominalDiameterRepresentation: DN32
+    from: ln_lw_115
+    to: battery_limit
+    service: Process water purge
+    note: S16 to cyanide destruction
+    x-cheme: {to: B/L}
+  - id: ln_ca_122
+    LineNumber: CA-122
+    NominalDiameterRepresentation: DN600
+    from: battery_limit
+    to: eq_b301
+    service: Combustion air
+    note: S30
+    x-cheme: {from: B/L}
+  - id: ln_fg_123
+    LineNumber: FG-123
+    NominalDiameterRepresentation: DN1100
+    from: eq_b301
+    to: battery_limit
+    service: Flue gas
+    note: S31 to stack
+    x-cheme: {to: B/L}
+  - id: ln_hcn_124
+    LineNumber: HCN-124
+    NominalDiameterRepresentation: DN40
+    from: eq_e203
+    to: battery_limit
+    service: Liquid HCN
+    note: 'S13B, stabilised, to cooled storage'
+    x-cheme: {to: B/L}
