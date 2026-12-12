@@ -163,6 +163,15 @@ technosphere:
       counts heat from steam in MJ: the unit proxy below converts by the steam's enthalpy.
   heat-from-steam:
     activity: {name: "market for heat, from steam, in chemical industry", reference_product: "heat, from steam, in chemical industry", unit: megajoule, location: RER}
+    open:
+      activity: heat-from-steam
+      source: >-
+        The open profile (ADR 0052): the open background activity heat-from-steam (lci/open/heat-from-steam.yaml),
+        whose one input is the library's steam (processes/utility-steam-ng-boiler, kg of 11 bar(a) steam) at
+        1/2.717571 kg per MJ, the inverse of the steam-mp proxy's enthalpy (screening, own work). No Atlas
+        product is in MJ. The boiler does not use this entry (its inputs are water, natural gas, electricity),
+        so the chain is not circular. Does not fit completely: natural-gas boiler steam only, no
+        distribution loss or other fuels (#1759).
     source: The background's steam heat for the chemical industry; used by the steam-mp proxy only.
   water:
     activity: {name: "market for water, deionised", reference_product: "water, deionised", unit: kilogram, location: RoW}
@@ -188,6 +197,14 @@ technosphere:
       m3. With prefer_atlas a consumer links processes/utility-wwtp instead.
   wastewater-treatment:
     activity: {name: "treatment of wastewater, average, wastewater treatment", reference_product: "wastewater, average", unit: cubic meter, location: RoW}
+    open:
+      activity: wastewater-treatment
+      source: >-
+        The open profile (ADR 0052): the open background activity wastewater-treatment
+        (lci/open/wastewater-treatment.yaml), which takes 1000 kg of the Atlas wastewater service
+        (processes/utility-wwtp, activated sludge, per kg) per m3: the entry is in m3 and the Atlas
+        product in kg, so it cannot be linked directly. A treatment entry: 1 m3 sent to treatment adds the
+        service's burden. Does not fit completely: the BSM1 influent, not the consumer's (#1760).
     treatment: true
     source: >-
       Average municipal-type wastewater treatment (a treatment activity, production -1); used by
