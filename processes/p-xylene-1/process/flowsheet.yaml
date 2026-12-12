@@ -1,0 +1,1385 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# para-Xylene and ortho-xylene from btx-1's mixed xylenes (D-001): xylene splitter and o-xylene
+# column, para-xylene recovery by simulated-moving-bed adsorption with p-diethylbenzene as the
+# desorbent, isomerisation of the para-lean raffinate with hydrogen recycle (ethylbenzene
+# dealkylated to benzene and ethane), stabiliser, deheptaniser and benzene column.
+# Where the values come from:
+# - the fresh xylenes S1 are btx-1's product stream S32 (flow, temperature, pressure and its
+#   toluene and C9 traces) with the C8 cut split by the registry composition of `xylenes` (D-003);
+# - the make-up hydrogen S31 and the desorbent fed to the adsorber S12 are design choices
+#   (D-004, D-006), ASSUMED; the desorbent make-up S24 equals the desorbent the simulation loses;
+# - every other stream value and duty is calculated by `cheme process simulate --fill` (DWSIM,
+#   Peng-Robinson, process/simulation.yaml, D-011). Peng-Robinson is not qualified by core for
+#   aromatics with hydrogen: the values are a concept balance, not validated data.
+# Heat integration (D-012): SPL101 divides the splitter feed between the atmospheric splitter
+# C-101 and a pressurised splitter C-103 (600 kPa(a)), whose condenser reboils the raffinate
+# column C-202 (simulation.yaml heat_integration); the pressurised overhead, pumped by P-203,
+# brings the adsorber feed to temperature, so E-201 is a trim cooler.
+schema: cheme/process/v1
+kind: flowsheet
+title: para-Xylene and ortho-xylene from mixed xylenes (xylene loop with adsorptive separation and isomerisation)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference: {state: ideal_gas, temperature: 298.15}
+cases:
+  - {id: design, description: "Design case: btx-1's whole mixed xylenes (23.27 t/h), splitter set for about 5 t/h o-xylene, ethylbenzene conversion 0.75 per pass, H2/hydrocarbon about 4 at R-301 (D-002, D-004, D-005)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: XYLF, title: "Mixed xylenes from btx-1", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: H2MU, title: "Make-up hydrogen (hydrogen-1, 99.9 mol%)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DESMU, title: "Desorbent make-up (p-diethylbenzene)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: p201, direction: out, kind: energy}, {id: p202, direction: out, kind: energy}, {id: p203, direction: out, kind: energy}, {id: p301, direction: out, kind: energy}, {id: k301, direction: out, kind: energy}]
+  - id: FUEL
+    title: Fired heat from natural gas (isomerisation charge heater)
+    category: utility
+    utility:
+      kind: fired_heat
+      level: natural gas firing
+      supply_temperature: {value: 1200, provenance: assumed, source: "D-010: flue gas leaving the radiant section, a concept value"}
+      min_approach: {value: 50, provenance: assumed, source: D-010}
+    ports: [{id: h301, direction: out, kind: energy}]
+  - id: HPS
+    title: HP steam 4200 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: HP
+      pressure: {value: 4200, provenance: assumed, source: "design basis, D-010"}
+      supply_temperature: {value: 526.4, provenance: assumed, source: "saturation at 4200 kPa(a), D-010"}
+      min_approach: {value: 10, provenance: assumed, source: D-010}
+    ports: [{id: c103, direction: out, kind: energy}, {id: c201, direction: out, kind: energy}, {id: c401, direction: out, kind: energy}]
+  - id: MPS
+    title: MP steam 1500 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1500, provenance: assumed, source: "design basis, D-010"}
+      supply_temperature: {value: 471.4, provenance: assumed, source: "saturation at 1500 kPa(a), D-010"}
+      min_approach: {value: 10, provenance: assumed, source: D-010}
+    ports: [{id: c101, direction: out, kind: energy}, {id: c102, direction: out, kind: energy}, {id: c402, direction: out, kind: energy}]
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-010"}
+      supply_temperature: {value: 420.8, provenance: assumed, source: "saturation at 450 kPa(a), D-010"}
+      min_approach: {value: 10, provenance: assumed, source: D-010}
+    ports: [{id: c403, direction: out, kind: energy}]
+products:
+  - {id: PX, title: "p-Xylene product to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: OX, title: "o-Xylene product to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: BZ, title: "Benzene to storage", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: TOL, title: "Toluene-rich cut (about 91 wt% toluene) to btx-1's B/T fractionation or gasoline blending", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: HEAVY, title: "C9+ aromatics (o-xylene column bottoms and desorbent rerun) to storage", category: by_product, ports: [{id: in, direction: in}, {id: rerun, direction: in}]}
+  - id: FUELGAS
+    title: Recycle-gas purge and stabiliser off-gas to the fuel gas header
+    category: off_gas
+    ports: [{id: purge, direction: in}, {id: offgas, direction: in}]
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-010"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-010"}
+      min_approach: {value: 5, provenance: assumed, source: D-010}
+    ports:
+      - {id: c101, direction: in, kind: energy}
+      - {id: c102, direction: in, kind: energy}
+      - {id: e104, direction: in, kind: energy}
+      - {id: e105, direction: in, kind: energy}
+      - {id: e201, direction: in, kind: energy}
+      - {id: c201, direction: in, kind: energy}
+      - {id: c202, direction: in, kind: energy}
+      - {id: e202, direction: in, kind: energy}
+      - {id: e203, direction: in, kind: energy}
+      - {id: e302, direction: in, kind: energy}
+      - {id: c401, direction: in, kind: energy}
+      - {id: c402, direction: in, kind: energy}
+      - {id: c403, direction: in, kind: energy}
+      - {id: e401, direction: in, kind: energy}
+      - {id: e402, direction: in, kind: energy}
+
+blocks:
+  - id: XFR
+    title: Xylene splitters (atmospheric and pressurised) and o-xylene column
+    class: Distilling
+    ports:
+      - {id: fresh, direction: in}
+      - {id: rec, direction: in}
+      - {id: c8, direction: out}
+      - {id: c8hp, direction: out}
+      - {id: ox, direction: out}
+      - {id: heavy, direction: out}
+      - {id: steam1, direction: in, kind: energy}
+      - {id: steam2, direction: in, kind: energy}
+      - {id: steam3, direction: in, kind: energy}
+      - {id: power1, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: cw4, direction: out, kind: energy}
+  - id: PXR
+    title: para-Xylene recovery by simulated-moving-bed adsorption, extract and raffinate columns
+    class: Adsorbing
+    ports:
+      - {id: c8, direction: in}
+      - {id: c8hp, direction: in}
+      - {id: desmu, direction: in}
+      - {id: px, direction: out}
+      - {id: raf, direction: out}
+      - {id: heavy, direction: out}
+      - {id: power1, direction: in, kind: energy}
+      - {id: power2, direction: in, kind: energy}
+      - {id: steam1, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: cw4, direction: out, kind: energy}
+      - {id: cw5, direction: out, kind: energy}
+  - id: ISO
+    title: Xylene isomerisation with hydrogen recycle
+    class: ReactingChemicals
+    ports:
+      - {id: raf, direction: in}
+      - {id: h2, direction: in}
+      - {id: purge, direction: out}
+      - {id: liquid, direction: out}
+      - {id: power1, direction: in, kind: energy}
+      - {id: power2, direction: in, kind: energy}
+      - {id: fuel, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: STB
+    title: Stabiliser, deheptaniser and benzene column
+    class: Distilling
+    ports:
+      - {id: feed, direction: in}
+      - {id: offgas, direction: out}
+      - {id: c8, direction: out}
+      - {id: bz, direction: out}
+      - {id: tol, direction: out}
+      - {id: steam1, direction: in, kind: energy}
+      - {id: steam2, direction: in, kind: energy}
+      - {id: steam3, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: cw4, direction: out, kind: energy}
+      - {id: cw5, direction: out, kind: energy}
+
+steps:
+  # ---- XFR (D-007)
+  - id: M101
+    block: XFR
+    title: Splitter feed junction (fresh xylenes + deheptaniser bottoms)
+    class: Mixing
+    ports:
+      - {id: fresh, direction: in, delegates: fresh}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: out, direction: out}
+  # D-012: two splitters in parallel; the pressurised one (C-103) condenses its overhead in the
+  # raffinate column's reboiler (a condenser-reboiler, simulation.yaml heat_integration).
+  - id: SPL101
+    block: XFR
+    title: Splitter feed division (pressurised and atmospheric splitter)
+    class: SplittingMaterial
+    split: {hp: 0.55}   # ASSUMED (D-012): the share that makes C-103's condenser duty equal C-202's reboiler duty
+    ports:
+      - {id: in, direction: in}
+      - {id: hp, direction: out}
+      - {id: lp, direction: out}
+  - id: C101
+    block: XFR
+    title: Xylene splitter, atmospheric
+    class: Distilling
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out, delegates: c8}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: steam1}
+      - {id: cond, direction: out, kind: energy, delegates: cw1}
+  - id: C103
+    block: XFR
+    title: Xylene splitter, pressurised (its condenser is C-202's reboiler)
+    class: Distilling
+    links: [{target: equipment, ref: C-103}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: steam3}
+  - id: P203
+    block: XFR
+    title: Pressurised splitter distillate pump
+    class: Pumping
+    links: [{target: equipment, ref: P-203}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: c8hp}
+      - {id: power, direction: in, kind: energy, delegates: power1}
+  - id: M102
+    block: XFR
+    title: Splitter bottoms junction (o-xylene column feed)
+    class: Mixing
+    ports:
+      - {id: lp, direction: in}
+      - {id: hp, direction: in}
+      - {id: out, direction: out}
+  - id: C102
+    block: XFR
+    title: o-Xylene column
+    class: Distilling
+    links: [{target: equipment, ref: C-102}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: steam2}
+      - {id: cond, direction: out, kind: energy, delegates: cw2}
+  - id: E104
+    block: XFR
+    title: o-Xylene product cooler
+    class: Cooling
+    links: [{target: equipment, ref: E-104}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: ox}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: E105
+    block: XFR
+    title: C9+ aromatics cooler
+    class: Cooling
+    links: [{target: equipment, ref: E-105}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: heavy}
+      - {id: cw, direction: out, kind: energy, delegates: cw4}
+  # ---- PXR (D-006)
+  - id: P201
+    block: PXR
+    title: Adsorber feed pump
+    class: Pumping
+    links: [{target: equipment, ref: P-201}]
+    ports:
+      - {id: in, direction: in, delegates: c8}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power1}
+  # D-012: the pressurised splitter's distillate (about 494 K) and the atmospheric one's (about
+  # 423 K) mix above the adsorber temperature, so E-201 trims the feed down to 450 K on cooling
+  # water instead of heating it on MP steam.
+  - id: M203
+    block: PXR
+    title: Adsorber feed junction (both splitter distillates)
+    class: Mixing
+    ports:
+      - {id: lp, direction: in}
+      - {id: hp, direction: in, delegates: c8hp}
+      - {id: out, direction: out}
+  - id: E201
+    block: PXR
+    title: Adsorber feed trim cooler
+    class: Cooling
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw5}
+  # D-006: the adsorber's feed and desorbent injection points as one junction (model step).
+  - id: M201
+    block: PXR
+    title: "Adsorber X-201 inlet: feed and desorbent (model step)"
+    class: Mixing
+    links: [{target: equipment, ref: X-201}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: des, direction: in}
+      - {id: out, direction: out}
+  - id: X201
+    block: PXR
+    title: "Simulated-moving-bed adsorber X-201 (24 beds, rotary valve)"
+    class: Adsorbing
+    links: [{target: equipment, ref: X-201}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: ext, direction: out}
+      - {id: raf, direction: out}
+  - id: C201
+    block: PXR
+    title: Extract column
+    class: Distilling
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: steam1}
+      - {id: cond, direction: out, kind: energy, delegates: cw1}
+  - id: E202
+    block: PXR
+    title: p-Xylene product cooler
+    class: Cooling
+    links: [{target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: px}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  # D-012: reboiled by C-103's overhead (one condenser-reboiler shell), so no energy stream at its
+  # reboiler; the recovered heat is counted once, as process-to-process heat, never as utility.
+  - id: C202
+    block: PXR
+    title: Raffinate column (reboiled by the pressurised splitter's overhead)
+    class: Distilling
+    links: [{target: equipment, ref: C-202}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out, delegates: raf}
+      - {id: bot, direction: out}
+      - {id: cond, direction: out, kind: energy, delegates: cw2}
+  - id: M202
+    block: PXR
+    title: Recovered desorbent junction (extract and raffinate column bottoms)
+    class: Mixing
+    ports:
+      - {id: ext, direction: in}
+      - {id: raf, direction: in}
+      - {id: out, direction: out}
+  - id: P202
+    block: PXR
+    title: Desorbent recycle pump
+    class: Pumping
+    links: [{target: equipment, ref: P-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power2}
+  - id: E203
+    block: PXR
+    title: Desorbent cooler
+    class: Cooling
+    links: [{target: equipment, ref: E-203}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw4}
+  # D-006: the rerun rejects the C9 aromatics the pressurised splitter's overhead brings into the
+  # desorbent loop (they would build up), modelled as an ideal split outside DWSIM; its duty is
+  # not modelled (lca.yaml cut-off desorbent-rerun).
+  - id: X202
+    block: PXR
+    title: Desorbent rerun (C9 aromatics to the C9+ product)
+    class: Separating
+    recovery:
+      outlets:
+        heavy: {C9A: 1.0}
+      provenance: assumed
+      source: "D-006: ASSUMED ideal rejection of the C9 aromatics from the recovered desorbent (no desorbent leaves with them): they boil between the C8 aromatics and the desorbent, leave the raffinate column with its bottoms and would build up in the desorbent loop; a rerun column on the desorbent (LVOC BREF 4.2.2.3.2) takes them off"
+    links: [{target: equipment, ref: C-203}]
+    ports:
+      - {id: in, direction: in}
+      - {id: lean, direction: out}
+      - {id: heavy, direction: out, delegates: heavy}
+  # D-006: closed outside DWSIM (simulation.yaml exclude), as cumene-1's benzene drum: its
+  # outflow S12 is the design desorbent rate, the recycle S23 is simulated, the make-up S24
+  # replaces what the columns lose.
+  - id: D201
+    block: PXR
+    title: Desorbent drum
+    class: Mixing
+    links: [{target: equipment, ref: D-201}]
+    ports:
+      - {id: rec, direction: in}
+      - {id: mu, direction: in, delegates: desmu}
+      - {id: out, direction: out}
+  # ---- ISO (D-004, D-005, D-008)
+  - id: P301
+    block: ISO
+    title: Isomerisation charge pump
+    class: Pumping
+    links: [{target: equipment, ref: P-301}]
+    ports:
+      - {id: in, direction: in, delegates: raf}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power1}
+  - id: M301
+    block: ISO
+    title: Charge, recycle gas and make-up hydrogen junction
+    class: Mixing
+    ports:
+      - {id: c8, direction: in}
+      - {id: h2, direction: in, delegates: h2}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+  - id: E301
+    block: ISO
+    title: Feed / effluent exchanger
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: cold_in, direction: in}
+      - {id: cold_out, direction: out}
+      - {id: hot_in, direction: in}
+      - {id: hot_out, direction: out}
+  - id: H301
+    block: ISO
+    title: Charge heater (fired)
+    class: HeatingInFurnace
+    links: [{target: equipment, ref: H-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: fuel, direction: in, kind: energy, delegates: fuel}
+  - id: R301
+    block: ISO
+    title: "Isomerisation reactor R-301 (adiabatic): ethylbenzene dealkylation and xylene loss"
+    class: ReactingChemicals
+    reactions: [EBDA, XDISP]
+    reactor: conversion
+    links: [{target: equipment, ref: R-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: R301B
+    block: ISO
+    title: "Isomerisation reactor R-301 (same vessel): xylene equilibrium"
+    class: ReactingChemicals
+    reactions: [ISOP, ISOO]
+    reactor: equilibrium
+    links: [{target: equipment, ref: R-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: E302
+    block: ISO
+    title: Effluent cooler
+    class: Cooling
+    links: [{target: equipment, ref: E-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: V301
+    block: ISO
+    title: Product separator
+    class: SeparatingByFlash
+    links: [{target: equipment, ref: V-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out}
+      - {id: liq, direction: out, delegates: liquid}
+  - id: K301
+    block: ISO
+    title: Recycle gas compressor
+    class: Compressing
+    method: CentrifugalMotion
+    links: [{target: equipment, ref: K-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power2}
+  - id: SPL301
+    block: ISO
+    title: Recycle gas purge take-off (K-301 discharge)
+    class: SplittingMaterial
+    split: {purge: 0.022}  # ASSUMED (D-004): the least purge that keeps H2/hydrocarbon about 4 at the reactor inlet with 191 kg/h make-up; it rejects the ethane the dealkylation makes
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out, delegates: purge}
+      - {id: recycle, direction: out}
+  # ---- STB (D-009)
+  - id: C401
+    block: STB
+    title: Stabiliser
+    class: Distilling
+    links: [{target: equipment, ref: C-401}]
+    ports:
+      - {id: feed, direction: in, delegates: feed}
+      - {id: top, direction: out, delegates: offgas}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: steam1}
+      - {id: cond, direction: out, kind: energy, delegates: cw1}
+  - id: C402
+    block: STB
+    title: Deheptaniser
+    class: Distilling
+    links: [{target: equipment, ref: C-402}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: c8}
+      - {id: reb, direction: in, kind: energy, delegates: steam2}
+      - {id: cond, direction: out, kind: energy, delegates: cw2}
+  - id: C403
+    block: STB
+    title: Benzene column
+    class: Distilling
+    links: [{target: equipment, ref: C-403}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: steam3}
+      - {id: cond, direction: out, kind: energy, delegates: cw3}
+  - id: E401
+    block: STB
+    title: Benzene product cooler
+    class: Cooling
+    links: [{target: equipment, ref: E-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: bz}
+      - {id: cw, direction: out, kind: energy, delegates: cw4}
+  - id: E402
+    block: STB
+    title: Toluene-rich cut cooler
+    class: Cooling
+    links: [{target: equipment, ref: E-402}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: tol}
+      - {id: cw, direction: out, kind: energy, delegates: cw5}
+
+streams:
+  # ---------------- material: XFR
+  - id: S1
+    title: Mixed xylenes from btx-1
+    from: XYLF.out
+    to: M101.fresh
+    template: mixture
+    state:
+      design:
+        pressure: {value: 350, provenance: given, source: "processes/btx-1/process/flowsheet.yaml stream S32 (mixed xylenes to storage), D-003"}
+        temperature: {value: 313.15, provenance: given, source: "processes/btx-1/process/flowsheet.yaml stream S32, D-003"}
+        flow: {value: 23268.0, basis: mass, provenance: given, source: "processes/btx-1/process/flowsheet.yaml stream S32: btx-1's whole mixed xylenes, the capacity basis (D-002, D-003)"}
+        composition:
+          basis: mass_fraction
+          values: {TOL: 0.000987, C9A: 0.000432, PX: 0.139801, MX: 0.409418, OX: 0.194723, EB: 0.254639}
+          provenance: given
+          source: >-
+            D-003: btx-1 stream S32 (processes/btx-1/lca/dataset.yaml product:XYLENES: 0.0987 wt%
+            toluene, 0.0432 wt% C9 aromatics, 99.858 wt% C8 aromatics); the C8 cut split by the
+            registry composition of xylenes (chemicals/chemicals.yaml: 14.0 wt% p-xylene, 41.0 %
+            m-xylene, 19.5 % o-xylene, 25.5 % ethylbenzene; US DOE 2000, Table 4-2), because btx-1
+            lumps the C8 aromatics as one component
+  - id: S2
+    title: Xylene splitter feed
+    from: M101.out
+    to: SPL101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 394.221, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 180.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 62495.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 4.33899e-43, C2H6: 7.36576e-28, BZ: 2.13322e-06, TOL: 0.00167853, EB: 0.12533, PX: 0.187033, MX: 0.459316, OX: 0.220877, C9A: 0.00575143, PDEB: 1.27128e-05}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S2A
+    title: Feed to the pressurised splitter
+    from: SPL101.hp
+    to: C103.feed
+    template: mixture
+    state:
+      design:
+        temperature: {value: 394.221, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 180.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 34372.2, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 4.33899e-43, C2H6: 7.36576e-28, BZ: 2.13322e-06, TOL: 0.00167853, EB: 0.12533, PX: 0.187033, MX: 0.459316, OX: 0.220877, C9A: 0.00575143, PDEB: 1.27128e-05}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S2B
+    title: Feed to the atmospheric splitter
+    from: SPL101.lp
+    to: C101.feed
+    template: mixture
+    state:
+      design:
+        temperature: {value: 394.221, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 180.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 28122.7, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 4.33899e-43, C2H6: 7.36576e-28, BZ: 2.13322e-06, TOL: 0.00167853, EB: 0.12533, PX: 0.187033, MX: 0.459316, OX: 0.220877, C9A: 0.00575143, PDEB: 1.27128e-05}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S3A
+    title: Pressurised splitter overhead (condensed in C-202's reboiler)
+    from: C103.top
+    to: P203.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 493.96, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 600.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 31408.6, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 4.74485e-43, C2H6: 8.05474e-28, BZ: 2.33276e-06, TOL: 0.00183554, EB: 0.137047, PX: 0.204436, MX: 0.501832, OX: 0.154812, C9A: 3.46534e-05, PDEB: 1.89556e-09}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S3B
+    title: Pressurised splitter overhead, pumped to the adsorber
+    from: P203.out
+    to: M203.hp
+    template: mixture
+    state:
+      design:
+        temperature: {value: 494.271, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 900.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 31408.6, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 4.74485e-43, C2H6: 8.05474e-28, BZ: 2.33276e-06, TOL: 0.00183554, EB: 0.137047, PX: 0.204436, MX: 0.501832, OX: 0.154812, C9A: 3.46534e-05, PDEB: 1.89556e-09}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S4A
+    title: Pressurised splitter bottoms
+    from: C103.bot
+    to: M102.hp
+    template: mixture
+    state:
+      design:
+        temperature: {value: 505.362, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 640.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 2963.65, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 7.46594e-214, C2H6: 3.41109e-149, BZ: 8.60582e-44, TOL: 8.03089e-23, EB: 6.01738e-05, PX: 0.00098033, MX: 0.00478319, OX: 0.92716, C9A: 0.066868, PDEB: 0.000148602}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S4B
+    title: o-Xylene column feed (both splitter bottoms)
+    from: M102.out
+    to: C102.feed
+    template: mixture
+    state:
+      design:
+        temperature: {value: 437.4, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 160.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 5384.93, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 9.52126e-189, C2H6: 1.39329e-129, BZ: 1.27632e-38, TOL: 1.42937e-20, EB: 4.67072e-05, PX: 0.000871722, MX: 0.00488276, OX: 0.92696, C9A: 0.0670904, PDEB: 0.000148734}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S3
+    title: Atmospheric splitter overhead (C8 aromatics to the adsorber)
+    from: C101.top
+    to: P201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 418.973, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 120.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 25703.7, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 4.74445e-43, C2H6: 8.05405e-28, BZ: 2.33256e-06, TOL: 0.00183538, EB: 0.137038, PX: 0.204441, MX: 0.50177, OX: 0.155, C9A: 1.39624e-16, PDEB: 1.36921e-26}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S4
+    title: Atmospheric splitter bottoms (o-xylene and C9+)
+    from: C101.bot
+    to: M102.lp
+    template: mixture
+    state:
+      design:
+        temperature: {value: 437.228, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 160.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 2421.28, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 2.11564e-188, C2H6: 3.09592e-129, BZ: 2.836e-38, TOL: 3.16627e-20, EB: 3.01947e-05, PX: 0.000738091, MX: 0.005, OX: 0.925854, C9A: 0.0673, PDEB: 0.000148758}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S5
+    title: o-Xylene column overhead
+    from: C102.top
+    to: E104.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 420.866, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 110.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 4966.44, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 1.02339e-188, C2H6: 1.49757e-129, BZ: 1.37185e-38, TOL: 1.53635e-20, EB: 5.02004e-05, PX: 0.000936834, MX: 0.00524715, OX: 0.992838, C9A: 0.000927944, PDEB: 5.29311e-09}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S6
+    title: o-Xylene product
+    from: E104.out
+    to: OX.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 110.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 4966.44, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 1.02339e-188, C2H6: 1.49757e-129, BZ: 1.37185e-38, TOL: 1.53635e-20, EB: 5.02004e-05, PX: 0.000936834, MX: 0.00524715, OX: 0.992838, C9A: 0.000927944, PDEB: 5.29311e-09}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S7
+    title: o-Xylene column bottoms (C9+ aromatics)
+    from: C102.bot
+    to: E105.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 454.231, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 140.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 418.479, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 1.1486e-248, C2H6: 2.80786e-172, BZ: 2.93909e-53, TOL: 4.20431e-29, EB: 3.42258e-08, PX: 1.7771e-06, MX: 1.42616e-05, OX: 0.0467711, C9A: 0.951077, PDEB: 0.00213588}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S8
+    title: C9+ aromatics product
+    from: E105.out
+    to: HEAVY.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 140.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 418.479, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 1.1486e-248, C2H6: 2.80786e-172, BZ: 2.93909e-53, TOL: 4.20431e-29, EB: 3.42258e-08, PX: 1.7771e-06, MX: 1.42616e-05, OX: 0.0467711, C9A: 0.951077, PDEB: 0.00213588}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  # ---------------- material: PXR
+  - id: S10
+    title: Atmospheric splitter overhead, pumped
+    from: P201.out
+    to: M203.lp
+    template: mixture
+    state:
+      design:
+        temperature: {value: 422.696, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 900.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 25703.7, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 4.74445e-43, C2H6: 8.05405e-28, BZ: 2.33256e-06, TOL: 0.00183538, EB: 0.137038, PX: 0.204441, MX: 0.50177, OX: 0.155, C9A: 1.39624e-16, PDEB: 1.36921e-26}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S10A
+    title: Adsorber feed, both distillates mixed
+    from: M203.out
+    to: E201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 463.41, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 900.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 57112.3, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 4.74448e-43, C2H6: 8.05411e-28, BZ: 2.33258e-06, TOL: 0.0018354, EB: 0.137038, PX: 0.20443, MX: 0.501785, OX: 0.154891, C9A: 1.90574e-05, PDEB: 1.04245e-09}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S11
+    title: Adsorber feed at 450 K
+    from: E201.out
+    to: M201.feed
+    template: mixture
+    state:
+      design:
+        temperature: {value: 450.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 850.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 57112.3, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 4.74448e-43, C2H6: 8.05411e-28, BZ: 2.33258e-06, TOL: 0.0018354, EB: 0.137038, PX: 0.20443, MX: 0.501785, OX: 0.154891, C9A: 1.90574e-05, PDEB: 1.04245e-09}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S12
+    title: Desorbent to the adsorber
+    from: D201.out
+    to: M201.des
+    template: mixture
+    state:
+      design:
+        pressure: {value: 850, provenance: assumed, source: "D-006: adsorber at about 0.8 MPa (US 8,791,039 B2 Example 7), 850 kPa(a) at its inlet"}
+        temperature: {value: 450.15, provenance: assumed, source: "D-006: adsorber at 177 C (US 8,791,039 B2 Example 7)"}
+        flow: {value: 68000, basis: mass, provenance: assumed, source: "D-006: desorbent/feed 1.19 by volume (US 8,791,039 B2 Example 7: 1420 against 1190 mL/h), taken as 1.186 by mass (densities of p-diethylbenzene and the feed at 25 C, thermo 0.6.1) on the adsorber feed of the hand balance, 57.4 t/h; the simulated feed S11 is compared in D-006"}
+        composition: {basis: mole_fraction, values: {PDEB: 1.0}, provenance: assumed, source: "D-006: the recovered desorbent; the columns' bottoms hold 10 ppm(mol) of their light keys (simulation.yaml), counted as desorbent here"}
+  - id: S13
+    title: Adsorber feed and desorbent (model stream)
+    from: M201.out
+    to: X201.feed
+    template: mixture
+    state:
+      design:
+        temperature: {value: 449.96, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 850.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 125112.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 2.44365e-43, C2H6: 4.14828e-28, BZ: 1.2014e-06, TOL: 0.000945324, EB: 0.0705817, PX: 0.105292, MX: 0.258445, OX: 0.0797766, C9A: 9.81555e-06, PDEB: 0.484948}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S14
+    title: Extract (p-xylene in desorbent)
+    from: X201.ext
+    to: C201.feed
+    template: mixture
+    state:
+      design:
+        temperature: {value: 449.96, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 850.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 35116.7, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 0.0, C2H6: 0.0, BZ: 0.0, TOL: 0.0, EB: 0.000155537, PX: 0.382843, MX: 0.00056952, OX: 0.000175799, C9A: 0.0, PDEB: 0.616256}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S15
+    title: Raffinate (other C8 aromatics in desorbent)
+    from: X201.raf
+    to: C202.feed
+    template: mixture
+    state:
+      design:
+        temperature: {value: 449.96, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 850.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 89995.6, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 3.35794e-43, C2H6: 5.70036e-28, BZ: 1.6509e-06, TOL: 0.00129901, EB: 0.0969315, PX: 0.00144687, MX: 0.354929, OX: 0.109559, C9A: 1.3488e-05, PDEB: 0.43582}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S16
+    title: Extract column overhead (p-xylene)
+    from: C201.top
+    to: E202.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 421.264, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 130.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 11588.4, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 0.0, C2H6: 0.0, BZ: 0.0, TOL: 0.0, EB: 0.000405317, PX: 0.997642, MX: 0.00148409, OX: 0.000457997, C9A: 0.0, PDEB: 1.09128e-05}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S17
+    title: p-Xylene product
+    from: E202.out
+    to: PX.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 130.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 11588.4, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 0.0, C2H6: 0.0, BZ: 0.0, TOL: 0.0, EB: 0.000405317, PX: 0.997642, MX: 0.00148409, OX: 0.000457997, C9A: 0.0, PDEB: 1.09128e-05}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S18
+    title: Extract column bottoms (desorbent)
+    from: C201.bot
+    to: M202.ext
+    template: mixture
+    state:
+      design:
+        temperature: {value: 479.066, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 170.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 23528.4, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 0.0, C2H6: 0.0, BZ: 0.0, TOL: 0.0, EB: 3.2778e-09, PX: 1.85272e-05, MX: 3.30962e-08, OX: 7.98015e-08, C9A: 0.0, PDEB: 0.999981}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S19
+    title: Raffinate column bottoms (desorbent)
+    from: C202.bot
+    to: M202.raf
+    template: mixture
+    state:
+      design:
+        temperature: {value: 479.053, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 170.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 44466.1, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 5.09188e-96, C2H6: 1.30917e-66, BZ: 1.10852e-21, TOL: 1.74248e-13, EB: 6.31334e-07, PX: 2.24405e-08, MX: 6.72373e-06, OX: 1.80903e-05, C9A: 3.01226e-05, PDEB: 0.999944}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S20
+    title: Raffinate column overhead (para-lean C8 aromatics to isomerisation)
+    from: C202.top
+    to: P301.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 422.342, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 130.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 45528.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 5.95205e-43, C2H6: 1.0104e-27, BZ: 2.92626e-06, TOL: 0.00230254, EB: 0.171813, PX: 0.0025646, MX: 0.629116, OX: 0.194183, C9A: 6.37323e-07, PDEB: 1.76306e-05}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S21
+    title: Recovered desorbent
+    from: M202.out
+    to: P202.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 479.058, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 170.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 67994.5, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 3.32992e-96, C2H6: 8.56152e-67, BZ: 7.24938e-22, TOL: 1.13952e-13, EB: 4.14006e-07, PX: 6.42569e-06, MX: 4.40855e-06, OX: 1.18581e-05, C9A: 1.96992e-05, PDEB: 0.999957}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S22
+    title: Recovered desorbent, pumped
+    from: P202.out
+    to: E203.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 479.606, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 900.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 67994.5, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 3.32992e-96, C2H6: 8.56152e-67, BZ: 7.24938e-22, TOL: 1.13952e-13, EB: 4.14006e-07, PX: 6.42569e-06, MX: 4.40855e-06, OX: 1.18581e-05, C9A: 1.96992e-05, PDEB: 0.999957}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S23
+    title: Recovered desorbent to the rerun
+    from: E203.out
+    to: X202.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 450.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 850.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 67994.5, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 3.32992e-96, C2H6: 8.56152e-67, BZ: 7.24938e-22, TOL: 1.13952e-13, EB: 4.14006e-07, PX: 6.42569e-06, MX: 4.40855e-06, OX: 1.18581e-05, C9A: 1.96992e-05, PDEB: 0.999957}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S23B
+    title: Recovered desorbent to the drum
+    from: X202.lean
+    to: D201.rec
+    template: mixture
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2: 3.32999e-96, C2H6: 8.56169e-67, BZ: 7.24952e-22, TOL: 1.13954e-13, EB: 4.14014e-07, PX: 6.42582e-06, MX: 4.40864e-06, OX: 1.18583e-05, C9A: 0.0, PDEB: 0.999977}, provenance: calculated, source: 'cheme process propagate: separator X202 from S23', fingerprint: 7440029c2165c0bd}
+        flow: {value: 67993.3, provenance: calculated, source: 'cheme process propagate: separator X202 from S23', fingerprint: 7440029c2165c0bd}
+  - id: S25
+    title: Desorbent rerun C9 aromatics to the C9+ product
+    from: X202.heavy
+    to: HEAVY.rerun
+    template: mixture
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2: 0.0, C2H6: 0.0, BZ: 0.0, TOL: 0.0, EB: 0.0, PX: 0.0, MX: 0.0, OX: 0.0, C9A: 1.0, PDEB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X202 from S23', fingerprint: 7440029c2165c0bd}
+        flow: {value: 1.19947, provenance: calculated, source: 'cheme process propagate: separator X202 from S23', fingerprint: 7440029c2165c0bd}
+  - id: S24
+    title: Desorbent make-up
+    from: DESMU.out
+    to: D201.mu
+    template: mixture
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-006: from the tank farm"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: from the tank farm"}
+        flow: {value: 1.17, basis: mass, provenance: assumed, source: "D-006: the p-diethylbenzene that leaves the plant in the simulation, with the p-xylene (S17, 0.16 kg/h) and with the C9+ aromatics (S8, 1.00 kg/h, reached through the raffinate, the isomerisation and the splitters); no desorbent degradation is modelled and the rerun X202 takes no desorbent"}
+        composition: {basis: mole_fraction, values: {PDEB: 1.0}, provenance: assumed, source: "D-006"}
+  # ---------------- material: ISO
+  - id: S30
+    title: Isomerisation charge, pumped
+    from: P301.out
+    to: M301.c8
+    template: mixture
+    state:
+      design:
+        temperature: {value: 422.899, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 930.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 45528.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 5.95205e-43, C2H6: 1.0104e-27, BZ: 2.92626e-06, TOL: 0.00230254, EB: 0.171813, PX: 0.0025646, MX: 0.629116, OX: 0.194183, C9A: 6.37323e-07, PDEB: 1.76306e-05}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S31
+    title: Make-up hydrogen
+    from: H2MU.out
+    to: M301.h2
+    template: mixture
+    state:
+      design:
+        pressure: {value: 2850, provenance: given, source: "processes/hydrogen-1/process/flowsheet.yaml stream S17 (hydrogen product at 2850 kPa(a)), D-004"}
+        temperature: {value: 313.15, provenance: given, source: "processes/hydrogen-1/process/flowsheet.yaml stream S17, D-004"}
+        flow: {value: 191, basis: mass, provenance: assumed, source: "D-004: the hydrogen the dealkylation consumes, the purge and the separator liquid take, at about H2/hydrocarbon 4 mol/mol at the reactor inlet (US 7,375,047 B2 Example II) with the purge reduced to about 40 % of the make-up (US 6,323,382 B1); the simulated ratio is in D-004"}
+        composition: {basis: mole_fraction, values: {H2: 1.0}, provenance: assumed, source: "D-004: hydrogen-1's 99.9 mol% hydrogen counted pure; the 0.1 mol% nitrogen is left out"}
+  - id: S32
+    title: Recycle gas
+    from: SPL301.recycle
+    to: M301.rec
+    template: mixture
+    state:
+      design:
+        temperature: {value: 336.605, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 930.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 44256.5, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 0.562848, C2H6: 0.428465, BZ: 0.00513111, TOL: 0.000128663, EB: 0.000201229, PX: 0.000795575, MX: 0.00172929, OX: 0.000692804, C9A: 8.96335e-06, PDEB: 1.23139e-08}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S33
+    title: Combined feed
+    from: M301.out
+    to: E301.cold_in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 361.808, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 930.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 89975.6, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 0.505945, C2H6: 0.364624, BZ: 0.00436699, TOL: 0.000390488, EB: 0.0211388, PX: 0.000990027, MX: 0.078247, OX: 0.024287, C9A: 7.70566e-06, PDEB: 2.16192e-06}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S34
+    title: Combined feed, preheated
+    from: E301.cold_out
+    to: H301.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 633.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 880.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 89975.6, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 0.505945, C2H6: 0.364624, BZ: 0.00436699, TOL: 0.000390488, EB: 0.0211388, PX: 0.000990027, MX: 0.078247, OX: 0.024287, C9A: 7.70566e-06, PDEB: 2.16192e-06}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S35
+    title: Reactor feed
+    from: H301.out
+    to: R301.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 673.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 830.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 89975.7, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 0.505947, C2H6: 0.364623, BZ: 0.00436702, TOL: 0.000390487, EB: 0.0211388, PX: 0.000990026, MX: 0.0782467, OX: 0.0242869, C9A: 7.70595e-06, PDEB: 2.16665e-06}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S36
+    title: R-301 gas after dealkylation (model stream inside the reactor)
+    from: R301.out
+    to: R301B.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 680.401, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 790.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 89975.7, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 0.490093, C2H6: 0.380478, BZ: 0.0202211, TOL: 0.00132945, EB: 0.00528469, PX: 0.000990026, MX: 0.0763688, OX: 0.0242869, C9A: 0.000946666, PDEB: 2.16665e-06}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S37
+    title: Reactor effluent
+    from: R301B.out
+    to: E301.hot_in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 680.401, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 790.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 89975.7, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 0.490093, C2H6: 0.380478, BZ: 0.0202211, TOL: 0.00132945, EB: 0.00528469, PX: 0.0233046, MX: 0.052904, OX: 0.0254371, C9A: 0.000946666, PDEB: 2.16665e-06}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S38
+    title: Reactor effluent, cooled by the feed
+    from: E301.hot_out
+    to: E302.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 387.218, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 740.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 89975.7, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 0.490093, C2H6: 0.380478, BZ: 0.0202211, TOL: 0.00132945, EB: 0.00528469, PX: 0.0233046, MX: 0.052904, OX: 0.0254371, C9A: 0.000946666, PDEB: 2.16665e-06}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S39
+    title: Separator feed
+    from: E302.out
+    to: V301.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 710.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 89975.7, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 0.490093, C2H6: 0.380478, BZ: 0.0202211, TOL: 0.00132945, EB: 0.00528469, PX: 0.0233046, MX: 0.052904, OX: 0.0254371, C9A: 0.000946666, PDEB: 2.16665e-06}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S40
+    title: Separator gas
+    from: V301.vap
+    to: K301.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 710.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 45252.1, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 0.562848, C2H6: 0.428465, BZ: 0.00513111, TOL: 0.000128663, EB: 0.000201229, PX: 0.000795575, MX: 0.00172929, OX: 0.000692804, C9A: 8.96335e-06, PDEB: 1.23139e-08}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S41
+    title: Compressed recycle gas
+    from: K301.out
+    to: SPL301.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 336.605, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 930.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 45252.1, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 0.562848, C2H6: 0.428465, BZ: 0.00513111, TOL: 0.000128663, EB: 0.000201229, PX: 0.000795575, MX: 0.00172929, OX: 0.000692804, C9A: 8.96335e-06, PDEB: 1.23139e-08}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S42
+    title: Recycle gas purge to fuel gas
+    from: SPL301.purge
+    to: FUELGAS.purge
+    template: mixture
+    state:
+      design:
+        temperature: {value: 336.605, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 930.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 995.545, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 0.562848, C2H6: 0.428465, BZ: 0.00513111, TOL: 0.000128663, EB: 0.000201229, PX: 0.000795575, MX: 0.00172929, OX: 0.000692804, C9A: 8.96335e-06, PDEB: 1.23139e-08}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S43
+    title: Separator liquid to the stabiliser
+    from: V301.liq
+    to: C401.feed
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 710.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 44723.6, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 0.00258146, C2H6: 0.0589311, BZ: 0.121335, TOL: 0.00937556, EB: 0.0393475, PX: 0.174131, MX: 0.395811, OX: 0.191241, C9A: 0.00722994, PDEB: 1.66022e-05}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  # ---------------- material: STB
+  - id: S50
+    title: Stabiliser off-gas to fuel gas
+    from: C401.top
+    to: FUELGAS.offgas
+    template: mixture
+    state:
+      design:
+        temperature: {value: 284.068, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 600.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 884.07, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 0.0406843, C2H6: 0.927293, BZ: 0.03, TOL: 0.000232515, EB: 0.000128451, PX: 0.000450864, MX: 0.000934813, OX: 0.000307306, C9A: 1.28171e-06, PDEB: 1.02378e-09}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S51
+    title: Stabiliser bottoms
+    from: C401.bot
+    to: C402.feed
+    template: mixture
+    state:
+      design:
+        temperature: {value: 482.925, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 620.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 43839.5, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 4.03388e-09, C2H6: 0.0001, BZ: 0.127523, TOL: 0.00999499, EB: 0.0420046, PX: 0.185898, MX: 0.422563, OX: 0.204177, C9A: 0.00771968, PDEB: 1.77269e-05}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S52
+    title: Deheptaniser overhead (benzene and toluene)
+    from: C402.top
+    to: C403.feed
+    template: mixture
+    state:
+      design:
+        temperature: {value: 365.719, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 150.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 4612.21, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 2.95531e-08, C2H6: 0.000732623, BZ: 0.934239, TOL: 0.0605732, EB: 0.0005, PX: 0.00126297, MX: 0.00244193, OX: 0.000195132, C9A: 2.15246e-09, PDEB: 4.05815e-14}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S53
+    title: Deheptaniser bottoms (isomerate C8+ to the splitter)
+    from: C402.bot
+    to: M101.rec
+    template: mixture
+    state:
+      design:
+        temperature: {value: 436.286, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 180.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 39227.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 6.9154e-43, C2H6: 1.17395e-27, BZ: 3.39988e-06, TOL: 0.002, EB: 0.0485653, PX: 0.215084, MX: 0.488973, OX: 0.23642, C9A: 0.00893994, PDEB: 2.0529e-05}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S54
+    title: Benzene column overhead
+    from: C403.top
+    to: E401.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 364.087, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 150.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 4258.83, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 3.16148e-08, C2H6: 0.000783731, BZ: 0.998714, TOL: 0.0005, EB: 1.2823e-10, PX: 1.20257e-10, MX: 1.46225e-10, OX: 9.88532e-13, C9A: 1.66997e-22, PDEB: 1.86475e-29}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S55
+    title: Benzene product
+    from: E401.out
+    to: BZ.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 150.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 4258.83, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 3.16148e-08, C2H6: 0.000783731, BZ: 0.998714, TOL: 0.0005, EB: 1.2823e-10, PX: 1.20257e-10, MX: 1.46225e-10, OX: 9.88532e-13, C9A: 1.66997e-22, PDEB: 1.86475e-29}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S56
+    title: Benzene column bottoms (toluene)
+    from: C403.bot
+    to: E402.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 404.19, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 170.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 353.368, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 3.12684e-51, C2H6: 6.58935e-32, BZ: 0.01, TOL: 0.921712, EB: 0.00766742, PX: 0.0193674, MX: 0.0374467, OX: 0.00299232, C9A: 3.30076e-08, PDEB: 6.2231e-13}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: S57
+    title: Toluene-rich cut (to btx-1's B/T fractionation or gasoline blending)
+    from: E402.out
+    to: TOL.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        pressure: {value: 170.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        flow: {value: 353.368, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+        composition: {basis: mole_fraction, values: {H2: 3.12684e-51, C2H6: 6.58935e-32, BZ: 0.01, TOL: 0.921712, EB: 0.00766742, PX: 0.0193674, MX: 0.0374467, OX: 0.00299232, C9A: 3.30076e-08, PDEB: 6.2231e-13}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  # ---------------- energy
+  - id: Q101
+    title: C-101 reboiler duty
+    kind: energy
+    from: MPS.c101
+    to: C101.reb
+    state:
+      design:
+        duty: {value: 10148.6, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q102
+    title: C-101 condenser duty
+    kind: energy
+    from: C101.cond
+    to: CW.c101
+    state:
+      design:
+        duty: {value: 9672.14, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q103
+    title: C-102 reboiler duty
+    kind: energy
+    from: MPS.c102
+    to: C102.reb
+    state:
+      design:
+        duty: {value: 1079.19, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q104
+    title: C-102 condenser duty
+    kind: energy
+    from: C102.cond
+    to: CW.c102
+    state:
+      design:
+        duty: {value: 1257.76, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q105
+    title: E-104 o-xylene cooler duty
+    kind: energy
+    from: E104.cw
+    to: CW.e104
+    state:
+      design:
+        duty: {value: 287.437, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q106
+    title: E-105 C9+ cooler duty
+    kind: energy
+    from: E105.cw
+    to: CW.e105
+    state:
+      design:
+        duty: {value: 33.1157, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q107
+    title: C-103 reboiler duty
+    kind: energy
+    from: HPS.c103
+    to: C103.reb
+    state:
+      design:
+        duty: {value: 12916.8, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q108
+    title: P-203 power
+    kind: energy
+    from: POWER.p203
+    to: P203.power
+    state:
+      design:
+        duty: {value: 6.04011, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q201
+    title: P-201 power
+    kind: energy
+    from: POWER.p201
+    to: P201.power
+    state:
+      design:
+        duty: {value: 11.3972, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q202
+    title: E-201 adsorber feed trim cooler duty
+    kind: energy
+    from: E201.cw
+    to: CW.e201
+    state:
+      design:
+        duty: {value: 483.774, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q203
+    title: C-201 reboiler duty
+    kind: energy
+    from: HPS.c201
+    to: C201.reb
+    state:
+      design:
+        duty: {value: 3806.38, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q204
+    title: C-201 condenser duty
+    kind: energy
+    from: C201.cond
+    to: CW.c201
+    state:
+      design:
+        duty: {value: 3564.79, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q205
+    title: E-202 p-xylene cooler duty
+    kind: energy
+    from: E202.cw
+    to: CW.e202
+    state:
+      design:
+        duty: {value: 661.16, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q207
+    title: C-202 condenser duty
+    kind: energy
+    from: C202.cond
+    to: CW.c202
+    state:
+      design:
+        duty: {value: 10851.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q208
+    title: P-202 power
+    kind: energy
+    from: POWER.p202
+    to: P202.power
+    state:
+      design:
+        duty: {value: 30.558, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q209
+    title: E-203 desorbent cooler duty
+    kind: energy
+    from: E203.cw
+    to: CW.e203
+    state:
+      design:
+        duty: {value: 1316.69, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q301
+    title: P-301 power
+    kind: energy
+    from: POWER.p301
+    to: P301.power
+    state:
+      design:
+        duty: {value: 20.7561, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q302
+    title: H-301 absorbed duty
+    kind: energy
+    from: FUEL.h301
+    to: H301.fuel
+    state:
+      design:
+        duty: {value: 3179.95, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q303
+    title: E-302 effluent cooler duty
+    kind: energy
+    from: E302.cw
+    to: CW.e302
+    state:
+      design:
+        duty: {value: 7053.1, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q304
+    title: K-301 power
+    kind: energy
+    from: POWER.k301
+    to: K301.power
+    state:
+      design:
+        duty: {value: 807.616, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q401
+    title: C-401 reboiler duty
+    kind: energy
+    from: HPS.c401
+    to: C401.reb
+    state:
+      design:
+        duty: {value: 4311.5, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q402
+    title: C-401 condenser duty
+    kind: energy
+    from: C401.cond
+    to: CW.c401
+    state:
+      design:
+        duty: {value: 19.6665, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q403
+    title: C-402 reboiler duty
+    kind: energy
+    from: MPS.c402
+    to: C402.reb
+    state:
+      design:
+        duty: {value: 4907.87, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q404
+    title: C-402 condenser duty
+    kind: energy
+    from: C402.cond
+    to: CW.c402
+    state:
+      design:
+        duty: {value: 6411.35, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q405
+    title: C-403 reboiler duty
+    kind: energy
+    from: LPS.c403
+    to: C403.reb
+    state:
+      design:
+        duty: {value: 898.792, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q406
+    title: C-403 condenser duty
+    kind: energy
+    from: C403.cond
+    to: CW.c403
+    state:
+      design:
+        duty: {value: 894.959, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q407
+    title: E-401 benzene cooler duty
+    kind: energy
+    from: E401.cw
+    to: CW.e401
+    state:
+      design:
+        duty: {value: 102.716, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+  - id: Q408
+    title: E-402 toluene cooler duty
+    kind: energy
+    from: E402.cw
+    to: CW.e402
+    state:
+      design:
+        duty: {value: 16.5104, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 7fe097415b609153, origin: simulated}
+layout: {bfd: {}, pfd: {}}

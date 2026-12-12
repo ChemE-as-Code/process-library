@@ -50,13 +50,14 @@ validation:
     latent heats from thermo), because no property package of core covers phthalic or maleic
     anhydride. The selectivities are assumed inside the open sources' ranges, the CO share
     calibrated to AP-42's uncontrolled factor. Preliminary gate-to-gate LCI: in the Atlas build
-    electricity and cooling water are linked through the shared mappings, o-xylene and the
-    waste incineration are gaps (in core's screening every purchased input is a gap); the HP
+    electricity and cooling water are linked through the shared mappings and o-xylene to
+    p-xylene-1, the waste incineration is a gap (in core's screening every purchased input is a
+    gap); the HP
     steam the plant uses is its own, netted against the salt bath's steam (no steam bought), and
     the net HP and the LP steam exported carry no burden. Not reviewed.
 chemistry:
   inputs:
-    - {chemical: o-xylene, role: feedstock, inventory_key: "feed:OX", note: "o-Xylene, 0.9495 kg/kg (1.053 kg PA per kg); bought in, no library process makes it (btx-1 exports mixed xylenes)"}
+    - {chemical: o-xylene, role: feedstock, inventory_key: "feed:OX", note: "o-Xylene, 0.9495 kg/kg (1.053 kg PA per kg); linked to p-xylene-1 (lca/mappings.yaml), the co-product of its xylene loop"}
     - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Process air, 15.33 kg/kg (60 000 Nm3/h)"}
   outputs:
     - {chemical: phthalic-anhydride, role: main-product, inventory_key: "product:PAN", note: "Phthalic anhydride melt at 433 K to tanks under dry nitrogen, modelled 99.99 wt%"}

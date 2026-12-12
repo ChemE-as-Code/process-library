@@ -1,0 +1,258 @@
+# Markets of methanol: production mixes with route shares (ADR 0047). Schema:
+# schemas/markets.schema.json; rules: docs/markets.md.
+#
+# Sources: China Chemical Industry News (statistics of the China Nitrogen Fertilizer Industry
+# Association), IRENA and Methanol Institute, Innovation Outlook: Renewable Methanol (2021), the
+# IEA Global Hydrogen Review 2026 (CC BY 4.0) and the European Hydrogen Observatory. Methanol from
+# natural-gas syngas is methanol-1; coal, coke oven gas and electrolysis routes are gaps.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: methanol
+    region: CN
+    layer: production-mix
+    title: Methanol, production mix of China (by feedstock route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2023
+      note: >-
+        Output by feedstock of the China Nitrogen Fertilizer Industry Association, as reported by
+        China Chemical Industry News.
+    suppliers:
+      - process: methanol-1
+        technology: natural-gas
+        share:
+          value: 0.052625
+          status: calculated
+          source: >-
+            China Chemical Industry News (中国化工报), republished by Sina Finance; statistics of the
+            China Nitrogen Fertilizer Industry Association (中国氮肥工业协会), 10618.6万吨！去年我国甲醇产能新增645.5万吨
+            (China's methanol capacity reached 106.186 Mt/yr in 2023). Calculated: natural-gas
+            output 4.377 Mt divided by the total 83.173 Mt.
+          url: https://finance.sina.cn/2024-04-18/detail-inashhku6272024.d.html
+          locator: >-
+            the paragraph on 2023 output by feedstock (coal, coke oven gas, natural gas) and the
+            total output
+          accessed: "2026-12-12"
+      - technology: coal-gasification
+        gap: >-
+          Methanol from coal gasification syngas: no Atlas process (methanol-1 is fed with
+          natural-gas syngas). Add one to cover this route.
+        share:
+          value: 0.838662
+          status: calculated
+          source: >-
+            China Chemical Industry News (中国化工报), republished by Sina Finance; statistics of the
+            China Nitrogen Fertilizer Industry Association (中国氮肥工业协会), 10618.6万吨！去年我国甲醇产能新增645.5万吨
+            (China's methanol capacity reached 106.186 Mt/yr in 2023). Calculated: coal-based output
+            69.753 Mt divided by the total 2023 output 83.173 Mt, rounded to six decimals.
+          url: https://finance.sina.cn/2024-04-18/detail-inashhku6272024.d.html
+          locator: >-
+            the paragraph on 2023 output by feedstock (coal, coke oven gas, natural gas) and the
+            total output
+          accessed: "2026-12-12"
+      - technology: coke-oven-gas
+        gap: "Methanol from coke oven gas: no Atlas process."
+        share:
+          value: 0.103976
+          status: calculated
+          source: >-
+            China Chemical Industry News (中国化工报), republished by Sina Finance; statistics of the
+            China Nitrogen Fertilizer Industry Association (中国氮肥工业协会), 10618.6万吨！去年我国甲醇产能新增645.5万吨
+            (China's methanol capacity reached 106.186 Mt/yr in 2023). Calculated: coke-oven-gas
+            output 8.648 Mt divided by the total 83.173 Mt.
+          url: https://finance.sina.cn/2024-04-18/detail-inashhku6272024.d.html
+          locator: >-
+            the paragraph on 2023 output by feedstock (coal, coke oven gas, natural gas) and the
+            total output
+          accessed: "2026-12-12"
+      - technology: other-or-unknown
+        gap: "Production the source does not assign to a named route: no route can be linked."
+        share:
+          value: 0.004737
+          status: calculated
+          source: >-
+            China Chemical Industry News (中国化工报), republished by Sina Finance; statistics of the
+            China Nitrogen Fertilizer Industry Association (中国氮肥工业协会), 10618.6万吨！去年我国甲醇产能新增645.5万吨
+            (China's methanol capacity reached 106.186 Mt/yr in 2023). Calculated: the total 83.173
+            Mt minus the three named routes (0.395 Mt), divided by the total.
+          url: https://finance.sina.cn/2024-04-18/detail-inashhku6272024.d.html
+          locator: >-
+            the paragraph on 2023 output by feedstock (coal, coke oven gas, natural gas) and the
+            total output
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: methanol
+    region: GLO
+    layer: production-mix
+    title: Methanol, world production mix (by feedstock route)
+    consumption:
+      equals_production: true
+      reason: >-
+        A world market: world consumption is world production, apart from stock changes, so no trade
+        data is needed.
+    statistic:
+      basis: production
+      year: 2019
+      note: >-
+        The coal share (the rest after natural gas) also holds minor routes (coke oven gas, oil,
+        about 0.2 % renewable), which the source does not quantify.
+    suppliers:
+      - process: methanol-1
+        technology: natural-gas
+        share:
+          value: 0.65
+          status: cited
+          source: >-
+            International Renewable Energy Agency (IRENA) and Methanol Institute, Innovation
+            Outlook: Renewable Methanol.
+          url: https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2021/Jan/IRENA_Innovation_Renewable_Methanol_2021.pdf
+          locator: >-
+            Section Methanol production, PDF p. 32: the natural gas and coal shares of methanol
+            production
+          accessed: "2026-12-12"
+      - technology: coal-gasification
+        gap: >-
+          Methanol from coal gasification syngas: no Atlas process (methanol-1 is fed with
+          natural-gas syngas). Add one to cover this route.
+        share:
+          value: 0.35
+          status: cited
+          source: >-
+            International Renewable Energy Agency (IRENA) and Methanol Institute, Innovation
+            Outlook: Renewable Methanol.
+          url: https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2021/Jan/IRENA_Innovation_Renewable_Methanol_2021.pdf
+          locator: >-
+            Section Methanol production, PDF p. 32: the natural gas and coal shares of methanol
+            production
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: methanol
+    region: EG
+    layer: production-mix
+    title: Methanol, production mix of Egypt (by feedstock route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - process: methanol-1
+        technology: natural-gas
+        share:
+          value: 1
+          status: calculated
+          source: >-
+            International Energy Agency (IEA), Global Hydrogen Review 2026. Calculated: Source:
+            Egypt has a single methanol plant (Methanex) and 'Almost all methanol production in
+            Africa is based on the use of unabated natural gas. The only exception is South Africa'
+            -> Egypt 100% natural gas.
+          url: https://www.iea.org/files/af4b6218-0311-4963-91ab-903cb18ca0ca/GlobalHydrogenReview2026.pdf
+          locator: Chapter 8 'Africa in focus', 'Methanol' section, pp. 242-243
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: methanol
+    region: ZA
+    layer: production-mix
+    title: Methanol, production mix of South Africa (by feedstock route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2024
+    suppliers:
+      - technology: coal-gasification
+        gap: >-
+          Methanol from coal gasification syngas: no Atlas process (methanol-1 is fed with
+          natural-gas syngas). Add one to cover this route.
+        share:
+          value: 1
+          status: cited
+          source: International Energy Agency (IEA), Global Hydrogen Review 2026.
+          url: https://www.iea.org/files/af4b6218-0311-4963-91ab-903cb18ca0ca/GlobalHydrogenReview2026.pdf
+          locator: >-
+            Chapter 8 Africa in focus, section Methanol, p. 243: the feedstock of South Africa's
+            methanol
+          accessed: "2026-12-12"
+    planned: >-
+      No route of South Africa's methanol has an Atlas process. The sourced shares are kept; the
+      market is exported once a process of one of its routes exists.
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: methanol
+    region: RER
+    layer: production-mix
+    title: Methanol, production mix of Europe (by feedstock route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: capacity
+      year: 2025
+      area: the 27 member states of the European Union (no Norwegian or Icelandic plant)
+      note: >-
+        Shares of the hydrogen production capacity dedicated to methanol, by hydrogen route, which
+        stands for the methanol route.
+    suppliers:
+      - technology: fossil-reforming
+        gap: >-
+          Methanol from hydrogen of the observatory's conventional reforming category, which also
+          holds partial oxidation of refinery residues: no route can be linked to methanol-1
+          (natural-gas syngas) without a split.
+        share:
+          value: 0.975062
+          status: calculated
+          source: >-
+            Clean Hydrogen Partnership (Clean Hydrogen JU), European Hydrogen Observatory, European
+            Hydrogen Observatory - Hydrogen production capacity 2025 (dataset, 'Aggregated data'
+            sheet). Calculated: 0.391 Mt/a of hydrogen capacity of the reforming category for
+            methanol divided by the 0.401 Mt/a for methanol, rounded to six decimals.
+          url: https://observatory.clean-hydrogen.europa.eu/sites/default/files/2026-11/Hydrogen%20production%20capacity%202025.xlsx
+          locator: >-
+            Sheet 'Aggregated data', rows with End-use = 'Methanol', EU27 countries (Denmark,
+            Germany, Romania, Sweden), column 'Production capacity T/year'
+          accessed: "2026-12-12"
+      - technology: electrolysis
+        gap: "Methanol from hydrogen made by water electrolysis (e-methanol): no Atlas process."
+        share:
+          value: 0.024938
+          status: calculated
+          source: >-
+            Clean Hydrogen Partnership (Clean Hydrogen JU), European Hydrogen Observatory, European
+            Hydrogen Observatory - Hydrogen production capacity 2025 (dataset, 'Aggregated data'
+            sheet). Calculated: 1 minus the reforming share: the 0.0097 Mt/a of electrolysis
+            capacity for methanol (Denmark) is the rest of the 0.401 Mt/a.
+          url: https://observatory.clean-hydrogen.europa.eu/sites/default/files/2026-11/Hydrogen%20production%20capacity%202025.xlsx
+          locator: >-
+            Sheet 'Aggregated data', rows with End-use = 'Methanol', EU27 countries (Denmark,
+            Germany, Romania, Sweden), column 'Production capacity T/year'
+          accessed: "2026-12-12"
+    planned: >-
+      No route of Europe's methanol has an Atlas process. The sourced shares are kept; the market is
+      exported once a process of one of its routes exists.
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."

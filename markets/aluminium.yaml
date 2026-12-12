@@ -1,0 +1,163 @@
+# Markets of primary aluminium: production mixes with route shares (ADR 0047). Schema:
+# schemas/markets.schema.json; rules: docs/markets.md.
+#
+# All primary aluminium is smelted by Hall-Heroult electrolysis, the route of aluminium-1. Source:
+# International Aluminium Institute, Life Cycle Inventory Data for the Primary Aluminium Industry,
+# 2019 data (2022): the power mix of the smelters per IAI region, recorded in each market's
+# statistic note (single facts, cited). aluminium-1 takes the grid electricity of its site, not a
+# power source of its own, so the power mix cannot be linked as routes; it becomes a link with
+# the regional datasets (#1754). Only the IAI regions the markets schema names are encoded: the
+# world, China, Canada and Europe (West and Central).
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: aluminium
+    region: GLO
+    layer: production-mix
+    title: Primary aluminium, world production mix (Hall-Héroult smelting)
+    consumption:
+      equals_production: true
+      reason: >-
+        A world market: world consumption is world production, apart from stock changes, so no trade
+        data is needed.
+    statistic:
+      basis: production
+      year: 2019
+      note: >-
+        IAI's 2019 power mix of the region's primary aluminium smelters: hydro 26 %, coal 55 %,
+        natural gas 11 %, nuclear 1 %, other renewable 7 %. aluminium-1 is not specific to a power
+        source: it takes the grid electricity of the site (its D-010), so the power mix is recorded
+        here, not linked.
+    suppliers:
+      - process: aluminium-1
+        technology: hall-heroult
+        share:
+          value: 1
+          status: calculated
+          source: >-
+            International Aluminium Institute (IAI), Life Cycle Inventory Data and Environmental
+            Metrics for the Primary Aluminium Industry - 2019 Data (final, Nov 2022). Calculated:
+            the sum of the region's power-source shares in Table 2 (hydro 26 %, coal 55 %, natural
+            gas 11 %, nuclear 1 %, other renewable 7 %), 100 %: all of it supplies Hall-Héroult
+            smelters, the only primary route.
+          url: https://international-aluminium.org/wp-content/uploads/2022/11/LCA-Report-2019-final-1.docx
+          locator: >-
+            Table 2: 2019 power mix of primary aluminium smelting by IAI region (column GLO)
+          accessed: "2026-12-12"
+    excluded:
+      - "Secondary aluminium (remelted scrap): not in the statistic, which counts primary aluminium only; the market stands for primary aluminium."
+      - "Transport from the smelter to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: aluminium
+    region: CN
+    layer: production-mix
+    title: Primary aluminium, production mix of China (Hall-Héroult smelting)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2019
+      note: >-
+        IAI's 2019 power mix of the region's primary aluminium smelters: hydro 10 %, coal 80 %,
+        other renewable 10 %. aluminium-1 is not specific to a power source: it takes the grid
+        electricity of the site (its D-010), so the power mix is recorded here, not linked.
+    suppliers:
+      - process: aluminium-1
+        technology: hall-heroult
+        share:
+          value: 1
+          status: calculated
+          source: >-
+            International Aluminium Institute (IAI), Life Cycle Inventory Data and Environmental
+            Metrics for the Primary Aluminium Industry - 2019 Data (final, Nov 2022). Calculated:
+            the sum of the region's power-source shares in Table 2 (hydro 10 %, coal 80 %, other
+            renewable 10 %), 100 %: all of it supplies Hall-Héroult smelters, the only primary
+            route.
+          url: https://international-aluminium.org/wp-content/uploads/2022/11/LCA-Report-2019-final-1.docx
+          locator: >-
+            Table 2: 2019 power mix of primary aluminium smelting by IAI region (column CNA)
+          accessed: "2026-12-12"
+    excluded:
+      - "Secondary aluminium (remelted scrap): not in the statistic, which counts primary aluminium only; the market stands for primary aluminium."
+      - "Transport from the smelter to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: aluminium
+    region: CA
+    layer: production-mix
+    title: Primary aluminium, production mix of Canada (Hall-Héroult smelting)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2019
+      note: >-
+        IAI's 2019 power mix of the region's primary aluminium smelters: hydro 100 %. aluminium-1 is
+        not specific to a power source: it takes the grid electricity of the site (its D-010), so
+        the power mix is recorded here, not linked.
+    suppliers:
+      - process: aluminium-1
+        technology: hall-heroult
+        share:
+          value: 1
+          status: calculated
+          source: >-
+            International Aluminium Institute (IAI), Life Cycle Inventory Data and Environmental
+            Metrics for the Primary Aluminium Industry - 2019 Data (final, Nov 2022). Calculated:
+            the sum of the region's power-source shares in Table 2 (hydro 100 %), 100 %: all of it
+            supplies Hall-Héroult smelters, the only primary route.
+          url: https://international-aluminium.org/wp-content/uploads/2022/11/LCA-Report-2019-final-1.docx
+          locator: >-
+            Table 2: 2019 power mix of primary aluminium smelting by IAI region (column CAN)
+          accessed: "2026-12-12"
+    excluded:
+      - "Secondary aluminium (remelted scrap): not in the statistic, which counts primary aluminium only; the market stands for primary aluminium."
+      - "Transport from the smelter to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: aluminium
+    region: RER
+    layer: production-mix
+    title: Primary aluminium, production mix of Europe (Hall-Héroult smelting)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2019
+      area: >-
+        IAI's region Europe (West and Central): Germany, Greece, France, Iceland, Norway, Spain and
+        Sweden (Russia and Eastern Europe are another IAI region)
+      note: >-
+        IAI's 2019 power mix of the region's primary aluminium smelters: hydro 61 %, coal 10 %, oil
+        1 %, natural gas 4 %, nuclear 9 %, other renewable 13 %, other non-renewable 2 %.
+        aluminium-1 is not specific to a power source: it takes the grid electricity of the site
+        (its D-010), so the power mix is recorded here, not linked.
+    suppliers:
+      - process: aluminium-1
+        technology: hall-heroult
+        share:
+          value: 1
+          status: calculated
+          source: >-
+            International Aluminium Institute (IAI), Life Cycle Inventory Data and Environmental
+            Metrics for the Primary Aluminium Industry - 2019 Data (final, Nov 2022). Calculated:
+            the sum of the region's power-source shares in Table 2 (hydro 61 %, coal 10 %, oil 1 %,
+            natural gas 4 %, nuclear 9 %, other renewable 13 %, other non-renewable 2 %), 100 %: all
+            of it supplies Hall-Héroult smelters, the only primary route.
+          url: https://international-aluminium.org/wp-content/uploads/2022/11/LCA-Report-2019-final-1.docx
+          locator: >-
+            Table 2: 2019 power mix of primary aluminium smelting by IAI region (column EUR)
+          accessed: "2026-12-12"
+    excluded:
+      - "Secondary aluminium (remelted scrap): not in the statistic, which counts primary aluminium only; the market stands for primary aluminium."
+      - "Transport from the smelter to the consumer: not counted, as no open source with a delivery distance was read."

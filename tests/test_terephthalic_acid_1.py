@@ -132,13 +132,13 @@ def test_design_duty_table_matches_the_flowsheet(streams):
 
 
 def test_the_lci_links_its_producers():
-    """D-010: acetic acid, HBr, hydrogen and caustic linked; p-xylene a gap; the Tier 0 dataset gone."""
+    """D-010: p-xylene, acetic acid, HBr, hydrogen and caustic linked; the Tier 0 dataset gone."""
     ex = _load("lca/mappings.yaml")["exchanges"]
     assert ex["feed:HAC"]["dataset"]["path"] == "processes/acetic-acid-1/lca/dataset.yaml"
     assert ex["feed:HBRA"]["dataset"]["path"] == "processes/hydrogen-bromide-1/lca/dataset.yaml"
     assert ex["feed:H2"]["dataset"]["path"] == "processes/hydrogen-1/lca/dataset.yaml"
     assert ex["feed:NAOH"]["dataset"]["path"] == "processes/chlor-alkali-1/lca/dataset.yaml"
-    assert ex["feed:PX"]["atlas"] is False
+    assert ex["feed:PX"]["dataset"] == {"path": "processes/p-xylene-1/lca/dataset.yaml", "product": "product:PX"}
     assert not (PROCESS / "lca" / "datasets").exists()
     lca = _load("lca/lca.yaml")
     assert lca["allocation"]["shares"] == {"PTA": 1.0, "LPX": 0.0}

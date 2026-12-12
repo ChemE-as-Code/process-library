@@ -7,9 +7,9 @@
 # the backgrounds are left unmapped (`missing:` with the activity each should connect to): a
 # gap, never zero, and no values from licensed databases. The library's Atlas build links
 # electricity and cooling water through the shared lci/mappings.yaml (by their chemical slugs in
-# process.yaml); o-xylene and the waste stay gaps there too. The HP steam the plant uses is its
-# own, raised by the salt bath and netted inside the flowsheet (D-008): no steam is bought. o-Xylene has no library producer (btx-1 exports mixed xylenes only): its gap names
-# the proxy it should connect to (D-012). The plant's own emissions are elementary flows to air.
+# process.yaml) and o-xylene to processes/p-xylene-1 (lca/mappings.yaml); the waste stays a gap
+# there too. The HP steam the plant uses is its own, raised by the salt bath and netted inside the
+# flowsheet (D-008): no steam is bought. The plant's own emissions are elementary flows to air.
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -55,7 +55,7 @@ allocation:
 flows:
   # raw materials
   - key: feed:OX
-    missing: "not mapped yet (D-012); no library process exports o-xylene. Connect to: o-xylene from the xylene splitter of an aromatics complex (superfractionation of the mixed C8 aromatics, whose burdens are those of processes/btx-1's mixed xylenes plus the splitter's reboiler heat); a recorded proxy, not linked"
+    missing: "linked in the Atlas LCI to processes/p-xylene-1 (lca/mappings.yaml, D-012); connect to: o-xylene 99.3 wt% from the o-xylene column of the xylene loop on btx-1's mixed xylenes, per kg"
     source: "flowsheet stream S4 (D-003)"
   - {key: feed:AIR, free: true, source: "ambient air: a resource taken from nature without burden (O2 consumed, N2 and Ar returned)"}
   # utilities

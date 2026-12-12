@@ -36,7 +36,9 @@ single-output activity per 1 unit of its reference product. It carries
   public processes only, so every entry of it is ``public``;
 - ``preliminary`` and ``gaps``: whether the activity has unlinked exchanges, and how many (ADR
   0026). Publication and completeness are separate facts: a public activity can be preliminary. A
-  market is preliminary when a supplier is (``gaps`` then 0: it has none of its own);
+  market is preliminary when a supplier is, or when a route of its production mix has no Atlas
+  process and is exported unlinked (``gaps`` counts those routes, ADR 0047; its ``market``
+  carries ``coverage``, the shares covered by Atlas processes, proxies and gaps);
 - ``estimated`` and ``estimates`` (ADR 0039): whether, and how many of, the activity's exchanges
   link to an estimate proxy; each such exchange carries ``estimate`` (the proxy's code, the
   ``atlas estimate`` text and the pedigree before its penalty) and the penalised ``pedigree``. An
@@ -152,7 +154,8 @@ def _exchange(entry: dict, source: dict | None, db_name: str, codes: dict[tuple,
         out["pedigree"] = {"scores": list(pedigree["scores"]), "rule": pedigree.get("rule", "")}
     if entry.get("atlas estimate"):
         # linked to an estimate proxy (ADR 0039): marked, with the pedigree as exported (penalised)
-        out["estimate"] = {"proxy": f"proxy:{entry['atlas proxy']}", "text": entry["atlas estimate"]}
+        # a market's route stands on an Atlas process instead (ADR 0047): its code
+        out["estimate"] = {"proxy": f"proxy:{entry['atlas proxy']}" if entry.get("atlas proxy") else entry.get("atlas code"), "text": entry["atlas estimate"]}
         exported = [int(x) for x in str(entry.get("atlas pedigree") or "").split(",") if x]
         if exported and out.get("pedigree") and exported != out["pedigree"]["scores"]:
             out["estimate"]["pedigree_before"] = out["pedigree"]["scores"]
@@ -380,6 +383,8 @@ def entries(
             title = note["title"] if note else e.get("atlas key", "")
             if str(e.get("atlas key", "")).startswith("supplier:"):
                 title = f"Supplier {e['name']}, {title}"
+            elif str(e.get("atlas key", "")).startswith("route:"):  # a route without an Atlas process (ADR 0047)
+                title = f"Route {e['atlas key'][6:]} ({'gap' if e.get('atlas gap') else 'proxy'}), {title}"
             source = {"title": title, "provenance": note["status"] if note else "assumed", "source": note["source"] if note else e.get("comment", "")}
             exchanges.append(_exchange(e, source, db_name, codes))
         out.append(
@@ -400,7 +405,7 @@ def entries(
                 "exchanges": exchanges,
                 "market": {
                     k: info[k]
-                    for k in ("layer", "technology", "region", "path", "gross", "suppliers", "facts", "not_exported", "consumption", "excluded", "status")
+                    for k in ("layer", "technology", "region", "path", "gross", "suppliers", "facts", "not_exported", "consumption", "excluded", "status", "coverage")
                     if k in info
                 },
                 "closure": {"status": "not-assessed", "reason": "a market (markets/): its losses are stated as fractions, not balanced"},
@@ -408,8 +413,11 @@ def entries(
                 "downloads": _downloads(resources, row["code"], model=model, default=default),
                 # set below: public when every supplier is
                 "publication": None,
-                "preliminary": any(gaps_of.get(s.get("code"), 0) > 0 for s in info.get("suppliers") or []),
-                "gaps": 0,
+                # its own gaps are the routes without an Atlas process (ADR 0047)
+                "preliminary": market.metadata.get("atlas gaps", 0) > 0 or any(gaps_of.get(s.get("code"), 0) > 0 for s in info.get("suppliers") or []),
+                "gaps": market.metadata.get("atlas gaps", 0),
+                "estimated": market.metadata.get("atlas estimates", 0) > 0,
+                "estimates": market.metadata.get("atlas estimates", 0),
             }
         )
     # a market is public when every supplier is (a public build exports no other: build_markets)

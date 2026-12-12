@@ -1,39 +1,80 @@
 # Markets of ammonia: what a consumer of anhydrous liquid ammonia links to in the Atlas LCI
-# database (code market:ammonia:RER). Schema: schemas/markets.schema.json; rules: docs/markets.md.
+# database. Schema: schemas/markets.schema.json; rules: docs/markets.md.
 #
-# ammonia-1 is the only Atlas producer, so the production mix has one supplier and stands for
-# the Atlas's own technology (natural-gas steam reforming, Haber-Bosch loop), not for the
-# region's actual production. A consumer whose ammonia input names the registry slug `ammonia`
-# (through process.yaml inventory_key) and no plant links here by default (prefer_atlas); the
-# consumers that pin ammonia-1 in their lca/mappings.yaml (link.dataset) keep that pin.
+# Production mixes with route shares (ADR 0047). Europe (RER): the European Hydrogen
+# Observatory's hydrogen production capacity for ammonia in the EU (2025) by hydrogen route, which
+# stands for the ammonia route; the world (GLO) and China: the IEA Ammonia Technology Roadmap
+# (2021, CC BY 4.0); India: CEEW (2024); the United States: the EPA greenhouse gas inventory with
+# a producer's Form 10-K. Natural-gas steam reforming is ammonia-1; coal and petroleum coke
+# gasification, oil products, electrolysis and by-product hydrogen have no Atlas process and are
+# stated gaps. A consumer whose
+# ammonia input names the registry slug `ammonia` (through process.yaml inventory_key) and no
+# plant links to its region's market by default (prefer_atlas); the consumers that pin ammonia-1
+# in their lca/mappings.yaml (link.dataset) keep that pin.
 #
-# Every number has a status and a source. The distance is an ASSUMED screening placeholder: no
-# open source with the delivery distance of merchant ammonia in Europe was read for this market.
-# Replace it with a cited value when one is found, and change its status.
+# Every number has a status and a source. The distance of the European market is an ASSUMED
+# screening placeholder: no open source with the delivery distance of merchant ammonia in Europe
+# was read for this market. Replace it with a cited value when one is found, and change its status.
 schema: cheme-as-code/markets/v1
 
 markets:
   - product: ammonia
     region: RER
     layer: production-mix
-    title: Anhydrous liquid ammonia delivered by road tanker
+    title: Ammonia, production mix of Europe (by hydrogen route), delivered by road tanker
     consumption:
       equals_production: true
       reason: >-
         No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked
         for redistribution under CC BY 4.0), so the consumption mix is taken equal to the
-        production mix.
+        production mix. Europe also imports ammonia, which this leaves out.
+    statistic:
+      basis: capacity
+      year: 2025
+      area: the 27 member states of the European Union
+      note: >-
+        Shares of the hydrogen production capacity dedicated to ammonia, by hydrogen route, which
+        stands for the ammonia route (the synthesis loop is the same).
     suppliers:
       - process: ammonia-1
         technology: steam-reforming
-        production_volume:
-          value: 499774
-          unit: t/a
+        share:
+          value: 0.993773
           status: calculated
           source: >-
-            ammonia-1 LCI dataset (processes/ammonia-1/lca/dataset.yaml): product:NH3 62471.8 kg
-            per hour of operation, times 8000 h/a (process.yaml basis.operating_hours_per_year),
-            rounded to the tonne.
+            European Hydrogen Observatory (Clean Hydrogen Partnership), Hydrogen production
+            capacity 2025 dataset, sheet Aggregated data. Calculated: 3.0959 Mt/a of hydrogen
+            capacity of conventional reforming for ammonia divided by the sum of the three process
+            types, 3.1153 Mt/a, rounded to six decimals.
+          url: https://observatory.clean-hydrogen.europa.eu/sites/default/files/2026-11/Hydrogen%20production%20capacity%202025.xlsx
+          locator: "sheet Aggregated data, rows with end use Ammonia of the EU member states, column Production capacity T/year, summed by process type"
+          accessed: "2026-12-12"
+      - technology: electrolysis
+        gap: Ammonia from hydrogen made by water electrolysis, which no Atlas process makes.
+        share:
+          value: 0.004462
+          status: calculated
+          source: >-
+            European Hydrogen Observatory (Clean Hydrogen Partnership), Hydrogen production
+            capacity 2025 dataset, sheet Aggregated data. Calculated: 0.0139 Mt/a of water
+            electrolysis capacity for ammonia divided by 3.1153 Mt/a.
+          url: https://observatory.clean-hydrogen.europa.eu/sites/default/files/2026-11/Hydrogen%20production%20capacity%202025.xlsx
+          locator: "sheet Aggregated data, rows with end use Ammonia of the EU member states, column Production capacity T/year, summed by process type"
+          accessed: "2026-12-12"
+      - technology: by-product-hydrogen
+        gap: >-
+          Ammonia from by-product hydrogen of chlor-alkali plants: the market cannot yet draw the
+          hydrogen from the co-producing plant's dataset. A gap.
+        share:
+          value: 0.001765
+          status: calculated
+          source: >-
+            European Hydrogen Observatory (Clean Hydrogen Partnership), Hydrogen production
+            capacity 2025 dataset, sheet Aggregated data. Calculated: 0.0055 Mt/a of by-product
+            (chlor-alkali) hydrogen capacity for ammonia divided by 3.1153 Mt/a.
+          url: https://observatory.clean-hydrogen.europa.eu/sites/default/files/2026-11/Hydrogen%20production%20capacity%202025.xlsx
+          locator: "sheet Aggregated data, rows with end use Ammonia of the EU member states, column Production capacity T/year, summed by process type"
+          accessed: "2026-12-12"
     distribution:
       - mode: road-tanker
         use: lorry
@@ -56,3 +97,211 @@ markets:
       - "Losses on the way (vapour vented or flared on loading, transfer and tanker venting): not estimated, as no open source with a value per delivery was read; none is counted, rather than an invented fraction."
       - "The customer's storage, its vaporiser and the refrigeration or pressurisation of the stored ammonia: the consumer's own system."
       - "The producer's refrigerated storage: ammonia-1's product leaves the plant dataset at the battery limit (stream S60)."
+
+  - product: ammonia
+    region: GLO
+    layer: production-mix
+    title: Ammonia, world production mix (by feedstock route)
+    consumption:
+      equals_production: true
+      reason: >-
+        A world market: world consumption is world production, apart from stock changes, so no trade
+        data is needed.
+    statistic:
+      basis: production
+      year: 2020
+    suppliers:
+      - process: ammonia-1
+        technology: steam-reforming
+        share:
+          value: 0.72
+          status: cited
+          source: >-
+            International Energy Agency (IEA), Ammonia Technology Roadmap: Towards more sustainable
+            nitrogen fertiliser production.
+          url: https://www.iea.org/files/6ee41bb9-8e81-4b64-8701-2acc064ff6e4/AmmoniaTechnologyRoadmap.pdf
+          locator: >-
+            PDF p. 31, the paragraph on 2020 ammonia production by fuel and feedstock (natural gas,
+            coal, oil products, electrolysis)
+          accessed: "2026-12-12"
+      - technology: coal-gasification
+        gap: >-
+          Ammonia from coal gasification syngas: no Atlas process (ammonia-1 reforms natural gas).
+          Add one to cover this route.
+        share:
+          value: 0.26
+          status: cited
+          source: >-
+            International Energy Agency (IEA), Ammonia Technology Roadmap: Towards more sustainable
+            nitrogen fertiliser production.
+          url: https://www.iea.org/files/6ee41bb9-8e81-4b64-8701-2acc064ff6e4/AmmoniaTechnologyRoadmap.pdf
+          locator: >-
+            PDF p. 31, the paragraph on 2020 ammonia production by fuel and feedstock (natural gas,
+            coal, oil products, electrolysis)
+          accessed: "2026-12-12"
+      - technology: oil-products
+        gap: >-
+          Ammonia from oil products (naphtha, fuel oil, partial oxidation of residues): no Atlas
+          process.
+        share:
+          value: 0.01
+          status: cited
+          source: >-
+            International Energy Agency (IEA), Ammonia Technology Roadmap: Towards more sustainable
+            nitrogen fertiliser production.
+          url: https://www.iea.org/files/6ee41bb9-8e81-4b64-8701-2acc064ff6e4/AmmoniaTechnologyRoadmap.pdf
+          locator: >-
+            PDF p. 31, the paragraph on 2020 ammonia production by fuel and feedstock (natural gas,
+            coal, oil products, electrolysis)
+          accessed: "2026-12-12"
+      - technology: other-or-unknown
+        gap: >-
+          Production the source does not assign to a named route (electrolysis and other routes, and
+          rounding): no route can be linked.
+        share:
+          value: 0.01
+          status: calculated
+          source: >-
+            International Energy Agency (IEA), Ammonia Technology Roadmap: Towards more sustainable
+            nitrogen fertiliser production. Calculated: 1 - 0.72 - 0.26 - 0.01 (electrolysis 'a
+            fraction of a percentage point' plus rounding).
+          url: https://www.iea.org/files/6ee41bb9-8e81-4b64-8701-2acc064ff6e4/AmmoniaTechnologyRoadmap.pdf
+          locator: >-
+            PDF p. 31, the paragraph on 2020 ammonia production by fuel and feedstock (natural gas,
+            coal, oil products, electrolysis)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: ammonia
+    region: CN
+    layer: production-mix
+    title: Ammonia, production mix of China (by feedstock route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2020
+    suppliers:
+      - technology: coal-gasification
+        gap: >-
+          Ammonia from coal gasification syngas: no Atlas process (ammonia-1 reforms natural gas).
+          Add one to cover this route.
+        share:
+          value: 0.85
+          status: cited
+          source: >-
+            International Energy Agency (IEA), Ammonia Technology Roadmap: Towards more sustainable
+            nitrogen fertiliser production.
+          url: https://www.iea.org/files/6ee41bb9-8e81-4b64-8701-2acc064ff6e4/AmmoniaTechnologyRoadmap.pdf
+          locator: >-
+            PDF p. 36, section Coal gasification: the coal share of China's ammonia production
+          accessed: "2026-12-12"
+      - technology: other-or-unknown
+        gap: >-
+          Production the source does not assign to a named route (electrolysis and other routes, and
+          rounding): no route can be linked.
+        share:
+          value: 0.15
+          status: calculated
+          source: >-
+            International Energy Agency (IEA), Ammonia Technology Roadmap: Towards more sustainable
+            nitrogen fertiliser production. Calculated: 1 - 0.85.
+          url: https://www.iea.org/files/6ee41bb9-8e81-4b64-8701-2acc064ff6e4/AmmoniaTechnologyRoadmap.pdf
+          locator: >-
+            PDF p. 36, section Coal gasification: the coal share of China's ammonia production
+          accessed: "2026-12-12"
+    planned: >-
+      No route of China's ammonia has an Atlas process. The sourced shares are kept; the market is
+      exported once a process of one of its routes exists.
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: ammonia
+    region: IN
+    layer: production-mix
+    title: Ammonia, production mix of India (by feedstock route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2023
+      note: >-
+        An open-access report (CC BY-NC 4.0; a single fact cited) stating that all ammonia made in
+        India is from reformed natural gas, for the fiscal year 2022-23; small naphtha and fuel-oil
+        plants are not quantified.
+    suppliers:
+      - process: ammonia-1
+        technology: steam-reforming
+        share:
+          value: 1
+          status: cited
+          source: >-
+            Council on Energy, Environment and Water (CEEW), with GIZ, Economic Feasibility of Green
+            Ammonia Use in India's Fertiliser Sector (CEEW-GIZ report, September 2024).
+          url: https://ceew.in/sites/default/files/ceew-giz-economic-feasibility-of-green-ammonia-use-in-indias-fertiliser-sector.pdf
+          locator: "Executive summary, p. 1: the feedstock of the ammonia produced in India"
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: ammonia
+    region: US
+    layer: production-mix
+    title: Ammonia, production mix of the United States (by feedstock route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2023
+      note: >-
+        The petroleum coke share is an upper bound: the one petcoke plant's capacity (CVR Partners
+        Form 10-K 2023, 1,300 short tons a day) at full operation, divided by the US production of
+        17,800 kt (EPA); the natural gas share is the rest, a lower bound.
+    suppliers:
+      - process: ammonia-1
+        technology: steam-reforming
+        share:
+          value: 0.976
+          status: calculated
+          source: >-
+            US Environmental Protection Agency (EPA), Inventory of U.S. Greenhouse Gas Emissions and
+            Sinks: 1990-2023 (Chapter 4, Ammonia Production). Calculated: 1 minus the petroleum coke
+            share.
+          url: https://www.epa.gov/system/files/documents/2025-04/us-ghg-inventory-2025-main-text.pdf
+          locator: >-
+            Chapter 4, Ammonia Production, p. 4-37: the feedstocks of US ammonia plants and the 2023
+            production
+          accessed: "2026-12-12"
+      - technology: petcoke-gasification
+        gap: >-
+          Ammonia from petroleum coke gasification: no Atlas process (ammonia-1 reforms natural
+          gas).
+        share:
+          value: 0.024
+          status: calculated
+          source: >-
+            US Environmental Protection Agency (EPA), Inventory of U.S. Greenhouse Gas Emissions and
+            Sinks: 1990-2023 (Chapter 4, Ammonia Production). Calculated: the Coffeyville petcoke
+            ammonia unit, 1,300 short tons a day (CVR Partners Form 10-K 2023, Item 1), times 365
+            days and 0.9072 t per short ton, 430 kt, divided by the 2023 US ammonia production of
+            17,800 kt (EPA, the only petcoke facility; all others use natural gas).
+          url: https://www.epa.gov/system/files/documents/2025-04/us-ghg-inventory-2025-main-text.pdf
+          locator: >-
+            Chapter 4, Ammonia Production, p. 4-37: the feedstocks of US ammonia plants and the 2023
+            production
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."

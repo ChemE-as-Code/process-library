@@ -72,8 +72,9 @@ published plant basis is used. Per-kg normalisation makes the LCI independent of
 Decision: o-xylene taken as pure at 303 K, 400 kPa(a) (ASSUMED); its commercial specification
 (m- and p-xylene, ethylbenzene, sulfur) is an open input. Air dry, N2/O2/Ar 78.12/20.95/0.93
 mol% (CO2 lumped into N2), humidity not counted (ASSUMED).
-Link: processes/btx-1 exports mixed xylenes with ethylbenzene, not o-xylene (SRC-9), so the feed
-stays a gap in the LCI with the proxy of D-012.
+Link: processes/btx-1 exports mixed xylenes with ethylbenzene, not o-xylene (SRC-9). Since
+2026-12-12 the feed is linked to processes/p-xylene-1, which recovers o-xylene (99.3 wt%) from
+btx-1's mixed xylenes as a co-product of its xylene loop (D-012).
 
 ## D-004 Air and o-xylene loading (2026-11-19)
 Decision: 60 000 Nm3/h of air (15 000 x 4 Nm3/h, SRC-2) at 80 g/Nm3 o-xylene (ASSUMED): inside
@@ -253,8 +254,9 @@ Decision: lca/lca.yaml, functional unit 1 kg of PA melt at the gate (S13); every
 exchange from the balanced flowsheet. In core's screening the backgrounds are unmapped
 (`missing:` with the activity each should connect to). In the library's Atlas build
 (build_lci.py) electricity and the heat to cooling water are linked through the shared
-lci/mappings.yaml by their chemical slugs in process.yaml; o-xylene and the waste stay gaps
-there (lci/gaps.json), and lca/mappings.yaml adds no override. No steam is bought: the plant's
+lci/mappings.yaml by their chemical slugs in process.yaml, and lca/mappings.yaml links o-xylene
+to processes/p-xylene-1's dataset (product:OX, since 2026-12-12); the waste stays a gap there
+(lci/gaps.json). No steam is bought: the plant's
 own HP users are netted against the salt bath's steam in the flowsheet (D-008), so there is no
 steam import to link. The plant's emissions are elementary flows to air (non-urban high stack,
 ASSUMED). The exported net HP and the LP steam are co-products with shares 0 (all burdens to PA,
@@ -265,10 +267,10 @@ electricity 0.272 kWh; outputs: HP steam 1.852 kWh (net), LP steam 1.238 kWh, he
 water 0.809 kWh, waste to incineration 0.0209 kg (fossil carbon 0.63 kg/kg by S15's
 composition), flue gas 15.26 kg (CO2 0.705 kg). `cheme assess lca --balance` closes mass and
 every element (largest residual 0.00 %).
-Proxy recorded, not linked: o-xylene from the xylene splitter of an aromatics complex, whose
-burdens are those of btx-1's mixed xylenes plus the splitter's reboiler heat (no estimate proxy
-is added to the shared lci/mappings.yaml in this change, since that file is shared vocabulary
-with its own PR, CONTRIBUTING "Shared vocabulary").
+o-Xylene (2026-12-12): linked to processes/p-xylene-1 (lca/mappings.yaml, `dataset:` product:OX),
+the library's xylene loop on btx-1's mixed xylenes, which makes o-xylene in its o-xylene column
+as an energy-allocated co-product of p-xylene. This replaces the proxy recorded before (the
+xylene splitter of an aromatics complex on btx-1's mixed xylenes), which was never linked.
 Excluded and listed: SO2 dosing, oxidiser NOx and start-up fuel, the purification and tank
 vents (AP-42's uncontrolled 6.4 and 45 kg/Mg would add about 2.6 kg/Mg after 95 %), catalyst
 replacement; construction, transport, end of life; nitrogen blanketing.

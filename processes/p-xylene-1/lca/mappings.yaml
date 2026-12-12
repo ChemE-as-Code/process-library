@@ -1,0 +1,24 @@
+# p-xylene-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of
+# lca/dataset.yaml (<kind>:<id>, generated from the flowsheet).
+#
+# Linked here: the mixed xylenes to the Atlas producer btx-1 (this plant takes its whole xylenes
+# make), the make-up hydrogen to hydrogen-1, the charge heater's fired heat to heat from natural
+# gas (absorbed, kWh, as hda-1 and btx-1) and the HP, MP and LP steam as heat delivered (kWh).
+# Electricity and cooling water are linked by the shared lci/mappings.yaml; so is the desorbent
+# make-up (p-diethylbenzene), which has no library producer, by the shared stoichiometric
+# estimate proxy from ethylbenzene-1 and ethylene-1 (ADR 0039, DESIGN.md D-013).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:XYLF": {dataset: {path: processes/btx-1/lca/dataset.yaml, product: "product:XYLENES"}, source: "the Atlas producer btx-1, its mixed xylenes (C8 aromatics with ethylbenzene, 99.86 wt%), by mass: this plant's feed is that stream (btx-1 S32, D-002, D-003)"}
+  "feed:H2MU": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1, hydrogen 99.9 mol% at 2850 kPa(a), the pressure the make-up enters the 930 kPa(a) loop from (D-004)"}
+  "feed:FUEL": {use: heat-natural-gas, source: "the charge heater H-301, counted as the heat absorbed (kWh), as hda-1 counts its feed heater; the site's fuel gas in practice, heat from natural gas as the background proxy with its combustion inside (D-010, D-013)"}
+  "feed:HPS": {use: steam-heat, source: "HP steam 4200 kPa(a) to the reboilers of C-103, C-201 and C-401, counted as the heat it delivers (kWh), as hda-1 does (D-010, D-012)"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a) to the reboilers of C-101, C-102 and C-402, counted as the heat it delivers (kWh) (D-010, D-012)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the reboiler of C-403, counted as the heat it delivers (kWh) (D-010)"}
+  "product:FUELGAS":
+    properties_reason: >-
+      The fuel gas (recycle-gas purge and stabiliser off-gas, D-004, D-009) is about 89 wt%
+      ethane, 4 wt% hydrogen and 5 wt% benzene with traces of C7-C9 aromatics, not pure ethane:
+      its hydrogen raises the LHV per kg (the study's 50 093 kJ/kg) above ethane's. Its
+      inventory_key is listed under ethane and hydrogen, and ethane is the slug it takes.

@@ -372,7 +372,7 @@ entries:
     feeds: [pet]
     open_sources: [bref-lvoc]
     tier: 2
-    covered_by: [{process: terephthalic-acid-1, tier: 2, note: "p-xylene air oxidation in acetic acid with Co/Mn/Br at 473 K and 2000 kPa(a) (AP-42 6.11, Amoco/Mid-Century type), crystallisation, mother-liquor recycle and residue still, azeotropic dehydration with n-propyl acetate, off-gas absorber, Pt/Pd catalytic oxidiser and expander on the air compressor, caustic scrubber (US 5 961 942 A), hydropurification over Pd/C at 558 K (US 3 584 039 A) with a flash-crystalliser heat cascade; four design specifications, two tears; acetic acid, HBr, hydrogen and caustic linked to library producers, p-xylene a gap, LP steam exported; feeds pet-1; 1000 kt/a; concept, unreviewed"}]
+    covered_by: [{process: terephthalic-acid-1, tier: 2, note: "p-xylene air oxidation in acetic acid with Co/Mn/Br at 473 K and 2000 kPa(a) (AP-42 6.11, Amoco/Mid-Century type), crystallisation, mother-liquor recycle and residue still, azeotropic dehydration with n-propyl acetate, off-gas absorber, Pt/Pd catalytic oxidiser and expander on the air compressor, caustic scrubber (US 5 961 942 A), hydropurification over Pd/C at 558 K (US 3 584 039 A) with a flash-crystalliser heat cascade; four design specifications, two tears; p-xylene, acetic acid, HBr, hydrogen and caustic linked to library producers, LP steam exported; feeds pet-1; 1000 kt/a; concept, unreviewed"}]
   # --- 21-30 ---------------------------------------------------------------------------------
   - rank: 21
     id: ammonium-nitrate
@@ -1529,7 +1529,7 @@ entries:
       - {id: naphthalene-fluid-bed, title: Naphthalene oxidation in a fluidised bed}
     feeds: [phthalimide]
     tier: 2
-    covered_by: [{process: phthalic-anhydride-1, tier: 2, note: "o-xylene-fixed-bed variant: o-xylene at 80 g/Nm3 in air over V2O5/TiO2 in one salt-cooled multitubular reactor raising HP steam (conversion model, core's reactor duty), switch condensers, thermal pre-treatment, light-ends and pure-PA vacuum columns, recuperative thermal oxidiser; AP-42 6.5 emissions basis, BASF and Süd-Chemie catalyst patents; 40 kt/a; o-xylene bought in (gap); concept, unreviewed"}]
+    covered_by: [{process: phthalic-anhydride-1, tier: 2, note: "o-xylene-fixed-bed variant: o-xylene at 80 g/Nm3 in air over V2O5/TiO2 in one salt-cooled multitubular reactor raising HP steam (conversion model, core's reactor duty), switch condensers, thermal pre-treatment, light-ends and pure-PA vacuum columns, recuperative thermal oxidiser; AP-42 6.5 emissions basis, BASF and Süd-Chemie catalyst patents; 40 kt/a; o-xylene linked to p-xylene-1; concept, unreviewed"}]
     note: >-
       Rank provisional: appended with its covering folder, not yet ranked on the criteria; opened
       as 116, the next rank after main's 115, and renumbered 118 on merge after vinyl-acetate
@@ -2351,6 +2351,26 @@ entries:
       ended at 168 when this branch merged main; renumber on merge if another entry takes 169, so the
       ranks stay contiguous, tests/test_registry.py). Issue #826. No open world production figure
       was read, so the band stays n/a.
+  - rank: 170
+    id: p-xylene
+    title: p-Xylene and o-xylene from mixed xylenes (xylene loop)
+    chemical: p-xylene
+    family: aromatics
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    variants:
+      - {id: adsorption, title: "Simulated-moving-bed adsorption with xylene isomerisation (ethylbenzene dealkylation)", market_mix: true}
+      - {id: crystallisation, title: "Low-temperature crystallisation with xylene isomerisation", market_mix: true}
+    feeds: [terephthalic-acid, phthalic-anhydride]
+    open_sources: [bref-lvoc]
+    tier: 2
+    covered_by: [{process: p-xylene-1, tier: 2, note: "adsorption variant: btx-1's whole mixed xylenes (23.3 t/h) to a xylene splitter and o-xylene column, simulated-moving-bed adsorption on faujasite with p-diethylbenzene desorbent (US 8,791,039 B2 Example 7: 99.0 % recovery), extract and raffinate columns, vapour-phase isomerisation at 400 C with ethylbenzene dealkylation to benzene and ethane (US 7,375,047 B2 Example II) and hydrogen recycle (make-up from hydrogen-1), stabiliser, deheptaniser and benzene column; a pressurised second splitter reboils the raffinate column (total energy inside the LVOC BREF range); DWSIM balance with three tears; 11.6 t/h p-xylene (99.76 wt%) and 5.0 t/h o-xylene (99.3 wt%); energy allocation; links btx-1 and hydrogen-1, feeds terephthalic-acid-1 and phthalic-anhydride-1; crystallisation variant not covered; concept, unreviewed"}]
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (main
+      ended at 169 when this branch merged main; renumber on merge if another entry takes 170, so
+      the ranks stay contiguous, tests/test_registry.py). Issue #1102. o-Xylene, the co-product,
+      has no entry of its own: phthalic-anhydride-1 consumes it from this one. No open world
+      production figure was read, so the band stays n/a.
   - rank: 171
     id: n-butyraldehyde
     title: n-Butyraldehyde (propylene hydroformylation, isobutyraldehyde co-product)
@@ -2366,8 +2386,7 @@ entries:
     covered_by: [{process: n-butyraldehyde-1, tier: 2, note: "aqueous-rh variant: 2-ethylhexanol-1's oxo section with its basis unchanged (US 4 684 750 A, US 4 523 036 A), propylene hydroformylation at 5 MPa and 393 K, the dissolved propylene stripped by the synthesis gas, n/iso column of 100 plates heated by the reactor (DWSIM shortcut, NRTL), n-butanal 98.7 wt% as the column's bottoms, isobutanal 99.9 wt% a co-product (mass allocation); three design specifications, two tears, 120 kt/a; propylene from propylene-pdh-1, the 1:1 synthesis gas and the off-gas gaps; lp-oxo variant not covered; concept, unreviewed"}]
     note: >-
       Rank provisional: appended with its covering folder, not yet ranked on the criteria (opened
-      as 168; renumbered 171 on merging main behind methanethiol (168) and acrolein (169), with
-      170 held for p-xylene-1 (#1768) by the coordinator's order of merges, so the ranks stay
-      contiguous once it lands, tests/test_registry.py). Issue #1735. The n-butanal feed of
-      trimethylolpropane-1; 2-ethylhexanol-1 makes and converts its own on site. No open world
-      production figure was read, so the band stays n/a.
+      as 168; renumbered 171 on merging main behind methanethiol (168), acrolein (169) and
+      p-xylene (170), so the ranks stay contiguous, tests/test_registry.py). Issue #1735. The
+      n-butanal feed of trimethylolpropane-1; 2-ethylhexanol-1 makes and converts its own on
+      site. No open world production figure was read, so the band stays n/a.

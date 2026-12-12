@@ -50,7 +50,9 @@ def _asu_library(tmp: Path, user: bool = True) -> Path:
         shutil.copy(ASU / name, library / "processes" / "asu-1" / "lca")
     shutil.copytree(KIT / "chemicals", library / "chemicals")
     # the markets of ASU-1's products only: the fixture library has no other supplier
-    shutil.copytree(KIT / "markets", library / "markets", ignore=shutil.ignore_patterns("water.yaml", "ammonia.yaml"))
+    (library / "markets").mkdir()
+    for name in ("argon.yaml", "nitrogen.yaml", "oxygen.yaml"):
+        shutil.copy(KIT / "markets" / name, library / "markets")
     if user:
         shutil.copytree(FIXTURES / "lin-user", library / "processes" / "fixture-lin-user")
     return library
@@ -77,8 +79,24 @@ def test_library_markets_load_without_problems() -> None:
     markets, problems = mk.load(KIT / "markets", SCHEMA, _registry(), KIT)
     assert problems == []
     assert sorted(m.code for m in markets) == [
-        "market:ammonia:RER", "market:argon/gar:RER", "market:argon/lar:RER", "market:nitrogen/gan-8barg-10ppm:RER", LIN_MARKET,
-        "market:oxygen/gox-30barg-99.5:RER", "market:oxygen/lox:RER", "market:water/demineralised:GLO",
+        "market:aluminium:CA", "market:aluminium:CN", "market:aluminium:GLO", "market:aluminium:RER", "market:ammonia:CN", "market:ammonia:GLO",
+        "market:ammonia:IN", "market:ammonia:RER", "market:ammonia:US", "market:argon/gar:RER", "market:argon/lar:RER", "market:cement-clinker:AT",
+        "market:cement-clinker:CN", "market:cement-clinker:IN", "market:cement-clinker:RER", "market:cement-clinker:US", "market:chlorine:BE",
+        "market:chlorine:CN", "market:chlorine:DE", "market:chlorine:ES", "market:chlorine:FR", "market:chlorine:IN", "market:chlorine:JP",
+        "market:chlorine:NL", "market:chlorine:RER", "market:chlorine:US", "market:crude-steel:BR", "market:crude-steel:CA", "market:crude-steel:CN",
+        "market:crude-steel:DE", "market:crude-steel:EG", "market:crude-steel:ES", "market:crude-steel:FR", "market:crude-steel:GLO",
+        "market:crude-steel:IN", "market:crude-steel:IR", "market:crude-steel:IT", "market:crude-steel:JP", "market:crude-steel:KR",
+        "market:crude-steel:MX", "market:crude-steel:RER", "market:crude-steel:RU", "market:crude-steel:SA", "market:crude-steel:TR",
+        "market:crude-steel:TW", "market:crude-steel:UA", "market:crude-steel:US", "market:ethanol:AR", "market:ethanol:BR", "market:ethanol:IN",
+        "market:ethanol:RER", "market:ethanol:TH", "market:ethanol:US", "market:hydrogen:CN", "market:hydrogen:GLO", "market:hydrogen:RER",
+        "market:hydrogen:US", "market:methanol:CN", "market:methanol:EG", "market:methanol:GLO", "market:methanol:RER", "market:methanol:ZA",
+        "market:nitrogen/gan-8barg-10ppm:RER", LIN_MARKET, "market:oxygen/gox-30barg-99.5:RER", "market:oxygen/lox:RER",
+        "market:polyvinyl-chloride:CN", "market:polyvinyl-chloride:GLO", "market:polyvinyl-chloride:IN", "market:polyvinyl-chloride:RER",
+        "market:propylene:CN", "market:propylene:RER", "market:propylene:US", "market:sodium-carbonate:BW", "market:sodium-carbonate:CN",
+        "market:sodium-carbonate:DE", "market:sodium-carbonate:GLO", "market:sodium-carbonate:KE", "market:sodium-carbonate:US",
+        "market:sulfuric-acid:CL", "market:sulfuric-acid:CN", "market:sulfuric-acid:JP", "market:sulfuric-acid:RER", "market:sulfuric-acid:US",
+        "market:titanium-dioxide:CN", "market:titanium-dioxide:GLO", "market:titanium-dioxide:IN", "market:titanium-dioxide:JP",
+        "market:titanium-dioxide:US", "market:water/demineralised:GLO",
     ]
     # every number has a status and a source; nothing in the liquid markets is presented as cited
     for market in markets:
@@ -183,8 +201,10 @@ def test_link_dataset_pins_the_plant_and_is_checked(tmp_path: Path) -> None:
 
 
 def test_nitric_acid_1_takes_its_ammonia_from_the_ammonia_market(tmp_path: Path) -> None:
-    """markets/ammonia.yaml: nitric-acid-1's feed:NH3 (registry slug ammonia, no pin) links to
-    market:ammonia:RER, supplied by ammonia-1, with ammonia-1's plant beside it for pinning."""
+    """markets/ammonia.yaml: nitric-acid-1's feed:NH3 (registry slug ammonia, no pin, no site
+    location) links to the world market market:ammonia:GLO (GLO comes before RER in the
+    fallback, ADR 0047), supplied by ammonia-1, with ammonia-1's plant beside it for pinning; the
+    European market keeps its road tanker leg."""
     library = tmp_path / "library"
     for pid in ("ammonia-1", "nitric-acid-1"):
         (library / "processes" / pid).mkdir(parents=True)
@@ -196,13 +216,13 @@ def test_nitric_acid_1_takes_its_ammonia_from_the_ammonia_market(tmp_path: Path)
     shutil.copy(KIT / "markets" / "ammonia.yaml", library / "markets")
     report = build_lci.build(library, tmp_path / "out", "0.1.0", commit="fixture")
     assert report.errors == [] and not [w for w in report.warnings if "ammonia" in w]
-    market, consumer = "market:ammonia:RER", "nitric-acid-1:weak-nitric-acid-dual-pressure-ammonia-oxidation-1000-t-d-hno3-as-60-wt-acid:product:ACID"
+    market, consumer = "market:ammonia:GLO", "nitric-acid-1:weak-nitric-acid-dual-pressure-ammonia-oxidation-1000-t-d-hno3-as-60-wt-acid:product:ACID"
     links = {(l["consumer"], l["key"]): l for l in _json(tmp_path / "out" / "lci" / "datapackage.json")["atlas_links"]}
     nh3 = links[(consumer, "feed:NH3")]
     assert (nh3["provider"], nh3["kind"], nh3["compatible"]) == (market, "market", True)
     assert nh3["plant"].startswith("ammonia-1:") and nh3["plant"].endswith(":product:NH3")
     assert links[(market, "supplier:ammonia-1")]["provider"] == nh3["plant"]
-    activity = _activities(tmp_path / "out")[market]
+    activity = _activities(tmp_path / "out")["market:ammonia:RER"]
     assert (activity["name"], activity["meta"]["location"]) == ("market for ammonia", "RER")
     lorry = _exchange(activity, "distribution:road-tanker")  # 100 km ASSUMED, no losses counted
     assert lorry["unit"] == "ton kilometer" and lorry["amount"] == pytest.approx(0.1, rel=1e-11)

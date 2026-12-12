@@ -1,0 +1,234 @@
+# Markets of titanium dioxide pigment: production mixes with route shares (ADR 0047). Schema:
+# schemas/markets.schema.json; rules: docs/markets.md.
+#
+# Sources: U.S. Geological Survey, Minerals Yearbook 2022, Titanium (public domain); the China
+# TiO2 industry alliance via Qianzhan (2023); Japan's GHG inventory with USGS (2022); the Indian
+# Minerals Yearbook 2022 (capacity); Tronox's Form 10-K for the world (2024). Routes: the
+# chloride process is titanium-dioxide-1; the sulfate process has no Atlas process.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: titanium-dioxide
+    region: US
+    layer: production-mix
+    title: Titanium dioxide pigment, production mix of the United States (chloride process)
+    consumption:
+      equals_production: false
+      reason: >-
+        The United States both exports and imports TiO2 pigment (USGS, Minerals Yearbook 2022,
+        Titanium, table 5); no trade data is packaged, so the market stands for production, not
+        consumption.
+    statistic:
+      basis: production
+      year: 2022
+      note: >-
+        Buff pigment made by grinding synthetic rutile (one producer) is not counted in US pigment
+        production by USGS and is outside this market.
+    suppliers:
+      - process: titanium-dioxide-1
+        technology: chloride-process
+        share:
+          value: 1
+          status: cited
+          source: >-
+            U.S. Geological Survey, Minerals Yearbook 2022, Titanium (advance release): every US
+            producer of TiO2 pigment used the chloride process, and no domestic producer used the
+            sulfate process.
+          url: https://pubs.usgs.gov/myb/vol1/2022/myb1-2022-titanium.pdf
+          locator: "p. 79.2, Production, TiO2 pigment paragraph; p. 79.9, table 4, footnote 3"
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read; a leg is added with a cited distance."
+
+  - product: titanium-dioxide
+    region: CN
+    layer: production-mix
+    title: Titanium dioxide, production mix of China (by process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2023
+    suppliers:
+      - process: titanium-dioxide-1
+        technology: chloride-process
+        share:
+          value: 0.1663
+          status: cited
+          source: >-
+            前瞻产业研究院 (Qianzhan Industry Research Institute), qianzhan.com, 2024-06-22,
+            2024年中国钛白粉行业细分市场发展现状分析 金红石型钛白粉产量占比86.53%.
+          url: https://www.qianzhan.com/analyst/detail/220/240621-4e73f0b4.html
+          locator: section on production by process (生产方式分类)
+          accessed: "2026-12-12"
+      - technology: sulfate-process
+        gap: >-
+          Titanium dioxide by the sulfate process (digestion of ilmenite or slag in sulfuric acid):
+          no Atlas process (titanium-dioxide-1 is the chloride process). Add one to cover this
+          route.
+        share:
+          value: 0.8337
+          status: cited
+          source: >-
+            前瞻产业研究院 (Qianzhan Industry Research Institute), qianzhan.com, 2024-06-22,
+            2024年中国钛白粉行业细分市场发展现状分析 金红石型钛白粉产量占比86.53%.
+          url: https://www.qianzhan.com/analyst/detail/220/240621-4e73f0b4.html
+          locator: section on production by process (生产方式分类)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: titanium-dioxide
+    region: JP
+    layer: production-mix
+    title: Titanium dioxide, production mix of Japan (by process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2022
+      note: >-
+        Chloride-process output of the fiscal year (April to March) over the calendar-year pigment
+        production; the rest is presumably the sulfate process, which the sources read do not state.
+    suppliers:
+      - process: titanium-dioxide-1
+        technology: chloride-process
+        share:
+          value: 0.395
+          status: calculated
+          source: >-
+            Ministry of the Environment, Japan (data: 酸化チタン工業会); U.S. Geological Survey (citing
+            METI), 2.B.6 二酸化チタン製造 (Titanium Dioxide Production) (CO2) - GHG inventory methodology
+            sheet; and USGS 2022 Minerals Yearbook: Titanium. Calculated: 70 kt chloride-process
+            TiO2 (FY2022, Japan Titanium Dioxide Industry Association data in Japan's GHG inventory,
+            Table 2) / 177 kt total Japanese TiO2 pigment production in 2022 (METI, as reported by
+            USGS MYB 2022) = 0.395.
+          url: https://www.env.go.jp/content/000429704.pdf
+          locator: >-
+            MoE sheet, Table 2 (chloride-process TiO2 output by fiscal year); USGS Minerals Yearbook
+            2022, Titanium, p. 79.8 (Japan's pigment production)
+          accessed: "2026-12-12"
+      - technology: other-than-chloride
+        gap: >-
+          Production that is not of the chloride process, which the sources read do not assign
+          (mostly the sulfate process): no Atlas process.
+        share:
+          value: 0.605
+          status: calculated
+          source: >-
+            Ministry of the Environment, Japan; U.S. Geological Survey, 2.B.6 二酸化チタン製造 (Titanium
+            Dioxide Production) (CO2); USGS 2022 Minerals Yearbook: Titanium. Calculated: 1 - 0.395
+            (chloride share, see JP chloride record).
+          url: https://www.env.go.jp/content/000429704.pdf
+          locator: >-
+            MoE sheet, Table 2 (chloride-process TiO2 output by fiscal year); USGS Minerals Yearbook
+            2022, Titanium, p. 79.8 (Japan's pigment production)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: titanium-dioxide
+    region: GLO
+    layer: production-mix
+    title: Titanium dioxide, world production mix (by process)
+    consumption:
+      equals_production: true
+      reason: >-
+        A world market: world consumption is world production, apart from stock changes, so no trade
+        data is needed.
+    statistic:
+      basis: capacity
+      year: 2024
+      note: >-
+        A producer's statement in its annual report (the source of its industry figure is not
+        named); the rest is taken as other than chloride, mostly sulfate.
+    suppliers:
+      - process: titanium-dioxide-1
+        technology: chloride-process
+        share:
+          value: 0.41
+          status: cited
+          source: >-
+            Tronox Holdings plc via U.S. SEC EDGAR, Tronox Holdings plc Annual Report on Form 10-K
+            for fiscal year ended December 31, 2024.
+          url: https://www.sec.gov/Archives/edgar/data/0001530804/000153080425000004/trox-20241231.htm
+          locator: >-
+            Item 1. Business, the description of the TiO2 production processes: the chloride share
+            of global capacity
+          accessed: "2026-12-12"
+      - technology: sulfate-process
+        gap: >-
+          Titanium dioxide by the sulfate process (digestion of ilmenite or slag in sulfuric acid):
+          no Atlas process (titanium-dioxide-1 is the chloride process). Add one to cover this
+          route.
+        share:
+          value: 0.59
+          status: calculated
+          source: >-
+            Tronox Holdings plc via U.S. SEC EDGAR, Tronox Holdings plc Annual Report on Form 10-K
+            for fiscal year ended December 31, 2024. Calculated: 1 - 0.41 (chloride share of global
+            capacity, Tronox 10-K FY2024); assumes sulfate is the only other route.
+          url: https://www.sec.gov/Archives/edgar/data/0001530804/000153080425000004/trox-20241231.htm
+          locator: >-
+            Item 1. Business, the description of the TiO2 production processes: the chloride share
+            of global capacity
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: titanium-dioxide
+    region: IN
+    layer: production-mix
+    title: Titanium dioxide, production mix of India (by process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: capacity
+      year: 2022
+    suppliers:
+      - process: titanium-dioxide-1
+        technology: chloride-process
+        share:
+          value: 0.601202
+          status: calculated
+          source: >-
+            Indian Bureau of Mines, Ministry of Mines, Government of India, Indian Minerals Yearbook
+            2022 (Part III: Mineral Reviews), Ilmenite and Rutile (advance release). Calculated:
+            60,000 t/a of chloride-process pigment capacity (KMML, Chavara) divided by the total
+            TiO2 pigment capacity of 99,800 t/a, rounded to six decimals.
+          url: https://ibm.gov.in/writereaddata/files/17125768836613d9733769fIlmenite_Rutile_2022.pdf
+          locator: >-
+            Table 6, p. 15-8: installed capacity of titanium dioxide pigment by plant and process
+            (synthetic rutile rows left out)
+          accessed: "2026-12-12"
+      - technology: sulfate-process
+        gap: >-
+          Titanium dioxide by the sulfate process (digestion of ilmenite or slag in sulfuric acid):
+          no Atlas process (titanium-dioxide-1 is the chloride process). Add one to cover this
+          route.
+        share:
+          value: 0.398798
+          status: calculated
+          source: >-
+            Indian Bureau of Mines, Ministry of Mines, Government of India, Indian Minerals Yearbook
+            2022 (Part III: Mineral Reviews), Ilmenite and Rutile (advance release). Calculated:
+            39,800 t/a of sulfate-process pigment capacity (three plants) divided by 99,800 t/a.
+          url: https://ibm.gov.in/writereaddata/files/17125768836613d9733769fIlmenite_Rutile_2022.pdf
+          locator: >-
+            Table 6, p. 15-8: installed capacity of titanium dioxide pigment by plant and process
+            (synthetic rutile rows left out)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."

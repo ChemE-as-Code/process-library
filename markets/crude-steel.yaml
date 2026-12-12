@@ -1,0 +1,904 @@
+# Markets of crude steel: production mixes with route shares (ADR 0047). Schema:
+# schemas/markets.schema.json; rules: docs/markets.md.
+#
+# Source: World Steel Association, World Steel in Figures 2026 (a free PDF; facts cited, no
+# table copied): the shares of 2025 crude steel production by process (oxygen, electric, other)
+# of the world, of the European Union (27) and of the largest producing countries. Routes: the
+# oxygen route is iron-steel-1 (integrated blast furnace and basic oxygen furnace works);
+# electric furnaces (scrap and direct reduced iron) and the other processes (open hearth) have no
+# Atlas process and are stated gaps.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: crude-steel
+    region: GLO
+    layer: production-mix
+    title: Crude steel, world production mix (by steelmaking process)
+    consumption:
+      equals_production: true
+      reason: >-
+        A world market: world consumption is world production, apart from stock changes, so no trade
+        data is needed.
+    statistic:
+      basis: production
+      year: 2025
+      note: >-
+        worldsteel's total of the countries it lists, which it gives as about the whole world
+        production.
+    suppliers:
+      - process: iron-steel-1
+        technology: blast-furnace-basic-oxygen
+        share:
+          value: 0.694
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Total of above countries,
+            column Oxygen (%)
+          accessed: "2026-12-12"
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 0.303
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Total of above countries,
+            column Electric (%)
+          accessed: "2026-12-12"
+      - technology: other-processes
+        gap: >-
+          Other steelmaking in worldsteel's statistic, mainly open-hearth furnaces: no Atlas
+          process.
+        share:
+          value: 0.003
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Total of above countries,
+            column Other (%)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: CN
+    layer: production-mix
+    title: Crude steel, production mix of China (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - process: iron-steel-1
+        technology: blast-furnace-basic-oxygen
+        share:
+          value: 0.894
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row China, column Oxygen (%)
+          accessed: "2026-12-12"
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 0.106
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row China, column Electric (%)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: IN
+    layer: production-mix
+    title: Crude steel, production mix of India (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - process: iron-steel-1
+        technology: blast-furnace-basic-oxygen
+        share:
+          value: 0.423
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row India, column Oxygen (%)
+          accessed: "2026-12-12"
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 0.577
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row India, column Electric (%)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: JP
+    layer: production-mix
+    title: Crude steel, production mix of Japan (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - process: iron-steel-1
+        technology: blast-furnace-basic-oxygen
+        share:
+          value: 0.742
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Japan, column Oxygen (%)
+          accessed: "2026-12-12"
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 0.258
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Japan, column Electric (%)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: US
+    layer: production-mix
+    title: Crude steel, production mix of the United States (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - process: iron-steel-1
+        technology: blast-furnace-basic-oxygen
+        share:
+          value: 0.287
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row United States, column
+            Oxygen (%)
+          accessed: "2026-12-12"
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 0.713
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row United States, column
+            Electric (%)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: RU
+    layer: production-mix
+    title: Crude steel, production mix of Russia (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - process: iron-steel-1
+        technology: blast-furnace-basic-oxygen
+        share:
+          value: 0.649
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Russia, column Oxygen (%)
+          accessed: "2026-12-12"
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 0.33
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Russia, column Electric (%)
+          accessed: "2026-12-12"
+      - technology: other-processes
+        gap: >-
+          Other steelmaking in worldsteel's statistic, mainly open-hearth furnaces: no Atlas
+          process.
+        share:
+          value: 0.021
+          status: calculated
+          source: >-
+            World Steel Association (worldsteel), World Steel in Figures 2026. Calculated: 1 minus
+            the oxygen (64.9 %) and electric (33.0 %) shares; the source prints 2.2 %, and its three
+            rounded shares sum to 100.1 %.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Russia, column Other (%)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: KR
+    layer: production-mix
+    title: Crude steel, production mix of South Korea (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - process: iron-steel-1
+        technology: blast-furnace-basic-oxygen
+        share:
+          value: 0.73
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row South Korea, column Oxygen
+            (%)
+          accessed: "2026-12-12"
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 0.27
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row South Korea, column
+            Electric (%)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: TR
+    layer: production-mix
+    title: Crude steel, production mix of Türkiye (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - process: iron-steel-1
+        technology: blast-furnace-basic-oxygen
+        share:
+          value: 0.278
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Türkiye, column Oxygen (%)
+          accessed: "2026-12-12"
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 0.722
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Türkiye, column Electric
+            (%)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: DE
+    layer: production-mix
+    title: Crude steel, production mix of Germany (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - process: iron-steel-1
+        technology: blast-furnace-basic-oxygen
+        share:
+          value: 0.694
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Germany, column Oxygen (%)
+          accessed: "2026-12-12"
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 0.306
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Germany, column Electric
+            (%)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: BR
+    layer: production-mix
+    title: Crude steel, production mix of Brazil (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - process: iron-steel-1
+        technology: blast-furnace-basic-oxygen
+        share:
+          value: 0.76
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Brazil, column Oxygen (%)
+          accessed: "2026-12-12"
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 0.229
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Brazil, column Electric (%)
+          accessed: "2026-12-12"
+      - technology: other-processes
+        gap: >-
+          Other steelmaking in worldsteel's statistic, mainly open-hearth furnaces: no Atlas
+          process.
+        share:
+          value: 0.011
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Brazil, column Other (%)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: IR
+    layer: production-mix
+    title: Crude steel, production mix of Iran (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - process: iron-steel-1
+        technology: blast-furnace-basic-oxygen
+        share:
+          value: 0.081
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Iran, column Oxygen (%)
+          accessed: "2026-12-12"
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 0.919
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Iran, column Electric (%)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: IT
+    layer: production-mix
+    title: Crude steel, production mix of Italy (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - process: iron-steel-1
+        technology: blast-furnace-basic-oxygen
+        share:
+          value: 0.099
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Italy, column Oxygen (%)
+          accessed: "2026-12-12"
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 0.901
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Italy, column Electric (%)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: TW
+    layer: production-mix
+    title: Crude steel, production mix of Taiwan (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - process: iron-steel-1
+        technology: blast-furnace-basic-oxygen
+        share:
+          value: 0.603
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Taiwan, column Oxygen (%)
+          accessed: "2026-12-12"
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 0.397
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Taiwan, column Electric (%)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: MX
+    layer: production-mix
+    title: Crude steel, production mix of Mexico (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - process: iron-steel-1
+        technology: blast-furnace-basic-oxygen
+        share:
+          value: 0.041
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Mexico, column Oxygen (%)
+          accessed: "2026-12-12"
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 0.959
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Mexico, column Electric (%)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: ES
+    layer: production-mix
+    title: Crude steel, production mix of Spain (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - process: iron-steel-1
+        technology: blast-furnace-basic-oxygen
+        share:
+          value: 0.283
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Spain, column Oxygen (%)
+          accessed: "2026-12-12"
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 0.717
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Spain, column Electric (%)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: CA
+    layer: production-mix
+    title: Crude steel, production mix of Canada (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - process: iron-steel-1
+        technology: blast-furnace-basic-oxygen
+        share:
+          value: 0.551
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Canada, column Oxygen (%)
+          accessed: "2026-12-12"
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 0.449
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Canada, column Electric (%)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: SA
+    layer: production-mix
+    title: Crude steel, production mix of Saudi Arabia (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 1
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Saudi Arabia, column
+            Electric (%)
+          accessed: "2026-12-12"
+    planned: >-
+      No route of Saudi Arabia's crude steel has an Atlas process. The sourced shares are kept; the
+      market is exported once a process of one of its routes exists.
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: EG
+    layer: production-mix
+    title: Crude steel, production mix of Egypt (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 1
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Egypt, column Electric (%)
+          accessed: "2026-12-12"
+    planned: >-
+      No route of Egypt's crude steel has an Atlas process. The sourced shares are kept; the market
+      is exported once a process of one of its routes exists.
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: FR
+    layer: production-mix
+    title: Crude steel, production mix of France (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - process: iron-steel-1
+        technology: blast-furnace-basic-oxygen
+        share:
+          value: 0.636
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row France, column Oxygen (%)
+          accessed: "2026-12-12"
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 0.364
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row France, column Electric (%)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: UA
+    layer: production-mix
+    title: Crude steel, production mix of Ukraine (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+    suppliers:
+      - process: iron-steel-1
+        technology: blast-furnace-basic-oxygen
+        share:
+          value: 0.5
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Ukraine, column Oxygen (%)
+          accessed: "2026-12-12"
+      - technology: other-processes
+        gap: >-
+          Other steelmaking in worldsteel's statistic, mainly open-hearth furnaces: no Atlas
+          process.
+        share:
+          value: 0.434
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Ukraine, column Other (%)
+          accessed: "2026-12-12"
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 0.066
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row Ukraine, column Electric
+            (%)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."
+
+  - product: crude-steel
+    region: RER
+    layer: production-mix
+    title: Crude steel, production mix of Europe (by steelmaking process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2025
+      area: the 27 member states of the European Union (worldsteel's European Union (27) row)
+    suppliers:
+      - process: iron-steel-1
+        technology: blast-furnace-basic-oxygen
+        share:
+          value: 0.542
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row European Union (27), column
+            Oxygen (%)
+          accessed: "2026-12-12"
+      - technology: electric-furnace
+        gap: >-
+          Electric furnace steelmaking (electric arc and induction furnaces fed with scrap, direct
+          reduced iron or hot metal): no Atlas process (iron-steel-1 is an integrated blast furnace
+          and basic oxygen furnace works). Add one to cover this route.
+        share:
+          value: 0.458
+          status: cited
+          source: World Steel Association (worldsteel), World Steel in Figures 2026.
+          url: https://worldsteel.org/wp-content/uploads/World-Steel-in-Figures-2026.pdf
+          locator: >-
+            pp. 10-11, table Crude steel production by process 2025, row European Union (27), column
+            Electric (%)
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the steelworks to the consumer: not counted, as no open source with a delivery distance was read."

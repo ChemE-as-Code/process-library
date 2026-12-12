@@ -310,7 +310,9 @@ def test_liquid_nitrogen_consumer_links_to_the_market_with_trailer_and_boil_off(
     co2 = project
     library = _asu_library(tmp_path)
     # the markets of ASU-1's products only: the fixture library has no other supplier
-    shutil.copytree(KIT / "markets", library / "markets", ignore=shutil.ignore_patterns("water.yaml", "ammonia.yaml"))
+    (library / "markets").mkdir()
+    for name in ("argon.yaml", "nitrogen.yaml", "oxygen.yaml"):
+        shutil.copy(KIT / "markets" / name, library / "markets")
     shutil.copytree(FIXTURES / "lin-user", library / "processes" / "fixture-lin-user")
     out = tmp_path / "out"
     report = build_lci.build(library, out, "mk")
