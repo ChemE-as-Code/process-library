@@ -44,7 +44,7 @@ cutoff:
     the flowsheet carries; the breathing of the aldehyde tanks (nitrogen-blanketed, vented to the fuel
     gas, ASSUMED) is not estimated (D-009).
 uuid: 53644cac-a50f-5597-b8cf-275c761da1d3
-version: 0.1.0
+version: 0.2.0
 geography:
   description: Generic site with propylene and synthesis gas supply, not chosen (GLO); one design case
 time:
@@ -60,12 +60,15 @@ classification:
   isic: '2011'
 modelling:
   principle: attributional
-  multifunctionality: 'unallocated multi-output dataset; default allocation shares: D-009: mass allocation
-    between the n-butanal and the isobutanal co-product, the isomeric aldehydes of one hydroformylation
-    from the same propylene, CO and hydrogen (so mass is also the moles and the carbon), which pass the
-    same steps (the oxo section and the n/iso column), written as its shares. The library hierarchy (docs/system-model.md)
-    finds no physical relationship that splits them better: both leave as liquids at 313 K, neither is
-    a fuel, so the WBCSD rule applies, and with no prices sourced, mass is taken.'
+  multifunctionality: 'unallocated multi-output dataset; default allocation shares: D-009 amendment: energy
+    (LHV) allocation between the n-butanal, the isobutanal co-product and the off-gas (S22) exported to
+    the site''s fuel gas header, written as its shares. The off-gas is an exported fuel, so a co-product
+    allocated by energy in the cut-off build and credited only in the substitution variant (docs/system-model.md
+    section 2); energy is then the one physical basis for all three. LHV at 25 C with product water as
+    vapour, from the formation enthalpies of SRC-6 (chemicals 1.5.2: ATcT for the gases, CRC for the liquids;
+    CO2 -393.51 and H2O(g) -241.826 kJ/mol, CODATA 1989) and the streams'' compositions: n-butanal product
+    31.92, isobutanal 31.81, off-gas 21.69 MJ/kg. The two butanals, isomers, split as by mass (0.9514
+    : 0.0486 before).'
 review:
 - type: none
 data_generator: 'ChemE-as-Code agent session (Claude Opus 5.5) for issue #1735, unreviewed'
@@ -101,9 +104,11 @@ exchanges:
   unit: kg
   link:
     source: flowsheet stream S2, 0.462 kg/kg (D-003, D-004)
-    missing: 'not mapped (an Atlas gap, D-009): no library process makes a 1:1 H2/CO synthesis gas (acetylene-1''s
-      synthesis gas is H2-rich, about 2:1). Connect to: synthesis gas H2/CO 1:1 from partial oxidation
-      of natural gas or residue, or from a steam-reformer syngas adjusted in a cold box, per kg'
+    missing: 'linked in the Atlas LCI to the estimate proxy synthesis-gas-h2-co-1-1 (lca/mappings.yaml,
+      library ADR 0039): methane and CO2 by CH4 + CO2 -> 2 CO + 2 H2, without the reforming energy, so
+      low (D-009). No library process makes a 1:1 H2/CO synthesis gas (acetylene-1''s is H2-rich, about
+      2:1). Connect to: synthesis gas H2/CO 1:1 from steam reforming with CO2 import, partial oxidation
+      of natural gas or residue, or a steam-reformer syngas adjusted in a cold box, per kg'
   streams:
   - S2
   source: flowsheet stream S2, 0.462 kg/kg (D-003, D-004)
@@ -226,26 +231,23 @@ exchanges:
     source: stream table (S19)
 - key: product:OFFGAS
   title: Purge and vent gases to the site's fuel gas
-  type: output
+  type: product
   amount: 487.302
   unit: kg
   provenance: calculated
-  link:
-    source: flowsheet stream S22, 0.032 kg/kg (D-004, D-005)
-    missing: 'not mapped (an Atlas gap, D-009); connect to: combustion of a CO- and hydrocarbon-rich off-gas
-      in the site''s boiler or a thermal oxidiser, with the CO2 of its carbon and the heat recovered,
-      per kg'
   streams:
   - S22
-  source: flowsheet stream S22, 0.032 kg/kg (D-004, D-005)
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
   basic_uncertainty: 1.05
-  treatment:
-    kind: waste
-    route: the oxo purge and C-102's vent (CO, hydrogen, inerts, propane, propylene, some butanal) to
-      the site's fuel gas header
+  state:
+    phase: gas
+    pressure: 1.5
+    temperature: 112.2
+    purity: 0.418176
+    basis: mole
+    component: H2
   composition:
     fractions:
       C3H6: 0.02829413
@@ -328,11 +330,13 @@ exchanges:
   unit: kg
   link:
     source: 'D-009: < 1 ppb Rh lost (Wikipedia, Hydroformylation, Ruhrchemie/Rhone-Poulenc process, read
-      2026-12-12); the basis per kg of aldehyde made ASSUMED; an upper bound'
+      2026-12-12; a secondary source, the textbook it cites not read); the basis per kg of aldehyde made
+      ASSUMED; an upper bound'
     missing: linked in the Atlas LCI to rhodium (lca/mappings.yaml); the rhodium recovered from a spent
       charge is not credited (D-009)
   source: 'D-009: < 1 ppb Rh lost (Wikipedia, Hydroformylation, Ruhrchemie/Rhone-Poulenc process, read
-    2026-12-12); the basis per kg of aldehyde made ASSUMED; an upper bound'
+    2026-12-12; a secondary source, the textbook it cites not read); the basis per kg of aldehyde made
+    ASSUMED; an upper bound'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -344,19 +348,29 @@ allocation:
   coproducts:
   - NBAL
   - IBAL
+  - OFFGAS
   shares:
-    NBAL: 0.9514
-    IBAL: 0.0486
-  source: 'D-009: mass allocation between the n-butanal and the isobutanal co-product, the isomeric aldehydes
-    of one hydroformylation from the same propylene, CO and hydrogen (so mass is also the moles and the
-    carbon), which pass the same steps (the oxo section and the n/iso column), written as its shares.
-    The library hierarchy (docs/system-model.md) finds no physical relationship that splits them better:
-    both leave as liquids at 313 K, neither is a fuel, so the WBCSD rule applies, and with no prices sourced,
-    mass is taken.'
-  deviation: No co-product prices are sourced at the concept stage for the WBCSD price test (a ratio above
-    5 would give economic allocation). The two butanals are isomers of similar use; mass allocation is
-    the provisional choice, as 2-ethylhexanol-1 takes for the same isobutanal. An economic split with
-    sourced prices is an open item.
+    NBAL: 0.9322
+    IBAL: 0.0475
+    OFFGAS: 0.0203
+  substitution:
+    OFFGAS:
+      source: 'flowsheet stream S22, 0.032 kg/kg: the oxo purge and C-102''s vent to the fuel gas header
+        (D-004, D-005)'
+      missing: not mapped yet (D-009); should connect to the avoided natural gas fired in the site's boilers,
+        by the off-gas's LHV (21.7 MJ/kg), per MJ
+  source: 'D-009 amendment: energy (LHV) allocation between the n-butanal, the isobutanal co-product and
+    the off-gas (S22) exported to the site''s fuel gas header, written as its shares. The off-gas is an
+    exported fuel, so a co-product allocated by energy in the cut-off build and credited only in the substitution
+    variant (docs/system-model.md section 2); energy is then the one physical basis for all three. LHV
+    at 25 C with product water as vapour, from the formation enthalpies of SRC-6 (chemicals 1.5.2: ATcT
+    for the gases, CRC for the liquids; CO2 -393.51 and H2O(g) -241.826 kJ/mol, CODATA 1989) and the streams''
+    compositions: n-butanal product 31.92, isobutanal 31.81, off-gas 21.69 MJ/kg. The two butanals, isomers,
+    split as by mass (0.9514 : 0.0486 before).'
+  deviation: Energy allocation is the library's rule for the exported fuel; applied to the two butanals
+    too it splits them by heating value, nearly their mass, for want of sourced prices for the WBCSD price
+    test (a ratio above 5 would give economic allocation). An economic split with sourced prices and the
+    substitution variant are open items.
 provenance:
   generator: cheme assess lca
   plant: n-Butyraldehyde by propylene hydroformylation (aqueous Rh/TPPTS) and n/iso-butanal distillation
@@ -364,8 +378,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:bff504a3b70df3b30d008e2eadc68f0dd8a614f2480222914df7896f549665d5
-    lca/lca.yaml: sha256:1c2748ca3574356df3185a151e52b0dfdd551bb615b82e55aee6b6c0fb126455
-    process.yaml: sha256:766240637cea740a8edac1b20d80c4a98c6877ce0a8c73407b10bacb726e1f34
-    process/flowsheet.yaml: sha256:d374b00212599c33fd0fea3479e54e1f52f60db10aa2e953d26e28bb14372b80
+    lca/lca.yaml: sha256:bb247503d5902460b702846431736c842a273a3c6ea495b9cebb71ece3e10aa1
+    process.yaml: sha256:cad6eb33d6c19f1d55ae683b626999b4f87510af139b09e35f39570b1fc5a1ea
+    process/flowsheet.yaml: sha256:1943baba94e1df81a9a7ed58e674cf8dd0fbb8f8e255fdf2295f0ce06b665ae1
     process/materials.yaml: sha256:020c49670365c5278045d834dab33e11a0eff0e651939e14f82a142a78dc0730
     process/simulation.yaml: sha256:c27b39ebc46d0850b9060ef238f03229eb3b2fc80175a77eb111104f24e1fb20

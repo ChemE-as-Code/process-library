@@ -10,14 +10,16 @@ statements the folder makes in DESIGN.md, process.yaml and lca/ are checked agai
 - 99.3 % of the propylene fed becomes aldehyde (D-004), n/iso 18.8 : 1 by mole;
 - DESIGN.md D-007's duty table matches every energy stream, and the cooling water and power
   per kg are as stated;
-- the LCI's mass allocation follows from the streams, its gaps are the stated ones, and the
-  consumer trimethylolpropane-1 links to the product with its n-butanal content (ADR 0043);
+- the LCI's energy allocation (with the off-gas as a co-product) follows from the streams, the
+  synthesis gas links to the shared stoichiometric estimate proxy, and the consumer
+  trimethylolpropane-1 links to the product with its n-butanal content (ADR 0043);
 - the registry, coverage, benchmarks and REFERENCE.md name the entry; it is public with
   CC-BY-4.0 and requires cheme-as-code 1.17.
 """
 
 from __future__ import annotations
 
+import importlib.util
 import re
 from pathlib import Path
 
@@ -125,21 +127,68 @@ def test_cooling_water_and_power_as_stated(sheet, streams, duties):
     assert not any("STEAM" in s["from"] or "MPS" in s["from"] for s in energy.values())
 
 
-def test_allocation_and_gaps(streams):
-    """D-009: mass allocation from the streams; synthesis gas and off-gas the gaps."""
+def _balance():
+    spec = importlib.util.spec_from_file_location("nbal_balance", PROCESS / "scripts" / "balance.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_allocation_and_links(streams, mw):
+    """D-009 amendment: the off-gas is an exported fuel, a co-product allocated by LHV with the
+    two butanals (from the formation enthalpies of scripts/balance.py, CO2 and H2O(g) of CODATA);
+    the synthesis gas links to the shared estimate proxy, so the plant has no gap left."""
+    bal = _balance()
+    atoms = {"C3H6": (3, 6), "C3H8": (3, 8), "CO": (1, 0), "H2": (0, 2), "NBAL": (4, 8),
+             "IBAL": (4, 8), "BUBU": (8, 16)}
+
+    def energy(sid, gas):  # MJ/h
+        total = 0.0
+        for c, n in _kmol(streams[sid], mw).items():
+            if c not in atoms:
+                continue
+            hf = bal.HF[c] + (bal.HVAP[c] if gas and c not in bal.GASES else 0.0)
+            nc, nh = atoms[c]
+            total += n * -(nc * -393510.0 + nh / 2 * -241826.0 - hf)
+        return total / 1000
+
+    e = {"NBAL": energy("S21", False), "IBAL": energy("S19", False), "OFFGAS": energy("S22", True)}
     lca = _load("lca/lca.yaml")
-    nbal, ibal = _flow(streams, "S21"), _flow(streams, "S19")
     shares = lca["allocation"]["shares"]
-    assert lca["allocation"]["method"] == "shares"
-    assert shares["NBAL"] == pytest.approx(nbal / (nbal + ibal), abs=1e-4)
-    assert shares["IBAL"] == pytest.approx(ibal / (nbal + ibal), abs=1e-4)
-    assert "deviation" in lca["allocation"]
+    assert lca["allocation"]["method"] == "shares" and "deviation" in lca["allocation"]
+    assert set(shares) == set(e)
+    for k, v in e.items():
+        assert shares[k] == pytest.approx(v / sum(e.values()), abs=1e-4), k
+    assert "OFFGAS" in lca["allocation"]["substitution"]
     flows = {f["key"]: f for f in lca["flows"]}
-    assert "not mapped" in flows["feed:SYN"]["missing"]
-    assert "not mapped" in flows["product:OFFGAS"]["missing"]
+    assert "product:OFFGAS" not in flows
+    assert "synthesis-gas-h2-co-1-1" in flows["feed:SYN"]["missing"]
     maps = _load("lca/mappings.yaml")["exchanges"]
     assert maps["feed:C3"]["dataset"]["path"] == "processes/propylene-pdh-1/lca/dataset.yaml"
-    assert "feed:SYN" not in maps and "product:OFFGAS" not in maps
+    assert maps["feed:SYN"]["use"] == "synthesis-gas-h2-co-1-1"
+    chemistry = {i["inventory_key"]: i for g in ("inputs", "outputs") for i in _load("process.yaml")["chemistry"][g]}
+    assert chemistry["feed:SYN"]["chemical"] == "synthesis-gas/h2-co-1-1"
+    assert chemistry["product:OFFGAS"] == {**chemistry["product:OFFGAS"], "chemical": "oxo-off-gas", "role": "co-product"}
+
+
+def test_syngas_proxy_is_stoichiometric():
+    """The shared proxy: CH4 + CO2 -> 2 CO + 2 H2 by the registry's molar masses, the methane
+    counted by volume at natural-gas-kg's density; acetylene-1's H2-rich gas is another grade."""
+    mappings = _load("lci/mappings.yaml", KIT)
+    proxy = mappings["proxies"]["synthesis-gas-h2-co-1-1"]
+    reg = {c["slug"]: c for c in _load("chemicals/chemicals.yaml", KIT)["chemicals"]}
+    m = {s: reg[s]["properties"]["molar_mass"]["value"] for s in ("methane", "carbon-dioxide", "carbon-monoxide", "hydrogen")}
+    gas = 2 * m["carbon-monoxide"] + 2 * m["hydrogen"]
+    assert m["methane"] + m["carbon-dioxide"] == pytest.approx(gas, abs=0.002)
+    amounts = {i.get("use") or i["dataset"]["product"]: i["amount"] for i in proxy["inputs"]}
+    density = 1 / mappings["proxies"]["natural-gas-kg"]["inputs"][0]["amount"]
+    assert amounts["natural-gas-m3"] * density == pytest.approx(m["methane"] / gas, abs=1e-5)
+    assert amounts["product:CO2"] == pytest.approx(m["carbon-dioxide"] / gas, abs=1e-6)
+    assert proxy["chemical"] == "synthesis-gas" and proxy["basis"] == "non-mass"
+    assert "reforming heat" in proxy["source"]
+    grades = {g["slug"] for g in reg["synthesis-gas"]["grades"]}
+    assert {"h2-co-1-1", "acetylene-pox"} <= grades
+    assert _load("chemicals/chemicals.yaml", KIT)["flow_grades"]["acetylene-1/product:SYNGAS"] == "synthesis-gas/acetylene-pox"
 
 
 def test_rhodium_consumable_and_ligand_cutoff(streams):
