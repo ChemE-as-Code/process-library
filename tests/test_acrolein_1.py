@@ -162,6 +162,16 @@ def test_lci_allocation_and_links():
     assert "92.5%" in (PROCESS / "lca" / "results.md").read_text(encoding="utf-8")
 
 
+def test_consumer_link_counts_the_acrolein_content(streams, mw):
+    """D-014: dl-methionine-1 counts pure acrolein; its link names this product at its ACR mass
+    fraction (ADR 0043), the one of stream S23."""
+    link = yaml.safe_load((KIT / "processes" / "dl-methionine-1" / "lca" / "mappings.yaml").read_text(encoding="utf-8"))["exchanges"]["feed:ACRF"]
+    assert link["dataset"] == {"path": "processes/acrolein-1/lca/dataset.yaml", "product": "product:ACRP"}
+    assert link["content"]["component"] == "ACR"
+    kg = _kg(streams["S23"], mw)
+    assert link["content"]["fraction"] == pytest.approx(kg["ACR"] / _flow(streams, "S23"), abs=1e-6)
+
+
 def test_registry_coverage_benchmarks_and_reference():
     chems = {c["slug"] for c in yaml.safe_load((KIT / "chemicals" / "chemicals.yaml").read_text(encoding="utf-8"))["chemicals"]}
     assert {"acrolein", "propylene", "hydroquinone", "acrylic-acid"} <= chems
