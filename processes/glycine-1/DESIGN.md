@@ -268,8 +268,10 @@ Decided: a preliminary gate-to-gate inventory from the flowsheet (`cheme assess 
 kg of dried glycine.
 - Links (lca/mappings.yaml): ammonia to ammonia-1, methanol to methanol-1, LP steam as heat;
   shared entries for electricity, cooling water and wastewater. Gaps: the MCA solution (no
-  producer, #911), HMT (no producer) and chilled water (no curated entry). A correct gap is kept
-  rather than a doubtful proxy.
+  producer, #911) and HMT (no producer). A correct gap is kept rather than a doubtful proxy.
+  The chilled water (7 degC) was a gap too until the library added the shared treatment entry
+  `chilled-water` (2026-12-12, library ADR 0048): it now links the Atlas utility-chiller (6 degC
+  supply, inside its range).
 - **Allocation by mass** between glycine (57.4 %) and ammonium chloride (42.6 %): one reaction
   makes them in fixed proportion and one train separates them, so subdivision is impossible; no
   open, dated price of either product was sourced (glycine has no HS subheading of its own), so

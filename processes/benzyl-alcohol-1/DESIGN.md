@@ -243,7 +243,9 @@ entry; the shared lci/mappings.yaml links electricity, cooling water and the eff
 treatment through its proxies, and the vent's toluene to the shared biosphere entry `TOL`
 (Toluene, air, unspecified; UUID from ecoinvent elementary flows 3.9 as shipped with bw2io
 0.9.17, added in this change); it has no GWP factor, so it is listed, not counted in the carbon
-footprint. The Atlas gaps: the chilled water (no shared entry) and the residue's incineration;
+footprint. The Atlas gaps: the chilled water (since 2026-12-12 the shared entry `chilled-water`
+exists, library ADR 0048, but it serves 6 C or warmer, the library chiller's level, and this
+chilled water is at 0 C) and the residue's incineration;
 the benzyl chloride, a gap until 2026-12-03, links benzyl-chloride-1 (D-013). The vent's other
 template components are 0 kg and declared "not a flow" in the study; the Atlas build still lists them as zero-amount gaps, as it does sodium-chlorate-1's. Not inventoried, with their order of magnitude: the vacuum pumps'
 exhausts (about 6 kg/h of toluene from the solvent column's, D-006). The core study (`cheme assess lca`,

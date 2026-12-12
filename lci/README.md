@@ -392,7 +392,10 @@ so every process links to the same documented models instead of its own proxy:
   build warns (failing `--strict`) and keeps the background; an explicit `link.dataset` outside the
   range is an error (`carrier_refusal`: steam serves steam at its pressure or below and heat up to
   its temperature; cold serves a need at its temperature or warmer). An exchange without a
-  carrier is not checked. Core's carriers describe energy only, so a gas product's
+  carrier is not checked. A shared `technosphere:` entry may state a range too (`carrier`,
+  ADR 0048): `chilled-water`, the chiller's screening proxy, serves cold at 6 degC or warmer, so
+  heat to a colder chilled water or a brine is a reported gap (an error when an override names
+  the entry), not a link at the 6 degC chiller's electricity. Core's carriers describe energy only, so a gas product's
   pressure (instrument air) is not checked yet.
 - **Nitrogen** needs no utility dataset: a consumer's `nitrogen` input links ASU-1's GANP (or
   LIN, by the grade it names) with `prefer_atlas`, and merchant LIN in the background otherwise.

@@ -59,7 +59,8 @@ rises to 7.28 kWh/kg (DESIGN.md D-005).
 
 `lca/mappings.yaml` links the ammonia to `ammonia-1` and the methanol to `methanol-1`, and counts
 the LP steam as heat delivered. Electricity, cooling water and the wastewaters resolve through the
-shared mappings. MCA (no producer yet, issue #911), HMT and chilled water are reported gaps.
+shared mappings, the chilled water through its treatment entry to the Atlas chiller
+(`utility-chiller`). MCA (no producer yet, issue #911) and HMT are reported gaps.
 
 ## Files
 
