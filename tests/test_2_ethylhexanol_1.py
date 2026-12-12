@@ -13,8 +13,9 @@ README.md, process.yaml and lca/ are checked against them:
   number;
 - scripts/balance.py closes every step's energy balance; R-101's heat covers C-102's reboiler
   and the rest goes to its trim cooler; C-102's condenser boils up only the organic overhead;
-  the light gases are gaseous in M101's outlet; the four vacuum columns have their vacuum
-  pumps' power; DESIGN.md's duty table matches the energy streams;
+  the light gases are gaseous in M101's outlet; the three vacuum columns have their vacuum
+  pumps' power and C-102 (at 100 kPa(a)) its vent compressor; DESIGN.md's duty table matches
+  the energy streams;
 - C-101's pressures fall from the synthesis gas to the reactor, with the crude pumped up;
 - the specific consumptions stated in process.yaml, README.md and lca/lca.yaml follow from the
   streams, the LCA outputs are current with their inputs, the feeds are linked to their library
@@ -216,11 +217,16 @@ def test_decanted_water_condensed_once(sheet, streams):
 
 
 def test_vacuum_columns_have_their_pumps(duties):
-    # C-102 (its vent and leaks) and C-401 to C-403 (leaks), D-009
-    leak = _balance().VACUUM_LEAK_KW
-    assert duties["P4"] > leak and duties["P5"] == pytest.approx(3 * leak)
+    # C-401 to C-403 under vacuum (leaks), D-009; C-102 at 100 kPa(a) (D-004 amendment, #1764):
+    # no vacuum, a small vent compressor K-102 to the 150 kPa(a) fuel gas header
+    bal = _balance()
+    leak = bal.VACUUM_LEAK_KW
+    assert bal.C102_HEAD_KPA == 100.0
+    assert 0 < duties["P4"] < 1.0 and duties["P5"] == pytest.approx(3 * leak)
     equipment = {e["tag"]: e for e in plant_lists.entries(PROCESS, "equipment")}
-    assert equipment["P-102"]["type"] == equipment["P-401"]["type"] == "LiquidRingVacuumPump"
+    assert equipment["P-401"]["type"] == "LiquidRingVacuumPump"
+    assert equipment["K-102"]["type"] == "LiquidRingCompressor" and "P-102" not in equipment
+    assert "head 100 kPa(a), bottom 170 kPa(a)" in _text("equipment/equipment-list.yaml")
 
 
 def test_c101_pressures_fall_to_the_reactor(streams):
@@ -297,3 +303,38 @@ def test_lci_links():
     shares = lca["allocation"]["shares"]
     assert sum(shares.values()) == pytest.approx(1.0)
     assert shares["LPSX"] == 0.0
+    # D-010 amendment: the synthesis gas to the shared estimate proxy, rhodium a consumable
+    assert mappings["feed:SYN"]["use"] == "synthesis-gas-h2-co-1-1"
+    assert mappings["consumable:rhodium-loss"]["use"] == "rhodium"
+
+
+def test_offgas_coproduct_by_energy(streams, comps):
+    """D-010 amendment: the off-gas is an exported fuel, a co-product allocated by LHV with the
+    two chemical products (from the formation enthalpies balance.py uses, CO2 and H2O(g) of
+    CODATA); the LP steam keeps its zero share."""
+    bal = _balance()
+    atoms = {"C3H6": (3, 6), "C3H8": (3, 8), "CO": (1, 0), "H2": (0, 2), "NBAL": (4, 8),
+             "IBAL": (4, 8), "EH": (8, 18), "NBOL": (4, 10), "IBOL": (4, 10), "EPA": (8, 14),
+             "BUBU": (8, 16)}
+
+    def lhv(sid, gas):  # MJ per kg of the stream
+        kmol = bal.kmol({"state": {"design": streams[sid]}}, comps)
+        energy = 0.0
+        for c, n in kmol.items():
+            if c not in atoms:
+                continue
+            hf = bal.HF[c] + (bal.HVAP[c] if gas and c not in bal.GASES else 0.0)
+            nc, nh = atoms[c]
+            energy += n * -(nc * -393510.0 + nh / 2 * -241826.0 - hf)
+        return energy / 1000 / sum(_kg(streams[sid], comps).values())
+
+    e = {k: lhv(s, gas) * sum(_kg(streams[s], comps).values())
+         for k, s, gas in (("EHP", "S46", False), ("IBAL", "S15", False), ("OFFGAS", "S49", True))}
+    total = sum(e.values())
+    shares = _load("lca/lca.yaml")["allocation"]["shares"]
+    for k, v in e.items():
+        assert shares[k] == pytest.approx(v / total, abs=1e-4), k
+    assert "product:OFFGAS" not in {f["key"] for f in _load("lca/lca.yaml")["flows"]}
+    rh = next(c for c in _load("lca/lca.yaml")["consumables"] if c["id"] == "rhodium-loss")
+    made = sum(_kg(streams["S17"], comps).values()) + sum(_kg(streams["S15"], comps).values())
+    assert rh["per_year"] == pytest.approx(1e-9 * made * 8000, abs=5e-5)

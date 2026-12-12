@@ -16,7 +16,7 @@ description: |
   isobutanal and 1.0 wt% heavies (the patent's figures). The aqueous catalyst phase is decanted
   and returned to the reactor; the propylene dissolved in the crude is stripped back by the fresh
   synthesis gas (US 4 523 036 A), and 5 % of the cycle gas is purged. A column of 100
-  theoretical plates at 50-80 kPa(a) takes 99.9 wt% isobutanal overhead, a co-product; its
+  theoretical plates at 100-170 kPa(a) takes 99.9 wt% isobutanal overhead, a co-product; its
   reboiler takes the reactor's heat. n-Butanal condenses with 1.5 wt% aqueous caustic at 413 K
   in a mixing section; at 333 K the phases separate, 90 % of the caustic phase returns and the
   rest is purged, and the organic phase holds 95 wt% 2-ethylhexenal. It is hydrogenated in the
@@ -56,36 +56,39 @@ validation:
     heat capacities (chemicals 1.5.2 and thermo 0.6.1, single facts; no property package of
     core covers these liquids), the C-102 boil-up from Underwood's minimum reflux, the
     outlet temperatures of the mixers, the compressors and the adiabatic V-101 and C-101, and
-    checks that every step's energy balance closes. Preliminary gate-to-gate LCI with mass
-    allocation between 2-ethylhexanol and isobutanal; in the Atlas build the propylene,
-    hydrogen and caustic soda are linked to propylene-pdh-1, hydrogen-1 and chlor-alkali-1, the
-    MP steam counted as heat, the make-up water as deionised water, and electricity, cooling
-    water and the effluent's treatment through the shared proxies; the synthesis gas (no
-    library producer of a 1:1 H2/CO gas), the off-gas, the light ends and the heavies to fuel
-    are the gaps. The rhodium and ligand make-up and the hydrogenation catalysts are open inputs
-    (no open rate). No thermal screening by core applies to continuous conversion reactors
+    checks that every step's energy balance closes. Preliminary gate-to-gate LCI with energy
+    (LHV) allocation between 2-ethylhexanol, isobutanal and the off-gas exported to the site's
+    fuel gas; in the Atlas build the propylene, hydrogen and caustic soda are linked to
+    propylene-pdh-1, hydrogen-1 and chlor-alkali-1, the MP steam counted as heat, the make-up
+    water as deionised water, electricity, cooling water and the effluent's treatment through
+    the shared proxies, and the synthesis gas (no library producer of a 1:1 H2/CO gas) to a
+    stoichiometric estimate from natural gas and CO2 without the reforming energy (ADR 0039);
+    the light ends and the heavies to fuel are the gaps. The rhodium lost is a consumable at an
+    open upper bound (< 1 ppb, a secondary source, its basis ASSUMED); the ligand make-up is an
+    unsourced catalyst cut-off and the hydrogenation catalysts are open inputs (no open rate). No thermal screening by core applies to continuous conversion reactors
     without kinetics; the hazards are in DESIGN.md D-008. cheme maturity reaches no level
     (assumed splits); the claim `maturity: concept` is the lowest value of the schema, not an
     evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
     - {chemical: propylene, role: feedstock, inventory_key: "feed:C3", note: "Chemical-grade propylene with 0.5 mol% propane (propylene-pdh-1), 0.713 kg/kg; 98.0 % of it to aldehydes"}
-    - {chemical: synthesis-gas, role: feedstock, inventory_key: "feed:SYN", note: "Synthesis gas 50 mol% H2, 49 mol% CO, 1 mol% inerts (ASSUMED), 0.530 kg/kg; no library producer of this grade (a gap)"}
+    - {chemical: synthesis-gas/h2-co-1-1, role: feedstock, inventory_key: "feed:SYN", note: "Synthesis gas 50 mol% H2, 49 mol% CO, 1 mol% inerts (ASSUMED), 0.530 kg/kg; no library producer of this grade: the estimate proxy synthesis-gas-h2-co-1-1 (D-010)"}
     - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen 99.9 mol% (hydrogen-1), 0.034 kg/kg, for the two hydrogenation stages"}
     - {chemical: sodium-hydroxide, role: reactant, inventory_key: "feed:NAOH", note: "Caustic soda 50 wt% (chlor-alkali-1), 3.9 g/kg of solution, the aldol catalyst's make-up"}
     - {chemical: water, role: utility, inventory_key: "feed:DMW", note: "Demineralised make-up water of the aqueous catalyst phase, 0.012 kg/kg"}
+    - {chemical: rhodium, role: feedstock, inventory_key: "consumable:rhodium-loss", note: "Rhodium lost from the aqueous catalyst phase, about 1.2 ug/kg, an upper bound (< 1 ppb of the aldehyde made, basis ASSUMED; D-010)"}
   outputs:
     - {chemical: 2-ethylhexanol, role: main-product, inventory_key: "product:EHP", note: "2-Ethylhexanol, modelled 99.98 wt%, to storage"}
-    - {chemical: isobutyraldehyde, role: co-product, inventory_key: "product:IBAL", note: "Isobutanal 99.9 wt% from C-102's overhead, 0.059 kg/kg; mass allocation, 5.5 % of the burdens"}
+    - {chemical: isobutyraldehyde, role: co-product, inventory_key: "product:IBAL", note: "Isobutanal 99.9 wt% from C-102's overhead, 0.059 kg/kg; energy (LHV) allocation, 4.6 % of the burdens"}
     - {chemical: n-butanol, role: by-product, inventory_key: "product:LIGHTS", note: "Light ends, 86 wt% n-butanol and 10 wt% isobutanol with 2 wt% 2-ethylhexanol, 0.023 kg/kg, to the site's liquid fuel (a gap)"}
-    - {chemical: carbon-monoxide, role: waste, inventory_key: "product:OFFGAS", note: "Oxo purge, C-102 vent and hydrogenation purge (39 wt% CO, 27 % inerts, 20 % propane, 8 % hydrogen), 0.039 kg/kg, to the site's fuel gas (a gap)"}
+    - {chemical: oxo-off-gas, role: co-product, inventory_key: "product:OFFGAS", note: "Oxo purge, C-102 vent and hydrogenation purge (39 wt% CO, 27 % inerts, 20 % propane, 8 % hydrogen), 0.039 kg/kg (LHV 25.4 MJ/kg), exported to the site's fuel gas; energy (LHV) allocation, 2.4 % of the burdens (D-010)"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Aqueous effluent (the aldol caustic purge with 1.3 wt% NaOH and the decanted water), 0.154 kg/kg, to neutralisation and biological treatment"}
     - {chemical: steam, role: co-product, inventory_key: "product:LPSX", note: "LP steam 300 kPa(a) raised in R-301, 0.249 kWh/kg exported after the plant's own users; no burden and no credit (D-010)"}
   # The heavy ends (product:HVY, 0.018 kg/kg of heavies with 7 wt% 2-ethylhexanol, to the site's
   # liquid fuel, a gap) carry no chemical: the registry has no slug for an oxo heavies mixture.
   utilities:
     - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.479 kWh/kg of MP steam 1500 kPa(a): E-301 and the reboilers of C-401 to C-403; R-101's heat covers C-102's reboiler and R-301's LP steam R-302's feed heater"}
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.032 kWh/kg: the two cycle-gas compressors, the pumps and the vacuum pumps of the four vacuum columns"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.031 kWh/kg: the two cycle-gas compressors, C-102's vent compressor, the pumps and the vacuum pumps of the three vacuum columns"}
     - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.39 kWh/kg removed by cooling water: the condensers and coolers and R-101's trim cooler"}
 basis:
   capacity: "120 kt/a 2-ethylhexanol (15 t/h in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)"
@@ -95,6 +98,8 @@ references:
   - {title: "Kessen, G.; Cornils, B.; Gick, W.; Wiebus, E.; Hibbel, J.; Bach, H.; Zgorzelski, W. (Ruhrchemie AG, priority 1985) US 4 684 750 A: Process for the production of 2-ethyl-hexanol (hydroformylation with aqueous Rh/TPPTS at 50 bar and 115-125 C; crude composition; n/iso column of 100 plates; aldolisation with aqueous NaOH; gas-phase Cu and liquid-phase Ni hydrogenation; yield 97.74 % of theory)", url: "https://patents.google.com/patent/US4684750A/en"}
   - {title: "Cornils, B.; Hibbel, J.; Lieder, B.; Much, J.; Schmidt, V.; Wiebus, E.; Konkol, W. (Ruhrchemie AG, priority 1982) US 4 523 036 A: Process for the preparation of aldehydes (aqueous Rh catalyst; crude separated uncooled, its dissolved olefin stripped by synthesis gas; cycle gas compressor; reaction heat used for the aldehyde distillation)", url: "https://patents.google.com/patent/US4523036"}
   - {title: "Pruett, R. L.; Smith, J. A. (Union Carbide, priority 1975) US 4 148 830 A: Hydroformylation of olefins (homogeneous Rh/triphenylphosphine at low pressure, the rejected alternative of D-001)", url: "https://patents.google.com/patent/US4148830A/en"}
+  - {title: "Wikipedia, Hydroformylation (the Ruhrchemie/Rhone-Poulenc process: less than 1 ppb rhodium lost over a catalyst charge's life, the upper bound of D-010's rhodium consumable; a secondary source, citing Baerns et al., Technische Chemie, 2006, not read)", url: "https://en.wikipedia.org/wiki/Hydroformylation"}
+  - {title: "Bibouche, B.; Peral, D.; Stehl, D.; Soederholm, V.; Schomaecker, R.; von Klitzing, R.; Vogt, D. (2018) Multiphasic aqueous hydroformylation of 1-alkenes with micelle-like polymer particles as phase transfer agents. RSC Advances 8, 23332-23338, open access CC BY-NC 3.0 (introduction: Rh leaching of the Ruhrchemie/Rhone-Poulenc process in the ppb range; secondary)", url: "https://doi.org/10.1039/C8RA04022B"}
   - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies (ATcT, CRC, NIST WebBook, Yaws), heat capacities, vapour pressures, critical constants; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
 lca:
   source: auto
