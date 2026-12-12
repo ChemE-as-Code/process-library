@@ -1,0 +1,62 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:780a0f3a47ab46ae51807f317e7f0f6c8c1bb2c79f7e26388cbbc0b93c4ae705
+# cheme-derived-from: process/flowsheet.yaml sha256:f2d995f685a443126d5d93200cc4e36cd178e7e0211f1714b64184052a7c5358
+# cheme-derived-from: process/materials.yaml sha256:020c49670365c5278045d834dab33e11a0eff0e651939e14f82a142a78dc0730
+#
+# The header of process/simulation.yaml:
+# The DWSIM model of n-butyraldehyde-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-008 in DESIGN.md. Every spec repeats a design choice of
+# DESIGN.md (source given) or is ASSUMED with its reason.
+#
+# Scope: the separation of the butanals, the n/iso column C-102 and the coolers E-102 and E-103,
+# from the degassed and dried crude S17 (a feed of the simulated part with propagate's flow and
+# composition and the temperature of scripts/balance.py). Its components are the two butanals
+# and the heavies (butyl butyrate); the light gases and the water are zero there (C102V).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+simulator: dwsim
+
+property_method:
+  model: NRTL
+  package: NRTL
+  selection:
+    facts:
+      pressure: {value: 2, unit: "bar{a}"}
+      is_polar: true
+      is_electrolyte: false
+      has_pseudocomponents: false
+      interaction_parameters_available: false
+      liquid_liquid_expected: false
+      vapor_association_expected: false
+
+cases:
+  - id: design
+    description: 'Design case: 120 kt/a n-butanal to the columns (15 t/h in 8000 h), the route and crude of US 4 684 750 A (D-002)'
+    default: true
+
+exclude: [M101, R101, R102, V101, P101, C101, X101, K101, C102V, M501]
+
+specs:
+  # ---- C-102, the n/iso column (D-005): the key specs are SRC-1's product purities as mole
+  # fractions (overhead 99.9 wt% isobutanal with 0.1 wt% n-butanal; bottoms 0.2 wt%
+  # isobutanal, 0.002 by mole with the heavies); head and bottom pressures for SRC-1's head and
+  # bottom temperatures (60-70 C and 90-100 C)
+  C102:
+    unit: shortcut_column
+    # light_key_in_bottoms (not carried): D-005: SRC-1, bottoms 0.2 wt% isobutanal
+    # heavy_key_in_distillate (not carried): D-005: SRC-1, overhead 0.1 wt% n-butanal
+    reflux_ratio: {value: 70, unit: "1"}  # D-005: 1.1 x the Underwood minimum DWSIM finds (63.6), ASSUMED factor
+    condenser: total
+    condenser_pressure: {value: 100, unit: "kPa{a}", source: 'D-005: the head pressure at which isobutanal boils at SRC-1''s 60-70 C'}
+    reboiler_pressure: {value: 170, unit: "kPa{a}", source: 'D-005: 0.7 kPa per theoretical plate over 100 plates, ASSUMED'}
+  E102:
+    unit: cooler
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-006: isobutanal to storage'}
+    pressure_drop: {value: 0, unit: kPa, source: 'D-006: neglected'}
+  E103:
+    unit: cooler
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-006: n-butanal to storage'}
+    pressure_drop: {value: 0, unit: kPa, source: 'D-006: neglected'}

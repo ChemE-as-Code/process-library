@@ -1,0 +1,99 @@
+# Process Atlas manifest of n-butyraldehyde-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: n-butyraldehyde-1
+title: n-Butyraldehyde by propylene hydroformylation (aqueous Rh/TPPTS) and n/iso-butanal distillation (120 kt/a)
+summary: >-
+  The oxo section of 2-ethylhexanol-1 as a plant of its own: propylene and synthesis gas react
+  over a water-soluble rhodium catalyst to n- and isobutanal, the dissolved propylene is stripped
+  back by the synthesis gas, and a 100-plate column, heated by the reactor, takes isobutanal
+  overhead and leaves n-butanal (98.7 wt%) below. Concept stage, 120 kt/a, the oxo loop solved
+  by core's design specifications, the column in DWSIM, preliminary LCI.
+description: |
+  The n-butanal of processes/2-ethylhexanol-1 as its own product (issue #1735): the same
+  hydroformylation, with the same sourced design basis, stops at the n/iso-butanal column
+  instead of going on to the aldol condensation. Propylene, carbon monoxide and hydrogen react in
+  a stirred reactor whose catalyst is rhodium with the water-soluble ligand TPPTS in an aqueous
+  phase, as in Ruhrchemie's US 4 684 750 A: 5 MPa, 393 K, CO/H2 about 1:1. The crude holds
+  94.0 wt% n-butanal, 5.0 wt% isobutanal and 1.0 wt% heavies (the patent's figures). The aqueous
+  catalyst phase is decanted and returned to the reactor; the propylene dissolved in the crude
+  is stripped back by the fresh synthesis gas (US 4 523 036 A), and 5 % of the cycle gas is
+  purged. A column of 100 theoretical plates takes 99.9 wt% isobutanal overhead, a co-product;
+  its reboiler takes the reactor's heat. The bottoms, n-butanal with 0.2 wt% isobutanal and the
+  heavies, are the product, the stream 2-ethylhexanol-1 sends to its aldol step.
+
+  The oxo section's material balance is solved by cheme-as-code (core ADRs 0060, 0070): design
+  specifications set the propylene, synthesis gas and water make-up feeds, two recycles are tear
+  streams, the separators are component splits (`recovery:`, ASSUMED inside the patents'
+  purities). The n/iso column and the product coolers are simulated in DWSIM (NRTL, shortcut
+  column at 1.1 times the minimum reflux). Per kg of n-butanal product: 0.622 kg propylene,
+  0.462 kg synthesis gas, 0.051 kg isobutanal co-produced; no steam (the reactor heats the
+  column), 0.656 kWh to cooling water, 0.005 kWh of electricity. See DESIGN.md for every
+  assumption.
+families: [oxygenates]
+keywords: [n-butyraldehyde, n-butanal, butanal, butyraldehyde, isobutyraldehyde, isobutanal, oxo process, hydroformylation, propylene, synthesis gas, rhodium, TPPTS, aqueous biphasic catalysis, Ruhrchemie/Rhone-Poulenc, distillation, DWSIM, design specification, recycle]
+facets:
+  feedstock_basis: [fossil, electricity]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, separation, compression, stripping]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, the per-pass conversion,
+# the separators' splits, the purge, the temperatures and the duties' basis are assumed; the
+# route, conditions, compositions and purities from the patents (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate,
+    cheme process streams: 3 blocks and 13 steps within tolerance). cheme process propagate
+    solves the oxo section with three design specifications (120 kt/a of n-butanal to the
+    column; 1.5 mol CO per mol propylene in R-101's feed; 1.0 wt% water in the crude) together
+    with two tear streams (the strip gas S3 and the cycle gas S11), the conversion steps and
+    three component separators with ASSUMED splits inside the purities of US 4 684 750 A, all
+    taken from 2-ethylhexanol-1. DWSIM 9.0.5 (NRTL, not the recommended UNIFAC, which the
+    route does not run: an open review item) solves the n/iso column as a shortcut column for
+    the patent's product purities (minimum reflux 63.6, reflux 70, 84 theoretical stages) and
+    the coolers. scripts/balance.py gives the oxo section's duties and powers on a
+    formation-enthalpy basis (chemicals 1.5.2 and thermo 0.6.1, single facts) and checks that
+    every step's energy balance closes. Preliminary gate-to-gate LCI with mass allocation
+    between n-butanal and isobutanal; in the Atlas build the propylene is linked to
+    propylene-pdh-1, the make-up water as deionised water, electricity, cooling water and the
+    decanted water's treatment through the shared proxies; the synthesis gas (no library
+    producer of a 1:1 H2/CO gas) and the off-gas are the gaps. The rhodium and ligand make-up
+    are open inputs (no open rate). No thermal screening by core applies to continuous
+    conversion reactors without kinetics. Not reviewed. Needs cheme-as-code 1.17.0.
+chemistry:
+  inputs:
+    - {chemical: propylene, role: feedstock, inventory_key: "feed:C3", note: "Chemical-grade propylene with 0.5 mol% propane (propylene-pdh-1), 0.622 kg/kg; 99.3 % of the propylene fed to aldehydes (the rest to propane and the off-gas)"}
+    - {chemical: synthesis-gas, role: feedstock, inventory_key: "feed:SYN", note: "Synthesis gas 50 mol% H2, 49 mol% CO, 1 mol% inerts (ASSUMED), 0.462 kg/kg; no library producer of this grade (a gap)"}
+    - {chemical: water, role: utility, inventory_key: "feed:DMW", note: "Demineralised make-up water of the aqueous catalyst phase, 0.011 kg/kg"}
+  outputs:
+    - {chemical: n-butyraldehyde, role: main-product, inventory_key: "product:NBAL", note: "n-Butanal 98.7 wt% with 0.2 wt% isobutanal and 1.1 wt% heavies (the n/iso column's bottoms), to storage"}
+    - {chemical: isobutyraldehyde, role: co-product, inventory_key: "product:IBAL", note: "Isobutanal 99.9 wt% from C-102's overhead, 0.051 kg/kg; mass allocation, 4.9 % of the burdens"}
+    - {chemical: carbon-monoxide, role: waste, inventory_key: "product:OFFGAS", note: "Oxo purge and C-102's vent (CO, hydrogen, inerts, propane), 0.032 kg/kg, to the site's fuel gas (a gap)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Water decanted from C-102's overhead, 0.011 kg/kg, to biological treatment"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0050 kWh/kg: the cycle-gas compressor and the pumps"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.656 kWh/kg removed by cooling water: C-102's condenser, the product coolers and R-101's trim cooler"}
+basis:
+  capacity: "120 kt/a n-butanal to the n/iso column (15 t/h in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with propylene and synthesis gas supply (not chosen)
+references:
+  - {title: "Kessen, G.; Cornils, B.; Gick, W.; Wiebus, E.; Hibbel, J.; Bach, H.; Zgorzelski, W. (Ruhrchemie AG, priority 1985) US 4 684 750 A: Process for the production of 2-ethyl-hexanol (hydroformylation with aqueous Rh/TPPTS at 50 bar and 115-125 C; crude composition; n/iso column of 100 plates and its products)", url: "https://patents.google.com/patent/US4684750A/en"}
+  - {title: "Cornils, B.; Hibbel, J.; Lieder, B.; Much, J.; Schmidt, V.; Wiebus, E.; Konkol, W. (Ruhrchemie AG, priority 1982) US 4 523 036 A: Process for the preparation of aldehydes (aqueous Rh catalyst; crude separated uncooled, its dissolved olefin stripped by synthesis gas; cycle gas compressor; reaction heat used for the aldehyde distillation)", url: "https://patents.google.com/patent/US4523036"}
+  - {title: "Pruett, R. L.; Smith, J. A. (Union Carbide, priority 1975) US 4 148 830 A: Hydroformylation of olefins (homogeneous Rh/triphenylphosphine at low pressure, the rejected alternative of D-001)", url: "https://patents.google.com/patent/US4148830A/en"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies (ATcT, CRC, Yaws), heat capacities, vapour pressures, critical constants; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+  - {title: "DWSIM 9.0.5 (D. Medeiros, GPL-3.0): NRTL property package with its own compound data, shortcut column (Fenske-Underwood-Gilliland)", url: "https://dwsim.org"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/n-butyraldehyde-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

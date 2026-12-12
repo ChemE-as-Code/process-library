@@ -1,0 +1,62 @@
+# The DWSIM model of n-butyraldehyde-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-008 in DESIGN.md. Every spec repeats a design choice of
+# DESIGN.md (source given) or is ASSUMED with its reason.
+#
+# Scope: the separation of the butanals, the n/iso column C-102 and the coolers E-102 and E-103,
+# from the degassed and dried crude S17 (a feed of the simulated part with propagate's flow and
+# composition and the temperature of scripts/balance.py). Its components are the two butanals
+# and the heavies (butyl butyrate); the light gases and the water are zero there (C102V).
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+# NRTL with DWSIM's own parameters, and Raoult's law for a pair it holds none for: the closest
+# package the DWSIM route runs to the recommended UNIFAC (not run by it). Not recorded as an
+# approved substitution: cheme.process-sim-method-not-recommended stays visible until a
+# reviewer accepts or replaces it (DESIGN.md D-008).
+property_package: NRTL
+method_selection:
+  facts:
+    pressure_value: 2                 # the highest pressure of the simulated part: the column feed S17, 200 kPa(a) (D-005)
+    pressure_unit: bar(a)
+    is_polar: true                    # the butanals are polar (carbonyl group), though not associating
+    is_electrolyte: false             # no ions
+    has_pseudocomponents: false       # three pure compounds with CAS numbers (materials.yaml); BUBU stands for the heavies (L-4)
+    interaction_parameters_available: false  # not checked which pairs DWSIM's NRTL set covers (n-/isobutanal, butanal/ester); uncertain, so the conservative answer
+    liquid_liquid_expected: false     # the water is decanted ahead of the column (C102V, L-5); aldehydes and the ester are miscible
+    vapor_association_expected: false # no carboxylic acids or HF
+# DWSIM has no n-butyl butyrate: it stands in with its isomer n-hexyl acetate (C8H16O2, molar
+# mass 144.21 as butyl butyrate's, normal boiling point 444.7 K against 438.1 K), itself a
+# stand-in for the heavies (L-4). A property surrogate for about 1 wt% of the crude; D-008.
+components:
+  BUBU: "N-hexyl acetate"
+# Left out (D-008): the oxo section (M101, R101, R102, V101, P101, C101, X101, K101), whose
+# balance cheme process propagate solves with the design specifications and the two tears and
+# whose energy scripts/balance.py gives (no property package of core covers the aqueous Rh
+# crude at 5 MPa with the dissolved gases, L-2); C102V, a component split with three outlets
+# (the vent and the decanted water of C-102, taken out ahead of the column); and the off-gas
+# collector M501.
+exclude: [M101, R101, R102, V101, P101, C101, X101, K101, C102V, M501]
+specs:
+  # ---- C-102, the n/iso column (D-005): the key specs are SRC-1's product purities as mole
+  # fractions (overhead 99.9 wt% isobutanal with 0.1 wt% n-butanal; bottoms 0.2 wt%
+  # isobutanal, 0.002 by mole with the heavies); head and bottom pressures for SRC-1's head and
+  # bottom temperatures (60-70 C and 90-100 C)
+  C102:
+    unit: shortcut_column
+    light_key: IBAL
+    heavy_key: NBAL
+    light_key_in_bottoms: 0.002       # D-005: SRC-1, bottoms 0.2 wt% isobutanal
+    heavy_key_in_distillate: 0.001    # D-005: SRC-1, overhead 0.1 wt% n-butanal
+    reflux_ratio: 70                  # D-005: 1.1 x the Underwood minimum DWSIM finds (63.6), ASSUMED factor
+    condenser: total
+    condenser_pressure: {value: 100, provenance: assumed, source: "D-005: the head pressure at which isobutanal boils at SRC-1's 60-70 C"}
+    reboiler_pressure: {value: 170, provenance: assumed, source: "D-005: 0.7 kPa per theoretical plate over 100 plates, ASSUMED"}
+    outlets: {top: distillate, bot: bottoms}
+  E102:
+    unit: cooler
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-006: isobutanal to storage"}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-006: neglected"}
+  E103:
+    unit: cooler
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-006: n-butanal to storage"}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-006: neglected"}

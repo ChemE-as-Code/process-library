@@ -1,0 +1,231 @@
+# Design decisions
+
+One entry per decision: what was decided, why, what was rejected, and what it assumes.
+n-Butyraldehyde (n-butanal) by propylene hydroformylation and n/iso-butanal distillation, issue
+ChemE-as-Code/process-library#1735, a continuous Tier 2 entry of the library. Concept stage:
+design basis, balanced BFD/PFD solved by core and DWSIM, duties, equipment list and a
+preliminary gate-to-gate LCI. Out of scope here: P&IDs, layout, HAZOP, TEA, datasheets.
+
+Starting point (2026-12-12): library `main` at 0da9aeaa with cheme-as-code 1.17.0. The oxo
+section is the one of `processes/2-ethylhexanol-1` (its DESIGN.md D-001, D-003, D-004 and
+D-009, issue #511), taken with its sources, splits and conversions unchanged; what is new here
+is the boundary (D-001), the product (D-005) and the column model (D-008).
+
+## Source register
+
+Facts are restated in our own words; nothing is copied. "Read" means the passage named was read
+in this work or in 2-ethylhexanol-1's (its source register, whose rows SRC-1 to SRC-7 are the
+same works). The ids keep 2-ethylhexanol-1's numbering; its SRC-4 (registry identifiers) is not
+needed here, and SRC-8 is new.
+
+| id | source | locator | access / terms | used for |
+|---|---|---|---|---|
+| SRC-1 | US 4 684 750 A, G. Kessen, B. Cornils, W. Gick, E. Wiebus, J. Hibbel, H. Bach, W. Zgorzelski (Ruhrchemie AG), priority DE 3530839, 1985-08-29: Process for the production of 2-ethyl-hexanol, https://patents.google.com/patent/US4684750A/en | example: propene with an aqueous solution of about 400 mg Rh per litre and trisulfonated triphenylphosphine, 115-125 C, 50 bar CO/H2 1:1, about 30 min; crude 5.0 wt% isobutanal, 94.0 % n-butanal, 1.0 % higher boilers; n/iso column of 100 theoretical plates, "50 to 80 kPa" (absolute or gauge not stated), head 60-70 C, bottom 90-100 C, overhead 99.9 % isobutanal and 0.1 % n-butanal, bottoms 0.2 % isobutanal, 98.8 % n-butanal and 1.0 % butanols, aldols and higher boilers (re-read 2026-12-12) | read (Google Patents); patent, facts only | D-001, D-004, D-005 |
+| SRC-2 | US 4 523 036 A, B. Cornils et al. (Ruhrchemie AG), priority DE 3234701, 1982-09-18: Process for the preparation of aldehydes, https://patents.google.com/patent/US4523036 | 125 C, 5000 kPa; Rh 50-800 ppm in the aqueous solution; CO:H2 preferably 1:1; the crude separated uncooled and its dissolved olefin stripped by synthesis gas in countercurrent and returned; the cycle gas recycled by a compressor, part vented; the reaction heat heats the aldehyde distillation | read in #511 (Google Patents); patent, facts only | D-004, D-007 |
+| SRC-3 | US 4 148 830 A, R. L. Pruett, J. A. Smith (Union Carbide), priority 1975-03-07: Hydroformylation of olefins, https://patents.google.com/patent/US4148830A/en | homogeneous Rh with excess triphenylphosphine at low pressure, the products vaporised off the catalyst solution | read in #511; patent, facts only | D-001 (rejected alternative) |
+| SRC-5 | processes/propylene-pdh-1, processes/2-ethylhexanol-1, processes/trimethylolpropane-1 (this library) | the propylene grade (chemical grade with 0.5 mol% propane); the oxo section's design; the consumer's n-butanal feed (pure n-butanal, 0.610 kg/kg of TMP) | library | D-001, D-003, D-009 |
+| SRC-6 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (C. Bell, MIT) | the formation enthalpies, heats of vaporization and heat capacities of 2-ethylhexanol-1's SRC-6 for the components of this plant (propylene, propane, CO, hydrogen, nitrogen, n- and isobutanal, water, butyl butyrate); liquid densities of n-butanal at 391 K (703 kg/m3) and propylene at 298 K (506 kg/m3); the isobutanal vapour pressure behind D-005's head pressure | open-source packages queried in #511; single values, facts only, with their source; not open data (library ADR 0037) | materials, reactions, scripts/balance.py |
+| SRC-7 | Ullmann's Encyclopedia of Industrial Chemistry, "Butanals"; Cornils and Kuntz's reviews of the Ruhrchemie/Rhone-Poulenc process | - | not read (licensed); leads for the per-pass conversion, the rhodium losses and the merchant n-butanal grade | route lead only |
+| SRC-8 | DWSIM 9.0.5 (GPL-3.0), in cheme-as-code's Docker image | its NRTL package and compound data (n-butanal, 2-methylpropanal, n-hexyl acetate), its shortcut column (Fenske-Underwood-Gilliland) | open-source software, run here | D-005, D-008 |
+
+## D-001 Route, boundary and why a process of its own (2026-12-12)
+
+Issue #1735 asks for an LCI dataset of n-butanal, the main feed of trimethylolpropane-1 (0.610 kg
+per kg of TMP), and says no new route is needed: 2-ethylhexanol-1 already makes n-butanal in its
+n/iso column before the aldol step. The library offers, in order of preference:
+
+1. **A second flowsheet case of 2-ethylhexanol-1 with its own dataset** (ADR 0034,
+   `cheme assess lca --write --case <case>`). Rejected because it cannot express the product: in
+   core 1.17.0 a design case's dataset keeps the study's reference product, functional unit and
+   basis and changes only the stream states (core `case_dataset.py`, ADR 0045 of core: "the
+   reference product, the functional unit, the basis and the documentation are the study's");
+   a flowsheet case (`cases:`) carries no topology of its own, so a case cannot send C-102's
+   bottoms to a product terminal instead of the aldol step. Its dataset would still be "1 kg of
+   2-ethylhexanol", and its title "2-Ethylhexanol ..., case <case>". ammonium-nitrate-1's and
+   carbon-capture-1's files in `lca/datasets/` are hand-written Tier 1 datasets, not cases;
+   co2-electrolysis-bpm-1's two skid cases make the same product.
+2. **A small process of its own, the oxo section only** (chosen): this folder. It reuses
+   2-ethylhexanol-1's sourced design basis unchanged (feeds, reactor, conversions, splits,
+   purge, specifications, enthalpy data), so the n-butanal here is the n-butanal there, and
+   adds what a product of its own needs: a product terminal, the column simulated in DWSIM
+   (D-008) and the LCI with its allocation (D-009).
+3. **A new library mechanism** (an intermediate-product export of a process, a per-case
+   functional unit): not needed, and it would need an ADR.
+
+Route (as 2-ethylhexanol-1 D-001): the oxo route with the aqueous biphasic rhodium catalyst of
+Ruhrchemie (SRC-1, SRC-2), CH2=CHCH3 + CO + H2 -> n-butanal (and isobutanal); the n/iso split in
+one 100-plate column. The boundary is the plant gate: propylene and synthesis gas in, utilities
+from the site, the off-gas to the site's fuel gas, the decanted water to the site's treatment,
+n-butanal and isobutanal to storage.
+
+Rejected, as in 2-ethylhexanol-1: the low-pressure homogeneous Rh/triphenylphosphine oxo (Union
+Carbide, SRC-3), the alternative named in the issue as "LP oxo", which vaporises the products
+off the catalyst solution; its open patent gives no full train with a product split, and taking
+it would make this n-butanal differ from 2-ethylhexanol-1's for no sourced reason. The cobalt
+high-pressure oxo: no open source with process data read.
+
+The two plants stay separate projects with one design basis: a change to the oxo section of
+2-ethylhexanol-1 (its D-004) should be made here too. They are not one site: each buys its own
+propylene and synthesis gas, so their inventories add without double counting.
+
+## D-002 Capacity and operating hours (2026-12-12)
+
+120 kt/a of n-butanal into C-102 in 8000 h (15.0 t/h), ASSUMED: a normalisation basis for the
+inventory, of the order of 2-ethylhexanol-1's oxo section (17.2 t/h), not an owner figure. The
+rate specification `rate` sets the propylene for it; the product carries 15.0 t/h of n-butanal
+in 15.2 t/h of product (D-005).
+
+## D-003 Feeds (2026-12-12)
+
+As 2-ethylhexanol-1 D-003: propylene from propylene-pdh-1 at chemical grade with 0.5 mol%
+propane, pumped liquid at 5.2 MPa(a); synthesis gas H2/CO about 1:1, 2 % hydrogen-rich, with
+1 mol% inerts (nitrogen standing for methane, CO2 and argon), ASSUMED; no library process makes
+this grade, so it is an LCI gap (D-009). Demineralised water replaces the water the crude takes
+out of the catalyst phase. No hydrogen and no caustic: those are 2-ethylhexanol-1's downstream
+steps.
+
+## D-004 Hydroformylation and the oxo loop (2026-12-12)
+
+2-ethylhexanol-1 D-004 unchanged: R-101 at 5 MPa(a) and 393 K; per pass 90.0 % of the inlet
+propylene to aldehydes (ASSUMED), split 94.0 : 5.0 between n- and isobutanal as SRC-1's crude;
+0.5 % of the propylene to propane (ASSUMED); the heavies, 1.0 wt% of the crude, as butyl
+butyrate in a second step of the vessel (R102). The crude is separated uncooled (V-101, 4950
+kPa(a)), pumped (P-101) to the stripper C-101, where the fresh synthesis gas strips 99.5 % of
+the dissolved propylene and propane back to R-101; 5 % of the cycle gas is purged (X101).
+Every split is ASSUMED, the values of 2-ethylhexanol-1's flowsheet. The design specifications
+`syngas` (1.5 mol CO per mol propylene in R-101's feed) and `water` (1.0 wt% water in the
+stripped crude) are the same. Result: 221.7 kmol/h of aldehydes formed (n/iso 18.8 : 1 by
+mole), 99.3 % of the propylene fed; the rest leaves as propane and dissolved propylene with the
+purge and C-102's vent.
+
+## D-005 n/iso column and the product (2026-12-12)
+
+C-102 has 100 theoretical plates (SRC-1) and takes isobutanal overhead at SRC-1's 99.9 wt%
+(0.1 wt% n-butanal) and leaves n-butanal below with SRC-1's 0.2 wt% isobutanal. The bottoms are
+the product: **n-butanal 98.7 wt% with 0.2 wt% isobutanal and 1.1 wt% heavies** (SRC-1: 98.8,
+0.2 and 1.0 wt%; the model's heavies are 1.0 wt% of the crude, a little more of the bottoms
+without the isobutanal and the water). This is the stream 2-ethylhexanol-1 sends to its aldol
+step, which is what #1735 asks for. No rerun column: a merchant grade of 99.5 wt% or more would
+need one (a trial in DWSIM, n-butanal overhead at 110 kPa(a) and reflux 0.5, gave a 2.4 MW
+reboiler on MP steam, 0.16 kWh/kg), but no open source read gives the grade a consumer buys,
+and the library's consumer, trimethylolpropane-1, takes its n-butanal from US 3 183 274 A,
+whose example uses 98 % butyraldehyde (its SRC-1). The heavies stay in the product and are
+counted in it; the consumer link counts the n-butanal alone (D-009).
+
+Pressures: SRC-1 gives "50 to 80 kPa" and a head of 60-70 C. Isobutanal boils at 60-70 C at
+about 89-123 kPa (thermo's vapour pressures, SRC-6, checked 2026-12-12), so the pressure cannot be the head's
+absolute pressure together with those temperatures; it may be a gauge pressure or the column's
+pressure drop. The temperatures are taken as the governing fact: head 100 kPa(a) (337 K in
+DWSIM), bottom 170 kPa(a) (0.7 kPa per theoretical plate, ASSUMED; 366 K in DWSIM, inside
+SRC-1's 90-100 C). The column therefore needs no vacuum pump; its vent goes to the fuel gas
+header at 150 kPa(a). (2-ethylhexanol-1 D-004 takes 50 kPa(a) at a 338 K head; that pair is
+inconsistent by the same vapour pressures, which is a point for its own review.)
+
+Reflux: DWSIM's shortcut gives a minimum reflux of 63.6 and 36.5 minimum stages for these
+purities (D-008); at 1.1 times the minimum, 70 (ASSUMED factor, as 2-ethylhexanol-1), it needs
+84 theoretical stages, inside SRC-1's 100. (2-ethylhexanol-1's Underwood estimate at a constant
+relative volatility of 1.43 at 338 K gives 45.5; DWSIM's volatility over the column's 337-366 K
+is lower.)
+
+The crude's dissolved gases leave through C-102's vent and its water, carried overhead, is
+decanted from the reflux drum: only the organic phase is refluxed (as 2-ethylhexanol-1). The
+model takes both out ahead of the simulated column in the component split C102V (L-5), the vent
+and the water cooled to 313 K in the overhead (Q4).
+
+## D-006 Product coolers (2026-12-12)
+
+The isobutanal distillate (E-102) and the n-butanal bottoms (E-103) are cooled to 313 K for
+storage on cooling water (ASSUMED temperature, as 2-ethylhexanol-1's products).
+
+## D-007 Heat and power: every energy flow (2026-12-12)
+
+The oxo section's energy comes from `scripts/balance.py` (balance-output contract, library ADR
+0027), 2-ethylhexanol-1's script reduced to this plant, on the same basis: formation enthalpies
+at 298.15 K, constant liquid and ideal-gas heat capacities and heats of vaporization (SRC-6). The
+column and the coolers come from DWSIM (D-008).
+
+| stream | duty, kW | what |
+|---|---|---|
+| Q1 | 4829.8 | C-102's reboiler (DWSIM), covered by R-101's heat through its cooling register (SRC-2), so no steam |
+| Q18, Q17 | 2814.9, 30.8 | the rest of R-101's heat (7675.5 kW: hydroformylation 7644.7, heavies 30.8) to the trim cooler on cooling water |
+| Q5 | 6564.8 | C-102's condenser (DWSIM) |
+| Q4 | 12.4 | C-102's vent and decanted water cooled to 313 K in its overhead |
+| Q6, Q7 | 35.0, 511.0 | the isobutanal and n-butanal coolers (DWSIM) |
+| P1 | 17.8 | K-101 (isentropic 0.75, drive 0.95, ASSUMED) |
+| P6 | 2.4 | the crude pump P-101, 4950 to 5100 kPa(a) (efficiency 0.60, ASSUMED) |
+| P3 | 55.9 | the propylene feed pump from 1800 kPa(a) at the battery limit (ASSUMED) to 5200 kPa(a), 30.9 kW, and 25 kW for the reflux, product and effluent pumps (ASSUMED allowance) |
+
+Per kg of n-butanal product: no steam, 0.656 kWh to cooling water, 0.0050 kWh of electricity.
+R-101's heat at 393 K exceeds C-102's reboiler need at 366 K: the surplus goes to cooling water
+(raising low-pressure steam from it is an option of the next stage, as in 2-ethylhexanol-1).
+The water's boil-up and condensation in C-102 (about 0.1 MW, L-5) is not in DWSIM's column: it
+would move that heat from the trim cooler to the condenser, both on cooling water, so the
+plant's cooling water and steam are unchanged.
+
+## D-008 The DWSIM model (2026-12-12)
+
+`process/simulation.yaml`: DWSIM 9.0.5 simulates C-102 as a shortcut column (keys isobutanal and
+n-butanal, the product purities of D-005 as mole fractions, reflux 70, total condenser) and the
+coolers E-102 and E-103. The feed is the degassed and dried crude S17 with propagate's flow and
+composition at the stripper's temperature. The oxo section (M101 to K101), C102V and M501 are
+excluded: no property package of core covers the aqueous Rh crude with dissolved gases at
+5 MPa (L-2), and C102V has three outlets. The run converged (`process/simulation-run.json`);
+the plant's energy closure is 9e-7 kW.
+
+- **Property package.** NRTL, with DWSIM's own parameters where it has them and Raoult's law
+  otherwise. The recorded facts (polar, parameters not known, no liquid-liquid split, low
+  pressure) make core recommend UNIFAC, which the DWSIM route does not run; NRTL is the closest
+  package it runs. No substitution is recorded: `cheme.process-sim-method-not-recommended`
+  stays visible as an open review item, not an approved choice. The two butanals are isomers of
+  one functional group, so their mixture is close to ideal; the column's reflux and duties
+  rest on their vapour pressures.
+- **Heavies surrogate.** DWSIM has no butyl butyrate: n-hexyl acetate stands in (its isomer,
+  C8H16O2, normal boiling point 444.7 K against 438.1 K). It stays in the bottoms either way.
+- The coolers' outlet temperatures and the column's pressures are ASSUMED (D-005, D-006).
+
+## D-009 LCI and allocation (2026-12-12)
+
+Preliminary gate-to-gate inventory from the design case (`lca/lca.yaml`), per kg of n-butanal
+product (98.7 wt%). Mass allocation between n-butanal and isobutanal (95.14 : 4.86): the
+isomeric aldehydes of one hydroformylation, which here, unlike in 2-ethylhexanol-1, pass the
+same steps. The library hierarchy (docs/system-model.md section 2) gives no physical
+relationship (both liquids at 313 K, neither a fuel); the WBCSD price rule needs prices that are
+not sourced, so mass is taken and the deviation recorded in `lca.yaml`, as 2-ethylhexanol-1 and
+trimethylolpropane-1 do. The isobutanal is a co-product sold to storage, as in 2-ethylhexanol-1
+(where neopentyl-glycol-1 takes it).
+
+In the Atlas build: the propylene to propylene-pdh-1 and the make-up water as deionised water
+(`lca/mappings.yaml`); electricity, cooling water and the decanted water's treatment through
+the shared proxies. Gaps: the synthesis gas (no library producer of the 1:1 grade) and the
+off-gas to the site's fuel gas, the same gaps as 2-ethylhexanol-1.
+
+Consumer (2026-12-12): trimethylolpropane-1's n-butyraldehyde feed (`feed:BA`, which counts pure
+n-butanal) links to this dataset's `product:NBAL` with `content: {component: NBAL, fraction:
+0.987182}` (ADR 0043): 1.013 kg of product per kg of n-butanal counted, the heavies and the
+isobutanal bought with it.
+
+Open inputs (not inventoried, not cut off): the rhodium lost from the catalyst phase (R-101
+holds about 33 kg) and the TPPTS make-up. No open source read here gives their rates; a
+precious-metal catalyst is never cut off.
+
+## Core features used and limits
+
+Used: design specifications with component separators and tear streams (core ADRs 0060, 0070),
+conversion steps, the balance-output contract of library ADR 0027, `process simulate` with
+excluded steps, `process build`, `assess lca`.
+
+- **L-1** No kinetics or reactor model: the conversions are specifications (D-004), so the n/iso
+  selectivity of the Rh/TPPTS catalyst is the source's, not predicted; no thermal screening
+  applies to continuous conversion steps.
+- **L-2** No property package of core covers the aldehyde and water liquids with the oxo gas at
+  5 MPa: the oxo section's duties come from `scripts/balance.py` on constant heat capacities,
+  and the dissolved gases' heat of solution and solubility (the V101 and C101 splits) are not
+  modelled.
+- **L-3** The aqueous catalyst phase is not a stream: R-101/V-101 hold it internally and only
+  its make-up water is a feed.
+- **L-4** The heavies are lumped as butyl butyrate (in DWSIM as n-hexyl acetate); the
+  isobutanal's and n-butanal's aldols, the butanols and the acetals are not modelled.
+- **L-5** C-102's vent and its decanter are a component split ahead of the simulated column
+  (C102V), since the shortcut column has no decanter and NRTL here no liquid-liquid split; the
+  water's boil-up in the column is not in its duties (D-007). The column is a shortcut model,
+  not a rigorous 100-plate column.
