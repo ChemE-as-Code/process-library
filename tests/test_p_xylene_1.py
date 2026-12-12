@@ -9,7 +9,9 @@ DESIGN.md, process.yaml and lca/ are checked against them:
   streams; the plant's mass balance closes as stated;
 - the hydrogen loop is at the stated H2/hydrocarbon ratio and the adsorber at the stated
   desorbent/feed ratio;
-- the LCI allocates by energy, links btx-1 and hydrogen-1 and keeps the desorbent a gap;
+- the pressurised splitter's condenser reboils the raffinate column (heat integration);
+- the LCI allocates by energy, links btx-1 and hydrogen-1, and the desorbent through the shared
+  estimate proxy; the toluene cut is its own registry grade;
 - the consumers terephthalic-acid-1 and phthalic-anhydride-1 link to this dataset;
 - the registry, coverage, benchmarks and REFERENCE.md name the entry; it is public with
   CC-BY-4.0 and requires cheme-as-code 1.17.
@@ -90,12 +92,12 @@ def test_product_grades(streams, mw):
     assert _wt(streams, mw, "S17", "PX") >= 0.997
     assert _wt(streams, mw, "S17", "PX") == pytest.approx(0.9976, abs=2e-4)
     assert _wt(streams, mw, "S6", "OX") >= 0.98
-    assert _wt(streams, mw, "S6", "OX") == pytest.approx(0.9929, abs=5e-4)
+    assert _wt(streams, mw, "S6", "OX") == pytest.approx(0.9927, abs=5e-4)
     assert _wt(streams, mw, "S55", "BZ") == pytest.approx(0.9991, abs=5e-4)
 
 
 @pytest.mark.parametrize(("sid", "per_kg"), [
-    ("S1", 2.01), ("S31", 0.0259), ("S6", 0.429), ("S55", 0.367),
+    ("S1", 2.01), ("S31", 0.0165), ("S6", 0.429), ("S55", 0.367),
 ])
 def test_specific_consumptions_as_stated(streams, sid, per_kg):
     """process.yaml and DESIGN.md: per kg of p-xylene (S17)."""
@@ -104,38 +106,60 @@ def test_specific_consumptions_as_stated(streams, sid, per_kg):
 
 def test_rates_and_xylene_yield(streams, mw):
     """process.yaml: 11.6 t/h p-xylene, 5.0 t/h o-xylene; 95 % of the fresh xylenes."""
-    assert _flow(streams, "S17") == pytest.approx(11578, rel=2e-3)
-    assert _flow(streams, "S6") == pytest.approx(4963, rel=2e-3)
+    assert _flow(streams, "S17") == pytest.approx(11588, rel=2e-3)
+    assert _flow(streams, "S6") == pytest.approx(4966, rel=2e-3)
     fresh = sum(_kg(streams["S1"], mw)[c] for c in ("PX", "MX", "OX"))
     made = _kg(streams["S17"], mw)["PX"] + _kg(streams["S6"], mw)["OX"]
     assert made / fresh == pytest.approx(0.952, abs=0.003)
 
 
 def test_plant_mass_balance_as_stated(streams):
-    """D-011 and process.yaml: the plant closes within 8 kg/h (0.04 %)."""
+    """D-011 and process.yaml: the plant closes within 7 kg/h (0.03 %)."""
     feeds = sum(_flow(streams, s) for s in ("S1", "S31", "S24"))
-    products = sum(_flow(streams, s) for s in ("S17", "S6", "S55", "S57", "S8", "S42", "S50"))
+    products = sum(_flow(streams, s) for s in ("S17", "S6", "S55", "S57", "S8", "S25", "S42", "S50"))
     assert abs(products - feeds) < 10.0
     assert abs(products - feeds) / feeds < 5e-4
 
 
 def test_hydrogen_loop(streams, mw):
-    """D-004: H2/hydrocarbon about 4.2 at the reactor inlet; 37 % of the make-up consumed."""
+    """D-004: H2/hydrocarbon about 3.9 at the reactor inlet (4.0 without benzene); 59 % of the
+    make-up consumed, the purge about 40 % (US 6,323,382 B1's conventional share)."""
     n = _kmol(streams["S35"], mw)
-    assert n["H2"] / sum(n.get(c, 0.0) for c in AROMATICS) == pytest.approx(4.2, abs=0.1)
+    assert n["H2"] / sum(n.get(c, 0.0) for c in AROMATICS) == pytest.approx(3.9, abs=0.1)
+    assert n["H2"] / sum(n.get(c, 0.0) for c in AROMATICS if c != "BZ") == pytest.approx(4.0, abs=0.1)
     consumed = (_kmol(streams["S35"], mw)["EB"] - _kmol(streams["S36"], mw)["EB"]) * mw["H2"]
-    assert consumed / _flow(streams, "S31") == pytest.approx(0.37, abs=0.01)
+    assert consumed / _flow(streams, "S31") == pytest.approx(0.59, abs=0.01)
     assert consumed / _kmol(streams["S35"], mw)["EB"] / mw["H2"] == pytest.approx(0.75, abs=1e-3)
+    purged = _kg(streams["S42"], mw)["H2"]
+    assert purged / _flow(streams, "S31") == pytest.approx(0.40, abs=0.02)
+
+
+def test_heat_integration(sheet):
+    """D-012: C-103's condenser reboils C-202 (no utility on either), C-202 on no steam, E-201
+    on cooling water; the condenser and reboiler duties match within core's 5 %."""
+    sim = _load("process/simulation.yaml")
+    assert sim["specs"]["C202"]["heat_integration"]["condenser_of"] == "C103"
+    energy = {s["id"]: s for s in sheet["streams"] if s.get("kind") == "energy"}
+    to_reb = {s["to"] for s in energy.values()}
+    from_ = {s["from"] for s in energy.values()}
+    assert "C202.reb" not in to_reb and "C103.cond" not in from_
+    assert energy["Q202"]["to"] == "CW.e201"
+    hps = next(f for f in sheet["feeds"] if f["id"] == "HPS")
+    assert {p["id"] for p in hps["ports"]} == {"c103", "c201", "c401"}
 
 
 def test_desorbent_ratio_and_drum(streams):
-    """D-006: desorbent/feed 1.19 by mass at the adsorber; the drum's make-up balances it."""
+    """D-006, D-011: desorbent/feed 1.19 by mass at the adsorber; the drum closes within 0.01 %
+    (the rigorous columns' closure), after the rerun has taken the C9 aromatics off."""
     assert _flow(streams, "S12") / _flow(streams, "S11") == pytest.approx(1.19, abs=0.01)
-    assert _flow(streams, "S23") + _flow(streams, "S24") == pytest.approx(_flow(streams, "S12"), abs=1.5)
+    assert _flow(streams, "S23B") + _flow(streams, "S24") == pytest.approx(_flow(streams, "S12"), rel=1e-4)
+    assert _flow(streams, "S23") - _flow(streams, "S23B") == pytest.approx(_flow(streams, "S25"), abs=1e-3)
+    assert _flow(streams, "S25") == pytest.approx(1.2, abs=0.05)
 
 
 def test_lci_energy_allocation_and_links():
-    """D-013: energy allocation, mass compared; btx-1 and hydrogen-1 linked, desorbent a gap."""
+    """D-013: energy allocation, mass compared; btx-1 and hydrogen-1 linked; the desorbent a gap
+    of the study (no background), linked in the Atlas by the shared estimate proxy."""
     lca = _load("lca/lca.yaml")
     assert lca["functional_unit"]["product"] == "PX"
     assert lca["allocation"]["method"] == "energy"
@@ -146,7 +170,16 @@ def test_lci_energy_allocation_and_links():
     assert maps["feed:H2MU"]["dataset"] == {"path": "processes/hydrogen-1/lca/dataset.yaml", "product": "product:H2"}
     assert "feed:DESMU" not in maps
     assert "feed:DESMU" in (PROCESS / "lca" / "gaps.csv").read_text(encoding="utf-8")
-    assert "energy (PX 48.0%" in (PROCESS / "lca" / "results.md").read_text(encoding="utf-8")
+    shared = _load("lci/mappings.yaml", KIT)
+    assert shared["technosphere"]["1-4-diethylbenzene"]["proxy"] == "1-4-diethylbenzene"
+    proxy = shared["proxies"]["1-4-diethylbenzene"]
+    assert proxy["basis"] == "stoichiometric"
+    assert sum(i["amount"] for i in proxy["inputs"]) == pytest.approx(1.0, abs=1e-3)
+    assert {i["dataset"]["path"] for i in proxy["inputs"]} == {
+        "processes/ethylbenzene-1/lca/dataset.yaml", "processes/ethylene-1/lca/dataset.yaml"}
+    chemistry = _load("process.yaml")["chemistry"]["outputs"]
+    assert next(o for o in chemistry if o["inventory_key"] == "product:TOL")["chemical"] == "toluene/rich-cut"
+    assert "energy (PX 48.7%" in (PROCESS / "lca" / "results.md").read_text(encoding="utf-8")
     assert _load("process.yaml")["lca"]["source"] == "auto"
 
 

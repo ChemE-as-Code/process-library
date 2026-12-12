@@ -206,17 +206,18 @@ datasets:
       lab-benzene-consumption: {expression: feed:BZF / product:LAB, per: product:LAB, reference: shokri-2022-lab-detal-benzene, out_of_range_reason: "0.333 against the review's 0.33: the C12 surrogate's higher molar mass lowers benzene per kg of LAB, the ASSUMED dialkylate raises it (D-004, D-016)"}
       lab-specific-electricity: {expression: feed:POWER / product:LAB, per: product:LAB, reference: shokri-2022-lab-detal-electricity, out_of_range_reason: "208 kWh/t against the review's 281: the flowsheet counts the recycle compressor and two feed pumps only; vacuum, reflux and transfer pumps, air coolers and the adsorber's desorbent loop are not counted (D-012, open item O-05)"}
   # processes/p-xylene-1 DESIGN.md D-012, D-013: the flowsheet-derived dataset (DWSIM balance).
-  # The BREF's BB3 ranges cover the same three steps; the design has no heat integration and
-  # counts only the pumps and the recycle compressor as power, so both KPIs sit outside.
+  # The BREF's BB3 ranges cover the same three steps. Total energy: inside the range since the
+  # heat integration of D-012 (a pressurised splitter reboils the raffinate column; about 3200
+  # kWh/t before it, 2550 after). Electricity: the design counts only the pumps and the recycle
+  # compressor, so it sits below.
   - process: p-xylene-1
     dataset: para-xylene-and-ortho-xylene-from-mixed-xylenes-xylene-loop-with-adsorptive-separation-and-isomerisation
-    conditions: {technology: "xylene splitter and o-xylene column, simulated-moving-bed adsorption with p-diethylbenzene desorbent, isomerisation with ethylbenzene dealkylation; no heat integration", basis: conceptual design (flowsheet solved by DWSIM)}
+    conditions: {technology: "atmospheric and pressurised xylene splitters (one condenser-reboiler with the raffinate column) and o-xylene column, simulated-moving-bed adsorption with p-diethylbenzene desorbent, isomerisation with ethylbenzene dealkylation", basis: conceptual design (flowsheet solved by DWSIM)}
     kpis:
       xylene-loop-total-energy:
         expression: (feed:POWER + feed:FUEL + feed:HPS + feed:MPS + feed:LPS) / (product:PX + product:OX)
         reference: bref-lvoc-xylene-units-energy
-        out_of_range_reason: "About 3200 kWh/t against the BREF's 1757 to 2854: every reboiler is on steam and every condenser on cooling water (p-xylene-1 D-012); real loops reboil the extract and raffinate columns with the splitter overhead (21.5 MW rejected here), which would bring the steam well inside the range."
       xylene-loop-electricity:
         expression: feed:POWER / (product:PX + product:OX)
         reference: bref-lvoc-xylene-units-electricity
-        out_of_range_reason: "About 47 kWh/t against the BREF's 292 to 320: the flowsheet counts the recycle compressor and three pumps only; the adsorber's pump-around and rotary valve, reflux and bottoms pumps, air coolers and the heater's fans are a cut-off without an amount (p-xylene-1 D-010, lca/lca.yaml)."
+        out_of_range_reason: "About 53 kWh/t against the BREF's 292 to 320: the flowsheet counts the recycle compressor and four pumps only; the adsorber's pump-around and rotary valve, reflux and bottoms pumps, air coolers and the heater's fans are a cut-off without an amount (p-xylene-1 D-010, lca/lca.yaml)."
