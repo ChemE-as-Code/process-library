@@ -44,8 +44,8 @@ Headline numbers and their caveats:
   (L-5).
 - The LCI allocates by energy (LHV) between 2-ethylhexanol, isobutanal and the off-gas exported
   to the site's fuel gas; the synthesis gas has no library producer and links to a
-  stoichiometric estimate from natural gas and CO2 that omits the reforming energy (low, ADR
-  0039); the rhodium lost is a consumable at an open upper bound, the TPPTS make-up a cut-off,
+  stoichiometric estimate from natural gas and CO2 with the reforming heat as fired natural gas
+  (a lower bound, ADR 0039); the rhodium lost is a consumable at an open upper bound, the TPPTS make-up a cut-off,
   the hydrogenation catalysts open inputs (D-010).
 - The isobutanal co-product has its first library consumer in neopentyl-glycol-1, which links
   its isobutyraldehyde feed to this dataset's product:IBAL (D-010).

@@ -44,7 +44,7 @@ cutoff:
     the flowsheet carries; the breathing of the aldehyde tanks (nitrogen-blanketed, vented to the fuel
     gas, ASSUMED) is not estimated (D-009).
 uuid: 53644cac-a50f-5597-b8cf-275c761da1d3
-version: 0.2.0
+version: 0.2.1
 geography:
   description: Generic site with propylene and synthesis gas supply, not chosen (GLO); one design case
 time:
@@ -105,10 +105,12 @@ exchanges:
   link:
     source: flowsheet stream S2, 0.462 kg/kg (D-003, D-004)
     missing: 'linked in the Atlas LCI to the estimate proxy synthesis-gas-h2-co-1-1 (lca/mappings.yaml,
-      library ADR 0039): methane and CO2 by CH4 + CO2 -> 2 CO + 2 H2, without the reforming energy, so
-      low (D-009). No library process makes a 1:1 H2/CO synthesis gas (acetylene-1''s is H2-rich, about
-      2:1). Connect to: synthesis gas H2/CO 1:1 from steam reforming with CO2 import, partial oxidation
-      of natural gas or residue, or a steam-reformer syngas adjusted in a cold box, per kg'
+      library ADR 0039): methane and CO2 by CH4 + CO2 -> 2 CO + 2 H2 and the reforming heat at the reaction
+      enthalpy (4.1185 MJ/kg) as fired natural-gas heat; without the gas plant''s compression, CO2 removal
+      and further losses, so a lower bound (D-009). No library process makes a 1:1 H2/CO synthesis gas
+      (acetylene-1''s is H2-rich, about 2:1). Connect to: synthesis gas H2/CO 1:1 from steam reforming
+      with CO2 import, partial oxidation of natural gas or residue, or a steam-reformer syngas adjusted
+      in a cold box, per kg'
   streams:
   - S2
   source: flowsheet stream S2, 0.462 kg/kg (D-003, D-004)
@@ -378,8 +380,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:bff504a3b70df3b30d008e2eadc68f0dd8a614f2480222914df7896f549665d5
-    lca/lca.yaml: sha256:bb247503d5902460b702846431736c842a273a3c6ea495b9cebb71ece3e10aa1
-    process.yaml: sha256:cad6eb33d6c19f1d55ae683b626999b4f87510af139b09e35f39570b1fc5a1ea
+    lca/lca.yaml: sha256:19ff1cf80464cdb99f0b0aadd066c135f2ec516f0d97c0b45203f7036d3e8226
+    process.yaml: sha256:d075f43981550879d3f7bb06e1640996f9da27cf1508f3075f465e165afdbbff
     process/flowsheet.yaml: sha256:1943baba94e1df81a9a7ed58e674cf8dd0fbb8f8e255fdf2295f0ce06b665ae1
     process/materials.yaml: sha256:020c49670365c5278045d834dab33e11a0eff0e651939e14f82a142a78dc0730
     process/simulation.yaml: sha256:c27b39ebc46d0850b9060ef238f03229eb3b2fc80175a77eb111104f24e1fb20

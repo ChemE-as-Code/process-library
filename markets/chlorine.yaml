@@ -11,11 +11,11 @@
 #
 # Routes: membrane-cell is chlor-alkali-1 (bipolar membrane cells, Atlas). diaphragm-cell and
 # other-processes have no Atlas process and are stated gaps, exported unlinked with their share:
-# the shares are never renormalised over the membrane route. Other regions: Japan (all membrane
-# cells since 1999, AGC's entry in the MoE-backed JPRSI technology list), India (Toxics Link 2012,
-# data of July 2011) and the United States (planned: about half diaphragm cells, Olin's petition
-# to the EPA). China has no market: the China Chlor-Alkali Industry Association's shares by cell
-# process were found only in market-research relays, not in a publication of the association.
+# the shares are never renormalised over the membrane route. Other regions: China (2013 capacity,
+# the Ministry of Environmental Protection's notes to the chlor-alkali emission standard), Japan
+# (all membrane cells since 1999, AGC's entry in the MoE-backed JPRSI technology list), India
+# (Toxics Link 2012, data of July 2011) and the United States (planned: about half diaphragm
+# cells, Olin's petition to the EPA).
 schema: cheme-as-code/markets/v1
 
 markets:
@@ -210,6 +210,66 @@ markets:
           locator: "p. 21, table January 2026 capacities, row The Netherlands Total"
           accessed: "2026-12-12"
     excluded: *excluded
+
+  - product: chlorine
+    region: CN
+    layer: production-mix
+    title: Chlorine, production mix of China (by cell process)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: capacity
+      year: 2013
+      note: >-
+        Caustic soda capacity by cell process, from the government's compilation notes to the
+        chlor-alkali emission standard; the cells make chlorine and caustic soda in a fixed ratio,
+        so the shares stand for chlorine. An old statistic: the diaphragm share has fallen since
+        (diaphragm cells were listed for elimination by 2015), so the diaphragm gap is an upper
+        bound for later years. No newer open, non-market-research statistic was found.
+    suppliers:
+      - process: chlor-alkali-1
+        technology: membrane-cell
+        share:
+          value: 0.95013
+          status: calculated
+          source: >-
+            Ministry of Environmental Protection of China (now Ministry of Ecology and Environment),
+            《氯碱工业污染物排放标准》（征求意见稿）编制说明 (Compilation notes to the draft emission
+            standard of pollutants for the chlor-alkali industry), Appendix 3, April 2014. Calculated: membrane capacity 3,658 divided by the total 3,850 (x 10^4 t/a),
+            rounded to five decimals.
+          url: https://www.mee.gov.cn/gkml/hbb/bgth/201404/W020140421581082929596.pdf
+          locator: >-
+            Section 2.1.2 (1) 烧碱工业现状, PDF p. 4: 2013 caustic soda capacity 3,850 x 10^4 t, of
+            which ion-exchange membrane 3,658 x 10^4 t/a (95 %) and diaphragm 192 x 10^4 t/a (5 %);
+            mercury cells were phased out in the early 2000s. Verified against the original on
+            2026-12-12.
+          accessed: "2026-12-12"
+      - technology: diaphragm-cell
+        gap: >-
+          Diaphragm-cell chlor-alkali electrolysis: no Atlas process (chlor-alkali-1 is a
+          membrane-cell plant). Add a diaphragm-cell process to cover this route.
+        share:
+          value: 0.04987
+          status: calculated
+          source: >-
+            Ministry of Environmental Protection of China (now Ministry of Ecology and Environment),
+            《氯碱工业污染物排放标准》（征求意见稿）编制说明 (Compilation notes to the draft emission
+            standard of pollutants for the chlor-alkali industry), Appendix 3, April 2014. Calculated: diaphragm capacity 192 divided by the total 3,850 (x 10^4 t/a),
+            rounded to five decimals.
+          url: https://www.mee.gov.cn/gkml/hbb/bgth/201404/W020140421581082929596.pdf
+          locator: >-
+            Section 2.1.2 (1) 烧碱工业现状, PDF p. 4: 2013 caustic soda capacity 3,850 x 10^4 t, of
+            which ion-exchange membrane 3,658 x 10^4 t/a (95 %) and diaphragm 192 x 10^4 t/a (5 %);
+            mercury cells were phased out in the early 2000s. Verified against the original on
+            2026-12-12.
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read; most chlorine is used on or next to the site that makes it (by pipeline), and a leg is added with a cited distance."
+      - "The co-products of the routes (caustic soda, hydrogen): allocated in each supplier's dataset, not in the market."
 
   - product: chlorine
     region: JP

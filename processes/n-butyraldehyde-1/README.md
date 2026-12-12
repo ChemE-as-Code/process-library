@@ -45,8 +45,8 @@ Headline numbers and their caveats:
   DWSIM route does not run (D-008).
 - The LCI allocates by energy (LHV) between n-butanal, isobutanal and the off-gas exported to
   the site's fuel gas (93.22 : 4.75 : 2.03). The synthesis gas has no library producer and links
-  to a stoichiometric estimate from natural gas and CO2 that omits the reforming energy (low,
-  ADR 0039); the rhodium lost is counted at an open upper bound (< 1 ppb, a secondary source),
+  to a stoichiometric estimate from natural gas and CO2 with the reforming heat as fired natural
+  gas (a lower bound, ADR 0039); the rhodium lost is counted at an open upper bound (< 1 ppb, a secondary source),
   the TPPTS make-up is an unsourced cut-off (D-009).
 - trimethylolpropane-1 links its n-butyraldehyde feed to this dataset's `product:NBAL`, counting
   the n-butanal content (D-009).

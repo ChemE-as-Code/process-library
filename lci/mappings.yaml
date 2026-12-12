@@ -628,23 +628,28 @@ proxies:
       (registry molar masses, IUPAC 2021), so 0.267152 kg CH4 and 0.732848 kg CO2 make 1 kg of
       the 1:1 gas. The background counts natural gas by volume (natural-gas-m3), which the
       build's mass check cannot take, so the basis is declared non-mass; the methane enters as
-      0.267152 / 0.7175 = 0.372337 m3 (the density of the natural-gas-kg unit proxy).
+      0.267152 / 0.7175 = 0.372337 m3 (the density of the natural-gas-kg unit proxy). The
+      reforming heat enters as energy (MJ of fired heat delivered), which a mass basis could not
+      hold either.
     inputs:
       - {use: natural-gas-m3, amount: 0.372337, source: "0.267152 kg CH4 per kg of 1:1 gas by the reaction, at 0.7175 kg/m3 (methane at 0 degC and 1.01325 bar, chemicals/chemicals.yaml, NIST SRD 69), as natural-gas-kg converts it. ASSUMED pure methane and that the background's m3 is at 0 degC (natural-gas-kg's TODO)"}
       - {dataset: {path: processes/carbon-capture-1/lca/datasets/co2-conditioning-ammonia-stripper-vent.yaml, product: "product:CO2"}, amount: 0.732848, source: "44.009 / 60.052 kg CO2 per kg of 1:1 gas by the reaction (registry molar masses); carbon-capture-1's high-purity dataset, the by-product CO2 of an ammonia plant's stripper vent conditioned to 99.95 mol% (it carries only its conditioning, system-model section 2, step 4), kg for kg. Its compression to 15.3 MPa is more than a reformer at 2 to 3 MPa needs (a small overcount)"}
+      - {use: heat-natural-gas-furnace, amount: 4.1185, source: "The reforming heat: the standard reaction enthalpy +247.32 kJ/mol (formation enthalpies CH4 -74.873 kJ/mol, NIST-JANAF; CO2 -393.51 and CO -110.53 kJ/mol, CODATA 1989) per 60.052 g of 2 CO + 2 H2 (registry molar masses) = 4.1185 MJ per kg of gas, delivered as fired heat from natural gas, the way the library counts its fired heaters (heat-natural-gas, hda-1). The furnace efficiency and the combustion CO2 are those of the background activity (heat delivered per MJ, combustion emissions included), as for every heat-natural-gas exchange; ASSUMED that the reformer furnace with its convection-section heat recovery reaches that efficiency. The reaction enthalpy at 25 degC is the duty with all sensible heat of feed and product recovered (Hess's law), so it is a lower bound of the fired duty"}
     source: >-
       Estimate of the 1:1 H2/CO synthesis gas of the oxo process from methane and CO2, by the net
       reaction any route from these two to a 1:1 gas without by-products has: steam reforming
       with CO2 import and reverse shift, or dry reforming (CH4 + H2O -> CO + 3 H2 plus
       CO2 + H2 -> CO + H2O). The route is ASSUMED: oxo gas is also made by partial oxidation of
-      natural gas or residue with a cold box, whose net reaction differs. Not counted: the
-      reforming heat, about 4.12 MJ per kg of gas from the reaction enthalpy alone (+247.3 kJ/mol
-      from the standard formation enthalpies of CH4 -74.873 kJ/mol, NIST-JANAF, and CO2 -393.51
-      and CO -110.53 kJ/mol, CODATA 1989), at least 0.082 kg of methane fired per kg of gas
-      (0.226 kg of fossil CO2) at the registry's LHV 50.01 MJ/kg before any furnace loss; the
-      feed preheat, compression, CO2 removal and recycle, losses and transport. So the proxy is
-      low by at least that amount: an estimate, never a design value. Used by n-butyraldehyde-1
-      and 2-ethylhexanol-1 for feed:SYN (their DESIGN.md D-009 and D-010).
+      natural gas or residue with a cold box, whose net reaction differs. Counted: the
+      reactants and the reforming heat at the reaction enthalpy (4.1185 MJ per kg of gas, fired
+      natural gas in the background's furnace; at the registry's LHV 50.01 MJ/kg that is at
+      least 0.082 kg of methane and 0.226 kg of fossil CO2 per kg of gas). Not counted: heat
+      lost beyond the background furnace's own losses (unrecovered sensible heat, the radiant
+      section's share not recovered in the convection section), steam export, compression, CO2
+      removal and recycle, and transport. So the proxy is a lower bound: an estimate, never a
+      design value. The heat is a background input, so the Atlas-foreground reference impact of
+      build_lci --previous does not show it; a background-linked install counts it. Used by
+      n-butyraldehyde-1 and 2-ethylhexanol-1 for feed:SYN (their DESIGN.md D-009 and D-010).
 
 # Flows the cut-off model leaves out of the producer's system (docs/system-model.md, "Wastes and
 # recyclables"): material sent to recycling leaves burden-free, the recycler carries the

@@ -9,7 +9,8 @@
 # LCI (scripts/build_lci.py) lca/mappings.yaml links the propylene to propylene-pdh-1, the
 # hydrogen to hydrogen-1, the caustic soda to chlor-alkali-1, the make-up water to deionised
 # water, the MP steam as heat, the synthesis gas (no library producer of a 1:1 H2/CO gas) to
-# the shared estimate proxy synthesis-gas-h2-co-1-1 (without the reforming energy, D-010) and
+# the shared estimate proxy synthesis-gas-h2-co-1-1 (with the reforming heat as fired natural
+# gas, a lower bound, D-010) and
 # the rhodium consumable to rhodium, and the shared lci/mappings.yaml links electricity,
 # cooling water and the effluent's treatment through its proxies; there the light ends and
 # heavies to the site's fuel stay gaps. The off-gas to the site's fuel gas is a co-product
@@ -68,7 +69,7 @@ flows:
     missing: "linked to processes/propylene-pdh-1 (lca/mappings.yaml): chemical-grade propylene with 0.5 mol% propane, kg for kg"
     source: "flowsheet stream S1, 0.713 kg/kg (D-003, D-004)"
   - key: feed:SYN
-    missing: "linked in the Atlas LCI to the estimate proxy synthesis-gas-h2-co-1-1 (lca/mappings.yaml, library ADR 0039): methane and CO2 by CH4 + CO2 -> 2 CO + 2 H2, without the reforming energy, so low (D-010). No library process makes a 1:1 H2/CO synthesis gas (acetylene-1's is H2-rich, about 2:1). Connect to: synthesis gas H2/CO 1:1 from steam reforming with CO2 import, partial oxidation of natural gas or residue, or a steam-reformer syngas adjusted in a cold box, per kg"
+    missing: "linked in the Atlas LCI to the estimate proxy synthesis-gas-h2-co-1-1 (lca/mappings.yaml, library ADR 0039): methane and CO2 by CH4 + CO2 -> 2 CO + 2 H2 and the reforming heat at the reaction enthalpy (4.1185 MJ/kg) as fired natural-gas heat; without the gas plant's compression, CO2 removal and further losses, so a lower bound (D-010). No library process makes a 1:1 H2/CO synthesis gas (acetylene-1's is H2-rich, about 2:1). Connect to: synthesis gas H2/CO 1:1 from steam reforming with CO2 import, partial oxidation of natural gas or residue, or a steam-reformer syngas adjusted in a cold box, per kg"
     source: "flowsheet stream S2, 0.530 kg/kg (D-003, D-004)"
   - key: feed:H2F
     missing: "linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen 99.9 mol% by steam methane reforming and PSA"
@@ -125,7 +126,7 @@ operation:
   life_years: 20
   source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
 dataset:
-  version: 0.2.0   # 0.2.0: energy allocation with the off-gas as a co-product, rhodium consumable, C-102 at 100-170 kPa(a) (D-010 amendment)
+  version: 0.2.1   # 0.2.1: the synthesis gas proxy counts the reforming heat; 0.2.0: energy allocation with the off-gas as a co-product, rhodium consumable, C-102 at 100-170 kPa(a) (D-010 amendment)
   classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
   modelling: {principle: attributional}
   geography: {description: "Generic site with propylene, synthesis gas, hydrogen and steam supply, not chosen (GLO); one design case"}
