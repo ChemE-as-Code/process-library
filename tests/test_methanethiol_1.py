@@ -140,6 +140,12 @@ def test_lci_links_and_purge():
     assert _load("process.yaml")["lca"]["source"] == "auto"
 
 
+def test_consumer_dl_methionine_links_this_dataset():
+    """D-015: dl-methionine-1 takes its methyl mercaptan from this dataset."""
+    maps = yaml.safe_load((KIT / "processes" / "dl-methionine-1" / "lca" / "mappings.yaml").read_text(encoding="utf-8"))["exchanges"]
+    assert maps["feed:MESHF"]["dataset"] == {"path": "processes/methanethiol-1/lca/dataset.yaml", "product": "product:MESH"}
+
+
 def test_registry_coverage_benchmarks_and_reference():
     chems = {c["slug"] for c in yaml.safe_load((KIT / "chemicals" / "chemicals.yaml").read_text(encoding="utf-8"))["chemicals"]}
     assert {"methanethiol", "hydrogen-sulfide", "sulfur", "dimethyl-sulfide", "dimethyl-ether", "carbonyl-sulfide", "chilled-water"} <= chems
