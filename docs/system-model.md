@@ -27,6 +27,12 @@ below and records, per dataset, which rule was used and why.
   substitution`) is a labelled variant named `cheme-as-code-atlas-<version>-substitution`. It
   adds avoided-burden credits (today: the end-of-life recycling credits of ASU-1) and nothing
   else. It is never mixed into the default build. An APOS variant is not built yet (#51).
+- **The open background variant** (`build_lci.py --background open`, ADR 0052) is a separate
+  database too, `cheme-as-code-atlas-<version>-open`, with the same cut-off rules: every input
+  links inside it, to the `open:` target of its technosphere entry (an Atlas market or product, a
+  proxy, or an open background activity of `lci/open/`), at build time; an entry without one is
+  a gap of link `open`. It is installed without a background database
+  ([background data](background.md), [LCI export](lci.md)).
 
 ## 2. Multi-functionality
 
@@ -226,7 +232,7 @@ Two published chemical LCI databases show what users expect from the documentati
 | practice | Atlas |
 |---|---|
 | one public, versioned methodology document | this page, methodology version in every build |
-| one system model per database, variants as separate databases | cut-off default; substitution variant with its own name (section 1) |
+| one system model per database, variants as separate databases | cut-off default; substitution variant and open background variant with their own names (section 1) |
 | change report per release | `build_lci.py --previous`: exchanges, and a GWP100 delta on the Atlas foreground without background (`lci/README.md`, Change reports; [governance.md](governance.md)) |
 | external critical review of the methodology | planned: the review procedure in [governance.md](governance.md) |
 | mass and elemental balances per technology dataset | from the flowsheet for engineered processes; to be checked by the build (follow-up) |

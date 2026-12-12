@@ -90,7 +90,8 @@ needs an open target too.
 
 ## 2. Two profiles of one database
 
-*Planned (#1755).* The foreground stays one database. What changes between profiles is only the
+*Decided in [ADR 0052](adr/0052-open-background-profile-as-a-build-variant.md), first part built
+(#1755).* The foreground stays one set of datasets. What changes between profiles is only the
 link target of each mapping key:
 
 | profile | technosphere links | elementary flows | who can compute it |
@@ -98,16 +99,20 @@ link target of each mapping key:
 | `ecoinvent` (today's behaviour) | background names as in section 1, Atlas first with `prefer_atlas` | biosphere3 UUIDs | users holding a licence |
 | `open` | Atlas datasets, Atlas markets and open background datasets only | an open flow list with a crosswalk to biosphere3 (section 5) | anyone |
 
-- **Selection.** Each `technosphere:` entry gets an open target beside its background name (the
-  provider profiles of ChemE-as-Code/core#14). The installer and the build take the profile as a
-  parameter. Which profile is the default, and how a missing open target is handled, is decided
-  in an ADR with the implementation.
+- **Selection.** Each `technosphere:` entry gets an `open:` target beside its background name (the
+  provider profiles of ChemE-as-Code/core#14). The profile is a build variant (`build_lci.py
+  --background open`, database `cheme-as-code-atlas-<version>-open`), not an install option; the
+  `ecoinvent` profile stays the default build. An entry without an open target is a gap of link
+  `open` in the variant (`lci/gaps.json` `open`), never linked to an automatically picked Atlas
+  producer; `--strict` fails on it there ([LCI export](lci.md), Open background variant).
 - **Same foreground, same rules.** Allocation, cut-off and the system model
   ([System model](system-model.md)) do not depend on the profile. The open background datasets
   follow the same cut-off rules.
-- **Open background datasets live in the library**, as processes, utilities or Tier-0 datasets
-  with the same manifest, sources and review fields as any other entry, and are published
-  under CC BY 4.0 like the rest.
+- **Open background datasets live in the library**: Atlas processes, utilities and markets where
+  they exist (an `atlas:` or `dataset:` target), and otherwise as open background activities in
+  `lci/open/*.yaml` (Tier-0 estimates and statistics-based activities such as a grid mix per
+  country), each with its sources, licence, reference year, geography and a data-quality status
+  (`screening` or `sourced`), published under CC BY 4.0 like the rest.
 
 ## 3. Method per group
 
@@ -201,8 +206,9 @@ barge, sea tanker and pipeline follow as markets need them.
 
 ## 4. Completeness check
 
-*Planned (#1755).* Under the open profile, the database must solve on its own. A CI job builds
-it with the open profile and fails when:
+*Report only today (ADR 0052; strict planned, #1789).* The library job of CI builds the open
+variant and prints the exchanges without an open target per entry; `--strict` fails on them.
+Under the open profile, the database must solve on its own. The complete check fails when:
 
 - an exchange is unlinked, or is an `atlas gap` (`lci/gaps.json`);
 - a link resolves to a licensed background name;

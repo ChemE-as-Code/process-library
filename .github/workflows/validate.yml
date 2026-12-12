@@ -215,6 +215,12 @@ jobs:
         run: uv run --with "$CORE" scripts/build_lci.py --library . --out dist --version "ci-${GITHUB_SHA::7}" --strict
       - name: LCI database (public)
         run: uv run --with "$CORE" scripts/build_lci.py --library . --out dist-public --version "ci-${GITHUB_SHA::7}" --public
+      # ADR 0052: the open background variant, report only (not --strict) until #1756-#1761 are done:
+      # prints the exchanges without an open target per entry (its gap: lines stay in open.log, the
+      # whole log is printed on an error). About 15 s.
+      - name: LCI database (open background, report only)
+        shell: bash
+        run: uv run --with "$CORE" scripts/build_lci.py --library . --out dist-open --version "ci-${GITHUB_SHA::7}" --background open 2> open.log || { cat open.log; exit 1; }
       # only what may be published leaves the runner: the public catalog (footprints withheld by
       # each LCA's publication policy) and the public foreground LCI (published processes only,
       # no characterisation factors); the preview builds stay in the job
