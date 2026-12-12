@@ -358,7 +358,7 @@ refused); the default build does not change with anything below.
   (an explicit Atlas product, with an optional `content`, ADR 0043), `proxy: <id>` (an Atlas
   proxy in the entry's unit) or `activity: <id>` (an open background activity, below). A unit
   proxy entry (`steam`, `natural-gas`, `wastewater`, ...) has none: its proxy's inputs resolve
-  under the open profile. Today `ammonia` and `nitrogen` have one (their Atlas markets).
+  under the open profile. Today `ammonia`, `nitrogen` (their Atlas markets), `lorry` and `diesel` (open background activities) have one.
 - **Linked at build time, explicit targets only.** The target is the exchange's own link inside
   the database (`atlas link: open`, with the compatibility check of an Atlas target). No Atlas
   alternative is attached: an entry is never linked to a producer picked automatically (with
@@ -376,7 +376,7 @@ refused); the default build does not change with anything below.
   with their data quality). Built from open data only: never a licensed database's names or
   values, and never calibrated against or derived from licensed results; a source licence that
   names a licensed database is refused. Every build checks the files and the targets that name
-  them. `lci/open/` is empty today: the tests use a synthetic fixture.
+  them. `lci/open/lorry.yaml` holds the first two (road diesel well-to-tank and the average HGV per tonne-kilometre, DESNZ 2026, OGL v3.0, attribution in `lci/open/NOTICE.md`); the tests use a synthetic fixture.
 - **Site location.** Several activities may share an id, one per location, when an entry with
   `location: site` names it (electricity, natural gas); they are coded `open:<id>:<location>`,
   and the entry's target names a `fallback` location. The exchange links the version at the

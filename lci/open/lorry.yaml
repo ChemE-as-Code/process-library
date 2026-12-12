@@ -1,0 +1,113 @@
+# Open background activities for road freight (ADR 0052, #1761 of the open background tracker #1755).
+# Source of every number: the UK Government GHG Conversion Factors for Company Reporting 2026
+# (DESNZ and DEFRA), Open Government Licence v3.0, read from the flat file
+# ghg-conversion-factors-2026-flat-format-revised.xlsx (sheet "Factors by Category") and the 2026
+# methodology paper. Numbers are used as facts in our own form; no table is copied.
+#
+# The DESNZ per-gas columns are CO2-equivalents (AR5 100-year GWPs, CH4 = 28, N2O = 265: methodology
+# paper, paragraph 1.9), so a mass is the column divided by the GWP. Rounding of the published column
+# (5 decimals of a CO2e figure) limits the significant digits: CH4 has one.
+schema: cheme-as-code/lci-open-background/v1
+activities:
+  - id: diesel-supply
+    name: "road diesel, mineral, well-to-tank, supply chain (DESNZ 2026, CO2e carried as fossil CO2)"
+    reference_product: "diesel, road, at the pump"
+    unit: kilogram
+    location: GLO
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.752
+        source: >-
+          DESNZ 2026 "WTT- fuels", liquid fuels, Diesel (100% mineral diesel): 752.0276 kg CO2e per tonne
+          (0.62409 kg CO2e per litre, 0.06291 per kWh net CV), i.e. 0.7520 kg CO2e per kg. This is the
+          well-to-tank figure for 100 % mineral diesel, not the average biofuel blend (733.64 per tonne,
+          0.61101 per litre): the factor is a CO2e figure that DESNZ does not split by gas, carried here
+          as fossil CO2, so it is right for climate change only (GWP100, AR5 basis; the WTT bioenergy
+          rows are AR4) and says nothing about acidification, particulates or any other category.
+    data_quality:
+      status: screening
+      sources:
+        - citation: "DESNZ and DEFRA, UK Government GHG Conversion Factors for Company Reporting 2026, flat file (revised, 2026-07-31), sheet Factors by Category, category WTT- fuels, Liquid fuels, Diesel (100% mineral diesel), unit tonnes, id 11_101_1012_15_1"
+          licence: "OGL v3.0"
+          url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+        - citation: "DESNZ and DEFRA, 2026 Government greenhouse gas conversion factors for company reporting: Methodology paper (CH4 and N2O GWPs, paragraph 1.9)"
+          licence: "OGL v3.0"
+          url: "https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf"
+      reference_year: 2026
+      geography: "Great Britain: UK supply mix of road diesel (crude and refinery mix of the UK); a screening proxy elsewhere"
+      notes: >-
+        Climate change only: one CO2e figure carried as fossil CO2. A GWP20 or any other impact method
+        weighs the methane share of the chain wrongly. Replace by a diesel chain with elementary flows
+        when an open one with a clear licence exists.
+    source: >-
+      Well-to-tank of road diesel per kg, from DESNZ 2026 (OGL v3.0): production and distribution of the
+      fuel up to the vehicle's tank, as DESNZ counts it (crude extraction, transport, refining, distribution).
+      Mineral diesel basis, so that it matches the tank-to-wheel CO2 of lorry-freight. Per kg, from the
+      per-tonne figure; the per-litre figure gives the same within 0.1 % with DESNZ's own litre
+      conversion. Refinery and vehicle infrastructure are not counted.
+
+  - id: lorry-freight
+    name: "freight transport, lorry, all HGV average, average load (DESNZ 2026, UK fleet)"
+    reference_product: "freight transport, lorry, average HGV"
+    unit: ton kilometer
+    location: GLO
+    inputs:
+      - use: diesel
+        amount: 0.03225
+        source: >-
+          Derived from DESNZ 2026: tank-to-wheel CO2 of the average non-refrigerated HGV at average load,
+          0.10205 kg CO2 per tonne.km (Freighting goods, id 27_304_3140_14_2), divided by the CO2 of 100 %
+          mineral diesel, 3164.33 kg CO2 per tonne (Fuels, Liquid fuels, id 1_101_1012_15_2) = 0.032252 kg
+          per tonne.km (about 0.0388 litres at DESNZ's 2.62818 kg CO2 per litre). The CO2 factor of the
+          vehicle is the diesel's carbon, so the carbon balance closes; DESNZ's text (6.5) says only that
+          its "standard fuel conversion factor for diesel" is used, so the blend basis (3064.93 kg CO2
+          per tonne, 0.03330 kg per tonne.km, +3 %) is the other reading.
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.10205
+        source: >-
+          DESNZ 2026 Freighting goods, HGV (non-refrigerated, all diesel), Average non-refrigerated HGVs,
+          Average laden, tonne.km: kg CO2e of CO2 per unit 0.10205 (id 27_304_3140_14_2).
+      - flow: {uuid: 0795345f-c7ae-410c-ad25-1845784c75f5, name: "Methane, fossil", categories: [air], unit: kilogram}
+        amount: 7.0e-07
+        source: >-
+          DESNZ 2026, same row, kg CO2e of CH4 per unit 0.00002 (id 27_304_3140_14_3) divided by the AR5
+          GWP of CH4 (28) = 7.1e-07 kg. One significant digit (the published figure is rounded to 5
+          decimals, so the true value lies between about 5e-07 and 9e-07); it adds 2e-05 kg CO2e, 0.02 %
+          of the total.
+      - flow: {uuid: afd6d670-bbb0-4625-9730-04088a5b035e, name: "Dinitrogen monoxide", categories: [air, non-urban air or from high stacks], unit: kilogram}
+        amount: 5.6e-06
+        source: >-
+          DESNZ 2026, same row, kg CO2e of N2O per unit 0.00149 (id 27_304_3140_14_4) divided by the AR5
+          GWP of N2O (265) = 5.62e-06 kg. Two significant digits (the published figure has three, one
+          of them uncertain). The emission is a road-vehicle one; it is entered to air outside towns
+          (biosphere3's category of the library's other combustion N2O).
+    data_quality:
+      status: screening
+      sources:
+        - citation: "DESNZ and DEFRA, UK Government GHG Conversion Factors for Company Reporting 2026, flat file (revised, 2026-07-31), sheet Factors by Category, Freighting goods, HGV (non-refrigerated, all diesel), Average non-refrigerated HGVs, Average laden, tonne.km"
+          licence: "OGL v3.0"
+          url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+        - citation: "DESNZ and DEFRA, UK Government GHG Conversion Factors for Company Reporting 2026, flat file, Fuels, Liquid fuels, Diesel (100% mineral diesel), tonnes"
+          licence: "OGL v3.0"
+          url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+        - citation: "DESNZ and DEFRA, 2026 Government greenhouse gas conversion factors for company reporting: Methodology paper (HGV factors from DfT road freight statistics, GWPs of paragraph 1.9)"
+          licence: "OGL v3.0"
+          url: "https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf"
+      reference_year: 2026
+      geography: "Great Britain: the fleet of rigid and articulated HGVs and their average loading (DfT survey, factors published 2026); a screening proxy for any other country"
+      notes: >-
+        The factors are UK fleet averages: fuel use, vehicle mix, load factor (the empty return runs of
+        tankers are in the average load only as the UK fleet has them) and fuel quality are those of
+        Great Britain, so the activity is a screening proxy elsewhere, with location GLO. Direct (tank-to-wheel)
+        emissions are CO2, CH4 and N2O only: no NOx, particulates, NMVOC or SO2 (a later addition from
+        the EMEP/EEA guidebook).
+    source: >-
+      Road freight per tonne-kilometre of the average non-refrigerated heavy goods vehicle (rigid and
+      articulated, all diesel) at the UK fleet's average load, from DESNZ 2026 (OGL v3.0): diesel from
+      diesel-supply (well-to-tank) and the direct CO2, CH4 and N2O of its combustion. Excluded, with
+      the reason: vehicle manufacture, maintenance, end of life and road construction and maintenance,
+      because the DESNZ factors are fuel-use only and no open source with elementary flows has been
+      read for them; the result is therefore low by the infrastructure share (a known truncation, not
+      a zero). Refrigerated vehicles are not covered. Do not use it for a vehicle or load that differs
+      much from the UK average without a study of its own.
