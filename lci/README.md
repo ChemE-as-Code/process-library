@@ -393,6 +393,22 @@ refused); the default build does not change with anything below.
   (every factor with its source: IPCC 2006 Table 2.2 combustion factors times the fuel input,
   AR5 Annex III upstream and life cycle medians, losses from Eurostat and EIA or an ASSUMED default,
   one third of the loss at transmission). Net imports are ignored in phase 1.
+- **The other files of `lci/open/`** (#1755; all `screening`, read each activity's `source` and
+  `data_quality` before use):
+  - `heat-from-steam.yaml`: heat from steam per MJ through the library's gas-fired boiler
+    (processes/utility-steam-ng-boiler), by the steam-mp proxy's enthalpy;
+  - `wastewater-treatment.yaml`: wastewater treatment per m3 through processes/utility-wwtp;
+  - `lorry.yaml`: road diesel well-to-tank and the average HGV per tonne-kilometre (DESNZ 2026,
+    OGL v3.0; attribution in `lci/open/NOTICE.md`);
+  - `fuels-waste.yaml`: natural gas supply per m3 (`GLO`, the fallback of every site; per-country
+    supply is a later step), heat from a natural gas furnace, lubricating oil (a fuel-supply figure
+    used as a proxy of production) and inert landfill (DESNZ 2026);
+  - `chemicals-tier0.yaml`: Tier-0 route estimates from library products (KOH, R134a, rock salt and
+    brine, liquid CO2, ferric chloride, sodium sulfite, SO3), the library's own work;
+  - `metals-minerals.yaml`: steel sections (iron-steel-1 plus hot rolling), crushed limestone (one
+    quarry, CC BY 4.0) and concrete per m3 (cement-clinker-1, a stated mix design).
+  Without an open target (gaps of the open variant): coke, stainless steel, adsorbent, platinum,
+  rhodium, cobalt oxide and molybdenum trioxide (#1756, #1757, #970).
 - **Site location.** Several activities may share an id, one per location, when an entry with
   `location: site` names it (electricity, natural gas); they are coded `open:<id>:<location>`,
   and the entry's target names a `fallback` location (such an entry takes an `activity:` target

@@ -54,7 +54,7 @@ activities:
     loss, plus reheating fuel and rolling electricity from the European Commission''s reference document
     (midpoints of the stated ranges). Fuel and power are background inputs; screening.'
 - id: limestone
-  name: limestone, crushed (open, Tier-0 quarry, electricity only)
+  name: limestone, crushed (open, Tier-0 quarry)
   reference_product: limestone, crushed, washed
   unit: kilogram
   location: GLO
@@ -63,6 +63,17 @@ activities:
     amount: 0.0029845
     source: 'Kittipongvises 2017 Table 1: 2.9845 kWh per tonne for crushing and grinding = 0.0029845 kWh
       per kg; medium voltage is ASSUMED'
+  - use: diesel
+    amount: 0.00088683
+    source: 'Kittipongvises 2017 Table 1: 1.0686 l diesel per tonne (transport in the quarry) times 0.8299
+      kg/l, the density implied by DESNZ 2026 WTT diesel per litre and per tonne (0.62409 / 0.75203),
+      = 0.88683 kg per tonne'
+  emissions:
+  - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+    amount: 0.0028062
+    source: 'Combustion of the quarry diesel: 0.00088683 kg times 3.16433 kg CO2 per kg of mineral diesel
+      (DESNZ 2026, as lci/open/lorry.yaml); CH4 and N2O of off-road engines are not counted (below 1 %
+      of the CO2e)'
   data_quality:
     status: screening
     sources:
@@ -73,14 +84,18 @@ activities:
       licence: CC-BY-4.0
       terms: Open access under CC BY 4.0 (copyright line of the article); credit the author.
       url: https://doi.org/10.1515/rtuect-2017-0011
+    - citation: UK Government GHG Conversion Factors for Company Reporting 2026 (DESNZ and Defra), diesel
+        (100 % mineral) WTT per litre and per tonne and fuel CO2 per tonne, as in lci/open/lorry.yaml
+      licence: OGL-UK-3.0
+      terms: Contains public sector information licensed under the Open Government Licence v3.0 (attribution
+        in lci/open/NOTICE.md).
+      url: https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026
     reference_year: 2017
     geography: One quarry in Thailand (annual data of the paper); used as a global Tier-0 value
-    notes: 'Left out for now: the diesel (1.0686 l per tonne, for transport in the quarry; a diesel input
-      follows once the diesel entry is in the database), the explosives (0.2786 kg/t ANFO), washing (the
-      paper has none: the product is crushed, not washed) and the quarry''s land use. The number understates
-      the footprint until diesel follows: a lower bound.'
-  source: Crushed limestone per kg from one quarry's electricity use (Kittipongvises 2017); diesel, explosives
-    and washing are not counted yet. Tier-0 screening.
+    notes: 'Left out for now: the explosives (0.2786 kg/t ANFO), washing (the
+      paper has none: the product is crushed, not washed) and the quarry''s land use: a lower bound.'
+  source: Crushed limestone per kg from one quarry's electricity and diesel use (Kittipongvises 2017);
+    explosives and washing are not counted yet. Tier-0 screening.
 - id: concrete
   name: concrete, normal strength C25/30, ready mixed, cement and aggregate mix (open)
   reference_product: concrete, normal strength
