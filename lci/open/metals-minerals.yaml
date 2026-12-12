@@ -1,0 +1,300 @@
+# Open background activities for metals and minerals (ADR 0052, #1757), written by hand.
+# Platinum, rhodium, cobalt oxide and molybdenum trioxide: Nuss and Eckelman (2014), PLOS ONE (CC BY 4.0),
+# the global cradle-to-gate GWP of the element as `Carbon dioxide, fossil` (screening, climate change only; every
+# other category is zero); the oxides take the metal's mass fraction (stoichiometry) and do not count oxidation.
+# Steel sections and stainless steel: the library's crude steel (iron-steel-1) plus rolling energy and scale loss
+# (European Commission ferrous metals processing reference document, 2001). Limestone: one quarry's electricity
+# (Kittipongvises 2017, CC BY 4.0); diesel follows with the lorry/diesel entry. Concrete: a C25/30 mix design on
+# the library's cement clinker (cement-clinker-1) with limestone as the aggregate proxy.
+# Platinum group metals are flagged HIGH IMPACT PER KG: a few grams can dominate a process's footprint.
+schema: cheme-as-code/lci-open-background/v1
+activities:
+- id: platinum
+  name: platinum, primary and secondary production mix, cradle to gate (open)
+  reference_product: platinum
+  unit: kilogram
+  location: GLO
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories: &id001
+      - air
+      unit: kilogram
+    amount: 12500
+    source: 'Nuss and Eckelman 2014 Table S38, Pt TOTAL: 12500 kg CO2-eq per kg (95 % interval 9650 to
+      16200); 63 % primary South Africa, 14 % primary Russia, 23 % secondary. Carried as fossil CO2 (screening,
+      climate change only).'
+  data_quality:
+    status: screening
+    sources:
+    - &id002
+      citation: 'Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis,
+        PLOS ONE 9(7): e101298, doi:10.1371/journal.pone.0101298, Supporting Information S1 Table S38
+        (global production-weighted cradle-to-gate GWP 100a)'
+      licence: CC-BY-4.0
+      terms: Open access under CC BY 4.0 (copyright line of the article, checked on the journal page 2026-12-12);
+        credit the authors. The figures are the paper's published results; its inventories are the authors'
+        own compilation (Table S38, column Data Origin).
+      url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0101298
+    reference_year: 2008
+    geography: Global production mix of 2008 (South Africa, Russia, secondary refining)
+    notes: 'HIGH IMPACT PER KG (#1757): about 8000 times the figure of pig iron (1.5) per kg; small masses
+      (catalyst gauze losses) can dominate a process''s footprint. Review before use. Climate change only:
+      every other impact category is zero.'
+  source: 'Platinum, cradle to gate, per kg: the global production-weighted GWP 100a of Nuss and Eckelman
+    2014 as one flow of fossil CO2 (screening, climate change only; all other categories and flows are
+    missing). Reference year is that of the paper''s production weights (2008).'
+- id: rhodium
+  name: rhodium, primary and secondary production mix, cradle to gate (open)
+  reference_product: rhodium
+  unit: kilogram
+  location: GLO
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories: *id001
+      unit: kilogram
+    amount: 35100
+    source: 'Nuss and Eckelman 2014 Table S38, Rh TOTAL: 35100 kg CO2-eq per kg (95 % interval 26700 to
+      45500); 65 % primary South Africa, 12 % primary Russia, 23 % secondary. Carried as fossil CO2 (screening,
+      climate change only).'
+  data_quality:
+    status: screening
+    sources:
+    - *id002
+    reference_year: 2008
+    geography: Global production mix of 2008 (South Africa, Russia, secondary refining)
+    notes: 'HIGH IMPACT PER KG (#1757): about 23000 times the figure of pig iron (1.5) per kg; the highest
+      of the platinum group metals. Review before use. Climate change only: every other impact category
+      is zero.'
+  source: 'Rhodium, cradle to gate, per kg: the global production-weighted GWP 100a of Nuss and Eckelman
+    2014 as one flow of fossil CO2 (screening, climate change only; all other categories and flows are
+    missing).'
+- id: cobalt-oxide
+  name: cobalt(II) oxide, from the cobalt metal figure (open)
+  reference_product: cobalt oxide
+  unit: kilogram
+  location: GLO
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories: *id001
+      unit: kilogram
+    amount: 6.528
+    source: 'Nuss and Eckelman 2014 Table S38, Co TOTAL: 8.3 kg CO2-eq per kg cobalt (95 % interval 6.0
+      to 11.5), times the cobalt mass fraction of CoO 0.7865 (58.933 / 74.932), stoichiometry. ASSUMED
+      that oxidation and calcination are not counted. Carried as fossil CO2 (screening, climate change
+      only).'
+  data_quality:
+    status: screening
+    sources:
+    - *id002
+    reference_year: 2008
+    geography: Global production mix of 2008 (cobalt metal)
+    notes: 'ASSUMED: the oxide is CoO (the catalyst compositions state CoO); the energy and emissions
+      of oxidation or calcination are not counted, so the figure is a lower bound. Climate change only.'
+  source: 'Cobalt oxide per kg: the cobalt metal figure of Nuss and Eckelman 2014 times the metal mass
+    fraction of CoO; the oxidation step is not counted (ASSUMED). Screening, climate change only.'
+- id: molybdenum-trioxide
+  name: molybdenum trioxide, from the molybdenum metal figure (open)
+  reference_product: molybdenum trioxide
+  unit: kilogram
+  location: GLO
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories: *id001
+      unit: kilogram
+    amount: 3.799
+    source: 'Nuss and Eckelman 2014 Table S38, Mo TOTAL: 5.7 kg CO2-eq per kg molybdenum (95 % interval
+      4.5 to 7.3), times the molybdenum mass fraction of MoO3 0.6666 (95.95 / 143.94), stoichiometry.
+      ASSUMED that oxidation and calcination are not counted. Carried as fossil CO2 (screening, climate
+      change only).'
+  data_quality:
+    status: screening
+    sources:
+    - *id002
+    reference_year: 2008
+    geography: Global production mix of 2008 (molybdenum metal)
+    notes: 'ASSUMED: roasting of the concentrate to MoO3 is the main route and is partly inside the metal
+      figure; the further oxidation or calcination is not counted, so the figure is a lower bound. Climate
+      change only.'
+  source: 'Molybdenum trioxide per kg: the molybdenum metal figure of Nuss and Eckelman 2014 times the
+    metal mass fraction of MoO3; the oxidation step is not counted (ASSUMED). Screening, climate change
+    only.'
+- id: steel-sections
+  name: steel, low-alloyed, hot rolled, from crude steel with reheating and rolling (open)
+  reference_product: steel, low-alloyed, hot rolled
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset: &id003
+      path: processes/iron-steel-1/lca/dataset.yaml
+      product: product:STEEL
+    amount: 1.017
+    source: 'Crude steel of the library''s iron-steel-1 (product:STEEL, cast slabs) per kg of rolled product:
+      1 / (1 - 0.017), the oxide scale lost in reheating and rolling (12.7 to 16 kg/t oil-free plus 1.9
+      to 3.5 kg/t oily, midpoint 17 kg/t; European Commission 2001, Part A Chapter 3). ASSUMED that crops
+      and rolling rejections (70 to 150 kg/t) are remelted in the works and not counted'
+  - use: natural-gas
+    amount: 0.033
+    source: Reheating furnace fuel 1.1 to 2.2 GJ/t, midpoint 1.65 GJ/t = 1.65 MJ per kg of product (European
+      Commission 2001, Table A.3-2), divided by an ASSUMED lower heating value of 50 MJ/kg for natural
+      gas counted as methane = 0.033 kg per kg
+  - use: electricity
+    amount: 0.106
+    source: Deformation energy 72 to 140 kWh/t, midpoint 106 kWh/t = 0.106 kWh per kg of product (European
+      Commission 2001, Table A.3-4); medium voltage is ASSUMED
+  data_quality:
+    status: screening
+    sources:
+    - &id004
+      citation: 'European Commission (2001), Reference Document on Best Available Techniques in the Ferrous
+        Metals Processing Industry, Part A Chapter 3: Table A.3-2 (reheating furnaces, energy 1.1 to 2.2
+        GJ/t), Table A.3-4 (hot rolling, deformation energy 72 to 140 kWh/t), scale generated 12.7 to
+        16 kg/t oil-free and 1.9 to 3.5 kg/t oily'
+      licence: cited-facts
+      terms: European Commission document; only single ranges and their midpoints are used, each with
+        its table cited; no table is copied. The Commission's reuse policy permits reuse with acknowledgement
+        (Decision 2011/833/EU); not re-checked on the publisher's page, hence cited-facts.
+      url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/fmp_bref_1201.pdf
+    - citation: The library's own process iron-steel-1 (processes/iron-steel-1), crude steel product:STEEL
+      licence: own-work
+    reference_year: 2001
+    geography: Europe for rolling energy and scale (2001 reference document); crude steel as modelled
+      in iron-steel-1
+    notes: Alloying elements, slab reheating by hot charging, coating and cutting are not modelled; ASSUMED.
+      The rolling data are from 2001; plants today are at the lower end. iron-steel-1 has input gaps of
+      its own (counted at that process).
+  source: 'Hot-rolled low-alloyed steel per kg: the library''s crude steel (iron-steel-1) times the scale
+    loss, plus reheating fuel and rolling electricity from the European Commission''s reference document
+    (midpoints of the stated ranges). Fuel and power are background inputs; screening.'
+- id: stainless-steel
+  name: steel, chromium steel 18/8, hot rolled, stoichiometric screening estimate (open)
+  reference_product: steel, chromium steel 18/8, hot rolled
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset: *id003
+    amount: 0.7526
+    source: Iron share 0.74 kg per kg (18 % Cr, 8 % Ni, balance Fe; carbon and minor elements ignored)
+      as the library's crude steel (iron-steel-1 product:STEEL), times the rolling scale loss 1.017 (see
+      steel-sections). ASSUMED that crude steel stands for the iron units (real stainless is mostly melted
+      from scrap with ferroalloys)
+  - use: natural-gas
+    amount: 0.033
+    source: Reheating fuel as for steel-sections (European Commission 2001, Table A.3-2 midpoint, ASSUMED
+      lower heating value 50 MJ/kg); stainless slabs need more heat, not counted
+  - use: electricity
+    amount: 0.656
+    source: 'Rolling electricity 0.106 kWh/kg as for steel-sections (European Commission 2001, Table A.3-4)
+      plus ASSUMED 0.55 kWh/kg for melting and refining the alloy in an electric arc furnace (no source:
+      ASSUMED screening value)'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories: *id001
+      unit: kilogram
+    amount: 0.9682
+    source: Chromium 0.18 kg per kg times 2.4 kg CO2-eq per kg (Nuss and Eckelman 2014 Table S38, Cr TOTAL,
+      mostly ferrochromium) plus nickel 0.08 kg per kg times 6.5 (Ni TOTAL, primary and secondary mix)
+      = 0.952 kg CO2-eq per kg, times the scale loss 1.017. Carried as fossil CO2 (screening, climate
+      change only); the alloying metals' other burdens are not counted
+  data_quality:
+    status: screening
+    sources:
+    - *id002
+    - *id004
+    - citation: The library's own process iron-steel-1 (processes/iron-steel-1), crude steel product:STEEL
+      licence: own-work
+    reference_year: 2008
+    geography: Global production mix (alloying metals); Europe (rolling); crude steel as modelled in iron-steel-1
+    notes: 'Nuss and Eckelman 2014 has no stainless steel row (Table S38 lists the elements only): a stoichiometric
+      screening estimate, not a measured product. Ferrochromium and nickel are carried as one CO2 flow
+      because no open ferrochromium or nickel activity exists yet. Stainless steel from scrap would have
+      a much smaller iron footprint. Climate change only for the alloying metals.'
+  source: 'Chromium steel 18/8 per kg: 0.74 kg of the library''s crude steel, the chromium and nickel
+    figures of Nuss and Eckelman 2014 as one fossil CO2 flow, rolling fuel and power and an ASSUMED melting
+    electricity. Stoichiometric screening estimate; climate change only for the alloying metals.'
+- id: limestone
+  name: limestone, crushed (open, Tier-0 quarry, electricity only)
+  reference_product: limestone, crushed, washed
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: electricity
+    amount: 0.0029845
+    source: 'Kittipongvises 2017 Table 1: 2.9845 kWh per tonne for crushing and grinding = 0.0029845 kWh
+      per kg; medium voltage is ASSUMED'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Kittipongvises S (2017), Assessment of Environmental Impacts of Limestone Quarrying Operations
+        in Thailand, Environmental and Climate Technologies 20: 67-83, doi:10.1515/rtuect-2017-0011, Table
+        1 (per tonne of crushed limestone rock: diesel 1.0686 l, electricity 2.9845 kWh, explosives 0.2786
+        kg)'
+      licence: CC-BY-4.0
+      terms: Open access under CC BY 4.0 (copyright line of the article); credit the author.
+      url: https://doi.org/10.1515/rtuect-2017-0011
+    reference_year: 2017
+    geography: One quarry in Thailand (annual data of the paper); used as a global Tier-0 value
+    notes: 'Left out for now: the diesel (1.0686 l per tonne, for transport in the quarry; a diesel input
+      follows once the diesel entry is in the database), the explosives (0.2786 kg/t ANFO), washing (the
+      paper has none: the product is crushed, not washed) and the quarry''s land use. The number understates
+      the footprint until diesel follows: a lower bound.'
+  source: Crushed limestone per kg from one quarry's electricity use (Kittipongvises 2017); diesel, explosives
+    and washing are not counted yet. Tier-0 screening.
+- id: concrete
+  name: concrete, normal strength C25/30, ready mixed, cement and aggregate mix (open)
+  reference_product: concrete, normal strength
+  unit: cubic meter
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/cement-clinker-1/lca/dataset.yaml
+      product: product:CLK
+    amount: 242.8
+    source: Cement 285.7 kg per m3 (OEKOBAU.DAT C25/30 mix) times an ASSUMED clinker ratio 0.85 (a CEM
+      II/A-type cement; EN 197-1 allows 0.80 to 0.94) = 242.8 kg of the library's cement clinker (cement-clinker-1
+      product:CLK)
+  - use: electricity
+    amount: 14.43
+    source: Cement grinding ASSUMED 40 kWh per tonne of cement (11.43 kWh per m3) plus ASSUMED 3 kWh per
+      m3 for batching and mixing; no source for either
+  - use: limestone
+    amount: 1843.17
+    source: 'Aggregates 1814.6 kg per m3 (OEKOBAU.DAT C25/30 mix), taken as crushed limestone: limestone
+      is a proxy for crushed aggregate of any rock (ASSUMED: sand and gravel need less energy than crushed
+      rock), plus the cement''s ASSUMED 10 % limestone filler, 28.57 kg per m3 (285.7 kg x 0.10; the other
+      5 % of the cement, gypsum, is not counted)'
+  - use: water
+    amount: 200
+    source: Mixing water 200 kg per m3 (OEKOBAU.DAT C25/30 mix); the water entry is demineralised water,
+      an overstatement for tap water (ASSUMED)
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'OEKOBAU.DAT (German Federal Ministry), data set Ready-mix concrete C25/30, modules A1-A3,
+        version 20.23.050: aggregates 1814.6 kg, cement 285.7 kg, water 200 kg, no admixtures, density
+        2300.3 kg/m3 per m3. Only the mix design (the quantities of the constituents) is used'
+      licence: cited-facts
+      terms: The site states the data are free of charge for all users and uses, subject to its licence
+        conditions (oekobaudat.de/apply), which were not readable as a standard licence. Only the physical
+        mix quantities of one data set are used, as single facts, not its results.
+      url: https://www.oekobaudat.de/
+    - citation: The library's own process cement-clinker-1 (processes/cement-clinker-1), product:CLK
+      licence: own-work
+    reference_year: 2023
+    geography: Germany for the mix design; global Tier-0 for the rest
+    notes: 'Mix design of one C25/30 data set, not a standard. Cement is taken as clinker plus limestone
+      filler: ASSUMED clinker ratio 0.85; gypsum, admixtures, reinforcement, delivery and curing are not
+      counted. Cement grinding and batching electricity are ASSUMED. Aggregates are limestone as a proxy.
+      cement-clinker-1 has input gaps of its own (clay, iron ore, hard coal).'
+  source: 'Concrete C25/30 per m3: the library''s cement clinker and limestone filler as cement (ASSUMED
+    clinker ratio 0.85), crushed limestone as aggregate proxy, water, and ASSUMED grinding and mixing
+    electricity; mix design from one open data set. Screening.'
