@@ -1,0 +1,30 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:NG,Natural gas (as methane) from the site grid,operation,input,material,3195.57,kg/h,0.92162,kg,assumed,missing: background not chosen in this study (preliminary LCI); the Atlas build links it (lca/mappings.yaml),S1
+feed:NH3F,Liquid ammonia from the ammonia plant (ammonia-1),operation,input,material,2792.35,kg/h,0.805329,kg,assumed,missing: background not chosen in this study (preliminary LCI); the Atlas build links ammonia-1 (lca/mappings.yaml),S2
+feed:AIR,Process air (ambient),operation,input,material,32112.9,kg/h,9.26153,kg,assumed,free,S3
+feed:BAIR,Combustion air of the tail gas boiler (ambient),operation,input,material,20169.1,kg/h,5.81688,kg,assumed,free,S30
+feed:POWER,Electric power,operation,input,energy,757.71,kWh/h,0.218528,kWh,assumed,missing: background not chosen in this study (preliminary LCI); the Atlas build links grid electricity,Q1 Q2
+product:HCNP,"Liquid hydrogen cyanide (99.5 wt%, stabilised) to storage",operation,output,material,3467.34,kg/h,1,kg,calculated,coproduct,S13B
+product:WW,Cyanide- and ammonia-bearing process water to cyanide destruction and wastewater treatment,operation,output,material,6732.04,kg/h,1.94156,kg,assumed,missing: background not chosen in this study (preliminary LCI); the Atlas build links wastewater treatment by mass,S10 S16
+product:STACK,Flue gas of the tail gas boiler to atmosphere,operation,output,material,48070.6,kg/h,13.8638,kg,calculated,emission,S31
+product:MPSX,"MP steam export (1500 kPa(a)), net of the plant's own steam use",operation,output,energy,23037.2,kWh/h,6.64406,kWh,assumed,coproduct,Q8 Q9
+product:CW,Cooling water return,operation,output,energy,12856.4,kWh/h,3.70785,kWh,assumed,missing: background not chosen in this study (preliminary LCI); the Atlas build links the cooling water utility,Q10 Q11 Q12
+product:CHW,Chilled water return (from the site refrigeration plant),operation,output,energy,4976.07,kWh/h,1.43513,kWh,assumed,missing: background not mapped yet (preliminary LCI): the library has no chilled-water entry,Q15 Q16 Q17
+emission:CH4,CH4 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air, fossil",S31
+emission:CO,CO to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air, fossil",S31
+emission:CO2,CO2 to the environment,operation,output,emission,3145.44,kg/h,0.907161,kg,calculated,"elementary:air, fossil",S31
+emission:H2,H2 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air, fossil",S31
+emission:H2O,H2O to the environment,operation,output,emission,3705.77,kg/h,1.06877,kg,calculated,free,S31
+emission:HCN,HCN to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air, fossil",S31
+emission:N2,N2 to the environment,operation,output,emission,40606.6,kg/h,11.7112,kg,calculated,free,S31
+emission:NH3,NH3 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air, fossil",S31
+emission:O2,O2 to the environment,operation,output,emission,612.745,kg/h,0.176719,kg,calculated,free,S31
+consumable:pt-rh-gauze,Pt/Rh 90/10 gauze pack of the converter (R-101),operation,input,material,0.0125,kg/h,3.60507e-06,kg,assumed,"missing: no background: the net Pt/Rh loss per kg HCN is not known, and the whole charge counted as primary metal each campaign would overstate it (D-012); a gap",
+disposal:consumable.pt-rh-gauze,Disposal: Pt/Rh 90/10 gauze pack of the converter (R-101) (precious-metal refining of the spent gauze (refiner)),operation,output,material,0.0125,kg/h,3.60507e-06,kg,assumed,free,consumable:pt-rh-gauze
+consumable:bfw-export,"Boiler feed water (demineralised, deaerated) leaving as the exported MP steam",operation,input,material,35262.5,kg/h,10.1699,kg,assumed,missing: no background chosen in this study; the Atlas build links demineralised water (deaeration and conditioning chemicals not counted),
+disposal:consumable.bfw-export,"Disposal: Boiler feed water (demineralised, deaerated) leaving as the exported MP steam (leaves as the exported MP steam (product:MPSX, counted as energy) to the steam consumer)",operation,output,material,35262.5,kg/h,10.1699,kg,assumed,free,consumable:bfw-export
+consumable:bfw-makeup,"Boiler feed water make-up for blowdown and condensate losses (E-101, B-301)",operation,input,material,2703.75,kg/h,0.779776,kg,assumed,missing: no background chosen in this study; the Atlas build links demineralised water,
+disposal:consumable.bfw-makeup,"Disposal: Boiler feed water make-up for blowdown and condensate losses (E-101, B-301) (boiler blowdown and condensate drains to the site wastewater treatment)",operation,output,material,2703.75,kg/h,0.779776,kg,assumed,missing: no background chosen in this study; the Atlas build links wastewater treatment by mass,consumable:bfw-makeup
+consumable:phosphate-makeup,"Phosphoric acid make-up of the ammonium phosphate ammonia recovery loop (C-101), as 100 % H3PO4",operation,input,material,2.5,kg/h,0.000721014,kg,assumed,missing: no background chosen in this study; the Atlas build links phosphoric-acid-1 at its H3PO4 content,
+disposal:consumable.phosphate-makeup,"Disposal: Phosphoric acid make-up of the ammonium phosphate ammonia recovery loop (C-101), as 100 % H3PO4 (with the ammonia recovery water S10 to cyanide destruction and wastewater treatment)",operation,output,material,2.5,kg/h,0.000721014,kg,assumed,missing: no background: the phosphate load of the wastewater treatment is not mapped,consumable:phosphate-makeup
+consumable:hcn-stabiliser,"Phosphoric acid stabiliser of the liquid HCN against polymerisation, as 100 % H3PO4",operation,input,material,3.4625,kg/h,0.000998604,kg,assumed,missing: no background chosen in this study; the Atlas build links phosphoric-acid-1 at its H3PO4 content,

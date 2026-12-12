@@ -1,0 +1,104 @@
+# Equipment list. Schema: `cheme schema equipment`.
+# Concept stage: the items the PFD (process/flowsheet.yaml) needs, no P&ID yet (no sheet). The
+# items and tags of sodium-cyanide-1's HCN section (DESIGN.md D-001) and the new product cooler
+# E-203. Design pressure and temperature are ASSUMED concept values (DESIGN.md D-010): highest
+# operating value of the balance (scripts/hcn_balance.py) + 10 % (at least 3.5 barg) and + 25 K.
+# Several lumped PFD steps stand for more than one item (noted). Sizes, dimensions and weights
+# come at basic engineering (datasheets). Materials are open inputs (wet HCN, ammonium
+# phosphate: stress-corrosion and polymerisation questions), named here only as a first
+# indication.
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  # ---- HCN synthesis (block RXN)
+  - id: eq_e001
+    TagName: E-001
+    type: TubularHeatExchanger
+    EquipmentDescription: Ammonia vaporiser
+    UpperLimitDesignPressure: {value: 14, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 65, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '2.79 t/h liquid ammonia from ammonia-1 vaporised at 1100 kPa(a), ~0.93 MW LP steam (D-010). ASSUMED.'
+  - id: eq_k101
+    TagName: K-101
+    type: CentrifugalCompressor
+    EquipmentDescription: Process air blower
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 125, unit: Cel}
+    MaterialOfConstructionCode: CS
+    note: '32.1 t/h air, 101 -> 180 kPa(a), ~0.64 MW shaft at isentropic efficiency 0.75 (D-005). Electric drive ASSUMED; filtered intake.'
+  - id: eq_m101
+    TagName: M-101
+    type: Vessel
+    EquipmentDescription: Converter feed mixer
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 100, unit: Cel}
+    MaterialOfConstructionCode: stainless (iron is a gauze poison)
+    note: 'Static mixer for methane, ammonia and air below the gauze; the mixture is flammable (D-005, D-013): flame arrest, oxygen/fuel ratio trips and rupture discs to be settled at basic engineering. ASSUMED.'
+  - id: eq_r101
+    TagName: R-101
+    type: Vessel
+    EquipmentDescription: Andrussow converter (Pt/Rh gauze pack)
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 1180, unit: Cel}
+    MaterialOfConstructionCode: 'refractory-lined, stainless shell (open input)'
+    note: 'Pt/Rh 90/10 gauze, adiabatic, 349 -> 1429 K, 160-170 kPa(a) (D-004). Gauze area not sized: US 6,596,251 B2 reports about 300 kg HCN per h and m2 of gauze in air operation, which gives roughly 11.5 m2 for 3.45 t/h HCN, split over several converters (ASSUMED until a licensor basis exists). Close-coupled to E-101.'
+  - id: eq_e101
+    TagName: E-101
+    type: TubularHeatExchanger
+    EquipmentDescription: Waste heat boiler (MP steam 1500 kPa(a))
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 1180, unit: Cel}
+    MaterialOfConstructionCode: 'gas side: refractory/alloy inlet, CS beyond (open input); steam side design 17 barg, 225 C'
+    note: 'Converter gas 1429 -> 523 K, ~15.6 MW raising saturated MP steam (D-010). ASSUMED.'
+  # ---- ammonia recovery (block NH3R)
+  - id: eq_c101
+    TagName: C-101
+    type: ProcessColumn
+    EquipmentDescription: Ammonia absorber (ammonium phosphate solution) with solution stripper and ammonia column (lumped)
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 275, unit: Cel}
+    MaterialOfConstructionCode: 'stainless (ammonium phosphate, HCN; open input)'
+    note: 'Stands for the absorber, the rich-solution stripper, the ammonia rectifier and their coolers and pumps (D-006). 99 % of the converter NH3 recycled, ~3.9 MW LP steam, ~8.9 MW cooling water. ASSUMED.'
+  # ---- HCN absorption, refining and product cooling (block HCNR)
+  - id: eq_c201
+    TagName: C-201
+    type: ProcessColumn
+    EquipmentDescription: HCN absorber (chilled water)
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 85, unit: Cel}
+    MaterialOfConstructionCode: stainless (acidified HCN water; open input)
+    note: 'Gas 333 -> 283 K, lean water 278 K, 140.6 t/h rich water with 2.5 wt% HCN, 99.9 % HCN recovery (D-007). Precooler ~2.2 MW cooling water, absorber coolers ~1.7 MW chilled water. ASSUMED.'
+  - id: eq_c202
+    TagName: C-202
+    type: ProcessColumn
+    EquipmentDescription: HCN stripper and rectifier
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 140, unit: Cel}
+    MaterialOfConstructionCode: stainless (open input); reflux acid-stabilised against polymerisation (D-013)
+    note: 'Liquid HCN 99.5 wt% overhead, 3.47 t/h, condensing at 318 K and 200 kPa(a); reboiler ~3.4 MW LP steam, condenser ~1.8 MW cooling water; feed/bottoms interchanger included (D-007). ASSUMED.'
+  - id: eq_e202
+    TagName: E-202
+    type: TubularHeatExchanger
+    EquipmentDescription: Lean water chiller
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 50, unit: Cel}
+    MaterialOfConstructionCode: stainless
+    note: '137 t/h, 298 -> 278 K, ~3.2 MW chilled water (D-007). ASSUMED.'
+  - id: eq_e203
+    TagName: E-203
+    type: TubularHeatExchanger
+    EquipmentDescription: HCN product cooler
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 70, unit: Cel}
+    MaterialOfConstructionCode: stainless
+    note: '3.47 t/h liquid HCN, 318 -> 283 K, ~0.09 MW chilled water, to stabilised storage; stabiliser acid dosed upstream (D-007, D-013). ASSUMED.'
+  # ---- tail gas boiler (block TGB)
+  - id: eq_b301
+    TagName: B-301
+    type: Furnace
+    EquipmentDescription: Tail gas boiler (MP steam 1500 kPa(a))
+    UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
+    UpperLimitDesignTemperature: {value: 1400, unit: Cel}
+    MaterialOfConstructionCode: boiler (open input)
+    note: '27.9 t/h tail gas (16 mol% H2, 4.8 mol% CO, LHV ~17.7 MW) burned with 15 % excess air, ~15.7 MW MP steam, stack 423 K (D-009). Combustion air fan in the power lump. ASSUMED.'

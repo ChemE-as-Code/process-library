@@ -1,0 +1,93 @@
+# Process Atlas manifest of hydrogen-cyanide-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: hydrogen-cyanide-1
+title: Liquid hydrogen cyanide by the Andrussow process (3.45 t/h HCN, 27.6 kt/a)
+summary: >-
+  Methane, ammonia and air react over a Pt/Rh gauze to HCN (Andrussow); unconverted ammonia is
+  recovered and recycled, HCN is absorbed in chilled water, rectified to 99.5 wt%, cooled and
+  acid-stabilised. The tail gas raises steam. sodium-cyanide-1's HCN section as a plant of its
+  own; concept, preliminary LCI.
+description: |
+  The hydrogen cyanide of processes/sodium-cyanide-1 as its own product (issue #1445): the same
+  Andrussow section, with the same sourced design basis, stops at liquid HCN instead of going on
+  to the neutralisation with caustic soda. An air-operated converter (Pt/Rh 90/10 gauze,
+  adiabatic, about 1430 K) converts a methane-ammonia-air mixture at the feed ratios of an open
+  patent example (US 6,596,251 B2: O2/NH3 1.15, CH4/NH3 0.98) with an HCN yield of 62.9 % on the
+  ammonia fed; the by-products follow the commercial converter-gas composition of
+  US 4,847,062 A. A waste heat boiler raises MP steam, an ammonium phosphate absorber/stripper
+  recycles 99 % of the unconverted ammonia, HCN is absorbed in chilled water to 2.5 wt% and
+  rectified to 99.5 wt%, cooled to 283 K and stabilised with phosphoric acid. The hydrogen- and
+  CO-bearing tail gas is burned in a boiler, the plant's single emission point to air.
+
+  Sized for one 150 kt/a methionine plant (3.45 t/h HCN, ASSUMED). Per kg of product (99.5 wt%):
+  0.922 kg natural gas, 0.805 kg ammonia, 0.219 kWh electricity; 6.64 kWh of MP steam exported
+  (an upper bound) from the waste heat boiler and the 8.05 kg of tail gas (5.10 kWh LHV) burned
+  on site; 0.907 kg fossil CO2 at the stack. The absorption, stripping and duty values come from
+  a balance script (sodium-cyanide-1's, cut after the HCN rectifier), because no property
+  package is qualified for aqueous HCN/NH3 with the ammonium phosphate loop; see DESIGN.md.
+families: [inorganic-chemicals]
+keywords: [hydrogen cyanide, HCN, hydrocyanic acid, Andrussow, platinum-rhodium gauze, ammonia recycle, ammonium phosphate, absorption, rectification, stabiliser, phosphoric acid, tail gas boiler, methionine, methyl methacrylate]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, compression, heat-exchange, absorption, stripping, distillation, combustion]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest; cheme maturity reports calculation
+# maturity none (feeds assumed, separations specified), see validation.notes and DESIGN.md D-011.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances (cheme validate: 0 errors, the
+    one warning sodium-cyanide-1 carries too: the cold converter inlet outside the gauze's
+    temperature window, D-004; cheme process streams: every block and step balanced). The
+    converter outlet is calculated by cheme from conversions that reproduce a sourced HCN yield
+    and a sourced converter-gas composition, and its adiabatic energy balance closes (duty
+    0.07 kW at 1429 K). Capacity, feed states, recoveries and every duty are ASSUMED or come
+    from scripts/hcn_balance.py (sodium-cyanide-1's nacn_balance.py cut after the HCN
+    rectifier, under the library's balance-output contract); no property package covers HCN at
+    converter temperature or aqueous HCN/NH3 with ammonium phosphate, so the energy closure of
+    the separations is not evaluable in core and DWSIM is not used (D-011). Preliminary
+    gate-to-gate LCI; in the Atlas build the ammonia links to ammonia-1, the phosphoric acid to
+    phosphoric-acid-1 at its H3PO4 content, natural gas, power, water, cooling water and
+    wastewater through the shared entries; the chilled water, the Pt/Rh gauze and the
+    phosphate load of the wastewater are gaps. Not reviewed. Needs cheme-as-code 1.17.0.
+chemistry:
+  inputs:
+    - {chemical: methane, role: feedstock, inventory_key: "feed:NG", note: "Natural gas modelled as methane (ASSUMED), 0.922 kg/kg"}
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3F", note: "Liquid ammonia from the ammonia plant (ammonia-1), 0.805 kg/kg; 78 % of it ends in the HCN"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Process air of the converter (oxygen source); combustion air of the tail gas boiler is feed:BAIR"}
+    - {chemical: phosphoric-acid, role: feedstock, inventory_key: "consumable:hcn-stabiliser", note: "HCN stabiliser, about 1 g H3PO4 per kg (ASSUMED dose), and 0.7 g/kg for the ammonia loop's make-up (consumable:phosphate-makeup), from phosphoric-acid-1"}
+  outputs:
+    - {chemical: hydrogen-cyanide, role: main-product, inventory_key: "product:HCNP", note: "Liquid HCN 99.5 wt% (0.5 wt% water), acid-stabilised, at 283 K to storage"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "Fossil CO2 of the tail gas boiler flue gas, 0.907 kg per kg product"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Process water with traces of HCN and ammonia to cyanide destruction and wastewater treatment, 1.94 kg/kg"}
+    # No inventory_key: the export (product:MPSX, 1500 kPa(a) saturated) is not offered as an
+    # Atlas steam producer (the same choice as sodium-cyanide-1 and aniline-1 made).
+    - {chemical: steam, role: co-product, note: "MP steam 1500 kPa(a) from the waste heat boiler and the tail gas boiler (8.05 kg tail gas per kg, 5.10 kWh LHV), net of the plant's own use, 6.64 kWh/kg (product:MPSX). Upper bound: adiabatic converter, no boiler losses; probably 15-20 % lower (DESIGN.md D-010). Carries no burden (shares 1/0, D-012)"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.219 kWh/kg: air blower K-101 and the pumps and boiler fan; the chiller power for 1.44 kWh/kg of chilled water belongs to the chilled-water background (D-010)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "25/35 C (ASSUMED), 3.71 kWh/kg"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "2/10 C (ASSUMED), 1.44 kWh/kg: HCN absorber, lean water chiller and product cooler; a gap in the Atlas build (no library entry)"}
+basis:
+  capacity: "3.45 t/h HCN as 99.5 wt% liquid HCN (3.467 t/h product), 27.6 kt/a of HCN (ASSUMED: one 150 kt/a methionine plant's HCN)"
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+  - {title: "Degussa AG (2003) Hydrogen cyanide synthesis process. US 6,596,251 B2", url: "https://patents.google.com/patent/US6596251"}
+  - {title: "E. I. du Pont de Nemours and Company (1989) Process for production of sodium cyanide. US 4,847,062 A (converter gas composition)", url: "https://patents.google.com/patent/US4847062A/en"}
+  - {title: "PubChem compound record, hydrogen cyanide (CID 768): GHS classification and reactivity profile", url: "https://pubchem.ncbi.nlm.nih.gov/compound/768"}
+  - {title: "Cyano Compounds, Inorganic. Ullmann's Encyclopedia of Industrial Chemistry (Wiley-VCH); route reference lead only, no content used", doi: 10.1002/14356007.a08_159.pub2}
+lca:
+  source: none   # gate-to-gate study, every background `missing:` here; the Atlas build links them (D-012)
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/hydrogen-cyanide-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

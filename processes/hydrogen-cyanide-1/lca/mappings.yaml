@@ -1,0 +1,21 @@
+# hydrogen-cyanide-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives a
+# library `dataset` (with `content` for a component of its product, ADR 0043), the exchange's
+# `chemical` slug or `atlas: false`. DESIGN.md D-012.
+#
+# Linked through their registry slugs without an entry here: electricity (feed:POWER), cooling
+# water (product:CW) and wastewater treatment (product:WW, disposal:consumable.bfw-makeup).
+# What stays unmapped is a gap (lci/gaps.json) and marks this process preliminary (ADR 0026):
+# chilled water (product:CHW, no library entry), the Pt/Rh gauze and its refining (the net metal
+# loss is not known), the phosphate load of the wastewater (disposal:consumable.phosphate-makeup)
+# and the HCN emission identity (0 kg in this design).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:NG": {use: natural-gas, source: "natural gas by mass, taken as methane (the shared unit proxy), as sodium-cyanide-1; not linked to an Atlas producer of the slug methane, which is hda-1's fuel gas", atlas: false}
+  "feed:NH3F": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, anhydrous liquid ammonia, pinned as sodium-cyanide-1 and dl-methionine-1 pin it: the GLO ammonia market's coal, oil and electrolysis routes have no Atlas process and would enter as gaps (D-012)"}
+  "consumable:bfw-export": {use: water, source: "boiler feed water, demineralised; deaeration not counted"}
+  "consumable:bfw-makeup": {use: water, source: "boiler feed water, demineralised; deaeration not counted"}
+  "disposal:consumable.bfw-makeup": {use: wastewater, source: "blowdown and condensate drains to the site wastewater treatment, by mass"}
+  "consumable:phosphate-makeup": {dataset: {path: processes/phosphoric-acid-1/lca/dataset.yaml, product: "product:MGA"}, content: {component: H3PO4, fraction: 0.745604}, source: "the Atlas producer phosphoric-acid-1, merchant-grade acid (54 % P2O5), at its H3PO4 content: this exchange counts 100 % H3PO4, the product holds 74.56 wt% (H3PO4 0.74560403 in its dataset's composition), so the build links 1/0.745604 = 1.341 kg of acid per kg H3PO4 (ADR 0043; D-012)"}
+  "consumable:hcn-stabiliser": {dataset: {path: processes/phosphoric-acid-1/lca/dataset.yaml, product: "product:MGA"}, content: {component: H3PO4, fraction: 0.745604}, source: "the Atlas producer phosphoric-acid-1 at its H3PO4 content, as consumable:phosphate-makeup; a stabiliser grade would be purified further, which is not counted (D-012, D-013)"}

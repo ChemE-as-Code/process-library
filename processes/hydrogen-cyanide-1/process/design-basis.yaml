@@ -1,0 +1,57 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Liquid, stabilised hydrogen cyanide by the Andrussow process, issue
+# ChemE-as-Code/process-library#1445: the HCN section of processes/sodium-cyanide-1 as a plant of
+# its own, with that entry's sourced basis unchanged (DESIGN.md D-001). Methane and ammonia
+# (library process ammonia-1) are boundary feeds. Values marked ASSUMED are engineering choices
+# of this concept study, not client or licensor data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: Liquid hydrogen cyanide (99.5 wt% HCN, acid-stabilised) to storage
+  product: {value: 3.45, unit: t/h, provenance: assumed}            # of HCN contained; ASSUMED (D-002): one 150 kt/a methionine plant's HCN (dl-methionine-1, 3445 kg/h), rounded
+  product_kg_per_h: 3467.34           # product incl. its 0.5 wt% water (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}     # ASSUMED: 27.6 kt/a of HCN
+  turndown: {value: 60, unit: "%", provenance: assumed}               # ASSUMED, not checked yet
+feeds:
+  - name: Natural gas (site grid), modelled as methane
+    source_of_values: ASSUMED (D-003); higher hydrocarbons, CO2, N2 and sulfur of a real natural gas not modelled
+    composition: {basis: mole, unit: "%", values: {methane: 100}}
+    conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: "CH4/NH3 0.98 mol/mol at the converter inlet (US 6,596,251 B2, Table 2 run 1); stream S1"
+  - name: Anhydrous liquid ammonia (from the ammonia plant, library process ammonia-1)
+    source_of_values: ASSUMED (D-003); pure NH3
+    composition: {basis: mole, unit: "%", values: {ammonia: 100}}
+    conditions: {pressure: {value: 1100, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: converter NH3 less the recycle (D-006); stream S2
+  - name: Process air and boiler combustion air (ambient)
+    source_of_values: "ASSUMED dry air 21 mol% O2, argon lumped with N2 (D-003)"
+    composition: {basis: mole, unit: "%", values: {oxygen: 21, n2: 79}}
+    conditions: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: "O2/NH3 1.15 mol/mol at the converter inlet (US 6,596,251 B2, Table 2 run 1); streams S3, S30"
+products:
+  - name: Liquid hydrogen cyanide
+    purity: "HCN 99.5 wt%, water 0.5 wt% (US 6,596,251 B2: above 99.5 wt% after rectification; D-007); stabilised with about 0.1 wt% phosphoric acid (ASSUMED dose, not a stream: lca/lca.yaml consumable, D-012)"
+    delivery: {pressure: {value: 200, unit: "kPa{a}", provenance: assumed}, temperature: {value: 283.15, unit: K, provenance: assumed}, battery_limit: cooled, stabilised storage (outside the boundary)}
+  - name: MP steam 1500 kPa(a)
+    use: export to the site header, net of the plant's own steam use (D-010)
+  - name: Flue gas of the tail gas boiler
+    use: to atmosphere through a stack (D-009)
+  - name: Process water (ammonia recovery water, absorber purge)
+    use: "cyanide destruction and wastewater treatment (outside the boundary, D-007)"
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-010)}
+  - {name: Chilled water, supply_temperature: {value: 275.15, unit: K, provenance: assumed}, return_temperature: {value: 283.15, unit: K, provenance: assumed}, note: "ASSUMED, from a site refrigeration plant (D-010)"}
+  - {name: MP steam raised in E-101 and B-301, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "let down to the plant's LP users (E-001, C-101, C-202), rest exported", note: ASSUMED level (D-010)}
+  - {name: Electric power, use: "air blower K-101, pumps, boiler fan", note: "ASSUMED electric drives (D-010)"}
+site:
+  location: ASSUMED generic site, not chosen
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "ASSUMED converter: air-operated Andrussow converter on Pt/Rh 90/10 gauze, adiabatic, no feed preheat, at the feed ratios and HCN yield of US 6,596,251 B2 Table 2 run 1 (O2/NH3 1.15, CH4/NH3 0.98, 62.9 % on NH3) (D-004)."
+  - "ASSUMED by-product split of the converter gas from the commercial converter gas of US 4,847,062 A Example 1 (NH3, CH4, CO, CO2 per HCN); O2 99.9 % consumed (D-004)."
+  - "ASSUMED ammonia recovery by ammonium phosphate absorption and stripping, 99 % of the converter NH3 recycled, 0.5 % to the process water, 0.5 % slip (D-006); 10 kg LP steam per kg NH3 recovered (no source)."
+  - "ASSUMED HCN absorption in chilled water to 2.5 wt% (US 6,596,251 B2 background: 2-3 wt%), 99.9 % recovery; stripping and rectification to 99.5 wt% HCN; 0.05 % of the HCN to the purge (D-007)."
+  - "ASSUMED product cooling to 283.15 K with chilled water and acid stabilisation with phosphoric acid for storage (D-007, D-012)."
+  - "ASSUMED complete combustion of the tail gas with 15 % excess air, stack 423 K, no radiation loss (D-009)."
+  - "All absorber, stripper and duty values are concept estimates of scripts/hcn_balance.py, which is sodium-cyanide-1's scripts/nacn_balance.py cut after the HCN rectifier (D-011); accuracy not stated."
