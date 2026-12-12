@@ -110,7 +110,7 @@ markets.
 *Today (#1751, [ADR 0047](adr/0047-production-mixes-from-open-route-statistics.md)): the format,
 the build and the coverage report; statistics for chlorine, crude steel, ammonia, hydrogen,
 methanol, ethanol, primary aluminium, polyvinyl chloride, propylene, sulfuric acid, soda ash,
-titanium dioxide, cement clinker and wood pulp ([Markets](markets.md), the first markets). Planned: the remaining core products and regions, and suppliers in the region's variant (#1754).* A production mix is the
+titanium dioxide, cement clinker, wood pulp and ethylene ([Markets](markets.md), the first markets). Planned: the remaining core products and regions, and suppliers in the region's variant (#1754).* A production mix is the
 `production-mix` layer of [Markets](markets.md): the producers of one product grade in one
 region, weighted by production. Regionalised, it answers "which routes make this product in this
 region, and in what proportion".

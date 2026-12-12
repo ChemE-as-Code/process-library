@@ -11,10 +11,11 @@
 #
 # Routes: membrane-cell is chlor-alkali-1 (bipolar membrane cells, Atlas). diaphragm-cell and
 # other-processes have no Atlas process and are stated gaps, exported unlinked with their share:
-# the shares are never renormalised over the membrane route. Other regions: China (China
-# Chlor-Alkali Industry Association, 2019, via Qianzhan), Japan (all membrane cells since 1999,
-# AGC's entry in the MoE-backed JPRSI technology list), India (Toxics Link 2012, data of July
-# 2011) and the United States (planned: about half diaphragm cells, Olin's petition to the EPA).
+# the shares are never renormalised over the membrane route. Other regions: Japan (all membrane
+# cells since 1999, AGC's entry in the MoE-backed JPRSI technology list), India (Toxics Link 2012,
+# data of July 2011) and the United States (planned: about half diaphragm cells, Olin's petition
+# to the EPA). China has no market: the China Chlor-Alkali Industry Association's shares by cell
+# process were found only in market-research relays, not in a publication of the association.
 schema: cheme-as-code/markets/v1
 
 markets:
@@ -209,55 +210,6 @@ markets:
           locator: "p. 21, table January 2026 capacities, row The Netherlands Total"
           accessed: "2026-12-12"
     excluded: *excluded
-
-  - product: chlorine
-    region: CN
-    layer: production-mix
-    title: Chlorine, production mix of China (by cell process)
-    consumption:
-      equals_production: false
-      reason: >-
-        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
-        redistribution under CC BY 4.0), so the market stands for the region's production, not its
-        consumption.
-    statistic:
-      basis: capacity
-      year: 2019
-      note: >-
-        The China Chlor-Alkali Industry Association's shares of caustic soda capacity, which the
-        chlor-alkali cells make with chlorine in a fixed ratio.
-    suppliers:
-      - process: chlor-alkali-1
-        technology: membrane-cell
-        share:
-          value: 0.997
-          status: cited
-          source: >-
-            前瞻产业研究院 (Qianzhan Industry Research Institute), 前瞻经济学人, 2020年中国烧碱行业市场现状及竞争格局分析
-            区域产量格局保持稳定.
-          url: https://www.qianzhan.com/analyst/detail/220/200623-32ad4567.html
-          locator: >-
-            the paragraph on caustic soda capacity by process in 2019 (ion-exchange membrane and
-            diaphragm shares)
-          accessed: "2026-12-12"
-      - technology: diaphragm-cell
-        gap: >-
-          Diaphragm-cell chlor-alkali electrolysis: no Atlas process (chlor-alkali-1 is a
-          membrane-cell plant). Add a diaphragm-cell process to cover this route.
-        share:
-          value: 0.003
-          status: cited
-          source: >-
-            前瞻产业研究院 (Qianzhan Industry Research Institute), 前瞻经济学人, 2020年中国烧碱行业市场现状及竞争格局分析
-            区域产量格局保持稳定.
-          url: https://www.qianzhan.com/analyst/detail/220/200623-32ad4567.html
-          locator: >-
-            the paragraph on caustic soda capacity by process in 2019 (ion-exchange membrane and
-            diaphragm shares)
-          accessed: "2026-12-12"
-    excluded:
-      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read; most chlorine is used on or next to the site that makes it (by pipeline), and a leg is added with a cited distance."
-      - "The co-products of the routes (caustic soda, hydrogen): allocated in each supplier's dataset, not in the market."
 
   - product: chlorine
     region: JP
