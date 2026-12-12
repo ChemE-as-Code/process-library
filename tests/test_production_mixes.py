@@ -215,6 +215,45 @@ def test_a_region_is_never_given_another_regions_route_shares() -> None:
     assert mk.choose([de, glo], "hydrogen", None, "FR")[0] is glo
 
 
+def test_a_world_region_market_is_chosen_only_by_its_own_code() -> None:
+    """RAS, RAF, ... have no country list before #1752: a consumer in JP never gets the RAS mix;
+    it falls back to GLO as before. A consumer located in RAS takes it."""
+    ras = mk.Market("m", _mix(region="RAS", statistic={"basis": "production", "year": 2024, "area": "fixture: the countries of Asia in the table"}), "hydrogen", None)
+    glo = mk.Market("m", _mix(region="GLO"), "hydrogen", None)
+    assert mk.choose([ras, glo], "hydrogen", None, "JP")[0] is glo
+    assert mk.choose([ras], "hydrogen", None, "JP")[0] is None
+    assert mk.choose([ras, glo], "hydrogen", None, "RAS")[0] is ras
+
+
+def test_a_world_region_production_mix_builds_with_its_area(library: Path, tmp_path: Path) -> None:
+    _add(library, _mix(region="RAF", statistic={"basis": "production", "year": 2024, "area": "fixture: the African countries of the statistic"}))
+    report = build_lci.build(library, tmp_path / "out", "0.1.0", commit="fixture")
+    assert report.errors == [], report.errors
+    entry = next(m for m in _json(tmp_path / "out" / "lci" / "datapackage.json")["markets"] if m["code"] == "market:hydrogen:RAF")
+    assert entry["status"] == "exported" and entry["region"] == "RAF"
+
+
+def test_a_market_of_the_substance_takes_a_suppliers_single_grade(library: Path, tmp_path: Path) -> None:
+    """The electrolyser's hydrogen is graded (flow_grades): the market of hydrogen (no grade)
+    takes it, as a wood pulp mix takes kraft-pulp-1's bleached kraft grade (ADR 0047); a market
+    of another grade does not."""
+    path = library / "chemicals" / "chemicals.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    data["flow_grades"] = {"fixture-electrolysis/product:H2": "hydrogen/gaseous-30bar"}
+    path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    _add(library, _mix())
+    report = build_lci.build(library, tmp_path / "out", "0.1.0", commit="fixture")
+    assert report.errors == [], report.errors
+    entries = {m["code"]: m for m in _json(tmp_path / "out" / "lci" / "datapackage.json")["markets"]}
+    assert entries[MIX]["status"] == "exported" and entries["market:hydrogen:GLO"]["status"] == "exported"
+    mix = build_lci.read_workbook(next((tmp_path / "out" / "lci").glob("*.xlsx")))[MIX]
+    assert _exchange(mix, "supplier:fixture-electrolysis")["atlas code"] == H2
+
+    _add(library, _mix(product="hydrogen/liquid", region="FR"))
+    report = build_lci.build(library, tmp_path / "out2", "0.1.0", commit="fixture")
+    assert any("supplier fixture-electrolysis exports no activity of hydrogen/liquid" in e for e in report.errors), report.errors
+
+
 # --- checks ------------------------------------------------------------------------------------
 
 
@@ -241,6 +280,8 @@ def _share_without(entry: dict, number: int, key: str) -> dict:
         (_mix(layer="consumption-mix", trade_source="fixture: trade data", consumption=None), "make a production mix, not a consumption-mix"),
         (_mix(suppliers=[{**_mix()["suppliers"][3], "share": _share(1.0)}]), "every route is a gap or a proxy"),
         (_mix(planned="fixture: planned while an Atlas process supplies it"), "is planned (with the reason) and has none"),
+        (_mix(region="RAS"), "a world region's statistic states the area it covers"),
+        (_mix(region="EUR"), "does not match"),
         (_mix(suppliers=[{**_mix()["suppliers"][0], "share": _share(0.3)}, {**_mix()["suppliers"][3], "share": _share(0.7), "proxy": {"use": "hydrogen", "reason": "fixture: both a gap and a proxy"}}]), "is valid under each of"),
     ],
 )

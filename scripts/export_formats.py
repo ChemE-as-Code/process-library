@@ -153,7 +153,7 @@ class _Olca:
 
     def location(self, code: str) -> o.Ref:
         entity = o.Location(id=atlas_uuid("location", code), name=code, code=code, last_change=None, version=None)
-        entity.description = "Atlas location by its code (ISO 3166-1 alpha-2, GLO, RER or RoW); an Atlas identifier, not openLCA's reference location: merge or replace it with yours."
+        entity.description = "Atlas location by its code (ISO 3166-1 alpha-2, a world region such as RER or RAS, GLO or RoW); an Atlas identifier, not openLCA's reference location: merge or replace it with yours."
         self.add("locations", entity)
         return o.as_ref(entity)
 

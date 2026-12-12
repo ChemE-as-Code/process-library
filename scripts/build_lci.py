@@ -2313,8 +2313,15 @@ def _market_name(market: mk.Market, product: str) -> str:
 
 def _market_producers(linker: Linker, market: mk.Market, pid: str) -> list[dict]:
     """The activities of *pid* that make the market's product (its grade): the current dataset
-    beside a deprecated one, the study's beside a design case's own (ADR 0034)."""
-    found = [r for p, r in linker.producers.get(market.chemical, []) if p == pid and r.get("grade") == market.grade]
+    beside a deprecated one, the study's beside a design case's own (ADR 0034). A market of the
+    substance (no grade) takes a supplier's product of one grade of it when the supplier makes
+    the substance itself under no other grade: a production mix of wood pulp weighs the pulps
+    of its routes, and kraft-pulp-1 makes the grade ``wood-pulp/bleached-kraft`` (ADR 0047)."""
+    rows = [(p, r) for p, r in linker.producers.get(market.chemical, []) if p == pid]
+    found = [r for _, r in rows if r.get("grade") == market.grade]
+    if not found and market.grade is None:
+        grades = {r.get("grade") for _, r in rows}
+        found = [r for _, r in rows] if len(grades) == 1 else []
     if len(found) > 1:  # a deprecated dataset beside its successor: the market takes the current one
         current = [r for r in found if not r.get("deprecated")]
         found = current if len(current) == 1 else found

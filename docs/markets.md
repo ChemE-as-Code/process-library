@@ -37,7 +37,7 @@ one file per substance with any number of markets:
 schema: cheme-as-code/markets/v1
 markets:
   - product: nitrogen/lin          # a registry slug or <slug>/<grade>
-    region: RER                    # ISO 3166-1 alpha-2, GLO, RER, RoW
+    region: RER                    # ISO 3166-1 alpha-2, GLO, a world region (RER, RNA, RLA, RAS, RME, RAF, OCE), RoW
     layer: production-mix
     consumption: {equals_production: true, reason: "..."}
     suppliers:
@@ -121,6 +121,13 @@ the library has a process of it or not:
   only the per-route figures in our own form, never a source's table.
 - **A region whose routes are all gaps** has no Atlas supplier: it is `planned`, and keeps its
   sourced gap routes.
+- **World regions.** A statistic of a world region (`RNA`, `RLA`, `RAS`, `RME`, `RAF`, `OCE`, and
+  `RER`) states the countries it covers in `statistic.area`: the regions have no country list
+  yet (#1752). A statistic of another grouping (an association's region, such as IAI's Gulf
+  Cooperation Council) is filed under the nearest code with its area.
+- **Grades.** A market of the substance (no grade) takes a supplier's product of one grade of it
+  when the supplier makes the substance under no other grade: `market:wood-pulp:<region>` takes
+  kraft-pulp-1's `wood-pulp/bleached-kraft`. A market of a grade takes only that grade.
 - **Coverage.** `datapackage.json` `markets[].coverage` gives the statistic and the share of the
   region's production covered by Atlas processes (`atlas`), proxies (`proxy`) and gaps (`gap`),
   with every route (`routes`); a market without a statistic gives `null`, since it states no
@@ -153,7 +160,9 @@ beside the input's background link, and `install(prefer_atlas=True)` links to it
    only the substance) is the default target: the market of the consumer's region, else `GLO`,
    else `RER`, else the only one (`markets.choose`), unless that one holds another country's route
    shares ([ADR 0047](adr/0047-production-mixes-from-open-route-statistics.md)). A market supplied
-   only by the consumer's own process is never chosen.
+   only by the consumer's own process is never chosen. A world-region market (`RAS`, `RAF`, ...)
+   is chosen only by a consumer located in that code: countries are not mapped to their world
+   region before the hierarchy of #1752.
 3. **The plant** stays beside the market (`atlas plant activity`) for pinning:
    `install(prefer_atlas="plant")` links every Atlas input to its plant, and
    `install(pin=["<activity code>"])` (or `"<code>/<atlas key>"`) pins single inputs. A dataset

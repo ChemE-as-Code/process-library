@@ -1,10 +1,14 @@
 # 0047. Take a production mix's route shares from an open statistic; name every route, cover the missing ones by proxy or gap
 
 - **Status:** Proposed, 2026-12-12
+- **Amended 2026-12-12** (the follow-up of #1751): the world-region codes and the rule for
+  statistics of other areas (decision 5), and a market of a substance takes a supplier's single
+  grade (decision 7).
 - **Deciders:** the maintainer (asked for reasonable decisions on #1751); drafted by an agent
 - **Scope:** the markets schema (`schemas/markets.schema.json`), `scripts/markets.py`, the LCI
   pipeline (`scripts/build_lci.py`, `scripts/lci_activities.py`), `datapackage.json`,
-  `index.json` and the change report
+  `index.json` and the change report; with the amendment the registry
+  (`chemicals/chemicals.yaml`: `wood-pulp` and its grade `bleached-kraft`)
 
 ## Context
 
@@ -78,14 +82,22 @@ consumer learns what part of a market is real Atlas data.
    no ecoinvent or other licensed LCI data, also not for checking. Only the per-route figures are
    taken, in our own form; a source's table is never copied ([ADR 0024](0024-agpl-for-code-skills-and-scripts.md),
    the library `CLAUDE.md`).
-5. **Regions** are the markets schema's: ISO 3166-1 alpha-2 for a country, `RER` for Europe,
-   `GLO`; `RoW` is not a target of the Atlas's own markets ([Regionalisation](../regionalisation.md),
-   section 4). A consumer without a market of its region links, as `markets.choose` does today, to
-   `GLO`, else `RER`, else the only market, except that the only market is not taken when it
-   holds one country's route shares (the consumer then keeps its plant-gate link, a build
-   warning); the country, world-region, `GLO` hierarchy with the fallback recorded per link
-   follows with #1752. A region without a statistic gets no regional market: it falls back, and
-   is never given another country's shares.
+5. **Regions** are the markets schema's: ISO 3166-1 alpha-2 for a country, `GLO`, and the world
+   regions `RER` (Europe), `RNA` (North America), `RLA` (Latin America and the Caribbean), `RAS`
+   (Asia), `RME` (Middle East), `RAF` (Africa) and `OCE` (Oceania), the ecoinvent-style codes of
+   [Regionalisation](../regionalisation.md), section 4; `RoW` is not a target of the Atlas's own
+   markets. The world regions have no country list yet (#1752), so a market of one states the
+   countries its statistic covers in `statistic.area` (`markets.load` refuses it otherwise), and a
+   statistic of another grouping is filed under the nearest code with its area: IAI's Gulf
+   Cooperation Council under `RME`, its Asia without China under `RAS`, its South America under
+   `RLA`. A grouping that no code fits (IAI's Russia and Eastern Europe) is not encoded. Only this
+   vocabulary is implemented, not the hierarchy: a world-region market is chosen only by a consumer
+   located in that very code, never by a country of it. A consumer without a market of its region
+   links, as `markets.choose` does today, to `GLO`, else `RER`, else the only market, except that
+   the only market is not taken when it holds one country's route shares (the consumer then keeps
+   its plant-gate link, a build warning); the country, world-region, `GLO` hierarchy with the
+   fallback recorded per link follows with #1752. A region without a statistic gets no regional
+   market: it falls back, and is never given another country's shares.
 6. **Coverage is reported per market.** `datapackage.json` `markets[].coverage` gives the
    statistic and the share of the region's production covered by Atlas processes (`atlas`), by
    proxies (`proxy`) and by gaps (`gap`), with each route and what covers it (`routes`). A market
@@ -94,7 +106,17 @@ consumer learns what part of a market is real Atlas data.
    (`activities[]`) carries `coverage`, `gaps` and `estimates`, the market comment and a caveat
    state them, `build_lci.py` prints a summary line, and the change report (`changes.json`
    `markets`, `CHANGES.md`) lists each market whose status or coverage changed.
-7. **The census (option a) stays an upgrade**, not built now. Where an open register lists every
+7. **A market of a substance takes a supplier's single grade of it.** A production mix is of the
+   substance when its routes make different grades: wood pulp's routes make bleached kraft,
+   unbleached kraft, sulphite, mechanical and dissolving pulp, which FAOSTAT counts as wood pulp
+   together. A market without a grade therefore takes a supplier's product of a grade of the
+   substance when that supplier makes the substance under no other grade
+   (`build_lci._market_producers`); a market of a grade still takes only that grade, and a
+   supplier of several grades is refused as before. kraft-pulp-1's product moved from the
+   substance `bleached-kraft-pulp` to the grade `wood-pulp/bleached-kraft` of the new substance
+   `wood-pulp` ([Registry](../registry.md)); no consumer named it, and its activity code is
+   unchanged.
+8. **The census (option a) stays an upgrade**, not built now. Where an open register lists every
    plant of a product in a region, a census may replace the statistic for that market. It then
    needs its own ADR with at least these rules: the register and its completeness claim are named
    per product and region; every plant of the register is recorded, including idle ones with their
@@ -126,6 +148,11 @@ consumer learns what part of a market is real Atlas data.
   `cheme-as-code/markets/v1`: the new fields are optional, and the existing markets are unchanged.
 - Consumers that pin a plant (`link.dataset`) keep their pin; only default links
   (`prefer_atlas`) reach a regional mix.
+- A world-region market serves no consumer yet: Atlas plants are located in countries, and the
+  country-to-region fallback is #1752's. The markets are exported, with their coverage, for
+  consumers who choose them, and become default links once #1752 maps the countries.
+- A market of the substance hides the grade from its consumers: a consumer that needs bleached
+  kraft pulp names the grade and links to kraft-pulp-1, not to the wood pulp mix.
 
 ## Evidence
 
@@ -134,4 +161,6 @@ consumer learns what part of a market is real Atlas data.
 `proxy`, a share's `url`, `locator` and `accessed`), `scripts/markets.py` (`_route_problems`,
 `Market.routes`, `Market.coverage`), `scripts/build_lci.py` (`_route`, `build_markets`,
 `market_changes`), `scripts/lci_activities.py`, `markets/chlorine.yaml`,
-`tests/test_production_mixes.py`.
+`tests/test_production_mixes.py`. The amendment: `schemas/markets.schema.json` (`region`),
+`scripts/markets.py` (`WORLD_REGIONS`, `choose`), `scripts/build_lci.py` (`_market_producers`),
+`markets/wood-pulp.yaml`, `markets/aluminium.yaml`.

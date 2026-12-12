@@ -92,8 +92,12 @@ recorded with the implementation.
 The world regions follow common LCI practice (for example `RER` for Europe, `RNA` for North
 America, `RAS` for Asia, `RLA` for Latin America, `RAF` for Africa, `RME` for the Middle East);
 the exact list, and which country belongs where, is a data file of the library with its source.
-Today the markets schema allows ISO 3166-1 alpha-2 codes, `GLO`, `RER` and `RoW`; the schema is
-extended with the implementation.
+Today the markets schema allows ISO 3166-1 alpha-2 codes, `GLO`, `RoW` and the world regions
+`RER`, `RNA`, `RLA`, `RAS`, `RME`, `RAF` and `OCE` (Oceania), so that a statistic of a world
+region can be filed ([ADR 0047](adr/0047-production-mixes-from-open-route-statistics.md)); each
+such market states its countries in `statistic.area`. The country membership and the fallback
+from a country to its world region come with #1752; until then a world-region market is chosen
+only by a consumer located in that code, and a country falls back to `GLO`, then `RER`, as before.
 
 **Fallback rule.** A link asks for the most specific region (the site's country). If no target
 exists there, it tries the parent region, then `GLO`. Every fallback is written into the install
