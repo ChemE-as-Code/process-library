@@ -1,0 +1,3747 @@
+{
+  "schema": "cheme/simulation-run/v1",
+  "kind": "simulation-run",
+  "cases": {
+    "design": {
+      "case": "design",
+      "run_at": "2026-12-12T07:59:30Z",
+      "tool": "cheme-as-code 1.17.0",
+      "simulator": {
+        "name": "dwsim",
+        "version": "9.0.5.0",
+        "method": "Peng-Robinson (PR)"
+      },
+      "property_package": "Peng-Robinson (PR)",
+      "model_fingerprint": "c00a8972a209e6a3",
+      "inputs": {
+        "commit": "0da9aeaab1157a67729d08c50154d33d462a8383",
+        "dirty": [
+          "process/flowsheet.yaml",
+          "process/materials.yaml",
+          "process/reactions.yaml",
+          "process/simulation.yaml"
+        ],
+        "fingerprints": {
+          "process/flowsheet.yaml": "sha256:f6e0b7b4d03aaace604dc7824e025560218741b43b168e4218a33774cf3dc3e5",
+          "process/materials.yaml": "sha256:656a340c7c61f9529d7bfdf73fc76acad29adf4ad885b3d562bf51fbef63e4be",
+          "process/reactions.yaml": "sha256:f1548e56e120b76949c1487fbe7bd8280bf59f4e166f0cc8699a98a3caf0fcc9",
+          "process/simulation.yaml": "sha256:d9598ca63bb2222cd43a6b26d4916921afc6fba3ee42b760c8fc4da11759fd9d"
+        }
+      },
+      "converged": true,
+      "status": "converged",
+      "iterations": 28,
+      "messages": [],
+      "units": [
+        {
+          "id": "M101",
+          "unit": "mixer",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {},
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "C101",
+          "unit": "shortcut_column",
+          "status": "simulated",
+          "basis": "shortcut",
+          "converged": true,
+          "results": {
+            "condenser_kW": 21480.991502242352,
+            "reboiler_kW": 22540.030534718462,
+            "min_reflux": 1.38133108159081,
+            "min_stages": 44.707353990674925,
+            "stages": 64.37821318766449
+          },
+          "messages": [],
+          "warnings": [
+            "stream S3 (design): the mole fractions C101 returned sum to 1.0000868, not 1 within 1e-06 (kept as returned, not normalised)",
+            "stream S4 (design): the mole fractions C101 returned sum to 0.99907068, not 1 within 1e-06 (kept as returned, not normalised)"
+          ],
+          "coupling": "native"
+        },
+        {
+          "id": "C102",
+          "unit": "distillation_column",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "condenser_kW": 1256.9971143731195,
+            "reboiler_kW": 1211.6916485193517,
+            "reflux_ratio": 1.6399999999873702,
+            "top_temperature_K": 420.86416675177566,
+            "bottom_temperature_K": 454.2297880943298
+          },
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "E104",
+          "unit": "cooler",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": -287.25655670005204
+          },
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "E105",
+          "unit": "cooler",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": -33.112732840394166
+          },
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "P201",
+          "unit": "pump",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": 25.31216320403551
+          },
+          "messages": [],
+          "warnings": [
+            "stream S10 (design): the mole fractions P201 returned sum to 1.0000868, not 1 within 1e-06 (kept as returned, not normalised)"
+          ],
+          "coupling": "native"
+        },
+        {
+          "id": "E201",
+          "unit": "heater",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": 958.9257414653259
+          },
+          "messages": [],
+          "warnings": [
+            "stream S11 (design): the mole fractions E201 returned sum to 1.0000868, not 1 within 1e-06 (kept as returned, not normalised)"
+          ],
+          "coupling": "native"
+        },
+        {
+          "id": "M201",
+          "unit": "mixer",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {},
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "X201",
+          "unit": "component_separator",
+          "status": "simulated",
+          "basis": "specified",
+          "basis_source": "D-006: US 8,791,039 B2 (Tosoh, 2014), Example 7: a 24-column simulated moving bed on a faujasite adsorbent with p-diethylbenzene desorbent at 177 C and 0.8 MPa gives 99.75 mass-% p-xylene at 99.0 % recovery; extract 710 mL/h and raffinate 1900 mL/h for 1190 mL/h feed and 1420 mL/h desorbent, so 34.6 % of the desorbent leaves in the extract (our arithmetic, the p-xylene taken at the feed's 18.5 mass-%). The other C8 aromatics share the extract's impurity equally (0.06 % of each, ASSUMED), which gives about 99.76 mass-% p-xylene here; benzene, toluene and C9 aromatics leave with the raffinate (ASSUMED)",
+          "operating_basis": "liquid phase at 450 K and 850 kPa(a), desorbent/feed 1.19 by volume, cycle average of the rotary-valve steps (D-006)",
+          "note": "specified split: the simulator closed the balances around the given recoveries; convergence does not predict or validate the split",
+          "converged": true,
+          "results": {
+            "duty_kW": 0.7181136219001019
+          },
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "C201",
+          "unit": "distillation_column",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "condenser_kW": 3561.4735483138656,
+            "reboiler_kW": 3803.2802901500627,
+            "reflux_ratio": 2.2999999999924072,
+            "top_temperature_K": 421.2639140577114,
+            "bottom_temperature_K": 479.0660535236698
+          },
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "E202",
+          "unit": "cooler",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": -660.5456344127767
+          },
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "C202",
+          "unit": "shortcut_column",
+          "status": "simulated",
+          "basis": "shortcut",
+          "converged": true,
+          "results": {
+            "condenser_kW": 10831.11234115005,
+            "reboiler_kW": 10979.112164922404,
+            "min_reflux": 1.1790566617146827,
+            "min_stages": 29.30515429053377,
+            "stages": 59.83235188907087
+          },
+          "messages": [],
+          "warnings": [
+            "stream S19 (design): the mole fractions C202 returned sum to 0.99999841, not 1 within 1e-06 (kept as returned, not normalised)",
+            "stream S20 (design): the mole fractions C202 returned sum to 1.0000012, not 1 within 1e-06 (kept as returned, not normalised)"
+          ],
+          "coupling": "native"
+        },
+        {
+          "id": "M202",
+          "unit": "mixer",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {},
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "P202",
+          "unit": "pump",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": 30.560989293252497
+          },
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "E203",
+          "unit": "cooler",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": -1340.0959737524715
+          },
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "P301",
+          "unit": "pump",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": 20.746308939902992
+          },
+          "messages": [],
+          "warnings": [
+            "stream S30 (design): the mole fractions P301 returned sum to 1.0000012, not 1 within 1e-06 (kept as returned, not normalised)"
+          ],
+          "coupling": "native"
+        },
+        {
+          "id": "M301",
+          "unit": "mixer",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {},
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "E301",
+          "unit": "heat_exchanger",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": 18814.0317720949
+          },
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "H301",
+          "unit": "heater",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": 2611.6693077779373
+          },
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "R301",
+          "unit": "conversion_reactor",
+          "status": "simulated",
+          "basis": "specified",
+          "converged": true,
+          "results": {
+            "duty_kW": 0.0,
+            "extents_kmol_h": {
+              "EBDA": 55.71156113722296,
+              "XDISP": 3.285965523631846
+            },
+            "conversions": {
+              "EBDA": 0.75000000459467,
+              "XDISP": 0.024000000867512302
+            }
+          },
+          "messages": [],
+          "warnings": [
+            "R301: the reaction heat DWSIM simulates differs from the formation enthalpies declared in process/materials.yaml by 5.936 kW (data tolerance 4.76 kW, 1% of the reaction heat): C2H6 -83780 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.09%)), -83820 in DWSIM (ChemSep): +40 kJ/kmol, +0.619 kW; BZ 83180 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.07%)), 82880 in DWSIM (ChemSep): +300 kJ/kmol, +4.643 kW; TOL 50410 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.12%)), 50170 in DWSIM (ChemSep): +240 kJ/kmol, +0.2191 kW; EB 29900 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.12%)), 29920 in DWSIM (ChemSep): -20 kJ/kmol, +0.3095 kW; MX 17300 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.08%)), 17320 in DWSIM (ChemSep): -20 kJ/kmol, +0.03651 kW; C9A -13800 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.09%)), -13920 in DWSIM (ChemSep): +120 kJ/kmol, +0.1095 kW"
+          ],
+          "coupling": "native"
+        },
+        {
+          "id": "R301B",
+          "unit": "equilibrium_reactor",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": 19.48653246124957,
+            "extents_kmol_h": {
+              "ISOP": 78.37320520451914,
+              "ISOO": 4.012884653019461
+            }
+          },
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "E302",
+          "unit": "cooler",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": -6385.321953187887
+          },
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "V301",
+          "unit": "flash",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": 9.094947017729282e-13
+          },
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "K301",
+          "unit": "compressor",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": 696.3335855371705
+          },
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "SPL301",
+          "unit": "splitter",
+          "status": "simulated",
+          "basis": "specified",
+          "converged": true,
+          "results": {},
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "C401",
+          "unit": "shortcut_column",
+          "status": "simulated",
+          "basis": "shortcut",
+          "converged": true,
+          "results": {
+            "condenser_kW": 13.607580324838812,
+            "reboiler_kW": 4276.026214045681,
+            "min_reflux": -0.012940421513731431,
+            "min_stages": 2.0395357059435386,
+            "stages": 3.6176503770160413
+          },
+          "messages": [],
+          "warnings": [
+            "stream S50 (design): the mole fractions C401 returned sum to 1.0000317, not 1 within 1e-06 (kept as returned, not normalised)",
+            "stream S51 (design): the mole fractions C401 returned sum to 0.99999853, not 1 within 1e-06 (kept as returned, not normalised)"
+          ],
+          "coupling": "native"
+        },
+        {
+          "id": "C402",
+          "unit": "shortcut_column",
+          "status": "simulated",
+          "basis": "shortcut",
+          "converged": true,
+          "results": {
+            "condenser_kW": 6401.666364896686,
+            "reboiler_kW": 4899.683455511409,
+            "min_reflux": 7.3946742172755755,
+            "min_stages": 17.645164305698916,
+            "stages": 26.974774907514423
+          },
+          "messages": [],
+          "warnings": [
+            "stream S52 (design): the mole fractions C402 returned sum to 0.99994503, not 1 within 1e-06 (kept as returned, not normalised)",
+            "stream S53 (design): the mole fractions C402 returned sum to 1.000007, not 1 within 1e-06 (kept as returned, not normalised)"
+          ],
+          "coupling": "native"
+        },
+        {
+          "id": "C403",
+          "unit": "shortcut_column",
+          "status": "simulated",
+          "basis": "shortcut",
+          "converged": true,
+          "results": {
+            "condenser_kW": 893.9487298729043,
+            "reboiler_kW": 897.7583873194383,
+            "min_reflux": 0.7464045775446262,
+            "min_stages": 13.860716735064397,
+            "stages": 30.720394717047018
+          },
+          "messages": [],
+          "warnings": [
+            "stream S54 (design): the mole fractions C403 returned sum to 0.99999798, not 1 within 1e-06 (kept as returned, not normalised)",
+            "stream S56 (design): the mole fractions C403 returned sum to 0.99918231, not 1 within 1e-06 (kept as returned, not normalised)"
+          ],
+          "coupling": "native"
+        },
+        {
+          "id": "E401",
+          "unit": "cooler",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": -102.59660432034029
+          },
+          "messages": [],
+          "warnings": [
+            "stream S55 (design): the mole fractions E401 returned sum to 0.99999798, not 1 within 1e-06 (kept as returned, not normalised)"
+          ],
+          "coupling": "native"
+        },
+        {
+          "id": "E402",
+          "unit": "cooler",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": -16.411531744661858
+          },
+          "messages": [],
+          "warnings": [
+            "stream S57 (design): the mole fractions E402 returned sum to 0.99918231, not 1 within 1e-06 (kept as returned, not normalised)"
+          ],
+          "coupling": "native"
+        },
+        {
+          "id": "D201",
+          "status": "excluded",
+          "reason": "exclude: in process/simulation.yaml"
+        }
+      ],
+      "streams": [
+        {
+          "id": "S2",
+          "values": {
+            "temperature": {
+              "value": 394.194,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 180.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 62457.8,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 7.99892e-43,
+                "C2H6": 7.32727e-28,
+                "BZ": 2.13888e-06,
+                "TOL": 0.00167834,
+                "EB": 0.125556,
+                "PX": 0.186952,
+                "MX": 0.459175,
+                "OX": 0.220901,
+                "C9A": 0.00572866,
+                "PDEB": 7.29077e-06
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S3",
+          "values": {
+            "temperature": {
+              "value": 418.972,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 120.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 57085.9,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 8.74634e-43,
+                "C2H6": 8.01193e-28,
+                "BZ": 2.33873e-06,
+                "TOL": 0.00183516,
+                "EB": 0.137285,
+                "PX": 0.204351,
+                "MX": 0.501613,
+                "OX": 0.155,
+                "C9A": 1.38904e-16,
+                "PDEB": 7.84488e-27
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S4",
+          "values": {
+            "temperature": {
+              "value": 437.221,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 160.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 5376.89,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 3.86655e-188,
+                "C2H6": 3.06529e-129,
+                "BZ": 2.83983e-38,
+                "TOL": 3.16406e-20,
+                "EB": 3.0246e-05,
+                "PX": 0.000737879,
+                "MX": 0.005,
+                "OX": 0.92618,
+                "C9A": 0.067037,
+                "PDEB": 8.5317e-05
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S5",
+          "values": {
+            "temperature": {
+              "value": 420.864,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 110.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 4963.43,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 4.15999e-188,
+                "C2H6": 3.29792e-129,
+                "BZ": 3.05535e-38,
+                "TOL": 3.40418e-20,
+                "EB": 3.25398e-05,
+                "PX": 0.000793766,
+                "MX": 0.00537837,
+                "OX": 0.992988,
+                "C9A": 0.000807133,
+                "PDEB": 2.63254e-09
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S6",
+          "values": {
+            "temperature": {
+              "value": 313.15,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 110.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 4963.43,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 4.15999e-188,
+                "C2H6": 3.29792e-129,
+                "BZ": 3.05535e-38,
+                "TOL": 3.40418e-20,
+                "EB": 3.25398e-05,
+                "PX": 0.000793766,
+                "MX": 0.00537837,
+                "OX": 0.992988,
+                "C9A": 0.000807133,
+                "PDEB": 2.63254e-09
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S7",
+          "values": {
+            "temperature": {
+              "value": 454.23,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 140.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 418.448,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 4.25934e-248,
+                "C2H6": 5.77683e-172,
+                "BZ": 6.33996e-53,
+                "TOL": 9.08694e-29,
+                "EB": 2.18373e-08,
+                "PX": 1.48407e-06,
+                "MX": 1.44217e-05,
+                "OX": 0.0464744,
+                "C9A": 0.952284,
+                "PDEB": 0.00122564
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S8",
+          "values": {
+            "temperature": {
+              "value": 313.15,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 140.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 418.448,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 4.25934e-248,
+                "C2H6": 5.77683e-172,
+                "BZ": 6.33996e-53,
+                "TOL": 9.08694e-29,
+                "EB": 2.18373e-08,
+                "PX": 1.48407e-06,
+                "MX": 1.44217e-05,
+                "OX": 0.0464744,
+                "C9A": 0.952284,
+                "PDEB": 0.00122564
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S10",
+          "values": {
+            "temperature": {
+              "value": 422.696,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 900.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 57085.9,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 8.74634e-43,
+                "C2H6": 8.01193e-28,
+                "BZ": 2.33873e-06,
+                "TOL": 0.00183516,
+                "EB": 0.137285,
+                "PX": 0.204351,
+                "MX": 0.501613,
+                "OX": 0.155,
+                "C9A": 1.38904e-16,
+                "PDEB": 7.84488e-27
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S11",
+          "values": {
+            "temperature": {
+              "value": 450.15,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 850.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 57085.9,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 8.74634e-43,
+                "C2H6": 8.01193e-28,
+                "BZ": 2.33873e-06,
+                "TOL": 0.00183516,
+                "EB": 0.137285,
+                "PX": 0.204351,
+                "MX": 0.501613,
+                "OX": 0.155,
+                "C9A": 1.38904e-16,
+                "PDEB": 7.84488e-27
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S13",
+          "values": {
+            "temperature": {
+              "value": 449.959,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 850.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 125086.0,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 4.50342e-43,
+                "C2H6": 4.12528e-28,
+                "BZ": 1.2042e-06,
+                "TOL": 0.000944911,
+                "EB": 0.0706869,
+                "PX": 0.105219,
+                "MX": 0.258277,
+                "OX": 0.0798083,
+                "C9A": 7.15207e-17,
+                "PDEB": 0.485063
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S14",
+          "values": {
+            "temperature": {
+              "value": 449.959,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 850.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 35105.9,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 0.0,
+                "C2H6": 0.0,
+                "BZ": 0.0,
+                "TOL": 0.0,
+                "EB": 0.000155787,
+                "PX": 0.382623,
+                "MX": 0.000569217,
+                "OX": 0.00017589,
+                "C9A": 0.0,
+                "PDEB": 0.616476
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S15",
+          "values": {
+            "temperature": {
+              "value": 449.959,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 850.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 89980.0,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 6.18809e-43,
+                "C2H6": 5.66849e-28,
+                "BZ": 1.65467e-06,
+                "TOL": 0.00129839,
+                "EB": 0.0970716,
+                "PX": 0.0014458,
+                "MX": 0.354681,
+                "OX": 0.109598,
+                "C9A": 9.82756e-17,
+                "PDEB": 0.435903
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S16",
+          "values": {
+            "temperature": {
+              "value": 421.264,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 130.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 11577.6,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 0.0,
+                "C2H6": 0.0,
+                "BZ": 0.0,
+                "TOL": 0.0,
+                "EB": 0.000406202,
+                "PX": 0.99764,
+                "MX": 0.00148415,
+                "OX": 0.000458495,
+                "C9A": 0.0,
+                "PDEB": 1.10024e-05
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S17",
+          "values": {
+            "temperature": {
+              "value": 313.15,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 130.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 11577.6,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 0.0,
+                "C2H6": 0.0,
+                "BZ": 0.0,
+                "TOL": 0.0,
+                "EB": 0.000406202,
+                "PX": 0.99764,
+                "MX": 0.00148415,
+                "OX": 0.000458495,
+                "C9A": 0.0,
+                "PDEB": 1.10024e-05
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S18",
+          "values": {
+            "temperature": {
+              "value": 479.066,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 170.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 23528.4,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 0.0,
+                "C2H6": 0.0,
+                "BZ": 0.0,
+                "TOL": 0.0,
+                "EB": 3.30296e-09,
+                "PX": 1.86274e-05,
+                "MX": 3.32759e-08,
+                "OX": 8.02953e-08,
+                "C9A": 0.0,
+                "PDEB": 0.999981
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S19",
+          "values": {
+            "temperature": {
+              "value": 479.067,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 170.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 44471.8,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 6.46156e-113,
+                "C2H6": 1.48852e-78,
+                "BZ": 3.60424e-25,
+                "TOL": 1.5681e-15,
+                "EB": 8.64533e-08,
+                "PX": 3.51025e-09,
+                "MX": 1.26415e-06,
+                "OX": 1e-05,
+                "C9A": 2.20255e-16,
+                "PDEB": 0.999987
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S20",
+          "values": {
+            "temperature": {
+              "value": 422.323,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 130.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 45508.2,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 1.09699e-42,
+                "C2H6": 1.00488e-27,
+                "BZ": 2.93331e-06,
+                "TOL": 0.00230172,
+                "EB": 0.172083,
+                "PX": 0.00256303,
+                "MX": 0.628759,
+                "OX": 0.194281,
+                "C9A": 4.01676e-18,
+                "PDEB": 1e-05
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S21",
+          "values": {
+            "temperature": {
+              "value": 479.067,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 170.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 68000.2,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 4.22584e-113,
+                "C2H6": 9.73484e-79,
+                "BZ": 2.35716e-25,
+                "TOL": 1.02553e-15,
+                "EB": 5.7683e-08,
+                "PX": 6.44746e-06,
+                "MX": 8.38263e-07,
+                "OX": 6.56775e-06,
+                "C9A": 1.44046e-16,
+                "PDEB": 0.999986
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S22",
+          "values": {
+            "temperature": {
+              "value": 480.113,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 900.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 68000.2,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 4.22584e-113,
+                "C2H6": 9.73484e-79,
+                "BZ": 2.35716e-25,
+                "TOL": 1.02553e-15,
+                "EB": 5.7683e-08,
+                "PX": 6.44746e-06,
+                "MX": 8.38263e-07,
+                "OX": 6.56775e-06,
+                "C9A": 1.44046e-16,
+                "PDEB": 0.999986
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S23",
+          "values": {
+            "temperature": {
+              "value": 450.15,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 850.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 68000.2,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 4.22584e-113,
+                "C2H6": 9.73484e-79,
+                "BZ": 2.35716e-25,
+                "TOL": 1.02553e-15,
+                "EB": 5.7683e-08,
+                "PX": 6.44746e-06,
+                "MX": 8.38263e-07,
+                "OX": 6.56775e-06,
+                "C9A": 1.44046e-16,
+                "PDEB": 0.999986
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S30",
+          "values": {
+            "temperature": {
+              "value": 425.279,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 930.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 45508.2,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 1.09699e-42,
+                "C2H6": 1.00488e-27,
+                "BZ": 2.93331e-06,
+                "TOL": 0.00230172,
+                "EB": 0.172083,
+                "PX": 0.00256303,
+                "MX": 0.628759,
+                "OX": 0.194281,
+                "C9A": 4.01676e-18,
+                "PDEB": 1e-05
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S32",
+          "values": {
+            "temperature": {
+              "value": 338.957,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 930.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 27037.8,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 0.701523,
+                "C2H6": 0.289899,
+                "BZ": 0.00507106,
+                "TOL": 0.000127406,
+                "EB": 0.000199714,
+                "PX": 0.000784229,
+                "MX": 0.00170435,
+                "OX": 0.000682632,
+                "C9A": 8.75792e-06,
+                "PDEB": 6.82473e-09
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S33",
+          "values": {
+            "temperature": {
+              "value": 367.046,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 930.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 72845.8,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 0.617694,
+                "C2H6": 0.235156,
+                "BZ": 0.00411381,
+                "TOL": 0.000426027,
+                "EB": 0.0242867,
+                "PX": 0.000995438,
+                "MX": 0.0895294,
+                "OX": 0.0277903,
+                "C9A": 7.10401e-06,
+                "PDEB": 1.40745e-06
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S34",
+          "values": {
+            "temperature": {
+              "value": 633.15,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 880.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 72845.8,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 0.617694,
+                "C2H6": 0.235156,
+                "BZ": 0.00411381,
+                "TOL": 0.000426027,
+                "EB": 0.0242867,
+                "PX": 0.000995438,
+                "MX": 0.0895294,
+                "OX": 0.0277903,
+                "C9A": 7.10401e-06,
+                "PDEB": 1.40745e-06
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S35",
+          "values": {
+            "temperature": {
+              "value": 673.15,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 830.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 72845.6,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 0.617689,
+                "C2H6": 0.235158,
+                "BZ": 0.00411378,
+                "TOL": 0.000426031,
+                "EB": 0.024287,
+                "PX": 0.000995442,
+                "MX": 0.0895307,
+                "OX": 0.0277907,
+                "C9A": 7.10399e-06,
+                "PDEB": 1.40747e-06
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S36",
+          "values": {
+            "temperature": {
+              "value": 682.003,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 790.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 72845.6,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 0.599474,
+                "C2H6": 0.253374,
+                "BZ": 0.022329,
+                "TOL": 0.0015004,
+                "EB": 0.00607176,
+                "PX": 0.000995442,
+                "MX": 0.087382,
+                "OX": 0.0277907,
+                "C9A": 0.00108147,
+                "PDEB": 1.40747e-06
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S37",
+          "values": {
+            "temperature": {
+              "value": 682.003,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 790.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 72845.6,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 0.599474,
+                "C2H6": 0.253374,
+                "BZ": 0.022329,
+                "TOL": 0.0015004,
+                "EB": 0.00607176,
+                "PX": 0.0266201,
+                "MX": 0.0604453,
+                "OX": 0.0291028,
+                "C9A": 0.00108147,
+                "PDEB": 1.40747e-06
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S38",
+          "values": {
+            "temperature": {
+              "value": 390.137,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 740.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 72845.6,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 0.599474,
+                "C2H6": 0.253374,
+                "BZ": 0.022329,
+                "TOL": 0.0015004,
+                "EB": 0.00607176,
+                "PX": 0.0266201,
+                "MX": 0.0604453,
+                "OX": 0.0291028,
+                "C9A": 0.00108147,
+                "PDEB": 1.40747e-06
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S39",
+          "values": {
+            "temperature": {
+              "value": 313.15,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 710.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 72845.6,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 0.599474,
+                "C2H6": 0.253374,
+                "BZ": 0.022329,
+                "TOL": 0.0015004,
+                "EB": 0.00607176,
+                "PX": 0.0266201,
+                "MX": 0.0604453,
+                "OX": 0.0291028,
+                "C9A": 0.00108147,
+                "PDEB": 1.40747e-06
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S40",
+          "values": {
+            "temperature": {
+              "value": 313.15,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 710.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 28460.8,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 0.701523,
+                "C2H6": 0.289899,
+                "BZ": 0.00507106,
+                "TOL": 0.000127406,
+                "EB": 0.000199714,
+                "PX": 0.000784229,
+                "MX": 0.00170435,
+                "OX": 0.000682632,
+                "C9A": 8.75792e-06,
+                "PDEB": 6.82473e-09
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S41",
+          "values": {
+            "temperature": {
+              "value": 338.957,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 930.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 28460.8,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 0.701523,
+                "C2H6": 0.289899,
+                "BZ": 0.00507106,
+                "TOL": 0.000127406,
+                "EB": 0.000199714,
+                "PX": 0.000784229,
+                "MX": 0.00170435,
+                "OX": 0.000682632,
+                "C9A": 8.75792e-06,
+                "PDEB": 6.82473e-09
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S42",
+          "values": {
+            "temperature": {
+              "value": 338.957,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 930.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 1423.04,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 0.701523,
+                "C2H6": 0.289899,
+                "BZ": 0.00507106,
+                "TOL": 0.000127406,
+                "EB": 0.000199714,
+                "PX": 0.000784229,
+                "MX": 0.00170435,
+                "OX": 0.000682632,
+                "C9A": 8.75792e-06,
+                "PDEB": 6.82473e-09
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S43",
+          "values": {
+            "temperature": {
+              "value": 313.15,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 710.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 44384.7,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 0.00317506,
+                "C2H6": 0.0399459,
+                "BZ": 0.123172,
+                "TOL": 0.00952318,
+                "EB": 0.0403837,
+                "PX": 0.177586,
+                "MX": 0.403685,
+                "OX": 0.19517,
+                "C9A": 0.00734964,
+                "PDEB": 9.59186e-06
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S50",
+          "values": {
+            "temperature": {
+              "value": 283.542,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 600.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 589.344,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 0.0714284,
+                "C2H6": 0.896502,
+                "BZ": 0.03,
+                "TOL": 0.000236614,
+                "EB": 0.00013198,
+                "PX": 0.000460737,
+                "MX": 0.000955614,
+                "OX": 0.000314736,
+                "C9A": 1.31872e-06,
+                "PDEB": 6.01328e-10
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S51",
+          "values": {
+            "temperature": {
+              "value": 482.927,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 620.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 43795.4,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 7.51265e-09,
+                "C2H6": 0.0001,
+                "BZ": 0.127506,
+                "TOL": 0.00995518,
+                "EB": 0.0422562,
+                "PX": 0.185826,
+                "MX": 0.422419,
+                "OX": 0.204234,
+                "C9A": 0.00769148,
+                "PDEB": 1.0038e-05
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S52",
+          "values": {
+            "temperature": {
+              "value": 365.711,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 150.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 4605.27,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 5.50635e-08,
+                "C2H6": 0.000732944,
+                "BZ": 0.93453,
+                "TOL": 0.060307,
+                "EB": 0.0005,
+                "PX": 0.00125483,
+                "MX": 0.00242624,
+                "OX": 0.00019393,
+                "C9A": 2.12752e-09,
+                "PDEB": 2.27762e-14
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S53",
+          "values": {
+            "temperature": {
+              "value": 436.284,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 180.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 39189.8,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 1.27529e-42,
+                "C2H6": 1.16819e-27,
+                "BZ": 3.41007e-06,
+                "TOL": 0.002,
+                "EB": 0.0488533,
+                "PX": 0.214986,
+                "MX": 0.488775,
+                "OX": 0.236471,
+                "C9A": 0.00890666,
+                "PDEB": 1.1624e-05
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S54",
+          "values": {
+            "temperature": {
+              "value": 364.086,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 150.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 4254.0,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 5.88862e-08,
+                "C2H6": 0.000783828,
+                "BZ": 0.998714,
+                "TOL": 0.0005,
+                "EB": 1.28796e-10,
+                "PX": 1.20008e-10,
+                "MX": 1.45918e-10,
+                "OX": 9.86617e-13,
+                "C9A": 1.65754e-22,
+                "PDEB": 1.05121e-29
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S55",
+          "values": {
+            "temperature": {
+              "value": 313.15,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 150.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 4254.0,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 5.88862e-08,
+                "C2H6": 0.000783828,
+                "BZ": 0.998714,
+                "TOL": 0.0005,
+                "EB": 1.28796e-10,
+                "PX": 1.20008e-10,
+                "MX": 1.45918e-10,
+                "OX": 9.86617e-13,
+                "C9A": 1.65754e-22,
+                "PDEB": 1.05121e-29
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S56",
+          "values": {
+            "temperature": {
+              "value": 404.188,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 170.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 351.258,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 5.79784e-51,
+                "C2H6": 6.57646e-32,
+                "BZ": 0.01,
+                "TOL": 0.921788,
+                "EB": 0.00770217,
+                "PX": 0.0193299,
+                "MX": 0.0373746,
+                "OX": 0.00298736,
+                "C9A": 3.27731e-08,
+                "PDEB": 3.50853e-13
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "S57",
+          "values": {
+            "temperature": {
+              "value": 313.15,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 170.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 351.258,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "H2": 5.79784e-51,
+                "C2H6": 6.57646e-32,
+                "BZ": 0.01,
+                "TOL": 0.921788,
+                "EB": 0.00770217,
+                "PX": 0.0193299,
+                "MX": 0.0373746,
+                "OX": 0.00298736,
+                "C9A": 3.27731e-08,
+                "PDEB": 3.50853e-13
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure",
+            "flow",
+            "composition"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q101",
+          "values": {
+            "duty": {
+              "value": 22540.0,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q102",
+          "values": {
+            "duty": {
+              "value": 21481.0,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q103",
+          "values": {
+            "duty": {
+              "value": 1211.69,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q104",
+          "values": {
+            "duty": {
+              "value": 1257.0,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q105",
+          "values": {
+            "duty": {
+              "value": 287.257,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q106",
+          "values": {
+            "duty": {
+              "value": 33.1127,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q201",
+          "values": {
+            "duty": {
+              "value": 25.3122,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q202",
+          "values": {
+            "duty": {
+              "value": 958.926,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q203",
+          "values": {
+            "duty": {
+              "value": 3803.28,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q204",
+          "values": {
+            "duty": {
+              "value": 3561.47,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q205",
+          "values": {
+            "duty": {
+              "value": 660.546,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q206",
+          "values": {
+            "duty": {
+              "value": 10979.1,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q207",
+          "values": {
+            "duty": {
+              "value": 10831.1,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q208",
+          "values": {
+            "duty": {
+              "value": 30.561,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q209",
+          "values": {
+            "duty": {
+              "value": 1340.1,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q301",
+          "values": {
+            "duty": {
+              "value": 20.7463,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q302",
+          "values": {
+            "duty": {
+              "value": 2611.67,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q303",
+          "values": {
+            "duty": {
+              "value": 6385.32,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q304",
+          "values": {
+            "duty": {
+              "value": 696.334,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q401",
+          "values": {
+            "duty": {
+              "value": 4276.03,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q402",
+          "values": {
+            "duty": {
+              "value": 13.6076,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q403",
+          "values": {
+            "duty": {
+              "value": 4899.68,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q404",
+          "values": {
+            "duty": {
+              "value": 6401.67,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q405",
+          "values": {
+            "duty": {
+              "value": 897.758,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q406",
+          "values": {
+            "duty": {
+              "value": 893.949,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q407",
+          "values": {
+            "duty": {
+              "value": 102.597,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        },
+        {
+          "id": "Q408",
+          "values": {
+            "duty": {
+              "value": 16.4115,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
+        }
+      ],
+      "findings": [
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 934,
+          "level": "info",
+          "rule": "cheme.process-sim-recycle",
+          "message": "recycle loop torn at stream S53: solved iteratively (DWSIM Recycle)",
+          "ids": [
+            "S53"
+          ],
+          "hint": "its values in the flowsheet, if any, are the first guess; tear_streams chooses another stream",
+          "id": "process/flowsheet.yaml#process-sim-recycle:S53"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 768,
+          "level": "info",
+          "rule": "cheme.process-sim-recycle",
+          "message": "recycle loop torn at stream S32: solved iteratively (DWSIM Recycle)",
+          "ids": [
+            "S32"
+          ],
+          "hint": "its values in the flowsheet, if any, are the first guess; tear_streams chooses another stream",
+          "id": "process/flowsheet.yaml#process-sim-recycle:S32"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 790,
+          "level": "info",
+          "rule": "cheme.process-sim-recycle",
+          "message": "recycle loop torn at stream S34: solved iteratively (DWSIM Recycle)",
+          "ids": [
+            "S34"
+          ],
+          "hint": "its values in the flowsheet, if any, are the first guess; tear_streams chooses another stream",
+          "id": "process/flowsheet.yaml#process-sim-recycle:S34"
+        },
+        {
+          "file": "process/simulation.yaml",
+          "line": 146,
+          "level": "info",
+          "rule": "cheme.process-sim-exchanger-zones",
+          "message": "E301: S33, S37 change phase; the internal approach is not checked (no zone temperatures), only the composites at constant heat capacity flow",
+          "ids": [
+            "E301"
+          ],
+          "hint": "check the zones (condensing, boiling) in a rating tool or split the exchanger at the phase change",
+          "id": "process/simulation.yaml#process-sim-exchanger-zones:E301"
+        },
+        {
+          "file": "process/simulation.yaml",
+          "line": 94,
+          "level": "info",
+          "rule": "cheme.process-sim-energy-stated",
+          "message": "X201: specified split, enthalpy out minus in -0.7181 kW (tolerance 0.382 kW; positive: heat the unit would have to take in); stated as a residual of the plant closure, not judged and not a utility",
+          "ids": [
+            "X201"
+          ],
+          "hint": "a specified split conserves no energy: account for the real unit's duties (regenerator reboiler, dryer heating, compression) separately and say so in the review",
+          "id": "process/simulation.yaml#process-sim-energy-stated:X201"
+        },
+        {
+          "file": "process/simulation.yaml",
+          "line": 155,
+          "level": "warning",
+          "rule": "cheme.process-sim-formation-data",
+          "message": "R301: the reaction heat DWSIM simulates differs from the formation enthalpies declared in process/materials.yaml by 5.936 kW (data tolerance 4.76 kW, 1% of the reaction heat): C2H6 -83780 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.09%)), -83820 in DWSIM (ChemSep): +40 kJ/kmol, +0.619 kW; BZ 83180 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.07%)), 82880 in DWSIM (ChemSep): +300 kJ/kmol, +4.643 kW; TOL 50410 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.12%)), 50170 in DWSIM (ChemSep): +240 kJ/kmol, +0.2191 kW; EB 29900 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.12%)), 29920 in DWSIM (ChemSep): -20 kJ/kmol, +0.3095 kW; MX 17300 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.08%)), 17320 in DWSIM (ChemSep): -20 kJ/kmol, +0.03651 kW; C9A -13800 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.09%)), -13920 in DWSIM (ChemSep): +120 kJ/kmol, +0.1095 kW",
+          "ids": [
+            "R301"
+          ],
+          "hint": "DWSIM's reactor duty takes its database's formation enthalpies, not the declared ones: check both sources and say which the design rests on (DWSIM takes declared data only as a user compound); never edit a value to pass",
+          "id": "process/simulation.yaml#process-sim-formation-data:R301"
+        },
+        {
+          "file": "process/simulation.yaml",
+          "line": 162,
+          "level": "info",
+          "rule": "cheme.process-sim-formation-data",
+          "message": "R301B: the simulated reaction heat differs by -0.1731 kW from the project's formation enthalpies, within the data tolerance 0.174 kW: PX 18000 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.08%)), 18030 in DWSIM (ChemSep): -30 kJ/kmol, -0.6531 kW; MX 17300 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.08%)), 17320 in DWSIM (ChemSep): -20 kJ/kmol, +0.4577 kW; OX 19100 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.06%)), 19080 in DWSIM (ChemSep): +20 kJ/kmol, +0.02229 kW",
+          "ids": [
+            "R301B"
+          ],
+          "hint": "declare ideal_gas.dHf_298 with its source in process/materials.yaml; a difference within the tolerance is a limitation of the simulated reaction heat, say so in the review",
+          "id": "process/simulation.yaml#process-sim-formation-data:R301B"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 513,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S3 (design): the mole fractions C101 returned sum to 1.0000868, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S3",
+            "C101"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S3+C101"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 524,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S4 (design): the mole fractions C101 returned sum to 0.99907068, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S4",
+            "C101"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S4+C101"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 580,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S10 (design): the mole fractions P201 returned sum to 1.0000868, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S10",
+            "P201"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S10+P201"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 591,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S11 (design): the mole fractions E201 returned sum to 1.0000868, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S11",
+            "E201"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S11+E201"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 679,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S19 (design): the mole fractions C202 returned sum to 0.99999841, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S19",
+            "C202"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S19+C202"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 690,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S20 (design): the mole fractions C202 returned sum to 1.0000012, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S20",
+            "C202"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S20+C202"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 746,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S30 (design): the mole fractions P301 returned sum to 1.0000012, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S30",
+            "P301"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S30+P301"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 901,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S50 (design): the mole fractions C401 returned sum to 1.0000317, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S50",
+            "C401"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S50+C401"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 912,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S51 (design): the mole fractions C401 returned sum to 0.99999853, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S51",
+            "C401"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S51+C401"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 923,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S52 (design): the mole fractions C402 returned sum to 0.99994503, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S52",
+            "C402"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S52+C402"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 934,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S53 (design): the mole fractions C402 returned sum to 1.000007, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S53",
+            "C402"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S53+C402"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 945,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S54 (design): the mole fractions C403 returned sum to 0.99999798, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S54",
+            "C403"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S54+C403"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 956,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S55 (design): the mole fractions E401 returned sum to 0.99999798, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S55",
+            "E401"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S55+E401"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 967,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S56 (design): the mole fractions C403 returned sum to 0.99918231, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S56",
+            "C403"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S56+C403"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 978,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S57 (design): the mole fractions E402 returned sum to 0.99918231, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S57",
+            "E402"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S57+E402"
+        }
+      ],
+      "energy": {
+        "reference": {
+          "source": "simulator (DWSIM mass enthalpy, kJ/kg, its own reference state)",
+          "formation_enthalpy_included": false,
+          "comparable_with": "values of the same run only",
+          "formation_basis": "reacting units, and the plant with a reactor: plus sum n_i dHf_i (ideal gas, 298.15 K, DWSIM's database) of the reacting components whose flow changes (energy.formation)"
+        },
+        "tolerance": {
+          "abs_kW": 0.1,
+          "rel_duty": 0.01,
+          "rel_enthalpy": 0.0001
+        },
+        "closure": {
+          "units": [
+            {
+              "id": "M101",
+              "unit": "mixer",
+              "heat_in_kW": 0.0,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -3831.2188816574653,
+              "enthalpy_out_kW": -3831.2178440421067,
+              "residual_kW": 0.0010376153586548753,
+              "tolerance_kW": 0.4831218881657465
+            },
+            {
+              "id": "C101",
+              "unit": "shortcut_column",
+              "heat_in_kW": 1059.0390324761102,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -3831.2178440421067,
+              "enthalpy_out_kW": -2772.1788115659924,
+              "residual_kW": 4.092726157978177e-12,
+              "tolerance_kW": 11.07351210916531
+            },
+            {
+              "id": "C102",
+              "unit": "distillation_column",
+              "heat_in_kW": -45.30546585376783,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -195.79274093741944,
+              "enthalpy_out_kW": -241.0982067930681,
+              "residual_kW": -1.8808350432664156e-09,
+              "tolerance_kW": 0.5771644792169851
+            },
+            {
+              "id": "E104",
+              "unit": "cooler",
+              "heat_in_kW": -287.25655670005204,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -231.24793202700405,
+              "enthalpy_out_kW": -518.5044887270561,
+              "residual_kW": -5.684341886080802e-14,
+              "tolerance_kW": 3.0244160158732263
+            },
+            {
+              "id": "E105",
+              "unit": "cooler",
+              "heat_in_kW": -33.112732840394166,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -9.85027476606405,
+              "enthalpy_out_kW": -42.96300760645822,
+              "residual_kW": -7.105427357601002e-15,
+              "tolerance_kW": 0.43542362916458743
+            },
+            {
+              "id": "P201",
+              "unit": "pump",
+              "heat_in_kW": -0.0,
+              "work_in_kW": 25.31216320403551,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -2576.386070628573,
+              "enthalpy_out_kW": -2551.073934491703,
+              "residual_kW": -2.7067165188299214e-05,
+              "tolerance_kW": 0.6107602391032124
+            },
+            {
+              "id": "E201",
+              "unit": "heater",
+              "heat_in_kW": 958.9257414653259,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -2551.073934491703,
+              "enthalpy_out_kW": -1592.2438148198937,
+              "residual_kW": -0.09562179351678424,
+              "tolerance_kW": 9.94436480810243
+            },
+            {
+              "id": "M201",
+              "unit": "mixer",
+              "heat_in_kW": 0.0,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -2822.657488152412,
+              "enthalpy_out_kW": -2822.654689409395,
+              "residual_kW": 0.0027987430171378946,
+              "tolerance_kW": 0.3822657488152412
+            },
+            {
+              "id": "X201",
+              "unit": "component_separator",
+              "heat_in_kW": -0.7181136219001019,
+              "work_in_kW": 0.0,
+              "status": "stated",
+              "basis": "simulator",
+              "enthalpy_in_kW": -2822.654689409395,
+              "enthalpy_out_kW": -2823.372803031295,
+              "imbalance_kW": -0.7181136219001019,
+              "tolerance_kW": 0.3823372803031295,
+              "sign_convention": "enthalpy out minus enthalpy in (kW): the heat the unit would have to take in for its balance to close; positive: its outlets carry more enthalpy than its inlets",
+              "simulator_imbalance_kW": 0.7181136219001019,
+              "simulator_convention": "indeterminate"
+            },
+            {
+              "id": "C201",
+              "unit": "distillation_column",
+              "heat_in_kW": 241.80674183619703,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -749.672894315899,
+              "enthalpy_out_kW": -507.86615248151867,
+              "residual_kW": -1.8166588233725633e-09,
+              "tolerance_kW": 2.5930347077935605
+            },
+            {
+              "id": "E202",
+              "unit": "cooler",
+              "heat_in_kW": -660.5456344127767,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -527.3149342546361,
+              "enthalpy_out_kW": -1187.860568667413,
+              "residual_kW": -1.1368683772161603e-13,
+              "tolerance_kW": 6.824242400994509
+            },
+            {
+              "id": "C202",
+              "unit": "shortcut_column",
+              "heat_in_kW": 147.99982377235392,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -2073.699908715396,
+              "enthalpy_out_kW": -1925.700084943043,
+              "residual_kW": -1.1368683772161603e-12,
+              "tolerance_kW": 1.787368228595079
+            },
+            {
+              "id": "M202",
+              "unit": "mixer",
+              "heat_in_kW": 0.0,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": 79.11092444467128,
+              "enthalpy_out_kW": 79.11092577785021,
+              "residual_kW": 1.3331789290305096e-06,
+              "tolerance_kW": 0.10791109257778503
+            },
+            {
+              "id": "P202",
+              "unit": "pump",
+              "heat_in_kW": -0.0,
+              "work_in_kW": 30.560989293252497,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": 79.11092577785021,
+              "enthalpy_out_kW": 109.67191514384805,
+              "residual_kW": 7.274534397083698e-08,
+              "tolerance_kW": 0.41657708444690983
+            },
+            {
+              "id": "E203",
+              "unit": "cooler",
+              "heat_in_kW": -1340.0959737524715,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": 109.67191514384805,
+              "enthalpy_out_kW": -1230.4240586086235,
+              "residual_kW": 0.0,
+              "tolerance_kW": 13.624002143385578
+            },
+            {
+              "id": "P301",
+              "unit": "pump",
+              "heat_in_kW": -0.0,
+              "work_in_kW": 20.746308939902992,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -1985.362227614597,
+              "enthalpy_out_kW": -1964.6159162135637,
+              "residual_kW": 2.461130389264099e-06,
+              "tolerance_kW": 0.5059993121604895
+            },
+            {
+              "id": "M301",
+              "unit": "mixer",
+              "heat_in_kW": 0.0,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -950.5772831745412,
+              "enthalpy_out_kW": -950.5944806167873,
+              "residual_kW": -0.017197442246128958,
+              "tolerance_kW": 0.3978654549252586
+            },
+            {
+              "id": "E301",
+              "unit": "heat_exchanger",
+              "heat_in_kW": 0.0,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": 20002.541023284484,
+              "enthalpy_out_kW": 20002.541040248892,
+              "residual_kW": 1.6964408132480457e-05,
+              "tolerance_kW": 2.2903729984518058
+            },
+            {
+              "id": "H301",
+              "unit": "heater",
+              "heat_in_kW": 2611.6693077779373,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": 17863.437291478116,
+              "enthalpy_out_kW": 20474.965420298086,
+              "residual_kW": -0.14117895796789526,
+              "tolerance_kW": 28.264189619809184
+            },
+            {
+              "id": "R301",
+              "unit": "conversion_reactor",
+              "heat_in_kW": 0.0,
+              "work_in_kW": 0.0,
+              "basis": "formation",
+              "formation_kW": -476.1023024675136,
+              "changes_mol_s": {
+                "H2": -15.475434243644031,
+                "C2H6": 15.475433263116372,
+                "BZ": 15.475433528750663,
+                "TOL": 0.9127681662905887,
+                "EB": -15.475433561403344,
+                "MX": -1.8255364364951276,
+                "C9A": 0.9127681667722326
+              },
+              "status": "ok",
+              "enthalpy_in_kW": 20474.965420298086,
+              "enthalpy_out_kW": 20951.067763852396,
+              "residual_kW": 4.108679661385395e-05,
+              "tolerance_kW": 2.242717006631991,
+              "formation_data": {
+                "difference_kW": 5.936263329030233,
+                "declared_difference_kW": 5.936263329030233,
+                "fallback_difference_kW": 0,
+                "data_tolerance_kW": 4.761023024675136,
+                "components": [
+                  {
+                    "id": "H2",
+                    "origin": "declared",
+                    "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-800 K (max deviation 0.08%))",
+                    "dHf_298_kJ_kmol": 0.0,
+                    "simulator_dHf_298_kJ_kmol": 0.0,
+                    "simulator_database": "ChemSep",
+                    "difference_kJ_kmol": 0.0,
+                    "share_kW": -0.0
+                  },
+                  {
+                    "id": "C2H6",
+                    "origin": "declared",
+                    "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.09%))",
+                    "dHf_298_kJ_kmol": -83780.0,
+                    "simulator_dHf_298_kJ_kmol": -83820.0,
+                    "simulator_database": "ChemSep",
+                    "difference_kJ_kmol": 40.0,
+                    "share_kW": 0.6190173305246549
+                  },
+                  {
+                    "id": "BZ",
+                    "origin": "declared",
+                    "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.07%))",
+                    "dHf_298_kJ_kmol": 83180.0,
+                    "simulator_dHf_298_kJ_kmol": 82880.0,
+                    "simulator_database": "ChemSep",
+                    "difference_kJ_kmol": 300.0,
+                    "share_kW": 4.642630058625199
+                  },
+                  {
+                    "id": "TOL",
+                    "origin": "declared",
+                    "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.12%))",
+                    "dHf_298_kJ_kmol": 50410.0,
+                    "simulator_dHf_298_kJ_kmol": 50170.0,
+                    "simulator_database": "ChemSep",
+                    "difference_kJ_kmol": 240.0,
+                    "share_kW": 0.2190643599097413
+                  },
+                  {
+                    "id": "EB",
+                    "origin": "declared",
+                    "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.12%))",
+                    "dHf_298_kJ_kmol": 29900.0,
+                    "simulator_dHf_298_kJ_kmol": 29920.0,
+                    "simulator_database": "ChemSep",
+                    "difference_kJ_kmol": -20.0,
+                    "share_kW": 0.30950867122806686
+                  },
+                  {
+                    "id": "MX",
+                    "origin": "declared",
+                    "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.08%))",
+                    "dHf_298_kJ_kmol": 17300.0,
+                    "simulator_dHf_298_kJ_kmol": 17320.0,
+                    "simulator_database": "ChemSep",
+                    "difference_kJ_kmol": -20.0,
+                    "share_kW": 0.036510728729902554
+                  },
+                  {
+                    "id": "C9A",
+                    "origin": "declared",
+                    "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.09%))",
+                    "dHf_298_kJ_kmol": -13800.0,
+                    "simulator_dHf_298_kJ_kmol": -13920.0,
+                    "simulator_database": "ChemSep",
+                    "difference_kJ_kmol": 120.0,
+                    "share_kW": 0.1095321800126679
+                  }
+                ],
+                "missing": [],
+                "limitations": [],
+                "project_formation_kW": -470.16603913848337,
+                "status": "declared-differs"
+              }
+            },
+            {
+              "id": "R301B",
+              "unit": "equilibrium_reactor",
+              "heat_in_kW": 19.48653246124957,
+              "work_in_kW": 0.0,
+              "basis": "formation",
+              "formation_kW": 17.418792412367203,
+              "changes_mol_s": {
+                "PX": 21.77033477903309,
+                "MX": -22.885024960427394,
+                "OX": 1.114690181394291
+              },
+              "status": "ok",
+              "enthalpy_in_kW": 20951.067763852396,
+              "enthalpy_out_kW": 20953.13550390127,
+              "residual_kW": -7.528200285378261e-12,
+              "tolerance_kW": 2.3919207542438596,
+              "formation_data": {
+                "difference_kW": -0.173115740534559,
+                "declared_difference_kW": -0.173115740534559,
+                "fallback_difference_kW": 0,
+                "data_tolerance_kW": 0.17418792412367204,
+                "components": [
+                  {
+                    "id": "PX",
+                    "origin": "declared",
+                    "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.08%))",
+                    "dHf_298_kJ_kmol": 18000.0,
+                    "simulator_dHf_298_kJ_kmol": 18030.0,
+                    "simulator_database": "ChemSep",
+                    "difference_kJ_kmol": -30.0,
+                    "share_kW": -0.6531100433709927
+                  },
+                  {
+                    "id": "MX",
+                    "origin": "declared",
+                    "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.08%))",
+                    "dHf_298_kJ_kmol": 17300.0,
+                    "simulator_dHf_298_kJ_kmol": 17320.0,
+                    "simulator_database": "ChemSep",
+                    "difference_kJ_kmol": -20.0,
+                    "share_kW": 0.45770049920854783
+                  },
+                  {
+                    "id": "OX",
+                    "origin": "declared",
+                    "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.06%))",
+                    "dHf_298_kJ_kmol": 19100.0,
+                    "simulator_dHf_298_kJ_kmol": 19080.0,
+                    "simulator_database": "ChemSep",
+                    "difference_kJ_kmol": 20.0,
+                    "share_kW": 0.02229380362788582
+                  }
+                ],
+                "missing": [],
+                "limitations": [
+                  "R301B: the simulated reaction heat differs by -0.1731 kW from the project's formation enthalpies, within the data tolerance 0.174 kW: PX 18000 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.08%)), 18030 in DWSIM (ChemSep): -30 kJ/kmol, -0.6531 kW; MX 17300 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.08%)), 17320 in DWSIM (ChemSep): -20 kJ/kmol, +0.4577 kW; OX 19100 kJ/kmol declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.06%)), 19080 in DWSIM (ChemSep): +20 kJ/kmol, +0.02229 kW"
+                ],
+                "project_formation_kW": 17.245676671832644,
+                "status": "within-tolerance"
+              }
+            },
+            {
+              "id": "E302",
+              "unit": "cooler",
+              "heat_in_kW": -6385.321953187887,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": 2139.1037487707745,
+              "enthalpy_out_kW": -4246.218204417115,
+              "residual_kW": -2.7284841053187847e-12,
+              "tolerance_kW": 64.37784135232059
+            },
+            {
+              "id": "V301",
+              "unit": "flash",
+              "heat_in_kW": 9.094947017729282e-13,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -4246.218204417115,
+              "enthalpy_out_kW": -4246.211909798123,
+              "residual_kW": 0.0062946189909780514,
+              "tolerance_kW": 0.595124770714229
+            },
+            {
+              "id": "K301",
+              "unit": "compressor",
+              "heat_in_kW": -0.0,
+              "work_in_kW": 696.3335855371705,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": 352.517898672038,
+              "enthalpy_out_kW": 1048.8514908871398,
+              "residual_kW": 6.677931310150598e-06,
+              "tolerance_kW": 7.168221004460419
+            },
+            {
+              "id": "SPL301",
+              "unit": "splitter",
+              "heat_in_kW": 0.0,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": 1048.8514908871398,
+              "enthalpy_out_kW": 1048.8514908871398,
+              "residual_kW": 0.0,
+              "tolerance_kW": 0.20488514908871397
+            },
+            {
+              "id": "C401",
+              "unit": "shortcut_column",
+              "heat_in_kW": 4262.418633720842,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -4598.729808470161,
+              "enthalpy_out_kW": -336.3111747493188,
+              "residual_kW": 0.0,
+              "tolerance_kW": 43.18405931805544
+            },
+            {
+              "id": "C402",
+              "unit": "shortcut_column",
+              "heat_in_kW": -1501.9829093852768,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -326.1656901726094,
+              "enthalpy_out_kW": -1828.1485995578855,
+              "residual_kW": 6.821210263296962e-13,
+              "tolerance_kW": 15.302643953808557
+            },
+            {
+              "id": "C403",
+              "unit": "shortcut_column",
+              "heat_in_kW": 3.8096574465339472,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -386.94386630299203,
+              "enthalpy_out_kW": -383.1342088564582,
+              "residual_kW": -1.1368683772161603e-13,
+              "tolerance_kW": 0.1767909610956387
+            },
+            {
+              "id": "E401",
+              "unit": "cooler",
+              "heat_in_kW": -102.59660432034029,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -362.591636112716,
+              "enthalpy_out_kW": -465.1881565365321,
+              "residual_kW": 8.389652417406523e-05,
+              "tolerance_kW": 1.1724848588570562
+            },
+            {
+              "id": "E402",
+              "unit": "cooler",
+              "heat_in_kW": -16.411531744661858,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -20.542572743742177,
+              "enthalpy_out_kW": -36.951895028393125,
+              "residual_kW": 0.002209460010909936,
+              "tolerance_kW": 0.2678105069494579
+            }
+          ],
+          "plant": {
+            "feeds": [
+              "S1",
+              "S12",
+              "S31"
+            ],
+            "products": [
+              "S17",
+              "S23",
+              "S42",
+              "S50",
+              "S55",
+              "S57",
+              "S6",
+              "S8"
+            ],
+            "heat_in_kW": -1067.473891241077,
+            "work_in_kW": 772.9530469743615,
+            "basis": "formation",
+            "reasons": [],
+            "stated_kW": -0.7181136219001019,
+            "stated": {
+              "X201": -0.7181136219001019
+            },
+            "status": "ok",
+            "enthalpy_in_kW": -3602.7981050388507,
+            "enthalpy_out_kW": -3439.5950852068286,
+            "residual_kW": 0.2115869360745819,
+            "tolerance_kW": 18.921079311294978,
+            "formation_kW": -458.230390784563,
+            "project_formation_kW": -452.46745820827124
+          }
+        },
+        "formation": {
+          "property_package": "Peng-Robinson (PR)",
+          "reference_verified": true,
+          "reference": "each component's ideal gas at 298.15 K = 0, without formation enthalpies, a liquid below it by its departure function (verified live for DWSIM 9.0.5: Peng-Robinson (PR), Peng-Robinson 1978 (PR78), Soave-Redlich-Kwong (SRK))",
+          "closure_basis": "DWSIM's formation enthalpies (simulator_dHf_298_kJ_kmol)",
+          "components": {
+            "H2": {
+              "dHf_298_kJ_kmol": 0.0,
+              "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-800 K (max deviation 0.08%))",
+              "origin": "declared",
+              "molar_mass": 2.016,
+              "simulator_dHf_298_kJ_kmol": 0.0,
+              "simulator_database": "ChemSep"
+            },
+            "C2H6": {
+              "dHf_298_kJ_kmol": -83780.0,
+              "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.09%))",
+              "origin": "declared",
+              "molar_mass": 30.069,
+              "simulator_dHf_298_kJ_kmol": -83820.0,
+              "simulator_database": "ChemSep"
+            },
+            "BZ": {
+              "dHf_298_kJ_kmol": 83180.0,
+              "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.07%))",
+              "origin": "declared",
+              "molar_mass": 78.112,
+              "simulator_dHf_298_kJ_kmol": 82880.0,
+              "simulator_database": "ChemSep"
+            },
+            "TOL": {
+              "dHf_298_kJ_kmol": 50410.0,
+              "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.12%))",
+              "origin": "declared",
+              "molar_mass": 92.138,
+              "simulator_dHf_298_kJ_kmol": 50170.0,
+              "simulator_database": "ChemSep"
+            },
+            "EB": {
+              "dHf_298_kJ_kmol": 29900.0,
+              "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.12%))",
+              "origin": "declared",
+              "molar_mass": 106.165,
+              "simulator_dHf_298_kJ_kmol": 29920.0,
+              "simulator_database": "ChemSep"
+            },
+            "PX": {
+              "dHf_298_kJ_kmol": 18000.0,
+              "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.08%))",
+              "origin": "declared",
+              "molar_mass": 106.165,
+              "simulator_dHf_298_kJ_kmol": 18030.0,
+              "simulator_database": "ChemSep"
+            },
+            "MX": {
+              "dHf_298_kJ_kmol": 17300.0,
+              "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.08%))",
+              "origin": "declared",
+              "molar_mass": 106.165,
+              "simulator_dHf_298_kJ_kmol": 17320.0,
+              "simulator_database": "ChemSep"
+            },
+            "OX": {
+              "dHf_298_kJ_kmol": 19100.0,
+              "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.06%))",
+              "origin": "declared",
+              "molar_mass": 106.165,
+              "simulator_dHf_298_kJ_kmol": 19080.0,
+              "simulator_database": "ChemSep"
+            },
+            "C9A": {
+              "dHf_298_kJ_kmol": -13800.0,
+              "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.09%))",
+              "origin": "declared",
+              "molar_mass": 120.192,
+              "simulator_dHf_298_kJ_kmol": -13920.0,
+              "simulator_database": "ChemSep"
+            },
+            "PDEB": {
+              "dHf_298_kJ_kmol": -20370.0,
+              "source": "declared in process/materials.yaml (given; chemicals 1.5.2: dHf_298 API_TDB_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-800 K (max deviation 0.11%))",
+              "origin": "declared",
+              "molar_mass": 134.218,
+              "simulator_dHf_298_kJ_kmol": -22300.0,
+              "simulator_database": "ChemSep"
+            }
+          }
+        },
+        "exchangers": [
+          {
+            "id": "E301",
+            "unit": "heat_exchanger",
+            "min_approach_K": 20.0,
+            "status": "ok",
+            "approach_K": 23.090723,
+            "at": {
+              "hot_K": 390.136805,
+              "cold_K": 367.046082,
+              "heat_kW": 0.0
+            },
+            "phase_change": [
+              "S33",
+              "S37"
+            ],
+            "utility_sides": []
+          }
+        ],
+        "utility_levels": [
+          {
+            "id": "C102",
+            "role": "condenser",
+            "terminal": "CW",
+            "utility": "cooling_water",
+            "supply_K": 298.15,
+            "return_K": 308.15,
+            "min_approach_K": 5.0,
+            "approach_K": 112.714167,
+            "status": "ok"
+          },
+          {
+            "id": "C102",
+            "role": "reboiler",
+            "terminal": "MPS",
+            "utility": "steam",
+            "supply_K": 471.4,
+            "return_K": 471.4,
+            "min_approach_K": 10.0,
+            "approach_K": 17.170212,
+            "status": "ok"
+          },
+          {
+            "id": "E104",
+            "role": "energy",
+            "terminal": "CW",
+            "utility": "cooling_water",
+            "supply_K": 298.15,
+            "return_K": 308.15,
+            "min_approach_K": 5.0,
+            "approach_K": 15.0,
+            "status": "ok"
+          },
+          {
+            "id": "E105",
+            "role": "energy",
+            "terminal": "CW",
+            "utility": "cooling_water",
+            "supply_K": 298.15,
+            "return_K": 308.15,
+            "min_approach_K": 5.0,
+            "approach_K": 15.0,
+            "status": "ok"
+          },
+          {
+            "id": "E201",
+            "role": "energy",
+            "terminal": "MPS",
+            "utility": "steam",
+            "supply_K": 471.4,
+            "return_K": 471.4,
+            "min_approach_K": 10.0,
+            "approach_K": 21.25,
+            "status": "ok"
+          },
+          {
+            "id": "C201",
+            "role": "condenser",
+            "terminal": "CW",
+            "utility": "cooling_water",
+            "supply_K": 298.15,
+            "return_K": 308.15,
+            "min_approach_K": 5.0,
+            "approach_K": 113.113914,
+            "status": "ok"
+          },
+          {
+            "id": "C201",
+            "role": "reboiler",
+            "terminal": "HPS",
+            "utility": "steam",
+            "supply_K": 526.4,
+            "return_K": 526.4,
+            "min_approach_K": 10.0,
+            "approach_K": 47.333946,
+            "status": "ok"
+          },
+          {
+            "id": "E202",
+            "role": "energy",
+            "terminal": "CW",
+            "utility": "cooling_water",
+            "supply_K": 298.15,
+            "return_K": 308.15,
+            "min_approach_K": 5.0,
+            "approach_K": 15.0,
+            "status": "ok"
+          },
+          {
+            "id": "E203",
+            "role": "energy",
+            "terminal": "CW",
+            "utility": "cooling_water",
+            "supply_K": 298.15,
+            "return_K": 308.15,
+            "min_approach_K": 5.0,
+            "approach_K": 152.0,
+            "status": "ok"
+          },
+          {
+            "id": "H301",
+            "role": "energy",
+            "terminal": "FUEL",
+            "utility": "fired_heat",
+            "supply_K": 1200.0,
+            "return_K": 1200.0,
+            "min_approach_K": 50.0,
+            "approach_K": 526.85,
+            "status": "ok"
+          },
+          {
+            "id": "E302",
+            "role": "energy",
+            "terminal": "CW",
+            "utility": "cooling_water",
+            "supply_K": 298.15,
+            "return_K": 308.15,
+            "min_approach_K": 5.0,
+            "approach_K": 15.0,
+            "status": "ok"
+          },
+          {
+            "id": "E401",
+            "role": "energy",
+            "terminal": "CW",
+            "utility": "cooling_water",
+            "supply_K": 298.15,
+            "return_K": 308.15,
+            "min_approach_K": 5.0,
+            "approach_K": 15.0,
+            "status": "ok"
+          },
+          {
+            "id": "E402",
+            "role": "energy",
+            "terminal": "CW",
+            "utility": "cooling_water",
+            "supply_K": 298.15,
+            "return_K": 308.15,
+            "min_approach_K": 5.0,
+            "approach_K": 15.0,
+            "status": "ok"
+          }
+        ],
+        "utilities": {
+          "totals_kW": {
+            "hot_utility": 52197.664276891315,
+            "cold_utility": 53265.1381681324,
+            "power_in": 772.9530469743615,
+            "power_out": 0.0,
+            "recovered": 18814.0317720949
+          },
+          "duties": [
+            {
+              "id": "C101",
+              "role": "reboiler",
+              "class": "hot_utility",
+              "kW": 22540.030534718462,
+              "terminal": "MPS"
+            },
+            {
+              "id": "C101",
+              "role": "condenser",
+              "class": "cold_utility",
+              "kW": 21480.991502242352,
+              "terminal": "CW"
+            },
+            {
+              "id": "C102",
+              "role": "reboiler",
+              "class": "hot_utility",
+              "kW": 1211.6916485193517,
+              "terminal": "MPS"
+            },
+            {
+              "id": "C102",
+              "role": "condenser",
+              "class": "cold_utility",
+              "kW": 1256.9971143731195,
+              "terminal": "CW"
+            },
+            {
+              "id": "E104",
+              "role": "heat",
+              "class": "cold_utility",
+              "kW": 287.25655670005204,
+              "terminal": "CW"
+            },
+            {
+              "id": "E105",
+              "role": "heat",
+              "class": "cold_utility",
+              "kW": 33.112732840394166,
+              "terminal": "CW"
+            },
+            {
+              "id": "P201",
+              "role": "power",
+              "class": "power_in",
+              "kW": 25.31216320403551,
+              "terminal": "POWER"
+            },
+            {
+              "id": "E201",
+              "role": "heat",
+              "class": "hot_utility",
+              "kW": 958.9257414653259,
+              "terminal": "MPS"
+            },
+            {
+              "id": "C201",
+              "role": "reboiler",
+              "class": "hot_utility",
+              "kW": 3803.2802901500627,
+              "terminal": "HPS"
+            },
+            {
+              "id": "C201",
+              "role": "condenser",
+              "class": "cold_utility",
+              "kW": 3561.4735483138656,
+              "terminal": "CW"
+            },
+            {
+              "id": "E202",
+              "role": "heat",
+              "class": "cold_utility",
+              "kW": 660.5456344127767,
+              "terminal": "CW"
+            },
+            {
+              "id": "C202",
+              "role": "reboiler",
+              "class": "hot_utility",
+              "kW": 10979.112164922404,
+              "terminal": "HPS"
+            },
+            {
+              "id": "C202",
+              "role": "condenser",
+              "class": "cold_utility",
+              "kW": 10831.11234115005,
+              "terminal": "CW"
+            },
+            {
+              "id": "P202",
+              "role": "power",
+              "class": "power_in",
+              "kW": 30.560989293252497,
+              "terminal": "POWER"
+            },
+            {
+              "id": "E203",
+              "role": "heat",
+              "class": "cold_utility",
+              "kW": 1340.0959737524715,
+              "terminal": "CW"
+            },
+            {
+              "id": "P301",
+              "role": "power",
+              "class": "power_in",
+              "kW": 20.746308939902992,
+              "terminal": "POWER"
+            },
+            {
+              "id": "E301",
+              "role": "exchange",
+              "class": "recovered",
+              "kW": 18814.0317720949,
+              "terminal": null
+            },
+            {
+              "id": "H301",
+              "role": "heat",
+              "class": "hot_utility",
+              "kW": 2611.6693077779373,
+              "terminal": "FUEL"
+            },
+            {
+              "id": "R301B",
+              "role": "heat",
+              "class": "hot_utility",
+              "kW": 19.48653246124957,
+              "terminal": null
+            },
+            {
+              "id": "E302",
+              "role": "heat",
+              "class": "cold_utility",
+              "kW": 6385.321953187887,
+              "terminal": "CW"
+            },
+            {
+              "id": "K301",
+              "role": "power",
+              "class": "power_in",
+              "kW": 696.3335855371705,
+              "terminal": "POWER"
+            },
+            {
+              "id": "C401",
+              "role": "reboiler",
+              "class": "hot_utility",
+              "kW": 4276.026214045681,
+              "terminal": "HPS"
+            },
+            {
+              "id": "C401",
+              "role": "condenser",
+              "class": "cold_utility",
+              "kW": 13.607580324838812,
+              "terminal": "CW"
+            },
+            {
+              "id": "C402",
+              "role": "reboiler",
+              "class": "hot_utility",
+              "kW": 4899.683455511409,
+              "terminal": "MPS"
+            },
+            {
+              "id": "C402",
+              "role": "condenser",
+              "class": "cold_utility",
+              "kW": 6401.666364896686,
+              "terminal": "CW"
+            },
+            {
+              "id": "C403",
+              "role": "reboiler",
+              "class": "hot_utility",
+              "kW": 897.7583873194383,
+              "terminal": "LPS"
+            },
+            {
+              "id": "C403",
+              "role": "condenser",
+              "class": "cold_utility",
+              "kW": 893.9487298729043,
+              "terminal": "CW"
+            },
+            {
+              "id": "E401",
+              "role": "heat",
+              "class": "cold_utility",
+              "kW": 102.59660432034029,
+              "terminal": "CW"
+            },
+            {
+              "id": "E402",
+              "role": "heat",
+              "class": "cold_utility",
+              "kW": 16.411531744661858,
+              "terminal": "CW"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

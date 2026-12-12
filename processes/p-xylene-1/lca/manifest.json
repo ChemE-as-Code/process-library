@@ -1,0 +1,207 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg PX",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "energy",
+  "inputs": {
+    "process.yaml": "sha256:8c0bdb529599f78633685c77f3d3eb98718b3b0749d108114a07655cb0ddd4a6",
+    "process/materials.yaml": "sha256:656a340c7c61f9529d7bfdf73fc76acad29adf4ad885b3d562bf51fbef63e4be",
+    "process/flowsheet.yaml": "sha256:f6e0b7b4d03aaace604dc7824e025560218741b43b168e4218a33774cf3dc3e5",
+    "lca/lca.yaml": "sha256:23c1d6fe626929d5cb39635522b9ba9f1f2e0d968425815e5dff08edd5344b17",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847",
+    "process/simulation.yaml": "sha256:d9598ca63bb2222cd43a6b26d4916921afc6fba3ee42b760c8fc4da11759fd9d"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:9cd17bfd63c33ed15fdc7c5c295a9770a7502629bf45e6f8c99e53f683bc015c",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.17"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 9,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:XYLF": "gap",
+      "feed:H2MU": "gap",
+      "feed:DESMU": "gap",
+      "feed:POWER": "gap",
+      "feed:FUEL": "gap",
+      "feed:HPS": "gap",
+      "feed:MPS": "gap",
+      "feed:LPS": "gap",
+      "product:PX": "none",
+      "product:OX": "none",
+      "product:BZ": "none",
+      "product:TOL": "none",
+      "product:HEAVY": "none",
+      "product:FUELGAS": "none",
+      "product:CW": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 3.2222,
+    "C": 4.0,
+    "dqr_pef": 2.5556,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 9
+  },
+  "balance": {
+    "dataset": "para-xylene-and-ortho-xylene-from-mixed-xylenes-xylene-loop-with-adsorptive-separation-and-isomerisation",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 23568.75,
+      "out": 23577.12,
+      "residual": -8.37,
+      "relative": -0.000355,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 21059.63067,
+        "out": 21067.3518,
+        "residual": -7.721135951,
+        "relative": -0.000366,
+        "closed": true
+      },
+      "H": {
+        "in": 2509.119331,
+        "out": 2509.768212,
+        "residual": -0.648880239,
+        "relative": -0.000259,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 21059.63067,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 21067.3518
+      },
+      "declared_outputs": {},
+      "in": 21059.63067,
+      "out": 21067.3518,
+      "residual": -7.721135951,
+      "relative": -0.000366,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 772.9535,
+        "heat": 2611.67,
+        "steam": 49566.464,
+        "heat rejected": 53265.1408
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:FUEL": "energy: in the energy closure",
+      "feed:HPS": "energy: in the energy closure",
+      "feed:LPS": "energy: in the energy closure",
+      "feed:MPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "cutoff:adsorbent": {
+        "direction": "input",
+        "amount": 0.0,
+        "unit": "kg"
+      },
+      "cutoff:desorbent-rerun": {
+        "direction": "input",
+        "amount": 0.0,
+        "unit": "kWh"
+      },
+      "cutoff:isomerate-clay": {
+        "direction": "input",
+        "amount": 0.0,
+        "unit": "kg"
+      },
+      "cutoff:isomerisation-catalyst": {
+        "direction": "input",
+        "amount": 0.0,
+        "unit": "kg"
+      },
+      "cutoff:other-power": {
+        "direction": "input",
+        "amount": 0.0,
+        "unit": "kWh"
+      },
+      "emission-excluded:fugitive-leaks": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:heater-combustion": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:no-process-effluent": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:storage-tanks": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+# Process Atlas manifest of p-xylene-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: p-xylene-1
+title: p-Xylene and o-xylene from mixed xylenes (xylene loop with adsorptive separation and isomerisation, concept)
+summary: >-
+  p-Xylene and o-xylene from btx-1's mixed xylenes: xylene splitter, o-xylene column,
+  simulated-moving-bed adsorption and raffinate isomerisation with ethylbenzene dealkylation and
+  hydrogen recycle. 23.3 t/h of feed give 11.6 t/h p-xylene and 5.0 t/h o-xylene; concept,
+  DWSIM balance, gate-to-gate LCI.
+description: |
+  The whole mixed-xylenes make of btx-1 (23.27 t/h, ethylbenzene 25.5 wt% of the C8 cut) joins
+  the isomerate in the xylene splitter, which takes m- and p-xylene, ethylbenzene and part of the
+  o-xylene overhead; the o-xylene column takes o-xylene (99.3 wt%) from the C9+ aromatics. The
+  splitter overhead is separated in a simulated moving bed on a faujasite adsorbent with
+  p-diethylbenzene as the desorbent at 177 C and 0.8 MPa (US 8,791,039 B2 Example 7: 99.0 %
+  recovery, 99.75 mass-%); the extract column gives p-xylene at 99.76 wt% and the raffinate
+  column the p-xylene-lean C8 aromatics, the desorbent returning from both bottoms through a drum.
+  Adsorption, not crystallisation, because its per-pass recovery (99 %) is well above the 72 %
+  an ideal-solution estimate allows a crystalliser on this feed before m-xylene co-crystallises
+  (DESIGN.md D-006).
+
+  The raffinate is isomerised in the vapour phase at 400 C and 0.79 MPa(a) with recycle hydrogen
+  (H2/hydrocarbon 4.2 mol/mol) on a Mo/MFI catalyst that dealkylates ethylbenzene to benzene and
+  ethane, 75 % per pass (US 7,375,047 B2 Example II), and brings the xylenes to their
+  gas-phase equilibrium (p-xylene 23 % of the xylenes at 673 K, from the chemicals package's
+  formation data; the patent measures 23.2-23.9 %). A feed/effluent exchanger, a fired charge
+  heater, a product separator and a recycle compressor close the hydrogen loop, with a 5 %
+  purge to fuel gas and make-up hydrogen from hydrogen-1. The stabiliser sends ethane to fuel
+  gas, the deheptaniser returns the C8+ isomerate to the splitter and the benzene column makes
+  benzene (99.9 wt%) and a toluene cut. Ethylbenzene leaves as benzene and ethane, so the
+  p-xylene and o-xylene yield is 95 % of the fresh xylenes; the rest is lost by
+  disproportionation to toluene and C9 aromatics.
+
+  The balance is solved by DWSIM (Peng-Robinson) with three recycle tears: 2.01 kg of mixed
+  xylenes and 0.026 kg of hydrogen per kg of p-xylene, with 0.43 kg o-xylene, 0.37 kg benzene
+  and 0.17 kg fuel gas alongside. The columns are not heat-integrated (49.6 MW of steam,
+  about 3.0 MWh per t of p- and o-xylene, above the LVOC BREF's range for xylene units).
+families: [aromatics]
+keywords: [p-xylene, para-xylene, PX, o-xylene, ortho-xylene, OX, mixed xylenes, xylene loop, xylene splitter, simulated moving bed, SMB, Parex, adsorption, faujasite, p-diethylbenzene, desorbent, xylene isomerisation, ethylbenzene dealkylation, hydrogen recycle, benzene, terephthalic acid feedstock, phthalic anhydride feedstock]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [distillation, adsorption, reaction, heat-exchange, compression, flash]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest; see validation.notes.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD (4 blocks, 31 steps) solved by DWSIM 9.0.5 through cheme process simulate
+    (Peng-Robinson, which core does not qualify for aromatics with hydrogen: a concept balance, not
+    validated data). Three recycle tears (isomerate, recycle gas, feed/effluent exchanger)
+    converged; every block and step balance closes within the flowsheet tolerance, the plant
+    within 8 kg/h of 23 569 kg/h (0.04 %, the shortcut splitter's bottoms add up to 0.9991 in
+    mole fractions), and the reactor and plant energy closures are ok. Specified, not predicted:
+    the adsorber's recoveries (US 8,791,039 B2 Example 7), the ethylbenzene conversion (US
+    7,375,047 B2 Example II) and the ASSUMED disproportionation; the isomerisation is an
+    equilibrium on the chemicals package's formation data. Warnings left: composition sums of
+    the shortcut columns' outlets (up to 1e-3) and DWSIM's benzene formation enthalpy (300
+    kJ/kmol below ATcT, 5.9 kW on the dealkylation heat, DESIGN.md D-011). No heat integration
+    (D-012). Preliminary gate-to-gate LCI with energy allocation: in the Atlas the mixed xylenes
+    link to btx-1, the hydrogen to hydrogen-1, steam, fired heat, electricity and cooling water to
+    shared backgrounds; the desorbent make-up, catalyst and adsorbent are gaps. Built clean-room
+    from open sources only. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: xylenes, role: feedstock, inventory_key: "feed:XYLF", note: "btx-1's mixed xylenes (C8 aromatics with 25.5 wt% ethylbenzene), 2.01 kg per kg p-xylene"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2MU", note: "Make-up hydrogen from hydrogen-1 (99.9 mol%, counted pure), 0.026 kg per kg p-xylene: the dealkylation takes 37 %, the purge the rest (D-004)"}
+    - {chemical: 1-4-diethylbenzene, role: feedstock, inventory_key: "feed:DESMU", note: "Desorbent make-up, 0.065 g per kg p-xylene, ASSUMED equal to what the products carry out (D-006); no library producer (a gap)"}
+  outputs:
+    - {chemical: p-xylene, role: main-product, inventory_key: "product:PX", note: "p-Xylene 99.76 wt%, 11.58 t/h, to storage"}
+    - {chemical: o-xylene, role: co-product, inventory_key: "product:OX", note: "o-Xylene 99.29 wt%, 4.96 t/h, to storage; energy allocation"}
+    - {chemical: benzene, role: co-product, inventory_key: "product:BZ", note: "Benzene 99.91 wt% from the ethylbenzene dealkylation, 4.25 t/h; energy allocation"}
+    - {chemical: toluene, role: co-product, inventory_key: "product:TOL", note: "Toluene cut, 91.5 wt% toluene with C8 aromatics, 0.35 t/h, from the xylene disproportionation; energy allocation"}
+    - {chemical: heavy-aromatics, role: co-product, inventory_key: "product:HEAVY", note: "C9+ aromatics (o-xylene column bottoms), 0.42 t/h; energy allocation"}
+    - {chemical: ethane, role: co-product, inventory_key: "product:FUELGAS", note: "Recycle-gas purge and stabiliser off-gas to the site fuel gas header, 2.01 t/h: about 83 wt% ethane, 9 wt% hydrogen, 5 wt% benzene; energy allocation"}
+    - {chemical: hydrogen, role: co-product, inventory_key: "product:FUELGAS", note: "The hydrogen in the fuel gas (purge and off-gas)"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "773 kW: recycle gas compressor (696 kW) and three pumps; other consumers are a cut-off (D-010)"}
+    # Steam without inventory_key: the inventory counts it as heat delivered (kWh), the registry
+    # slug by mass (kg); lca/mappings.yaml links feed:HPS, feed:MPS and feed:LPS to steam-heat.
+    - {chemical: steam, role: utility, note: "HP steam 4200 kPa(a) 19.1 MW (feed:HPS), MP steam 1500 kPa(a) 29.6 MW (feed:MPS), LP steam 450 kPa(a) 0.9 MW (feed:LPS); heat delivered, no heat integration (D-012)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "53.3 MW removed, 25/35 C (ASSUMED)"}
+basis:
+  capacity: "btx-1's whole mixed-xylenes make, 23.27 t/h: 11.58 t/h p-xylene (92.6 kt/a) and 4.96 t/h o-xylene (39.7 kt/a) in 8000 h/a (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+  - {title: "UOP LLC (2008) US 7,375,047 B2: xylene isomerisation with ethylbenzene dealkylation on a molybdenum / MFI zeolite catalyst (Example II, Table 1: 400 C, 689 kPa(g), H2/hydrocarbon 4, ethylbenzene conversion and p-xylene approach; Table 2 ring loss)", url: "https://patents.google.com/patent/US7375047B2/en"}
+  - {title: "Tosoh Corporation (2014) US 8,791,039 B2: faujasite-type zeolite adsorbent for p-xylene by simulated moving bed (Example 7: 24 columns, p-diethylbenzene desorbent, 177 C, 0.8 MPa, 99.75 % purity at 99.0 % recovery)", url: "https://patents.google.com/patent/US8791039B2/en"}
+  - {title: "UOP (1972) US 3,686,342: p-xylene separation by adsorption on X and Y zeolites with p-diethylbenzene as the desorbent", url: "https://patents.google.com/patent/US3686342A/en"}
+  - {title: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC EUR 28882 EN, sections 4.2.2.3 (xylene fractionation, p-xylene recovery by adsorption or crystallisation, xylene isomerisation), Tables 4.3 and 4.4", doi: 10.2760/77304}
+  - {title: "Chirico, R.D., Steele, W.V. (1997) xylene isomerization equilibria from thermodynamic studies, J. Chem. Eng. Data 42:784 (abstract read only: about 2 % uncertainty of calculated equilibrium distributions, a cross-check of D-005)", doi: 10.1021/je970030q}
+  - {title: "US Department of Energy, Office of Industrial Technologies (2000) Energy and Environmental Profile of the U.S. Chemical Industry, Table 4-2, p. 109 (mixed xylenes composition, the registry's xylenes)", url: "https://www.energy.gov/sites/prod/files/2013/11/f4/profile_full.pdf"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies and entropies, ideal-gas heat capacities, critical constants, melting points and heats of fusion; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+  - {title: "ASTM D5136 (p-xylene, 99.7 % grade) and ASTM D5471 (o-xylene 980): product grades named as pointers only, no content used", url: "https://www.astm.org/"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/p-xylene-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
