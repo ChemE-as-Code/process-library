@@ -274,7 +274,7 @@ product. That is preliminary, with the gaps above.
 Consumers: dl-methionine-1 and methyl-methacrylate-1 link their `feed:HCNF` to product:HCNP with
 `content: {component: HCN, fraction: 0.995}`, counting the HCN content. Their GWP100 in the Atlas
 build rises:
-- dl-methionine-1 from 0.848 to 1.344 kg CO2-eq per kg (+58 %), against main at 49bf7070;
+- dl-methionine-1 from 0.975 to 1.471 kg CO2-eq per kg (+51 %), against main at 82ffb72d;
 - methyl-methacrylate-1 from 1.122 to 1.917 kg CO2-eq per kg (+71 %).
 
 ## D-013 Hazards and the stabiliser (2026-12-12)
