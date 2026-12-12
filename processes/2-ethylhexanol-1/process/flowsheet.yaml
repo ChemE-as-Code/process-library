@@ -112,7 +112,7 @@ products:
   - {id: IBAL, title: Isobutanal to storage, category: by_product, ports: [{id: in, direction: in}]}
   - {id: LIGHTS, title: Light ends (butanols) to the site's fuel, category: by_product, ports: [{id: in, direction: in}]}
   - {id: HVY, title: Heavy ends to the site's fuel, category: by_product, ports: [{id: in, direction: in}]}
-  - {id: OFFGAS, title: Purge and vent gases to the site's fuel gas, category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: OFFGAS, title: Purge and vent gases to the site's fuel gas, category: by_product, ports: [{id: in, direction: in}]}
   - {id: WW, title: Aqueous effluent to biological treatment, category: wastewater, ports: [{id: in, direction: in}]}
   - id: LPSX
     title: LP steam 300 kPa(a) raised in R-301, surplus to the site's header
@@ -306,7 +306,7 @@ steps:
       - {id: pw, direction: in, kind: energy, delegates: pw}
   - id: C102
     block: OXO
-    title: n/iso-Butanal column (100 theoretical plates, 50-80 kPa(a)) with overhead decanter
+    title: n/iso-Butanal column (100 theoretical plates, head 100 kPa(a), bottom 170 kPa(a)) with overhead decanter
     class: Distilling
     recovery:
       outlets:
@@ -741,7 +741,7 @@ streams:
     state:
       design:
         temperature: {value: 313.15, provenance: assumed, source: "D-004"}
-        pressure: {value: 150, provenance: assumed, source: "D-004: the crude let down into the column, its gases vented through the vacuum system"}
+        pressure: {value: 150, provenance: assumed, source: "D-004: the crude let down into the column, its gases taken from the head (100 kPa(a)) by the vent compressor K-102 to the fuel gas header"}
         phase: {value: vapor, provenance: assumed, source: "D-004"}
         flow: {value: 38.0678, provenance: calculated, source: 'cheme process propagate: separator C102 from S13', fingerprint: bf4a545ccd706fe8}
         composition: {basis: mole_fraction, values: {NBAL: 0.0, IBAL: 0.0, H2O: 0.0, NAOH: 0.0, EPA: 0.0, EH: 0.0, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0, C3H6: 0.122193, C3H8: 0.877807, CO: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C102 from S13', fingerprint: bf4a545ccd706fe8}
@@ -776,7 +776,7 @@ streams:
     template: liquid
     state:
       design:
-        temperature: {value: 368.15, provenance: assumed, source: "D-004: bottom 90-100 C, SRC-1"}
+        temperature: {value: 368.15, provenance: assumed, source: "D-004: bottom 90-100 C, SRC-1; n-butanal's bubble point at the bottom's 170 kPa(a) (n-butyraldehyde-1's DWSIM: 366 K), within 2 K"}
         pressure: {value: 600, provenance: assumed, source: "D-005: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-004"}
         flow: {value: 17217.5, provenance: calculated, source: 'cheme process propagate: separator C102 from S13', fingerprint: bf4a545ccd706fe8}
@@ -1211,6 +1211,6 @@ streams:
   - {id: P2, title: "Hydrogenation cycle-gas compressor K-301", kind: energy, from: POWER.k301, to: K301.pw, state: {design: {duty: {value: 250.2, provenance: assumed, source: "scripts/balance.py: isentropic compression S32 to S33, efficiency 0.75, drive 0.95, ASSUMED (D-009)"}}}}
   - {id: P3, title: "Pumps (propylene, aldol mixing pump, hydrogenation feed, reflux and product)", kind: energy, from: POWER.pumps, to: M201.pw, state: {design: {duty: {value: 150.0, provenance: assumed, source: "scripts/balance.py: ASSUMED allowance (D-009)"}}}}
   - {id: P6, title: "Crude pump P-101", kind: energy, from: POWER.p101, to: P101.pw, state: {design: {duty: {value: 2.7, provenance: assumed, source: "scripts/balance.py: S12 lifted from 4950 to 5100 kPa(a) at 703 kg/m3 (n-butanal at 391 K, thermo 0.6.1), pump efficiency 0.60 and drive 0.95, ASSUMED (D-009)"}}}}
-  - {id: P4, title: "C-102's vacuum pump", kind: energy, from: POWER.vac1, to: C102.vac, state: {design: {duty: {value: 17.1, provenance: assumed, source: "scripts/balance.py: the vent S14 compressed from C-102's head (50 kPa(a)) to 150 kPa(a) by a liquid-ring pump, efficiency 0.40, with an allowance for the air leaking in and the vapour it carries, ASSUMED (D-009)"}}}}
+  - {id: P4, title: "C-102's vent compressor", kind: energy, from: POWER.vac1, to: C102.vac, state: {design: {duty: {value: 0.4, provenance: assumed, source: "scripts/balance.py: the vent S14 compressed from C-102's head (100 kPa(a), D-004 amendment) to 150 kPa(a), isentropic efficiency 0.75 and drive 0.95, ASSUMED; no vacuum, so no air leaking in (D-009)"}}}}
   - {id: P5, title: "Vacuum pumps of C-401 to C-403", kind: energy, from: POWER.vac2, to: C402.vac, state: {design: {duty: {value: 45.0, provenance: assumed, source: "scripts/balance.py: an allowance per column for the air leaking in and the vapour it carries (liquid-ring pumps), ASSUMED (D-009)"}}}}
 layout: {bfd: {}, pfd: {}}

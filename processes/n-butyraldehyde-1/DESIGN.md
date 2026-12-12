@@ -16,7 +16,7 @@ is the boundary (D-001), the product (D-005) and the column model (D-008).
 Facts are restated in our own words; nothing is copied. "Read" means the passage named was read
 in this work or in 2-ethylhexanol-1's (its source register, whose rows SRC-1 to SRC-7 are the
 same works). The ids keep 2-ethylhexanol-1's numbering; its SRC-4 (registry identifiers) is not
-needed here, and SRC-8 to SRC-10 are new.
+needed here, and SRC-8 to SRC-11 are new.
 
 | id | source | locator | access / terms | used for |
 |---|---|---|---|---|
@@ -28,7 +28,8 @@ needed here, and SRC-8 to SRC-10 are new.
 | SRC-7 | Ullmann's Encyclopedia of Industrial Chemistry, "Butanals"; Cornils and Kuntz's reviews of the Ruhrchemie/Rhone-Poulenc process | - | not read (licensed); leads for the per-pass conversion, the rhodium losses and the merchant n-butanal grade | route lead only |
 | SRC-8 | DWSIM 9.0.5 (GPL-3.0), in cheme-as-code's Docker image | its NRTL package and compound data (n-butanal, 2-methylpropanal, n-hexyl acetate), its shortcut column (Fenske-Underwood-Gilliland) | open-source software, run here | D-005, D-008 |
 | SRC-9 | US 7 935 850 B2, R. F. Caers, E. T. A. Van Driessche (ExxonMobil Chemical Patents Inc.), priority 2004-03-22: Process for hydroformylation of propylene, https://patents.google.com/patent/US7935850 | Table 1, a calculated material balance of a low-pressure Rh oxo plant with gas recycle and vent to fuel: propylene feed 0.642 and 0.683 kg, vent 0.078 and 0.120 kg per kg of n- plus isobutyraldehyde at 99.5 and 95.0 mol% propylene; syngas H2/CO 1.18 with 2 mol% methane and CO2; the loss mainly the propane purge, which takes propylene with it | read 2026-12-12 (Google Patents); patent, facts only | D-009 (benchmark) |
-| SRC-10 | Wikipedia, Hydroformylation, https://en.wikipedia.org/wiki/Hydroformylation, section on the Ruhrchemie/Rhone-Poulenc process (it cites Baerns et al., Technische Chemie, Wiley-VCH 2006, and Wiebus and Cornils, Chem. Ing. Tech. 66 (1994) 916, neither read) | less than 1 ppb rhodium lost over a catalyst charge's life; TPPTS in about 50-fold excess; n/iso 96 : 4 | read 2026-12-12; CC BY-SA text, facts only | D-009 (rhodium consumable) |
+| SRC-10 | Wikipedia, Hydroformylation, https://en.wikipedia.org/wiki/Hydroformylation, section on the Ruhrchemie/Rhone-Poulenc process (it cites Baerns et al., Technische Chemie, Wiley-VCH 2006, and Wiebus and Cornils, Chem. Ing. Tech. 66 (1994) 916, neither read) | less than 1 ppb rhodium lost over a catalyst charge's life; TPPTS in about 50-fold excess; n/iso 96 : 4 | read 2026-12-12; CC BY-SA text, facts only; **a secondary source**: the textbook it cites for the loss was not read | D-009 (rhodium consumable) |
+| SRC-11 | B. Bibouche, D. Peral, D. Stehl, V. Soederholm, R. Schomaecker, R. von Klitzing, D. Vogt (2018) Multiphasic aqueous hydroformylation of 1-alkenes with micelle-like polymer particles as phase transfer agents, RSC Advances 8, 23332-23338, https://doi.org/10.1039/C8RA04022B | introduction: the Ruhrchemie/Rhone-Poulenc process separates the products at a Rh leaching in the ppb range (citing its refs. 2 and 3) | read 2026-12-12 (open access, CC BY-NC 3.0); secondary, a fact only | D-009 (corroborates SRC-10's order of magnitude) |
 
 ## D-001 Route, boundary and why a process of its own (2026-12-12)
 
@@ -211,7 +212,9 @@ trimethylolpropane-1 do. The isobutanal is a co-product sold to storage, as in 2
 In the Atlas build: the propylene to propylene-pdh-1 and the make-up water as deionised water
 (`lca/mappings.yaml`); electricity, cooling water and the decanted water's treatment through
 the shared proxies. Gaps: the synthesis gas (no library producer of the 1:1 grade) and the
-off-gas to the site's fuel gas, the same gaps as 2-ethylhexanol-1.
+off-gas to the site's fuel gas, the same gaps as 2-ethylhexanol-1. (Amended 2026-12-12, at
+the end of this decision: energy allocation with the off-gas as a co-product, and the synthesis
+gas to an estimate proxy.)
 
 Consumer (2026-12-12): trimethylolpropane-1's n-butyraldehyde feed (`feed:BA`, which counts pure
 n-butanal) links to this dataset's `product:NBAL` with `content: {component: NBAL, fraction:
@@ -250,6 +253,44 @@ make-up stays unsourced: the same source gives the ligand's excess over rhodium 
 a charge, not a loss, and US 4 523 036 A says only that catalyst damage is acceptable. It is
 listed in `lca.yaml` as a catalyst cut-off with that reason (as nitric-acid-1 lists its
 unsourced catalysts); it holds no metal but sodium (C, H, O, P, S, Na).
+
+Amendment (2026-12-12, oxo-chain gaps):
+
+- **Rhodium source.** A primary open source for the Ruhrchemie/Rhone-Poulenc rhodium loss per kg
+  of aldehyde was searched for and not found: the process's patents read here (SRC-1, SRC-2,
+  US 7 935 850 B2) give the rhodium concentration, the catalyst handling and the recovery, not a
+  loss; Cornils and Kuntz's reviews and Wiebus and Cornils (1994) have no open copy. The value
+  stays, **from a secondary source**: SRC-10 (Wikipedia), whose cited textbook (Baerns et al.,
+  2006) was not read; an open-access paper (SRC-11) states only "ppb range", also secondary. The
+  upper bound and its ASSUMED basis are unchanged.
+- **Synthesis gas** is linked to the shared estimate proxy synthesis-gas-h2-co-1-1 (library ADR
+  0039; lci/mappings.yaml): 0.267 kg methane (0.372 m3 of natural gas) and 0.733 kg CO2 per kg
+  by CH4 + CO2 -> 2 CO + 2 H2, the net reaction of steam reforming with CO2 import and reverse
+  shift (or dry reforming), ASSUMED as the route; the CO2 is carbon-capture-1's conditioned
+  by-product CO2 of an ammonia plant. Neither hydrogen-1 (pure H2 and steam) nor methanol-1
+  (whose make-up gas is itself a gap) nor e-fuels-1 (no syngas product) exports a syngas, and
+  acetylene-1's H2-rich gas is another grade (registry `synthesis-gas/acetylene-pox`, refused for
+  this feed's `synthesis-gas/h2-co-1-1`). **The proxy omits the reformer energy**: the reaction
+  alone takes 4.12 MJ per kg of gas (+247.3 kJ/mol), at least 0.082 kg of methane fired
+  (0.226 kg of fossil CO2) per kg of gas before any furnace loss, about 0.035 kg of methane and
+  0.097 kg of CO2 per kg of n-butanal at this plant's 0.430 kg/kg after allocation; nor the gas plant's
+  compression, CO2 removal and losses. The linked burden is therefore low, an estimate marked as
+  one (TeR 4); the feed's 1 mol% inerts are counted as synthesis gas (ASSUMED). A library
+  producer of the 1:1 grade would take precedence without a change here.
+- **Off-gas** (S22: the oxo purge and C-102's vent, LHV 21.7 MJ/kg) goes to the site's fuel gas
+  header: an exported fuel, so a co-product (registry `oxo-off-gas`), allocated by energy in the
+  cut-off build and credited only in the substitution variant (docs/system-model.md section 2),
+  as in 2-ethylhexanol-1 (its D-010). Nothing in this plant burns it (no fired heater; the
+  column takes R-101's heat), so "burnt on site replacing fuel" does not apply. The allocation
+  becomes energy (LHV from SRC-6's formation enthalpies) between n-butanal (31.92 MJ/kg),
+  isobutanal (31.81 MJ/kg) and the off-gas: 0.9322, 0.0475 and 0.0203 (mass was 0.9514 and
+  0.0486); the two isomers split as by mass. The off-gas's substitution credit (avoided natural
+  gas) is named in `lca.yaml`, not mapped.
+- **C-102's vent** leaves the head at 100 kPa(a) for the fuel gas header at 150 kPa(a) (D-005):
+  it needs a small vent compressor, as 2-ethylhexanol-1's K-102 (0.4 kW for its 38 kg/h); here
+  the vent S15 is 34 kg/h of propane and propylene, about 0.4 kW by the same estimate (0.00003
+  kWh/kg, 0.5 % of the plant's 0.005 kWh/kg), not counted (the model takes the vent out ahead of
+  the column, L-5): an omission recorded here, below the inventory's precision.
 
 ## Core features used and limits
 

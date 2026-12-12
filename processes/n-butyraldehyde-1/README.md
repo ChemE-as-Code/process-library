@@ -43,9 +43,11 @@ Headline numbers and their caveats:
   grade of 99.5 wt% with a rerun column is a named variant, not modelled (D-005).
 - DWSIM runs NRTL, recorded as an accepted substitution for the recommended UNIFAC, which the
   DWSIM route does not run (D-008).
-- The LCI allocates by mass between n-butanal and isobutanal (95.14 : 4.86). The synthesis gas
-  has no library producer (a gap), the off-gas to fuel is a gap; the rhodium lost is counted at
-  an open upper bound (< 1 ppb), the TPPTS make-up is an unsourced cut-off (D-009).
+- The LCI allocates by energy (LHV) between n-butanal, isobutanal and the off-gas exported to
+  the site's fuel gas (93.22 : 4.75 : 2.03). The synthesis gas has no library producer and links
+  to a stoichiometric estimate from natural gas and CO2 that omits the reforming energy (low,
+  ADR 0039); the rhodium lost is counted at an open upper bound (< 1 ppb, a secondary source),
+  the TPPTS make-up is an unsourced cut-off (D-009).
 - trimethylolpropane-1 links its n-butyraldehyde feed to this dataset's `product:NBAL`, counting
   the n-butanal content (D-009).
 
