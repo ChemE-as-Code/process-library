@@ -15,7 +15,8 @@ propagate wrote and gives what core has no model for (DESIGN.md L-2):
   step R102) and its surplus goes to cooling water (Q18); R-301's heat raises LP steam for
   R-302's feed heater (Q3), the surplus is exported (Q4); MP steam heats E-301 and the
   reboilers of C-401 to C-403; cooling water takes the rest; electricity drives the
-  compressors, the pumps (P3, P6) and the vacuum pumps of the four vacuum columns (P4, P5).
+  compressors, the pumps (P3, P6), C-102's vent compressor (P4) and the vacuum pumps of the
+  three vacuum columns (P5).
 
 One enthalpy basis, kJ/kmol: each component from its standard formation enthalpy at
 298.15 K, liquid for the organics and water (`chemicals` 1.5.2: CRC, NIST WebBook as packaged,
@@ -88,9 +89,11 @@ ETA_DRIVE = 0.95
 PUMPS_KW = 150.0  # propylene, aldol, hydrogenation, reflux and product pumps together
 RHO_CRUDE = 703.0  # kg/m3: n-butanal at 391 K and 5 MPa (thermo 0.6.1, DIPPR Perry 8E, COSTALD)
 ETA_PUMP = 0.60
-C102_HEAD_KPA = 50.0  # C-102's head, the low end of SRC-1's 50-80 kPa(a)
-ETA_VACUUM = 0.40  # liquid-ring vacuum pump, isentropic
-VACUUM_LEAK_KW = 15.0  # per vacuum column: the air leaking in and the vapour it carries
+# C-102's head: isobutanal boils at the 338 K head at about 100 kPa(a) (thermo's vapour
+# pressures, SRC-6), so SRC-1's "50 to 80 kPa" cannot be the head's absolute pressure (D-004
+# amendment, #1764); the vent leaves the head at about atmospheric pressure, no vacuum
+C102_HEAD_KPA = 100.0
+VACUUM_LEAK_KW = 15.0  # per vacuum column (C-401 to C-403): the air leaking in and the vapour it carries
 
 # every step but the compressors (their drives' losses leave as heat) and the pumps and vacuum
 # pumps (their work, P3 to P6, is neglected in the streams): step, inlets, outlets, energy in, out
@@ -266,10 +269,11 @@ def main() -> None:
     out["Q1"] = {"duty": round(q_reb102 - q17, 1)}
     out["Q18"] = {"duty": round(h("S5") - h("S6") - (q_reb102 - q17), 1)}
     out["Q5"] = {"duty": round(q_c102, 1)}
-    # C-102's vacuum pump: the vent from the head to 150 kPa(a), and the leak allowance
+    # C-102's vent compressor: the vent from the head (about atmospheric, no air leaking in) to
+    # the fuel gas header at 150 kPa(a)
     vent, _ = isentropic(n("S14"), C102_TOP_K, state(streams["S14"], "pressure") / C102_HEAD_KPA,
-                         ETA_VACUUM)
-    out["P4"] = {"duty": round(vent / ETA_DRIVE + VACUUM_LEAK_KW, 1)}
+                         ETA_COMPRESSOR)
+    out["P4"] = {"duty": round(vent / ETA_DRIVE, 1)}
 
     # --- aldol: mixing pump, reactor, cooler (the decanter and the splitter isothermal)
     mix("S20", ("S17", "S18", "S19"))

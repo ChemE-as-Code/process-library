@@ -31,7 +31,8 @@ Headline numbers and their caveats:
   0.034 kg hydrogen, 3.9 g caustic soda 50 wt%; 0.059 kg isobutanal co-produced, 0.023 kg light
   ends and 0.018 kg heavies to fuel, 0.039 kg off-gas to the fuel gas, 0.154 kg aqueous
   effluent; 0.479 kWh MP steam imported, 0.249 kWh LP steam exported, 1.39 kWh to cooling water,
-  0.032 kWh of electricity (with the vacuum pumps).
+  0.031 kWh of electricity (with the vacuum pumps of C-401 to C-403; the n/iso column runs at
+  100-170 kPa(a), its pressure set by its temperatures, D-004).
 - The per-pass propylene conversion (90 %), the gas composition and the purges are ASSUMED: no
   open source read gives them (D-004). The crude's n/iso/heavies split, the column's purities,
   the aldol's caustic strength and the overall yield are the patent's.
@@ -41,8 +42,11 @@ Headline numbers and their caveats:
 - No property package of core covers these liquids: every duty comes from `scripts/balance.py`
   on formation enthalpies and constant heat capacities (L-2); the columns are component splits
   (L-5).
-- The LCI allocates by mass between 2-ethylhexanol and isobutanal; the synthesis gas has no
-  library producer (a gap), and the rhodium and catalyst make-up are open inputs (D-010).
+- The LCI allocates by energy (LHV) between 2-ethylhexanol, isobutanal and the off-gas exported
+  to the site's fuel gas; the synthesis gas has no library producer and links to a
+  stoichiometric estimate from natural gas and CO2 that omits the reforming energy (low, ADR
+  0039); the rhodium lost is a consumable at an open upper bound, the TPPTS make-up a cut-off,
+  the hydrogenation catalysts open inputs (D-010).
 - The isobutanal co-product has its first library consumer in neopentyl-glycol-1, which links
   its isobutyraldehyde feed to this dataset's product:IBAL (D-010).
 
