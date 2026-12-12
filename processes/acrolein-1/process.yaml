@@ -6,7 +6,7 @@ id: acrolein-1
 title: Acrolein by propylene partial oxidation, quench, absorption in water and distillation (60 kt/a, concept)
 summary: >-
   Propylene oxidised with air, steam and recycled off-gas to acrolein over a Bi-Mo mixed oxide in
-  a salt-cooled multitubular reactor whose HP steam heats the recovery's reboilers; the acids quenched out to incineration,
+  a salt-cooled multitubular reactor whose HP steam heats the recovery's reboilers; the acids quenched out and incinerated,
   acrolein absorbed in water, stripped and rectified to the commercial grade. Concept stage,
   continuous, 7.5 t/h, preliminary gate-to-gate LCI; the acrolein supply of dl-methionine-1.
 description: |
@@ -20,8 +20,10 @@ description: |
   which is let down to heat the desorber's and the rectifier's reboilers (LP steam from the site
   makes up the last 1.1 MW, none is exported); an after-cooling zone brings the gas to 260 C before acrolein can burn by itself
   (US 4,873,368 A). The gas is cooled and quenched in circulating water at 50 C, which takes the
-  acrylic and acetic acid out as an acid water (13 wt% acrylic acid) to incineration: the
-  acrylic acid is a by-product, not recovered. Acrolein is absorbed in cold lean water (150 mol
+  acrylic and acetic acid out as an acid water (13 wt% acrylic acid): the acrylic acid is a
+  by-product, not recovered. The acid water is burnt in the plant's liquid-waste incinerator at
+  850 C (the Industrial Emissions Directive's minimum for two seconds) with natural gas as
+  support fuel, 0.054 kg per kg of product from an energy balance. Acrolein is absorbed in cold lean water (150 mol
   per mol, US 3,433,840 A), stripped to a crude of 85 wt% and rectified with
   hydroquinone in the reflux: acetaldehyde goes overhead to the oxidiser and acrolein is drawn
   near its water azeotrope at 97.1 wt% (the side draws of US 9,115,067 B1, Example 3, hold 97.2
@@ -32,11 +34,12 @@ description: |
 
   The mass balance is solved by cheme process propagate with three recycles and five design
   specifications; DWSIM (Peng-Robinson, a recorded substitute) solves the gas section: the
-  compressors, the reactor's duty, the quench cooler and the oxidiser. The recovery columns'
-  duties come from scripts/acrolein_balance.py. See DESIGN.md for every assumption, the acrolein
+  compressors, the reactor's duty, the quench cooler, the oxidiser and the incinerator. The
+  recovery columns' duties and the incinerator's natural gas and air come from
+  scripts/acrolein_balance.py. See DESIGN.md for every assumption, the acrolein
   hazard decision and the open items.
 families: [oxygenates]
-keywords: [acrolein, propenal, acrylaldehyde, propylene oxidation, partial oxidation, Bi-Mo catalyst, bismuth molybdate, multitubular reactor, molten salt, off-gas recycle, quench, absorption, desorption, acrolein-water azeotrope, acetaldehyde, acrylic acid, hydroquinone, polymerisation inhibitor, regenerative thermal oxidiser, heat integration, methionine, MMP]
+keywords: [acrolein, propenal, acrylaldehyde, propylene oxidation, partial oxidation, Bi-Mo catalyst, bismuth molybdate, multitubular reactor, molten salt, off-gas recycle, quench, absorption, desorption, acrolein-water azeotrope, acetaldehyde, acrylic acid, hydroquinone, polymerisation inhibitor, regenerative thermal oxidiser, liquid-waste incinerator, heat integration, methionine, MMP]
 facets:
   feedstock_basis: [fossil, electricity]
   product_classes: [chemicals]
@@ -49,7 +52,7 @@ validation:
   status: unreviewed
   notes: >-
     Concept PFD with closed mass, component and element balances (cheme validate, cheme process
-    streams: 5 blocks and 16 steps within tolerance; the plant's 39 302 kg/h in and out). The recycles S12 (off-gas), S19 (lean
+    streams: 6 blocks and 19 steps within tolerance; the plant's 57 679 kg/h in and out). The recycles S12 (off-gas), S19 (lean
     water) and S24 (rectifier bottoms) and five design specifications (capacity, O2/propylene,
     propylene and water at the reactor inlet, lean water per acrolein) converged by cheme
     process propagate. The reactor is a conversion step on US 5,821,390 A's 95 % conversion and
@@ -57,25 +60,30 @@ validation:
     component separators with ASSUMED recoveries that meet the compositions of US 3,433,840 A and
     US 9,115,067 B1. DWSIM (Peng-Robinson as the substitute for a polar equation-of-state
     mixing rule, accepted by the user, D-012) solves the gas section with energy closure; the
-    recovery section's duties and the steam let-down come from scripts/acrolein_balance.py
-    (checked by scripts/check_balance_scripts.py). Preliminary gate-to-gate LCI of one product:
-    the reactor's steam heats the reboilers (D-015), nothing is exported or allocated; the
-    propylene links to propylene-pdh-1, the steam to the library's boiler; power, cooling water,
-    the inhibitor, the catalyst and the waste treatments are gaps. Not reviewed. Needs
+    recovery section's duties, the steam let-down and the acid-water incinerator's natural gas
+    and air (an energy balance to 850 C, which DWSIM's adiabatic outlet of 1127 K checks) come
+    from scripts/acrolein_balance.py (checked by scripts/check_balance_scripts.py). Preliminary
+    gate-to-gate LCI of one product: the reactor's steam heats the reboilers (D-015), nothing is
+    exported or allocated; the acid water is burnt in the foreground (D-016); the propylene
+    links to propylene-pdh-1, the steam to the library's boiler, the incinerator's fuel to
+    natural gas; power, cooling water, the inhibitor, the catalyst and the wastewater treatment
+    are gaps. Not reviewed. Needs
     cheme-as-code 1.17.0.
 chemistry:
   inputs:
     - {chemical: propylene, role: feedstock, inventory_key: "feed:C3F", note: "Polymer-grade propylene with 0.4 mol% propane (propylene-pdh-1), 0.850 kg/kg product"}
     - {chemical: air, role: feedstock, inventory_key: "feed:AIRF", note: "Process air, 3.96 kg/kg"}
     - {chemical: steam, role: feedstock, inventory_key: "feed:STMF", note: "Process steam 1100 kPa(a) as diluent, 0.426 kg/kg"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIRI", note: "Combustion air of the acid-water incinerator, 2.40 kg/kg (D-016)"}
+    - {chemical: methane, role: feedstock, inventory_key: "feed:NGF", note: "Natural gas (as methane), support fuel of the acid-water incinerator, 0.054 kg/kg (D-016)"}
     - {chemical: hydroquinone, role: feedstock, inventory_key: "consumable:hydroquinone-inhibitor", note: "Polymerisation inhibitor in the rectifier and the product, 1.5 g/kg ASSUMED (lca/lca.yaml consumable hydroquinone-inhibitor, D-011)"}
   outputs:
     - {chemical: acrolein, role: main-product, inventory_key: "product:ACRP", note: "Commercial-grade acrolein, modelled 97.12 wt% with 2.85 wt% water and 0.03 wt% acetaldehyde, inhibited with hydroquinone"}
-    - {chemical: acrylic-acid, role: by-product, note: "In the acid water (product:AWW, 0.56 kg/kg with 12.6 wt% acrylic acid, 1.4 wt% acetic acid and 1.8 wt% acrolein) to incineration; recovery is a named variant, not modelled (D-006)"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "0.213 kg/kg, from the by-products burnt in the reactor and the oxidiser (fossil)"}
+    - {chemical: acrylic-acid, role: by-product, note: "In the acid water (stream S10, 0.56 kg/kg with 12.6 wt% acrylic acid, 1.4 wt% acetic acid and 1.8 wt% acrolein), burnt in the plant's incinerator X-502 (D-016); recovery is a named variant, not modelled (D-006)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "0.525 kg/kg, fossil: 0.213 from the by-products burnt in the reactor and the oxidiser, 0.312 from the acid water's organics and the natural gas burnt in the incinerator (D-016)"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Lean-water purge, 0.25 kg/kg, with traces of acrolein and acetaldehyde"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.177 kWh/kg: the air compressor, the recycle blower and the recovery pumps"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.184 kWh/kg: the air compressor, the recycle blower, the incinerator's air fan and the recovery pumps"}
     - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.143 kWh/kg of LP steam 450 kPa(a), the make-up to the rectifier's reboiler; the reactor's let-down HP steam gives the other 1.69 of the reboilers' 1.83 kWh/kg (D-015)"}
     - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "3.06 kWh/kg rejected: quench cooler, condensers, lean-water cooler"}
 basis:
@@ -90,6 +98,8 @@ references:
   - {title: "Bunning, D. L. et al. (Novus International, priority 2014) US 9,115,067 B1: Process for the manufacture of acrolein (quench, absorber, refining column with acetaldehyde vent and acrolein side draw; Example 3 compositions)", url: "https://patents.google.com/patent/US9115067B1/en"}
   - {title: "IARC Working Group (2021) Acrolein, Crotonaldehyde, and Arecoline, IARC Monographs on the Identification of Carcinogenic Hazards to Humans, volume 128, sections 1.1.4 and 1.2 (commercial grade, 0.1-0.25 % hydroquinone stabiliser, production by propene oxidation)", url: "https://www.inchem.org/documents/iarc/iarcmono/v128iarc.pdf"}
   - {title: "Zabetakis, M. G. (1965) Flammability characteristics of combustible gases and vapors, US Bureau of Mines Bulletin 627 (Table 8 and Figure 55: propylene's flammability limits and its limits with added N2 and CO2)", url: "https://stacks.cdc.gov/view/cdc/235822"}
+  - {title: "Directive 2010/75/EU on industrial emissions, Article 50(2) and (3): waste incineration at 850 C or more for two seconds after the last combustion air, auxiliary burners", url: "https://www.legislation.gov.uk/eudr/2010/75/article/50"}
+  - {title: "US 40 CFR 264.343(a)(1): hazardous waste incinerators, 99.99 % destruction and removal efficiency", url: "https://www.law.cornell.edu/cfr/text/40/264.343"}
   - {title: "PubChem CIDs 7847 (acrolein), 6581 (acrylic acid), 177 (acetaldehyde), 785 (hydroquinone) (identities, hazards)", url: "https://pubchem.ncbi.nlm.nih.gov/"}
 lca:
   source: auto

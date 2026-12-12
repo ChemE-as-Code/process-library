@@ -1,9 +1,9 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:8f736eeb235219734f2a2bb96b76874341ea5e7fe896888b185c6cff16de7c66
-# cheme-derived-from: process/flowsheet.yaml sha256:6825c4c791fcdeab2081b417d5a673a63853ea9a8ed57a85011fdb5314916640
-# cheme-derived-from: process/materials.yaml sha256:aa8e8c8d5d27a3abb037faacfdd693adf413008f25a05ecfbe9ca77862027a99
+# cheme-derived-from: process/simulation.yaml sha256:3742466213416d69f44ce7a240616a7fa1104bb7f437a582a485faf32a132588
+# cheme-derived-from: process/flowsheet.yaml sha256:87bc8aaca53111df8674ecd8a72d99401fd5d403b728d487936c4acd52b204db
+# cheme-derived-from: process/materials.yaml sha256:ff8d61310920750028b3f72fd512d14c42a32c0fdcf72978531db9625d618e64
 #
 # The header of process/simulation.yaml:
 # The DWSIM model of acrolein-1 (`cheme process simulate`; schema `cheme schema process-simulation`).
@@ -100,3 +100,10 @@ specs:
   # ---- TOX (D-009)
   X501:
     pressure_drop: {value: 5, unit: kPa, source: 'D-009: oxidiser and stack'}
+  # ---- INC (D-016): DWSIM's adiabatic outlet checks the script's 850 C
+  K501:
+    outlet_pressure: {value: 110, unit: "kPa{a}", source: 'D-016: combustion air fan, burner and chamber draught'}
+    efficiency: {value: 0.70, unit: "1", source: 'D-016: centrifugal fan'}
+    drive_efficiency: {value: 0.95, unit: "1", source: 'D-016: motor'}
+  X502:
+    pressure_drop: {value: 5, unit: kPa, source: 'D-016: combustion chamber'}

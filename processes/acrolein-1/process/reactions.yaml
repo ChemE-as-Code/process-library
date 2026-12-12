@@ -88,3 +88,43 @@ reactions:
     reversible: false
     conversion: {key: ACH, value: 0.995, provenance: assumed, source: "D-009, ASSUMED"}
     heat_of_reaction: {value: -1105222.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+  # --- X-502 liquid-waste incinerator: the acid water burnt with natural-gas support (D-016) ------
+  # 99.99 % of each organic destroyed, ASSUMED: the destruction and removal efficiency US
+  # 40 CFR 264.343(a)(1) requires of a hazardous waste incinerator for each principal organic
+  # hazardous constituent, taken as the design's performance; CO and products of incomplete
+  # combustion are not modelled (D-016).
+  - id: INC_AA
+    equation: C3H4O2 + 3 O2 -> 3 CO2 + 2 H2O
+    stoichiometry: {AA: -1.0, O2: -3.0, CO2: 3.0, H2O: 2.0}
+    reversible: false
+    phase: mixed   # the atomised liquid evaporates and burns in the chamber: the key counted in both phases
+    conversion: {key: AA, value: 0.9999, provenance: assumed, source: "D-016: 99.99 % destruction, the DRE of 40 CFR 264.343(a)(1), ASSUMED"}
+    heat_of_reaction: {value: -1333482.83, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+  - id: INC_HAC
+    equation: C2H4O2 + 2 O2 -> 2 CO2 + 2 H2O
+    stoichiometry: {HAC: -1.0, O2: -2.0, CO2: 2.0, H2O: 2.0}
+    reversible: false
+    phase: mixed
+    conversion: {key: HAC, value: 0.9999, provenance: assumed, source: "D-016, ASSUMED"}
+    heat_of_reaction: {value: -838392.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+  - id: INC_ACR
+    equation: C3H4O + 7/2 O2 -> 3 CO2 + 2 H2O
+    stoichiometry: {ACR: -1.0, O2: -3.5, CO2: 3.0, H2O: 2.0}
+    reversible: false
+    phase: mixed
+    conversion: {key: ACR, value: 0.9999, provenance: assumed, source: "D-016, ASSUMED"}
+    heat_of_reaction: {value: -1583066.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+  - id: INC_ACH
+    equation: C2H4O + 5/2 O2 -> 2 CO2 + 2 H2O
+    stoichiometry: {ACH: -1.0, O2: -2.5, CO2: 2.0, H2O: 2.0}
+    reversible: false
+    phase: mixed
+    conversion: {key: ACH, value: 0.9999, provenance: assumed, source: "D-016, ASSUMED"}
+    heat_of_reaction: {value: -1105222.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+  - id: INC_CH4
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1.0, O2: -2.0, CO2: 1.0, H2O: 2.0}
+    reversible: false
+    phase: mixed
+    conversion: {key: CH4, value: 0.9999, provenance: assumed, source: "D-016: the support fuel burnt out like the waste, ASSUMED"}
+    heat_of_reaction: {value: -802584.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}

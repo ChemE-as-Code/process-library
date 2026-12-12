@@ -4,7 +4,7 @@
   "cases": {
     "design": {
       "case": "design",
-      "run_at": "2026-12-12T11:16:09Z",
+      "run_at": "2026-12-12T14:19:32Z",
       "tool": "cheme-as-code 1.17.0",
       "simulator": {
         "name": "dwsim",
@@ -12,18 +12,20 @@
         "method": "Peng-Robinson (PR)"
       },
       "property_package": "Peng-Robinson (PR)",
-      "model_fingerprint": "9d8de6721ee5e34a",
+      "model_fingerprint": "f834dc3a7febdf25",
       "inputs": {
-        "commit": "f4a8bb78af9ae5c7efd47e044fc77e53bb75ad8b",
+        "commit": "c3bfd11b5ea78b216f1742b52c1235f37fd31613",
         "dirty": [
           "process/flowsheet.yaml",
+          "process/materials.yaml",
+          "process/reactions.yaml",
           "process/simulation.yaml"
         ],
         "fingerprints": {
-          "process/flowsheet.yaml": "sha256:afebe7c94384710f2949e7845821abd5463100da710d786d488737aa29880fee",
-          "process/materials.yaml": "sha256:aa8e8c8d5d27a3abb037faacfdd693adf413008f25a05ecfbe9ca77862027a99",
-          "process/reactions.yaml": "sha256:4031c0b215225b105629d12c7df29bfc2cb1c11ddc5c942083d023e2a6450e6b",
-          "process/simulation.yaml": "sha256:8f736eeb235219734f2a2bb96b76874341ea5e7fe896888b185c6cff16de7c66"
+          "process/flowsheet.yaml": "sha256:87bc8aaca53111df8674ecd8a72d99401fd5d403b728d487936c4acd52b204db",
+          "process/materials.yaml": "sha256:ff8d61310920750028b3f72fd512d14c42a32c0fdcf72978531db9625d618e64",
+          "process/reactions.yaml": "sha256:a5f24bc917cbd52849c93a1054aeea72d0d08543ae4d2b49ee84689e25b44370",
+          "process/simulation.yaml": "sha256:3742466213416d69f44ce7a240616a7fa1104bb7f437a582a485faf32a132588"
         }
       },
       "converged": true,
@@ -198,6 +200,58 @@
               "OX_CO": 0.9950000025123085,
               "OX_ACR": 0.998999999944,
               "OX_ACH": 0.9950000260965987
+            }
+          },
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "K501",
+          "unit": "compressor",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": 53.585215296332755,
+            "shaft_kW": 50.905954531516116
+          },
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "M502",
+          "unit": "mixer",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {},
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "X502",
+          "unit": "conversion_reactor",
+          "status": "simulated",
+          "basis": "specified",
+          "converged": true,
+          "results": {
+            "duty_kW": 0.0,
+            "extents_kmol_h": {
+              "INC_AA": 7.34289548066341,
+              "INC_HAC": 0.9815128400531421,
+              "INC_ACR": 1.3321649224506555,
+              "INC_ACH": 0.006263005970485125,
+              "INC_CH4": 25.169432858299654
+            },
+            "conversions": {
+              "INC_AA": 0.9998999973859191,
+              "INC_HAC": 0.999900178530734,
+              "INC_ACR": 0.999899890176592,
+              "INC_ACH": 0.9999076834471446,
+              "INC_CH4": 0.9999000045860973
             }
           },
           "messages": [],
@@ -807,6 +861,122 @@
           }
         },
         {
+          "id": "S30",
+          "values": {
+            "temperature": {
+              "value": 308.23,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 110.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 17973.2,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "N2": 0.79,
+                "O2": 0.21
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure"
+          ],
+          "kept": {
+            "flow": "calculated",
+            "composition": "calculated"
+          }
+        },
+        {
+          "id": "S31",
+          "values": {
+            "temperature": {
+              "value": 296.519,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 110.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 22585.5,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "C3H6": 0.0,
+                "C3H8": 0.0,
+                "O2": 0.153082,
+                "N2": 0.575881,
+                "H2O": 0.230275,
+                "CO2": 0.0,
+                "CO": 0.0,
+                "ACR": 0.00155895,
+                "ACH": 7.32916e-06,
+                "AA": 0.00859294,
+                "HAC": 0.0011486,
+                "CH4": 0.0294542
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure"
+          ],
+          "kept": {
+            "flow": "calculated",
+            "composition": "calculated"
+          }
+        },
+        {
+          "id": "S32",
+          "values": {
+            "temperature": {
+              "value": 1127.01,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 105.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 22585.5,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "C3H6": 0.0,
+                "C3H8": 0.0,
+                "O2": 0.0600009,
+                "N2": 0.569884,
+                "H2O": 0.308544,
+                "CO2": 0.0615677,
+                "CO": 0.0,
+                "ACR": 1.54272e-07,
+                "ACH": 7.25283e-10,
+                "AA": 8.50345e-07,
+                "HAC": 1.13664e-07,
+                "CH4": 2.91475e-06
+              }
+            }
+          },
+          "filled": [
+            "temperature",
+            "pressure"
+          ],
+          "kept": {
+            "flow": "calculated",
+            "composition": "calculated"
+          }
+        },
+        {
           "id": "Q1",
           "values": {
             "duty": {
@@ -857,6 +1027,19 @@
             "duty"
           ],
           "kept": {}
+        },
+        {
+          "id": "Q13",
+          "values": {
+            "duty": {
+              "value": 53.5852,
+              "unit": "kW"
+            }
+          },
+          "filled": [
+            "duty"
+          ],
+          "kept": {}
         }
       ],
       "findings": [
@@ -874,7 +1057,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 501,
+          "line": 549,
           "level": "info",
           "rule": "cheme.process-sim-recycle",
           "message": "recycle loop torn at stream S12: solved iteratively (DWSIM Recycle)",
@@ -931,6 +1114,18 @@
           ],
           "hint": "declare ideal_gas.dHf_298 with its source in process/materials.yaml; a difference within the tolerance is a limitation of the simulated reaction heat, say so in the review",
           "id": "process/simulation.yaml#process-sim-formation-data:X501"
+        },
+        {
+          "file": "process/simulation.yaml",
+          "line": 91,
+          "level": "info",
+          "rule": "cheme.process-sim-formation-data",
+          "message": "X502: the simulated reaction heat differs by -12.98 kW from the project's formation enthalpies, within the data tolerance 91.3 kW: H2O -241822 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.05%)), -241814 in DWSIM (ChemSep): -8 kJ/kmol, -0.1548 kW; CO2 -393474 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.02%)), -393510 in DWSIM (ChemSep): +36 kJ/kmol, +0.5317 kW; ACH -165370 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.18%)), -166400 in DWSIM (ChemSep): +1030 kJ/kmol, -0.001792 kW; AA -330583 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 WEBBOOK, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.16%)), -337100 in DWSIM (ChemSep): +6516.83 kJ/kmol, -13.29 kW; HAC -432200 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.18%)), -432800 in DWSIM (ChemSep): +600 kJ/kmol, -0.1636 kW; CH4 -74534 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.20%)), -74520 in DWSIM (ChemSep): -14 kJ/kmol, +0.09788 kW",
+          "ids": [
+            "X502"
+          ],
+          "hint": "declare ideal_gas.dHf_298 with its source in process/materials.yaml; a difference within the tolerance is a limitation of the simulated reaction heat, say so in the review",
+          "id": "process/simulation.yaml#process-sim-formation-data:X502"
         }
       ],
       "energy": {
@@ -1305,6 +1500,147 @@
                 "project_formation_kW": -3485.027559465,
                 "status": "within-tolerance"
               }
+            },
+            {
+              "id": "K501",
+              "unit": "compressor",
+              "heat_in_kW": -0.0,
+              "work_in_kW": 50.905954531516116,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -1.4214931916714897,
+              "enthalpy_out_kW": 49.48446133999486,
+              "residual_kW": 1.5023005062175798e-10,
+              "tolerance_kW": 0.6140079914491606
+            },
+            {
+              "id": "M502",
+              "unit": "mixer",
+              "heat_in_kW": 0.0,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": -2326.369251181632,
+              "enthalpy_out_kW": -2326.3692486584605,
+              "residual_kW": 2.5231715881091077e-06,
+              "tolerance_kW": 0.34253381738616223
+            },
+            {
+              "id": "X502",
+              "unit": "conversion_reactor",
+              "heat_in_kW": 0.0,
+              "work_in_kW": 0.0,
+              "basis": "formation",
+              "formation_kW": -9134.497292956696,
+              "changes_mol_s": {
+                "O2": -21.946892313320895,
+                "H2O": 19.351260693594945,
+                "CO2": 14.769490505413907,
+                "ACR": -0.37004585243552235,
+                "ACH": -0.001739710512379302,
+                "AA": -2.039693194405144,
+                "HAC": -0.27264240689033586,
+                "CH4": -6.991509095236862
+              },
+              "status": "ok",
+              "enthalpy_in_kW": -2326.3692486584605,
+              "enthalpy_out_kW": 6808.127990042935,
+              "residual_kW": -5.425530071079265e-05,
+              "tolerance_kW": 1.694262528299963,
+              "formation_data": {
+                "difference_kW": -12.982938446077922,
+                "declared_difference_kW": -12.982938446077922,
+                "fallback_difference_kW": 0,
+                "data_tolerance_kW": 91.34497292956696,
+                "components": [
+                  {
+                    "id": "O2",
+                    "origin": "declared",
+                    "source": "declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.06%))",
+                    "dHf_298_kJ_kmol": 0.0,
+                    "simulator_dHf_298_kJ_kmol": 0.0,
+                    "simulator_database": "ChemSep",
+                    "difference_kJ_kmol": 0.0,
+                    "share_kW": -0.0
+                  },
+                  {
+                    "id": "H2O",
+                    "origin": "declared",
+                    "source": "declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.05%))",
+                    "dHf_298_kJ_kmol": -241822.0,
+                    "simulator_dHf_298_kJ_kmol": -241814.0,
+                    "simulator_database": "ChemSep",
+                    "difference_kJ_kmol": -8.0,
+                    "share_kW": -0.15481008554875955
+                  },
+                  {
+                    "id": "CO2",
+                    "origin": "declared",
+                    "source": "declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.02%))",
+                    "dHf_298_kJ_kmol": -393474.0,
+                    "simulator_dHf_298_kJ_kmol": -393510.0,
+                    "simulator_database": "ChemSep",
+                    "difference_kJ_kmol": 36.0,
+                    "share_kW": 0.5317016581949007
+                  },
+                  {
+                    "id": "ACR",
+                    "origin": "declared",
+                    "source": "declared in process/materials.yaml (given; chemicals: dHf_298 API_TDB_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.17%))",
+                    "dHf_298_kJ_kmol": -81000.0,
+                    "simulator_dHf_298_kJ_kmol": -81000.0,
+                    "simulator_database": "ChemSep",
+                    "difference_kJ_kmol": 0.0,
+                    "share_kW": -0.0
+                  },
+                  {
+                    "id": "ACH",
+                    "origin": "declared",
+                    "source": "declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.18%))",
+                    "dHf_298_kJ_kmol": -165370.0,
+                    "simulator_dHf_298_kJ_kmol": -166400.0,
+                    "simulator_database": "ChemSep",
+                    "difference_kJ_kmol": 1030.0,
+                    "share_kW": -0.001791901827750681
+                  },
+                  {
+                    "id": "AA",
+                    "origin": "declared",
+                    "source": "declared in process/materials.yaml (given; chemicals: dHf_298 WEBBOOK, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.16%))",
+                    "dHf_298_kJ_kmol": -330583.17,
+                    "simulator_dHf_298_kJ_kmol": -337100.00000000006,
+                    "simulator_database": "ChemSep",
+                    "difference_kJ_kmol": 6516.8300000000745,
+                    "share_kW": -13.292333800095427
+                  },
+                  {
+                    "id": "HAC",
+                    "origin": "declared",
+                    "source": "declared in process/materials.yaml (given; chemicals: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.18%))",
+                    "dHf_298_kJ_kmol": -432200.0,
+                    "simulator_dHf_298_kJ_kmol": -432800.0,
+                    "simulator_database": "ChemSep",
+                    "difference_kJ_kmol": 600.0,
+                    "share_kW": -0.1635854441342015
+                  },
+                  {
+                    "id": "CH4",
+                    "origin": "declared",
+                    "source": "declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.20%))",
+                    "dHf_298_kJ_kmol": -74534.0,
+                    "simulator_dHf_298_kJ_kmol": -74520.0,
+                    "simulator_database": "ChemSep",
+                    "difference_kJ_kmol": -14.0,
+                    "share_kW": 0.09788112733331605
+                  }
+                ],
+                "missing": [],
+                "limitations": [
+                  "X502: the simulated reaction heat differs by -12.98 kW from the project's formation enthalpies, within the data tolerance 91.3 kW: H2O -241822 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.05%)), -241814 in DWSIM (ChemSep): -8 kJ/kmol, -0.1548 kW; CO2 -393474 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.02%)), -393510 in DWSIM (ChemSep): +36 kJ/kmol, +0.5317 kW; ACH -165370 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.18%)), -166400 in DWSIM (ChemSep): +1030 kJ/kmol, -0.001792 kW; AA -330583 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 WEBBOOK, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.16%)), -337100 in DWSIM (ChemSep): +6516.83 kJ/kmol, -13.29 kW; HAC -432200 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.18%)), -432800 in DWSIM (ChemSep): +600 kJ/kmol, -0.1636 kW; CH4 -74534 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.20%)), -74520 in DWSIM (ChemSep): -14 kJ/kmol, +0.09788 kW"
+                ],
+                "project_formation_kW": -9147.480231402773,
+                "status": "within-tolerance"
+              }
             }
           ],
           "plant": {
@@ -1313,15 +1649,17 @@
               "S19",
               "S2",
               "S22",
+              "S28",
+              "S29",
               "S4"
             ],
             "products": [
-              "S10",
               "S14",
-              "S26"
+              "S26",
+              "S32"
             ],
             "heat_in_kW": -20418.33787581876,
-            "work_in_kW": 1148.3125270796447,
+            "work_in_kW": 1199.2184816111608,
             "basis": "formation",
             "reasons": [],
             "stated_kW": -58.086297459313755,
@@ -1330,12 +1668,12 @@
               "C301": -57.01247678208165
             },
             "status": "ok",
-            "enthalpy_in_kW": -248715.72971965504,
-            "enthalpy_out_kW": -247673.3412255068,
-            "residual_kW": 0.008250671430459988,
-            "tolerance_kW": 243.85640956234226,
-            "formation_kW": -20370.49188967524,
-            "project_formation_kW": -20362.882901652763
+            "enthalpy_in_kW": -248717.53210432254,
+            "enthalpy_out_kW": -238489.74041441805,
+            "residual_kW": 0.008198939489830082,
+            "tolerance_kW": 245.7221843538528,
+            "formation_kW": -29504.989182631918,
+            "project_formation_kW": -29510.36313305552
           }
         },
         "formation": {
@@ -1431,6 +1769,14 @@
               "molar_mass": 60.052,
               "simulator_dHf_298_kJ_kmol": -432800.0,
               "simulator_database": "ChemSep"
+            },
+            "CH4": {
+              "dHf_298_kJ_kmol": -74534.0,
+              "source": "declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.20%))",
+              "origin": "declared",
+              "molar_mass": 16.042,
+              "simulator_dHf_298_kJ_kmol": -74520.0,
+              "simulator_database": "ChemSep"
             }
           }
         },
@@ -1452,7 +1798,7 @@
           "totals_kW": {
             "hot_utility": 0.0,
             "cold_utility": 20418.33787581876,
-            "power_in": 1208.7500285048893,
+            "power_in": 1262.335243801222,
             "power_out": 0.0,
             "recovered": 0.0
           },
@@ -1484,6 +1830,13 @@
               "class": "cold_utility",
               "kW": 7778.391673291411,
               "terminal": "CW"
+            },
+            {
+              "id": "K501",
+              "role": "power",
+              "class": "power_in",
+              "kW": 53.585215296332755,
+              "terminal": "POWER"
             }
           ]
         }
