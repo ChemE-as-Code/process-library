@@ -6,11 +6,12 @@
 # with its amount per kg of trimethylolpropane from the design case of process/flowsheet.yaml.
 # This study links no background, so every feed, utility and waste carries `missing:` with the
 # activity it should connect to, never zero, and no values from licensed databases. In the Atlas
-# LCI (scripts/build_lci.py) lca/mappings.yaml links the formalin to formaldehyde-1, the caustic
-# soda to chlor-alkali-1, the formic acid to formic-acid-1, the two waters to deionised water and
-# the three steam levels as heat; the shared lci/mappings.yaml links electricity, cooling water
-# and the effluent's treatment through its proxies. There the n-butyraldehyde and the ethyl
-# acetate (no library producer), the heavy residue and the methanol cut stay gaps.
+# LCI (scripts/build_lci.py) lca/mappings.yaml links the n-butyraldehyde to n-butyraldehyde-1 at
+# its n-butanal content, the formalin to formaldehyde-1, the caustic soda to chlor-alkali-1, the
+# formic acid to formic-acid-1, the two waters to deionised water and the three steam levels as
+# heat; the shared lci/mappings.yaml links electricity, cooling water and the effluent's
+# treatment through its proxies. There the ethyl acetate (no library producer), the heavy
+# residue and the methanol cut stay gaps.
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -56,7 +57,7 @@ allocation:
 flows:
   # --- raw materials
   - key: feed:BA
-    missing: "not mapped (an Atlas gap, D-011): no library process makes n-butyraldehyde (2-ethylhexanol-1 converts its n-butanal on site). Connect to: n-butyraldehyde from propylene hydroformylation (oxo process), per kg"
+    missing: "linked to processes/n-butyraldehyde-1 (lca/mappings.yaml, D-011 amendment 2026-12-12): its product, n-butanal 98.7 wt%, at its n-butanal content, 1.013 kg of product per kg of n-butanal counted"
     source: "flowsheet stream S1, 0.610 kg/kg (D-003, D-004)"
   - key: feed:FORM
     missing: "linked to processes/formaldehyde-1 (lca/mappings.yaml): formalin 50 wt% with 0.28 wt% methanol, per kg of solution"

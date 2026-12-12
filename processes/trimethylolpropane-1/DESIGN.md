@@ -84,7 +84,8 @@ Formalin 50 wt% with 0.28 wt% methanol from formaldehyde-1 at its delivery state
 300 kPa(a)); caustic soda 50 wt% from chlor-alkali-1 (SRC-1 doses about 20 %: the dilution in
 the mixer makes the difference immaterial); formic acid 85 wt% from formic-acid-1. n-Butyraldehyde
 is taken pure (SRC-1: 98 %), ASSUMED; no library process sells it (2-ethylhexanol-1 makes and
-converts its own), so it is an LCI gap (D-011). Demineralised water for the dilution and the
+converts its own), so it is an LCI gap (D-011; closed 2026-12-12 by n-butyraldehyde-1, see the
+D-011 amendment). Demineralised water for the dilution and the
 extraction wash; ethyl acetate of solvent grade as make-up (no library producer, a gap). Every
 feed's flow is solved by a design specification (D-004 to D-006).
 
@@ -266,6 +267,15 @@ butanal entry would close it), ethyl acetate (no library producer), the heavy re
 incineration, or a co-product once a di-TMP recovery is added) and the methanol cut (to fuel or
 the formaldehyde plant).
 
+Amendment (2026-12-12, issue #1735): the n-butyraldehyde gap is closed. The library now has a
+producer, `processes/n-butyraldehyde-1`: 2-ethylhexanol-1's oxo section as a plant of its own,
+whose product is the n/iso column's bottoms with 98.7 wt% n-butanal, 0.2 wt% isobutanal and
+1.1 wt% heavies. `feed:BA`, which counts pure n-butanal (D-003), links to that dataset's
+`product:NBAL` with `content: {component: NBAL, fraction: 0.987182}` (library ADR 0043): 1.013
+kg of product per kg of n-butanal counted, so the isobutanal and the heavies bought with it are
+carried, not dropped. The plant's own balance is unchanged (the feed stays pure n-butanal, as
+SRC-1's 98 % is close to it). Gaps left: ethyl acetate, the heavy residue and the methanol cut.
+
 ## Core features used and limits
 
 Used: design specifications with component separators and tear streams (core ADRs 0060, 0070:
@@ -330,4 +340,5 @@ seven specifications and three tears solved together), conversion steps, `proces
   (D-008).
 - The hydrogenation variant as trimethylolpropane-2 (D-001); a di-TMP recovery from the residue
   (SRC-4, SRC-5).
-- Library producers of n-butyraldehyde and ethyl acetate to close the LCI gaps (D-011).
+- A library producer of ethyl acetate to close its LCI gap (D-011; n-butyraldehyde closed
+  2026-12-12 by n-butyraldehyde-1).

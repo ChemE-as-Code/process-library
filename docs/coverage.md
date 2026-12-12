@@ -279,6 +279,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 168 | `methanethiol` | Methyl mercaptan (methanethiol) from methanol and hydrogen sulfide | sulfur-organics | n/a, to be sourced | n/a | - | methionine | 2 | methanethiol-1 (T2) |
 | 169 | `acrolein` | Acrolein (propylene partial oxidation) | oxygenates | n/a, to be sourced | n/a | - | methionine | 2 | acrolein-1 (T2) |
 | 170 | `p-xylene` | p-Xylene and o-xylene from mixed xylenes (xylene loop) | aromatics | n/a, to be sourced | n/a | adsorption, crystallisation | terephthalic-acid, phthalic-anhydride | 2 | p-xylene-1 (T2) |
+| 171 | `n-butyraldehyde` | n-Butyraldehyde (propylene hydroformylation, isobutyraldehyde co-product) | oxygenates | n/a, to be sourced | n/a | aqueous-rh, lp-oxo | trimethylolpropane, 2-ethylhexanol | 2 | n-butyraldehyde-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);

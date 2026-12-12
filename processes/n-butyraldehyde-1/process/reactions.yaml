@@ -1,0 +1,58 @@
+# Reactions of n-butyraldehyde-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+# Model basis: conversion specifications, not kinetics. Each conversion is the fraction of the
+# key component entering the step that the reaction converts; reactions of one step with the
+# same key are parallel fractions of the same inlet.
+#
+# The hydroformylation is the one of processes/2-ethylhexanol-1 (its D-004 and reactions.yaml),
+# taken unchanged (DESIGN.md D-001): the aqueous Rh/TPPTS catalyst of US 4 684 750 A (SRC-1),
+# whose crude holds 94.0 wt% n-butanal, 5.0 wt% isobutanal and 1.0 wt% higher boilers. With
+# 90.0 % of the inlet propylene converted to aldehydes per pass (ASSUMED; no open source read
+# gives the per-pass conversion) the crude's n/iso split gives 0.9 x 94/99 = 0.85455 to
+# n-butanal and 0.9 x 5/99 = 0.04545 to isobutanal. Propane formation, 0.5 % of the inlet
+# propylene, is ASSUMED. The higher boilers are formed in the same vessel (R102, a second
+# conversion step of R-101): 1.0 wt% of the crude, as the Tishchenko ester of n-butanal standing
+# for them (materials.yaml header): 1.0 / 95.0 = 0.01053 of the n-butanal formed.
+#
+# Heats of reaction at 298.15 K, J/mol, on the states of the step (liquid organics, gaseous
+# propylene, propane, CO and hydrogen), from the formation enthalpies of `chemicals` 1.5.2
+# (SRC-6): liquid n-butanal -239.2, isobutanal -247.3 (CRC); gas propylene 20.37, propane
+# -104.39, CO -110.525 (ATcT); butyl butyrate gas -524.9 (Yaws) less its heat of vaporization at
+# 298.15 K, 48.39 by the Pitzer correlation of `chemicals` (Tc 612.1 K, omega 0.4852), so liquid
+# -573.29 kJ/mol. Negative = exothermic.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: HYN
+    title: Hydroformylation of propylene to n-butanal
+    equation: CH2=CHCH3 + CO + H2 -> CH3CH2CH2CHO
+    stoichiometry: {C3H6: -1, CO: -1, H2: -1, NBAL: 1}
+    phase: mixed
+    catalyst: rhodium with tris(m-sulfophenyl)phosphine trisodium salt (TPPTS) in water, about 400 mg Rh per litre (SRC-1)
+    conversion: {key: C3H6, value: 0.85455, provenance: assumed, source: "D-004 (as 2-ethylhexanol-1 D-004): 90.0 % of the inlet propylene to aldehydes per pass (ASSUMED) at the 94.0 : 5.0 n/iso split of the crude of US 4 684 750 A (SRC-1), header"}
+    heat_of_reaction: {value: -149045, provenance: assumed, source: "chemicals 1.5.2 formation enthalpies (SRC-6): liquid n-butanal -239.2 (CRC) - gas propylene 20.37 (ATcT) + CO 110.525 (ATcT) kJ/mol"}
+    sources: ["US 4 684 750 A (Ruhrchemie, 1985), example: hydroformylation of propene", "US 4 523 036 A (Ruhrchemie, 1982), examples"]
+  - id: HYI
+    title: Hydroformylation of propylene to isobutanal
+    equation: CH2=CHCH3 + CO + H2 -> (CH3)2CHCHO
+    stoichiometry: {C3H6: -1, CO: -1, H2: -1, IBAL: 1}
+    phase: mixed
+    catalyst: rhodium with TPPTS in water (SRC-1)
+    conversion: {key: C3H6, value: 0.04545, provenance: assumed, source: "D-004: the isobutanal share of the crude of US 4 684 750 A (SRC-1, 5.0 of 99 wt% aldehydes) at 90.0 % per pass, header"}
+    heat_of_reaction: {value: -157145, provenance: assumed, source: "chemicals 1.5.2 (SRC-6): liquid isobutanal -247.3 (CRC) - propylene 20.37 + CO 110.525 kJ/mol"}
+    sources: ["US 4 684 750 A (Ruhrchemie, 1985), example: raw hydroformylation product"]
+  - id: HYD
+    title: Hydrogenation of propylene to propane (side reaction)
+    equation: CH2=CHCH3 + H2 -> CH3CH2CH3
+    stoichiometry: {C3H6: -1, H2: -1, C3H8: 1}
+    phase: mixed
+    conversion: {key: C3H6, value: 0.005, provenance: assumed, source: "D-004: ASSUMED, no open source read gives the propane formed"}
+    heat_of_reaction: {value: -124760, provenance: assumed, source: "chemicals 1.5.2 (SRC-6): gas propane -104.39 - propylene 20.37 kJ/mol (ATcT)"}
+    sources: ["ASSUMED (D-004)"]
+  - id: TISH
+    title: Heavy by-products of n-butanal, as its Tishchenko ester
+    equation: 2 CH3CH2CH2CHO -> CH3CH2CH2COOCH2CH2CH2CH3
+    stoichiometry: {NBAL: -2, BUBU: 1}
+    phase: liquid
+    conversion: {key: NBAL, value: 0.01053, provenance: assumed, source: "D-004: 1.0 wt% higher boilers in the crude of US 4 684 750 A (SRC-1), 1.0 / 95.0 of the n-butanal formed, in R102 (R-101); the heavies' composition is not given, butyl butyrate stands for them (ASSUMED)"}
+    heat_of_reaction: {value: -94890, provenance: assumed, source: "chemicals 1.5.2 (SRC-6): liquid butyl butyrate -573.29 (Yaws gas -524.9 less Pitzer's heat of vaporization 48.39) - 2 x n-butanal -239.2 kJ/mol"}
+    sources: ["US 4 684 750 A (Ruhrchemie, 1985), example (1.0 wt% higher boilers)"]

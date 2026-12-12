@@ -3,14 +3,15 @@
 # (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
 # exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
 #
-# Linked here: the formalin, the caustic soda and the formic acid to their Atlas producers, the
-# dilution and wash water to deionised water and the three steam levels counted as heat
-# delivered (kWh). Electricity, cooling water and the effluent are linked by the shared
-# lci/mappings.yaml. The n-butyraldehyde and the ethyl acetate (no library producer), the heavy
+# Linked here: the n-butyraldehyde (at its n-butanal content), the formalin, the caustic soda and
+# the formic acid to their Atlas producers, the dilution and wash water to deionised water and the
+# three steam levels counted as heat delivered (kWh). Electricity, cooling water and the effluent
+# are linked by the shared lci/mappings.yaml. The ethyl acetate (no library producer), the heavy
 # residue and the methanol cut stay gaps; lca/lca.yaml names the activity each should connect to
 # (DESIGN.md D-011).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
+  "feed:BA": {dataset: {path: processes/n-butyraldehyde-1/lca/dataset.yaml, product: "product:NBAL"}, content: {component: NBAL, fraction: 0.987182}, source: "the Atlas producer n-butyraldehyde-1 (Tier 2, aqueous Rh/TPPTS oxo, issue #1735), at its n-butanal content: this exchange counts pure n-butanal (D-003), n-butyraldehyde-1's product is its n/iso column's bottoms with 98.7 wt% n-butanal, 0.2 wt% isobutanal and 1.1 wt% heavies (its stream S21; NBAL 0.987182 in its dataset's product composition), so 1.013 kg of product per kg counted (ADR 0043); D-011 amendment 2026-12-12"}
   "feed:FORM": {dataset: {path: processes/formaldehyde-1/lca/dataset.yaml, product: "product:FORMALIN"}, source: "the Atlas producer formaldehyde-1, formalin 50 wt% counted by mass of the solution, as this exchange counts it (D-003), as mdi-1 and 1-4-butanediol-1 link it"}
   "feed:NAOH": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, per kg of solution as this exchange counts it (D-003)"}
   "feed:FAC": {dataset: {path: processes/formic-acid-1/lca/dataset.yaml, product: "product:FA"}, source: "the Atlas producer formic-acid-1, formic acid 85 wt%, per kg of solution as this exchange counts it (D-003)"}

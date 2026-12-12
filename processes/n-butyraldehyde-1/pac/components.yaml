@@ -1,0 +1,86 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:020c49670365c5278045d834dab33e11a0eff0e651939e14f82a142a78dc0730
+#
+# The header of process/materials.yaml:
+# Components and templates of n-butyraldehyde-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol (IUPAC 2021
+# conventional atomic weights applied to the formula), normal_boiling_point in K at 101.325 kPa
+# (the CRC Handbook values as packaged in `chemicals` 1.5.2; the light gases from the HEOS
+# reference equations packaged there).
+#
+# The oxo section is the one of processes/2-ethylhexanol-1 (DESIGN.md D-001): the same
+# components with the same ids, values and sources (its DESIGN.md SRC-6, here SRC-6 too). Every
+# value is a single fact as the `chemicals` 1.5.2 or `thermo` 0.6.1 package gives it, with the
+# package and its method named, not open data (library ADR 0037); no table is copied.
+# liquid_heat_capacity, kJ/(kmol K), is the constant scripts/balance.py uses for the oxo section:
+# n-butanal 163.7 (CRCSTD, the only measured value thermo packages); water 75.4 (HEOS); butyl
+# butyrate 302.7 (thermo's Dadgostar-Shaw estimate at 350 K, an estimation method, so ASSUMED in
+# effect); isobutanal takes its isomer n-butanal's 163.7, ASSUMED (the Dadgostar-Shaw estimate
+# gives both butanals the same value). The columns and coolers are simulated in DWSIM with its
+# own property data (process/simulation.yaml, DESIGN.md D-008).
+#
+# Modelling choices (DESIGN.md D-003 to D-006):
+# - N2 stands for all the inerts of the synthesis gas (methane, CO2, argon, nitrogen), ASSUMED.
+# - BUBU (n-butyl butyrate, the Tishchenko ester of n-butanal) stands for all the heavy
+#   by-products of the oxo step (aldols, trimers, esters), ASSUMED: one defined compound with
+#   the right element balance. In C-103 it is simulated with its own volatility (L-4).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: propylene
+    Label: Propylene
+    CASRegistryNumber: 115-07-1
+    MolecularFormula: C3H6
+    MolecularWeight: {value: 42.081, unit: kg/kmol}
+    NormalBoilingPoint: {value: 225.53, unit: K}
+  - id: c3h8
+    Label: Propane (impurity of the propylene and by-product)
+    CASRegistryNumber: 74-98-6
+    MolecularFormula: C3H8
+    MolecularWeight: {value: 44.097, unit: kg/kmol}
+    NormalBoilingPoint: {value: 231.04, unit: K}
+  - id: carbon_monoxide
+    Label: Carbon monoxide
+    CASRegistryNumber: 630-08-0
+    MolecularFormula: CO
+    MolecularWeight: {value: 28.010, unit: kg/kmol}
+    NormalBoilingPoint: {value: 81.64, unit: K}
+  - id: hydrogen
+    Label: Hydrogen
+    CASRegistryNumber: 1333-74-0
+    MolecularFormula: H2
+    MolecularWeight: {value: 2.016, unit: kg/kmol}
+    NormalBoilingPoint: {value: 20.37, unit: K}
+  - id: n2
+    Label: Nitrogen (with the other inerts of the synthesis gas)
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.014, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.35, unit: K}
+  - id: n_butyraldehyde_butanal
+    Label: n-Butyraldehyde (butanal)
+    CASRegistryNumber: 123-72-8
+    MolecularFormula: C4H8O
+    MolecularWeight: {value: 72.107, unit: kg/kmol}
+    NormalBoilingPoint: {value: 347.95, unit: K}
+  - id: ibal
+    Label: Isobutyraldehyde (2-methylpropanal)
+    CASRegistryNumber: 78-84-2
+    MolecularFormula: C4H8O
+    MolecularWeight: {value: 72.107, unit: kg/kmol}
+    NormalBoilingPoint: {value: 337.25, unit: K}
+  - id: water
+    Label: Water
+    CASRegistryNumber: 7732-18-5
+    MolecularFormula: H2O
+    MolecularWeight: {value: 18.015, unit: kg/kmol}
+    NormalBoilingPoint: {value: 373.12, unit: K}
+  - id: bubu
+    Label: n-Butyl butyrate (stands for the heavies)
+    CASRegistryNumber: 109-21-7
+    MolecularFormula: C8H16O2
+    MolecularWeight: {value: 144.214, unit: kg/kmol}
+    NormalBoilingPoint: {value: 438.1, unit: K}
