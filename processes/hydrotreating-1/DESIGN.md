@@ -212,6 +212,14 @@ units, as Tier 1). Catalyst 69 t/a (46 t/Mt, SRC-1 Table 3.64) as a consumable w
 catalyst to regeneration. Emission exclusions: fugitives, off-site regeneration, relief and
 flare. The gaps of the energy balance are cut-offs in lca/lca.yaml (D-012).
 
+Revised 2026-12-12 (library catalyst proxies): the catalyst links, in the Atlas build, the shared
+estimate proxy cobalt-molybdenum-catalyst (ADR 0039): 14 wt% MoO3 and 3.5 wt% CoO, the midpoints
+of the 12-16 and 2-5 wt% that US 4,097,413 A (Union Oil, 1978) gives for virtually all commercial
+CoMo-alumina catalysts (ASSUMED), the rest alumina from alumina-1, the support counted (MoO3 and
+cobalt oxide names confirmed in ecoinvent's public correspondence file v3.10.1 - v3.11). Not
+counted: the impregnation, forming and calcination, and the spent catalyst's regeneration or
+metal reclamation (still a gap).
+
 ## D-012 What the energy balance leaves out (2026-12-03)
 
 Against SRC-1 Table 3.63 for distillates the model is low on three utilities, and lca/lca.yaml

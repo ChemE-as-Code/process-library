@@ -350,6 +350,9 @@ def entries(
         # an estimate proxy's library products (ADR 0039): public when each is, preliminary when one is
         providers = [e.get("atlas code") for e in proxy.exchanges[1:] if e.get("atlas code")]
         estimate = {"chemical": meta["atlas chemical"], "basis": meta["atlas basis"]} if meta.get("atlas estimate") else None
+        if estimate is not None and row.get("allocation"):
+            # ADR 0050: the route's co-products and the share of its inputs the proxy keeps
+            estimate["allocation"] = row["allocation"]
         out.append(
             {
                 "code": row["code"],

@@ -5,15 +5,15 @@
   "boundary": "gate-to-gate",
   "allocation": "shares",
   "inputs": {
-    "process.yaml": "sha256:3d5499179cce1568a7f14d71f389755bb139a4cd8fbea4d5680e875822ddaa87",
+    "process.yaml": "sha256:3ff3b3778e81cbec9e15f4284be1824f53867d41709de05b5dc1010bd98b1661",
     "process/materials.yaml": "sha256:3096a2fcec28ae0584bbf2dcbebc58e157a168f86a0eb5e9c0f01310fd129b7e",
     "process/flowsheet.yaml": "sha256:d4fcc591402f1b379dbba36a1457cd64c95d032e56da91aa799df7bcd77b1bde",
-    "lca/lca.yaml": "sha256:2a949e30edf3f323460894d260ca2fc14a5225c0a3825f8f2601c415e1cf6bc0",
+    "lca/lca.yaml": "sha256:44803ddcaa97893b741c54e1841dc4f9dfce0b34a3aa9cc678bc4fba2a88eb7b",
     "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847",
     "process/simulation.yaml": "sha256:d773c443221e9940e748ac8c8d9debde69570cc7ca14baec7f25b8d24620dc8d"
   },
   "results": "sha256:d4b0de000cbfb44cd3e72ccee3fa8115ad5dfe43cab533b2f76746c4107b7b7c",
-  "mapping": "sha256:0388faa635130cfbf609fb8545b2ee95e96acfb967a5e6da2e852f5d62a251d2",
+  "mapping": "sha256:b635db6a1f4ce44597c818693a48d01132a13fc6f4ec7f028b312ce38dbe4db3",
   "background": {
     "backend": "factors",
     "profiles": [
@@ -69,8 +69,7 @@
       "emission:N2": "none",
       "emission:NH3": "none",
       "emission:O2": "none",
-      "consumable:pt-rh-gauze": "gap",
-      "disposal:consumable.pt-rh-gauze": "none",
+      "consumable:pt-rh-gauze-loss": "gap",
       "consumable:bfw-export": "gap",
       "disposal:consumable.bfw-export": "none",
       "consumable:bfw-makeup": "gap",
@@ -105,14 +104,14 @@
       "lci-carbon-origin": "not-assessable"
     },
     "problems": [
-      "element balance not assessable: no composition for consumable:pt-rh-gauze (no composition), disposal:consumable.pt-rh-gauze (no composition), consumable:bfw-export (no composition), disposal:consumable.bfw-export (no composition), consumable:bfw-makeup (no composition), disposal:consumable.bfw-makeup (no composition), consumable:phosphate-makeup (no composition), disposal:consumable.phosphate-makeup (no composition), consumable:hcn-stabiliser (no composition)",
-      "carbon balance not assessable: no composition for consumable:pt-rh-gauze (no composition), disposal:consumable.pt-rh-gauze (no composition), consumable:bfw-export (no composition), disposal:consumable.bfw-export (no composition), consumable:bfw-makeup (no composition), disposal:consumable.bfw-makeup (no composition), consumable:phosphate-makeup (no composition), disposal:consumable.phosphate-makeup (no composition), consumable:hcn-stabiliser (no composition)"
+      "element balance not assessable: no composition for consumable:pt-rh-gauze-loss (no composition), consumable:bfw-export (no composition), disposal:consumable.bfw-export (no composition), consumable:bfw-makeup (no composition), disposal:consumable.bfw-makeup (no composition), consumable:phosphate-makeup (no composition), disposal:consumable.phosphate-makeup (no composition), consumable:hcn-stabiliser (no composition)",
+      "carbon balance not assessable: no composition for consumable:pt-rh-gauze-loss (no composition), consumable:bfw-export (no composition), disposal:consumable.bfw-export (no composition), consumable:bfw-makeup (no composition), disposal:consumable.bfw-makeup (no composition), consumable:phosphate-makeup (no composition), disposal:consumable.phosphate-makeup (no composition), consumable:hcn-stabiliser (no composition)"
     ],
     "mass": {
       "unit": "kg",
-      "in": 97789.3975,
-      "out": 97786.1125,
-      "residual": 3.285,
+      "in": 97789.38537,
+      "out": 97786.1,
+      "residual": 3.285375,
       "relative": 3.4e-05,
       "closed": true
     },
@@ -159,11 +158,10 @@
       "consumable:bfw-makeup": "no composition",
       "consumable:hcn-stabiliser": "no composition",
       "consumable:phosphate-makeup": "no composition",
-      "consumable:pt-rh-gauze": "no composition",
+      "consumable:pt-rh-gauze-loss": "no composition",
       "disposal:consumable.bfw-export": "no composition",
       "disposal:consumable.bfw-makeup": "no composition",
-      "disposal:consumable.phosphate-makeup": "no composition",
-      "disposal:consumable.pt-rh-gauze": "no composition"
+      "disposal:consumable.phosphate-makeup": "no composition"
     },
     "carbon": {
       "unit": "kg C",
@@ -209,6 +207,11 @@
       "product:STACK": "counted by its emission:* or resource:* exchanges"
     },
     "cutoff": {
+      "cutoff:gauze-fabrication-refining": {
+        "direction": "input",
+        "amount": null,
+        "unit": "kg"
+      },
       "emission-excluded:boiler-nox-co": {
         "direction": "output",
         "amount": null,

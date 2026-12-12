@@ -198,6 +198,12 @@ methanol-1): 19 647 kJ/kg for the acid and 1373.4 kJ per kWh of steam (scripts/
 allocation_exergy.py), so the acid carries 83.6 % of the burdens.
 Rejected: a credit for the steam (not in the cut-off model); energy allocation (it would weigh
 the steam's heat like the acid's heating value).
+Revised 2026-12-12 (library ADR 0050): the hydroquinone (feed:HQ) links, by its registry slug, the
+shared estimate proxy hydroquinone: the Hock route by p-diisopropylbenzene (benzene from btx-1,
+propylene from propylene-pdh-1, oxygen from asu-1, by the reaction's stoichiometry; US 4,801,758 A
+for the oxidation with oxygen and the acid cleavage), its acetone co-product allocated by mass
+(no open prices; 0.487 of the route's inputs to the hydroquinone). Losses, solvent, utilities and
+purification are not counted, so the estimate is low. MEHQ stays a gap.
 
 ## D-013 Hazards to carry into the next stage (2026-11-19)
 Decision: recorded, not designed at concept:

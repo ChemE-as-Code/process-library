@@ -239,6 +239,14 @@ product as sodium sulfate) are ASSUMED placeholders with a very wide uncertainty
 that the gap is visible. With the feed water the mass balance closes at 15.65 kg in and out.
 The gauze consumable counts the whole charge each campaign; when it is mapped, the net
 Pt/Rh loss is to be modelled instead (review 2026-10-28-pfd-lci-review#5).
+Revised 2026-12-12 (library catalyst proxies, as hydrogen-cyanide-1 D-012): the consumable is now
+the metal lost, `pt-rh-gauze-loss`, 3 kg/a: 3 % of the installed gauze per cycle, the order of
+the typical Andrussow loss that US 6,096,173 A (Degussa, background section) states, on the
+ASSUMED 50 kg charge and half-year campaign (the cycle taken as the campaign; the patent's 1 to
+2 year runs would give a 2 to 4 times smaller loss). It links, in the Atlas build, the shared
+pt-rh-gauze proxy (platinum and rhodium by mass), without a credit for metal recovered from the
+filters. The charge itself is refined and returned: its weaving and refining services are the
+cut-off `gauze-fabrication-refining`. The spent-gauze disposal exchange is gone with it.
 Energy closure (review 2026-10-28-pfd-lci-review#7): `cheme assess lca` reports 75.6 %. Its
 energy ledger counts only electricity (1028 kW) and heat rejected to cooling and chilled water
 (22 509 kW) against the steam exported (17 796 kW), and leaves out the enthalpy of the material

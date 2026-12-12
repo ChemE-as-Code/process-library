@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-12 | lca/lca.yaml, lca/ (rewritten) | dataset version 0.1.0 -> 0.1.1 for the chilled water's changed missing text | the change report's version_not_raised |
 | 2026-12-12 | lca/lca.yaml, lca/ (rewritten), process.yaml, DESIGN.md D-012 | the tempered chilled water's `missing:` text, the validation note and D-012 no longer call it a gap: the Atlas build links it to utility-chiller since library ADR 0048 | stale notes left by the ADR 0048 change |
 | 2026-12-12 | lca/mappings.yaml | comment: the tempered chilled water (10 degC) now links the Atlas utility-chiller through the shared `chilled-water` entry (library ADR 0048) and is no longer listed among the gaps | library-wide chilled-water link; no exchange changes here |
 | 2026-11-19 | coverage (library coverage.yaml, docs/coverage.md) | coverage rank 116 -> 121 | vinyl-acetate-1, maleic-anhydride-1, phthalic-anhydride-1, methyl-methacrylate-1 and acrylic-acid-1 (#504, #523, #524, #525, #527) merged first and took 116 to 120; ranks stay contiguous (merge of main into #528) |
