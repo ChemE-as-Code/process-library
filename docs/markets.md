@@ -232,6 +232,10 @@ not to the plant gate.
 | `market:water/demineralised:GLO` | demineralised-water-1 (400000 t/a, calculated) | on-site pipeline header, 1 km, ASSUMED (no recompression) | none counted | exported |
 | `market:ammonia:RER` | ammonia-1 (499774 t/a, calculated from the dataset) | road tanker (lorry), 100 km, ASSUMED | none counted (no open source read) | exported |
 | `market:chlorine:<region>` (RER, DE, FR, ES, BE, NL) | route shares of installed capacity, January 2026 (Euro Chlor): membrane cells (chlor-alkali-1) 68 to 100 %, diaphragm cells and other processes as gaps | none counted (no open source read; mostly used on or next to the site) | none counted | exported, the first production mixes with route shares (ADR 0047) |
+| `market:sodium-carbonate:GLO` | route shares of world production 2024 (USGS): synthetic (soda-ash-1, Solvay) 73.9 %, natural soda ash 26.1 % as a gap | none counted | none counted | exported |
+| `market:sodium-carbonate:US` | natural soda ash only (USGS), no Atlas process | | | planned (keeps its sourced gap route) |
+| `market:titanium-dioxide:US` | chloride process (titanium-dioxide-1) 100 %, 2022 (USGS) | none counted | none counted | exported |
+| `market:cement-clinker:US` | dry kilns (cement-clinker-1) 98.2 %, wet kilns 1.8 % as a gap, 2023 (USGS) | none counted | none counted | exported |
 
 What is behind the numbers:
 

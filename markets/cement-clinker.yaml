@@ -1,0 +1,53 @@
+# Markets of Portland cement clinker: production mixes with route shares (ADR 0047). Schema:
+# schemas/markets.schema.json; rules: docs/markets.md.
+#
+# Source: U.S. Geological Survey, Minerals Yearbook 2023, Cement, tables-only release (public
+# domain, a US Government work), table 7, clinker produced by kiln process. Routes: the dry
+# process is cement-clinker-1 (a dry rotary kiln with cyclone preheater and precalciner); the wet
+# process has no Atlas process.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: cement-clinker
+    region: US
+    layer: production-mix
+    title: Cement clinker, production mix of the United States (dry and wet kilns)
+    consumption:
+      equals_production: false
+      reason: >-
+        The United States imports clinker and cement (USGS, Minerals Yearbook 2023, Cement, tables
+        17 and 21); no trade data is packaged, so the market stands for production, not
+        consumption.
+    statistic:
+      basis: production
+      year: 2023
+      note: >-
+        USGS's dry process includes long dry kilns, kilns with preheaters only and with
+        precalciners, and one semiwet and one semidry plant (its footnote 8): the whole dry share
+        is mapped to cement-clinker-1, a preheater-precalciner kiln. Puerto Rico is excluded.
+    suppliers:
+      - process: cement-clinker-1
+        technology: dry-process
+        share: &usgs-cement
+          value: 0.981651
+          status: calculated
+          source: >-
+            U.S. Geological Survey, Minerals Yearbook 2023, Cement (tables-only release), table 7:
+            clinker produced in 2023 by dry kilns 75,380 kt divided by the total 76,789 kt, rounded
+            to six decimals.
+          url: https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/myb1-2023-cemen-ERT.xlsx
+          locator: "sheet T7, rows 2023: Dry, Wet and Total, column Production quantity (thousand metric tons)"
+          accessed: "2026-12-12"
+      - technology: wet-process
+        gap: >-
+          Wet-process clinker kilns (slurry feed): no Atlas process (cement-clinker-1 is a dry
+          preheater-precalciner kiln). Add one to cover this route.
+        share:
+          <<: *usgs-cement
+          value: 0.018349
+          source: >-
+            U.S. Geological Survey, Minerals Yearbook 2023, Cement (tables-only release), table 7:
+            clinker produced in 2023 by wet kilns 1,409 kt divided by the total 76,789 kt, rounded
+            to six decimals.
+    excluded:
+      - "Transport from the clinker plant to the cement grinding plant: not counted, as no open source with a distance was read; most clinker is ground on the site that makes it."

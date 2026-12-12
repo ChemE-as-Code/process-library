@@ -1,0 +1,40 @@
+# Markets of titanium dioxide pigment: production mixes with route shares (ADR 0047). Schema:
+# schemas/markets.schema.json; rules: docs/markets.md.
+#
+# Source: U.S. Geological Survey, Minerals Yearbook 2022, Titanium (advance release; public
+# domain, a US Government work). Routes: the chloride process is titanium-dioxide-1; the sulfate
+# process has no Atlas process.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: titanium-dioxide
+    region: US
+    layer: production-mix
+    title: Titanium dioxide pigment, production mix of the United States (chloride process)
+    consumption:
+      equals_production: false
+      reason: >-
+        The United States both exports and imports TiO2 pigment (USGS, Minerals Yearbook 2022,
+        Titanium, table 5); no trade data is packaged, so the market stands for production, not
+        consumption.
+    statistic:
+      basis: production
+      year: 2022
+      note: >-
+        Buff pigment made by grinding synthetic rutile (one producer) is not counted in US pigment
+        production by USGS and is outside this market.
+    suppliers:
+      - process: titanium-dioxide-1
+        technology: chloride-process
+        share:
+          value: 1
+          status: cited
+          source: >-
+            U.S. Geological Survey, Minerals Yearbook 2022, Titanium (advance release): every US
+            producer of TiO2 pigment used the chloride process, and no domestic producer used the
+            sulfate process.
+          url: https://pubs.usgs.gov/myb/vol1/2022/myb1-2022-titanium.pdf
+          locator: "p. 79.2, Production, TiO2 pigment paragraph; p. 79.9, table 4, footnote 3"
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read; a leg is added with a cited distance."

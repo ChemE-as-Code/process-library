@@ -1,0 +1,90 @@
+# Markets of soda ash (sodium carbonate): production mixes with route shares (ADR 0047). Schema:
+# schemas/markets.schema.json; rules: docs/markets.md.
+#
+# Source: U.S. Geological Survey, Mineral Commodity Summaries 2026, Soda Ash (public domain, a US
+# Government work). Only its world totals by source (natural, synthetic) and its statement that US
+# production is natural are used.
+#
+# Routes: synthetic soda ash is soda-ash-1 (the Solvay ammonia-soda process). USGS does not split
+# synthetic production into the Solvay and the combined (Hou, with ammonium chloride) processes,
+# so the whole synthetic share is mapped to soda-ash-1 and the statistic's note says so. Natural
+# soda ash (trona and sodium carbonate brines) has no Atlas process: a gap.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: sodium-carbonate
+    region: GLO
+    layer: production-mix
+    title: Soda ash, world production mix (natural and synthetic)
+    consumption:
+      equals_production: true
+      reason: >-
+        A world market: world consumption is world production, apart from stock changes, so no
+        trade data is needed.
+    statistic:
+      basis: production
+      year: 2024
+      note: >-
+        USGS counts Turkey's production as natural and China's as synthetic, though each also
+        makes some of the other kind (its footnotes 8 and 9). USGS gives synthetic soda ash as one
+        total, without splitting the Solvay and the combined (Hou) processes: the whole synthetic
+        share is mapped to soda-ash-1, the Solvay process.
+    suppliers:
+      - process: soda-ash-1
+        technology: synthetic
+        share: &usgs-glo
+          value: 0.739377
+          status: calculated
+          source: >-
+            U.S. Geological Survey, Mineral Commodity Summaries 2026, Soda Ash, World Mine
+            Production and Reserves: world total synthetic 52,200 kt in 2024 divided by the world
+            total natural and synthetic (rounded) 70,600 kt, rounded to six decimals.
+          url: https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-soda-ash.pdf
+          locator: "p. 2, table World Mine Production and Reserves, column 2024, rows World total synthetic and World total natural and synthetic"
+          accessed: "2026-12-12"
+      - technology: natural
+        gap: >-
+          Natural soda ash from trona ore and sodium carbonate brines (mining, calcination,
+          dissolution, crystallisation): no Atlas process. Add one to cover this route.
+        share:
+          <<: *usgs-glo
+          value: 0.260623
+          source: >-
+            U.S. Geological Survey, Mineral Commodity Summaries 2026, Soda Ash, World Mine
+            Production and Reserves: world total natural (rounded) 18,400 kt in 2024 divided by
+            the world total natural and synthetic (rounded) 70,600 kt, rounded to six decimals.
+          locator: "p. 2, table World Mine Production and Reserves, column 2024, rows World total natural and World total natural and synthetic"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read; a leg is added with a cited distance."
+      - "The co-products of the routes (calcium chloride of the Solvay process, ammonium chloride of the combined process): allocated in the supplier's dataset, not in the market."
+
+  - product: sodium-carbonate
+    region: US
+    layer: production-mix
+    title: Soda ash, production mix of the United States (natural only)
+    consumption:
+      equals_production: false
+      reason: >-
+        More than half of US soda ash production is exported (USGS, Mineral Commodity Summaries
+        2026); no trade data is packaged, so the market stands for production, not consumption.
+    statistic: {basis: production, year: 2024}
+    suppliers:
+      - technology: natural
+        gap: >-
+          Natural soda ash from trona ore (Wyoming) and sodium carbonate brines (California): no
+          Atlas process. Add one to cover this route.
+        share:
+          value: 1
+          status: cited
+          source: >-
+            U.S. Geological Survey, Mineral Commodity Summaries 2026, Soda Ash: US production is
+            natural only (footnote 2 of Salient Statistics; the producers are trona operations in
+            Wyoming and a brine operation in California), and the United States is listed under
+            natural in the world table.
+          url: https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-soda-ash.pdf
+          locator: "p. 1, Domestic Production and Use and Salient Statistics (Production); p. 2, footnote 2 (natural only) and World Mine Production, Natural: United States"
+          accessed: "2026-12-12"
+    planned: >-
+      Every route of the US is natural soda ash, which no Atlas process makes (soda-ash-1 is the
+      Solvay process). The sourced share is kept; the market is exported once a natural soda ash
+      process exists.
