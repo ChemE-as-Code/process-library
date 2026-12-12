@@ -2,7 +2,7 @@
 
 > **Status: plan, not built.** This page describes how the Atlas LCI database uses background
 > data today and how an **open background profile** is to replace the licensed background. It
-> was written on 2026-12-12 for the tracker #1755 and its child issues #1756 to #1761. Sections
+> was written on 2026-12-12 for the tracker #1755 and its child issues #1756 to #1761 and #1789 to #1791. Sections
 > marked *today* describe the build on `main`; sections marked *planned* describe the method the
 > issues are to implement. A planned rule becomes binding only with its implementation and, where
 > it changes the LCI pipeline, an ADR.
@@ -201,7 +201,7 @@ barge, sea tanker and pipeline follow as markets need them.
 
 ## 4. Completeness check
 
-*Planned (#1755).* Under the open profile, the database must solve on its own. A CI job builds
+*Planned (#1789).* Under the open profile, the database must solve on its own. A CI job builds
 it with the open profile and fails when:
 
 - an exchange is unlinked, or is an `atlas gap` (`lci/gaps.json`);
@@ -215,7 +215,7 @@ build reports the share of exchanges, per dataset, that resolve fully under the 
 
 ## 5. Elementary flows and impact methods
 
-*Planned.*
+*Planned (#1790).*
 
 - **Flow list.** The open profile names elementary flows from an open list: the US Federal LCA
   Commons Elementary Flow List (FEDEFL), published by the US EPA, or the EF 3.1 reference flows of
@@ -233,12 +233,12 @@ build reports the share of exchanges, per dataset, that resolve fully under the 
 
 ## 6. Data quality of the open background
 
-Every open background dataset carries the same quality fields as a foreground dataset (pedigree
-per exchange, a data quality rating, source, year and geography), plus a **screening** or
-**sourced** mark. The install report and `datapackage.json` state, per foreground dataset, the
-share of its result-relevant inputs that come from screening targets. A footprint computed with
-the open profile is therefore never presented as of the same quality as one with a reviewed
-background without that statement.
+*Planned (#1791).* Every open background dataset carries the same quality fields as a foreground
+dataset (pedigree per exchange, a data quality rating, source, year and geography), plus a
+**screening** or **sourced** mark. The install report and `datapackage.json` state, per
+foreground dataset, the share of its result-relevant inputs that come from screening targets. A
+footprint computed with the open profile is therefore never presented as of the same quality as
+one with a reviewed background without that statement.
 
 ## 7. Sources and licences
 
@@ -271,13 +271,16 @@ mapping check the same way).
 
 | item | issue | state on 2026-12-12 |
 |---|---|---|
-| tracker: profiles, completeness check, flows, methods, comparison | #1755 | open |
+| tracker: provider profiles and comparison | #1755 | open |
 | chemicals and materials | #1756 | open; 8 of the 18 chemical mapping keys have an Atlas producer, a ninth (liquid CO2) needs liquefaction |
 | metals and minerals | #1757 | open |
 | grid electricity per country | #1758 | open |
 | fuels, heat and coke | #1759 | open; depends on #1750 |
 | water and waste | #1760 | open |
 | freight transport | #1761 | open |
+| completeness check in CI | #1789 | open |
+| elementary flows and impact methods | #1790 | open |
+| data-quality marks | #1791 | open |
 
 ## References
 
