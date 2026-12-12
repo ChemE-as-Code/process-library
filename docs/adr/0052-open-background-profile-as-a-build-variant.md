@@ -83,7 +83,9 @@ Options considered:
    - `proxy: <id>`: an Atlas proxy of `proxies:` in the entry's unit (a screening, unit or
      estimate proxy; ADR 0039);
    - `activity: <id>`: an open background activity of `lci/open/*.yaml`; on an entry with
-     `location: site` with a `fallback` location (decision 4).
+     `location: site` with a `fallback` location (decision 4). An entry with `location: site`
+     takes this kind only: an Atlas activity, a dataset or a proxy has one location, so the
+     install site would be ignored silently; the build refuses it.
 
    An entry that is itself a unit proxy (`proxy:`, such as `steam` -> `steam-mp`) has no
    `open:`: its proxy's inputs resolve under the open profile. In the open variant the target is
@@ -104,22 +106,36 @@ Options considered:
    corrects name and categories, as for datasets), a `source` and a required `data_quality`
    block: `status` `screening` (a Tier-0 estimate, a single factor or a proxy) or `sourced`
    (built from cited data for this activity), the `sources` with their licence, the
-   `reference_year` and the `geography`. They are exported in the open variant only, those an
+   `reference_year` and the `geography`. A source's `licence` is one of an allow-list of open
+   licences (`CC0-1.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`, `OGL-UK-3.0`, `MIT`, `public-domain` for a
+   work such as the US Government's, `own-work` for what the library computes from its own open
+   data), with the reuse terms in words in `terms` where needed; another licence is added to the
+   list by a decision, never by spelling it differently. They are exported in the open variant only, those an
    exchange reaches (through any chain), as ordinary activities with production +1 (a treatment
    service too: the consumer's positive amount is the service bought, as for the Atlas
    utilities), on a workbook sheet `open background`, with code `open:<id>`, or
    `open:<id>:<location>` for an activity that follows the site. **Never ecoinvent names, never
    values from a licensed database, and no open dataset may be calibrated against or derived
    from licensed results** (scores, contribution shares, ratios to an ecoinvent activity). The
-   build refuses a source whose licence names a licensed database (a tripwire, not a proof); the
-   rule is the reviewer's. Every build reads and checks the files (schema; an id and location
-   defined twice; an input naming no entry; every `open:` target naming an unknown activity or
-   proxy, another unit, an id with several locations from a fixed entry, or a site entry without
-   a `fallback` among the id's locations), so a broken target fails the default build too.
+   build refuses an open activity any of whose texts (name, sources, citations, notes, the source
+   of each input and flow), or an `open:` target's source, names a licensed database or
+   restricted terms (ecoinvent, GaBi, Sphera, thinkstep, proprietary, all rights reserved, EULA,
+   non-commercial), even to deny using one: a tripwire, not a proof; the rule is the reviewer's.
+   Every build reads and checks the files and targets: the schema; an id and location defined
+   twice; versions of one id with another name, reference product or unit (the installer moves
+   a site exchange between versions by location and code only); two open activities, or an open
+   activity and an Atlas dataset or market, with one name, reference product, location and unit
+   (the installer could not tell them apart); an input naming no entry; and every `open:` target
+   naming an unknown activity, proxy, chemical or grade of the registry, or a path and product no
+   library dataset has, another unit, an id with several locations from a fixed entry, or a site
+   entry without a `fallback` among the id's locations. So a typo fails the default build too,
+   never a silent gap of the variant. A target the build does not hold (a public build leaves
+   unpublished processes out; no Atlas activity of the chemical) is a gap of the variant.
 4. **Site location.** Several activities may share an id with different locations only when an
    entry with `location: site` names it; their codes are `open:<id>:<location>`. The exported
    exchange keeps `atlas location rule: site`, links the version at the build's
-   `default_site_location` (else the `fallback`) and carries `atlas open fallback`. `install()`
+   `default_site_location` (else the `fallback`, with an advisory in the build log) and carries
+   `atlas open fallback`. `install()`
    (and `install_multifunctional()`) replaces the location of a site exchange with
    `install(location=...)` as before, then takes the activity's version at that location, else
    the fallback, with a warning in the install report (`_site_version`). An open activity's own
@@ -130,11 +146,14 @@ Options considered:
    the build), is a gap: exported unlinked with `atlas gap: unlinked, no open target: <chain>`,
    listed in that build's `lci/gaps.json` with link `open`, and its process is preliminary (ADR
    0026). A proxy or open activity with an incomplete chain is never exported partly: the
-   consuming exchange is the gap. A market's transport leg or route without an open target is
+   consuming exchange is the gap. On a cycle of open activities (a grid mix using electricity
+   for its losses), a gap anywhere on the cycle is a gap of every entry on it. A market's transport leg or route without an open target is
    exported unlinked as a gap of the market (`gaps.json` `open.markets`). `gaps.json` `open`
    counts these apart from the mapping gaps the default build has too (`mapping_gaps`) and
    names each entry without a target with the number of exchanges it leaves unlinked
-   (`missing_targets`); the build log prints the same. `--strict` fails on an exchange without
+   (`missing_targets`: per entry, so an exchange lacking two entries is counted under both, and
+   the sum exceeds the count); the top-level `count` is every exchange exported unlinked, the
+   markets' legs included; the build log prints the same. `--strict` fails on an exchange without
    an open target in the open variant; the other gaps stay as ADR 0026 has them. CI builds the
    open variant non-strict in the library job, after the other LCI builds, and prints the count
    (one step, no new job); strict follows once #1756 to #1761 are done. Elementary flows stay
@@ -159,6 +178,13 @@ Options considered:
   except where the default install links an Atlas alternative (`prefer_atlas`) that the open
   variant does not: such an exchange stays on its entry's open target (or is a gap). A
   comparison of the profiles (#1755) must state this, or give those entries an `atlas:` target.
+- **"Linked" is not "complete".** An `atlas:` or `dataset:` target links an Atlas activity
+  that may have gaps of its own (the seeds link `market:ammonia:RER` and
+  `market:nitrogen/lin:RER`, whose road legs and suppliers' electricity have no open target
+  yet). Those gaps are reported where they sit, at that market or process, not propagated to
+  each consumer, so nothing is counted twice; a consumer's exchange counts as linked. The open
+  variant is complete when its `gaps.json` `open.count` is zero, not when one process has no
+  gap.
 - The open variant has no install-time choice: no `prefer_atlas` alternative, no `pin`, no
   `prefer_atlas="plant"`. A study that wants another Atlas producer edits the mappings and
   rebuilds.
@@ -187,14 +213,16 @@ Options considered:
 
 ## Evidence
 
-- `scripts/build_lci.py`: `BACKGROUNDS`, `OpenGap`, `load_open_background`, `Linker.open_chain`,
+- `scripts/build_lci.py`: `BACKGROUNDS`, `OpenGap`, `LICENSED_SOURCES`, `load_open_background`,
+  `check_open_targets`, `Linker.open_chain`,
   `Linker.open_link`, `open_closure`, `open_background_activities`, `build(..., background=)`,
   `--background`; `scripts/lci_activities.py` (`kind: open`).
 - `schemas/lci-mappings.schema.json` (`$defs/open_target`), `schemas/lci-open-background.schema.json`.
 - `python/cheme_as_code_lci/install.py` (`_open_profile`, `_site_version`),
   `python/cheme_as_code_lci/unallocated.py`.
 - Tests: `tests/test_build_lci.py` (the open variant's links, explicit targets only, a proxy's
-  chain, the site fallback, the default build unchanged, the checks of the files and targets),
+  chain, a gap on a cycle, a market leg's gap, the site fallback, the default and public builds
+  unchanged by every kind of target, the checks of the files and targets),
   `tests/test_lci_brightway.py` (`test_open_variant_installs_without_a_background_and_follows_the_site`:
   installed with no background, scores at DE and with the GLO fallback for FR).
 - `.github/workflows/validate.yml`, library job, step "LCI database (open background, report only)".
