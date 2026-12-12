@@ -146,6 +146,10 @@ warning in the report. The report prints the Atlas system model and methodology 
 
 ## Regional and technology variants
 
+[Regionalisation](regionalisation.md) sets out the planned method for regional markets: steam
+that follows the site, production and consumption mixes per region, the region hierarchy and its
+fallbacks, and an optional regional export.
+
 A market is per region; the plant datasets stay the same foreground. Core's regional scenarios
 (`lca/scenarios/`) change a plant's background (grid, location), and the markets of
 other regions take those plant variants as their suppliers once they are exported as datasets of

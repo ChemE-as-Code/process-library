@@ -1,0 +1,120 @@
+# Components and templates of methanethiol-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol, normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo <CAS...> --fit 298.15,800` (the `chemicals`
+# 1.5.2 package: ATcT/CRC formation enthalpies, CRC entropies, heat capacities fitted to thermo
+# 0.6.1's TRC ideal-gas correlations; HEOS/IUPAC/PSRK critical constants). Normal boiling and
+# melting points: `chemicals` 1.5.2 (Tb, Tm). Package values are single facts with the package and
+# method named (ADR 0037), not open data. Sulfur (S) is the molten feed of the H2S reactor only:
+# it never enters the DWSIM part (DESIGN.md D-004, D-011); its gas-phase atom data would be wrong
+# for it and are not given.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: MEOH
+    name: Methanol
+    formula: CH4O
+    cas: 67-56-1
+    inchikey: OKKJLVBELUTLKV-UHFFFAOYSA-N
+    molar_mass: 32.042
+    normal_boiling_point: 337.63
+    melting_point: 175.15
+    critical: {Tc: 513.38, Pc: 8215.85, omega: 0.5625, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -200700.0, S_298: 239.9, cp_R: [4.91512, -0.00996206, 5.43729e-05, -6.34346e-08, 2.52324e-11], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo 0.6.1 TRCIG 298.15-800 K (max deviation 0.10%)"}
+  - id: H2S
+    name: Hydrogen sulfide
+    formula: H2S
+    cas: 7783-06-4
+    inchikey: RWSOTUBLDIXVET-UHFFFAOYSA-N
+    molar_mass: 34.081
+    normal_boiling_point: 212.85
+    melting_point: 187.65
+    critical: {Tc: 373.1, Pc: 9000, omega: 0.1005, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -20600.0, S_298: 205.8, cp_R: [3.92168, -0.000386833, 3.85116e-06, -1.6732e-09, -1.15511e-13], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo 0.6.1 TRCIG 298.15-800 K (max deviation 0.01%)"}
+  - id: MESH
+    name: Methyl mercaptan (methanethiol)
+    formula: CH4S
+    cas: 74-93-1
+    inchikey: LSDPWZHWYPCBBB-UHFFFAOYSA-N
+    molar_mass: 48.107
+    normal_boiling_point: 279.15
+    melting_point: 151.15
+    critical: {Tc: 470, Pc: 7230, omega: 0.1488, provenance: given, source: "chemicals 1.5.2: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -22900.0, S_298: 255.2, cp_R: [3.72218, 0.00358103, 2.22543e-05, -3.11227e-08, 1.3101e-11], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo 0.6.1 TRCIG 298.15-800 K (max deviation 0.06%)"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    inchikey: XLYOFNOQVPJJNP-UHFFFAOYSA-N
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    melting_point: 273.15
+    critical: {Tc: 647.096, Pc: 22064, omega: 0.3443, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.32049, -0.00308223, 9.71312e-06, -9.60643e-09, 3.67444e-12], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo 0.6.1 HEOS_FIT 298.15-800 K (max deviation 0.01%)"}
+  - id: DMS
+    name: Dimethyl sulfide
+    formula: C2H6S
+    cas: 75-18-3
+    inchikey: QMMFVYPAHWMCMS-UHFFFAOYSA-N
+    molar_mass: 62.134
+    normal_boiling_point: 310.47
+    melting_point: 175.15
+    critical: {Tc: 503, Pc: 5530, omega: 0.19, provenance: given, source: "chemicals 1.5.2: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -37400.0, S_298: 286.0, cp_R: [3.80461, 0.0147911, 1.53829e-05, -2.96045e-08, 1.35429e-11], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo 0.6.1 TRCIG 298.15-800 K (max deviation 0.06%)"}
+  - id: DME
+    name: Dimethyl ether
+    formula: C2H6O
+    cas: 115-10-6
+    inchikey: LCGLNKUTAGEVQW-UHFFFAOYSA-N
+    molar_mass: 46.068
+    normal_boiling_point: 248.37
+    melting_point: 133.4
+    critical: {Tc: 400.378, Pc: 5336.8, omega: 0.196, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -184020.0, S_298: 266.4, cp_R: [4.54253, 0.0037717, 3.79108e-05, -4.93261e-08, 1.98067e-11], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo 0.6.1 TRCIG 298.15-800 K (max deviation 0.05%)"}
+  - id: CO2
+    name: Carbon dioxide
+    formula: CO2
+    cas: 124-38-9
+    inchikey: CURLTUGMZLYLDI-UHFFFAOYSA-N
+    molar_mass: 44.01
+    normal_boiling_point: 194.67
+    critical: {Tc: 304.128, Pc: 7377.3, omega: 0.22394, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -393474.0, S_298: 213.8, cp_R: [2.0526, 0.011334, -1.34531e-05, 9.61543e-09, -3.04271e-12], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo 0.6.1 HEOS_FIT 298.15-800 K (max deviation 0.01%); normal boiling point is the sublimation point"}
+  - id: COS
+    name: Carbonyl sulfide
+    formula: COS
+    cas: 463-58-1
+    inchikey: JJWKPURADFRFRB-UHFFFAOYSA-N
+    molar_mass: 60.075
+    normal_boiling_point: 222.99
+    melting_point: 134.25
+    critical: {Tc: 378.77, Pc: 6370, omega: 0.0978, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -142000.0, S_298: 231.6, cp_R: [1.68617, 0.0178981, -2.99526e-05, 2.66671e-08, -9.55244e-12], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo 0.6.1 TRCIG 298.15-800 K (max deviation 0.03%)"}
+  - id: H2
+    name: Hydrogen
+    formula: H2
+    cas: 1333-74-0
+    inchikey: UFHFLCQGNIYNRP-UHFFFAOYSA-N
+    molar_mass: 2.016
+    normal_boiling_point: 20.37
+    critical: {Tc: 33.145, Pc: 1296.4, omega: -0.219, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 130.7, cp_R: [2.65667, 0.0059255, -1.51667e-05, 1.69621e-08, -6.86071e-12], temperature_range: [298.15, 800], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo 0.6.1 HEOS_FIT 298.15-800 K (max deviation 0.08%)"}
+  - id: S
+    name: Sulfur (molten)
+    formula: S
+    cas: 7704-34-9
+    inchikey: NINIDFKCEFEMDL-UHFFFAOYSA-N
+    molar_mass: 32.065
+    normal_boiling_point: 717.76
+    melting_point: 388.36
+    liquid_heat_capacity: 33.6   # kJ/(kmol K): thermo 0.6.1 HeatCapacityLiquid (WEBBOOK_SHOMATE) at 413-623 K
+templates:
+  - {id: sulfur, title: Molten sulfur, components: [S]}
+  - {id: hydrogen, title: Hydrogen, components: [H2]}
+  - {id: process, title: Methyl mercaptan process mixture, components: [MEOH, H2S, MESH, H2O, DMS, DME, CO2, COS, H2, S]}
+# property_method is a placeholder: no property package qualified by core covers H2S, the
+# mercaptan, the sulfides and methanol/water (core's packages: air, syngas, water-methanol liquid
+# density). The stream values are simulated by DWSIM with Peng-Robinson (DESIGN.md D-011), an
+# unqualified model, not validated data.
+property_method:
+  adapter: thermo
+  status: placeholder

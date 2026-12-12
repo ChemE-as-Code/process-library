@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 174 public process folders: 174 engineering projects (a `plant.yaml` with a process
+The table lists 176 public process folders: 176 engineering projects (a `plant.yaml` with a process
 flowsheet), among them the six library utilities, and 0 library utilities in the manifest and
 LCI dataset only form; no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
@@ -136,6 +136,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`maleic-anhydride-1`](processes/maleic-anhydride-1/) | Maleic anhydride by n-butane oxidation over VPO in a molten-salt cooled fixed bed with HP steam raising, dibutyl phthalate absorption, vacuum stripping and vacuum distillation, off-gas oxidiser with waste-heat boiler (25 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`mdi-1`](processes/mdi-1/) | MDI and polymeric MDI by aniline-formaldehyde condensation and liquid-phase phosgenation in MCB, HCl recycle and HCl gas export, monomeric MDI distilled off the polymeric MDI (178 kt/a crude MDI) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`methanesulfonyl-chloride-1`](processes/methanesulfonyl-chloride-1/) | Methanesulfonyl chloride by semi-batch reaction of methanesulfonic acid with thionyl chloride, an SO2/HCl vent and batch vacuum distillation (1000 t/a, batch) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
+| [`methanethiol-1`](processes/methanethiol-1/) | Methyl mercaptan from methanol and hydrogen sulfide over caesium tungstate on alumina, H2S made on site from hydrogen and molten sulfur, two-stage condensation, H2S recycle with a purge to sulfur recovery, stripper and three columns, DMS by-product (50 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, DWSIM simulation, LCI dataset) |
 | [`methanol-1`](processes/methanol-1/) | Methanol synthesis loop and purification (2500 t/d Grade AA, natural-gas syngas) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`methyl-methacrylate-1`](processes/methyl-methacrylate-1/) | Methyl methacrylate by the acetone cyanohydrin (ACH-sulfo) route: amidation in sulfuric acid, esterification with methanol, distillation, spent acid regenerated on site by decomposition and a contact plant (12.5 t/h, 100 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`methylamines-1`](processes/methylamines-1/) | Methylamines (MMA, DMA, TMA) from methanol and ammonia | concept (calculation maturity: balanced, report from core 0.8.0, re-checked with core v1.2.1; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |

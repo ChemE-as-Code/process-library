@@ -1,0 +1,107 @@
+# Goal and scope of the methanethiol-1 LCA. Schema: `cheme schema lca`.
+# Outputs: `cheme assess lca --write` (lca/inventory.csv, results.csv, results.md, gaps.csv,
+# dataset.yaml, manifest.json); never edit those by hand.
+#
+# A gate-to-gate foreground inventory (DESIGN.md D-012): every exchange comes from the solved
+# flowsheet (process/flowsheet.yaml, design case, DWSIM run of process/simulation-run.json).
+# Core's own study links no background: every feed, utility and treatment is `missing:` with the
+# activity it should connect to. The Atlas build links what the library holds through
+# lca/mappings.yaml and the shared lci/mappings.yaml (sulfur-recovery-1, hydrogen-1,
+# methanol-1, the site utilities); the rest stay gaps (never 0). No values from licensed
+# databases are used.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of methyl mercaptan (methanethiol) from methanol
+  and hydrogen sulfide over a caesium tungstate catalyst, with the H2S made on site from
+  hydrogen and molten sulfur, at the concept stage: the foreground exchanges per kg of
+  mercaptan at the plant gate with their provenance, ready to be linked to the library's sulfur,
+  hydrogen and methanol datasets and the site utilities. Flows are concept estimates on patent
+  conversions and an assumed purge, column specifications and duties (D-004 to D-010).
+functional_unit: {product: MESH, amount: 1, unit: kg, source: "1 kg of liquid methyl mercaptan (about 99.7 wt%) at the plant gate, stream S24 (D-002)"}
+boundary: gate-to-gate   # the foreground only; the Atlas build links the backgrounds it can (D-012)
+case: design
+location: GLO   # generic site, country not chosen
+year: 2026
+technology: "H2S from hydrogen and molten sulfur (CoMo catalyst, about 650 kPa(a)); gas-phase thiolation of methanol with excess H2S over caesium tungstate on alumina (H2S/MeOH 1.8 mol/mol, 360 C, about 11 bar) in a cooled multitubular reactor with feed/effluent exchange; two-stage condensation, H2S recycle with a 3 % purge to the site's sulfur recovery, H2S stripper, mercaptan, methanol/water and DMS columns; 50 kt/a, concept design"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+allocation:
+  # method: mass is the default and is left unset on purpose, as acetone-1 does: core does not
+  # write a default method into lca/dataset.yaml, and the library build would flag an explicit
+  # 'mass' as differing from the dataset's None.
+  coproducts: [MESH, DMSP]
+  source: >-
+    D-012 (agent proposal, for the LCA practitioner to confirm): mass allocation between the
+    mercaptan and the dimethyl sulfide by-product (2.0 % of the product mass). Both are liquid
+    organic sulfur chemicals sold by mass and formed in one reactor from the same feeds; no
+    co-product prices are set at the concept stage. Mass gives the DMS about 2 % of the burdens.
+  deviation: >-
+    The WBCSD price-ratio rule cannot be applied: no open prices for the two products at the
+    concept stage, and the DMS (2.0 % of the output mass) is above the 1 % threshold below which
+    a co-product would not enter the decision. No physical relationship fits (they are not fuels
+    and do not leave one separation in different states). System expansion is not applied: DMS
+    is also made on purpose from methanol and H2S, which would need its own study (D-012).
+flows:
+  # ---- raw materials
+  - {key: feed:SULF, missing: "no background in core's study; the Atlas build links sulfur-recovery-1's product:SULF (lca/mappings.yaml); connect to: sulfur, liquid, from Claus sulfur recovery, per kg", source: "stream S1, molten sulfur to the H2S generator R-101 (D-003, D-004)"}
+  - {key: feed:H2F, missing: "no background in core's study; the Atlas build links hydrogen-1's product:H2 (lca/mappings.yaml); connect to: hydrogen, gaseous, from steam methane reforming with PSA, per kg", source: "stream S2, hydrogen to the H2S generator R-101 (D-003, D-004)"}
+  - {key: feed:MEOHF, missing: "no background in core's study; the Atlas build links methanol-1's product:MEOH (lca/mappings.yaml); connect to: methanol, Grade AA, per kg", source: "stream S7, fresh methanol (D-003)"}
+  # ---- utilities
+  - {key: feed:POWER, missing: "no background in core's study; the Atlas build links it as medium-voltage electricity through the shared lci/mappings.yaml; connect to: electricity, medium voltage, grid mix of the (undecided) site country, per kWh", source: "energy streams P1 (K-101), P2 (K-201), P3 (P-201) and P4 (P-202), D-010"}
+  - {key: feed:LPS, missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, LP 450 kPa(a), natural-gas-fired site boiler, per kWh of condensing heat", source: "energy streams Q6, Q8, Q11 and Q13, the four column reboilers (D-010)"}
+  - {key: product:CW, missing: "no background in core's study; the Atlas build links it to the cooling-water utility per kWh removed through the shared lci/mappings.yaml; connect to: heat rejected to a recirculating cooling-water system (processes/utility-cooling-tower), per kWh", source: "energy streams Q1 (R-101), Q3 (R-201), Q4 (E-202), Q9 (C-302), Q10 (E-301), Q12 (C-303) and Q14 (C-304), D-010"}
+  - {key: product:CHW, missing: "no background: the shared lci/mappings.yaml has no chilled-water entry yet, so the Atlas build reports it as a gap; connect to: cold delivered as chilled water at 6/12 C (processes/utility-chiller), per kWh", source: "energy streams Q5 (E-203) and Q7 (C-301 partial condenser), D-010"}
+  # ---- wastes and residues
+  - key: product:PURGE
+    treatment: {kind: waste, route: "acid gas (about 70 mol% H2S with hydrogen, mercaptan, DME and COS) to the site's Claus sulfur recovery unit, where its sulfur is recovered", hazardous: true}
+    missing: "no background in core's study; the Atlas build maps it to the cut-off exclusion acid-gas-to-sulfur-recovery (a residue to material recovery, burden-free under cut-off, as hydrotreating-1's acid gas); connect to: sulfur recovery (processes/sulfur-recovery-1) if a recovery burden is to be carried"
+    source: "stream S18, 3 % of the recycle gas (D-007)"
+  - key: product:WW
+    treatment: {kind: waste, route: "methanol/water column bottoms (about 0.2 wt% methanol, sulfide traces not modelled) to the site's biological wastewater treatment"}
+    missing: "no background in core's study; the Atlas build links it to the wastewater treatment utility per kg through its registry slug; connect to: treatment of industrial wastewater (processes/utility-wwtp), per kg"
+    source: "stream S26 (D-008)"
+
+emission_exclusions:
+  - id: fugitive-leaks
+    method: equipment-leaks
+    reason: "fugitive H2S, methyl mercaptan, methanol and DMS from flanges, seals and valves are not estimated, not claimed negligible: an equipment-leak estimate needs P&ID component counts, which do not exist at the concept stage (DESIGN.md I-05)"
+    source: "DESIGN.md I-05"
+  - id: storage-tanks
+    method: storage-tank
+    reason: "the sulfur, methanol and product storages are outside the battery limit (design basis): their breathing losses belong to the storage, not to this boundary"
+    source: "design basis"
+  - id: non-routine-releases
+    method: non-routine
+    reason: "start-up, shutdown and relief releases of H2S and mercaptan to the flare are not estimated at the concept stage (no relief or flare study, D-016)"
+    source: "D-016"
+
+consumables:
+  - id: thiolation-catalyst
+    title: Caesium tungstate on alumina, replacement charge of R-201
+    unit: t
+    per_year: 5
+    catalyst: true
+    missing: "no background chosen and no open consumption figure found: production of an alumina-supported caesium tungstate catalyst, and the treatment of the spent catalyst"
+    source: "ASSUMED order of magnitude (D-005): about 8 m3 of catalyst at a GHSV of 1300 per hour (US 8,022,254 B2) for the reactor feed of about 10 300 Nm3/h, about 1 t/m3 bulk density, a two-year life; to be sourced"
+  - id: h2s-catalyst
+    title: CoMo catalyst of the H2S generator R-101
+    unit: t
+    per_year: 1
+    catalyst: true
+    missing: "no background chosen and no open consumption figure found: production of a cobalt-molybdenum catalyst, and the treatment of the spent catalyst"
+    source: "ASSUMED order of magnitude (D-004): US 8,021,624 B2 names the catalyst but no amount or life; to be sourced"
+
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage"
+
+dataset:
+  version: 0.1.0
+  geography: {description: "One concept design for a generic, not chosen site; no regional background"}
+  system_model: cutoff
+  technology_level: current
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  review: unreviewed
+  data_generator: "ChemE-as-Code process library, methanethiol-1 concept run (agent-generated from open sources, unreviewed)"

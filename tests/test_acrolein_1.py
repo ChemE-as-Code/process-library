@@ -1,4 +1,4 @@
-"""acrolein-1 (coverage rank 168): the folder's stated numbers against its own flowsheet.
+"""acrolein-1 (coverage rank 169): the folder's stated numbers against its own flowsheet.
 
 Fast and without core: the flowsheet's streams (propagated by core, the gas section's duties by
 DWSIM, the recovery duties by scripts/acrolein_balance.py) are read as YAML, and the statements
