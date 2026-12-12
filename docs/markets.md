@@ -20,7 +20,7 @@ mix layers that Carbon Minds describes in its published cm.chemicals methodology
 | layer | what it is | in the library |
 |---|---|---|
 | **technology-specific** | one technology in one region | `layer: technology`, with `technology:`; code `market:<product>:<region>:<technology>`. A consumer chooses it explicitly. It is never the default link |
-| **production mix** | the producers in a region, weighted by production volume | `layer: production-mix`; code `market:<product>:<region>`. It states how it stands for consumption (`consumption: {equals_production, reason}`) |
+| **production mix** | the producers in a region, weighted by production volume, or the region's routes weighted by their shares from an open statistic | `layer: production-mix`; code `market:<product>:<region>`. It states how it stands for consumption (`consumption: {equals_production, reason}`); with `statistic:` it carries route shares (below, [ADR 0047](adr/0047-production-mixes-from-open-route-statistics.md)) |
 | **consumption mix** | production plus imports minus exports, with transport for the imports | `layer: consumption-mix`; code `market:<product>:<region>`. Its suppliers are domestic plants and the markets of other regions (`market: <region>`), with shares from trade data (`trade_source`) |
 | **integrated site** | a plant on an integrated site takes from the site's own plants first, and the rest from the national consumption mix | documented below; built once a second process exists |
 
@@ -69,6 +69,64 @@ markets:
 - **Planned markets** (`planned:` with the reason, no suppliers) are listed in
   `datapackage.json` but not exported. In a public build, a market whose supplier is not public
   is `withheld`.
+
+## Production mixes with route shares
+
+A production mix with `statistic:` weights the region's **routes** by their shares from an open
+statistic, not the Atlas's own plants ([ADR 0047](adr/0047-production-mixes-from-open-route-statistics.md),
+[Regionalisation](regionalisation.md), section 5). Every route of the region is a supplier, whether
+the library has a process of it or not:
+
+```yaml
+  - product: chlorine
+    region: DE
+    layer: production-mix
+    consumption: {equals_production: true, reason: "..."}
+    statistic: {basis: capacity, year: 2026}   # production or capacity; area: when not exactly the region
+    suppliers:
+      - process: chlor-alkali-1                # an Atlas process of the route
+        technology: membrane-cell
+        share:
+          value: 0.680514
+          status: calculated                   # cited or calculated, never assumed
+          source: "Euro Chlor, ...: Germany's membrane capacity 3604 kt divided by its total 5296 kt"
+          url: https://www.chlorineindustryreview.com/assets/Euro-Chlor-Industry-Review-2025-2026.pdf
+          locator: "p. 21, table January 2026 capacities, row Germany Total"
+          accessed: "2026-12-12"
+      - technology: diaphragm-cell             # no Atlas process: a stated gap
+        gap: "Diaphragm-cell electrolysis: no Atlas process ..."
+        share: {value: 0.213935, status: calculated, source: "...", url: ..., locator: ..., accessed: ...}
+      - technology: other-processes
+        gap: "Euro Chlor's Others: ..."
+        share: {...}
+      # a route may instead name a stand-in, marked an estimate:
+      #   proxy: {process: <another Atlas process of the product>, reason: "..."}
+      #   proxy: {use: <lci/mappings.yaml technosphere id>, reason: "..."}
+```
+
+- **Each route once**, with its `technology` and `share`; the shares sum to 1 over all routes.
+  They are **never renormalised** over the routes the Atlas has: a route without an Atlas process
+  keeps its share.
+- **A gap** (`gap:` with the reason) is exported as an unlinked exchange (`atlas gap`, named
+  "<product>, <route> route (no Atlas process)"), like a dataset's mapping gap: the market is
+  `atlas preliminary`, counts the routes in `atlas gaps`, and `install()` refuses it until the
+  route is covered.
+- **A proxy** (`proxy:` with the reason) links the route to a stand-in: another Atlas process of
+  the same product, or an `lci/mappings.yaml` technosphere entry in the market's unit (a
+  background activity, or an estimate proxy of the same chemical, ADR 0039). The exchange is
+  marked `atlas estimate`. A proxy a build cannot use (left out of a public build, refused) makes
+  the route a gap there.
+- **Sources**: every share is cited or calculated, with `source`, `url`, `locator` and
+  `accessed`; one `year` per market. Open sources only, never licensed capacity databases, and
+  only the per-route figures in our own form, never a source's table.
+- **A region whose routes are all gaps** has no Atlas supplier: it is `planned`, and keeps its
+  sourced gap routes.
+- **Coverage.** `datapackage.json` `markets[].coverage` gives the statistic and the share of the
+  region's production covered by Atlas processes (`atlas`), proxies (`proxy`) and gaps (`gap`),
+  with every route (`routes`); a market without a statistic gives `null`, since it states no
+  share of the region's production. `index.json` lists the three per market, the market's
+  comment and a caveat state them, `build_lci.py` prints a summary, and the change report
+  (`--previous`) lists the markets whose coverage changed.
 
 ## In the database
 
@@ -204,7 +262,7 @@ What is behind the numbers:
   redistribution, so none is packaged. For ammonia the same terms are not yet checked, so no
   trade data is packaged either. Demineralised water is made and used on one site and not
   traded.
-- **Representativeness:** each market has one Atlas producer: ASU-1 for oxygen and nitrogen,
+- **Representativeness:** the markets without route shares have one Atlas producer each: ASU-1 for oxygen and nitrogen,
   ammonia-1 for ammonia and demineralised-water-1 for demineralised water. A market stands for
   that plant's technology (cryogenic air separation; natural-gas steam reforming with a
   Haber-Bosch loop; reverse osmosis and mixed-bed ion exchange), not for the region's actual

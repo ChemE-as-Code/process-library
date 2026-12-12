@@ -176,7 +176,10 @@ a cross-check instead): the checker reports it as `duplicate`, which fails the j
 Add the process as a supplier of the product's market in `markets/<substance>.yaml` (or a new
 market), with its production volume and the transport and losses to the consumer, each with a
 source or marked ASSUMED ([docs/markets.md](docs/markets.md)). An Atlas input whose grade has no
-market is linked at the plant gate, which is a build warning.
+market is linked at the plant gate, which is a build warning. Where the product's market is a
+production mix with route shares (`statistic:`, [ADR 0047](docs/adr/0047-production-mixes-from-open-route-statistics.md)),
+put the process in place of its route's `gap` or `proxy` (`process:`): the route's share and its
+source stay as they are.
 
 #### Benchmarks for its LCI dataset
 

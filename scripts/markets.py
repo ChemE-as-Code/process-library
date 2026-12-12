@@ -6,10 +6,19 @@ producers of the product weighted by production volume or by sourced shares, the
 them to the consumer (mode and distance) and the losses on the way (boil-off, handling, pipeline
 leakage). Rules in docs/markets.md.
 
+A production mix may instead carry the region's **route shares** from an open statistic
+(``statistic: {basis, year}``, ADR 0047): every route of the region is a supplier with its
+``technology`` and ``share``, an Atlas process where the library has one, else a ``proxy`` (a
+stand-in, marked an estimate) or a ``gap`` (exported unlinked). The shares sum to 1 over all
+routes: they are never renormalised over the routes the Atlas happens to have.
+:meth:`Market.coverage` is the share of production covered by Atlas processes, by proxies and by
+gaps.
+
 - :func:`load` reads and checks the files: schema, products and grades against the registry,
   one market per code, the layer's rules (a production mix states how it stands for
   consumption, a consumption mix names its trade data, a technology market its technology),
-  weights of one kind per market (volumes in one unit, or shares that sum to 1);
+  weights of one kind per market (volumes in one unit, or shares that sum to 1), and the rules of
+  route shares (each route once, every share cited or calculated with its url and access date);
 - :meth:`Market.weights` and :meth:`Market.gross` are the numbers the builder writes: each
   supplier's share, and the kg taken from the suppliers per kg delivered;
 - :func:`choose` picks the market an input links to by default (``prefer_atlas``).
@@ -36,6 +45,10 @@ import registry as reg
 SCHEMA = "cheme-as-code/markets/v1"
 #: The shares of a market sum to 1 within this.
 SHARE_TOLERANCE = 1e-6
+#: The statuses a route share of a statistic may have: a share is read or derived, never assumed.
+ROUTE_SHARE_STATUS = ("cited", "calculated")
+#: How a route of a production mix is covered (``Market.coverage``).
+COVERED_BY = ("atlas", "proxy", "gap")
 #: A consumer in a region without its own market links to the first of these that exists.
 FALLBACK_REGIONS = ("GLO", "RER")
 LAYERS = {
@@ -43,6 +56,8 @@ LAYERS = {
     "production-mix": "production mix: the region's producers weighted by production volume",
     "consumption-mix": "consumption mix: production plus imports minus exports, from trade data",
 }
+#: The layer of a production mix with route shares (ADR 0047), in a market activity's comment.
+ROUTE_SHARES = "production mix: the region's routes weighted by their shares from an open statistic"
 
 
 @dataclass
@@ -80,6 +95,44 @@ class Market:
     def suppliers(self) -> list[dict]:
         return self.data.get("suppliers") or []
 
+    @property
+    def statistic(self) -> dict | None:
+        """``{basis, year, area?, note?}`` of a production mix with route shares (ADR 0047), else None."""
+        return self.data.get("statistic")
+
+    def routes(self) -> list[dict]:
+        """Each supplier of a market with route shares as ``{technology, share, covered_by, ...}``:
+        ``atlas`` with its ``process``, ``proxy`` with the stand-in, ``gap`` with the reason.
+        Empty for a market without a statistic."""
+        if not self.statistic:
+            return []
+        found = []
+        for supplier, weight in zip(self.suppliers, self.weights()):
+            route = {"technology": supplier.get("technology"), "share": weight}
+            if "process" in supplier:
+                route.update(covered_by="atlas", process=supplier["process"])
+            elif "proxy" in supplier:
+                route.update(covered_by="proxy", proxy={k: " ".join(str(v).split()) for k, v in supplier["proxy"].items()})
+            else:
+                route.update(covered_by="gap", gap=" ".join(supplier["gap"].split()))
+            found.append(route)
+        return found
+
+    def coverage(self, routes: list[dict] | None = None) -> dict:
+        """The share of the region's production covered by Atlas processes, by proxies and by gaps
+        (ADR 0047), from :meth:`routes` or the *routes* the build resolved (a proxy it cannot use
+        is a gap there). A market without a statistic weights the Atlas's own producers: it states
+        no share of the region's production, so the three are None."""
+        statistic = self.statistic
+        if not statistic:
+            return {
+                "statistic": None, "atlas": None, "proxy": None, "gap": None, "routes": [],
+                "note": "no statistic of the region's production: the market weights the Atlas's own producers, so it covers an unknown share of the region's production",
+            }
+        routes = self.routes() if routes is None else routes
+        totals = {kind: sum(r["share"] for r in routes if r["covered_by"] == kind) for kind in COVERED_BY}
+        return {"statistic": dict(statistic), **{k: round(float(v), 12) for k, v in totals.items()}, "routes": routes}
+
     def weights(self) -> list[float]:
         """Each supplier's share of the market, in the order of ``suppliers``."""
         raw = [float((s.get("share") or s.get("production_volume"))["value"]) for s in self.suppliers]
@@ -95,7 +148,7 @@ class Market:
         """Every number of the market with its status and source, for datapackage.json."""
         found = []
         for number, supplier in enumerate(self.suppliers):
-            who = supplier.get("process") or f"market {supplier.get('market')}"
+            who = supplier.get("process") or (f"market {supplier['market']}" if "market" in supplier else f"route {supplier.get('technology')} ({'proxy' if 'proxy' in supplier else 'gap'})")
             for what in ("production_volume", "share"):
                 if what in supplier:
                     found.append({"what": f"suppliers[{number}] {who} {what}", **supplier[what]})
@@ -115,8 +168,20 @@ def _check(market: Market, products: reg.Registry) -> list[str]:
     elif market.grade and (market.chemical, market.grade) not in products.grades:
         problems.append(f"product {market.product}: unknown grade (add it under grades of {market.chemical} in chemicals/chemicals.yaml)")
     suppliers = market.suppliers
-    if market.planned != (not suppliers):
+    # a route without an Atlas process (gap, proxy) does not make a market: a planned one may keep its gap routes
+    atlas = [s for s in suppliers if "process" in s or "market" in s]
+    if market.planned and (atlas or any("proxy" in s for s in suppliers)) or not market.planned and not suppliers:
         problems.append("a market has suppliers, or is planned (with the reason) and has none")
+    elif not market.planned and not atlas:
+        problems.append("every route is a gap or a proxy: a market needs an Atlas supplier, else it is planned (with the reason)")
+    statistic, layer = data.get("statistic"), market.layer
+    uncovered = [s for s in suppliers if "gap" in s or "proxy" in s]
+    if statistic and layer != "production-mix":
+        problems.append(f"route shares from a statistic make a production mix, not a {layer}")
+    if uncovered and not statistic:
+        problems.append("a route without an Atlas process (gap, proxy) belongs in a production mix with route shares (statistic: basis, year)")
+    if statistic:
+        problems.extend(_route_problems(suppliers))
     layer = market.layer
     if layer == "technology":
         if not data.get("technology"):
@@ -160,6 +225,28 @@ def _check(market: Market, products: reg.Registry) -> list[str]:
     for leg in [*(data.get("distribution") or []), *(leg for s in suppliers for leg in s.get("transport") or [])]:
         if leg["mode"] != "pipeline" and not leg.get("use") and leg["distance"]["value"] > 0:
             problems.append(f"transport by {leg['mode']} needs a technosphere entry (use:), only a pipeline may name none")
+    return problems
+
+
+def _route_problems(suppliers: list[dict]) -> list[str]:
+    """The rules of route shares (ADR 0047): each supplier is one route with its share, each route
+    once, and every share read from a source (cited or calculated, with its url and access date)."""
+    problems = []
+    if any("share" not in s for s in suppliers):
+        problems.append("route shares: every supplier has a share (the region's route share), not a production_volume")
+    if any(not s.get("technology") for s in suppliers):
+        problems.append("route shares: every supplier names its route (technology)")
+    routes = [s["technology"] for s in suppliers if s.get("technology")]
+    doubled = sorted({r for r in routes if routes.count(r) > 1})
+    if doubled:
+        problems.append(f"route shares: a route appears twice: {', '.join(doubled)} (one supplier per route; its share is not split between designs without a source)")
+    for supplier in suppliers:
+        share, who = supplier.get("share") or {}, supplier.get("technology") or supplier.get("process") or "?"
+        if share and share.get("status") not in ROUTE_SHARE_STATUS:
+            problems.append(f"route shares: the share of {who} is {share.get('status')}: a route share is cited or calculated from a source, never assumed")
+        missing = [k for k in ("url", "accessed") if share and not share.get(k)]
+        if missing:
+            problems.append(f"route shares: the share of {who} names no {' and no '.join(missing)} of its source")
     return problems
 
 
@@ -207,13 +294,13 @@ def choose(markets: list[Market], chemical: str, grade: str | None, location: st
     other regional markets of the product: the market of the consumer's region, else the first
     of :data:`FALLBACK_REGIONS`, else the only one. None when there is none, or when several
     exist and none fits (the caller reports it). Technology markets and planned markets are
-    never chosen by default; neither is a market whose only supplier is *exclude* (the
-    consumer's own process)."""
+    never chosen by default; neither is a market whose only Atlas supplier is *exclude* (the
+    consumer's own process; its gap and proxy routes do not count)."""
     candidates = sorted(
         (
             m for m in markets
             if m.chemical == chemical and m.grade == grade and m.layer != "technology" and not m.planned
-            and not (exclude and all(s.get("process") == exclude for s in m.suppliers))
+            and not (exclude and all(s.get("process") == exclude for s in m.suppliers if "process" in s or "market" in s))
         ),
         key=lambda m: m.region,
     )

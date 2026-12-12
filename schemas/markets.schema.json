@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://atlas.cheme-as-code.org/schemas/markets/v1.json",
   "title": "Market datasets (markets/<substance>.yaml)",
-  "description": "Market activities of the Atlas LCI database: per product (a registry slug or grade) and region, the mix of Atlas producers weighted by production volume or by sourced shares, the transport from the producers to the consumer by mode and distance, and the losses on the way (boil-off, handling, pipeline leakage). Every share, volume, distance and loss has a source or is marked assumed. docs/markets.md explains it.",
+  "description": "Market activities of the Atlas LCI database: per product (a registry slug or grade) and region, the mix of Atlas producers weighted by production volume or by sourced shares, or the region's route shares from an open statistic with every route named (a route without an Atlas process as a proxy or a gap, ADR 0047), the transport from the producers to the consumer by mode and distance, and the losses on the way (boil-off, handling, pipeline leakage). Every share, volume, distance and loss has a source or is marked assumed. docs/markets.md explains it.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema", "markets"],
@@ -23,22 +23,39 @@
         "value": {"type": "number", "minimum": 0},
         "unit": {"type": "string", "minLength": 1},
         "status": {"$ref": "#/$defs/status"},
-        "source": {"$ref": "#/$defs/source"}
+        "source": {"$ref": "#/$defs/source"},
+        "url": {"description": "Where the source can be read; a route share of a statistic needs it.", "type": "string", "pattern": "^https?://\\S+$"},
+        "locator": {"description": "Where in the source: table, page, row or series.", "type": "string", "minLength": 3},
+        "accessed": {"description": "The date the source was read (YYYY-MM-DD); a route share of a statistic needs it.", "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
       }
     },
     "supplier": {
-      "description": "One producer of the market: an Atlas process (its activity of the market's product), or, in a consumption mix, the market of the same product in another region (an import).",
+      "description": "One producer of the market: an Atlas process (its activity of the market's product); in a consumption mix, the market of the same product in another region (an import); in a production mix with route shares (statistic), a route without an Atlas process, named by its technology and linked to a proxy or left as a stated gap (ADR 0047).",
       "type": "object",
       "additionalProperties": false,
       "properties": {
         "process": {"description": "An Atlas process id (processes/<id>/).", "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
         "market": {"description": "Region of another market of the same product (imports of a consumption mix).", "$ref": "#/$defs/region"},
-        "technology": {"description": "Label of the supplier's technology (e.g. cryogenic), for the record and for technology markets.", "type": "string"},
+        "gap": {"description": "A route without an Atlas process, left unlinked, and why (the missing process, its issue). Its share stays in the market and is exported as an unlinked exchange (atlas gap): the other shares are never renormalised.", "type": "string", "minLength": 20},
+        "proxy": {
+          "description": "A route without an Atlas process, linked to a stand-in: another Atlas process of the same product (process) or an entry of lci/mappings.yaml technosphere in the market's unit (use), with the reason. Exported linked and marked an estimate (atlas estimate).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reason"],
+          "properties": {
+            "process": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+            "use": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+            "reason": {"type": "string", "minLength": 20}
+          },
+          "oneOf": [{"required": ["process"]}, {"required": ["use"]}]
+        },
+        "technology": {"description": "Label of the supplier's technology or route (e.g. cryogenic, membrane-cell), for the record and for technology markets; in a production mix with route shares, the route its share belongs to (each route once).", "type": "string"},
         "production_volume": {"description": "Weight of the supplier: its production volume (one unit for every supplier of the market).", "allOf": [{"$ref": "#/$defs/sourced_number"}, {"required": ["unit"]}]},
         "share": {"description": "Weight of the supplier as a share of the market (0 to 1); the shares of a market sum to 1.", "allOf": [{"$ref": "#/$defs/sourced_number"}, {"properties": {"value": {"maximum": 1}}}]},
         "transport": {"description": "Transport legs of this supplier only (an import), before the market's distribution.", "type": "array", "items": {"$ref": "#/$defs/leg"}}
       },
-      "oneOf": [{"required": ["process"]}, {"required": ["market"]}]
+      "oneOf": [{"required": ["process"]}, {"required": ["market"]}, {"required": ["gap"]}, {"required": ["proxy"]}],
+      "dependentRequired": {"gap": ["technology", "share"], "proxy": ["technology", "share"]}
     },
     "leg": {
       "description": "One transport leg per kg delivered: the mass carried (including what is lost later) times the distance, linked to a technosphere entry of lci/mappings.yaml in ton kilometer; a mode without a background activity (a pipeline driven by the producer's delivery pressure) names none and is recorded only.",
@@ -73,7 +90,7 @@
         "product": {"$ref": "#/$defs/product"},
         "region": {"$ref": "#/$defs/region"},
         "layer": {
-          "description": "technology: one technology in one region (code suffix :<technology>); production-mix: the producers of the region weighted by production volume; consumption-mix: the production mix plus imports minus exports, from trade data.",
+          "description": "technology: one technology in one region (code suffix :<technology>); production-mix: the producers of the region weighted by production volume, or by the region's route shares (statistic); consumption-mix: the production mix plus imports minus exports, from trade data.",
           "enum": ["technology", "production-mix", "consumption-mix"]
         },
         "technology": {"description": "The one technology of a technology market (required there).", "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
@@ -85,6 +102,18 @@
           "additionalProperties": false,
           "required": ["equals_production", "reason"],
           "properties": {"equals_production": {"type": "boolean"}, "reason": {"type": "string", "minLength": 20}}
+        },
+        "statistic": {
+          "description": "A production mix whose shares are the region's route shares from an open statistic (ADR 0047): what they measure, the year they hold for, and the area the statistic covers when it is not exactly the region. Every supplier then has a technology and a share, cited or calculated, with url and accessed; a route without an Atlas process is a gap or a proxy supplier.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["basis", "year"],
+          "properties": {
+            "basis": {"description": "production: shares of the region's output; capacity: shares of its installed capacity, taken for production.", "enum": ["production", "capacity"]},
+            "year": {"description": "The year the shares hold for (a capacity at 1 January counts for that year).", "type": "integer", "minimum": 1990, "maximum": 2100},
+            "area": {"description": "The area the statistic covers, when it is not exactly the region (e.g. the countries of an association's table, for RER).", "type": "string", "minLength": 10},
+            "note": {"type": "string", "minLength": 10}
+          }
         },
         "trade_source": {"description": "A consumption mix: the trade data its import shares come from (e.g. UN Comtrade, CEPII BACI, with year and licence).", "$ref": "#/$defs/source"},
         "distribution": {"description": "Transport from the producers to the consumer.", "type": "array", "items": {"$ref": "#/$defs/leg"}},

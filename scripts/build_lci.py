@@ -2030,8 +2030,9 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
             identities[identity] = row["code"]
             linker.datasets[row["code"]] = dataset
             linker.rows[row["code"]] = row
-    market_activities, market_entries = build_markets(linker, products, db_name, commit, version, report, public, links)
+    # the proxies first: a market's route may stand on an estimate proxy (ADR 0047)
     check_estimate_proxies(linker, products, library)
+    market_activities, market_entries = build_markets(linker, products, db_name, commit, version, report, public, links)
     #: dataset path -> {exchange key: (pedigree scores, as penalised)} of its estimated exchanges
     penalties: dict[str, dict[str, tuple[list[int] | None, list[int] | None]]] = {}
 
@@ -2310,16 +2311,31 @@ def _market_name(market: mk.Market, product: str) -> str:
     return f"{name} ({market.technology} technology)" if market.technology else name
 
 
+def _market_producers(linker: Linker, market: mk.Market, pid: str) -> list[dict]:
+    """The activities of *pid* that make the market's product (its grade): the current dataset
+    beside a deprecated one, the study's beside a design case's own (ADR 0034)."""
+    found = [r for p, r in linker.producers.get(market.chemical, []) if p == pid and r.get("grade") == market.grade]
+    if len(found) > 1:  # a deprecated dataset beside its successor: the market takes the current one
+        current = [r for r in found if not r.get("deprecated")]
+        found = current if len(current) == 1 else found
+    if len(found) > 1:  # a design case's own dataset beside the study's: the study's (ADR 0034)
+        study = [r for r in found if not r.get("design_case")]
+        found = study if len(study) == 1 else found
+    return found
+
+
 def build_markets(linker: Linker, products: reg.Registry, db_name: str, commit: str | None, version: str, report: Report, public: bool, links: list[dict]) -> tuple[list[Activity], list[dict]]:
     """The market activities (markets.py) and an entry per market for datapackage.json. A market
     is ``planned`` (not exported, with its reason), ``withheld`` (a supplier is not in a public
-    build) or ``exported``. Registers the exported rows in *linker* (``market_rows``)."""
+    build) or ``exported``. Registers the exported rows in *linker* (``market_rows``). Every entry
+    carries ``coverage`` (ADR 0047): the share of the region's production covered by Atlas
+    processes, by proxies and by gaps, for a production mix with route shares."""
     entries: dict[str, dict] = {}
     pending: dict[str, tuple[mk.Market, list[dict | None]]] = {}
     for market in linker.markets:
         entry = {
             "code": market.code, "product": market.product, "chemical": market.chemical, "grade": market.grade, "region": market.region,
-            "layer": market.layer, "technology": market.technology, "path": market.path, "facts": market.facts(),
+            "layer": market.layer, "technology": market.technology, "path": market.path, "facts": market.facts(), "coverage": market.coverage(),
         }
         entries[market.code] = entry
         if market.planned:
@@ -2327,25 +2343,24 @@ def build_markets(linker: Linker, products: reg.Registry, db_name: str, commit: 
             continue
         suppliers: list[dict | None] = []
         withheld = []
+        missing = False
         for supplier in market.suppliers:
-            if "market" in supplier:
-                suppliers.append(None)  # an import: the other market, resolved below
+            if "process" not in supplier:
+                suppliers.append(None)  # an import (the other market, resolved below), or a route without an Atlas process (_route)
                 continue
-            found = [r for pid, r in linker.producers.get(market.chemical, []) if pid == supplier["process"] and r.get("grade") == market.grade]
-            if len(found) > 1:  # a deprecated dataset beside its successor: the market takes the current one
-                current = [r for r in found if not r.get("deprecated")]
-                found = current if len(current) == 1 else found
-            if len(found) > 1:  # a design case's own dataset beside the study's: the study's (ADR 0034)
-                study = [r for r in found if not r.get("design_case")]
-                found = study if len(study) == 1 else found
+            found = _market_producers(linker, market, supplier["process"])
             if len(found) == 1:
                 suppliers.append(found[0])
-            elif found:
+                continue
+            missing = True
+            if found:
                 report.error(f"{market.path} {market.code}", f"supplier {supplier['process']} has {len(found)} activities of {market.product} (several datasets): the market cannot choose")
             elif public:
                 withheld.append(supplier["process"])
             else:
                 report.error(f"{market.path} {market.code}", f"supplier {supplier['process']} exports no activity of {market.product} (is it a product of its LCI dataset, with this grade?)")
+        if missing and not withheld:  # reported: the build fails, and the suppliers no longer match their rows
+            continue
         if withheld:
             entry.update(status="withheld", reason=f"supplier(s) {', '.join(withheld)} not in the public build")
             continue
@@ -2382,33 +2397,131 @@ def build_markets(linker: Linker, products: reg.Registry, db_name: str, commit: 
         for number, supplier in enumerate(market.suppliers):
             if "market" in supplier:
                 suppliers[number] = linker.market_rows[f"market:{market.product}:{supplier['market']}"]
-        activity, notes = _market_activity(linker, market, row, suppliers, report, db_name, commit, version, links)
+        activity, notes, routes = _market_activity(linker, market, row, suppliers, report, db_name, commit, version, links, public)
         if activity is not None:
+            linked = [{"code": s["code"], "share": _number(w)} for s, w in zip(suppliers, market.weights()) if s]
+            # a route's stand-in, an Atlas process, is a supplier too (for the publication of the market); a gap is not
+            linked += [{"code": r["proxy"]["code"], "share": _number(r["share"]), "proxy": r["technology"]} for r in routes if r["covered_by"] == "proxy" and r["proxy"].get("code")]
             entries[code].update(
                 status="exported", name=row["name"], reference_product=row["reference product"], unit=row["unit"], location=row["location"],
-                gross=_number(market.gross()), suppliers=[{"code": s["code"], "share": _number(w)} for s, w in zip(suppliers, market.weights())],
+                gross=_number(market.gross()), suppliers=linked,
                 not_exported=notes, consumption=(market.data.get("consumption") or {"trade_source": market.data.get("trade_source")}),
-                excluded=market.data.get("excluded") or [],
+                excluded=market.data.get("excluded") or [], coverage=market.coverage(routes) if market.statistic else entries[code]["coverage"],
             )
             built.append(activity)
     return sorted(built, key=lambda a: a.row["code"]), [entries[m.code] for m in linker.markets]
 
 
-def _market_activity(linker: Linker, market: mk.Market, row: dict, suppliers: list[dict], report: Report, db_name: str, commit: str | None, version: str, links: list[dict]) -> tuple[Activity | None, list[str]]:
+def _share_note(weight: float, basis: dict) -> str:
+    """A market exchange's comment: its share, then ``(<status>: <source>)`` (lci_activities.MARKET_NOTE)."""
+    where = "; ".join(x for x in (basis.get("locator"), basis.get("url"), f"accessed {basis['accessed']}" if basis.get("accessed") else None) if x)
+    return f"share {weight:.4g} ({basis['status']}: {' '.join(basis['source'].split())}{f' [{where}]' if where else ''})"
+
+
+def _route(linker: Linker, market: mk.Market, row: dict, supplier: dict, weight: float, gross: float, report: Report, links: list[dict], public: bool) -> tuple[dict | None, dict]:
+    """A route of a production mix without an Atlas process (ADR 0047): linked to its proxy and
+    marked an estimate, or exported unlinked (``atlas gap``) with its reason; never dropped and
+    never renormalised over the other routes. Returns the exchange (None when it failed) and the
+    route as resolved, for ``coverage``. A proxy this build cannot use leaves the route a gap."""
+    where = f"{market.path} {market.code}"
+    technology = supplier["technology"]
+    key = f"route:{technology}"
+    exchange = {"amount": _number(weight * gross), "type": "technosphere", "atlas key": key, "comment": _share_note(weight, supplier["share"])}
+    route = {"technology": technology, "share": weight}
+    gap = " ".join(supplier["gap"].split()) if "gap" in supplier else None
+    proxy = supplier.get("proxy")
+    reason = " ".join(proxy["reason"].split()) if proxy else ""
+    if proxy and proxy.get("process"):
+        found = _market_producers(linker, market, proxy["process"])
+        if len(found) == 1:
+            provider = found[0]
+            check = linker.check(market.chemical, market.grade, provider, "supply")
+            exchange.update({
+                **linker._own(provider), "atlas code": provider["code"], "atlas link": "proxy", "atlas check": check["text"],
+                "atlas estimate": f"ESTIMATE (ADR 0047): the route {technology} has no Atlas process; {provider['name']} ({proxy['process']}) stands in for it: {reason}",
+            })
+            links.append(_link(row, key, provider, "proxy", check))
+            route.update(covered_by="proxy", proxy={"process": proxy["process"], "code": provider["code"], "reason": reason})
+            return exchange, route
+        if found:
+            report.error(where, f"route {technology}: proxy {proxy['process']} has {len(found)} activities of {market.product} (several datasets): the market cannot choose")
+            return None, route
+        if not public:
+            report.error(where, f"route {technology}: proxy {proxy['process']} exports no activity of {market.product} (is it a product of its LCI dataset, with this grade?)")
+            return None, route
+        gap = f"its proxy {proxy['process']} is not in the public build ({reason})"
+    elif proxy:
+        use = proxy["use"]
+        if use not in linker.mappings["technosphere"]:
+            report.error(where, f"route {technology}: proxy uses unknown technosphere entry {use!r} (lci/mappings.yaml technosphere)")
+            return None, route
+        try:
+            target = linker.technosphere(use, row["unit"], f"{where} {key}")
+        except BuildError as failure:
+            report.errors.append(str(failure))
+            return None, route
+        estimate = target.pop("_estimate", None)
+        if estimate and linker.mappings["proxies"][estimate]["chemical"] != market.chemical:
+            report.error(where, f"route {technology}: proxy uses the estimate proxy {estimate!r}, which stands for {linker.mappings['proxies'][estimate]['chemical']}, not {market.chemical}")
+            return None, route
+        problem = (linker.refused.get(estimate) or linker.unavailable.get(estimate)) if estimate else None
+        if problem:
+            if estimate in linker.refused:
+                linker.attempted.add(estimate)
+            gap = f"its proxy, the estimate proxy {estimate!r}, cannot be used in this build: {problem}"
+        else:
+            if estimate:
+                linker.proxies_used.add(estimate)
+                exchange["atlas proxy"] = estimate
+            exchange.update({
+                **target,
+                "atlas estimate": f"ESTIMATE (ADR 0047): the route {technology} has no Atlas process; {target['name']} ({use}) stands in for it: {reason}",
+            })
+            route.update(covered_by="proxy", proxy={"use": use, "reason": reason})
+            return exchange, route
+    product = row["reference product"]
+    exchange.update({
+        "name": f"{product[:1].lower()}{product[1:]}, {technology} route (no Atlas process)", "unit": row["unit"],
+        "atlas gap": f"unlinked, no Atlas process of the route {technology}: {gap}",
+    })
+    route.update(covered_by="gap", gap=gap)
+    return exchange, route
+
+
+def _market_activity(linker: Linker, market: mk.Market, row: dict, suppliers: list[dict | None], report: Report, db_name: str, commit: str | None, version: str, links: list[dict], public: bool = False) -> tuple[Activity | None, list[str], list[dict]]:
     where = f"{market.path} {market.code}"
     gross = market.gross()
     exchanges = [{"name": row["name"], "amount": 1.0, "unit": row["unit"], "type": "production", "database": db_name, "reference product": row["reference product"], "location": row["location"]}]
     notes: list[str] = []
     lines_supply = []
+    routes: list[dict] = []
+    unlinked: list[str] = []
+    estimated = 0
     failed = False
     for supplier, weight, provider in zip(market.suppliers, market.weights(), suppliers):
+        if "gap" in supplier or "proxy" in supplier:
+            exchange, route = _route(linker, market, row, supplier, weight, gross, report, links, public)
+            routes.append(route)
+            if exchange is None:
+                failed = True
+                continue
+            exchanges.append(exchange)
+            if route["covered_by"] == "gap":
+                unlinked.append(f"{route['technology']} {weight * 100:.1f} %")
+                lines_supply.append(f"route {route['technology']} (no Atlas process, unlinked) {weight * 100:.1f} %")
+            else:
+                estimated += 1
+                lines_supply.append(f"route {route['technology']} (proxy {exchange['name']}, an estimate) {weight * 100:.1f} %")
+            continue
+        if market.statistic:
+            routes.append({"technology": supplier.get("technology"), "share": weight, "covered_by": "atlas", "process": supplier["process"], "code": provider["code"]})
         kind = "import" if "market" in supplier else "supply"
         check = linker.check(market.chemical, market.grade, provider, kind)
         key = f"supplier:{supplier.get('process') or supplier['market']}"
         basis = supplier.get("share") or supplier["production_volume"]
         exchanges.append({
             "amount": _number(weight * gross), "type": "technosphere", **linker._own(provider), "atlas key": key, "atlas code": provider["code"],
-            "atlas link": kind, "atlas check": check["text"], "comment": f"share {weight:.4g} ({basis['status']}: {' '.join(basis['source'].split())})",
+            "atlas link": kind, "atlas check": check["text"], "comment": _share_note(weight, basis),
         })
         links.append(_link(row, key, provider, kind, check))
         lines_supply.append(f"{provider['name']} | {provider['reference product']} {weight * 100:.1f} %")
@@ -2438,7 +2551,7 @@ def _market_activity(linker: Linker, market: mk.Market, row: dict, suppliers: li
             report.error(where, f"loss {loss['kind']} released as {component!r}, which is neither in lci/mappings.yaml biosphere nor in pass_through")
             failed = True
     if failed:
-        return None, notes
+        return None, notes, routes
     consumption = market.data.get("consumption")
     if consumption:
         statement = f"Consumption: {'equals production' if consumption['equals_production'] else 'differs from production'}: {' '.join(consumption['reason'].split())}"
@@ -2447,10 +2560,11 @@ def _market_activity(linker: Linker, market: mk.Market, row: dict, suppliers: li
     else:
         statement = f"One technology ({market.technology}): chosen explicitly, never the default link of an input."
     lines = [
-        f"ChemE-as-Code Process Atlas market {market.code}: {mk.LAYERS[market.layer]} ({market.path}, docs/markets.md).",
+        f"ChemE-as-Code Process Atlas market {market.code}: {mk.ROUTE_SHARES if market.statistic else mk.LAYERS[market.layer]} ({market.path}, docs/markets.md).",
         f"System model: {SYSTEM_MODELS[linker.model]} ({METHODOLOGY_DOCUMENT}, methodology {METHODOLOGY_VERSION}).",
         f"1 {row['unit']} of {row['reference product']} delivered in {row['location']}; {_number(gross):g} {row['unit']} taken from the suppliers (losses on the way).",
         "Suppliers: " + "; ".join(lines_supply) + ".",
+        *([_coverage_line(market, routes)] if market.statistic else []),
         statement,
         "Every share, volume, distance and loss has its status (cited, calculated, assumed) and source in datapackage.json (markets) and the market file.",
     ]
@@ -2465,7 +2579,28 @@ def _market_activity(linker: Linker, market: mk.Market, row: dict, suppliers: li
         "production amount": 1, "comment": comment, "atlas market": market.code, "atlas layer": market.layer,
         "atlas system model": linker.model, "atlas methodology version": METHODOLOGY_VERSION,
     }
-    return Activity(row, comment, metadata, exchanges), notes
+    if market.statistic:
+        coverage = market.coverage(routes)
+        metadata["atlas coverage"] = f"atlas {coverage['atlas']:.4g}, proxy {coverage['proxy']:.4g}, gap {coverage['gap']:.4g} ({market.statistic['basis']} {market.statistic['year']})"
+    if unlinked:
+        metadata["atlas gaps"] = len(unlinked)
+        metadata["atlas preliminary"] = True
+    if estimated:
+        metadata["atlas estimates"] = estimated
+    return Activity(row, comment, metadata, exchanges), notes, routes
+
+
+def _coverage_line(market: mk.Market, routes: list[dict]) -> str:
+    """The market comment's statement of its route shares and what covers them (ADR 0047)."""
+    statistic, coverage = market.statistic, market.coverage(routes)
+    area = f", covering {' '.join(statistic['area'].split())}" if statistic.get("area") else ""
+    gaps = [f"{r['technology']} {r['share'] * 100:.1f} %" for r in routes if r["covered_by"] == "gap"]
+    return (
+        f"Route shares of the region's {statistic['basis']} in {statistic['year']}{area}, from an open statistic (ADR 0047): "
+        f"Atlas processes {coverage['atlas'] * 100:.1f} %, proxies {coverage['proxy'] * 100:.1f} %, gaps {coverage['gap'] * 100:.1f} %"
+        + (f" ({'; '.join(gaps)}: exported unlinked, not renormalised over the other routes)" if gaps else "")
+        + ". A supplier is the Atlas design as built, not a plant of the region; its background follows install(location=...)."
+    )
 
 
 def _leg(linker: Linker, market: mk.Market, leg: dict, mass: float, key: str, exchanges: list[dict], notes: list[str], report: Report) -> bool:
@@ -2708,6 +2843,30 @@ def _datasets(package: dict) -> dict[tuple[str, str], dict]:
     return {(p["id"], d["id"]): d for p in package.get("processes", []) for d in p.get("datasets", [])}
 
 
+def _coverage_of(entry: dict | None) -> dict | None:
+    """A market's ``{atlas, proxy, gap}`` shares (ADR 0047), None without route shares."""
+    coverage = (entry or {}).get("coverage") or {}
+    return {k: coverage.get(k) for k in mk.COVERED_BY} if coverage.get("statistic") else None
+
+
+def market_changes(old_package: dict, package: dict) -> list[dict]:
+    """Per market whose status or coverage changed: the share of production covered by Atlas
+    processes, by proxies and by gaps before and after (ADR 0047). A build before ADR 0047 has no
+    coverage: its markets count as without route shares."""
+    before = {m["code"]: m for m in old_package.get("markets") or []}
+    after = {m["code"]: m for m in package.get("markets") or []}
+    found = []
+    for code in sorted(before.keys() | after.keys()):
+        a, b = before.get(code), after.get(code)
+        status = [(a or {}).get("status"), (b or {}).get("status")]
+        coverage = [_coverage_of(a), _coverage_of(b)]
+        if a is None or b is None or status[0] != status[1] or coverage[0] != coverage[1]:
+            change = "added" if a is None else "removed" if b is None else "changed"
+            statistic = ((b or a).get("coverage") or {}).get("statistic")
+            found.append({"code": code, "change": change, "status": status, "coverage": coverage, "statistic": statistic})
+    return found
+
+
 def change_report(previous: Path, package: dict, workbook: Path) -> dict:
     """What changed since the build in *previous* (a folder holding ``lci/`` or the ``lci/``
     folder itself), per dataset and per activity, at exchange level."""
@@ -2759,6 +2918,7 @@ def change_report(previous: Path, package: dict, workbook: Path) -> dict:
                "system_model": package["system_model"]["id"], "methodology_version": package["system_model"]["methodology"]["version"]},
         "impact": reference_impacts.compare(old, new, old_package.get("name"), package["name"], datasets),
         "datasets": datasets,
+        "markets": market_changes(old_package, package),
         "activities": {"added": sorted(new.keys() - old.keys()), "removed": sorted(old.keys() - new.keys()), "changed": changed},
     }
 
@@ -2788,6 +2948,18 @@ def changes_markdown(changes: dict) -> str:
             note.append("allocation shares changed")
         lines.append(f"| {d['process']} | {d['dataset']} | {d['status']} | {d['version'][0] or '-'} -> {d['version'][1] or '-'} | {'; '.join(note)} |")
     lines += ["", *reference_impacts.markdown(changes)]
+    if changes.get("markets"):
+        def shares(coverage: dict | None) -> str:
+            return "no route shares" if coverage is None else ", ".join(f"{k} {coverage[k] * 100:.1f} %" for k in mk.COVERED_BY)
+
+        lines += [
+            "## Markets", "",
+            "Share of the region's production covered by Atlas processes, proxies and gaps (ADR 0047).", "",
+            "| market | change | status | coverage before | coverage after |", "|---|---|---|---|---|",
+        ]
+        for m in changes["markets"]:
+            lines.append(f"| `{m['code']}` | {m['change']} | {m['status'][0] or '-'} -> {m['status'][1] or '-'} | {shares(m['coverage'][0])} | {shares(m['coverage'][1])} |")
+        lines.append("")
     activities = changes["activities"]
     lines += ["## Activities", ""]
     for what in ("added", "removed"):
@@ -3030,8 +3202,18 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     ]
     if built.markets:
         variant_caveats.append(
-            "Markets (code market:*) mix the Atlas's own producers of a product, not the region's actual production; most of their "
+            "Markets (code market:*) without route shares mix the Atlas's own producers of a product, not the region's actual production; most of their "
             "distances and losses are ASSUMED screening values (datapackage.json markets, docs/markets.md)."
+        )
+    mixes = [e for e in built.market_entries if e["status"] == "exported" and (e.get("coverage") or {}).get("statistic")]
+    if mixes:
+        uncovered = [e["code"] for e in mixes if e["coverage"]["gap"] > 0 or e["coverage"]["proxy"] > 0]
+        variant_caveats.append(
+            f"PRODUCTION MIXES: {len(mixes)} market(s) weight the region's routes by shares from an open statistic (ADR 0047; datapackage.json "
+            "markets[].coverage: the share covered by Atlas processes, by proxies and by gaps). A route without an Atlas process is linked to a "
+            "proxy (an estimate) or exported unlinked (a gap): it is never renormalised over the other routes, so a gap counts no burden"
+            + (f": {', '.join(uncovered)}." if uncovered else ".")
+            + " A supplier is the Atlas design as built, not a plant of the region."
         )
     gaps_by_process: dict[str, list[dict]] = {}
     for gap in report.gaps:
@@ -3121,6 +3303,7 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     for entry in process_entries:
         if entry["factors_status"] == "placeholder":
             caveats.append(f"{entry['id']}: the study's characterisation factors are placeholders (example: true); the LCI carries no factors, but its plantcode results are not meaningful numbers.")
+    coverage = {e["code"]: e["coverage"] for e in built.market_entries if (e.get("coverage") or {}).get("statistic")}
     index = {
         "schema": INDEX_SCHEMA,
         "version": version,
@@ -3133,7 +3316,15 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
         "system_model": model,
         "methodology_version": METHODOLOGY_VERSION,
         "processes": {e["id"]: [{"code": a["code"], "name": a["name"], "reference_product": a["reference_product"], "unit": a["unit"], **({"preliminary": True} if e["preliminary"] else {}), **({"estimated": True} if e["estimated"] else {})} for a in e["activities"]] for e in process_entries},
-        "markets": [{"code": m.row["code"], "name": m.row["name"], "reference_product": m.row["reference product"], "unit": m.row["unit"], "location": m.row["location"]} for m in built.markets],
+        "markets": [
+            {
+                "code": m.row["code"], "name": m.row["name"], "reference_product": m.row["reference product"], "unit": m.row["unit"], "location": m.row["location"],
+                # ADR 0047: a production mix with route shares, and what covers them
+                **({"coverage": {k: coverage[m.row["code"]][k] for k in mk.COVERED_BY}} if coverage.get(m.row["code"]) else {}),
+                **({"preliminary": True} if m.metadata.get("atlas gaps") else {}),
+            }
+            for m in built.markets
+        ],
         "gaps": {pid: len(found) for pid, found in gaps_by_process.items()},
         "preliminary": preliminary,
         # ADR 0039: the processes with exchanges linked to an estimate proxy, and how many
@@ -3176,6 +3367,14 @@ def main(argv: list[str] | None = None) -> int:
         print(f"lci: {count} activit{'y' if count == 1 else 'ies'} from {len(index['processes'])} process(es), {markets} market(s) -> {args.out / 'lci'}")
         if report.gaps:
             print(f"lci: {len(report.gaps)} mapping gap(s) in {len(index['gaps'])} preliminary process(es), exported unlinked -> {args.out / 'lci' / 'gaps.json'}")
+        mixes = [m for m in index.get("markets", []) if m.get("coverage")]
+        if mixes:
+            products = len({m["code"].split(":")[1] for m in mixes})
+            partial = [m for m in mixes if m["coverage"]["atlas"] < 1 - mk.SHARE_TOLERANCE]
+            print(
+                f"lci: {len(mixes)} production mix(es) with route shares for {products} product(s); {len(partial)} not fully covered by Atlas processes "
+                f"(proxies or gaps, datapackage.json markets[].coverage)"
+            )
     return 1 if failed else 0
 
 

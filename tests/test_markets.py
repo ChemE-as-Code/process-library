@@ -50,7 +50,9 @@ def _asu_library(tmp: Path, user: bool = True) -> Path:
         shutil.copy(ASU / name, library / "processes" / "asu-1" / "lca")
     shutil.copytree(KIT / "chemicals", library / "chemicals")
     # the markets of ASU-1's products only: the fixture library has no other supplier
-    shutil.copytree(KIT / "markets", library / "markets", ignore=shutil.ignore_patterns("water.yaml", "ammonia.yaml"))
+    (library / "markets").mkdir()
+    for name in ("argon.yaml", "nitrogen.yaml", "oxygen.yaml"):
+        shutil.copy(KIT / "markets" / name, library / "markets")
     if user:
         shutil.copytree(FIXTURES / "lin-user", library / "processes" / "fixture-lin-user")
     return library
