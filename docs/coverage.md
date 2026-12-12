@@ -276,12 +276,44 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 165 | `tromethamine-hydrochloride` | Tromethamine hydrochloride (Tris hydrochloride) from tris base and hydrochloric acid | nitrogen-organics | n/a | n/a | - | - | 2 | tris-hydrochloride-1 (T2) |
 | 166 | `vitamin-b12` | Vitamin B12 (cyanocobalamin by aerobic fermentation) | bio-based-chemicals | n/a | n/a | - | - | 2 | cyanocobalamin-1 (T2) |
 | 167 | `methionine` | DL-Methionine (feed-grade, hydantoin route; MHA a variant) | nitrogen-organics | n/a, to be sourced | n/a | hydantoin, mha | - | 2 | dl-methionine-1 (T2) |
-| 168 | `p-xylene` | p-Xylene and o-xylene from mixed xylenes (xylene loop) | aromatics | n/a, to be sourced | n/a | adsorption, crystallisation | terephthalic-acid, phthalic-anhydride | 2 | p-xylene-1 (T2) |
+| 168 | `methanethiol` | Methyl mercaptan (methanethiol) from methanol and hydrogen sulfide | sulfur-organics | n/a, to be sourced | n/a | - | methionine | 2 | methanethiol-1 (T2) |
+| 169 | `p-xylene` | p-Xylene and o-xylene from mixed xylenes (xylene loop) | aromatics | n/a, to be sourced | n/a | adsorption, crystallisation | terephthalic-acid, phthalic-anhydride | 2 | p-xylene-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
 `iea-ghr-2023` IEA, Global Hydrogen Review 2023; `iea-petchem-2018` IEA, The Future of
 Petrochemicals (2018). The full source list is in `coverage.yaml`.
+
+## Supply-chain gaps
+
+The ranked list asks which products matter most in the world. A second question is which
+products the library itself is missing: chemicals that library processes take in but no library
+process makes. Each such input links to the background or to a proxy, so its supply chain is
+outside the Atlas, and the Atlas graph has a loose end there. Closing those gaps makes the
+existing processes more complete before the library grows in breadth, and it is the first step
+of the open background ([Background data](background.md), section 3.1).
+
+**Finding them.** A gap is a registry chemical named in `chemistry.inputs` of at least one
+`process.yaml` and in `chemistry.outputs` of none (grades are compared by their substance). On
+`main` at 2026-12-11 there were 120. The list is derived from the library's own files only.
+
+**Ranking them.** The triage of 2026-12-12 set priority labels on the issues of 38 of these gaps
+(existing candidate issues relabelled, missing ones opened), by what the inputs' notes in
+`process.yaml` say about their amount and role:
+
+| priority | criterion | examples (2026-12-12) |
+|---|---|---|
+| **P1** | main feed of a library process in a large-volume value chain, of the order of 0.3 kg or more per kg of the consumer's product; or a gap that an existing process can close cheaply | p- and o-xylene (terephthalic acid, phthalic anhydride), acrolein and methyl mercaptan (methionine), n-butanal (made inside 2-ethylhexanol-1) |
+| **P2** | a material share of a consumer, a main feed of a small-volume product (for example a pharmaceutical), a comonomer of a bulk polymer, or a reagent several processes share | chloroacetic acid, benzoic acid, isobutylbenzene, sodium methoxide, 1-butene, isophthalic acid |
+| **P3** | a make-up, catalyst, solvent or auxiliary input of small mass (of the order of 1 % or less of the consumer's product), or a registry chemical no process uses yet; a Tier-0 estimate is usually enough | chlorobenzene (solvent make-up of mdi-1), zinc chloride, sulfolane, cyclohexane |
+
+The criteria are a working rule, not a calculation: a small mass with a large impact per kg (a
+platinum group metal, a fluorinated reagent) can justify a higher priority, and the issue says so
+when it does. A gap is closed by the cheapest form that serves its consumers: a separate dataset
+of a stream an existing process already makes, a Tier-0 estimate, or a new process.
+
+**Rules.** In the repository, a gap and its priority are justified by the library's own files
+(the consumers and their amounts) and by open sources, never by a licensed database.
 
 ## Keeping it current
 

@@ -1,0 +1,807 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Methyl mercaptan from methanol and hydrogen sulfide, with the H2S made on site from hydrogen and
+# molten sulfur (DESIGN.md D-001). Where the values come from:
+# - the feeds' flows, temperatures, pressures and compositions are design choices (D-002 to
+#   D-004), ASSUMED;
+# - the H2S reactor R-101 (molten sulfur, outside DWSIM) is solved by `cheme process propagate
+#   --fill` from its conversion (D-004); its outlet temperature and pressure are ASSUMED;
+# - every other stream and duty is calculated by `cheme process simulate --fill` (DWSIM,
+#   Peng-Robinson, D-011): an unqualified model of a polar, sulfur-bearing mixture, a concept
+#   balance and not validated data.
+schema: cheme/process/v1
+kind: flowsheet
+title: Methyl mercaptan from methanol and hydrogen sulfide (H2S from hydrogen and sulfur), 50 kt/a
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference: {state: ideal_gas, temperature: 298.15}
+cases:
+  - {id: design, description: "Design case: about 6.3 t/h methyl mercaptan, H2S/methanol about 1.8 at the reactor, 95 % methanol conversion per pass (D-002, D-005)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: SULF, title: "Molten sulfur (sulfur-recovery-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: H2F, title: "Hydrogen 99.9 mol% (hydrogen-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: MEOHF, title: "Methanol grade AA (methanol-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: k101, direction: out, kind: energy}, {id: k201, direction: out, kind: energy}, {id: p201, direction: out, kind: energy}, {id: p202, direction: out, kind: energy}]
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-010"}
+      supply_temperature: {value: 420.8, provenance: assumed, source: "saturation at 450 kPa(a), D-010"}
+      min_approach: {value: 10, provenance: assumed, source: D-010}
+    ports: [{id: c301, direction: out, kind: energy}, {id: c302, direction: out, kind: energy}, {id: c303, direction: out, kind: energy}, {id: c304, direction: out, kind: energy}]
+products:
+  - {id: MESH, title: "Methyl mercaptan to the MMP plant (dl-methionine-1)", category: product, ports: [{id: in, direction: in}]}
+  - {id: DMSP, title: "Dimethyl sulfide (by-product, sold)", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: PURGE, title: "Loop purge gas (acid gas) to the site's sulfur recovery", category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: WW, title: Process water to wastewater treatment, category: wastewater, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-010"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-010"}
+      min_approach: {value: 5, provenance: assumed, source: D-010}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: r201, direction: in, kind: energy}
+      - {id: e202, direction: in, kind: energy}
+      - {id: c302, direction: in, kind: energy}
+      - {id: e301, direction: in, kind: energy}
+      - {id: c303, direction: in, kind: energy}
+      - {id: c304, direction: in, kind: energy}
+  - id: CHW
+    title: Chilled water return
+    category: utility
+    utility:
+      kind: refrigerant
+      supply_temperature: {value: 279.15, provenance: assumed, source: "design basis, D-010: the site chiller's 6 C supply (processes/utility-chiller); US 5,866,721 A cools its second condenser stage with water at about 5 C"}
+      return_temperature: {value: 285.15, provenance: assumed, source: "design basis, D-010: the site chiller's 12 C return (processes/utility-chiller)"}
+      min_approach: {value: 5, provenance: assumed, source: D-010}
+    ports:
+      - {id: e203, direction: in, kind: energy}
+      - {id: c301, direction: in, kind: energy}
+
+blocks:
+  - id: HSY
+    title: H2S synthesis (hydrogen through molten sulfur)
+    class: ReactingChemicals
+    ports:
+      - {id: sulf, direction: in}
+      - {id: h2, direction: in}
+      - {id: h2s, direction: out}
+      - {id: cw, direction: out, kind: energy}
+  - id: RXN
+    title: Feed preparation and mercaptan synthesis
+    class: ReactingChemicals
+    ports:
+      - {id: h2s, direction: in}
+      - {id: rec, direction: in}
+      - {id: meoh, direction: in}
+      - {id: meohrec, direction: in}
+      - {id: eff, direction: out}
+      - {id: power1, direction: in, kind: energy}
+      - {id: power3, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: REC
+    title: Condensation, gas recycle and purge
+    class: SeparatingByThermalProcess
+    ports:
+      - {id: eff, direction: in}
+      - {id: c301v, direction: in}
+      - {id: rec, direction: out}
+      - {id: liq, direction: out}
+      - {id: purge, direction: out}
+      - {id: power2, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: chw, direction: out, kind: energy}
+  - id: DIS
+    title: H2S stripping and distillation (mercaptan, DMS, methanol/water)
+    class: Distilling
+    ports:
+      - {id: liq, direction: in}
+      - {id: c301v, direction: out}
+      - {id: mesh, direction: out}
+      - {id: dms, direction: out}
+      - {id: meohrec, direction: out}
+      - {id: ww, direction: out}
+      - {id: power4, direction: in, kind: energy}
+      - {id: lps1, direction: in, kind: energy}
+      - {id: lps2, direction: in, kind: energy}
+      - {id: lps3, direction: in, kind: energy}
+      - {id: lps4, direction: in, kind: energy}
+      - {id: chw, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: cw4, direction: out, kind: energy}
+      - {id: cw5, direction: out, kind: energy}
+
+steps:
+  # ---- HSY (D-004): one conversion step for the CoMo tubes in the sulfur melt, the sulfur
+  # evaporated by the reaction heat and refluxed, and the product-gas cooler that condenses the
+  # excess sulfur back into the melt; the heat leaves through a pressurised warm-water circuit to
+  # cooling water. Solved by propagate (excluded from DWSIM: no property model of the route
+  # covers molten sulfur, D-011).
+  - id: R101
+    block: HSY
+    title: H2S reactor (CoMo tubes in molten sulfur, sulfur condenser)
+    class: ReactingChemicals
+    reactions: [HS]
+    reactor: conversion
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: sulf, direction: in, delegates: sulf}
+      - {id: h2, direction: in, delegates: h2}
+      - {id: out, direction: out, delegates: h2s}
+      - {id: q, direction: out, kind: energy, delegates: cw}
+  # ---- RXN (D-005, D-006)
+  - id: K101
+    block: RXN
+    title: Make-up H2S compressor
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in, delegates: h2s}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power1}
+  - id: M201
+    block: RXN
+    title: Make-up and recycle gas junction
+    class: Mixing
+    ports:
+      - {id: fresh, direction: in}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: out, direction: out}
+  - id: M202
+    block: RXN
+    title: Methanol feed drum (fresh + recycle methanol)
+    class: Mixing
+    links: [{target: equipment, ref: V-201}]
+    ports:
+      - {id: fresh, direction: in, delegates: meoh}
+      - {id: rec, direction: in, delegates: meohrec}
+      - {id: out, direction: out}
+  - id: P201
+    block: RXN
+    title: Methanol feed pump
+    class: Pumping
+    links: [{target: equipment, ref: P-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power3}
+  - id: M203
+    block: RXN
+    title: Methanol injection into the H2S gas
+    class: Mixing
+    ports:
+      - {id: gas, direction: in}
+      - {id: meoh, direction: in}
+      - {id: out, direction: out}
+  - id: E201
+    block: RXN
+    title: Feed / effluent exchanger (feed vaporised and heated to 170 C)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: cold_in, direction: in}
+      - {id: cold_out, direction: out}
+      - {id: hot_in, direction: in}
+      - {id: hot_out, direction: out, delegates: eff}
+  # Multitubular reactor, the tubes filled with caesium tungstate on alumina and cooled by a salt
+  # bath (D-006): one conversion reactor at a fixed outlet temperature; the heat removed by the
+  # salt circuit goes to cooling water at this stage (D-006).
+  - id: R201
+    block: RXN
+    title: Methyl mercaptan reactor (Cs2WO4/Al2O3, salt-cooled tubes)
+    class: ReactingChemicals
+    reactions: [MT, DMSF, DMEF, CO2F, DMET, COSF]
+    reactor: conversion
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q, direction: out, kind: energy, delegates: cw}
+  # ---- REC (D-007)
+  - id: E202
+    block: REC
+    title: Reactor effluent cooler (first condensation stage)
+    class: Cooling
+    links: [{target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in, delegates: eff}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: E203
+    block: REC
+    title: Effluent chiller (second condensation stage, 25 C)
+    class: Cooling
+    links: [{target: equipment, ref: E-203}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: chw, direction: out, kind: energy, delegates: chw}
+  - id: V201
+    block: REC
+    title: Condensate separator
+    class: SeparatingByFlash
+    links: [{target: equipment, ref: V-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vapour, direction: out}
+      - {id: liquid, direction: out, delegates: liq}
+  - id: M204
+    block: REC
+    title: Residual gas and stripper overhead junction
+    class: Mixing
+    ports:
+      - {id: v201, direction: in}
+      - {id: c301, direction: in, delegates: c301v}
+      - {id: out, direction: out}
+  - id: SPL201
+    block: REC
+    title: Loop purge split
+    class: SplittingMaterial
+    split: {purge: 0.03}
+    ports:
+      - {id: in, direction: in}
+      - {id: rec, direction: out}
+      - {id: purge, direction: out, delegates: purge}
+  - id: K201
+    block: REC
+    title: Recycle gas compressor
+    class: Compressing
+    links: [{target: equipment, ref: K-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: rec}
+      - {id: power, direction: in, kind: energy, delegates: power2}
+  # ---- DIS (D-008)
+  - id: P202
+    block: DIS
+    title: Stripper feed pump
+    class: Pumping
+    links: [{target: equipment, ref: P-202}]
+    ports:
+      - {id: in, direction: in, delegates: liq}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power4}
+  - id: C301
+    block: DIS
+    title: H2S stripper (partial condenser on chilled water)
+    class: Distilling
+    links: [{target: equipment, ref: C-301}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out, delegates: c301v}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: lps1}
+      - {id: cond, direction: out, kind: energy, delegates: chw}
+  - id: C302
+    block: DIS
+    title: Methyl mercaptan column
+    class: Distilling
+    links: [{target: equipment, ref: C-302}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: lps2}
+      - {id: cond, direction: out, kind: energy, delegates: cw2}
+  - id: E301
+    block: DIS
+    title: Methyl mercaptan product cooler
+    class: Cooling
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: mesh}
+      - {id: cw, direction: out, kind: energy, delegates: cw5}
+  - id: C303
+    block: DIS
+    title: Methanol / water column
+    class: Distilling
+    links: [{target: equipment, ref: C-303}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: ww}
+      - {id: reb, direction: in, kind: energy, delegates: lps3}
+      - {id: cond, direction: out, kind: energy, delegates: cw3}
+  - id: C304
+    block: DIS
+    title: Dimethyl sulfide column
+    class: Distilling
+    links: [{target: equipment, ref: C-304}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out, delegates: dms}
+      - {id: bot, direction: out, delegates: meohrec}
+      - {id: reb, direction: in, kind: energy, delegates: lps4}
+      - {id: cond, direction: out, kind: energy, delegates: cw4}
+streams:
+  # ---- HSY
+  - id: S1
+    title: Molten sulfur
+    from: SULF.out
+    to: R101.sulf
+    template: sulfur
+    state:
+      design:
+        pressure: {value: 700, provenance: assumed, source: "D-004: pumped into the melt"}
+        temperature: {value: 413.15, provenance: assumed, source: "D-003: molten sulfur 140 C"}
+        flow: {value: 4384.9, basis: mass, provenance: assumed, source: "D-004: 136.75 kmol/h, the H2S the mercaptan, the DMS and the purge take at about 1.8 mol H2S per mol methanol at the reactor (D-009)"}
+        composition: {basis: mole_fraction, values: {S: 1.0}, provenance: assumed, source: "D-003: taken as pure"}
+  - id: S2
+    title: Hydrogen
+    from: H2F.out
+    to: R101.h2
+    template: hydrogen
+    state:
+      design:
+        pressure: {value: 700, provenance: assumed, source: "D-003: hydrogen-1 delivers 2850 kPa(a), let down to the reactor"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-003"}
+        flow: {value: 276.24, basis: mass, provenance: assumed, source: "D-004: 1.002 mol H2 per mol sulfur fed (137.02 kmol/h)"}
+        composition: {basis: mole_fraction, values: {H2: 1.0}, provenance: assumed, source: "D-003: 99.9 mol% taken as pure"}
+  - id: S3
+    title: Make-up H2S
+    from: R101.out
+    to: K101.in
+    template: process
+    state:
+      design:
+        pressure: {value: 650, provenance: assumed, source: "D-004: 0.5-10 bar (US 8,021,624 B2)"}
+        temperature: {value: 413.15, provenance: assumed, source: "D-004: after the sulfur condenser, above the sulfur's melting point"}
+        flow: {value: 4661.14, provenance: calculated, source: 'cheme process propagate: reactor R101 from S1 S2', fingerprint: 2974fafa26f26b68}
+        composition: {basis: mole_fraction, values: {S: 0.0, H2: 0.0019957, H2S: 0.998004}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S1 S2', fingerprint: 4518ff9fab81b0b8}
+  - id: Q1
+    title: R-101 heat to cooling water (warm-water circuit)
+    kind: energy
+    from: R101.q
+    to: CW.r101
+    state:
+      design:
+        duty: {value: 793.124, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S1 S2 S3', fingerprint: 210b2bf87ac2cdea}
+  # ---- RXN
+  - id: S4
+    title: Make-up H2S, compressed
+    from: K101.out
+    to: M201.fresh
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {S: 0.0, H2: 0.0019957, H2S: 0.998004}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S3', fingerprint: 711fb9eee1c8ca99}
+        flow: {value: 4661.14, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S3', fingerprint: 711fb9eee1c8ca99}
+        pressure: {value: 1150.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        temperature: {value: 490.278, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: P1
+    title: K-101 power
+    kind: energy
+    from: POWER.k101
+    to: K101.power
+    state:
+      design:
+        duty: {value: 109.532, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S5
+    title: Recycle gas, compressed
+    from: K201.out
+    to: M201.rec
+    template: process
+    state:
+      design:
+        temperature: {value: 284.099, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 1150.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 5715.23, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.000202702, H2S: 0.699783, MESH: 0.118196, H2O: 0.0043518, DMS: 0.000827117, DME: 0.0226366, CO2: 0.00352459, COS: 0.0211098, H2: 0.129368, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S6
+    title: H2S feed gas
+    from: M201.out
+    to: M203.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 294.247, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 1150.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 10376.4, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.000114085, H2S: 0.83016, MESH: 0.0665232, H2O: 0.00244929, DMS: 0.000465518, DME: 0.0127403, CO2: 0.0019824, COS: 0.0118808, H2: 0.0736841, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S7
+    title: Fresh methanol
+    from: MEOHF.out
+    to: M202.fresh
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-003: from storage"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        flow: {value: 4340.0, basis: mass, provenance: assumed, source: "D-002: 135.4 kmol/h, sized for about 6.25 t/h mercaptan"}
+        composition: {basis: mole_fraction, values: {MEOH: 1.0}, provenance: assumed, source: "D-003: grade AA taken as pure"}
+  - id: S8
+    title: Methanol to the feed pump
+    from: M202.out
+    to: P201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 301.396, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 140.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 4629.01, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.999694, H2S: 1.35746e-31, MESH: 6.09489e-10, H2O: 0.000274353, DMS: 3.12614e-05, DME: 3.84135e-24, CO2: 7.13454e-67, COS: 4.59336e-30, H2: 4.12248e-105, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S9
+    title: Methanol, pumped
+    from: P201.out
+    to: M203.meoh
+    template: process
+    state:
+      design:
+        temperature: {value: 301.711, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 1300.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 4629.01, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.999694, H2S: 1.35746e-31, MESH: 6.09489e-10, H2O: 0.000274353, DMS: 3.12614e-05, DME: 3.84135e-24, CO2: 7.13454e-67, COS: 4.59336e-30, H2: 4.12248e-105, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: P3
+    title: P-201 power
+    kind: energy
+    from: POWER.p201
+    to: P201.power
+    state:
+      design:
+        duty: {value: 3.07371, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S10
+    title: Reactor feed (two-phase)
+    from: M203.out
+    to: E201.cold_in
+    template: process
+    state:
+      design:
+        temperature: {value: 323.3, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 1150.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 15005.4, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.315504, H2S: 0.568226, MESH: 0.0455336, H2O: 0.00176305, DMS: 0.000328501, DME: 0.00872048, CO2: 0.00135691, COS: 0.00813214, H2: 0.0504351, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S11
+    title: Reactor feed, vaporised and heated
+    from: E201.cold_out
+    to: R201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 443.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 1100.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 15005.4, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.315504, H2S: 0.568226, MESH: 0.0455336, H2O: 0.00176305, DMS: 0.000328501, DME: 0.00872048, CO2: 0.00135691, COS: 0.00813214, H2: 0.0504351, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S12
+    title: Reactor effluent
+    from: R201.out
+    to: E201.hot_in
+    template: process
+    state:
+      design:
+        temperature: {value: 633.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 1050.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 15005.4, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.0201232, H2S: 0.278046, MESH: 0.330484, H2O: 0.296212, DMS: 0.0049002, DME: 0.00908757, CO2: 0.001399, COS: 0.00839807, H2: 0.0513498, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: Q3
+    title: R-201 heat (salt circuit) to cooling water
+    kind: energy
+    from: R201.q
+    to: CW.r201
+    state:
+      design:
+        duty: {value: 375.369, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S29
+    title: Reactor effluent after the feed / effluent exchanger
+    from: E201.hot_out
+    to: E202.in
+    template: process
+    state:
+      design:
+        temperature: {value: 386.618, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 1000.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 15005.4, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.0201232, H2S: 0.278046, MESH: 0.330484, H2O: 0.296212, DMS: 0.0049002, DME: 0.00908757, CO2: 0.001399, COS: 0.00839807, H2: 0.0513498, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  # ---- REC
+  - id: S13
+    title: Effluent, cooled
+    from: E202.out
+    to: E203.in
+    template: process
+    state:
+      design:
+        temperature: {value: 318.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 950.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 15005.4, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.0201232, H2S: 0.278046, MESH: 0.330484, H2O: 0.296212, DMS: 0.0049002, DME: 0.00908757, CO2: 0.001399, COS: 0.00839807, H2: 0.0513498, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: Q4
+    title: E-202 duty
+    kind: energy
+    from: E202.cw
+    to: CW.e202
+    state:
+      design:
+        duty: {value: 1588.17, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S14
+    title: Effluent, chilled
+    from: E203.out
+    to: V201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 900.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 15005.4, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.0201232, H2S: 0.278046, MESH: 0.330484, H2O: 0.296212, DMS: 0.0049002, DME: 0.00908757, CO2: 0.001399, COS: 0.00839807, H2: 0.0513498, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: Q5
+    title: E-203 duty
+    kind: energy
+    from: E203.chw
+    to: CHW.e203
+    state:
+      design:
+        duty: {value: 624.976, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S15
+    title: Residual gas
+    from: V201.vapour
+    to: M204.v201
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 900.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 3539.61, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.000314576, H2S: 0.615741, MESH: 0.139281, H2O: 0.00675339, DMS: 0.00120738, DME: 0.015261, CO2: 0.00403303, COS: 0.0171381, H2: 0.200271, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S16
+    title: Crude condensate
+    from: V201.liquid
+    to: P202.in
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 900.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 11465.8, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.0269306, H2S: 0.161994, MESH: 0.396193, H2O: 0.395687, DMS: 0.00616927, DME: 0.00696604, CO2: 0.000493793, COS: 0.00539449, H2: 0.000171982, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S30
+    title: Crude condensate to the stripper
+    from: P202.out
+    to: C301.feed
+    template: process
+    state:
+      design:
+        temperature: {value: 298.218, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 1050.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 11465.8, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.0269306, H2S: 0.161994, MESH: 0.396193, H2O: 0.395687, DMS: 0.00616927, DME: 0.00696604, CO2: 0.000493793, COS: 0.00539449, H2: 0.000171982, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: P4
+    title: P-202 power
+    kind: energy
+    from: POWER.p202
+    to: P202.power
+    state:
+      design:
+        duty: {value: 0.869225, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S17
+    title: Loop gas
+    from: M204.out
+    to: SPL201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 275.496, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 900.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 5891.99, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.000202702, H2S: 0.699783, MESH: 0.118196, H2O: 0.0043518, DMS: 0.000827117, DME: 0.0226366, CO2: 0.00352459, COS: 0.0211098, H2: 0.129368, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S18
+    title: Loop purge
+    from: SPL201.purge
+    to: PURGE.in
+    template: process
+    state:
+      design:
+        temperature: {value: 275.496, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 900.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 176.76, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.000202702, H2S: 0.699783, MESH: 0.118196, H2O: 0.0043518, DMS: 0.000827117, DME: 0.0226366, CO2: 0.00352459, COS: 0.0211098, H2: 0.129368, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S19
+    title: Recycle gas to the compressor
+    from: SPL201.rec
+    to: K201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 275.496, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 900.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 5715.23, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.000202702, H2S: 0.699783, MESH: 0.118196, H2O: 0.0043518, DMS: 0.000827117, DME: 0.0226366, CO2: 0.00352459, COS: 0.0211098, H2: 0.129368, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: P2
+    title: K-201 power
+    kind: energy
+    from: POWER.k201
+    to: K201.power
+    state:
+      design:
+        duty: {value: 23.687, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  # ---- DIS
+  - id: S20
+    title: Stripper overhead (H2S)
+    from: C301.top
+    to: M204.c301
+    template: process
+    state:
+      design:
+        temperature: {value: 264.914, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 1000.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 2352.37, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 1.01898e-08, H2S: 0.85211, MESH: 0.08, H2O: 6.19548e-07, DMS: 0.000138167, DME: 0.0360024, CO2: 0.00260359, COS: 0.0283077, H2: 0.000906917, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S21
+    title: Stripped crude
+    from: C301.bot
+    to: C302.feed
+    template: process
+    state:
+      design:
+        temperature: {value: 368.763, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 1020.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 9113.62, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.0332327, H2S: 0.0005, MESH: 0.470185, H2O: 0.488282, DMS: 0.0075806, DME: 0.000171253, CO2: 7.95738e-08, COS: 3.25616e-05, H2: 1.21646e-16, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: Q6
+    title: C-301 reboiler duty
+    kind: energy
+    from: LPS.c301
+    to: C301.reb
+    state:
+      design:
+        duty: {value: 1183.24, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: Q7
+    title: C-301 condenser duty
+    kind: energy
+    from: C301.cond
+    to: CHW.c301
+    state:
+      design:
+        duty: {value: 801.676, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S22
+    title: Methyl mercaptan, distilled
+    from: C302.top
+    to: E301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 319.914, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 400.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 6261.24, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 9.76511e-07, H2S: 0.00106157, MESH: 0.997705, H2O: 9.79688e-13, DMS: 0.0008, DME: 0.000363594, CO2: 1.68946e-07, COS: 6.91328e-05, H2: 2.58272e-16, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S23
+    title: Mercaptan column bottoms
+    from: C302.bot
+    to: C303.feed
+    template: process
+    state:
+      design:
+        temperature: {value: 412.907, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 420.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 2852.39, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.062821, H2S: 1.23536e-17, MESH: 0.0005, H2O: 0.92303, DMS: 0.0136178, DME: 2.25546e-12, CO2: 3.15996e-47, COS: 2.11764e-16, H2: 1.76757e-70, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: Q8
+    title: C-302 reboiler duty
+    kind: energy
+    from: LPS.c302
+    to: C302.reb
+    state:
+      design:
+        duty: {value: 1878.89, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: Q9
+    title: C-302 condenser duty
+    kind: energy
+    from: C302.cond
+    to: CW.c302
+    state:
+      design:
+        duty: {value: 1629.18, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S24
+    title: Methyl mercaptan product
+    from: E301.out
+    to: MESH.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 400.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 6261.24, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 9.76511e-07, H2S: 0.00106157, MESH: 0.997705, H2O: 9.79688e-13, DMS: 0.0008, DME: 0.000363594, CO2: 1.68946e-07, COS: 6.91328e-05, H2: 2.58272e-16, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: Q10
+    title: E-301 duty
+    kind: energy
+    from: E301.cw
+    to: CW.e301
+    state:
+      design:
+        duty: {value: 23.1924, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S25
+    title: Methanol with DMS (C-303 distillate)
+    from: C303.top
+    to: C304.feed
+    template: process
+    state:
+      design:
+        temperature: {value: 338.433, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 150.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 417.278, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.811046, H2S: 1.62186e-16, MESH: 0.0065643, H2O: 0.00356, DMS: 0.178783, DME: 2.9611e-11, CO2: 4.14858e-46, COS: 2.78017e-15, H2: 2.32057e-69, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S26
+    title: Process water
+    from: C303.bot
+    to: WW.in
+    template: process
+    state:
+      design:
+        temperature: {value: 390.868, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 180.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 2435.09, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.00113, H2S: 2.21736e-31, MESH: 2.22569e-14, H2O: 0.99884, DMS: 4.32144e-16, DME: 9.81394e-30, CO2: 5.27243e-61, COS: 8.69036e-32, H2: 1.72773e-94, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: Q11
+    title: C-303 reboiler duty
+    kind: energy
+    from: LPS.c303
+    to: C303.reb
+    state:
+      design:
+        duty: {value: 291.014, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: Q12
+    title: C-303 condenser duty
+    kind: energy
+    from: C303.cond
+    to: CW.c303
+    state:
+      design:
+        duty: {value: 930.029, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S27
+    title: Recycle methanol
+    from: C304.bot
+    to: M202.rec
+    template: process
+    state:
+      design:
+        temperature: {value: 346.022, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 140.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 289.007, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.995052, H2S: 2.17114e-30, MESH: 9.74827e-09, H2O: 0.00438804, DMS: 0.0005, DME: 6.14393e-23, CO2: 1.14111e-65, COS: 7.34671e-29, H2: 6.59357e-104, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: S28
+    title: Dimethyl sulfide by-product
+    from: C304.top
+    to: DMSP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.59, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        pressure: {value: 120.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        flow: {value: 128.271, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.02, H2S: 8.59426e-16, MESH: 0.0347843, H2O: 2.30285e-07, DMS: 0.945223, DME: 1.56909e-10, CO2: 2.19834e-45, COS: 1.47322e-14, H2: 1.22967e-68, S: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: Q13
+    title: C-304 reboiler duty
+    kind: energy
+    from: LPS.c304
+    to: C304.reb
+    state:
+      design:
+        duty: {value: 66.2436, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+  - id: Q14
+    title: C-304 condenser duty
+    kind: energy
+    from: C304.cond
+    to: CW.c304
+    state:
+      design:
+        duty: {value: 67.224, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 460202522488ff01, origin: simulated}
+layout: {bfd: {}, pfd: {}}

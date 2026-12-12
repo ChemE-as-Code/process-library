@@ -133,6 +133,8 @@ NO_REGISTRY_IDENTITY = {
     "lng-terminal-1/feed:INVDRAW": "LNG drawn from the terminal's own tank inventory, not a supply",
     "lng-terminal-1/feed:SHIPVAP": "vapour returned from the carrier the terminal loads, not a supply",
     "maleic-anhydride-1/consumable:vpo-catalyst": CATALYST,
+    "methanethiol-1/consumable:thiolation-catalyst": CATALYST,
+    "methanethiol-1/consumable:h2s-catalyst": CATALYST,
     "monoclonal-antibody-1/consumable:single-use-bioreactor-bags": ARTICLE,
     "monoclonal-antibody-1/consumable:single-use-mixers-and-bags": ARTICLE,
     "monoclonal-antibody-1/consumable:depth-and-sterilising-filters": ARTICLE,

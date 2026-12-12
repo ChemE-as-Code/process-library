@@ -1,0 +1,32 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps
+# with the duties of the simulation run (process/flowsheet.yaml, design case). Design
+# pressures, temperatures, sizes and materials are not set (basic engineering). Wet H2S and
+# mercaptan service: stainless steel or carbon steel with a corrosion allowance, to be chosen.
+# All values ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - {id: r_101, TagName: R-101, type: Reactor, EquipmentDescription: "H2S generator: hydrogen bubbled through molten sulfur over a CoMo catalyst, about 650 kPa(a) (US 8,021,624 B2)",
+     note: "Cooling water 0.79 MW (Q1, core's conversion duty; the patent uses the heat to evaporate sulfur instead). Molten sulfur, H2 and H2S service (D-004, D-016)."}
+  - {id: k_101, TagName: K-101, type: Compressor, EquipmentDescription: "H2S compressor to the reaction loop, 650 to 1150 kPa(a)", note: "110 kW electric (P1), isentropic efficiency 0.75 ASSUMED (D-006)."}
+  - {id: v_201, TagName: V-201, type: Vessel, EquipmentDescription: "Methanol feed drum: fresh methanol and the recovered methanol of C-304", note: "140 kPa(a) (D-006)."}
+  - {id: p_201, TagName: P-201, type: Pump, EquipmentDescription: "Methanol feed pump to the reactor feed, 1300 kPa(a)", note: "3.1 kW electric (P3), efficiency 0.65 ASSUMED."}
+  - {id: e_201, TagName: E-201, type: HeatExchanger, EquipmentDescription: "Feed/effluent exchanger: reactor feed (methanol evaporated into the gas) heated to 170 C against the reactor effluent", note: "2.38 MW recovered (D-006)."}
+  - {id: r_201, TagName: R-201, type: Reactor, EquipmentDescription: "Thiolation reactor: multitubular, caesium tungstate on alumina, 360 C outlet, about 11 bar (US 5,866,721 A, US 8,022,254 B2)",
+     note: "Heat removed by a salt circuit to cooling water, 0.38 MW net of the feed heating (Q3; D-006). Methanol, H2S and mercaptan at 360 C (D-016)."}
+  - {id: e_202, TagName: E-202, type: HeatExchanger, EquipmentDescription: "Reactor effluent cooler to 45 C (first condensation stage)", note: "Cooling water 1.59 MW (Q4) (D-007)."}
+  - {id: e_203, TagName: E-203, type: HeatExchanger, EquipmentDescription: "Reactor effluent chiller to 25 C (second condensation stage)", note: "Chilled water 0.63 MW (Q5) (D-007)."}
+  - {id: v_202, TagName: V-202, type: Vessel, EquipmentDescription: "Condensate separator: H2S-rich gas to the recycle, crude mercaptan with water and methanol to C-301", note: "900 kPa(a), 25 C (D-007)."}
+  - {id: p_202, TagName: P-202, type: Pump, EquipmentDescription: "Stripper feed pump: crude condensate from V-202 to C-301, 900 to 1050 kPa(a)", note: "0.9 kW electric (P4), efficiency 0.65 ASSUMED (D-008)."}
+  - {id: k_201, TagName: K-201, type: Compressor, EquipmentDescription: "Recycle gas compressor, 900 to 1150 kPa(a), after the 3 % purge", note: "24 kW electric (P2), isentropic efficiency 0.75 ASSUMED (D-007)."}
+  - {id: c_301, TagName: C-301, type: Column, EquipmentDescription: "H2S stripper: dissolved H2S and lights overhead through a partial condenser to the recycle",
+     note: "1000/1020 kPa(a), fed by P-202; LP steam reboiler 1.18 MW (Q6), chilled-water partial condenser 0.80 MW (Q7) with the overhead at its dew point of about 293 K; shortcut model (D-008)."}
+  - {id: c_302, TagName: C-302, type: Column, EquipmentDescription: "Methyl mercaptan column: product overhead, water, methanol and DMS to C-303",
+     note: "400/420 kPa(a); LP steam reboiler 1.88 MW (Q8), condenser 1.63 MW (Q9, cooling water); shortcut model, about 28 theoretical stages (D-008)."}
+  - {id: e_301, TagName: E-301, type: HeatExchanger, EquipmentDescription: "Product cooler to 40 C", note: "Cooling water 23 kW (Q10)."}
+  - {id: c_303, TagName: C-303, type: Column, EquipmentDescription: "Methanol/water column: water to wastewater, methanol and DMS overhead to C-304",
+     note: "150/180 kPa(a); LP steam reboiler 0.29 MW (Q11), condenser 0.93 MW (Q12, cooling water); shortcut model (D-008)."}
+  - {id: c_304, TagName: C-304, type: Column, EquipmentDescription: "DMS column: DMS overhead as by-product, methanol bottoms back to V-201",
+     note: "120/140 kPa(a); LP steam reboiler 66 kW (Q13), condenser 67 kW (Q14, cooling water); shortcut model; the DMS/methanol azeotrope is not represented (D-008, D-011)."}
