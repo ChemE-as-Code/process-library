@@ -52,6 +52,8 @@ UNNAMED_REGISTRY_FLOWS = {
     "iodine-1/feed:AIR": "air",
     "iodomethane-1/consumable:activated-carbon": "activated-carbon",
     "lactic-acid-1/consumable:cip-caustic": "sodium-hydroxide",  # the cleaning in place's NaOH make-up
+    "hydrogen-cyanide-1/consumable:bfw-export": "water",  # boiler feed water leaving as exported steam
+    "hydrogen-cyanide-1/consumable:bfw-makeup": "water",
     "lactic-acid-1/consumable:cip-water": "water",  # the fermenters' cleaning rinse
     "n-bromosuccinimide-1/consumable:rinse-water": "water",
     "natural-gas-processing-1/consumable:MDEA": "n-methyldiethanolamine",
@@ -160,6 +162,7 @@ NO_REGISTRY_IDENTITY = {
     "sodium-chlorate-1/consumable:sodium-dichromate": "sodium dichromate, Na2Cr2O7: the registry's atomic weights have no chromium, so it cannot carry the entry yet (the LCI keeps it a gap)",
     "sodium-cyanide-1/consumable:hcn-stabiliser": "an acid stabiliser, compound not named in the dataset",
     "sodium-cyanide-1/consumable:pt-rh-gauze": CATALYST,
+    "hydrogen-cyanide-1/consumable:pt-rh-gauze": CATALYST,
     "styrene-1/consumable:catalyst": CATALYST,
     "styrene-1/consumable:inhibitor": "a phenolic polymerisation inhibitor, compound not named in the dataset",
     "terephthalic-acid-1/consumable:cobalt-acetate": "cobalt(II) acetate tetrahydrate, the oxidation catalyst's make-up: no registry entry yet (its identifiers not verified in #599)",

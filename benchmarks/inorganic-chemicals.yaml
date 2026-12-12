@@ -46,6 +46,12 @@
 # European plants. The dataset's spar and acid follow from its own balance (the residues of
 # US 6 699 455 B2); its electricity is the midpoint of the same BREF range, so that check is not
 # independent of the dataset.
+# Hydrogen cyanide (hydrogen-cyanide-1, #1445): no open source gives a plant's specific ammonia or
+# natural gas use per t of HCN. The converter's feed ratios and HCN yield are the dataset's own
+# basis (US 6 596 251 B2, Table 2 run 1), so binding them would only check the transcription. The
+# stoichiometric floors are 0.630 kg NH3 and 0.594 kg CH4 per kg HCN (CH4 + NH3 + 1.5 O2 -> HCN +
+# 3 H2O); they are limits, not ranges of real plants, so they are not recorded as ranges
+# (docs/benchmarks.md: never invent a range).
 schema: cheme-as-code/benchmarks/v1
 family: inorganic-chemicals
 
@@ -400,6 +406,15 @@ kpis:
   # the electricity, whose ratios the dataset takes from the same table (aluminium-sulfate-1
   # DESIGN.md D-003, D-007); the KPIs check the transcription and the per-product basis. The
   # stoichiometric floors are 0.296 kg Al(OH)3 (dry) and 0.495 kg H2SO4 per kg of 17.5 % product.
+  hcn-specific-ammonia:
+    title: Ammonia per kg of liquid hydrogen cyanide (99.5 wt%)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's ammonia use per kg HCN by the Andrussow process found independent of the dataset (searched 2026-12-12: a web search for Andrussow ammonia and natural gas consumption per t HCN gave patents (US 6 596 251 B2, the dataset's own basis; US 6 979 432; US 6 743 407; US 4 128 622 A) and paywalled reviews (S&P Global PEP review 2015-07, Ullmann, Kirk-Othmer); sodium-cyanide-1's 2026-10-28 search of the US EPA HCN listing background and cyanide NESHAP documents found no figure either). Only the stoichiometric floor, 0.630 kg/kg HCN, is known."
+  hcn-specific-natural-gas:
+    title: Natural gas (as methane) per kg of liquid hydrogen cyanide (99.5 wt%)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's natural gas use per kg HCN by the Andrussow process found independent of the dataset (searched 2026-12-12 as for hcn-specific-ammonia; US 1 934 838 states a hydrocarbon excess of 10 to 20 % above the theoretical amount, a feed ratio, not a consumption per kg of product). Only the stoichiometric floor, 0.594 kg CH4/kg HCN, is known."
+
   alum-specific-hydrate:
     title: Aluminium hydroxide (12 wt% moisture) per kg of aluminium sulfate, 17 % Al2O3 equivalent
     unit: kg/kg
@@ -529,6 +544,12 @@ datasets:
         per: product:MGSI
         reference: bref-nfm-si-co2
         out_of_range_reason: "About 5040 kg/t of tapped metal, a third below the BREF's single value of 7500 kg/t, which the BREF (p. 830) says is not representative of the industry: the model burns only the carbon its stated charge carries (1.17 t coal and charcoal, 1.40 t woodchips, 0.10 t electrode per t, 46 % biogenic), at the middle of the BREF's own ranges in Table 8.7; the upper ends of those ranges (1.5 t reducing agent at the model's 77 wt% C, 2.0 t woodchips at 27.5 wt% C as received, 0.10 t electrode) carry about 1.8 t C, 6.6 t CO2/t (our arithmetic). The source gives the figure without its charge (D-010)."
+  - process: hydrogen-cyanide-1
+    dataset: liquid-hydrogen-cyanide-by-the-andrussow-process-3.45-t-h-hcn
+    conditions: {technology: "air-operated Andrussow converter on Pt/Rh gauze, ammonium phosphate ammonia recovery and recycle, HCN absorption in chilled water and rectification to 99.5 wt%", basis: "concept balance, converter ratios and yield from US 6 596 251 B2 run 1, recoveries ASSUMED (DESIGN.md D-004, D-006, D-007)"}
+    kpis:
+      hcn-specific-ammonia: {expression: feed:NH3F / product:HCNP, per: product:HCNP}
+      hcn-specific-natural-gas: {expression: feed:NG / product:HCNP, per: product:HCNP}
   - process: aluminium-sulfate-1
     dataset: aluminium-sulfate-solid-and-liquid-from-aluminium-hydroxide-and-sulfuric-acid-36-kt-a-solid-72-kt-a-liquid
     conditions: {technology: "continuous digestion of Bayer hydrate (12 % moisture) with 98.5 % acid at the boil, belt solidification and dilution to liquid alum", basis: "concept balance by core with UNIDO 1991 Table 4.1-4's ratios (aluminium-sulfate-1 DESIGN.md D-003 to D-007)"}

@@ -28,7 +28,7 @@ says how to add a process.
 
 ## Processes
 
-The table lists 178 public process folders: 178 engineering projects (a `plant.yaml` with a process
+The table lists 179 public process folders: 179 engineering projects (a `plant.yaml` with a process
 flowsheet), among them the six library utilities, and 0 library utilities in the manifest and
 LCI dataset only form; no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
@@ -117,6 +117,7 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`hydrogen-1`](processes/hydrogen-1/) | Hydrogen by natural-gas steam methane reforming with PSA (100 000 Nm3/h, steam export) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`hydrogen-bromide-1`](processes/hydrogen-bromide-1/) | Hydrogen bromide synthesis burner with catalytic finishing and absorption (48 wt-% hydrobromic acid) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`hydrogen-chloride-1`](processes/hydrogen-chloride-1/) | Hydrogen chloride synthesis burner and absorption (33 wt-% hydrochloric acid, steam recovery) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`hydrogen-cyanide-1`](processes/hydrogen-cyanide-1/) | Liquid hydrogen cyanide by the Andrussow process (3.45 t/h HCN, 27.6 kt/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`hydrogen-fluoride-1`](processes/hydrogen-fluoride-1/) | Anhydrous hydrogen fluoride from fluorspar and sulfuric acid in a rotary kiln, gas purification with an acid loop, condensation and two distillations, anhydrite and fluorosilicic acid as co-products (18 400 t/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`hydrogen-iodide-1`](processes/hydrogen-iodide-1/) | Anhydrous hydrogen iodide from hydrogen and iodine over nickel on alumina at equilibrium, iodine freeze-out and recycle, refrigerated HI condensation and distillation, hydrogen recycle with a scrubbed purge (1000 t/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`hydrogen-peroxide-1`](processes/hydrogen-peroxide-1/) | Hydrogen peroxide by the anthraquinone autoxidation process (50 kt/a H2O2, 50 wt%) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
