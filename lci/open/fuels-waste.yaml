@@ -1,0 +1,181 @@
+# Open background activities for natural gas, gas-fired heat, lubricating oil and inert-waste landfill
+# (ADR 0052; #1759 natural gas and heat, #1760 landfill, #1756 lube oil, of the open background
+# tracker #1755). Source of every number: the UK Government GHG Conversion Factors for Company
+# Reporting 2026 (DESNZ and DEFRA), Open Government Licence v3.0, read from the flat file
+# ghg-conversion-factors-2026-flat-format-revised.xlsx (sheet "Factors by Category") and the 2026
+# methodology paper. Numbers are used as facts in our own form; no table is copied.
+#
+# Every figure is climate change only. The well-to-tank and waste factors are single CO2e figures
+# that DESNZ does not split by gas: they are carried as fossil CO2 (screening). The per-gas columns
+# of the combustion rows are CO2-equivalents (AR5 100-year GWPs, CH4 = 28, N2O = 265: methodology
+# paper, paragraph 1.9), so a mass is the column divided by the GWP.
+schema: cheme-as-code/lci-open-background/v1
+activities:
+  - id: natural-gas-supply
+    name: "natural gas, distributed, well-to-tank, supply chain (DESNZ 2026, CO2e carried as fossil CO2)"
+    reference_product: "natural gas, delivered to the user"
+    unit: cubic meter
+    location: GLO
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.3366
+        source: >-
+          DESNZ 2026 "WTT- fuels", gaseous fuels, Natural gas, cubic metres: 0.3366 kg CO2e per m3 (id
+          11_100_1004_1_1; 0.03347 kg CO2e per kWh net CV, id 11_100_1004_7_1; 423.16 per tonne, id
+          11_100_1004_15_1). A CO2e figure that DESNZ does not split by gas, carried here as fossil CO2:
+          right for climate change only (GWP100), and it says nothing about any other category. The
+          cubic metre is DESNZ's own: its factors give 2.02231 kg CO2 per m3 and 0.20158 kg CO2 per kWh
+          net CV, so 10.03 kWh net per m3 (36.1 MJ LHV per m3); the well-to-tank rows give 10.06 kWh
+          per m3 (rounding). The library's natural-gas-kg proxy (methane at 0 degC, 50 MJ/kg) gives
+          35.9 MJ per m3, 0.7 % lower, so the volume basis agrees.
+    data_quality:
+      status: screening
+      sources:
+        - citation: "DESNZ and DEFRA, UK Government GHG Conversion Factors for Company Reporting 2026, flat file (revised, 2026-07-31), sheet Factors by Category, WTT- fuels, Gaseous fuels, Natural gas, cubic metres, id 11_100_1004_1_1; Fuels, Gaseous fuels, Natural gas (CO2 per m3 and per kWh net CV, for the calorific value)"
+          licence: OGL-UK-3.0
+          terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
+          url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+        - citation: "DESNZ and DEFRA, 2026 Government greenhouse gas conversion factors for company reporting: Methodology paper"
+          licence: OGL-UK-3.0
+          terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
+          url: "https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf"
+      reference_year: 2026
+      geography: "Great Britain: the UK supply mix of natural gas (domestic and imported, pipeline and LNG); used as a proxy for every site, with location GLO"
+      notes: >-
+        Climate change only: one CO2e figure carried as fossil CO2. The methane leakage of the supply
+        chain differs by country and a GWP20 or any other impact method weighs the methane share
+        wrongly; per-country versions (leakage per country from open inventories, licence questions
+        open) are a later step. The entry follows the site, so every site takes this GB-based version
+        through the fallback GLO. Replace it by a supply chain with elementary flows when an open
+        one with a clear licence exists.
+    source: >-
+      Production and delivery of natural gas to the user per cubic meter, from DESNZ 2026 (OGL v3.0):
+      extraction, processing, transport and distribution up to the burner, as DESNZ counts it (the UK
+      mix, GB data used as a proxy for any country). The combustion of the gas is not included: it is
+      emitted by the consumer (see heat-natural-gas-furnace). Infrastructure is not counted.
+
+  - id: heat-natural-gas-furnace
+    name: "heat, natural gas fired industrial furnace, per MJ heat delivered (DESNZ 2026, efficiency ASSUMED)"
+    reference_product: "heat, industrial furnace, natural gas"
+    unit: megajoule
+    location: GLO
+    inputs:
+      - use: natural-gas-m3
+        amount: 0.031826
+        source: >-
+          Natural gas of 1 MJ of heat at a furnace efficiency of 0.87 on the net calorific value
+          (ASSUMED, see data_quality notes): 1 / 0.87 = 1.14943 MJ net CV, divided by the calorific value
+          of DESNZ's cubic metre, 36.116 MJ net per m3 (2.02231 kg CO2 per m3 / 0.20158 kg CO2 per kWh
+          net CV = 10.0323 kWh per m3, times 3.6) = 0.031826 m3 per MJ heat.
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.064361
+        source: >-
+          DESNZ 2026 Fuels, Gaseous fuels, Natural gas, kg CO2e of CO2 per unit: 2.02231 per m3 (id
+          1_100_1004_1_2), i.e. 0.20158 per kWh net CV (id 1_100_1004_7_2), times 0.031826 m3 per MJ heat
+          = 0.064361 kg CO2 per MJ heat (the same from 0.20158 / 3.6 / 0.87).
+      - flow: {uuid: 0795345f-c7ae-410c-ad25-1845784c75f5, name: "Methane, fossil", categories: [air], unit: kilogram}
+        amount: 3.5e-06
+        source: >-
+          DESNZ 2026, same fuel, kg CO2e of CH4 per m3 0.00307 (id 1_100_1004_1_3) divided by the AR5 GWP
+          of CH4 (28) = 1.096e-04 kg CH4 per m3, times 0.031826 = 3.49e-06 kg per MJ heat. Two
+          significant digits (the published figure has three, rounded to 5 decimals); the UK average
+          covers small users, so a large industrial furnace emits less (IPCC Tier 1 industrial
+          default 1 g/GJ = 1.1e-06 kg per MJ heat at this efficiency), and it adds 1e-04 kg CO2e, 0.1 % of the total.
+      - flow: {uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98, name: "Dinitrogen monoxide", categories: [air], unit: kilogram}
+        amount: 1.1e-07
+        source: >-
+          DESNZ 2026, same fuel, kg CO2e of N2O per m3 0.00095 (id 1_100_1004_1_4) divided by the AR5 GWP
+          of N2O (265) = 3.58e-06 kg N2O per m3, times 0.031826 = 1.14e-07 kg per MJ heat. Two significant
+          digits; 3e-05 kg CO2e, 0.04 % of the total.
+    data_quality:
+      status: screening
+      sources:
+        - citation: "DESNZ and DEFRA, UK Government GHG Conversion Factors for Company Reporting 2026, flat file (revised, 2026-07-31), sheet Factors by Category, Fuels, Gaseous fuels, Natural gas, cubic metres and kWh (Net CV), ids 1_100_1004_1_2 to 1_100_1004_1_4 and 1_100_1004_7_2"
+          licence: OGL-UK-3.0
+          terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
+          url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+        - citation: "DESNZ and DEFRA, 2026 Government greenhouse gas conversion factors for company reporting: Methodology paper (CH4 and N2O GWPs, paragraph 1.9)"
+          licence: OGL-UK-3.0
+          terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
+          url: "https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf"
+      reference_year: 2026
+      geography: "Great Britain: the UK average natural gas and its combustion factors; a screening proxy elsewhere (GLO)"
+      notes: >-
+        The furnace efficiency 0.87 on the net calorific value is ASSUMED: it is the library's own
+        boiler value (processes/utility-steam-ng-boiler, from Commission Delegated Regulation (EU)
+        2015/2402 Annex II, whose process-heat row was not read), applied to a fired process furnace
+        with heat recovery; a furnace without recovery is lower and the gas input higher in
+        proportion. Direct emissions are CO2, CH4 and N2O only: no NOx, CO or NMVOC. Climate change
+        only for the gas supply (carried CO2e as fossil CO2, see natural-gas-supply).
+    source: >-
+      Heat delivered to the process by an industrial natural-gas furnace per MJ: the gas input at the
+      assumed efficiency (natural-gas-m3, with its supply chain) and the direct CO2, CH4 and N2O of its
+      combustion from DESNZ 2026 (OGL v3.0). Furnace and burner infrastructure are not counted.
+
+  - id: lube-oil
+    name: "lubricating oil, production, screening proxy from the well-to-tank of lubricants (DESNZ 2026, CO2e carried as fossil CO2)"
+    reference_product: "lubricating oil"
+    unit: kilogram
+    location: GLO
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 1.1168
+        source: >-
+          DESNZ 2026 "WTT- fuels", liquid fuels, Lubricants, tonnes: 1116.83712 kg CO2e per tonne (id
+          11_101_1015_15_1; 0.09828 kg CO2e per kWh net CV, id 11_101_1015_7_1), i.e. 1.1168 kg CO2e per
+          kg. A CO2e figure carried as fossil CO2, climate change only.
+    data_quality:
+      status: screening
+      sources:
+        - citation: "DESNZ and DEFRA, UK Government GHG Conversion Factors for Company Reporting 2026, flat file (revised, 2026-07-31), sheet Factors by Category, WTT- fuels, Liquid fuels, Lubricants, tonnes, id 11_101_1015_15_1"
+          licence: OGL-UK-3.0
+          terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
+          url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+      reference_year: 2026
+      geography: "Great Britain: the UK supply of lubricants as a fuel; a screening proxy elsewhere (GLO)"
+      notes: >-
+        No open production dataset of lubricating oil exists. This is a fuel-supply figure (the
+        well-to-tank of lubricants as a fuel) used as a proxy for the burden of making lubricating oil:
+        it counts crude supply and refining as DESNZ does for fuels, not the base-oil refining,
+        additive blending and packaging of a lubricant, and it is a CO2e figure carried as fossil CO2.
+        The carbon of the oil, which is emitted when it burns or is disposed of, is not counted (the
+        use is a small top-up, 1 to 3 g per MWh of cold in the library's chillers). Replace it by a
+        base-oil production dataset when an open one exists.
+    source: >-
+      Production burden of lubricating oil per kg, proxied by the DESNZ 2026 (OGL v3.0) well-to-tank
+      of lubricants. A fuel-supply figure used as a proxy, status screening: do not use it as a
+      lubricant life cycle.
+
+  - id: inert-waste-landfill
+    name: "inert waste, landfill disposal, per kg (DESNZ 2026, CO2e carried as fossil CO2)"
+    reference_product: "inert waste, for final disposal"
+    unit: kilogram
+    location: GLO
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.00127043
+        source: >-
+          DESNZ 2026 "Waste disposal", Construction, Aggregates, Landfill, tonnes: 1.27043 kg CO2e per
+          tonne (id 20_500_5173_15_1), i.e. 0.00127043 kg CO2e per kg. The same figure DESNZ gives for
+          concrete, bricks, asphalt and insulation in landfill (1.27043); soils are 19.55 and the
+          "average construction" row has no value. The disposal factor covers the transport to the
+          landfill and the operation of the site, not the leachate or any emission of the waste itself
+          (inert waste does not degrade), and it is a CO2e figure carried as fossil CO2.
+    data_quality:
+      status: screening
+      sources:
+        - citation: "DESNZ and DEFRA, UK Government GHG Conversion Factors for Company Reporting 2026, flat file (revised, 2026-07-31), sheet Factors by Category, Waste disposal, Construction, Aggregates, Landfill, tonnes, id 20_500_5173_15_1"
+          licence: OGL-UK-3.0
+          terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
+          url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+      reference_year: 2026
+      geography: "Great Britain: UK landfill practice for construction aggregates; a screening proxy elsewhere (GLO)"
+      notes: >-
+        Climate change only. A construction-aggregate factor stands for an inert, mineral,
+        non-hazardous solid waste (the library's chlor-alkali brine filtration sludge, ASSUMED inert); a
+        sludge with leachable brine needs a residual-material landfill, which this is not.
+    source: >-
+      Landfill of inert waste per kg, from the DESNZ 2026 (OGL v3.0) disposal factor of construction
+      aggregates. A treatment service: the consumer's positive amount is the service bought, so the
+      burden is added, not credited. Landfill infrastructure and leachate are not counted.
