@@ -269,6 +269,11 @@ technosphere:
       registry slug `ammonia` links its region's market (markets/ammonia.yaml) instead.
   sodium-chloride:
     activity: {name: "market for sodium chloride, powder", reference_product: "sodium chloride, powder", unit: kilogram, location: GLO}
+    open:
+      activity: sodium-chloride-rock-salt
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of mined rock salt counted as NaCl: an
+        ASSUMED electricity of mining and crushing; lci/open/chemicals-tier0.yaml (#1756).
     source: >-
       Rock salt to brine saturation (chlor-alkali-1 feed:SALT, about 98.8 wt-% NaCl), counted
       1:1 as sodium chloride.
@@ -288,6 +293,12 @@ technosphere:
     source: Hydrochloric acid 32 wt-% counted by mass of the solution (chlor-alkali-1 feed:HCL).
   ferric-chloride:
     activity: {name: "market for iron(III) chloride, without water, in 40% solution state", reference_product: "iron(III) chloride, without water, in 40% solution state", unit: kilogram, location: GLO}
+    open:
+      activity: ferric-chloride-scrap-iron-chlorine
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of FeCl3 (without water) from scrap
+        iron (cut-off, burden-free) and the chlorine of chlor-alkali-1; lci/open/chemicals-
+        tier0.yaml (#1756).
     source: >-
       Ferric chloride counted as FeCl3 without water, the background's basis (utility-wwtp
       feed:ferric-chloride, the phosphorus precipitant, by its link.factor). No library process
@@ -295,12 +306,25 @@ technosphere:
       wrote the reference product "iron (III) chloride, ..."), as the default background 3.11 uses.
   sodium-sulfite:
     activity: {name: "market for sodium sulfite", reference_product: "sodium sulfite", unit: kilogram, location: GLO}
+    open:
+      activity: sodium-sulfite-soda-ash-sulfur-dioxide
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of Na2SO3 from the soda ash of soda-
+        ash-1 and SO2 of the sulfur of sulfur-recovery-1, with the CO2 of the reaction;
+        lci/open/chemicals-tier0.yaml (#1756).
     source: Sodium sulfite for brine dechlorination (chlor-alkali-1 feed:NA2SO3).
   # co2-electrolysis-bpm-1 (#331): the KOH anolyte and the merchant CO2 of the pilot skids. The
   # names follow ecoinvent 3.11 and are not checked: no ecoinvent licence (ADR 0017); install()
   # reports one that does not link.
   potassium-hydroxide:
     activity: {name: "market for potassium hydroxide", reference_product: "potassium hydroxide", unit: kilogram, location: GLO}
+    open:
+      activity: potassium-hydroxide-kcl-electrolysis
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of KOH 100 % by membrane electrolysis
+        of the library's potassium chloride, electricity and steam heat scaled from chlor-
+        alkali-1, chlorine and hydrogen allocated by mass (ASSUMED, no credit);
+        lci/open/chemicals-tier0.yaml (#1756).
     source: >-
       Potassium hydroxide counted as KOH 100 % (the background's basis); used by the
       potassium-hydroxide-1m and -5m proxies, which count the solutions.
@@ -315,6 +339,12 @@ technosphere:
     notes: "not checked: no ecoinvent licence"
   carbon-dioxide-liquid:
     activity: {name: "market for carbon dioxide, liquid", reference_product: "carbon dioxide, liquid", unit: kilogram, location: RER}
+    open:
+      activity: carbon-dioxide-liquid-capture-liquefaction
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate: the dense-phase CO2 of carbon-
+        capture-1 plus an ASSUMED liquefaction electricity (the capture burden is carried,
+        not a merchant by-product's); lci/open/chemicals-tier0.yaml (#1756).
     source: >-
       Merchant liquefied CO2 (co2-electrolysis-bpm-1 feed:CO2, a fossil industrial by-product,
       ASSUMED in its DESIGN.md D-016). ASSUMED that the background's CO2 includes the capture,
@@ -327,6 +357,12 @@ technosphere:
       that the background counts the acid as sold; TODO check its basis (100 % H2SO4 or not).
   sulfur-trioxide:
     activity: {name: "market for sulfur trioxide", reference_product: "sulfur trioxide", unit: kilogram, location: RER}
+    open:
+      activity: sulfur-trioxide-contact-process
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of SO3 100 % by the contact process,
+        sulfur, electricity and SO2 slip taken from sulfuric-acid-1 per kg of the SO3 in its
+        acid; lci/open/chemicals-tier0.yaml (#1756).
     source: >-
       Sulfur trioxide, liquid, from a contact plant (the SO3 part of the chlorosulfonic-acid
       estimate proxy, ADR 0039). The library's sulfuric-acid-1 makes no SO3 or oleum product: its
@@ -378,6 +414,12 @@ technosphere:
     source: Coke from a coke oven plant, counted in MJ; used by the coke-kg proxy only.
   sodium-chloride-brine:
     activity: {name: "market for sodium chloride, brine solution", reference_product: "sodium chloride, brine solution", unit: kilogram, location: GLO}
+    open:
+      activity: sodium-chloride-brine-solution-mining
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of solution-mined brine counted as
+        NaCl: the dissolution water of a 26 wt-% brine and an estimated pumping electricity;
+        lci/open/chemicals-tier0.yaml (#1756).
     source: >-
       Sodium chloride as a brine from solution mining; used by the sodium-chloride-brine-26 proxy
       only. ASSUMED that the background counts the NaCl, not the solution; TODO check its basis.
@@ -420,6 +462,12 @@ technosphere:
     source: Machine lubricating oil top-up.
   1-1-1-2-tetrafluoroethane:
     activity: {name: "market for refrigerant R134a", reference_product: "refrigerant R134a", unit: kilogram, location: GLO}
+    open:
+      activity: r134a-from-ethylene-chlorine-hf
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of R-134a from the library's ethylene,
+        chlorine and anhydrous HF at stoichiometry (via trichloroethylene), energy ASSUMED,
+        HCl not credited; lci/open/chemicals-tier0.yaml (#1756).
     source: >-
       Refrigerant R-134a (registry slug 1-1-1-2-tetrafluoroethane) bought as make-up for the
       losses of a refrigeration circuit (processes/utility-chiller). Not checked against a
