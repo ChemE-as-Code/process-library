@@ -52,8 +52,8 @@ validation:
     the separations is not evaluable in core and DWSIM is not used (D-011). Preliminary
     gate-to-gate LCI; in the Atlas build the ammonia links to ammonia-1, the phosphoric acid to
     phosphoric-acid-1 at its H3PO4 content, natural gas, power, water, cooling water and
-    wastewater through the shared entries; the chilled water, the Pt/Rh gauze and the
-    phosphate load of the wastewater are gaps. Not reviewed. Needs cheme-as-code 1.17.0.
+    wastewater through the shared entries, the chilled water to utility-ice-water; the Pt/Rh
+    gauze and the phosphate load of the wastewater are gaps. Not reviewed. Needs cheme-as-code 1.17.0.
 chemistry:
   inputs:
     - {chemical: methane, role: feedstock, inventory_key: "feed:NG", note: "Natural gas modelled as methane (ASSUMED), 0.922 kg/kg"}
@@ -70,7 +70,7 @@ chemistry:
   utilities:
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.219 kWh/kg: air blower K-101 and the pumps and boiler fan; the chiller power for 1.44 kWh/kg of chilled water belongs to the chilled-water background (D-010)"}
     - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "25/35 C (ASSUMED), 3.71 kWh/kg"}
-    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "2/10 C (ASSUMED), 1.44 kWh/kg: HCN absorber, lean water chiller and product cooler; a gap in the Atlas build (the shared chilled-water entry serves 6 C or warmer, library ADR 0048)"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "2/10 C (ASSUMED), 1.44 kWh/kg: HCN absorber, lean water chiller and product cooler; linked in the Atlas build to the 1 C ice water of utility-ice-water (the shared chilled-water entry's level for 1 to 6 C, library ADR 0049)"}
 basis:
   capacity: "3.45 t/h HCN as 99.5 wt% liquid HCN (3.467 t/h product), 27.6 kt/a of HCN (ASSUMED: one 150 kt/a methionine plant's HCN)"
   operating_hours_per_year: 8000

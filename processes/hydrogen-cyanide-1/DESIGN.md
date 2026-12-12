@@ -244,12 +244,14 @@ written as sodium-cyanide-1 D-012. The Atlas build links (lca/mappings.yaml):
 - the phosphate make-up of C-101 (20 t/a, ASSUMED as in sodium-cyanide-1) and the HCN stabiliser
   (27.7 t/a, D-013) to phosphoric-acid-1's merchant-grade acid at its H3PO4 content (ADR 0043).
 
+Chilled water: this plant's water is supplied at 2 C, because C-201 takes its lean water at
+278 K (5 C). E-203 alone (283 K product) could take 6 C water, but it is 88 kW of the 4.98 MW,
+all on one exchange. The shared chilled-water entry serves 6 C or warmer (utility-chiller,
+library ADR 0048) and, since library ADR 0049, links a colder duty to the level that serves it:
+here the 1 C ice water of utility-ice-water (COP 4.41 against the 6 C chiller's 5.46), so the
+electricity of the colder cold is not understated.
+
 Gaps, each named in lca/gaps.csv:
-- chilled water. The shared chilled-water entry (utility-chiller's cold) serves 6 C or warmer
-  (library ADR 0048). This plant's water is supplied at 2 C, because C-201 takes its lean water
-  at 278 K (5 C). E-203 alone (283 K product) could take 6 C water, but it is 88 kW of the
-  4.98 MW, all on one exchange. A 6 C chiller would understate the electricity of colder cold,
-  so the exchange is not linked to it;
 - the Pt/Rh gauze, whose net loss per kg HCN is unknown, so the whole charge is not counted as
   primary metal;
 - the phosphate's load on the wastewater treatment;
@@ -316,8 +318,8 @@ Containment, HCN gas detection, the flare and the HAZOP are basic-engineering wo
 2. Ammonia recovery split, stripping steam and phosphate make-up (D-006, D-012).
 3. HCN absorber and rectifier recoveries and duties, and the stabiliser dose (D-007, D-013).
 4. The chemical exergy of HCN, for the exergy allocation of the exported steam (D-012).
-5. Chilled water background: link product:CHW once the library has a chilled-water utility at
-   2 C or colder (ADR 0048, D-012).
+5. Chilled water background: closed by library ADR 0049 (product:CHW links utility-ice-water's
+   1 C ice water, D-012); a 2 C design of the chiller would charge it slightly less.
 6. Boiler NOx and CO factors, fugitive and storage emissions (D-009, D-012).
 7. A production mix with acrylonitrile-1's by-product HCN once an allocation that gives it a
    burden is sourced (D-001).

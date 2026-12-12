@@ -11,8 +11,9 @@
 # (scripts/build_lci.py) lca/mappings.yaml links the benzyl chloride to benzyl-chloride-1
 # (DESIGN.md D-013), the soda ash to soda-ash-1, the toluene make-up to btx-1 and the MP steam as
 # heat; the shared lci/mappings.yaml links electricity, cooling water, process water and the
-# effluent's treatment through its proxies, and the vent's toluene to its shared biosphere
-# identity (Toluene, air); there the chilled water and the residue's incineration stay gaps. The vent's zero
+# effluent's treatment through its proxies, the chilled water to the -15 degC brine level of the
+# shared chilled-water entry (library ADR 0049), and the vent's toluene to its shared biosphere
+# identity (Toluene, air); there the residue's incineration stays a gap. The vent's zero
 # template components are declared not a flow.
 schema: cheme/lca/v1
 kind: lca
@@ -58,7 +59,7 @@ flows:
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
     source: "flowsheet energy streams Q5 and Q7 (the column condensers) and Q8 (the product cooler), 0.643 kWh/kg (D-009)"
   - key: product:CHW
-    missing: "not mapped (an Atlas gap: the shared chilled-water entry serves 6 C or warmer, ADR 0048, and this chilled water is at 0 C), D-010; connect to: cold at 0 C from a compression chiller, per kWh removed"
+    missing: "no background in core's study; the Atlas build links it by the shared chilled-water entry at the level that serves 0 C, the -15 C brine of processes/utility-brine-minus-15 (library ADR 0049), D-010; connect to: cold at 0 C from a compression chiller, per kWh removed"
     source: "flowsheet energy stream Q3, the vent condenser E-103 to 278 K, 0.0133 kWh/kg (D-006)"
   # --- wastes to treatment
   - key: product:WW
