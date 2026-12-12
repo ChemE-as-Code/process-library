@@ -48,7 +48,7 @@ valid_until: 2031
 system_model: cutoff
 technology_level: current
 production_volume:
-  amount: 50088960.0
+  amount: 50089920.0
   unit: kg/a
   source: product:MESH per hour x operation.hours_per_year (8000 h/a)
 classification:
@@ -134,20 +134,21 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 139.38107
+  amount: 137.161935
   unit: kWh
   provenance: calculated
   origin: simulated
   link:
-    source: energy streams P1 (K-101), P2 (K-201) and P3 (P-201), D-010
+    source: energy streams P1 (K-101), P2 (K-201), P3 (P-201) and P4 (P-202), D-010
     missing: 'no background in core''s study; the Atlas build links it as medium-voltage electricity through
       the shared lci/mappings.yaml; connect to: electricity, medium voltage, grid mix of the (undecided)
       site country, per kWh'
   streams:
   - P1
   - P3
+  - P4
   - P2
-  source: energy streams P1 (K-101), P2 (K-201) and P3 (P-201), D-010
+  source: energy streams P1 (K-101), P2 (K-201), P3 (P-201) and P4 (P-202), D-010
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (simulated, design maturity concept)
@@ -158,7 +159,7 @@ exchanges:
 - key: feed:LPS
   title: LP steam 450 kPa(a)
   type: input
-  amount: 3431.2848
+  amount: 3419.3876
   unit: kWh
   provenance: calculated
   origin: simulated
@@ -185,7 +186,7 @@ exchanges:
 - key: product:MESH
   title: Methyl mercaptan to the MMP plant (dl-methionine-1)
   type: product
-  amount: 6261.12
+  amount: 6261.24
   unit: kg
   provenance: calculated
   origin: simulated
@@ -198,19 +199,19 @@ exchanges:
   state:
     pressure: 4.0
     temperature: 40.0
-    purity: 0.99769
+    purity: 0.997705
     basis: mole
     component: MESH
   composition:
     fractions:
-      MEOH: 4.24e-07
-      H2S: 0.00075211
-      MESH: 0.997764744
+      MEOH: 6.5e-07
+      H2S: 0.000752116
+      MESH: 0.997779191
       H2O: 0.0
-      DMS: 0.001033341
-      DME: 0.000361371
-      CO2: 1.54e-07
-      COS: 8.7856e-05
+      DMS: 0.00103334
+      DME: 0.000348209
+      CO2: 1.55e-07
+      COS: 8.6338e-05
       H2: 0.0
     formulas:
       MEOH: CH4O
@@ -226,7 +227,7 @@ exchanges:
 - key: product:DMSP
   title: Dimethyl sulfide (by-product, sold)
   type: product
-  amount: 128.268
+  amount: 128.271
   unit: kg
   provenance: calculated
   origin: simulated
@@ -267,7 +268,7 @@ exchanges:
 - key: product:PURGE
   title: Loop purge gas (acid gas) to the site's sulfur recovery
   type: output
-  amount: 176.821
+  amount: 176.76
   unit: kg
   provenance: calculated
   origin: simulated
@@ -290,15 +291,15 @@ exchanges:
     hazardous: true
   composition:
     fractions:
-      MEOH: 0.000200385
-      H2S: 0.73631674
-      MESH: 0.175464723
-      H2O: 0.002419462
-      DMS: 0.001582535
-      DME: 0.032146495
-      CO2: 0.004797278
-      COS: 0.03903235
-      H2: 0.008040033
+      MEOH: 0.000200471
+      H2S: 0.736122328
+      MESH: 0.175503317
+      H2O: 0.002419789
+      DMS: 0.001586246
+      DME: 0.032187321
+      CO2: 0.004787781
+      COS: 0.039142826
+      H2: 0.008049922
     formulas:
       MEOH: CH4O
       H2S: H2S
@@ -313,7 +314,7 @@ exchanges:
 - key: product:WW
   title: Process water to wastewater treatment
   type: output
-  amount: 2435.06
+  amount: 2435.09
   unit: kg
   provenance: calculated
   origin: simulated
@@ -358,7 +359,7 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 5398.9094
+  amount: 5406.2884
   unit: kWh
   provenance: calculated
   link:
@@ -388,7 +389,7 @@ exchanges:
 - key: product:CHW
   title: Chilled water return
   type: output
-  amount: 1448.25
+  amount: 1426.652
   unit: kWh
   provenance: calculated
   origin: simulated
@@ -461,9 +462,9 @@ provenance:
   plant: Methyl mercaptan from methanol and hydrogen sulfide (H2S from hydrogen and sulfur), 50 kt/a
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:b10e9842cf73e8bc119c8e58b893413f38d1156b74219131d51f5913752516ad
-    lca/lca.yaml: sha256:e465a6909f122af6c9682ae00e859886487d8eb256bfeccf5285af7565980c93
-    process.yaml: sha256:4f0046fb7c5ec509170be06ecf2b1f3d956faf08749ed23571f8fcf028e09de4
-    process/flowsheet.yaml: sha256:ef888d35616c8c9bf7e0b93a245fdad45c5685a7304494483fab8effdd04c591
+    equipment/equipment-list.yaml: sha256:5f50f71655452065847ce914ee39bf01ed1167e79d6563003df782f936992bc3
+    lca/lca.yaml: sha256:88ad7c93da00b9b87ca8ca84416cac7e76a7c2b14157e80f027f2ece6d143f36
+    process.yaml: sha256:1cb15fdb54fbe4d634f100f0366da29689208f81d512779d028bb653fc116395
+    process/flowsheet.yaml: sha256:3fd8281dffd11c0c43cdad1b41d8d10a5fe733f12a9f30bd7c34b5396be5ef8d
     process/materials.yaml: sha256:3dcab8ce69fc8c4f879095eafef26b3292f2654e19fb1bd61d5a801bd73f471d
-    process/simulation.yaml: sha256:e5c887a2de7639db5b2ee740540518d52fded7df66e171424e00bf554c31cd75
+    process/simulation.yaml: sha256:ed773381771b080bdf1c46347c2c4362cd8e9991dbe7a9de3df99bf5360e117a

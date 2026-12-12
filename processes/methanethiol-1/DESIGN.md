@@ -130,16 +130,19 @@ hydrogen, CO2, COS and DME of the loop; with 3 % they settle at 13 mol% H2 and 2
 the others in the recycle gas. The purge's sulfur is recovered in the Claus unit, so it is a
 residue to material recovery (D-012).
 Rejected: SRC-1's methanol wash of the gas (absorbers that recover the mercaptan from the gas
-into the methanol feed): left out at the concept stage; it would cut the mercaptan in the purge
-(0.65 kmol/h, 0.5 % of the product) and is an open item (I-04).
+into the methanol feed): left out at the concept stage. The mercaptan in the purge (about
+0.65 kmol/h, 0.5 % of the product) is accepted as a recorded loss to the Claus unit (owner's
+decision, 2026-12-12); the wash is named as an improvement this model does not include, and I-04
+is closed as decided.
 Assumptions: the 3 % purge share, the 45 C and 25 C stages (45 C instead of SRC-1's 60 C to
 condense more in the cooling-water stage), V-202 as a two-phase flash (no second liquid, D-011).
 
 ## D-008 Columns (2026-12-12)
 Decision: four shortcut columns (Fenske-Underwood-Gilliland, DWSIM), all reboiled with LP steam:
-- C-301 H2S stripper, 870/890 kPa(a): H2S to 0.05 mol% in the bottoms, 8 mol% mercaptan in the
-  vapour distillate (SRC-1: below 10 vol%), partial condenser on chilled water, reflux 1.5; the
-  overhead joins the recycle gas;
+- C-301 H2S stripper, 1000/1020 kPa(a), fed by the pump P-202 (900 to 1050 kPa(a)): H2S to
+  0.05 mol% in the bottoms, 8 mol% mercaptan in the vapour distillate (SRC-1: below 10 vol%),
+  partial condenser on chilled water, reflux 1.5; the overhead is let down into the recycle gas
+  at 900 kPa(a);
 - C-302 mercaptan column, 400/420 kPa(a): mercaptan overhead (0.05 mol% in the bottoms), DMS
   0.08 mol% in the distillate, reflux 1.0 (about 1.3 times the shortcut minimum), condenser on
   cooling water at 47 C;
@@ -152,14 +155,30 @@ small DMS column so that the DMS leaves as a product and the methanol returns. S
 mercaptan extractively at 6 bar; here a plain column at 4 bar gives the purity, since the DME
 stays in the loop. Doing the DMS cut before the methanol/water cut gave an invalid reflux in the
 first trial (the shortcut cannot separate DMS from the wet methanol).
-**The C-301 condenser temperature.** DWSIM's shortcut column reports the partial condenser at
-257 K (S20), which is the bubble point of the distillate's composition. The vapour distillate of
-a partial condenser leaves at its dew point: `scripts/check_stripper_dew_point.py` (thermo PR,
-SRC-8) gives 288.2 K at 870 kPa(a), so chilled water (6/12 C) serves it, with a 3 K approach at
-the cold end (below the 5 K taken for the utility). The S20 temperature in the flowsheet is
-therefore low by about 31 K, the mixed recycle gas S17 by about 20 K, and K-201's power by about
-7 % (2 kW). Not corrected (calculated values are not overwritten); open item I-02 (raise C-301
-to about 1000 kPa(a), which needs a pump on its feed).
+**The C-301 condenser temperature and pressure** (revised 2026-12-12, owner's decision to reach
+at least the 5 K approach of D-010). DWSIM's shortcut column reports the partial condenser at
+the bubble point of the distillate's composition (265 K, S20). The vapour distillate of a
+partial condenser leaves at its dew point: `scripts/check_stripper_dew_point.py` (thermo PR,
+SRC-8) gives it for S20. The first design ran C-301 at 870/890 kPa(a), where the dew point is
+288.2 K, only 3 K above the chilled-water return (285.15 K). The stripper is now at
+1000/1020 kPa(a), fed by P-202 from V-202: the dew point is 292.7 K, 7.5 K above the return.
+The library has no colder utility level (no refrigerant or brine background), so the pressure
+was the lever. Trial runs, all with S20 at 8 mol% mercaptan:
+
+| C-301 condenser | dew point of S20 | approach to 285.15 K | C-302 minimum reflux |
+|---|---|---|---|
+| 870 kPa(a) (first design) | 288.2 K | 3.0 K | 0.72 |
+| 1000 kPa(a) (chosen) | 292.7 K | 7.5 K | 0.75 |
+| 1050 kPa(a) (trial) | 294.3 K | 9.2 K | 2.03 |
+
+At 1050/1070 kPa(a) the hotter, partly flashing stripper bottoms raised the shortcut minimum
+reflux of C-302 from 0.75 to 2.03, which needs reflux 2.7 and 1.3 MW more LP steam; 1000 kPa(a)
+meets the 5 K with C-302 unchanged (reflux 1.0). The overhead now joins the recycle gas at
+900 kPa(a), so K-201 compresses from 900 instead of 870 kPa(a). The S20 temperature in the
+flowsheet stays low by about 28 K (the shortcut's bubble point) and with it the mixed recycle
+gas S17 and K-201's power (about 7 % of it in the 870 kPa(a) design); not corrected, since
+calculated values are not overwritten. I-02 is closed as decided; a rigorous stripper remains
+basic-engineering work.
 Assumptions: every key recovery and reflux ratio; stage efficiencies are not considered
 (shortcut); C-301's shortcut minimum reflux is negative, 1.5 is a converging value (0.5 did
 not); the specification 0.10 for the mercaptan in C-301's distillate gave a singular matrix, so
@@ -183,8 +202,15 @@ processes/utility-chiller, ready for a chilled-water link once the shared mappin
 (minimum approach 5 K); LP steam 450
 kPa(a), 420.8 K saturated (minimum approach 10 K); electric drives (compressors 0.75
 isentropic, pumps 0.65, drives 0.95); a process/process exchanger approach of at least 10 K.
-All ASSUMED. Per kg of product: 0.548 kWh LP steam, 0.022 kWh power, 0.862 kWh to cooling water,
-0.231 kWh to chilled water.
+All ASSUMED. Per kg of product: 0.546 kWh LP steam, 0.022 kWh power, 0.863 kWh to cooling water,
+0.228 kWh to chilled water (with C-301 at 1000 kPa(a), D-008).
+Chilled water stays a gap, as in the processes the owner named as the pattern (pvc-1, glycine-1,
+paracetamol-1, benzyl-alcohol-1 each record it as a gap in their `lca/mappings.yaml`); no process
+maps it to a background, and the shared `lci/mappings.yaml` has no
+chilled-water entry (it lists chilled-water among the utilities without one); the
+utility-chiller's `product:cold` cannot be linked from an output (ADR 0042: an output links only
+to a treatment entry or a cut-off exclusion). Closing it needs a shared chilled-water treatment
+entry, a library decision outside this entry.
 
 ## D-011 Property package and the limits of the simulation (2026-12-12)
 Decision: Peng-Robinson for the whole flowsheet, without interaction parameters, as the
@@ -214,8 +240,10 @@ to sulfur-recovery-1, the hydrogen to hydrogen-1, the methanol to methanol-1, th
 heat from steam, and maps the purge to the cut-off exclusion acid-gas-to-sulfur-recovery (a
 residue to material recovery, burden-free under cut-off, as hydrotreating-1); power, cooling
 water and wastewater link through their registry slugs. Gaps in the Atlas build: the chilled
-water (the shared file has no chilled-water entry yet, a library-wide gap) and the two catalysts
-(`consumables:`, ASSUMED amounts).
+water (the shared file has no chilled-water entry yet, a library-wide gap; D-010) and the two
+catalysts (`consumables:`, ASSUMED amounts). The catalysts stay gaps by decision (2026-12-12):
+no library entry or shared mapping holds a caesium tungstate on alumina or a CoMo catalyst for
+this service, and none is mapped to a guess.
 Allocation: mass between the mercaptan and the DMS (2.0 % of the output mass), with a
 `deviation` text: no open prices for the WBCSD price-ratio rule, no physical relationship, no
 system expansion (DMS is also made on purpose from methanol and H2S). Agent proposal, for the
@@ -281,16 +309,18 @@ water. 13. Allocation by mass (D-012). 14. Catalyst amounts. 15. Service life 25
 
 ## Open items
 - I-01 Product specification and capacity: owner input (D-002).
-- I-02 C-301 condenser: raise the stripper pressure (about 1000 kPa(a), feed pump) for a 5 K
-  approach on chilled water, or a colder utility; a rigorous column instead of the shortcut
-  (D-008).
+- I-02 C-301 condenser: closed as decided (2026-12-12): stripper at 1000/1020 kPa(a) with the
+  feed pump P-202, 7.5 K approach on chilled water (D-008). A rigorous column instead of the
+  shortcut stays basic-engineering work.
 - I-03 Heat integration: steam raising from the R-201 salt circuit and R-101 (1.2 MW together)
   against the 3.4 MW of LP steam; C-303's condenser (0.93 MW) and the hot C-302 bottoms.
-- I-04 Methanol wash of the purge and recycle gas (SRC-1) to recover the mercaptan of the purge.
+- I-04 Mercaptan in the purge: closed as decided (2026-12-12): 0.5 % of the product accepted as
+  a recorded loss to the Claus unit; SRC-1's methanol wash is an improvement not modelled (D-007).
 - I-05 Hazards: HAZOP, toxic gas detection, relief and flare concept, fugitive emissions (need
   P&ID component counts) (D-016).
-- I-06 Library: an organic sulfur family in the taxonomy (D-014); a background for the two
-  catalysts; an open plant figure for the benchmarks.
+- I-06 Library: a background for the two catalysts (kept as gaps, D-012) and a shared
+  chilled-water entry (D-010); an open plant figure for the benchmarks. The organic sulfur family
+  is done (`sulfur-organics`, D-014).
 - I-07 Property package: interaction parameters for H2S, mercaptan, DMS, methanol and water and a
   liquid-liquid check of V-202 and the columns (D-011).
 - I-08 Kinetics: a rate model for R-201 instead of the conversion model, and the temperature

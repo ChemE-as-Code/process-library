@@ -96,8 +96,19 @@ def test_sulfur_closes(streams, mw):
     assert _kmol(streams["S24"], mw)["MESH"] / s("S1") == pytest.approx(0.950, abs=0.005)
 
 
+def test_stripper_pressure_for_the_chilled_water_approach(sheet, streams):
+    """D-008: C-301 at 1000 kPa(a), fed by P-202, so that its overhead's dew point (292.7 K)
+    lies at least 5 K above the chilled-water return (285.15 K)."""
+    steps = {s["id"]: s for s in sheet["steps"]}
+    assert steps["P202"]["links"] == [{"target": "equipment", "ref": "P-202"}]
+    s20 = next(s for s in sheet["streams"] if s["id"] == "S20")
+    assert s20["state"]["design"]["pressure"]["value"] == pytest.approx(1000.0)
+    s30 = next(s for s in sheet["streams"] if s["id"] == "S30")
+    assert (s30["from"], s30["to"]) == ("P202.out", "C301.feed")
+
+
 def test_utilities_as_stated(sheet, streams):
-    """D-010: LP steam 0.548, power 0.022, cooling water 0.862 and chilled water 0.231 kWh/kg."""
+    """D-010: LP steam 0.546, power 0.022, cooling water 0.863 and chilled water 0.228 kWh/kg."""
     totals: dict[str, float] = {}
     for s in sheet["streams"]:
         if s.get("kind") != "energy":
@@ -106,7 +117,7 @@ def test_utilities_as_stated(sheet, streams):
         terminal = next(e for e in ends if e in {"LPS", "POWER", "CW", "CHW"})
         totals[terminal] = totals.get(terminal, 0.0) + s["state"]["design"]["duty"]["value"]
     product = _flow(streams, "S24")
-    for terminal, per_kg in (("LPS", 0.548), ("POWER", 0.022), ("CW", 0.862), ("CHW", 0.231)):
+    for terminal, per_kg in (("LPS", 0.546), ("POWER", 0.022), ("CW", 0.863), ("CHW", 0.228)):
         assert totals[terminal] / product == pytest.approx(per_kg, rel=0.02), terminal
 
 

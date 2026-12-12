@@ -5,7 +5,7 @@ schema: cheme/narrative/v1
 sections:
   - {id: HSY, title: H2S synthesis, equipment: [R-101, K-101], blocks: [HSY], cases: [design], modes: [normal]}
   - {id: RXN, title: Thiolation, equipment: [V-201, P-201, E-201, R-201], blocks: [RXN], cases: [design], modes: [normal]}
-  - {id: REC, title: "Condensation, recycle and purge", equipment: [E-202, E-203, V-202, K-201, C-301], blocks: [REC], cases: [design], modes: [normal]}
+  - {id: REC, title: "Condensation, recycle and purge", equipment: [E-202, E-203, V-202, K-201, P-202, C-301], blocks: [REC], cases: [design], modes: [normal]}
   - {id: DIS, title: Distillation, equipment: [C-302, E-301, C-303, C-304], blocks: [DIS], cases: [design], modes: [normal]}
 unresolved: []
 ---
@@ -38,7 +38,8 @@ by-products; a salt circuit takes the reaction heat to cooling water (D-005, D-0
 The effluent leaves E-201, is cooled in E-202 (cooling water) and E-203 (chilled water) and
 separated in V-202. The H2S-rich gas and the overhead of the H2S stripper C-301 form the recycle;
 a fixed share is purged as acid gas to the site's sulfur recovery, and K-201 returns the rest to
-the reactor feed. C-301 strips the dissolved H2S from the condensate (D-007, D-008).
+the reactor feed. P-202 pumps the condensate into C-301, which strips the dissolved H2S at a
+pressure high enough for its partial condenser to run on chilled water (D-007, D-008).
 
 ## DIS Distillation
 

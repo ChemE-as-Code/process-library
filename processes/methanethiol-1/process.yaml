@@ -22,8 +22,8 @@ description: |
 
   The effluent is condensed in two stages (cooling water to 45 C, chilled water to 25 C,
   US 5,866,721 A). The H2S-rich gas returns to the reactor through the recycle compressor and
-  3 % of it is purged as acid gas to the site's Claus unit. The condensate is stripped of
-  dissolved H2S, which joins the recycle; the mercaptan is distilled overhead at 4 bar, the
+  3 % of it is purged as acid gas to the site's Claus unit. The condensate is pumped to about
+  10 bar and stripped of dissolved H2S, which joins the recycle; the mercaptan is distilled overhead at 4 bar, the
   bottoms are split into reaction water to treatment and methanol, and a small column takes the
   dimethyl sulfide overhead as a by-product and returns the methanol to the feed.
 
@@ -54,7 +54,8 @@ validation:
     patent figures (US 8,022,254 B2, US 5,852,219 A); the by-product split, the DME back
     reaction, the purge share, the column key recoveries and reflux ratios are ASSUMED. Known
     limits: the shortcut columns (the H2S stripper's partial condenser shows the distillate's
-    bubble point, 257 K, where a thermo check gives the dew point 288 K), no liquid-liquid split
+    bubble point, 265 K, where a thermo check gives the dew point 293 K, 7.5 K above the
+    chilled-water return at the stripper's 1000 kPa(a)), no liquid-liquid split
     in the separator, no DMS/methanol azeotrope, the substitute property package without
     interaction parameters, and the formation-data warning of the reactor (MeOH and MeSH
     formation enthalpies of DWSIM's ChemSep data differ by 240 and 300 kJ/kmol). Preliminary
@@ -74,12 +75,12 @@ chemistry:
     - {chemical: hydrogen-sulfide, role: waste, inventory_key: "product:PURGE", note: "Loop purge, 0.028 kg/kg, about 70 mol% H2S with H2, mercaptan, DME and COS, to the site's sulfur recovery: the cut-off exclusion acid-gas-to-sulfur-recovery (D-007)"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Reaction water from C-303, 0.389 kg/kg with about 0.2 wt% methanol, to biological treatment"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.022 kWh/kg: H2S compressor, recycle compressor, methanol pump (electric drives ASSUMED)"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.022 kWh/kg: H2S compressor, recycle compressor, methanol pump, stripper feed pump (electric drives ASSUMED)"}
     # Steam without inventory_key: the inventory counts it as heat delivered (kWh), the registry
     # slug by mass (kg); lca/mappings.yaml links feed:LPS to steam-heat.
-    - {chemical: steam, role: utility, note: "LP steam 450 kPa(a), 0.548 kWh/kg, the four column reboilers (feed:LPS); heat delivered"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.862 kWh/kg removed, 25/35 C (ASSUMED): H2S generator, reactor salt circuit, effluent cooler, column condensers"}
-    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "0.231 kWh/kg removed, 6/12 C (the level of utility-chiller): effluent chiller and H2S stripper condenser; the chiller power is carried by this background, not by feed:POWER"}
+    - {chemical: steam, role: utility, note: "LP steam 450 kPa(a), 0.546 kWh/kg, the four column reboilers (feed:LPS); heat delivered"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.863 kWh/kg removed, 25/35 C (ASSUMED): H2S generator, reactor salt circuit, effluent cooler, column condensers"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "0.228 kWh/kg removed, 6/12 C (the level of utility-chiller): effluent chiller and H2S stripper condenser; the chiller power is carried by this background, not by feed:POWER"}
 basis:
   capacity: "50 kt/a methyl mercaptan (6.25 t/h), ASSUMED: about the 49 kt/a one 150 kt/a methionine plant (dl-methionine-1) takes"
   operating_hours_per_year: 8000

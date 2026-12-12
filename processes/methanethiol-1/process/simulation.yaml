@@ -92,6 +92,10 @@ specs:
     drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010: motor and gear"}
   # ---- DIS (D-008): Fenske-Underwood-Gilliland shortcut columns; keys and end specs from the
   # product specifications of US 5,866,721 A where it gives them, else ASSUMED.
+  P202:
+    outlet_pressure: {value: 1050, provenance: assumed, source: "D-008: lifts the crude condensate into the stripper at 1000-1020 kPa(a)"}
+    efficiency: {value: 0.65, provenance: assumed, source: "D-010: pump efficiency"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010: motor"}
   C301:
     unit: shortcut_column
     light_key: H2S
@@ -100,8 +104,8 @@ specs:
     heavy_key_in_distillate: 0.08     # ASSUMED, D-008: below the 10 vol% mercaptan of the stripper overhead in US 5,866,721 A (0.10 gives a singular matrix in the shortcut)
     reflux_ratio: 1.5                 # ASSUMED, D-008: the shortcut's Underwood minimum is negative for this stripper; 1.5 converges (0.5 did not)
     condenser: partial
-    condenser_pressure: {value: 870, provenance: assumed, source: D-008}
-    reboiler_pressure: {value: 890, provenance: assumed, source: D-008}
+    condenser_pressure: {value: 1000, provenance: assumed, source: "D-008: overhead dew point about 293 K, 7.5 K above the chilled-water return (scripts/check_stripper_dew_point.py)"}
+    reboiler_pressure: {value: 1020, provenance: assumed, source: D-008}
     outlets: {top: distillate, bot: bottoms}
   C302:
     unit: shortcut_column
@@ -109,7 +113,7 @@ specs:
     heavy_key: DMS
     light_key_in_bottoms: 0.0005      # D-008, ASSUMED
     heavy_key_in_distillate: 0.0008   # D-008: about 0.1 wt% DMS in the product (US 5,866,721 A)
-    reflux_ratio: 1.0               # ASSUMED, D-008: 1.3 x the Underwood minimum of the trial run (D-009)
+    reflux_ratio: 1.0               # ASSUMED, D-008: 1.3 x the Underwood minimum (0.75 with C-301 at 1000/1020 kPa(a); D-009)
     condenser: total
     condenser_pressure: {value: 400, provenance: assumed, source: D-008}
     reboiler_pressure: {value: 420, provenance: assumed, source: D-008}
