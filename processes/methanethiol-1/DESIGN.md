@@ -198,19 +198,16 @@ Assumptions: the guesses (never stream values).
 
 ## D-010 Utilities (2026-12-12)
 Cooling water 25/35 C (minimum approach 5 K); chilled water 6/12 C, the level of
-processes/utility-chiller, ready for a chilled-water link once the shared mappings hold one
-(minimum approach 5 K); LP steam 450
+processes/utility-chiller (minimum approach 5 K); LP steam 450
 kPa(a), 420.8 K saturated (minimum approach 10 K); electric drives (compressors 0.75
 isentropic, pumps 0.65, drives 0.95); a process/process exchanger approach of at least 10 K.
 All ASSUMED. Per kg of product: 0.546 kWh LP steam, 0.022 kWh power, 0.863 kWh to cooling water,
 0.228 kWh to chilled water (with C-301 at 1000 kPa(a), D-008).
-Chilled water stays a gap, as in the processes the owner named as the pattern (pvc-1, glycine-1,
-paracetamol-1, benzyl-alcohol-1 each record it as a gap in their `lca/mappings.yaml`); no process
-maps it to a background, and the shared `lci/mappings.yaml` has no
-chilled-water entry (it lists chilled-water among the utilities without one); the
-utility-chiller's `product:cold` cannot be linked from an output (ADR 0042: an output links only
-to a treatment entry or a cut-off exclusion). Closing it needs a shared chilled-water treatment
-entry, a library decision outside this entry.
+Chilled water (revised 2026-12-12): linked in the Atlas build through the shared treatment entry
+`chilled-water` of `lci/mappings.yaml` (library ADR 0048), which links the Atlas utility-chiller
+(cold at 6 C or warmer; this plant's 6 C is inside its range) and, as the background
+alternative, a screening proxy of the same chiller. No override is needed here. Before ADR 0048
+it was a gap, as in every plant that names chilled water.
 
 ## D-011 Property package and the limits of the simulation (2026-12-12)
 Decision: Peng-Robinson for the whole flowsheet, without interaction parameters, as the
@@ -239,11 +236,13 @@ background `missing:` in core's study. `lca/mappings.yaml` links, in the Atlas b
 to sulfur-recovery-1, the hydrogen to hydrogen-1, the methanol to methanol-1, the LP steam as
 heat from steam, and maps the purge to the cut-off exclusion acid-gas-to-sulfur-recovery (a
 residue to material recovery, burden-free under cut-off, as hydrotreating-1); power, cooling
-water and wastewater link through their registry slugs. Gaps in the Atlas build: the chilled
-water (the shared file has no chilled-water entry yet, a library-wide gap; D-010) and the two
-catalysts (`consumables:`, ASSUMED amounts). The catalysts stay gaps by decision (2026-12-12):
-no library entry or shared mapping holds a caesium tungstate on alumina or a CoMo catalyst for
-this service, and none is mapped to a guess.
+water, chilled water (D-010) and wastewater link through their registry slugs. Gaps in the
+Atlas build: the two catalysts (`consumables:`, ASSUMED amounts). The catalysts stay gaps by
+decision (2026-12-12, checked again the same day for an ADR 0039 estimate proxy by components):
+alumina-1 could give the carrier, but the shared vocabulary has no background entry for
+tungsten, caesium, cobalt or molybdenum (nor the registry slugs), and the loadings are not
+sourced; a proxy of the carrier alone would leave out the metals that carry most of the burden,
+so none is mapped to a guess.
 Allocation: mass between the mercaptan and the DMS (2.0 % of the output mass), with a
 `deviation` text: no open prices for the WBCSD price-ratio rule, no physical relationship, no
 system expansion (DMS is also made on purpose from methanol and H2S). Agent proposal, for the
@@ -318,9 +317,9 @@ water. 13. Allocation by mass (D-012). 14. Catalyst amounts. 15. Service life 25
   a recorded loss to the Claus unit; SRC-1's methanol wash is an improvement not modelled (D-007).
 - I-05 Hazards: HAZOP, toxic gas detection, relief and flare concept, fugitive emissions (need
   P&ID component counts) (D-016).
-- I-06 Library: a background for the two catalysts (kept as gaps, D-012) and a shared
-  chilled-water entry (D-010); an open plant figure for the benchmarks. The organic sulfur family
-  is done (`sulfur-organics`, D-014).
+- I-06 Library: a background for the two catalysts (kept as gaps: no shared entry for tungsten,
+  caesium, cobalt or molybdenum, D-012); an open plant figure for the benchmarks. Done: the
+  organic sulfur family (`sulfur-organics`, D-014) and the shared chilled-water entry (D-010).
 - I-07 Property package: interaction parameters for H2S, mercaptan, DMS, methanol and water and a
   liquid-liquid check of V-202 and the columns (D-011).
 - I-08 Kinetics: a rate model for R-201 instead of the conversion model, and the temperature
