@@ -353,7 +353,7 @@ Effect: the local screening footprint (direct emissions only) rises from 0.213 t
 CO2-eq per kg; the Atlas reference impact (foreground and linked Atlas producers' direct
 emissions) from 1.241 to 1.558 kg CO2-eq per kg (+0.312 the incinerator's CO2, +0.0055 the fan's
 power through iron-steel-1's power link), and dl-methionine-1's, which links this product, from
-0.835 to 0.962 kg CO2-eq per kg. The natural gas's supply chain is background and not in these
+0.848 to 0.975 kg CO2-eq per kg (library main of 2026-12-12 with the shared chilled-water entry). The natural gas's supply chain is background and not in these
 figures.
 Rejected: a shared treatment entry (none fits, above); recovering the acrylic acid (D-006);
 burning the acid water in the regenerative oxidiser X-501 (a vapour-phase unit; atomising 4.2 t/h
