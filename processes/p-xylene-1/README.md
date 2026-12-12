@@ -8,12 +8,13 @@
 > before relying on any number.
 
 p-Xylene (main product) and o-xylene from the mixed xylenes of the library's btx-1, concept
-stage: xylene splitter and o-xylene column, p-xylene recovery by simulated-moving-bed adsorption
-with p-diethylbenzene as the desorbent, extract and raffinate columns, vapour-phase isomerisation
-of the raffinate with ethylbenzene dealkylation to benzene and ethane and a hydrogen recycle
-(make-up from hydrogen-1), stabiliser, deheptaniser and benzene column. 23.3 t/h of mixed xylenes
-give 11.6 t/h p-xylene, 5.0 t/h o-xylene, 4.3 t/h benzene, a small toluene cut, C9+ aromatics and
-fuel gas. The decisions, sources and assumptions are in `DESIGN.md`; the balance, solved by DWSIM,
+stage: atmospheric and pressurised xylene splitters and o-xylene column, p-xylene recovery by
+simulated-moving-bed adsorption with p-diethylbenzene as the desorbent, extract and raffinate
+columns (the raffinate column reboiled by the pressurised splitter's overhead), vapour-phase
+isomerisation of the raffinate with ethylbenzene dealkylation to benzene and ethane and a
+hydrogen recycle (make-up from hydrogen-1), stabiliser, deheptaniser and benzene column. 23.3 t/h
+of mixed xylenes give 11.6 t/h p-xylene, 5.0 t/h o-xylene, 4.3 t/h benzene, a small toluene-rich
+cut, C9+ aromatics and fuel gas. The decisions, sources and assumptions are in `DESIGN.md`; the balance, solved by DWSIM,
 in `process/flowsheet.yaml` (BFD and PFD generated from it); the preliminary LCI in `lca/`.
 
 A plant design kept as plain files in git: P&IDs in DEXPI 2.0.1 (the open P&ID exchange

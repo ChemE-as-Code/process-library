@@ -10,8 +10,8 @@ provenance: specified  # the owner's requirements; a value marked otherwise says
 capacity:
   basis: "btx-1's whole mixed-xylenes make (stream S32, 23.27 t/h) processed to p-xylene and o-xylene; the products follow from it"
   feed: {value: 23268, unit: kg/h, provenance: given}          # btx-1 stream S32 (D-002)
-  product_px_kg_per_h: 11578          # simulated, stream S17: about 92.6 kt/a in 8000 h/a
-  product_ox_kg_per_h: 4963           # simulated, stream S6: about 39.7 kt/a in 8000 h/a
+  product_px_kg_per_h: 11588          # simulated, stream S17: about 92.7 kt/a in 8000 h/a
+  product_ox_kg_per_h: 4966           # simulated, stream S6: about 39.7 kt/a in 8000 h/a
   operating_time: {value: 8000, unit: h/a, provenance: assumed}  # ASSUMED, as btx-1 (D-002)
 feeds:
   - name: Mixed xylenes (btx-1)
@@ -21,21 +21,21 @@ feeds:
   - name: Make-up hydrogen (hydrogen-1)
     conditions: {pressure: {value: 2850, unit: "kPa{a}", provenance: given}, temperature: {value: 313.15, unit: K, provenance: given}}
     composition: "hydrogen-1's 99.9 mol% hydrogen, counted pure (D-004)"
-    rate: "300 kg/h, ASSUMED: with a 5 % recycle-gas purge it gives H2/hydrocarbon about 4.2 mol/mol at the reactor inlet (US 7,375,047 B2: 4) (D-004)"
+    rate: "191 kg/h, ASSUMED: with a 2.2 % recycle-gas purge it gives H2/hydrocarbon about 4 mol/mol at the reactor inlet (US 7,375,047 B2: 4); the purge takes about 40 % of the make-up (D-004)"
   - name: Desorbent make-up (p-diethylbenzene)
-    rate: "0.75 kg/h, ASSUMED: the desorbent the products and the C9+ cut carry out in the simulation (D-006)"
-    origin: "purchased; no library producer"
+    rate: "1.17 kg/h, ASSUMED: the desorbent the p-xylene and the C9+ aromatics carry out in the simulation (D-006)"
+    origin: "purchased; no library producer (the Atlas LCI uses a stoichiometric estimate proxy, D-013)"
 products:
   - name: p-Xylene
     purity: ">= 99.7 wt% (the ASTM D5136 grade, a pointer; simulated 99.76 wt%) (D-007)"
     delivery: {pressure: {value: 130, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}, battery_limit: product storage (outside the boundary)}
   - name: o-Xylene
-    purity: ">= 98 wt% (the ASTM D5471 'o-xylene 980' grade, a pointer; simulated 99.29 wt%) (D-007)"
+    purity: ">= 98 wt% (the ASTM D5471 'o-xylene 980' grade, a pointer; simulated 99.27 wt%) (D-007)"
     delivery: {pressure: {value: 110, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}, battery_limit: product storage}
   - name: Benzene (from the ethylbenzene dealkylation)
     purity: "simulated 99.9 wt% (D-009)"
-  - name: Toluene cut
-    purity: "about 91 wt% toluene with C8 aromatics (D-009); to the aromatics complex or gasoline blending"
+  - name: Toluene-rich cut
+    purity: "about 91 wt% toluene with C8 aromatics, not a toluene product grade (D-009); returned to an aromatics plant's benzene/toluene fractionation (btx-1) or to gasoline blending"
   - name: C9+ aromatics
     use: gasoline blending or transalkylation feed (LVOC BREF 4.2.2.3.1) (D-007)
   - name: Fuel gas (recycle-gas purge and stabiliser off-gas)
@@ -43,8 +43,8 @@ products:
 utilities:
   - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-010)}
   - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: benzene column reboiler, note: ASSUMED level (D-010)}
-  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "xylene splitter, o-xylene column, deheptaniser reboilers, adsorber feed heater", note: ASSUMED level (D-010)}
-  - {name: HP steam, pressure: {value: 4200, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 526.4, unit: K, provenance: assumed}, use: "extract, raffinate and stabiliser reboilers (bottoms above 470 K)", note: ASSUMED level (D-010)}
+  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "atmospheric xylene splitter, o-xylene column and deheptaniser reboilers", note: ASSUMED level (D-010)}
+  - {name: HP steam, pressure: {value: 4200, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 526.4, unit: K, provenance: assumed}, use: "pressurised xylene splitter, extract column and stabiliser reboilers (bottoms above 470 K)", note: ASSUMED level (D-010)}
   - {name: Fired heat, use: isomerisation charge heater H-301, note: "natural gas or fuel gas firing, counted as heat absorbed (D-010)"}
   - {name: Electric power, use: pumps and the recycle gas compressor, note: ASSUMED electric drives (D-010)}
 site:
@@ -52,6 +52,6 @@ site:
   design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325   # ASSUMED
 assumptions:
-  - "No heat integration between columns (each reboiler on steam, each condenser on cooling water); real xylene loops reboil the extract and raffinate columns with the splitter overhead (D-012)"
+  - "One condenser-reboiler between columns: a pressurised xylene splitter (600 kPa(a)) reboils the raffinate column; the other reboilers are on steam and the other condensers on cooling water (D-012)"
   - "No clay treater on the isomerate and no desorbent rerun column: olefins and desorbent degradation are not modelled (D-002)"
   - "Isomerisation catalyst, adsorbent inventories and their replacement are not quantified (D-013)"

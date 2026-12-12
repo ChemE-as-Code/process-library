@@ -13,11 +13,12 @@ basis: 1 h of operation
 location: GLO
 year: 2026
 boundary: gate-to-gate foreground of the plant
-technology: xylene splitter and o-xylene column; p-xylene by simulated-moving-bed adsorption on a faujasite
+technology: atmospheric and pressurised xylene splitters (the pressurised splitter's overhead reboils
+  the raffinate column) and o-xylene column; p-xylene by simulated-moving-bed adsorption on a faujasite
   adsorbent with p-diethylbenzene desorbent (99.0 % recovery, 99.76 wt%), extract and raffinate columns;
   vapour-phase isomerisation of the raffinate at 400 C and 0.79 MPa(a) with ethylbenzene dealkylation
   to benzene and ethane (75 % per pass) and hydrogen recycle; stabiliser, deheptaniser and benzene column;
-  23.3 t/h of btx-1's mixed xylenes, 11.6 t/h p-xylene and 5.0 t/h o-xylene; no heat integration
+  23.3 t/h of btx-1's mixed xylenes, 11.6 t/h p-xylene and 5.0 t/h o-xylene
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
 - key: cutoff:isomerisation-catalyst
@@ -40,7 +41,7 @@ cutoff:
   unit: kWh
   reason: the rotary valve and the adsorber's pump-around, reflux and bottoms pumps, air coolers, instrument
     air and the heater's fans are not sized at the concept stage; the LVOC BREF's 292 to 320 kWh per t
-    of product for BB3 units (Table 4.3) against the modelled 47 kWh per t of p- and o-xylene shows how
+    of product for BB3 units (Table 4.3) against the modelled 53 kWh per t of p- and o-xylene shows how
     much is missing. Cut off without an amount (D-010, D-012)
   source: D-010, D-012
 - key: cutoff:isomerate-clay
@@ -51,11 +52,12 @@ cutoff:
     here, so the clay treater is left out (D-002)
   source: D-002
 - key: cutoff:desorbent-rerun
-  title: Desorbent rerun column
+  title: Desorbent rerun column C-203, its duty
   amount: 0.0
   unit: kWh
-  reason: 'a slipstream of the desorbent is rerun to reject heavies and degradation products (LVOC BREF
-    4.2.2.3.2); not modelled: no degradation in the model (D-006)'
+  reason: 'the desorbent is rerun to reject heavies, degradation products and here the C9 aromatics (LVOC
+    BREF 4.2.2.3.2); its mass split is modelled as an ideal split (X202), its reboiler duty is not: the
+    column is not sized at the concept stage (D-006)'
   source: D-006
 - key: emission-excluded:heater-combustion
   title: combustion emissions of H-301
@@ -94,7 +96,7 @@ valid_until: 2031
 system_model: cutoff
 technology_level: current
 production_volume:
-  amount: 92620800.0
+  amount: 92707200.0
   unit: kg/a
   source: product:PX per hour x operation.hours_per_year (8000 h/a)
 classification:
@@ -105,10 +107,10 @@ modelling:
   multifunctionality: 'unallocated multi-output dataset; default allocation energy: D-013: energy (LHV)
     allocation among the six hydrocarbon outputs of one xylene loop, as hda-1 does for its benzene, biphenyl
     and fuel gas. No subdivision: the splitter, the adsorbers and the isomerisation serve p-xylene and
-    o-xylene together, and benzene, the toluene cut, the C9+ aromatics and the fuel gas are what the ethylbenzene
-    dealkylation and the xylene disproportionation make in the same loop. The fuel gas is an exported
-    fuel, which docs/system-model.md allocates by energy (section 2); all six outputs are hydrocarbons
-    with an energy content. Mass is computed for comparison.'
+    o-xylene together, and benzene, the toluene-rich cut, the C9+ aromatics and the fuel gas are what
+    the ethylbenzene dealkylation and the xylene disproportionation make in the same loop. The fuel gas
+    is an exported fuel, which docs/system-model.md allocates by energy (section 2); all six outputs are
+    hydrocarbons with an energy content. Mass is computed for comparison.'
 review:
 - type: none
 data_generator: 'ChemE-as-Code agent session (Claude Opus 5.5) for issue #1102, unreviewed'
@@ -149,17 +151,17 @@ exchanges:
 - key: feed:H2MU
   title: Make-up hydrogen (hydrogen-1, 99.9 mol%)
   type: input
-  amount: 300.0
+  amount: 191.0
   unit: kg
   link:
-    source: flowsheet stream S31, make-up hydrogen, 300 kg/h, ASSUMED for H2/hydrocarbon about 4 at the
-      reactor (D-004)
+    source: flowsheet stream S31, make-up hydrogen, 191 kg/h, ASSUMED for H2/hydrocarbon about 4 at the
+      reactor with the least purge (D-004)
     missing: 'linked to processes/hydrogen-1 (lca/mappings.yaml): its hydrogen product, 99.9 mol% at 2850
       kPa(a); connect to: hydrogen from steam methane reforming with PSA, per kg'
   streams:
   - S31
-  source: flowsheet stream S31, make-up hydrogen, 300 kg/h, ASSUMED for H2/hydrocarbon about 4 at the
-    reactor (D-004)
+  source: flowsheet stream S31, make-up hydrogen, 191 kg/h, ASSUMED for H2/hydrocarbon about 4 at the
+    reactor with the least purge (D-004)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -173,16 +175,17 @@ exchanges:
 - key: feed:DESMU
   title: Desorbent make-up (p-diethylbenzene)
   type: input
-  amount: 0.75
+  amount: 1.17
   unit: kg
   link:
-    source: flowsheet stream S24, desorbent make-up, 0.75 kg/h, ASSUMED equal to the desorbent the products
+    source: flowsheet stream S24, desorbent make-up, 1.17 kg/h, ASSUMED equal to the desorbent the products
       carry out (D-006)
-    missing: 'not mapped (an Atlas gap, D-013): no library producer and no shared entry for p-diethylbenzene;
-      connect to: p-diethylbenzene from ethylbenzene ethylation over a shape-selective zeolite, per kg'
+    missing: 'linked in the Atlas LCI by the shared estimate proxy of p-diethylbenzene (lci/mappings.yaml,
+      stoichiometric from ethylbenzene-1 and ethylene-1, ADR 0039; D-013); no library producer; connect
+      to: p-diethylbenzene from ethylbenzene ethylation over a shape-selective zeolite, per kg'
   streams:
   - S24
-  source: flowsheet stream S24, desorbent make-up, 0.75 kg/h, ASSUMED equal to the desorbent the products
+  source: flowsheet stream S24, desorbent make-up, 1.17 kg/h, ASSUMED equal to the desorbent the products
     carry out (D-006)
   pedigree:
     scores: [4, 4, 1, 3, 3]
@@ -197,22 +200,23 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 772.9535
+  amount: 876.36741
   unit: kWh
   provenance: calculated
   origin: simulated
   link:
-    source: 'flowsheet energy streams Q201, Q208, Q301 and Q304: the adsorber feed, desorbent and charge
-      pumps and the recycle gas compressor, 773 kW (D-010)'
+    source: 'flowsheet energy streams Q108, Q201, Q208, Q301 and Q304: the pressurised splitter overhead,
+      adsorber feed, desorbent and charge pumps and the recycle gas compressor, 876 kW (D-010)'
     missing: 'linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage);
       connect to: electricity, medium voltage, grid mix of the (undecided) site country'
   streams:
+  - Q108
   - Q201
   - Q208
   - Q301
   - Q304
-  source: 'flowsheet energy streams Q201, Q208, Q301 and Q304: the adsorber feed, desorbent and charge
-    pumps and the recycle gas compressor, 773 kW (D-010)'
+  source: 'flowsheet energy streams Q108, Q201, Q208, Q301 and Q304: the pressurised splitter overhead,
+    adsorber feed, desorbent and charge pumps and the recycle gas compressor, 876 kW (D-010)'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (simulated, design maturity concept)
@@ -223,19 +227,19 @@ exchanges:
 - key: feed:FUEL
   title: Fired heat from natural gas (isomerisation charge heater)
   type: input
-  amount: 2611.67
+  amount: 3179.95
   unit: kWh
   provenance: calculated
   origin: simulated
   link:
-    source: flowsheet energy stream Q302, the absorbed duty of the charge heater H-301, 2.61 MW (D-008,
+    source: flowsheet energy stream Q302, the absorbed duty of the charge heater H-301, 3.18 MW (D-008,
       D-010)
     missing: 'linked as heat from natural gas, counted as the heat absorbed (lca/mappings.yaml, as hda-1
       and btx-1); connect to: heat from natural gas (or the site''s fuel gas) in an industrial furnace,
       per MJ absorbed, with its combustion emissions'
   streams:
   - Q302
-  source: flowsheet energy stream Q302, the absorbed duty of the charge heater H-301, 2.61 MW (D-008,
+  source: flowsheet energy stream Q302, the absorbed duty of the charge heater H-301, 3.18 MW (D-008,
     D-010)
   pedigree:
     scores: [3, 4, 1, 3, 3]
@@ -249,21 +253,21 @@ exchanges:
 - key: feed:HPS
   title: HP steam 4200 kPa(a)
   type: input
-  amount: 19058.41
+  amount: 21034.68
   unit: kWh
   provenance: calculated
   origin: simulated
   link:
-    source: flowsheet energy streams Q203, Q206 and Q401, the reboilers of C-201, C-202 and C-401, 19.1
-      MW (D-010)
+    source: flowsheet energy streams Q107, Q203 and Q401, the reboilers of C-103, C-201 and C-401, 21.0
+      MW; C-202 is reboiled by C-103's overhead (D-010, D-012)
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       4200 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat'
   streams:
+  - Q107
   - Q203
-  - Q206
   - Q401
-  source: flowsheet energy streams Q203, Q206 and Q401, the reboilers of C-201, C-202 and C-401, 19.1
-    MW (D-010)
+  source: flowsheet energy streams Q107, Q203 and Q401, the reboilers of C-103, C-201 and C-401, 21.0
+    MW; C-202 is reboiled by C-103's overhead (D-010, D-012)
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (simulated, design maturity concept)
@@ -277,22 +281,21 @@ exchanges:
 - key: feed:MPS
   title: MP steam 1500 kPa(a)
   type: input
-  amount: 29610.296
+  amount: 16135.66
   unit: kWh
   provenance: calculated
   origin: simulated
   link:
-    source: flowsheet energy streams Q101, Q103, Q202 and Q403, the reboilers of C-101, C-102 and C-402
-      and the adsorber feed heater E-201, 29.6 MW (D-010)
+    source: flowsheet energy streams Q101, Q103 and Q403, the reboilers of C-101, C-102 and C-402, 16.1
+      MW (D-010, D-012)
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       1500 kPa(a), per kWh of condensing heat'
   streams:
   - Q101
   - Q103
-  - Q202
   - Q403
-  source: flowsheet energy streams Q101, Q103, Q202 and Q403, the reboilers of C-101, C-102 and C-402
-    and the adsorber feed heater E-201, 29.6 MW (D-010)
+  source: flowsheet energy streams Q101, Q103 and Q403, the reboilers of C-101, C-102 and C-402, 16.1
+    MW (D-010, D-012)
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (simulated, design maturity concept)
@@ -306,7 +309,7 @@ exchanges:
 - key: feed:LPS
   title: LP steam 450 kPa(a)
   type: input
-  amount: 897.758
+  amount: 898.792
   unit: kWh
   provenance: calculated
   origin: simulated
@@ -330,7 +333,7 @@ exchanges:
 - key: product:PX
   title: p-Xylene product to storage
   type: product
-  amount: 11577.6
+  amount: 11588.4
   unit: kg
   provenance: calculated
   origin: simulated
@@ -343,16 +346,16 @@ exchanges:
   state:
     pressure: 1.3
     temperature: 40.0
-    purity: 0.99764
+    purity: 0.997642
     basis: mole
     component: PX
   composition:
     fractions:
-      EB: 0.000406201
-      PX: 0.99763725
-      MX: 0.001484146
-      OX: 0.000458494
-      PDEB: 1.391e-05
+      EB: 0.000405316
+      PX: 0.997638807
+      MX: 0.001484085
+      OX: 0.000457996
+      PDEB: 1.3796e-05
     formulas:
       EB: C8H10
       PX: C8H10
@@ -363,7 +366,7 @@ exchanges:
 - key: product:OX
   title: o-Xylene product to storage
   type: product
-  amount: 4963.43
+  amount: 4966.44
   unit: kg
   provenance: calculated
   origin: simulated
@@ -376,7 +379,7 @@ exchanges:
   state:
     pressure: 1.1
     temperature: 40.0
-    purity: 0.992988
+    purity: 0.992838
     basis: mole
     component: OX
   composition:
@@ -385,12 +388,12 @@ exchanges:
       C2H6: 0.0
       BZ: 0.0
       TOL: 0.0
-      EB: 3.2536e-05
-      PX: 0.000793682
-      MX: 0.005377798
-      OX: 0.992882304
-      C9A: 0.000913678
-      PDEB: 3.0e-09
+      EB: 5.0194e-05
+      PX: 0.000936719
+      MX: 0.005246506
+      OX: 0.992716155
+      C9A: 0.001050419
+      PDEB: 7.0e-09
     formulas:
       H2: H2
       C2H6: C2H6
@@ -406,7 +409,7 @@ exchanges:
 - key: product:BZ
   title: Benzene to storage
   type: product
-  amount: 4254.0
+  amount: 4258.83
   unit: kg
   provenance: calculated
   origin: simulated
@@ -424,9 +427,9 @@ exchanges:
     component: BZ
   composition:
     fractions:
-      H2: 2.0e-09
-      C2H6: 0.000301852
-      BZ: 0.999108132
+      H2: 1.0e-09
+      C2H6: 0.000301814
+      BZ: 0.99910817
       TOL: 0.000590014
       EB: 0.0
       PX: 0.0
@@ -447,9 +450,9 @@ exchanges:
       PDEB: C10H14
     source: stream table (S55)
 - key: product:TOL
-  title: Toluene to storage
+  title: Toluene-rich cut (about 91 wt% toluene) to btx-1's B/T fractionation or gasoline blending
   type: product
-  amount: 351.258
+  amount: 353.368
   unit: kg
   provenance: calculated
   origin: simulated
@@ -462,20 +465,20 @@ exchanges:
   state:
     pressure: 1.7
     temperature: 40.0
-    purity: 0.921788
+    purity: 0.921712
     basis: mole
     component: TOL
   composition:
     fractions:
       H2: 0.0
       C2H6: 0.0
-      BZ: 0.008411104
-      TOL: 0.914544993
-      EB: 0.008805007
-      PX: 0.022097656
-      MX: 0.042726091
-      OX: 0.003415106
-      C9A: 4.2e-08
+      BZ: 0.008410971
+      TOL: 0.91445511
+      EB: 0.008765143
+      PX: 0.022140175
+      MX: 0.042807837
+      OX: 0.003420722
+      C9A: 4.3e-08
       PDEB: 0.0
     formulas:
       H2: H2
@@ -490,36 +493,30 @@ exchanges:
       PDEB: C10H14
     source: stream table (S57)
 - key: product:HEAVY
-  title: C9+ aromatics (o-xylene column bottoms) to storage
+  title: C9+ aromatics (o-xylene column bottoms and desorbent rerun) to storage
   type: product
-  amount: 418.448
+  amount: 419.67847
   unit: kg
   provenance: calculated
-  origin: simulated
   streams:
   - S8
+  - S25
   pedigree:
     scores: [3, 4, 1, 3, 3]
-    rule: cheme default pedigree v1 (simulated, design maturity concept)
+    rule: cheme default pedigree v1 (calculated, design maturity concept)
   basic_uncertainty: 1.05
-  state:
-    pressure: 1.4
-    temperature: 40.0
-    purity: 0.952284
-    basis: mole
-    component: C9A
   composition:
     fractions:
       H2: 0.0
       C2H6: 0.0
       BZ: 0.0
       TOL: 0.0
-      EB: 1.9e-08
-      PX: 1.318e-06
-      MX: 1.2806e-05
-      OX: 0.041268616
-      C9A: 0.957341304
-      PDEB: 0.001375937
+      EB: 3.0e-08
+      PX: 1.573e-06
+      MX: 1.2627e-05
+      OX: 0.041410396
+      C9A: 0.956184602
+      PDEB: 0.002390771
     formulas:
       H2: H2
       C2H6: C2H6
@@ -531,11 +528,11 @@ exchanges:
       OX: C8H10
       C9A: C9H12
       PDEB: C10H14
-    source: stream table (S8)
+    source: stream table (S8, S25)
 - key: product:FUELGAS
   title: Recycle-gas purge and stabiliser off-gas to the fuel gas header
   type: product
-  amount: 2012.384
+  amount: 1879.615
   unit: kg
   provenance: calculated
   origin: simulated
@@ -548,16 +545,16 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      H2: 0.093189596
-      C2H6: 0.831752048
-      BZ: 0.048837345
-      TOL: 0.000976938
-      EB: 0.001514109
-      PX: 0.005885258
-      MX: 0.012742423
-      OX: 0.005032356
-      C9A: 6.9867e-05
-      PDEB: 6.0e-08
+      H2: 0.041885862
+      C2H6: 0.890886098
+      BZ: 0.050458616
+      TOL: 0.000754522
+      EB: 0.000974946
+      PX: 0.003761314
+      MX: 0.008101779
+      OX: 0.003135861
+      C9A: 4.0942e-05
+      PDEB: 6.1e-08
     formulas:
       H2: H2
       C2H6: C2H6
@@ -573,13 +570,13 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 53265.1408
+  amount: 42626.1686
   unit: kWh
   provenance: calculated
   origin: simulated
   link:
-    source: 'flowsheet energy streams Q102, Q104, Q105, Q106, Q204, Q205, Q207, Q209, Q303, Q402, Q404,
-      Q406, Q407 and Q408: the condensers and coolers, 53.3 MW (D-010, D-012)'
+    source: 'flowsheet energy streams Q102, Q104, Q105, Q106, Q202, Q204, Q205, Q207, Q209, Q303, Q402,
+      Q404, Q406, Q407 and Q408: the condensers and coolers, 42.6 MW (D-010, D-012)'
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling
       tower (processes/utility-cooling-tower), per kWh removed'
@@ -588,6 +585,7 @@ exchanges:
   - Q104
   - Q105
   - Q106
+  - Q202
   - Q204
   - Q205
   - Q207
@@ -598,8 +596,8 @@ exchanges:
   - Q406
   - Q407
   - Q408
-  source: 'flowsheet energy streams Q102, Q104, Q105, Q106, Q204, Q205, Q207, Q209, Q303, Q402, Q404,
-    Q406, Q407 and Q408: the condensers and coolers, 53.3 MW (D-010, D-012)'
+  source: 'flowsheet energy streams Q102, Q104, Q105, Q106, Q202, Q204, Q205, Q207, Q209, Q303, Q402,
+    Q404, Q406, Q407 and Q408: the condensers and coolers, 42.6 MW (D-010, D-012)'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (simulated, design maturity concept)
@@ -623,44 +621,44 @@ allocation:
       source: LHV of S17 (99.76 wt% p-xylene) from formation enthalpies, gas basis (D-013)
     OX:
       energy: 41222.0
-      source: LHV of S6 (99.29 wt% o-xylene) from formation enthalpies, gas basis (D-013)
+      source: LHV of S6 (99.27 wt% o-xylene) from formation enthalpies, gas basis (D-013)
     BZ:
       energy: 40581.0
       source: LHV of S55 (99.91 wt% benzene) from formation enthalpies, gas basis (D-013)
     TOL:
       energy: 40960.0
-      source: LHV of S57 (91.5 wt% toluene, 7.7 wt% C8 aromatics) from formation enthalpies, gas basis
-        (D-013)
+      source: 'LHV of S57 (the toluene-rich cut: 91.4 wt% toluene, 7.7 wt% C8 aromatics) from formation
+        enthalpies, gas basis (D-013)'
     HEAVY:
-      energy: 41415.0
-      source: LHV of S8 (95.7 wt% C9 aromatics as 1,2,4-trimethylbenzene, 4.1 wt% o-xylene) from formation
-        enthalpies, gas basis (D-013)
+      energy: 41416.0
+      source: LHV of S8 + S25 (95.6 wt% C9 aromatics as 1,2,4-trimethylbenzene, 4.1 wt% o-xylene; the
+        rerun's 1.2 kg/h of C9 aromatics) from formation enthalpies, gas basis (D-013)
     FUELGAS:
-      energy: 53761.0
-      source: 'LHV of S42 + S50 (recycle-gas purge and stabiliser off-gas: 83 wt% ethane, 9 wt% hydrogen,
+      energy: 50093.0
+      source: 'LHV of S42 + S50 (recycle-gas purge and stabiliser off-gas: 89 wt% ethane, 4 wt% hydrogen,
         5 wt% benzene; mass-weighted) from formation enthalpies, gas basis (D-013)'
   compare:
   - mass
   source: 'D-013: energy (LHV) allocation among the six hydrocarbon outputs of one xylene loop, as hda-1
     does for its benzene, biphenyl and fuel gas. No subdivision: the splitter, the adsorbers and the isomerisation
-    serve p-xylene and o-xylene together, and benzene, the toluene cut, the C9+ aromatics and the fuel
-    gas are what the ethylbenzene dealkylation and the xylene disproportionation make in the same loop.
-    The fuel gas is an exported fuel, which docs/system-model.md allocates by energy (section 2); all
-    six outputs are hydrocarbons with an energy content. Mass is computed for comparison.'
+    serve p-xylene and o-xylene together, and benzene, the toluene-rich cut, the C9+ aromatics and the
+    fuel gas are what the ethylbenzene dealkylation and the xylene disproportionation make in the same
+    loop. The fuel gas is an exported fuel, which docs/system-model.md allocates by energy (section 2);
+    all six outputs are hydrocarbons with an energy content. Mass is computed for comparison.'
   deviation: 'D-013: the hierarchy''s step 3 (the WBCSD price ratio) is not applied: no open, dated prices
     of p-xylene, o-xylene, benzene, toluene, C9+ aromatics and fuel gas were sourced (the registry has
     none). Energy (LHV) is used because the fuel gas co-product is an energy carrier sold to the site
     fuel system and the five liquid products have LHVs within 2 % of each other (40.6 to 41.4 MJ/kg);
-    mass would give the fuel gas (53.8 MJ/kg) a smaller share than its energy content. The two differ
-    little: p-xylene takes 48.0 % by energy and 49.1 % by mass of the burden (our arithmetic, D-013).'
+    mass would give the fuel gas (50.1 MJ/kg) a smaller share than its energy content. The two differ
+    little: p-xylene takes 48.7 % by energy and 49.4 % by mass of the burden (our arithmetic, D-013).'
 provenance:
   generator: cheme assess lca
   plant: para-Xylene and ortho-xylene from mixed xylenes (xylene loop with adsorptive separation and isomerisation)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:da3d3a6d63d254c9143ff590e2f54b571ba1dfc9bac9bf1b46c529bc8883f97a
-    lca/lca.yaml: sha256:23c1d6fe626929d5cb39635522b9ba9f1f2e0d968425815e5dff08edd5344b17
-    process.yaml: sha256:8c0bdb529599f78633685c77f3d3eb98718b3b0749d108114a07655cb0ddd4a6
-    process/flowsheet.yaml: sha256:f6e0b7b4d03aaace604dc7824e025560218741b43b168e4218a33774cf3dc3e5
+    equipment/equipment-list.yaml: sha256:d1024c4940fd8131db6242ab4be7d9cef21c7de448a5b480735d6334df13daf1
+    lca/lca.yaml: sha256:ef12add5ae179bc762d07f284d780818d575b03974a0c3c61ff6d868f2f9ce4c
+    process.yaml: sha256:a0a7928e4691fea01330ed5f14934327f0958772a7de527cfcf03ad782a6671a
+    process/flowsheet.yaml: sha256:48b3ba2f2f1d7c0691087d11a99b444d0bc4cedc91838fdaf831c12e20b3c317
     process/materials.yaml: sha256:656a340c7c61f9529d7bfdf73fc76acad29adf4ad885b3d562bf51fbef63e4be
-    process/simulation.yaml: sha256:d9598ca63bb2222cd43a6b26d4916921afc6fba3ee42b760c8fc4da11759fd9d
+    process/simulation.yaml: sha256:68cf7111f5f22069395893aab533422af1beedd067b666361508348edf5c1065

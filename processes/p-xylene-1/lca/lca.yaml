@@ -4,13 +4,13 @@
 #
 # Preliminary gate-to-gate foreground inventory (DESIGN.md D-013): every exchange of the plant
 # with its amount per kg of p-xylene from the design case of process/flowsheet.yaml (DWSIM
-# balance), with o-xylene, benzene, the toluene cut, the C9+ aromatics and the fuel gas as
+# balance), with o-xylene, benzene, the toluene-rich cut, the C9+ aromatics and the fuel gas as
 # co-products. This study links no background, so every feed and utility carries `missing:` with
 # the activity it should connect to, never zero. In the Atlas LCI (scripts/build_lci.py)
 # lca/mappings.yaml links the mixed xylenes to btx-1, the make-up hydrogen to hydrogen-1, the
-# steam and the fired heat to shared heat entries; the shared lci/mappings.yaml links electricity
-# and cooling water. The desorbent make-up, the isomerisation catalyst and the adsorbent stay
-# gaps. No values from licensed databases are used.
+# steam and the fired heat to shared heat entries; the shared lci/mappings.yaml links electricity,
+# cooling water and, by a stoichiometric estimate proxy, the desorbent make-up. The isomerisation
+# catalyst and the adsorbent stay cut-offs. No values from licensed databases are used.
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -21,14 +21,14 @@ goal: >-
   and its co-products, as the foreground for cradle-to-gate studies with the library's btx-1 and
   hydrogen-1, and as the producer the library's terephthalic acid (p-xylene) and phthalic
   anhydride (o-xylene) link.
-functional_unit: {product: PX, amount: 1, unit: kg, source: "1 kg of p-xylene (99.76 wt%) at the plant gate to storage, stream S17; o-xylene, benzene, the toluene cut, the C9+ aromatics and the fuel gas are co-products (D-013)"}
+functional_unit: {product: PX, amount: 1, unit: kg, source: "1 kg of p-xylene (99.76 wt%) at the plant gate to storage, stream S17; o-xylene, benzene, the toluene-rich cut, the C9+ aromatics and the fuel gas are co-products (D-013)"}
 # The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
 # instead of being mapped free (the schema's gate-to-gate maps every feed free).
 boundary: cradle-to-gate
 case: design
 location: GLO   # generic site, country not chosen
 year: 2026
-technology: "xylene splitter and o-xylene column; p-xylene by simulated-moving-bed adsorption on a faujasite adsorbent with p-diethylbenzene desorbent (99.0 % recovery, 99.76 wt%), extract and raffinate columns; vapour-phase isomerisation of the raffinate at 400 C and 0.79 MPa(a) with ethylbenzene dealkylation to benzene and ethane (75 % per pass) and hydrogen recycle; stabiliser, deheptaniser and benzene column; 23.3 t/h of btx-1's mixed xylenes, 11.6 t/h p-xylene and 5.0 t/h o-xylene; no heat integration"
+technology: "atmospheric and pressurised xylene splitters (the pressurised splitter's overhead reboils the raffinate column) and o-xylene column; p-xylene by simulated-moving-bed adsorption on a faujasite adsorbent with p-diethylbenzene desorbent (99.0 % recovery, 99.76 wt%), extract and raffinate columns; vapour-phase isomerisation of the raffinate at 400 C and 0.79 MPa(a) with ethylbenzene dealkylation to benzene and ethane (75 % per pass) and hydrogen recycle; stabiliser, deheptaniser and benzene column; 23.3 t/h of btx-1's mixed xylenes, 11.6 t/h p-xylene and 5.0 t/h o-xylene"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 # system_model unset (cut-off, the Atlas default): the exported dataset is allocated by energy;
 # mass is computed as a comparison only (D-013).
@@ -38,7 +38,7 @@ allocation:
   source: >-
     D-013: energy (LHV) allocation among the six hydrocarbon outputs of one xylene loop, as hda-1
     does for its benzene, biphenyl and fuel gas. No subdivision: the splitter, the adsorbers and
-    the isomerisation serve p-xylene and o-xylene together, and benzene, the toluene cut, the
+    the isomerisation serve p-xylene and o-xylene together, and benzene, the toluene-rich cut, the
     C9+ aromatics and the fuel gas are what the ethylbenzene dealkylation and the xylene
     disproportionation make in the same loop. The fuel gas is an exported fuel, which
     docs/system-model.md allocates by energy (section 2); all six outputs are hydrocarbons with
@@ -48,8 +48,8 @@ allocation:
     of p-xylene, o-xylene, benzene, toluene, C9+ aromatics and fuel gas were sourced (the
     registry has none). Energy (LHV) is used because the fuel gas co-product is an energy
     carrier sold to the site fuel system and the five liquid products have LHVs within 2 % of
-    each other (40.6 to 41.4 MJ/kg); mass would give the fuel gas (53.8 MJ/kg) a smaller share
-    than its energy content. The two differ little: p-xylene takes 48.0 % by energy and 49.1 %
+    each other (40.6 to 41.4 MJ/kg); mass would give the fuel gas (50.1 MJ/kg) a smaller share
+    than its energy content. The two differ little: p-xylene takes 48.7 % by energy and 49.4 %
     by mass of the burden (our arithmetic, D-013).
   compare: [mass]
   # LHV per kg, ideal gas at 298.15 K, from the formation enthalpies of process/materials.yaml
@@ -58,11 +58,11 @@ allocation:
   # products on purpose, as hda-1: every output on the same basis as the gaseous fuel gas.
   properties:
     PX: {energy: 41211, source: "LHV of S17 (99.76 wt% p-xylene) from formation enthalpies, gas basis (D-013)"}
-    OX: {energy: 41222, source: "LHV of S6 (99.29 wt% o-xylene) from formation enthalpies, gas basis (D-013)"}
+    OX: {energy: 41222, source: "LHV of S6 (99.27 wt% o-xylene) from formation enthalpies, gas basis (D-013)"}
     BZ: {energy: 40581, source: "LHV of S55 (99.91 wt% benzene) from formation enthalpies, gas basis (D-013)"}
-    TOL: {energy: 40960, source: "LHV of S57 (91.5 wt% toluene, 7.7 wt% C8 aromatics) from formation enthalpies, gas basis (D-013)"}
-    HEAVY: {energy: 41415, source: "LHV of S8 (95.7 wt% C9 aromatics as 1,2,4-trimethylbenzene, 4.1 wt% o-xylene) from formation enthalpies, gas basis (D-013)"}
-    FUELGAS: {energy: 53761, source: "LHV of S42 + S50 (recycle-gas purge and stabiliser off-gas: 83 wt% ethane, 9 wt% hydrogen, 5 wt% benzene; mass-weighted) from formation enthalpies, gas basis (D-013)"}
+    TOL: {energy: 40960, source: "LHV of S57 (the toluene-rich cut: 91.4 wt% toluene, 7.7 wt% C8 aromatics) from formation enthalpies, gas basis (D-013)"}
+    HEAVY: {energy: 41416, source: "LHV of S8 + S25 (95.6 wt% C9 aromatics as 1,2,4-trimethylbenzene, 4.1 wt% o-xylene; the rerun's 1.2 kg/h of C9 aromatics) from formation enthalpies, gas basis (D-013)"}
+    FUELGAS: {energy: 50093, source: "LHV of S42 + S50 (recycle-gas purge and stabiliser off-gas: 89 wt% ethane, 4 wt% hydrogen, 5 wt% benzene; mass-weighted) from formation enthalpies, gas basis (D-013)"}
 flows:
   # --- raw materials
   - key: feed:XYLF
@@ -70,35 +70,35 @@ flows:
     source: "flowsheet stream S1, btx-1's mixed xylenes, 23 268 kg/h (D-002, D-003)"
   - key: feed:H2MU
     missing: "linked to processes/hydrogen-1 (lca/mappings.yaml): its hydrogen product, 99.9 mol% at 2850 kPa(a); connect to: hydrogen from steam methane reforming with PSA, per kg"
-    source: "flowsheet stream S31, make-up hydrogen, 300 kg/h, ASSUMED for H2/hydrocarbon about 4 at the reactor (D-004)"
+    source: "flowsheet stream S31, make-up hydrogen, 191 kg/h, ASSUMED for H2/hydrocarbon about 4 at the reactor with the least purge (D-004)"
   - key: feed:DESMU
-    missing: "not mapped (an Atlas gap, D-013): no library producer and no shared entry for p-diethylbenzene; connect to: p-diethylbenzene from ethylbenzene ethylation over a shape-selective zeolite, per kg"
-    source: "flowsheet stream S24, desorbent make-up, 0.75 kg/h, ASSUMED equal to the desorbent the products carry out (D-006)"
+    missing: "linked in the Atlas LCI by the shared estimate proxy of p-diethylbenzene (lci/mappings.yaml, stoichiometric from ethylbenzene-1 and ethylene-1, ADR 0039; D-013); no library producer; connect to: p-diethylbenzene from ethylbenzene ethylation over a shape-selective zeolite, per kg"
+    source: "flowsheet stream S24, desorbent make-up, 1.17 kg/h, ASSUMED equal to the desorbent the products carry out (D-006)"
   # --- utilities
   - key: feed:FUEL
     missing: "linked as heat from natural gas, counted as the heat absorbed (lca/mappings.yaml, as hda-1 and btx-1); connect to: heat from natural gas (or the site's fuel gas) in an industrial furnace, per MJ absorbed, with its combustion emissions"
-    source: "flowsheet energy stream Q302, the absorbed duty of the charge heater H-301, 2.61 MW (D-008, D-010)"
+    source: "flowsheet energy stream Q302, the absorbed duty of the charge heater H-301, 3.18 MW (D-008, D-010)"
   - key: feed:HPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 4200 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
-    source: "flowsheet energy streams Q203, Q206 and Q401, the reboilers of C-201, C-202 and C-401, 19.1 MW (D-010)"
+    source: "flowsheet energy streams Q107, Q203 and Q401, the reboilers of C-103, C-201 and C-401, 21.0 MW; C-202 is reboiled by C-103's overhead (D-010, D-012)"
   - key: feed:MPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), per kWh of condensing heat"
-    source: "flowsheet energy streams Q101, Q103, Q202 and Q403, the reboilers of C-101, C-102 and C-402 and the adsorber feed heater E-201, 29.6 MW (D-010)"
+    source: "flowsheet energy streams Q101, Q103 and Q403, the reboilers of C-101, C-102 and C-402, 16.1 MW (D-010, D-012)"
   - key: feed:LPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), per kWh of condensing heat"
     source: "flowsheet energy stream Q405, the reboiler of C-403, 0.90 MW (D-010)"
   - key: feed:POWER
     missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
-    source: "flowsheet energy streams Q201, Q208, Q301 and Q304: the adsorber feed, desorbent and charge pumps and the recycle gas compressor, 773 kW (D-010)"
+    source: "flowsheet energy streams Q108, Q201, Q208, Q301 and Q304: the pressurised splitter overhead, adsorber feed, desorbent and charge pumps and the recycle gas compressor, 876 kW (D-010)"
   - key: product:CW
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
-    source: "flowsheet energy streams Q102, Q104, Q105, Q106, Q204, Q205, Q207, Q209, Q303, Q402, Q404, Q406, Q407 and Q408: the condensers and coolers, 53.3 MW (D-010, D-012)"
+    source: "flowsheet energy streams Q102, Q104, Q105, Q106, Q202, Q204, Q205, Q207, Q209, Q303, Q402, Q404, Q406, Q407 and Q408: the condensers and coolers, 42.6 MW (D-010, D-012)"
 cutoff:
   - {id: isomerisation-catalyst, title: "Isomerisation catalyst of R-301 (Mo on an AlPO4-bound MFI zeolite)", unit: kg, per_year: 0, reason: "not quantified: the catalyst volume is not predicted (no rate law, D-005) and the open patent gives no life; once sized, a consumable to link to a zeolite catalyst with molybdenum, per kg, with its life and regeneration (D-013)", source: "D-005, D-013"}
   - {id: adsorbent, title: "Faujasite adsorbent of the simulated moving bed X-201", unit: kg, per_year: 0, reason: "not quantified: the adsorbent inventory is not sized at the concept stage; the LVOC BREF 4.2.2.3.2 gives a lifetime of more than 10 years with good desorbent quality, so its yearly share is small; once sized, a consumable to link to a barium-exchanged X zeolite adsorbent, per kg (D-006, D-013)", source: "D-006, D-013"}
-  - {id: other-power, title: "Electrical consumers besides the process pumps and the recycle compressor", unit: kWh, per_year: 0, reason: "the rotary valve and the adsorber's pump-around, reflux and bottoms pumps, air coolers, instrument air and the heater's fans are not sized at the concept stage; the LVOC BREF's 292 to 320 kWh per t of product for BB3 units (Table 4.3) against the modelled 47 kWh per t of p- and o-xylene shows how much is missing. Cut off without an amount (D-010, D-012)", source: "D-010, D-012"}
+  - {id: other-power, title: "Electrical consumers besides the process pumps and the recycle compressor", unit: kWh, per_year: 0, reason: "the rotary valve and the adsorber's pump-around, reflux and bottoms pumps, air coolers, instrument air and the heater's fans are not sized at the concept stage; the LVOC BREF's 292 to 320 kWh per t of product for BB3 units (Table 4.3) against the modelled 53 kWh per t of p- and o-xylene shows how much is missing. Cut off without an amount (D-010, D-012)", source: "D-010, D-012"}
   - {id: isomerate-clay, title: "Clay treatment of the isomerate", unit: kg, per_year: 0, reason: "real xylene loops clay-treat the deheptaniser bottoms before the splitter (LVOC BREF 4.2.2.3.3) and the BREF gives spent clay from 0.104 kg per t for BB3 units (Table 4.5); olefins are not modelled here, so the clay treater is left out (D-002)", source: "D-002"}
-  - {id: desorbent-rerun, title: "Desorbent rerun column", unit: kWh, per_year: 0, reason: "a slipstream of the desorbent is rerun to reject heavies and degradation products (LVOC BREF 4.2.2.3.2); not modelled: no degradation in the model (D-006)", source: "D-006"}
+  - {id: desorbent-rerun, title: "Desorbent rerun column C-203, its duty", unit: kWh, per_year: 0, reason: "the desorbent is rerun to reject heavies, degradation products and here the C9 aromatics (LVOC BREF 4.2.2.3.2); its mass split is modelled as an ideal split (X202), its reboiler duty is not: the column is not sized at the concept stage (D-006)", source: "D-006"}
 emission_exclusions:
   - {id: heater-combustion, method: combustion, equipment: [H-301], reason: "the charge heater's combustion emissions belong to the purchased-heat background of feed:FUEL (heat from natural gas at an industrial furnace), which is per MJ delivered and includes them; counting them here would double count (D-013)", source: "D-013"}
   - {id: fugitive-leaks, method: equipment-leaks, reason: "fugitive aromatics, ethane and hydrogen from flanges, seals, valves and the compressor are not estimated, not claimed negligible: an equipment-leak estimate needs the P&ID component counts, which do not exist at the concept stage (D-013)", source: "D-013"}
