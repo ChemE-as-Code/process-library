@@ -218,7 +218,7 @@ comparisons (for example cryogenic versus PSA oxygen) without changing the regio
 ## The first markets
 
 The oxygen, nitrogen and argon markets came first (#49); the demineralised water market followed
-with its plant (#470), and the ammonia market with ammonia-1 as its supplier, so that a consumer
+with its plant (#470), and the ammonia markets with ammonia-1 as their Atlas supplier, so that a consumer
 naming the slug `ammonia` without pinning a plant (nitric-acid-1's feed) links to a market and
 not to the plant gate.
 
@@ -230,12 +230,20 @@ not to the plant gate.
 | `market:nitrogen/gan-8barg-10ppm:RER` | ASU-1 GAN (105084 t/a, calculated) | pipeline, 5 km, ASSUMED | leakage 0, ASSUMED | exported |
 | `market:argon/lar:RER`, `market:argon/gar:RER` | none: ASU-1 has no argon column | | | planned |
 | `market:water/demineralised:GLO` | demineralised-water-1 (400000 t/a, calculated) | on-site pipeline header, 1 km, ASSUMED (no recompression) | none counted | exported |
-| `market:ammonia:RER` | ammonia-1 (499774 t/a, calculated from the dataset) | road tanker (lorry), 100 km, ASSUMED | none counted (no open source read) | exported |
-| `market:chlorine:<region>` (RER, DE, FR, ES, BE, NL) | route shares of installed capacity, January 2026 (Euro Chlor): membrane cells (chlor-alkali-1) 68 to 100 %, diaphragm cells and other processes as gaps | none counted (no open source read; mostly used on or next to the site) | none counted | exported, the first production mixes with route shares (ADR 0047) |
-| `market:sodium-carbonate:GLO` | route shares of world production 2024 (USGS): synthetic (soda-ash-1, Solvay) 73.9 %, natural soda ash 26.1 % as a gap | none counted | none counted | exported |
-| `market:sodium-carbonate:US` | natural soda ash only (USGS), no Atlas process | | | planned (keeps its sourced gap route) |
-| `market:titanium-dioxide:US` | chloride process (titanium-dioxide-1) 100 %, 2022 (USGS) | none counted | none counted | exported |
-| `market:cement-clinker:US` | dry kilns (cement-clinker-1) 98.2 %, wet kilns 1.8 % as a gap, 2023 (USGS) | none counted | none counted | exported |
+| `market:ammonia:RER` | route shares of the EU's hydrogen capacity for ammonia, 2025 (European Hydrogen Observatory): steam reforming (ammonia-1) 99.4 %, electrolysis and by-product hydrogen as gaps | road tanker (lorry), 100 km, ASSUMED | none counted (no open source read) | exported |
+| `market:ammonia:<region>` (GLO, IN, US; CN) | IEA Ammonia Technology Roadmap, 2020: natural gas (ammonia-1) 72 %, coal, oil products and other routes as gaps; China 85 % coal; India all natural gas (CEEW, 2023); United States 97.6 % natural gas, petroleum coke 2.4 % as an upper bound (EPA and a Form 10-K, 2023) | none counted | none counted | exported; CN planned |
+| `market:aluminium:<region>` (GLO, CN, CA, RER) | primary aluminium, all Hall-Héroult (aluminium-1), with the smelters' 2019 power mix (IAI) in the statistic's note; aluminium-1 takes its site's grid electricity | none counted | none counted | exported (primary aluminium only) |
+| `market:ethanol:<region>` (RER, BR, AR, US, IN; TH) | fermentation ethanol by feedstock: corn (bioethanol-1) 27 to 99 %, wheat, other cereals, sugarcane, sugar beet, molasses, cassava and lignocellulosic ethanol as gaps (ePURE 2024, Conab 2025/26, Argentina 2025, EIA 2024, India 2024-25, Thailand 2025) | none counted | none counted | exported; TH planned (no corn) |
+| `market:chlorine:<region>` (RER, DE, FR, ES, BE, NL; CN, JP, IN; US) | route shares of installed capacity, January 2026 (Euro Chlor): membrane cells (chlor-alkali-1) 68 to 100 %, diaphragm cells and other processes as gaps; China 2019, Japan 1999 and India 2011 from national statements; US half diaphragm cells (2026) | none counted (no open source read; mostly used on or next to the site) | none counted | exported, the first production mixes with route shares (ADR 0047); US planned |
+| `market:crude-steel:<region>` (GLO, RER, 17 countries; SA, EG) | worldsteel, 2025 production by process: oxygen route (iron-steel-1) 4 to 89 %, electric furnaces and other processes as gaps | none counted | none counted | exported; SA and EG planned (electric furnaces only) |
+| `market:hydrogen:<region>` (GLO, RER, US; CN) | IEA Global Hydrogen Review 2026 (GLO 2025), European Hydrogen Observatory (EU capacity 2025), US DOE: natural-gas reforming (hydrogen-1) 61 to 95 %, coal, by-product hydrogen, electrolysis as gaps; China 60 % coal | none counted | none counted | exported; CN planned |
+| `market:methanol:<region>` (GLO, CN, EG; RER, ZA) | IRENA (GLO 2019), China Nitrogen Fertilizer Industry Association (2023), IEA (Egypt, South Africa), European Hydrogen Observatory (EU): natural gas (methanol-1) 5 to 100 %, coal and coke oven gas as gaps | none counted | none counted | exported; RER and ZA planned |
+| `market:polyvinyl-chloride:<region>` (GLO, RER, CN, IN) | vinyl chloride from ethylene (pvc-1) 28 to 99 %, from carbide acetylene as a gap (Healthy Building Network 2018, LVOC BREF 2016, China Chlor-Alkali Industry Association 2025) | none counted | none counted | exported |
+| `market:propylene:<region>` (CN; US, RER) | China 2024 capacity (Zhengzhou Commodity Exchange): propane dehydrogenation (propylene-pdh-1) 32 %, methanol to olefins (mto-olefins-1) 16 %, steam cracking and catalytic cracking as gaps | none counted | none counted | CN exported; US and RER planned |
+| `market:sulfuric-acid:<region>` (RER, CN, CL; JP, US) | sulfur burning (sulfuric-acid-1) 13 to 44 %, smelter off-gas, pyrite, spent acid and other sources as gaps (LVIC-AAF BREF 2005, China Sulphuric Acid Industry Association 2024, Cochilco 2023); Japan 82 % smelter acid (2014) and the United States 7 % smelter acid (2025, a rough calculation), the rest unsplit | none counted | none counted | exported; JP and US planned |
+| `market:sodium-carbonate:<region>` (GLO, CN, DE; US, KE, BW) | world production 2024 (USGS): synthetic (soda-ash-1, Solvay) 73.9 %, natural soda ash 26.1 % as a gap; China 2025 capacity: Solvay 31 %, combined (Hou) process and natural as gaps; Germany Solvay only | none counted | none counted | exported; US, KE and BW planned (natural soda ash only) |
+| `market:titanium-dioxide:<region>` (US, CN, JP, IN, GLO) | chloride process (titanium-dioxide-1) 17 to 100 %, the sulfate process as a gap (USGS 2022, China TiO2 alliance 2023, Japan 2022, Indian Minerals Yearbook 2022, a producer's 10-K for the world 2024) | none counted | none counted | exported |
+| `market:cement-clinker:<region>` (US, RER, CN, IN, AT) | dry kilns (cement-clinker-1) 90 to 99 %, wet, semi-dry and other kilns as gaps (USGS 2023, CLM BREF 2007, a 2022 paper for China, WBCSD for India, TU Wien for Austria) | none counted | none counted | exported |
 
 What is behind the numbers:
 
@@ -269,13 +277,14 @@ What is behind the numbers:
   trade data is packaged either. Demineralised water is made and used on one site and not
   traded.
 - **Representativeness:** the markets without route shares have one Atlas producer each: ASU-1 for oxygen and nitrogen,
-  ammonia-1 for ammonia and demineralised-water-1 for demineralised water. A market stands for
-  that plant's technology (cryogenic air separation; natural-gas steam reforming with a
-  Haber-Bosch loop; reverse osmosis and mixed-bed ion exchange), not for the region's actual
-  production, and the build's caveats say so. The chlorine markets are the first with route
+  and demineralised-water-1 for demineralised water. A market stands for that plant's technology
+  (cryogenic air separation; reverse osmosis and mixed-bed ion exchange), not for the region's
+  actual production, and the build's caveats say so. The chlorine markets are the first with route
   shares: membrane cells are chlor-alkali-1, and the diaphragm cells and Euro Chlor's other
   processes (hydrochloric acid electrolysis, oxygen-depolarised cathodes, molten salt, alcoholates)
-  are gaps with their shares, 17.8 % of European capacity and 31.9 % of German capacity.
+  are gaps with their shares, 17.8 % of European capacity and 31.9 % of German capacity. The
+  other production mixes follow the same rule (the table above); the European ammonia market,
+  first a single-supplier market of ammonia-1, now carries the EU's route shares.
 
 A utility market (steam, cooling water) follows when the utility processes exist (#45). The
 first site utility with a market is demineralised water (a substance grade, see above): an
