@@ -233,12 +233,16 @@ plant's 9001 kg/h in and out and its C, H, O and S close within 0.01 % (`cheme a
 plant and of R-201 is within tolerance (simulation run). Sulfur leaves 95.1 % in the product,
 1.5 % in the DMS and 3.4 % in the purge.
 
-## D-014 Benchmarks (2026-12-12)
-Two KPIs in `benchmarks/sulfuric-acid.yaml` (methanol and sulfur per kg of mercaptan) record
+## D-014 Family and benchmarks (2026-12-12, family revised the same day)
+Decision: a new family `sulfur-organics` ("Sulfur-containing organics", group petrochemicals,
+ISIC Rev.4 2011, NACE 20.14), beside chlorinated-organics and nitrogen-organics, added to
+`taxonomy/families.yaml` and the `process.schema.json` enum together (owner's decision; the
+earlier family additions came without an ADR, e.g. biopharmaceuticals). The first draft filed
+the entry under `sulfuric-acid` (inorganic, NACE 20.13), which does not fit an organic product.
+Two KPIs in `benchmarks/sulfur-organics.yaml` (methanol and sulfur per kg of mercaptan) record
 `no_open_reference`: the patents read give the dataset's own basis (conversion, selectivity, feed
 ratio), not independent plant consumptions. Stoichiometric floors are stated as limits, not
-ranges. Family `sulfuric-acid` ("sulfuric acid and sulfur") is taken because the taxonomy has no
-organic sulfur family; open item I-06.
+ranges.
 
 ## D-015 Consumer link (2026-12-12)
 dl-methionine-1's methyl mercaptan feed (feed:MESHF) links this dataset's product:MESH in its

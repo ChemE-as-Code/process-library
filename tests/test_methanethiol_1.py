@@ -152,7 +152,8 @@ def test_registry_coverage_benchmarks_and_reference():
     cov = yaml.safe_load((KIT / "coverage.yaml").read_text(encoding="utf-8"))["entries"]
     entry = next(e for e in cov if e["id"] == "methanethiol")
     assert entry["covered_by"][0]["process"] == "methanethiol-1"
-    bench = (KIT / "benchmarks" / "sulfuric-acid.yaml").read_text(encoding="utf-8")
+    assert entry["family"] == "sulfur-organics" and _load("process.yaml")["families"] == ["sulfur-organics"]
+    bench = (KIT / "benchmarks" / "sulfur-organics.yaml").read_text(encoding="utf-8")
     assert "process: methanethiol-1" in bench
     assert "[`methanethiol-1`](processes/methanethiol-1/)" in (KIT / "REFERENCE.md").read_text(encoding="utf-8")
 
