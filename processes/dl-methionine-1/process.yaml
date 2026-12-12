@@ -60,14 +60,15 @@ validation:
     steam (10.0 GJ/t) has no independent open plant figure to check against. Thermal screen of
     the MMP loop reactor: 37 K adiabatic rise at the feed point, MTSR 348 K against an MTT of
     391 K (the loop content's bubble point at 250 kPa(a)); the margin needs the circulation.
-    Preliminary gate-to-gate LCI: acrolein, methyl mercaptan, HCN and the off-gas, residue and
-    purge treatments are gaps; in the Atlas the ammonia links to ammonia-1, KOH, steam, water,
+    Preliminary gate-to-gate LCI: HCN and the off-gas, residue and purge treatments are gaps; in
+    the Atlas the acrolein links to acrolein-1 (at its acrolein content), the methyl mercaptan to
+    methanethiol-1, the ammonia to ammonia-1, KOH, steam, water,
     CO2, power, cooling water and wastewater to shared backgrounds. Built clean-room from open
     sources only. Reviewed once independently (fixes applied); review status unreviewed until a
     review record is filed.
 chemistry:
   inputs:
-    - {chemical: acrolein, role: feedstock, inventory_key: "feed:ACRF", note: "Liquid acrolein, 0.388 kg/kg (stoichiometric 0.376); no library producer (a gap)"}
+    - {chemical: acrolein, role: feedstock, inventory_key: "feed:ACRF", note: "Liquid acrolein, 0.388 kg/kg (stoichiometric 0.376); linked to acrolein-1 in the Atlas build at its acrolein content"}
     - {chemical: methanethiol, role: feedstock, inventory_key: "feed:MESHF", note: "Methyl mercaptan, 0.327 kg/kg (stoichiometric 0.322), 0.2 % above the MMP formed (methanethiol-1 in the Atlas build)"}
     - {chemical: hydrogen-cyanide, role: feedstock, inventory_key: "feed:HCNF", note: "Liquid HCN, 0.184 kg/kg (stoichiometric 0.181); no library producer exports it (a gap)"}
     - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3F", note: "Make-up of the NH3 loop, 2.7 g/kg (ammonia-1)"}
@@ -99,7 +100,7 @@ references:
   - {title: "Evonik Industries (2019) press release: second MetAMINO complex in Singapore, 150 000 t/a each (capacity basis)", url: "https://corporate.evonik.com/en/investor-relations/evonik-commissions-second-complex-for-metamino-production-in-singapore-113902.html"}
   - {title: "PubChem CIDs 7847 (acrolein), 878 (methanethiol), 18635 (MMP), 567982 (methionine hydantoin), 876 (DL-methionine), 516893 (KHCO3), 2735122 (potassium formate) (identities)", url: "https://pubchem.ncbi.nlm.nih.gov/"}
 lca:
-  source: none   # every feed background but the ammonia is a gap in this study: no footprint claimed (D-014)
+  source: none   # gate-to-gate study, every feed background is `missing:` here (the Atlas build links acrolein, mercaptan and ammonia; HCN stays a gap): no footprint claimed (D-014)
 maintainers:
   - {name: Artur Schweidtmann}
 repository:
