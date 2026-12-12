@@ -88,6 +88,11 @@ def efficiency() -> tuple[float, float, float]:
     return w_is / (q / cop), cop, c["p"] / e["p"]
 
 
+def phase(x: float) -> str:
+    """The flowsheet's phase word for a vapour quality after a throttling valve."""
+    return "two-phase" if 0.0 < x < 1.0 else ("liquid" if x <= 0.0 else "vapor")
+
+
 def brine(t: float) -> tuple[float, float, float]:
     """The glycol brine's heat capacity (kJ/(kg K)), density (kg/m3) and freezing point (degC) at t degC, 3 bar."""
     fluid = f"INCOMP::MEG[{GLYCOL}]"
@@ -165,9 +170,15 @@ def main() -> None:
     write_balance_output({"design": {
         "S1": {"pressure": round(r["p_e"], 3)},
         "S2": {"temperature": round(r["t_low_out"] + T0, 3), "pressure": round(r["p_i"], 3)},
-        "S3": {"flow": round(r["m_low"] + r["m_high"], 1), "pressure": round(r["p_i"], 3)},
+        "S3": {"flow": round(r["m_low"] + r["m_high"], 1), "temperature": round(r["t_int"] + T0, 2),
+               "pressure": round(r["p_i"], 3)},
+        "S4": {"pressure": round(r["p_i"], 3)},
         "S5": {"temperature": round(r["t_high_out"] + T0, 3), "pressure": round(r["p_c"], 3)},
+        "S6": {"pressure": round(r["p_c"], 3)},
         "S7": {"flow": round(r["makeup"], 7)},
+        "S11": {"pressure": round(r["p_i"], 3), "phase": phase(r["x_flash_int"])},
+        "S12": {"pressure": round(r["p_i"], 3)},
+        "S13": {"pressure": round(r["p_e"], 3), "phase": phase(r["x_evap_in"])},
         "E1": {"duty": round(r["w_low"], 3)},
         "E5": {"duty": round(r["w_high"], 3)},
         "E2": {"duty": round(r["w_pump"], 3)},
