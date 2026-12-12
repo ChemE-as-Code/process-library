@@ -109,7 +109,9 @@ Options considered:
    `reference_year` and the `geography`. A source's `licence` is one of an allow-list of open
    licences (`CC0-1.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`, `OGL-UK-3.0`, `MIT`, `public-domain` for a
    work such as the US Government's, `own-work` for what the library computes from its own open
-   data), with the reuse terms in words in `terms` where needed; another licence is added to the
+   data, `cited-facts` for single facts and numbers from a work that is not openly licensed,
+   such as an emission factor of the IPCC guidelines, used in our own form with the table cited
+   as CLAUDE.md and ADR 0037 allow, never a copied table), with the reuse terms in words in `terms` where needed; another licence is added to the
    list by a decision, never by spelling it differently. They are exported in the open variant only, those an
    exchange reaches (through any chain), as ordinary activities with production +1 (a treatment
    service too: the consumer's positive amount is the service bought, as for the Atlas
