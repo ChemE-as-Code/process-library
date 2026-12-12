@@ -193,9 +193,50 @@
             }
           }
         },
-        "source": {"type": "string", "minLength": 3}
+        "source": {"type": "string", "minLength": 3},
+        "coproducts": {
+          "description": "ADR 0050: the products the estimated route makes besides `chemical`, in kg per kg of it. The inputs are then the whole route's (on a mass or stoichiometric basis they make up 1 kg plus the co-products' mass) and the build allocates them by `allocation` before linking: the proxy stays an activity with one product.",
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["chemical", "amount", "source"],
+            "properties": {
+              "chemical": {"$ref": "#/$defs/id", "description": "The co-product's registry slug."},
+              "amount": {"type": "number", "exclusiveMinimum": 0, "description": "kg of the co-product per kg of the proxy's substance."},
+              "source": {"type": "string", "minLength": 3}
+            }
+          }
+        },
+        "allocation": {
+          "description": "ADR 0050: how the route's inputs are shared between the proxy's substance and its `coproducts`, by the hierarchy of docs/system-model.md section 2, step 3 (the WBCSD rule): economic when every co-product above 1 % of the output mass has a price and the highest over the lowest price per kg is above 5, else mass; without prices, mass. A method the rule does not give needs a `deviation`.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["method", "source"],
+          "properties": {
+            "method": {"enum": ["mass", "economic"]},
+            "prices": {
+              "description": "Prices per kg of the products (the proxy's `chemical` and its co-products) by registry slug, from an open source (docs/registry.md, \"Missing prices\").",
+              "type": "object",
+              "propertyNames": {"$ref": "#/$defs/id"},
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["value", "unit", "year", "source"],
+                "properties": {
+                  "value": {"type": "number", "minimum": 0},
+                  "unit": {"type": "string", "pattern": "^[A-Z]{3}/kg$"},
+                  "year": {"type": "integer", "minimum": 1990},
+                  "source": {"type": "string", "minLength": 3}
+                }
+              }
+            },
+            "deviation": {"type": "string", "minLength": 10, "description": "Why the method is not the one the WBCSD rule gives."},
+            "source": {"type": "string", "minLength": 3}
+          }
+        }
       },
-      "dependentRequired": {"basis": ["chemical"], "chemical": ["basis"]},
+      "dependentRequired": {"basis": ["chemical"], "chemical": ["basis"], "coproducts": ["allocation", "basis"], "allocation": ["coproducts"]},
       "allOf": [
         {"if": {"properties": {"basis": {"const": "stoichiometric"}}, "required": ["basis"]}, "then": {"required": ["reaction"]}},
         {"if": {"properties": {"basis": {"const": "non-mass"}}, "required": ["basis"]}, "then": {"required": ["basis_reason"]}},
