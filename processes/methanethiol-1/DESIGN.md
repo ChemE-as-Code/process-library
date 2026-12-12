@@ -1,0 +1,327 @@
+# Design decisions
+
+Methyl mercaptan (methanethiol) from methanol and hydrogen sulfide, library issue
+ChemE-as-Code/process-library#1700. Concept stage: route and boundary, design basis, a PFD
+solved by DWSIM, closed mass and element balances, preliminary gate-to-gate LCI. One entry per
+decision: what was decided, why, what was rejected, what it assumes. The numbers live in the
+YAML files (`process/*.yaml`, `lca/lca.yaml`) and the simulation run
+(`process/simulation-run.json`); this file keeps the reasons. Run of 2026-12-12
+(cheme-as-code 1.17.0, DWSIM 9.0.5).
+
+**Clean-room build.** Everything here comes from open sources: patents read on Google Patents,
+PubChem and the open `chemicals`/`thermo` packages. The encyclopedia chapters on thiols
+(Ullmann's, Kirk-Othmer; licensed) were not read and nothing in this folder is taken from them.
+Facts are restated in our own words; no table, figure or text is copied.
+
+## Source register
+
+| id | source | locator | read | used for |
+|---|---|---|---|---|
+| SRC-1 | Degussa AG, US 5,866,721 A (1999), separation of the reaction gas of methyl mercaptan synthesis, https://patents.google.com/patent/US5866721A/en | description and example | full text (Google Patents) | feed 1.8 mol H2S per mol methanol over 25 wt% caesium tungstate on alumina at about 10 bar and 360 C; reaction gas at 340-360 C and 6-12 bar, in its example about 39 wt% mercaptan, 34 % H2S, 15 % water, 5 % methanol, 2.7 % DME, 1.6 % DMS and 2.5 % inert gases; condensation in two stages (about 60 C, then about 25 C with water at about 5 C); the H2S-rich gas recycled; dissolved H2S stripped in a column at about 8 bar with a partial condenser at about 25 C that keeps the mercaptan below 10 vol% overhead; mercaptan distilled (about 98 wt%); methanol/water column at 1 bar; DMS about 2 % of the mercaptan; make-up H2S compressed from about 6 to 11 bar |
+| SRC-2 | Degussa AG, US 5,852,219 A (1998), caesium tungstate on alumina catalysts for methyl mercaptan, https://patents.google.com/patent/US5852219A/en | description, examples | full text (Google Patents) | 15-40 wt% Cs2WO4 on alumina; background ranges 300-500 C and 1-25 bar; tests at 9 bar, H2S/methanol 1.5 mol/mol, GHSV 1280 per hour: 87-92 % selectivity at the temperature of 90 % conversion (about 345-353 C); DMS, DME and inert gases as by-products |
+| SRC-3 | Evonik Degussa GmbH, US 8,022,254 B2 (2011), catalyst for methyl mercaptan synthesis, https://patents.google.com/patent/US8022254B2/en | Table 1, Example 5 | table and examples (Google Patents) | 320 C, 9 bar, GHSV 1300 per hour, H2S/methanol 1.9 kg/kg (about 1.8 mol/mol): 95.0 % methanol conversion, 93.7 % selectivity to the mercaptan (D-005) |
+| SRC-4 | Degussa AG, US 7,569,731 B2 (2009), methyl mercaptan from carbon oxides and H2S, https://patents.google.com/patent/US7569731B2/en | description, tables | partly read | COS and CO2 occur in mercaptan synthesis gas over such catalysts (D-005, COSF); no number used |
+| SRC-5 | Novus International, US 10,577,314 B2 (2020), https://patents.google.com/patent/US10577314B2/en | description | partly read | recycled dimethyl ether reacts with H2S to the mercaptan (D-005, DMET); no number used |
+| SRC-6 | Evonik Degussa GmbH, US 8,021,624 B2 (2011), hydrogen sulfide from hydrogen and molten sulfur, https://patents.google.com/patent/US8021624B2/en | description | description (Google Patents) | hydrogen through molten sulfur at 300-450 C (preferably 350-360 C) and 0.5-10 bar, CoMo catalyst; exothermic, the heat evaporates sulfur; the product gas is cooled and the excess sulfur condensed back; a substantially complete reaction of the hydrogen, no conversion figure (D-004) |
+| SRC-7 | PubChem (NCBI), PUG REST and PUG View | CIDs 878 (methanethiol), 402 (H2S), 887 (methanol), 1068 (DMS), 8254 (DME), 10039 (COS) | queried 2026-12-12 | formulas, InChIKeys, ChEBI ids (registry entries); GHS classes as aggregated from ECHA C&L notifications (D-016) |
+| SRC-8 | `chemicals` 1.5.2 and `thermo` 0.6.1 (Caleb Bell and contributors), through `cheme chemistry thermo` and their Python API | ideal-gas formation enthalpies and entropies (ATcT, CRC), ideal-gas heat capacities (TRC fits), critical constants, boiling and melting points, liquid sulfur heat capacity | used | materials.yaml; heats of reaction; the dew point check of D-008 (`scripts/check_stripper_dew_point.py`) |
+| SRC-9 | Ullmann's Encyclopedia and Kirk-Othmer, chapters on thiols and sulfur compounds | - | **not read** (licensed; clean-room build) | the issue's pointers only |
+
+## D-001 Route and boundary (2026-12-12)
+Decision: the gas-phase reaction of methanol with excess hydrogen sulfide over an alkali-promoted
+tungstate on alumina (caesium tungstate, SRC-1 to SRC-3), the commercial route the issue names.
+**The H2S is made inside the boundary** from hydrogen and molten sulfur (SRC-6), and the feeds
+are molten sulfur, hydrogen and methanol.
+Reason: an integrated mercaptan plant (as at the methionine sites) makes its H2S on purpose from
+sulfur and hydrogen, because it needs about 0.7 kg pure H2S per kg of mercaptan; refinery or
+gas-plant acid gas is impure (CO2, hydrocarbons, water) and is the feed of the Claus unit, not
+of this synthesis. With the H2S step inside, the feeds link library producers that exist:
+sulfur-recovery-1 (molten sulfur), hydrogen-1 (PSA hydrogen) and methanol-1. The library has
+no producer of pure H2S as a product (sulfur-recovery-1 and natural-gas-processing-1 take acid
+gas as a residue, hydrotreating-1 sends it to sulfur recovery).
+Rejected: H2S as a boundary feed (no library producer of pure H2S; a gap for the largest feed);
+acid gas from natural-gas-processing-1 (an impure residue, and it is the Claus feed); the CO/H2S
+route of SRC-4 (not commercial at scale).
+Assumptions: the site has a sulfur recovery unit that takes the loop purge (D-007) and a
+hydrogen supply.
+
+## D-002 Capacity and product (2026-12-12)
+Decision: 50 kt/a of liquid methyl mercaptan, 8000 h/a: a target of 6.25 t/h, delivered at
+6261 kg/h by the solved flowsheet. Product about 99.8 wt% mercaptan with traces of DMS, H2S, DME
+and COS, at 400 kPa(a) and 40 C (stream S24). ASSUMED.
+Reason: the main use of methyl mercaptan is methionine; dl-methionine-1 takes 0.327 kg per kg of
+methionine, 49 kt/a for its 150 kt/a, so one plant of this size feeds it. The purity is above
+SRC-1's distilled product (about 98 wt% with 1.5 wt% DME): here the DME stays in the gas loop
+and the shortcut column sends little of it to the product.
+Rejected: a world-scale merchant plant; no open capacity figure was read.
+
+## D-003 Feeds and their producers (2026-12-12)
+- Molten sulfur, taken as pure S, 140 C, pumped into the melt at 700 kPa(a) (S1): the product of
+  sulfur-recovery-1.
+- Hydrogen, taken as pure, 40 C, 700 kPa(a) (S2): the PSA hydrogen of hydrogen-1.
+- Methanol, taken as pure Grade AA, 25 C, 300 kPa(a) (S7): the product of methanol-1.
+All ASSUMED; the impurities of the real feeds (dissolved H2S in the sulfur, traces in the
+hydrogen, water in the methanol) are not modelled.
+
+## D-004 H2S generator R-101 (2026-12-12)
+Decision: hydrogen bubbled through molten sulfur over a CoMo catalyst (SRC-6), modelled as a
+conversion step (reaction HS) with all the sulfur fed converted and hydrogen 0.2 % above it;
+outlet at 650 kPa(a) and 140 C after the excess sulfur has been condensed back (S3, about
+99.8 mol% H2S). The heat of reaction (-20.6 MJ/kmol H2S from the gas-phase formation enthalpy,
+SRC-8; the heat of fusion of the molten feed not counted) goes to cooling water (Q1, 0.79 MW).
+Reason: SRC-6 describes the step and its conditions but gives no conversion figure; complete
+conversion of the hydrogen with excess sulfur held in the melt is its aim. Molten sulfur is
+outside every property package of the DWSIM route, so R-101 is solved by `cheme process
+propagate` and excluded from the simulation (`exclude: [R101]`, D-011).
+Rejected: steam raising from the reaction heat (SRC-6 uses it to evaporate sulfur instead; at
+the concept stage the duty is sent to cooling water, conservative).
+Assumptions: the pressure (650 kPa(a)) inside SRC-6's 0.5-10 bar but above its preferred
+1.1-1.4 bar, so that the H2S compressor K-101 needs one stage; the 0.2 % hydrogen excess; the
+outlet temperature; the cooling-water duty.
+
+## D-005 Thiolation chemistry R-201 (2026-12-12)
+Decision: a conversion reactor with four reactions keyed on methanol and two on the recycled
+by-products (process/reactions.yaml):
+- per pass 95 % of the methanol converts, 93.7 % of it to the mercaptan (MT, 0.890 of the inlet
+  methanol): SRC-3 Example 5 (320 C, 9 bar, about 1.8 mol/mol), the best open figure at this
+  feed ratio; SRC-2 reports 87-92 % at 90 % conversion and about 350 C;
+- the rest: DMS 0.029 and DME 0.030 of the inlet methanol (ASSUMED split, both named by SRC-1 and
+  SRC-2; SRC-1's reaction gas holds 2.7 wt% DME and 1.6 wt% DMS), and 0.001 to CO2 and H2 (the
+  inert gases SRC-1 names, lumped; ASSUMED);
+- the recycled DME converts half per pass back to mercaptan and methanol (DMET; SRC-5 states the
+  reaction, the 0.5 is ASSUMED), and 20 % of the loop's CO2 to COS (COSF; SRC-4, ASSUMED).
+Heats of reaction from the ideal-gas formation enthalpies of materials.yaml (SRC-8).
+Reason: no open kinetic model was found; the conversion model carries the patent figures
+directly. The per-pass selectivity is taken at 320 C while the reactor runs at 360 C outlet
+(SRC-1); a hotter bed gives somewhat more DMS and less selectivity (SRC-2), so the mercaptan
+yield is at the upper end.
+Result: the plant's yield is 95.9 % on methanol and 95.0 % on sulfur; the DMS leaves at 2.0 %
+of the mercaptan mass, as SRC-1 reports. The DME recycle closes: the net DME formed leaves with
+the purge and as traces in the product.
+Assumptions: the by-product split, the DME and CO2 conversions, no methane, no dimethyl
+disulfide, no catalyst deactivation.
+
+## D-006 Reaction section (2026-12-12)
+Decision: fresh H2S (K-101, 650 to 1150 kPa(a)) and recycle gas (K-201) are mixed; liquid
+methanol is pumped (P-201, 1300 kPa(a)) and injected into the gas (M-203), where it evaporates;
+the feed (H2S/methanol 1.80 mol/mol) is heated to 170 C in the feed/effluent exchanger E-201
+(2.38 MW recovered) and enters R-201 at 1100 kPa(a); the reactor outlet is 360 C, 1050 kPa(a).
+R-201 is a multitubular reactor whose heat goes through a salt circuit to cooling water (Q3,
+0.38 MW net of the feed heating inside the bed).
+Reason: SRC-1 heats its feed to about 170 C and runs at about 10 bar and 360 C; a
+feed/effluent exchanger replaces the MP steam heater of the first trial (2.3 MW of steam).
+Rejected: steam raising in the salt circuit (an open item, I-03: it would turn 0.38 MW plus the
+R-101 heat into export steam); an adiabatic reactor (the exotherm would overheat the bed).
+Known check: core's `sim-utility-level` warns that cooling water "cannot cool" R-201, because
+it reads the reactor as a stream heated from 443 to 633 K; the same finding on a cooled
+exothermic reactor is recorded by ethylbenzene-1 (D-011) and methanol-1. The salt circuit runs
+below the bed temperature and rejects its heat to cooling water, so the duty is servable.
+Assumptions: the pressures and pressure drops (50 kPa per item), 170 C feed, compressor
+efficiency 0.75 and drive 0.95, pump efficiency 0.65.
+
+## D-007 Condensation, recycle and purge (2026-12-12)
+Decision: the effluent is cooled to 45 C with cooling water (E-202, 1.58 MW) and to 25 C with
+chilled water (E-203, 0.63 MW) and separated at 900 kPa(a) (V-202); the gas joins the stripper
+overhead, 3 % of it is purged (S18) and the rest is recompressed to the loop (K-201). The purge
+(about 70 mol% H2S, 13 % H2, 12 % mercaptan, 2 % each DME and COS; 177 kg/h) goes as acid gas to
+the site's Claus unit.
+Reason: SRC-1 condenses in two stages (about 60 C and about 25 C). A purge is needed to hold the
+hydrogen, CO2, COS and DME of the loop; with 3 % they settle at 13 mol% H2 and 2-3 mol% each of
+the others in the recycle gas. The purge's sulfur is recovered in the Claus unit, so it is a
+residue to material recovery (D-012).
+Rejected: SRC-1's methanol wash of the gas (absorbers that recover the mercaptan from the gas
+into the methanol feed): left out at the concept stage. The mercaptan in the purge (about
+0.65 kmol/h, 0.5 % of the product) is accepted as a recorded loss to the Claus unit (owner's
+decision, 2026-12-12); the wash is named as an improvement this model does not include, and I-04
+is closed as decided.
+Assumptions: the 3 % purge share, the 45 C and 25 C stages (45 C instead of SRC-1's 60 C to
+condense more in the cooling-water stage), V-202 as a two-phase flash (no second liquid, D-011).
+
+## D-008 Columns (2026-12-12)
+Decision: four shortcut columns (Fenske-Underwood-Gilliland, DWSIM), all reboiled with LP steam:
+- C-301 H2S stripper, 1000/1020 kPa(a), fed by the pump P-202 (900 to 1050 kPa(a)): H2S to
+  0.05 mol% in the bottoms, 8 mol% mercaptan in the vapour distillate (SRC-1: below 10 vol%),
+  partial condenser on chilled water, reflux 1.5; the overhead is let down into the recycle gas
+  at 900 kPa(a);
+- C-302 mercaptan column, 400/420 kPa(a): mercaptan overhead (0.05 mol% in the bottoms), DMS
+  0.08 mol% in the distillate, reflux 1.0 (about 1.3 times the shortcut minimum), condenser on
+  cooling water at 47 C;
+- C-303 methanol/water column, 150/180 kPa(a): water with 0.11 mol% methanol to wastewater,
+  reflux 7.6;
+- C-304 DMS column, 120/140 kPa(a): DMS overhead as the by-product (about 95 mol%), methanol
+  bottoms back to the methanol drum V-201, reflux 3.3.
+Reason: the sequence follows SRC-1 (stripper, mercaptan column, methanol/water column) with a
+small DMS column so that the DMS leaves as a product and the methanol returns. SRC-1 distils the
+mercaptan extractively at 6 bar; here a plain column at 4 bar gives the purity, since the DME
+stays in the loop. Doing the DMS cut before the methanol/water cut gave an invalid reflux in the
+first trial (the shortcut cannot separate DMS from the wet methanol).
+**The C-301 condenser temperature and pressure** (revised 2026-12-12, owner's decision to reach
+at least the 5 K approach of D-010). DWSIM's shortcut column reports the partial condenser at
+the bubble point of the distillate's composition (265 K, S20). The vapour distillate of a
+partial condenser leaves at its dew point: `scripts/check_stripper_dew_point.py` (thermo PR,
+SRC-8) gives it for S20. The first design ran C-301 at 870/890 kPa(a), where the dew point is
+288.2 K, only 3 K above the chilled-water return (285.15 K). The stripper is now at
+1000/1020 kPa(a), fed by P-202 from V-202: the dew point is 292.7 K, 7.5 K above the return.
+The library has no colder utility level (no refrigerant or brine background), so the pressure
+was the lever. Trial runs, all with S20 at 8 mol% mercaptan:
+
+| C-301 condenser | dew point of S20 | approach to 285.15 K | C-302 minimum reflux |
+|---|---|---|---|
+| 870 kPa(a) (first design) | 288.2 K | 3.0 K | 0.72 |
+| 1000 kPa(a) (chosen) | 292.7 K | 7.5 K | 0.75 |
+| 1050 kPa(a) (trial) | 294.3 K | 9.2 K | 2.03 |
+
+At 1050/1070 kPa(a) the hotter, partly flashing stripper bottoms raised the shortcut minimum
+reflux of C-302 from 0.75 to 2.03, which needs reflux 2.7 and 1.3 MW more LP steam; 1000 kPa(a)
+meets the 5 K with C-302 unchanged (reflux 1.0). The overhead now joins the recycle gas at
+900 kPa(a), so K-201 compresses from 900 instead of 870 kPa(a). The S20 temperature in the
+flowsheet stays low by about 28 K (the shortcut's bubble point) and with it the mixed recycle
+gas S17 and K-201's power (about 7 % of it in the 870 kPa(a) design); not corrected, since
+calculated values are not overwritten. I-02 is closed as decided; a rigorous stripper remains
+basic-engineering work.
+Assumptions: every key recovery and reflux ratio; stage efficiencies are not considered
+(shortcut); C-301's shortcut minimum reflux is negative, 1.5 is a converging value (0.5 did
+not); the specification 0.10 for the mercaptan in C-301's distillate gave a singular matrix, so
+0.08 was taken.
+
+## D-009 Simulation: tears and the hand-set feeds (2026-12-12)
+Decision: three tear streams (S5 recycle gas, S9 methanol, S11 heated reactor feed) with first
+guesses from trial runs; all converged. The two flows that close the design are set by hand,
+not by a design specification: the sulfur feed (S1, 136.75 kmol/h) so that the reactor feed
+holds 1.80 mol H2S per mol methanol, and the fresh methanol (S7, 4340 kg/h) so that the product
+is about 6.25 t/h.
+Reason: core's simulation file has no design-specification (adjust) element, and the design
+specifications of `cheme process propagate` act on its own solve, not inside the DWSIM loop
+(R-101 is outside DWSIM as well); two trial runs, the first at 1.64 mol/mol, fixed the value.
+Rejected: a propagate design specification on the ratio (it does not reach into the DWSIM loop).
+Assumptions: the guesses (never stream values).
+
+## D-010 Utilities (2026-12-12)
+Cooling water 25/35 C (minimum approach 5 K); chilled water 6/12 C, the level of
+processes/utility-chiller, ready for a chilled-water link once the shared mappings hold one
+(minimum approach 5 K); LP steam 450
+kPa(a), 420.8 K saturated (minimum approach 10 K); electric drives (compressors 0.75
+isentropic, pumps 0.65, drives 0.95); a process/process exchanger approach of at least 10 K.
+All ASSUMED. Per kg of product: 0.546 kWh LP steam, 0.022 kWh power, 0.863 kWh to cooling water,
+0.228 kWh to chilled water (with C-301 at 1000 kPa(a), D-008).
+Chilled water stays a gap, as in the processes the owner named as the pattern (pvc-1, glycine-1,
+paracetamol-1, benzyl-alcohol-1 each record it as a gap in their `lca/mappings.yaml`); no process
+maps it to a background, and the shared `lci/mappings.yaml` has no
+chilled-water entry (it lists chilled-water among the utilities without one); the
+utility-chiller's `product:cold` cannot be linked from an output (ADR 0042: an output links only
+to a treatment entry or a cut-off exclusion). Closing it needs a shared chilled-water treatment
+entry, a library decision outside this entry.
+
+## D-011 Property package and the limits of the simulation (2026-12-12)
+Decision: Peng-Robinson for the whole flowsheet, without interaction parameters, as the
+executable substitute of PR-MHV2 that core's method selection recommends for this polar mixture
+(the substitution text in simulation.yaml).
+Reason: one package serves the gas loop (H2 and H2S above their critical temperatures) and the
+liquid separations; DWSIM's activity-coefficient packages would need interaction parameters for
+H2S and the mercaptan that were not checked.
+Known limits, reported by core and accepted for the concept stage:
+- no liquid-liquid split in V-202 and the columns (water with mercaptan and DMS); the H2S
+  solubility in the condensate and the DMS/methanol azeotrope are not represented;
+- the shortcut columns do not re-close their outlet compositions (`process-composition-sum`
+  warnings, up to 7e-5 off 1, as cumene-1 and hda-1 record; the BFD/PFD carry the same values);
+- `sim-formation-data` on R-201: the reaction heat DWSIM simulates differs by -21.5 kW from the
+  formation enthalpies of materials.yaml (tolerance 16.1 kW, 1 % of the reaction heat), mainly
+  methanol (DWSIM's ChemSep -200.94 against -200.70 MJ/kmol, -9.0 kW) and the mercaptan (-22.60
+  against -22.90 MJ/kmol, -10.9 kW); the COS value differs by 3.6 MJ/kmol but its flow is small.
+  The values in materials.yaml (ATcT and CRC, SRC-8) are kept; the difference is 0.5 % of the
+  reactor's heat release and does not change the design;
+- the C-301 condenser temperature (D-008) and the R-201 utility-level reading (D-006).
+
+## D-012 Preliminary LCI (2026-12-12)
+Decision: `lca/lca.yaml` with functional unit 1 kg methyl mercaptan (product MESH), design
+case, `boundary: gate-to-gate`; every foreground exchange from the solved flowsheet, every
+background `missing:` in core's study. `lca/mappings.yaml` links, in the Atlas build, the sulfur
+to sulfur-recovery-1, the hydrogen to hydrogen-1, the methanol to methanol-1, the LP steam as
+heat from steam, and maps the purge to the cut-off exclusion acid-gas-to-sulfur-recovery (a
+residue to material recovery, burden-free under cut-off, as hydrotreating-1); power, cooling
+water and wastewater link through their registry slugs. Gaps in the Atlas build: the chilled
+water (the shared file has no chilled-water entry yet, a library-wide gap; D-010) and the two
+catalysts (`consumables:`, ASSUMED amounts). The catalysts stay gaps by decision (2026-12-12):
+no library entry or shared mapping holds a caesium tungstate on alumina or a CoMo catalyst for
+this service, and none is mapped to a guess.
+Allocation: mass between the mercaptan and the DMS (2.0 % of the output mass), with a
+`deviation` text: no open prices for the WBCSD price-ratio rule, no physical relationship, no
+system expansion (DMS is also made on purpose from methanol and H2S). Agent proposal, for the
+LCA practitioner to confirm.
+Excluded emissions: fugitive leaks (I-05), storage breathing (outside the boundary), start-up and
+relief releases (no flare study). No construction inventory. `lca.source: auto` in process.yaml:
+the generated result is a gap list (every contribution a gap in core's study); the Atlas build
+gives the linked footprint.
+
+## D-013 Balance and key figures (2026-12-12)
+Per kg of mercaptan (unallocated): 0.693 kg methanol (stoichiometric 0.666), 0.700 kg sulfur
+(0.667) and 0.044 kg hydrogen in; 0.020 kg DMS, 0.028 kg purge and 0.389 kg wastewater out. The
+plant's 9001 kg/h in and out and its C, H, O and S close within 0.01 % (`cheme assess lca
+--balance`); every block and step closes (`cheme process streams`); the energy closure of the
+plant and of R-201 is within tolerance (simulation run). Sulfur leaves 95.1 % in the product,
+1.5 % in the DMS and 3.4 % in the purge.
+
+## D-014 Family and benchmarks (2026-12-12, family revised the same day)
+Decision: a new family `sulfur-organics` ("Sulfur-containing organics", group petrochemicals,
+ISIC Rev.4 2011, NACE 20.14), beside chlorinated-organics and nitrogen-organics, added to
+`taxonomy/families.yaml` and the `process.schema.json` enum together (owner's decision; the
+earlier family additions came without an ADR, e.g. biopharmaceuticals). The first draft filed
+the entry under `sulfuric-acid` (inorganic, NACE 20.13), which does not fit an organic product.
+Two KPIs in `benchmarks/sulfur-organics.yaml` (methanol and sulfur per kg of mercaptan) record
+`no_open_reference`: the patents read give the dataset's own basis (conversion, selectivity, feed
+ratio), not independent plant consumptions. Stoichiometric floors are stated as limits, not
+ranges.
+
+## D-015 Consumer link (2026-12-12)
+dl-methionine-1's methyl mercaptan feed (feed:MESHF) links this dataset's product:MESH in its
+`lca/mappings.yaml`, in a separate change: the methionine plant's feed is the liquid mercaptan
+this plant makes (both pure in the models).
+
+## D-016 Hazardous substances (2026-12-12)
+GHS classes as PubChem aggregates them from ECHA C&L notifications (SRC-7), the main ones:
+- Hydrogen sulfide (R-101 to the whole gas loop, purge): extremely flammable gas (H220), fatal if
+  inhaled (H330), very toxic to aquatic life (H400). The loop holds H2S at up to 1150 kPa(a);
+  the inventory should be kept small, with gas detection, a closed purge and relief to a flare
+  or the Claus unit. Moist H2S causes sulfide stress cracking: materials for wet sour service.
+- Methyl mercaptan (product, C-302, storage): extremely flammable gas (H220), toxic if inhaled
+  (H331), very toxic to aquatic life (H400, H410); it boils at 6 C, so it is handled as a liquid
+  under pressure, and its odour threshold is very low (odour nuisance at any leak).
+- Carbonyl sulfide (loop, purge): extremely flammable gas (H220), toxic if inhaled (H331).
+- Methanol: highly flammable liquid (H225), toxic (H301, H311, H331), damages organs (H370).
+- Dimethyl sulfide (by-product): highly flammable liquid (H225), toxic if swallowed (H301),
+  serious eye damage (H318). Dimethyl ether: extremely flammable gas (H220).
+- Molten sulfur (R-101 feed, 140 C and the melt at 350 C): burns, sulfur fires (SO2), and H2S
+  released from the melt; heat-traced lines.
+- Hydrogen (R-101): extremely flammable gas.
+Decision: no HAZOP, P&ID or relief study at the concept stage; containment, detection, the
+relief and flare concept, and the toxic-gas zones are basic-engineering work (I-05). The H2S
+generator and the reaction loop sit on one plot with the Claus unit that takes the purge.
+
+## ASSUMED values (summary)
+1. Capacity 50 kt/a, 8000 h/a, product purity (D-002). 2. Feed purities and states (D-003).
+3. R-101: complete sulfur conversion, 0.2 % H2 excess, 650 kPa(a), 140 C outlet (D-004).
+4. By-product split DMS/DME/CO2, DME and CO2 conversions (D-005). 5. Selectivity of 320 C
+applied at 360 C. 6. Pressures, pressure drops, 170 C feed, 10 K exchanger approach (D-006).
+7. Compressor, pump and drive efficiencies (D-010). 8. Purge 3 %, condensation at 45 and 25 C
+(D-007). 9. Column key recoveries, reflux ratios and pressures (D-008). 10. Sulfur and methanol
+feeds set by hand (D-009). 11. Utility levels (D-010). 12. Reactor and R-101 heat to cooling
+water. 13. Allocation by mass (D-012). 14. Catalyst amounts. 15. Service life 25 a.
+
+## Open items
+- I-01 Product specification and capacity: owner input (D-002).
+- I-02 C-301 condenser: closed as decided (2026-12-12): stripper at 1000/1020 kPa(a) with the
+  feed pump P-202, 7.5 K approach on chilled water (D-008). A rigorous column instead of the
+  shortcut stays basic-engineering work.
+- I-03 Heat integration: steam raising from the R-201 salt circuit and R-101 (1.2 MW together)
+  against the 3.4 MW of LP steam; C-303's condenser (0.93 MW) and the hot C-302 bottoms.
+- I-04 Mercaptan in the purge: closed as decided (2026-12-12): 0.5 % of the product accepted as
+  a recorded loss to the Claus unit; SRC-1's methanol wash is an improvement not modelled (D-007).
+- I-05 Hazards: HAZOP, toxic gas detection, relief and flare concept, fugitive emissions (need
+  P&ID component counts) (D-016).
+- I-06 Library: a background for the two catalysts (kept as gaps, D-012) and a shared
+  chilled-water entry (D-010); an open plant figure for the benchmarks. The organic sulfur family
+  is done (`sulfur-organics`, D-014).
+- I-07 Property package: interaction parameters for H2S, mercaptan, DMS, methanol and water and a
+  liquid-liquid check of V-202 and the columns (D-011).
+- I-08 Kinetics: a rate model for R-201 instead of the conversion model, and the temperature
+  dependence of the selectivity (D-005).

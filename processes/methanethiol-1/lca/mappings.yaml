@@ -1,0 +1,23 @@
+# methanethiol-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives a
+# library `dataset`, the exchange's `chemical` slug or `atlas: false`.
+#
+# The three feeds link their Atlas producers explicitly (DESIGN.md D-003, D-012): the molten
+# sulfur sulfur-recovery-1, the hydrogen hydrogen-1 and the methanol methanol-1. The loop purge
+# is acid gas to the site's Claus unit, the cut-off exclusion acid-gas-to-sulfur-recovery
+# (as hydrotreating-1). The power, cooling water and wastewater link the shared entries and site
+# utilities by their registry slugs (process.yaml `chemistry:`). Reported gaps: the chilled water
+# (product:CHW; the shared file has no chilled-water entry yet, as for sodium-cyanide-1 and
+# glycine-1) and the two catalysts (lca/lca.yaml `consumables:`), for which the shared vocabulary
+# has no entry.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:SULF": {dataset: {path: processes/sulfur-recovery-1/lca/dataset.yaml, product: "product:SULF"}, source: "the Atlas producer sulfur-recovery-1, liquid sulfur from acid gas by the modified Claus process, counted by mass of S as this feed is (molten, 140 C); its transport is not counted (D-003)"}
+  "feed:H2F": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1 (steam methane reforming with PSA, 99.9 mol% H2), the hydrogen the H2S generator takes (D-003); chosen over catalytic-reforming-1, whose reformer net gas is another grade (as hydrotreating-1)"}
+  "feed:MEOHF": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, Grade AA methanol, the fresh methanol this plant takes (D-003)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the reboilers of C-301 to C-304, counted as heat delivered (kWh, condensate returned) (D-010)"}
+  "product:PURGE":
+    use: acid-gas-to-sulfur-recovery
+    atlas: false
+    source: "The loop purge (about 70 mol% H2S, 13 % H2, 12 % mercaptan, 2 % each of DME and COS) to the site's Claus unit: a residue sent to material recovery, which leaves this plant burden-free under cut-off (docs/system-model.md section 3); sulfur-recovery-1 takes acid gas as a free input and carries the recovery (its DESIGN.md D-010, #623). The mercaptan, DME and COS of the purge burn in the Claus furnace, outside this boundary (D-007, D-012)."

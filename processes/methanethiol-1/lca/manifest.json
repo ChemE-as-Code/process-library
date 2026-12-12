@@ -1,0 +1,193 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg MESH",
+  "case": "design",
+  "boundary": "gate-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:1cb15fdb54fbe4d634f100f0366da29689208f81d512779d028bb653fc116395",
+    "process/materials.yaml": "sha256:3dcab8ce69fc8c4f879095eafef26b3292f2654e19fb1bd61d5a801bd73f471d",
+    "process/flowsheet.yaml": "sha256:3fd8281dffd11c0c43cdad1b41d8d10a5fe733f12a9f30bd7c34b5396be5ef8d",
+    "lca/lca.yaml": "sha256:88ad7c93da00b9b87ca8ca84416cac7e76a7c2b14157e80f027f2ece6d143f36",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847",
+    "process/simulation.yaml": "sha256:ed773381771b080bdf1c46347c2c4362cd8e9991dbe7a9de3df99bf5360e117a"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:8a2647d374c964d54b71afa3fbfd2e9f532ee2f37742235b13ef44c7d00bae00",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.17"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 11,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:SULF": "gap",
+      "feed:H2F": "gap",
+      "feed:MEOHF": "gap",
+      "feed:POWER": "gap",
+      "feed:LPS": "gap",
+      "product:MESH": "none",
+      "product:DMSP": "none",
+      "product:PURGE": "gap",
+      "product:WW": "gap",
+      "product:CW": "gap",
+      "product:CHW": "gap",
+      "consumable:thiolation-catalyst": "gap",
+      "consumable:h2s-catalyst": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 3.4545,
+    "C": 4.0,
+    "dqr_pef": 2.6136,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 11
+  },
+  "balance": {
+    "dataset": "methyl-mercaptan-from-methanol-and-hydrogen-sulfide-h2s-from-hydrogen-and-sulfur-50-kt-a",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "not-assessable",
+      "lci-carbon-origin": "not-assessable"
+    },
+    "problems": [
+      "element balance not assessable: no composition for consumable:thiolation-catalyst (no composition), consumable:h2s-catalyst (no composition)",
+      "carbon balance not assessable: no composition for consumable:thiolation-catalyst (no composition), consumable:h2s-catalyst (no composition)"
+    ],
+    "mass": {
+      "unit": "kg",
+      "in": 9001.89,
+      "out": 9001.361,
+      "residual": 0.529,
+      "relative": 5.9e-05,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 1626.856626,
+        "out": 1627.045565,
+        "residual": -0.188939242,
+        "relative": -0.000116,
+        "closed": true
+      },
+      "H": {
+        "in": 822.3632133,
+        "out": 822.4436522,
+        "residual": -0.080438933,
+        "relative": -9.8e-05,
+        "closed": true
+      },
+      "O": {
+        "in": 2167.020161,
+        "out": 2167.093593,
+        "residual": -0.073431687,
+        "relative": -3.4e-05,
+        "closed": true
+      },
+      "S": {
+        "in": 4384.9,
+        "out": 4384.778184,
+        "residual": 0.121815947,
+        "relative": 2.8e-05,
+        "closed": true
+      }
+    },
+    "no_composition": {
+      "consumable:h2s-catalyst": "no composition",
+      "consumable:thiolation-catalyst": "no composition"
+    },
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 1626.856626,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 1612.763794,
+        "outputs": 14.28177135
+      },
+      "declared_outputs": {},
+      "in": 1626.856626,
+      "out": 1627.045565,
+      "residual": -0.188939242,
+      "relative": -0.000116,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 137.161935,
+        "steam": 3419.3876,
+        "heat rejected": 6832.9404
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:LPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CHW": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "emission-excluded:fugitive-leaks": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:non-routine-releases": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:storage-tanks": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

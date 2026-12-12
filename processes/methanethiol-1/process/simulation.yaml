@@ -1,0 +1,145 @@
+# The DWSIM model of methanethiol-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-011 in DESIGN.md. Every spec repeats a design choice of
+# DESIGN.md (source given) or is ASSUMED with its reason. Peng-Robinson is not qualified by core
+# for this mixture (core's simulation benchmarks cover N2/O2/Ar and ethanol-water only): the
+# results are a concept balance, not a validated model.
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 13                # the highest pressure of the flowsheet: the methanol pump discharge S9, 1300 kPa(a) (D-006)
+    pressure_unit: bar(a)
+    is_polar: true                    # methanol, water, H2S and the mercaptan are polar
+    is_electrolyte: false             # no salts or ions in the model; H2S dissociation in the process water is neglected
+    has_pseudocomponents: false       # nine pure compounds with CAS numbers (process/materials.yaml)
+    interaction_parameters_available: false  # uncertain: not checked which pairs DWSIM's PR set covers (H2S, mercaptan, DMS with methanol and water); the conservative answer
+    liquid_liquid_expected: true      # water with the mercaptan and DMS can split into two liquids in the condensate (V-202) and the columns' liquids
+    vapor_association_expected: false # no carboxylic acids or HF
+  substitution: >-
+    The selection (Carlson tree) for a polar mixture at 13 bar(a) without interaction parameters
+    and with a possible second liquid recommends an activity-coefficient model with a cubic
+    vapour or a cubic equation of state with Huron-Vidal mixing rules (PSRK, PR-MHV2), none of
+    which the DWSIM route runs; methods.yml names Peng-Robinson as the executable substitute of
+    PR-MHV2. One package serves the whole flowsheet (simulation.yaml takes none per unit), and
+    the gas loop with H2 and H2S above their critical temperatures sets it. Known weak spots: the
+    methanol/water and DMS/methanol separations (C-304, C-303; the DMS-methanol azeotrope is not
+    represented), the water/mercaptan liquid-liquid split (DWSIM's flash here is VLE only) and
+    the solubility of H2S in the condensate. Used as methanol-1 and cumene-1 do, to be confirmed
+    by the reviewer (D-011).
+# R-101 (hydrogen through molten sulfur) is outside the DWSIM model: no property model of the
+# route covers molten sulfur (D-011). Its outlet S3 is solved by `cheme process propagate
+# --fill` from the conversion (D-004) and enters the simulation as a boundary stream.
+exclude: [R101]
+# Recycles: the gas loop torn at the compressed recycle gas S5, the methanol loop at the pumped
+# methanol S9 (liquid, one phase), and the feed/effluent exchanger E-201 at the heated reactor
+# feed S11. First guesses from the hand estimate and the trial runs of D-009 (guesses, never
+# stream values).
+tear_streams: [S5, S9, S11]
+guesses:
+  S5:
+    temperature: {value: 330.0, provenance: assumed, source: "D-009: K-201 outlet, trial run"}
+    pressure: {value: 1150, provenance: assumed, source: D-006}
+    flow: {value: 4600.0, basis: mass, provenance: assumed, source: "D-009: trial run of the loop"}
+    composition: {basis: mole_fraction, values: {H2S: 0.687, H2: 0.157, CO2: 0.0043, COS: 0.0251, DME: 0.027, MESH: 0.095, MEOH: 0.0002, H2O: 0.004, DMS: 0.0008}, provenance: assumed, source: "D-009: trial run of the loop"}
+  S11:
+    temperature: {value: 443.15, provenance: assumed, source: "D-006"}
+    pressure: {value: 1100, provenance: assumed, source: D-006}
+    flow: {value: 13860.0, basis: mass, provenance: assumed, source: "D-009: trial run of the loop"}
+    composition: {basis: mole_fraction, values: {MEOH: 0.338, H2S: 0.554, MESH: 0.033, H2O: 0.0015, DMS: 0.0003, DME: 0.0093, CO2: 0.0015, COS: 0.0086, H2: 0.0538}, provenance: assumed, source: "D-009: trial run of the loop"}
+  S9:
+    temperature: {value: 310.0, provenance: assumed, source: "D-009: hand estimate"}
+    pressure: {value: 1300, provenance: assumed, source: D-006}
+    flow: {value: 4640.0, basis: mass, provenance: assumed, source: "D-009: fresh plus about 9 kmol/h unconverted methanol"}
+    composition: {basis: mole_fraction, values: {MEOH: 0.996, H2O: 0.004}, provenance: assumed, source: "D-009: hand estimate"}
+specs:
+  # ---- RXN (D-006)
+  K101:
+    outlet_pressure: {value: 1150, provenance: assumed, source: "D-006: make-up H2S to the loop (US 5,866,721 A: compressed to about 11 bar)"}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-010: isentropic efficiency"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010: motor and gear"}
+  P201:
+    outlet_pressure: {value: 1300, provenance: assumed, source: "D-006: above the loop pressure"}
+    efficiency: {value: 0.65, provenance: assumed, source: "D-010: pump efficiency"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010: motor"}
+  E201:
+    # Feed / effluent exchanger (D-006): the feed vaporised and heated to about 170 C by the
+    # reactor effluent; the effluent's outlet temperature is a result.
+    cold_outlet_temperature: {value: 443.15, provenance: assumed, source: "D-006: about 170 C ahead of the reactor (US 5,866,721 A)"}
+    cold_pressure_drop: {value: 50, unit: kPa, provenance: assumed, source: "D-006: 1150 -> 1100 kPa(a)"}
+    hot_pressure_drop: {value: 50, unit: kPa, provenance: assumed, source: "D-006: 1050 -> 1000 kPa(a)"}
+    min_approach: {value: 10, unit: K, provenance: assumed, source: "D-010: least approach of a process/process exchanger"}
+  R201:
+    # Salt-cooled tubes (D-006): run at the outlet temperature, the duty (heat to the salt) is a
+    # result. reactions.yaml gives the heats from materials.yaml; DWSIM takes its own formation
+    # data for the duty (sim-formation-data compares them).
+    mode: outlet_temperature
+    outlet_temperature: {value: 633.15, provenance: assumed, source: "D-006: 360 C, the product gas of US 5,866,721 A (340-360 C)"}
+    pressure_drop: {value: 50, unit: kPa, provenance: assumed, source: "D-006: 1100 -> 1050 kPa(a)"}
+  # ---- REC (D-007)
+  E202:
+    outlet_temperature: {value: 318.15, provenance: assumed, source: "D-007: first condensation stage on cooling water (US 5,866,721 A: about 60 C, here 45 C)"}
+    pressure_drop: {value: 50, unit: kPa, provenance: assumed, source: "D-007: 1000 -> 950 kPa(a)"}
+  E203:
+    outlet_temperature: {value: 298.15, provenance: assumed, source: "D-007: second stage at 25 C on chilled water (US 5,866,721 A)"}
+    pressure_drop: {value: 50, unit: kPa, provenance: assumed, source: "D-007: 950 -> 900 kPa(a)"}
+  V201:
+    outlets: {vapour: vapor, liquid: liquid}   # adiabatic at the chiller outlet, 298.15 K and 900 kPa(a) (D-007)
+  K201:
+    outlet_pressure: {value: 1150, provenance: assumed, source: "D-006: recycle gas back to the loop pressure"}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-010: isentropic efficiency"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010: motor and gear"}
+  # ---- DIS (D-008): Fenske-Underwood-Gilliland shortcut columns; keys and end specs from the
+  # product specifications of US 5,866,721 A where it gives them, else ASSUMED.
+  P202:
+    outlet_pressure: {value: 1050, provenance: assumed, source: "D-008: lifts the crude condensate into the stripper at 1000-1020 kPa(a)"}
+    efficiency: {value: 0.65, provenance: assumed, source: "D-010: pump efficiency"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010: motor"}
+  C301:
+    unit: shortcut_column
+    light_key: H2S
+    heavy_key: MESH
+    light_key_in_bottoms: 0.0005      # D-008: H2S to traces in the crude (ASSUMED)
+    heavy_key_in_distillate: 0.08     # ASSUMED, D-008: below the 10 vol% mercaptan of the stripper overhead in US 5,866,721 A (0.10 gives a singular matrix in the shortcut)
+    reflux_ratio: 1.5                 # ASSUMED, D-008: the shortcut's Underwood minimum is negative for this stripper; 1.5 converges (0.5 did not)
+    condenser: partial
+    condenser_pressure: {value: 1000, provenance: assumed, source: "D-008: overhead dew point about 293 K, 7.5 K above the chilled-water return (scripts/check_stripper_dew_point.py)"}
+    reboiler_pressure: {value: 1020, provenance: assumed, source: D-008}
+    outlets: {top: distillate, bot: bottoms}
+  C302:
+    unit: shortcut_column
+    light_key: MESH
+    heavy_key: DMS
+    light_key_in_bottoms: 0.0005      # D-008, ASSUMED
+    heavy_key_in_distillate: 0.0008   # D-008: about 0.1 wt% DMS in the product (US 5,866,721 A)
+    reflux_ratio: 1.0               # ASSUMED, D-008: 1.3 x the Underwood minimum (0.75 with C-301 at 1000/1020 kPa(a); D-009)
+    condenser: total
+    condenser_pressure: {value: 400, provenance: assumed, source: D-008}
+    reboiler_pressure: {value: 420, provenance: assumed, source: D-008}
+    outlets: {top: distillate, bot: bottoms}
+  E301:
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-008: product to the MMP plant as a liquid under pressure"}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-008: neglected"}
+  C303:
+    unit: shortcut_column
+    light_key: MEOH
+    heavy_key: H2O
+    light_key_in_bottoms: 0.00113     # D-008: 0.2 wt% methanol in the water (US 5,866,721 A), as mole fraction
+    heavy_key_in_distillate: 0.00356  # D-008: 0.2 wt% water in the methanol (US 5,866,721 A), as mole fraction
+    reflux_ratio: 7.6               # ASSUMED, D-008: 1.3 x the Underwood minimum of the trial run (D-009)
+    condenser: total
+    condenser_pressure: {value: 150, provenance: assumed, source: D-008}
+    reboiler_pressure: {value: 180, provenance: assumed, source: D-008}
+    outlets: {top: distillate, bot: bottoms}
+  C304:
+    unit: shortcut_column
+    light_key: DMS
+    heavy_key: MEOH
+    light_key_in_bottoms: 0.0005      # D-008, ASSUMED
+    heavy_key_in_distillate: 0.02     # D-008, ASSUMED (the DMS-methanol azeotrope is not represented, D-011)
+    reflux_ratio: 3.3               # ASSUMED, D-008: 1.3 x the Underwood minimum of the trial run (D-009)
+    condenser: total
+    condenser_pressure: {value: 120, provenance: assumed, source: D-008}
+    reboiler_pressure: {value: 140, provenance: assumed, source: D-008}
+    outlets: {top: distillate, bot: bottoms}
