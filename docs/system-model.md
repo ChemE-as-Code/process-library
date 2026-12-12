@@ -97,6 +97,13 @@ This is the study's method too (asu-1 DESIGN.md D-056), so the study and the dat
 Economic allocation is not used: it would need prices of the four products (#46), and step 2
 comes first.
 
+**Estimate proxies with co-products** ([ADR 0050](adr/0050-an-estimate-proxy-may-state-co-products-and-allocate.md)):
+a proxy that stands for a substance by a route with co-products (hydroquinone by the Hock route
+makes acetone) states the whole route and its `coproducts`; the build gives the proxy its share of
+the route's inputs by step 3 (economic above a price ratio of 5 when the proxy states the prices,
+else mass) and refuses another method without a stated `deviation`. No credit is given for the
+co-product, in either build.
+
 ## 3. Wastes, recyclables and energy recovery
 
 - **Cut-off at the point of recycling or energy recovery.** Material sent to recycling and waste

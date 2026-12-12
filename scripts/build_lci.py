@@ -463,7 +463,7 @@ def load_mappings(path: Path) -> dict:
                 target = data["technosphere"].get(item["use"])
                 if target is None or "activity" not in target:
                     raise BuildError(f"{path}: {prefix}proxies.{pid}: input {item['use']!r} is not a technosphere entry with an activity")
-            problem = _proxy_basis_problem(proxy, data["technosphere"])
+            problem = _proxy_basis_problem(proxy, data["technosphere"]) or proxy_allocation(proxy)[1]
             if problem:
                 raise BuildError(f"{path}: {prefix}proxies.{pid}: {problem}")
     for key, entry in data["allocation"].items():
@@ -490,6 +490,9 @@ def _proxy_basis_problem(proxy: dict, technosphere: dict) -> str | None:
     mass or stoichiometric basis needs a proxy in kg and background inputs in kg, and its inputs
     must make up 1 kg on the basis. A library product's unit is checked when the build links it."""
     basis = proxy.get("basis")
+    coproducts = proxy.get("coproducts") or []
+    if coproducts and basis not in ("mass", "stoichiometric"):
+        return f"co-products (ADR 0050) are allocated by their mass or price per kg: the proxy needs a mass or stoichiometric basis, not {basis}"
     if basis is None or basis == "non-mass":
         return None
     if proxy["unit"] != "kilogram":
@@ -498,10 +501,64 @@ def _proxy_basis_problem(proxy: dict, technosphere: dict) -> str | None:
         if "use" in item and technosphere[item["use"]]["activity"]["unit"] != "kilogram":
             return f"input {item['use']!r} is in {technosphere[item['use']]['activity']['unit']}, not kilogram: a {basis} basis counts mass"
     total = _proxy_mass(proxy)
-    if abs(total - 1.0) > PROXY_MASS_TOLERANCE:
+    # ADR 0050: with co-products the inputs are the whole route's, so they make up the proxy's kg and the co-products'
+    outputs = 1.0 + sum(c["amount"] for c in coproducts)
+    if abs(total - outputs) > PROXY_MASS_TOLERANCE:
         terms = " + ".join(f"{_input_label(i)} {i['amount']:g}" + (f" x {i['content']['fraction']:g}" if i.get("content") else "") for i in proxy["inputs"])
-        return f"mass not conserved on its {basis} basis: {terms} = {total:.6g} kg per kg, not 1 (within {PROXY_MASS_TOLERANCE:g})"
+        target = f"1 + co-products {outputs - 1.0:.6g} = {outputs:.6g}" if coproducts else "1"
+        return f"mass not conserved on its {basis} basis: {terms} = {total:.6g} kg per kg, not {target} (within {PROXY_MASS_TOLERANCE:g})"
     return None
+
+
+def proxy_allocation(proxy: dict) -> tuple[dict | None, str | None]:
+    """How an estimate proxy with co-products (ADR 0050) shares its route's inputs: ``(allocation,
+    problem)``. The allocation holds the method, the proxy's ``share`` of every input, the outputs
+    (kg per kg of the proxy's substance) and the hierarchy's text; ``None`` without co-products.
+    The method follows docs/system-model.md section 2, step 3, as ``allocation_for`` applies it to
+    datasets: economic when every output above ``MINOR_COPRODUCT`` of the output mass has a price
+    and the price ratio is above ``PRICE_RATIO``, else mass; without the prices, mass. Another
+    method is a problem unless the proxy states its ``deviation``."""
+    coproducts = proxy.get("coproducts") or []
+    if not coproducts:
+        return None, None
+    main, given = proxy["chemical"], proxy["allocation"]
+    outputs: dict[str, float] = {main: 1.0}
+    for item in coproducts:
+        if item["chemical"] in outputs:
+            return None, f"co-product {item['chemical']!r} is named twice, or is the proxy's own chemical"
+        outputs[item["chemical"]] = item["amount"]
+    total = sum(outputs.values())
+    prices = {slug: entry["value"] for slug, entry in (given.get("prices") or {}).items()}
+    strange = sorted(set(prices) - set(outputs))
+    if strange:
+        return None, f"allocation.prices names {', '.join(strange)}, which is not one of its products ({', '.join(outputs)})"
+    major = [slug for slug, mass in outputs.items() if mass / total >= MINOR_COPRODUCT]
+    ratio: float | None = None
+    if len(major) > 1 and all(slug in prices for slug in major):
+        values = [prices[slug] for slug in major]
+        ratio = math.inf if min(values) == 0 else max(values) / min(values)
+    expected = "mass" if ratio is None else ("economic" if ratio > PRICE_RATIO else "mass")
+    ratio_text = "unknown (not every product above 1 % of the output mass has a price)" if ratio is None else ("unbounded (a price of 0)" if ratio == math.inf else f"{ratio:.3g}")
+    rule = f"price ratio {ratio_text}: economic above {PRICE_RATIO:g}, else mass (WBCSD 2014, docs/system-model.md section 2)"
+    method = given["method"]
+    if method != expected and not given.get("deviation"):
+        return None, f"allocation.method {method} is not the hierarchy's {expected} ({rule}); state allocation.deviation to keep it"
+    if method == "economic":
+        missing = [slug for slug in major if slug not in prices]
+        if missing:
+            return None, f"economic allocation needs a price for {', '.join(missing)} (allocation.prices)"
+        weights = {slug: mass * prices.get(slug, 0.0) for slug, mass in outputs.items()}  # a minor output without a price weighs 0
+    else:
+        weights = dict(outputs)
+    if weights[main] <= 0:
+        return None, f"{main} gets no share of the route under {method} allocation"
+    shares = {slug: weight / sum(weights.values()) for slug, weight in weights.items()}
+    others = ", ".join(f"{slug} {outputs[slug]:g} kg ({shares[slug]:.4g})" for slug in outputs if slug != main)
+    text = (
+        f"allocated by {method} ({rule}{'; deviation: ' + given['deviation'] if method != expected else ''}): "
+        f"{shares[main]:.4g} of the route's inputs to {main}; its co-products per kg: {others}"
+    )
+    return {"method": method, "share": shares[main], "shares": shares, "outputs": outputs, "ratio": ratio, "follows_hierarchy": method == expected, "text": text}, None
 
 
 def merge_process_mappings(library: Path, mappings: dict, report: Report) -> None:
@@ -1885,6 +1942,10 @@ def check_estimate_proxies(linker: Linker, products: reg.Registry, library: Path
         if proxy["chemical"] not in products.chemicals:
             linker.refused[pid] = f"chemical {proxy['chemical']!r} is not in the registry (chemicals/chemicals.yaml)"
             continue
+        unknown = [c["chemical"] for c in proxy.get("coproducts") or [] if c["chemical"] not in products.chemicals]
+        if unknown:
+            linker.refused[pid] = f"co-product {', '.join(repr(c) for c in unknown)} is not in the registry (chemicals/chemicals.yaml)"
+            continue
         for item in proxy["inputs"]:
             if "dataset" not in item:
                 continue
@@ -1936,6 +1997,10 @@ def _estimate(exchange: dict, pid: str, proxy: dict) -> tuple[dict, str]:
     pedigree = exchange.get("pedigree") or {}
     scores = list(pedigree.get("scores") or [])
     head = f"ESTIMATE (ADR 0039): linked to proxy:{pid}, {proxy['name']}, which stands for {proxy['chemical']} on a {proxy['basis']} basis; its supply chain is estimated, not modelled"
+    if proxy.get("coproducts"):
+        allocation, _ = proxy_allocation(proxy)
+        if allocation:
+            head += f"; its route's co-products take {1 - allocation['share']:.4g} of the inputs by {allocation['method']} allocation (ADR 0050)"
     if len(scores) != 5:
         return exchange, f"{head}; the exchange has no pedigree to penalise"
     raised = [*scores[:4], max(scores[4], ESTIMATE_TECHNOLOGY_SCORE)]
@@ -2224,10 +2289,19 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
         if proxy.get("chemical"):
             row.update({"chemical": proxy["chemical"], "grade": None})
         exchanges = [{"name": row["name"], "amount": 1.0, "unit": row["unit"], "type": "production", "database": db_name, "reference product": row["reference product"], "location": row["location"]}]
+        # ADR 0050: a route with co-products gives the proxy its allocated share of every input
+        allocation, _ = proxy_allocation(proxy)
+        share = allocation["share"] if allocation else 1.0
+        if allocation:
+            row["allocation"] = {k: allocation[k] for k in ("method", "share", "shares", "outputs", "follows_hierarchy")}
+            ratio = allocation["ratio"]
+            row["allocation"]["price_ratio"] = None if ratio is None else (round(ratio, 4) if math.isfinite(ratio) else "unbounded")
         for item in proxy["inputs"]:
             if model == "cutoff" and item["amount"] < 0:  # load_mappings refuses it already
                 report.error(f"proxies.{pid}", f"negative input of {_input_label(item)}: an avoided-burden credit in a cut-off build")
             comment = item["source"] + (f" (counted as its {item['content']['component']}, mass fraction {item['content']['fraction']:g})" if item.get("content") else "")
+            if allocation:
+                comment += f" [the route's {item['amount']:g} x {share:.6g}, {allocation['method']} allocation, ADR 0050]"
             if "dataset" in item:
                 # a library product (ADR 0039), linked inside the Atlas as link.dataset is
                 provider = linker.by_dataset[(item["dataset"]["path"], item["dataset"]["product"])]
@@ -2238,20 +2312,27 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
             else:
                 target = linker.technosphere(item["use"], mappings["technosphere"][item["use"]]["activity"]["unit"], f"proxies.{pid}")
                 key = f"proxy:{item['use']}"
-            exchanges.append({"amount": _number(item["amount"]), "type": "technosphere", "atlas key": key, "comment": comment, **target})
-        inputs = "Inputs: " + "; ".join(f"{_input_label(i)} {i['amount']:g}: {i['source']}" for i in proxy["inputs"])
+            exchanges.append({"amount": _number(item["amount"] * share), "type": "technosphere", "atlas key": key, "comment": comment, **target})
+        inputs = "Inputs" + (" of the whole route, before allocation" if allocation else "") + ": " + "; ".join(f"{_input_label(i)} {i['amount']:g}: {i['source']}" for i in proxy["inputs"])
         if proxy.get("basis"):
             stated = {"stoichiometric": f"stoichiometric basis ({proxy.get('reaction', '')}, mass conserved)", "mass": "mass basis (mass conserved)", "non-mass": f"non-mass basis ({proxy.get('basis_reason', '')})"}[proxy["basis"]]
             kind = (
                 f"Atlas estimate proxy (lci/mappings.yaml, ADR 0039): stands for {proxy['chemical']}, which no library process in this build makes, "
                 f"by other products on a {stated}. An ESTIMATE: every exchange linked to it is marked (atlas estimate) and its technological pedigree raised."
             )
+            if allocation:
+                kind += f" Its route has co-products (ADR 0050), {allocation['text']}; the inputs below are scaled by that share."
         else:
             kind = "Atlas screening proxy (lci/mappings.yaml): stands in where datasets count a flow in a unit the background has no activity for."
         comment = "\n".join([kind, f"{' '.join(proxy['source'].split())}", inputs, f"Atlas LCI {version}; library commit {commit or 'unknown'}."])
         metadata = {"code": row["code"], "reference product": row["reference product"], "unit": row["unit"], "location": row["location"], "type": "process", "production amount": 1, "comment": comment, "atlas proxy": pid}
         if proxy.get("basis"):
             metadata.update({"atlas estimate": True, "atlas chemical": proxy["chemical"], "atlas basis": proxy["basis"]})
+        if allocation:
+            metadata.update({
+                "atlas allocation": allocation["method"], "atlas allocation share": _number(share),
+                "atlas coproducts": "; ".join(f"{slug} {mass:g} kg/kg" for slug, mass in allocation["outputs"].items() if slug != proxy["chemical"]),
+            })
         proxies.append(Activity(row, comment, metadata, exchanges))
     report_refused_proxies(linker, report)
     circular_proxies(activities, proxies, market_activities, report)
