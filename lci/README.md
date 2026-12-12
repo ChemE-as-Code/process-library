@@ -394,9 +394,15 @@ so every process links to the same documented models instead of its own proxy:
   its temperature; cold serves a need at its temperature or warmer). An exchange without a
   carrier is not checked. A shared `technosphere:` entry may state a range too (`carrier`,
   ADR 0048): `chilled-water`, the chiller's screening proxy, serves cold at 6 degC or warmer, so
-  heat to a colder chilled water or a brine is a reported gap (an error when an override names
-  the entry), not a link at the 6 degC chiller's electricity. Core's carriers describe energy only, so a gas product's
-  pressure (instrument air) is not checked yet.
+  heat to a colder chilled water or a brine does not link at the 6 degC chiller's electricity.
+  It links the colder level that serves it most closely (`levels`, ADR 0049): of `chilled-water`
+  and its levels `chilled-water-1c` (ice water at 1 degC, `utility-ice-water`),
+  `brine-minus-15c` and `brine-minus-30c` (glycol brine, `utility-brine-minus-15` and
+  `utility-brine-minus-30`), the warmest supply at or below the exchange's temperature, in the
+  background (the level's proxy) and in the Atlas (the level's utility; producers of a warmer or
+  colder level do not compete). A duty colder than -30 degC is a reported gap (an error when an
+  override names an entry outside its range). Core's carriers describe energy only, so a gas
+  product's pressure (instrument air) is not checked yet.
 - **Nitrogen** needs no utility dataset: a consumer's `nitrogen` input links ASU-1's GANP (or
   LIN, by the grade it names) with `prefer_atlas`, and merchant LIN in the background otherwise.
 - **ASU-1** keeps its cooling-water screening proxy (`exchanges: asu-1/product:CW: atlas:

@@ -1,0 +1,52 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties scripts/balance.py gives. Design pressures, temperatures and materials are not
+# set (basic engineering is out of scope, DESIGN.md D-008). All values ASSUMED unless a source is named.
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_e101
+    TagName: E-101
+    type: TubularHeatExchanger
+    EquipmentDescription: 'Flooded shell-and-tube evaporator with surge drum: ammonia boiling in the shell, glycol brine -10 to -15 degC in the tubes'
+    note: '1024.4 kW (the 1000 kW delivered plus the brine pump''s heat), evaporating at -20 degC, 5 K approach to the leaving brine (D-003, D-004).'
+  - id: eq_k101
+    TagName: K-101
+    type: Compressor
+    EquipmentDescription: 'Low-stage (booster) oil-injected screw compressor, ammonia, open drive, with oil separator and water-cooled oil cooler'
+    note: '152.7 kW electric input at full load, 190 to 521 kPa(a), 3.04 t/h of ammonia (D-003); part load not modelled (L-6).'
+  - id: eq_d102
+    TagName: D-102
+    type: Vessel
+    EquipmentDescription: 'Open flash intercooler at 521 kPa(a) (5.3 degC): desuperheats the low-stage gas, flashes the condensate; vapour to K-102, liquid to V-101'
+    note: 'Vapour fraction of its content 0.561 by the energy balance (D-003).'
+  - id: eq_k102
+    TagName: K-102
+    type: Compressor
+    EquipmentDescription: 'High-stage oil-injected screw compressor, ammonia, open drive, with oil separator and water-cooled oil cooler'
+    note: '205.1 kW electric input at full load, 521 to 1429 kPa(a), 3.88 t/h of ammonia (D-003); part load not modelled (L-6).'
+  - id: eq_e102
+    TagName: E-102
+    type: TubularHeatExchanger
+    EquipmentDescription: 'Water-cooled condenser (ammonia condensing in the shell, cooling water 25 to 35 degC in the tubes) with the compressors'' oil coolers'
+    note: '1382.2 kW, 2 K approach to the leaving cooling water; about 119 t/h of cooling water (D-003).'
+  - id: eq_d101
+    TagName: D-101
+    type: Vessel
+    EquipmentDescription: High-pressure liquid receiver with the charging connection; holds the charge during service
+    note: 'Charge of the plant about 200 kg ammonia (0.20 kg/kW, ASSUMED, D-005); relief valves to a safe location outdoors (D-007).'
+  - id: eq_v102
+    TagName: V-102
+    type: ProcessEquipment
+    EquipmentDescription: Expansion valve, condensate into the intercooler (intercooler level control)
+    note: '1429 to 521 kPa(a), isenthalpic, vapour quality 0.12 at the outlet (D-003).'
+  - id: eq_v101
+    TagName: V-101
+    type: ProcessEquipment
+    EquipmentDescription: Expansion valve, intercooler liquid into the evaporator (evaporator level control)
+    note: '521 to 190 kPa(a), isenthalpic, vapour quality 0.09 at the outlet (D-003).'
+  - id: eq_p201
+    TagName: P-201
+    type: CentrifugalPump
+    EquipmentDescription: Brine circulation pump (duty and standby)
+    note: '205.1 m3/h of 40 wt% ethylene glycol against 300 kPa, 24.4 kW at an efficiency of 0.70 (D-004); its energy stream E2 enters the evaporator step E101, where its heat is removed.'

@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-12 | `lca/lca.yaml`, `lca/` (rewritten), `lca/mappings.yaml`, `process.yaml`, DESIGN.md D-012 and open item 5 | product:CHW (2 C) is no longer a gap: the shared chilled-water entry links it at its 1 C level, utility-ice-water (library ADR 0049) | library cold levels |
 | 2026-12-12 | `process/BFD.xml`, `process/PFD.xml`, DESIGN.md D-012 | sheets rebuilt with the CI core pin (0168cddc); consumer GWP restated against main at 82ffb72d (dl-methionine-1 0.975 -> 1.471) | CI's generator-version check; main moved (#1771, #1772, #1773) |
 | 2026-12-12 | `lca/lca.yaml`, `lca/mappings.yaml`, `lca/` (regenerated), `process.yaml`, DESIGN.md D-012 | product:CHW stays a gap, now for the stated reason: its 2 C supply is below the 6 C range of the new shared chilled-water entry (library ADR 0048, #1771) | merged main after #1771 |
 | 2026-12-12 | `lca/`, `DESIGN.md` D-012, D-013 | preliminary gate-to-gate LCI per kg of liquid HCN: shares 1/0 against the exported steam (deviation recorded), ammonia pinned to ammonia-1, the C-101 phosphate make-up and the H3PO4 stabiliser (0.1 wt%, dose order from PubChem) to phosphoric-acid-1 at their H3PO4 content; chilled water, Pt/Rh gauze, phosphate disposal and boiler NOx/CO as gaps; consumers dl-methionine-1 and methyl-methacrylate-1 linked | issue #1445: an HCN dataset for the two consumers |

@@ -391,9 +391,10 @@ nitrogen to `asu-1` and the LP steam as heat (lca/mappings.yaml). Gaps in this L
   proxy would understate it. A shared estimate proxy (library ADR 0039) is for a separate change.
 - Electricity, cooling water, tempered chilled water, the still residue's incineration and the
   nitrogen's passage through the scrubber. The Atlas build (`scripts/build_lci.py`) fills
-  electricity and cooling water from the shared defaults of `lci/mappings.yaml` ('electricity',
-  'cooling-water'), so its own gaps for this entry are four: the salicylic acid, the tempered
-  chilled water, the residue and the nitrogen's disposal.
+  electricity, cooling water and (since 2026-12-12, library ADR 0048) the tempered chilled water
+  at 10 degC from the shared defaults of `lci/mappings.yaml` ('electricity', 'cooling-water',
+  'chilled-water', the last the Atlas utility-chiller), so its own gaps for this entry are
+  three: the salicylic acid, the residue and the nitrogen's disposal.
 
 Nitrogen per batch, 68.8 kg (about 55 Nm3: R-101 purged, F-101 pressed twice and its vacuum
 broken, the tanks blanketed; ASSUMED; its safety role in D-011), is a `per_batch` consumable

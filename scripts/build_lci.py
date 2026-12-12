@@ -466,10 +466,41 @@ def load_mappings(path: Path) -> dict:
             problem = _proxy_basis_problem(proxy, data["technosphere"])
             if problem:
                 raise BuildError(f"{path}: {prefix}proxies.{pid}: {problem}")
+    for tid, entry in data["technosphere"].items():
+        problem = _levels_problem(tid, entry, data["technosphere"])
+        if problem:
+            raise BuildError(f"{path}: technosphere.{tid}: {problem}")
     for key, entry in data["allocation"].items():
         if entry["method"] not in RULE_METHODS[entry["rule"]]:
             raise BuildError(f"{path}: allocation.{key}: rule {entry['rule']!r} does not allow method {entry['method']!r}")
     return data
+
+
+def _levels_problem(tid: str, entry: dict, technosphere: dict) -> str | None:
+    """What is wrong with the colder ``levels`` of a cold treatment entry (ADR 0049), or None:
+    the entry and each level are treatments with a cold carrier at a temperature, every level is
+    colder than the entry and than the level before it (warmest first), and a level has no levels
+    of its own."""
+    levels = entry.get("levels")
+    if not levels:
+        return None
+    carrier = entry.get("carrier") or {}
+    if not entry.get("treatment") or carrier.get("kind") != "cold" or carrier.get("temperature") is None:
+        return "levels belong to a treatment entry with a cold carrier at a temperature"
+    warmer = carrier["temperature"]
+    for level in levels:
+        other = technosphere.get(level)
+        if other is None:
+            return f"level {level!r} is not a technosphere entry"
+        supply = other.get("carrier") or {}
+        if not other.get("treatment") or supply.get("kind") != "cold" or supply.get("temperature") is None:
+            return f"level {level!r} is not a treatment entry with a cold carrier at a temperature"
+        if other.get("levels"):
+            return f"level {level!r} has levels of its own"
+        if supply["temperature"] >= warmer:
+            return f"level {level!r} at {supply['temperature']:g} degC is not colder than the level before it ({warmer:g} degC): list them warmest first"
+        warmer = supply["temperature"]
+    return None
 
 
 def _input_label(item: dict) -> str:
@@ -1081,6 +1112,19 @@ class Linker:
                 "or a cut-off exclusion; without one, remove the mapping and it stays a reported gap"
             )
 
+    def level(self, tid: str, exchange: dict) -> str:
+        """The entry that serves *exchange* for the technosphere id *tid* (ADR 0049): *tid* itself,
+        unless it lists colder ``levels`` and the exchange's carrier is colder than *tid*'s; then
+        the warmest of *tid* and its levels whose supply is at or below the exchange's temperature.
+        When none serves, the coldest level (whose range check then refuses the exchange)."""
+        entry = self.mappings["technosphere"].get(tid) or {}
+        if not entry.get("levels") or not exchange.get("carrier"):
+            return tid
+        serving = [t for t in (tid, *entry["levels"]) if not self.range_refusal(t, exchange)]
+        if not serving:
+            return entry["levels"][-1]
+        return max(serving, key=lambda t: self.mappings["technosphere"][t]["carrier"]["temperature"])
+
     def range_refusal(self, tid: str, exchange: dict) -> str | None:
         """Why the shared technosphere entry *tid* cannot serve *exchange*: the entry states an
         operating range as a ``carrier`` (the chilled-water proxy, from a chiller at 6 degC) and
@@ -1173,10 +1217,11 @@ class Linker:
             if not self.known(override["use"]):
                 raise BuildError(f"{where}: override uses unknown technosphere entry {override['use']!r}")
             self.refuse_supply(exchange, override["use"], where, "its override uses")
-            refusal = self.range_refusal(override["use"], exchange)
+            use = self.level(override["use"], exchange)  # ADR 0049: the level that serves it
+            refusal = self.range_refusal(use, exchange)
             if refusal:
                 raise BuildError(f"{where}: its override uses {override['use']!r}, which is outside its operating range: {refusal} (ADR 0048)")
-            return self.link(override["use"], unit, where, exchange["key"])
+            return self.link(use, unit, where, exchange["key"])
         if override.get("dataset"):  # the mappings' form of link.dataset: a chosen Atlas producer
             link = {"dataset": override["dataset"]}
         content = override.get("content") if override.get("dataset") else None  # ADR 0043
@@ -1227,13 +1272,15 @@ class Linker:
                     f"booked as bought in, #596); map it to a treatment entry or a cut-off exclusion in the process's {PROCESS_MAPPINGS}",
                     "technosphere",
                 )
-            self.refuse_range(chemical, exchange, where)
-            return self.link(chemical, unit, where, exchange["key"])
+            tid = self.level(chemical, exchange)  # ADR 0049: the level that serves it
+            self.refuse_range(tid, exchange, where)
+            return self.link(tid, unit, where, exchange["key"])
         factor = link.get("factor")
         if self.known(factor):
             self.refuse_supply(exchange, factor, where, "its link.factor names")
-            self.refuse_range(factor, exchange, where)
-            return self.link(factor, unit, where, exchange["key"])
+            tid = self.level(factor, exchange)
+            self.refuse_range(tid, exchange, where)
+            return self.link(tid, unit, where, exchange["key"])
         tried = ", ".join(x for x in (f"chemical {chemical!r}" if chemical else "", f"factor {factor!r}" if factor else "") if x) or "no chemical slug or factor id"
         raise GapError(f"{where}: no mapping ({tried}); add it to lci/mappings.yaml technosphere or to the process's {PROCESS_MAPPINGS} exchanges", "technosphere")
 
@@ -1380,6 +1427,7 @@ class Linker:
                                        c[0], c[1].get("design_case") is not None, c[1]["name"]))  # fmt: skip
         if not candidates:
             return AtlasChoice(None, None, [], refused) if refused else None
+        candidates = _closest_cold(exchange.get("carrier"), candidates)
         if wanted and candidates[0][1].get("grade") == wanted:
             # the grade decides: only other producers of the same grade compete
             candidates = [c for c in candidates if c[1].get("grade") == wanted]
@@ -1513,6 +1561,25 @@ def _carrier_text(carrier: dict | None) -> str:
     if carrier.get("lhv") is not None:
         parts.append(f"LHV {carrier['lhv']:g} MJ/kg")
     return ", ".join(parts)
+
+
+def _closest_cold(need: dict | None, candidates: list[tuple[str, dict]]) -> list[tuple[str, dict]]:
+    """The Atlas producers of cold (*candidates*, in their order) that serve a cold *need* at the
+    closest level (ADR 0049): of those whose carrier serves it, the ones at the warmest supply
+    temperature, so that a brine plant at -30 degC is not chosen for a duty at 10 degC and two
+    producers of one level still compete. A need without a temperature takes the warmest level,
+    as its background link takes the entry itself, not a level. Unchanged for a need of another
+    kind, when a candidate is not cold at a stated temperature, or when none serves (the range
+    check then refuses the link)."""
+    if need and need.get("kind") != "cold":
+        return candidates
+    if any((c[1].get("carrier") or {}).get("kind") != "cold" or c[1]["carrier"].get("temperature") is None for c in candidates):
+        return candidates
+    serving = [c for c in candidates if not carrier_refusal(need, c[1]["carrier"])]
+    if not serving:
+        return candidates
+    warmest = max(c[1]["carrier"]["temperature"] for c in serving)
+    return [c for c in serving if c[1]["carrier"]["temperature"] == warmest]
 
 
 def carrier_refusal(need: dict | None, supply: dict | None) -> str | None:

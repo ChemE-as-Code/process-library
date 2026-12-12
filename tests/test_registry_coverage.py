@@ -173,6 +173,9 @@ NO_REGISTRY_IDENTITY = {
     "tris-1/feed:NIF": CATALYST,
     "tris-1/consumable:raney-nickel": CATALYST,
     "utility-chiller/consumable:lube-oil": "a polyolester refrigeration compressor oil of no fixed composition",
+    "utility-ice-water/consumable:lube-oil": "a mineral or synthetic ammonia compressor oil of no fixed composition",
+    "utility-brine-minus-15/consumable:lube-oil": "a mineral or synthetic ammonia compressor oil of no fixed composition",
+    "utility-brine-minus-30/consumable:lube-oil": "a mineral or synthetic ammonia compressor oil of no fixed composition",
     "vcm-1/consumable:oxychlorination-catalyst": CATALYST,
 }
 

@@ -40,24 +40,24 @@ cooling water at 25/35 degC (`utility-cooling-tower`), 1000 kW of cold.
 ## Linking
 
 Its product has the registry slug `chilled-water`. A consumer's input of cold (kWh) of that slug
-links to this dataset by default (`install(prefer_atlas=True)`); `lci/mappings.yaml` has no
-curated background alternative yet. In the dataset, the electricity links the shared grid entry,
+links to this dataset by default (`install(prefer_atlas=True)`); the shared `chilled-water` entry
+of `lci/mappings.yaml` (library ADR 0048) holds a screening proxy from this dataset's inputs as its
+background alternative. In the dataset, the electricity links the shared grid entry,
 the condenser heat `utility-cooling-tower`, the R-134a make-up the shared entry
 `1-1-1-2-tetrafluoroethane` (refrigerant R134a), the oil the shared `lube-oil`, and the HFC-134a
 lost is an emission to air (biosphere identity `R134A`).
 
-No library plant links it today: 32 exchanges of 30 plants name `chilled-water` for an output of
-heat; chlor-alkali-1's is mapped free, the other 31 are gaps because `chilled-water` has no
-treatment entry in the shared mappings (DESIGN.md D-008).
+Six exchanges of library plants at 6 to 10 degC link it (DESIGN.md D-008); chlor-alkali-1's
+`product:CHW` keeps its own override (mapped free).
 
 ## Operating range
 
-Chilled water at 6 degC. It serves a duty that needs 6 degC or warmer; colder duties (brine,
-ammonia or propane refrigeration at lower levels) are refused and need their own level. A consumer
-exchange that states a `carrier` outside this range is not linked here: the build warns (which
-fails `--strict`) and keeps the background mapping, and an explicit `link.dataset` to it is an
-error (`scripts/build_lci.py` `carrier_refusal`). An exchange without a carrier cannot be checked
-and is linked.
+Chilled water at 6 degC. It serves a duty that needs 6 degC or warmer. A colder duty that names
+`chilled-water` links the closest level that serves it (library ADR 0049): ice water at 1 degC
+(`utility-ice-water`), glycol brine at -15 degC (`utility-brine-minus-15`) or at -30 degC
+(`utility-brine-minus-30`); a duty below -30 degC is a reported gap. An explicit `link.dataset`
+to this chiller for a colder exchange is an error (`scripts/build_lci.py` `carrier_refusal`). An
+exchange without a carrier cannot be checked and links this chiller.
 
 ## Not counted (in the dataset)
 
