@@ -78,9 +78,10 @@ Acetone, methanol and HCN are taken pure, HCN as liquid at 283 K (ASSUMED); the 
 the 98.5 wt% product of sulfuric-acid-1 (SRC-4); natural gas is methane (ASSUMED); air is dry,
 21 mol% O2 with argon lumped into nitrogen; process water is demineralised (ASSUMED).
 
-HCN: no library entry exports it. sodium-cyanide-1 makes HCN by the Andrussow process but
-neutralises all of it on site; acrylonitrile (issue #460, not merged) gives HCN as a
-co-product. The feed stays a gap in the LCI (D-012) until one of them exports it.
+HCN: since 2026-12-12 the library exports it from hydrogen-cyanide-1, the Andrussow section of
+sodium-cyanide-1 as a plant of its own (99.5 wt% liquid HCN); the LCI links it at its HCN
+content (D-012). acrylonitrile-1's HCN co-product is not linked: its allocation puts all
+burdens on the acrylonitrile, so its HCN would come burden-free.
 
 ## D-004 ACH synthesis R-101 (2026-11-19)
 
@@ -265,8 +266,10 @@ build links acetone-1, methanol-1 and sulfuric-acid-1 (`lca/mappings.yaml`, `dat
 natural gas by mass and demineralised water through the shared entries, power and cooling
 water by their default mappings. The weak acid condensate links by its slug to the library's
 utility-wwtp (biological treatment), which does not count its neutralisation: an
-understatement, to be replaced by a neutralisation background. Gaps: liquid HCN (no producer,
-D-003), and the biosphere identities of seven tail-gas components whose flow is zero in this
+understatement, to be replaced by a neutralisation background. Since 2026-12-12 the liquid
+HCN links hydrogen-cyanide-1's product at its HCN content (`content: {component: HCN,
+fraction: 0.995}`, ADR 0043: this feed is pure HCN, so the build takes 1.005 kg of 99.5 wt%
+product per kg; D-003), dataset version 0.2.0. Gaps: the biosphere identities of seven tail-gas components whose flow is zero in this
 design (acetone, ACH, NH4HSO4, H2SO4, HCN, methacrylamide, MMA). The tail gas CO2 (0.80 kg per kg MMA, fossil: natural gas and the burned
 organics) and SO2 are elementary flows. Not estimated (emission exclusions): fugitive leaks,
 furnace NOx and acid mist, process vents, storage.
@@ -323,7 +326,7 @@ recycle tears with Wegstein, design specifications with followers, BFD/PFD gener
 2. An open energy balance or fuel figure for a spent-acid regeneration furnace, its heat loss
    and air preheat (D-008).
 3. The ACH synthesis yield, temperature and catalyst from an open source (D-004).
-4. A library producer of HCN (D-003).
+4. A library producer of HCN (D-003): done 2026-12-12, hydrogen-cyanide-1.
 5. The SO2, NOx and acid mist emission levels against the applicable limits (D-008, D-012).
 6. Exergy allocation of the steam export (D-012).
 7. The gas cooling temperature at C-501 and the drying of the converter air against the SAR

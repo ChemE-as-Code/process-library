@@ -14,9 +14,9 @@ goal: >-
   route (acrolein, methyl mercaptan and HCN; potassium carbonate saponification; CO2
   crystallisation) at the concept stage: the foreground exchanges per kg of dried methionine at
   the plant gate with their provenance, ready to be linked to background datasets. Not an
-  impact assessment: HCN has no background in the library yet; acrolein (acrolein-1), methyl
-  mercaptan (methanethiol-1) and the potassium lye link library producers or shared entries only
-  in the Atlas build (D-014). Flows are concept estimates on patent conversions and assumed
+  impact assessment: acrolein (acrolein-1), methyl mercaptan (methanethiol-1), HCN
+  (hydrogen-cyanide-1) and the potassium lye link library producers or shared entries only in
+  the Atlas build (D-014). Flows are concept estimates on patent conversions and assumed
   separations and duties (D-004 to D-012).
 functional_unit: {product: METP, amount: 1, unit: kg, source: "1 kg of dried DL-methionine (99.55 wt%) at the plant gate, stream S53 (D-002)"}
 boundary: gate-to-gate   # the foreground only; the Atlas build links the backgrounds it can (D-014)
@@ -29,7 +29,7 @@ flows:
   # ---- raw materials
   - {key: feed:ACRF, missing: "linked to processes/acrolein-1 in the Atlas build (lca/mappings.yaml, at its 97.1 wt% acrolein content); connect to: acrolein, liquid, stabilised, from the catalytic oxidation of propylene, per kg", source: "stream S1 (D-003)"}
   - {key: feed:MESHF, missing: "linked to processes/methanethiol-1 in the Atlas build (lca/mappings.yaml); connect to: methyl mercaptan from methanol and hydrogen sulfide, per kg", source: "stream S2 (D-003)"}
-  - {key: feed:HCNF, missing: "no background chosen yet: hydrogen cyanide, liquid, from the Andrussow or BMA process (no library producer exports it; acrylonitrile-1 recovers some as a co-product), per kg", source: "stream S10 (D-003)"}
+  - {key: feed:HCNF, missing: "no background chosen in this study: hydrogen cyanide, liquid, per kg of HCN; the Atlas build links hydrogen-cyanide-1 (Andrussow) at its HCN content (lca/mappings.yaml)", source: "stream S10 (D-003)"}
   - {key: feed:NH3F, missing: "linked to processes/ammonia-1 in the Atlas build (lca/mappings.yaml); connect to: ammonia, anhydrous, liquid, per kg", source: "stream S11, the NH3 loop's make-up (D-005)"}
   - {key: feed:KOHF, missing: "linked to the shared potassium-hydroxide entry (100 % KOH) in the Atlas build (lca/mappings.yaml); connect to: potassium hydroxide from KCl electrolysis, per kg KOH", source: "stream S30, the potassium make-up counted as KOH (D-006)"}
   - {key: feed:LYEW, missing: "linked as deionised water in the Atlas build (lca/mappings.yaml); the water of the 50 wt% lye", source: "stream S30W (D-006)"}
@@ -109,7 +109,7 @@ operation:
   source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage"
 
 dataset:
-  version: 0.2.0   # MINOR (docs/governance.md) over main's 0.1.0: new background links, feed:MESHF to methanethiol-1 and feed:ACRF to acrolein-1
+  version: 0.3.0   # MINOR (docs/governance.md): new background links, feed:MESHF to methanethiol-1 and feed:ACRF to acrolein-1 (0.2.0), feed:HCNF to hydrogen-cyanide-1 (0.3.0)
   geography: {description: "One concept design for a generic, not chosen site; no regional background"}
   system_model: cutoff
   technology_level: current
