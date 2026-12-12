@@ -17,6 +17,11 @@ transmission loss only, medium voltage: transmission and distribution).
     python3 scripts/open_electricity.py --library . --extract release_generation_yearly_global.csv
 
 The output is deterministic: the same inputs give the same bytes.
+
+Excluded on purpose (kept out of the data so the build's licence tripwire stays quiet): Ember's own
+emission columns (modelled from UNECE and other results), the UNECE (2021) life cycle assessment
+of electricity options (all rights reserved, and computed with a licensed background database),
+and any value of a licensed database.
 """
 
 from __future__ import annotations
@@ -67,8 +72,7 @@ HEADER = """\
 # Open question (coordinator, #1758): whether IPCC's terms of use allow publishing single factors
 # of the AR5 WGIII Annex III and the 2006 Guidelines under CC BY 4.0 is not verified (the IPCC
 # copyright pages were not readable); the factors are single published numbers with their table
-# cited, never a copied table. Ember's emission columns, UNECE (2021) and every value of a licensed
-# database are not used.
+# cited, never a copied table.
 """
 
 
@@ -80,6 +84,15 @@ def load_factors(library: Path) -> dict:
 def read_extract(path: Path) -> list[dict[str, str]]:
     with path.open(encoding="utf-8", newline="") as handle:
         return list(csv.DictReader(handle))
+
+
+def src_entry(source: dict, citation: str | None = None) -> dict:
+    """A data_quality source: citation, licence (allow-list), terms in words, url."""
+    entry = {"citation": citation or source["citation"], "licence": source["licence"]}
+    if source.get("terms"):
+        entry["terms"] = " ".join(source["terms"].split())
+    entry["url"] = source["url"]
+    return entry
 
 
 def sig(value: float, digits: int = 6) -> float:
@@ -172,9 +185,9 @@ def build(library: Path) -> str:
     transmission = losses["transmission_share"]["fraction"][0] / losses["transmission_share"]["fraction"][1]
     src = factors["sources"]
     quality_sources = [
-        {"citation": src["ember"]["attribution"], "licence": src["ember"]["licence"], "url": src["ember"]["url"]},
-        {"citation": src["ipcc-2006"]["citation"], "licence": src["ipcc-2006"]["licence"], "url": src["ipcc-2006"]["url"]},
-        {"citation": src["ipcc-ar5"]["citation"], "licence": src["ipcc-ar5"]["licence"], "url": src["ipcc-ar5"]["url"]},
+        src_entry(src['ember'], src['ember']['attribution']),
+        src_entry(src['ipcc-2006']),
+        src_entry(src['ipcc-ar5']),
     ]
     activities = []
     for code in sorted(factors["locations"]):
@@ -228,12 +241,12 @@ def build(library: Path) -> str:
                         "status": "screening",
                         "sources": quality_sources
                         + (
-                            [{"citation": src["eurostat"]["citation"], "licence": src["eurostat"]["licence"], "url": src["eurostat"]["url"]}]
+                            [src_entry(src['eurostat'])]
                             if loc.get("eurostat") and code not in losses["fixed"]
                             else []
                         )
                         + (
-                            [{"citation": src["eia"]["citation"], "licence": src["eia"]["licence"], "url": src["eia"]["url"]}]
+                            [src_entry(src['eia'])]
                             if code in losses["fixed"]
                             else []
                         ),
