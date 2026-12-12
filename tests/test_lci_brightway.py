@@ -577,3 +577,55 @@ def test_multifunctional_asu_reallocates_by_another_property(project, tmp_path: 
     assert sum(per_hour.values()) == pytest.approx(exergy_total, rel=1e-6)
     assert per_hour["product:GOXP"] / sum(per_hour.values()) == pytest.approx(amounts["product:GOXP"] / sum(amounts.values()), rel=1e-6)
     assert _score(codes["product:GOXP"], mf_db) != pytest.approx(_score(codes["product:GOXP"], "cheme-as-code-atlas-mfasu"), rel=1e-3)
+
+
+# --- the open background variant (ADR 0052) ----------------------------------------------------
+
+
+def test_open_variant_installs_without_a_background_and_follows_the_site(project, tmp_path: Path) -> None:
+    """The open variant links inside itself and to the biosphere only; grid electricity takes the
+    site's version (DE), and the stated fallback (GLO) with a warning where the site has none (FR)."""
+    from test_build_lci import _open_library
+
+    library = tmp_path / "library"
+    shutil.copytree(FIXTURES / "library", library)
+    _open_library(library)
+    out = tmp_path / "out"
+    report = build_lci.build(library, out, "fxo", commit="fixture", background="open")
+    assert report.errors == [] and report.open_gaps == 0
+    db = "cheme-as-code-atlas-fxo-open"
+    h2, ammonia = "fixture-electrolysis:fixture-electrolysis:product:H2", "fixture-ammonia:fixture-ammonia-hb:product:ammonia"
+    share = 41.7 / (41.7 + 333.6)  # mass allocation
+
+    def expected(grid: float) -> tuple[float, float]:
+        # per kg H2: water (0.001 kWh each), power, wastewater (0.5 kWh per m3), steel (2 kg CO2/kg); the H2 emission has CF 0
+        hydrogen = share / 41.7 * (375.3 * 0.001 * grid + 2293.5 * grid + 0.25 * 0.5 * grid + 0.5 * 2.0)
+        return hydrogen, 0.178 * hydrogen + 0.823 * 0.5 * grid + 0.4 * grid  # nitrogen: the proxy's 0.5 kWh per kg
+
+    _drop(db)
+    with pytest.raises(ValueError, match="links no background database"):
+        install(out / "lci", background="stub-fixture")
+    result = install(out / "lci", location="DE")
+    assert result.ok, result.summary()
+    assert result.background == "" and "no background" in result.summary() and result.warnings == []
+    assert {l.provider_code for l in result.atlas_links} >= {"open:grid-electricity-mv:DE", "market:hydrogen:GLO", "open:water-deionised"}
+    assert _score(h2, db) == pytest.approx(expected(0.4)[0], rel=1e-6)
+    assert _score(ammonia, db) == pytest.approx(expected(0.4)[1], rel=1e-6)
+
+    result = install(out / "lci", location="FR", overwrite=True)
+    assert result.ok and result.warnings == ["open:grid-electricity-mv has no version for the site location FR: its fallback GLO is used (open background, ADR 0052)"]
+    assert _score(h2, db) == pytest.approx(expected(0.5)[0], rel=1e-6)
+    assert _score(ammonia, db) == pytest.approx(expected(0.5)[1], rel=1e-6)
+
+    # the unallocated form installs the same way, and gives the workbook's activity by the build's allocation
+    from cheme_as_code_lci import install_multifunctional
+
+    _drop(f"{db}-multifunctional")
+    unallocated = install_multifunctional(out / "lci", location="FR")
+    assert unallocated.ok and unallocated.background == "" and len(unallocated.warnings) == 1, unallocated.summary()
+    assert _score(h2, f"{db}-multifunctional") == pytest.approx(expected(0.5)[0], rel=1e-6)
+
+    # the default database still needs its background
+    assert build_lci.build(library, tmp_path / "default", "fxo", commit="fixture").errors == []
+    with pytest.raises(ValueError, match="links its background by name"):
+        install(tmp_path / "default" / "lci", background=None)

@@ -40,11 +40,14 @@ from cheme_as_code_lci.install import (
     PREFER,
     AtlasLink,
     InstallReport,
+    _biosphere,
     _check_background,
     _check_system_model,
     _label,
     _link_external,
+    _open_profile,
     _sha256,
+    _site_version,
 )
 
 SCHEMA = "cheme-as-code/lci-multifunctional/v1"
@@ -87,7 +90,7 @@ def register_strategies() -> None:
 
 def install_multifunctional(
     path: str | Path,
-    background: str = DEFAULT_BACKGROUND,
+    background: str | None = DEFAULT_BACKGROUND,
     biosphere: str | None = None,
     location: str | None = None,
     prefer_atlas: bool | str = True,
@@ -110,7 +113,8 @@ def install_multifunctional(
     data = json.loads(path.read_text(encoding="utf-8"))
     if data.get("schema") != SCHEMA:
         raise ValueError(f"{path}: schema {data.get('schema')!r}, expected {SCHEMA!r}")
-    bio = _check_background(bd, background, biosphere, expect)
+    background = _open_profile(data.get("metadata") or {}, background, expect)  # ADR 0052: the open variant links no background
+    bio = _check_background(bd, background, biosphere, expect) if background is not None else _biosphere(bd, biosphere)
     name = data["database"]
     if name in bd.databases and not overwrite:
         raise ValueError(f"database {name!r} exists in project {bd.projects.current!r}; pass overwrite=True to replace it")
@@ -121,12 +125,13 @@ def install_multifunctional(
     meta = data["metadata"]
     default_site = str(meta.get("atlas default site location") or "GLO")
     report = InstallReport(
-        name, str(path), background, bio, location or default_site, location is None, prefer_atlas, verified=any((expect or {}).values()),
+        name, str(path), background or "", bio, location or default_site, location is None, prefer_atlas, verified=any((expect or {}).values()),
         system_model=str(meta.get("atlas system model") or ""), methodology_version=str(meta.get("atlas methodology version") or ""),
     )
     _check_system_model(bd, background, report)
     importer = bi.importers.base_lci.LCIImporter(name)
     importer.data = []
+    codes = {str(process.get("code") or "") for process in data["processes"]}
     for process in data["processes"]:
         ds = {k: v for k, v in process.items() if k != "exchanges"} | {"database": name}
         if allocation is not None and ds["type"] == "multifunctional":
@@ -140,6 +145,7 @@ def install_multifunctional(
                 exc["pedigree"] = dict(zip(PEDIGREE_KEYS, (int(x) for x in str(exc["atlas pedigree"]).split(",")), strict=True))
             if exc.get("atlas location rule") == "site":
                 exc["location"] = report.location
+                _site_version(exc, report.location, codes, report)
             # an alternative inside the Atlas (prefer_atlas) goes before a proxy's fixed atlas code
             if mode and exc.get("atlas activity code"):
                 plant = mode == "plant" and exc.get("atlas plant code")
@@ -182,7 +188,7 @@ def install_multifunctional(
         del bd.databases[name]
     importer.metadata = dict(meta) | {
         "default_allocation": "share",  # each process names its own; this is the fallback
-        "atlas background": background, "atlas biosphere": bio, "atlas site location": report.location, "atlas prefer_atlas": prefer_atlas,
+        "atlas background": background or "", "atlas biosphere": bio, "atlas site location": report.location, "atlas prefer_atlas": prefer_atlas,
     }
     importer.write_database(activate_parameters=False)
     report.written = True
