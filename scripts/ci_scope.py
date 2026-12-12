@@ -18,9 +18,15 @@ the tooling tests) is checked by the library job on every run. So:
 - a change to the library's registries and data (``chemicals/``, ``coverage.yaml``, ``lci/``,
   ``markets/``, ``taxonomy/``) or to its tests (``tests/``) checks no plant: core and the plant
   folders never read them (ADR 0046), and the library job checks them on every run;
-- any other change (the workflows, ``python/``, ``scripts/``, ``schemas/``, the core pin, ...)
-  checks every plant, as does a run without a change list (schedule, manual run, a push whose
-  previous commit is unknown).
+- a change to the library tooling that only the library job runs (the scripts of ``TOOLING_SCRIPTS``
+  by name, the JSON schemas in ``schemas/``, the LCI installer ``python/``) checks no plant
+  and no balance script (ADR 0051): no step of the validate, engineering or balance-scripts
+  job reads them (``tests/test_ci_scope.py`` parses the workflow and fails when one does);
+- a change to the balance checker (``scripts/check_balance_scripts.py``, its list of known
+  deviations) checks no plant but every process's balance scripts;
+- any other change (the workflows, ``scripts/ci_scope.py``, a script not listed in
+  ``TOOLING``, the core pin, ...) checks every plant, as does a run without a change list
+  (schedule, manual run, a push whose previous commit is unknown).
 
 The engineering tests (pytest marker ``engineering``) regenerate whole processes: they run on a
 full check, when a process they name changed, or when a module carrying the marker, or any
@@ -66,6 +72,40 @@ NO_PLANT = (
     re.compile(r"taxonomy/.+"),
     re.compile(r"tests/.+"),
 )
+#: Library tooling that only the library job (and the release workflow) runs: the validate job
+#: runs core's ``cheme`` in the plant folder and calls none of these (ADR 0051). A script is
+#: listed by name so that a new one checks every plant until it is added here; the test
+#: ``test_tooling_is_not_read_by_a_plant_job`` fails when a step of the validate, engineering or
+#: balance-scripts job reads one of them. ``ci_scope.py`` (it decides the scope) and
+#: ``check_balance_scripts.py`` (BALANCE) are not in the list.
+TOOLING_SCRIPTS = (
+    "benchmarks",
+    "build_catalog",
+    "build_lci",
+    "check_mappings",
+    "deployments",
+    "export_formats",
+    "export_snapshots",
+    "fetch_issues",
+    "fetch_prices",
+    "lci_activities",
+    "markets",
+    "publication",
+    "reactions",
+    "reference_impacts",
+    "registry",
+    "release_metadata",
+    "render_previews",
+    "routes",
+)
+TOOLING = (
+    re.compile(rf"scripts/(?:{'|'.join(TOOLING_SCRIPTS)})\.py"),
+    re.compile(r"schemas/[^/]+\.schema\.json"),
+    re.compile(r"python/.+"),
+)
+#: What the balance-scripts job runs besides the process folders: a change checks every
+#: process's balance scripts, no plant.
+BALANCE = (re.compile(r"scripts/(?:check_balance_scripts\.py|balance_known_deviations\.yaml)"),)
 PROCESS = re.compile(r"processes/([^/]+)/.+")
 TEST_MODULE = re.compile(r"tests/test_[^/]+\.py")
 #: The engineering marker applied in a module: at the start of a line (a decorator, an
@@ -106,13 +146,16 @@ def scope(library: Path, changed: list[str] | None) -> dict[str, object]:
     full = changed is None
     ids: set[str] = set()
     tests_changed = False
+    balance_all = False
     for path in changed or []:
         path = path.strip()
         if not path:
             continue
         if match := PROCESS.fullmatch(path):
             ids.add(match.group(1))
-        elif not any(rule.fullmatch(path) for rule in (*DOCS_ONLY, *NO_PLANT)):
+        elif any(rule.fullmatch(path) for rule in BALANCE):
+            balance_all = True
+        elif not any(rule.fullmatch(path) for rule in (*DOCS_ONLY, *NO_PLANT, *TOOLING)):
             full = True
         if path.startswith("tests/"):
             tests_changed |= _engineering_test_input(library, path)
@@ -121,11 +164,14 @@ def scope(library: Path, changed: list[str] | None) -> dict[str, object]:
     existing = sorted(i for i in ids if (root / i).is_dir())  # a removed folder checks nothing
     plants = every if full else [i for i in existing if (root / i / "plant.yaml").is_file()]
     plants = sorted(plants, key=lambda i: -SLOW.get(i, 0))  # slowest first, stable otherwise
+    engineering = full or tests_changed or bool(set(existing) & engineering_processes(library))
+    if balance_all:  # the balance checker changed: every process's scripts, no plant
+        existing = sorted(p.name for p in root.iterdir() if p.is_dir())
     return {
         "full": full,
         "plants": [f"processes/{i}" for i in plants],
         "processes": existing,
-        "engineering": full or tests_changed or bool(set(existing) & engineering_processes(library)),
+        "engineering": engineering,
     }
 
 
