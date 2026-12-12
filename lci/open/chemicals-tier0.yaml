@@ -9,7 +9,7 @@
 schema: cheme-as-code/lci-open-background/v1
 activities:
 - id: potassium-hydroxide-kcl-electrolysis
-  name: "potassium hydroxide, as KOH 100 %, by membrane electrolysis of potassium chloride, chlorine and hydrogen allocated by mass (open Tier-0 estimate)"
+  name: "potassium hydroxide, as KOH 100 %, by membrane electrolysis of potassium chloride, energy allocated by mass (open Tier-0 estimate)"
   reference_product: "potassium hydroxide"
   unit: kilogram
   location: GLO
@@ -20,11 +20,11 @@ activities:
     content:
       component: KCl_s
       fraction: 0.986276302
-    amount: 0.816582
-    source: "KCl 1.32872 kg per kg KOH (2 KCl + 2 H2O -> 2 KOH + Cl2 + H2, 74.548 / 56.105), times the mass allocation 0.60613, as potash (MOP) of potassium-chloride-1 counted by its KCl_s fraction 0.986276 (the rest of the MOP, 1.4 % NaCl and KCl, is not credited). Brine purification not counted."
+    amount: 1.32872
+    source: "KCl 1.32872 kg per kg KOH (2 KCl + 2 H2O -> 2 KOH + Cl2 + H2, 74.548 / 56.105), the whole of it: the potassium, the reason the KCl is fed, all goes to KOH, so the KCl is not shared with the chlorine and hydrogen (physical causality, ASSUMED). As potash (MOP) of potassium-chloride-1 counted by its KCl_s fraction 0.986276: the amount is the KCl and the build takes 1/0.986276 kg of MOP per kg of it (the rest of the MOP is not credited). Brine purification not counted."
   - use: water
-    amount: 0.194624
-    source: "Water of the reaction (2 H2O per 2 KOH, 18.015 / 56.105 = 0.32110 kg) times the allocation 0.60613; the cell and brine make-up water beyond the reaction is not counted (screening)."
+    amount: 0.32110
+    source: "Water of the reaction (2 H2O per 2 KOH, 18.015 / 56.105 = 0.32110 kg), the whole of it, as the KCl; the cell and brine make-up water beyond the reaction is not counted (screening)."
   - use: electricity
     amount: 0.987758
     source: "Electricity of chlor-alkali-1 per kg of its chlorine (32502.9 kWh / 12602.31 kg = 2.57916 kWh/kg, processes/chlor-alkali-1 lca/dataset.yaml feed:POWER over product:CL2) times the Cl2 formed per kg KOH (0.63185) times the allocation 0.60613. ASSUMED that a KOH membrane cell needs the same electricity per kg of chlorine (the same charge per mole of Cl2; the higher cell voltage and the KOH evaporation of a potash plant are not scaled)."
@@ -39,8 +39,8 @@ activities:
       terms: "Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
     reference_year: 2026
     geography: "global; generic membrane-cell KCl electrolysis, a screening estimate"
-    notes: "Mass allocation share of KOH 0.60613 = 1 / (1 + 0.63185 kg Cl2 + 0.01797 kg H2 per kg KOH): ASSUMED (an economic allocation would load KOH with more or less, by the prices). Mass balance per kg KOH before allocation: KCl 1.32872 + water 0.32110 = KOH 1 + Cl2 0.63185 + H2 0.01797 = 1.64982; the inputs here are the share 0.60613 of that, and 0.8054 kg KCl + 0.1946 kg water = 1.000 kg."
-  source: "Potassium hydroxide, counted as KOH 100 %, from the electrolysis of potassium chloride by the chlor-alkali route (KCl + water + electricity), per kg. Counted: KCl from the library's potassium-chloride-1, the reaction water, electricity and steam heat scaled from chlor-alkali-1 per kg of chlorine. Chlorine and hydrogen are co-products: the whole burden is allocated by mass, ASSUMED, and no co-product credit is taken. Not counted: brine purification, the cells' and the plant's infrastructure, the KOH evaporation beyond the caustic concentration of chlor-alkali-1, losses, transport."
+    notes: "Mass balance per kg KOH: KCl 1.32872 + water 0.32110 = KOH 1 + Cl2 0.63185 + H2 0.01797 = 1.64982. KCl and water are charged to KOH whole (the potassium goes to KOH); electricity and steam heat are shared by mass, KOH's share 0.60613 = 1 / (1 + 0.63185 + 0.01797), ASSUMED. The result (about 0.6 kg CO2e per kg on the open grid of the build) is a LOWER BOUND: published KOH figures are about two to four times higher, because a KOH cell is charged the whole electricity or allocated economically, and the evaporation to a solid is not counted here."
+  source: "Potassium hydroxide, counted as KOH 100 %, from the electrolysis of potassium chloride by the chlor-alkali route (KCl + water + electricity), per kg. Counted: KCl from the library's potassium-chloride-1, the reaction water, electricity and steam heat scaled from chlor-alkali-1 per kg of chlorine. Chlorine and hydrogen are co-products: electricity and steam heat are allocated by mass, ASSUMED, KCl and water are charged to KOH whole, and no co-product credit is taken; a lower bound (notes). Not counted: brine purification, the cells' and the plant's infrastructure, the KOH evaporation beyond the caustic concentration of chlor-alkali-1, losses, transport."
 - id: r134a-from-ethylene-chlorine-hf
   name: "refrigerant R-134a, 1,1,1,2-tetrafluoroethane, from ethylene, chlorine and hydrogen fluoride via trichloroethylene (open Tier-0 estimate)"
   reference_product: "1,1,1,2-tetrafluoroethane"
@@ -53,7 +53,7 @@ activities:
     content:
       component: C2H4
       fraction: 0.999464091
-    amount: 0.275106
+    amount: 0.27496
     source: "C2H4 + 3 Cl2 -> C2HCl3 + 3 HCl (trichloroethylene) then C2HCl3 + 4 HF -> C2H2F4 + 3 HCl: 28.054 / 102.030 = 0.27496 kg ethylene per kg, as ethylene-1's polymer-grade ethylene counted by its C2H4 fraction 0.999464."
   - dataset:
       path: processes/chlor-alkali-1/lca/dataset.yaml
@@ -61,7 +61,7 @@ activities:
     content:
       component: Cl2
       fraction: 0.991881465
-    amount: 2.101744
+    amount: 2.08468
     source: "3 Cl2 per R-134a: 212.70 / 102.030 = 2.08468 kg Cl2, as chlor-alkali-1's chlorine counted by its Cl2 fraction 0.991881."
   - dataset:
       path: processes/hydrogen-fluoride-1/lca/dataset.yaml
@@ -99,7 +99,7 @@ activities:
     content:
       component: Cl2
       fraction: 0.991881465
-    amount: 0.661059
+    amount: 0.65569
     source: "2 Fe + 3 Cl2 -> 2 FeCl3: 3 x 70.90 / (2 x 162.195) = 0.65569 kg Cl2 per kg FeCl3, as chlor-alkali-1's chlorine counted by its Cl2 fraction 0.991881."
   - use: electricity
     amount: 0.03
@@ -126,7 +126,7 @@ activities:
     content:
       component: Na2CO3
       fraction: 0.995
-    amount: 0.845153
+    amount: 0.84093
     source: "Na2CO3 + SO2 -> Na2SO3 + CO2: 105.988 / 126.037 = 0.84093 kg Na2CO3 per kg, as the soda ash of soda-ash-1 counted by its Na2CO3 fraction 0.995 (the product is light soda ash by its process, ASSUMED to stand for the grade)."
   - dataset:
       path: processes/sulfur-recovery-1/lca/dataset.yaml
@@ -204,7 +204,7 @@ activities:
     content:
       component: CO2
       fraction: 0.999826234
-    amount: 1.000174
+    amount: 1.0
     source: "1 kg of CO2 per kg, as the dense-phase CO2 (153 bara) of carbon-capture-1 counted by its CO2 fraction 0.999826; no loss ASSUMED."
   - use: electricity
     amount: 0.12

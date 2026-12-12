@@ -81,8 +81,10 @@ activities:
         in Thailand, Environmental and Climate Technologies 20: 67-83, doi:10.1515/rtuect-2017-0011, Table
         1 (per tonne of crushed limestone rock: diesel 1.0686 l, electricity 2.9845 kWh, explosives 0.2786
         kg)'
-      licence: CC-BY-4.0
-      terms: Open access under CC BY 4.0 (copyright line of the article); credit the author.
+      licence: cited-facts
+      terms: The publisher's page gives a Creative Commons licence that is not on this library's allow-list (it
+        restricts reuse and adaptation); only three single numbers of Table 1 are used, in our own form with
+        the table cited (CLAUDE.md, ADR 0037).
       url: https://doi.org/10.1515/rtuect-2017-0011
     - citation: UK Government GHG Conversion Factors for Company Reporting 2026 (DESNZ and Defra), diesel
         (100 % mineral) WTT per litre and per tonne and fuel CO2 per tonne, as in lci/open/lorry.yaml
@@ -105,43 +107,39 @@ activities:
   - dataset:
       path: processes/cement-clinker-1/lca/dataset.yaml
       product: product:CLK
-    amount: 242.8
-    source: Cement 285.7 kg per m3 (OEKOBAU.DAT C25/30 mix) times an ASSUMED clinker ratio 0.85 (a CEM
-      II/A-type cement; EN 197-1 allows 0.80 to 0.94) = 242.8 kg of the library's cement clinker (cement-clinker-1
+    amount: 255.0
+    source: Cement 300 kg per m3 (the ASSUMED mix below) times an ASSUMED clinker ratio 0.85 (a CEM II/A-type
+      cement; EN 197-1 allows 0.80 to 0.94) = 255 kg of the library's cement clinker (cement-clinker-1
       product:CLK)
   - use: electricity
-    amount: 14.43
-    source: Cement grinding ASSUMED 40 kWh per tonne of cement (11.43 kWh per m3) plus ASSUMED 3 kWh per
-      m3 for batching and mixing; no source for either
+    amount: 15.0
+    source: Cement grinding ASSUMED 40 kWh per tonne of cement (12 kWh per m3) plus ASSUMED 3 kWh per m3 for
+      batching and mixing; no source for either
   - use: limestone
-    amount: 1843.17
-    source: 'Aggregates 1814.6 kg per m3 (OEKOBAU.DAT C25/30 mix), taken as crushed limestone: limestone
-      is a proxy for crushed aggregate of any rock (ASSUMED: sand and gravel need less energy than crushed
-      rock), plus the cement''s ASSUMED 10 % limestone filler, 28.57 kg per m3 (285.7 kg x 0.10; the other
-      5 % of the cement, gypsum, is not counted)'
+    amount: 1880.0
+    source: 'Aggregates 1850 kg per m3 (the ASSUMED mix below), taken as crushed limestone: limestone is a
+      proxy for crushed aggregate of any rock (ASSUMED: sand and gravel need less energy than crushed rock),
+      plus the cement''s ASSUMED 10 % limestone filler, 30 kg per m3 (the other 5 % of the cement, gypsum,
+      is not counted)'
   - use: water
-    amount: 200
-    source: Mixing water 200 kg per m3 (OEKOBAU.DAT C25/30 mix); the water entry is demineralised water,
-      an overstatement for tap water (ASSUMED)
+    amount: 180
+    source: Mixing water 180 kg per m3 (the ASSUMED mix below, water/cement 0.60); the water entry is
+      demineralised water, an overstatement for tap water (ASSUMED)
   data_quality:
     status: screening
     sources:
-    - citation: 'OEKOBAU.DAT (German Federal Ministry), data set Ready-mix concrete C25/30, modules A1-A3,
-        version 20.23.050: aggregates 1814.6 kg, cement 285.7 kg, water 200 kg, no admixtures, density
-        2300.3 kg/m3 per m3. Only the mix design (the quantities of the constituents) is used'
-      licence: cited-facts
-      terms: The site states the data are free of charge for all users and uses, subject to its licence
-        conditions (oekobaudat.de/apply), which were not readable as a standard licence. Only the physical
-        mix quantities of one data set are used, as single facts, not its results.
-      url: https://www.oekobaudat.de/
-    - citation: The library's own process cement-clinker-1 (processes/cement-clinker-1), product:CLK
+    - citation: 'Library estimate: an ASSUMED mix for C25/30 of 300 kg cement, 1850 kg aggregate and 180 kg
+        water per m3 (water/cement 0.60, about 2330 kg/m3), a round mix of the usual order for this class,
+        not taken from a data set; the library''s cement-clinker-1 (product:CLK)'
       licence: own-work
-    reference_year: 2023
-    geography: Germany for the mix design; global Tier-0 for the rest
-    notes: 'Mix design of one C25/30 data set, not a standard. Cement is taken as clinker plus limestone
+      terms: Computed by this library from its own open data and stated assumptions; published under the
+        library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: global Tier-0
+    notes: 'The mix is ASSUMED, not a standard or a data set. Cement is taken as clinker plus limestone
       filler: ASSUMED clinker ratio 0.85; gypsum, admixtures, reinforcement, delivery and curing are not
       counted. Cement grinding and batching electricity are ASSUMED. Aggregates are limestone as a proxy.
       cement-clinker-1 has input gaps of its own (clay, iron ore, hard coal).'
   source: 'Concrete C25/30 per m3: the library''s cement clinker and limestone filler as cement (ASSUMED
     clinker ratio 0.85), crushed limestone as aggregate proxy, water, and ASSUMED grinding and mixing
-    electricity; mix design from one open data set. Screening.'
+    electricity, in an ASSUMED mix of 300 kg cement, 1850 kg aggregate and 180 kg water. Screening.'
