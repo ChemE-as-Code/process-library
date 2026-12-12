@@ -152,6 +152,13 @@
             "source": {"type": "string", "minLength": 3}
           }
         },
+        "levels": {
+          "description": "The colder levels of a cold entry (ADR 0049): ids of other treatment entries of kind cold, each with its own carrier. An exchange of this entry's chemical, link.factor or override use links the level that serves it most closely: of this entry and its levels, the warmest supply at or below the exchange's temperature. An exchange without a carrier links this entry; one colder than every level is a reported gap (an error for an override).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/id"}
+        },
         "source": {"type": "string", "minLength": 3},
         "notes": {"type": "string"}
       }

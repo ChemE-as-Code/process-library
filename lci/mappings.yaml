@@ -93,8 +93,51 @@ technosphere:
       own chiller, processes/utility-chiller. This is the background alternative: with
       install(prefer_atlas=True) (the default) a consumer links that Atlas utility instead, which
       also counts its refrigerant lost to air. The proxy serves cold at 6 degC or warmer only
-      (`carrier`, ADR 0048): a colder chilled water or a brine stays a reported gap until a
-      utility of its level exists.
+      (`carrier`, ADR 0048); a colder duty links the level below that serves it most closely
+      (`levels`, ADR 0049): ice water at 1 degC, brine at -15 degC, brine at -30 degC. A duty
+      colder than -30 degC stays a reported gap until a utility of its level exists.
+    levels: [chilled-water-1c, brine-minus-15c, brine-minus-30c]
+  chilled-water-1c:
+    proxy: chilled-water-1c
+    treatment: true
+    carrier:
+      kind: cold
+      temperature: 1.0
+      level: ICW
+      source: the supply temperature of processes/utility-ice-water (lca/dataset.yaml product:cold carrier)
+    source: >-
+      Heat taken from a plant into ice water at 1 degC (kWh of cold, an output of the consumer):
+      the level of chilled-water for duties from 1 up to 6 degC (ADR 0049), expressed by a
+      screening proxy of the library's ammonia chiller, processes/utility-ice-water. With
+      install(prefer_atlas=True) (the default) a consumer links that Atlas utility instead.
+  brine-minus-15c:
+    proxy: brine-minus-15c
+    treatment: true
+    carrier:
+      kind: cold
+      temperature: -15.0
+      level: BR-15
+      source: the supply temperature of processes/utility-brine-minus-15 (lca/dataset.yaml product:cold carrier)
+    source: >-
+      Heat taken from a plant into ethylene glycol brine at -15 degC (kWh of cold, an output of
+      the consumer): the level of chilled-water for duties from -15 up to 1 degC (ADR 0049),
+      expressed by a screening proxy of the library's two-stage ammonia plant,
+      processes/utility-brine-minus-15. With install(prefer_atlas=True) (the default) a consumer
+      links that Atlas utility instead.
+  brine-minus-30c:
+    proxy: brine-minus-30c
+    treatment: true
+    carrier:
+      kind: cold
+      temperature: -30.0
+      level: BR-30
+      source: the supply temperature of processes/utility-brine-minus-30 (lca/dataset.yaml product:cold carrier)
+    source: >-
+      Heat taken from a plant into ethylene glycol brine at -30 degC (kWh of cold, an output of
+      the consumer): the level of chilled-water for duties from -30 up to -15 degC (ADR 0049),
+      expressed by a screening proxy of the library's two-stage ammonia plant,
+      processes/utility-brine-minus-30. With install(prefer_atlas=True) (the default) a consumer
+      links that Atlas utility instead.
 
   # --- library utilities (processes/utility-*, #45) ------------------------------------------
   # Each utility product carries a registry slug (steam, wastewater, cooling-water, ...). A
@@ -104,7 +147,7 @@ technosphere:
   # background per study do not exist yet; until then this is the only alternative.
   # Utilities without an entry here (instrument-air, flare-gas) have no curated background name
   # yet: a consumer of one is a gap until it is added (TODO). chilled-water has one above, with
-  # its operating range (ADR 0048).
+  # its operating range (ADR 0048) and its colder levels (ADR 0049).
   steam:
     proxy: steam-mp
     source: >-
@@ -186,9 +229,10 @@ technosphere:
   ammonia:
     activity: {name: "market for ammonia, anhydrous, liquid", reference_product: "ammonia, anhydrous, liquid", unit: kilogram, location: RER}
     source: >-
-      Anhydrous liquid ammonia (nitric-acid-1 feed:NH3). ammonia-1 makes it, but neither flow
-      has a registry slug yet, so no Atlas link is offered; add one when `ammonia` is in the
-      registry.
+      Anhydrous liquid ammonia (nitric-acid-1 feed:NH3; the refrigerant make-up of
+      utility-ice-water, utility-brine-minus-15 and utility-brine-minus-30). This is the
+      background alternative: with install(prefer_atlas=True) (the default) a consumer of the
+      registry slug `ammonia` links its region's market (markets/ammonia.yaml) instead.
   sodium-chloride:
     activity: {name: "market for sodium chloride, powder", reference_product: "sodium chloride, powder", unit: kilogram, location: GLO}
     source: >-
@@ -401,6 +445,51 @@ proxies:
       refrigerant lost to air (1.7266 g of HFC-134a per 1000 kWh, counted by the Atlas utility,
       not expressible in a proxy of background inputs), the cooling tower's make-up water and
       chemicals (as the cooling-water proxy), the chilled-water loop's make-up, infrastructure.
+  chilled-water-1c:
+    name: "ice water service, 1 degC supply, per kWh of cold (Atlas screening proxy)"
+    reference_product: "cold delivered as ice water"
+    unit: kilowatt hour
+    location: GLO
+    inputs:
+      - {use: electricity, amount: 0.26459, source: "processes/utility-ice-water lca/dataset.yaml per kWh of cold: 0.25207 kWh compressor and ice-water pump (feed:electricity, COP 4.41 at 1 degC) plus 0.01 kWh per kWh of its 1.25207 kWh condenser heat, the cooling-water proxy's pumps and fans"}
+      - {use: ammonia, amount: 0.0000006906, source: "processes/utility-ice-water lca/dataset.yaml feed:NH3, 0.6906 g of ammonia make-up per 1000 kWh of cold"}
+      - {use: lube-oil, amount: 0.00000125, source: "processes/utility-ice-water lca/dataset.yaml consumable:lube-oil, 1.25 g per 1000 kWh of cold"}
+    source: >-
+      The library's ice-water chiller (processes/utility-ice-water, water-cooled single-stage
+      ammonia screw chiller, ice water 6 to 1 degC, cooling water 25/35 degC) per kWh of cold. Not
+      counted here: the ammonia lost to air (0.69 g per 1000 kWh, counted by the Atlas utility,
+      not expressible in a proxy of background inputs), the cooling tower's make-up water and
+      chemicals (as the cooling-water proxy), the ice-water loop's make-up, infrastructure.
+  brine-minus-15c:
+    name: "brine service, -15 degC supply, per kWh of cold (Atlas screening proxy)"
+    reference_product: "cold delivered as glycol brine at -15 degC"
+    unit: kilowatt hour
+    location: GLO
+    inputs:
+      - {use: electricity, amount: 0.39600, source: "processes/utility-brine-minus-15 lca/dataset.yaml per kWh of cold: 0.38217 kWh compressors and brine pump (feed:electricity, COP 2.86 at -15 degC) plus 0.01 kWh per kWh of its 1.38217 kWh condenser heat, the cooling-water proxy's pumps and fans"}
+      - {use: ammonia, amount: 0.00000195, source: "processes/utility-brine-minus-15 lca/dataset.yaml feed:NH3, 1.95 g of ammonia make-up per 1000 kWh of cold"}
+      - {use: lube-oil, amount: 0.0000025, source: "processes/utility-brine-minus-15 lca/dataset.yaml consumable:lube-oil, 2.5 g per 1000 kWh of cold"}
+    source: >-
+      The library's two-stage ammonia plant (processes/utility-brine-minus-15, water-cooled, 40 wt%
+      ethylene glycol brine -10 to -15 degC, cooling water 25/35 degC) per kWh of cold. Not
+      counted here: the ammonia lost to air (1.95 g per 1000 kWh, counted by the Atlas utility),
+      the cooling tower's make-up water and chemicals, the brine loop's glycol make-up,
+      infrastructure.
+  brine-minus-30c:
+    name: "brine service, -30 degC supply, per kWh of cold (Atlas screening proxy)"
+    reference_product: "cold delivered as glycol brine at -30 degC"
+    unit: kilowatt hour
+    location: GLO
+    inputs:
+      - {use: electricity, amount: 0.54727, source: "processes/utility-brine-minus-30 lca/dataset.yaml per kWh of cold: 0.53195 kWh compressors and brine pump (feed:electricity, COP 2.04 at -30 degC) plus 0.01 kWh per kWh of its 1.53195 kWh condenser heat, the cooling-water proxy's pumps and fans"}
+      - {use: ammonia, amount: 0.00000195, source: "processes/utility-brine-minus-30 lca/dataset.yaml feed:NH3, 1.95 g of ammonia make-up per 1000 kWh of cold"}
+      - {use: lube-oil, amount: 0.0000025, source: "processes/utility-brine-minus-30 lca/dataset.yaml consumable:lube-oil, 2.5 g per 1000 kWh of cold"}
+    source: >-
+      The library's two-stage ammonia plant (processes/utility-brine-minus-30, water-cooled, 55 wt%
+      ethylene glycol brine -25 to -30 degC, cooling water 25/35 degC) per kWh of cold. Not
+      counted here: the ammonia lost to air (1.95 g per 1000 kWh, counted by the Atlas utility),
+      the cooling tower's make-up water and chemicals, the brine loop's glycol make-up,
+      infrastructure.
   pipe:
     name: "process pipe, average DN, per m (Atlas screening proxy)"
     reference_product: "process pipe, installed"
