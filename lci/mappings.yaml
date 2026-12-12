@@ -242,6 +242,13 @@ technosphere:
       Chlorosulfonic acid (registry chlorosulfonic-acid): no library process makes it and no
       background activity is curated for it, so the estimate proxy below stands for it (ADR 0039);
       a library producer of it, once one exists, takes precedence automatically.
+  1-4-diethylbenzene:
+    proxy: 1-4-diethylbenzene
+    source: >-
+      p-Diethylbenzene (registry 1-4-diethylbenzene), the desorbent make-up of p-xylene-1's
+      adsorbers (feed:DESMU): no library process makes it and no background activity is curated
+      for it, so the estimate proxy below stands for it (ADR 0039); a library producer of it, once
+      one exists, takes precedence automatically.
   sulfur:
     activity: {name: "market for sulfur", reference_product: "sulfur", unit: kilogram, location: GLO}
     source: >-
@@ -541,6 +548,25 @@ proxies:
       distillation, the reaction's heat removal and the acid's purification, losses and transport;
       so the proxy is low by an unknown amount. SO3 from the background (sulfuric-acid-1 makes no
       SO3 product); HCl from the library's hydrogen-chloride-1.
+  1-4-diethylbenzene:
+    name: "p-diethylbenzene, from ethylbenzene and ethylene (Atlas estimate proxy)"
+    reference_product: "p-diethylbenzene, estimated"
+    unit: kilogram
+    location: GLO
+    chemical: 1-4-diethylbenzene
+    basis: stoichiometric
+    reaction: "C8H10 + C2H4 -> C10H14"
+    inputs:
+      - {dataset: {path: processes/ethylbenzene-1/lca/dataset.yaml, product: "product:ethylbenzene"}, amount: 0.790988, source: "106.168 / 134.222 kg ethylbenzene per kg p-diethylbenzene, the registry molar masses (IUPAC 2021); the library's ethylbenzene-1"}
+      - {dataset: {path: processes/ethylene-1/lca/dataset.yaml, product: "product:ETHYLENE"}, amount: 0.209012, source: "28.054 / 134.222 kg ethylene per kg p-diethylbenzene, the registry molar masses (IUPAC 2021); the library's ethylene-1 (polymer grade standing for the alkylation grade)"}
+    source: >-
+      Stoichiometric estimate of p-diethylbenzene by para-selective ethylation of ethylbenzene
+      with ethylene over a modified ZSM-5 zeolite (US 4,086,287 A, Mobil, 1978; US 5,530,170 A,
+      Mobil, 1996: nearly isomerically pure para-diethylbenzene in its example). Not counted: the
+      selectivity to the meta and ortho isomers and the polyethylbenzenes, the separation of the
+      para isomer, the reaction's heat, utilities, losses and transport; so the proxy is low by
+      an unknown amount. Used by p-xylene-1 for 0.10 g per kg p-xylene (D-013 there), where it
+      changes the result negligibly.
 
 # Flows the cut-off model leaves out of the producer's system (docs/system-model.md, "Wastes and
 # recyclables"): material sent to recycling leaves burden-free, the recycler carries the
