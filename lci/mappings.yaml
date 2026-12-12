@@ -77,6 +77,24 @@ technosphere:
       This is the background alternative: with install(prefer_atlas=True) (the default) a
       consumer links the Atlas utility processes/utility-cooling-tower instead (make-up water,
       evaporation, blowdown), unless an `exchanges:` override says `atlas: false` (asu-1, below).
+  chilled-water:
+    proxy: chilled-water
+    treatment: true
+    carrier:
+      kind: cold
+      temperature: 6.0
+      level: CHW
+      source: the supply temperature of processes/utility-chiller (lca/dataset.yaml product:cold carrier)
+    source: >-
+      Datasets count chilled water as heat taken from the plant into the chilled-water circuit
+      (kWh of cold, an output of the consumer, as heat to cooling water is): a service the plant
+      buys for its heat, so a treatment entry (ADR 0042). ecoinvent has no activity per kWh of
+      cold delivered as chilled water, so a screening proxy (below) expresses it by the library's
+      own chiller, processes/utility-chiller. This is the background alternative: with
+      install(prefer_atlas=True) (the default) a consumer links that Atlas utility instead, which
+      also counts its refrigerant lost to air. The proxy serves cold at 6 degC or warmer only
+      (`carrier`, ADR 0048): a colder chilled water or a brine stays a reported gap until a
+      utility of its level exists.
 
   # --- library utilities (processes/utility-*, #45) ------------------------------------------
   # Each utility product carries a registry slug (steam, wastewater, cooling-water, ...). A
@@ -84,8 +102,9 @@ technosphere:
   # wastewater, gas to flare), links to the Atlas utility by default (prefer_atlas) and to the
   # entry here when the installer is told prefer_atlas=False. Provider profiles that select a
   # background per study do not exist yet; until then this is the only alternative.
-  # Utilities without an entry here (instrument-air, chilled-water, flare-gas) have no curated
-  # background name yet: a consumer of one is a gap until it is added (TODO).
+  # Utilities without an entry here (instrument-air, flare-gas) have no curated background name
+  # yet: a consumer of one is a gap until it is added (TODO). chilled-water has one above, with
+  # its operating range (ADR 0048).
   steam:
     proxy: steam-mp
     source: >-
@@ -357,6 +376,21 @@ proxies:
     inputs:
       - {use: electricity, amount: 0.01, source: "~10 kWh of pump and fan electricity per MWh rejected (ASU-1 factors.yaml cooling-water)"}
     source: Pumping and fans only; make-up water and treatment chemicals are not counted.
+  chilled-water:
+    name: "chilled water service, 6 degC supply, per kWh of cold (Atlas screening proxy)"
+    reference_product: "cold delivered as chilled water"
+    unit: kilowatt hour
+    location: GLO
+    inputs:
+      - {use: electricity, amount: 0.21580, source: "processes/utility-chiller lca/dataset.yaml per kWh of cold: 0.20377 kWh compressor and chilled-water pump (feed:electricity, COP 5.46 at 6 degC) plus 0.01 kWh per kWh of its 1.20377 kWh condenser heat, the cooling-water proxy's pumps and fans"}
+      - {use: 1-1-1-2-tetrafluoroethane, amount: 0.0000017266, source: "processes/utility-chiller lca/dataset.yaml feed:R134A, 1.7266 g of R-134a make-up per 1000 kWh of cold"}
+      - {use: lube-oil, amount: 0.00000125, source: "processes/utility-chiller lca/dataset.yaml consumable:lube-oil, 1.25 g per 1000 kWh of cold"}
+    source: >-
+      The library's chiller (processes/utility-chiller, water-cooled R-134a screw chiller, chilled
+      water 12 to 6 degC, cooling water 25/35 degC) per kWh of cold. Not counted here: the
+      refrigerant lost to air (1.7266 g of HFC-134a per 1000 kWh, counted by the Atlas utility,
+      not expressible in a proxy of background inputs), the cooling tower's make-up water and
+      chemicals (as the cooling-water proxy), the chilled-water loop's make-up, infrastructure.
   pipe:
     name: "process pipe, average DN, per m (Atlas screening proxy)"
     reference_product: "process pipe, installed"

@@ -5,11 +5,12 @@
 # Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the S-PVC
 # plant with its amount per kg of resin, from the flowsheet's year averages of the recipe
 # (D-003). Per batch: multiply by 41 794 kg. Linked in lca/mappings.yaml: the VCM to vcm-1, the
-# demineralised water and the steam to the shared entries; the electricity, the cooling water
-# and the wastewater go to the library defaults. The suspending agent, the initiator, the
-# short-stop, the chilled water and the vent treatment are gaps with the activity each should
-# connect to, and the dryer's VCM to air has no biosphere3 flow identity (not in
-# lci/mappings.yaml biosphere): six gaps, never zero, and no values from licensed databases.
+# demineralised water and the steam to the shared entries; the electricity, the cooling water,
+# the chilled water (the Atlas chiller) and the wastewater go to the library defaults. The
+# suspending agent, the initiator, the short-stop and the vent treatment are gaps with the
+# activity each should connect to, and the dryer's VCM to air has no biosphere3 flow identity
+# (not in lci/mappings.yaml biosphere): five gaps, never zero, and no values from licensed
+# databases.
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -60,7 +61,7 @@ flows:
     missing: "the library default: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
     source: "flowsheet energy streams Q4 (slurry cooler) and Q5 (stripper condenser), D-007, D-009"
   - key: product:CHW
-    missing: "not mapped yet (D-011); connect to: cold from an electric chiller at 283 K (processes/utility-chiller makes chilled water at 6 C), per kWh of heat removed: compressor electricity at its COP, condenser cooling water, refrigerant losses"
+    missing: "no background in core's study; the Atlas build links it to the chilled-water treatment entry of the shared lci/mappings.yaml (the Atlas processes/utility-chiller, 6 C supply, ADR 0048) (D-011); connect to: cold from an electric chiller at 283 K, per kWh of heat removed: compressor electricity at its COP, condenser cooling water, refrigerant losses"
     source: "flowsheet energy streams Q2 (the polymerisation heat, from core's batch model; in the plant 26 to 45 % of it goes to the reflux condenser on cooling water, L-3) and Q6 (the recovery's condensers with the compressor's shaft power), D-006, D-008"
   # wastes and emissions
   - key: product:WW

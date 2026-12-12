@@ -259,10 +259,12 @@ the VCM to vcm-1 (SRC-10; since 2026-12-03 its Tier 2 dataset `lca/dataset.yaml`
 mass to the shared steam entry (11 bar(a), about 1 % more enthalpy than 450 kPa(a) steam), the LP
 steam as heat delivered; the electricity, the cooling water and the wastewater to the library
 defaults. Gaps with the activity each should connect to: the suspending agent, the initiator,
-the short-stop, the chilled water (processes/utility-chiller makes chilled water at 6 C; not
-linked: its supply temperature differs and the exchange is heat removed), the vent to the
-incinerator; and the dryer's VCM to air, which has no biosphere3 flow identity (vinyl chloride
-is not in lci/mappings.yaml biosphere): six gaps in all. Emissions: the dryer's water vapour
+the short-stop, the vent to the incinerator; and the dryer's VCM to air, which has no
+biosphere3 flow identity (vinyl chloride is not in lci/mappings.yaml biosphere): five gaps in
+all. The chilled water (heat removed at 283 K) was a sixth until 2026-12-12: the library's
+shared treatment entry `chilled-water` (library ADR 0048) now links it to the Atlas
+utility-chiller, whose 6 C supply serves this 10 C need (the heat removed is an output, the
+chiller's service). Emissions: the dryer's water vapour
 (free) and its VCM (0.16 mg per kg, 0.16 g per t; no characterisation factor in the climate
 method either, `cheme.lca-elementary-uncharacterised`). Declared exclusions: the fugitive VCM (SRC-1:
 18 to 45 g/t with BAT, all sources), the tanks' breathing, the autoclave openings, the dryer's

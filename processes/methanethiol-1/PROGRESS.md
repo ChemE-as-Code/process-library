@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-12 | lca/lca.yaml, lca/mappings.yaml, lca/ (rewritten), process.yaml, DESIGN.md | chilled water (product:CHW) now linked in the Atlas build by the shared treatment entry chilled-water (the Atlas utility-chiller); the catalysts checked for an ADR 0039 proxy and kept as gaps (no background for the metals) | D-010, D-012; library ADR 0048 |
 | 2026-12-12 | process/flowsheet.yaml, process/simulation.yaml, equipment/, lca/, DESIGN.md | C-301 raised to 1000/1020 kPa(a) with the new stripper feed pump P-202 (dew point 292.7 K, 7.5 K above the chilled-water return, was 3 K); resimulated, BFD/PFD rebuilt, LCI rewritten; I-02 and I-04 (purge loss accepted) closed as decided; chilled water and catalysts kept as gaps | D-007, D-008, D-010, D-012 (owner's decisions) |
 | 2026-12-12 | process.yaml, DESIGN.md (library: taxonomy, schema, benchmarks) | entry moved to the new family sulfur-organics with its own benchmarks file | D-014 (owner's decision) |
 | 2026-12-12 | lca/, process.yaml | preliminary gate-to-gate LCI per kg methyl mercaptan (cheme assess lca --write), mass allocation with the DMS; Atlas links in lca/mappings.yaml (sulfur-recovery-1, hydrogen-1, methanol-1, steam heat, purge to the acid-gas cut-off exclusion); the catalysts are gaps | D-012 |

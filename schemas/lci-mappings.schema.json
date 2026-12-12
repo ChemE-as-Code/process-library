@@ -139,6 +139,19 @@
         "activity": {"$ref": "#/$defs/activity"},
         "proxy": {"$ref": "#/$defs/id", "description": "Id of an entry in `proxies`."},
         "treatment": {"type": "boolean", "description": "true: a treatment or disposal service (wastewater treatment, heat rejected to cooling water, landfill) that takes a plant's outputs. A dataset's output links only to such an entry or a cut-off exclusion, never to a supply (ADR 0042): an override or link.factor that names a supply for an output is an error, an inventory key that does is a reported gap."},
+        "carrier": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "source"],
+          "description": "The entry's operating range (ADR 0048), in the form of a dataset exchange's carrier: cold serves a need at its temperature or warmer, steam a need at its pressure or below, heat a need up to its temperature (build_lci.py carrier_refusal). An exchange whose own carrier is outside it is a reported gap when linked by its chemical or link.factor, an error when an override's use names the entry.",
+          "properties": {
+            "kind": {"enum": ["cold", "heat", "steam"]},
+            "temperature": {"type": "number", "description": "degC"},
+            "pressure": {"type": "number", "description": "bar(a)"},
+            "level": {"type": "string"},
+            "source": {"type": "string", "minLength": 3}
+          }
+        },
         "source": {"type": "string", "minLength": 3},
         "notes": {"type": "string"}
       }
