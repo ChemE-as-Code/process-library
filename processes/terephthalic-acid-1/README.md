@@ -48,9 +48,9 @@ Headline numbers and their caveats:
   report's electricity and the IEA's best-practice steam): the feeds agree, the plant now buys
   hot oil instead of steam and exports LP steam, and the promoter, hydrogen and catalysts are
   counted (DESIGN.md D-011).
-- The LCI links the acetic acid (`acetic-acid-1`), the hydrobromic acid (`hydrogen-bromide-1`),
-  the hydrogen (`hydrogen-1`) and the caustic (`chlor-alkali-1`). p-Xylene is a gap: no library
-  process makes it (`btx-1` exports mixed xylenes). `pet-1` links this product.
+- The LCI links the p-xylene (`p-xylene-1`), the acetic acid (`acetic-acid-1`), the hydrobromic
+  acid (`hydrogen-bromide-1`), the hydrogen (`hydrogen-1`) and the caustic (`chlor-alkali-1`).
+  `pet-1` links this product.
 
 | path | what |
 |---|---|

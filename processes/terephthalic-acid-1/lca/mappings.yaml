@@ -1,12 +1,11 @@
 # terephthalic-acid-1's own exchange overrides for the Atlas LCI build (ADR 0022).
 # Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
 # (lca/dataset.yaml, written from the flowsheet, DESIGN.md D-010).
-# Linked here: the acetic acid, the hydrobromic acid, the hydrogen and the caustic soda to their
-# Atlas producers; the demineralised water and the hot-oil heat to shared entries. Electricity,
-# cooling water and the wastewaters link through the shared lci/mappings.yaml by their chemical
-# slugs in process.yaml. p-Xylene stays a reported gap: no Atlas process makes it (btx-1 exports
-# mixed xylenes with ethylbenzene, not para-xylene), and the shared vocabulary has no entry. The
-# residue to incineration stays a gap too (no treatment entry for hazardous organic waste).
+# Linked here: the p-xylene, the acetic acid, the hydrobromic acid, the hydrogen and the caustic
+# soda to their Atlas producers; the demineralised water and the hot-oil heat to shared entries.
+# Electricity, cooling water and the wastewaters link through the shared lci/mappings.yaml by
+# their chemical slugs in process.yaml. The residue to incineration stays a gap (no treatment
+# entry for hazardous organic waste).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:HAC": {dataset: {path: processes/acetic-acid-1/lca/dataset.yaml, product: "product:HAC"}, source: "the Atlas producer acetic-acid-1, glacial acetic acid by low-water iridium methanol carbonylation, the dominant route of the solvent make-up (D-010)"}
@@ -16,6 +15,4 @@ exchanges:
   "feed:SCW": {use: water, source: "demineralised scrub water by mass: the shared entry is water, deionised (D-005)"}
   "feed:DMW": {use: water, source: "demineralised purification water by mass: the shared entry is water, deionised (D-006)"}
   "feed:HOT": {use: heat-natural-gas, source: "hot oil from a natural-gas-fired heater, counted as the heat absorbed (kWh), as polystyrene-1 and hda-1 count theirs; the background heat activity includes the combustion (D-008)"}
-  "feed:PX":
-    atlas: false
-    source: "No Atlas producer of p-xylene. Link the para-xylene recovery of an aromatics complex explicitly once one exists (D-010)."
+  "feed:PX": {dataset: {path: processes/p-xylene-1/lca/dataset.yaml, product: "product:PX"}, source: "the Atlas producer p-xylene-1, p-xylene 99.76 wt% from btx-1's mixed xylenes by simulated-moving-bed adsorption and isomerisation (its D-006, D-014), the grade this oxidation takes; by mass (D-010)"}

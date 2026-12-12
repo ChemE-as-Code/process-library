@@ -3,12 +3,12 @@
 # (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
 # exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
 #
-# No overrides (DESIGN.md D-012). The Atlas build links electricity (feed:POWER) and the heat to
-# cooling water (product:CW) through the shared lci/mappings.yaml by their chemical slugs in
-# process.yaml. No steam is bought: the HP steam the plant uses is the salt bath's own, netted in
-# the flowsheet (D-008), so there is no steam import to link. o-Xylene (feed:OX) and the waste to
-# incineration (product:WASTE) stay gaps (lci/gaps.json): no library process exports o-xylene
-# (btx-1 makes mixed xylenes); its proxy is recorded in lca.yaml and D-012, not linked
-# (CONTRIBUTING, "Gaps").
+# Linked here: o-xylene (feed:OX) to the Atlas producer p-xylene-1, whose xylene splitter and
+# o-xylene column make it as a co-product (DESIGN.md D-012). The Atlas build links electricity
+# (feed:POWER) and the heat to cooling water (product:CW) through the shared lci/mappings.yaml by
+# their chemical slugs in process.yaml. No steam is bought: the HP steam the plant uses is the
+# salt bath's own, netted in the flowsheet (D-008), so there is no steam import to link. The
+# waste to incineration (product:WASTE) stays a gap (lci/gaps.json).
 schema: cheme-as-code/lci-process-mappings/v1
-exchanges: {}
+exchanges:
+  "feed:OX": {dataset: {path: processes/p-xylene-1/lca/dataset.yaml, product: "product:OX"}, source: "the Atlas producer p-xylene-1, o-xylene 99.29 wt% from the o-xylene column of its xylene loop on btx-1's mixed xylenes, energy-allocated there; by mass (D-012)"}

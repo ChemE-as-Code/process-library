@@ -5,10 +5,11 @@
 # Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
 # with its amount per kg of PTA, from the balanced flowsheet. In core's screening the backgrounds
 # are left unmapped (`missing:` with the activity each should connect to): a gap, never zero,
-# and no values from licensed databases. The library's Atlas build links the acetic acid, the
-# hydrobromic acid, the hydrogen and the caustic soda to their library producers, the water,
-# electricity, hot-oil heat, cooling water and wastewater through the shared vocabulary
-# (lca/mappings.yaml); p-xylene, the residue's incineration and the catalyst metals stay gaps.
+# and no values from licensed databases. The library's Atlas build links the p-xylene, the
+# acetic acid, the hydrobromic acid, the hydrogen and the caustic soda to their library
+# producers, the water, electricity, hot-oil heat, cooling water and wastewater through the
+# shared vocabulary (lca/mappings.yaml); the residue's incineration and the catalyst metals stay
+# gaps.
 # The LP steam the reactor raises beyond the plant's own users is exported without a burden.
 schema: cheme/lca/v1
 kind: lca
@@ -54,7 +55,7 @@ allocation:
 flows:
   # --- raw materials
   - key: feed:PX
-    missing: "not mapped yet (D-010); no library process exports p-xylene (btx-1 makes mixed xylenes with ethylbenzene). Connect to: p-xylene from the para-xylene recovery (adsorptive separation or crystallisation) and isomerisation loop of an aromatics complex fed with btx-1's mixed xylenes; a recorded gap, not linked"
+    missing: "linked in the Atlas LCI to processes/p-xylene-1 (lca/mappings.yaml, D-010); connect to: p-xylene 99.76 wt% from the adsorptive recovery and isomerisation loop of btx-1's mixed xylenes, per kg"
     source: "flowsheet stream S1, 0.6552 kg/kg (D-003, D-004)"
   - key: feed:HAC
     missing: "linked in the Atlas LCI to processes/acetic-acid-1 (lca/mappings.yaml); connect to: glacial acetic acid by methanol carbonylation, per kg"
