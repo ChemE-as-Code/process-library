@@ -65,8 +65,8 @@ Rejected:
   order (oxidiser straight into the expander, scrubbing after it) recovers more power because
   the expander sees the oxidiser's hot gas; both are patents of the same field (D-007).
 - **p-Xylene made inside the boundary** from btx-1's mixed xylenes (para-xylene recovery and
-  isomerisation): a separate aromatics entry; here p-xylene is bought in and is an LCI gap
-  (D-010).
+  isomerisation): a separate aromatics entry, p-xylene-1; here p-xylene is bought in, linked
+  to that entry in the LCI (D-010).
 - **Bio-based or recycled terephthalic acid** (bio-p-xylene, depolymerisation): other routes,
   other entries (bhet-pet-glycolysis-1 covers glycolysis of PET).
 
@@ -270,13 +270,13 @@ rejects 3.53 GJ to cooling water and exports 5.42 GJ of LP steam. Cross-checks:
 `cheme assess lca --write` from the flowsheet; the Tier 0 dataset
 `lca/datasets/pta-px-air-oxidation.yaml` is removed, as tert-butanol-1 and benzyl-alcohol-1 did
 on their upgrades.
-- **Linked** (lca/mappings.yaml): acetic acid to acetic-acid-1, hydrobromic acid 48 wt% to
+- **Linked** (lca/mappings.yaml): p-xylene to p-xylene-1 (99.76 wt%, by mass; added
+  2026-12-12 with that producer, issue #1102), acetic acid to acetic-acid-1, hydrobromic acid 48 wt% to
   hydrogen-bromide-1 (kg for kg of acid), hydrogen to hydrogen-1, caustic soda 50 wt% to
   chlor-alkali-1 (kg of solution); both demineralised waters to the shared deionised water;
   hot oil as heat from natural gas; electricity, cooling water and both wastewaters through the
   shared vocabulary.
-- **Gaps:** p-xylene (no library producer; btx-1 exports mixed xylenes); the residue's
-  incineration; the cobalt and manganese acetates (0.169 and 0.223 kg/t, from SRC-1's metal
+- **Gaps:** the residue's incineration; the cobalt and manganese acetates (0.169 and 0.223 kg/t, from SRC-1's metal
   losses); the Pd/C (about 50 t of 0.5 wt% Pd every 2 years, ASSUMED) and the Pt/Pd monolith
   (ASSUMED) catalysts, never cut for their metals; the template components declared not a flow.
 - **Allocation:** PTA 1, LP steam export 0 (shares; deviation recorded in lca.yaml), a
@@ -369,4 +369,4 @@ hot oil for the purification's top heat.
 - The high-pressure water-removal column of SRC-5 instead of the azeotropic still.
 - The limiting oxygen concentration of the reactor's vapour (D-009).
 - The Pd/C and oxidiser catalyst inventories and lives.
-- A p-xylene producer in the library.
+- A p-xylene producer in the library: closed 2026-12-12 by p-xylene-1 (linked in the LCI, D-010).

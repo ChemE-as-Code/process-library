@@ -1,0 +1,53 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps
+# with the duties of the DWSIM balance (process/flowsheet.yaml, `cheme process simulate`).
+# Design pressures, temperatures, sizes and materials are not set (basic engineering); carbon
+# steel is the usual choice for C8 aromatics below about 300 C, the reactor loop in hot hydrogen
+# service needs a Nelson-curve check (open). All values ASSUMED unless a source is named
+# (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  # ---- xylene fractionation (block XFR, D-007)
+  - {id: c_101, TagName: C-101, type: Column, EquipmentDescription: "Xylene splitter, atmospheric: C8 aromatics overhead to the adsorbers, o-xylene and C9+ in the bottoms",
+     note: "45 % of the splitter feed (D-012). Shortcut model: 64 theoretical stages at reflux 3.0 (Underwood minimum 1.38), 120/160 kPa(a); MP steam reboiler 10.1 MW (Q101), condenser 9.7 MW (Q102) (D-007, D-015)."}
+  - {id: c_103, TagName: C-103, type: Column, EquipmentDescription: "Xylene splitter, pressurised: same cuts as C-101; its overhead condenses in the reboiler of the raffinate column C-202",
+     note: "55 % of the splitter feed (D-012). 100 stages (rigorous), feed on stage 15, reflux 3.3, 600/640 kPa(a), top 494 K, bottom 505 K; HP steam reboiler 12.9 MW (Q107); condenser 10.75 MW = C-202's reboiler (one condenser-reboiler shell, no utility)."}
+  - {id: p_203, TagName: P-203, type: CentrifugalPump, EquipmentDescription: "Pressurised splitter overhead pump to the adsorbers", note: "600 to 900 kPa(a), 31.4 t/h; 6 kW at efficiency 0.65 (Q108)."}
+  - {id: c_102, TagName: C-102, type: Column, EquipmentDescription: "o-Xylene column: o-xylene overhead, C9+ aromatics in the bottoms",
+     note: "40 stages (rigorous), reflux 1.64, 110/140 kPa(a); MP steam reboiler 1.08 MW (Q103), condenser 1.26 MW (Q104); takes the joined bottoms of C-101 and C-103 (D-007)."}
+  - {id: e_104, TagName: E-104, type: HeatExchanger, EquipmentDescription: "o-Xylene product cooler", note: "Cooling water 0.29 MW (Q105)."}
+  - {id: e_105, TagName: E-105, type: HeatExchanger, EquipmentDescription: "C9+ aromatics cooler", note: "Cooling water 0.03 MW (Q106)."}
+  # ---- p-xylene recovery (block PXR, D-006)
+  - {id: p_201, TagName: P-201, type: CentrifugalPump, EquipmentDescription: "Adsorber feed pump (atmospheric splitter overhead)", note: "120 to 900 kPa(a), 25.7 t/h; 11 kW at efficiency 0.65 (Q201)."}
+  - {id: e_201, TagName: E-201, type: HeatExchanger, EquipmentDescription: "Adsorber feed trim cooler", note: "Cooling water 0.48 MW (Q202), 463 to 450 K: the hot pressurised overhead brings the joined feed above 177 C (was an MP steam heater before D-012)."}
+  - {id: x_201, TagName: X-201, type: Vessel, EquipmentDescription: "Simulated moving bed p-xylene adsorbers with rotary valve: faujasite adsorbent, p-diethylbenzene desorbent, 177 C, 0.8 MPa (US 8,791,039 B2 Example 7)",
+     note: "Modelled as a specified split: 99.0 % p-xylene recovery at 99.76 mass-% purity, desorbent/feed 1.19 by volume (D-006). Adsorbent inventory and bed count not sized (basic engineering)."}
+  - {id: c_201, TagName: C-201, type: Column, EquipmentDescription: "Extract column: p-xylene overhead, desorbent in the bottoms",
+     note: "40 stages (rigorous), reflux 2.3, 130/170 kPa(a); HP steam reboiler 3.80 MW (Q203), condenser 3.56 MW (Q204) (D-006)."}
+  - {id: e_202, TagName: E-202, type: HeatExchanger, EquipmentDescription: "p-Xylene product cooler", note: "Cooling water 0.66 MW (Q205)."}
+  - {id: c_202, TagName: C-202, type: Column, EquipmentDescription: "Raffinate column: C8 raffinate overhead to isomerisation, desorbent in the bottoms",
+     note: "40 stages (rigorous), reflux 1.54, 130/170 kPa(a), bottom 479 K; reboiler 10.9 MW heated by C-103's condensing overhead (494 K; D-012), condenser 10.9 MW (Q207) (D-006). A start-up steam reboiler is not designed."}
+  - {id: p_202, TagName: P-202, type: CentrifugalPump, EquipmentDescription: "Desorbent circulation pump", note: "170 to 900 kPa(a), 68 t/h; 31 kW at efficiency 0.65 (Q208)."}
+  - {id: e_203, TagName: E-203, type: HeatExchanger, EquipmentDescription: "Desorbent cooler", note: "Cooling water 1.34 MW (Q209), 479 to 450 K."}
+  - {id: c_203, TagName: C-203, type: Column, EquipmentDescription: "Desorbent rerun column: C9 aromatics off the recovered desorbent to the C9+ product",
+     note: "Modelled as an ideal split of the C9 aromatics (about 1.2 kg/h, X202), outside DWSIM; not sized, its duty not modelled (D-006; lca.yaml cut-off desorbent-rerun)."}
+  - {id: d_201, TagName: D-201, type: Vessel, EquipmentDescription: "Desorbent drum with make-up", note: "68 t/h p-diethylbenzene circulating; make-up 1.17 kg/h ASSUMED for the losses to the products (D-006)."}
+  # ---- isomerisation (block ISO, D-004, D-005, D-008)
+  - {id: p_301, TagName: P-301, type: CentrifugalPump, EquipmentDescription: "Isomerisation charge pump", note: "130 to 930 kPa(a), 45 t/h; 21 kW at efficiency 0.65 (Q301)."}
+  - {id: e_301, TagName: E-301, type: HeatExchanger, EquipmentDescription: "Combined feed/effluent exchanger", note: "22.3 MW recovered; combined feed to 360 C, 20 K least approach (D-008)."}
+  - {id: h_301, TagName: H-301, type: Furnace, EquipmentDescription: "Charge heater (fired)", note: "Absorbed duty 3.18 MW (Q302), to 400 C (US 7,375,047 B2 Table 1); fired on fuel gas and natural gas (D-010)."}
+  - {id: r_301, TagName: R-301, type: Reactor, EquipmentDescription: "Isomerisation reactor (adiabatic, fixed bed): ethylbenzene dealkylation and xylene isomerisation on a Mo/MFI catalyst, 400 C, 790 kPa(a), H2/hydrocarbon about 4 mol/mol",
+     note: "75 % ethylbenzene conversion per pass (US 7,375,047 B2 Example II); outlet 682 K. Modelled as a conversion step R301 and an equilibrium step R301B in the same vessel (D-005)."}
+  - {id: e_302, TagName: E-302, type: HeatExchanger, EquipmentDescription: "Reactor effluent trim cooler", note: "Cooling water 7.05 MW (Q303), to 40 C."}
+  - {id: v_301, TagName: V-301, type: Vessel, EquipmentDescription: "Product separator", note: "40 C, 710 kPa(a): recycle gas overhead, isomerate to the stabiliser."}
+  - {id: k_301, TagName: K-301, type: CentrifugalCompressor, EquipmentDescription: "Recycle gas compressor", note: "710 to 930 kPa(a), 45 t/h (56 mol% hydrogen); 0.81 MW at isentropic efficiency 0.75 (Q304). The purge (2.2 %) leaves at its discharge to the fuel gas (D-004)."}
+  # ---- stabiliser and benzene/toluene (block STB, D-009)
+  - {id: c_401, TagName: C-401, type: Column, EquipmentDescription: "Stabiliser: ethane and dissolved hydrogen to the fuel gas", note: "Partial condenser, 600/620 kPa(a); HP steam reboiler 4.31 MW (Q401), condenser 0.02 MW (Q402) (D-009)."}
+  - {id: c_402, TagName: C-402, type: Column, EquipmentDescription: "Deheptaniser: benzene-toluene overhead, C8+ isomerate back to the splitter",
+     note: "Shortcut model: 27 theoretical stages at reflux 12 (Underwood minimum 7.4), 150/180 kPa(a); MP steam reboiler 4.90 MW (Q403), condenser 6.40 MW (Q404) (D-009)."}
+  - {id: c_403, TagName: C-403, type: Column, EquipmentDescription: "Benzene column: benzene overhead, toluene-rich cut in the bottoms",
+     note: "Shortcut model: 31 theoretical stages at reflux 0.97 (Underwood minimum 0.75), 150/170 kPa(a); LP steam reboiler 0.90 MW (Q405), condenser 0.89 MW (Q406) (D-009)."}
+  - {id: e_401, TagName: E-401, type: HeatExchanger, EquipmentDescription: "Benzene product cooler", note: "Cooling water 0.10 MW (Q407)."}
+  - {id: e_402, TagName: E-402, type: HeatExchanger, EquipmentDescription: "Toluene-rich cut cooler", note: "Cooling water 0.02 MW (Q408)."}

@@ -1,0 +1,107 @@
+# Reactions of the xylene isomerisation reactor R-301 (DESIGN.md D-005). Schema cheme/reactions/v1.
+# Heats of reaction from the ideal-gas formation enthalpies of process/materials.yaml (298.15 K).
+#
+# The reactor is modelled in two steps of one vessel, as hda-1 does with its R-101:
+# - R301, a conversion step: ethylbenzene dealkylated to benzene and ethane at the per-pass
+#   conversion of an open patent's catalyst test, and the xylene ring loss to toluene and C9
+#   aromatics at that test's toluene + trimethylbenzene make;
+# - R301B, an equilibrium step: the three xylenes brought to their gas-phase equilibrium at the
+#   R301 outlet (isothermal; the isomerisation heats are 0.7 and 1.8 kJ/mol).
+# No rate law: the catalyst volume is not predicted, and the conversions are the patent's values
+# adopted as design values.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: EBDA
+    title: Ethylbenzene hydrodealkylation to benzene and ethane
+    equation: C8H10 + H2 -> C6H6 + C2H6
+    stoichiometry: {EB: -1.0, H2: -1.0, BZ: 1.0, C2H6: 1.0}
+    phase: vapor
+    reversible: false
+    conversion:
+      key: EB
+      value: 0.75
+      provenance: given
+      source: >-
+        US 7,375,047 B2 (UOP LLC, 2008), Ethylbenzene conversion and xylene isomerization
+        processes and catalysts therefor, Example II and Table 1: catalyst A (molybdenum on an
+        aluminophosphate-bound MFI zeolite) converts 75 % of the ethylbenzene at a 400 C inlet,
+        689 kPa(g) and H2/hydrocarbon 4 mol/mol, feed 15 mass-% ethylbenzene, 25 % o-xylene and
+        60 % m-xylene; read at https://patents.google.com/patent/US7375047 on 2026-12-12. Adopted
+        as R-301's design conversion (D-005); the patent names benzene as the product of
+        ethylbenzene dealkylation, the ethane is the stoichiometric co-product
+    heat_of_reaction:
+      value: -30500.0
+      provenance: calculated
+      source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (83180 - 83780 - 29900 kJ/kmol)"
+    catalyst: "Mo on aluminophosphate-bound MFI zeolite (US 7,375,047 B2 catalyst A)"
+    sources: ["US 7,375,047 B2 (UOP LLC, 2008), Example II, Table 1"]
+  - id: XDISP
+    title: Xylene ring loss by disproportionation (as m-xylene to toluene and 1,2,4-trimethylbenzene)
+    equation: 2 C8H10 -> C7H8 + C9H12
+    stoichiometry: {MX: -2.0, TOL: 1.0, C9A: 1.0}
+    phase: vapor
+    reversible: false
+    conversion:
+      key: MX
+      value: 0.024
+      provenance: assumed
+      source: >-
+        D-005: US 7,375,047 B2 Table 1, catalyst A at 75 % ethylbenzene conversion: 1.5 mass-%
+        toluene + trimethylbenzene on the C8 aromatics fed. The model takes the whole make from
+        m-xylene (ASSUMED: the patent does not say which C8 isomer is lost); 1.5 % of the C8
+        aromatics is 2.4 % of the m-xylene at R-301's inlet, where m-xylene is about 63 mass-% of
+        the C8 aromatics (the hand balance of D-005, checked in the simulated stream S35)
+    heat_of_reaction:
+      value: 2010.0
+      provenance: calculated
+      source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (50410 - 13800 - 2 x 17300 kJ/kmol)"
+    catalyst: "Mo on aluminophosphate-bound MFI zeolite (US 7,375,047 B2 catalyst A)"
+    sources: ["US 7,375,047 B2 (UOP LLC, 2008), Example II, Table 1 (toluene + trimethylbenzene yield)"]
+  - id: ISOP
+    title: m-Xylene to p-xylene isomerisation (equilibrium)
+    equation: C8H10 <=> C8H10
+    stoichiometry: {MX: -1.0, PX: 1.0}
+    phase: vapor
+    reversible: true
+    equilibrium_constant:
+      basis: partial_pressure
+      a: -0.60981
+      b: -139.482
+      temperature_range: [600, 720]
+      provenance: given
+      source: >-
+        ln K = a + b/T fitted over 600-720 K (within 0.0005 in ln K) to the ideal-gas Gibbs
+        energies of process/materials.yaml (chemicals 1.5.2 formation enthalpies and entropies,
+        heat capacities fitted to thermo 0.6.1, ADR 0037): K = 0.442 at 673.15 K. With ISOO it
+        gives 23.0 % p-xylene in the xylenes at 673 K; US 7,375,047 B2 Tables 1 and 2 measured 23.2
+        to 23.9 % at 360-400 C, so the model is at most 0.9 points below the patent's product
+        (D-005). The isomerisation changes no gas moles, so K on partial pressures equals K on mole fractions
+    heat_of_reaction:
+      value: 700.0
+      provenance: calculated
+      source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (18000 - 17300 kJ/kmol)"
+    catalyst: "MFI zeolite (acid function of the same catalyst)"
+    sources: ["chemicals 1.5.2 and thermo 0.6.1 (MIT): ideal-gas formation data of the xylenes, ADR 0037"]
+  - id: ISOO
+    title: m-Xylene to o-xylene isomerisation (equilibrium)
+    equation: C8H10 <=> C8H10
+    stoichiometry: {MX: -1.0, OX: 1.0}
+    phase: vapor
+    reversible: true
+    equilibrium_constant:
+      basis: partial_pressure
+      a: -0.20884
+      b: -356.924
+      temperature_range: [600, 720]
+      provenance: given
+      source: >-
+        ln K = a + b/T fitted over 600-720 K (within 0.0004 in ln K) to the ideal-gas Gibbs
+        energies of process/materials.yaml (chemicals 1.5.2, thermo 0.6.1, ADR 0037): K = 0.477
+        at 673.15 K (D-005)
+    heat_of_reaction:
+      value: 1800.0
+      provenance: calculated
+      source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (19100 - 17300 kJ/kmol)"
+    catalyst: "MFI zeolite (acid function of the same catalyst)"
+    sources: ["chemicals 1.5.2 and thermo 0.6.1 (MIT): ideal-gas formation data of the xylenes, ADR 0037"]

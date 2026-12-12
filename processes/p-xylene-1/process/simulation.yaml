@@ -1,0 +1,239 @@
+# The DWSIM model of p-xylene-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-011 in DESIGN.md. Every spec repeats a design choice of
+# DESIGN.md (source given) or is ASSUMED with its reason. Peng-Robinson is not qualified by core
+# for aromatics with hydrogen and ethane (core's predictive property regimes cover N2/O2/Ar and
+# ethanol-water only): the results are a concept balance on DWSIM's implementation, not a
+# validated model.
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 28.5              # the highest pressure of the flowsheet: make-up hydrogen S31, 2850 kPa(a) (D-004)
+    pressure_unit: bar(a)
+    is_polar: false                   # hydrogen, ethane and C6-C10 aromatics: nonpolar
+    is_electrolyte: false             # no ions
+    has_pseudocomponents: false       # ten pure compounds with CAS numbers (materials.yaml); C9A stands for the C9 aromatics as 1,2,4-trimethylbenzene
+    interaction_parameters_available: false  # not checked which pairs DWSIM's PR set covers (H2 and ethane with the aromatics); uncertain, so the conservative answer
+    liquid_liquid_expected: false     # no water; the hydrocarbons are miscible
+    vapor_association_expected: false # no carboxylic acids or HF
+# The desorbent loop is closed at the drum D201, outside DWSIM, as cumene-1 closes its benzene
+# loop: the desorbent only circulates, and its trace losses set no circulation, so the drum's
+# outflow S12 is the design rate (D-006) and DWSIM computes the recovered desorbent S23, which the
+# D201 balance checks against S12 - S24. The rerun X202 (an ideal split of the C9 aromatics,
+# D-006) is outside DWSIM with it.
+exclude: [D201, X202]
+# Recycles: the isomerate C8 loop torn at the deheptaniser bottoms S53, the hydrogen loop at the
+# recycle gas S32 and the feed/effluent exchanger at its cold outlet S34 (so E-301 always sees a
+# solved hot side); first guesses from the hand balance of D-005 (guesses, never stream values).
+tear_streams: [S53, S32, S34]
+guesses:
+  S53:
+    temperature: {value: 440, provenance: assumed, source: "D-005 hand balance"}
+    pressure: {value: 180, provenance: assumed, source: "D-009"}
+    flow: {value: 39611, basis: mass, provenance: assumed, source: "D-005 hand balance"}
+    composition: {basis: mole_fraction, values: {EB: 0.04999, PX: 0.2122, MX: 0.49124, OX: 0.2378, C9A: 0.00877}, provenance: assumed, source: "D-005 hand balance"}
+  S32:
+    temperature: {value: 323, provenance: assumed, source: "D-005 hand balance"}
+    pressure: {value: 930, provenance: assumed, source: "D-008"}
+    flow: {value: 24200, basis: mass, provenance: assumed, source: "D-005 hand balance"}
+    composition: {basis: mole_fraction, values: {H2: 0.74, C2H6: 0.24, BZ: 0.01, TOL: 0.002, MX: 0.004, PX: 0.002, OX: 0.002}, provenance: assumed, source: "D-005 hand balance"}
+  S34:
+    temperature: {value: 633.15, provenance: assumed, source: "D-008"}
+    pressure: {value: 880, provenance: assumed, source: "D-008"}
+    flow: {value: 70450, basis: mass, provenance: assumed, source: "D-005 hand balance"}
+    composition: {basis: mole_fraction, values: {H2: 0.649, C2H6: 0.188, BZ: 0.0078, TOL: 0.0016, EB: 0.0254, PX: 0.0019, MX: 0.096, OX: 0.0303}, provenance: assumed, source: "D-005 hand balance"}
+specs:
+  # ---- XFR (D-007). Shortcut columns (Fenske-Underwood-Gilliland): the key specs are mole
+  # fractions in the products (DWSIM's convention), the D-007 targets; the reflux ratios at least
+  # 1.3 x the Underwood minimum DWSIM reports (D-011).
+  # D-012: the splitter feed is divided between two columns. The atmospheric C101 stays a
+  # shortcut column: a rigorous C101 (66 to 80 stages, reflux 3.0 to 3.5, bottoms 50 kmol/h,
+  # feed at mid-column) stopped on DWSIM's mass-balance tolerance for the toluene trace (relative
+  # error 0.04 to 0.05 against 0.001); its bottoms' mole fractions add up to 0.9991 (D-011).
+  C101:
+    unit: shortcut_column
+    light_key: MX
+    heavy_key: OX
+    light_key_in_bottoms: 0.005       # D-007: m-xylene mole fraction in the splitter bottoms, for >= 98 wt% o-xylene (ASTM D5471 'o-xylene 980')
+    heavy_key_in_distillate: 0.155    # D-007: o-xylene mole fraction left in the adsorber feed, which sets the o-xylene make (about 5 t/h)
+    reflux_ratio: 3.0                 # D-007: 2.2 x the Underwood minimum; lower ratios failed in the recycle iterations (D-011)
+    condenser: total
+    condenser_pressure: {value: 120, provenance: assumed, source: D-007}
+    reboiler_pressure: {value: 160, provenance: assumed, source: "D-007: about 0.6 kPa per theoretical stage"}
+    outlets: {top: distillate, bot: bottoms}
+  # C103, the pressurised splitter (D-012), rigorous because core's condenser-reboiler links two
+  # rigorous columns. At 600 kPa(a) its overhead condenses at about 494 K, 15 K above C-202's
+  # bottoms (479 K); its bottoms (about 505 K) are reboiled on HP steam (526 K). The relative
+  # volatility of m- to o-xylene falls from about 1.15 at 120 kPa to 1.12 at 600 kPa (thermo
+  # 0.6.1 vapour pressures, Raoult), so it needs more reflux than C101. The feed enters near the
+  # top: the distillate is 92 % of the feed and the o-xylene purity is made in the stripping
+  # section (Kirkbride gives about 1 : 8 rectifying to stripping stages).
+  C103:
+    stages: 100                       # ASSUMED: condenser and reboiler included; about 1.9 x the Fenske minimum (about 54 at 600 kPa)
+    feed_stage: 15                    # ASSUMED: Kirkbride estimate (above); a mid-column feed left 5 % m-xylene in the bottoms
+    condenser: total
+    condenser_pressure: {value: 600, provenance: assumed, source: "D-012: condensing about 15 K above C-202's reboiler; LVOC BREF 2017 4.2.2.3.1: xylenes columns run at up to 11 bar to heat-integrate their condensers"}
+    reboiler_pressure: {value: 640, provenance: assumed, source: "D-012: about 0.4 kPa per stage"}
+    condenser_spec: {reflux_ratio: 3.3}   # ASSUMED (D-012): about 2 x the Underwood minimum scaled to 600 kPa (C101's 1.38 x 0.150 / 0.124)
+    reboiler_spec: {flow: {value: 27.67, unit: kmol/h, provenance: assumed, source: "D-012: 55 % of the atmospheric splitter's bottoms (50.3 kmol/h), the same split"}}
+    outlets: {top: distillate, bot: bottoms}
+  P203:
+    unit: pump
+    outlet_pressure: {value: 900, provenance: assumed, source: "D-012: to the adsorber feed at P-201's discharge pressure"}
+    efficiency: {value: 0.65, provenance: assumed, source: "D-010: pump efficiency"}
+  # C102 rigorous (D-011): DWSIM's shortcut returned C9+ bottoms whose mole fractions add up to
+  # 0.985 (the light-key spec set directly, the rest by balance), so the column is solved stage
+  # by stage. Stage count ASSUMED from DWSIM's own shortcut estimate (35.2 theoretical stages at
+  # R 1.64, Underwood minimum 1.26) with margin; the bottoms are the C9 aromatics of the feed
+  # with about 1 % of its o-xylene (D-007).
+  C102:
+    stages: 40                        # ASSUMED: condenser and reboiler included
+    feed_stage: 20                    # ASSUMED: mid-column
+    condenser: total
+    condenser_pressure: {value: 110, provenance: assumed, source: D-007}
+    reboiler_pressure: {value: 140, provenance: assumed, source: D-007}
+    condenser_spec: {reflux_ratio: 1.64}   # D-007: 1.3 x the Underwood minimum of the shortcut (D-011)
+    reboiler_spec: {flow: {value: 3.5, unit: kmol/h, provenance: assumed, source: "D-007: the C9 aromatics of the splitter bottoms (3.37 kmol/h) and about 0.3 % of its o-xylene"}}
+    outlets: {top: distillate, bot: bottoms}
+  E104:
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "design basis: products to storage at 313.15 K"}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-007: the rundown pump (implicit) makes up the drop"}
+  E105:
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "design basis: products to storage at 313.15 K"}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-007: the rundown pump (implicit) makes up the drop"}
+  # ---- PXR (D-006)
+  P201:
+    unit: pump
+    outlet_pressure: {value: 900, provenance: assumed, source: "D-006: adsorber at 0.8 MPa plus the feed heater"}
+    efficiency: {value: 0.65, provenance: assumed, source: "D-010: pump efficiency"}
+  E201:
+    outlet_temperature: {value: 450.15, provenance: assumed, source: "D-006: adsorber at 177 C (US 8,791,039 B2 Example 7); D-012: a trim cooler since the pressurised splitter's distillate arrives hot"}
+    pressure_drop: {value: 50, unit: kPa, provenance: assumed, source: "D-010: 50 kPa per exchanger side"}
+  X201:
+    recovery_outlet: ext
+    recoveries: {H2: 0.0, C2H6: 0.0, BZ: 0.0, TOL: 0.0, EB: 0.0006, PX: 0.99, MX: 0.0006, OX: 0.0006, C9A: 0.0, PDEB: 0.346}
+    basis: specified
+    basis_source: >-
+      D-006: US 8,791,039 B2 (Tosoh, 2014), Example 7: a 24-column simulated moving bed on a
+      faujasite adsorbent with p-diethylbenzene desorbent at 177 C and 0.8 MPa gives 99.75 mass-%
+      p-xylene at 99.0 % recovery; extract 710 mL/h and raffinate 1900 mL/h for 1190 mL/h feed and
+      1420 mL/h desorbent, so 34.6 % of the desorbent leaves in the extract (our arithmetic, the
+      p-xylene taken at the feed's 18.5 mass-%). The other C8 aromatics share the extract's
+      impurity equally (0.06 % of each, ASSUMED), which gives about 99.76 mass-% p-xylene here;
+      benzene, toluene and C9 aromatics leave with the raffinate (ASSUMED)
+    operating_basis: "liquid phase at 450 K and 850 kPa(a), desorbent/feed 1.19 by volume, cycle average of the rotary-valve steps (D-006)"
+  # C201 rigorous (D-011): the shortcut column fails here (with p-xylene as light key, m- and
+  # o-xylene fall between the keys; with o-xylene, a trace, it returns no minimum reflux). Stage
+  # count and reflux ASSUMED by analogy with C-202 (Underwood minimum 1.18, about 30 minimum
+  # stages at its tighter split); the bottoms are the desorbent the extract carries.
+  C201:
+    stages: 40                        # ASSUMED: condenser and reboiler included
+    feed_stage: 20                    # ASSUMED: mid-column
+    condenser: total
+    condenser_pressure: {value: 130, provenance: assumed, source: D-006}
+    reboiler_pressure: {value: 170, provenance: assumed, source: D-006}
+    condenser_spec: {reflux_ratio: 2.3}   # D-006: ASSUMED, 1.3 x an Underwood minimum of about 1.75 scaled from C-202 (same relative volatility, 0.38 C8 mole fraction in the feed)
+    reboiler_spec: {flow: {value: 175.3, unit: kmol/h, provenance: assumed, source: "D-006: the desorbent in the extract, 34.6 % of 68 000 kg/h p-diethylbenzene (506.6 kmol/h)"}}
+    outlets: {top: distillate, bot: bottoms}
+  E202:
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "design basis: products to storage at 313.15 K"}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-006: the rundown pump (implicit) makes up the drop"}
+  # C202 rigorous since D-012 (a condenser-reboiler links rigorous columns only); stages as
+  # C201, the reflux of the former shortcut model (1.3 x its Underwood minimum 1.18), the bottoms
+  # the desorbent the raffinate carries. Reboiled by C103's overhead: core checks that the two
+  # duties balance (within 5 %) and that the temperature difference is at least min_approach.
+  C202:
+    stages: 40                        # ASSUMED: condenser and reboiler included, as C201
+    feed_stage: 20                    # ASSUMED: mid-column
+    condenser: total
+    condenser_pressure: {value: 130, provenance: assumed, source: D-006}
+    reboiler_pressure: {value: 170, provenance: assumed, source: D-006}
+    condenser_spec: {reflux_ratio: 1.54}   # D-006: 1.3 x the Underwood minimum 1.18 of the shortcut model (D-011)
+    reboiler_spec: {flow: {value: 331.3, unit: kmol/h, provenance: assumed, source: "D-006: the desorbent in the raffinate, 65.4 % of 68 000 kg/h p-diethylbenzene (506.6 kmol/h)"}}
+    heat_integration:
+      condenser_of: C103
+      min_approach: {value: 10, unit: K, provenance: assumed, source: "D-010: least approach of a reboiler on a condensing process vapour, as on steam"}
+    outlets: {top: distillate, bot: bottoms}
+  P202:
+    unit: pump
+    outlet_pressure: {value: 900, provenance: assumed, source: "D-006: back to the adsorber, through the desorbent cooler"}
+    efficiency: {value: 0.65, provenance: assumed, source: "D-010: pump efficiency"}
+  E203:
+    outlet_temperature: {value: 450.15, provenance: assumed, source: "D-006: desorbent to the adsorber at 177 C"}
+    pressure_drop: {value: 50, unit: kPa, provenance: assumed, source: "D-010: 50 kPa per exchanger side"}
+  # ---- ISO (D-004, D-005, D-008)
+  P301:
+    unit: pump
+    outlet_pressure: {value: 930, provenance: assumed, source: "D-008: loop pressure at the junction"}
+    efficiency: {value: 0.65, provenance: assumed, source: "D-010: pump efficiency"}
+  E301:
+    cold_outlet_temperature: {value: 633.15, provenance: assumed, source: "D-008: 40 K below the reactor inlet"}
+    cold_pressure_drop: {value: 50, unit: kPa, provenance: assumed, source: "D-008: 50 kPa per exchanger side"}
+    hot_pressure_drop: {value: 50, unit: kPa, provenance: assumed, source: "D-008: 50 kPa per exchanger side"}
+    min_approach: {value: 20, unit: K, provenance: assumed, source: "D-010: least approach of a process/process exchanger with a vaporising side"}
+  H301:
+    unit: heater
+    outlet_temperature: {value: 673.15, provenance: given, source: "D-005: 400 C reactor inlet, US 7,375,047 B2 Table 1 catalyst A"}
+    pressure_drop: {value: 50, unit: kPa, provenance: assumed, source: "D-008: heater coil"}
+  R301:
+    mode: adiabatic
+    pressure_drop: {value: 40, unit: kPa, provenance: assumed, source: "D-008: 830 to 790 kPa(a); 790 kPa(a) is the patent's 689 kPa(g)"}
+  # R301B isothermal, as hda-1's R101B: the isomerisation heats (0.7 and 1.8 kJ/mol) take about
+  # 19 kW, which would cool the 73 t/h of gas by about 0.3 K if adiabatic; the duty has no energy
+  # stream (cheme.boundary-utility-unassigned, D-005). An adiabatic equilibrium step stopped in
+  # DWSIM's TP flash (a liquid outlet asked for), so the isothermal step stays.
+  R301B:
+    mode: isothermal
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-005: model step inside R-301, the vessel's drop taken in R301"}
+  E302:
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-008: separator temperature"}
+    pressure_drop: {value: 30, unit: kPa, provenance: assumed, source: "D-008: cooler"}
+  V301:
+    temperature: {value: 313.15, provenance: assumed, source: "D-008: product separator"}
+    pressure: {value: 710, provenance: assumed, source: "D-008: product separator"}
+    outlets: {vap: vapor, liq: liquid}
+  K301:
+    outlet_pressure: {value: 930, provenance: assumed, source: "D-008: recycle compressor discharge"}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-010: compressor isentropic efficiency"}
+  # ---- STB (D-009)
+  C401:
+    unit: shortcut_column
+    light_key: C2H6
+    heavy_key: BZ
+    light_key_in_bottoms: 0.0001      # D-009: ethane left in the stabilised liquid
+    heavy_key_in_distillate: 0.03     # D-009: benzene in the off-gas at the partial condenser
+    reflux_ratio: 0.5                 # D-009: ASSUMED (the Underwood minimum is about 0 for ethane off benzene); the partial condenser's reflux (D-011)
+    condenser: partial
+    condenser_pressure: {value: 600, provenance: assumed, source: D-009}
+    reboiler_pressure: {value: 620, provenance: assumed, source: D-009}
+    outlets: {top: distillate, bot: bottoms}
+  C402:
+    unit: shortcut_column
+    light_key: TOL
+    heavy_key: EB
+    light_key_in_bottoms: 0.002       # D-009: toluene mole fraction in the isomerate returned to the splitter
+    heavy_key_in_distillate: 0.0005   # D-009: ethylbenzene mole fraction in the benzene-toluene cut
+    reflux_ratio: 12.0                # D-009: 1.6 x the Underwood minimum 7.4; lower ratios failed in the recycle iterations (D-011)
+    condenser: total
+    condenser_pressure: {value: 150, provenance: assumed, source: D-009}
+    reboiler_pressure: {value: 180, provenance: assumed, source: D-009}
+    outlets: {top: distillate, bot: bottoms}
+  C403:
+    unit: shortcut_column
+    light_key: BZ
+    heavy_key: TOL
+    light_key_in_bottoms: 0.01        # D-009: benzene mole fraction in the toluene cut
+    heavy_key_in_distillate: 0.0005   # D-009: toluene mole fraction in the benzene
+    reflux_ratio: 0.97                # D-009: 1.3 x the Underwood minimum 0.75 (D-011)
+    condenser: total
+    condenser_pressure: {value: 150, provenance: assumed, source: D-009}
+    reboiler_pressure: {value: 170, provenance: assumed, source: D-009}
+    outlets: {top: distillate, bot: bottoms}
+  E401:
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "design basis: products to storage at 313.15 K"}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-009: the rundown pump (implicit) makes up the drop"}
+  E402:
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "design basis: products to storage at 313.15 K"}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-009: the rundown pump (implicit) makes up the drop"}
