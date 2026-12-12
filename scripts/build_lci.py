@@ -1081,6 +1081,26 @@ class Linker:
                 "or a cut-off exclusion; without one, remove the mapping and it stays a reported gap"
             )
 
+    def range_refusal(self, tid: str, exchange: dict) -> str | None:
+        """Why the shared technosphere entry *tid* cannot serve *exchange*: the entry states an
+        operating range as a ``carrier`` (the chilled-water proxy, from a chiller at 6 degC) and
+        the exchange's own carrier is outside it (``carrier_refusal``, ADR 0048). None when either
+        states no carrier."""
+        return carrier_refusal(exchange.get("carrier"), (self.mappings["technosphere"].get(tid) or {}).get("carrier"))
+
+    def refuse_range(self, tid: str, exchange: dict, where: str) -> None:
+        """An implicit link (the inventory key's chemical, the dataset's ``link.factor``) to a
+        shared entry outside its operating range is a reported gap, not a link (ADR 0048): a
+        brine at -15 degC is not served by a chiller at 6 degC, and its burden would be
+        understated."""
+        refusal = self.range_refusal(tid, exchange)
+        if refusal:
+            raise GapError(
+                f"{where}: {tid!r} in lci/mappings.yaml serves a narrower range: {refusal} (ADR 0048); a colder level needs its own "
+                "entry, until then this is a gap",
+                "technosphere",
+            )
+
     def link(self, tid: str, unit: str, where: str, key: str) -> tuple[str, dict | str]:
         """A technosphere id as ``("technosphere", fields)``, or ``("excluded", decision)`` when
         the cut-off model leaves it out of the producer's system."""
@@ -1153,6 +1173,9 @@ class Linker:
             if not self.known(override["use"]):
                 raise BuildError(f"{where}: override uses unknown technosphere entry {override['use']!r}")
             self.refuse_supply(exchange, override["use"], where, "its override uses")
+            refusal = self.range_refusal(override["use"], exchange)
+            if refusal:
+                raise BuildError(f"{where}: its override uses {override['use']!r}, which is outside its operating range: {refusal} (ADR 0048)")
             return self.link(override["use"], unit, where, exchange["key"])
         if override.get("dataset"):  # the mappings' form of link.dataset: a chosen Atlas producer
             link = {"dataset": override["dataset"]}
@@ -1204,10 +1227,12 @@ class Linker:
                     f"booked as bought in, #596); map it to a treatment entry or a cut-off exclusion in the process's {PROCESS_MAPPINGS}",
                     "technosphere",
                 )
+            self.refuse_range(chemical, exchange, where)
             return self.link(chemical, unit, where, exchange["key"])
         factor = link.get("factor")
         if self.known(factor):
             self.refuse_supply(exchange, factor, where, "its link.factor names")
+            self.refuse_range(factor, exchange, where)
             return self.link(factor, unit, where, exchange["key"])
         tried = ", ".join(x for x in (f"chemical {chemical!r}" if chemical else "", f"factor {factor!r}" if factor else "") if x) or "no chemical slug or factor id"
         raise GapError(f"{where}: no mapping ({tried}); add it to lci/mappings.yaml technosphere or to the process's {PROCESS_MAPPINGS} exchanges", "technosphere")
