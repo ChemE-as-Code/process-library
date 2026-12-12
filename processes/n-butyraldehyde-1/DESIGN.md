@@ -270,13 +270,16 @@ Amendment (2026-12-12, oxo-chain gaps):
   by-product CO2 of an ammonia plant. Neither hydrogen-1 (pure H2 and steam) nor methanol-1
   (whose make-up gas is itself a gap) nor e-fuels-1 (no syngas product) exports a syngas, and
   acetylene-1's H2-rich gas is another grade (registry `synthesis-gas/acetylene-pox`, refused for
-  this feed's `synthesis-gas/h2-co-1-1`). **The proxy omits the reformer energy**: the reaction
-  alone takes 4.12 MJ per kg of gas (+247.3 kJ/mol), at least 0.082 kg of methane fired
-  (0.226 kg of fossil CO2) per kg of gas before any furnace loss, about 0.035 kg of methane and
-  0.097 kg of CO2 per kg of n-butanal at this plant's 0.430 kg/kg after allocation; nor the gas plant's
-  compression, CO2 removal and losses. The linked burden is therefore low, an estimate marked as
-  one (TeR 4); the feed's 1 mol% inerts are counted as synthesis gas (ASSUMED). A library
-  producer of the 1:1 grade would take precedence without a change here.
+  this feed's `synthesis-gas/h2-co-1-1`). **What the proxy counts** (amended later on 2026-12-12,
+  see the next amendment): the reactants and the reforming heat, 4.1185 MJ per kg of gas at the standard reaction
+  enthalpy (+247.32 kJ/mol), as fired heat from natural gas (`heat-natural-gas-furnace`, the
+  background's industrial furnace with its own efficiency and combustion CO2, the way the library
+  counts its fired heaters). At this plant's 0.430 kg of gas per kg of n-butanal after allocation
+  that is 1.77 MJ of heat, at least 0.035 kg of methane fired and 0.097 kg of fossil CO2 per kg
+  of n-butanal. **Not counted**: furnace losses beyond the background's, unrecovered sensible
+  heat, the gas plant's compression, CO2 removal and recycle. The link stays an estimate marked
+  as one (TeR 4) and a lower bound; the feed's 1 mol% inerts are counted as synthesis gas
+  (ASSUMED). A library producer of the 1:1 grade would take precedence without a change here.
 - **Off-gas** (S22: the oxo purge and C-102's vent, LHV 21.7 MJ/kg) goes to the site's fuel gas
   header: an exported fuel, so a co-product (registry `oxo-off-gas`), allocated by energy in the
   cut-off build and credited only in the substitution variant (docs/system-model.md section 2),
@@ -291,6 +294,40 @@ Amendment (2026-12-12, oxo-chain gaps):
   the vent S15 is 34 kg/h of propane and propylene, about 0.4 kW by the same estimate (0.00003
   kWh/kg, 0.5 % of the plant's 0.005 kWh/kg), not counted (the model takes the vent out ahead of
   the column, L-5): an omission recorded here, below the inventory's precision.
+
+Amendment (2026-12-12, open points of the oxo chain):
+
+- **Reforming heat counted.** The shared proxy synthesis-gas-h2-co-1-1 had left out the
+  reforming heat; it now takes 4.1185 MJ of fired natural-gas heat per kg of gas as an input
+  (`use: heat-natural-gas-furnace`). ADR 0039 allows it: a `basis: non-mass` proxy may name any
+  background entry in its own unit, and the proxy was already non-mass for the natural gas in
+  m3. The furnace efficiency is the background activity's (ASSUMED to hold for a reformer
+  furnace with convection-section recovery). Stating our own efficiency would need the fuel
+  (natural-gas-m3) plus the combustion CO2 as an elementary flow, and a proxy has no emissions
+  in the schema; that would take an ADR. A library fired-heater utility (like
+  utility-steam-ng-boiler) would be the other way. The heat is a background input, so the
+  Atlas-foreground reference impact of `build_lci --previous` does not change. A
+  background-linked install counts it.
+- **Purge and per-pass conversion: searched again, not found.** Read 2026-12-12 (Google
+  Patents), facts only:
+  - US 4 593 126 A (Ruhrchemie, 1984) gives the propylene converted per hour in a 50 L reactor
+    at a constant propylene partial pressure, which yields no fraction.
+  - US 4 801 754 A (Ruhrchemie, 1986) gives a space-time yield and a catalyst-solution
+    withdrawal, with no vent and no conversion.
+  - US 4 593 127 A (Union Carbide, 1985) concerns the homogeneous low-pressure process, not
+    the aqueous one. Its simulated examples give vent streams of roughly 36 mol% propylene and
+    25-31 mol% propane, and overall propylene efficiencies of 85 to 96 %, without a purge
+    fraction or a per-pass conversion.
+
+  Web searches for open reviews of aqueous biphasic hydroformylation found only qualitative
+  statements. The per-pass conversion (D-004) and the 5 % purge stay ASSUMED, and the
+  benchmark notes above stand. Union Carbide's 85-96 % brackets SRC-9's 94.6 %, and this plant's
+  99.3 % lies above both: the same review item as before.
+- **Rhodium: searched again, not found.** US 4 593 126 A and US 4 801 754 A give the rhodium in
+  the catalyst solution only; US 4 801 754 A says that hardly any metal leaves with the product.
+  US 6 863 872 B2 (Celanese, 2000) treats rhodium recovery from a homogeneous crude, not the
+  aqueous process. SRC-10 and
+  SRC-11 stay the secondary sources of the upper bound.
 
 ## Core features used and limits
 
