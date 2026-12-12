@@ -3250,6 +3250,12 @@ chemicals:
       elemental_composition: {value: {C: 0.1893, Cl: 0.5586, O: 0.2521}, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
       carbon_content: {value: 0.1893, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
 
+  - slug: oxo-off-gas
+    name: Oxo plant off-gas
+    kind: mixture
+    synonyms: [oxo purge gas, hydroformylation off-gas]
+    note: "The cycle-gas purge and the aldehyde column's vent of a propylene hydroformylation plant (CO, hydrogen, inerts, propane, some propylene and butanal), sent to the site's fuel gas header: an exported fuel, a co-product allocated by energy (docs/system-model.md section 2; n-butyraldehyde-1 and 2-ethylhexanol-1). Composition by plant and purge rate. No composition recorded yet: one goes in only with its source (docs/registry.md, Fuel mixtures)."
+
   - slug: oxygen
     name: Oxygen
     kind: substance
@@ -4305,7 +4311,16 @@ chemicals:
   - slug: synthesis-gas
     name: Synthesis gas
     kind: mixture
-    note: "Hydrogen and carbon monoxide, with CO2, methane and inerts; the H2/CO ratio depends on the process. No composition recorded yet: one goes in only with its source (docs/registry.md, Fuel mixtures)."
+    note: "Hydrogen and carbon monoxide, with CO2, methane and inerts; the H2/CO ratio depends on the process. No composition recorded yet: one goes in only with its source (docs/registry.md, Fuel mixtures). The grades keep consumers of one ratio from linking a producer of another."
+    grades:
+      - slug: h2-co-1-1
+        name: Synthesis gas, H2/CO about 1:1 (oxo grade), by mass of the gas
+        phase: gas
+        note: "The 1:1 gas of propylene hydroformylation: n-butyraldehyde-1 and 2-ethylhexanol-1 feed 50 mol% H2, 49 mol% CO and 1 mol% inerts (ASSUMED, their DESIGN.md D-004 and D-003), the ratio of US 4 523 036 A (CO:H2 preferably 1:1). No library producer: the estimate proxy synthesis-gas-h2-co-1-1 of lci/mappings.yaml stands for it (ADR 0039)."
+      - slug: acetylene-pox
+        name: Synthesis gas from the partial oxidation of natural gas to acetylene, H2-rich (H2/CO about 2.2), by mass of the gas
+        phase: gas
+        note: "acetylene-1's co-product (its stream S15: 61.1 mol% H2, 28.4 % CO, 5.5 % CH4, about 11 bar(a)); a methanol-type gas, not the oxo grade."
 
   - slug: terephthalic-acid
     name: Terephthalic acid
@@ -4825,6 +4840,7 @@ chemicals:
 # change as the registry: "<process-id>/<inventory_key>" -> "<slug>/<grade>". A flow that names
 # its grade itself does not need an entry here (and must agree with one if both exist).
 flow_grades:
+  acetylene-1/product:SYNGAS: synthesis-gas/acetylene-pox
   asu-1/product:GOXP: oxygen/gox-30barg-99.5
   asu-1/product:GANP: nitrogen/gan-8barg-10ppm
   asu-1/product:LOX: oxygen/lox

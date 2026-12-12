@@ -249,6 +249,16 @@ technosphere:
       adsorbers (feed:DESMU): no library process makes it and no background activity is curated
       for it, so the estimate proxy below stands for it (ADR 0039); a library producer of it, once
       one exists, takes precedence automatically.
+  synthesis-gas-h2-co-1-1:
+    proxy: synthesis-gas-h2-co-1-1
+    source: >-
+      Synthesis gas H2/CO 1:1 (registry synthesis-gas/h2-co-1-1), the oxo feed of
+      n-butyraldehyde-1 and 2-ethylhexanol-1 (feed:SYN, named by `use`): no library process makes
+      this grade (acetylene-1's gas is the H2-rich grade synthesis-gas/acetylene-pox, refused for
+      it) and no background activity is curated for it, so the estimate proxy below stands for it
+      (ADR 0039). Its own id, not the slug synthesis-gas, so that a consumer of another ratio is
+      never linked to it by its chemical; a library producer of the 1:1 grade, once one exists,
+      takes precedence automatically.
   sulfur:
     activity: {name: "market for sulfur", reference_product: "sulfur", unit: kilogram, location: GLO}
     source: >-
@@ -567,6 +577,36 @@ proxies:
       para isomer, the reaction's heat, utilities, losses and transport; so the proxy is low by
       an unknown amount. Used by p-xylene-1 for 0.10 g per kg p-xylene (D-013 there), where it
       changes the result negligibly.
+  synthesis-gas-h2-co-1-1:
+    name: "synthesis gas, H2/CO 1:1, from natural gas and CO2 (Atlas estimate proxy)"
+    reference_product: "synthesis gas, H2/CO 1:1, estimated"
+    unit: kilogram
+    location: GLO
+    chemical: synthesis-gas
+    basis: non-mass
+    reaction: "CH4 + CO2 -> 2 CO + 2 H2"
+    basis_reason: >-
+      Stoichiometric in mass: 16.043 kg CH4 and 44.009 kg CO2 give 56.020 kg CO and 4.032 kg H2
+      (registry molar masses, IUPAC 2021), so 0.267152 kg CH4 and 0.732848 kg CO2 make 1 kg of
+      the 1:1 gas. The background counts natural gas by volume (natural-gas-m3), which the
+      build's mass check cannot take, so the basis is declared non-mass; the methane enters as
+      0.267152 / 0.7175 = 0.372337 m3 (the density of the natural-gas-kg unit proxy).
+    inputs:
+      - {use: natural-gas-m3, amount: 0.372337, source: "0.267152 kg CH4 per kg of 1:1 gas by the reaction, at 0.7175 kg/m3 (methane at 0 degC and 1.01325 bar, chemicals/chemicals.yaml, NIST SRD 69), as natural-gas-kg converts it. ASSUMED pure methane and that the background's m3 is at 0 degC (natural-gas-kg's TODO)"}
+      - {dataset: {path: processes/carbon-capture-1/lca/datasets/co2-conditioning-ammonia-stripper-vent.yaml, product: "product:CO2"}, amount: 0.732848, source: "44.009 / 60.052 kg CO2 per kg of 1:1 gas by the reaction (registry molar masses); carbon-capture-1's high-purity dataset, the by-product CO2 of an ammonia plant's stripper vent conditioned to 99.95 mol% (it carries only its conditioning, system-model section 2, step 4), kg for kg. Its compression to 15.3 MPa is more than a reformer at 2 to 3 MPa needs (a small overcount)"}
+    source: >-
+      Estimate of the 1:1 H2/CO synthesis gas of the oxo process from methane and CO2, by the net
+      reaction any route from these two to a 1:1 gas without by-products has: steam reforming
+      with CO2 import and reverse shift, or dry reforming (CH4 + H2O -> CO + 3 H2 plus
+      CO2 + H2 -> CO + H2O). The route is ASSUMED: oxo gas is also made by partial oxidation of
+      natural gas or residue with a cold box, whose net reaction differs. Not counted: the
+      reforming heat, about 4.12 MJ per kg of gas from the reaction enthalpy alone (+247.3 kJ/mol
+      from the standard formation enthalpies of CH4 -74.873 kJ/mol, NIST-JANAF, and CO2 -393.51
+      and CO -110.53 kJ/mol, CODATA 1989), at least 0.082 kg of methane fired per kg of gas
+      (0.226 kg of fossil CO2) at the registry's LHV 50.01 MJ/kg before any furnace loss; the
+      feed preheat, compression, CO2 removal and recycle, losses and transport. So the proxy is
+      low by at least that amount: an estimate, never a design value. Used by n-butyraldehyde-1
+      and 2-ethylhexanol-1 for feed:SYN (their DESIGN.md D-009 and D-010).
 
 # Flows the cut-off model leaves out of the producer's system (docs/system-model.md, "Wastes and
 # recyclables"): material sent to recycling leaves burden-free, the recycler carries the
