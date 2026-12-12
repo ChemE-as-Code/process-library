@@ -90,6 +90,7 @@ TOOLING_SCRIPTS = (
     "fetch_prices",
     "lci_activities",
     "markets",
+    "open_electricity",
     "publication",
     "reactions",
     "reference_impacts",

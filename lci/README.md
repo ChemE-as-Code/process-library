@@ -7,7 +7,9 @@ into your own project and link to the background databases you are licensed for,
 > **Bring your own ecoinvent.** The export contains only the Atlas's own foreground data.
 > Background activities (electricity, steel, transport, ...) are referenced by name, reference
 > product, unit and location; no ecoinvent data is shipped or needed to build it. You need your
-> own licensed background database in the project you install into.
+> own licensed background database in the project you install into. Without a licence, build
+> the [open background variant](#open-background-variant) (ADR 0052): incomplete while its
+> open targets are being added.
 
 ## Citing
 
@@ -113,6 +115,9 @@ build); governance (versions, change reports, releases, review) is
 - **Substitution variant.** `--system-model substitution` builds a separate database,
   `cheme-as-code-atlas-<version>-substitution`, that adds the credits of `substitution:`
   (technosphere entries and proxies). Never mix it with the cut-off database in one study.
+- **Open background variant** (ADR 0052, [below](#open-background-variant)). `--background open`
+  builds `cheme-as-code-atlas-<version>-open`, cut-off only, whose every input links inside the
+  database: no licensed background. Never mix it with the default database in one study.
 - **Source.** Core's unallocated LCI dataset of each process (`kind: lci_dataset`):
   `processes/<id>/lca/dataset.yaml` of a plantcode project (`cheme assess lca --write`), or
   hand-written `processes/<id>/lca/datasets/*.yaml` of a manifest-only process, and a design
@@ -339,6 +344,82 @@ Anything but `verified` is also listed in `index.json` `caveats`. An invalid rec
 build. Flows that a dataset links by its own crosswalk UUID are not in the mappings, so this
 check does not cover them; `install()` reports any that do not link.
 
+## Open background variant
+
+`build_lci.py --background open` (ADR 0052) builds the database `cheme-as-code-atlas-<version>-open`
+for anyone without a licensed background ([background data](../docs/background.md), #1755). It
+is a separate build, with the cut-off system model only (`--system-model substitution` is
+refused); the default build does not change with anything below.
+
+- **`open:` targets.** Each `technosphere:` entry of `lci/mappings.yaml` may name, beside its
+  `activity:`, what it links to in this variant (schema `$defs/open_target`, with a `source`):
+  `atlas: <chemical>[/<grade>]` (the Atlas market of the product at the entry's location, else
+  GLO or RER, else its first producer: as `prefer_atlas` picks it), `dataset: {path, product}`
+  (an explicit Atlas product, with an optional `content`, ADR 0043), `proxy: <id>` (an Atlas
+  proxy in the entry's unit) or `activity: <id>` (an open background activity, below). A unit
+  proxy entry (`steam`, `natural-gas`, `wastewater`, ...) has none: its proxy's inputs resolve
+  under the open profile. Today `ammonia` and `nitrogen` have one (their Atlas markets).
+- **Linked at build time, explicit targets only.** The target is the exchange's own link inside
+  the database (`atlas link: open`, with the compatibility check of an Atlas target). No Atlas
+  alternative is attached: an entry is never linked to a producer picked automatically (with
+  `prefer_atlas` most electricity inputs would get a steel works' exported power). An override's
+  or a dataset's own `dataset:` link stays, and so does ADR 0039's rule that a library producer of
+  an estimate proxy's chemical replaces the proxy; a dataset's `link.activity` (a background
+  activity by name) has no open target. A linked Atlas target may have gaps of its own (the
+  seeds' markets have a road leg without an open target): they are counted at that market or
+  process, not at each consumer.
+- **Open background activities** (`lci/open/*.yaml`, schema
+  `schemas/lci-open-background.schema.json`, `cheme-as-code/lci-open-background/v1`): `id`,
+  `name`, `reference_product`, `unit`, `location`, `inputs` (`use` a technosphere entry, or a
+  `dataset`), `emissions` and `resources` (biosphere3 UUID with name, categories and unit), an
+  amount and a `source` per row, a `source`, and `data_quality`: `status` `screening` or
+  `sourced`, `sources` with their licence (an allow-list: `CC0-1.0`, `CC-BY-4.0`,
+  `CC-BY-SA-4.0`, `OGL-UK-3.0`, `MIT`, `public-domain`, `own-work`, `cited-facts` for single numbers from a work that is not
+  openly licensed, cited by table; the reuse terms in words in `terms`), `reference_year`, `geography`. Exported in this
+  variant only, when an exchange reaches them, on the sheet `open background` with code
+  `open:<id>` and in `datapackage.json` (`activities` of kind `open`, `background.open_activities`
+  with their data quality). Built from open data only: never a licensed database's names or
+  values, and never calibrated against or derived from licensed results; an activity whose text
+  names a licensed database (ecoinvent, GaBi, Sphera, ...), even to deny using it, is refused.
+  Every build checks the files and the targets that name them: a typo in an id, a chemical, a
+  grade or a dataset path fails the default build; versions of one id share name, reference
+  product and unit; no two activities share name, reference product, location and unit. `lci/open/electricity.yaml` holds the grid electricity per country (#1758, below); the tests otherwise use a synthetic fixture.
+- **Open grid electricity** (`lci/open/electricity.yaml`, generated by `scripts/open_electricity.py`;
+  `--check` fails when it is stale). `electricity` and `electricity-high-voltage` name
+  `electricity-mv` and `electricity-hv` with fallback `GLO`: 30 countries (ISO 3166 alpha-2), `EU`
+  and `GLO`, 2024, screening, climate change only. Inputs: Ember's generation by source
+  (`lci/open/sources/ember-2024-generation.csv`, CC BY 4.0, extract of the columns used;
+  `--extract` rebuilds it from the full file, pinned by sha256) and `lci/open/sources/electricity-factors.yaml`
+  (every factor with its source: IPCC 2006 Table 2.2 combustion factors times the fuel input,
+  AR5 Annex III upstream and life cycle medians, losses from Eurostat and EIA or an ASSUMED default,
+  one third of the loss at transmission). Net imports are ignored in phase 1.
+- **Site location.** Several activities may share an id, one per location, when an entry with
+  `location: site` names it (electricity, natural gas); they are coded `open:<id>:<location>`,
+  and the entry's target names a `fallback` location (such an entry takes an `activity:` target
+  only). The exchange links the version at the default site location (`DE`), else the fallback
+  (an advisory in the build log), and keeps `atlas location rule: site` with
+  `atlas open fallback`. `install(location="FR")` takes the version for FR, else the fallback,
+  with a warning in the report.
+- **Gaps.** An exchange whose entry has no `open:` target, or whose chain reaches one without (a
+  proxy's or an open activity's input, a target not in the build), is exported unlinked
+  (`atlas gap: unlinked, no open target: <chain>`) and listed in `lci/gaps.json` with link `open`;
+  a market's transport leg without one is a gap of the market. `gaps.json` `open` counts them
+  apart from the mapping gaps of the default build (`mapping_gaps`) and names each entry without
+  a target with its number of exchanges (`missing_targets`: per entry, an exchange lacking two
+  entries counts under both, so the sum exceeds `open.count`). The top-level `count` includes the
+  markets' legs; `processes` lists the datasets' gaps. On a cycle of open activities a gap
+  anywhere on it is a gap of every entry on it. `--strict` fails on them in this
+  variant. CI builds it in the library job, report only.
+- **Install** with no background database, the biosphere only:
+
+  ```python
+  report = install("dist/lci", location="FR")   # cheme-as-code-atlas-<version>-open
+  ```
+
+  `install()` and `install_multifunctional()` refuse a `background` (other than the untouched
+  default) and `expect` for it, and refuse `background=None` for the default database. Elementary
+  flows are still biosphere3 (#1790).
+
 ## Library utilities
 
 Site utilities and end-of-pipe treatment are ordinary library processes (process-library#45),
@@ -385,7 +466,8 @@ so every process links to the same documented models instead of its own proxy:
   `install(prefer_atlas=True)` links it there; with `prefer_atlas=False` it keeps the background
   mapping of `technosphere:` (unit proxies convert kg of steam, gas and wastewater to the
   background's MJ and m3). An `exchanges:` override with `atlas: false` keeps an exchange on its
-  background. Provider profiles that select a background per study do not exist yet.
+  background. The open background variant (ADR 0052) is the second profile, a build of its own;
+  a study cannot select a background per input.
 - **Operating range.** A utility product states its level as a `carrier` (steam pressure, cold
   temperature); a steam product counted in kg whose dataset states none takes it from its
   registry grade (ADR 0044). An exchange whose own `carrier` is outside it is not linked to the utility: the
@@ -530,7 +612,7 @@ ILCD validator; EcoSpold2 / SimaPro CSV and PACT PCF are open (#51).
 
 ```sh
 uv run scripts/build_lci.py --library <process-library> --out <dir> --version 0.1.0 [--strict] \
-    [--public] [--system-model substitution] [--previous <earlier build>]
+    [--public] [--system-model substitution | --background open] [--previous <earlier build>]
 # -> <dir>/lci/cheme-as-code-atlas-0.1.0.xlsx, -olca-jsonld.zip, -multifunctional.json,
 #    <dir>/lci/datapackage.json, benchmarks.json, gaps.json, index.json
 #    (+ changes.json, CHANGES.md with --previous)
@@ -538,7 +620,8 @@ uv run scripts/build_lci.py --library <process-library> --out <dir> --version 0.
 
 `<dir>/lci/` is replaced; nothing else in `<dir>` is touched. Mappings come from
 `<library>/lci/mappings.yaml`, else the process library's own, plus each
-`<library>/processes/<id>/lca/mappings.yaml`. `--strict` fails on warnings too, except a public process's
+`<library>/processes/<id>/lca/mappings.yaml`, and the open background activities from
+`lci/open/*.yaml` beside the mappings. `--strict` fails on warnings too, except a public process's
 benchmark gap, and not on mapping gaps (ADR 0026). Two runs on the same input are
 byte-identical (the workbook's document dates and zip entry dates are fixed; the JSON-LD zip has
 sorted entries, fixed dates and no `lastChange` stamps).

@@ -265,12 +265,16 @@ def entries(
     markets: list | None = None,
     market_entries: list[dict] | None = None,
     default: bool = True,
+    open_activities: list | None = None,
 ) -> list[dict]:
     """The ``activities`` of ``datapackage.json``, sorted by code (see the module docstring).
     *markets* are the exported market activities, *market_entries* datapackage.json's
-    ``markets`` (every market with its status, suppliers, facts and sources)."""
+    ``markets`` (every market with its status, suppliers, facts and sources); *open_activities*
+    the open background activities of the open variant (ADR 0052, kind ``open``, with their data
+    quality)."""
     markets = list(markets or [])
-    codes = {_identity(a.exchanges[0]): a.row["code"] for a in [*activities, *proxies, *markets]}
+    open_activities = list(open_activities or [])
+    codes = {_identity(a.exchanges[0]): a.row["code"] for a in [*activities, *proxies, *markets, *open_activities]}
     datasets = {(p.pid, d.data["id"]): (p, d) for p in processes for d in p.datasets}
     out: list[dict] = []
     gaps_of: dict[str, int] = {a.row["code"]: a.metadata.get("atlas gaps", 0) for a in activities}
@@ -374,6 +378,31 @@ def entries(
                 "preliminary": any(gaps_of.get(c, 0) > 0 for c in providers),
                 "gaps": 0,
                 "estimated": estimate is not None,
+            }
+        )
+    for activity in open_activities:
+        row = activity.row
+        out.append(
+            {
+                "code": row["code"],
+                "kind": "open",
+                "process": None,
+                "name": row["name"],
+                "reference_product": row["reference product"],
+                "unit": row["unit"],
+                "location": row["location"],
+                "description": activity.comment.splitlines()[0],
+                "system_model": {"id": model, "label": model_label},
+                "reference_exchange": {"key": None, "amount": 1, "unit": row["unit"]},
+                "exchanges": [_exchange(e, {"title": e.get("atlas key", ""), "provenance": "given", "source": e.get("comment", "")}, db_name, codes) for e in activity.exchanges[1:]],
+                "closure": {"status": "not-assessed", "reason": f"an open background activity ({row['file']}), not a dataset"},
+                "data_quality": row["data_quality"],
+                "citation": {"text": f"{row['name']}, {row['location']}, ChemE-as-Code Process Atlas LCI database {version}, activity {row['code']}. {database_citation(version)}", "authors": [], "doi": None},
+                "downloads": _downloads(resources, row["code"], model=model, default=default),
+                "publication": "public",
+                "preliminary": any(e.get("atlas gap") for e in activity.exchanges[1:]),
+                "gaps": sum(1 for e in activity.exchanges[1:] if e.get("atlas gap")),
+                "estimated": False,
             }
         )
     by_market = {m["code"]: m for m in market_entries or []}

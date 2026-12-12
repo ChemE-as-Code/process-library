@@ -33,6 +33,12 @@ Atlas fields in the workbook steer it:
 
 The report also names the database's system model (``atlas system model``) and the version
 of the methodology it was built under.
+
+The open background variant (``cheme-as-code-atlas-<version>-open``, the database metadata
+``atlas background profile: open``, process-library ADR 0052) links every input inside itself:
+it is installed with no background database, against the biosphere only. An exchange to an open
+background activity that follows the site (``atlas open fallback``) takes the activity's version
+at *location*, else the stated fallback location, with a warning in the report.
 """
 
 from __future__ import annotations
@@ -90,6 +96,7 @@ class InstallReport:
 
     database: str
     source: str
+    #: "" for the open background variant, which links no background (ADR 0052)
     background: str
     biosphere: str
     location: str
@@ -149,7 +156,8 @@ class InstallReport:
             kinds[link.kind] = kinds.get(link.kind, 0) + 1
         lines = [
             f"{self.database}: {self.activities} activities, {self.exchanges} exchanges from {self.source}",
-            f"background {self.background!r}, biosphere {self.biosphere!r}, site location {self.location}"
+            (f"background {self.background!r}" if self.background else "no background (the open background variant, ADR 0052)")
+            + f", biosphere {self.biosphere!r}, site location {self.location}"
             + (" (the workbook's default: pass location=...)" if self.location_is_default else ""),
             f"system model: {SYSTEM_MODELS.get(self.system_model, self.system_model or 'not recorded')}"
             + (f" ({self.system_model})" if self.system_model in SYSTEM_MODELS else "")
@@ -240,6 +248,43 @@ def _link_by_uuid(bd, importer, bio: str, report: InstallReport) -> None:
                 report.biosphere_by_uuid += 1
 
 
+def _open_profile(meta: dict, background: str | None, expect: dict[str, str] | None) -> str | None:
+    """The background database to link: *background*, or None for the open background variant
+    (``atlas background profile: open``, ADR 0052), which links no background. An open database
+    refuses another background than the untouched default, and *expect*; a database linked by
+    name refuses None."""
+    if str(meta.get("atlas background profile") or "") == "open":
+        if background not in (None, DEFAULT_BACKGROUND) or any((expect or {}).values()):
+            raise ValueError(
+                "this is the open background variant of the Atlas database (ADR 0052): it links no background database, "
+                "only the biosphere; call install() without background and expect"
+            )
+        return None
+    if background is None:
+        raise ValueError("this database links its background by name: pass background=<your background database> (or install the -open variant)")
+    return background
+
+
+def _site_version(exc: dict, location: str, codes: set[str], report: InstallReport) -> None:
+    """An exchange to an open background activity that follows the site (ADR 0052): the
+    activity's version at the install *location* (code ``open:<id>:<location>`` among *codes*),
+    else its stated fallback (``atlas open fallback``), with a warning in the report."""
+    fallback = exc.get("atlas open fallback")
+    code = str(exc.get("atlas code") or "")
+    if not fallback or not code.startswith("open:"):
+        return
+    base = code.rsplit(":", 1)[0]
+    if f"{base}:{location}" in codes:
+        chosen = location
+    else:
+        chosen = str(fallback)
+        warning = f"{base} has no version for the site location {location}: its fallback {chosen} is used (open background, ADR 0052)"
+        if warning not in report.warnings:
+            report.warnings.append(warning)
+    exc["location"] = chosen
+    exc["atlas code"] = f"{base}:{chosen}"
+
+
 def _check_background(bd, background: str, biosphere: str | None, expect: dict[str, str] | None) -> str:
     """Check *background* against *expect*; return the biosphere database's name."""
     if background not in bd.databases:
@@ -259,13 +304,14 @@ def _check_background(bd, background: str, biosphere: str | None, expect: dict[s
     return bio
 
 
-def _link_external(bd, importer, background: str, bio: str, report: InstallReport) -> None:
+def _link_external(bd, importer, background: str | None, bio: str, report: InstallReport) -> None:
     """Link the biosphere (UUID first, then name, categories, unit) and the background (name,
-    reference product, unit, location); flip the sign of a link to a treatment activity; count
-    and list what stays unlinked."""
+    reference product, unit, location; none for the open variant); flip the sign of a link to a
+    treatment activity; count and list what stays unlinked."""
     _link_by_uuid(bd, importer, bio, report)
     importer.match_database(bio, fields=BIOSPHERE_FIELDS, edge_kinds=["biosphere"])
-    importer.match_database(background, fields=TECHNOSPHERE_FIELDS, edge_kinds=["technosphere"])
+    if background is not None:
+        importer.match_database(background, fields=TECHNOSPHERE_FIELDS, edge_kinds=["technosphere"])
 
     for ds in importer.data:
         report.activities += 1
@@ -288,8 +334,10 @@ def _link_external(bd, importer, background: str, bio: str, report: InstallRepor
     report.biosphere_by_name -= report.biosphere_by_uuid  # counted above: every linked biosphere exchange
 
 
-def _check_system_model(bd, background: str, report: InstallReport) -> None:
+def _check_system_model(bd, background: str | None, report: InstallReport) -> None:
     """Warn when the background records another system model than the Atlas database's."""
+    if background is None:
+        return
     theirs = str(bd.databases[background].get("system_model") or "")
     if theirs and report.system_model and _plain(report.system_model) not in _plain(theirs):
         report.warnings.append(f"background {background!r} records system model {theirs!r}; the Atlas database is {report.system_model!r}: do not mix them in one study")
@@ -301,7 +349,7 @@ def _label(ds: dict) -> str:
 
 def install(
     path_or_version: str | Path,
-    background: str = DEFAULT_BACKGROUND,
+    background: str | None = DEFAULT_BACKGROUND,
     biosphere: str | None = None,
     location: str | None = None,
     prefer_atlas: bool | str = True,
@@ -327,7 +375,10 @@ def install(
     ``False`` keeps the background. *pin* names single inputs that go to the plant while the
     rest go to the market: a consuming activity's code, or ``"<code>/<atlas key>"`` for one of
     its inputs. The report lists every Atlas-to-Atlas link with the build's compatibility check
-    and the supply chains (``report.chains()``)."""
+    and the supply chains (``report.chains()``).
+
+    The open background variant (``-open``, ADR 0052) is installed with no background: leave
+    *background* and *expect* out; it links inside itself and to the biosphere only."""
     import bw2data as bd
     import bw2io as bi
     from bw2io.strategies import link_iterable_by_fields
@@ -336,18 +387,19 @@ def install(
     if mode not in (None, *PREFER):
         raise ValueError(f"prefer_atlas: {prefer_atlas!r} is not True, False, 'market' or 'plant'")
     path = resolve(path_or_version)
-    bio = _check_background(bd, background, biosphere, expect)
-
     importer = bi.ExcelImporter(str(path))
+    background = _open_profile(importer.metadata, background, expect)
+    bio = _check_background(bd, background, biosphere, expect) if background is not None else _biosphere(bd, biosphere)
     name = importer.db_name
     if name in bd.databases and not overwrite:
         raise ValueError(f"database {name!r} exists in project {bd.projects.current!r}; pass overwrite=True to replace it")
     default_site = str(importer.metadata.get("atlas default site location") or "GLO")
     report = InstallReport(
-        name, str(path), background, bio, location or default_site, location is None, prefer_atlas, verified=any((expect or {}).values()),
+        name, str(path), background or "", bio, location or default_site, location is None, prefer_atlas, verified=any((expect or {}).values()),
         system_model=str(importer.metadata.get("atlas system model") or ""), methodology_version=str(importer.metadata.get("atlas methodology version") or ""),
     )
     _check_system_model(bd, background, report)
+    codes = {str(ds.get("code") or "") for ds in importer.data}
 
     pins, used = set(pin), set()
     for ds in importer.data:
@@ -360,6 +412,7 @@ def install(
                 exc["pedigree"] = dict(zip(PEDIGREE_KEYS, scores, strict=True))
             if exc.get("atlas location rule") == "site":
                 exc["location"] = report.location
+                _site_version(exc, report.location, codes, report)
             if exc.get("type") == "production":
                 continue
             # a market's supplier, link.dataset (an exchange on an Atlas proxy that names an Atlas
@@ -392,7 +445,7 @@ def install(
 
     if name in bd.databases:
         del bd.databases[name]
-    importer.metadata.update({"atlas background": background, "atlas biosphere": bio, "atlas site location": report.location, "atlas prefer_atlas": prefer_atlas})
+    importer.metadata.update({"atlas background": background or "", "atlas biosphere": bio, "atlas site location": report.location, "atlas prefer_atlas": prefer_atlas})
     importer.write_database(activate_parameters=False)
     report.written = True
     return report

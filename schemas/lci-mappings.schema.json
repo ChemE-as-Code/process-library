@@ -135,8 +135,10 @@
       "additionalProperties": false,
       "required": ["source"],
       "oneOf": [{"required": ["activity"]}, {"required": ["proxy"]}],
+      "not": {"required": ["proxy", "open"]},
       "properties": {
         "activity": {"$ref": "#/$defs/activity"},
+        "open": {"$ref": "#/$defs/open_target"},
         "proxy": {"$ref": "#/$defs/id", "description": "Id of an entry in `proxies`."},
         "treatment": {"type": "boolean", "description": "true: a treatment or disposal service (wastewater treatment, heat rejected to cooling water, landfill) that takes a plant's outputs. A dataset's output links only to such an entry or a cut-off exclusion, never to a supply (ADR 0042): an override or link.factor that names a supply for an output is an error, an inventory key that does is a reported gap."},
         "carrier": {
@@ -249,6 +251,23 @@
         {"if": {"properties": {"basis": {"const": "non-mass"}}, "required": ["basis"]}, "then": {"required": ["basis_reason"]}},
         {"if": {"not": {"required": ["basis"]}}, "then": {"properties": {"inputs": {"items": {"not": {"anyOf": [{"required": ["dataset"]}, {"required": ["content"]}]}}}}}}
       ]
+    },
+    "open_target": {
+      "description": "ADR 0052: what this entry links to in the open background variant (build_lci.py --background open), in place of the licensed background activity named by `activity`: an Atlas activity (`atlas`: the market of the chemical or chemical/grade as prefer_atlas picks it, else its plant; or an explicit `dataset`, with a `content` when the entry counts one component of that product), an Atlas proxy of `proxies` (`proxy`), or an open background activity of lci/open/*.yaml (`activity`, its id; `fallback` names the location used when an entry with `location: site` is installed at a site the activity has no version for). The target becomes the exchange's link at build time, inside the one database. Ignored by the default build. An entry that is a unit proxy (`proxy:`) has none: its inputs resolve under the open profile.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source"],
+      "oneOf": [{"required": ["atlas"]}, {"required": ["dataset"]}, {"required": ["proxy"]}, {"required": ["activity"]}],
+      "dependentRequired": {"content": ["dataset"], "fallback": ["activity"]},
+      "properties": {
+        "atlas": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+(-[a-z0-9]+)*)?$", "description": "A registry slug, or <slug>/<grade>: the Atlas market of it (markets.choose at the entry's location, else GLO, RER), else its first producer, as install(prefer_atlas=True) picks."},
+        "dataset": {"$ref": "#/$defs/dataset_ref", "description": "An Atlas dataset's product, chosen by a curator (as an exchange override's `dataset`)."},
+        "content": {"$ref": "#/$defs/content", "description": "ADR 0043: the entry counts this component of the `dataset` product (kg of the component); the link takes 1/fraction kg of the product, checked against the product's stated composition."},
+        "proxy": {"$ref": "#/$defs/id", "description": "An Atlas proxy of `proxies` (a screening, unit or ADR 0039 estimate proxy) in the entry's unit; its inputs resolve under the open profile."},
+        "activity": {"$ref": "#/$defs/id", "description": "An open background activity's id (lci/open/*.yaml, schemas/lci-open-background.schema.json)."},
+        "fallback": {"type": "string", "minLength": 2, "description": "With `activity` on an entry with `location: site`: the location of the open activity taken when it has no version at the install site (the install report warns). Required there."},
+        "source": {"type": "string", "minLength": 3, "description": "Why this target stands for the entry (unit, grade and boundary as checked)."}
+      }
     },
     "content": {
       "description": "One component of a library product that is a mixture: its key in the product's stated composition (`composition.fractions` of the product exchange) and its mass fraction there (ADR 0039 for a proxy input, ADR 0043 for an exchange override).",
