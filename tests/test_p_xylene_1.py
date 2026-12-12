@@ -1,0 +1,193 @@
+"""p-xylene-1 (coverage rank 168): the folder's stated numbers against its own flowsheet.
+
+Fast and without core or DWSIM: the flowsheet's streams (simulated by DWSIM through
+`cheme process simulate --fill`) are read as YAML, and the statements the folder makes in
+DESIGN.md, process.yaml and lca/ are checked against them:
+
+- the feed is btx-1's mixed-xylenes stream, and the products meet the stated grades;
+- the specific consumptions and yields stated in process.yaml and DESIGN.md follow from the
+  streams; the plant's mass balance closes as stated;
+- the hydrogen loop is at the stated H2/hydrocarbon ratio and the adsorber at the stated
+  desorbent/feed ratio;
+- the LCI allocates by energy, links btx-1 and hydrogen-1 and keeps the desorbent a gap;
+- the consumers terephthalic-acid-1 and phthalic-anhydride-1 link to this dataset;
+- the registry, coverage, benchmarks and REFERENCE.md name the entry; it is public with
+  CC-BY-4.0 and requires cheme-as-code 1.17.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+import yaml
+
+KIT = Path(__file__).resolve().parents[1]
+PROCESS = KIT / "processes" / "p-xylene-1"
+DATASET = "processes/p-xylene-1/lca/dataset.yaml"
+AROMATICS = ("BZ", "TOL", "EB", "PX", "MX", "OX", "C9A", "PDEB")
+
+
+def _load(rel: str, root: Path = PROCESS) -> dict:
+    return yaml.safe_load((root / rel).read_text(encoding="utf-8"))
+
+
+def _text(rel: str) -> str:
+    return " ".join((PROCESS / rel).read_text(encoding="utf-8").split())
+
+
+@pytest.fixture(scope="module")
+def mw() -> dict[str, float]:
+    return {c["id"]: c["molar_mass"] for c in _load("process/materials.yaml")["components"]}
+
+
+@pytest.fixture(scope="module")
+def sheet() -> dict:
+    return _load("process/flowsheet.yaml")
+
+
+@pytest.fixture(scope="module")
+def streams(sheet) -> dict[str, dict]:
+    return {s["id"]: s["state"]["design"] for s in sheet["streams"] if "state" in s}
+
+
+def _kg(state: dict, mw: dict) -> dict[str, float]:
+    comp = state["composition"]
+    x = {c: v for c, v in comp["values"].items() if v > 0}
+    flow = state["flow"]["value"]
+    if comp["basis"] == "mole_fraction":
+        total = sum(v * mw[c] for c, v in x.items())
+        return {c: flow * v * mw[c] / total for c, v in x.items()}
+    return {c: flow * v for c, v in x.items()}
+
+
+def _kmol(state: dict, mw: dict) -> dict[str, float]:
+    return {c: v / mw[c] for c, v in _kg(state, mw).items()}
+
+
+def _flow(streams, sid: str) -> float:
+    return streams[sid]["flow"]["value"]
+
+
+def _wt(streams, mw, sid: str, comp: str) -> float:
+    return _kg(streams[sid], mw)[comp] / _flow(streams, sid)
+
+
+def test_feed_is_btx1_xylenes(streams, mw):
+    """D-002, D-003: S1 is btx-1's S32 (its dataset's product:XYLENES), split by the registry."""
+    btx = _load("processes/btx-1/process/flowsheet.yaml", KIT)
+    s32 = next(s for s in btx["streams"] if s["id"] == "S32")["state"]["design"]
+    assert _flow(streams, "S1") == pytest.approx(s32["flow"]["value"], rel=1e-4)
+    assert streams["S1"]["flow"]["provenance"] == "given"
+    c8 = sum(_wt(streams, mw, "S1", c) for c in ("EB", "PX", "MX", "OX"))
+    assert c8 == pytest.approx(0.99858, abs=2e-4)
+    assert _wt(streams, mw, "S1", "EB") / c8 == pytest.approx(0.255, abs=1e-3)
+
+
+def test_product_grades(streams, mw):
+    """D-007: p-xylene at least 99.7 wt%, o-xylene at least 98 wt%, benzene 99.9 wt%."""
+    assert _wt(streams, mw, "S17", "PX") >= 0.997
+    assert _wt(streams, mw, "S17", "PX") == pytest.approx(0.9976, abs=2e-4)
+    assert _wt(streams, mw, "S6", "OX") >= 0.98
+    assert _wt(streams, mw, "S6", "OX") == pytest.approx(0.9929, abs=5e-4)
+    assert _wt(streams, mw, "S55", "BZ") == pytest.approx(0.9991, abs=5e-4)
+
+
+@pytest.mark.parametrize(("sid", "per_kg"), [
+    ("S1", 2.01), ("S31", 0.0259), ("S6", 0.429), ("S55", 0.367),
+])
+def test_specific_consumptions_as_stated(streams, sid, per_kg):
+    """process.yaml and DESIGN.md: per kg of p-xylene (S17)."""
+    assert _flow(streams, sid) / _flow(streams, "S17") == pytest.approx(per_kg, rel=0.01)
+
+
+def test_rates_and_xylene_yield(streams, mw):
+    """process.yaml: 11.6 t/h p-xylene, 5.0 t/h o-xylene; 95 % of the fresh xylenes."""
+    assert _flow(streams, "S17") == pytest.approx(11578, rel=2e-3)
+    assert _flow(streams, "S6") == pytest.approx(4963, rel=2e-3)
+    fresh = sum(_kg(streams["S1"], mw)[c] for c in ("PX", "MX", "OX"))
+    made = _kg(streams["S17"], mw)["PX"] + _kg(streams["S6"], mw)["OX"]
+    assert made / fresh == pytest.approx(0.952, abs=0.003)
+
+
+def test_plant_mass_balance_as_stated(streams):
+    """D-011 and process.yaml: the plant closes within 8 kg/h (0.04 %)."""
+    feeds = sum(_flow(streams, s) for s in ("S1", "S31", "S24"))
+    products = sum(_flow(streams, s) for s in ("S17", "S6", "S55", "S57", "S8", "S42", "S50"))
+    assert abs(products - feeds) < 10.0
+    assert abs(products - feeds) / feeds < 5e-4
+
+
+def test_hydrogen_loop(streams, mw):
+    """D-004: H2/hydrocarbon about 4.2 at the reactor inlet; 37 % of the make-up consumed."""
+    n = _kmol(streams["S35"], mw)
+    assert n["H2"] / sum(n.get(c, 0.0) for c in AROMATICS) == pytest.approx(4.2, abs=0.1)
+    consumed = (_kmol(streams["S35"], mw)["EB"] - _kmol(streams["S36"], mw)["EB"]) * mw["H2"]
+    assert consumed / _flow(streams, "S31") == pytest.approx(0.37, abs=0.01)
+    assert consumed / _kmol(streams["S35"], mw)["EB"] / mw["H2"] == pytest.approx(0.75, abs=1e-3)
+
+
+def test_desorbent_ratio_and_drum(streams):
+    """D-006: desorbent/feed 1.19 by mass at the adsorber; the drum's make-up balances it."""
+    assert _flow(streams, "S12") / _flow(streams, "S11") == pytest.approx(1.19, abs=0.01)
+    assert _flow(streams, "S23") + _flow(streams, "S24") == pytest.approx(_flow(streams, "S12"), abs=1.5)
+
+
+def test_lci_energy_allocation_and_links():
+    """D-013: energy allocation, mass compared; btx-1 and hydrogen-1 linked, desorbent a gap."""
+    lca = _load("lca/lca.yaml")
+    assert lca["functional_unit"]["product"] == "PX"
+    assert lca["allocation"]["method"] == "energy"
+    assert set(lca["allocation"]["coproducts"]) == {"PX", "OX", "BZ", "TOL", "HEAVY", "FUELGAS"}
+    assert "deviation" in lca["allocation"]
+    maps = _load("lca/mappings.yaml")["exchanges"]
+    assert maps["feed:XYLF"]["dataset"] == {"path": "processes/btx-1/lca/dataset.yaml", "product": "product:XYLENES"}
+    assert maps["feed:H2MU"]["dataset"] == {"path": "processes/hydrogen-1/lca/dataset.yaml", "product": "product:H2"}
+    assert "feed:DESMU" not in maps
+    assert "feed:DESMU" in (PROCESS / "lca" / "gaps.csv").read_text(encoding="utf-8")
+    assert "energy (PX 48.0%" in (PROCESS / "lca" / "results.md").read_text(encoding="utf-8")
+    assert _load("process.yaml")["lca"]["source"] == "auto"
+
+
+def test_consumers_link_this_dataset():
+    """D-014: terephthalic-acid-1 takes p-xylene, phthalic-anhydride-1 o-xylene from here."""
+    tpa = _load("processes/terephthalic-acid-1/lca/mappings.yaml", KIT)["exchanges"]["feed:PX"]
+    assert tpa["dataset"] == {"path": DATASET, "product": "product:PX"}
+    pa = _load("processes/phthalic-anhydride-1/lca/mappings.yaml", KIT)["exchanges"]["feed:OX"]
+    assert pa["dataset"] == {"path": DATASET, "product": "product:OX"}
+    keys = {e["key"] for e in _load("lca/dataset.yaml")["exchanges"]}
+    assert {"product:PX", "product:OX"} <= keys
+
+
+def test_registry_coverage_benchmarks_and_reference():
+    chems = {c["slug"] for c in _load("chemicals/chemicals.yaml", KIT)["chemicals"]}
+    assert {"p-xylene", "o-xylene", "xylenes", "1-4-diethylbenzene", "ethane", "heavy-aromatics"} <= chems
+    cov = _load("coverage.yaml", KIT)["entries"]
+    entry = next(e for e in cov if e["id"] == "p-xylene")
+    assert entry["covered_by"][0]["process"] == "p-xylene-1"
+    bench = (KIT / "benchmarks" / "aromatics.yaml").read_text(encoding="utf-8")
+    assert "process: p-xylene-1" in bench
+    assert "[`p-xylene-1`](processes/p-xylene-1/)" in (KIT / "REFERENCE.md").read_text(encoding="utf-8")
+
+
+def test_public_and_core_pin():
+    proc = _load("process.yaml")
+    assert proc["publication"] == {"status": "public", "license": "CC-BY-4.0"}
+    assert proc["maturity"] == "concept"
+    assert re.search(r"requires: cheme-as-code>=1\.17", (PROCESS / "plant.yaml").read_text(encoding="utf-8"))
+
+
+def test_route_choice_recorded():
+    """D-006: adsorption chosen over crystallisation, with the reason."""
+    design = _text("DESIGN.md")
+    assert "p-Xylene recovery: simulated-moving-bed adsorption, not crystallisation" in design
+    assert "72 %" in design and "99 %" in design
+
+
+def test_text_files_are_lf():
+    crlf = [p.relative_to(PROCESS).as_posix() for p in PROCESS.rglob("*")
+            if p.is_file() and ".claude" not in p.parts and "build" not in p.parts
+            and p.suffix in {".yaml", ".md", ".py", ".csv", ".json", ".xml"}
+            and b"\r\n" in p.read_bytes()]
+    assert crlf == []

@@ -1,4 +1,4 @@
-# Benchmarks of aromatics: cumene, BTX extraction and linear alkylbenzene. Schema: schemas/benchmarks.schema.json;
+# Benchmarks of aromatics: cumene, BTX extraction, linear alkylbenzene and the xylene loop. Schema: schemas/benchmarks.schema.json;
 # rules: docs/benchmarks.md. Ranges are facts from the cited source, in our own form.
 #
 # btx-1: since the Tier 2 upgrade (process-library#633) its energy is calculated from the
@@ -135,6 +135,37 @@ kpis:
           kind: peer-reviewed
           accessed: "2026-12-10"
 
+  xylene-loop-total-energy:
+    title: Electricity, steam and fired heat per t of p-xylene and o-xylene from a xylene loop
+    unit: kWh/t
+    references:
+      - id: bref-lvoc-xylene-units-energy
+        range: [1757, 2854]
+        basis: unallocated
+        note: "The source's total for xylene units (BB3: xylene fractionation and clay treatment, p-xylene recovery, xylene isomerisation), per tonne of product; reading the product as the p-xylene and o-xylene made is ours. The BREF notes that only a few operators reported and that configurations differ widely. Independent of p-xylene-1, whose energy is calculated from its flowsheet."
+        conditions: {technology: "xylene fractionation, p-xylene recovery (adsorption or crystallisation) and xylene isomerisation (BB3)", region: EU, year: 2012}
+        source:
+          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: Table 4.3, p. 217
+          kind: bref
+          accessed: "2026-12-12"
+  xylene-loop-electricity:
+    title: Electricity per t of p-xylene and o-xylene from a xylene loop
+    unit: kWh/t
+    references:
+      - id: bref-lvoc-xylene-units-electricity
+        range: [292, 320]
+        basis: unallocated
+        note: "The source's electrical energy for xylene units (BB3), per tonne of product; reading the product as the p-xylene and o-xylene made is ours. Independent of p-xylene-1."
+        conditions: {technology: "xylene fractionation, p-xylene recovery and xylene isomerisation (BB3)", region: EU, year: 2012}
+        source:
+          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: Table 4.3, p. 217
+          kind: bref
+          accessed: "2026-12-12"
+
 datasets:
   # The flowsheet-derived dataset since 2026-11-03 (processes/cumene-1 DESIGN.md D-013); it
   # replaces the pilot's Tier 0 dataset cumene-zeolite-alkylation.
@@ -174,3 +205,18 @@ datasets:
       lab-paraffin-consumption: {expression: feed:PAR / product:LAB, per: product:LAB, reference: shokri-2022-lab-detal-paraffin, out_of_range_reason: "0.784 against the review's 0.78: the design uses a C12 surrogate (LAB 246 kg/kmol against about 240 for a C10-C13 product) and an ASSUMED 8 % heavy alkylate (D-004, D-010, D-016)"}
       lab-benzene-consumption: {expression: feed:BZF / product:LAB, per: product:LAB, reference: shokri-2022-lab-detal-benzene, out_of_range_reason: "0.333 against the review's 0.33: the C12 surrogate's higher molar mass lowers benzene per kg of LAB, the ASSUMED dialkylate raises it (D-004, D-016)"}
       lab-specific-electricity: {expression: feed:POWER / product:LAB, per: product:LAB, reference: shokri-2022-lab-detal-electricity, out_of_range_reason: "208 kWh/t against the review's 281: the flowsheet counts the recycle compressor and two feed pumps only; vacuum, reflux and transfer pumps, air coolers and the adsorber's desorbent loop are not counted (D-012, open item O-05)"}
+  # processes/p-xylene-1 DESIGN.md D-012, D-013: the flowsheet-derived dataset (DWSIM balance).
+  # The BREF's BB3 ranges cover the same three steps; the design has no heat integration and
+  # counts only the pumps and the recycle compressor as power, so both KPIs sit outside.
+  - process: p-xylene-1
+    dataset: para-xylene-and-ortho-xylene-from-mixed-xylenes-xylene-loop-with-adsorptive-separation-and-isomerisation
+    conditions: {technology: "xylene splitter and o-xylene column, simulated-moving-bed adsorption with p-diethylbenzene desorbent, isomerisation with ethylbenzene dealkylation; no heat integration", basis: conceptual design (flowsheet solved by DWSIM)}
+    kpis:
+      xylene-loop-total-energy:
+        expression: (feed:POWER + feed:FUEL + feed:HPS + feed:MPS + feed:LPS) / (product:PX + product:OX)
+        reference: bref-lvoc-xylene-units-energy
+        out_of_range_reason: "About 3200 kWh/t against the BREF's 1757 to 2854: every reboiler is on steam and every condenser on cooling water (p-xylene-1 D-012); real loops reboil the extract and raffinate columns with the splitter overhead (21.5 MW rejected here), which would bring the steam well inside the range."
+      xylene-loop-electricity:
+        expression: feed:POWER / (product:PX + product:OX)
+        reference: bref-lvoc-xylene-units-electricity
+        out_of_range_reason: "About 47 kWh/t against the BREF's 292 to 320: the flowsheet counts the recycle compressor and three pumps only; the adsorber's pump-around and rotary valve, reflux and bottoms pumps, air coolers and the heater's fans are a cut-off without an amount (p-xylene-1 D-010, lca/lca.yaml)."
