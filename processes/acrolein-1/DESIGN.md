@@ -30,6 +30,8 @@ from them. Facts are restated in our own words; no table, figure or text is copi
 | SRC-9 | `chemicals` 1.5.2 and `thermo` 0.6.1 (Bell et al.), through `cheme chemistry thermo` and their Python API | ideal-gas formation data, critical constants, liquid heat capacities, heats of vaporisation, IAPWS-95 water | used | materials.yaml data; heats of reaction; script duties and saturation checks (ADR 0037: single values with the package and method named) |
 | SRC-10 | (withdrawn: Szargut's element exergies served the exergy allocation of the steam export, which D-015 removed) | - | - | - |
 | SRC-11 | Ullmann's Encyclopedia, "Acrolein and Methacrolein"; Kirk-Othmer, "Acrolein and derivatives" | - | **not read** (licensed; clean-room build) | pointers only |
+| SRC-12 | Directive 2010/75/EU on industrial emissions (Industrial Emissions Directive), Article 50, https://www.legislation.gov.uk/eudr/2010/75/article/50 (the EUR-Lex page returned no content to the automated fetch) | Art. 50(2), 50(3) | read (2026-12-12) | waste incineration: gas at least 850 C for at least two seconds after the last injection of combustion air, 1100 C for hazardous waste with more than 1 % halogenated organics (as chlorine); auxiliary burners, fired with gas among other fuels, keep that temperature (D-016) |
+| SRC-13 | US 40 CFR 264.343(a)(1), hazardous waste incinerator performance standards, https://www.law.cornell.edu/cfr/text/40/264.343 | (a)(1) | read (2026-12-12) | destruction and removal efficiency of 99.99 % for each principal organic hazardous constituent, taken as the incinerator's destruction (D-016) |
 
 Library entries reused: acrylic-acid-1 (propylene oxidation, reactor cooling, the conventions
 of its lca/), aniline-1 (a reactor's steam let down to the plant's reboilers, D-015),
@@ -42,10 +44,11 @@ the route the issue names and the one industry uses: propylene, air, steam and r
 off-gas to a salt-cooled multitubular fixed-bed reactor that raises HP steam; cooling and acid
 quench; absorption of the acrolein in water; desorption and rectification; the off-gas partly
 recycled as the inert diluent and partly burnt in a regenerative thermal oxidiser (SRC-1,
-SRC-4, SRC-5, SRC-6). Boundary: propylene, air, process steam, LP steam (make-up, D-015), power
-and cooling water in; acrolein product, acid water, lean-water purge and flue gas out. Inhibited acrolein
-storage and loading are outside (D-013); the acid-water incinerator and the wastewater plant are
-outside (LCI treatments, D-014).
+SRC-4, SRC-5, SRC-6). Boundary: propylene, air, process steam, LP steam (make-up, D-015), natural
+gas for the acid-water incinerator (D-016), power and cooling water in; acrolein product,
+lean-water purge and the two flue gases out. Inhibited acrolein storage and loading are outside
+(D-013); the wastewater plant is outside (an LCI treatment, D-014). The acid-water incinerator
+X-502 is inside since D-016 (first drafted as an outside LCI treatment).
 Rejected: the historical condensation of acetaldehyde with formaldehyde (not practised at scale,
 no open plant data read); glycerol dehydration (a bio-based variant, a separate entry if
 wanted); integration with a downstream MMP plant that takes the crude acrolein gas directly
@@ -113,10 +116,8 @@ for acrylic acid, and 530 kg/h (about 4 kt/a, 5 % of the propylene converted) in
 aqueous stream is too little for a recovery train of its own: an extraction and a dehydration
 train like acrylic-acid-1's for 4 % of that plant's 100 kt/a. Named variant, not modelled:
 on a site with an acrylic acid plant the acid water goes to that plant's recovery instead, which
-removes most of the incineration load and makes the acrylic acid a co-product. The acid water's
-incineration stays an LCI gap: the library has no treatment entry for aqueous organic waste
-(lci/mappings.yaml has none, waste-incineration-1 burns municipal solid waste and no process links
-it), D-014.
+removes most of the incineration load and makes the acrylic acid a co-product. The acid water is
+burnt in the plant's own liquid-waste incinerator X-502 (D-016); it was first left as an LCI gap.
 Rejected: no quench (the acids would go to the absorber and the lean-water loop).
 
 ## D-007 Acrolein absorption and the off-gas split (2026-12-12)
@@ -164,7 +165,7 @@ continuous destruction route for a toxic vent).
 Decision: the reboilers heated at the LP level, 450 kPa(a) (420.8 K saturated): the reactor's
 HP steam (2500 kPa(a), 497.1 K, IAPWS-95) let down, with LP steam from the site as the make-up
 (D-015); cooling water 25/35 C; electric drives for the air compressor (isentropic 0.80, motor
-0.95), the recycle blower (0.75, 0.95) and the pumps; all ASSUMED levels as acrylic-acid-1.
+0.95), the recycle blower (0.75, 0.95), the incinerator's air fan (0.70, 0.95, D-016) and the pumps; all ASSUMED levels as acrylic-acid-1.
 Duties (kW), from the flowsheet's design case:
 
 | stream | duty | kW | from |
@@ -181,17 +182,26 @@ Duties (kW), from the flowsheet's design case:
 | Q10 | acrolein column condenser C-402 | 4770.1 | scripts/acrolein_balance.py |
 | Q11 | water-loop pumps | 117.1 | scripts/acrolein_balance.py |
 | Q12 | acrolein column reboiler C-402, LP steam make-up from the site | 1070.3 | scripts/acrolein_balance.py |
+| Q13 | combustion air fan K-501 of the incinerator X-502, electric | 53.6 | DWSIM |
 
-Per kg of product: power 0.177 kWh, reboiler heat 1.83 kWh (6.6 MJ), of it LP steam imported
+Per kg of product: power 0.184 kWh (0.177 before the incinerator's fan, D-016), reboiler heat 1.83 kWh (6.6 MJ), of it LP steam imported
 0.143 kWh (0.51 MJ, about 0.24 kg) and the reactor's own steam 1.69 kWh; cooling water 3.06 kWh;
-diluent steam 0.426 kg. No steam is exported (D-015).
+diluent steam 0.426 kg; natural gas 0.0538 kg (D-016). No steam is exported (D-015).
 
 ## D-011 Polymerisation inhibitor (2026-12-12)
 Decision: hydroquinone is the inhibitor, dosed to the quench circulation, the rectifier reflux
 and bought as a consumable: 0.15 wt% of the product (90 t/a), ASSUMED inside the 0.1 to 0.25 %
 hydroquinone typically used to stabilise commercial acrolein (SRC-6, section 1.1.4, read in the
 original), ASSUMED to cover the column dosing as well. No library entry makes hydroquinone and
-no shared technosphere entry fits it: an LCI gap (D-014). It is not a flowsheet component (its mass is below the balance tolerance); it is
+no shared technosphere entry fits it: an LCI gap (D-014). An ADR 0039 estimate proxy was checked
+(2026-12-12) and rejected: such a proxy is a list of library inputs on a mass basis summing to
+1 kg per kg (stoichiometric) and has no outputs, so it cannot carry a co-product, and ADR 0039
+leaves proxies with co-products undecided. Every open route has one: the diisopropylbenzene
+(Hock) route from benzene and propylene (hda-1 or btx-1, propylene-pdh-1) with oxygen yields
+about 1.05 kg of acetone per kg of hydroquinone (2.05 kg of reactants per kg), and the phenol
+route with hydrogen peroxide yields catechol and water. Charging all the inputs to hydroquinone
+would double-count the acetone's burden, and splitting them inside the proxy is an allocation
+ADR 0039 does not provide (it would need an ADR). The gap is small: 1.5 g per kg of product. It is not a flowsheet component (its mass is below the balance tolerance); it is
 taken to leave with the product, so the consumable has no disposal. lca/lca.yaml consumable
 hydroquinone-inhibitor.
 
@@ -245,20 +255,27 @@ GHS classes as PubChem aggregates them (SRC-7), the main ones:
 Decision: lca/lca.yaml with functional unit 1 kg of product ACRP (stream S23), design case,
 `boundary: cradle-to-gate` so that the purchased inputs stay open gaps (acrylic-acid-1's
 convention). In the Atlas build lca/mappings.yaml links the propylene to propylene-pdh-1, the
-diluent steam to utility-steam-ng-boiler's 11 bar(a) steam and the LP steam make-up as heat from
-steam; power, cooling water, the acid-water incineration, the wastewater treatment, hydroquinone
-and the catalyst are gaps. Checked on 2026-12-12: lci/mappings.yaml has no technosphere or
-treatment entry for aqueous organic waste, hydroquinone or a Mo-Bi oxide catalyst, and no library
-process makes or treats them (waste-incineration-1 burns municipal solid waste); none is mapped
-to a guess. One product: since D-015 no steam is exported, so nothing is allocated (the earlier
-exergy allocation of the HP steam export, 92.5 % to acrolein, and its script are withdrawn).
-Fossil CO2 from the reactor and the oxidiser: 0.213 kg/kg; the local result (lca/results.md) is
-a partial screening footprint that holds only this CO2.
+diluent steam to utility-steam-ng-boiler's 11 bar(a) steam, the LP steam make-up as heat from
+steam and the incinerator's natural gas to the shared natural-gas entry (by mass as methane,
+D-016); hydroquinone and the catalyst are gaps there. Power, cooling water and the wastewater
+treatment are gaps in the local inventory; the Atlas build links them by its default
+(prefer_atlas) to the Atlas utilities (iron-steel-1's power, utility-cooling-tower,
+utility-wwtp).
+Checked on 2026-12-12: lci/mappings.yaml has no technosphere or treatment entry for hydroquinone
+or a Mo-Bi oxide catalyst, and no library process makes them; none is mapped to a guess, and no
+ADR 0039 estimate proxy is sound for either (D-011 for hydroquinone; the catalyst's metal
+contents are unknown and the library has no producer or background entry of a molybdenum or
+bismuth compound). The acid water, first a gap here, is burnt in the foreground (D-016). One
+product: since D-015 no steam is exported, so nothing is allocated (the earlier exergy
+allocation of the HP steam export, 92.5 % to acrolein, and its script are withdrawn).
+Fossil CO2: 0.213 kg/kg from the reactor and the oxidiser and 0.312 kg/kg from the incinerator
+(D-016), 0.525 kg/kg in all; the local result (lca/results.md) is a partial screening footprint
+that holds only this CO2 (and the incinerator's methane slip).
 Catalyst: a consumable with an ASSUMED charge, 29.5 m3 of coated catalyst (SRC-1 Example A's
 20.8 m3 for 40 960 m3(STP)/h, scaled to this reactor's 58 050 m3(STP)/h), at 1.2 t/m3 and replaced
 every 4 years (no open catalyst life read): about 9 t/a, its metal contents unknown (I-07).
 Emission exclusions: fugitive leaks, the column vents (to X-501 in a real plant), storage
-breathing, the oxidiser's NOx and CO, the catalyst change.
+breathing, the oxidiser's and the incinerator's NOx and CO, the catalyst change.
 Consumer link: dl-methionine-1 counts pure acrolein (its D-003); its lca/mappings.yaml links its
 feed:ACRF to this dataset's product:ACRP with `content: {component: ACR, fraction: 0.971145}`
 (ADR 0043), so the build takes 1.0297 kg of product per kg of acrolein.
@@ -296,6 +313,52 @@ compressor K-101 instead of the let-down valve (it could drive K-101's 0.82 MW s
 pressure drop; more equipment; a named variant, not designed: it would cut the electricity and
 raise the LP make-up by the shaft work taken out of the steam).
 
+## D-016 Acid-water incinerator in the foreground (2026-12-12)
+Decision: the quench's acid water (S10: 4.2 t/h, 0.561 kg per kg of product, 84 wt% water,
+12.6 wt% acrylic acid, 1.8 wt% acrolein, 1.4 wt% acetic acid) is burnt in the plant's own
+liquid-waste incinerator X-502 (block INC), not left as an outside treatment gap. Why: the library
+has no treatment entry that fits an aqueous organic waste (checked 2026-12-12: lci/mappings.yaml's
+treatment entries are cooling water, wastewater, wastewater treatment and inert-waste landfill;
+waste-incineration-1 burns municipal solid waste), and the incinerator's burden is mostly its own
+support fuel and the CO2 of the organics, which a foreground energy balance gives.
+- Conditions: the gas at 850 C for 2 s after the last combustion air, the minimum of the
+  Industrial Emissions Directive for waste incineration (SRC-12, Art. 50(2)); the acid water holds
+  no halogenated organics, so its 1100 C does not apply. Natural gas in an auxiliary burner keeps
+  the temperature (Art. 50(3) names gas among the allowed fuels). 6 mol% O2 in the wet flue gas,
+  ASSUMED (excess air for burnout). Destruction 99.99 % of each organic and of the methane,
+  ASSUMED from the US hazardous-waste incinerator standard (SRC-13); the rest leaves in the flue
+  gas (INC_* reactions in process/reactions.yaml, `phase: mixed` so that DWSIM converts the
+  liquid as well).
+- Energy balance (scripts/acrolein_balance.py, adiabatic, formation-enthalpy basis of
+  process/materials.yaml, thermo's ideal-gas and liquid heat capacities and heats of vaporisation,
+  SRC-9): the acid water enters as liquid at 50 C, the natural gas (taken as methane) and the air
+  at 25 C; the two unknowns, natural gas and air, solve the energy balance to 850 C and the O2
+  balance to 6 %. The organics give 3.54 MW (lower heating value); evaporating 3.5 t/h of water
+  and heating 22.6 t/h of flue gas to 850 C needs 5.61 MW more from 404 kg/h of natural gas
+  (0.0538 kg per kg of product) with 18.0 t/h of air. DWSIM's adiabatic X502 (process/simulation.yaml)
+  checks it: 1127 K against the 1123 K aimed at; the difference is the fan's 10 K on the air,
+  which the script neglects (ASSUMED). The fan K-501 (110 kPa(a), 0.70 isentropic, 0.95 motor,
+  ASSUMED) takes 53.6 kW (Q13).
+- Emissions: fossil CO2 0.312 kg per kg of product (0.148 from the natural gas, 0.164 from the
+  acid water's organics, all from propylene); methane, acrylic acid, acetic acid, acrolein and
+  acetaldehyde slip at 0.01 %. NOx, CO and products of incomplete combustion are not estimated
+  (lca/lca.yaml emission_exclusions incinerator-pollutants). Heat recovery (a waste-heat boiler
+  on the 850 C flue gas) and flue-gas cleaning are not designed; heat recovery would raise steam
+  and is a named variant, not modelled.
+- LCI: the natural gas (feed:NGF) is linked in the Atlas build like the library's other fuels,
+  the shared natural-gas entry by mass as methane (lca/mappings.yaml, `atlas: false` so that it
+  is not taken for hda-1's fuel gas, which shares the slug methane); the combustion air is free;
+  the acid water is no longer an exchange.
+Effect: the local screening footprint (direct emissions only) rises from 0.213 to 0.525 kg
+CO2-eq per kg; the Atlas reference impact (foreground and linked Atlas producers' direct
+emissions) from 1.241 to 1.558 kg CO2-eq per kg (+0.312 the incinerator's CO2, +0.0055 the fan's
+power through iron-steel-1's power link), and dl-methionine-1's, which links this product, from
+0.835 to 0.962 kg CO2-eq per kg. The natural gas's supply chain is background and not in these
+figures.
+Rejected: a shared treatment entry (none fits, above); recovering the acrylic acid (D-006);
+burning the acid water in the regenerative oxidiser X-501 (a vapour-phase unit; atomising 4.2 t/h
+of water would need the same support fuel and a different oxidiser).
+
 ## ASSUMED values (summary)
 1. Capacity 60 kt/a, 8000 h/a (D-002). 2. Feed grade and state (D-003). 3. Reactor inlet
 propylene 6 %, water 8 %, O2 ratio 1.8 inside the sources' ranges (D-004). 4. Pressures (D-004).
@@ -304,7 +367,8 @@ and 150 mol/mol (D-007). 8. Desorber and rectifier recoveries, temperatures, ref
 pump data (D-008). 9. Oxidiser destruction efficiencies (D-009). 10. Utility levels and drive
 efficiencies (D-010). 11. Inhibitor rate (D-011). 12. Catalyst charge, density and life (D-014).
 13. Boiler feed water at 378 K for the steam raised (D-005). 14. Service life 25 a. 15. The
-steam let-down heat for heat, without losses (D-015).
+steam let-down heat for heat, without losses (D-015). 16. The incinerator's 6 mol% O2, 99.99 %
+destruction, fan data and the fan's heat neglected in the script (D-016).
 
 ## Open items
 - I-01 Product specification and capacity: owner input (D-002); a purer grade would need a
@@ -319,5 +383,9 @@ steam let-down heat for heat, without losses (D-015).
   steam system's losses and a back-pressure turbine on K-101 as a variant.
 - I-06 Closed 2026-12-12: SRC-6 and SRC-8 read in the original PDFs (source register, D-013).
 - I-07 Catalyst charge, life and composition from an open source; library entries for
-  hydroquinone, aqueous organic waste incineration and the catalyst (D-014): none exists today,
-  so they stay gaps.
+  hydroquinone and the catalyst (D-014): none exists today and no ADR 0039 estimate proxy is
+  sound (D-011, D-014), so they stay gaps. The acid water's treatment is closed by the
+  foreground incinerator (D-016).
+- I-08 The incinerator's heat recovery (a waste-heat boiler would cover part of the LP steam
+  make-up), flue-gas cleaning, NOx and CO, and its start-up fuel; the regenerative oxidiser's
+  start-up fuel (D-009, D-016).

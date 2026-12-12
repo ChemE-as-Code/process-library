@@ -8,6 +8,7 @@ sections:
   - {id: ABS, title: Acrolein absorption and off-gas split, equipment: [C-301], blocks: [ABS], cases: [design], modes: [normal]}
   - {id: REC, title: "Desorption, rectification and the lean-water loop", equipment: [E-401, C-401, E-402, C-402], blocks: [REC], cases: [design], modes: [normal]}
   - {id: TOX, title: Thermal oxidation, equipment: [X-501], blocks: [TOX], cases: [design], modes: [normal]}
+  - {id: INC, title: Acid-water incineration, equipment: [K-501, X-502], blocks: [INC], cases: [design], modes: [normal]}
 unresolved: []
 ---
 
@@ -37,8 +38,8 @@ oxygen concentration: the mixing order, O2 analysers and trips are basic-enginee
 
 **Purpose.** Cools the reaction gas and removes the acrylic and acetic acid and most of the
 water.
-**Boundaries.** From the reaction gas (S7) to the quench gas (S9) and the acid water to
-incineration (S10).
+**Boundaries.** From the reaction gas (S7) to the quench gas (S9) and the acid water to the
+incinerator X-502 (S10).
 **Normal operation.** E-201 cools the gas with cooling water; C-201 circulates acid water with
 hydroquinone, condenses the acids and water and strips the dissolved acrolein back into the gas
 with the hot inlet gas.
@@ -76,3 +77,16 @@ set at basic engineering (D-011, D-013).
 and acrolein keep it running without support fuel in the design case.
 **Assumptions and open points.** Destruction efficiencies ASSUMED; NOx and support fuel at start
 not estimated (D-009).
+
+## INC Acid-water incineration
+
+**Purpose.** Destroys the acrylic acid, acetic acid and acrolein of the quench's acid water.
+**Boundaries.** From the acid water (S10), the natural gas (S28) and the combustion air (S29)
+to the flue gas (S32).
+**Normal operation.** The fan K-501 delivers the combustion air; X-502 atomises the acid water
+into a chamber that a natural-gas burner keeps at 850 C or more for two seconds, with about
+6 mol% O2 left in the wet flue gas. The water evaporates and the organics burn; the natural gas
+makes up the heat the organics do not give.
+**Assumptions and open points.** Temperature and residence time from the Industrial Emissions
+Directive, the O2 and the 99.99 % destruction ASSUMED; heat recovery, flue-gas cleaning, NOx and
+CO not designed or estimated (D-016).

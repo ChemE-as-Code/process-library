@@ -6,11 +6,13 @@
 # The preliminary LCI leaves several backgrounds unmapped (DESIGN.md D-014): the build reports
 # each as a gap (lci/gaps.json). Linked here: the propylene to propylene-pdh-1, the diluent steam
 # (kg) to utility-steam-ng-boiler's 11 bar(a) steam and the reboiler steam counted as heat
-# delivered (kWh), as acrylic-acid-1 links them. The hydroquinone inhibitor stays a gap: no
-# library process makes it, nor the catalyst; the acid water's incineration has no treatment
-# entry. The reactor's HP steam heats the plant's own reboilers (D-015): no steam is exported.
+# delivered (kWh), as acrylic-acid-1 links them, and the acid-water incinerator's support fuel
+# as natural gas by mass (D-016). The hydroquinone inhibitor and the catalyst stay gaps: no
+# library process makes them and no ADR 0039 estimate proxy is sound (D-011, D-014). The
+# reactor's HP steam heats the plant's own reboilers (D-015): no steam is exported.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:C3F": {dataset: {path: processes/propylene-pdh-1/lca/dataset.yaml, product: "product:propylene"}, source: "the Atlas producer propylene-pdh-1, propylene by propane dehydrogenation (as acrylic-acid-1 links its propylene); this plant takes polymer-grade propylene with 0.4 mol% propane, counted kg for kg with the propylene (D-003)"}
+  "feed:NGF": {use: natural-gas, atlas: false, source: "the support fuel of the acid-water incinerator X-502 (S28), natural gas by mass taken as methane (the shared unit proxy), D-016; not linked to an Atlas producer of the slug methane, which is hda-1's fuel gas"}
   "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a), the make-up to C-402's reboiler (Q12), counted as heat delivered (kWh), D-010, D-015"}
   "feed:STMF": {dataset: {path: processes/utility-steam-ng-boiler/lca/dataset.yaml, product: "product:steam"}, source: "diluent steam 1100 kPa(a) from the site boiler: the library's natural-gas boiler at 11 bar(a), the grade of the feed (D-004), as acrylic-acid-1 and styrene-1 link their process steam"}
