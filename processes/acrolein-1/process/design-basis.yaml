@@ -22,21 +22,30 @@ feeds:
     rate: "set so that the reactor feed holds 1.8 mol O2 per mol propylene (design specification o2-ratio, US 5,821,390 A: 1.7 to 2.3)"
   - name: Process steam 1100 kPa(a)
     composition: water vapour from the site header
+  - name: Natural gas
+    composition: "taken as methane (D-016)"
+    origin: "the site's natural-gas grid, 300 kPa(a)"
+    rate: "support fuel of the acid-water incinerator X-502, from its energy balance to 850 C (scripts/acrolein_balance.py, stream S28)"
+  - name: Combustion air of the incinerator
+    composition: "dry air, 21 mol% O2, argon lumped into N2"
+    rate: "for 6 mol% O2 in the wet flue gas, ASSUMED (D-016, stream S29)"
     rate: "set so that the reactor feed holds 8 mol% water (design specification steam-fraction, D-004)"
 products:
   - name: Acrolein, commercial grade
     purity: "97.1 wt% acrolein, 2.85 wt% water, 0.03 wt% acetaldehyde (model), inhibited with about 0.15 wt% hydroquinone (D-008, D-011)"
     delivery: {pressure: {value: 300, unit: "kPa{a}"}, temperature: {value: 298.15, unit: K}, battery_limit: inhibited storage under nitrogen (outside the boundary, D-013)}
   - name: Acid water from the quench
-    use: incineration outside the boundary; its acrylic acid is not recovered, recovery is a named variant not modelled (D-006)
+    use: burnt in the plant's liquid-waste incinerator X-502 at 850 C with natural gas as support fuel (D-016); its acrylic acid is not recovered, recovery is a named variant not modelled (D-006)
   - name: Lean-water purge
     use: biological wastewater treatment outside the boundary (D-008)
   - name: Thermal oxidiser flue gas
     use: to atmosphere through the stack (D-009)
+  - name: Incinerator flue gas
+    use: to atmosphere through the stack; heat recovery and flue-gas cleaning not designed (D-016)
 utilities:
   - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-010)}
   - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "make-up to the rectifier's reboiler; the reactor's HP steam (2500 kPa(a)), let down to this level, heats both reboilers first and none is exported", note: ASSUMED level (D-010, D-015)}
-  - {name: Electric power, use: air compressor, recycle blower, pumps, note: ASSUMED electric drives (D-010)}
+  - {name: Electric power, use: "air compressor, recycle blower, the incinerator's air fan, pumps", note: ASSUMED electric drives (D-010)}
 site:
   location: ASSUMED generic petrochemical site with a propylene supply and a steam header, not chosen
   design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
@@ -46,4 +55,5 @@ assumptions:
   - "Reactor feed: 6 mol% propylene, O2/propylene 1.8, 8 mol% water at 230 kPa(a); the absorber off-gas recycled as the inert diluent (D-004)."
   - "Quench, absorber, desorber and rectifier are component separators with ASSUMED recoveries that meet the compositions of US 3,433,840 A and US 9,115,067 B1 (D-006 to D-008)."
   - "The thermal oxidiser destroys 99.5 % of the hydrocarbons and CO and 99.9 % of the acrolein, ASSUMED (D-009)."
+  - "The acid-water incinerator holds 850 C for 2 s (Directive 2010/75/EU, Art. 50(2)) with 6 mol% O2 in the wet flue gas (ASSUMED) and destroys 99.99 % of each organic (40 CFR 264.343(a)(1), ASSUMED) (D-016)."
   - "Gas-section duties by DWSIM with Peng-Robinson as a recorded substitute; recovery duties from scripts/acrolein_balance.py with constant heat capacities and latent heats of thermo 0.6.1 (D-008, D-012)."
