@@ -2288,7 +2288,7 @@ def link_atlas(linker: Linker, process: Process, exchange: dict, row: dict, entr
     kind = "market" if market else "plant"
     if market is None and chemical not in linker.utilities:  # a site utility has no market yet (docs/markets.md)
         product = f"{chemical}/{choice.target['grade']}" if choice.target.get("grade") else chemical
-        regions = f" (several markets, none for {row['location']}: {', '.join(choice.unchosen)})" if choice.unchosen else ""
+        regions = f" (only markets of other regions, none for {row['location']}, GLO or RER: {', '.join(choice.unchosen)})" if choice.unchosen else ""
         warn(f"no market of {product}{regions}: the Atlas link goes to the plant gate of {choice.target['name']} (no distribution or losses); add a market in markets/{chemical}.yaml (docs/markets.md)")
     check = linker.check(chemical, wanted, choice.target, kind, exchange.get("carrier"))
     if not check["compatible"]:

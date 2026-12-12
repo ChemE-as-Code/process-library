@@ -174,10 +174,10 @@ def _check(market: Market, products: reg.Registry) -> list[str]:
         problems.append("a market has suppliers, or is planned (with the reason) and has none")
     elif not market.planned and not atlas:
         problems.append("every route is a gap or a proxy: a market needs an Atlas supplier, else it is planned (with the reason)")
-    statistic, layer = data.get("statistic"), market.layer
+    statistic = data.get("statistic")
     uncovered = [s for s in suppliers if "gap" in s or "proxy" in s]
-    if statistic and layer != "production-mix":
-        problems.append(f"route shares from a statistic make a production mix, not a {layer}")
+    if statistic and market.layer != "production-mix":
+        problems.append(f"route shares from a statistic make a production mix, not a {market.layer}")
     if uncovered and not statistic:
         problems.append("a route without an Atlas process (gap, proxy) belongs in a production mix with route shares (statistic: basis, year)")
     if statistic:
@@ -292,8 +292,10 @@ def load(folder: Path, schema_path: Path, products: reg.Registry, root: Path | N
 def choose(markets: list[Market], chemical: str, grade: str | None, location: str | None, exclude: str | None = None) -> tuple[Market | None, list[Market]]:
     """The market of ``<chemical>/<grade>`` an input at *location* links to by default, and the
     other regional markets of the product: the market of the consumer's region, else the first
-    of :data:`FALLBACK_REGIONS`, else the only one. None when there is none, or when several
-    exist and none fits (the caller reports it). Technology markets and planned markets are
+    of :data:`FALLBACK_REGIONS`, else the only one, unless that one holds the route shares of
+    another region (ADR 0047: a region is never given another region's shares; the fallback to
+    ``GLO`` and ``RER`` is the hierarchy). None when there is none, or when only markets of
+    other regions exist (the caller reports it). Technology markets and planned markets are
     never chosen by default; neither is a market whose only Atlas supplier is *exclude* (the
     consumer's own process; its gap and proxy routes do not count)."""
     candidates = sorted(
@@ -309,6 +311,6 @@ def choose(markets: list[Market], chemical: str, grade: str | None, location: st
         if region in by_region:
             chosen = by_region[region]
             return chosen, [m for m in candidates if m is not chosen]
-    if len(candidates) == 1:
+    if len(candidates) == 1 and not candidates[0].statistic:
         return candidates[0], []
     return None, candidates

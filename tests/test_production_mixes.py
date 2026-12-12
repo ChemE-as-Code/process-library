@@ -205,6 +205,16 @@ def test_choose_ignores_gap_routes_when_excluding_the_consumers_own_market() -> 
     assert mk.choose([own], "hydrogen", None, "DE", exclude="fixture-ammonia")[0] is own
 
 
+def test_a_region_is_never_given_another_regions_route_shares() -> None:
+    """The only market of a product is the default for every region, unless it holds the route
+    shares of one country: a consumer elsewhere then falls back to GLO or RER, or to none."""
+    de = mk.Market("m", _mix(), "hydrogen", None)
+    chosen, others = mk.choose([de], "hydrogen", None, "FR")
+    assert chosen is None and others == [de]
+    glo = mk.Market("m", _mix(region="GLO"), "hydrogen", None)
+    assert mk.choose([de, glo], "hydrogen", None, "FR")[0] is glo
+
+
 # --- checks ------------------------------------------------------------------------------------
 
 

@@ -140,8 +140,8 @@ summed into shares.
 
 **Regions without data.** A region gets a production mix only where a statistic gives its route
 shares; it is never given another region's. A consumer in a region without one falls back as
-today (`GLO`, else `RER`, else the only market; section 4 and #1752 add the parent region and
-record each fallback).
+today (`GLO`, else `RER`, else the only market unless it holds another country's route shares;
+section 4 and #1752 add the parent region and record each fallback).
 
 ## 6. Consumption mixes
 

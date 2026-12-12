@@ -151,8 +151,9 @@ beside the input's background link, and `install(prefer_atlas=True)` links to it
    the input keeps its background link.
 2. **The market** of the input's grade (or of the first candidate's grade when the input names
    only the substance) is the default target: the market of the consumer's region, else `GLO`,
-   else `RER`, else the only one (`markets.choose`). A market supplied only by the consumer's own
-   process is never chosen.
+   else `RER`, else the only one (`markets.choose`), unless that one holds another country's route
+   shares ([ADR 0047](adr/0047-production-mixes-from-open-route-statistics.md)). A market supplied
+   only by the consumer's own process is never chosen.
 3. **The plant** stays beside the market (`atlas plant activity`) for pinning:
    `install(prefer_atlas="plant")` links every Atlas input to its plant, and
    `install(pin=["<activity code>"])` (or `"<code>/<atlas key>"`) pins single inputs. A dataset

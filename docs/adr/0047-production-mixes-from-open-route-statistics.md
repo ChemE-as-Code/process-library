@@ -81,9 +81,11 @@ consumer learns what part of a market is real Atlas data.
 5. **Regions** are the markets schema's: ISO 3166-1 alpha-2 for a country, `RER` for Europe,
    `GLO`; `RoW` is not a target of the Atlas's own markets ([Regionalisation](../regionalisation.md),
    section 4). A consumer without a market of its region links, as `markets.choose` does today, to
-   `GLO`, else `RER`, else the only market; the country, world-region, `GLO` hierarchy with the
-   fallback recorded per link follows with #1752. A region without a statistic gets no regional
-   market: it falls back, and is never given another region's shares.
+   `GLO`, else `RER`, else the only market, except that the only market is not taken when it
+   holds one country's route shares (the consumer then keeps its plant-gate link, a build
+   warning); the country, world-region, `GLO` hierarchy with the fallback recorded per link
+   follows with #1752. A region without a statistic gets no regional market: it falls back, and
+   is never given another country's shares.
 6. **Coverage is reported per market.** `datapackage.json` `markets[].coverage` gives the
    statistic and the share of the region's production covered by Atlas processes (`atlas`), by
    proxies (`proxy`) and by gaps (`gap`), with each route and what covers it (`routes`). A market
