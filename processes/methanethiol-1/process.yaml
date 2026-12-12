@@ -1,0 +1,106 @@
+# Process Atlas manifest of methanethiol-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: methanethiol-1
+title: Methyl mercaptan from methanol and hydrogen sulfide (H2S from hydrogen and sulfur; 50 kt/a, concept)
+summary: >-
+  Methanol and excess hydrogen sulfide to methyl mercaptan over caesium tungstate on alumina,
+  with the H2S made on site from hydrogen and molten sulfur; two-stage condensation, H2S recycle
+  with a purge to sulfur recovery, and four columns for the mercaptan, the reaction water and a
+  dimethyl sulfide by-product. Concept stage from open patents, 50 kt/a, solved in DWSIM,
+  preliminary gate-to-gate LCI.
+description: |
+  Hydrogen is bubbled through molten sulfur over a CoMo catalyst at about 650 kPa(a) and forms
+  hydrogen sulfide (US 8,021,624 B2); the H2S is compressed to the reaction loop. There it is
+  mixed with the recycle gas and with liquid methanol, which evaporates into the gas; the feed
+  (1.8 mol H2S per mol methanol, US 5,866,721 A) is heated against the reactor effluent and
+  reacts in a cooled multitubular reactor over caesium tungstate on alumina at 360 C and about
+  11 bar. Per pass 95 % of the methanol converts, 93.7 % of it to the mercaptan (US 8,022,254 B2
+  Table 1 Example 5); dimethyl sulfide, dimethyl ether and traces of CO2 and COS are the
+  by-products, and the recycled dimethyl ether reacts back to the mercaptan (US 10,577,314 B2).
+
+  The effluent is condensed in two stages (cooling water to 45 C, chilled water to 25 C,
+  US 5,866,721 A). The H2S-rich gas returns to the reactor through the recycle compressor and
+  3 % of it is purged as acid gas to the site's Claus unit. The condensate is stripped of
+  dissolved H2S, which joins the recycle; the mercaptan is distilled overhead at 4 bar, the
+  bottoms are split into reaction water to treatment and methanol, and a small column takes the
+  dimethyl sulfide overhead as a by-product and returns the methanol to the feed.
+
+  The flowsheet is solved by DWSIM 9.0.5 (Peng-Robinson as the substitute for PR-MHV2, three
+  tear streams, shortcut columns) with the H2S generator by cheme-as-code's conversion model:
+  0.693 kg methanol, 0.700 kg sulfur and 0.044 kg hydrogen per kg of 99.8 wt% mercaptan, with
+  0.020 kg dimethyl sulfide, 0.55 kWh LP steam and 0.022 kWh power. The plant's mass and its C,
+  H, O and S close. The fresh H2S is set by hand for the 1.8 ratio, the purge share and the
+  column specifications are assumed, and the shortcut columns, the substitute property package
+  and the missing liquid-liquid split limit the accuracy (DESIGN.md).
+families: [sulfuric-acid]
+keywords: [methyl mercaptan, methanethiol, MeSH, hydrogen sulfide, H2S, methanol, thiolation, caesium tungstate, alumina catalyst, dimethyl sulfide, DMS, dimethyl ether, carbonyl sulfide, sulfur, H2S synthesis, acid gas, Claus, methionine]
+facets:
+  feedstock_basis: [fossil, mineral]
+  product_classes: [chemicals]
+  unit_operations: [reaction, compression, condensation, stripping, distillation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest; see validation.notes.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD solved by DWSIM 9.0.5 (cheme process simulate, Peng-Robinson): three tear
+    streams converged, energy closure of the plant and of the reactor within tolerance, the
+    plant's 9001 kg/h in and out and its C, H, O and S closing to 1e-4 (cheme assess lca
+    --balance). The H2S generator is core's conversion model on complete conversion of the
+    sulfur (US 8,021,624 B2 gives no figure). The thiolation is a conversion reactor on open
+    patent figures (US 8,022,254 B2, US 5,852,219 A); the by-product split, the DME back
+    reaction, the purge share, the column key recoveries and reflux ratios are ASSUMED. Known
+    limits: the shortcut columns (the H2S stripper's partial condenser shows the distillate's
+    bubble point, 257 K, where a thermo check gives the dew point 288 K), no liquid-liquid split
+    in the separator, no DMS/methanol azeotrope, the substitute property package without
+    interaction parameters, and the formation-data warning of the reactor (MeOH and MeSH
+    formation enthalpies of DWSIM's ChemSep data differ by 240 and 300 kJ/kmol). Preliminary
+    gate-to-gate LCI: in the Atlas the sulfur links to sulfur-recovery-1, the hydrogen to
+    hydrogen-1, the methanol to methanol-1, the purge to the acid-gas cut-off exclusion, and the
+    power, steam, cooling water and wastewater to the shared backgrounds; the chilled water (no
+    shared entry yet) and the two catalysts are gaps. Built clean-room
+    from open sources only; not reviewed.
+chemistry:
+  inputs:
+    - {chemical: sulfur, role: feedstock, inventory_key: "feed:SULF", note: "Molten sulfur, 0.700 kg/kg (stoichiometric 0.667): the H2S generator's feed (sulfur-recovery-1)"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen, 0.044 kg/kg, 0.2 % above the sulfur (hydrogen-1)"}
+    - {chemical: methanol, role: feedstock, inventory_key: "feed:MEOHF", note: "Methanol, 0.693 kg/kg (stoichiometric 0.666) (methanol-1)"}
+  outputs:
+    - {chemical: methanethiol, role: main-product, inventory_key: "product:MESH", note: "Liquid methyl mercaptan, 99.8 wt% (traces of DMS, H2S, DME and COS), 400 kPa(a), 40 C"}
+    - {chemical: dimethyl-sulfide, role: co-product, inventory_key: "product:DMSP", note: "Dimethyl sulfide overhead of C-304, 0.020 kg/kg (about 95 mol% DMS with methanol and mercaptan); mass allocation 2.0 % (D-012)"}
+    - {chemical: hydrogen-sulfide, role: waste, inventory_key: "product:PURGE", note: "Loop purge, 0.028 kg/kg, about 70 mol% H2S with H2, mercaptan, DME and COS, to the site's sulfur recovery: the cut-off exclusion acid-gas-to-sulfur-recovery (D-007)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Reaction water from C-303, 0.389 kg/kg with about 0.2 wt% methanol, to biological treatment"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.022 kWh/kg: H2S compressor, recycle compressor, methanol pump (electric drives ASSUMED)"}
+    # Steam without inventory_key: the inventory counts it as heat delivered (kWh), the registry
+    # slug by mass (kg); lca/mappings.yaml links feed:LPS to steam-heat.
+    - {chemical: steam, role: utility, note: "LP steam 450 kPa(a), 0.548 kWh/kg, the four column reboilers (feed:LPS); heat delivered"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.862 kWh/kg removed, 25/35 C (ASSUMED): H2S generator, reactor salt circuit, effluent cooler, column condensers"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "0.231 kWh/kg removed, 6/12 C (the level of utility-chiller): effluent chiller and H2S stripper condenser; the chiller power is carried by this background, not by feed:POWER"}
+basis:
+  capacity: "50 kt/a methyl mercaptan (6.25 t/h), ASSUMED: about the 49 kt/a one 150 kt/a methionine plant (dl-methionine-1) takes"
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+  - {title: "Degussa AG (1999) US 5,866,721 A: separation of the reaction gas of methyl mercaptan synthesis (reaction gas composition, two-stage condensation, recycle and discharge, H2S stripping, distillation of the mercaptan, methanol/water column)", url: "https://patents.google.com/patent/US5866721A/en"}
+  - {title: "Degussa AG (1998) US 5,852,219 A: caesium tungstate on alumina catalysts for methyl mercaptan synthesis (loading, conditions, selectivity at 90 % conversion, by-products)", url: "https://patents.google.com/patent/US5852219A/en"}
+  - {title: "Evonik Degussa GmbH (2011) US 8,022,254 B2: catalyst for methyl mercaptan synthesis (Table 1 Example 5: 320 C, 9 bar, GHSV 1300 per hour, H2S/MeOH 1.9 by mass, 95.0 % conversion, 93.7 % selectivity)", url: "https://patents.google.com/patent/US8022254B2/en"}
+  - {title: "Degussa AG (2009) US 7,569,731 B2: methyl mercaptan from carbon oxides and H2S (COS and CO2 in the mercaptan synthesis gas)", url: "https://patents.google.com/patent/US7569731B2/en"}
+  - {title: "Novus International (2020) US 10,577,314 B2: dimethyl ether recycled to the methyl mercaptan reactor, where it reacts with H2S", url: "https://patents.google.com/patent/US10577314B2/en"}
+  - {title: "Evonik Degussa GmbH (2011) US 8,021,624 B2: hydrogen sulfide from hydrogen and molten sulfur (conditions, CoMo catalyst, heat use, sulfur condensed back)", url: "https://patents.google.com/patent/US8021624B2/en"}
+  - {title: "PubChem CIDs 878 (methanethiol), 402 (hydrogen sulfide), 887 (methanol), 1068 (dimethyl sulfide), 8254 (dimethyl ether), 10039 (carbonyl sulfide) (identities)", url: "https://pubchem.ncbi.nlm.nih.gov/"}
+  - {title: "Caleb Bell and contributors: chemicals 1.5.2 and thermo 0.6.1, Python packages (MIT licence): formation enthalpies, ideal-gas heat capacities, critical constants, the dew point check of D-008", url: "https://github.com/CalebBell/thermo"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/methanethiol-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

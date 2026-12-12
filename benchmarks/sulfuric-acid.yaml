@@ -1,4 +1,6 @@
-# Benchmarks of the sulfuric acid and sulfur family: for now sulfur recovery (Claus).
+# Benchmarks of the sulfuric acid and sulfur family: sulfur recovery (Claus) and methyl
+# mercaptan (methanethiol-1, filed here because the taxonomy has no organic sulfur family; its
+# two KPIs record no_open_reference: the patents read are the dataset's own basis).
 # Schema: schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the
 # cited source, in our own form.
 #
@@ -129,6 +131,15 @@ kpis:
           kind: bref
           accessed: "2026-11-05"
 
+  mesh-specific-methanol:
+    title: Methanol consumption per kg of methyl mercaptan
+    unit: kg/kg
+    no_open_reference: "No open source independent of the dataset with a plant's methanol use per kg of methyl mercaptan found (searched 2026-12-12: Google Patents US 5,866,721 A, US 5,852,219 A, US 8,022,254 B2 and US 10,577,314 B2 read, which give per-pass conversions, selectivities and a reaction gas composition, the dataset's own basis, not plant consumptions; the licensed encyclopedia chapters not read). The stoichiometric floor is 0.6661 kg/kg."
+  mesh-specific-sulfur:
+    title: Sulfur consumption (as molten sulfur to on-site H2S) per kg of methyl mercaptan
+    unit: kg/kg
+    no_open_reference: "No open source independent of the dataset with a plant's sulfur or H2S use per kg of methyl mercaptan found (searched 2026-12-12 as for mesh-specific-methanol; US 8,021,624 B2 describes the H2S synthesis without a conversion figure). The stoichiometric floor is 0.6665 kg sulfur per kg (0.7084 kg H2S)."
+
 datasets:
   - process: sulfur-recovery-1
     dataset: sulfur-recovery-by-the-modified-claus-process-with-a-selective-oxidation-tail-gas-stage-100-t-d-sulfur
@@ -207,3 +218,9 @@ datasets:
           The dataset's NOx is AP-42's average of US incinerator source tests (0.11 kg/t, Table
           8.13-2), a measurement-based factor. The BREF's 0.58 kg/t is one site's load computed from
           its limit values, so it sits above a measured average.
+  - process: methanethiol-1
+    dataset: methyl-mercaptan-from-methanol-and-hydrogen-sulfide-h2s-from-hydrogen-and-sulfur-50-kt-a
+    conditions: {technology: "methanol and excess H2S over caesium tungstate on alumina, H2S from hydrogen and molten sulfur, H2S recycle with a 3 % purge to sulfur recovery, four columns", basis: "concept balance solved by DWSIM on patent conversion and selectivity, ASSUMED by-product split, purge and column specifications (DESIGN.md D-004 to D-010)"}
+    kpis:
+      mesh-specific-methanol: {expression: feed:MEOHF / product:MESH, per: product:MESH}
+      mesh-specific-sulfur: {expression: feed:SULF / product:MESH, per: product:MESH}
