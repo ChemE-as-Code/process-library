@@ -10,7 +10,8 @@ the folder makes in DESIGN.md, process.yaml and lca/ are checked against them:
 - the specific consumptions stated in process.yaml and DESIGN.md D-010 follow from the streams;
 - the plant's mass and carbon close;
 - DESIGN.md's duty table matches every energy stream;
-- the LCI is cradle-to-gate, allocates the steam by exergy and links propylene-pdh-1;
+- the reactor's steam heats the reboilers, LP steam is only the make-up (D-015);
+- the LCI is cradle-to-gate with one product and links propylene-pdh-1;
 - the registry, coverage, benchmarks and REFERENCE.md name the entry; it is public with
   CC-BY-4.0 and requires cheme-as-code 1.17.
 """
@@ -119,13 +120,25 @@ def test_specific_flows_as_stated(streams, sid, per_kg):
 
 
 def test_utilities_as_stated(streams, duties):
-    """D-010: power 0.177, LP steam 1.83, cooling water 3.06 and HP steam export 1.69 kWh/kg."""
+    """D-010: power 0.177, reboiler heat 1.83 of which LP steam 0.143, cooling water 3.06 kWh/kg."""
     product = _flow(streams, "S23")
     assert (duties["Q1"] + duties["Q2"] + duties["Q11"]) / product == pytest.approx(0.177, abs=0.001)
-    assert (duties["Q6"] + duties["Q9"]) / product == pytest.approx(1.83, abs=0.005)
+    assert (duties["Q6"] + duties["Q9"] + duties["Q12"]) / product == pytest.approx(1.83, abs=0.005)
+    assert duties["Q12"] / product == pytest.approx(0.143, abs=0.001)
     assert (duties["Q4"] + duties["Q7"] + duties["Q8"] + duties["Q10"]) / product == pytest.approx(3.06, abs=0.005)
-    assert duties["Q3"] / product == pytest.approx(1.69, abs=0.005)
     assert "not validated" in _text("DESIGN.md")
+
+
+def test_reactor_steam_heats_the_reboilers(sheet, duties):
+    """D-015: the reactor's steam (Q3) is let down in U101 to both reboilers (Q6 + Q9 = Q3), LP
+    steam makes up C-402's rest (Q12); no steam product."""
+    ends = {s["id"]: (s["from"], s["to"]) for s in sheet["streams"] if s.get("kind") == "energy"}
+    assert ends["Q3"] == ("R101.q", "U101.hp")
+    assert ends["Q6"] == ("U101.c401", "C401.reb")
+    assert ends["Q9"] == ("U101.c402", "C402.reb")
+    assert ends["Q12"] == ("LPS.c402", "C402.reb_lp")
+    assert duties["Q6"] + duties["Q9"] == pytest.approx(duties["Q3"], abs=0.2)
+    assert "STMX" not in {p["id"] for p in sheet["products"]}
 
 
 def test_plant_mass_and_carbon_close(streams, mw):
@@ -147,11 +160,12 @@ def test_design_table_matches_energy_streams(duties):
 
 
 def test_lci_allocation_and_links():
-    """D-014: cradle-to-gate, the HP steam allocated by exergy, propylene from propylene-pdh-1,
-    the inhibitor and the catalyst as consumables."""
+    """D-014, D-015: cradle-to-gate, one product (no steam export, nothing allocated), propylene
+    from propylene-pdh-1, the inhibitor and the catalyst as consumables."""
     lca = _load("lca/lca.yaml")
     assert lca["boundary"] == "cradle-to-gate"
-    assert lca["allocation"]["method"] == "exergy" and lca["allocation"]["coproducts"] == ["ACRP", "STMX"]
+    assert "allocation" not in lca
+    assert not any("STMX" in f["key"] for f in lca["flows"])
     flows = {f["key"]: f for f in lca["flows"]}
     for key in ("feed:POWER", "product:CW", "product:AWW", "product:WW"):
         assert "missing" in flows[key], key
@@ -159,7 +173,7 @@ def test_lci_allocation_and_links():
     maps = _load("lca/mappings.yaml")["exchanges"]
     assert maps["feed:C3F"]["dataset"] == {"path": "processes/propylene-pdh-1/lca/dataset.yaml", "product": "product:propylene"}
     assert maps["feed:LPS"]["use"] == "steam-heat"
-    assert "92.5%" in (PROCESS / "lca" / "results.md").read_text(encoding="utf-8")
+    assert "ACRP 100.0%" in (PROCESS / "lca" / "results.md").read_text(encoding="utf-8")
 
 
 def test_consumer_link_counts_the_acrolein_content(streams, mw):

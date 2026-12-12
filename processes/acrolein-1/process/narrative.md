@@ -22,12 +22,13 @@ Values are in the design case of `process/flowsheet.yaml`; reasons in `DESIGN.md
 
 **Purpose.** Oxidises propylene to acrolein over a Bi-Mo mixed oxide.
 **Boundaries.** From the propylene (S1), air (S2), process steam (S4) and recycle gas (S12) to
-the reaction gas (S7) and the HP steam export (Q3).
+the reaction gas (S7) and the let-down steam to the recovery's reboilers (Q6, Q9).
 **Normal operation.** K-101 compresses the air and K-102 the recycle gas to the reactor inlet
 pressure; the propylene, steam, air and recycle gas mix to the reactor feed (S6), whose
 propylene, oxygen and water contents the recycle split, the air and the steam set. In the
 tubes of R-101 the gas is heated by the salt, reacts and is cooled in the after-cooling zone
-before it leaves; the salt gives the reaction heat to the HP steam generators.
+before it leaves; the salt gives the reaction heat to the HP steam generators E-101, whose steam
+is let down through a desuperheater to the reboilers of C-401 and C-402 (D-015).
 **Assumptions and open points.** The O2 content of the feed is close to propylene's limiting
 oxygen concentration: the mixing order, O2 analysers and trips are basic-engineering work
 (DESIGN.md D-013).
@@ -59,7 +60,8 @@ off-gas is split between the recycle to K-102 and the purge to X-501.
 **Boundaries.** From the rich water (S14) to the product (S23), the lights to the oxidiser
 (S22), the lean water back to C-301 (S19) and the purge to wastewater treatment (S20).
 **Normal operation.** The rich water is preheated against the lean water in E-401 and stripped in
-C-401 with an LP steam reboiler; the crude acrolein overhead goes to C-402, which sends the
+C-401 with a reboiler on the reactor's let-down steam; the crude acrolein overhead goes to C-402
+(its reboiler on the rest of that steam and LP steam from the site as make-up), which sends the
 acetaldehyde to its vent, draws the acrolein near its water azeotrope with hydroquinone in the
 reflux and returns its water bottoms to C-401. The lean water is cooled in E-401 and E-402.
 **Assumptions and open points.** Column splits, reflux ratios and temperatures ASSUMED (D-008);

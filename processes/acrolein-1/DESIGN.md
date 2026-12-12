@@ -10,8 +10,8 @@ what was rejected, what it assumes. The numbers live in the YAML files (`process
 cheme-as-code 1.17.0 (the library's pin).
 
 **Clean-room build.** Everything here comes from open sources: patents read on Google Patents,
-PubChem, the IARC monograph (as summarised by a search result: the NCBI page refused the
-automated fetch) and the open `chemicals`/`thermo` packages. The encyclopedia chapters on
+PubChem, the IARC monograph and the US Bureau of Mines bulletin (both read in the original PDF)
+and the open `chemicals`/`thermo` packages. The encyclopedia chapters on
 acrolein (Ullmann's, Kirk-Othmer; licensed) were not read and nothing in this folder is taken
 from them. Facts are restated in our own words; no table, figure or text is copied.
 
@@ -24,15 +24,16 @@ from them. Facts are restated in our own words; no table, figure or text is copi
 | SRC-3 | Mitsubishi Petrochemical, US 4,873,368 A (1989) "Process for producing acrylic acid", https://patents.google.com/patent/US4873368A/en | first-stage description, Example 2 | as for acrylic-acid-1 | first-stage feed 7 to 15 % propylene with steam; the gas cooled after the bed to at most 280 C, preferably 260 C, so that acrolein does not burn by itself (D-004, D-005) |
 | SRC-4 | Sumitomo Chemical, US 3,433,840 A (1969) "Process for recovering acrolein by quenching, absorption and plural distillation", https://patents.google.com/patent/US3433840A/en | description, claims | description and claims (Google Patents) | quench at 40 to 80 C removing the acids; acrolein absorbed in water at 0 to 30 C with 50 to 200 (preferably 90 to 150) mol water per mol acrolein; stripping and distillation; acetaldehyde as a by-product (D-006 to D-008) |
 | SRC-5 | Novus International, US 9,115,067 B1 (2015) "Process for the manufacture of acrolein", https://patents.google.com/patent/US9115067B1/en | description, Example 3 (Table IV) | first 100 000 characters (Google Patents) | quench overhead about 50 C; absorber, stripper and refining column with an acetaldehyde vent and an acrolein side draw of 97.2 to 97.6 % acrolein with 0.09 to 0.33 % acetaldehyde; laboratory reflux about 6.4 by mass; CO in the recycle gas (D-006, D-008) |
-| SRC-6 | IARC Working Group (2021) Acrolein, IARC Monographs volume 128, section 1, https://www.ncbi.nlm.nih.gov/books/NBK589593/ | section 1.2 | as quoted by a search result (2026-12-12); the page itself refused the automated fetch | commercial acrolein typically stabilised with 0.1 to 0.25 % hydroquinone, which also protects it against hydrolysis; exothermic polymerisation with traces of acids or strong bases even when inhibited; acrolein classified Group 2A (D-011, D-013) |
+| SRC-6 | IARC Working Group (2021) Acrolein, Crotonaldehyde, and Arecoline, IARC Monographs volume 128 (Lyon: IARC), https://www.inchem.org/documents/iarc/iarcmono/v128iarc.pdf (the NCBI Bookshelf copy, NBK589593, refused the automated fetch) | acrolein, sections 1.1.4 (printed p. 46), 1.2.1, 1.2.2 and the evaluation | read in the original PDF (2026-12-12) | commercial acrolein 90 to 98 % pure with up to 3 wt% water, typically stabilised with 0.1 to 0.25 % hydroquinone (section 1.1.4); propene oxidation over bismuth molybdate catalysts as the dominant commercial route, with acrylic acid, acetaldehyde and carbon oxides as by-products (1.2.1); much of the output used captively for methionine (1.2.2); exothermic polymerisation with traces of acids or strong bases even when inhibited; acrolein classified Group 2A (D-001, D-011, D-013) |
 | SRC-7 | PubChem compound records (GHS classification as aggregated from ECHA C&L notifications) | CIDs 7847 (acrolein), 177 (acetaldehyde), 785 (hydroquinone), 8252 (propylene) | as used for dl-methionine-1 D-016 (2026-12-10) and re-checked by name | D-013 hazards |
-| SRC-8 | Zabetakis, M. G. (1965) Flammability characteristics of combustible gases and vapors, US Bureau of Mines Bulletin 627 (US government work) | limiting oxygen concentrations | value as commonly reproduced (about 11.5 vol% O2 for propylene with N2 at ambient conditions), not re-read in the original in this run (I-06) | D-013 |
-| SRC-9 | `chemicals` 1.5.2 and `thermo` 0.6.1 (Bell et al.), through `cheme chemistry thermo` and their Python API | ideal-gas formation data, critical constants, liquid heat capacities, heats of vaporisation, IAPWS-95 water | used | materials.yaml data; heats of reaction; script duties and saturation checks; exergy (ADR 0037: single values with the package and method named) |
-| SRC-10 | Szargut, J.; Morris, D. R.; Steward, F. R. (1988) Exergy analysis of thermal, chemical, and metallurgical processes | standard chemical exergies of C, H2, O2 | values as used by methanol-1 and acrylic-acid-1 | scripts/allocation_exergy.py (D-014) |
+| SRC-8 | Zabetakis, M. G. (1965) Flammability characteristics of combustible gases and vapors, US Bureau of Mines Bulletin 627 (US government work, public domain), https://stacks.cdc.gov/view/cdc/235822 | Table 8 (propylene's limits in air and O2); Figure 55 (printed p. 51: limits of propylene-N2-air and propylene-CO2-air at 26 C and atmospheric pressure) | read in the original PDF (2026-12-12); the figure is a graph, read by us | propylene flammable from 2.0 to 11 vol% in air; with added N2 the flammable region closes at about 42 % N2 and 3.2 % propylene, i.e. about 55 % air and a limiting O2 of about 11.5 vol% (our reading of the graph, ±0.5); at 6 % propylene the N2 limit lies at about 26 % added N2 (D-013) |
+| SRC-9 | `chemicals` 1.5.2 and `thermo` 0.6.1 (Bell et al.), through `cheme chemistry thermo` and their Python API | ideal-gas formation data, critical constants, liquid heat capacities, heats of vaporisation, IAPWS-95 water | used | materials.yaml data; heats of reaction; script duties and saturation checks (ADR 0037: single values with the package and method named) |
+| SRC-10 | (withdrawn: Szargut's element exergies served the exergy allocation of the steam export, which D-015 removed) | - | - | - |
 | SRC-11 | Ullmann's Encyclopedia, "Acrolein and Methacrolein"; Kirk-Othmer, "Acrolein and derivatives" | - | **not read** (licensed; clean-room build) | pointers only |
 
-Library entries reused: acrylic-acid-1 (propylene oxidation, reactor cooling, steam export,
-exergy allocation, the conventions of its lca/), propylene-pdh-1 (the propylene), dl-methionine-1
+Library entries reused: acrylic-acid-1 (propylene oxidation, reactor cooling, the conventions
+of its lca/), aniline-1 (a reactor's steam let down to the plant's reboilers, D-015),
+propylene-pdh-1 (the propylene), dl-methionine-1
 (the consumer, its hazard decision as the model for D-013).
 
 ## D-001 Route and boundary (2026-12-12)
@@ -41,8 +42,8 @@ the route the issue names and the one industry uses: propylene, air, steam and r
 off-gas to a salt-cooled multitubular fixed-bed reactor that raises HP steam; cooling and acid
 quench; absorption of the acrolein in water; desorption and rectification; the off-gas partly
 recycled as the inert diluent and partly burnt in a regenerative thermal oxidiser (SRC-1,
-SRC-4, SRC-5). Boundary: propylene, air, process steam, LP steam, power and cooling water in;
-acrolein product, HP steam, acid water, lean-water purge and flue gas out. Inhibited acrolein
+SRC-4, SRC-5, SRC-6). Boundary: propylene, air, process steam, LP steam (make-up, D-015), power
+and cooling water in; acrolein product, acid water, lean-water purge and flue gas out. Inhibited acrolein
 storage and loading are outside (D-013); the acid-water incinerator and the wastewater plant are
 outside (LCI treatments, D-014).
 Rejected: the historical condensation of acetaldehyde with formaldehyde (not practised at scale,
@@ -90,7 +91,8 @@ CO2 0.8 %, acetic acid with CO2 0.7 %, CO2 2.5 % and CO 1.0 % (carbon oxides 3.5
 acrylic acid, CO and CO2 without a selectivity for each. The outlet is 533 K, the after-cooling
 zone's 260 C (SRC-3); the heats of reaction come from the ideal-gas formation enthalpies of
 materials.yaml (SRC-9). DWSIM closes the reactor's energy balance: 12.64 MW to the salt (Q3),
-raised as saturated steam at 2500 kPa(a) (about 19.3 t/h from boiler feed water at 378 K).
+raised as saturated steam at 2500 kPa(a) (about 19.3 t/h from boiler feed water at 378 K) and
+let down to the recovery's reboilers (D-015).
 The reactor converts 95 % per pass; with the recycle 97.8 % of the fresh propylene is converted
 and 86.1 % of it reaches the product as acrolein (0.850 kg of feed per kg of product, 0.872 kg of
 propylene per kg of acrolein in it).
@@ -105,10 +107,16 @@ saturated at 50 C and 175 kPa(a) (checked by scripts/acrolein_balance.py); 1 % o
 and 0.5 % of the acetaldehyde stay dissolved, the rest is stripped back by the hot gas (SRC-4:
 quench at 40 to 80 C; SRC-5: about 50 C overhead). The acid water (4.2 t/h, 12.6 wt% acrylic
 acid, 1.4 wt% acetic acid, 1.8 wt% acrolein) goes to incineration as a waste.
-Decision on acrylic acid: a by-product, not recovered. At 530 kg/h (about 4 kt/a) in a dilute
-aqueous stream, recovering it would need an extraction and a dehydration train like
-acrylic-acid-1's for 7 % of that plant's output; on a site with an acrylic acid plant the acid
-water could go to its recovery instead. Left open for the owner (I-02).
+Decision on acrylic acid (decided 2026-12-12 with the user, closes I-02): a by-product, not
+recovered; the acid water is incinerated. The plant serves a methionine site, which has no use
+for acrylic acid, and 530 kg/h (about 4 kt/a, 5 % of the propylene converted) in a dilute
+aqueous stream is too little for a recovery train of its own: an extraction and a dehydration
+train like acrylic-acid-1's for 4 % of that plant's 100 kt/a. Named variant, not modelled:
+on a site with an acrylic acid plant the acid water goes to that plant's recovery instead, which
+removes most of the incineration load and makes the acrylic acid a co-product. The acid water's
+incineration stays an LCI gap: the library has no treatment entry for aqueous organic waste
+(lci/mappings.yaml has none, waste-incineration-1 burns municipal solid waste and no process links
+it), D-014.
 Rejected: no quench (the acids would go to the absorber and the lean-water loop).
 
 ## D-007 Acrolein absorption and the off-gas split (2026-12-12)
@@ -121,7 +129,7 @@ Rejected: chilled lean water (needs refrigeration; the recovery at 30 C is enoug
 
 ## D-008 Acrolein recovery: desorber, rectifier, lean-water loop (2026-12-12)
 Decision: the rich water (2.0 wt% acrolein) is preheated to 365 K in the interchanger E-401
-against the lean water and stripped in C-401 with an LP steam reboiler: 99.95 % of the acrolein
+against the lean water and stripped in C-401 with a steam reboiler (D-015): 99.95 % of the acrolein
 and all the acetaldehyde go overhead with about 0.5 mol water per mol acrolein, condensed to a
 crude of 85 wt% acrolein at 30 C. C-402 sends 95 % of the acetaldehyde with 1 % of the acrolein
 to its vent condenser and the oxidiser, draws the acrolein at 97.1 wt% as a side draw near the
@@ -135,8 +143,9 @@ qualified property package covers acrolein-water here (D-012): liquid enthalpies
 heat capacities at 340 K and heats of vaporisation of thermo 0.6.1 (SRC-9); C-401 at reflux 0.5
 with its overhead at 335 K, C-402 at reflux 3 on the side draw with its top at 326 K (ASSUMED; the
 laboratory column of SRC-5 runs about 6.4 by mass, an upper bound); pumps at 65 % efficiency with
-a 25 % allowance for reflux and bottoms pumps. Accuracy: the steam figure (1.83 kWh/kg) is
-not validated against an open plant figure (none found, benchmarks/oxygenates.yaml).
+a 25 % allowance for reflux and bottoms pumps. Accuracy: the reboilers' heat (1.83 kWh/kg) is
+not validated against an open plant figure (none found, benchmarks/oxygenates.yaml). The script
+also splits the reboilers' heat between the reactor's let-down steam and the LP make-up (D-015).
 Rejected: a rigorous column model (needs the acrolein-water liquid-liquid split and VLE with
 sourced parameters, I-04).
 
@@ -152,35 +161,37 @@ Rejected: a catalytic oxidiser (acrylic-acid-1's choice) is equally possible; fl
 continuous destruction route for a toxic vent).
 
 ## D-010 Utilities and duties (2026-12-12)
-Decision: LP steam 450 kPa(a) (420.8 K saturated) to the two reboilers; cooling water 25/35 C;
-HP steam 2500 kPa(a) exported (497.1 K, IAPWS-95); electric drives for the air compressor
-(isentropic 0.80, motor 0.95), the recycle blower (0.75, 0.95) and the pumps; all ASSUMED
-levels as acrylic-acid-1. Duties (kW), from the flowsheet's design case:
+Decision: the reboilers heated at the LP level, 450 kPa(a) (420.8 K saturated): the reactor's
+HP steam (2500 kPa(a), 497.1 K, IAPWS-95) let down, with LP steam from the site as the make-up
+(D-015); cooling water 25/35 C; electric drives for the air compressor (isentropic 0.80, motor
+0.95), the recycle blower (0.75, 0.95) and the pumps; all ASSUMED levels as acrylic-acid-1.
+Duties (kW), from the flowsheet's design case:
 
 | stream | duty | kW | from |
 |---|---|---|---|
 | Q1 | air compressor K-101, electric | 861.8 | DWSIM |
 | Q2 | recycle blower K-102, electric | 347.0 | DWSIM |
-| Q3 | reactor R-101 to the salt and HP steam | 12639.9 | DWSIM |
+| Q3 | reactor R-101 to the salt and HP steam (to E-101) | 12639.9 | DWSIM |
 | Q4 | quench cooler E-201 | 7778.4 | DWSIM |
 | Q5 | lean/rich interchanger E-401 | 24682.6 | scripts/acrolein_balance.py |
-| Q6 | desorber reboiler C-401 | 8852.6 | scripts/acrolein_balance.py |
+| Q6 | desorber reboiler C-401, the reactor's let-down steam | 8852.6 | scripts/acrolein_balance.py |
 | Q7 | desorber condenser C-401 | 2921.4 | scripts/acrolein_balance.py |
 | Q8 | lean water cooler E-402 | 7466.4 | scripts/acrolein_balance.py |
-| Q9 | acrolein column reboiler C-402 | 4857.6 | scripts/acrolein_balance.py |
+| Q9 | acrolein column reboiler C-402, the rest of the reactor's steam (Q3 - Q6) | 3787.3 | scripts/acrolein_balance.py |
 | Q10 | acrolein column condenser C-402 | 4770.1 | scripts/acrolein_balance.py |
 | Q11 | water-loop pumps | 117.1 | scripts/acrolein_balance.py |
+| Q12 | acrolein column reboiler C-402, LP steam make-up from the site | 1070.3 | scripts/acrolein_balance.py |
 
-Per kg of product: power 0.177 kWh, LP steam 1.83 kWh (6.6 MJ), cooling water 3.06 kWh, HP
-steam export 1.69 kWh, diluent steam 0.426 kg. The plant exports about as much steam heat as it
-imports at the LP level; heat integration (the HP steam driving the reboilers through a
-letdown, a steam-driven air compressor) is not done (I-05).
+Per kg of product: power 0.177 kWh, reboiler heat 1.83 kWh (6.6 MJ), of it LP steam imported
+0.143 kWh (0.51 MJ, about 0.24 kg) and the reactor's own steam 1.69 kWh; cooling water 3.06 kWh;
+diluent steam 0.426 kg. No steam is exported (D-015).
 
 ## D-011 Polymerisation inhibitor (2026-12-12)
 Decision: hydroquinone is the inhibitor, dosed to the quench circulation, the rectifier reflux
-and the product, and bought as a consumable: 0.15 wt% of the product (90 t/a), the middle of
-the 0.1 to 0.25 % that commercial acrolein typically carries (SRC-6), ASSUMED to cover the column
-dosing as well. It is not a flowsheet component (its mass is below the balance tolerance); it is
+and bought as a consumable: 0.15 wt% of the product (90 t/a), ASSUMED inside the 0.1 to 0.25 %
+hydroquinone typically used to stabilise commercial acrolein (SRC-6, section 1.1.4, read in the
+original), ASSUMED to cover the column dosing as well. No library entry makes hydroquinone and
+no shared technosphere entry fits it: an LCI gap (D-014). It is not a flowsheet component (its mass is below the balance tolerance); it is
 taken to leave with the product, so the consumable has no disposal. lca/lca.yaml consumable
 hydroquinone-inhibitor.
 
@@ -193,12 +204,11 @@ equation of state with modified Huron-Vidal mixing for this polar mixture withou
 parameters, which the DWSIM route does not run; NRTL, tried first, left both reactors' energy
 closure unsupported. The simulated part is a gas loop of about 90 mol% N2 at 150 to 230 kPa(a);
 the quench and absorber are specified splits, so PR's weak liquid-phase VLE enters only the
-quench cooler's condensation duty and the liquid temperatures. Agent proposal, for the reviewer
-to confirm. Results: converged; energy closure of the plant within 0.01 kW.
-Accepted warning: `cheme.process-sim-utility-level [R101, STMX]` reports the reactor's cold feed
-(362 K) below the 497 K steam it raises; in the real reactor the feed is heated inside the tubes by
-the salt (at about 330 C), which then raises the steam, so the steam level is set by the salt,
-not by the feed temperature.
+quench cooler's condensation duty and the liquid temperatures. Proposed by the agent and
+accepted by the user on 2026-12-12: decided. Neither package is qualified for this mixture
+(the library's methods.yml benchmarks DWSIM's PR for N2, O2 and Ar only), which stays a stated
+limit of the gas section's duties. Results: converged; energy closure of the plant within
+0.01 kW. The steam system U101 (D-015) is excluded as well: an energy balance only.
 The material balance is propagate's (cheme process propagate --fill: three tears S12, S19, S24,
 five design specifications, Wegstein); run order propagate, simulate, propagate.
 
@@ -215,29 +225,35 @@ GHS classes as PubChem aggregates them (SRC-7), the main ones:
   cooled, with a vapour return to the oxidiser is the stated assumption for them. All vents with
   acrolein go to X-501 (99.9 % destruction, D-009).
 - Reactor feed flammability: the feed holds 6 mol% propylene, inside propylene's flammable range
-  in air, and 10.8 mol% O2, slightly below the limiting oxygen concentration of about 11.5 vol%
-  with N2 at ambient conditions (SRC-8); at the reactor inlet temperature and pressure the limit
-  is lower, so the margin is small and must not be taken as inerting. Basic engineering must set
+  in air (2.0 to 11 vol%, SRC-8 Table 8), and 10.8 mol% O2, below the limiting oxygen
+  concentration of about 11.5 vol% with N2 at 26 C and atmospheric pressure (SRC-8 Figure 55,
+  our reading of the graph); at 6 % propylene the graph's N2 limit lies near 26 % added N2 (about
+  14 % O2), against the feed's equivalent of about 42 % added inert, so the feed lies outside the
+  ambient flammable region. At the reactor inlet temperature and pressure the region widens and
+  the limit falls, so the margin is small and must not be taken as inerting. Basic engineering must set
   the mixing order of propylene, air and the steam-diluted recycle gas, the O2 analysers and trips on the feed, flame arrestors and the
   relief of the mixer and the reactor head (I-03). The recycle gas (5 mol% O2, 0.4 mol%
   propylene, 0.5 mol% CO) is below the lower flammable limit.
 - Acetaldehyde (C-402 lights to X-501): extremely flammable (H224), suspected carcinogen (H351).
 - Hydroquinone (inhibitor): harmful, sensitising and suspected mutagen (SRC-7); handled as a
   solution.
-- CO in the recycle gas (0.5 mol%) and the reactor's 2.5 MPa steam system add toxic and pressure
-  hazards. The HAZOP and containment design are basic-engineering work (I-03).
+- CO in the recycle gas (0.5 mol%) and the reactor's 2.5 MPa steam system with its let-down to
+  the 450 kPa(a) reboiler header (relief of the LP side sized for a let-down valve failing open,
+  D-015) add toxic and pressure hazards. The HAZOP and containment design are basic-engineering work (I-03).
 
 ## D-014 Preliminary LCI (2026-12-12)
 Decision: lca/lca.yaml with functional unit 1 kg of product ACRP (stream S23), design case,
 `boundary: cradle-to-gate` so that the purchased inputs stay open gaps (acrylic-acid-1's
 convention). In the Atlas build lca/mappings.yaml links the propylene to propylene-pdh-1, the
-diluent steam to utility-steam-ng-boiler's 11 bar(a) steam and the LP steam as heat from steam;
-power, cooling water, the acid-water incineration, the wastewater treatment, hydroquinone and the
-catalyst are gaps (no library producer or treatment entry chosen). The HP steam export is a
-co-product allocated by exergy (scripts/allocation_exergy.py: 28 617 kJ/kg for the product,
-1373 kJ per kWh of steam heat): acrolein carries 92.5 %, the steam 7.5 %. Fossil CO2 from the
-oxidiser: 0.213 kg/kg unallocated, 0.197 kg/kg allocated; the local result (lca/results.md) is a
-partial screening footprint that holds only this CO2.
+diluent steam to utility-steam-ng-boiler's 11 bar(a) steam and the LP steam make-up as heat from
+steam; power, cooling water, the acid-water incineration, the wastewater treatment, hydroquinone
+and the catalyst are gaps. Checked on 2026-12-12: lci/mappings.yaml has no technosphere or
+treatment entry for aqueous organic waste, hydroquinone or a Mo-Bi oxide catalyst, and no library
+process makes or treats them (waste-incineration-1 burns municipal solid waste); none is mapped
+to a guess. One product: since D-015 no steam is exported, so nothing is allocated (the earlier
+exergy allocation of the HP steam export, 92.5 % to acrolein, and its script are withdrawn).
+Fossil CO2 from the reactor and the oxidiser: 0.213 kg/kg; the local result (lca/results.md) is
+a partial screening footprint that holds only this CO2.
 Catalyst: a consumable with an ASSUMED charge, 29.5 m3 of coated catalyst (SRC-1 Example A's
 20.8 m3 for 40 960 m3(STP)/h, scaled to this reactor's 58 050 m3(STP)/h), at 1.2 t/m3 and replaced
 every 4 years (no open catalyst life read): about 9 t/a, its metal contents unknown (I-07).
@@ -247,6 +263,39 @@ Consumer link: dl-methionine-1 counts pure acrolein (its D-003); its lca/mapping
 feed:ACRF to this dataset's product:ACRP with `content: {component: ACR, fraction: 0.971145}`
 (ADR 0043), so the build takes 1.0297 kg of product per kg of acrolein.
 
+## D-015 Heat integration: the reactor's steam heats the reboilers (2026-12-12)
+Decision (with the user, closes I-05): the HP steam the reactor's salt coolers raise (E-101,
+2500 kPa(a), Q3 = 12.64 MW) is let down through a let-down station with a desuperheater to the
+450 kPa(a) reboiler header and heats the desorber C-401 (Q6, 8.85 MW) and the acrolein column
+C-402 (Q9, 3.79 MW); LP steam from the site makes up the rest of C-402's reboiler (Q12,
+1.07 MW). The reboilers need 13.71 MW against the reactor's 12.64 MW, so there is no surplus
+to export; the design exports no steam. The flowsheet carries this as the step U101 (block RXN,
+excluded from DWSIM: an energy balance only) with Q3 in and Q6 and Q9 out; scripts/acrolein_balance.py
+reads Q3 and splits C-402's reboiler duty into Q9 and Q12, and stops if the reactor's steam does
+not cover C-401's reboiler.
+Basis, ASSUMED: heat for heat, i.e. the let-down is isenthalpic, the desuperheater's water and
+the condensate return to the steam drum, and losses (blowdown, traps, radiation) are neglected;
+the steam drum's feed water preheat is inside E-101. Per kg of product the LP steam import falls
+from 1.83 to 0.143 kWh and the 1.69 kWh of HP steam export disappears.
+Why: the steam the reactor raises at 2500 kPa(a) is worth more than LP steam, but a 60 kt/a
+plant on a methionine site has no assured HP consumer, and the export would sit beside an LP
+import of about the same heat (D-010 as first drafted). Using it in the plant cuts the steam
+traffic over the battery limit from 3.5 to 0.14 kWh/kg and removes the co-product, and with it the allocation (D-014).
+Effect on the LCA: the local screening result counts only direct CO2 (0.213 kg/kg, before
+0.197 kg/kg after exergy allocation; the difference is the 7.5 % the steam export carried). The
+Atlas reference impact, which counts direct emissions of the foreground and of the Atlas
+producers it links (not the background heat from steam), rises from 1.148 to 1.241 kg CO2-eq/kg
+for the same reason. The avoided LP steam is a background saving these figures do not show:
+1.69 kWh/kg of condensing heat is about 2.9 kg of 450 kPa(a) steam (IAPWS-97 latent heat
+2120 kJ/kg, SRC-9), indicatively about 0.5 kg CO2-eq per kg of acrolein at the direct emissions
+of the library's natural-gas boiler (utility-steam-ng-boiler, 0.175 kg CO2-eq per kg of steam in
+the Atlas build); our arithmetic, not part of the dataset.
+Rejected: export of the HP steam with LP import (the first draft: an exergy allocation of the
+steam, 7.5 % of the burdens, and no use on the site assured); a back-pressure turbine on the air
+compressor K-101 instead of the let-down valve (it could drive K-101's 0.82 MW shaft from the
+pressure drop; more equipment; a named variant, not designed: it would cut the electricity and
+raise the LP make-up by the shaft work taken out of the steam).
+
 ## ASSUMED values (summary)
 1. Capacity 60 kt/a, 8000 h/a (D-002). 2. Feed grade and state (D-003). 3. Reactor inlet
 propylene 6 %, water 8 %, O2 ratio 1.8 inside the sources' ranges (D-004). 4. Pressures (D-004).
@@ -254,19 +303,21 @@ propylene 6 %, water 8 %, O2 ratio 1.8 inside the sources' ranges (D-004). 4. Pr
 and 150 mol/mol (D-007). 8. Desorber and rectifier recoveries, temperatures, reflux ratios and
 pump data (D-008). 9. Oxidiser destruction efficiencies (D-009). 10. Utility levels and drive
 efficiencies (D-010). 11. Inhibitor rate (D-011). 12. Catalyst charge, density and life (D-014).
-13. Boiler feed water at 378 K for the steam export and the exergy (D-005, D-014). 14. Service
-life 25 a.
+13. Boiler feed water at 378 K for the steam raised (D-005). 14. Service life 25 a. 15. The
+steam let-down heat for heat, without losses (D-015).
 
 ## Open items
 - I-01 Product specification and capacity: owner input (D-002); a purer grade would need a
   second column or an azeotropic dehydration.
-- I-02 Acrylic acid recovery from the acid water (D-006): incinerate (modelled) or recover on a
-  site with an acrylic acid plant. Owner decision.
+- I-02 Closed 2026-12-12: the acid water is incinerated; recovery on a site with an acrylic acid
+  plant is a named variant, not modelled (D-006).
 - I-03 Reactor feed flammability, mixing order, O2 trips, relief; acrolein containment and
   detection; HAZOP at basic engineering (D-013).
 - I-04 Acrolein-water phase behaviour (liquid-liquid split, azeotrope) with sourced parameters,
   then a rigorous model of C-401 and C-402 and a check of the reflux ratios and steam (D-008).
-- I-05 Heat integration between the HP steam export and the reboilers (D-010).
-- I-06 Re-read SRC-8 (limiting oxygen concentration) and SRC-6 in the original.
+- I-05 Closed 2026-12-12: the reactor's steam heats the reboilers (D-015). Open within it: the
+  steam system's losses and a back-pressure turbine on K-101 as a variant.
+- I-06 Closed 2026-12-12: SRC-6 and SRC-8 read in the original PDFs (source register, D-013).
 - I-07 Catalyst charge, life and composition from an open source; library entries for
-  hydroquinone, aqueous organic waste incineration and the catalyst (D-014).
+  hydroquinone, aqueous organic waste incineration and the catalyst (D-014): none exists today,
+  so they stay gaps.

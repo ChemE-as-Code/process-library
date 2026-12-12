@@ -14,10 +14,11 @@ year: 2026
 boundary: gate-to-gate foreground of the plant
 technology: 'Continuous plant: propylene oxidised with air and steam (6 mol% propylene, 8 mol% steam,
   O2/propylene 1.8, part of the off-gas recycled as inert diluent) over a Bi-Mo mixed oxide in one multitubular
-  fixed-bed reactor cooled by molten salt that raises HP steam; the gas cooled and quenched in water,
-  which takes the acrylic and acetic acid to incineration; acrolein absorbed in cold water, stripped and
-  rectified to the commercial grade, the lean water recycled; the off-gas partly recycled and partly burnt
-  in a regenerative thermal oxidiser; hydroquinone as the inhibitor; 60 kt/a in 8000 h'
+  fixed-bed reactor cooled by molten salt that raises HP steam, let down to the recovery''s reboilers
+  (LP steam only as make-up); the gas cooled and quenched in water, which takes the acrylic and acetic
+  acid to incineration; acrolein absorbed in cold water, stripped and rectified to the commercial grade,
+  the lean water recycled; the off-gas partly recycled and partly burnt in a regenerative thermal oxidiser;
+  hydroquinone as the inhibitor; 60 kt/a in 8000 h'
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
 - key: emission-excluded:fugitive-leaks
@@ -66,12 +67,6 @@ classification:
   isic: '2011'
 modelling:
   principle: attributional
-  multifunctionality: 'unallocated multi-output dataset; default allocation exergy: D-014 (agent proposal,
-    for the LCA practitioner to confirm): the HP steam the reactor raises and exports is a co-product
-    of acrolein. The library allocates exported steam by energy or exergy, never by credit (docs/system-model.md
-    section 2); exergy weighs the steam by its work potential and the acrolein by its chemical exergy
-    on one basis, as acrylic-acid-1, cumene-1 and methanol-1 do. Acrolein carries about 92.5 % of the
-    burdens and the steam about 7.5 %. The unallocated result is kept in the comparison.'
 review:
 - type: none
 data_generator: 'ChemE-as-Code agent session (Claude Opus 5.5) for issue #826, unreviewed'
@@ -147,19 +142,18 @@ exchanges:
 - key: feed:LPS
   title: LP steam 450 kPa(a)
   type: input
-  amount: 13710.2
+  amount: 1070.3
   unit: kWh
   link:
-    source: flowsheet energy streams Q6 and Q9 (the reboilers of C-401 and C-402, scripts/acrolein_balance.py,
-      D-008)
+    source: flowsheet energy stream Q12, the LP steam make-up to C-402's reboiler; the rest of both reboilers'
+      heat is the reactor's own steam let down (Q6, Q9; scripts/acrolein_balance.py, D-008, D-015)
     missing: 'linked as heat from steam in the Atlas build (lca/mappings.yaml); connect to: steam in the
       chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler),
       per kWh of condensing heat'
   streams:
-  - Q6
-  - Q9
-  source: flowsheet energy streams Q6 and Q9 (the reboilers of C-401 and C-402, scripts/acrolein_balance.py,
-    D-008)
+  - Q12
+  source: flowsheet energy stream Q12, the LP steam make-up to C-402's reboiler; the rest of both reboilers'
+    heat is the reactor's own steam let down (Q6, Q9; scripts/acrolein_balance.py, D-008, D-015)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -229,8 +223,9 @@ exchanges:
   provenance: calculated
   link:
     source: flowsheet stream S10 (D-006)
-    missing: 'not mapped yet (D-014); connect to: incineration of aqueous organic (non-halogenated) waste,
-      per kg'
+    missing: 'not mapped yet (D-014): the library has no treatment entry for aqueous organic waste (lci/mappings.yaml
+      has none, waste-incineration-1 burns municipal solid waste); connect to: incineration of aqueous
+      organic (non-halogenated) waste, per kg'
   streams:
   - S10
   source: flowsheet stream S10 (D-006)
@@ -241,8 +236,8 @@ exchanges:
   treatment:
     kind: waste
     route: incineration of the quench's acid water (84 wt% water, 12.6 wt% acrylic acid, 1.8 wt% acrolein,
-      1.4 wt% acetic acid) as an aqueous organic waste; recovering the acrylic acid is an open option
-      (D-006)
+      1.4 wt% acetic acid) as an aqueous organic waste; recovering the acrylic acid is a named variant,
+      not modelled (D-006)
   composition:
     fractions:
       H2O: 0.842430598
@@ -325,28 +320,6 @@ exchanges:
       ACR: C3H4O
       ACH: C2H4O
     source: stream table (S26)
-- key: product:STMX
-  title: HP steam export 2500 kPa(a), raised by the reactor's salt cooler
-  type: product
-  amount: 12639.9
-  unit: kWh
-  provenance: calculated
-  origin: simulated
-  properties:
-    exergy: 1440.79662
-    source: Carnot factor at 223.95 °C, T0 = 298.15 K
-  streams:
-  - Q3
-  pedigree:
-    scores: [3, 4, 1, 3, 3]
-    rule: cheme default pedigree v1 (simulated, design maturity concept)
-  basic_uncertainty: 1.05
-  carrier:
-    kind: steam
-    temperature: 223.95
-    pressure: 25.0
-    level: HP
-    source: utility of STMX in process/flowsheet.yaml
 - key: product:CW
   title: Cooling water return
   type: output
@@ -657,14 +630,14 @@ exchanges:
   amount: 11.25
   unit: kg
   link:
-    source: ASSUMED 0.15 wt% of the product x 60 000 t/a, the middle of the 0.1-0.25 % hydroquinone that
-      commercial acrolein typically carries (IARC Monographs volume 128, acrolein, section 1.2); the column
-      dosing is taken to leave with the product (D-011)
+    source: ASSUMED 0.15 wt% of the product x 60 000 t/a, inside the 0.1-0.25 % hydroquinone typically
+      used to stabilise commercial acrolein (IARC Monographs volume 128, 2021, section 1.1.4, read in
+      the original); the column dosing is taken to leave with the product (D-011)
     missing: 'not mapped yet (D-014); no library process makes hydroquinone. Connect to: hydroquinone
       (e.g. by diisopropylbenzene oxidation or from phenol and hydrogen peroxide), per kg'
-  source: ASSUMED 0.15 wt% of the product x 60 000 t/a, the middle of the 0.1-0.25 % hydroquinone that
-    commercial acrolein typically carries (IARC Monographs volume 128, acrolein, section 1.2); the column
-    dosing is taken to leave with the product (D-011)
+  source: ASSUMED 0.15 wt% of the product x 60 000 t/a, inside the 0.1-0.25 % hydroquinone typically used
+    to stabilise commercial acrolein (IARC Monographs volume 128, 2021, section 1.1.4, read in the original);
+    the column dosing is taken to leave with the product (D-011)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -709,42 +682,15 @@ exchanges:
   treatment:
     kind: waste
     route: spent catalyst returned for molybdenum and bismuth recovery
-allocation:
-  method: exergy
-  coproducts:
-  - ACRP
-  - STMX
-  properties:
-    ACRP:
-      exergy: 28616.6
-      source: 'scripts/allocation_exergy.py: standard chemical exergy of liquid S23 (acrolein with 2.85
-        wt% water and 0.03 wt% acetaldehyde) from the ideal-gas formation data of process/materials.yaml
-        and Szargut''s element exergies (Szargut, Morris and Steward 1988), less the Gibbs energy of condensation
-        at 298.15 K; the inhibitor counted at acrolein''s value; physical exergy neglected'
-    STMX:
-      exergy: 1373.4
-      source: 'scripts/allocation_exergy.py: exergy added per kWh of heat raised in the reactor''s salt
-        cooler, saturated steam at 2500 kPa(a) from boiler feed water at 378.15 K (ASSUMED), dead state
-        298.15 K, 101.325 kPa, IAPWS-95 (thermo)'
-  compare:
-  - none
-  source: 'D-014 (agent proposal, for the LCA practitioner to confirm): the HP steam the reactor raises
-    and exports is a co-product of acrolein. The library allocates exported steam by energy or exergy,
-    never by credit (docs/system-model.md section 2); exergy weighs the steam by its work potential and
-    the acrolein by its chemical exergy on one basis, as acrylic-acid-1, cumene-1 and methanol-1 do. Acrolein
-    carries about 92.5 % of the burdens and the steam about 7.5 %. The unallocated result is kept in the
-    comparison.'
-  deviation: The steam is raised by the reactor's heat, not separated from a joint product; the WBCSD
-    price-ratio rule is not applied, as no prices are sourced at the concept stage and the steam is counted
-    in kWh. Exergy is the library's rule for exported steam (D-014).
+allocation: {}
 provenance:
   generator: cheme assess lca
   plant: Acrolein by propylene partial oxidation (60 kt/a, concept)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:cd1ed7ffac09b3fc5ea9248ba227463ac3fb8bdb7294cd5807b00623c6cf248e
-    lca/lca.yaml: sha256:6c7c98308aadf727de3db39e157197b0b33fd961874e28479ce9664e11156954
-    process.yaml: sha256:4b3c6810fa4b91ebe74cc34d5446c7d0033497df2150a0d2dad6a4b6760c6457
-    process/flowsheet.yaml: sha256:817f1d691de974ab9e9d98a0eacadc2d2046f6aa02b54eba08c0ac76a95c125a
+    equipment/equipment-list.yaml: sha256:b4fe3dcf7bc5de069167e028a5ede20c5c2aadb5247acc18f4a2f094ec850c2b
+    lca/lca.yaml: sha256:f238825ee8c975e1b75de40e6749b533b0a9e85cc5c7537e87138abaf5d59ae9
+    process.yaml: sha256:cd282c8ea3940761d93de9c11f83664a723d765fd1f961b8033808db8da1c747
+    process/flowsheet.yaml: sha256:6825c4c791fcdeab2081b417d5a673a63853ea9a8ed57a85011fdb5314916640
     process/materials.yaml: sha256:aa8e8c8d5d27a3abb037faacfdd693adf413008f25a05ecfbe9ca77862027a99
-    process/simulation.yaml: sha256:fa083a4a21e7a2731e59e560e2475bc5da48fffaadf639c44508e7b6ae65dd06
+    process/simulation.yaml: sha256:8f736eeb235219734f2a2bb96b76874341ea5e7fe896888b185c6cff16de7c66

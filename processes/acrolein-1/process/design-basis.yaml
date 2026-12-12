@@ -27,17 +27,15 @@ products:
   - name: Acrolein, commercial grade
     purity: "97.1 wt% acrolein, 2.85 wt% water, 0.03 wt% acetaldehyde (model), inhibited with about 0.15 wt% hydroquinone (D-008, D-011)"
     delivery: {pressure: {value: 300, unit: "kPa{a}"}, temperature: {value: 298.15, unit: K}, battery_limit: inhibited storage under nitrogen (outside the boundary, D-013)}
-  - name: HP steam export
-    use: saturated steam 2500 kPa(a) raised by the reactor's salt coolers, to the site header (D-010)
   - name: Acid water from the quench
-    use: incineration outside the boundary; its acrylic acid is not recovered (D-006)
+    use: incineration outside the boundary; its acrylic acid is not recovered, recovery is a named variant not modelled (D-006)
   - name: Lean-water purge
     use: biological wastewater treatment outside the boundary (D-008)
   - name: Thermal oxidiser flue gas
     use: to atmosphere through the stack (D-009)
 utilities:
   - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-010)}
-  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: desorber and rectifier reboilers, note: ASSUMED level (D-010)}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "make-up to the rectifier's reboiler; the reactor's HP steam (2500 kPa(a)), let down to this level, heats both reboilers first and none is exported", note: ASSUMED level (D-010, D-015)}
   - {name: Electric power, use: air compressor, recycle blower, pumps, note: ASSUMED electric drives (D-010)}
 site:
   location: ASSUMED generic petrochemical site with a propylene supply and a steam header, not chosen

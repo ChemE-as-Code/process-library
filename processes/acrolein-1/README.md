@@ -9,7 +9,7 @@
 
 Commercial-grade acrolein by the single-stage oxidation of propylene at 60 kt/a, concept stage:
 propylene, air, steam and recycled off-gas over a Bi-Mo mixed oxide in a salt-cooled
-multitubular reactor that raises HP steam; quench of the acrylic and acetic acid to an acid
+multitubular reactor whose HP steam, let down, heats the recovery's reboilers; quench of the acrylic and acetic acid to an acid
 water for incineration; absorption of the acrolein in water, stripping and rectification with
 hydroquinone to about 97 wt% acrolein; the off-gas partly recycled and partly burnt in a
 regenerative thermal oxidiser. It supplies the acrolein of `processes/dl-methionine-1`. The

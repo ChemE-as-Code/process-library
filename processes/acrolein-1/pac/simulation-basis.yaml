@@ -1,8 +1,8 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:fa083a4a21e7a2731e59e560e2475bc5da48fffaadf639c44508e7b6ae65dd06
-# cheme-derived-from: process/flowsheet.yaml sha256:817f1d691de974ab9e9d98a0eacadc2d2046f6aa02b54eba08c0ac76a95c125a
+# cheme-derived-from: process/simulation.yaml sha256:8f736eeb235219734f2a2bb96b76874341ea5e7fe896888b185c6cff16de7c66
+# cheme-derived-from: process/flowsheet.yaml sha256:6825c4c791fcdeab2081b417d5a673a63853ea9a8ed57a85011fdb5314916640
 # cheme-derived-from: process/materials.yaml sha256:aa8e8c8d5d27a3abb037faacfdd693adf413008f25a05ecfbe9ca77862027a99
 #
 # The header of process/simulation.yaml:
@@ -31,14 +31,14 @@ property_method:
       interaction_parameters_available: false
       liquid_liquid_expected: false
       vapor_association_expected: true
-    substitution: 'The selection recommends PSRK or Peng-Robinson / RKS with modified Huron-Vidal mixing rules for this polar mixture without interaction parameters; the DWSIM route runs none of them, and methods.yml names Peng-Robinson as the executable substitute for PR-MHV2. The simulated part is a gas loop of about 90 mol% N2 at 150 to 230 kPa(a) with a gas-phase reactor and an adiabatic oxidiser, whose duties PR''s verified enthalpy reference closes on a heat-of-formation basis (NRTL, tried first, leaves both reactors unsupported). The liquid separations are specified splits (V201, C301) and the acrolein-water recovery is excluded (D-012), so PR''s weak liquid-phase VLE for acrolein, water and the acids enters only the quench cooler''s condensation duty (E201) and the liquid temperatures. Neither package is qualified here (methods.yml benchmarks DWSIM PR for N2, O2 and Ar only). Agent proposal, to be confirmed by the reviewer (D-012).'
+    substitution: 'The selection recommends PSRK or Peng-Robinson / RKS with modified Huron-Vidal mixing rules for this polar mixture without interaction parameters; the DWSIM route runs none of them, and methods.yml names Peng-Robinson as the executable substitute for PR-MHV2. The simulated part is a gas loop of about 90 mol% N2 at 150 to 230 kPa(a) with a gas-phase reactor and an adiabatic oxidiser, whose duties PR''s verified enthalpy reference closes on a heat-of-formation basis (NRTL, tried first, leaves both reactors unsupported). The liquid separations are specified splits (V201, C301) and the acrolein-water recovery is excluded (D-012), so PR''s weak liquid-phase VLE for acrolein, water and the acids enters only the quench cooler''s condensation duty (E201) and the liquid temperatures. Neither package is qualified here (methods.yml benchmarks DWSIM PR for N2, O2 and Ar only). Proposed by the agent and accepted by the user on 2026-12-12 (D-012, decided).'
 
 cases:
   - id: design
     description: 'Design case: 60 kt/a of commercial acrolein (about 97 wt%) in 8000 h (D-002)'
     default: true
 
-exclude: [E401A, C401, E401B, E402, X401, C402]
+exclude: [U101, E401A, C401, E401B, E402, X401, C402]
 
 tear_streams: [S12]
 

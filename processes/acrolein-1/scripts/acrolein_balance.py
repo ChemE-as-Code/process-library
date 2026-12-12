@@ -12,10 +12,12 @@ basis at 298.15 K (constant liquid heat capacities, latent heats at the column t
 - E-402 (Q8): the lean water from S17 to S18;
 - C-401 (Q6 reboiler, Q7 condenser): the overhead vapour (S21's components) at reflux ratio
   REFLUX_C401 condensed at T_TOP_C401 and cooled to S21; the reboiler closes the column's balance;
-- C-402 (Q9 reboiler, Q10 condenser): the vapour to the condenser (1 + REFLUX_C402) times the
-  side draw S23 condensed at T_TOP_C402 and cooled; the lights S22 leave as vapour; the reboiler
-  closes the balance;
-- the water-loop pumps (Q11).
+- C-402 (Q9 + Q12 reboiler, Q10 condenser): the vapour to the condenser (1 + REFLUX_C402) times
+  the side draw S23 condensed at T_TOP_C402 and cooled; the lights S22 leave as vapour; the
+  reboiler closes the balance;
+- the water-loop pumps (Q11);
+- the steam (D-015): the reactor's HP steam (Q3, DWSIM), let down, heats C-401's reboiler (Q6)
+  and C-402's as far as it goes (Q9); LP steam from the site makes up the rest (Q12).
 
 It also checks that the gases leaving the quench (S9) and the absorber (S11) are saturated with
 water at their temperatures (the splits of V201 and C301 in flowsheet.yaml, D-006, D-007).
@@ -69,6 +71,13 @@ def load():
     mw = {c["id"]: c["molar_mass"] for c in mat["components"]}
     streams = {s["id"]: s for s in fs["streams"] if s.get("kind") != "energy"}
     return streams, mw
+
+
+def reactor_duty() -> float:
+    """kW the reactor's salt cooling raises as HP steam (energy stream Q3, from DWSIM)."""
+    fs = yaml.safe_load((ROOT / "process" / "flowsheet.yaml").read_text(encoding="utf-8"))
+    q3 = next(s for s in fs["streams"] if s["id"] == "Q3")
+    return abs(float(q3["state"]["design"]["duty"]["value"]))
 
 
 def moles(stream, mw):
@@ -144,9 +153,20 @@ def main() -> None:
     # pumps
     q11 = PUMP_ALLOWANCE * sum(mass[k] / RHO / 3600.0 * dp / PUMP_EFF for k, dp in PUMPS.items())
 
+    # Steam (D-015): the HP steam the reactor raises (Q3, DWSIM) is let down and heats C-401's
+    # reboiler and as much of C-402's as it covers, heat for heat (condensate returned to the
+    # steam drum, losses neglected, ASSUMED); LP steam from the site makes up the rest (Q12).
+    q3 = reactor_duty()
+    if q3 < q6:
+        raise SystemExit(f"the reactor's steam ({q3:.1f} kW) does not cover C-401's reboiler ({q6:.1f} kW)")
+    q9_hp = min(q3 - q6, q9)
+    q12 = q9 - q9_hp
+    if q3 - q6 > q9:
+        print(f"surplus HP steam {q3 - q6 - q9:.1f} kW: not modelled as an export (D-015)")
+
     out["S17"] = {"temperature": round(t17, 2)}
-    for key, val in (("Q5", q5), ("Q6", q6), ("Q7", q7), ("Q8", q8), ("Q9", q9), ("Q10", q10),
-                     ("Q11", q11)):
+    for key, val in (("Q5", q5), ("Q6", q6), ("Q7", q7), ("Q8", q8), ("Q9", q9_hp), ("Q10", q10),
+                     ("Q11", q11), ("Q12", q12)):
         out[key] = {"duty": round(float(val), 1)}
     for key, val in out.items():
         print(key, val)
@@ -160,8 +180,9 @@ def main() -> None:
         print(f"{sid}: water mole fraction {y:.5f}, saturation at {tt:.2f} K and "
               f"{value(s[sid], 'pressure'):.0f} kPa(a) {ysat:.5f}")
     prod = mass["S23"]
-    print(f"product {prod:.1f} kg/h; per kg: LP steam {(q6 + q9) / prod:.4f} kWh "
-          f"(C-401 {q6 / prod:.4f}, C-402 {q9 / prod:.4f}), cooling {(q7 + q8 + q10) / prod:.4f} kWh, "
+    print(f"product {prod:.1f} kg/h; per kg: reboiler heat {(q6 + q9) / prod:.4f} kWh "
+          f"(C-401 {q6 / prod:.4f}, C-402 {q9 / prod:.4f}), of it the reactor's steam {q3 / prod:.4f} "
+          f"and LP steam imported {q12 / prod:.4f} kWh; cooling {(q7 + q8 + q10) / prod:.4f} kWh, "
           f"pumps {q11 / prod:.5f} kWh")
 
     target = os.environ.get("BALANCE_OUTPUT")

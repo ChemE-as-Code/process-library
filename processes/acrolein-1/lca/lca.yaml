@@ -24,39 +24,11 @@ boundary: cradle-to-gate
 case: design
 year: 2026
 location: GLO
-technology: "Continuous plant: propylene oxidised with air and steam (6 mol% propylene, 8 mol% steam, O2/propylene 1.8, part of the off-gas recycled as inert diluent) over a Bi-Mo mixed oxide in one multitubular fixed-bed reactor cooled by molten salt that raises HP steam; the gas cooled and quenched in water, which takes the acrylic and acetic acid to incineration; acrolein absorbed in cold water, stripped and rectified to the commercial grade, the lean water recycled; the off-gas partly recycled and partly burnt in a regenerative thermal oxidiser; hydroquinone as the inhibitor; 60 kt/a in 8000 h"
+technology: "Continuous plant: propylene oxidised with air and steam (6 mol% propylene, 8 mol% steam, O2/propylene 1.8, part of the off-gas recycled as inert diluent) over a Bi-Mo mixed oxide in one multitubular fixed-bed reactor cooled by molten salt that raises HP steam, let down to the recovery's reboilers (LP steam only as make-up); the gas cooled and quenched in water, which takes the acrylic and acetic acid to incineration; acrolein absorbed in cold water, stripped and rectified to the commercial grade, the lean water recycled; the off-gas partly recycled and partly burnt in a regenerative thermal oxidiser; hydroquinone as the inhibitor; 60 kt/a in 8000 h"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 system_model: cutoff
-allocation:
-  method: exergy
-  coproducts: [ACRP, STMX]
-  properties:
-    ACRP:
-      exergy: 28616.6
-      source: >-
-        scripts/allocation_exergy.py: standard chemical exergy of liquid S23 (acrolein with
-        2.85 wt% water and 0.03 wt% acetaldehyde) from the ideal-gas formation data of
-        process/materials.yaml and Szargut's element exergies (Szargut, Morris and Steward
-        1988), less the Gibbs energy of condensation at 298.15 K; the inhibitor counted at
-        acrolein's value; physical exergy neglected
-    STMX:
-      exergy: 1373.4
-      source: >-
-        scripts/allocation_exergy.py: exergy added per kWh of heat raised in the reactor's salt
-        cooler, saturated steam at 2500 kPa(a) from boiler feed water at 378.15 K (ASSUMED),
-        dead state 298.15 K, 101.325 kPa, IAPWS-95 (thermo)
-  compare: [none]
-  source: >-
-    D-014 (agent proposal, for the LCA practitioner to confirm): the HP steam the reactor raises
-    and exports is a co-product of acrolein. The library allocates exported steam by energy or
-    exergy, never by credit (docs/system-model.md section 2); exergy weighs the steam by its
-    work potential and the acrolein by its chemical exergy on one basis, as acrylic-acid-1,
-    cumene-1 and methanol-1 do. Acrolein carries about 92.5 % of the burdens and the steam about
-    7.5 %. The unallocated result is kept in the comparison.
-  deviation: >-
-    The steam is raised by the reactor's heat, not separated from a joint product; the WBCSD
-    price-ratio rule is not applied, as no prices are sourced at the concept stage and the steam
-    is counted in kWh. Exergy is the library's rule for exported steam (D-014).
+# One product: the reactor's HP steam heats the plant's own reboilers (D-015) and none is
+# exported, so nothing is allocated.
 flows:
   # raw materials
   - key: feed:C3F
@@ -72,14 +44,14 @@ flows:
     source: "flowsheet energy streams Q1, Q2 (K-101, K-102, DWSIM) and Q11 (pumps, scripts/acrolein_balance.py), D-004, D-008"
   - key: feed:LPS
     missing: "linked as heat from steam in the Atlas build (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat"
-    source: "flowsheet energy streams Q6 and Q9 (the reboilers of C-401 and C-402, scripts/acrolein_balance.py, D-008)"
+    source: "flowsheet energy stream Q12, the LP steam make-up to C-402's reboiler; the rest of both reboilers' heat is the reactor's own steam let down (Q6, Q9; scripts/acrolein_balance.py, D-008, D-015)"
   - key: product:CW
     missing: "not mapped yet (D-014); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
     source: "flowsheet energy streams Q4 (E-201, DWSIM) and Q7, Q8, Q10 (condensers and the lean-water cooler, scripts/acrolein_balance.py), D-006, D-008"
   # wastes
   - key: product:AWW
-    treatment: {kind: waste, route: "incineration of the quench's acid water (84 wt% water, 12.6 wt% acrylic acid, 1.8 wt% acrolein, 1.4 wt% acetic acid) as an aqueous organic waste; recovering the acrylic acid is an open option (D-006)"}
-    missing: "not mapped yet (D-014); connect to: incineration of aqueous organic (non-halogenated) waste, per kg"
+    treatment: {kind: waste, route: "incineration of the quench's acid water (84 wt% water, 12.6 wt% acrylic acid, 1.8 wt% acrolein, 1.4 wt% acetic acid) as an aqueous organic waste; recovering the acrylic acid is a named variant, not modelled (D-006)"}
+    missing: "not mapped yet (D-014): the library has no treatment entry for aqueous organic waste (lci/mappings.yaml has none, waste-incineration-1 burns municipal solid waste); connect to: incineration of aqueous organic (non-halogenated) waste, per kg"
     source: "flowsheet stream S10 (D-006)"
   - key: product:WW
     treatment: {kind: waste, route: "biological treatment of the lean-water purge (water with traces of acrolein and acetaldehyde) at the site's wastewater treatment (D-008)"}
@@ -125,7 +97,7 @@ consumables:
     unit: kg
     per_year: 90000
     missing: "not mapped yet (D-014); no library process makes hydroquinone. Connect to: hydroquinone (e.g. by diisopropylbenzene oxidation or from phenol and hydrogen peroxide), per kg"
-    source: "ASSUMED 0.15 wt% of the product x 60 000 t/a, the middle of the 0.1-0.25 % hydroquinone that commercial acrolein typically carries (IARC Monographs volume 128, acrolein, section 1.2); the column dosing is taken to leave with the product (D-011)"
+    source: "ASSUMED 0.15 wt% of the product x 60 000 t/a, inside the 0.1-0.25 % hydroquinone typically used to stabilise commercial acrolein (IARC Monographs volume 128, 2021, section 1.1.4, read in the original); the column dosing is taken to leave with the product (D-011)"
   # A catalyst is never cut: counted with an ASSUMED charge and life until sourced ones exist.
   - id: oxidation-catalyst
     title: Bi-Mo mixed-oxide coated catalyst of R-101, replaced charge

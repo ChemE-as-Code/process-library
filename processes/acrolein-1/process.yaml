@@ -6,7 +6,7 @@ id: acrolein-1
 title: Acrolein by propylene partial oxidation, quench, absorption in water and distillation (60 kt/a, concept)
 summary: >-
   Propylene oxidised with air, steam and recycled off-gas to acrolein over a Bi-Mo mixed oxide in
-  a salt-cooled multitubular reactor that raises HP steam; the acids quenched out to incineration,
+  a salt-cooled multitubular reactor whose HP steam heats the recovery's reboilers; the acids quenched out to incineration,
   acrolein absorbed in water, stripped and rectified to the commercial grade. Concept stage,
   continuous, 7.5 t/h, preliminary gate-to-gate LCI; the acrolein supply of dl-methionine-1.
 description: |
@@ -16,12 +16,13 @@ description: |
   Bi-Mo-Fe-Co mixed oxide in a multitubular fixed-bed reactor converts 95 % of the propylene with
   90 % selectivity to acrolein (US 5,821,390 A, Example A); 5 % goes to acrylic acid (inside the
   3.6 to 7.0 % of US 4,129,600 A), the rest to acetaldehyde, acetic acid, CO and CO2 (ASSUMED
-  splits). Molten salt removes the reaction heat and raises 12.6 MW of HP steam at 2500 kPa(a)
-  for export; an after-cooling zone brings the gas to 260 C before acrolein can burn by itself
+  splits). Molten salt removes the reaction heat and raises 12.6 MW of HP steam at 2500 kPa(a),
+  which is let down to heat the desorber's and the rectifier's reboilers (LP steam from the site
+  makes up the last 1.1 MW, none is exported); an after-cooling zone brings the gas to 260 C before acrolein can burn by itself
   (US 4,873,368 A). The gas is cooled and quenched in circulating water at 50 C, which takes the
   acrylic and acetic acid out as an acid water (13 wt% acrylic acid) to incineration: the
   acrylic acid is a by-product, not recovered. Acrolein is absorbed in cold lean water (150 mol
-  per mol, US 3,433,840 A), stripped with LP steam to a crude of 85 wt% and rectified with
+  per mol, US 3,433,840 A), stripped to a crude of 85 wt% and rectified with
   hydroquinone in the reflux: acetaldehyde goes overhead to the oxidiser and acrolein is drawn
   near its water azeotrope at 97.1 wt% (the side draws of US 9,115,067 B1, Example 3, hold 97.2
   to 97.6 %), the commercial grade, inhibited with hydroquinone. The lean water returns through an interchanger; a
@@ -35,7 +36,7 @@ description: |
   duties come from scripts/acrolein_balance.py. See DESIGN.md for every assumption, the acrolein
   hazard decision and the open items.
 families: [oxygenates]
-keywords: [acrolein, propenal, acrylaldehyde, propylene oxidation, partial oxidation, Bi-Mo catalyst, bismuth molybdate, multitubular reactor, molten salt, off-gas recycle, quench, absorption, desorption, acrolein-water azeotrope, acetaldehyde, acrylic acid, hydroquinone, polymerisation inhibitor, regenerative thermal oxidiser, steam export, methionine, MMP]
+keywords: [acrolein, propenal, acrylaldehyde, propylene oxidation, partial oxidation, Bi-Mo catalyst, bismuth molybdate, multitubular reactor, molten salt, off-gas recycle, quench, absorption, desorption, acrolein-water azeotrope, acetaldehyde, acrylic acid, hydroquinone, polymerisation inhibitor, regenerative thermal oxidiser, heat integration, methionine, MMP]
 facets:
   feedstock_basis: [fossil, electricity]
   product_classes: [chemicals]
@@ -54,13 +55,14 @@ validation:
     process propagate. The reactor is a conversion step on US 5,821,390 A's 95 % conversion and
     90 % selectivity with ASSUMED by-product splits; the quench, absorber and columns are
     component separators with ASSUMED recoveries that meet the compositions of US 3,433,840 A and
-    US 9,115,067 B1. DWSIM (Peng-Robinson as the recorded substitute for a polar
-    equation-of-state mixing rule, D-012) solves the gas section with energy closure; the
-    recovery section's duties come from scripts/acrolein_balance.py (checked by
-    scripts/check_balance_scripts.py). Preliminary gate-to-gate LCI with the exported HP steam
-    allocated by exergy (92.5 % to acrolein); the propylene links to propylene-pdh-1, the
-    steam to the library's boiler; power, cooling water, the inhibitor, the catalyst and the
-    waste treatments are gaps. Not reviewed. Needs cheme-as-code 1.17.0.
+    US 9,115,067 B1. DWSIM (Peng-Robinson as the substitute for a polar equation-of-state
+    mixing rule, accepted by the user, D-012) solves the gas section with energy closure; the
+    recovery section's duties and the steam let-down come from scripts/acrolein_balance.py
+    (checked by scripts/check_balance_scripts.py). Preliminary gate-to-gate LCI of one product:
+    the reactor's steam heats the reboilers (D-015), nothing is exported or allocated; the
+    propylene links to propylene-pdh-1, the steam to the library's boiler; power, cooling water,
+    the inhibitor, the catalyst and the waste treatments are gaps. Not reviewed. Needs
+    cheme-as-code 1.17.0.
 chemistry:
   inputs:
     - {chemical: propylene, role: feedstock, inventory_key: "feed:C3F", note: "Polymer-grade propylene with 0.4 mol% propane (propylene-pdh-1), 0.850 kg/kg product"}
@@ -69,15 +71,12 @@ chemistry:
     - {chemical: hydroquinone, role: feedstock, inventory_key: "consumable:hydroquinone-inhibitor", note: "Polymerisation inhibitor in the rectifier and the product, 1.5 g/kg ASSUMED (lca/lca.yaml consumable hydroquinone-inhibitor, D-011)"}
   outputs:
     - {chemical: acrolein, role: main-product, inventory_key: "product:ACRP", note: "Commercial-grade acrolein, modelled 97.12 wt% with 2.85 wt% water and 0.03 wt% acetaldehyde, inhibited with hydroquinone"}
-    # No inventory_key: the export (product:STMX, 2500 kPa(a) saturated, counted in kWh) is not
-    # offered as an Atlas steam producer (the acrylic-acid-1 precedent).
-    - {chemical: steam, role: co-product, note: "HP steam 2500 kPa(a) for export (product:STMX), 1.69 kWh/kg of heat; exergy allocation, 7.5 % of the burdens (D-014)"}
-    - {chemical: acrylic-acid, role: by-product, note: "In the acid water (product:AWW, 0.56 kg/kg with 12.6 wt% acrylic acid, 1.4 wt% acetic acid and 1.8 wt% acrolein) to incineration; not recovered (D-006)"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "0.213 kg/kg (unallocated), from the by-products burnt in the reactor and the oxidiser (fossil)"}
+    - {chemical: acrylic-acid, role: by-product, note: "In the acid water (product:AWW, 0.56 kg/kg with 12.6 wt% acrylic acid, 1.4 wt% acetic acid and 1.8 wt% acrolein) to incineration; recovery is a named variant, not modelled (D-006)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "0.213 kg/kg, from the by-products burnt in the reactor and the oxidiser (fossil)"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Lean-water purge, 0.25 kg/kg, with traces of acrolein and acetaldehyde"}
   utilities:
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.177 kWh/kg: the air compressor, the recycle blower and the recovery pumps"}
-    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "1.83 kWh/kg of LP steam 450 kPa(a) to the desorber and rectifier reboilers"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.143 kWh/kg of LP steam 450 kPa(a), the make-up to the rectifier's reboiler; the reactor's let-down HP steam gives the other 1.69 of the reboilers' 1.83 kWh/kg (D-015)"}
     - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "3.06 kWh/kg rejected: quench cooler, condensers, lean-water cooler"}
 basis:
   capacity: "7500 kg/h acrolein product, 60 kt/a in 8000 h, ASSUMED (DESIGN.md D-002)"
@@ -89,9 +88,9 @@ references:
   - {title: "Kadowaki, K.; Sarumaru, K.; Shibano, T. (Mitsubishi Petrochemical, priority 1979) US 4,873,368 A: Process for producing acrylic acid (first-stage feed ratios, cooling after the bed to prevent acrolein's spontaneous oxidation)", url: "https://patents.google.com/patent/US4873368A/en"}
   - {title: "Shima, T. et al. (Sumitomo Chemical, priority 1966) US 3,433,840 A: Process for recovering acrolein by quenching, absorption and plural distillation (quench and absorption temperatures, water per mol of acrolein)", url: "https://patents.google.com/patent/US3433840A/en"}
   - {title: "Bunning, D. L. et al. (Novus International, priority 2014) US 9,115,067 B1: Process for the manufacture of acrolein (quench, absorber, refining column with acetaldehyde vent and acrolein side draw; Example 3 compositions)", url: "https://patents.google.com/patent/US9115067B1/en"}
-  - {title: "IARC Working Group (2021) Acrolein, IARC Monographs on the Identification of Carcinogenic Hazards to Humans, volume 128, section 1 (production, commercial grade, 0.1-0.25 % hydroquinone stabiliser; NCBI Bookshelf NBK589593)", url: "https://www.ncbi.nlm.nih.gov/books/NBK589593/"}
+  - {title: "IARC Working Group (2021) Acrolein, Crotonaldehyde, and Arecoline, IARC Monographs on the Identification of Carcinogenic Hazards to Humans, volume 128, sections 1.1.4 and 1.2 (commercial grade, 0.1-0.25 % hydroquinone stabiliser, production by propene oxidation)", url: "https://www.inchem.org/documents/iarc/iarcmono/v128iarc.pdf"}
+  - {title: "Zabetakis, M. G. (1965) Flammability characteristics of combustible gases and vapors, US Bureau of Mines Bulletin 627 (Table 8 and Figure 55: propylene's flammability limits and its limits with added N2 and CO2)", url: "https://stacks.cdc.gov/view/cdc/235822"}
   - {title: "PubChem CIDs 7847 (acrolein), 6581 (acrylic acid), 177 (acetaldehyde), 785 (hydroquinone) (identities, hazards)", url: "https://pubchem.ncbi.nlm.nih.gov/"}
-  - {title: "Szargut, J.; Morris, D. R.; Steward, F. R. (1988) Exergy analysis of thermal, chemical, and metallurgical processes (standard chemical exergies of the elements, used in scripts/allocation_exergy.py)"}
 lca:
   source: auto
 maintainers:

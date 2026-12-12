@@ -4,7 +4,7 @@
   "cases": {
     "design": {
       "case": "design",
-      "run_at": "2026-12-12T07:36:31Z",
+      "run_at": "2026-12-12T11:16:09Z",
       "tool": "cheme-as-code 1.17.0",
       "simulator": {
         "name": "dwsim",
@@ -14,18 +14,16 @@
       "property_package": "Peng-Robinson (PR)",
       "model_fingerprint": "9d8de6721ee5e34a",
       "inputs": {
-        "commit": "0da9aeaab1157a67729d08c50154d33d462a8383",
+        "commit": "f4a8bb78af9ae5c7efd47e044fc77e53bb75ad8b",
         "dirty": [
           "process/flowsheet.yaml",
-          "process/materials.yaml",
-          "process/reactions.yaml",
           "process/simulation.yaml"
         ],
         "fingerprints": {
-          "process/flowsheet.yaml": "sha256:7ed0eef9f25ae3b18198be5d54fbefa89c2478bd2179f55ce1663df782c34640",
+          "process/flowsheet.yaml": "sha256:afebe7c94384710f2949e7845821abd5463100da710d786d488737aa29880fee",
           "process/materials.yaml": "sha256:aa8e8c8d5d27a3abb037faacfdd693adf413008f25a05ecfbe9ca77862027a99",
           "process/reactions.yaml": "sha256:4031c0b215225b105629d12c7df29bfc2cb1c11ddc5c942083d023e2a6450e6b",
-          "process/simulation.yaml": "sha256:fa083a4a21e7a2731e59e560e2475bc5da48fffaadf639c44508e7b6ae65dd06"
+          "process/simulation.yaml": "sha256:8f736eeb235219734f2a2bb96b76874341ea5e7fe896888b185c6cff16de7c66"
         }
       },
       "converged": true,
@@ -98,9 +96,7 @@
             }
           },
           "messages": [],
-          "warnings": [
-            "R101 (energy): STMX (steam, 497.10 -> 497.10 K) cannot cool it"
-          ],
+          "warnings": [],
           "coupling": "native"
         },
         {
@@ -230,6 +226,11 @@
         },
         {
           "id": "E402",
+          "status": "excluded",
+          "reason": "exclude: in process/simulation.yaml"
+        },
+        {
+          "id": "U101",
           "status": "excluded",
           "reason": "exclude: in process/simulation.yaml"
         },
@@ -864,7 +865,7 @@
           "line": 23,
           "level": "info",
           "rule": "cheme.process-sim-method-substituted",
-          "message": "property package 'Peng-Robinson (PR)' is a substitution for Peng-Robinson with modified Huron-Vidal mixing rules (loses: the modified Huron-Vidal (excess Gibbs energy) mixing rules; classical one-fluid mixing with kij); accepted: The selection recommends PSRK or Peng-Robinson / RKS with modified Huron-Vidal mixing rules for this polar mixture without interaction parameters; the DWSIM route runs none of them, and methods.yml names Peng-Robinson as the executable substitute for PR-MHV2. The simulated part is a gas loop of about 90 mol% N2 at 150 to 230 kPa(a) with a gas-phase reactor and an adiabatic oxidiser, whose duties PR's verified enthalpy reference closes on a heat-of-formation basis (NRTL, tried first, leaves both reactors unsupported). The liquid separations are specified splits (V201, C301) and the acrolein-water recovery is excluded (D-012), so PR's weak liquid-phase VLE for acrolein, water and the acids enters only the quench cooler's condensation duty (E201) and the liquid temperatures. Neither package is qualified here (methods.yml benchmarks DWSIM PR for N2, O2 and Ar only). Agent proposal, to be confirmed by the reviewer (D-012).",
+          "message": "property package 'Peng-Robinson (PR)' is a substitution for Peng-Robinson with modified Huron-Vidal mixing rules (loses: the modified Huron-Vidal (excess Gibbs energy) mixing rules; classical one-fluid mixing with kij); accepted: The selection recommends PSRK or Peng-Robinson / RKS with modified Huron-Vidal mixing rules for this polar mixture without interaction parameters; the DWSIM route runs none of them, and methods.yml names Peng-Robinson as the executable substitute for PR-MHV2. The simulated part is a gas loop of about 90 mol% N2 at 150 to 230 kPa(a) with a gas-phase reactor and an adiabatic oxidiser, whose duties PR's verified enthalpy reference closes on a heat-of-formation basis (NRTL, tried first, leaves both reactors unsupported). The liquid separations are specified splits (V201, C301) and the acrolein-water recovery is excluded (D-012), so PR's weak liquid-phase VLE for acrolein, water and the acids enters only the quench cooler's condensation duty (E201) and the liquid temperatures. Neither package is qualified here (methods.yml benchmarks DWSIM PR for N2, O2 and Ar only). Proposed by the agent and accepted by the user on 2026-12-12 (D-012, decided).",
           "ids": [
             "Peng-Robinson (PR)"
           ],
@@ -873,7 +874,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 482,
+          "line": 501,
           "level": "info",
           "rule": "cheme.process-sim-recycle",
           "message": "recycle loop torn at stream S12: solved iteratively (DWSIM Recycle)",
@@ -885,20 +886,7 @@
         },
         {
           "file": "process/simulation.yaml",
-          "line": 58,
-          "level": "warning",
-          "rule": "cheme.process-sim-utility-level",
-          "message": "R101 (energy): STMX (steam, 497.10 -> 497.10 K) cannot cool it",
-          "ids": [
-            "R101",
-            "STMX"
-          ],
-          "hint": "check STMX's supply and return temperatures, or serve the duty from another utility",
-          "id": "process/simulation.yaml#process-sim-utility-level:R101+STMX"
-        },
-        {
-          "file": "process/simulation.yaml",
-          "line": 58,
+          "line": 59,
           "level": "info",
           "rule": "cheme.process-sim-formation-data",
           "message": "R101: the simulated reaction heat differs by 7.918 kW from the project's formation enthalpies, within the data tolerance 169 kW: C3H6 20370 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.22%)), 20230 in DWSIM (ChemSep): +140 kJ/kmol, -5.74 kW; H2O -241822 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.05%)), -241814 in DWSIM (ChemSep): -8 kJ/kmol, -0.351 kW; CO2 -393474 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.02%)), -393510 in DWSIM (ChemSep): +36 kJ/kmol, +0.1328 kW; CO -110525 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.09%)), -110530 in DWSIM (ChemSep): +5 kJ/kmol, +0.00615 kW; ACH -165370 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.18%)), -166400 in DWSIM (ChemSep): +1030 kJ/kmol, +0.3379 kW; AA -330583 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 WEBBOOK, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.16%)), -337100 in DWSIM (ChemSep): +6516.83 kJ/kmol, +13.36 kW; HAC -432200 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.18%)), -432800 in DWSIM (ChemSep): +600 kJ/kmol, +0.1722 kW",
@@ -910,7 +898,7 @@
         },
         {
           "file": "process/simulation.yaml",
-          "line": 66,
+          "line": 67,
           "level": "info",
           "rule": "cheme.process-sim-energy-stated",
           "message": "V201: specified split, enthalpy out minus in -1.074 kW (tolerance 0.367 kW; positive: heat the unit would have to take in); stated as a residual of the plant closure, not judged and not a utility",
@@ -922,7 +910,7 @@
         },
         {
           "file": "process/simulation.yaml",
-          "line": 73,
+          "line": 74,
           "level": "info",
           "rule": "cheme.process-sim-energy-stated",
           "message": "C301: specified split, enthalpy out minus in -57.01 kW (tolerance 25 kW; positive: heat the unit would have to take in); stated as a residual of the plant closure, not judged and not a utility",
@@ -934,7 +922,7 @@
         },
         {
           "file": "process/simulation.yaml",
-          "line": 82,
+          "line": 83,
           "level": "info",
           "rule": "cheme.process-sim-formation-data",
           "message": "X501: the simulated reaction heat differs by -0.3092 kW from the project's formation enthalpies, within the data tolerance 34.8 kW: C3H6 20370 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.22%)), 20230 in DWSIM (ChemSep): +140 kJ/kmol, -0.1274 kW; C3H8 -104390 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.30%)), -104680 in DWSIM (ChemSep): +290 kJ/kmol, -0.04858 kW; H2O -241822 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.05%)), -241814 in DWSIM (ChemSep): -8 kJ/kmol, -0.03924 kW; CO2 -393474 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.02%)), -393510 in DWSIM (ChemSep): +36 kJ/kmol, +0.2306 kW; CO -110525 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.09%)), -110530 in DWSIM (ChemSep): +5 kJ/kmol, -0.00612 kW; ACH -165370 kJ/kmol declared in process/materials.yaml (given; chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.18%)), -166400 in DWSIM (ChemSep): +1030 kJ/kmol, -0.3184 kW",
@@ -1449,17 +1437,6 @@
         "exchangers": [],
         "utility_levels": [
           {
-            "id": "R101",
-            "role": "energy",
-            "terminal": "STMX",
-            "utility": "steam",
-            "supply_K": 497.1,
-            "return_K": 497.1,
-            "min_approach_K": 10.0,
-            "status": "infeasible",
-            "reason": "an exchanger needs a hot and a cold stream"
-          },
-          {
             "id": "E201",
             "role": "energy",
             "terminal": "CW",
@@ -1499,7 +1476,7 @@
               "role": "heat",
               "class": "cold_utility",
               "kW": 12639.946202527351,
-              "terminal": "STMX"
+              "terminal": null
             },
             {
               "id": "E201",
