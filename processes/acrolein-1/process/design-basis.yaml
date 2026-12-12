@@ -1,0 +1,51 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Acrolein by propylene partial oxidation, issue ChemE-as-Code/process-library#826. Values marked
+# ASSUMED are engineering choices of this concept study, not client or licensor data; every
+# decision is in DESIGN.md. Built from open sources only (patents, PubChem, the IARC monograph).
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: Commercial-grade acrolein, inhibited, to storage at the battery limit
+  product: {value: 60000, unit: t/a, provenance: assumed}            # ASSUMED (D-002): the acrolein one 150 kt/a methionine plant (dl-methionine-1) takes, rounded up
+  product_kg_per_h: 7500              # = 60 000 t/a / 8000 h/a
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED (D-002)
+  turndown: {value: 60, unit: "%", provenance: assumed}               # ASSUMED, not checked
+feeds:
+  - name: Propylene, polymer grade
+    source_of_values: ASSUMED (D-003)
+    composition: "99.6 mol% propylene, 0.4 mol% propane, as propylene-pdh-1 makes it"
+    origin: "outside the boundary: propane dehydrogenation (processes/propylene-pdh-1)"
+    conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # vapour, vaporised upstream
+    flow: "set by the product rate (design specification rate); stream S1 of process/flowsheet.yaml"
+  - name: Process air
+    composition: "dry air, 21 mol% O2, argon and CO2 lumped into N2 (D-004)"
+    rate: "set so that the reactor feed holds 1.8 mol O2 per mol propylene (design specification o2-ratio, US 5,821,390 A: 1.7 to 2.3)"
+  - name: Process steam 1100 kPa(a)
+    composition: water vapour from the site header
+    rate: "set so that the reactor feed holds 8 mol% water (design specification steam-fraction, D-004)"
+products:
+  - name: Acrolein, commercial grade
+    purity: "97.1 wt% acrolein, 2.85 wt% water, 0.03 wt% acetaldehyde (model), inhibited with about 0.15 wt% hydroquinone (D-008, D-011)"
+    delivery: {pressure: {value: 300, unit: "kPa{a}"}, temperature: {value: 298.15, unit: K}, battery_limit: inhibited storage under nitrogen (outside the boundary, D-013)}
+  - name: HP steam export
+    use: saturated steam 2500 kPa(a) raised by the reactor's salt coolers, to the site header (D-010)
+  - name: Acid water from the quench
+    use: incineration outside the boundary; its acrylic acid is not recovered (D-006)
+  - name: Lean-water purge
+    use: biological wastewater treatment outside the boundary (D-008)
+  - name: Thermal oxidiser flue gas
+    use: to atmosphere through the stack (D-009)
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-010)}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: desorber and rectifier reboilers, note: ASSUMED level (D-010)}
+  - {name: Electric power, use: air compressor, recycle blower, pumps, note: ASSUMED electric drives (D-010)}
+site:
+  location: ASSUMED generic petrochemical site with a propylene supply and a steam header, not chosen
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "Reactor: 95 % of the propylene converted per pass with 90 % selectivity to acrolein (US 5,821,390 A, Example A); 5 % to acrylic acid (inside the 3.6-7.0 % of US 4,129,600 A, Table I), acetaldehyde 0.8 %, acetic acid 0.7 %, CO 1.0 %, CO2 2.5 % ASSUMED (D-005)."
+  - "Reactor feed: 6 mol% propylene, O2/propylene 1.8, 8 mol% water at 230 kPa(a); the absorber off-gas recycled as the inert diluent (D-004)."
+  - "Quench, absorber, desorber and rectifier are component separators with ASSUMED recoveries that meet the compositions of US 3,433,840 A and US 9,115,067 B1 (D-006 to D-008)."
+  - "The thermal oxidiser destroys 99.5 % of the hydrocarbons and CO and 99.9 % of the acrolein, ASSUMED (D-009)."
+  - "Gas-section duties by DWSIM with Peng-Robinson as a recorded substitute; recovery duties from scripts/acrolein_balance.py with constant heat capacities and latent heats of thermo 0.6.1 (D-008, D-012)."

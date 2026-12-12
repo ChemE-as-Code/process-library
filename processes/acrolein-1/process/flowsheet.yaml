@@ -1,0 +1,703 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Acrolein by the partial oxidation of propylene (D-001): propylene, compressed air, process
+# steam and recycled off-gas over a Bi-Mo mixed oxide in a salt-cooled multitubular reactor that
+# raises HP steam; the gas is quenched (acrylic acid, acetic acid and most of the water condensed
+# to an acid water that is incinerated), the acrolein absorbed in cold water, desorbed and
+# rectified to the commercial grade (about 97 wt%); the off-gas is partly recycled as diluent and
+# partly burnt in a thermal oxidiser with the lights of the rectifier.
+# Where the values come from:
+# - R101 is a conversion step (process/reactions.yaml, D-005); the separators are component
+#   splits (`recovery:`, ASSUMED unless a source is named, D-006 to D-008); mixers, splitters and
+#   the three recycles (S12 recycle gas, S19 lean water, S24 rectifier bottoms) are solved by
+#   `cheme process propagate --fill` with five design specifications;
+# - the gas section (RXN, QCH, ABS, TOX: compressors, mixers, reactor, quench cooler, the two
+#   scrubbers as specified splits, the purge splitter and the oxidiser) is simulated in DWSIM
+#   (`cheme process simulate --fill`, process/simulation.yaml, D-012): temperatures, pressures
+#   and duties; the acrolein recovery (REC) is excluded from DWSIM: its temperatures are design
+#   values and its duties come from scripts/acrolein_balance.py (D-008).
+schema: cheme/process/v1
+kind: flowsheet
+title: Acrolein by propylene partial oxidation (60 kt/a, concept)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 60 kt/a of commercial acrolein (about 97 wt%) in 8000 h (D-002)"
+    default: true
+    capacity: 7.5 t/h acrolein product
+    provenance: assumed
+    source: "D-002: 60 kt/a ASSUMED, the acrolein one 150 kt/a methionine plant takes (dl-methionine-1: 7.28 t/h of acrolein); 8000 h ASSUMED"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S12
+    initial: {flow: 34000, unit: kg/h, basis: mass_fraction, composition: {N2: 0.885, O2: 0.06, CO2: 0.022, CO: 0.005, C3H6: 0.009, C3H8: 0.001, H2O: 0.017, ACR: 0.0006, ACH: 0.0004}}
+  - stream: S19
+    initial: {flow: 360000, unit: kg/h, basis: mass_fraction, composition: {H2O: 0.9995, HAC: 0.0005}}
+  - stream: S24
+    initial: {flow: 1100, unit: kg/h, basis: mass_fraction, composition: {H2O: 0.96, ACR: 0.04}}
+convergence: {method: wegstein, max_iterations: 400, tolerance: {abs: 0.01, rel: 1.0e-6}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 6500}
+    target: {stream: S23, quantity: annual, value: 60000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 60 kt/a of acrolein product in 8000 h, ASSUMED"
+  - id: o2-ratio
+    vary: {stream: S2, initial: 30000}
+    target: {stream: S6, component: O2, quantity: ratio, basis: mole, per: {stream: S6, component: C3H6}, value: 1.8}
+    provenance: assumed
+    source: "D-004: O2/propylene 1.8 mol/mol at the reactor inlet, inside the preferred 1.7 to 2.3 of US 5,821,390 A"
+  - id: c3-fraction
+    vary: {node: X301, port: rec, initial: 0.55}
+    target: {stream: S6, component: C3H6, quantity: fraction, basis: mole, value: 0.06}
+    provenance: assumed
+    source: "D-004: 6.0 mol% propylene at the reactor inlet, ASSUMED between the 5.4 % of US 5,821,390 A and the 7 to 15 % of US 4,873,368 A; the recycled off-gas is the diluent that sets it"
+  - id: steam-fraction
+    vary: {stream: S4, initial: 3000}
+    target: {stream: S6, component: H2O, quantity: fraction, basis: mole, value: 0.08}
+    provenance: assumed
+    source: "D-004: 8 mol% water at the reactor inlet (process steam and the recycle gas's water), ASSUMED between the 1.6 % of US 5,821,390 A and the 10 % of US 4,873,368 A, Example 2"
+  - id: lean-water
+    vary: {node: X401, port: purge, initial: 0.01}
+    target: {stream: S19, component: H2O, quantity: ratio, basis: mole, per: {stream: S9, component: ACR}, value: 150}
+    provenance: assumed
+    source: "D-007: 150 mol of absorption water per mol of acrolein, the top of the preferred 90 to 150 of US 3,433,840 A (claims: 50 to 200), as the absorber runs at the warm end (30 C) of its 0 to 30 C"
+
+feeds:
+  - {id: C3F, title: "Propylene, polymer grade, vapour (propylene-pdh-1 makes it)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIRF, title: Atmospheric air, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: STMF, title: "Process steam 1100 kPa(a) (diluent)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-010"}
+      supply_temperature: {value: 420.8, provenance: assumed, source: "saturation at 450 kPa(a), D-010"}
+    ports:
+      - {id: c401, direction: out, kind: energy}
+      - {id: c402, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: k101, direction: out, kind: energy}
+      - {id: k102, direction: out, kind: energy}
+      - {id: pumps, direction: out, kind: energy}
+products:
+  - {id: ACRP, title: "Acrolein, commercial grade (about 97 wt%, inhibited), to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: AWW, title: "Acid water (acrylic and acetic acid) from the quench to incineration", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Lean-water purge to biological wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: FLUE, title: "Thermal oxidiser flue gas to the stack", category: emission, ports: [{id: in, direction: in}]}
+  - id: STMX
+    title: HP steam export 2500 kPa(a), raised by the reactor's salt cooler
+    category: utility
+    utility:
+      kind: steam
+      level: HP
+      pressure: {value: 2500, provenance: assumed, source: "design basis, D-010, ASSUMED (as acrylic-acid-1)"}
+      supply_temperature: {value: 497.10, provenance: given, source: "saturation at 2500 kPa(a), IAPWS-95 (chemicals 1.5.2 iapws95_Tsat)"}
+      min_approach: {value: 10, provenance: assumed, source: "design basis, D-010"}
+    ports: [{id: r101, direction: in, kind: energy}]
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-010"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-010"}
+    ports:
+      - {id: e201, direction: in, kind: energy}
+      - {id: c401, direction: in, kind: energy}
+      - {id: e402, direction: in, kind: energy}
+      - {id: c402, direction: in, kind: energy}
+
+blocks:
+  - id: RXN
+    title: Feed compression and propylene oxidation (salt-cooled multitubular reactor)
+    class: ReactingChemicals
+    ports:
+      - {id: c3, direction: in}
+      - {id: air, direction: in}
+      - {id: stm, direction: in}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: stmx, direction: out, kind: energy}
+  - id: QCH
+    title: Quench (acrylic and acetic acid, water)
+    class: Absorbing
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: acid, direction: out}
+      - {id: cw, direction: out, kind: energy}
+  - id: ABS
+    title: Acrolein absorption in water, off-gas recycle and purge
+    class: Absorbing
+    ports:
+      - {id: gas, direction: in}
+      - {id: water, direction: in}
+      - {id: rec, direction: out}
+      - {id: purge, direction: out}
+      - {id: rich, direction: out}
+  - id: REC
+    title: Acrolein desorption and rectification, lean-water loop
+    class: Distilling
+    ports:
+      - {id: rich, direction: in}
+      - {id: lean, direction: out}
+      - {id: ww, direction: out}
+      - {id: lights, direction: out}
+      - {id: prod, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+  - id: TOX
+    title: Thermal oxidation of the purge gas and the lights
+    class: ReactingChemicals
+    ports:
+      - {id: purge, direction: in}
+      - {id: lights, direction: in}
+      - {id: flue, direction: out}
+
+steps:
+  # ---------------------------------------------------------------- feed and reaction (D-003, D-004, D-005)
+  - id: K101
+    block: RXN
+    title: Process air compressor K-101
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in, delegates: air}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: pw1}
+  - id: K102
+    block: RXN
+    title: Recycle gas blower K-102
+    class: Compressing
+    links: [{target: equipment, ref: K-102}]
+    ports:
+      - {id: in, direction: in, delegates: rec}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: pw2}
+  - id: M101
+    block: RXN
+    title: "Reactor feed mixing (propylene, air, steam and recycle gas; modelling mixer, D-004, D-013)"
+    class: Mixing
+    ports:
+      - {id: c3, direction: in, delegates: c3}
+      - {id: air, direction: in}
+      - {id: stm, direction: in, delegates: stm}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+  - id: R101
+    block: RXN
+    title: "Multitubular reactor R-101 (Bi-Mo oxide, salt bath about 330 C, after-cooling zone to 260 C)"
+    class: ReactingChemicals
+    reactions: [R1, R2, R3, R4, R5, R6]
+    reactor: conversion
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: q, direction: out, kind: energy, delegates: stmx}
+  # ---------------------------------------------------------------- quench (D-006)
+  - id: E201
+    block: QCH
+    title: "Quench pump-around cooler E-201 (the reaction gas cooled to 50 C)"
+    class: Cooling
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: q, direction: out, kind: energy, delegates: cw}
+  - id: V201
+    block: QCH
+    title: "Quench column C-201 (acids and water condensed, acrolein stripped back into the gas by the hot feed)"
+    class: Absorbing
+    recovery:
+      outlets:
+        liq: {AA: 0.995, HAC: 0.95, H2O: 0.539, ACR: 0.01, ACH: 0.005}
+      provenance: assumed
+      source: "D-006: acrylic acid 99.5 % and acetic acid 95 % to the acid water; the water share set so that the gas leaves saturated at 50 C and 175 kPa(a) (water vapour pressure 12.35 kPa, thermo 0.6.1 IAPWS; checked by scripts/acrolein_balance.py), the quench at 40 to 80 C of US 3,433,840 A and about 50 C overhead of US 9,115,067 B1; 1 % of the acrolein and 0.5 % of the acetaldehyde stay dissolved, the rest stripped by the hot gas in the bottom section, ASSUMED"
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: gas}
+      - {id: liq, direction: out, delegates: acid}
+  # ---------------------------------------------------------------- absorption (D-007)
+  - id: M301
+    block: ABS
+    title: "Absorber contact (modelling mixer: quench gas and lean water meet in C-301, D-007)"
+    class: Mixing
+    ports:
+      - {id: gas, direction: in, delegates: gas}
+      - {id: water, direction: in, delegates: water}
+      - {id: out, direction: out}
+  - id: C301
+    block: ABS
+    title: Acrolein absorber C-301 (water, 30 C)
+    class: Absorbing
+    recovery:
+      outlets:
+        top: {N2: 1.0, O2: 1.0, CO2: 1.0, CO: 1.0, C3H6: 1.0, C3H8: 1.0, ACR: 0.005, ACH: 0.10, H2O: 0.0026}
+      provenance: assumed
+      source: "D-007: 99.5 % of the acrolein and 90 % of the acetaldehyde absorbed, the permanent gases and propylene not dissolved; the water share set so that the off-gas leaves saturated at 30 C and 175 kPa(a) (4.25 kPa, thermo 0.6.1 IAPWS; checked by scripts/acrolein_balance.py), ASSUMED (US 3,433,840 A absorbs at 0 to 30 C with 50 to 200 mol water per mol acrolein)"
+    links: [{target: equipment, ref: C-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: rich}
+  - id: X301
+    block: ABS
+    title: "Off-gas split: recycle to the reactor and purge to thermal oxidation (D-004)"
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: rec, direction: out, delegates: rec}
+      - {id: purge, direction: out, delegates: purge}
+  # ---------------------------------------------------------------- acrolein recovery (D-008)
+  - id: E401A
+    block: REC
+    title: "Lean/rich interchanger E-401, cold side (rich water preheat)"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-401}]
+    ports:
+      - {id: in, direction: in, delegates: rich}
+      - {id: out, direction: out}
+      - {id: q, direction: in, kind: energy}
+  - id: C401
+    block: REC
+    title: "Desorber C-401 (acrolein stripped from the rich water, reboiled, overhead condensed)"
+    class: Distilling
+    recovery:
+      outlets:
+        top: {ACR: 0.9995, ACH: 1.0, H2O: 0.0035}
+      provenance: assumed
+      source: "D-008: 99.95 % of the acrolein and all acetaldehyde overhead with about 0.5 mol water per mol acrolein (a crude of about 85 wt% acrolein); the lean water returns with 2 to 3 ppm acrolein, ASSUMED"
+    links: [{target: equipment, ref: C-401}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: rec, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: stm1}
+      - {id: cond, direction: out, kind: energy, delegates: cw1}
+      - {id: pumps, direction: in, kind: energy, delegates: pw}
+  - id: E401B
+    block: REC
+    title: "Lean/rich interchanger E-401, hot side (lean water)"
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q, direction: out, kind: energy}
+  - id: E402
+    block: REC
+    title: Lean water cooler E-402 (to 30 C)
+    class: Cooling
+    links: [{target: equipment, ref: E-402}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q, direction: out, kind: energy, delegates: cw2}
+  - id: X401
+    block: REC
+    title: "Lean water split: to the absorber and purge to wastewater treatment (D-008)"
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: lean, direction: out, delegates: lean}
+      - {id: purge, direction: out, delegates: ww}
+  - id: C402
+    block: REC
+    title: "Acrolein column C-402 (acetaldehyde overhead, acrolein side draw near the azeotrope, water bottoms back to C-401)"
+    class: Distilling
+    recovery:
+      outlets:
+        lights: {ACH: 0.95, ACR: 0.01}
+        prod: {ACH: 0.05, ACR: 0.985, H2O: 0.17}
+      provenance: assumed
+      source: "D-008: acetaldehyde to the vent, the acrolein drawn near its water azeotrope (side draws of 97.2 to 97.6 % acrolein and 0.09 to 0.33 % acetaldehyde in US 9,115,067 B1, Example 3, Table IV); 1 % of the acrolein lost with the lights, 0.5 % returned with the bottoms, ASSUMED"
+    links: [{target: equipment, ref: C-402}]
+    ports:
+      - {id: in, direction: in}
+      - {id: lights, direction: out, delegates: lights}
+      - {id: prod, direction: out, delegates: prod}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: stm2}
+      - {id: cond, direction: out, kind: energy, delegates: cw3}
+  # ---------------------------------------------------------------- thermal oxidation (D-009)
+  - id: M501
+    block: TOX
+    title: Oxidiser feed (purge gas and the rectifier's lights)
+    class: Mixing
+    ports:
+      - {id: purge, direction: in, delegates: purge}
+      - {id: lights, direction: in, delegates: lights}
+      - {id: out, direction: out}
+  - id: X501
+    block: TOX
+    title: "Regenerative thermal oxidiser X-501 (net adiabatic, no support fuel, D-009)"
+    class: ReactingChemicals
+    reactions: [OX_C3H6, OX_C3H8, OX_CO, OX_ACR, OX_ACH]
+    reactor: conversion
+    links: [{target: equipment, ref: X-501}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: flue}
+
+streams:
+  # ---------------------------------------------------------------- feeds
+  - id: S1
+    title: Propylene
+    from: C3F.out
+    to: M101.c3
+    template: propylene
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: vapour at the battery limit (vaporised upstream)"}
+        pressure: {value: 400, provenance: assumed, source: D-003}
+        composition: {basis: mole_fraction, values: {C3H6: 0.996, C3H8: 0.004}, provenance: assumed, source: "D-003: polymer-grade propylene as propylene-pdh-1 makes it (99.6 mol%, about 0.4 mol% propane)"}
+        flow: {value: 6376.66, provenance: calculated, source: 'cheme process propagate: spec rate (S23 t/a 60000)', fingerprint: fff8e0a36db2e272}
+  - id: S2
+    title: Air
+    from: AIRF.out
+    to: K101.in
+    template: air
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design basis, D-010"}
+        pressure: {value: 101.325, provenance: assumed, source: "design basis, D-010"}
+        composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: assumed, source: "D-004: dry air, argon and CO2 lumped into N2"}
+        flow: {value: 29731.4, provenance: calculated, source: 'cheme process propagate: spec o2-ratio (S6 O2 per S6 C3H6 (mole) 1.8)', fingerprint: fff8e0a36db2e272}
+  - id: S3
+    title: Compressed air
+    from: K101.out
+    to: M101.air
+    template: air
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S2', fingerprint: a9065cec04c35f05}
+        flow: {value: 29731.4, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S2', fingerprint: a9065cec04c35f05}
+        pressure: {value: 230.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+        temperature: {value: 395.818, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+  - id: S4
+    title: Process steam (diluent)
+    from: STMF.out
+    to: M101.stm
+    template: steam
+    state:
+      design:
+        temperature: {value: 463.15, provenance: assumed, source: "D-004: 1100 kPa(a) steam from the site header, slightly superheated"}
+        pressure: {value: 1100, provenance: assumed, source: D-004}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: D-004}
+        flow: {value: 3193.62, provenance: calculated, source: 'cheme process propagate: spec steam-fraction (S6 H2O mole fraction 0.08)', fingerprint: fff8e0a36db2e272}
+  - id: S5
+    title: Recycle gas, compressed
+    from: K102.out
+    to: M101.rec
+    template: process_gas
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {C3H6: 0.00363904, C3H8: 0.000669964, O2: 0.0514232, N2: 0.900019, H2O: 0.0242998, CO2: 0.0146864, CO: 0.00489545, ACR: 0.000309062, ACH: 5.83846e-05, AA: 0.0, HAC: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K102 from S12', fingerprint: 867ef1dec913a7fb}
+        flow: {value: 34795.2, provenance: calculated, source: 'cheme process propagate: pass-through K102 from S12', fingerprint: 867ef1dec913a7fb}
+        pressure: {value: 230.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+        temperature: {value: 339.191, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+  - id: S6
+    title: Reactor feed
+    from: M101.out
+    to: R101.in
+    template: process_gas
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {C3H6: 0.0599999, C3H8: 0.000552313, N2: 0.74197, O2: 0.108, H2O: 0.0800001, CO2: 0.00697736, CO: 0.00232578, ACR: 0.000146832, ACH: 2.77379e-05, AA: 0.0, HAC: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S3 S4 S5', fingerprint: 6d442d95fc96e8e0}
+        flow: {value: 74096.9, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S3 S4 S5', fingerprint: 494eb15ee96fa44b}
+        pressure: {value: 230.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+        temperature: {value: 361.946, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+  - id: S7
+    title: Reaction gas
+    from: R101.out
+    to: E201.in
+    template: process_gas
+    state:
+      design:
+        temperature: {value: 533.15, provenance: given, source: "US 4,873,368 A: the gas cooled after the catalyst bed to at most 280 C, preferably 260 C, so that acrolein does not burn by itself (D-005)"}
+        flow: {value: 74096.9, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: fb41860cdce24ca1}
+        composition: {basis: mole_fraction, values: {C3H6: 0.00299931, C3H8: 0.000552187, O2: 0.0423834, N2: 0.741801, H2O: 0.140958, CO2: 0.0121046, CO: 0.00403486, ACR: 0.051435, ACH: 0.000483627, AA: 0.00284935, HAC: 0.000398908}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 563fc79362f070f7}
+        pressure: {value: 190.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+  - id: S8
+    title: Reaction gas, quenched
+    from: E201.out
+    to: V201.in
+    template: process_gas
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-006: quench overhead 50 C (US 9,115,067 B1: about 50 C; US 3,433,840 A: 40 to 80 C)"}
+        flow: {value: 74096.9, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S7', fingerprint: d8a1938ecb410edc}
+        composition: {basis: mole_fraction, values: {C3H6: 0.00299931, C3H8: 0.000552187, O2: 0.0423834, N2: 0.741801, H2O: 0.140958, CO2: 0.0121046, CO: 0.00403486, ACR: 0.051435, ACH: 0.000483627, AA: 0.00284935, HAC: 0.000398908}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S7', fingerprint: d8a1938ecb410edc}
+        pressure: {value: 175.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+  - id: S9
+    title: Quench gas to the absorber
+    from: V201.gas
+    to: M301.gas
+    template: process_gas
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {C3H6: 0.00325908, C3H8: 0.000600012, O2: 0.0460542, N2: 0.806049, H2O: 0.0706097, CO2: 0.013153, CO: 0.00438432, ACR: 0.0553309, ACH: 0.000522887, AA: 1.54807e-05, HAC: 2.16729e-05}, provenance: calculated, source: 'cheme process propagate: separator V201 from S8', fingerprint: 14b99ccabfd306a8}
+        flow: {value: 69888.5, provenance: calculated, source: 'cheme process propagate: separator V201 from S8', fingerprint: 14b99ccabfd306a8}
+        pressure: {value: 175.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+        temperature: {value: 323.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+  - id: S10
+    title: Acid water to incineration
+    from: V201.liq
+    to: AWW.in
+    template: aqueous
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, O2: 0.0, N2: 0.0, H2O: 0.953193, CO2: 0.0, CO: 0.0, ACR: 0.00645299, ACH: 3.03377e-05, AA: 0.035569, HAC: 0.00475443}, provenance: calculated, source: 'cheme process propagate: separator V201 from S8', fingerprint: 14b99ccabfd306a8}
+        flow: {value: 4208.42, provenance: calculated, source: 'cheme process propagate: separator V201 from S8', fingerprint: 14b99ccabfd306a8}
+        pressure: {value: 175.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+        temperature: {value: 323.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+  - id: S27
+    title: Absorber contents (quench gas and lean water)
+    from: M301.out
+    to: C301.in
+    template: aqueous
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {C3H6: 0.000350186, C3H8: 6.44709e-05, O2: 0.00494849, N2: 0.0866094, H2O: 0.899379, CO2: 0.00141328, CO: 0.000471092, ACR: 0.00594823, ACH: 5.61839e-05, AA: 0.000316389, HAC: 0.000442945}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S9 S19', fingerprint: 640a22fee4efe333}
+        flow: {value: 427402.0, provenance: calculated, source: 'cheme process propagate: mixer M301 from S9 S19', fingerprint: 907011df9644fff1}
+        pressure: {value: 175.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+        temperature: {value: 306.582, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+  - id: S11
+    title: Absorber off-gas
+    from: C301.top
+    to: X301.in
+    template: process_gas
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {C3H6: 0.00363903, C3H8: 0.000669962, O2: 0.0514232, N2: 0.900019, H2O: 0.0242998, CO2: 0.0146864, CO: 0.00489545, ACR: 0.000309061, ACH: 5.83846e-05, AA: 0.0, HAC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S27', fingerprint: da8ef7e5cb4ee4e4}
+        flow: {value: 60378.2, provenance: calculated, source: 'cheme process propagate: separator C301 from S27', fingerprint: da8ef7e5cb4ee4e4}
+        pressure: {value: 175.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+        temperature: {value: 306.582, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+  - id: S12
+    title: Recycle gas
+    from: X301.rec
+    to: K102.in
+    template: process_gas
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {C3H6: 0.00363904, C3H8: 0.000669964, O2: 0.0514232, N2: 0.900019, H2O: 0.0242998, CO2: 0.0146864, CO: 0.00489545, ACR: 0.000309062, ACH: 5.83846e-05, AA: 0.0, HAC: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X301 from S11 (tear, broyden)', fingerprint: 10abab0f45810e59}
+        flow: {value: 34795.2, provenance: calculated, source: 'cheme process propagate: recycle X301 from S11 (tear, broyden)', fingerprint: 10abab0f45810e59}
+        pressure: {value: 175.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+        temperature: {value: 306.582, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+  - id: S13
+    title: Purge gas to the thermal oxidiser
+    from: X301.purge
+    to: M501.purge
+    template: process_gas
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {C3H6: 0.00363903, C3H8: 0.000669962, O2: 0.0514232, N2: 0.900019, H2O: 0.0242998, CO2: 0.0146864, CO: 0.00489545, ACR: 0.000309061, ACH: 5.83846e-05, AA: 0.0, HAC: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X301 from S11', fingerprint: 5c604e9c67c1b94e}
+        flow: {value: 25582.9, provenance: calculated, source: 'cheme process propagate: splitter X301 from S11 S12', fingerprint: e533fe0aea276e03}
+        pressure: {value: 175.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+        temperature: {value: 306.582, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+  - id: S14
+    title: Rich water
+    from: C301.bot
+    to: E401A.in
+    template: aqueous
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, O2: 0.0, N2: 0.0, H2O: 0.992555, CO2: 0.0, CO: 0.0, ACR: 0.00654867, ACH: 5.59496e-05, AA: 0.000350077, HAC: 0.000490109}, provenance: calculated, source: 'cheme process propagate: separator C301 from S27', fingerprint: da8ef7e5cb4ee4e4}
+        flow: {value: 367024.0, provenance: calculated, source: 'cheme process propagate: separator C301 from S27', fingerprint: da8ef7e5cb4ee4e4}
+        pressure: {value: 175.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+        temperature: {value: 306.582, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+  - id: S15
+    title: Rich water, preheated
+    from: E401A.out
+    to: C401.feed
+    template: aqueous
+    state:
+      design:
+        temperature: {value: 365.15, provenance: assumed, source: "D-008: 15 K below the lean water from C-401 (interchanger approach, ASSUMED)"}
+        pressure: {value: 160, provenance: assumed, source: D-008}
+        flow: {value: 367024.0, provenance: calculated, source: 'cheme process propagate: pass-through E401A from S14', fingerprint: 7faf5b21d075bcf4}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, O2: 0.0, N2: 0.0, H2O: 0.992555, CO2: 0.0, CO: 0.0, ACR: 0.00654867, ACH: 5.59496e-05, AA: 0.000350077, HAC: 0.000490109}, provenance: calculated, source: 'cheme process propagate: pass-through E401A from S14', fingerprint: 7faf5b21d075bcf4}
+  - id: S16
+    title: Lean water from the desorber
+    from: C401.bot
+    to: E401B.in
+    template: aqueous
+    state:
+      design:
+        temperature: {value: 380.15, provenance: assumed, source: "D-008: desorber bottoms, water boiling at about 130 kPa(a)"}
+        pressure: {value: 130, provenance: assumed, source: D-008}
+        flow: {value: 359403.0, provenance: calculated, source: 'cheme process propagate: separator C401 from S15 S24', fingerprint: b5975f76108cfa25}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, O2: 0.0, N2: 0.0, H2O: 0.99915, CO2: 0.0, CO: 0.0, ACR: 3.31463e-06, ACH: 0.0, AA: 0.000352614, HAC: 0.00049366}, provenance: calculated, source: 'cheme process propagate: separator C401 from S15 S24', fingerprint: b5975f76108cfa25}
+  - id: S17
+    title: Lean water after the interchanger
+    from: E401B.out
+    to: E402.in
+    template: aqueous
+    state:
+      design:
+        temperature: {value: 321.03, provenance: assumed, source: "scripts/acrolein_balance.py: the lean water after E-401 (D-008)"}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, O2: 0.0, N2: 0.0, H2O: 0.99915, CO2: 0.0, CO: 0.0, ACR: 3.31463e-06, ACH: 0.0, AA: 0.000352614, HAC: 0.00049366}, provenance: calculated, source: 'cheme process propagate: pass-through E401B from S16', fingerprint: 0404e13728d2f622}
+        flow: {value: 359403.0, provenance: calculated, source: 'cheme process propagate: pass-through E401B from S16', fingerprint: 0404e13728d2f622}
+  - id: S18
+    title: Lean water, cooled
+    from: E402.out
+    to: X401.in
+    template: aqueous
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-007: absorption water at 30 C (cooling water 25/35 C)"}
+        pressure: {value: 400, provenance: assumed, source: "D-008: after the lean water pump"}
+        flow: {value: 359403.0, provenance: calculated, source: 'cheme process propagate: pass-through E402 from S17', fingerprint: 42d0e2d88770dfda}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, O2: 0.0, N2: 0.0, H2O: 0.99915, CO2: 0.0, CO: 0.0, ACR: 3.31463e-06, ACH: 0.0, AA: 0.000352614, HAC: 0.00049366}, provenance: calculated, source: 'cheme process propagate: pass-through E402 from S17', fingerprint: 42d0e2d88770dfda}
+  - id: S19
+    title: Lean water to the absorber
+    from: X401.lean
+    to: M301.water
+    template: aqueous
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: D-007}
+        pressure: {value: 400, provenance: assumed, source: D-008}
+        flow: {value: 357513.0, provenance: calculated, source: 'cheme process propagate: recycle X401 from S18 (tear, broyden)', fingerprint: 10abab0f45810e59}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, O2: 0.0, N2: 0.0, H2O: 0.99915, CO2: 0.0, CO: 0.0, ACR: 3.31463e-06, ACH: 0.0, AA: 0.000352614, HAC: 0.00049366}, provenance: calculated, source: 'cheme process propagate: recycle X401 from S18 (tear, broyden)', fingerprint: 10abab0f45810e59}
+  - id: S20
+    title: Lean water purge
+    from: X401.purge
+    to: WW.in
+    template: aqueous
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: D-008}
+        pressure: {value: 400, provenance: assumed, source: D-008}
+        flow: {value: 1889.52, provenance: calculated, source: 'cheme process propagate: splitter X401 from S18', fingerprint: 33cd9397a4956a64}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, O2: 0.0, N2: 0.0, H2O: 0.99915, CO2: 0.0, CO: 0.0, ACR: 3.31463e-06, ACH: 0.0, AA: 0.000352614, HAC: 0.00049366}, provenance: calculated, source: 'cheme process propagate: splitter X401 from S18', fingerprint: b91420eda544951f}
+  - id: S21
+    title: Crude acrolein
+    from: C401.top
+    to: C402.in
+    template: acrolein
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-008: desorber overhead condensed to 30 C"}
+        pressure: {value: 200, provenance: assumed, source: D-008}
+        flow: {value: 8702.4, provenance: calculated, source: 'cheme process propagate: separator C401 from S15 S24', fingerprint: b5975f76108cfa25}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, O2: 0.0, N2: 0.0, H2O: 0.344333, CO2: 0.0, CO: 0.0, ACR: 0.650137, ACH: 0.00552955, AA: 0.0, HAC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C401 from S15 S24', fingerprint: b5975f76108cfa25}
+  - id: S22
+    title: Rectifier lights (acetaldehyde) to the thermal oxidiser
+    from: C402.lights
+    to: M501.lights
+    template: process_gas
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-008: vent of C-402's partial condenser"}
+        pressure: {value: 150, provenance: assumed, source: D-008}
+        flow: {value: 120.893, provenance: calculated, source: 'cheme process propagate: separator C402 from S21', fingerprint: 81c11df6fb9af764}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, O2: 0.0, N2: 0.0, H2O: 0.0, CO2: 0.0, CO: 0.0, ACR: 0.553099, ACH: 0.446901, AA: 0.0, HAC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C402 from S21', fingerprint: 81c11df6fb9af764}
+  - id: S23
+    title: Acrolein product
+    from: C402.prod
+    to: ACRP.in
+    template: acrolein
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-008: side draw cooled to 25 C before inhibited storage"}
+        pressure: {value: 300, provenance: assumed, source: D-008}
+        flow: {value: 7500.01, provenance: calculated, source: 'cheme process propagate: separator C402 from S21', fingerprint: 81c11df6fb9af764}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, O2: 0.0, N2: 0.0, H2O: 0.0837196, CO2: 0.0, CO: 0.0, ACR: 0.915885, ACH: 0.000395421, AA: 0.0, HAC: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C402 from S21', fingerprint: 81c11df6fb9af764}
+  - id: S24
+    title: Rectifier bottoms (water) to the desorber
+    from: C402.bot
+    to: C401.rec
+    template: aqueous
+    state:
+      design:
+        temperature: {value: 375.15, provenance: assumed, source: "D-008: C-402 bottoms, water at about 110 kPa(a)"}
+        pressure: {value: 200, provenance: assumed, source: D-008}
+        flow: {value: 1081.5, provenance: calculated, source: 'cheme process propagate: recycle C402 from S21 (tear, broyden)', fingerprint: 10abab0f45810e59}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, O2: 0.0, N2: 0.0, H2O: 0.988754, CO2: 0.0, CO: 0.0, ACR: 0.0112462, ACH: 0.0, AA: 0.0, HAC: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C402 from S21 (tear, broyden)', fingerprint: 10abab0f45810e59}
+  - id: S25
+    title: Oxidiser feed
+    from: M501.out
+    to: X501.in
+    template: flue
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {C3H6: 0.00362946, C3H8: 0.0006682, O2: 0.051288, N2: 0.897652, H2O: 0.0242359, CO2: 0.0146478, CO: 0.00488258, ACR: 0.00176251, ACH: 0.00123327, AA: 0.0, HAC: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M501 from S13 S22', fingerprint: fbc3e2f6cca0d30b}
+        flow: {value: 25703.8, provenance: calculated, source: 'cheme process propagate: mixer M501 from S13 S22', fingerprint: eb84d0a8030e9e2b}
+        pressure: {value: 150.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+        temperature: {value: 303.785, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+  - id: S26
+    title: Flue gas
+    from: X501.out
+    to: FLUE.in
+    template: flue
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {C3H6: 1.81195e-05, C3H8: 3.33588e-06, O2: 0.0200226, N2: 0.896276, H2O: 0.043638, CO2: 0.0400095, CO: 2.43755e-05, ACR: 1.75981e-06, ACH: 6.1569e-06, AA: 0.0, HAC: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor X501 from S25', fingerprint: 1d64622ff1bc355c}
+        flow: {value: 25703.8, provenance: calculated, source: 'cheme process propagate: reactor X501 from S25', fingerprint: 1ea6c62fb64dac3b}
+        pressure: {value: 145.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+        temperature: {value: 752.406, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+  # ---------------------------------------------------------------- energy
+  - id: Q1
+    title: Air compressor power
+    kind: energy
+    from: POWER.k101
+    to: K101.power
+    state:
+      design:
+        duty: {value: 861.787, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+  - id: Q2
+    title: Recycle blower power
+    kind: energy
+    from: POWER.k102
+    to: K102.power
+    state:
+      design:
+        duty: {value: 346.963, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+  - id: Q3
+    title: Reaction heat to the salt and HP steam
+    kind: energy
+    from: R101.q
+    to: STMX.r101
+    state:
+      design:
+        duty: {value: 12639.9, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+  - id: Q4
+    title: Quench cooler duty
+    kind: energy
+    from: E201.q
+    to: CW.e201
+    state:
+      design:
+        duty: {value: 7778.39, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 9d8de6721ee5e34a, origin: simulated}
+  # REC (excluded from DWSIM, D-012): duties of scripts/acrolein_balance.py (D-008)
+  - {id: Q5, title: Lean/rich interchanger duty, kind: energy, from: E401B.q, to: E401A.q, state: {design: {duty: {value: 24682.6, provenance: assumed, source: "scripts/acrolein_balance.py: rich water S14 heated to S15, liquid heat capacities of thermo 0.6.1 (D-008)"}}}}
+  - {id: Q6, title: Desorber reboiler, kind: energy, from: LPS.c401, to: C401.reb, state: {design: {duty: {value: 8852.6, provenance: assumed, source: "scripts/acrolein_balance.py: C-401's enthalpy balance, overhead at reflux 0.5 (ASSUMED), the lean water to 380 K (D-008)"}}}}
+  - {id: Q7, title: Desorber condenser, kind: energy, from: C401.cond, to: CW.c401, state: {design: {duty: {value: 2921.4, provenance: assumed, source: "scripts/acrolein_balance.py: the crude acrolein's vapour at reflux 0.5 condensed at 335 K and cooled to S21 (D-008)"}}}}
+  - {id: Q8, title: Lean water cooler duty, kind: energy, from: E402.q, to: CW.e402, state: {design: {duty: {value: 7466.4, provenance: assumed, source: "scripts/acrolein_balance.py: the lean water from S17 to 303.15 K (D-008)"}}}}
+  - {id: Q9, title: Acrolein column reboiler, kind: energy, from: LPS.c402, to: C402.reb, state: {design: {duty: {value: 4857.6, provenance: assumed, source: "scripts/acrolein_balance.py: C-402's enthalpy balance, reflux 3 on the side draw (ASSUMED), lights as vapour, bottoms to 375 K (D-008)"}}}}
+  - {id: Q10, title: Acrolein column condenser, kind: energy, from: C402.cond, to: CW.c402, state: {design: {duty: {value: 4770.1, provenance: assumed, source: "scripts/acrolein_balance.py: (1 + 3) x the side draw's vapour condensed at 326 K, the product cooled to S23 (D-008)"}}}}
+  - {id: Q11, title: Water-loop pumps, kind: energy, from: POWER.pumps, to: C401.pumps, state: {design: {duty: {value: 117.1, provenance: assumed, source: "scripts/acrolein_balance.py: lean water, rich water and crude acrolein pumps, efficiency 0.65, x 1.25 for the reflux and bottoms pumps (D-008)"}}}}
+layout: {bfd: {}, pfd: {}}

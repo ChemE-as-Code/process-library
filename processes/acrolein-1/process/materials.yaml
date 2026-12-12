@@ -1,0 +1,114 @@
+# Components and templates of acrolein-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Ideal-gas data printed by `cheme chemistry thermo NAME --fit 298.15,1000` (chemicals 1.5.2 and
+# thermo 0.6.1, the method of each value named in its source; single values with their source,
+# not open data, library ADR 0037). The reactors' duties and the heats of reaction
+# (process/reactions.yaml) use them. Air is dry air with its argon and CO2 lumped into N2
+# (DESIGN.md D-004). The polymerisation inhibitor (hydroquinone) is not a flowsheet component: it
+# is a consumable of the LCA (lca/lca.yaml, D-011).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: C3H6
+    name: Propylene
+    formula: C3H6
+    cas: 115-07-1
+    molar_mass: 42.080
+    normal_boiling_point: 225.46
+    critical: {Tc: 364.211, Pc: 4555.0, omega: 0.146, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 20370.0, S_298: 266.71, cp_R: [1.46256, 0.0208551, 5.04321e-06, -1.75395e-08, 7.55921e-12], temperature_range: [298.15, 1000], source: "chemicals: dHf_298 ATCT_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.22%)"}
+  - id: C3H8
+    name: Propane
+    formula: C3H8
+    cas: 74-98-6
+    molar_mass: 44.096
+    normal_boiling_point: 231.04
+    critical: {Tc: 369.89, Pc: 4251.2, omega: 0.1521, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -104390.0, S_298: 270.3, cp_R: [1.07954, 0.0249303, 1.06693e-05, -2.73642e-08, 1.16877e-11], temperature_range: [298.15, 1000], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.30%)"}
+  - id: O2
+    name: Oxygen
+    formula: O2
+    cas: 7782-44-7
+    molar_mass: 31.999
+    normal_boiling_point: 90.19
+    critical: {Tc: 154.581, Pc: 5043.0, omega: 0.0222, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.77947, -0.00302881, 1.00439e-05, -9.9971e-09, 3.39951e-12], temperature_range: [298.15, 1000], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.06%)"}
+  - id: N2
+    name: Nitrogen
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.013
+    normal_boiling_point: 77.36
+    critical: {Tc: 126.192, Pc: 3395.8, omega: 0.0372, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.73705, -0.00162221, 3.30033e-06, -1.59601e-09, 1.12428e-13], temperature_range: [298.15, 1000], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.07%)"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    critical: {Tc: 647.096, Pc: 22064.0, omega: 0.3443, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.15003, -0.00172022, 5.79411e-06, -4.78197e-09, 1.52313e-12], temperature_range: [298.15, 1000], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.05%)"}
+  - id: CO2
+    name: Carbon dioxide
+    formula: CO2
+    cas: 124-38-9
+    molar_mass: 44.010
+    normal_boiling_point: 194.67
+    critical: {Tc: 304.128, Pc: 7377.3, omega: 0.22394, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -393474.0, S_298: 213.8, cp_R: [2.13892, 0.0106487, -1.14951e-05, 7.22349e-09, -1.98484e-12], temperature_range: [298.15, 1000], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-1000 K (max deviation 0.02%)"}
+  - id: CO
+    name: Carbon monoxide
+    formula: CO
+    cas: 630-08-0
+    molar_mass: 28.010
+    normal_boiling_point: 81.64
+    critical: {Tc: 132.86, Pc: 3494.0, omega: 0.0497, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -110525.0, S_298: 197.7, cp_R: [3.84311, -0.00252932, 5.88227e-06, -4.23869e-09, 1.03122e-12], temperature_range: [298.15, 1000], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.09%)"}
+  - id: ACR
+    name: Acrolein
+    formula: C3H4O
+    cas: 107-02-8
+    molar_mass: 56.063
+    normal_boiling_point: 325.84
+    critical: {Tc: 506.0, Pc: 5167.57, omega: 0.33, source: "chemicals: Tc PSRK, Pc PSRK, omega PSRK"}
+    ideal_gas: {dHf_298: -81000.0, S_298: 280.54, cp_R: [0.107868, 0.035975, -2.85891e-05, 1.03518e-08, -9.67622e-13], temperature_range: [298.15, 1000], source: "chemicals: dHf_298 API_TDB_G, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.17%)"}
+  - id: ACH
+    name: Acetaldehyde
+    formula: C2H4O
+    cas: 75-07-0
+    molar_mass: 44.053
+    normal_boiling_point: 293.3
+    critical: {Tc: 466.0, Pc: 7500.0, omega: 0.303, source: "chemicals: Tc IUPAC, Pc CRC, omega PSRK"}
+    ideal_gas: {dHf_298: -165370.0, S_298: 263.8, cp_R: [3.37483, 0.00702043, 2.06222e-05, -2.7856e-08, 1.03703e-11], temperature_range: [298.15, 1000], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.18%)"}
+  - id: AA
+    name: Acrylic acid
+    formula: C3H4O2
+    cas: 79-10-7
+    molar_mass: 72.063
+    normal_boiling_point: 414.15
+    critical: {Tc: 615.0, Pc: 5674.2, omega: 0.56, source: "chemicals: Tc PSRK, Pc PSRK, omega PSRK"}
+    ideal_gas: {dHf_298: -330583.17, S_298: 307.65, cp_R: [-0.652563, 0.0460937, -4.1755e-05, 1.76731e-08, -2.34849e-12], temperature_range: [298.15, 1000], source: "chemicals: dHf_298 WEBBOOK, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.16%)"}
+  - id: HAC
+    name: Acetic acid
+    formula: C2H4O2
+    cas: 64-19-7
+    molar_mass: 60.052
+    normal_boiling_point: 391.05
+    critical: {Tc: 590.7, Pc: 5780.0, omega: 0.4218, source: "chemicals: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -432200.0, S_298: 283.5, cp_R: [0.902392, 0.0239812, -1.77221e-06, -1.21707e-08, 5.80576e-12], temperature_range: [298.15, 1000], source: "chemicals: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.18%)"}
+templates:
+  - {id: propylene, title: Propylene feed, components: [C3H6, C3H8]}
+  - {id: air, title: Air, components: [N2, O2]}
+  - {id: steam, title: Process steam, components: [H2O]}
+  - {id: process_gas, title: Reaction gas, components: [C3H6, C3H8, O2, N2, H2O, CO2, CO, ACR, ACH, AA, HAC]}
+  - {id: aqueous, title: Aqueous stream, components: [C3H6, C3H8, O2, N2, H2O, CO2, CO, ACR, ACH, AA, HAC]}
+  - {id: acrolein, title: Acrolein, components: [C3H6, C3H8, O2, N2, H2O, CO2, CO, ACR, ACH, AA, HAC]}
+  - {id: flue, title: Oxidiser flue gas, components: [C3H6, C3H8, O2, N2, H2O, CO2, CO, ACR, ACH, AA, HAC]}
+# property_method stays a placeholder: no benchmarked property package of core covers the
+# aqueous acrolein and the acids (cheme process props --coverage), DESIGN.md D-012.
+property_method:
+  adapter: thermo
+  status: placeholder

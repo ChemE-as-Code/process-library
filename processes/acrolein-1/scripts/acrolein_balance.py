@@ -1,0 +1,175 @@
+"""What core does not calculate in the acrolein plant: the acrolein recovery (DESIGN.md D-008).
+
+`cheme process propagate --fill` solves the material balance of process/flowsheet.yaml (the
+reactor's conversions, the component splits, the splitters, three recycles and five design
+specifications); `cheme process simulate --fill` (DWSIM, process/simulation.yaml) gives the
+temperatures, pressures and duties of the gas section. The acrolein recovery (REC: desorber
+C-401, interchanger E-401, lean water cooler E-402, acrolein column C-402) is excluded from
+DWSIM (D-012). This script reads the solved streams and gives its duties on a liquid enthalpy
+basis at 298.15 K (constant liquid heat capacities, latent heats at the column temperatures):
+
+- E-401 (Q5): the rich water S14 heated to S15; the lean water's outlet temperature S17 follows;
+- E-402 (Q8): the lean water from S17 to S18;
+- C-401 (Q6 reboiler, Q7 condenser): the overhead vapour (S21's components) at reflux ratio
+  REFLUX_C401 condensed at T_TOP_C401 and cooled to S21; the reboiler closes the column's balance;
+- C-402 (Q9 reboiler, Q10 condenser): the vapour to the condenser (1 + REFLUX_C402) times the
+  side draw S23 condensed at T_TOP_C402 and cooled; the lights S22 leave as vapour; the reboiler
+  closes the balance;
+- the water-loop pumps (Q11).
+
+It also checks that the gases leaving the quench (S9) and the absorber (S11) are saturated with
+water at their temperatures (the splits of V201 and C301 in flowsheet.yaml, D-006, D-007).
+
+Property values from thermo 0.6.1 (Caleb Bell, MIT; the version core pins): liquid heat
+capacities and heats of vaporisation by thermo's default methods, water's vapour pressure by
+IAPWS; single values, facts only (library ADR 0037). Every other factor is ASSUMED (DESIGN.md
+D-008).
+
+Run: cheme run scripts/acrolein_balance.py (prints; writes the balance-output JSON of the
+library's ADR 0027 when BALANCE_OUTPUT names a file).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+
+import yaml
+from thermo import Chemical
+
+ROOT = Path(__file__).resolve().parent.parent
+T0 = 298.15
+KW = 1.0 / 3600.0  # kJ/h -> kW
+
+# --- design choices (DESIGN.md D-008), ASSUMED unless a source is named ------------------------
+REFLUX_C401 = 0.5      # desorber reflux ratio on the crude acrolein, ASSUMED
+T_TOP_C401 = 335.0     # K, desorber overhead vapour (acrolein-water at about 130 kPa(a)), ASSUMED
+REFLUX_C402 = 3.0      # acrolein column reflux ratio on the side draw, ASSUMED (US 9,115,067 B1,
+                       # Example 3, a laboratory Oldershaw column: about 6.4 by mass, an upper bound)
+T_TOP_C402 = 326.0     # K, acrolein column top, near acrolein's normal boiling point (325.8 K)
+PUMP_EFF = 0.65        # ASSUMED
+RHO = 1000.0           # kg/m3, the aqueous streams
+PUMPS = {              # stream: pressure rise (kPa), ASSUMED (D-008)
+    "S18": 350.0,      # lean water pump to the absorber (and the cooler, interchanger)
+    "S14": 250.0,      # rich water pump to the desorber
+    "S21": 200.0,      # crude acrolein to C-402
+}
+PUMP_ALLOWANCE = 1.25  # reflux and bottoms pumps, ASSUMED
+CAS = {"H2O": "7732-18-5", "ACR": "107-02-8", "ACH": "75-07-0", "AA": "79-10-7", "HAC": "64-19-7",
+       "C3H6": "115-07-1", "C3H8": "74-98-6", "O2": "7782-44-7", "N2": "7727-37-9",
+       "CO2": "124-38-9", "CO": "630-08-0"}
+LIQUID = ("H2O", "ACR", "ACH", "AA", "HAC")
+T_CP = 340.0           # K, where the liquid heat capacities are taken
+
+
+def load():
+    fs = yaml.safe_load((ROOT / "process" / "flowsheet.yaml").read_text(encoding="utf-8"))
+    mat = yaml.safe_load((ROOT / "process" / "materials.yaml").read_text(encoding="utf-8"))
+    mw = {c["id"]: c["molar_mass"] for c in mat["components"]}
+    streams = {s["id"]: s for s in fs["streams"] if s.get("kind") != "energy"}
+    return streams, mw
+
+
+def moles(stream, mw):
+    """kmol/h of each component of a stream's design state."""
+    d = stream["state"]["design"]
+    flow = d["flow"]["value"]
+    comp = d["composition"]
+    vals = comp["values"]
+    if comp["basis"] == "mole_fraction":
+        mmean = sum(x * mw[k] for k, x in vals.items())
+        return {k: flow * x / mmean for k, x in vals.items() if x > 0}
+    return {k: flow * x / mw[k] for k, x in vals.items() if x > 0}
+
+
+def value(stream, key):
+    return stream["state"]["design"][key]["value"]
+
+
+def props():
+    cp, hvap = {}, {}
+    for k in LIQUID:
+        cp[k] = Chemical(CAS[k]).HeatCapacityLiquid(T_CP)      # J/(mol K) equals kJ/(kmol K)
+    for k, t in (("H2O", 380.0), ("ACR", 326.0), ("ACH", 303.0)):
+        hvap[k] = Chemical(CAS[k]).EnthalpyVaporization(t)     # J/mol equals kJ/kmol
+    return cp, hvap
+
+
+def h_liq(n, t, cp):
+    """kJ/h of a liquid at t against the liquid at 298.15 K."""
+    return sum(v * cp[k] for k, v in n.items() if k in cp) * (t - T0)
+
+
+def saturation(n, t, p):
+    """Water mole fraction of a gas against its saturation value at t, p (kPa(a))."""
+    psat = Chemical(CAS["H2O"]).VaporPressure(t) / 1000.0
+    total = sum(n.values())
+    return n.get("H2O", 0.0) / total, psat / p
+
+
+def main() -> None:
+    s, mw = load()
+    cp, hvap = props()
+    n = {k: moles(v, mw) for k, v in s.items()}
+    mass = {k: value(v, "flow") for k, v in s.items()}
+    t = {k: v["state"]["design"]["temperature"]["value"] for k, v in s.items()
+         if "temperature" in v["state"]["design"]}
+    out: dict[str, dict] = {}
+
+    # E-401: rich water S14 -> S15; lean water S16 -> S17
+    q5 = (h_liq(n["S14"], t["S15"], cp) - h_liq(n["S14"], t["S14"], cp)) * KW
+    c16 = sum(v * cp[k] for k, v in n["S16"].items() if k in cp)
+    t17 = t["S16"] - q5 / KW / c16
+    # E-402: S17 -> S18
+    q8 = c16 * (t17 - t["S18"]) * KW
+
+    # C-401: condenser on (1 + R) x the crude's vapour; the reboiler closes the balance
+    d = n["S21"]
+    lam_d = sum(v * hvap.get(k, hvap["ACR"]) for k, v in d.items())
+    q7 = ((1 + REFLUX_C401) * lam_d + h_liq(d, T_TOP_C401, cp) - h_liq(d, t["S21"], cp)) * KW
+    q6 = q7 + (h_liq(n["S16"], t["S16"], cp) + h_liq(d, t["S21"], cp)
+               - h_liq(n["S15"], t["S15"], cp) - h_liq(n["S24"], t["S24"], cp)) * KW
+
+    # C-402: the side draw's vapour at (1 + R) condensed at the top and cooled; the lights leave
+    # as vapour (their latent heat taken by the reboiler); the reboiler closes the balance
+    p = n["S23"]
+    lam_p = sum(v * hvap.get(k, hvap["ACR"]) for k, v in p.items())
+    lights = n["S22"]
+    lam_l = sum(v * hvap.get(k, hvap["ACR"]) for k, v in lights.items())
+    q10 = ((1 + REFLUX_C402) * lam_p + h_liq(p, T_TOP_C402, cp) - h_liq(p, t["S23"], cp)) * KW
+    q9 = q10 + (h_liq(p, t["S23"], cp) + h_liq(lights, t["S22"], cp) + lam_l
+                + h_liq(n["S24"], t["S24"], cp) - h_liq(n["S21"], t["S21"], cp)) * KW
+
+    # pumps
+    q11 = PUMP_ALLOWANCE * sum(mass[k] / RHO / 3600.0 * dp / PUMP_EFF for k, dp in PUMPS.items())
+
+    out["S17"] = {"temperature": round(t17, 2)}
+    for key, val in (("Q5", q5), ("Q6", q6), ("Q7", q7), ("Q8", q8), ("Q9", q9), ("Q10", q10),
+                     ("Q11", q11)):
+        out[key] = {"duty": round(float(val), 1)}
+    for key, val in out.items():
+        print(key, val)
+
+    print("liquid heat capacities at 340 K, kJ/(kmol K):", {k: round(v, 1) for k, v in cp.items()})
+    print("heats of vaporisation, kJ/kmol:", {k: round(v) for k, v in hvap.items()})
+    # the quench gas at the quench overhead; the off-gas at the absorber top, where the lean
+    # water enters (DWSIM's S11 is the adiabatic mix of gas and water, a little warmer)
+    for sid, tt in (("S9", t["S9"]), ("S11", t["S19"])):
+        y, ysat = saturation(n[sid], tt, value(s[sid], "pressure"))
+        print(f"{sid}: water mole fraction {y:.5f}, saturation at {tt:.2f} K and "
+              f"{value(s[sid], 'pressure'):.0f} kPa(a) {ysat:.5f}")
+    prod = mass["S23"]
+    print(f"product {prod:.1f} kg/h; per kg: LP steam {(q6 + q9) / prod:.4f} kWh "
+          f"(C-401 {q6 / prod:.4f}, C-402 {q9 / prod:.4f}), cooling {(q7 + q8 + q10) / prod:.4f} kWh, "
+          f"pumps {q11 / prod:.5f} kWh")
+
+    target = os.environ.get("BALANCE_OUTPUT")
+    if target:
+        doc = {"contract": "balance-output/1", "script": f"scripts/{Path(__file__).name}",
+               "cases": {"design": out}}
+        Path(target).write_text(json.dumps(doc, indent=1, default=float), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,83 @@
+# The DWSIM model of acrolein-1 (`cheme process simulate`; schema `cheme schema process-simulation`).
+# Decision D-012 in DESIGN.md. Scope: the gas section (RXN, QCH, ABS, TOX) with the off-gas
+# recycle; the acrolein recovery (REC: the desorber, the rectifier and the lean-water loop) is
+# excluded, its streams keep their propagated flows and design temperatures and its duties come
+# from scripts/acrolein_balance.py (D-008). The quench and the absorber are specified splits
+# (the same recoveries as process/flowsheet.yaml), not predictions; DWSIM gives the temperatures,
+# the compressor powers, the reactor's and the quench cooler's duties and the oxidiser's
+# adiabatic outlet. Every spec repeats a design choice of DESIGN.md or is ASSUMED with its source.
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 11                # the highest pressure of the simulated part: the process steam S4, 1100 kPa(a) (D-004); the gas loop runs at 150 to 230 kPa(a)
+    pressure_unit: bar(a)
+    is_polar: true                    # water, acrolein, acetaldehyde, acrylic and acetic acid
+    is_electrolyte: false             # no salts or ions in the model
+    has_pseudocomponents: false       # eleven pure compounds with CAS numbers (process/materials.yaml)
+    interaction_parameters_available: false  # uncertain: no sourced NRTL pair for acrolein-water or the acids is recorded in this project; the conservative answer
+    liquid_liquid_expected: false     # the simulated liquids are dilute (acid water about 14 wt% acrylic acid, rich water about 2 wt% acrolein); the acrolein-rich crude, which splits, is in the excluded REC
+    vapor_association_expected: true  # acrylic and acetic acid in the reaction gas (0.3 mol%)
+  substitution: >-
+    The selection recommends PSRK or Peng-Robinson / RKS with modified Huron-Vidal mixing rules
+    for this polar mixture without interaction parameters; the DWSIM route runs none of them, and
+    methods.yml names Peng-Robinson as the executable substitute for PR-MHV2. The simulated part
+    is a gas loop of about 90 mol% N2 at 150 to 230 kPa(a) with a gas-phase reactor and an
+    adiabatic oxidiser, whose duties PR's verified enthalpy reference closes on a
+    heat-of-formation basis (NRTL, tried first, leaves both reactors unsupported). The liquid
+    separations are specified splits (V201, C301) and the acrolein-water recovery is excluded
+    (D-012), so PR's weak liquid-phase VLE for acrolein, water and the acids enters only the
+    quench cooler's condensation duty (E201) and the liquid temperatures. Neither package is
+    qualified here (methods.yml benchmarks DWSIM PR for N2, O2 and Ar only). Agent proposal, to
+    be confirmed by the reviewer (D-012).
+# The acrolein recovery is not simulated (D-012): the desorber and the rectifier are specified
+# splits whose duties need the acrolein-water phase behaviour no qualified package gives here.
+exclude: [E401A, C401, E401B, E402, X401, C402]
+# The off-gas recycle, torn at the recycle gas S12; first guess the propagated values (guesses
+# only, never stream values).
+tear_streams: [S12]
+guesses:
+  S12:
+    temperature: {value: 303.15, provenance: assumed, source: "D-007: absorber off-gas at 30 C"}
+    pressure: {value: 175, provenance: assumed, source: D-004}
+    flow: {value: 34795.2, basis: mass, provenance: assumed, source: "cheme process propagate (tear S12)"}
+    composition: {basis: mole_fraction, values: {C3H6: 0.00363904, C3H8: 0.000669964, O2: 0.0514232, N2: 0.900019, H2O: 0.0242998, CO2: 0.0146864, CO: 0.00489545, ACR: 0.000309062, ACH: 5.83846e-05}, provenance: assumed, source: "cheme process propagate (tear S12)"}
+specs:
+  # ---- RXN (D-004, D-005)
+  K101:
+    outlet_pressure: {value: 230, provenance: assumed, source: "D-004: reactor inlet about 230 kPa(a), inside the 1 to 3 bar of US 5,821,390 A"}
+    efficiency: {value: 0.80, provenance: assumed, source: "D-010: isentropic efficiency of an integrally geared air compressor (as acrylic-acid-1)"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010: motor and gear"}
+  K102:
+    outlet_pressure: {value: 230, provenance: assumed, source: D-004}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-010: recycle blower"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010: motor"}
+  R101:
+    mode: outlet_temperature
+    outlet_temperature: {value: 533.15, provenance: given, source: "US 4,873,368 A: the gas cooled after the catalyst bed to at most 280 C, preferably 260 C (D-005)"}
+    pressure_drop: {value: 40, unit: kPa, provenance: assumed, source: "D-004: catalyst tubes, 230 to 190 kPa(a)"}
+  # ---- QCH (D-006)
+  E201:
+    outlet_temperature: {value: 323.15, provenance: assumed, source: "D-006: quench overhead 50 C"}
+    pressure_drop: {value: 15, unit: kPa, provenance: assumed, source: "D-006: quench circuit, 190 to 175 kPa(a)"}
+  V201:
+    unit: component_separator
+    recovery_outlet: liq
+    recoveries: {AA: 0.995, HAC: 0.95, H2O: 0.539, ACR: 0.01, ACH: 0.005, N2: 0.0, O2: 0.0, CO2: 0.0, CO: 0.0, C3H6: 0.0, C3H8: 0.0}
+    basis_source: "D-006 (ASSUMED): the recoveries of process/flowsheet.yaml's V201; the water share leaves the gas saturated at 50 C and 175 kPa(a); dissolved permanent gases neglected"
+    operating_basis: "quench column at 175 kPa(a), overhead 50 C, acid water pump-around cooled in E-201, hydroquinone dosed (D-006, D-011)"
+  # ---- ABS (D-007)
+  C301:
+    unit: component_separator
+    recovery_outlet: top
+    recoveries: {N2: 1.0, O2: 1.0, CO2: 1.0, CO: 1.0, C3H6: 1.0, C3H8: 1.0, ACR: 0.005, ACH: 0.10, H2O: 0.0026, AA: 0.0, HAC: 0.0}
+    basis_source: "D-007 (ASSUMED): the recoveries of process/flowsheet.yaml's C301; 99.5 % of the acrolein absorbed with 150 mol water per mol (US 3,433,840 A: 50 to 200, preferably 90 to 150); off-gas saturated with water at 30 C"
+    operating_basis: "packed absorber at 175 kPa(a), lean water at 30 C (D-007)"
+  X301:
+    split: {rec: {value: 0.576289, unit: "1", provenance: assumed, source: "cheme process propagate: spec c3-fraction (6.0 mol% propylene at the reactor inlet, D-004)"}}
+  # ---- TOX (D-009)
+  X501:
+    mode: adiabatic
+    pressure_drop: {value: 5, unit: kPa, provenance: assumed, source: "D-009: oxidiser and stack"}
