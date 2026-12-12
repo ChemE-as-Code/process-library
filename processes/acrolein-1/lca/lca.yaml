@@ -1,0 +1,125 @@
+# Goal and scope of the acrolein-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess lca
+# --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit those
+# by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-014): every exchange of the
+# continuous plant per kg of acrolein product, from the flowsheet's design case. The backgrounds
+# are left unmapped (`missing:` with the activity each should connect to), except where
+# lca/mappings.yaml links a library producer or a shared entry in the Atlas build (propylene to
+# propylene-pdh-1, the diluent steam to utility-steam-ng-boiler, the reboiler steam as heat from
+# steam): a gap, never zero, and no values from licensed databases.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of commercial-grade acrolein made by the
+  single-stage catalytic partial oxidation of propylene with air and steam, quench, absorption in
+  water and distillation, at the concept stage (issue #826): which raw materials, utilities,
+  emissions and wastes the plant exchanges per kg of acrolein, as the foreground for a later
+  cradle-to-gate study and as the acrolein supply of dl-methionine-1. Most backgrounds are not
+  mapped yet (D-014).
+functional_unit: {product: ACRP, amount: 1, unit: kg, source: "1 kg of commercial-grade acrolein (model 97.12 wt% acrolein, 2.85 wt% water, 0.03 wt% acetaldehyde; inhibited with hydroquinone) at the plant gate to storage, stream S23 (D-002, D-008, D-011, D-014)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps instead of
+# being mapped free (the schema's gate-to-gate maps every feed free), as acrylic-acid-1 does.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Continuous plant: propylene oxidised with air and steam (6 mol% propylene, 8 mol% steam, O2/propylene 1.8, part of the off-gas recycled as inert diluent) over a Bi-Mo mixed oxide in one multitubular fixed-bed reactor cooled by molten salt that raises HP steam, let down to the recovery's reboilers (LP steam only as make-up); the gas cooled and quenched in water, which takes the acrylic and acetic acid to incineration; acrolein absorbed in cold water, stripped and rectified to the commercial grade, the lean water recycled; the off-gas partly recycled and partly burnt in a regenerative thermal oxidiser; hydroquinone as the inhibitor; 60 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+# One product: the reactor's HP steam heats the plant's own reboilers (D-015) and none is
+# exported, so nothing is allocated.
+flows:
+  # raw materials
+  - key: feed:C3F
+    missing: "linked to processes/propylene-pdh-1 in the Atlas build (lca/mappings.yaml): propylene by propane dehydrogenation, per kg of the feed (its 0.4 mol% propane counted with it)"
+    source: "flowsheet stream S1 (D-003)"
+  - {key: feed:AIRF, free: true, source: "atmospheric air, a resource taken from nature without burden; its compression is the electricity of K-101 (flowsheet stream S2, D-004)"}
+  - key: feed:STMF
+    missing: "linked to processes/utility-steam-ng-boiler in the Atlas build (lca/mappings.yaml): steam 11 bar(a) from the natural-gas boiler, by mass"
+    source: "flowsheet stream S4, the diluent steam (D-004)"
+  # utilities
+  - key: feed:POWER
+    missing: "not mapped yet (D-014); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams Q1, Q2 (K-101, K-102, DWSIM) and Q11 (pumps, scripts/acrolein_balance.py), D-004, D-008"
+  - key: feed:LPS
+    missing: "linked as heat from steam in the Atlas build (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy stream Q12, the LP steam make-up to C-402's reboiler; the rest of both reboilers' heat is the reactor's own steam let down (Q6, Q9; scripts/acrolein_balance.py, D-008, D-015)"
+  - key: product:CW
+    missing: "not mapped yet (D-014); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q4 (E-201, DWSIM) and Q7, Q8, Q10 (condensers and the lean-water cooler, scripts/acrolein_balance.py), D-006, D-008"
+  # wastes
+  - key: product:AWW
+    treatment: {kind: waste, route: "incineration of the quench's acid water (84 wt% water, 12.6 wt% acrylic acid, 1.8 wt% acrolein, 1.4 wt% acetic acid) as an aqueous organic waste; recovering the acrylic acid is a named variant, not modelled (D-006)"}
+    missing: "not mapped yet (D-014): the library has no treatment entry for aqueous organic waste (lci/mappings.yaml has none, waste-incineration-1 burns municipal solid waste); connect to: incineration of aqueous organic (non-halogenated) waste, per kg"
+    source: "flowsheet stream S10 (D-006)"
+  - key: product:WW
+    treatment: {kind: waste, route: "biological treatment of the lean-water purge (water with traces of acrolein and acetaldehyde) at the site's wastewater treatment (D-008)"}
+    missing: "not mapped yet (D-014); connect to: treatment of industrial wastewater with aldehyde traces, per kg (processes/utility-wwtp is a candidate)"
+    source: "flowsheet stream S20 (D-008)"
+  # emissions: the oxidiser flue gas to the stack (D-009)
+  - {key: product:FLUE, emission: true, source: "regenerative thermal oxidiser flue gas to atmosphere through the stack, stream S26 (D-009)"}
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "CO2 of the by-product combustion in the reactor and of the organics burnt in the oxidiser; the carbon comes from fossil propylene (D-005, D-009), stream S26"
+  - key: emission:CO
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "CO slip: 0.5 % of the off-gas's CO passes the oxidiser (99.5 % ASSUMED, D-009), stream S26"
+  - key: emission:C3H6
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "propylene slip, 0.5 % (D-009), stream S26"
+  - key: emission:C3H8
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "propane slip, 0.5 % (D-009), stream S26"
+  - key: emission:ACR
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "acrolein slip, 0.1 % (99.9 % destruction ASSUMED, D-009), stream S26"
+  - key: emission:ACH
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "acetaldehyde slip, 0.5 % (D-009), stream S26"
+  - key: emission:AA
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "acrylic acid: zero in this design, the quench takes 99.5 % of it to the acid water and the absorber the rest (D-006), stream S26"
+  - key: emission:HAC
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "acetic acid: zero in this design, the quench and the absorber take it to the acid water and the lean water (D-006), stream S26"
+  - {key: emission:N2, free: true, source: "atmospheric N2 of the process air returned"}
+  - {key: emission:O2, free: true, source: "excess atmospheric O2 of the process air returned"}
+  - {key: emission:H2O, free: true, source: "water vapour (process steam, reaction water) leaving with the flue gas"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED, D-002); 25 a service life ASSUMED; no construction inventory at this stage (D-014)"
+# Supplies outside the flowsheet: the polymerisation inhibitor (D-011) and the catalyst (D-014).
+consumables:
+  - id: hydroquinone-inhibitor
+    title: Hydroquinone, polymerisation inhibitor of the recovery columns and the product
+    unit: kg
+    per_year: 90000
+    missing: "not mapped yet (D-014); no library process makes hydroquinone. Connect to: hydroquinone (e.g. by diisopropylbenzene oxidation or from phenol and hydrogen peroxide), per kg"
+    source: "ASSUMED 0.15 wt% of the product x 60 000 t/a, inside the 0.1-0.25 % hydroquinone typically used to stabilise commercial acrolein (IARC Monographs volume 128, 2021, section 1.1.4, read in the original); the column dosing is taken to leave with the product (D-011)"
+  # A catalyst is never cut: counted with an ASSUMED charge and life until sourced ones exist.
+  - id: oxidation-catalyst
+    title: Bi-Mo mixed-oxide coated catalyst of R-101, replaced charge
+    unit: kg
+    per_replacement: 35000
+    every_years: 4
+    catalyst: true
+    missing: "not mapped yet (D-014); no library process makes it. Connect to: manufacture of a multicomponent Mo-Bi-Fe-Co oxide catalyst coated on inert carriers, per kg (its metal contents not known for this design)"
+    disposal: {kind: waste, route: "spent catalyst returned for molybdenum and bismuth recovery", missing: "not mapped yet (D-014); connect to: metal recovery from spent molybdenum catalyst, per kg", source: "ASSUMED: the whole replaced charge leaves as spent catalyst"}
+    source: "ASSUMED (D-014): about 29.5 m3 of coated catalyst, the 20.8 m3 of US 5,821,390 A Example A (15 700 tubes of 25 mm with 2.7 m of catalyst for 40 960 m3(STP)/h, about 1970 1/h) scaled to this reactor's 58 050 m3(STP)/h, at 1.2 t/m3 bulk density (ASSUMED), replaced every 4 years (ASSUMED; no open catalyst life read)"
+emission_exclusions:
+  - {id: fugitive-leaks, method: equipment-leaks, reason: "fugitive propylene, acrolein and acetaldehyde from flanges, seals and valves are not estimated, not claimed negligible: an equipment-leak estimate needs the P&ID component counts, which do not exist at the concept stage (D-014)"}
+  - {id: column-vents, method: effluent, equipment: [C-401, C-402], reason: "the vent condensers of the stripper and the rectifier release inerts with acrolein traces to the oxidiser in a real plant; not modelled (the columns are component separators without non-condensables, D-008, D-014)"}
+  - {id: storage-tanks, method: storage-tank, reason: "acrolein storage is outside the battery limit (D-001, D-013): its breathing losses and the vapour-return system are not estimated (D-014)"}
+  - {id: oxidiser-nox, method: combustion, equipment: [X-501], reason: "the NOx and the residual CO a regenerative thermal oxidiser forms are not estimated beyond the ASSUMED destruction efficiencies (no open emission factor read for this design); the flowsheet carries its CO2, water and the unburnt fractions (D-009)"}
+  - {id: catalyst-change, method: non-routine, equipment: [R-101], reason: "the Bi-Mo catalyst is replaced every few years; the dust and organics released when the tubes are emptied and refilled are not estimated (D-014)"}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic petrochemical site with a propylene supply and a steam header, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #826, unreviewed"

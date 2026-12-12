@@ -60,8 +60,9 @@ Ex. 2 gives 99.4 %, Ex. 1 0.5 % KHCO3).
 Decision: acrolein, methyl mercaptan and HCN enter as pure liquids. ASSUMED purities; commercial
 acrolein carries water, acetaldehyde and an inhibitor; SRC-3 also describes taking crude
 acrolein gas straight from the propylene oxidation, which an integrated site would do. The
-library has no producer of acrolein or mercaptan and none that exports HCN, so these are LCI
-gaps (D-014). The KOH make-up is counted as KOH (S30) with the water of its 50 wt% lye as a
+library now makes acrolein (acrolein-1, commercial grade, linked at its acrolein content) and
+methyl mercaptan (methanethiol-1), linked in the Atlas build (D-014); no producer exports HCN, an
+LCI gap. The KOH make-up is counted as KOH (S30) with the water of its 50 wt% lye as a
 second feed (S30W), so that the LCI links it per kg of KOH.
 
 ## D-004 MMP synthesis (2026-12-10)
@@ -235,9 +236,13 @@ Decision: `lca/lca.yaml` with functional unit 1 kg methionine (product METP), de
 ammonia-1, the KOH to the shared potassium-hydroxide entry (counted as 100 % KOH, D-003), the CO2
 to the shared carbon-dioxide-liquid entry (atlas: false: merchant liquid CO2, not the library's
 dense captured CO2), the wash and lye water to deionised water and both steams as heat from
-steam; power, cooling water and the condensate link through their registry slugs. Gaps: acrolein,
-methyl mercaptan, HCN (no library producer exports it, as for methyl-methacrylate-1) and the
-treatments of the off-gas, residue and purge. The vent CO2 is fossil (merchant CO2 make-up,
+steam; power, cooling water and the condensate link through their registry slugs. Since
+2026-12-12 the acrolein links to acrolein-1's product at its acrolein content (`content:
+{component: ACR, fraction: 0.971145}`, ADR 0043: this feed counts pure acrolein, so the build
+takes 1.0297 kg of commercial acrolein per kg) and the methyl mercaptan to methanethiol-1's
+product (taken as pure); dataset version 0.2.0 for these two links. Gaps: HCN (no library
+producer exports it, as for methyl-methacrylate-1) and the treatments of the off-gas, residue and
+purge. The vent CO2 is fossil (merchant CO2 make-up,
 ASSUMED). The eleven components of the vent and exhaust template that are 0 kg there stay elementary
 (0 kg gaps; methioninate, which has no CAS, `missing`): marking them `free` makes the library's
 LCI build fail until the shared lci/mappings.yaml curates a pass_through decision for them (a
@@ -306,7 +311,8 @@ Liquor densities 1.15 and 1.25 kg/l for the g/l comparisons.
 - I-07 MHA variant as its own process or case (D-015).
 - I-08 Heat integration: the V-302 heat (31 MW at 102 C) and the evaporator (vapour
   recompression) are candidates; the steam figure (10.0 GJ/t) is without them and not validated.
-- I-09 Library: acrolein and methyl mercaptan producers; a treatment entry for a sulfur-bearing
-  vent and for a salt-rich organic liquor.
+- I-09 Library: an HCN producer that exports it; a treatment entry for a sulfur-bearing vent and
+  for a salt-rich organic liquor. (The acrolein and methyl mercaptan producers exist since
+  2026-12-12: acrolein-1 and methanethiol-1, linked, D-014.)
 - I-10 Solubility of KHCO3/K2CO3 and of methionine in the mixed liquor at 35 C: whether KHCO3
   co-crystallises and how much methionine stays dissolved (D-007).

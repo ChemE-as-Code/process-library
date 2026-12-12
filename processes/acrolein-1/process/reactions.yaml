@@ -1,0 +1,90 @@
+# Reactions of acrolein-1. Schema: `cheme schema process-reactions`. Heats of reaction (kJ per
+# kmol of extent as written, 298.15 K) from the ideal-gas formation enthalpies of materials.yaml
+# (chemicals 1.5.2: ATcT, API TDB, WebBook and CRC values named there).
+#
+# R101 is a conversion step (DESIGN.md D-005): 95 % of the propylene converted per pass with
+# 90 % selectivity to acrolein, the design targets of US 5,821,390 A (BASF, Example A); the
+# other 10 % split into acrylic acid (5 %, inside the 3.6 to 7.0 % of US 4,129,600 A, Table I),
+# acetaldehyde (0.8 %), acetic acid (0.7 %), CO (1.0 %) and CO2 (2.5 %), ASSUMED (the open
+# sources read name these by-products, US 3,433,840 A and US 9,115,067 B1, but give no slate on
+# this basis). Each conversion is the fraction of the inlet propylene that reaction converts
+# (0.95 x selectivity); they add up to 0.95. Formaldehyde, propionaldehyde, acetone, allyl
+# alcohol and heavy ends are not modelled (lumped into the listed products, D-005).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # --- R-101, Bi-Mo-Fe-Co mixed oxide in a salt-cooled multitubular reactor --------------------
+  - id: R1
+    equation: C3H6 + O2 -> C3H4O + H2O
+    stoichiometry: {C3H6: -1.0, O2: -1.0, ACR: 1.0, H2O: 1.0}
+    reversible: false
+    conversion: {key: C3H6, value: 0.855, provenance: given, source: "US 5,821,390 A (BASF), Example A: predetermined propene conversion 95 mol% and acrolein selectivity 90 mol% (0.95 x 0.90), D-005"}
+    heat_of_reaction: {value: -343192.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+    catalyst: "Mo12 Bi Fe (Ni, Co) multimetal oxide of US 5,821,390 A (general formula), salt melt 330 to 337 C"
+    sources: ["US 5,821,390 A (BASF, 1998), Examples A and B", "US 4,129,600 A (Dow, 1978), Table I"]
+  - id: R2
+    equation: C3H6 + 3/2 O2 -> C3H4O2 + H2O
+    stoichiometry: {C3H6: -1.0, O2: -1.5, AA: 1.0, H2O: 1.0}
+    reversible: false
+    conversion: {key: C3H6, value: 0.0475, provenance: assumed, source: "D-005: acrylic acid selectivity 5 % (0.95 x 0.05), inside the 3.6 to 7.0 % of US 4,129,600 A, Table I, at 87.6 to 93.4 % conversion, ASSUMED"}
+    heat_of_reaction: {value: -592775.17, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+    sources: ["US 4,129,600 A, Table I (acrylic acid beside acrolein)"]
+  - id: R3
+    equation: C3H6 + 2 O2 -> C2H4O + CO2 + H2O
+    stoichiometry: {C3H6: -1.0, O2: -2.0, ACH: 1.0, CO2: 1.0, H2O: 1.0}
+    reversible: false
+    conversion: {key: C3H6, value: 0.0076, provenance: assumed, source: "D-005: acetaldehyde selectivity 0.8 % (0.95 x 0.008), ASSUMED; acetaldehyde is a named by-product of US 3,433,840 A and US 9,115,067 B1, which give no selectivity"}
+    heat_of_reaction: {value: -821036.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+    sources: ["lumped by-product reaction, D-005"]
+  - id: R4
+    equation: C3H6 + 5/2 O2 -> C2H4O2 + CO2 + H2O
+    stoichiometry: {C3H6: -1.0, O2: -2.5, HAC: 1.0, CO2: 1.0, H2O: 1.0}
+    reversible: false
+    conversion: {key: C3H6, value: 0.00665, provenance: assumed, source: "D-005: acetic acid selectivity 0.7 % (0.95 x 0.007), ASSUMED; a named by-product of US 3,433,840 A and US 9,115,067 B1"}
+    heat_of_reaction: {value: -1087866.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+    sources: ["lumped by-product reaction, D-005"]
+  - id: R5
+    equation: C3H6 + 9/2 O2 -> 3 CO2 + 3 H2O
+    stoichiometry: {C3H6: -1.0, O2: -4.5, CO2: 3.0, H2O: 3.0}
+    reversible: false
+    conversion: {key: C3H6, value: 0.02375, provenance: assumed, source: "D-005: total oxidation to CO2, 2.5 % (0.95 x 0.025); with R6 3.5 % to carbon oxides, inside the 1.1 to 7.0 % of US 4,129,600 A, Table I, ASSUMED"}
+    heat_of_reaction: {value: -1926258.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+    sources: ["US 4,129,600 A, Table I (carbon oxides)"]
+  - id: R6
+    equation: C3H6 + 3 O2 -> 3 CO + 3 H2O
+    stoichiometry: {C3H6: -1.0, O2: -3.0, CO: 3.0, H2O: 3.0}
+    reversible: false
+    conversion: {key: C3H6, value: 0.0095, provenance: assumed, source: "D-005: oxidation to CO, 1.0 % (0.95 x 0.010), ASSUMED; CO is a named component of the recycle gas of US 9,115,067 B1 and US 4,129,600 A"}
+    heat_of_reaction: {value: -1077411.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+    sources: ["US 4,129,600 A, Table I (carbon oxides)"]
+  # --- X-501 thermal oxidiser: the purge gas and the lights burnt (D-009) -------------------------
+  - id: OX_C3H6
+    equation: C3H6 + 9/2 O2 -> 3 CO2 + 3 H2O
+    stoichiometry: {C3H6: -1.0, O2: -4.5, CO2: 3.0, H2O: 3.0}
+    reversible: false
+    conversion: {key: C3H6, value: 0.995, provenance: assumed, source: "D-009: destruction efficiency of the thermal oxidiser, ASSUMED"}
+    heat_of_reaction: {value: -1926258.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+  - id: OX_C3H8
+    equation: C3H8 + 5 O2 -> 3 CO2 + 4 H2O
+    stoichiometry: {C3H8: -1.0, O2: -5.0, CO2: 3.0, H2O: 4.0}
+    reversible: false
+    conversion: {key: C3H8, value: 0.995, provenance: assumed, source: "D-009, ASSUMED"}
+    heat_of_reaction: {value: -2043320.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+  - id: OX_CO
+    equation: CO + 1/2 O2 -> CO2
+    stoichiometry: {CO: -1.0, O2: -0.5, CO2: 1.0}
+    reversible: false
+    conversion: {key: CO, value: 0.995, provenance: assumed, source: "D-009, ASSUMED"}
+    heat_of_reaction: {value: -282949.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+  - id: OX_ACR
+    equation: C3H4O + 7/2 O2 -> 3 CO2 + 2 H2O
+    stoichiometry: {ACR: -1.0, O2: -3.5, CO2: 3.0, H2O: 2.0}
+    reversible: false
+    conversion: {key: ACR, value: 0.999, provenance: assumed, source: "D-009: acrolein, the toxic component, ASSUMED"}
+    heat_of_reaction: {value: -1583066.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+  - id: OX_ACH
+    equation: C2H4O + 5/2 O2 -> 2 CO2 + 2 H2O
+    stoichiometry: {ACH: -1.0, O2: -2.5, CO2: 2.0, H2O: 2.0}
+    reversible: false
+    conversion: {key: ACH, value: 0.995, provenance: assumed, source: "D-009, ASSUMED"}
+    heat_of_reaction: {value: -1105222.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
