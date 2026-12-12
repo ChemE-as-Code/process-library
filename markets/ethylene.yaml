@@ -1,0 +1,71 @@
+# Markets of ethylene: production mixes with route shares (ADR 0047). Schema:
+# schemas/markets.schema.json; rules: docs/markets.md.
+#
+# Routes: ethane steam cracking is ethylene-1, methanol-to-olefins is mto-olefins-1 and ethanol
+# dehydration is bio-ethylene-1. Steam cracking of naphtha and other liquid feeds, and steam
+# cracking whose feed a source does not split, are gaps: ethylene-1 cracks ethane, a different
+# feed and yield.
+#
+# Open, output-basis statistics of ethylene by route are scarce. Only China 2017 is encoded: Jiang
+# et al. 2024 (Nature Communications, CC BY 4.0) give 80 % of China's ethylene from steam cracking
+# and 20 % from coal- and methanol-to-olefins (from the CNPC Economics and Technology Research
+# Institute's 2017 report). Feed-mass shares of crackers (Europe 2014, JRC; the United States,
+# IEA 2018, high-value chemicals on an energy basis) are not converted, since the yield of their
+# natural gas liquids or LPG feed is not stated; association figures whose data source is not
+# named, and market-research figures, are not used.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: ethylene
+    region: CN
+    layer: production-mix
+    title: Ethylene, production mix of China (by production route)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2017
+      note: >-
+        Shares of China's 2017 ethylene production (18.2 Mt) by process, as Jiang et al. use them
+        for their material flow model, from the China Institute of Petroleum Economics and
+        Technology (CNPC), 2017 Report on the Development of Domestic and Foreign Oil and Gas
+        Industry (2018). The steam-cracking share is not split by feed (naphtha, light
+        hydrocarbons); coal- and methanol-to-olefins are one route in the source. Verified against
+        the original on 2026-12-12.
+    suppliers:
+      - process: mto-olefins-1
+        technology: methanol-to-olefins
+        share:
+          value: 0.2
+          status: cited
+          source: >-
+            Jiang, M. et al., Tracing fossil-based plastics, chemicals and fertilizers production in
+            China, Nature Communications 15, 3854 (2024), doi:10.1038/s41467-024-47930-0
+            (Supplementary Data, CC BY 4.0). Coal to olefins and methanol to olefins together.
+          url: https://doi.org/10.1038/s41467-024-47930-0
+          locator: >-
+            Supplementary Data workbook, sheet 1.1, Table S1.1.2: the proportion of ethylene by
+            process (CTO/MTO); Supplementary Information p. 17
+          accessed: "2026-12-12"
+      - technology: steam-cracking
+        gap: >-
+          Ethylene from steam cracking of naphtha and other feeds, not split by feed in the source:
+          no Atlas process can be linked (ethylene-1 cracks ethane, a different feed and yield).
+        share:
+          value: 0.8
+          status: cited
+          source: >-
+            Jiang, M. et al., Tracing fossil-based plastics, chemicals and fertilizers production in
+            China, Nature Communications 15, 3854 (2024), doi:10.1038/s41467-024-47930-0
+            (Supplementary Information, CC BY 4.0).
+          url: https://doi.org/10.1038/s41467-024-47930-0
+          locator: >-
+            Supplementary Information p. 17 (ethylene from steam cracking, 80 % of 18.218 Mt) and the
+            Supplementary Data workbook, sheet 1.1, Table S1.1.2
+          accessed: "2026-12-12"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
