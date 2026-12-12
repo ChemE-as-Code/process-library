@@ -1,0 +1,56 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Methyl mercaptan (methanethiol) from methanol and hydrogen sulfide, library issue
+# ChemE-as-Code/process-library#1700. The H2S is made on site from hydrogen and molten sulfur
+# (DESIGN.md D-001). Values marked ASSUMED are engineering choices of this concept study, not
+# client or licensor data; every decision is in DESIGN.md. Built from open sources only
+# (patents, PubChem, the chemicals and thermo packages).
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: Methyl mercaptan, liquid under pressure, to the methionine plant or to storage
+  product: {value: 50000, unit: t/a, provenance: assumed}            # ASSUMED (D-002): covers one 150 kt/a methionine plant (dl-methionine-1 takes 0.327 kg/kg, 49 kt/a)
+  product_kg_per_h: 6250              # = 50 000 t/a / 8000 h/a, the target; the solved flowsheet delivers 6261 kg/h
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}     # ASSUMED (D-002)
+  turndown: {value: 60, unit: "%", provenance: assumed}               # ASSUMED, not checked
+feeds:
+  - name: Molten sulfur
+    composition: "taken as pure sulfur (S1 in the model; liquid sulfur is a mixture of S8 rings and chains, not represented)"
+    origin: "the site's Claus unit or merchant sulfur; sulfur-recovery-1 of this library makes it (D-003)"
+    conditions: {pressure: {value: 700, unit: "kPa{a}", provenance: assumed}, temperature: {value: 413.15, unit: K, provenance: assumed}}
+    flow: "set by hand so that the reactor feed holds about 1.8 mol H2S per mol methanol (D-009); stream S1 of process/flowsheet.yaml"
+  - name: Hydrogen
+    composition: "taken as pure (PSA grade)"
+    origin: "a hydrogen network; hydrogen-1 of this library makes it (SMR with PSA) (D-003)"
+    rate: "0.2 % above the sulfur on a molar basis, ASSUMED (D-004): the excess leaves with the purge"
+  - name: Methanol
+    composition: "taken as pure (Grade AA methanol, at least 99.85 wt%)"
+    origin: "methanol-1 of this library (D-003)"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    rate: "set so that the plant delivers about 6.25 t/h of product (D-002)"
+products:
+  - name: Methyl mercaptan
+    purity: "at least 99.5 wt% methyl mercaptan, ASSUMED (D-002); the model gives about 99.7 wt% with traces of H2S, DMS, DME and COS"
+    delivery: {pressure: {value: 400, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}, battery_limit: "pressurised liquid to the methionine plant or to storage (outside the boundary)"}
+  - name: Dimethyl sulfide
+    use: "sold by-product, about 2 % of the mercaptan by mass (D-007); its purification to a saleable grade is outside the boundary"
+  - name: Loop purge (acid gas)
+    use: "H2S-rich gas with hydrogen, mercaptan, DME and COS to the site's sulfur recovery unit (Claus) outside the boundary (D-007)"
+  - name: Reaction water
+    use: "methanol/water column bottoms to biological wastewater treatment outside the boundary (D-008); sulfide stripping before it is not modelled"
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-010)}
+  - {name: Chilled water, supply_temperature: {value: 279.15, unit: K, provenance: assumed}, return_temperature: {value: 285.15, unit: K, provenance: assumed}, use: product gas chiller and H2S stripper condenser, note: "ASSUMED, the level of processes/utility-chiller (D-010)"}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: the four column reboilers, note: ASSUMED level (D-010)}
+  - {name: Electric power, use: H2S compressor, recycle compressor, methanol pump, stripper feed pump, note: ASSUMED electric drives (D-010)}
+site:
+  location: ASSUMED generic site, not chosen; integrated with a sulfur recovery unit and a hydrogen supply, as methionine sites are (D-001)
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "H2S synthesis: hydrogen and molten sulfur, complete conversion of the sulfur with 0.2 % hydrogen excess, about 650 kPa(a) (D-004; US 8,021,624 B2 describes the step without a conversion figure)."
+  - "Thiolation: methanol conversion 95 % per pass at 360 C and about 11 bar over caesium tungstate on alumina, 93.7 % per-pass selectivity to the mercaptan (US 8,022,254 B2 Table 1 Example 5 at 320 C; US 5,852,219 A 87-92 % at about 350 C); DMS, DME and CO2 shares ASSUMED (D-005)."
+  - "Recycled DME converts half per pass back to mercaptan and methanol (ASSUMED; the reaction is described in US 10,577,314 B2); 20 % of the CO2 to COS per pass (ASSUMED) (D-005)."
+  - "Reactor heat to cooling water through a salt circuit; no steam raised (conservative, D-006)."
+  - "Purge 3 % of the recycle gas, ASSUMED to hold the hydrogen, CO2, COS and DME of the loop at a few mol% (D-007)."
+  - "Shortcut (Fenske-Underwood-Gilliland) columns; key recoveries and reflux ratios ASSUMED (D-008)."
+  - "Property package Peng-Robinson without interaction parameters, a substitute for PR-MHV2 (D-011)."

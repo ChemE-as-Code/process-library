@@ -1,4 +1,4 @@
-"""n-butyraldehyde-1 (coverage rank 168): the folder's stated numbers against its own flowsheet.
+"""n-butyraldehyde-1 (coverage rank 169): the folder's stated numbers against its own flowsheet.
 
 Fast and without core: the flowsheet's streams (propagated by core, the column and coolers
 solved by DWSIM, the oxo section's duties from scripts/balance.py) are read as YAML, and the
@@ -179,7 +179,7 @@ def test_registry_coverage_benchmarks_and_reference():
     assert {"n-butyraldehyde", "isobutyraldehyde", "propylene", "synthesis-gas"} <= chems
     cov = _load("coverage.yaml", KIT)["entries"]
     entry = next(e for e in cov if e["id"] == "n-butyraldehyde")
-    assert entry["rank"] == 168 and entry["covered_by"][0]["process"] == "n-butyraldehyde-1"
+    assert entry["rank"] == 169 and entry["covered_by"][0]["process"] == "n-butyraldehyde-1"
     bench = _load("benchmarks/oxygenates.yaml", KIT)
     binding = next(d for d in bench["datasets"] if d["process"] == "n-butyraldehyde-1")
     assert binding["dataset"] == DATASET_ID and len(binding["kpis"]) >= 2
