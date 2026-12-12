@@ -99,6 +99,15 @@ components:
     normal_boiling_point: 391.05
     critical: {Tc: 590.7, Pc: 5780.0, omega: 0.4218, source: "chemicals: Tc IUPAC, Pc IUPAC, omega PSRK"}
     ideal_gas: {dHf_298: -432200.0, S_298: 283.5, cp_R: [0.902392, 0.0239812, -1.77221e-06, -1.21707e-08, 5.80576e-12], temperature_range: [298.15, 1000], source: "chemicals: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.18%)"}
+  # The support fuel of the acid-water incinerator X-502, natural gas taken as methane (D-016)
+  - id: CH4
+    name: Methane
+    formula: CH4
+    cas: 74-82-8
+    molar_mass: 16.042
+    normal_boiling_point: 111.67
+    critical: {Tc: 190.564, Pc: 4599.2, omega: 0.01142, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -74534.0, S_298: 186.3, cp_R: [3.87724, -0.00434078, 2.5411e-05, -2.33069e-08, 7.11402e-12], temperature_range: [298.15, 1000], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-1000 K (max deviation 0.20%)"}
 templates:
   - {id: propylene, title: Propylene feed, components: [C3H6, C3H8]}
   - {id: air, title: Air, components: [N2, O2]}
@@ -107,6 +116,8 @@ templates:
   - {id: aqueous, title: Aqueous stream, components: [C3H6, C3H8, O2, N2, H2O, CO2, CO, ACR, ACH, AA, HAC]}
   - {id: acrolein, title: Acrolein, components: [C3H6, C3H8, O2, N2, H2O, CO2, CO, ACR, ACH, AA, HAC]}
   - {id: flue, title: Oxidiser flue gas, components: [C3H6, C3H8, O2, N2, H2O, CO2, CO, ACR, ACH, AA, HAC]}
+  - {id: natural_gas, title: Natural gas (as methane), components: [CH4]}
+  - {id: incinerator, title: Acid-water incinerator feed and flue gas, components: [C3H6, C3H8, O2, N2, H2O, CO2, CO, ACR, ACH, AA, HAC, CH4]}
 # property_method stays a placeholder: no benchmarked property package of core covers the
 # aqueous acrolein and the acids (cheme process props --coverage), DESIGN.md D-012.
 property_method:

@@ -11,7 +11,8 @@ the folder makes in DESIGN.md, process.yaml and lca/ are checked against them:
 - the plant's mass and carbon close;
 - DESIGN.md's duty table matches every energy stream;
 - the reactor's steam heats the reboilers, LP steam is only the make-up (D-015);
-- the LCI is cradle-to-gate with one product and links propylene-pdh-1;
+- the acid water is burnt in the foreground incinerator at 850 C with 6 mol% O2 (D-016);
+- the LCI is cradle-to-gate with one product and links propylene-pdh-1 and natural gas;
 - the registry, coverage, benchmarks and REFERENCE.md name the entry; it is public with
   CC-BY-4.0 and requires cheme-as-code 1.17.
 """
@@ -26,7 +27,7 @@ import yaml
 
 KIT = Path(__file__).resolve().parents[1]
 PROCESS = KIT / "processes" / "acrolein-1"
-CARBON = {"C3H6": 3, "C3H8": 3, "CO2": 1, "CO": 1, "ACR": 3, "ACH": 2, "AA": 3, "HAC": 2}
+CARBON = {"C3H6": 3, "C3H8": 3, "CO2": 1, "CO": 1, "ACR": 3, "ACH": 2, "AA": 3, "HAC": 2, "CH4": 1}
 
 
 def _load(rel: str) -> dict:
@@ -97,7 +98,7 @@ def test_reactor_conversion_and_selectivity():
     """D-005: 95 % conversion with 90 % selectivity (US 5,821,390 A, Example A); acrylic acid 5 %
     inside US 4,129,600 A's 3.6 to 7.0 %."""
     rx = {r["id"]: r for r in _load("process/reactions.yaml")["reactions"]}
-    conv = {k: v for k, v in rx.items() if not k.startswith("OX_")}
+    conv = {k: v for k, v in rx.items() if not k.startswith(("OX_", "INC_"))}
     total = sum(r["conversion"]["value"] for r in conv.values())
     assert total == pytest.approx(0.95, abs=1e-6)
     assert conv["R1"]["conversion"]["value"] / total == pytest.approx(0.90, abs=1e-6)
@@ -112,7 +113,7 @@ def test_overall_yield(streams, mw):
 
 
 @pytest.mark.parametrize(("sid", "per_kg"), [
-    ("S1", 0.850), ("S2", 3.964), ("S4", 0.426), ("S10", 0.561), ("S20", 0.252),
+    ("S1", 0.850), ("S2", 3.964), ("S4", 0.426), ("S10", 0.561), ("S20", 0.252), ("S28", 0.0538),
 ])
 def test_specific_flows_as_stated(streams, sid, per_kg):
     """process.yaml chemistry notes and DESIGN.md D-010."""
@@ -120,9 +121,9 @@ def test_specific_flows_as_stated(streams, sid, per_kg):
 
 
 def test_utilities_as_stated(streams, duties):
-    """D-010: power 0.177, reboiler heat 1.83 of which LP steam 0.143, cooling water 3.06 kWh/kg."""
+    """D-010: power 0.184 (with the incinerator's fan, D-016), reboiler heat 1.83 of which LP steam 0.143, cooling water 3.06 kWh/kg."""
     product = _flow(streams, "S23")
-    assert (duties["Q1"] + duties["Q2"] + duties["Q11"]) / product == pytest.approx(0.177, abs=0.001)
+    assert (duties["Q1"] + duties["Q2"] + duties["Q11"] + duties["Q13"]) / product == pytest.approx(0.184, abs=0.001)
     assert (duties["Q6"] + duties["Q9"] + duties["Q12"]) / product == pytest.approx(1.83, abs=0.005)
     assert duties["Q12"] / product == pytest.approx(0.143, abs=0.001)
     assert (duties["Q4"] + duties["Q7"] + duties["Q8"] + duties["Q10"]) / product == pytest.approx(3.06, abs=0.005)
@@ -142,7 +143,7 @@ def test_reactor_steam_heats_the_reboilers(sheet, duties):
 
 
 def test_plant_mass_and_carbon_close(streams, mw):
-    feeds, products = ("S1", "S2", "S4"), ("S23", "S10", "S20", "S26")
+    feeds, products = ("S1", "S2", "S4", "S28", "S29"), ("S23", "S20", "S26", "S32")
     assert sum(_flow(streams, s) for s in products) == pytest.approx(sum(_flow(streams, s) for s in feeds), rel=1e-5)
 
     def carbon(sids):
@@ -159,6 +160,23 @@ def test_design_table_matches_energy_streams(duties):
         assert float(table[sid]) == pytest.approx(value, abs=0.15), sid
 
 
+def test_acid_water_incinerator(sheet, streams, mw):
+    """D-016: the acid water S10 goes to the incinerator X502 with natural gas and air; the flue
+    gas holds 6 mol% O2, DWSIM's adiabatic outlet reaches the 850 C of Directive 2010/75/EU
+    Art. 50(2) and 99.99 % of the organics are destroyed."""
+    ends = {s["id"]: (s["from"], s["to"]) for s in sheet["streams"]}
+    assert ends["S10"][1] == "M502.aww"
+    assert ends["S32"] == ("X502.out", "FLUEI.in")
+    assert "AWW" not in {p["id"] for p in sheet["products"]}
+    n = _kmol(streams["S32"], mw)
+    assert n["O2"] / sum(n.values()) == pytest.approx(0.06, abs=5e-4)
+    assert streams["S32"]["temperature"]["value"] >= 1123.15
+    acid = _kmol(streams["S10"], mw)
+    for c in ("AA", "HAC", "ACR"):
+        assert n[c] / acid[c] == pytest.approx(1e-4, rel=0.01), c
+    assert "Art. 50(2)" in _text("DESIGN.md")
+
+
 def test_lci_allocation_and_links():
     """D-014, D-015: cradle-to-gate, one product (no steam export, nothing allocated), propylene
     from propylene-pdh-1, the inhibitor and the catalyst as consumables."""
@@ -167,12 +185,15 @@ def test_lci_allocation_and_links():
     assert "allocation" not in lca
     assert not any("STMX" in f["key"] for f in lca["flows"])
     flows = {f["key"]: f for f in lca["flows"]}
-    for key in ("feed:POWER", "product:CW", "product:AWW", "product:WW"):
+    for key in ("feed:POWER", "product:CW", "product:WW", "feed:NGF"):
         assert "missing" in flows[key], key
+    assert "product:AWW" not in flows
+    assert flows["product:FLUEI"]["emission"] is True
     assert {c["id"] for c in lca["consumables"]} == {"hydroquinone-inhibitor", "oxidation-catalyst"}
     maps = _load("lca/mappings.yaml")["exchanges"]
     assert maps["feed:C3F"]["dataset"] == {"path": "processes/propylene-pdh-1/lca/dataset.yaml", "product": "product:propylene"}
     assert maps["feed:LPS"]["use"] == "steam-heat"
+    assert maps["feed:NGF"]["use"] == "natural-gas"
     assert "ACRP 100.0%" in (PROCESS / "lca" / "results.md").read_text(encoding="utf-8")
 
 
