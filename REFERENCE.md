@@ -28,8 +28,8 @@ says how to add a process.
 
 ## Processes
 
-The table lists 179 public process folders: 179 engineering projects (a `plant.yaml` with a process
-flowsheet), among them the six library utilities, and 0 library utilities in the manifest and
+The table lists 182 public process folders: 182 engineering projects (a `plant.yaml` with a process
+flowsheet), among them the nine library utilities, and 0 library utilities in the manifest and
 LCI dataset only form; no manifest-only entries remain.
 The table is generated from each folder's `process.yaml` and `checks/maturity.json`;
 `coverage.yaml` names the coverage entry and tier of each ([docs/coverage.md](docs/coverage.md)).
@@ -205,9 +205,12 @@ The table is generated from each folder's `process.yaml` and `checks/maturity.js
 | [`tris-1`](processes/tris-1/) | Tris base by Henry condensation and Raney-nickel hydrogenation in methanol (2000 t/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`tris-hydrochloride-1`](processes/tris-hydrochloride-1/) | Tris hydrochloride from tris base and hydrochloric acid, drowning-out crystallisation with ethanol (500 t/a) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, batch recipe, LCI dataset) |
 | [`urea-1`](processes/urea-1/) | Urea by CO2 stripping, total recycle, prilling (2000 t/d, concept) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`utility-brine-minus-15`](processes/utility-brine-minus-15/) | Glycol brine at -15 degC from a two-stage ammonia plant with a water-cooled condenser, 1000 kW, ammonia losses counted (library utility, ADR 0049 cold level) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`utility-brine-minus-30`](processes/utility-brine-minus-30/) | Glycol brine at -30 degC from a two-stage ammonia plant with a water-cooled condenser, 1000 kW, ammonia losses counted (library utility, ADR 0049 cold level) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`utility-chiller`](processes/utility-chiller/) | Chilled water at 6 degC from a water-cooled R-134a screw chiller, 1000 kW, refrigerant losses counted (library utility) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`utility-cooling-tower`](processes/utility-cooling-tower/) | Cooling water, evaporative cooling tower, 25/35 degC (library utility: mechanical-draught wet tower, evaporation from its heat balance, drift, cycles and pump and fan power from the EU ICS BREF; treatment chemicals not yet counted) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`utility-flare`](processes/utility-flare/) | Flaring of methane-rich waste gas in a non-assisted elevated flare with purge and pilot gas, 98 % destruction, EPA AP-42 CO and NOx (library utility, per kg of gas) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
+| [`utility-ice-water`](processes/utility-ice-water/) | Ice water at 1 degC from a water-cooled ammonia chiller, 1000 kW, ammonia losses counted (library utility, ADR 0049 cold level) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`utility-instrument-air`](processes/utility-instrument-air/) | Instrument air, dried, 8 bar(a), from an oil-free screw compressor with a heatless desiccant dryer, 1000 Nm3/h (library utility) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`utility-steam-ng-boiler`](processes/utility-steam-ng-boiler/) | Steam, saturated 11 bar(a), natural-gas packaged boiler with deaerator and blowdown on demineralised make-up (library utility; 87 % LHV efficiency from the EU reference value, combustion emissions from EPA AP-42) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |
 | [`utility-wwtp`](processes/utility-wwtp/) | Wastewater treatment by activated sludge with pre-denitrification, the IWA BSM1 plant and influent, IPCC 2019 N2O and CH4 (library utility, per m3) | concept (calculation maturity: not recorded; not reviewed) | yes (BFD/PFD, flowsheet, LCI dataset) |

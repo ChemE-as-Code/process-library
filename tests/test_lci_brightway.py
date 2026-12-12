@@ -431,6 +431,8 @@ UTILITY_STUB = {
     ("market for inert waste, for final disposal", "inert waste, for final disposal", "kilogram", "RoW"): (0.01, -1),
     # the Tier 2 WWTP's phosphorus precipitant (lci/mappings.yaml ferric-chloride)
     ("market for iron(III) chloride, without water, in 40% solution state", "iron(III) chloride, without water, in 40% solution state", "kilogram", "GLO"): (0.5, 1),
+    # the ammonia plants' (ice water, brines; ADR 0049) R-717 make-up (lci/mappings.yaml ammonia)
+    ("market for ammonia, anhydrous, liquid", "ammonia, anhydrous, liquid", "kilogram", "RER"): (2.0, 1),
 }
 
 
@@ -449,7 +451,8 @@ def test_utilities_install_link_inside_the_atlas_and_carry_the_water_resource(pr
 
     result = install(out / "lci", background="stub-utilities")
     assert result.unlinked == [], result.summary()
-    assert len(result.atlas_links) == 5  # boiler, tower, air blowdown/condensate to the WWTP; chiller, air heat to the tower
+    # boiler, tower, air blowdown/condensate to the WWTP; chiller, ice water, both brines, air heat to the tower
+    assert len(result.atlas_links) == 8
     assert result.biosphere_by_uuid >= 1
     tower_code = "utility-cooling-tower:cooling-tower-evaporative-25-35:product:heat-rejected"
     tower = bd.get_node(database=db, code=tower_code)

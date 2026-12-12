@@ -47,7 +47,8 @@ Headline numbers and their caveats:
 - The LCI puts all burdens on the HCN (shares 1/0 against the steam, recorded deviation, D-012).
   It links ammonia to ammonia-1, both acid uses to phosphoric-acid-1 and the Pt/Rh metal lost
   from the gauze (3 % of the ASSUMED charge per campaign) to the shared platinum-rhodium gauze
-  proxy. Chilled water and the boiler NOx/CO are gaps. Atlas GWP100: 2.68 kg CO2-eq per kg (preliminary).
+  proxy, and the 2 C chilled water to the 1 C ice water of utility-ice-water (library ADR 0049).
+  The boiler NOx/CO are gaps. Atlas GWP100: 2.99 kg CO2-eq per kg (preliminary).
 - dl-methionine-1 and methyl-methacrylate-1 link their HCN feed to this dataset's `product:HCNP`,
   counting the HCN content (D-012).
 

@@ -425,7 +425,8 @@ Decision: `cheme assess lca --write` per kg of dried CuCl from the flowsheet's y
 chlorine linked to chlor-alkali-1, hydrochloric acid 33 wt% to hydrogen-chloride-1 (by mass of the
 acid, as both count it), ethanol to ethanol-1, the nitrogen consumable to asu-1's gaseous nitrogen
 (`lca/mappings.yaml`), the LP steam counted as heat (kWh); every other background a gap with the
-activity it should connect to. Copper and sodium chloride have no library producer and no shared
+activity it should connect to. (Since 2026-12-12 the Atlas build links the chilled water to
+utility-chiller through the shared `chilled-water` entry, library ADR 0048.) Copper and sodium chloride have no library producer and no shared
 vocabulary entry: their proxies (copper cathode, global market; vacuum salt) are recorded in
 lca.yaml and here, not linked (CONTRIBUTING, "Gaps": a correct gap rather than a doubtful link).
 Copper is the main burden of the product and stays a gap, so the dataset is preliminary.

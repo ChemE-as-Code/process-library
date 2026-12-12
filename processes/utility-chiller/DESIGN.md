@@ -192,7 +192,11 @@ from this dataset's inputs as its background alternative). Of the 38 exchanges o
 named `chilled-water` for an output of heat (`product:CHW`, `product:BRINE`, ...) and were gaps
 for want of that entry, the six at 6 to
 10 degC now link this dataset; the 32 colder ones (13 chilled waters at 0 to 5 degC, 19 brines)
-stay reported gaps with the range as their reason, until a utility of their level exists.
+stayed reported gaps with the range as their reason. Library ADR 0049 (2026-12-12) gave them
+their levels: the shared entry `chilled-water` lists colder treatment entries, and a colder
+exchange links the warmest level that serves it, ice water at 1 degC (`utility-ice-water`),
+glycol brine at -15 degC (`utility-brine-minus-15`) or at -30 degC (`utility-brine-minus-30`).
+This dataset still serves only the six at 6 degC or warmer.
 chlor-alkali-1's `product:CHW` keeps its own override (mapped free, its chiller's power in its
 auxiliary power).
 

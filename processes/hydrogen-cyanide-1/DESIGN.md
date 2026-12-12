@@ -254,12 +254,14 @@ written as sodium-cyanide-1 D-012. The Atlas build links (lca/mappings.yaml):
   is refined and returned: its weaving and refining services are the recorded cut-off
   `gauze-fabrication-refining` (revised 2026-12-12; before, the whole charge was a gap).
 
+Chilled water: this plant's water is supplied at 2 C, because C-201 takes its lean water at
+278 K (5 C). E-203 alone (283 K product) could take 6 C water, but it is 88 kW of the 4.98 MW,
+all on one exchange. The shared chilled-water entry serves 6 C or warmer (utility-chiller,
+library ADR 0048) and, since library ADR 0049, links a colder duty to the level that serves it:
+here the 1 C ice water of utility-ice-water (COP 4.41 against the 6 C chiller's 5.46), so the
+electricity of the colder cold is not understated.
+
 Gaps, each named in lca/gaps.csv:
-- chilled water. The shared chilled-water entry (utility-chiller's cold) serves 6 C or warmer
-  (library ADR 0048). This plant's water is supplied at 2 C, because C-201 takes its lean water
-  at 278 K (5 C). E-203 alone (283 K product) could take 6 C water, but it is 88 kW of the
-  4.98 MW, all on one exchange. A 6 C chiller would understate the electricity of colder cold,
-  so the exchange is not linked to it;
 - the phosphate's load on the wastewater treatment;
 - the HCN emission identity (0 kg);
 - the emission exclusions: fugitive leaks, boiler NOx/CO, start-up and flaring, storage.
@@ -276,14 +278,17 @@ Result per kg of product:
 
 Mass and carbon close: 0.690 kg C in = 0.442 kg in the product + 0.248 kg in the stack CO2.
 
-Atlas GWP100 (`build_lci.py`, the library's own foreground only): 2.68 kg CO2-eq per kg of
-product. That is preliminary, with the gaps above.
+Atlas GWP100 (`build_lci.py`, the library's own foreground only): 2.99 kg CO2-eq per kg of
+product, 2.68 before the chilled water was linked to utility-ice-water (library ADR 0049; +11 %,
+the ice water's electricity and ammonia, against main at 8bc9d149). That is preliminary, with
+the gaps above.
 
 Consumers: dl-methionine-1 and methyl-methacrylate-1 link their `feed:HCNF` to product:HCNP with
 `content: {component: HCN, fraction: 0.995}`, counting the HCN content. Their GWP100 in the Atlas
 build rises:
 - dl-methionine-1 from 0.975 to 1.471 kg CO2-eq per kg (+51 %), against main at 82ffb72d;
 - methyl-methacrylate-1 from 1.122 to 1.917 kg CO2-eq per kg (+71 %).
+With the chilled water linked (ADR 0049) they rise again, to 1.527 (+3.8 %) and 2.007 (+4.7 %).
 
 ## D-013 Hazards and the stabiliser (2026-12-12)
 
@@ -325,8 +330,8 @@ Containment, HCN gas detection, the flare and the HAZOP are basic-engineering wo
 2. Ammonia recovery split, stripping steam and phosphate make-up (D-006, D-012).
 3. HCN absorber and rectifier recoveries and duties, and the stabiliser dose (D-007, D-013).
 4. The chemical exergy of HCN, for the exergy allocation of the exported steam (D-012).
-5. Chilled water background: link product:CHW once the library has a chilled-water utility at
-   2 C or colder (ADR 0048, D-012).
+5. Chilled water background: closed by library ADR 0049 (product:CHW links utility-ice-water's
+   1 C ice water, D-012); a 2 C design of the chiller would charge it slightly less.
 6. Boiler NOx and CO factors, fugitive and storage emissions (D-009, D-012).
 7. A production mix with acrylonitrile-1's by-product HCN once an allocation that gives it a
    burden is sourced (D-001).

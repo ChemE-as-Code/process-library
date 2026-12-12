@@ -29,8 +29,9 @@ DATASETS = {
     else sorted((KIT / "processes" / pid / "lca" / "datasets").glob("*.yaml"))
     for pid in UTILITIES
 }
-# All six are Tier 2 concept entries now; the chiller's and instrument air's own tests are in
-# tests/test_utility_chiller_air.py
+# All nine are Tier 2 concept entries now; the chiller's and instrument air's own tests are in
+# tests/test_utility_chiller_air.py, the ammonia refrigeration levels' (ADR 0049) in
+# tests/test_utility_cold_levels.py
 DB = "cheme-as-code-atlas-0.1.0"
 WATER_RESOURCE = "831f249e-53f2-49cf-a93c-7cee105f048e"
 # kg exchanges deliberately outside the element balance (generation.balance.outside): the reference
@@ -63,7 +64,8 @@ def _params(data: dict) -> dict[str, float]:
 
 def test_the_utility_family_is_there() -> None:
     assert UTILITIES == [
-        "utility-chiller", "utility-cooling-tower", "utility-flare", "utility-instrument-air", "utility-steam-ng-boiler", "utility-wwtp",
+        "utility-brine-minus-15", "utility-brine-minus-30", "utility-chiller", "utility-cooling-tower", "utility-flare", "utility-ice-water",
+        "utility-instrument-air", "utility-steam-ng-boiler", "utility-wwtp",
     ]
     assert all(len(files) == 1 for files in DATASETS.values()), DATASETS
 
@@ -399,31 +401,85 @@ def test_heat_to_chilled_water_links_the_chiller_in_its_range(tmp_path: Path) ->
     assert chw["amount"] == pytest.approx(0.3)  # an input of the service: the heat the plant gives to it
 
 
-def test_heat_to_colder_chilled_water_or_brine_is_a_gap(tmp_path: Path) -> None:
-    report = _build(_chilled_water_consumer(tmp_path, -15.0), tmp_path)
+#: ADR 0049: the cold levels, warmest first: (technosphere entry, its utility, the utility's title,
+#: the background proxy's name)
+COLD_LEVELS = {
+    "chilled-water": ("utility-chiller", "Chilled water at 6 degC from an electric chiller", "chilled water service, 6 degC supply"),
+    "chilled-water-1c": ("utility-ice-water", "Ice water at 1 degC from an ammonia chiller", "ice water service, 1 degC supply"),
+    "brine-minus-15c": ("utility-brine-minus-15", "Glycol brine at -15 degC from a two-stage ammonia plant", "brine service, -15 degC supply"),
+    "brine-minus-30c": ("utility-brine-minus-30", "Glycol brine at -30 degC from a two-stage ammonia plant", "brine service, -30 degC supply"),
+}
+
+
+@pytest.mark.parametrize(
+    ("temperature", "level"),
+    [(10.0, "chilled-water"), (6.0, "chilled-water"), (5.0, "chilled-water-1c"), (1.0, "chilled-water-1c"), (0.0, "brine-minus-15c"),
+     (-15.0, "brine-minus-15c"), (-20.0, "brine-minus-30c"), (-30.0, "brine-minus-30c")],
+)
+def test_heat_to_colder_chilled_water_links_the_closest_level(tmp_path: Path, temperature: float, level: str) -> None:
+    """ADR 0049: of the chilled-water entry and its levels, the warmest supply at or below the
+    duty's temperature serves it, in the background (the level's proxy) and in the Atlas (the
+    level's utility), without a warning that several producers compete."""
+    report = _build(_chilled_water_consumer(tmp_path, temperature), tmp_path)
+    assert (report.errors, report.warnings, report.gaps) == ([], [], [])
+    chw = _exchange(_activities(tmp_path)["test-consumer:consumer:product:x"], "product:CHW")
+    pid, title, proxy = COLD_LEVELS[level]
+    assert chw["atlas activity"] == title and chw["atlas code"].startswith(f"{pid}:")
+    assert chw["name"].startswith(proxy)
+
+
+def test_heat_colder_than_every_level_is_a_gap(tmp_path: Path) -> None:
+    report = _build(_chilled_water_consumer(tmp_path, -40.0), tmp_path)
     assert (report.errors, report.warnings) == ([], [])
     (gap,) = [g for g in report.gaps if g["key"] == "product:CHW"]
-    assert "-15 degC is below the supply's 6 degC" in gap["reason"] and "ADR 0048" in gap["reason"]
-    # an override that names the entry for it is an error, as an explicit link.dataset outside the range is
-    errors = _build(_chilled_water_consumer(tmp_path / "use", -15.0, {"use": "chilled-water", "source": "test"}), tmp_path / "use").errors
+    assert "-40 degC is below the supply's -30 degC" in gap["reason"] and "ADR 0048" in gap["reason"]
+    # an override that names a level outside the range is an error, as an explicit link.dataset outside the range is
+    errors = _build(_chilled_water_consumer(tmp_path / "use", -15.0, {"use": "chilled-water-1c", "source": "test"}), tmp_path / "use").errors
     assert any("product:CHW" in e and "outside its operating range" in e for e in errors), errors
+    # an override that names the entry with levels takes the level that serves it
+    report = _build(_chilled_water_consumer(tmp_path / "family", -15.0, {"use": "chilled-water", "source": "test"}), tmp_path / "family")
+    assert report.errors == []
+    chw = _exchange(_activities(tmp_path / "family")["test-consumer:consumer:product:x"], "product:CHW")
+    assert chw["name"].startswith("brine service, -15 degC supply")
 
 
-def test_the_chilled_water_proxy_follows_the_chiller_dataset() -> None:
-    """The proxy's amounts are the chiller's per kWh of cold (and the cooling-water proxy's pumps
-    and fans for its condenser heat), so that a change of the chiller shows here."""
+@pytest.mark.parametrize(
+    ("levels", "problem"),
+    [
+        (["chilled-water-1c", "brine-minus-15c", "brine-minus-30c"], None),
+        (["brine-minus-15c", "chilled-water-1c"], "not colder than the level before it"),
+        (["cooling-water"], "not a treatment entry with a cold carrier"),
+        (["nothing-here"], "not a technosphere entry"),
+    ],
+)
+def test_levels_are_colder_treatment_entries_warmest_first(levels: list[str], problem: str | None) -> None:
+    technosphere = yaml.safe_load((KIT / "lci" / "mappings.yaml").read_text())["technosphere"]
+    found = build_lci._levels_problem("chilled-water", {**technosphere["chilled-water"], "levels": levels}, technosphere)
+    assert (found is None) if problem is None else (problem in found), found
+
+
+@pytest.mark.parametrize(("tid", "refrigerant"), [
+    ("chilled-water", ("1-1-1-2-tetrafluoroethane", "feed:R134A")), ("chilled-water-1c", ("ammonia", "feed:NH3")),
+    ("brine-minus-15c", ("ammonia", "feed:NH3")), ("brine-minus-30c", ("ammonia", "feed:NH3")),
+])
+def test_each_cold_proxy_follows_its_utility_dataset(tid: str, refrigerant: tuple[str, str]) -> None:
+    """Each level's proxy amounts are its utility's per kWh of cold (and the cooling-water proxy's
+    pumps and fans for its condenser heat), and its carrier is the utility product's, so that a
+    change of the utility shows here."""
     mappings = yaml.safe_load((KIT / "lci" / "mappings.yaml").read_text())
-    proxy = {i["use"]: i["amount"] for i in mappings["proxies"]["chilled-water"]["inputs"]}
-    chiller = _amounts(_load("utility-chiller"))
-    cold = chiller["product:cold"]
+    entry = mappings["technosphere"][tid]
+    proxy = {i["use"]: i["amount"] for i in mappings["proxies"][entry["proxy"]]["inputs"]}
+    pid = COLD_LEVELS[tid][0]
+    data = _amounts(_load(pid))
+    cold = data["product:cold"]
     tower = mappings["proxies"]["cooling-water"]["inputs"][0]["amount"]
-    assert proxy["electricity"] == pytest.approx((chiller["feed:electricity"] + tower * chiller["product:heat-rejected"]) / cold, rel=1e-4)
-    assert proxy["1-1-1-2-tetrafluoroethane"] == pytest.approx(chiller["feed:R134A"] / cold, rel=1e-4)
-    assert proxy["lube-oil"] == pytest.approx(chiller["consumable:lube-oil"] / cold, rel=1e-4)
-    entry = mappings["technosphere"]["chilled-water"]
+    assert proxy["electricity"] == pytest.approx((data["feed:electricity"] + tower * data["product:heat-rejected"]) / cold, rel=1e-4)
+    assert proxy[refrigerant[0]] == pytest.approx(data[refrigerant[1]] / cold, rel=1e-4)
+    assert proxy["lube-oil"] == pytest.approx(data["consumable:lube-oil"] / cold, rel=1e-4)
     assert entry["treatment"] is True
-    product = next(e for e in _load("utility-chiller")["exchanges"] if e["key"] == "product:cold")
-    assert entry["carrier"]["temperature"] == product["carrier"]["temperature"]
+    product = next(e for e in _load(pid)["exchanges"] if e["key"] == "product:cold")
+    assert (entry["carrier"]["temperature"], entry["carrier"]["level"]) == (product["carrier"]["temperature"], product["carrier"]["level"])
+    assert mappings["technosphere"]["chilled-water"]["levels"] == list(COLD_LEVELS)[1:]
 
 
 def test_an_explicit_link_outside_the_range_is_an_error(tmp_path: Path) -> None:
