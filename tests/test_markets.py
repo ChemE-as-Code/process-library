@@ -83,7 +83,7 @@ def test_library_markets_load_without_problems() -> None:
         "market:aluminium:RAS", "market:aluminium:RER", "market:aluminium:RLA", "market:aluminium:RME", "market:aluminium:RNA", "market:ammonia:CN", "market:ammonia:GLO",
         "market:ammonia:IN", "market:ammonia:RER", "market:ammonia:US", "market:argon/gar:RER", "market:argon/lar:RER", "market:cement-clinker:AT",
         "market:cement-clinker:CN", "market:cement-clinker:IN", "market:cement-clinker:RER", "market:cement-clinker:US", "market:chlorine:BE",
-        "market:chlorine:DE", "market:chlorine:ES", "market:chlorine:FR", "market:chlorine:IN", "market:chlorine:JP",
+        "market:chlorine:CN", "market:chlorine:DE", "market:chlorine:ES", "market:chlorine:FR", "market:chlorine:IN", "market:chlorine:JP",
         "market:chlorine:NL", "market:chlorine:RER", "market:chlorine:US", "market:crude-steel:BR", "market:crude-steel:CA", "market:crude-steel:CN",
         "market:crude-steel:DE", "market:crude-steel:EG", "market:crude-steel:ES", "market:crude-steel:FR", "market:crude-steel:GLO",
         "market:crude-steel:IN", "market:crude-steel:IR", "market:crude-steel:IT", "market:crude-steel:JP", "market:crude-steel:KR",
