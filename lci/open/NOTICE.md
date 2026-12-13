@@ -115,6 +115,20 @@ kg) of: Poore J, Nemecek T (2018), Reducing food's environmental impacts through
 no table or figure is copied. Used under the library's rule for single cited facts (CLAUDE.md, "Facts and numbers may be
 used, in our own form, with the source"); unlike Nuss and Eckelman, not a source the maintainer has decided on separately.
 
+## Soybean oil (refined)
+
+The activity `soybean-oil-refined` of `soybean-oil.yaml` (#1804) uses single figures, each a cited fact in our own
+form with no table copied, of: Cerri CEP et al. (2017), Assessing the greenhouse gas emissions of Brazilian soybean
+biodiesel production, PLoS One 12(5): e0176948, doi:10.1371/journal.pone.0176948 (CC BY; 316 g CO2e per kg of
+soybean, farm, Mato Grosso, land-use change excluded; credited to the authors); Edwards R et al. (2019), Definition of
+input data to assess GHG default emissions from biofuels in EU legislation, version 1d, JRC115952, EUR 28349 EN
+(reuse under Commission Decision 2011/833/EU with source acknowledged; oil yield, crushing and refining inputs of the
+soybean pathway, FEDIOL data, Tables 178-190); Pradhan A et al. (2009), Energy Life-Cycle Assessment of Soybean
+Biodiesel, USDA Agricultural Economic Report 845 (US Government, public domain; oil yield and the 20.6 % mass
+allocation). The land-use change sensitivity in the activity's note cites CARB (2009), Detailed California-Modified
+GREET Pathway for Conversion of Midwest Soybeans to Biodiesel, and Alcock TD et al. (2022), Sci. Total Environ. 829:
+154539 (CC BY 4.0), as single published figures; neither is a number of the activity.
+
 ## US EPA AP-42
 
 The particle size splits of `lci/mappings.yaml` `biosphere:` (the `dust.*` entries, block "Wave 8A",
