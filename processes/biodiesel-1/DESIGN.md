@@ -259,6 +259,18 @@ neutraliser's pH control (D-008) and the reboiler's skin temperature and hold-up
 HAZOP. The transesterification is near thermoneutral (D-009) in liquid-full continuous
 reactors: no runaway screening applies (D-003). No HAZOP at this stage.
 
+
+## D-013 Soybean oil background: land-use change excluded, mass allocation (2026-12-13)
+Decision: `feed:OIL` links to the open activity `soybean-oil-refined` (lci/open/soybean-oil.yaml, #1804),
+per kg of refined oil, cradle to gate, EXCLUDING land-use change (LUC). The farming is one cited fact
+(Cerri et al. 2017, 0.316 kg CO2e per kg of beans) times about 5.2 kg of beans per kg of oil; crushing and
+refining inputs are from JRC 2019 v1d (FEDIOL data). The meal is the crushing's co-product and the burden is
+allocated by mass, 20.6 % to the oil (USDA AER 845, as SRC-2), the same physical rule as D-011. The result is a
+lower bound: LUC depends on origin and accounting convention, and adds roughly +2 to +4 kg CO2e per kg of oil
+(CARB 2009 GTAP about 2.2; Alcock et al. 2022 median 4.25 kg per kg refined oil with economic allocation), which
+would exceed the rest of the footprint of the biodiesel. Energy or economic allocation (33 to 39 % to the oil)
+would raise the allocated burden by about 1.6 to 1.9 times. A library soybean-crushing process (#977) would
+replace the open activity.
 ## Method and dependency table
 
 | step | status | basis |

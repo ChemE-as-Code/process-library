@@ -86,7 +86,7 @@ flows:
   - {key: emission:C4H8, elementary: {compartment: air, subcompartment: unspecified, origin: fossil}, source: "1-butene from the silo air (the pellets' last hydrocarbons, S30) and unburnt from the flare (S33), D-006, D-007"}
   - {key: emission:IC4, elementary: {compartment: air, subcompartment: unspecified, origin: fossil}, source: "isobutane from the silo air (S30) and unburnt from the flare (S33), D-006, D-007"}
   # the vents' templates list the polymer components; these are 0 kg in S30 and S33
-  - {key: emission:PEU, missing: "not a flow: 0 kg in the vents, whose template lists the polymer's components (D-006); polymer dust of the silos and conveying not modelled", source: "flowsheet streams S30, S33"}
+  - {key: emission:PEU, missing: "polymer dust of the silos, conveying and dryer: 0 kg in the vents (S30, S33), estimated (emission_estimates polymer-dust, D-012); linked to particulate matter by size in lca/mappings.yaml", source: "estimate polymer-dust (D-012)"}
   - {key: emission:PBU, missing: "not a flow: 0 kg in the vents (template component)", source: "flowsheet streams S30, S33"}
   - {key: emission:HEND, missing: "not a flow: 0 kg in the vents (template component)", source: "flowsheet streams S30, S33"}
 consumables:
@@ -111,11 +111,20 @@ consumables:
 cutoff:
   - {id: treater-adsorbents, title: "Alumina and molecular sieve of the diluent and feed treaters", unit: kg, per_year: 20000, reason: "About 100 t of adsorbent changed every 5 years, ASSUMED order of magnitude (no open figure read): 0.07 kg per t of polymer; cut off with the amount", source: "D-006, D-010; ASSUMED"}
   - {id: flare-pilot-gas, title: "Flare pilot and purge gas (natural gas, nitrogen)", unit: kg, per_year: 0, reason: "Not estimated at the concept stage; a few kg/h of pilot gas against 640 kg/h of flare gas (D-007)", source: "D-007"}
+emission_estimates:
+  - id: polymer-dust
+    title: HDPE dust of the powder dryer, conveying and silos (after the dust filters)
+    method: combustion
+    exchange: product:HDPE
+    source: "D-012: dust per t of HDPE after the dust filters (POL BREF 2007 Table 13.4), times the pellet product HDPE; polymer dust is not in the flowsheet's vents"
+    add: true
+    cas: {PEU: 9002-88-4}
+    factors:
+      PEU: {value: 56, unit: g/t, source: "ASSUMED: POL BREF 2007 Table 13.4 (BAT-associated level for HDPE; in its Table 3.11 the average of the best 50 % of 24 plants): 56 g of dust per t of product, 'mainly from drying powder prior to extrusion'; the European average is 97 and the 4th quartile 175 g/t (D-012)"}
 emission_exclusions:
   - {id: flare-nox-co-soot, method: flare, equipment: [X-401], reason: "The flowsheet carries the flare's CO2, water and the 2 % unburnt hydrocarbons and hydrogen (S33); its NOx, CO and soot are not estimated at the concept stage (the Plastics Europe eco-profile's HDPE average gives 0.012 kg/t NOx and 0.067 kg/t CO for the whole plant, Table 5), D-007."}
   - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of ethylene, isobutane and 1-butene from flanges, valves, compressor seals and the loop pump are not estimated at the concept stage; the POL BREF's VOC for HDPE plants (0.65 to 5.75 kg/t) includes them (D-010)."}
   - {id: treater-regeneration, method: combustion, equipment: [V-204], reason: "The treaters' regeneration gas (nitrogen with the desorbed water and hydrocarbons) goes to the flare in plants; its amount is not estimated (D-006)."}
-  - {id: pellet-dust, method: storage-tank, equipment: [T-401], reason: "Polymer dust from the powder handling, pellet dryer, silos and conveying is caught by filters; the POL BREF's HDPE dust (56 to 175 g/t, mainly from drying the powder) is not modelled (D-010)."}
 operation:
   hours_per_year: 8000
   life_years: 20

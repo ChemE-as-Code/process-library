@@ -49,11 +49,6 @@ cutoff:
   direction: output
   reason: The treaters' regeneration gas (nitrogen with the desorbed water and hydrocarbons) goes to the
     flare in plants; its amount is not estimated (D-006).
-- key: emission-excluded:pellet-dust
-  title: storage-tank emissions of T-401
-  direction: output
-  reason: Polymer dust from the powder handling, pellet dryer, silos and conveying is caught by filters;
-    the POL BREF's HDPE dust (56 to 175 g/t, mainly from drying the powder) is not modelled (D-010).
 uuid: a8a1832b-002c-529c-8c2c-d549cf29b8ca
 version: 0.2.0
 geography:
@@ -775,21 +770,28 @@ exchanges:
 - key: emission:PEU
   title: PEU to the environment
   type: emission
-  amount: 0.0
+  amount: 2.0999944
   unit: kg
-  provenance: calculated
+  provenance: estimated
   link:
-    source: flowsheet streams S30, S33
-    missing: 'not a flow: 0 kg in the vents, whose template lists the polymer''s components (D-006); polymer
-      dust of the silos and conveying not modelled'
+    source: estimate polymer-dust (D-012)
+    missing: 'polymer dust of the silos, conveying and dryer: 0 kg in the vents (S30, S33), estimated
+      (emission_estimates polymer-dust, D-012); linked to particulate matter by size in lca/mappings.yaml'
   cas: 9002-88-4
   streams:
   - S30
   - S33
-  source: flowsheet streams S30, S33
+  - emission_estimates.polymer-dust
+  - product:HDPE
+  source: 'estimate polymer-dust (D-012); estimated (combustion, emission_estimates polymer-dust): D-012:
+    dust per t of HDPE after the dust filters (POL BREF 2007 Table 13.4), times the pellet product HDPE;
+    polymer dust is not in the flowsheet''s vents; PEU 56 g/t (ASSUMED: POL BREF 2007 Table 13.4 (BAT-associated
+    level for HDPE; in its Table 3.11 the average of the best 50 % of 24 plants): 56 g of dust per t of
+    product, ''mainly from drying powder prior to extrusion''; the European average is 97 and the 4th
+    quartile 175 g/t (D-012))'
   pedigree:
-    scores: [3, 4, 1, 3, 3]
-    rule: cheme default pedigree v1 (calculated, design maturity concept)
+    scores: [3, 4, 3, 3, 3]
+    rule: cheme default pedigree v1 (estimated, design maturity concept)
   basic_uncertainty: 1.5
   composition:
     fractions:
@@ -853,7 +855,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:32201d53539466836988c76f2bf5550fffefcf0b85c13d70638c956dae790c82
-    lca/lca.yaml: sha256:e6998d04a3fc0a7f7891d5a3c5c6c2c8ca73f9aa8bfeb0f3000158025b09993a
+    lca/lca.yaml: sha256:9f9811a2c2792829929f181dd36b0eba6a7c2e64e29623e3a7a965948e04f960
     process.yaml: sha256:3dd2cfa3d2124c323e22a1271dab8e14a7f97f5c8fbf7bc401fc842976ff4eb9
     process/flowsheet.yaml: sha256:88287bd3a44b7340b0e2f0ba4ab015475be2274e325785eeee10d5004d538ebe
     process/materials.yaml: sha256:bb39c6bec62fc0013407bbc029cb50f3bda74572bbf60db1ef3aee5aaae9f9bd

@@ -112,6 +112,11 @@ def test_a_reaction_and_an_element_scale_the_exchange(library: Path, tmp_path: P
     report, [row] = _xe_rows(library, tmp_path, "element")
     assert report.errors == [] and row["amount"] / whole["amount"] == pytest.approx(0.98754)
     assert "by the mass of the element or ion" in row["atlas split"]
+    # basis volume: water vapour in kg is counted in m3, biosphere3's unit of Water to air (0.001 m3 per kg)
+    _biosphere(library, **{"air:7440-63-3": {"flow": {"name": "Water", "categories": ["air"]}, "factor": 0.001, "basis": "volume", "source": "test"}})
+    report, [row] = _xe_rows(library, tmp_path, "volume")
+    assert report.errors == [] and row["amount"] / whole["amount"] == pytest.approx(0.001)
+    assert row["unit"] == "cubic meter" and "volume of liquid water" in row["atlas split"]
 
 
 def test_the_datapackage_and_the_unallocated_form_carry_every_part(library: Path, tmp_path: Path) -> None:
@@ -139,12 +144,13 @@ def test_the_datapackage_and_the_unallocated_form_carry_every_part(library: Path
         ({"flow": PM25, "basis": "size", "source": "test"}, "basis size on one flow at factor 1"),
         ({"flow": PM25, "factor": 0.5, "basis": "element", "with": [{"flow": PM10, "factor": 0.5}], "source": "test"}, "basis element counts one element or ion"),
         ({"flow": PM25, "factor": 1.2, "basis": "element", "source": "test"}, "basis element counts one element or ion"),
+        ({"flow": PM25, "factor": 0.001, "basis": "volume", "with": [{"flow": PM10, "factor": 0.5}], "source": "test"}, "basis volume counts a mass as a volume"),
         ({"flow": {**PM25, "categories": ["air", "urban air close to ground"]}, "subcompartments": {"non-urban-high-stack": HIGH["PM25"]}, "source": "test"}, "is not the unspecified flow"),
         ({"flow": PM25, "subcompartments": {"sea": HIGH["PM25"]}, "source": "test"}, "sea is not a sub-compartment of air"),
         ({"flow": PM25, "factor": 0.5, "source": "test"}, "'basis' is a dependency of 'factor'"),
         ({"flow": PM25, "factor": 0.5, "basis": "reaction", "source": "test"}, "'reaction' is a required property"),
     ],
-    ids=["sum", "compartments", "basis-without-split", "element-two-flows", "element-above-one", "variant-of-a-subcompartment", "foreign-subcompartment", "factor-without-basis", "reaction-without-text"],
+    ids=["sum", "compartments", "basis-without-split", "element-two-flows", "element-above-one", "volume-two-flows", "variant-of-a-subcompartment", "foreign-subcompartment", "factor-without-basis", "reaction-without-text"],
 )
 def test_a_split_entry_is_checked(library: Path, entry: dict, message: str) -> None:
     _biosphere(library, dust=entry)
@@ -199,8 +205,9 @@ def test_the_library_split_entries_name_biosphere3_flows() -> None:
     entries = {k: e for k, e in mappings["biosphere"].items() if "basis" in e or "subcompartments" in e}
     assert entries
     for fid, entry in entries.items():
+        unit = "m3" if entry.get("basis") == "volume" else "kg"  # biosphere3's Water to air is in m3
         for flow, _, variants in build_lci._entry_flows(entry):
-            assert known[flow["uuid"]] == (flow["name"], tuple(flow["categories"]), "kg"), fid
+            assert known[flow["uuid"]] == (flow["name"], tuple(flow["categories"]), unit), fid
             for sub, uuid in variants.items():
                 category = build_lci.SUBCOMPARTMENT_CATEGORY[("air", sub)]
-                assert known[uuid] == (flow["name"], (flow["categories"][0], category), "kg"), (fid, sub)
+                assert known[uuid] == (flow["name"], (flow["categories"][0], category), unit), (fid, sub)

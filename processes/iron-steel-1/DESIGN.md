@@ -331,6 +331,25 @@ vcm-1 did the same). Its sources stay: SRC-1, SRC-3, SRC-4 here and in process.y
 
 The C&E is empty, as at the concept stage of other entries.
 
+## D-017 Dust: one exchange per source (2026-12-13)
+
+Decision: the one exchange PM-unspecified, which summed the dust of four sources of D-012, is replaced
+by **one emission exchange per source**, so that each source takes the size distribution of AP-42
+for its own kind of source (ADR 0055; `dust.*` of lci/mappings.yaml). The amounts are unchanged
+(the estimates of D-012, the BREF midpoints):
+
+| exchange | source | amount | size (US EPA AP-42, section 12.5, Table 12.5-2, 1/95 reformat) |
+|---|---|---|---|
+| PM-SINTER-GT10 | sinter stack, dust above 10 um (total dust less the PM10) | 178.3 g/t of sinter | stated above 10 um: all particulate matter > 10 um |
+| PM-CASTHOUSE | cast house and BF charging | 63.2 g/t of hot metal | uncontrolled cast house, roof monitor: 23 % below 2.5 um, 51 % below 10 um (ASSUMED for dust after abatement) |
+| PM-STOVES | hot stoves' flue gas | 6 mg/Nm3 | all below 2.5 um, as the dust of gaseous-fuel combustion (AP-42 section 1.4, Table 1.4-2 footnote c; ASSUMED for cleaned blast furnace gas) |
+| PM-BOF | BOF plant after abatement | 78.5 g/t of liquid steel | top-blown BOF, closed hood to a scrubber: 65 % below 2.5 um, 67 % below 10 um (ASSUMED for all the BOF dust) |
+
+PM10 of the sinter stack keeps its entry (`dust.sinter-pm10-esp`, Table 12.5-2 sintering windbox with
+a wet ESP). The dust of the sources has no distribution after the plant's own abatement in AP-42, so
+each distribution is that of the source type with its nearest control; the split is a screening
+estimate (rating C at best).
+
 ## Method and dependency table
 
 | what | how | where |

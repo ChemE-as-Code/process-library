@@ -74,8 +74,8 @@ flows:
   - {key: emission:PA6U, missing: "not a flow: 0 kg in the vents, whose template lists the polymer's components (D-006)", source: "flowsheet streams S8, S18"}
   - {key: emission:WEND, missing: "not a flow: 0 kg in the vents (template component)", source: "flowsheet streams S8, S18"}
   - {key: emission:ACEND, missing: "not a flow: 0 kg in the vents (template component)", source: "flowsheet streams S8, S18"}
-  - {key: emission:CYD, missing: "not a flow: 0 kg in the vents (template component); the oligomers' sublimate in the fumes is not modelled", source: "flowsheet streams S8, S18"}
-  - {key: emission:H2O, missing: "not a flow: 0 kg in the vents (template component); the scrubber's and the dryer purge's water vapour is not modelled", source: "flowsheet streams S8, S18"}
+  - {key: emission:CYD, missing: "not a flow: 0 kg in the vents (template component); the oligomers' sublimate in the fumes is not estimated: no open per-tonne figure (D-011)", source: "flowsheet streams S8, S18"}
+  - {key: emission:H2O, missing: "water vapour of the dryer loop's purge: 0 kg in the vents (S8, S18), estimated (emission_estimates dryer-purge-water, D-011); the scrubber's fume air is not modelled, so its vapour is not counted", source: "estimate dryer-purge-water (D-011)"}
   - {key: emission:HAC, missing: "not a flow: 0 kg in the vents (template component; the acid is bound in the tube, D-005)", source: "flowsheet streams S8, S18"}
 consumables:
   - id: htm-make-up
@@ -87,6 +87,16 @@ consumables:
 cutoff:
   - {id: scrubber-water, title: "Water of the fume scrubber and the cutting water loop's blowdown", unit: kg, per_year: 0, reason: "Not estimated at the concept stage; the scrubber's caprolactam-laden water is taken as joining the extract water (D-006)", source: "D-006"}
   - {id: oligomer-purge, title: "Oligomer purge or depolymerisation of the concentrate", unit: kg, per_year: 0, reason: "The model returns the whole concentrate to the tube and opens its oligomers there (D-005); a plant may purge or depolymerise part of it (EU POL BREF 2006 section 9.2.1.1.5), not estimated", source: "D-005, D-007"}
+emission_estimates:
+  - id: dryer-purge-water
+    title: Water vapour of the dryer loop's nitrogen purge to atmosphere
+    method: combustion
+    stream: S18
+    source: "D-011: the purge S18 (nitrogen at 313.15 K, 101.325 kPa, stated dry in the flowsheet) leaves saturated with water vapour; the loop's condenser makes the gas cold and wet, and a purge colder than saturation carries less (an upper bound)"
+    add: true
+    cas: {H2O: 7732-18-5}
+    factors:
+      H2O: {value: 50556, unit: g/t, source: "ASSUMED saturation at the vent's stated 313.15 K: vapour pressure of water 7.385 kPa (IAPWS-95, CoolProp 8.0.0), y = 7.385 / 101.325 = 0.07288, 0.07288 / 0.92712 x 18.015 / 28.013 = 0.05056 kg of water per kg of nitrogen (our arithmetic, D-011)"}
 emission_exclusions:
   - {id: htm-to-air, method: storage-tank, equipment: [R-101], reason: "The heat-transfer oil's emission to air (EU POL BREF 2006 Table 9.3: 30 to 35 g/t for continuous PA6) is counted only as the make-up consumable; its speciation is not modelled (D-010)."}
   - {id: voc-fugitives, method: equipment-leaks, reason: "No P&ID yet: fugitive caprolactam from the tanks, the tube's vent and the dryer are not estimated; the EU POL BREF 2006 Table 9.3 gives 10 to 30 g/t of VOC for continuous PA6 (D-010)."}

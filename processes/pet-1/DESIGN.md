@@ -367,6 +367,26 @@ diacid than ethylene glycol units. The diacids are now 859 kg/t, inside the BREF
 and next to NAPCOR's 860; the glycol 332 kg/t, inside 0.32-0.355. The energy is lower than
 NAPCOR's and the IEA's: D-008 says why.
 
+## D-012 Polymer dust to air (2026-12-13)
+
+Decision: the dust of the crystallisers, the SSP reactor and the chip conveying is estimated at
+**56 g per t of PET** (ASSUMED), `emission_estimates` polymer-dust on the product PET. The vents S21
+and S34 keep their 0 kg of PETU; the estimate is added. Mapped to particulate matter by size
+(`dust.polymer-fines-fabric-filter`, lci/mappings.yaml).
+
+Source and why it is only a transfer: the POL BREF (2007) gives no dust figure for PET (Tables 10.4 to
+10.6 give acetaldehyde, glycol, HTM, VOC and polymer waste). US EPA AP-42 has no section for PET resin
+(its polyester section 4.4 is product fabrication from liquid resin; its section 6.9 gives particulate factors for the aerosols of fibre spinning, not for the resin chips of this plant).
+The BREF's dust of the polymer plants it does quantify is of one order, 17 to 61 g/t for LDPE (Table 3.9)
+and 56 to 175 g/t for HDPE (Table 3.11, BAT level 56 g/t in Table 13.4), and its dust measures for conveying
+air (section 12.1.5) apply to the pellets of any polymer. The HDPE BAT level is therefore taken for the
+PET chips of a new plant, ASSUMED. The SSP nitrogen loop, which removes polymer dust in its filters (BREF
+section 10.2), is the reason a figure of the order of a drying and conveying plant is plausible rather than
+the larger one of an open pneumatic system. The size distribution is the ASSUMED one of D-012 of
+polyethylene-1 (AP-42 Appendix B.2, mechanically generated dust after a fabric filter).
+
+The polymer waste and the oligomer caught in the filters remain not modelled (the `chip-dust` exclusion).
+
 ## Method and dependency table
 
 | result | method | depends on |

@@ -309,7 +309,7 @@ pet-1 and terephthalic-acid-1 removed theirs; its sources stay in this register,
   SRC-1's HDPE VOC of 0.65-5.75 kg/t, which includes fugitives that are not estimated here (a
   declared exclusion), and below even the BAT-AEL for new plants (0.3-0.5 kg/t).
 - **Wastewater** 0.10 kg/kg of pellet water blowdown (its hydrocarbons not modelled).
-- **Not counted:** fugitives, NOx, CO and soot of the flare, polymer dust (SRC-1: 56-175 g/t),
+- **Not counted:** fugitives, NOx, CO and soot of the flare, polymer dust (counted since D-012: 56 g/t, SRC-1 56-175 g/t),
   the treaters' regeneration gas, the adsorbents (cut off with an amount), the flare's pilot gas.
 
 No library plant consumes polyethylene: a search of every `processes/*/lca/mappings.yaml` and
@@ -345,6 +345,29 @@ duties of one loop (D-008), and the ethylene that the Tier 1 dataset could not p
 purge to the flare and the polymer waste. The isobutane make-up is a seventh of the source's
 organic solvent, which averages every slurry plant (hexane plants among them) and losses the
 flowsheet does not carry (fugitives, treater regeneration).
+
+## D-012 Polymer dust to air (2026-12-13)
+
+Decision: the dust of the powder dryer, the pneumatic conveying and the silos is estimated at **56 g
+per t of HDPE** (ASSUMED: a judgement among the BREF's figures), `emission_estimates` polymer-dust
+on the product HDPE, 2.1 kg/h. The vents S30 and S33 keep their 0 kg of PEU; the estimate is added
+to it. The dust is mapped to particulate matter by size (lca/mappings.yaml, `dust.polymer-fines-fabric-filter`
+of lci/mappings.yaml).
+
+Source: POL BREF (2007) Table 13.4, the BAT-associated emission level for HDPE, 56 g of dust per t of
+product; its Table 3.11 gives the same value as the average of the best half of 24 European plants,
+97 g/t as the European average and 175 g/t for the worst quarter ("dust emission mainly from
+drying powder prior to extrusion"). The BAT level is taken for a new plant of the concept design; the
+range of the plants (56 to 175 g/t) is the uncertainty. The BREF's section 12.1.5 names cyclones and
+fabric filters on the conveying and dedusting air as the dust measure.
+
+Size: the BREF gives a mass only and US EPA AP-42 has no distribution for polymer dust, so the
+distribution of the mechanically generated dust of AP-42 Appendix B.2 (Table B.2-2 category 4) after
+a fabric filter is taken (ASSUMED, as `dust.sic-crushing-fabric-filter`): 46 % below 2.5 um, 42 %
+2.5 to 10 um, 12 % above 10 um.
+
+The pellet-dust emission exclusion is removed; D-010's "polymer dust not counted" is superseded.
+Not counted still: fugitives, the flare's NOx, CO and soot.
 
 ## Method and dependency table
 

@@ -275,6 +275,23 @@ plant.yaml now; its `cheme assess lca --check` is current too. If this plant's c
 or stone changes the CaO fraction by more than 0.0001, the build refuses the six links until their
 `fraction` is updated.
 
+## D-015 Refractory lining, cut off with an amount (2026-12-13)
+
+Decision: the refractory relining of the burning zones and the crossover channel is **22.5 t/a
+(0.135 kg per t of quicklime)**, ASSUMED, and is cut off with that amount (`cutoff:` refractory-lining)
+instead of a consumable with 0 kg. No open source gives a refractory mass per t of lime: the CLM BREF
+(2013) gives the campaign (4 to 8 years, p. 205; "long campaign life, stopped only after 5 to 7 years",
+Table 2.19) and the shape of the kiln (two or three vertical refractory-lined shafts connected by a channel;
+shaft kilns up to 6 m in diameter, section 2.2.7.1) but no mass; the literature searched (the BREF, AP-42
+11.17, a CC-licensed LCA of lime in Cuba) gave none either.
+
+Estimate (ours, all dimensions ASSUMED): two shafts of 3.5 m inner diameter (250 t/d each), a 5 m burning
+zone, 0.35 m of lining, bricks at 2.9 t/m3: pi x 3.85 x 0.35 x 5 x 2.9 = 61.4 t per shaft; with 10 % for
+the crossover channel 135 t per campaign; 6 years (the middle of 4 to 8) gives 22.5 t/a against 166 667
+t/a of quicklime (500 t/d, 8000 h). Relining mass is about 0.01 % of the stone input, so it is far below
+the 1 % rule and is cut off; the library has no refractory background (basic magnesia or alumina
+bricks) to link, and none was invented. The spent lining's disposal is not inventoried.
+
 ## Method and dependency table
 
 | quantity | method | depends on |
@@ -316,5 +333,5 @@ a combustion estimate, exclusions and a consumable.
 - The stone's real moisture and size distribution at the chosen quarry; a second stone (higher
   MgCO3) or dolime case once core#412 is done.
 - Prices of quicklime and by-product lime for the economic allocation.
-- A refractory relining mass per campaign.
+- A measured refractory relining mass per campaign and a refractory background (D-015 is an estimate).
 - Burner management and the reversal sequence; HAZOP.

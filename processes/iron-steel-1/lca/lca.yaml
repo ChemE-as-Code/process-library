@@ -148,7 +148,11 @@ flows:
   - {key: emission:H2S, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "estimate cast-house, slag granulation (D-012)"}
   - {key: emission:NMVOC, missing: "NMVOC has no CAS number: link to the elementary flow 'NMVOC, non-methane volatile organic compounds, unspecified origin, to air, non-urban high stack'", source: "estimate sinter-stack (D-012)"}
   - {key: emission:PM10, missing: "particulate matter has no CAS number: link to 'particulate matter, < 10 um, to air, non-urban high stack'", source: "estimate sinter-stack (D-012)"}
-  - {key: emission:PM-unspecified, missing: "particulate matter has no CAS number: link to 'particulate matter, unspecified size, to air' (the dust above 10 um of the sinter stack and the dust of the other sources, size not given)", source: "estimates sinter-stack, cast-house, hot-stoves and bof-plant (D-012)"}
+  # one exchange per dust source, so that each takes the size distribution of its own source (D-017, lca/mappings.yaml)
+  - {key: emission:PM-SINTER-GT10, missing: "particulate matter has no CAS number: the dust above 10 um of the sinter stack, linked to particulate matter > 10 um in lca/mappings.yaml", source: "estimate sinter-stack (D-017)"}
+  - {key: emission:PM-CASTHOUSE, missing: "particulate matter has no CAS number: the dust of the cast house and the BF charging, linked by size in lca/mappings.yaml", source: "estimate cast-house (D-017)"}
+  - {key: emission:PM-STOVES, missing: "particulate matter has no CAS number: the dust of the hot stoves' flue gas, linked by size in lca/mappings.yaml", source: "estimate hot-stoves (D-017)"}
+  - {key: emission:PM-BOF, missing: "particulate matter has no CAS number: the dust of the BOF plant after abatement, linked by size in lca/mappings.yaml", source: "estimate bof-plant (D-017)"}
 emission_estimates:
   - id: sinter-stack
     title: Sinter strand main stack (after the ESP), pollutants the flowsheet does not carry
@@ -166,7 +170,7 @@ emission_estimates:
       CH4: {value: 224.0, unit: g/t, source: "BREF Table 3.4: methane 35.5 to 412.5 g/t sinter"}
       Hg: {value: 0.10355, unit: g/t, source: "BREF Table 3.4: Hg 0.1 to 207.0 mg/t sinter"}
       PM10: {value: 121.7, unit: g/t, source: "BREF Table 3.4: PM10 66.30 to 177.13 g/t sinter"}
-      PM-unspecified: {value: 178.3, unit: g/t, source: "BREF Table 3.4: dust 40.7 to 559.4 g/t sinter, midpoint 300.05, less the PM10 midpoint (our arithmetic)"}
+      PM-SINTER-GT10: {value: 178.3, unit: g/t, source: "BREF Table 3.4: dust 40.7 to 559.4 g/t sinter, midpoint 300.05, less the PM10 midpoint (our arithmetic): the dust above 10 um, a source of its own (D-017)"}
   - id: cast-house
     title: Blast furnace cast house, charging and slag granulation
     method: combustion
@@ -175,7 +179,7 @@ emission_estimates:
     add: true
     cas: {SO2: "7446-09-5", NOx: "10102-44-0", H2S: "7783-06-4"}
     factors:
-      PM-unspecified: {value: 63.2, unit: g/t, source: "BREF Table 6.5 cast house dust 0.42 to 41.95 g/t HM (midpoint 21.2) plus Table 6.4 charging dust 2.7 to 81.4 g/t HM (midpoint 42.05)"}
+      PM-CASTHOUSE: {value: 63.2, unit: g/t, source: "BREF Table 6.5 cast house dust 0.42 to 41.95 g/t HM (midpoint 21.2) plus Table 6.4 charging dust 2.7 to 81.4 g/t HM (midpoint 42.05)"}
       SO2: {value: 131.6, unit: g/t, source: "BREF Table 6.5 cast house SO2 7.34 to 193.8 g/t HM (midpoint 100.6) plus Table 6.6 slag granulation SO2, mean 31 g/t HM"}
       NOx: {value: 2.08, unit: g/t, source: "BREF Table 6.5 cast house NOx, the single value 2.08 g/t HM"}
       CO: {value: 28.6, unit: g/t, source: "BREF Table 6.5 cast house CO 21.52 to 35.63 g/t HM"}
@@ -191,7 +195,7 @@ emission_estimates:
     factors:
       NOx: {value: 67, unit: mg/Nm3, source: "BREF Table 6.9: NOx 19 to 115 mg/Nm3, annual averages"}
       SO2: {value: 79, unit: mg/Nm3, source: "BREF Table 6.9: SOx 4 to 154 mg/Nm3, counted as SO2"}
-      PM-unspecified: {value: 6, unit: mg/Nm3, source: "BREF Table 6.9: dust <0.1 to 12 mg/Nm3"}
+      PM-STOVES: {value: 6, unit: mg/Nm3, source: "BREF Table 6.9: dust <0.1 to 12 mg/Nm3"}
   - id: bof-plant
     title: BOF steel plant (primary and secondary ventilation after abatement)
     method: combustion
@@ -200,7 +204,7 @@ emission_estimates:
     add: true
     cas: {SO2: "7446-09-5", NOx: "10102-44-0", HF: "7664-39-3"}
     factors:
-      PM-unspecified: {value: 78.5, unit: g/t, source: "BREF Table 7.3: dust 14 to 143 g/t LS"}
+      PM-BOF: {value: 78.5, unit: g/t, source: "BREF Table 7.3: dust 14 to 143 g/t LS"}
       NOx: {value: 31.6, unit: g/t, source: "BREF Table 7.3: NOx 8.2 to 55 g/t LS"}
       CO: {value: 3796.5, unit: g/t, source: "BREF Table 7.3: CO 393 to 7200 g/t LS (the flare and the gas holder of the model burn their CO completely; this is the plant's measured CO after abatement)"}
       SO2: {value: 8.595, unit: g/t, source: "BREF Table 7.4: SOx 3790 to 13 400 mg/t LS, two installations, counted as SO2"}

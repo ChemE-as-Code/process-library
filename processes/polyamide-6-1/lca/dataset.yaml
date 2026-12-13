@@ -455,7 +455,7 @@ exchanges:
   link:
     source: flowsheet streams S8, S18
     missing: 'not a flow: 0 kg in the vents (template component); the oligomers'' sublimate in the fumes
-      is not modelled'
+      is not estimated: no open per-tonne figure (D-011)'
   streams:
   - S8
   - S18
@@ -473,21 +473,28 @@ exchanges:
 - key: emission:H2O
   title: H2O to the environment
   type: emission
-  amount: 0.0
+  amount: 3.157894595
   unit: kg
-  provenance: calculated
+  provenance: estimated
   link:
-    source: flowsheet streams S8, S18
-    missing: 'not a flow: 0 kg in the vents (template component); the scrubber''s and the dryer purge''s
-      water vapour is not modelled'
+    source: estimate dryer-purge-water (D-011)
+    missing: 'water vapour of the dryer loop''s purge: 0 kg in the vents (S8, S18), estimated (emission_estimates
+      dryer-purge-water, D-011); the scrubber''s fume air is not modelled, so its vapour is not counted'
   cas: 7732-18-5
   streams:
   - S8
   - S18
-  source: flowsheet streams S8, S18
+  - emission_estimates.dryer-purge-water
+  - S18
+  source: 'estimate dryer-purge-water (D-011); estimated (combustion, emission_estimates dryer-purge-water):
+    D-011: the purge S18 (nitrogen at 313.15 K, 101.325 kPa, stated dry in the flowsheet) leaves saturated
+    with water vapour; the loop''s condenser makes the gas cold and wet, and a purge colder than saturation
+    carries less (an upper bound); H2O 50556 g/t (ASSUMED saturation at the vent''s stated 313.15 K: vapour
+    pressure of water 7.385 kPa (IAPWS-95, CoolProp 8.0.0), y = 7.385 / 101.325 = 0.07288, 0.07288 / 0.92712
+    x 18.015 / 28.013 = 0.05056 kg of water per kg of nitrogen (our arithmetic, D-011))'
   pedigree:
-    scores: [3, 4, 1, 3, 3]
-    rule: cheme default pedigree v1 (calculated, design maturity concept)
+    scores: [3, 4, 3, 3, 3]
+    rule: cheme default pedigree v1 (estimated, design maturity concept)
   basic_uncertainty: 1.5
   composition:
     fractions:
@@ -611,7 +618,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:c1061544fa9545acb2b5829573462354204e301acbce2868bcc1a890ca792db7
-    lca/lca.yaml: sha256:6f3d9c18af4b155bc9deeccbe887386845b94b2ddd63793ddc1ec42e6cd8679c
+    lca/lca.yaml: sha256:d4ef39d2d38f76fa84b58437003142823a76dc11687633c2da9d4522fb6e2351
     process.yaml: sha256:f3ee5d8ddb41d0b84757a628e153dcfbd8553d95b5dca402440c4765314a9275
     process/flowsheet.yaml: sha256:3a91dcfb43e34f7b6501def79845d076568e09b7286f90cc33974e4435c2f515
     process/materials.yaml: sha256:ff06d59fa37ea2e9564e087a9c1d534f069e49b0dfc4890ad1fd34c6f97bce6a

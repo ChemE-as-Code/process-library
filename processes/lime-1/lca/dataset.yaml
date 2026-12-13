@@ -21,6 +21,18 @@ technology: 'One parallel flow regenerative kiln (two shafts, alternating firing
   condensed-phase kiln energy balance (CLM BREF 2013 chapter 2)'
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
+- key: cutoff:refractory-lining
+  title: Refractory relining of the burning zones and the crossover channel
+  amount: 2.8125
+  reason: 'ASSUMED lining mass per campaign (no open per-tonne figure exists: the CLM BREF gives the campaign,
+    4 to 8 years, p. 205, not a mass): two circular shafts of 3.5 m inner diameter, a 5 m burning zone
+    lined 0.35 m thick, bricks at 2.9 t/m3, plus 10 % for the crossover channel: pi x 3.85 m x 0.35 m
+    x 5 m x 2.9 t/m3 = 61.4 t per shaft, 135 t in all, per campaign of 6 years (the middle of 4 to 8)
+    = 22.5 t/a, 0.135 kg per t of quicklime (166 667 t/a). About 0.01 % of the stone input, far below
+    the 1 % rule, so cut off with its amount; no refractory background exists in the shared vocabulary
+    (D-015)'
+  source: D-015; the lining dimensions, the thickness, the brick density and the share of the channel
+    are ASSUMED; the shaft diameter inside the CLM BREF's shaft kilns of up to 6 m diameter (section 2.2.7.1)
 - key: emission-excluded:kiln-trace-pollutants
   title: combustion emissions of K-101
   direction: output
@@ -760,21 +772,6 @@ exchanges:
   basic_uncertainty: 5.0
   balance_exclusion: 'estimated (emission_estimates kiln-combustion): an emission-factor estimate, outside
     the flowsheet''s mass balance'
-- key: consumable:refractory-lining
-  title: Refractory relining of the burning zone and crossover channel
-  type: input
-  amount: 0.0
-  unit: kg
-  link:
-    source: D-011, TODO a sourced lining mass
-    missing: 'no amount sourced: the CLM BREF gives a campaign life of 4 to 8 years for the burning zone''s
-      and crossover channel''s refractory (p. 205) but no mass; connect to: refractory, basic (magnesia
-      or alumina bricks), per kg, with its disposal'
-  source: D-011, TODO a sourced lining mass
-  pedigree:
-    scores: [4, 4, 1, 3, 3]
-    rule: cheme default pedigree v1 (assumed, design maturity concept)
-  basic_uncertainty: 1.05
 allocation:
   coproducts:
   - quicklime
@@ -793,7 +790,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:33759c14985dcb45ad257358cecda8c1aec91b4df8a2b7cc5bec3fb398418928
-    lca/lca.yaml: sha256:6b66ddf5f5aada76c39c9436f8c162a8e6063df53f14b9a01f91636ef87c86d4
+    lca/lca.yaml: sha256:94922d8c60d5d236dd4c322b41f3c215958514c88e4697c09a79697dce00b4a5
     process.yaml: sha256:f31f033ed459e910f74cdd8069fdb173ffff3d8e5b4424bc1efb1b7957c050a9
     process/flowsheet.yaml: sha256:b132ad19ef61ee792b03a425b1a3b85ecaecdc308b51ba7d7d34a249f64ba884
     process/materials.yaml: sha256:81d899dfc82f03e50944a43950a8a0c9702a55589e8e08ae6789528638186e7b
