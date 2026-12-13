@@ -205,6 +205,8 @@ the review checklist ([governance.md](governance.md)).
   by default (`install(location=...)`). A process whose design states a supply above 24 kV links
   to the high-voltage market instead, through an `exchanges` override in the process's `lca/mappings.yaml`
   (ASU-1: 33 kV, D-036; ADR 0022).
+- **Crops and land-use change:** open crop activities (lci/open/) exclude land-use change by default, say so in
+  their name and note, and give the land-use change sensitivity in the note (soybean oil: #1804).
 - **Data freshness:** primary data at most 5 years old and secondary data at most 10 years old
   at the reference year. A dataset records a `valid_until` year (reference year + 5 by
   default); `datapackage.json` carries it (null for a dataset that states none).
