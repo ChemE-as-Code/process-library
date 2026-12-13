@@ -56,7 +56,7 @@ exchanges:
 - key: feed:BX
   title: Bauxite, gibbsitic (Guinea, Debele type), crushed
   type: input
-  amount: 274169.2
+  amount: 274171.3
   unit: kg
   link:
     source: stream S1 (scripts/bayer_balance.py, D-003, D-004)
@@ -116,16 +116,18 @@ exchanges:
 - key: feed:NAOH
   title: Caustic soda make-up, 50 wt% solution
   type: input
-  amount: 3870.0
+  amount: 10127.8
   unit: kg
   link:
-    source: 'stream S5: make-up equal to the sodium losses (D-005)'
+    source: 'stream S5: make-up equal to the sodium losses, 40.5 kg NaOH/t alumina: DSP, residue liquor,
+      product soda and other losses sized from the US benchmark of Lian et al. 2025 (D-005, ASSUMED)'
     missing: 'no background linked yet. Connect: sodium hydroxide, 50 % solution, by membrane chlor-alkali
       electrolysis (the library''s chlor-alkali-1 makes it: link its Atlas dataset), per kg of solution
       (0.5 kg NaOH)'
   streams:
   - S5
-  source: 'stream S5: make-up equal to the sodium losses (D-005)'
+  source: 'stream S5: make-up equal to the sodium losses, 40.5 kg NaOH/t alumina: DSP, residue liquor,
+    product soda and other losses sized from the US benchmark of Lian et al. 2025 (D-005, ASSUMED)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -141,7 +143,7 @@ exchanges:
 - key: feed:PW
   title: Fresh water make-up
   type: input
-  amount: 16779.2
+  amount: 13649.6
   unit: kg
   link:
     source: 'stream S33: make-up to the hot water tank (D-005)'
@@ -207,15 +209,15 @@ exchanges:
 - key: feed:MPS
   title: MP steam 1000 kPa(a) to the digestion heaters (condensate returned)
   type: input
-  amount: 57752.9
+  amount: 67094.6
   unit: kWh
   link:
-    source: 'Q1: digestion heaters (D-007)'
+    source: 'Q1: digestion heaters, after regenerative heaters with a 10 K approach (D-007)'
     missing: 'no background linked yet. Connect: heat from MP steam 1000 kPa(a) of the site''s boiler
       or CHP plant (natural gas or coal fired, to be decided; condensate returned), per kWh of heat delivered'
   streams:
   - Q1
-  source: 'Q1: digestion heaters (D-007)'
+  source: 'Q1: digestion heaters, after regenerative heaters with a 10 K approach (D-007)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -227,18 +229,25 @@ exchanges:
     level: MP
     source: utility of MPS in process/flowsheet.yaml
 - key: feed:LPS
-  title: LP steam 450 kPa(a) to the liquor heater and the evaporators (condensate returned)
+  title: LP steam 450 kPa(a) to the liquor heater, pre-desilication tanks, evaporators and other users
+    (condensate returned)
   type: input
-  amount: 26205.8
+  amount: 64589.4
   unit: kWh
   link:
-    source: 'Q2 + Q3: spent liquor heater trim and evaporators (D-007)'
+    source: 'Q2 + Q3 + Q10 + Q11: spent liquor heater trim, evaporators, pre-desilication tank losses
+      and the allowance for other users and losses that closes the plant''s steam heat to a sourced benchmark
+      of 1.85 t steam/t alumina (D-007, ASSUMED)'
     missing: 'no background linked yet. Connect: heat from LP steam 450 kPa(a) of the site''s boiler or
       CHP plant (condensate returned), per kWh of heat delivered'
   streams:
   - Q2
   - Q3
-  source: 'Q2 + Q3: spent liquor heater trim and evaporators (D-007)'
+  - Q10
+  - Q11
+  source: 'Q2 + Q3 + Q10 + Q11: spent liquor heater trim, evaporators, pre-desilication tank losses and
+    the allowance for other users and losses that closes the plant''s steam heat to a sourced benchmark
+    of 1.85 t steam/t alumina (D-007, ASSUMED)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -299,13 +308,14 @@ exchanges:
 - key: product:RES
   title: Bauxite residue filter cake to the residue storage area (dry stacking)
   type: output
-  amount: 94807.8
+  amount: 97938.2
   unit: kg
   link:
     source: stream S23 (D-005)
     missing: 'no background linked yet. Connect: treatment of bauxite residue (red mud) in a residue storage
-      area / landfill for alkaline mineral residue, with the leachate of the entrained caustic (NaOH 0.05
-      wt%, NaAlO2 0.27 wt% of the cake) and land occupation; the composition is in stream S23 (lca/dataset.yaml)'
+      area / landfill for alkaline mineral residue, with the leachate of the entrained caustic (NaOH 3.2
+      wt%, NaAlO2 0.27 wt% of the cake; the NaOH stands for the soda losses D-005 lumps into the residue)
+      and land occupation; the composition is in stream S23 (lca/dataset.yaml)'
   streams:
   - S23
   source: stream S23 (D-005)
@@ -319,17 +329,17 @@ exchanges:
       seepage and run-off collected)
   composition:
     fractions:
-      H2O: 0.29745977
-      NaOH: 0.0005003
-      NaAlO2: 0.0027392
-      AlOH3: 0.042108596
-      AlOOH: 0.033656397
-      SiO2: 0.006419999
-      Fe2O3: 0.069375493
-      FeOOH: 0.275723672
-      TiO2: 0.083571492
-      DSP: 0.034282597
-      TCA: 0.154162485
+      H2O: 0.287954229
+      NaOH: 0.032424103
+      NaAlO2: 0.002668
+      AlOH3: 0.040763104
+      AlOOH: 0.032580903
+      SiO2: 0.006214801
+      Fe2O3: 0.067158607
+      FeOOH: 0.266913027
+      TiO2: 0.080901008
+      DSP: 0.033187103
+      TCA: 0.149235115
     formulas:
       H2O: H2O
       NaOH: NaOH
@@ -370,7 +380,7 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 70876.4
+  amount: 71079.7
   unit: kWh
   link:
     source: Q4 + Q5 + Q6 (D-007)
@@ -494,8 +504,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:007de26ef99073a67990473828a90dba2baf7d1a23fcb13fe94be47041fd600c
-    lca/lca.yaml: sha256:b8fc715fde67e5cd56df7c6382d406c9fe1ad7df8429d42a0483c4d4f496df53
+    lca/lca.yaml: sha256:2a1bae951dc4f92e85fd3e0cbbf13c7b0b266cbf1e78e88a69f0d4a2cfdf6ea0
     process.yaml: sha256:18f63ab3917beff1c9a933ad77d2999fb5897878f153672b03f80aec0035ef6d
-    process/flowsheet.yaml: sha256:521c0670306f87257a0848ad78e9bb3dd7c7932a48ab88379645fd33eceec3f8
+    process/flowsheet.yaml: sha256:1b7d2ca99e54b191465dc32e59a29cebe41b36909359f161c096280738aacb4d
     process/materials.yaml: sha256:1d4eb6f6dc1f087a297bbb80c72a219401b79d8bad6dd3fb51c8747f8d7095db
     process/simulation.yaml: sha256:c0e640912e079e1e164cf43e497d73db69e97a818aeb04845575909aa63aa1c2
