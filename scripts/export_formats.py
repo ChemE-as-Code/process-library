@@ -86,6 +86,7 @@ OLCA_UNITS = {
     "cubic meter": "m3",
     "unit": "Item(s)",
     "ton kilometer": "t*km",
+    "person kilometer": "p*km",
     "kilo Becquerel": "kBq",
     "normal cubic meter": "Nm3",
 }

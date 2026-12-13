@@ -178,3 +178,12 @@ control device by Appendix B.2's method and normalised to the three biosphere3 s
   single figures with the table cited, as for `electricity.yaml`; not re-read against the PDF.
 - DESNZ and DEFRA, UK Government GHG Conversion Factors 2026, well-to-tank of fuel oil (id 11_101_1013_15_1),
   Open Government Licence v3.0, as for the other DESNZ figures above.
+
+## US EPA GHG Emission Factors Hub and Europe's Rail JU (batch 2)
+
+`transport.yaml` and `waste-screening.yaml` use single factors from the US EPA, Emission Factors for Greenhouse Gas
+Inventories (GHG Emission Factors Hub, 15 January 2025: Table 8 rail and waterborne freight, Table 9 WARM waste factors),
+a work of the US Government (public domain), and two single figures (electric and diesel rail traction, Table 1) from
+Europe's Rail Joint Undertaking, Net-Zero Logistics: The Contribution of Rail Transport, Final Report (EY and Blue Arches,
+June 2025), which states no licence; they are used as cited facts in our own form, no table copied. The DESNZ 2026 figures
+are used under the Open Government Licence v3.0 as in the other open files.
