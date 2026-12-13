@@ -270,6 +270,61 @@ activities:
       paper has none: the product is crushed, not washed) and the quarry''s land use: a lower bound.'
   source: Crushed limestone per kg from one quarry's electricity and diesel use (Kittipongvises 2017);
     explosives and washing are not counted yet. Tier-0 screening.
+- id: bauxite
+  name: bauxite, open-pit mined, delivered by sea to a European port (open, Tier-0)
+  reference_product: bauxite
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: diesel
+    amount: 0.00186
+    source: 'Lian et al. 2025 Table 2, global average of mining 1 t of bauxite: diesel 1.86 kg per tonne = 0.00186
+      kg per kg (open-pit mining and haulage). Heavy oil (0.137 kg/t), natural gas (0.0305 m3/t) and coal
+      (0.749 kg/t) of the same global average are not counted: a lower bound.'
+  - use: electricity
+    amount: 0.00638
+    source: 'Lian et al. 2025 Table 2, global average: electricity 6.38 kWh per tonne of bauxite (crushing,
+      washing, site services) = 0.00638 kWh per kg; medium voltage is ASSUMED'
+  - use: freight-sea-bulk
+    amount: 8.5
+    source: 'ASSUMED haul of 8500 km by bulk carrier, an order-of-magnitude figure for West Africa (Guinea) to
+      north-west Europe (a Rotterdam-type port; Australia to Europe would be about twice as far), times 0.001 t
+      per kg = 8.5 tonne.km per kg. No port-to-plant leg and no mine-to-port haul (rail or road) is counted:
+      ASSUMED part of the mine figure for the latter.'
+  emissions:
+  - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+    amount: 0.0058856
+    source: 'Combustion of the mining diesel: 0.00186 kg times 3.16433 kg CO2 per kg of mineral diesel (DESNZ 2026,
+      as lci/open/lorry.yaml); CH4 and N2O of off-road engines are not counted (below 1 % of the CO2e)'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Lian X, Gao H, Shen L, Yu Y, Wang Y, Peng Z (2025), Life Cycle Assessment of Primary Aluminum
+        Production, Processes 13(2): 419, doi:10.3390/pr13020419, Table 2 (inputs per tonne of bauxite
+        mined, global average: diesel 1.86 kg, electricity 6.38 kWh; the authors take the global average from
+        the International Aluminium Institute)'
+      licence: CC-BY-4.0
+      terms: Open access under CC BY 4.0 (licence line of the article); credit the authors (lci/open/NOTICE.md).
+        The figures are the paper's published inventory values, used as published; the authors' impact
+        results rest on a licensed background database, which the maintainer accepted for a cited, openly
+        licensed result (decision 2026-12-13, ADR 0052). Only two single numbers are used, in our own form.
+      url: https://doi.org/10.3390/pr13020419
+    - citation: UK Government GHG Conversion Factors for Company Reporting 2026 (DESNZ and Defra), mineral diesel
+        fuel CO2 and the sea freight activity bulk-carrier-freight (lci/open/freight-sea.yaml)
+      licence: OGL-UK-3.0
+      terms: Contains public sector information licensed under the Open Government Licence v3.0 (attribution
+        in lci/open/NOTICE.md).
+      url: https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026
+    reference_year: 2025
+    geography: Global average of bauxite mining (paper, from the International Aluminium Institute); haul
+      ASSUMED West Africa to north-west Europe
+    notes: 'ASSUMED: the 8500 km sea haul, medium-voltage electricity, and that the per-tonne basis of the paper
+      is bauxite as mined (the moisture is not stated). Left out: mine-to-port and port-to-plant legs,
+      port handling, overburden and land use, the fuels other than diesel and electricity. Climate change
+      only for the sea leg and diesel; screening.'
+  source: 'Bauxite delivered to a European port per kg: global-average mining inputs (diesel and electricity,
+    Lian et al. 2025) and an ASSUMED 8500 km haul on the DESNZ 2026 bulk carrier. Tier-0 screening, climate
+    change only for the transport.'
 - id: concrete
   name: concrete, normal strength C25/30, ready mixed, cement and aggregate mix (open)
   reference_product: concrete, normal strength
