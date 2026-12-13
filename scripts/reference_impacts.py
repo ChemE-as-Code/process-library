@@ -109,7 +109,8 @@ class Characteriser:
     def factors(self, exchange: dict) -> tuple[dict[str, float], str | None]:
         """``({category: factor per amount}, why uncharacterised or None)``. A flow outside the
         method (a resource, or a substance the method has no row for) has factor 0 and no reason."""
-        entry = self.by_uuid.get(str(exchange.get("atlas flow uuid") or "")) or self.by_name.get((exchange.get("name"), str(exchange.get("categories") or "")))
+        # ADR 0060: an open variant's exchange names its biosphere3 flow beside the FEDEFL one
+        entry = self.by_uuid.get(str(exchange.get("atlas biosphere3 uuid") or exchange.get("atlas flow uuid") or "")) or self.by_name.get((exchange.get("name"), str(exchange.get("categories") or "")))
         if entry is None:
             return {c: 0.0 for c in CATEGORIES}, "not in core's elementary-flow crosswalk"
         if entry["compartment"] == "resource":
@@ -171,6 +172,7 @@ def impacts(activities: dict[str, dict], db_name: str, characteriser: Characteri
             kind = exchange.get("type")
             if kind == "biosphere":
                 factors, why = characteriser.factors(exchange)
+                amount *= float(exchange.get("atlas biosphere3 factor") or 1.0)  # ADR 0060: in biosphere3's unit
                 for k, category in enumerate(CATEGORIES):
                     direct[i][k] += amount * factors[category]
                 if why:

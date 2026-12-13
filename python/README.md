@@ -28,6 +28,25 @@ from cheme_as_code_lci import install_multifunctional
 report = install_multifunctional("lci/", background="ecoinvent-3.11-cutoff", location="FR")
 ```
 
+## The open variant
+
+The open build (`cheme-as-code-atlas-<version>-open`) needs no background database and no
+biosphere3: its elementary flows are the US EPA's FEDEFL 1.4.0 and it carries the IPCC AR6
+GWP100 and GWP20 factors.
+
+```python
+import bw2calc as bc
+
+report = install("dist/lci", location="FR")    # background="open" may be given; flows="open"
+# -> biosphere database "fedefl-1.4.0" and the methods
+#    ("ChemE-as-Code", "IPCC AR6", "climate change", "GWP100") and ("...", "GWP20")
+lca = bc.LCA({act: 1}, ("ChemE-as-Code", "IPCC AR6", "climate change", "GWP100"))
+```
+
+`flows="biosphere3"` links the same open technosphere to the project's biosphere3 through the
+crosswalk the build carries, so that ecoinvent's LCIA methods apply; `methods=False` writes no
+method. The default (ecoinvent) build installs exactly as above.
+
 ## Licence
 
 This package is under the [MIT License](LICENSE), so that you can use the data installer in any

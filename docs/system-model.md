@@ -226,7 +226,8 @@ the review checklist ([governance.md](governance.md)).
 - **Data quality and nomenclature:** the export carries each exchange's pedigree and its
   lognormal (ecoinvent pedigree matrix, factors of Ciroth et al. 2016), each dataset's
   data quality rating from `lca/manifest.json` (TfS DQR, PEF-style indicators, primary data share),
-  and elementary flows by their biosphere3 UUID. Units follow core's table; gas
+  and elementary flows by their biosphere3 UUID (in the open variant by their FEDEFL UUID, with
+  the biosphere3 UUID beside it; ADR 0060). Units follow core's table; gas
   volumes at a reference state keep `Nm3` or `Sm3` (bw2io's normal and standard cubic meter). EF 3.1 UUIDs
   are not recorded by core yet. The biogenic carbon rules are part of this
   methodology once core implements them; they will raise the methodology version.

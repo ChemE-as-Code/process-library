@@ -34,18 +34,19 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from cheme_as_code_lci import flows as fl
 from cheme_as_code_lci.install import (
     DEFAULT_BACKGROUND,
     PEDIGREE_KEYS,
     PREFER,
     AtlasLink,
     InstallReport,
-    _biosphere,
-    _check_background,
     _check_system_model,
+    _flow_biosphere,
     _label,
     _link_external,
     _open_profile,
+    _prepare_flows,
     _sha256,
     _site_version,
 )
@@ -97,6 +98,8 @@ def install_multifunctional(
     overwrite: bool = False,
     expect: dict[str, str] | None = None,
     allocation: str | None = None,
+    flows: str | None = None,
+    methods: bool = True,
 ) -> InstallReport:
     """Install the unallocated datasets as ``<database>-multifunctional`` (a
     ``MultifunctionalDatabase``). *allocation* (``mass``, ``exergy``, ``energy``, ``price``,
@@ -114,7 +117,9 @@ def install_multifunctional(
     if data.get("schema") != SCHEMA:
         raise ValueError(f"{path}: schema {data.get('schema')!r}, expected {SCHEMA!r}")
     background = _open_profile(data.get("metadata") or {}, background, expect)  # ADR 0052: the open variant links no background
-    bio = _check_background(bd, background, biosphere, expect) if background is not None else _biosphere(bd, biosphere)
+    flow_list = fl.flow_list_of(data.get("metadata") or {}, flows)  # ADR 0060
+    tables = {k: data.get(k) or [] for k in ("elementary_flows", "method")}
+    bio = _flow_biosphere(bd, data.get("metadata") or {}, flow_list, biosphere, background, expect)
     name = data["database"]
     if name in bd.databases and not overwrite:
         raise ValueError(f"database {name!r} exists in project {bd.projects.current!r}; pass overwrite=True to replace it")
@@ -176,6 +181,7 @@ def install_multifunctional(
     for link in report.atlas_links:
         if link.check and not link.compatible:
             report.warnings.append(f"incompatible Atlas link: {link}")
+    _prepare_flows(bd, importer.data, flow_list, bio, tables, report)
     _link_external(bd, importer, background, bio, report)
     for ds in importer.data:
         for exc in ds["exchanges"]:
@@ -189,7 +195,10 @@ def install_multifunctional(
     importer.metadata = dict(meta) | {
         "default_allocation": "share",  # each process names its own; this is the fallback
         "atlas background": background or "", "atlas biosphere": bio, "atlas site location": report.location, "atlas prefer_atlas": prefer_atlas,
+        "atlas flows": flow_list,
     }
     importer.write_database(activate_parameters=False)
     report.written = True
+    if methods:
+        report.methods = fl.write_methods(bd, bio, flow_list, tables)
     return report
