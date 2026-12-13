@@ -3,8 +3,7 @@
 > **Status: ranking and plan, 2026-12-13.** First scope item of #1811 (tracker #1810): a ranking of
 > 951 candidate products from open data, a gap analysis against what the library covers, and a
 > proposed plan of batches. No per-product dataset is written yet. The figures are orders of
-> magnitude entered from the cited statistics (section 5); each is re-read from its source when
-> the product's dataset is written.
+> magnitude entered from the cited statistics (section 5) and still unverified: all figures are re-read from their source at the start of each batch, and the ranking is good to a factor of 2 to 3.
 
 The open background profile ([background.md](background.md), [ADR 0052](adr/0052-open-background-profile-as-a-build-variant.md))
 closes every supply chain of the Atlas processes without a licence, but only for what those processes
@@ -125,11 +124,12 @@ largely covered already).
   two to three in relevance, not more; positions within a few ranks of each other are not distinguishable. Each
   value is re-read from its source at the start of its batch, and a value that moved the product by more than a
   tier is corrected here.
-- **Basis flags.** 841 of 951 rows have at least one `ASSUMED` figure (volume or intensity); the 110 rows
-  with both figures `stated` are the large commodities of the energy, metals, steel, cement, plastics and food
-  statistics.
+- **Basis flags.** 841 of 951 rows have at least one `ASSUMED` figure (volume or intensity, no single source). The other
+  figures are `unverified`: rounded figures of the named source entered from memory, not re-read. No figure is marked
+  `stated` yet (`stated` is reserved for a figure re-read from its source; an attempt to read the EIA database in this pass
+  failed because its pages are dynamic). All figures are re-read at the start of each batch.
 - **System boundaries differ by source.** Cradle-to-gate for metals (Nuss and Eckelman 2014), food at the farm
-  gate (Poore and Nemecek 2018, without land-use change), plastics at the factory gate (Plastics Europe), electricity
+  gate (Poore and Nemecek 2018, without land-use change), plastics at the factory gate (Plastics Europe, ranking only), electricity
   by life cycle (IPCC AR5), cement by net CO2 per tonne (GCCA). The batch step re-states each on the boundary of the
   open profile (cut-off, no co-product credits).
 - **Years.** Mostly 2022 to 2024; the year of each figure is in its row.
@@ -155,7 +155,7 @@ grid or fuel mix dominates (#1750, #1752). The review capacity, not the writing,
 | 4 | Inorganic chemicals, industrial gases and fertilisers | 87 | 1,688 | stoichiometry, BREF LVIC, USGS, IPCC AR6 | mostly |
 | 5 | Metals, ferroalloys and steel products | 83 | 9,944 | Nuss and Eckelman, worldsteel, IAI, BREF IS and NFM | steel products, ferroalloys |
 | 6 | Cement, concrete, lime, glass, ceramics and other building materials | 82 | 11,150 | BREF CLM, Glass, Ceramics, GCCA, IPCC 2006 | mix designs, stoichiometry |
-| 7 | Plastics, polymers and rubbers | 51 | 877 | Plastics Europe, JRC recycling reports | polymers from monomers |
+| 7 | Plastics, polymers and rubbers | 51 | 877 | own monomer plants plus polymerisation energy, JRC recycling reports; eco-profiles as benchmarks only | polymers from monomers |
 | 8 | Crops, livestock, food and feed | 98 | 24,127 | Poore and Nemecek (OWID), FAOSTAT, IPCC 2019 | processed foods only |
 | 9 | Wood, paper, pulp, fibres and textiles | 45 | 2,559 | BREF Pulp and Paper, FAO forestry | converted products |
 
@@ -168,7 +168,7 @@ most material for a typical chemicals or materials study, and batch 8 waits for 
 
 Sum of the relevance column of the batch: 33,788 Mt CO2e per year (rows overlap, so it is not a share of any total). Highest ranked: `electricity-coal`, `electricity-grid-world-lv`, `electricity-gas`, `steam-medium-pressure`, `heat-natural-gas-boiler`, `heat-natural-gas-direct-kiln`, `heat-coal-kiln`, `steam-high-pressure`.
 
-- **Routes and sources.** Tier 0 for little; mostly literature. Electricity by technology: IPCC AR5 WGIII Annex III life-cycle medians (already used for onshore wind) and Ember generation shares; fuel supply chains: IPCC 2006 emission factors plus the upstream shares of the IEA Global Methane Tracker and the Energy Institute figures; heat and steam: boiler efficiency and fuel factors, following ADR 0058 (steam and heat follow the site) and #1750; water: pumping and treatment energy from the electricity entries (Tier 0, grid-dependent).
+- **Routes and sources.** Tier 0 for little; mostly literature. Electricity by technology: IPCC AR5 WGIII Annex III life-cycle medians (already used for onshore wind) and Ember generation shares; fuel supply chains: IPCC 2006 emission factors plus the upstream shares of the IEA Global Methane Tracker and the EIA International Energy Data; heat and steam: boiler efficiency and fuel factors, following ADR 0058 (steam and heat follow the site) and #1750; water: pumping and treatment energy from the electricity entries (Tier 0, grid-dependent).
 - **Tier 0 or literature.** Tier 0: heat by fuel and boiler, steam by pressure, compressed air, cooling and chilled water, demineralised and boiler-feed water (energy times the grid or fuel entry). Literature: the electricity technologies, fuel upstream, desalination. Each country-dependent entry follows #1750 and #1752 (per-country variants only where the grid or fuel mix dominates).
 
 ### Batch 2: Transport services and waste treatment (74 products)
@@ -183,7 +183,7 @@ Sum of the relevance column of the batch: 9,410 Mt CO2e per year (rows overlap, 
 Sum of the relevance column of the batch: 577 Mt CO2e per year (rows overlap, so it is not a share of any total). Highest ranked: `starch-maize`, `tire-rubber-compound`, `fatty-acid-methyl-ester`, `polyether-polyol`, `carbon-black`, `diphenylmethane-diamine`, `propane-dehydrogenation-propylene`, `natural-rubber`.
 
 - **Routes and sources.** Mostly Tier 0 on top of existing Atlas products: most feeds are Atlas products already (ethylene, propylene, benzene, ethylene oxide, ethanol, ...). Stoichiometry of the main route (PubChem and handbook reactions), a route energy estimate marked ASSUMED, co-products by mass allocation as in `chemicals-tier0.yaml`.
-- **Tier 0 or literature.** Tier 0 for the majority (derivatives of Atlas intermediates: esters, amines, glycol ethers, surfactant precursors, resins). Literature for fermentation products (amino acids, citric acid, vitamins) and for rubbers and carbon black, where the energy is not a simple route energy; Plastics Europe eco-profile figures are single published numbers and may be cited with source.
+- **Tier 0 or literature.** Tier 0 for the majority (derivatives of Atlas intermediates: esters, amines, glycol ethers, surfactant precursors, resins). Literature for fermentation products (amino acids, citric acid, vitamins) and for rubbers and carbon black, where the energy is not a simple route energy; Plastics Europe eco-profiles are not a source of values (see section 5).
 
 ### Batch 4: Inorganic chemicals, industrial gases and fertilisers (87 products)
 
@@ -210,7 +210,7 @@ Sum of the relevance column of the batch: 11,150 Mt CO2e per year (rows overlap,
 
 Sum of the relevance column of the batch: 877 Mt CO2e per year (rows overlap, so it is not a share of any total). Highest ranked: `plastic-injection-moulded-part`, `polyethylene-terephthalate-fibre`, `polyethylene-film`, `plastic-extruded-profile`, `abs-resin`, `plastic-bag-lldpe`, `polystyrene-expandable`, `polyurethane-flexible-foam`.
 
-- **Routes and sources.** Tier 0 on top of Atlas monomers and intermediates (polymers are largely `monomer plus polymerisation energy`, as `chemicals-tier0.yaml` does for others); Plastics Europe eco-profile figures as single published numbers for validation; recycled-pellet entries need the collection, sorting and washing energy (JRC reports already cited in `coverage.yaml`).
+- **Routes and sources.** Tier 0 on top of Atlas monomers and intermediates (polymers are largely `monomer plus polymerisation energy`, as `chemicals-tier0.yaml` does for others); Polymers are built from our own monomer plants plus polymerisation energy; Plastics Europe eco-profiles (no open licence) serve at most as benchmarks to flag outliers, never as values; recycled-pellet entries need the collection, sorting and washing energy (JRC reports already cited in `coverage.yaml`).
 - **Tier 0 or literature.** Tier 0: addition and condensation polymers from their monomers, converted products (film, bottle, moulded part) as polymer plus conversion electricity (single published figures per kg), thermosets from resin plus hardener. Literature: engineering plastics, fluoropolymers and specialties where the route is complex; mechanical and chemical recycling.
 
 ### Batch 8: Crops, livestock, food and feed (98 products)
@@ -238,20 +238,19 @@ No table is copied. Counts are the rows citing the key for volume and for intens
 
 | key | source | volume | intensity |
 |---|---|---:|---:|
+| `eia-intl-2023` | U.S. Energy Information Administration, International Energy Data (world production of crude oil, natural gas, coal, refined products, 2023), US government work, public domain. | 14 | 0 |
 | `usgs-mcs-2025` | U.S. Geological Survey (2025), Mineral Commodity Summaries 2025, world production tables by commodity (US government work, public domain). | 126 | 0 |
 | `faostat-2022` | FAO, FAOSTAT crops and livestock products, world production 2022 (single national and world figures used as facts). | 104 | 0 |
 | `faostat-forestry-2022` | FAO, FAOSTAT forestry production and trade, world production of roundwood, sawnwood, panels, pulp, paper and paperboard 2022. | 32 | 0 |
 | `fao-fishstat-2022` | FAO (2024), The State of World Fisheries and Aquaculture 2024, world capture and aquaculture production 2022. | 2 | 0 |
 | `fao-aquastat-2022` | FAO, AQUASTAT, global water withdrawal by sector. | 14 | 0 |
 | `ida-2023` | International Desalination Association, desalination yearbook (global installed capacity, order of magnitude). | 2 | 0 |
-| `ei-sr-2024` | Energy Institute (2024), Statistical Review of World Energy 2024, production of oil, gas and coal 2023 (single world figures as facts). | 5 | 0 |
-| `iea-oil-2024` | IEA (2024), Oil 2024 and Oil Market Report, world refinery output by product 2023 (single figures as facts). | 9 | 0 |
-| `iea-bio-2024` | IEA (2024), Renewables 2024, world biofuel production 2023 (single figures as facts). | 4 | 0 |
-| `iea-ghr-2024` | IEA (2024), Global Hydrogen Review 2024, world hydrogen demand 2023 about 97 Mt and its emission intensity. | 2 | 1 |
-| `iea-weo-2023` | IEA (2023), World Energy Outlook 2023, final energy use of industry and buildings (single figures as facts). | 23 | 0 |
-| `iea-methane-2024` | IEA (2024), Global Methane Tracker 2024, methane emissions of the energy sector. | 1 | 0 |
-| `iea-petchem-2018` | IEA (2018), The Future of Petrochemicals, primary chemicals production. | 4 | 0 |
-| `iea-ammonia-2021` | IEA (2021), Ammonia Technology Roadmap, production and emission intensity of ammonia. | 0 | 1 |
+| `iea-bio-2024` | IEA (2024), Renewables 2024, IEA, Paris, | 4 | 0 |
+| `iea-ghr-2024` | IEA (2024), Global Hydrogen Review 2024, IEA, Paris, | 2 | 1 |
+| `iea-weo-2023` | IEA (2023), World Energy Outlook 2023, IEA, Paris, | 23 | 0 |
+| `iea-methane-2024` | IEA (2024), Global Methane Tracker 2024, IEA, Paris, | 1 | 0 |
+| `iea-petchem-2018` | IEA (2018), The Future of Petrochemicals, IEA, Paris, | 4 | 0 |
+| `iea-ammonia-2021` | IEA (2021), Ammonia Technology Roadmap, IEA, Paris, | 0 | 1 |
 | `ember-2024` | Ember (2024), Global Electricity Review 2024, generation by source 2023 and emission intensity (CC BY 4.0; already used in lci/open/electricity.yaml). | 16 | 10 |
 | `wna-2024` | World Nuclear Association, World Nuclear Performance Report and uranium production figures (single figures as facts). | 1 | 0 |
 | `ifa-2023` | International Fertilizer Association, public production and consumption statistics (single figures as facts); FAOSTAT inputs as a cross-check. | 19 | 0 |
@@ -259,7 +258,7 @@ No table is copied. Counts are the rows citing the key for volume and for intens
 | `iai-2023` | International Aluminium Institute, primary aluminium production and greenhouse gas statistics (single figures as facts). | 1 | 2 |
 | `gcca-2023` | Global Cement and Concrete Association (2023), GCCA Getting the Numbers Right data and Industry Net Zero Roadmap, net CO2 per tonne of cement about 0.6 t. | 0 | 25 |
 | `plasticseurope-2023` | Plastics Europe (2023), Plastics - the fast Facts 2023, world plastics production about 400 Mt in 2022. | 60 | 0 |
-| `plasticseurope-eco` | Plastics Europe, Eco-profiles of polymers (single published cradle-to-gate GWP values per kg, rounded). | 0 | 57 |
+| `plasticseurope-eco` | Plastics Europe, Eco-profiles of polymers (rounded cradle-to-gate GWP per kg). These are GaBi-computed results without an open licence: used ONLY to order the candidates, as rounded orders of magnitude (maintainer decision 2026-12-13); a batch-7 dataset builds the polymer from our own monomer plants plus polymerisation energy and uses the eco-profile at most as a benchmark to flag outliers. | 0 | 57 |
 | `spasojevic-2018` | Spasojevic M. et al. (2018), J. Electrochem. Soc. 165, E8-E19, doi:10.1149/2.0291802jes (world sodium chlorate production 3.6 Mt, 2015). | 1 | 0 |
 | `unctad-rmt-2023` | UNCTAD (2023), Review of Maritime Transport 2023, seaborne trade and tonne-miles. | 6 | 0 |
 | `itf-outlook-2023` | International Transport Forum (2023), ITF Transport Outlook 2023, freight and passenger activity (order of magnitude). | 29 | 0 |
@@ -267,7 +266,7 @@ No table is copied. Counts are the rows citing the key for volume and for intens
 | `unep-fwi-2024` | UNEP (2024), Food Waste Index Report 2024, food waste about 1.05 Gt (2022). | 1 | 0 |
 | `un-gewm-2024` | UNITAR and ITU (2024), The Global E-waste Monitor 2024, 62 Mt of e-waste generated in 2022. | 1 | 0 |
 | `gccsi-2024` | Global CCS Institute (2024), Global Status of CCS 2024, operating capture and storage capacity. | 1 | 0 |
-| `world-bank-ggfr-2024` | World Bank (2024), Global Gas Flaring Tracker Report 2024, about 148 billion m3 flared in 2023 (single figure as a fact; see the licence note in docs/open-coverage.md). | 1 | 0 |
+| `world-bank-ggfr-2024` | World Bank, Global Gas Flaring Volumes, World Bank Data Catalog, | 1 | 0 |
 | `ipcc-2006` | IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Vol. 2 Energy (default emission factors of fuels) and Vol. 3 Industrial Processes. | 0 | 12 |
 | `ipcc-2006-v5` | IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Vol. 5 Waste (landfill, incineration, composting, wastewater). | 0 | 46 |
 | `ipcc-ar5-annex3` | Schlomer S. et al. (2014), Annex III Technology-specific cost and performance parameters, in IPCC AR5 WGIII, life cycle emissions of electricity generation (medians; already used in lci/open/electricity-renewable.yaml). | 0 | 17 |
@@ -281,18 +280,23 @@ Full citations with links are in the `sources:` block of the data file.
 
 ### Licence notes and open decisions
 
-- **Statistics of agencies with their own terms** (FAOSTAT, the IEA and Energy Institute publications, World Bank
-  gas flaring tracker, UNEP, ITF): only single numbers are used, as facts with the citation, never a table or a
-  dataset. Their terms of use were not re-read in this session; the maintainer decides whether any of them should be
-  replaced by a source with an explicit open licence (`FAOSTAT`: CC BY 4.0 on the portal as far as known;
-  `ei-sr-2024`, the IEA reports and `world-bank-ggfr-2024`: no clear open licence, so the figures could be restated from
-  the underlying open sources instead; the World Bank item touches the decision of 2026-12-13 that World Bank loss data
-  are not approved as a background source, here only a flaring volume, one row).
+- **Licences decided (maintainer, 2026-12-13).**
+  - IEA: a figure is kept only where the specific report carries CC BY 4.0 on its page (Global Hydrogen Review 2024,
+    Ammonia Technology Roadmap, The Future of Petrochemicals, World Energy Outlook 2023 report body, Renewables 2024, Global
+    Methane Tracker 2024; checked 2026-12-13, the source entries say "License: CC BY 4.0" in IEA's citation format). Nothing is
+    taken from IEA datasets, data annexes (WEO Annex A is CC BY NC SA 4.0) or the Oil Market Report: the IEA's other terms
+    limit the data points that may be redistributed. Refinery output, oil, gas and coal production come from the public-domain
+    US EIA International Energy Data (`eia-intl-2023`). The Energy Institute Statistical Review is not used.
+  - World Bank gas flaring: one single fact (about 167 billion m3 flared, 2025) cited to the World Bank Data Catalog dataset
+    (CC BY 4.0), not to the 2024 tracker report (CC BY-NC 3.0 IGO).
+  - FAOSTAT, UNEP, ITF, UNCTAD, USGS, worldsteel, IAI, GCCA, IFA: only single numbers as facts with the citation, never a
+    table; their terms were not re-read, and each figure is re-read from its source in its batch.
 - **Food intensities** come from Poore and Nemecek (2018) as published by Our World in Data (CC BY 4.0); the
   underlying study's supplementary data are not used.
-- **Plastics Europe eco-profiles** are cited as single published numbers per product (the publisher's page permits
-  reading; the values were computed by the association on its own data). Treated like Nuss and Eckelman: a published
-  result, cited. Confirm before a batch relies on it.
+- **Plastics Europe eco-profiles** (`plasticseurope-eco`, 58 rows): GaBi-computed results without an open licence. Used only
+  to order the candidates, as rounded orders of magnitude; no dataset takes a value from them. Batch 7 builds each polymer
+  from our own monomer plants plus polymerisation energy; an eco-profile serves at most as a benchmark to flag an outlier.
+  The Fast Facts volumes (`plasticseurope-2023`) are unchanged.
 - **IPCC AR5 and AR6** tables: single values, already used by `lci/open/electricity-renewable.yaml`.
 - The ranking was not checked against any licensed product list, and the `tier0-assumed` and `est-assumed` figures
   are not calibrated to any licensed result (rule of #1755).
