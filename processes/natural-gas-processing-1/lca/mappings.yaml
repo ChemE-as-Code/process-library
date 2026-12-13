@@ -28,3 +28,11 @@ exchanges:
   "feed:DMW": {use: water, source: "demineralised water by mass: the shared entry is water, deionised"}
   "consumable:MOLSIEVE": {use: adsorbent, source: "molecular sieve (zeolite 4A); the shared entry is zeolite powder as the proxy"}
   "disposal:consumable.MOLSIEVE": {use: inert-waste-landfill, source: "spent zeolite to landfill, non-hazardous for sweet gas as the dataset says"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:PWATER": {use: wastewater, source: "produced water to a disposal well; ASSUMED wastewater treatment as its proxy (ADR 0054)"}
+  "disposal:consumable.MDEA": {use: incineration-c30, source: "reclaimer residue to hazardous-waste incineration; ASSUMED 50 wt% MDEA in water, MDEA 50.4 wt% carbon (C5H13NO2), so about 25 wt% carbon; level c30, the nearest (ADR 0054)"}
+  "disposal:consumable.TEG": {use: incineration-c45, source: "spent glycol to incineration; the carbon of TEG (48 wt%); level c45 (ADR 0054)"}
+  "consumable:MDEA": {chemical: n-methyldiethanolamine, source: "MDEA make-up"}
+  "consumable:TEG": {chemical: triethylene-glycol, source: "triethylene glycol make-up"}

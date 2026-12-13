@@ -19,3 +19,8 @@ exchanges:
   "feed:LPS": {use: steam-heat, source: "LP steam 600 kPa(a) to the brine stripper and the phosgenation tower, counted as heat delivered (kWh), D-009"}
   "feed:MPS": {use: steam-heat, source: "MP steam 1600 kPa(a) to the cascade, the dephosgenation column and the solvent column with its evaporator, counted as heat delivered (kWh); the background does not distinguish pressure levels (D-009)"}
   "feed:HPS": {use: steam-heat, source: "HP steam 4000 kPa(a) to the MDA and MDI column reboilers, counted as heat delivered (kWh); the background does not distinguish pressure levels (D-009)"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:RESID": {use: incineration-c60, source: "incineration of the chlorinated lights cut; 64.0 wt% fossil carbon by the stream's stated composition, the nearest level c60 (ADR 0054)"}
+  "product:VENT": {use: thermal-oxidation-c60, source: "phosgene destruction and thermal oxidation of the absorber vent; 63.7 wt% fossil carbon by the stream's stated composition, the nearest level c60 (ADR 0054)"}

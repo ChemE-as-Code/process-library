@@ -21,3 +21,7 @@ exchanges:
   "consumable:nitrogen": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit, for conveying, blanketing and purges (D-010)"}
   "feed:STM": {dataset: {path: processes/utility-steam-ng-boiler/lca/dataset.yaml, product: "product:steam"}, source: "live steam to the steamer from the site boiler, by mass: the library's natural-gas boiler at 11 bar(a), let down to 450 kPa(a) (D-008), as acrylic-acid-1 and styrene-1 link their process steam; the steam exports of ammonia-1 and hydrogen-1 are not this plant's supply"}
   "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the flash line E-201 and the dryer's nitrogen heater (Q3, Q7), counted as the heat it delivers (kWh), D-008"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:VENT": {use: thermal-oxidation-c00, source: "regenerative thermal oxidation of the finishing vent; 4.1 wt% fossil carbon by the stream's stated composition, the nearest level c00 (ADR 0054)"}

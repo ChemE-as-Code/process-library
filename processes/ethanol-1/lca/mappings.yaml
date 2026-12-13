@@ -23,3 +23,10 @@ exchanges:
   "consumable:phosphoric-acid":
     atlas: false
     source: "Catalyst-grade acid counted as 100 % H3PO4: not phosphoric-acid-1's merchant wet-process acid (54.0 % P2O5 with 3.9 wt% H2SO4 and 1.3 wt% H2SiF6, counted by mass of the acid), so that producer is not taken by prefer_atlas. Stays a gap until a background entry or a purified-acid producer is chosen."
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "disposal:consumable.phosphoric-acid": {use: wastewater, source: "neutralised to sodium phosphate in the blowdown to biological treatment (ADR 0054)"}
+  "disposal:consumable.caustic-soda": {use: wastewater, source: "as sodium phosphate in the blowdown to biological treatment (ADR 0054)"}
+  "product:FUELGAS": {use: energy-recovery, source: "loop purge and light ends burnt in the site's fuel-gas system (a waste with energy recovery, D-013); without this override the flare-gas inventory key would link it to flaring: cut-off at the point of energy recovery, no credit (ADR 0054)"}
+  "consumable:caustic-soda": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, content: {component: NaOH, fraction: 0.5}, source: "the Atlas producer chlor-alkali-1 at its NaOH content: this exchange counts 100 % NaOH, the product is 50 wt% (ADR 0043)"}

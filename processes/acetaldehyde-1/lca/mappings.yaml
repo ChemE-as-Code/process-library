@@ -26,3 +26,8 @@ exchanges:
   # still unmapped is a gap (lci/gaps.json), and this process is marked preliminary.
   "feed:ETH": {dataset: {path: processes/ethylene-1/lca/dataset.yaml, product: "product:ETHYLENE"}, source: "the Atlas producer ethylene-1, polymer-grade ethylene; the feed is polymer grade"}
   "feed:HCLA": {use: hydrochloric-acid-30, source: "hydrochloric acid 30 wt-% by mass of solution, as the unit proxy converts it"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:LIGHTS": {use: thermal-oxidation-c30, source: "thermal oxidation of the chlorinated light ends; 35.2 wt% fossil carbon by the stream's stated composition, the nearest level c30 (ADR 0054)"}
+  "product:HEAVY": {use: incineration-c15, source: "incineration of the aqueous organic side draw; 18.8 wt% fossil carbon by the stream's stated composition, the nearest level c15 (ADR 0054)"}

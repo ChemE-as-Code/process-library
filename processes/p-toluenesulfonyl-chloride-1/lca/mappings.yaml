@@ -18,3 +18,9 @@ exchanges:
   "consumable:nitrogen": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)); the purges and the filter pressing need only a few hundred kPa"}
   "feed:LPS": {use: steam-heat, source: "LP steam 350 kPa(a) to R-101's jacket (Q1) and the dryer's hot-water circuit (Q6), counted as heat delivered (kWh), D-009"}
   "feed:CSA": {chemical: chlorosulfonic-acid, source: "technical chlorosulfonic acid (merchant), linked through the shared estimate proxy chlorosulfonic-acid (lci/mappings.yaml, library ADR 0039): 0.687 kg SO3 (background; sulfuric-acid-1 makes no SO3 product) and 0.313 kg HCl as hydrogen-chloride-1's 33 wt-% acid per kg, by stoichiometry (D-012, D-016); a library producer of chlorosulfonic acid would take precedence"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "disposal:consumable.rinse-water": {use: wastewater, source: "acidic rinse water to the site's wastewater treatment (ADR 0054)"}
+  "feed:NH4CL": {chemical: ammonium-chloride, source: "ammonium chloride, merchant"}
+  "consumable:rinse-water": {use: water, source: "process water from the site water treatment"}

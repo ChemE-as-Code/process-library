@@ -14,3 +14,9 @@ exchanges:
   "feed:MECLF": {dataset: {path: processes/chloromethane-1/lca/dataset.yaml, product: "product:MECL"}, source: "the Atlas producer chloromethane-1, liquid methyl chloride to storage, per kg, the basis of both its product and this exchange (S1, D-003, D-012)"}
   "feed:MPSI": {use: steam-heat, source: "MP steam 1500 kPa(a) to the vaporiser E-101 (Q1) and the reboilers of C-302 (Q4) and C-401 (Q6), counted as heat delivered (kWh), D-009"}
   "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the reboilers of C-402 (Q8) and C-403 (Q10), counted as heat delivered (kWh), D-009"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:RESID": {use: incineration-c15, source: "incineration of the high-boiling residue (ASSUMED in the dataset); 10.8 wt% fossil carbon by the stream's stated composition, the nearest level c15 (ADR 0054)"}
+  "product:SPENT": {use: material-recovery, source: "spent contact mass to copper recovery (the first route named): cut-off at the point of recycling, no credit (ADR 0054)"}
+  "product:VENT": {use: thermal-oxidation-c75, source: "the site's thermal oxidiser; 67.6 wt% fossil carbon by the stream's stated composition, the nearest level c75 (ADR 0054)"}

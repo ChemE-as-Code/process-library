@@ -174,16 +174,19 @@ def test_product_purity_and_tailings(streams, mw):
     assert "99.07 wt% KCl" in _text("process.yaml") and "3.155 kg/kg" in _text("process.yaml")
 
 
-def test_the_wastes_stay_gaps():
-    """D-010: the tailings and the purge carry slugs no LCI entry maps, so that the Atlas build
-    leaves them gaps instead of linking sodium chloride or wastewater treatment."""
+def test_the_wastes_go_to_treatment_entries_not_to_supplies():
+    """D-010: the tailings and the purge carry slugs of their own, so that the Atlas build never links
+    sodium chloride or wastewater treatment for them. Since #309 (group C2) each maps to a TREATMENT
+    entry (production -1: a service bought, burden added), never to a supply, with an open target."""
     outputs = {f["inventory_key"]: f["chemical"] for f in _load("process.yaml")["chemistry"]["outputs"]}
     assert outputs["product:TAIL"] == "potash-tailings" and outputs["product:BRINE"] == "potash-brine-purge"
     registry = {c["slug"] for c in yaml.safe_load((KIT / "chemicals" / "chemicals.yaml").read_text(encoding="utf-8"))["chemicals"]}
     assert {"potash-tailings", "potash-brine-purge"} <= registry
     shared = yaml.safe_load((KIT / "lci" / "mappings.yaml").read_text(encoding="utf-8"))
-    for section in ("technosphere", "proxies"):
-        assert "potash-tailings" not in shared[section] and "potash-brine-purge" not in shared[section]
+    for slug in ("potash-tailings", "potash-brine-purge"):
+        assert slug not in shared["proxies"]
+        entry = shared["technosphere"][slug]
+        assert entry["treatment"] is True and entry["open"].get("activity")
     own = _load("lca/mappings.yaml")["exchanges"]
     assert "product:TAIL" not in own and "product:BRINE" not in own
 

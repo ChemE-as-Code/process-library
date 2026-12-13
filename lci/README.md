@@ -203,7 +203,7 @@ own overrides live with it in `processes/<id>/lca/mappings.yaml` (schema
 `schemas/lci-process-mappings.schema.json`): `exchanges:` keyed by the dataset's exchange key
 (`<kind>:<id>`), each entry `use`s a technosphere entry, gives the exchange's `chemical` slug,
 a `dataset` (an Atlas producer, `{path, product}`, for an input the background vocabulary does not
-hold), `atlas: false` or a `properties_reason`. The build merges them; the same exchange overridden in
+hold), `atlas: false`, a `properties_reason`, or for an emission or a resource a `biosphere` entry (ADR 0053). The build merges them; the same exchange overridden in
 `lci/mappings.yaml` (`"<id>/<key>"`) too is an error (ADR 0022). Per exchange: an override, else
 the dataset exchange's own `link` (a Brightway activity, biosphere flow or another Atlas
 dataset), else its chemical slug, else its `link.factor` id, in `technosphere:`.
@@ -225,7 +225,10 @@ identity) is a **gap**, for every process and in every build, `--public` and `--
 is exported **unlinked** (amount and unit kept, no `database`, categories or Atlas alternative,
 column `atlas gap` with the reason), never linked to a guess, dropped or zero-filled. An unlinked
 exchange counts no burden, so a preliminary inventory is incomplete and any result from it is too
-low by an unknown amount.
+low by an unknown amount. A **declared zero** is not a gap (ADR 0053): an exchange of amount
+exactly 0 with provenance `calculated` or `given` and no flow identity or mapping is left out of
+the export, listed under "Not exported" in the activity's comment and as an advisory in the build
+log; a zero assumed, estimated or without a provenance may be a placeholder and stays a gap.
 
 How it is marked: the activity's `atlas gaps` count and `atlas preliminary`, `PRELIMINARY` and
 `UNLINKED` comment lines, a line on the workbook's `about` sheet, `datapackage.json`
@@ -283,7 +286,15 @@ a model substance in kg is exported as another in kg, e.g. utility-wwtp's CH2O a
 UUID goes in the `atlas flow uuid` column. `biosphere:` of the mappings is keyed by flow
 identity too: an entry keyed by a UUID corrects the name and categories the dataset gives; an
 entry keyed by component (`CO2/biogenic`, `CH4/fossil`, ...) serves a dataset without identities
-(v1, hand-written), and its optional `flow.uuid` is exported the same way. `install()` links an
+(v1, hand-written), and its optional `flow.uuid` is exported the same way. An entry keyed by
+receiving compartment and CAS number (`air:79-10-7`, optionally `/<origin>`) serves an exchange
+that states both (`cas`, and `link.elementary`, whose compartment defaults to air), whatever its
+component id is called in its process; an exchange without `link.elementary` states no
+compartment and is not looked up by CAS. An exchange override may name the entry
+(`biosphere: air:127-18-4`, with a `source`), checked against the compartment, CAS number and
+origin the exchange states; an entry found by lookup whose compartment differs from the stated
+one does not apply (ADR 0053). Order: identity, `link.biosphere`, the override's entry,
+`<component>/<origin>`, `<component>`, `<compartment>:<CAS>/<origin>`, `<compartment>:<CAS>`. `install()` links an
 elementary flow by its code in the biosphere database first (when the unit agrees) and falls back
 to name, categories and unit; the report counts both. EF 3.1 identities are not used here: core
 records none yet (`uuid: null`).
@@ -426,11 +437,24 @@ refused); the default build does not change with anything below.
     `cited-facts`; energy-allocated against the by-products coke oven gas, tar and benzole);
   - `chemicals-tier0.yaml`: Tier-0 route estimates from library products (KOH, R134a, rock salt and
     brine, liquid CO2, ferric chloride, sodium sulfite, SO3, zeolite adsorbent), the library's own work;
+  - `chemicals-feeds-b.yaml`: Tier-0 route estimates of chemical feeds (#309 group B: activated carbon,
+    by-product CO2, phosphorus and its trichloride, triphenylphosphine, sodium methoxide, oxalic acid,
+    n-hexane, CO, n-butanol, ethyl acetate, bromomethane, magnesium, PET flake and others), own work;
+  - `chemicals-feeds-c1.yaml`: Tier-0 estimates of 39 single-use chemical feeds (#309, group C1: route stoichiometry from library products with ASSUMED energy; maize, glucose, molasses, crude oil, charcoal and fluorspar as documented placeholders; a generic organic-chemical average for trace reagents), the library's own work;
+  - `chemicals-feeds-c2.yaml`: chemical feeds that were mapping gaps, group C2 (#309): Tier-0 route
+    estimates from library products (NMP, linear paraffins, P2O5, PVA, potassium metal, prebaked anode,
+    titanium slag, thiocyanate, thiosulfate, sulfolane, tert-butyl chloride, tetrachloroethylene, DABCO,
+    trioctylamine, oleum, quartz, sylvinite, a generic specialty-reagent proxy), DESNZ 2026 (OGL v3.0)
+    supply chains of n-butane, propane, petroleum coke and wood chips, and treatment of the residues
+    potash tailings and brine, char, sugar residue, glycol residue and a nitrous off-gas;
   - `metals-minerals.yaml`: platinum, rhodium, cobalt oxide and molybdenum trioxide (Nuss and
     Eckelman 2014, CC BY 4.0, climate change only), steel sections (iron-steel-1 plus hot rolling),
     stainless steel 18/8 (a stoichiometric estimate), crushed limestone (one quarry) and concrete
     per m3 (cement-clinker-1, a stated mix design), bauxite delivered by sea (Lian et al. 2025, CC BY 4.0, mining
     diesel and electricity; an ASSUMED haul on the bulk carrier of `freight-sea.yaml`, DESNZ 2026, OGL v3.0).
+  - `waste-treatment.yaml`: flaring through processes/utility-flare, thermal treatment without energy
+    recovery at a level of the waste's fossil carbon (`incineration-cNN`, `thermal-oxidation-cNN`: the
+    carbon's CO2 plus ASSUMED support fuel and power) and hazardous-waste landfill (ADR 0054, #309).
   Every background entry of `lci/mappings.yaml` has an open target; coke is a Tier-0 estimate until
   the Atlas has a coke oven process (#970).
 - **Site location.** Several activities may share an id, one per location, when an entry with

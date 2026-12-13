@@ -19,6 +19,7 @@ exchanges:
   "feed:LPS": {use: steam-heat, source: "LP steam 500 kPa(a) to the methanol vaporiser, stripper and HCl column reboilers, counted as heat delivered (kWh), D-010"}
   "feed:HCLG":
     atlas: false
+    chemical: hydrogen-chloride
     source: >-
       Anhydrous HCl gas (99.9 mol%). The library's hydrogen-chloride-1 and the shared
       `hydrochloric-acid` entries are aqueous acid (33 / 30 wt%); linking them would count the
@@ -27,3 +28,10 @@ exchanges:
   # holds. Notes above that call these exchanges unmapped describe the state before it. What is
   # still unmapped is a gap (lci/gaps.json), and this process is marked preliminary.
   "feed:ACID": {use: sulfuric-acid, source: "sulfuric acid 96 wt% for drying, the shared entry, counted as the solution"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:DHCL": {use: material-recovery, source: "dilute hydrochloric acid to HCl recovery (the first route named): cut-off at the point of recycling, no credit (ADR 0054)"}
+  "product:SPENT": {use: spent-sulfuric-acid, source: "spent acid to regeneration: cut-off at the point of re-use, no credit (ADR 0054)"}
+  "product:PURGE": {use: thermal-oxidation-c15, source: "inert purge to the site's thermal oxidiser; 18.9 wt% fossil carbon by the stream's stated composition, the nearest level c15 (ADR 0054)"}
+  "feed:MEOH": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, methanol Grade AA"}

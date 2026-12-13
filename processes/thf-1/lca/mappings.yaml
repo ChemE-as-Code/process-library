@@ -29,3 +29,8 @@ exchanges:
   "product:WW": {chemical: wastewater, source: "process water with about 80 ppm(wt) THF to treatment, by mass"}
   # Linked 2026-12-02 (issue #579): the library's butanediol producer.
   "feed:BDOF": {dataset: {path: processes/1-4-butanediol-1/lca/dataset.yaml, product: "product:BDOP"}, source: "the Atlas producer 1-4-butanediol-1, 1,4-butanediol by the Reppe route (acetylene and formaldehyde, butynediol hydrogenation), modelled 99.95 wt%, kg for kg: this plant takes pure butanediol (D-003), the 0.05 wt% heavies counted as butanediol (DESIGN.md D-011)"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:BLEED": {use: incineration-c45, source: "incineration of the reactor heavies bleed; 52.3 wt% fossil carbon by the stream's stated composition, the nearest level c45 (ADR 0054)"}
+  "feed:PTSAF": {chemical: p-toluenesulfonic-acid, source: "p-toluenesulfonic acid make-up"}

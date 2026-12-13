@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -669,6 +670,143 @@ def test_process_mapping_files_are_valid(path: Path) -> None:
     assert build_lci._schema_problems(yaml.safe_load(path.read_text()), "lci-process-mappings.schema.json") == []
 
 
+# --- biosphere entries by compartment and CAS, and named by an override (ADR 0053) ----------------
+
+XENON_AIR = {"flow": {"name": "Xenon", "categories": ["air"]}, "source": "test"}
+
+
+def _biosphere(library: Path, **entries) -> None:
+    path = library / "lci" / "mappings.yaml"
+    data = yaml.safe_load(path.read_text())
+    data["biosphere"].update(entries)
+    path.write_text(yaml.safe_dump(data, sort_keys=False))
+
+
+def _xenon(library: Path, **fields) -> None:
+    """fixture-ammonia's emission:XE gets a CAS number and the given fields (e.g. a link)."""
+    _unmapped_feed_and_emission(library)
+    path = library / AMMONIA
+    data = yaml.safe_load(path.read_text())
+    next(e for e in data["exchanges"] if e["key"] == "emission:XE").update({"cas": "7440-63-3", **fields})
+    path.write_text(yaml.safe_dump(data, sort_keys=False))
+
+
+def _xe(library: Path, tmp_path: Path) -> tuple[build_lci.Report, dict | None]:
+    report = _build(library, tmp_path / "out")
+    if report.errors:
+        return report, None
+    return report, _exchange(_activities(tmp_path / "out" / "lci" / f"{DB}.xlsx")[NH3], "emission:XE")
+
+
+@pytest.mark.parametrize("elementary", [{}, {"subcompartment": "non-urban-high-stack"}, {"compartment": "air"}])
+def test_an_emission_stating_its_compartment_links_by_cas(library: Path, tmp_path: Path, elementary: dict) -> None:
+    _xenon(library, link={"elementary": elementary})
+    _biosphere(library, **{"air:7440-63-3": XENON_AIR})
+    report, xe = _xe(library, tmp_path)
+    assert report.errors == [] and [g["key"] for g in report.gaps] == ["feed:CATALYST"]
+    assert (xe["name"], xe["categories"], xe["unit"]) == ("Xenon", "air", "kilogram") and "atlas gap" not in xe
+
+
+def test_an_emission_without_a_stated_compartment_is_not_linked_by_cas(library: Path, tmp_path: Path) -> None:
+    _xenon(library)  # no link.elementary: core states no receiving compartment
+    _biosphere(library, **{"air:7440-63-3": XENON_AIR})
+    report, _ = _xe(library, tmp_path)
+    gap = next(g for g in report.gaps if g["key"] == "emission:XE")
+    assert "CAS 7440-63-3 is not looked up: the dataset states no receiving compartment" in gap["reason"]
+
+
+def test_a_cas_entry_of_another_compartment_does_not_apply(library: Path, tmp_path: Path) -> None:
+    _xenon(library, link={"elementary": {"compartment": "water"}})
+    _biosphere(library, **{"air:7440-63-3": XENON_AIR})
+    report, _ = _xe(library, tmp_path)
+    assert report.errors == [] and "emission:XE" in [g["key"] for g in report.gaps]
+
+
+def test_a_component_entry_of_another_compartment_does_not_apply(library: Path, tmp_path: Path) -> None:
+    _xenon(library, link={"elementary": {"compartment": "water"}})
+    _biosphere(library, XE=XENON_AIR)
+    report, _ = _xe(library, tmp_path)
+    gap = next(g for g in report.gaps if g["key"] == "emission:XE")
+    assert "biosphere.XE is to air, the exchange to water" in gap["reason"]
+
+
+def test_a_component_entry_still_comes_first(library: Path, tmp_path: Path) -> None:
+    _xenon(library, link={"elementary": {}})
+    _biosphere(library, XE={"flow": {"name": "Noble gas", "categories": ["air"]}, "source": "test"}, **{"air:7440-63-3": XENON_AIR})
+    _, xe = _xe(library, tmp_path)
+    assert xe["name"] == "Noble gas"
+
+
+def test_an_override_names_the_biosphere_entry(library: Path, tmp_path: Path) -> None:
+    _xenon(library)  # no stated compartment: the curator states it by naming an air entry
+    _biosphere(library, **{"air:7440-63-3": XENON_AIR})
+    _overrides(library, {"emission:XE": {"biosphere": "air:7440-63-3", "source": "test: the vent's xenon"}})
+    report, xe = _xe(library, tmp_path)
+    assert report.errors == [] and [g["key"] for g in report.gaps] == ["feed:CATALYST"]
+    assert (xe["name"], xe["categories"]) == ("Xenon", "air")
+
+
+def test_the_data_origin_is_not_the_carbon_origin(library: Path, tmp_path: Path) -> None:
+    """An exchange's own `origin` says where its number comes from (core: measured, simulated, ...);
+    the carbon's origin is link.elementary.origin, fossil when not stated (ADR 0053)."""
+    _xenon(library, origin="simulated")
+    _biosphere(library, **{"air:7440-63-3/fossil": XENON_AIR})
+    _overrides(library, {"emission:XE": {"biosphere": "air:7440-63-3/fossil", "source": "test"}})
+    report, xe = _xe(library, tmp_path)
+    assert report.errors == [] and xe["name"] == "Xenon"
+
+
+def test_an_override_comes_before_the_component_entry(library: Path, tmp_path: Path) -> None:
+    _xenon(library)
+    _biosphere(library, XE={"flow": {"name": "Noble gas", "categories": ["air"]}, "source": "test"}, xenon=XENON_AIR)
+    _overrides(library, {"emission:XE": {"biosphere": "xenon", "source": "test"}})
+    _, xe = _xe(library, tmp_path)
+    assert xe["name"] == "Xenon"
+
+
+@pytest.mark.parametrize(
+    ("fields", "entries", "override", "message"),
+    [
+        ({}, {}, {"emission:XE": {"biosphere": "air:7440-63-3", "source": "test"}}, "biosphere 'air:7440-63-3' is not an entry of lci/mappings.yaml biosphere"),
+        ({}, {"air:79-10-7": XENON_AIR}, {"emission:XE": {"biosphere": "air:79-10-7", "source": "test"}}, "of CAS 79-10-7, but the exchange is CAS 7440-63-3"),
+        ({"link": {"elementary": {"compartment": "water"}}}, {"air:7440-63-3": XENON_AIR}, {"emission:XE": {"biosphere": "air:7440-63-3", "source": "test"}}, "is a flow to air, but the exchange states compartment water"),
+        ({"link": {"elementary": {"origin": "biogenic"}}}, {"air:7440-63-3/fossil": XENON_AIR}, {"emission:XE": {"biosphere": "air:7440-63-3/fossil", "source": "test"}}, "of origin fossil, but the exchange states origin biogenic"),
+        ({}, {"xenon-resource": {"flow": {"name": "Xenon", "categories": ["natural resource", "in air"]}, "source": "test"}}, {"emission:XE": {"biosphere": "xenon-resource", "source": "test"}}, "a flow to natural resource, for an exchange of type emission"),
+        ({}, {"xenon": XENON_AIR}, {"feed:CATALYST": {"biosphere": "xenon", "source": "test"}}, "a biosphere override on an input"),
+        ({"link": {"biosphere": {"name": "Xenon", "categories": ["air"]}}}, {"xenon": XENON_AIR}, {"emission:XE": {"biosphere": "xenon", "source": "test"}}, "the override cannot apply"),
+    ],
+    ids=["unknown-entry", "other-cas", "other-compartment", "other-origin", "resource-for-emission", "not-an-emission", "dataset-links-the-flow"],
+)
+def test_a_biosphere_override_that_cannot_apply_fails(library: Path, tmp_path: Path, fields, entries, override, message) -> None:
+    _xenon(library, **fields)
+    _biosphere(library, **entries)
+    _overrides(library, override)
+    report = _build(library, tmp_path / "out")
+    assert any(message in e for e in report.errors), report.errors
+    assert not (tmp_path / "out" / "lci").exists()
+
+
+@pytest.mark.parametrize(
+    ("entries", "message"),
+    [
+        ({"air:7440-63-4": XENON_AIR}, "7440-63-4 is not a CAS number (check digit)"),
+        ({"water:7440-63-3": XENON_AIR}, "the flow is to air, the key says water"),
+        ({"sky:7440-63-3": XENON_AIR}, "does not match"),
+    ],
+)
+def test_a_cas_keyed_entry_is_checked(library: Path, tmp_path: Path, entries, message) -> None:
+    _biosphere(library, **entries)
+    with pytest.raises(build_lci.BuildError, match=re.escape(message)):
+        build_lci.load_mappings(library / "lci" / "mappings.yaml")
+
+
+@pytest.mark.parametrize("override", [{"biosphere": "xenon", "use": "water", "source": "test"}, {"biosphere": "xenon"}])
+def test_an_invalid_biosphere_override_is_a_schema_error(library: Path, tmp_path: Path, override: dict) -> None:
+    _overrides(library, {"feed:nitrogen": override})
+    report = _build(library, tmp_path / "out")
+    assert any("processes/fixture-ammonia/lca/mappings.yaml" in e.replace(chr(92), "/") for e in report.errors), report.errors
+
+
 # --- direction: an output never links to a supply (#596, ADR 0042) --------------------------------
 
 
@@ -1092,3 +1230,74 @@ def test_library_mappings_open_targets_resolve() -> None:
             assert build_lci._library_product(KIT, target["dataset"]["path"], target["dataset"]["product"]), tid
         elif "activity" in target:
             assert target["activity"] in found, tid
+
+
+# --- a declared zero without a flow identity or mapping is not a gap (ADR 0053) -------------------
+
+
+def _zeros(library: Path, provenance: str | None) -> None:
+    """fixture-ammonia's unmapped feed and emission at exactly 0, with *provenance*."""
+    _unmapped_feed_and_emission(library)
+    path = library / AMMONIA
+    data = yaml.safe_load(path.read_text())
+    for exchange in data["exchanges"]:
+        if exchange["key"] in ("feed:CATALYST", "emission:XE"):
+            exchange["amount"] = 0.0
+            if provenance:
+                exchange["provenance"] = provenance
+    path.write_text(yaml.safe_dump(data, sort_keys=False))
+
+
+@pytest.mark.parametrize("provenance", ["calculated", "given"])
+def test_a_declared_zero_is_an_advisory_not_a_gap(library: Path, tmp_path: Path, capsys, provenance: str) -> None:
+    _zeros(library, provenance)
+    out = tmp_path / "out"
+    assert build_lci.main(["--library", str(library), "--out", str(out), "--version", "0.1.0", "--strict"]) == 0
+    printed = capsys.readouterr()
+    assert "gap:" not in printed.err and "mapping gap(s)" not in printed.out
+    assert "lci: 2 declared zero(s) without a flow identity or mapping" in printed.out
+    assert f"fixture-ammonia: {AMMONIA} emission:XE: declared zero, no flow identity: not exported, not a gap (ADR 0053)" in printed.err
+    assert f"fixture-ammonia: {AMMONIA} feed:CATALYST: declared zero, no technosphere mapping" in printed.err
+    report = build_lci.build(library, tmp_path / "again", "0.1.0", commit="fixture")
+    assert report.gaps == [] and report.strict_failures == []
+    assert [(z["key"], z["link"]) for z in report.declared_zeros] == [("feed:CATALYST", "technosphere"), ("emission:XE", "biosphere")]
+    assert _json(out / "lci" / "gaps.json")["count"] == 0 and _json(out / "lci" / "index.json")["preliminary"] == []
+    ammonia = _activities(out / "lci" / f"{DB}.xlsx")[NH3]
+    assert not {"feed:CATALYST", "emission:XE"} & {e.get("atlas key") for e in ammonia["exchanges"]}
+    assert "emission:XE (declared zero, no flow identity)" in ammonia["meta"]["comment"]
+    assert "atlas gaps" not in ammonia["meta"]
+
+
+@pytest.mark.parametrize("provenance", [None, "assumed", "estimated"])
+def test_a_zero_that_may_be_a_placeholder_stays_a_gap(library: Path, tmp_path: Path, provenance: str | None) -> None:
+    _zeros(library, provenance)
+    report = _build(library, tmp_path / "out")
+    assert [g["key"] for g in report.gaps] == ["feed:CATALYST", "emission:XE"] and report.declared_zeros == []
+
+
+def test_a_zero_its_dataset_calls_not_estimated_stays_a_gap(library: Path, tmp_path: Path) -> None:
+    """A release the dataset names but does not quantify ("the CO that escapes is not estimated") is a
+    missing number, not a known zero (ADR 0053)."""
+    _zeros(library, "calculated")
+    path = library / AMMONIA
+    data = yaml.safe_load(path.read_text())
+    xe = next(e for e in data["exchanges"] if e["key"] == "emission:XE")
+    xe["link"] = {**(xe.get("link") or {}), "missing": "not a flow: 0 kg in the vent (template); the xenon that escapes is not estimated"}
+    path.write_text(yaml.safe_dump(data, sort_keys=False))
+    report = _build(library, tmp_path / "out")
+    assert [g["key"] for g in report.gaps] == ["emission:XE"]
+    assert [z["key"] for z in report.declared_zeros] == ["feed:CATALYST"]
+
+
+def test_a_zero_output_to_a_supply_stays_a_gap(library: Path, tmp_path: Path) -> None:
+    """Only a flow nothing names can be a declared zero; a link the build refuses (an output to a
+    supply, #596) stays a gap at amount 0 too, with its own reason (ADR 0053)."""
+    path = library / AMMONIA
+    data = yaml.safe_load(path.read_text())
+    data["exchanges"].append({"key": "output:nitrogen", "title": "Nitrogen purge", "type": "output", "amount": 0.0, "unit": "kg",
+                              "provenance": "calculated", "link": {"chemical": "nitrogen"}})
+    path.write_text(yaml.safe_dump(data, sort_keys=False))
+    report = _build(library, tmp_path / "out")
+    gap = next(g for g in report.gaps if g["key"] == "output:nitrogen")
+    assert "whose mapping is a supply" in gap["reason"]
+    assert "output:nitrogen" not in [z["key"] for z in report.declared_zeros]

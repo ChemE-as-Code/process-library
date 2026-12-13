@@ -12,3 +12,7 @@
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:OX": {dataset: {path: processes/p-xylene-1/lca/dataset.yaml, product: "product:OX"}, source: "the Atlas producer p-xylene-1, o-xylene 99.29 wt% from the o-xylene column of its xylene loop on btx-1's mixed xylenes, energy-allocated there; by mass (D-012)"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:WASTE": {use: incineration-c60, source: "hazardous-waste incineration of the light ends and residue; 63.0 wt% fossil carbon by the stream's stated composition, the nearest level c60 (ADR 0054)"}

@@ -233,10 +233,11 @@ natural-gas-fired background; SRC-1 raises its steam in electrode boilers on gri
 which a site-specific study would map instead), the dryer as the heat its air takes up from
 natural gas (heat-natural-gas, the burner's losses in the background, D-008). Gaps, never 0: the
 ore (no library process mines sylvinite), the tailings' disposal on a pile and the brine's
-deep-well injection: both carry their own registry slugs (potash-tailings, potash-brine-purge)
-that have no entry, so that the Atlas build leaves them gaps too, instead of reading the
-tailings as purchased sodium chloride or the injected brine as wastewater for activated-sludge
-treatment. The electricity and the cooling water are gaps in `cheme assess lca` (lca/gaps.csv);
+deep-well injection: both carry their own registry slugs (potash-tailings, potash-brine-purge),
+so that the Atlas build never reads the tailings as purchased sodium chloride or the injected
+brine as wastewater for activated-sludge treatment. Since #309 (wave 6, ADR 0054) both slugs are
+treatment entries of lci/mappings.yaml (inert landfill; deep-well injection with its pump
+electricity), so the Atlas build links them as treatments. The electricity and the cooling water are gaps in `cheme assess lca` (lca/gaps.csv);
 the Atlas build links them by their slugs to the shared grid entry and to the shared
 cooling-tower utility (processes/utility-cooling-tower, cooling water from 298.15 K, which this
 plant's 25 C supply matches). The dryer's dust and the fired

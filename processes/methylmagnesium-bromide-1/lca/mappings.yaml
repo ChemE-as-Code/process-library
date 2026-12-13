@@ -13,3 +13,8 @@ exchanges:
   "consumable:nitrogen": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)); inerting and pressing need only a few hundred kPa"}
   "consumable:iodine": {dataset: {path: processes/iodine-1/lca/dataset.yaml, product: "product:IODINE"}, source: "the Atlas producer iodine-1, iodine from natural brine, the activator of the magnesium"}
   "feed:LPS": {use: steam-heat, source: "LP steam 350 kPa(a) to R-101's hot-water loop (Q2) and the vaporiser E-101 (Q3), counted as heat delivered (kWh), D-009"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:CAKE": {use: incineration-c30, source: "quench, then hazardous-waste incineration of the solvent phase; the magnesium salts' landfill not counted; 24.2 wt% fossil carbon by the stream's stated composition, the nearest level c30 (ADR 0054)"}
+  "product:VENT": {use: thermal-oxidation-c30, source: "thermal oxidiser with a caustic scrubber; 26.9 wt% fossil carbon by the stream's stated composition, the nearest level c30 (ADR 0054)"}

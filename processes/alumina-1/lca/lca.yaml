@@ -34,7 +34,7 @@ flows:
     source: "stream S2: 52 kg/t alumina (IAI 2019 LCI report, D-004)"
   - key: feed:NAOH
     missing: "no background linked yet. Connect: sodium hydroxide, 50 % solution, by membrane chlor-alkali electrolysis (the library's chlor-alkali-1 makes it: link its Atlas dataset), per kg of solution (0.5 kg NaOH)"
-    source: "stream S5: make-up equal to the sodium losses (D-005)"
+    source: "stream S5: make-up equal to the sodium losses, 40.5 kg NaOH/t alumina: DSP, residue liquor, product soda and other losses sized from the US benchmark of Lian et al. 2025 (D-005, ASSUMED)"
   - key: feed:PW
     missing: "no background linked yet. Connect: fresh (process) water from the site's supply, untreated or decarbonised, per kg; or, if drawn from a river or well, an elementary water resource"
     source: "stream S33: make-up to the hot water tank (D-005)"
@@ -50,10 +50,10 @@ flows:
     source: "Q7: lumped plant demand 152 kWh/t alumina (IAI 2019 LCI report Table 4, D-007)"
   - key: feed:MPS
     missing: "no background linked yet. Connect: heat from MP steam 1000 kPa(a) of the site's boiler or CHP plant (natural gas or coal fired, to be decided; condensate returned), per kWh of heat delivered"
-    source: "Q1: digestion heaters (D-007)"
+    source: "Q1: digestion heaters, after regenerative heaters with a 10 K approach (D-007)"
   - key: feed:LPS
     missing: "no background linked yet. Connect: heat from LP steam 450 kPa(a) of the site's boiler or CHP plant (condensate returned), per kWh of heat delivered"
-    source: "Q2 + Q3: spent liquor heater trim and evaporators (D-007)"
+    source: "Q2 + Q3 + Q10 + Q11: spent liquor heater trim, evaporators, pre-desilication tank losses and the allowance for other users and losses that closes the plant's steam heat to a sourced benchmark of 1.85 t steam/t alumina (D-007, ASSUMED)"
   - key: product:CW
     missing: "no background linked yet. Connect: cooling water from a circulating evaporative cooling tower (pumping, fans, make-up water and treatment chemicals; the library's utility-cooling-tower), per kWh of heat rejected"
     source: "Q4 + Q5 + Q6 (D-007)"
@@ -62,7 +62,7 @@ flows:
     treatment:
       kind: waste
       route: "bauxite residue storage area by dry stacking of the filter cake (alkaline residue, 70 wt% solids; seepage and run-off collected)"
-    missing: "no background linked yet. Connect: treatment of bauxite residue (red mud) in a residue storage area / landfill for alkaline mineral residue, with the leachate of the entrained caustic (NaOH 0.05 wt%, NaAlO2 0.27 wt% of the cake) and land occupation; the composition is in stream S23 (lca/dataset.yaml)"
+    missing: "no background linked yet. Connect: treatment of bauxite residue (red mud) in a residue storage area / landfill for alkaline mineral residue, with the leachate of the entrained caustic (NaOH 3.2 wt%, NaAlO2 0.27 wt% of the cake; the NaOH stands for the soda losses D-005 lumps into the residue) and land occupation; the composition is in stream S23 (lca/dataset.yaml)"
     source: "stream S23 (D-005)"
   - key: product:STACK
     emission: true

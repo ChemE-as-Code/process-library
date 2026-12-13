@@ -1,9 +1,10 @@
 # Open background activities for the raw-material feeds of the integrated steel works and the same
 # chemicals elsewhere (ADR 0052, open background tracker #1755, umbrella #309): iron ore, iron ore
 # pellets, hard coal, steel scrap, argon, ferroalloys and clay. Tier-0 estimates written by hand, all
-# screening, climate change only. Hard coal is a DESNZ 2026 well-to-tank figure (OGL v3.0); the mining,
-# pelletising, scrap, argon and clay figures are ASSUMED engineering values (no document is read for
-# them here), each with its arithmetic; ferroalloys use Nuss and Eckelman 2014 (CC BY 4.0).
+# screening, climate change only. Hard coal is a DESNZ 2026 well-to-tank figure (OGL v3.0); pelletising
+# heat and electricity are midpoints of single figures of the EU Iron and Steel BREF 2013 (Table 4.1, Section
+# 4.2.2.4; cited facts); the mining, scrap, argon and clay figures are ASSUMED engineering values (no
+# document is read for them here), each with its arithmetic; ferroalloys use Nuss and Eckelman 2014 (CC BY 4.0).
 # Not counted anywhere: sea freight (left to the shipping activities) and infrastructure.
 schema: cheme-as-code/lci-open-background/v1
 activities:
@@ -62,29 +63,38 @@ activities:
       ASSUMED 2 % mass loss in grinding, balling and induration (dust, moisture, binder not counted):
       1.02 kg iron ore per kg of pellets
   - use: heat-natural-gas-furnace
-    amount: 1.0
+    amount: 0.424
     source: >-
-      ASSUMED induration heat 1.0 GJ per tonne of pellets (a round figure of the order of 0.8 to 1.5 GJ/t,
-      not read from a document here) = 1.0 MJ per kg, taken as natural-gas furnace heat (the open entry
-      with its combustion CO2, CH4 and N2O and its efficiency); a works that fires coal or its own gas
-      differs
+      Induration heat: EU Iron and Steel BREF 2013 Section 4.2.2.4, specific energy consumption of the
+      EU pellet plants in 2005 in the range 186 to 662 MJ per tonne of pellets (Eurofer 2007); midpoint
+      424 MJ per tonne = 0.424 MJ per kg (the midpoint is our choice, and whether the range includes
+      electricity is not stated). Taken as natural-gas furnace heat (the open entry with its combustion
+      CO2, CH4 and N2O and its efficiency); the real plants fire coal, coke breeze, oil and works gases
   - use: electricity
-    amount: 0.04
-    source: ASSUMED 40 kWh per tonne of pellets for grinding, balling, fans and conveying = 0.04 kWh per kg; medium voltage is ASSUMED
+    amount: 0.02125
+    source: >-
+      EU Iron and Steel BREF 2013 Table 4.1 (three EU pellet plants): electricity 54 to 99 MJ per tonne of pellets;
+      midpoint 76.5 MJ = 21.25 kWh per tonne = 0.02125 kWh per kg (midpoint our choice); medium voltage is ASSUMED
   data_quality:
     status: screening
     sources:
-    - citation: "Library estimate: ore loss, induration heat and electricity are stated assumptions of this activity"
+    - citation: "Remus R, Aguado Monsonet MA, Roudier S, Delgado Sancho L (2013), Best Available Techniques (BAT) Reference Document for Iron and Steel Production, JRC Reference Report EUR 25521 EN, doi:10.2791/97469: Table 4.1 (input/output data from three pellet plant sites in the EU-25: electricity 54 to 99 MJ/t) and Section 4.2.2.4 (specific energy consumption 186 to 662 MJ/t of pellets in 2005)"
+      licence: cited-facts
+      terms: "Free re-use under Commission Decision 2011/833/EU with acknowledgement of the source and without distortion of the meaning, third-party tables and data excepted (attribution in lci/open/NOTICE.md); only single figures are used, in our own form."
+      url: https://publications.jrc.ec.europa.eu/repository/handle/JRC69967
+    - citation: "Library estimate: the ore loss is a stated assumption; the midpoints of the BREF ranges are our choice"
       licence: own-work
       terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
     reference_year: 2026
     geography: A generic pelletising plant (GLO)
     notes: >-
-      ASSUMED figures, order of magnitude only. Binder (bentonite), the ore's transport to the plant,
+      Heat and electricity are midpoints of the BREF ranges of EU plants (the ore loss 2 % is ASSUMED; BREF
+      Table 4.1 lists 935 to 965 kg of ore per tonne of pellets together with additives, which does not agree
+      with it and is left unused here). Binder (bentonite), the ore's transport to the plant,
       the pellets' sea freight and infrastructure are not counted. Climate change only.
   source: >-
-    Pellets per kg: 1.02 kg of the iron-ore activity, 1.0 MJ of natural-gas furnace heat and 0.04 kWh of
-    electricity (all ASSUMED). Tier-0 screening.
+    Pellets per kg: 1.02 kg of the iron-ore activity (ASSUMED), 0.424 MJ of natural-gas furnace heat and 0.02125 kWh of
+    electricity (midpoints of EU Iron and Steel BREF 2013 ranges). Tier-0 screening.
 - id: hard-coal
   name: "hard coal, supply chain well-to-tank, per kg (DESNZ 2026, CO2e carried as fossil CO2)"
   reference_product: "hard coal"

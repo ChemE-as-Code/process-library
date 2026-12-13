@@ -20,3 +20,10 @@ exchanges:
   "feed:ETOHF": {dataset: {path: processes/bioethanol-1/lca/dataset.yaml, product: "product:ETOH"}, source: "the Atlas producer bioethanol-1, anhydrous ethanol 99.55 wt%, the grade this make-up takes (D-008)"}
   "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the evaporator, the esterifier, the ethanol column, the hydrolysis, the stripper and the concentrator (Q4, Q6, Q9, Q11, Q12, Q14) and the medium's steriliser (Q17), counted as heat delivered (kWh), D-005, D-009"}
   "feed:MPS": {use: steam-heat, source: "MP steam 1000 kPa(a) to the ester column's reboiler (Q7), counted as heat delivered (kWh), D-008, D-009"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "disposal:consumable.cip-water": {use: wastewater, source: "spent rinse water to the site's biological treatment (ADR 0054)"}
+  "disposal:consumable.cip-caustic": {use: wastewater, source: "spent caustic, neutralised, to the site's biological treatment (ADR 0054)"}
+  "consumable:cip-caustic": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, content: {component: NaOH, fraction: 0.5}, source: "the Atlas producer chlor-alkali-1 at its NaOH content: this exchange counts NaOH as 100 %, the product is 50 wt% (ADR 0043)"}
+  "consumable:cip-water": {use: water, source: "softened process water from the site water treatment; demineralised water stands for it"}

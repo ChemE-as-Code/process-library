@@ -15,3 +15,7 @@ exchanges:
   "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a), counted as heat delivered (kWh)"}
   "feed:DMW": {use: water, source: "demineralised wash-water make-up, per kg"}
   "product:WW": {use: wastewater, source: "wash-water purge counted by mass (kg), about 100 mg/kg methanol"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "feed:MTBEF": {dataset: {path: processes/mtbe-1/lca/dataset.yaml, product: "product:MTBEP"}, source: "the Atlas producer mtbe-1, MTBE 99.1 wt%"}

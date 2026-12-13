@@ -12,3 +12,8 @@ exchanges:
     use: natural-gas
     atlas: false
     source: "Pipeline natural gas by mass: the only Atlas producer of the slug methane is hda-1's fuel gas, which is not natural gas (as utility-steam-ng-boiler)."
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:TAR": {use: energy-recovery, source: "tar burnt as fuel at the site with energy recovery: cut-off at the point of energy recovery, no credit (ADR 0054)"}
+  "disposal:consumable.catalyst": {use: inert-waste-landfill, source: "spent iron oxide catalyst to landfill (the first route named); ASSUMED inert (ADR 0054)"}
