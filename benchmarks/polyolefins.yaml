@@ -120,6 +120,57 @@ kpis:
         note: "One value, the 'thermal energy (net)' of 1.345 MJ/kg, the average of 19 European HDPE units in 2011, converted at 3.6 MJ/kWh; net, so it may hold a credit for exported heat. Recorded as a zero-width range and not widened."
         conditions: {technology: "HDPE plants, slurry and gas phase not separated; 2011 data", region: "EU28, Norway and Switzerland", year: 2011}
         source: *plasticseurope-2026-hdpe
+  lldpe-specific-monomer:
+    title: Monomer (ethylene and comonomer) consumption per t of LLDPE
+    unit: kg/t
+    references:
+      - id: bref-pol-lldpe-monomer
+        range: [1015, 1043]
+        basis: unallocated
+        note: From the average of the top 50 % of plants to the average of the 4th quartile; the European average is 1026 kg/t. That the figure includes the comonomer is our reading of "monomer consumption".
+        conditions: {technology: "LLDPE plants (8 reporting, average age 10 years, average capacity 200 kt/a)", region: EU, year: 1999}
+        source: &bref-pol-lldpe
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers, August 2007"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf
+          locator: Section 3.3.4, Table 3.13, p. 65
+          kind: bref
+          accessed: "2026-12-13"
+      - id: bref-pol-lldpe-monomer-bat
+        range: [1015, 1015]
+        basis: unallocated
+        note: The BAT-associated level, one value recorded as a zero-width range and not widened.
+        conditions: {technology: LLDPE, region: EU}
+        source:
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques in the Production of Polymers, August 2007"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/pol_bref_0807.pdf
+          locator: Section 13.2, Table 13.5
+          kind: bref
+          accessed: "2026-12-13"
+  lldpe-specific-electricity:
+    title: Electricity per t of LLDPE
+    unit: kWh/t
+    references:
+      - id: plasticseurope-2026-lldpe-electricity
+        range: [362, 362]
+        basis: unallocated
+        note: One value, 0.362 kWh/kg, the LLDPE column of the eco-profile's inventory table; recorded as a zero-width range and not widened.
+        conditions: {technology: "LLDPE plants, 2011 data collection", region: "EU28, Norway and Switzerland", year: 2011}
+        source:
+          citation: "Plastics Europe (2026) Eco-profile of Polyolefins: HDPE, LDPE, LLDPE, PP. January 2026, LCA practitioner ifeu Heidelberg"
+          url: https://plasticseurope.org/wp-content/uploads/2026/03/PE-and-PP.zip
+          locator: Table 5 (LLDPE column)
+          kind: other
+          accessed: "2026-12-13"
+  lldpe-voc-air:
+    title: Hydrocarbons to air (VOC, point sources and fugitives) per t of LLDPE
+    unit: kg/t
+    references:
+      - id: bref-pol-lldpe-voc
+        range: [0.18, 1.58]
+        basis: unallocated
+        note: "Converted from 180 to 1580 g/t as printed in Table 3.13. The source's VOC includes all hydrocarbons and other organics, fugitives included; the BAT-associated level for new installations is 200 to 500 g/t (Table 13.5)."
+        conditions: {technology: "LLDPE plants (8 reporting)", region: EU, year: 1999}
+        source: *bref-pol-lldpe
   pp-specific-propylene:
     title: Propylene consumption per t of polypropylene
     unit: kg/t
@@ -296,6 +347,24 @@ datasets:
         per: product:HDPE
         reference: bref-pol-hdpe-voc
         out_of_range_reason: "0.23 kg/t, a third of the range's lower end: the flowsheet carries the flare's 2 % unburnt hydrocarbons (ASSUMED) and the silo air's residual hydrocarbons only; the BREF's VOC includes fugitive emissions from flanges, valves, seals and the loop pump, which are not estimated at the concept stage (a declared emission exclusion), and the treaters' regeneration gas. Below even the BAT-AEL for new plants (0.3 to 0.5 kg/t), so it is a lower bound."
+  - process: lldpe-1
+    dataset: linear-low-density-polyethylene-by-gas-phase-fluidised-bed-polymerisation-with-1-hexene-condensed-mode-300-kt-a
+    conditions: {technology: "one fluidised bed at 358 K and 2000 kPa(a), Ziegler-Natta catalyst, 1-hexene comonomer (6 wt%), 10 % of the ethylene per pass, condensed-mode cycle gas with isopentane, degassing vessel, nitrogen purge bin, vent recovery, extruder and underwater pelletiser; 300 kt/a", basis: "concept flowsheet (core propagate, DWSIM Peng-Robinson for the gas loop, a balance script for the bed heat balance, extruder and drives), ASSUMED conversions and efficiencies (lldpe-1 DESIGN.md D-004 to D-009)"}
+    kpis:
+      lldpe-specific-monomer:
+        expression: (feed:ETH + feed:C6E) / product:PE
+        per: product:PE
+        reference: bref-pol-lldpe-monomer
+        out_of_range_reason: "1010 kg/t, 0.5 % below the top-half average and the BAT-associated level (both 1015 kg/t): the flowsheet loses only the vent recovery's off-gas to the flare (about 1.1 t/h) and 2 kg/t of polymer waste; fugitives, off-spec product and grade transitions are not in it (lldpe-1 DESIGN.md D-003)."
+      lldpe-specific-electricity:
+        expression: feed:POWER / product:PE
+        per: product:PE
+        reference: plasticseurope-2026-lldpe-electricity
+        out_of_range_reason: "248 kWh/t, 31 % below the eco-profile's 362 kWh/t: the flowsheet counts the process drives (the extruder line 139 kWh/t from the polymer's enthalpy rise, the cycle gas compressor 91 kWh/t from DWSIM); the site utilities' own power, chilled water beyond the vent recovery, buildings and grade changes are left out (lldpe-1 DESIGN.md D-008)."
+      lldpe-voc-air:
+        expression: (emission:C2H4 + emission:C2H6 + emission:C6H12 + emission:IC5) / product:PE
+        per: product:PE
+        reference: bref-pol-lldpe-voc
   - process: polypropylene-1
     dataset: polypropylene-homopolymer-by-bulk-polymerisation-of-propylene-in-loop-reactors-400-kt-a
     conditions: {technology: "bulk polymerisation in liquid propylene in two loop reactors (Spheripol type), homopolymer only, flash degassing with recycle and propane purge, steamer, nitrogen dryer, extruder; 400 kt/a", basis: "concept balance solved by core; ASSUMED conversions, recoveries and drives inside open ranges (processes/polypropylene-1/DESIGN.md D-005 to D-009)", region: generic, year: 2026}

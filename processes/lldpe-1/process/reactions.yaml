@@ -1,0 +1,83 @@
+# Reactions of lldpe-1 (DESIGN.md D-004, D-005, D-008). Schema cheme/reactions/v1
+# (`cheme schema process-reactions`). Model basis: conversion specifications, not kinetics (L-1).
+#
+# The polymer is written per structural unit (materials.yaml): ethylene units PEU, 1-hexene units
+# PHU and one chain-end hydrogen HEND per chain ended by hydrogen. Polymerisation (POL) and
+# copolymerisation (COP) build units; chain transfer to hydrogen (CT) ends a chain and starts the
+# next one on the same titanium site; on the Ziegler-Natta catalyst part of the hydrogen also
+# hydrogenates ethylene to ethane (HYD). Each conversion is the fraction of its key component's
+# inlet flow per pass of the cycle gas through the bed, all applied at once (core's conversion
+# step).
+#
+# Heats of reaction at 298.15 K, negative = exothermic, kJ/kmol of extent, from the gaseous
+# monomer to the semicrystalline polymer. The flare R401 works on the ideal-gas basis
+# (materials.yaml ideal_gas).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # ------------------------------------------------- fluidised-bed reactor (D-004, D-005)
+  - id: POL
+    title: Polymerisation of ethylene to an ethylene unit
+    equation: C2H4 -> C2H4 (unit)
+    stoichiometry: {C2H4: -1, PEU: 1}
+    phase: vapor
+    catalyst: "supported titanium (Ziegler-Natta) catalyst with triethylaluminium as cocatalyst (POL BREF Table 3.7: Ziegler or metallocene catalysts in the gas-phase LLDPE process)"
+    conversion: {key: C2H4, value: 0.10, provenance: assumed, source: "D-004: ethylene converted per pass of the cycle gas, ASSUMED: the cycle gas flow that the condensed-mode heat removal needs (scripts/balance.py, PR enthalpies) gives about 10 %"}
+    heat_of_reaction: {value: -107600, temperature: 298.15, provenance: given, source: "Ostrovskii et al. (1969), Doklady Chemistry 184: -25.71 +/- 0.59 kcal/mol, -107.6 +/- 2.5 kJ/mol per ethylene polymerised (as quoted by Wikipedia, Polyethylene, accessed 2026-12-03)"}
+  - id: COP
+    title: Copolymerisation of 1-hexene to a hexene unit (a butyl branch)
+    equation: C6H12 -> C6H12 (unit)
+    stoichiometry: {C6H12: -1, PHU: 1}
+    phase: vapor
+    conversion: {key: C6H12, value: 0.039, provenance: assumed, source: "D-005: ASSUMED per pass; sets the 1-hexene level of the cycle gas (2 mol%, a hexene/ethylene ratio of 0.055, inside the 0.05 to 0.20 US 5,352,749 A states for film grade) for 6 wt% hexene units in the polymer"}
+    heat_of_reaction: {value: -107600, temperature: 298.15, provenance: assumed, source: "taken as POL per double bond polymerised, ASSUMED analogue (no open value read); 1-hexene is about 2 % of the units"}
+  - id: CT
+    title: Chain transfer to hydrogen (the chain ended, one H2 taken up per chain)
+    equation: H2 -> H2 (chain end)
+    stoichiometry: {H2: -1, HEND: 1}
+    phase: vapor
+    conversion: {key: H2, value: 0.001, provenance: assumed, source: "D-005: ASSUMED per pass, set so that Mn is about 30 000 g/mol (printed by scripts/balance.py); hydrogen controls the molecular weight (POL BREF section 3.2.3)"}
+    heat_of_reaction: {value: 0, temperature: 298.15, provenance: assumed, source: "ASSUMED negligible: about 1 kmol per hour against 1250 kmol/h of ethylene polymerised"}
+  - id: HYD
+    title: Hydrogenation of ethylene to ethane on the catalyst
+    equation: C2H4 + H2 -> C2H6
+    stoichiometry: {C2H4: -1, H2: -1, C2H6: 1}
+    phase: vapor
+    conversion: {key: C2H4, value: 0.00005, provenance: assumed, source: "D-005: ASSUMED, about 0.5 kg of ethane per t of polymer (no open figure read); its hydrogen is about the eco-profile's 0.22 kg of hydrogen per t of LLDPE"}
+    heat_of_reaction: {value: -136340, temperature: 298.15, provenance: calculated, source: "ideal gas: ethane -83.78, ethylene +52.56 kJ/mol (chemicals 1.5.2, ATCT_G)"}
+  # ------------------------------------------------- flare (D-007)
+  - id: FH2
+    title: Combustion of hydrogen in the flare
+    equation: H2 + 0.5 O2 -> H2O
+    stoichiometry: {H2: -1, O2: -0.5, H2O: 1}
+    phase: vapor
+    conversion: {key: H2, value: 0.98, provenance: assumed, source: "D-007: 98 % combustion efficiency of an elevated flare, ASSUMED (the value commonly used for well-operated flares, e.g. US EPA AP-42 section 13.5)"}
+    heat_of_reaction: {value: -241822, temperature: 298.15, provenance: calculated, source: "ideal gas: water -241.822 kJ/mol (chemicals 1.5.2, ATCT_G)"}
+  - id: FC2
+    title: Combustion of ethylene in the flare
+    equation: C2H4 + 3 O2 -> 2 CO2 + 2 H2O
+    stoichiometry: {C2H4: -1, O2: -3, CO2: 2, H2O: 2}
+    phase: vapor
+    conversion: {key: C2H4, value: 0.98, provenance: assumed, source: "D-007, as FH2"}
+    heat_of_reaction: {value: -1323152, temperature: 298.15, provenance: calculated, source: "ideal gas: CO2 -393.474, water -241.822, ethylene +52.56 kJ/mol (chemicals 1.5.2, ATCT_G)"}
+  - id: FC2A
+    title: Combustion of ethane in the flare
+    equation: C2H6 + 3.5 O2 -> 2 CO2 + 3 H2O
+    stoichiometry: {C2H6: -1, O2: -3.5, CO2: 2, H2O: 3}
+    phase: vapor
+    conversion: {key: C2H6, value: 0.98, provenance: assumed, source: "D-007, as FH2"}
+    heat_of_reaction: {value: -1428634, temperature: 298.15, provenance: calculated, source: "ideal gas: CO2, water, ethane -83.78 kJ/mol (chemicals 1.5.2, ATCT_G)"}
+  - id: FC6
+    title: Combustion of 1-hexene in the flare
+    equation: C6H12 + 9 O2 -> 6 CO2 + 6 H2O
+    stoichiometry: {C6H12: -1, O2: -9, CO2: 6, H2O: 6}
+    phase: vapor
+    conversion: {key: C6H12, value: 0.98, provenance: assumed, source: "D-007, as FH2"}
+    heat_of_reaction: {value: -3768276, temperature: 298.15, provenance: calculated, source: "ideal gas: CO2, water, 1-hexene -43.5 kJ/mol (chemicals 1.5.2, CRC)"}
+  - id: FIC5
+    title: Combustion of isopentane in the flare
+    equation: C5H12 + 8 O2 -> 5 CO2 + 6 H2O
+    stoichiometry: {IC5: -1, O2: -8, CO2: 5, H2O: 6}
+    phase: vapor
+    conversion: {key: IC5, value: 0.98, provenance: assumed, source: "D-007, as FH2"}
+    heat_of_reaction: {value: -3264702, temperature: 298.15, provenance: calculated, source: "ideal gas: CO2, water, isopentane -153.6 kJ/mol (chemicals 1.5.2, CRC)"}
