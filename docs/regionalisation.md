@@ -98,8 +98,8 @@ Every regional link resolves through one hierarchy, `lci/regions.yaml`:
 |---|---|---|---|
 | `RER` | Europe | M49 150 Europe, without the EU member states | `GLO` |
 | `EU` | European Union | the 27 member states (EU's list; Cyprus included, though M49 places it in Western Asia) | `RER` |
-| `RAS` | Asia | M49 142 Asia, without Western Asia; Taiwan (not in M49) | `GLO` |
-| `RME` | Middle East | M49 145 Western Asia (Iran and Egypt are not in it) | `RAS` |
+| `RAS` | Asia | M49 142 Asia, without Western Asia and Iran; Taiwan (not in M49) | `GLO` |
+| `RME` | Middle East | M49 145 Western Asia, and Iran (M49 Southern Asia; the maintainer's departure); Egypt stays in `RAF` | `RAS` |
 | `RAF` | Africa | M49 002 Africa | `GLO` |
 | `RNA` | North America | M49 021 Northern America | `GLO` |
 | `RLA` | Latin America and the Caribbean | M49 419 | `GLO` |
@@ -214,9 +214,13 @@ leg by mode and distance. A domestic share links to the region's own production 
   that plant with the region's grid and gas; a production mix adds the region's route shares
   (section 5). A fallback therefore changes the route mix and the delivery of one input, never the
   site inputs of the plants behind it;
-- an input pinned to a plant (`link.dataset`) keeps its plant (installed for CN like the rest);
-  the report names the market of CN's chain it bypasses. An integrated site keeps its own pinned
-  links first;
+- an input pinned to a plant (`link.dataset`) yields to the market of its product on CN's
+  chain where one exists ("pin yielded to market" in the report); only a pin whose override
+  states a technical reason, `regional: {fixed: "<reason>"}` (a grade the market does not
+  deliver, an integrated site's own stream, a route that defines the product), keeps its plant
+  in every region. Without a location every pin stays;
+- a plant's exported electricity or steam (iron-steel-1's power, ammonia-1's export steam) is
+  never the automatic supplier of a grid or site energy input; only a pin links it;
 - without a location, the build's links stay: each dataset's Atlas inputs take the markets of its
   own location.
 
@@ -232,12 +236,11 @@ The reports:
 - every refusal of the compatibility check of [Markets](markets.md) (grade, unit, carrier,
   system model, allocation, boundary), as before.
 
-**What the data allows today.** Installed for CN, PTA's 102 Atlas inputs down its chain take no
-market of CN: 17 fall back to `GLO` (demineralised water, ammonia, whose CN market is planned)
-and 85 are plants, nearly all pinned, which bypass the CN markets of methanol, chlorine and
-sulfuric acid. The regional markets the chains still need are production mixes of their own
-intermediates (#1751), and a decision on pins that only name "the Atlas producer" (ADR 0059,
-Consequences).
+**What the data allows today.** Installed for CN, PTA's 72 Atlas inputs down its chain take 6
+markets of CN (methanol, chlorine and sulfuric acid, through pins that yield), 20 fall back to
+`GLO` (demineralised water, hydrogen, ammonia, whose CN markets are planned) and 46 are plants.
+The regional markets the chains still need are listed in ADR 0059 (Consequences): mostly
+production mixes of their own intermediates (#1751).
 
 **Double counting** is avoided by the rules of [Markets](markets.md) (one market per product and
 region; a process enters a chain once).

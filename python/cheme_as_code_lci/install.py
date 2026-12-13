@@ -197,6 +197,8 @@ class AtlasLink:
     used: str = ""
     fallback: str = ""
     markets: tuple[str, ...] = ()
+    #: "pin yielded to market (pinned to <plant>)", or why a pin is fixed in every region
+    note: str = ""
 
     @property
     def compatible(self) -> bool:
@@ -219,14 +221,14 @@ class AtlasLink:
         if self.kind != "pinned" or not self.requested:
             return []
         by_region = {_region_of(code): code for code in self.markets}
-        region, _ = resolve_region(by_region, self.requested, parents)
+        region, _ = resolve_region(by_region, self.requested, parents, last=None)
         return [by_region[region]] if region else []
 
     def __str__(self) -> str:
         text = f"{self.consumer} <- {self.provider} [{self.kind}]: {self.check or 'no check recorded'}"
         if self.requested:
             text += f" (region {self.requested} -> {self.used or 'plant'}" + (f"; FALLBACK: {self.fallback}" if self.fallback else "") + ")"
-        return text
+        return text + (f" [{self.note}]" if self.note else "")
 
 
 @dataclass
@@ -322,7 +324,9 @@ class InstallReport:
             "activity": code, "location": self.location if self.relocated else None, "inputs": total, **counts,
             "share_regional": counts["regional"] / total if total else None, "share_fallback": counts["fallback"] / total if total else None,
             "fallbacks": [f"{link.consumer} <- {link.provider} ({link.key}): {link.requested} -> {link.used or 'plant'}: {link.fallback}" for link in inputs if link.fallback],
-            "bypassed": [f"{link.consumer} ({link.key}) pinned to {link.provider}; not taken: {', '.join(link.bypassed(self.parents))}" for link in inputs if link.bypassed(self.parents)],
+            "bypassed": [f"{link.consumer} ({link.key}) pinned to {link.provider}; not taken: {', '.join(link.bypassed(self.parents))}" + (f" ({link.note})" if link.note else "")
+                         for link in inputs if link.bypassed(self.parents)],
+            "yielded": [f"{link.consumer} ({link.key}): {link.note}, now {link.provider_code}" for link in inputs if link.note.startswith("pin yielded")],
         }
 
     def summary(self) -> str:
@@ -569,7 +573,34 @@ def _fixed_region(exc: dict, kind: str, requested: str) -> tuple:
     suppliers, a proxy) are not inputs of a region."""
     if kind != "pinned":
         return ()
-    return (requested, "", "", tuple(str(exc.get("atlas markets") or "").split()))
+    return (requested, "", "", tuple(str(exc.get("atlas markets") or "").split()), _pin_note(exc))
+
+
+def _pin_note(exc: dict) -> str:
+    fixed = exc.get("atlas pin fixed")
+    return f"pin fixed in every region: {fixed}" if fixed else ""
+
+
+def _yield_pin(exc: dict, requested: str, parents: dict[str, str], rows: dict[str, dict]) -> tuple | None:
+    """ADR 0059: in an install for a region, a pinned input (``atlas link: pinned``) whose
+    product has a market on the consumer's region chain (the chain only: no RER step, no market
+    of another region) takes that market instead of its plant, unless the build marked the pin
+    fixed (``atlas pin fixed``). Rewrites the exchange's target and returns the region fields of
+    its link (requested, used, fallback, markets, note), else None."""
+    markets = tuple(str(exc.get("atlas markets") or "").split())
+    if exc.get("atlas link") != "pinned" or exc.get("atlas pin fixed") or not markets:
+        return None
+    by_region = {_region_of(code): code for code in markets}
+    region, reason = resolve_region(by_region, requested, parents, last=None)
+    if region is None:
+        return None
+    code, row, plant = by_region[region], rows[by_region[region]], str(exc.get("atlas code") or "")
+    head = str(exc.get("atlas check") or "").rpartition("; boundary ")[0]
+    exc.update({
+        "name": row["name"], "reference product": row["reference product"], "location": row["location"], "atlas code": code, "atlas link": "market",
+        "atlas check": f"{head}; boundary delivered (market of {region}, chosen at install for {requested}: transport and losses included)" if head else "",
+    })
+    return (requested, region, reason or "", markets, f"pin yielded to market (pinned to {plant})")
 
 
 def _label(ds: dict) -> str:
@@ -650,9 +681,13 @@ def install(
             # activity, such as wastewater to the utility's treatment, is an alternative below)
             requested = location or str(ds.get("location") or "")
             if exc.get("database") == name and exc.get("atlas code") and not exc.get("atlas activity"):
-                provider = f"{exc.get('name')} | {exc.get('reference product', '')}"
+                keys = {code, f"{code}/{exc.get('atlas key')}"} & pins
+                used |= keys
+                # ADR 0059: in an install for a region a pin yields to the region's market (unless fixed, or pinned by pin=)
+                region = _yield_pin(exc, requested, report.parents, rows) if mode == "market" and report.relocated and not keys else None
                 kind = exc.get("atlas link") or "fixed"
-                region = _fixed_region(exc, kind, requested)
+                region = region or _fixed_region(exc, kind, requested)
+                provider = f"{exc.get('name')} | {exc.get('reference product', '')}"
                 report.atlas_links.append(AtlasLink(_label(ds), code, str(exc.get("atlas key") or ""), provider, exc["atlas code"], kind, exc.get("atlas check") or "", *region))
             elif mode and exc.get("atlas activity"):
                 keys = {code, f"{code}/{exc.get('atlas key')}"} & pins

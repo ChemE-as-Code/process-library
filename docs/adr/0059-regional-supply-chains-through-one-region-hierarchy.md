@@ -1,7 +1,8 @@
 # 0059. Resolve every regional link through one region hierarchy; install a whole chain for one region and report each fallback
 
 - **Status:** Proposed, 2026-12-13
-- **Deciders:** the maintainer (asked for reasonable decisions on #1752); drafted by an agent
+- **Deciders:** the maintainer (asked for reasonable decisions on #1752; decided on pins, exported
+  energy, Iran and the missing data on 2026-12-13); drafted by an agent
 - **Scope:** the LCI pipeline (`scripts/regions.py`, `scripts/markets.py`,
   `scripts/build_lci.py`), a new data file and schema (`lci/regions.yaml`,
   `schemas/regions.schema.json`), the workbook and multifunctional exchange columns,
@@ -44,12 +45,13 @@ install's relocation already gives the regional plant.
 1. **One hierarchy, one file.** `lci/regions.yaml` (schema `schemas/regions.schema.json`, read
    by `scripts/regions.py`) is a tree: every country (ISO 3166-1 alpha-2) belongs to one region,
    every region but `GLO` has a parent: `RER` (M49 Europe), `EU` (the 27 member states, under
-   `RER`), `RAS` (M49 Asia), `RME` (M49 Western Asia, under `RAS`), `RAF` (M49 Africa), `RNA`
-   (M49 Northern America), `RLA` (M49 Latin America and the Caribbean), `OCE` (M49 Oceania),
-   `GLO`. Membership is taken in our own form from the UN M49 standard (open), the EU members from
-   the EU's list; departures are noted in the file (Cyprus under `EU`; Taiwan, not in M49, under
-   `RAS`; Antarctica directly under `GLO`). A subdivision (`CA-BC`) takes its country. The load
-   checks the schema, a country in one region only, parents that exist and no cycle.
+   `RER`), `RAS` (M49 Asia), `RME` (M49 Western Asia and Iran, under `RAS`), `RAF` (M49
+   Africa), `RNA` (M49 Northern America), `RLA` (M49 Latin America and the Caribbean), `OCE` (M49
+   Oceania), `GLO`. Membership is taken in our own form from the UN M49 standard (open), the EU
+   members from the EU's list; departures are noted in the file (Cyprus under `EU`; Iran, M49
+   Southern Asia, under `RME`, as the Middle East is commonly taken to include it, while Egypt
+   stays in `RAF`; Taiwan, not in M49, under `RAS`; Antarctica directly under `GLO`). A
+   subdivision (`CA-BC`) takes its country. The load checks the schema, a country in one region only, parents that exist and no cycle.
 2. **Every regional fallback walks it.** A link at location *X* tries *X*, its regions up the
    tree, then `GLO` (`Hierarchy.chain`), and gives the reason when it did not get *X*
    (`regions.resolve`):
@@ -79,10 +81,20 @@ install's relocation already gives the regional plant.
    one region. A market fallback changes the route mix and the delivery of that input only;
    the plants behind it still run on X's site inputs. Without a location the build's links stay
    (each activity's inputs at its own location) and the report says so.
-5. **Pins stay pinned.** An input pinned to a plant (`link.dataset`, a design's choice of
-   supplier, or an integrated site's own plant, docs/markets.md) keeps its plant in every region;
-   the plant is installed for X like every other. The report names the market of X's chain it
-   bypasses. `prefer_atlas="plant"` and `pin=` work as before.
+5. **A pin yields to the region's market, unless it is fixed.** In an install for a region
+   (`location` given), an input pinned to a plant (`link.dataset`) takes the market of its
+   product on the consumer's region chain where one exists (the chain only: no `RER` step and no
+   market of another region); the report names it "pin yielded to market (pinned to ...)"
+   (`InstallReport.regional(...)["yielded"]`). Most pins only name "the Atlas producer" of the
+   product, which is the plant the market's mix already weights, so the region's market is the
+   better supplier for a region. A pin stays only where its override says so:
+   `regional: {fixed: <reason>}` (schema `exchange_override.regional`, at least 20 characters;
+   the build refuses it on an input that is not pinned), for a technical reason: a grade the
+   market does not deliver, an integrated site's own stream, or a route that defines the product
+   (an e-fuel's electrolytic hydrogen). The build writes it as `atlas pin fixed` and in
+   `atlas_links[].region.fixed`. Without a location nothing changes: the pin stays, as the build
+   linked it. `prefer_atlas="plant"` and a user's `pin=` work as before (a `pin=` key keeps its
+   plant).
 6. **The report names the region of every link.** `datapackage.json` `atlas_links[].region`
    gives, per input, the region requested (the consumer's location), the region used (`null` for
    a plant), the fallback's reason (`null` when there was none) and the product's regional
@@ -96,34 +108,57 @@ install's relocation already gives the regional plant.
    (`regional`), that fell back (`fallback`: a market up the hierarchy, or the plant gate where
    the product has markets of other regions), and that are plants (`plant`: no market, or
    pinned), with every fallback's reason and every bypassed market.
-8. **No invented shares.** A region gets a market only where a statistic gives its route shares
+8. **Exported energy is not a grid supplier.** A plant's electricity or steam co-product (a
+   product of chemical `electricity` or `steam` in a dataset that has another, non-energy product:
+   iron-steel-1's exported power, ammonia-1's and hydrogen-1's export steam) is never an automatic
+   Atlas producer (`prefer_atlas`, the open background's Atlas alternatives, `exported_energy` in
+   `build_lci.py`): a grid or site energy input takes its shared entry (grid electricity, the steam
+   entry). Only an explicit pin (`link.dataset`) links
+   such a co-product. A plant whose only product is the energy (utility-steam-ng-boiler) stays a
+   producer.
+9. **No invented shares.** A region gets a market only where a statistic gives its route shares
    (ADR 0047). Where none exists the input falls back up the hierarchy, and the report says so.
 
 ## Consequences
 
-- The default build is unchanged apart from the added fields (`atlas markets`, `atlas market
-  fallback`, the `atlas regions` metadata, `atlas_links[].region`, `regions`): no dataset of the
-  library sits in a country whose region has a market the old rule missed. The open build is
-  unchanged too. A consumer located in a country now takes its world region's market before
-  `GLO` (FR takes `RER`, JP takes `RAS`), which changes links as soon as such a consumer and
-  market meet.
+- The default build changes in one way beside the added fields (`atlas markets`, `atlas market
+  fallback`, `atlas pin fixed`, the `atlas regions` metadata, `atlas_links[].region`, `regions`):
+  310 grid electricity inputs that `prefer_atlas` had linked to iron-steel-1's exported power now
+  take the shared grid electricity entry (decision 8; no input had linked an exported steam).
+  The gaps are unchanged (2, the known mapping gaps), in the open build too. No dataset of the library
+  sits in a country whose region has a market the old rule missed, so no market link changed.
+  A consumer located in a country now takes its world region's market before `GLO` (FR takes
+  `RER`, JP takes `RAS`), which changes links as soon as such a consumer and market meet.
 - An installed database is one region. Two regions in one study need two installs (two
   database names) or the regional export (#1754).
-- **Data that is missing.** On `main` (2026-12-13) the core chains have few regional markets to
-  link: installed for CN, PTA's 102 Atlas inputs down its chain take 0 markets of CN, 17 fall
-  back to `GLO` (demineralised water, which has only a `GLO` market, and ammonia, whose CN
-  market is planned) and 85 are
-  plants, nearly all pinned. The pins bypass the CN markets that do exist (methanol, chlorine,
-  sulfuric acid) and the `GLO` hydrogen market. Production mixes per region are still missing
-  for the PTA chain's own intermediates (p-xylene, mixed xylenes, reformate, acetic acid,
-  iodomethane, hydrogen bromide, sodium hydroxide) and for demineralised water and the CN
-  hydrogen market (planned: its coal route has no Atlas process). Over the whole library, 243 of
-  598 pinned inputs pass a market of their consumer's chain (`regions.links`). Whether a pin that
-  only names "the Atlas producer" should yield to the region's market in a relocated install is
-  left to the maintainer.
+- **Pins.** Of 598 pinned inputs, 142 have a market on their consumer's own region chain
+  (`regions.links.pinned_bypassing_a_market`); in an install for a region more yield wherever that
+  region's chain has a market. 14 pinned exchanges (28 links over the datasets of their
+  processes) are fixed, each for a reason its source text gives: grade (hydrotreating-1,
+  methanethiol-1, hydrogen-iodide-1: PSA hydrogen, not reformer net gas or wet cell hydrogen),
+  integration (hydrocracking-1's hydrogen plant, hydrogen-chloride-1's chlor-alkali hydrogen,
+  vcm-1's chlorine and ethylene, polyethylene-1's cracker ethylene, npk-fertilizers-1's ammonia,
+  phosphoric-acid-1's sulfuric acid) and route (e-fuels-1 and e-methane-1's electrolytic
+  hydrogen, bio-ethylene-1's bioethanol). The rest name only "the Atlas producer" and a grade the
+  market's product has, and yield.
+- **Data that is missing** (regional production mixes, ADR 0047; not added here). Installed for
+  CN, PTA's 72 Atlas inputs down its chain take 6 markets of CN (methanol, chlorine, sulfuric
+  acid, through the yielded pins), 20 fall back (to `GLO`) and 46 are plants; over the whole
+  database 99 of 1369 inputs are regional, 279 fall back and 991 are plants. 97 markets are
+  exported (2026-12-13); missing are:
+  - regional markets for the PTA chain's own intermediates: p-xylene, mixed xylenes, reformate,
+    acetic acid, iodomethane, hydrogen bromide, sodium hydroxide;
+  - demineralised water in every region (it has only a `GLO` market);
+  - 17 markets whose shares are sourced but none of whose routes has an Atlas process, so they
+    are not exported (`status: planned`): hydrogen and ammonia for CN (coal gasification),
+    methanol for `RER` and ZA, propylene for `RER` and US, chlorine, sulfuric acid and soda ash
+    for US, sulfuric acid for JP, ethanol for TH, crude steel for EG and SA, soda ash for BW and
+    KE, argon for `RER`;
+  - nitrogen and oxygen outside `RER`, ethylene and propylene outside CN, hydrogen for `RAS`;
+  - nearly every product for `RME`, `RLA` and `OCE`.
 - The installer gains a database lookup for site exchanges (`bw2data`'s `ActivityDataset`, by
   name); with another bw2data layout it skips the fallback and the exchange is matched as before.
-- `RME` follows M49 Western Asia: Iran (Southern Asia) and Egypt (Africa) are not in it; a market
+- `RME` is M49 Western Asia with Iran (decision 1); Egypt stays in `RAF` (Africa). A market
   statistic of another grouping states its area (`statistic.area`, ADR 0047) as before.
 
 ## Evidence
@@ -134,8 +169,9 @@ install's relocation already gives the regional plant.
   (`candidates`, `anywhere`, `choose`, the region check in `load`); `scripts/build_lci.py`
   (`Linker.regional_markets`, `link_atlas`, `regional_summary`, the `atlas regions` metadata);
   `python/cheme_as_code_lci/install.py` (`region_chain`, `resolve_region`, `_relocate`,
-  `_site_version`, `_background_sites`, `AtlasLink`, `InstallReport.regional`) and
-  `unallocated.py`.
+  `_site_version`, `_background_sites`, `_yield_pin`, `AtlasLink`, `InstallReport.regional`) and
+  `unallocated.py`; `exported_energy` and `_pin_fixed` in `build_lci.py`; the `regional.fixed`
+  overrides in `processes/*/lca/mappings.yaml`.
 - Tests: `tests/test_regions.py` (the file, the rule, its copy in the installer, the build's
   fields), `tests/test_lci_brightway.py`
   (`test_a_chain_installed_for_a_region_links_its_markets_and_reports_each_fallback`, the

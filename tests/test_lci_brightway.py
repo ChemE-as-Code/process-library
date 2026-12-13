@@ -640,9 +640,10 @@ def test_a_chain_installed_for_a_region_links_its_markets_and_reports_each_fallb
     """The acceptance test of #1752 on the fixture chain (test_regions.chain_library): nitric acid
     <- ammonia (markets of CN and GLO) <- hydrogen (markets of RAS and GLO) <- the electrolyser,
     and hydrogen pinned to the electrolyser. Installed for CN, the ammonia links CN's market, the
-    ammonia plant's hydrogen falls back to RAS (CN's region), the pinned hydrogen keeps its
-    plant and the report says which market it bypasses; each link names the region requested and
-    used. Without a location the build's links stay; installed for DE both markets fall back."""
+    ammonia plant's hydrogen falls back to RAS (CN's region), and the pinned hydrogen yields to
+    that RAS market ("pin yielded to market"); each link names the region requested and used.
+    Without a location the build's links stay, pin included; installed for DE all fall back to
+    GLO. A pin its override fixes (regional.fixed) keeps its plant in every region."""
     from test_regions import H2, NH3, NITRIC, chain_library
 
     co2 = project
@@ -661,34 +662,35 @@ def test_a_chain_installed_for_a_region_links_its_markets_and_reports_each_fallb
     ammonia, hydrogen, pinned = links[(NITRIC, "feed:ammonia")], links[(NH3, "feed:hydrogen")], links[(NITRIC, "feed:hydrogen")]
     assert (ammonia.provider_code, ammonia.requested, ammonia.used, ammonia.fallback, ammonia.regional) == ("market:ammonia:CN", "CN", "CN", "", "regional")
     assert (hydrogen.provider_code, hydrogen.used, hydrogen.fallback, hydrogen.regional) == ("market:hydrogen:RAS", "RAS", "none for CN: its region RAS", "fallback")
-    assert (pinned.provider_code, pinned.kind, pinned.regional) == (H2, "pinned", "plant")
-    # the database: the nitric acid takes CN's ammonia market, whose supplier is the ammonia plant, which takes RAS hydrogen
+    assert (pinned.provider_code, pinned.kind, pinned.regional, pinned.note) == ("market:hydrogen:RAS", "market", "fallback", f"pin yielded to market (pinned to {H2})")
+    # the database: the nitric acid takes CN's ammonia market and RAS hydrogen; the ammonia plant takes RAS hydrogen
     node = bd.get_node(database=db, code=NITRIC)
-    assert {e.input["code"] for e in node.technosphere()} >= {"market:ammonia:CN", H2}
+    assert {e.input["code"] for e in node.technosphere()} >= {"market:ammonia:CN", "market:hydrogen:RAS"}
     assert "market:hydrogen:RAS" in {e.input["code"] for e in bd.get_node(database=db, code=NH3).technosphere()}
     # the chain-level check of the nitric acid: its inputs, and everything the Atlas supplies it, down the chain
     chain = result.regional(NITRIC)
-    assert (chain["inputs"], chain["regional"], chain["fallback"], chain["plant"]) == (3, 1, 1, 1)
+    assert (chain["inputs"], chain["regional"], chain["fallback"], chain["plant"]) == (3, 1, 2, 0)
     assert chain["share_regional"] == pytest.approx(1 / 3) and chain["location"] == "CN"
-    assert chain["fallbacks"] == [f"Fixture: ammonia synthesis (manifest only) | Ammonia <- market for hydrogen | Hydrogen (feed:hydrogen): CN -> RAS: none for CN: its region RAS"]
-    assert chain["bypassed"] == ["Fixture: nitric acid (manifest only) | Nitric acid (feed:hydrogen) pinned to Fixture: water electrolysis | Hydrogen at 30 bar; not taken: market:hydrogen:RAS"]
+    assert "Fixture: ammonia synthesis (manifest only) | Ammonia <- market for hydrogen | Hydrogen (feed:hydrogen): CN -> RAS: none for CN: its region RAS" in chain["fallbacks"]
+    assert chain["yielded"] == [f"Fixture: nitric acid (manifest only) | Nitric acid (feed:hydrogen): pin yielded to market (pinned to {H2}), now market:hydrogen:RAS"]
+    assert chain["bypassed"] == []
     summary = result.summary()
-    assert "every Atlas input installed for CN" in summary and "FALLBACK: none for CN: its region RAS" in summary
+    assert "every Atlas input installed for CN" in summary and "FALLBACK: none for CN: its region RAS" in summary and "pin yielded to market" in summary
 
-    # without a location: the build's links (each activity at its own location, GLO here)
+    # without a location: the build's links (each activity at its own location, GLO here); the pin stays
     result = install(out / "lci", background="stub-regional", overwrite=True)
     assert result.ok and not result.relocated
     links = {(l.consumer_code, l.key): l for l in result.atlas_links}
     assert (links[(NITRIC, "feed:ammonia")].provider_code, links[(NITRIC, "feed:ammonia")].regional) == ("market:ammonia:GLO", "regional")
+    assert (links[(NITRIC, "feed:hydrogen")].provider_code, links[(NITRIC, "feed:hydrogen")].kind) == (H2, "pinned")
     assert "the build links" in result.summary()
 
-    # installed for DE: no market of DE, EU or RER: both fall back to GLO, with their reasons
+    # installed for DE: no market of DE, EU or RER: all three fall back to GLO, with their reasons
     result = install(out / "lci", background="stub-regional", location="DE", overwrite=True)
     assert result.ok
     chain = result.regional(NITRIC)
-    assert (chain["regional"], chain["fallback"], chain["plant"]) == (0, 2, 1)
+    assert (chain["regional"], chain["fallback"], chain["plant"]) == (0, 3, 0)
     assert all(text.endswith("none for DE -> EU -> RER: the world (GLO)") for text in chain["fallbacks"])
-    assert [text.rpartition("not taken: ")[2] for text in chain["bypassed"]] == ["market:hydrogen:GLO"]
 
     # the unallocated form relocates the same way
     from cheme_as_code_lci import install_multifunctional
@@ -697,8 +699,20 @@ def test_a_chain_installed_for_a_region_links_its_markets_and_reports_each_fallb
     unallocated = install_multifunctional(out / "lci", background="stub-regional", location="CN")
     assert unallocated.ok, unallocated.summary()
     links = {(l.key, l.provider_code) for l in unallocated.atlas_links if l.regional}
-    assert {("feed:ammonia", "market:ammonia:CN"), ("feed:hydrogen", "market:hydrogen:RAS"), ("feed:hydrogen", H2)} <= links
-    assert unallocated.regional()["fallback"] == 1
+    assert {("feed:ammonia", "market:ammonia:CN"), ("feed:hydrogen", "market:hydrogen:RAS")} <= links
+    assert H2 not in {code for _, code in links} and unallocated.regional()["fallback"] == 2
+
+    # a pin fixed by its override (regional.fixed, a technical reason) keeps its plant in every region
+    mappings = library / "lci" / "mappings.yaml"
+    data = yaml.safe_load(mappings.read_text(encoding="utf-8"))
+    data["exchanges"] = {"fixture-nitric/feed:hydrogen": {"regional": {"fixed": "fixture: the electrolyser's 30 bar hydrogen, a grade the market does not deliver"}, "source": "fixture"}}
+    mappings.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    assert build_lci.build(library, out, "fxr", commit="fixture").errors == []
+    result = install(out / "lci", background="stub-regional", location="CN", overwrite=True)
+    pinned = next(l for l in result.atlas_links if (l.consumer_code, l.key) == (NITRIC, "feed:hydrogen"))
+    assert (pinned.provider_code, pinned.kind, pinned.regional) == (H2, "pinned", "plant")
+    assert pinned.note == "pin fixed in every region: fixture: the electrolyser's 30 bar hydrogen, a grade the market does not deliver"
+    assert result.regional(NITRIC)["bypassed"][0].endswith("not taken: market:hydrogen:RAS (pin fixed in every region: fixture: the electrolyser's 30 bar hydrogen, a grade the market does not deliver)")
 
 
 def test_a_site_input_the_background_lacks_falls_back_up_the_hierarchy(project, tmp_path: Path) -> None:

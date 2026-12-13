@@ -20,7 +20,9 @@ plant gate instead, and `prefer_atlas=False` to your background.
 `location` installs the whole database for one region: the site inputs (grid electricity,
 natural gas) take it, and every Atlas input the market of that location, else of the first
 region up the hierarchy the workbook carries (country -> region -> GLO), else the plant gate, so
-the chain stays in the region all the way down. The report names, per link, the region requested
+the chain stays in the region all the way down. A dataset's pin to a plant yields to that
+market too ("pin yielded to market"), unless the build marked it fixed (`atlas pin fixed`, a
+technical reason such as a grade or an integrated site). The report names, per link, the region requested
 and used and flags every fallback with its reason; `report.regional("<activity code>")` gives the
 share of an activity's Atlas inputs, down its chain, that are regional, fell back or are plants.
 Without `location`, the build's links stay (each activity at its own location).

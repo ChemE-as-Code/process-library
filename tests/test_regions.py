@@ -45,7 +45,7 @@ def test_the_hierarchy_places_every_m49_country_once_and_ends_at_glo() -> None:
     assert h.chain("NO") == ["NO", "RER", "GLO"]  # a YAML 1.1 boolean, read as the string it is
     assert h.chain("CY") == ["CY", "EU", "RER", "GLO"]  # an EU member state, though M49 puts it in Western Asia
     assert h.chain("SA") == ["SA", "RME", "RAS", "GLO"]
-    assert h.chain("IR") == ["IR", "RAS", "GLO"]  # M49 Southern Asia
+    assert h.chain("IR") == ["IR", "RME", "RAS", "GLO"]  # M49 Southern Asia; placed in RME (a departure, noted)
     assert h.chain("MX") == ["MX", "RLA", "GLO"]
     assert h.chain("CA-BC") == ["CA-BC", "CA", "RNA", "GLO"]  # a subdivision takes its country
     assert h.chain("TW") == ["TW", "RAS", "GLO"]
@@ -257,3 +257,13 @@ def test_a_market_of_an_unknown_region_is_refused(tmp_path: Path) -> None:
     (library / "markets" / "ammonia.yaml").write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
     report = build_lci.build(library, tmp_path / "out", "fxr", commit="fixture")
     assert any("region XQ is neither a country nor a region of lci/regions.yaml" in e for e in report.errors), report.errors
+
+
+def test_regional_fixed_is_for_a_pinned_input_only(tmp_path: Path) -> None:
+    library = chain_library(tmp_path)
+    mappings = library / "lci" / "mappings.yaml"
+    data = yaml.safe_load(mappings.read_text(encoding="utf-8"))
+    data["exchanges"] = {"fixture-nitric/feed:ammonia": {"regional": {"fixed": "fixture: a reason that does not apply here"}, "source": "fixture"}}
+    mappings.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    report = build_lci.build(library, tmp_path / "out", "fxr", commit="fixture")
+    assert any("feed:ammonia: regional.fixed keeps a pin in every region" in e for e in report.errors), report.errors

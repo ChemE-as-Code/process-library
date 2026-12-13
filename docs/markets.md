@@ -172,7 +172,10 @@ beside the input's background link, and `install(prefer_atlas=True)` links to it
 3. **The plant** stays beside the market (`atlas plant activity`) for pinning:
    `install(prefer_atlas="plant")` links every Atlas input to its plant, and
    `install(pin=["<activity code>"])` (or `"<code>/<atlas key>"`) pins single inputs. A dataset
-   pins a plant itself with `link.dataset`.
+   pins a plant itself with `link.dataset`; in an install for a region such a pin yields to the
+   region's market of its product unless its override keeps it with a technical reason
+   (`regional: {fixed: ...}`, ADR 0059). A plant's exported electricity or steam is never an
+   automatic producer of the grid or site commodity; only a pin links it.
 4. **Without a market** of the grade, the link goes to the plant gate, and the build warns
    (`--strict` fails). A consumer of "nitrogen, liquid" must therefore find a market: the test
    `test_a_consumer_of_liquid_nitrogen_links_to_the_market` checks it for ASU-1's LIN. A site

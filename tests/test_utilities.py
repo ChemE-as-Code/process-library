@@ -290,6 +290,14 @@ def test_the_library_builds_strict_with_the_utilities(tmp_path: Path) -> None:
     assert set(UTILITIES) <= built
     steam = next(a for p in package["processes"] if p["id"] == "utility-steam-ng-boiler" for a in p["activities"])
     assert (steam["chemical"], steam["grade"], steam["carrier"]["pressure"]) == ("steam", "mp-11bara", 11.0)
+    # ADR 0059: exported energy (a steel works' power, a reformer's export steam) is never the
+    # automatic Atlas producer of an input: grid electricity follows the site, steam its utility
+    exported = {a["code"] for p in package["processes"] for a in p["activities"]
+                if a["chemical"] in ("electricity", "steam") and len(p["activities"]) > 1 and p["id"] != "utility-steam-ng-boiler"}
+    assert any(code.startswith("iron-steel-1:") for code in exported)
+    assert any(code.startswith("hydrogen-1:") for code in exported)
+    automatic = [link for link in package["atlas_links"] if link["provider"] in exported and link["kind"] in ("plant", "market")]
+    assert automatic == [], automatic[:3]
 
 
 def test_utilities_link_one_another_inside_the_atlas_and_asu_1_stays_on_its_proxy(tmp_path: Path) -> None:

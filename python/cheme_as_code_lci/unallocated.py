@@ -53,6 +53,7 @@ from cheme_as_code_lci.install import (
     _relocate,
     _sha256,
     _site_version,
+    _yield_pin,
 )
 
 SCHEMA = "cheme-as-code/lci-multifunctional/v1"
@@ -168,11 +169,13 @@ def install_multifunctional(
                 provider = f"{exc[f'{prefix}activity']} | {exc[f'{prefix}reference product']}"
                 report.atlas_links.append(AtlasLink(_label(ds), ds["code"], str(exc.get("atlas key") or ""), provider, code, kind, check or "", requested, *region))
             elif exc.get("atlas code"):  # a market's supplier, link.dataset, a proxy
+                # ADR 0059: in an install for a region a pin yields to the region's market, unless fixed
+                region = _yield_pin(exc, requested, report.parents, rows) if mode == "market" and report.relocated and not exc.get("atlas activity code") else None
                 # a proxy's alternative left out (prefer_atlas=False) is not what its link and check describe
                 fixed = ("fixed", "") if exc.get("atlas activity code") else (exc.get("atlas link") or "fixed", exc.get("atlas check") or "")
                 exc["input"] = (name, exc["atlas code"])
                 provider = f"{exc.get('name')} | {exc.get('reference product', '')}"
-                report.atlas_links.append(AtlasLink(_label(ds), ds["code"], str(exc.get("atlas key") or ""), provider, exc["atlas code"], *fixed, *_fixed_region(exc, fixed[0], requested)))
+                report.atlas_links.append(AtlasLink(_label(ds), ds["code"], str(exc.get("atlas key") or ""), provider, exc["atlas code"], *fixed, *(region or _fixed_region(exc, fixed[0], requested))))
             if exc["type"] == "production" and ds["type"] != "multifunctional":
                 exc["input"] = (name, ds["code"])  # a single-output process makes its own product
             ds["exchanges"].append(exc)

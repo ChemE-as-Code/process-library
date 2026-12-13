@@ -332,6 +332,7 @@ EXCHANGE_COLUMNS = (
     "atlas plant check",
     "atlas markets",
     "atlas market fallback",
+    "atlas pin fixed",
     "atlas proxy",
     "atlas estimate",
     "atlas gap",
@@ -1603,7 +1604,7 @@ class Linker:
         row = self.market_rows.get(market.code) if market else None
         if row is not None:
             return row
-        plants = [r for _, r in self.producers.get(chemical, []) if not grade or r.get("grade") == grade]
+        plants = [r for _, r in self.producers.get(chemical, []) if (not grade or r.get("grade") == grade) and not r.get("exported_energy")]
         plants.sort(key=lambda r: (r.get("deprecated", False), r.get("design_case") is not None, r["code"]))
         return plants[0] if plants else None
 
@@ -2082,7 +2083,7 @@ class Linker:
         wanted = process.grades.get(exchange["key"])
         candidates, refused = [], []
         for pid, row in self.producers.get(chemical or "", []):
-            if pid == process.pid or row["unit"] != unit:
+            if pid == process.pid or row["unit"] != unit or row.get("exported_energy"):
                 continue
             if wanted and row.get("grade") and row["grade"] != wanted:
                 refused.append(f"{pid}: {row['name']} | {row['reference product']} (grade {chemical}/{row['grade']}, the input is {chemical}/{wanted})")
@@ -2829,6 +2830,22 @@ def penalised_rating(dataset: Dataset, penalties: dict[str, tuple[list[int] | No
     }
 
 
+#: Energy carriers a plant may export beside its products (ADR 0059): such a co-product is not an
+#: Atlas producer of the commodity a consumer buys (the site's grid, its steam supply).
+ENERGY_PRODUCTS = ("electricity", "steam")
+
+
+def exported_energy(process: Process, dataset: Dataset) -> set[str]:
+    """The product keys of *dataset* that are exported energy: electricity or steam made beside a
+    product of another kind (a steel works' process-gas power, a reformer's export steam). Such a
+    product is never the automatic Atlas alternative of an input (``prefer_atlas``), so grid
+    electricity follows the site; a consumer that takes it on an integrated site pins it
+    (``link.dataset``). A plant whose only products are energy (a utility boiler) is a producer."""
+    products = [e["key"] for e in dataset.data["exchanges"] if e["type"] == "product"]
+    energy = {key for key in products if process.chemicals.get(key) in ENERGY_PRODUCTS}
+    return energy if len(energy) < len(products) else set()
+
+
 def build_activities(processes: list[Process], mappings: dict, products: reg.Registry, db_name: str, commit: str | None, version: str, report: Report, model: str = "cutoff", excluded_log: list[dict] | None = None, markets: list[mk.Market] | None = None, public: bool = False, library: Path | None = None, background: str | None = None, open_activities: dict[str, list[dict]] | None = None, open_site: set[str] | None = None, hierarchy: rg.Hierarchy | None = None) -> Built:
     """*mappings* is the profile of *model* (``profile()``); every exchange the cut-off model
     excludes is appended to *excluded_log*. *library* tells a library product an estimate proxy
@@ -2844,9 +2861,12 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
     rows_by_process: dict[str, list[tuple[Dataset, dict]]] = {}
     for process in processes:
         for dataset in process.datasets:
+            exported = exported_energy(process, dataset)
             for row in _product_rows(process, dataset, products):
                 rows_by_process.setdefault(process.pid, []).append((dataset, row))
                 linker.by_dataset[(dataset.path, row["key"])] = row
+                if row["key"] in exported:
+                    row["exported_energy"] = True  # never an automatic Atlas producer of the grid commodity
                 if row["chemical"]:
                     linker.producers.setdefault(row["chemical"], []).append((process.pid, row))
     for producers in linker.producers.values():
@@ -2962,6 +2982,10 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
                 entry = {"amount": amount, "type": kind, "atlas key": exchange["key"], **target}
                 entry["_unallocated"] = _number(unallocated)  # per basis, for the multi-output formats (not a workbook column)
                 scored = exchange
+                if target.get("atlas link") != "pinned" and _pin_fixed(mappings, process, exchange):
+                    problem = f"{process.pid}: {exchange['key']}: regional.fixed keeps a pin in every region (ADR 0059), but the exchange is not pinned (link.dataset)"
+                    if problem not in report.errors:
+                        report.errors.append(problem)
                 if gap:
                     pass  # unlinked: no categories, no provider, no Atlas alternative
                 elif kind == "biosphere":
@@ -2973,11 +2997,14 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
                     chemical = _chemical(process, exchange, mappings, linker.registry)
                     check = linker.check(chemical, process.grades.get(exchange["key"]), provider, "pinned", exchange.get("carrier"))
                     entry["atlas check"] = check["text"]
-                    # ADR 0059: a pinned input keeps its plant in every region; the markets of its
-                    # product are named so that the report can say which region's market it bypasses
+                    # ADR 0059: in an install for a region a pinned input yields to the market of its
+                    # product on the consumer's region chain, unless its override keeps it (regional.fixed)
                     markets, fallback = linker.regional_markets(chemical or provider.get("chemical") or "", process.grades.get(exchange["key"]) or provider.get("grade"), provider["unit"], process.pid)
                     _regional_fields(entry, markets, fallback)
-                    links.append({**_link(row, exchange, provider, "pinned", check), "region": {"requested": row["location"], "used": None, "fallback": None, "markets": markets}})
+                    fixed = _pin_fixed(mappings, process, exchange)
+                    if fixed:
+                        entry["atlas pin fixed"] = fixed
+                    links.append({**_link(row, exchange, provider, "pinned", check), "region": {"requested": row["location"], "used": None, "fallback": None, "markets": markets, "fixed": fixed}})
                 elif estimate:
                     # ADR 0039: a library producer of the chemical the proxy stands for takes precedence
                     proxy = mappings["proxies"][estimate]
@@ -3325,6 +3352,15 @@ def link_atlas(linker: Linker, process: Process, exchange: dict, row: dict, entr
     links.append({**_link(row, exchange, choice.target, kind, check, choice.plant), "region": choice.region})
 
 
+def _pin_fixed(mappings: dict, process: Process, exchange: dict) -> str | None:
+    """ADR 0059: the reason a pinned input keeps its plant in an install for a region
+    (``regional: {fixed: <reason>}`` on its exchange override), else None: it yields to the
+    market of its product on the consumer's region chain."""
+    override = mappings["exchanges"].get(f"{process.pid}/{exchange['key']}") or mappings["exchanges"].get(exchange["key"]) or {}
+    fixed = (override.get("regional") or {}).get("fixed")
+    return " ".join(fixed.split()) if fixed else None
+
+
 def _regional_fields(entry: dict, markets: list[str], fallback: str | None) -> None:
     """ADR 0059: the regional markets an input may take (``atlas markets``, codes) and the one
     any location may take (``atlas market fallback``), for the installer to pick the market of
@@ -3341,16 +3377,18 @@ def regional_summary(links: list[dict], hierarchy: rg.Hierarchy) -> dict:
     a market of the region asked for (``regional``), a market further up the chain
     (``fallback``, each listed with its reason in ``atlas_links[].region``), the plant gate (no
     market on the chain), and pinned inputs (``link.dataset``), with those of them whose product
-    has a market for the consumer's chain (the pin bypasses it)."""
-    counts = {"regional": 0, "fallback": 0, "plant": 0, "pinned": 0, "pinned_bypassing_a_market": 0}
+    has a market on the consumer's region chain (the build keeps the pin; an install for a region
+    lets it yield to that market) and those kept in every region (``regional.fixed``)."""
+    counts = {"regional": 0, "fallback": 0, "plant": 0, "pinned": 0, "pinned_bypassing_a_market": 0, "pinned_fixed": 0}
     for link in links:
         region = link.get("region")
         if not region:
             continue
         if link["kind"] == "pinned":
             counts["pinned"] += 1
+            counts["pinned_fixed"] += bool(region.get("fixed"))
             available = {code.rsplit(":", 1)[1] for code in region["markets"]}
-            if rg.resolve(available, region["requested"], hierarchy)[0]:
+            if rg.resolve(available, region["requested"], hierarchy, last=None)[0]:
                 counts["pinned_bypassing_a_market"] += 1
         elif region["used"] is None:
             counts["plant"] += 1
