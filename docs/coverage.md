@@ -293,6 +293,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 182 | `2-ethylhexyl-acrylate` | 2-Ethylhexyl acrylate (esterification of acrylic acid with 2-ethylhexanol) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | acrylate-esters-1 (T2) |
 | 183 | `polymethyl-methacrylate` | Poly(methyl methacrylate) moulding compound | polymers | n/a, to be sourced | low | - | - | 2 | pmma-1 (T2) |
 | 184 | `polybutadiene` | High-cis polybutadiene rubber (BR) | polymers | n/a, to be sourced | n/a | neodymium-solution, lithium-solution | - | 2 | polybutadiene-1 (T2) |
+| 185 | `ethylene-dichloride` | 1,2-Dichloroethane (ethylene dichloride, EDC), merchant plant | chlorinated-organics | n/a, to be sourced | low | - | vcm | 2 | ethylene-dichloride-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
