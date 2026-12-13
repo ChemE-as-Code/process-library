@@ -13,7 +13,8 @@ between oil and gas by energy (EIA production, or throughput for transport) and 
 volume: P(o) + T(o) in kg per m3. A consuming country c takes its domestic share s_d (EIA consumption
 less imports over consumption) at P(c) + T(c) and its imports at the mean of the origins' P + T plus its
 own transport T(c): the origins by Eurostat partner shares (EU members), else the pool of all
-exporters weighted by EIA exports (ASSUMED, no bilateral open data). EU is the consumption-weighted
+exporters weighted by EIA exports (ASSUMED, no bilateral open data); a hub that imports more than it
+produces (e.g. NL) is not an origin of its own, its share goes to the pool (ASSUMED). EU is the consumption-weighted
 mean of its listed members.
 
     python3 scripts/open_gas.py --library .            # write lci/open/natural-gas-country.yaml
@@ -127,7 +128,12 @@ class Model:
         self.int = {iso: producer_intensity(r, self.f) for iso, r in self.rows.items()}
         minimum = self.f["min_production_bcm"]
         self.sources = {iso for iso, r in self.rows.items() if r["gas_prod_bcm"] >= minimum}
-        self.exporters = {iso: r["gas_exp_bcm"] for iso, r in self.rows.items() if iso in self.sources and r["gas_exp_bcm"] > 0.5}
+        # hubs (imports above production, e.g. NL) re-export others' gas: not an origin of their own (ASSUMED)
+        self.exporters = {
+            iso: r["gas_exp_bcm"]
+            for iso, r in self.rows.items()
+            if iso in self.sources and r["gas_exp_bcm"] > 0.5 and r["gas_imp_bcm"] <= r["gas_prod_bcm"]
+        }
 
     def chain(self, iso: str) -> dict[str, float]:
         """P + T of an origin, per gas."""
@@ -154,7 +160,10 @@ class Model:
             if partner == "TOTAL" or tj <= 0:
                 continue
             origin = self.f["partners"].get(partner)
-            if origin and origin in self.sources and origin != iso:
+            # A hub that imports more than it produces (e.g. NL) re-exports others' gas: its own chain
+            # would stand for gas it did not produce, so its share goes to the pool (ASSUMED).
+            hub = origin in self.rows and self.rows[origin]["gas_imp_bcm"] > self.rows[origin]["gas_prod_bcm"]
+            if origin and origin in self.sources and origin != iso and not hub:
                 for g in mean:
                     mean[g] += tj / total * self.chain(origin)[g]
                 if tj / total >= 0.03:
