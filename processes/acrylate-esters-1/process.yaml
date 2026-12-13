@@ -60,11 +60,9 @@ chemistry:
     - {chemical: 2-ethylhexanol, role: feedstock, inventory_key: "feed:ALCH", note: "2-Ethylhexanol (2-ethylhexanol-1), the ethylhexyl case only"}
     - {chemical: 4-methoxyphenol, role: feedstock, inventory_key: "feed:MEHQF", note: "Process inhibitor (0.05 wt% of the acid) and product stabiliser (15 ppm), 0.30 g/kg of n-butyl acrylate"}
   outputs:
-    # The build takes the last chemical of a repeated key for every case dataset: n-butyl acrylate,
-    # the base case, stays last (DESIGN.md L-6).
-    - {chemical: methyl-acrylate, role: main-product, inventory_key: "product:PRODUCT", note: "Methyl acrylate, 99.995 wt% with 15 ppm MEHQ, the methyl case (6 642 kg/h)"}
-    - {chemical: ethyl-acrylate, role: main-product, inventory_key: "product:PRODUCT", note: "Ethyl acrylate, 99.994 wt% with 15 ppm MEHQ, the ethyl case (7 740 kg/h)"}
-    - {chemical: 2-ethylhexyl-acrylate, role: main-product, inventory_key: "product:PRODUCT", note: "2-Ethylhexyl acrylate, 99.95 wt% with 15 ppm MEHQ, the ethylhexyl case (14 235 kg/h)"}
+    - {chemical: methyl-acrylate, role: main-product, inventory_key: "product:PRODUCT", case: methyl, note: "Methyl acrylate, 99.995 wt% with 15 ppm MEHQ, the methyl case (6 642 kg/h)"}
+    - {chemical: ethyl-acrylate, role: main-product, inventory_key: "product:PRODUCT", case: ethyl, note: "Ethyl acrylate, 99.994 wt% with 15 ppm MEHQ, the ethyl case (7 740 kg/h)"}
+    - {chemical: 2-ethylhexyl-acrylate, role: main-product, inventory_key: "product:PRODUCT", case: ethylhexyl, note: "2-Ethylhexyl acrylate, 99.95 wt% with 15 ppm MEHQ, the ethylhexyl case (14 235 kg/h)"}
     - {chemical: n-butyl-acrylate, role: main-product, inventory_key: "product:PRODUCT", note: "n-Butyl acrylate, 99.99 wt% with 15 ppm MEHQ, to storage (the base case); methyl, ethyl and 2-ethylhexyl acrylate in their own cases (lca/datasets/)"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Bottoms of the alcohol recovery column, 0.14 kg/kg of n-butyl acrylate, with 0.04 wt% alcohol"}
     # The heavy ends (product:HEAVY, 0.014 kg/kg: dimer 82 mol %) have no registry slug; they go to

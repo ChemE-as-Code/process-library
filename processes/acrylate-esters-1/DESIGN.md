@@ -153,7 +153,10 @@ and ethylhexyl cases, from the propagated feed S3 with property surrogates for t
 DWSIM lacks (acrylates by the nearest esters of its database, 2-ethylhexanol by 1-octanol, the
 dimer by n-hexyl acetate, MEHQ by p-cresol); the script's liquid-heat-capacity value was 101.2,
 62.8, 74.5 and 163.7 kW (1 to 16 % higher, the surrogates' heat capacities against thermo's own
-data). scripts/ester_balance.py computes the other duties core does not give: the reboilers and condensers of the four
+data). The E-101 duty therefore rests on SURROGATE
+properties (no acrylate, 2-ethylhexyl acrylate or dimer is in DWSIM's compound database, and
+Peng-Robinson is not qualified for these liquids): it is a +/-15 % estimate, no better than the
+script's, and was replaced, not validated, by the simulation. scripts/ester_balance.py computes the other duties core does not give: the reboilers and condensers of the four
 columns (the latent heat of the overhead from thermo at the top temperature of each case,
 ASSUMED, reflux ratios 1, 3, 2, 0.5; the condenser to 313 K), the evaporator and the lumped
 pump and vacuum power (0.006 kWh/kg ester, ASSUMED order of magnitude). It reads the flows from
@@ -216,12 +219,11 @@ Assumptions: the biggest case of each item governs.
   interaction parameters). The excluded sections keep their propagated flows and their duties
   from the balance script. Candidate core improvements: a mixer with more inlets, liquid-phase
   conversion in the reactor, a reactor's empty vapour outlet in propagate.
-- L-6 The library's product naming is per exchange key, not per case: every case dataset
-  (`lca/datasets/`) carries `product:PRODUCT`, which process.yaml ties to n-butyl-acrylate, so the
-  methyl, ethyl and 2-ethylhexyl case datasets are exported with n-butyl acrylate as reference
-  product and chemical. The amounts are the case's own; a consumer of methyl, ethyl or
-  2-ethylhexyl acrylate cannot be linked by chemical until the build can name a case's product
-  (candidate library or core issue).
+- L-6 (resolved) The library named a product by exchange key, so the methyl, ethyl and
+  2-ethylhexyl case datasets would have been exported as n-butyl acrylate. Library ADR 0061 lets a
+  process.yaml flow carry `case:`: process.yaml gives `product:PRODUCT` its chemical per case, and
+  each `lca/datasets/` file names its own ester. The study's dataset (case butyl) stays the
+  default producer of n-butyl acrylate.
 
 ## Open inputs
 - Commercial ester specifications (water, acid, inhibitor) to compare with the model's purities.

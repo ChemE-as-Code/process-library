@@ -38,8 +38,8 @@ Headline numbers and their caveats:
 - Hazards: acrylates polymerise exothermically without inhibitor and oxygen; the esters are
   flammable and irritant, methyl acrylate the most volatile (not studied at this stage).
 - Cradle-to-gate LCI per kg of ester for each case (`lca/lca.yaml`, `lca/datasets/`); inputs are
-  linked to the library's producers. The methyl, ethyl and 2-ethylhexyl case datasets are exported
-  with n-butyl acrylate as the product's chemical (DESIGN.md L-6).
+  linked to the library's producers. Each case dataset names its own ester (process.yaml `case:`, library
+  ADR 0061, DESIGN.md L-6).
 
 | path | what |
 |---|---|

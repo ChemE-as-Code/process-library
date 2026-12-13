@@ -1262,6 +1262,10 @@ class Process:
     datasets: list[Dataset]
     chemicals: dict[str, str]  # inventory key -> chemical slug (process.yaml)
     grades: dict[str, str] = field(default_factory=dict)  # inventory key -> grade (registry.flow_grade)
+    # design case -> inventory key -> chemical slug / grade, from the process.yaml flows that name
+    # a `case` (ADR 0061): a design case's own dataset names its own product
+    case_chemicals: dict[str, dict[str, str]] = field(default_factory=dict)
+    case_grades: dict[str, dict[str, str]] = field(default_factory=dict)
 
 
 def _data_quality(path: Path, report: Report, where: str) -> dict | None:
@@ -1335,13 +1339,18 @@ def _discover(library: Path, report: Report, mappings: dict, public: bool = Fals
             continue
         study = _yaml(folder / "lca" / "lca.yaml") if (folder / "lca" / "lca.yaml").is_file() else None
         factors = _yaml(folder / "lca" / "factors.yaml") if (folder / "lca" / "factors.yaml").is_file() else None
-        chemicals, grades = {}, {}
+        chemicals, grades, case_chemicals, case_grades = {}, {}, {}, {}
         for group in ("inputs", "outputs", "utilities"):
             for item in (manifest.get("chemistry") or {}).get(group, []) or []:
                 if item.get("inventory_key"):
                     slug, grade, problem = reg.flow_grade(products, pid, item)
                     if problem:
                         report.error(str(manifest_path.relative_to(library)), f"chemistry.{group}: {problem}")
+                    if item.get("case"):
+                        case_chemicals.setdefault(item["case"], {})[item["inventory_key"]] = slug
+                        if grade:
+                            case_grades.setdefault(item["case"], {})[item["inventory_key"]] = grade
+                        continue
                     chemicals[item["inventory_key"]] = slug
                     if grade:
                         grades[item["inventory_key"]] = grade
@@ -1366,7 +1375,7 @@ def _discover(library: Path, report: Report, mappings: dict, public: bool = Fals
             except BuildError as failure:
                 report.errors.append(str(failure))
         if datasets:
-            processes.append(Process(pid, manifest, study, factors, datasets, chemicals, grades))
+            processes.append(Process(pid, manifest, study, factors, datasets, chemicals, grades, case_chemicals, case_grades))
     return processes
 
 
@@ -2317,6 +2326,14 @@ def grade_carrier(chemical: str | None, grade: str | None, graded: dict | None) 
     return carrier
 
 
+def flow_chemical(process: Process, case: str | None, key: str) -> tuple[str | None, str | None]:
+    """The chemical and grade of an inventory key: a design case's own (a process.yaml flow with
+    ``case:``, ADR 0061) where it names one, else the process's."""
+    if case and key in process.case_chemicals.get(case, {}):
+        return process.case_chemicals[case][key], process.case_grades.get(case, {}).get(key)
+    return process.chemicals.get(key), process.grades.get(key)
+
+
 def _product_rows(process: Process, dataset: Dataset, products: reg.Registry, all_products: bool = False) -> list[dict]:
     """One row per allocated product (with *all_products*, also those with a share of 0, for the
     multi-output formats). Its reference product is the registry grade's name when the flow has
@@ -2330,8 +2347,7 @@ def _product_rows(process: Process, dataset: Dataset, products: reg.Registry, al
     for exchange in dataset.data["exchanges"]:
         if exchange["type"] != "product" or (dataset.shares.get(exchange["key"], 0.0) <= 0 and not all_products):
             continue
-        chemical = process.chemicals.get(exchange["key"])
-        grade = process.grades.get(exchange["key"])
+        chemical, grade = flow_chemical(process, case, exchange["key"])
         title = exchange.get("title") or _name(exchange)
         name = (products.chemicals.get(chemical or "") or {}).get("name", chemical or "")
         graded = products.grade(chemical or "", grade)
@@ -2368,10 +2384,9 @@ def property_checks(process: Process, dataset: Dataset, products: reg.Registry, 
     ``lci/mappings.yaml`` gives the exchange a ``properties_reason``; then it is ``overridden``."""
     checks = []
     for exchange in dataset.data["exchanges"]:
-        chemical = process.chemicals.get(exchange["key"])
+        chemical, grade = flow_chemical(process, design_case(dataset), exchange["key"])
         if exchange["type"] != "product" or chemical not in products.chemicals:
             continue
-        grade = process.grades.get(exchange["key"])
         override = mappings["exchanges"].get(f"{process.pid}/{exchange['key']}") or mappings["exchanges"].get(exchange["key"]) or {}
         given = _properties(exchange, dataset.allocation)
         for name in sorted(reg.STUDY_PROPERTIES):
