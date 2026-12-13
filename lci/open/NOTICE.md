@@ -178,3 +178,24 @@ control device by Appendix B.2's method and normalised to the three biosphere3 s
   single figures with the table cited, as for `electricity.yaml`; not re-read against the PDF.
 - DESNZ and DEFRA, UK Government GHG Conversion Factors 2026, well-to-tank of fuel oil (id 11_101_1013_15_1),
   Open Government Licence v3.0, as for the other DESNZ figures above.
+
+## EU BREFs for large volume inorganic chemicals and for cement, lime and magnesium oxide (batch 4 of #1811)
+
+`inorganics-gases-fertilisers.yaml` uses single figures (raw material and energy consumption per tonne of
+product, with the table or section cited in each row) from:
+
+- European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large
+  Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF), Joint Research Centre, IPPC Bureau
+  (Tables 7.3, 8.12, 10.3 and 10.4).
+- European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large
+  Volume Inorganic Chemicals - Solids and Others industry (LVIC-S), Joint Research Centre, IPPC Bureau
+  (Tables 2.1, 5.10, 5.11, 6.6 to 6.8, 7.18, 7.34, 7.43, 7.55, 7.83, 7.85, 7.95 and Section 7.2.3.4).
+- Schorcht F., Kourti I., Scalet B.M., Roudier S., Delgado Sancho L. (2013), Best Available Techniques (BAT)
+  Reference Document for the Production of Cement, Lime and Magnesium Oxide, EUR 26129 EN, doi:10.2788/12850
+  (the energy demand and the Table 3.5 stoichiometry of magnesia).
+
+The documents state free re-use under Commission Decision 2011/833/EU with acknowledgement, except for
+third-party data. As for the Iron and Steel BREF above, each number is used as a single cited fact in our own
+form, none of the tables is copied, and the sums, mid-points and the conversion to kWh are our own calculation.
+The US Geological Survey Mineral Commodity Summaries 2025 (public domain) are named as context of the mined
+minerals; no figure is taken from them.
