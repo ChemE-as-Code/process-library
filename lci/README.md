@@ -412,7 +412,8 @@ refused); the default build does not change with anything below.
   - `metals-minerals.yaml`: platinum, rhodium, cobalt oxide and molybdenum trioxide (Nuss and
     Eckelman 2014, CC BY 4.0, climate change only), steel sections (iron-steel-1 plus hot rolling),
     stainless steel 18/8 (a stoichiometric estimate), crushed limestone (one quarry) and concrete
-    per m3 (cement-clinker-1, a stated mix design).
+    per m3 (cement-clinker-1, a stated mix design), bauxite delivered by sea (Lian et al. 2025, CC BY 4.0, mining
+    diesel and electricity; an ASSUMED haul on the bulk carrier of `freight-sea.yaml`, DESNZ 2026, OGL v3.0).
   Every background entry of `lci/mappings.yaml` has an open target; coke is a Tier-0 estimate until
   the Atlas has a coke oven process (#970).
 - **Site location.** Several activities may share an id, one per location, when an entry with

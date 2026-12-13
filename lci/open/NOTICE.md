@@ -1,6 +1,6 @@
 # Third-party data in lci/open
 
-`lorry.yaml`, `fuels-waste.yaml`, `coke.yaml` and the limestone diesel of `metals-minerals.yaml` use numbers from the UK Government GHG Conversion Factors for Company Reporting 2026
+`lorry.yaml`, `fuels-waste.yaml`, `coke.yaml`, `freight-sea.yaml`, the bauxite shipping of `metals-minerals.yaml` and the limestone diesel of `metals-minerals.yaml` use numbers from the UK Government GHG Conversion Factors for Company Reporting 2026
 (Department for Energy Security and Net Zero and Department for Environment, Food and Rural Affairs):
 https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026
 
@@ -21,3 +21,13 @@ Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthe
 e101298. https://doi.org/10.1371/journal.pone.0101298, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/). Changes: the figures are carried as one flow of fossil
 CO2 per kilogram, the oxides scaled by the metal's mass fraction; see each activity's `source`.
+
+## Lian et al. 2025
+
+The bauxite activity of `metals-minerals.yaml` uses two single figures (Table 2: diesel 1.86 kg and
+electricity 6.38 kWh per tonne of bauxite mined, global average) of:
+
+Lian X, Gao H, Shen L, Yu Y, Wang Y, Peng Z (2025), Life Cycle Assessment of Primary Aluminum Production.
+Processes 13(2): 419. https://doi.org/10.3390/pr13020419, licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Changes: the figures are per kg, diesel burned as fossil CO2
+with its supply chain added; see the activity's `source`.
