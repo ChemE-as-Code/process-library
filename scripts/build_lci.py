@@ -366,11 +366,15 @@ class BuildError(Exception):
 class GapError(BuildError):
     """An exchange without a technosphere mapping or a biosphere identity: a gap, which makes the
     process's LCI preliminary (reported, the exchange exported unlinked), in every process and
-    build (ADR 0022, ADR 0026). *link* is the link it lacks: ``technosphere`` or ``biosphere``."""
+    build (ADR 0022, ADR 0026). *link* is the link it lacks: ``technosphere`` or ``biosphere``.
+    *unmapped* says that nothing names the flow (no mapping, no flow identity), as opposed to a
+    link the build refuses (an output to a supply, a carrier outside its range): only the former
+    can be a declared zero (ADR 0053)."""
 
-    def __init__(self, message: str, link: str) -> None:
+    def __init__(self, message: str, link: str, unmapped: bool = False) -> None:
         super().__init__(message)
         self.link = link
+        self.unmapped = unmapped
 
 
 class OpenGap(GapError):
@@ -942,6 +946,14 @@ def _name(exchange: dict) -> str:
 #: ADR 0053: the provenances of an amount of exactly 0 that make it a declared zero (a flowsheet's
 #: result or a stated datum), not a placeholder
 DECLARED_ZERO_PROVENANCE = ("calculated", "given")
+#: ADR 0053: a zero whose dataset says the release exists but is not quantified (``link.missing``:
+#: "the CO that escapes is not estimated", "polymer dust ... not modelled") is a missing number, not a
+#: known zero: it stays a gap
+UNESTIMATED = re.compile(r"\bnot (?:estimated|modell?ed)\b", re.IGNORECASE)
+
+
+def _unestimated(exchange: dict) -> bool:
+    return bool(UNESTIMATED.search(str((exchange.get("link") or {}).get("missing") or "")))
 
 
 #: A receiving compartment as core's ``Elementary`` states it, by the first biosphere3 category
@@ -1728,7 +1740,7 @@ class Linker:
             self.refuse_range(tid, exchange, where)
             return self.link(tid, unit, where, exchange["key"])
         tried = ", ".join(x for x in (f"chemical {chemical!r}" if chemical else "", f"factor {factor!r}" if factor else "") if x) or "no chemical slug or factor id"
-        raise GapError(f"{where}: no mapping ({tried}); add it to lci/mappings.yaml technosphere or to the process's {PROCESS_MAPPINGS} exchanges", "technosphere")
+        raise GapError(f"{where}: no mapping ({tried}); add it to lci/mappings.yaml technosphere or to the process's {PROCESS_MAPPINGS} exchanges", "technosphere", unmapped=True)
 
     def content_problem(self, provider: dict, product: str, content: dict) -> str | None:
         """What is wrong with *content* (``{component, fraction}``) as a part of the Atlas product
@@ -1834,7 +1846,9 @@ class Linker:
             flow = link["biosphere"]
             return {"name": flow["name"], "categories": list(flow.get("categories") or []), "unit": BW_UNITS[unit], "amount factor": 1.0}
         component = _name(exchange)
-        stated_origin = (link.get("elementary") or {}).get("origin") or exchange.get("origin")
+        # the carbon origin (fossil, biogenic) is core's Elementary.origin; the exchange's own `origin` is
+        # where its number comes from (measured, simulated, literature), not the carbon's origin
+        stated_origin = (link.get("elementary") or {}).get("origin")
         origin = stated_origin or "fossil"
         compartment = _stated_compartment(exchange)
         cas = _cas(exchange.get("cas"))
@@ -1849,6 +1863,11 @@ class Linker:
                 raise BuildError(f"{where}: its override names biosphere entry {named!r}, of CAS {named_cas}, but the exchange is CAS {cas} (ADR 0053)")
             if named_origin and stated_origin and named_origin != stated_origin:
                 raise BuildError(f"{where}: its override names biosphere entry {named!r}, of origin {named_origin}, but the exchange states origin {stated_origin} (ADR 0053)")
+            if (entry["flow"]["categories"][0] == COMPARTMENT_CATEGORY["resource"]) != (exchange["type"] == "resource"):
+                raise BuildError(
+                    f"{where}: its override names biosphere entry {named!r}, a flow to {entry['flow']['categories'][0]}, for an exchange of type "
+                    f"{exchange['type']}: an emission takes a flow to air, water or soil, a resource a natural resource (ADR 0053)"
+                )
         else:
             candidates = [f"{component}/{origin}", component]
             if compartment and cas:
@@ -1871,6 +1890,7 @@ class Linker:
             raise GapError(
                 f"{where}: {exchange['type']} of {component} ({origin}) has no biosphere3 flow identity and is not in lci/mappings.yaml biosphere{looked}",
                 "biosphere",
+                unmapped=True,
             )
         if compartment and entry["flow"]["categories"][0] != COMPARTMENT_CATEGORY[compartment]:
             raise BuildError(
@@ -2722,7 +2742,7 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
                     kind, target = "technosphere", {"name": _name(exchange), "unit": BW_UNITS[exchange["unit"]], "_open_gap": failure}
                 except GapError as failure:
                     reason = str(failure).removeprefix(f"{dataset.path} {exchange['key']}: ")
-                    if float(exchange["amount"]) == 0.0 and exchange.get("provenance") in DECLARED_ZERO_PROVENANCE:
+                    if failure.unmapped and float(exchange["amount"]) == 0.0 and exchange.get("provenance") in DECLARED_ZERO_PROVENANCE and not _unestimated(exchange):
                         # ADR 0053: a declared zero is a known zero, not a missing contribution: not a gap, not
                         # exported (it would carry no amount), listed as an advisory. A zero assumed or estimated
                         # may be a placeholder (lime-1's refractory lining: "no amount sourced") and stays a gap

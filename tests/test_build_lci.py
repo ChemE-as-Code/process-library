@@ -746,6 +746,16 @@ def test_an_override_names_the_biosphere_entry(library: Path, tmp_path: Path) ->
     assert (xe["name"], xe["categories"]) == ("Xenon", "air")
 
 
+def test_the_data_origin_is_not_the_carbon_origin(library: Path, tmp_path: Path) -> None:
+    """An exchange's own `origin` says where its number comes from (core: measured, simulated, ...);
+    the carbon's origin is link.elementary.origin, fossil when not stated (ADR 0053)."""
+    _xenon(library, origin="simulated")
+    _biosphere(library, **{"air:7440-63-3/fossil": XENON_AIR})
+    _overrides(library, {"emission:XE": {"biosphere": "air:7440-63-3/fossil", "source": "test"}})
+    report, xe = _xe(library, tmp_path)
+    assert report.errors == [] and xe["name"] == "Xenon"
+
+
 def test_an_override_comes_before_the_component_entry(library: Path, tmp_path: Path) -> None:
     _xenon(library)
     _biosphere(library, XE={"flow": {"name": "Noble gas", "categories": ["air"]}, "source": "test"}, xenon=XENON_AIR)
@@ -760,11 +770,12 @@ def test_an_override_comes_before_the_component_entry(library: Path, tmp_path: P
         ({}, {}, {"emission:XE": {"biosphere": "air:7440-63-3", "source": "test"}}, "biosphere 'air:7440-63-3' is not an entry of lci/mappings.yaml biosphere"),
         ({}, {"air:79-10-7": XENON_AIR}, {"emission:XE": {"biosphere": "air:79-10-7", "source": "test"}}, "of CAS 79-10-7, but the exchange is CAS 7440-63-3"),
         ({"link": {"elementary": {"compartment": "water"}}}, {"air:7440-63-3": XENON_AIR}, {"emission:XE": {"biosphere": "air:7440-63-3", "source": "test"}}, "is a flow to air, but the exchange states compartment water"),
-        ({"origin": "biogenic"}, {"air:7440-63-3/fossil": XENON_AIR}, {"emission:XE": {"biosphere": "air:7440-63-3/fossil", "source": "test"}}, "of origin fossil, but the exchange states origin biogenic"),
+        ({"link": {"elementary": {"origin": "biogenic"}}}, {"air:7440-63-3/fossil": XENON_AIR}, {"emission:XE": {"biosphere": "air:7440-63-3/fossil", "source": "test"}}, "of origin fossil, but the exchange states origin biogenic"),
+        ({}, {"xenon-resource": {"flow": {"name": "Xenon", "categories": ["natural resource", "in air"]}, "source": "test"}}, {"emission:XE": {"biosphere": "xenon-resource", "source": "test"}}, "a flow to natural resource, for an exchange of type emission"),
         ({}, {"xenon": XENON_AIR}, {"feed:CATALYST": {"biosphere": "xenon", "source": "test"}}, "a biosphere override on an input"),
         ({"link": {"biosphere": {"name": "Xenon", "categories": ["air"]}}}, {"xenon": XENON_AIR}, {"emission:XE": {"biosphere": "xenon", "source": "test"}}, "the override cannot apply"),
     ],
-    ids=["unknown-entry", "other-cas", "other-compartment", "other-origin", "not-an-emission", "dataset-links-the-flow"],
+    ids=["unknown-entry", "other-cas", "other-compartment", "other-origin", "resource-for-emission", "not-an-emission", "dataset-links-the-flow"],
 )
 def test_a_biosphere_override_that_cannot_apply_fails(library: Path, tmp_path: Path, fields, entries, override, message) -> None:
     _xenon(library, **fields)
@@ -1262,3 +1273,31 @@ def test_a_zero_that_may_be_a_placeholder_stays_a_gap(library: Path, tmp_path: P
     _zeros(library, provenance)
     report = _build(library, tmp_path / "out")
     assert [g["key"] for g in report.gaps] == ["feed:CATALYST", "emission:XE"] and report.declared_zeros == []
+
+
+def test_a_zero_its_dataset_calls_not_estimated_stays_a_gap(library: Path, tmp_path: Path) -> None:
+    """A release the dataset names but does not quantify ("the CO that escapes is not estimated") is a
+    missing number, not a known zero (ADR 0053)."""
+    _zeros(library, "calculated")
+    path = library / AMMONIA
+    data = yaml.safe_load(path.read_text())
+    xe = next(e for e in data["exchanges"] if e["key"] == "emission:XE")
+    xe["link"] = {**(xe.get("link") or {}), "missing": "not a flow: 0 kg in the vent (template); the xenon that escapes is not estimated"}
+    path.write_text(yaml.safe_dump(data, sort_keys=False))
+    report = _build(library, tmp_path / "out")
+    assert [g["key"] for g in report.gaps] == ["emission:XE"]
+    assert [z["key"] for z in report.declared_zeros] == ["feed:CATALYST"]
+
+
+def test_a_zero_output_to_a_supply_stays_a_gap(library: Path, tmp_path: Path) -> None:
+    """Only a flow nothing names can be a declared zero; a link the build refuses (an output to a
+    supply, #596) stays a gap at amount 0 too, with its own reason (ADR 0053)."""
+    path = library / AMMONIA
+    data = yaml.safe_load(path.read_text())
+    data["exchanges"].append({"key": "output:nitrogen", "title": "Nitrogen purge", "type": "output", "amount": 0.0, "unit": "kg",
+                              "provenance": "calculated", "link": {"chemical": "nitrogen"}})
+    path.write_text(yaml.safe_dump(data, sort_keys=False))
+    report = _build(library, tmp_path / "out")
+    gap = next(g for g in report.gaps if g["key"] == "output:nitrogen")
+    assert "whose mapping is a supply" in gap["reason"]
+    assert "output:nitrogen" not in [z["key"] for z in report.declared_zeros]

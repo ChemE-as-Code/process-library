@@ -37,7 +37,10 @@ The exchange carries its own identity: core writes its `cas` (1018 of the 1078 e
 resources on 2026-12-13) and, when the study states the receiving compartment, `link.elementary`
 (`compartment`, default air; `subcompartment`; `origin`). Core identifies a flow by exactly that
 triple (`domains/assessment/lca/elementary.py`), and it never guesses a compartment: an emission
-without `elementary` has none ("a drain is water, a vent is air").
+without `elementary` has none ("a drain is water, a vent is air"). The carbon origin (fossil,
+biogenic) is `link.elementary.origin` only, fossil when not stated; the exchange's own `origin`
+field is where its number comes from (measured, simulated, literature) and is never read as the
+carbon's origin (amended 2026-12-13, after review).
 
 Options considered:
 
@@ -104,7 +107,14 @@ Options considered:
   a gap"; it does not fail `--strict`) and a summary line, and does not count it in the gap totals,
   `lci/gaps.json`, `atlas gaps` or `preliminary`. A zero of another provenance (`assumed`,
   `estimated`, or none stated, core's default being assumed) may be a placeholder and stays a gap:
-  lime-1's `consumable:refractory-lining` is 0 because "no amount sourced". The rule sits in the
+  lime-1's `consumable:refractory-lining` is 0 because "no amount sourced". A zero whose dataset
+  says the release exists but is not quantified (`link.missing` says it is "not estimated" or "not
+  modelled": aluminium-1's escaping CO, polymer dust of pet-1 and polyethylene-1) is a missing
+  number, not a known zero, and stays a gap too (8 exchanges on 2026-12-13). Only a flow nothing
+  names (no mapping, no flow identity: `GapError.unmapped`) can be a declared zero; a link the
+  build refuses (an output to a supply, ADR 0042; a carrier outside its range, ADR 0048) stays a
+  gap at amount 0 with its own reason. An override naming a `natural resource` entry for an
+  emission, or another entry for a resource, is refused. The rule sits in the
   one handler of `GapError` in `build_activities`, which serves an emission or resource without a
   flow identity and a technosphere exchange without a mapping alike; the semantics are the same
   (an amount of 0 contributes nothing whatever it would link to), so both are handled. Not
