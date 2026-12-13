@@ -164,12 +164,15 @@ def test_both_skids_are_in_the_workbook_with_their_dataset_amounts(skids_build) 
         # the KOH and the CO2 link to their (unchecked) background names; the parts are gaps
         assert {"feed:KOH-FILL", "feed:KOH-DOSE", "feed:CO2", "feed:POWER", "emission:CO2"} <= set(exported)
     assert acts[f"{SKIDS}:{datasets['B']['id']}:product:CO"]["name"].endswith(", case skid-b")
-    # the replaced stack parts have no mapping: exported unlinked, listed as gaps (ADR 0026)
+    # the replaced stack parts are mapped (wave 7A, #309): exported, linked, and no longer gaps (ADR 0026)
     gaps = json.loads((out / "lci" / "gaps.json").read_text())
-    assert SKIDS in gaps["preliminary"]
-    keys = {(g["dataset"], g["key"]) for g in gaps["processes"][SKIDS]}
+    assert SKIDS not in gaps["preliminary"]
+    keys = {(g["dataset"], g["key"]) for g in gaps["processes"].get(SKIDS, [])}
     for ds in datasets.values():
-        assert {(ds["id"], "consumable:membrane-bpm"), (ds["id"], "consumable:anode-ni-foam")} <= keys
+        assert not {(ds["id"], "consumable:membrane-bpm"), (ds["id"], "consumable:anode-ni-foam")} & keys
+        code = f"{SKIDS}:{ds['id']}:product:CO"
+        parts = {e["atlas key"] for e in acts[code]["exchanges"] if e.get("type") != "production"}
+        assert {"consumable:membrane-bpm", "consumable:anode-ni-foam"} <= parts
 
 
 def test_both_skids_are_in_the_jsonld_package_with_their_dataset_amounts(skids_build) -> None:

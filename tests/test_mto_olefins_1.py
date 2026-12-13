@@ -175,7 +175,9 @@ def test_every_heat_stream_has_a_duty_with_its_provenance(sheet):
 def test_the_lci_links_methanol_and_counts_the_regenerator_co2(streams, materials):
     mappings = _load("lca/mappings.yaml")["exchanges"]
     assert mappings["feed:MEOH"]["dataset"]["path"] == "processes/methanol-1/lca/dataset.yaml"
-    assert "feed:CAUSTIC" not in mappings
+    # the 10 wt% caustic is counted by mass of the solution, not linked kg for kg to chlor-alkali-1 (50 wt%)
+    assert mappings["feed:CAUSTIC"]["use"] == "sodium-hydroxide-10"
+    assert "dataset" not in mappings["feed:CAUSTIC"]
     dataset = _load("lca/dataset.yaml")
     co2 = next(x for x in dataset["exchanges"] if x["key"] == "emission:CO2")
     coke = _kmol(streams["S7"], materials)["COKE"] if streams["S7"]["composition"]["basis"] == "mole_fraction" else None
