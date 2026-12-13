@@ -1,6 +1,6 @@
 # Third-party data in lci/open
 
-`lorry.yaml`, `fuels-waste.yaml`, `coke.yaml`, `freight-sea.yaml`, `steel-feeds.yaml`, the bauxite shipping of `metals-minerals.yaml` and the limestone diesel of `metals-minerals.yaml` use numbers from the UK Government GHG Conversion Factors for Company Reporting 2026
+`lorry.yaml`, `fuels-waste.yaml`, `coke.yaml`, `freight-sea.yaml`, `steel-feeds.yaml`, `chemicals-feeds-c2.yaml` (supply chains of butane, propane, petroleum coke and wood chips; landfill of char; anaerobic digestion), the bauxite shipping of `metals-minerals.yaml` and the limestone diesel of `metals-minerals.yaml` use numbers from the UK Government GHG Conversion Factors for Company Reporting 2026
 (Department for Energy Security and Net Zero and Department for Environment, Food and Rural Affairs):
 https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026
 

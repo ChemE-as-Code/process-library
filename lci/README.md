@@ -426,6 +426,12 @@ refused); the default build does not change with anything below.
     `cited-facts`; energy-allocated against the by-products coke oven gas, tar and benzole);
   - `chemicals-tier0.yaml`: Tier-0 route estimates from library products (KOH, R134a, rock salt and
     brine, liquid CO2, ferric chloride, sodium sulfite, SO3, zeolite adsorbent), the library's own work;
+  - `chemicals-feeds-c2.yaml`: chemical feeds that were mapping gaps, group C2 (#309): Tier-0 route
+    estimates from library products (NMP, linear paraffins, P2O5, PVA, potassium metal, prebaked anode,
+    titanium slag, thiocyanate, thiosulfate, sulfolane, tert-butyl chloride, tetrachloroethylene, DABCO,
+    trioctylamine, oleum, quartz, sylvinite, a generic specialty-reagent proxy), DESNZ 2026 (OGL v3.0)
+    supply chains of n-butane, propane, petroleum coke and wood chips, and treatment of the residues
+    potash tailings and brine, char, sugar residue, glycol residue and a nitrous off-gas;
   - `metals-minerals.yaml`: platinum, rhodium, cobalt oxide and molybdenum trioxide (Nuss and
     Eckelman 2014, CC BY 4.0, climate change only), steel sections (iron-steel-1 plus hot rolling),
     stainless steel 18/8 (a stoichiometric estimate), crushed limestone (one quarry) and concrete

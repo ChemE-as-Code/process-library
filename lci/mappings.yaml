@@ -788,6 +788,468 @@ technosphere:
       Landfill of a mineral, non-hazardous solid waste (a treatment activity, production -1):
       chlor-alkali-1's brine filtration sludge (CaCO3, Mg(OH)2, insolubles, entrained brine).
       ASSUMED inert; a sludge with leachable brine may need a residual-material landfill instead.
+  # --- chemical feeds (#309, group C2) ---------------------------------------------------------
+  # Chemical feeds and residues that were gaps: each has its `open:` target (ADR 0052): an Atlas product, a Tier-0
+  # estimate or a DESNZ 2026 factor of lci/open/chemicals-feeds-c2.yaml. The default-build names are plausible and
+  # not checked (no licensed copy). Outputs (wastes) are treatment entries.
+  n-butane:
+    activity: {name: "market for butane", reference_product: "butane", unit: kilogram, location: GLO}
+    open:
+      activity: n-butane-supply
+      source: >-
+        The open profile (ADR 0052): the DESNZ 2026 well-to-tank of butane per kg (OGL v3.0), 344.30947 kg
+        CO2e per tonne (id 11_100_1000_15_1), carried as fossil CO2; the carbon content is the user's
+        (lci/open/chemicals-feeds-c2.yaml, #309).
+    source: >-
+      Liquefied n-butane (maleic-anhydride-1 feed:BUTF) bought as a feed; the supply chain only.
+    notes: "not checked: no ecoinvent licence"
+  propane:
+    activity: {name: "market for propane", reference_product: "propane", unit: kilogram, location: GLO}
+    open:
+      activity: propane-supply
+      source: >-
+        The open profile (ADR 0052): the DESNZ 2026 well-to-tank of propane per kg (OGL v3.0), 352.67018 kg
+        CO2e per tonne (id 11_100_1007_15_1), carried as fossil CO2; the carbon content is the user's
+        (lci/open/chemicals-feeds-c2.yaml, #309).
+    source: >-
+      Propane (propylene-pdh-1 feed:propane, nitromethane-1 feed:C3) bought as a feed; the supply chain
+      only.
+    notes: "not checked: no ecoinvent licence"
+  petroleum-coke:
+    activity: {name: "market for petroleum coke", reference_product: "petroleum coke", unit: kilogram, location: GLO}
+    open:
+      activity: petroleum-coke-supply
+      source: >-
+        The open profile (ADR 0052): the DESNZ 2026 well-to-tank of petroleum coke per kg (OGL v3.0),
+        402.62468 kg CO2e per tonne (id 11_102_1029_15_1), carried as fossil CO2; the carbon content is the
+        user's (lci/open/chemicals-feeds-c2.yaml, #309).
+    source: >-
+      Petroleum coke (titanium-dioxide-1 feed:COKE, silicon-carbide-1 feed:COKE) bought as a feed; the
+      supply chain only.
+    notes: "not checked: no ecoinvent licence"
+  wood-chips:
+    activity: {name: "market for wood chips, wet, measured as dry mass", reference_product: "wood chips, wet, measured as dry mass", unit: kilogram, location: RER}
+    open:
+      activity: wood-chips-supply
+      source: >-
+        The open profile (ADR 0052): the DESNZ 2026 well-to-tank of wood chips per kg (OGL v3.0), 30.4 kg
+        CO2e per tonne (id 12_901_1044_15_1), carried as fossil CO2; the carbon content is the user's
+        (lci/open/chemicals-feeds-c2.yaml, #309).
+    source: >-
+      Wood chips as delivered (kraft-pulp-1 feed:CHIPS 50 % moisture, silicon-metal-1 feed:WOOD 45 %
+      water) bought as a feed; the supply chain only.
+    notes: "not checked: no ecoinvent licence"
+  pyrolysis-char:
+    activity: {name: "treatment of char, sanitary landfill", reference_product: "char, for final disposal", unit: kilogram, location: RoW}
+    open:
+      activity: pyrolysis-char-landfill
+      source: >-
+        The open profile (ADR 0052): the DESNZ 2026 (OGL v3.0) landfill factor of average plastics, 9.00687
+        kg CO2e per tonne (id 20_505_5383_15_1), carried as fossil CO2 (lci/open/chemicals-feeds-c2.yaml,
+        #309). ASSUMED that the char is stable in landfill; its treatment is a reported gap of plastic-
+        pyrolysis-1.
+    treatment: true
+    source: >-
+      Landfill of the char (with the bales' inerts, 2.9 % of the dry feed) of plastic-pyrolysis-1
+      (product:CHAR), a waste output: a treatment activity, production -1.
+    notes: "not checked: no ecoinvent licence"
+  sugar-residue:
+    activity: {name: "treatment of biowaste, anaerobic digestion", reference_product: "biowaste, for anaerobic digestion", unit: kilogram, location: RoW}
+    open:
+      activity: organic-residue-anaerobic-digestion
+      source: >-
+        The open profile (ADR 0052): the DESNZ 2026 (OGL v3.0) anaerobic-digestion factor of food and drink
+        waste, 9.00687 kg CO2e per tonne (id 20_507_5293_15_1), carried as fossil CO2 (lci/open/chemicals-
+        feeds-c2.yaml, #309); ASSUMED digestible, no biogas credit.
+    treatment: true
+    source: >-
+      Anaerobic digestion of the ester column residue (82 wt% residual glucose) of lactic-acid-1
+      (product:RES), a waste output: a treatment activity, production -1.
+    notes: "not checked: no ecoinvent licence"
+  potash-tailings:
+    activity: {name: "market for inert waste, for final disposal", reference_product: "inert waste, for final disposal", unit: kilogram, location: RoW}
+    open:
+      activity: inert-waste-landfill
+      source: >-
+        The open profile (ADR 0052): the disposal factor of inert mineral waste in landfill (lci/open/fuels-
+        waste.yaml, DESNZ 2026, OGL v3.0), 1.27043 kg CO2e per tonne, as the entry inert-waste-landfill.
+        ASSUMED a stand-in for the placing of salt tailings on a pile and as backfill: transport and site
+        operation, no leachate or brine emission (#309).
+    treatment: true
+    source: >-
+      Salt tailings (71 wt% halite, anhydrite, insolubles, 10 wt% brine; 3.155 kg per kg MOP) of
+      potassium-chloride-1 to the pile and backfill (product:TAIL), a waste output: a treatment activity,
+      production -1.
+    notes: "not checked: no ecoinvent licence"
+  potash-brine-purge:
+    activity: {name: "treatment of waste brine, deep well injection", reference_product: "waste brine, for deep-well injection", unit: kilogram, location: RoW}
+    open:
+      activity: potash-brine-deep-well-injection
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of deep-well injection: the pump electricity of an
+        ASSUMED 10 MPa pressure rise (lci/open/chemicals-feeds-c2.yaml, #309).
+    treatment: true
+    source: >-
+      Brine purge (10.7 wt% KCl, 20.3 wt% NaCl, 0.126 kg per kg MOP) of potassium-chloride-1 to deep-well
+      injection (product:BRINE), a waste output: a treatment activity, production -1.
+    notes: "not checked: no ecoinvent licence"
+  tripropylene-glycol:
+    activity: {name: "treatment of hazardous waste, hazardous waste incineration", reference_product: "hazardous waste, for incineration", unit: kilogram, location: RoW}
+    open:
+      activity: glycol-residue-incineration
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate: the fossil carbon of tripropylene glycol (C9H20O4)
+        burnt to CO2, 2.06 kg per kg; no support fuel or heat credit (lci/open/chemicals-feeds-c2.yaml,
+        #309).
+    treatment: true
+    source: >-
+      Heavy glycols residue (5 % of the TPG lump with the heavier glycols, 0.28 g per kg MPG) of
+      propylene-glycol-1 to incineration (product:RES), a waste output: a treatment activity, production
+      -1. The co-product TPG (product:TPGP) is a product, not this.
+    notes: "not checked: no ecoinvent licence"
+  nitric-oxide:
+    activity: {name: "treatment of waste gas, nitrogen oxides, selective catalytic reduction", reference_product: "waste gas, nitrogen oxides, for treatment", unit: kilogram, location: RoW}
+    open:
+      activity: nitrous-offgas-scr
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate: SCR of the nitrous gases with ammonia (0.539 kg NH3
+        per kg off-gas, stoichiometric, ASSUMED) and burning of the benzene (lci/open/chemicals-
+        feeds-c2.yaml, #309).
+    treatment: true
+    source: >-
+      Separator off-gas (0.23 g per kg of nitrobenzene; nitrous gases modelled as NO with 5 wt% benzene)
+      of nitrobenzene-1 to the waste-gas treatment (product:OFFG), a waste output: a treatment activity,
+      production -1.
+    notes: "not checked: no ecoinvent licence"
+  propylene:
+    activity: {name: "market for propylene", reference_product: "propylene", unit: kilogram, location: GLO}
+    open:
+      atlas: propylene
+      source: >-
+        The open profile (ADR 0052): the Atlas market of propylene (markets/propylene.yaml: propane
+        dehydrogenation propylene-pdh-1 and methanol-to-olefins mto-olefins-1 by route share), polymer and
+        chemical grades taken as one by mass (the registry has no grades for propylene; the 0.4 to 5 mol%
+        propane of the consumers' grades is within a screening result). Shares of the market that no Atlas
+        route covers (steam cracker, refinery) are gaps of the market (#309).
+    source: >-
+      Propylene (cumene-1 feed:PRF, chemical grade 95 mol%), counted by mass of the stream; the other
+      propylene consumers link propylene-pdh-1 directly.
+    notes: "not checked: no ecoinvent licence"
+  naphtha:
+    activity: {name: "market for naphtha", reference_product: "naphtha", unit: kilogram, location: RER}
+    open:
+      atlas: naphtha
+      source: >-
+        The open profile (ADR 0052): refinery-distillation-1's stabilised full-range naphtha (C5 to 180
+        degC, untreated; no Atlas market of naphtha exists, so its plant, chosen by the build). Does not fit
+        completely: catalytic-reforming-1 takes hydrotreated heavy naphtha, whose naphtha hydrotreater
+        (hydrogen, heat) is not counted, and the full-range cut has a lighter lump composition (#309).
+    source: >-
+      Hydrotreated heavy naphtha (catalytic-reforming-1 feed:NAP, 1.135 kg per kg reformate), counted by
+      mass.
+    notes: "not checked: no ecoinvent licence"
+  nitric-acid:
+    activity: {name: "market for nitric acid, without water, in 50% solution state", reference_product: "nitric acid, without water, in 50% solution state", unit: kilogram, location: RER}
+    open:
+      atlas: nitric-acid
+      source: >-
+        The open profile (ADR 0052): nitric-acid-1's weak nitric acid (60 wt% HNO3 in water, per kg of
+        solution) as the Atlas plant of nitric acid (no market exists), counted by mass of the solution as
+        the consumers state it; hydrogen-peroxide-1's 100 % basis exchange is pinned with a content in its
+        own lca/mappings.yaml (#309).
+    source: >-
+      Nitric acid, 60 wt% solution, as the library's consumers state it (the background default counts
+      HNO3 without water: a basis to check in a recorded check).
+    notes: "not checked: no ecoinvent licence"
+  salicylic-acid:
+    activity: {name: "market for salicylic acid", reference_product: "salicylic acid", unit: kilogram, location: GLO}
+    open:
+      atlas: salicylic-acid
+      source: >-
+        The open profile (ADR 0052): salicylic-acid-1's dried salicylic acid (Kolbe-Schmitt, 99.7 wt%), per
+        kg (#309).
+    source: >-
+      Salicylic acid (acetylsalicylic-acid-1 feed:SAF), by mass.
+    notes: "not checked: no ecoinvent licence"
+  tromethamine:
+    activity: {name: "market for tris(hydroxymethyl)aminomethane", reference_product: "tris(hydroxymethyl)aminomethane", unit: kilogram, location: GLO}
+    open:
+      atlas: tromethamine
+      source: >-
+        The open profile (ADR 0052): tris-1's tris base crystals (99.6 wt%), per kg (#309).
+    source: >-
+      Tromethamine (tris base) of the monoclonal-antibody-1 buffers, by mass.
+    notes: "not checked: no ecoinvent licence"
+  n-paraffins-c10-c13:
+    activity: {name: "market for paraffin", reference_product: "paraffin", unit: kilogram, location: GLO}
+    open:
+      activity: n-paraffins-c10-c13-from-kerosene-adsorption
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate: refinery-distillation-1's kerosene by adsorption (mass
+        allocation, ASSUMED energy), lci/open/chemicals-feeds-c2.yaml (#309).
+    source: >-
+      Purchased linear paraffins C10-C13, modelled as n-dodecane (linear-alkylbenzene-1 feed:PAR, 0.784 kg
+      per kg LAB).
+    notes: "not checked: no ecoinvent licence"
+  n-methyl-2-pyrrolidone:
+    activity: {name: "market for N-methyl-2-pyrrolidone", reference_product: "N-methyl-2-pyrrolidone", unit: kilogram, location: GLO}
+    open:
+      activity: nmp-from-butanediol-methylamine
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate from the library's 1,4-butanediol-1 and methylamines-1
+        products, lci/open/chemicals-feeds-c2.yaml (#309).
+    source: >-
+      NMP solvent make-up (butadiene-1 feed:NMPM, acetylene-1 feed:NMP).
+    notes: "not checked: no ecoinvent licence"
+  oleum:
+    activity: {name: "market for sulfuric acid", reference_product: "sulfuric acid", unit: kilogram, location: RER}
+    open:
+      activity: oleum-32-from-so3-and-sulfuric-acid
+      source: >-
+        The open profile (ADR 0052): Tier-0 mix of SO3 (contact process, open) and the Atlas sulfuric acid
+        to 32 wt% free SO3, lci/open/chemicals-feeds-c2.yaml (#309).
+    source: >-
+      Oleum 32 wt% SO3 (caprolactam-1 feed:OLEF, 1.267 kg per kg oxime melt). The default build links
+      sulfuric acid, which has no free SO3: it understates the SO3 share's burden.
+    notes: "not checked: no ecoinvent licence"
+  phosphorus-pentoxide:
+    activity: {name: "market for phosphorus pentoxide", reference_product: "phosphorus pentoxide", unit: kilogram, location: GLO}
+    open:
+      activity: phosphorus-pentoxide-as-p2o5-of-wet-process-acid
+      source: >-
+        The open profile (ADR 0052): Tier-0 lower bound: the P2O5 content of phosphoric-acid-1's merchant
+        acid (the thermal furnace route is not modelled), lci/open/chemicals-feeds-c2.yaml (#309).
+    source: >-
+      Phosphorus pentoxide counted as P2O5 (cocarboxylase-1 feed:P2O5F, 3.48 kg per kg).
+    notes: "not checked: no ecoinvent licence"
+  polyvinyl-alcohol:
+    activity: {name: "market for polyvinyl alcohol", reference_product: "polyvinyl alcohol", unit: kilogram, location: GLO}
+    open:
+      activity: polyvinyl-alcohol-from-vinyl-acetate
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate from the library's vinyl-acetate-1 and methanol-1
+        products, lci/open/chemicals-feeds-c2.yaml (#309).
+    source: >-
+      Suspending agents of pvc-1 (partially hydrolysed polyvinyl alcohols and a cellulose ether, lumped,
+      0.53 g per kg PVC), counted as polyvinyl alcohol.
+    notes: "not checked: no ecoinvent licence"
+  potassium:
+    activity: {name: "market for potassium", reference_product: "potassium", unit: kilogram, location: GLO}
+    open:
+      activity: potassium-metal-from-kcl-and-sodium
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate: KCl (potassium-chloride-1) reduced with sodium made by
+        NaCl electrolysis (ASSUMED 10 kWh/kg Na), lci/open/chemicals-feeds-c2.yaml (#309).
+    source: >-
+      Technical potassium metal (potassium-tert-butoxide-1 feed:K, 0.348 kg per kg).
+    notes: "not checked: no ecoinvent licence"
+  prebaked-anode:
+    activity: {name: "market for anode, for aluminium electrolysis", reference_product: "anode, for aluminium electrolysis", unit: kilogram, location: GLO}
+    open:
+      activity: prebaked-anode-from-coke-and-pitch
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate: green petroleum coke (DESNZ well-to-tank) and pitch
+        (hard coal as stand-in) with ASSUMED yields, baking fuel and the CO2 of the volatiles,
+        lci/open/chemicals-feeds-c2.yaml (#309).
+    source: >-
+      Prebaked carbon anode (aluminium-1 feed:ANODE, 0.437 kg per kg aluminium; the anode plant is outside
+      the boundary).
+    notes: "not checked: no ecoinvent licence"
+  silicon-dioxide:
+    activity: {name: "market for silica sand", reference_product: "silica sand", unit: kilogram, location: GLO}
+    open:
+      activity: silica-quartz-quarrying-crushing
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate: ASSUMED 0.03 kWh/kg of quarry and crusher electricity,
+        lci/open/chemicals-feeds-c2.yaml (#309). Quartz lump (silicon-metal-1 feed:QTZ) and sand (silicon-
+        carbide-1) are taken alike.
+    source: >-
+      Lump quartz (silicon-metal-1 feed:QTZ, 99.5 wt% SiO2) and silica sand (silicon-carbide-1), counted
+      by mass. The by-product sand output of npk-fertilizers-1 is burden-free (cut-off).
+    notes: "not checked: no ecoinvent licence"
+  sodium-dihydrogen-phosphate:
+    activity: {name: "market for chemical, inorganic", reference_product: "chemical, inorganic", unit: kilogram, location: GLO}
+    open:
+      activity: sodium-dihydrogen-phosphate-from-phosphoric-acid-soda-ash
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of a technical grade from the library's phosphoric-
+        acid-1 and the Atlas soda ash, lci/open/chemicals-feeds-c2.yaml (#309); the biopharmaceutical
+        purification is not counted.
+    source: >-
+      Sodium dihydrogen phosphate of the protein A buffer (monoclonal-antibody-1 feed:NAPHOSF, 5.81 kg per
+      batch). The default is the generic inorganic chemical of the background.
+    notes: "not checked: no ecoinvent licence"
+  sodium-thiocyanate:
+    activity: {name: "market for chemical, inorganic", reference_product: "chemical, inorganic", unit: kilogram, location: GLO}
+    open:
+      activity: sodium-thiocyanate-from-sodium-cyanide-and-sulfur
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate from the library's sodium-cyanide-1 and sulfur-
+        recovery-1 products, lci/open/chemicals-feeds-c2.yaml (#309).
+    source: >-
+      Sodium thiocyanate, 0.8 mol% on the halide (tert-butyldimethylsilyl-chloride-1, 5.7 g per kg TBSCl).
+      The default is the generic inorganic chemical of the background.
+    notes: "not checked: no ecoinvent licence"
+  sodium-thiosulfate:
+    activity: {name: "market for chemical, inorganic", reference_product: "chemical, inorganic", unit: kilogram, location: GLO}
+    open:
+      activity: sodium-thiosulfate-from-sulfite-and-sulfur
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate from the open sodium sulfite and the library's sulfur,
+        per kg of Na2S2O3, lci/open/chemicals-feeds-c2.yaml (#309). Basis: the salt, not the 5 wt% solution
+        that iodomethane-1 counts (the consumer's amount is then 20 times too high until a 0.05 content is
+        applied to its exchange).
+    source: >-
+      Sodium thiosulfate counted as the salt (iodomethane-1 feed:THIO is a 5 wt% solution, 0.224 kg per
+      kg, ASSUMED). The default is the generic inorganic chemical of the background.
+    notes: "not checked: no ecoinvent licence"
+  sulfolane:
+    activity: {name: "market for chemical, organic", reference_product: "chemical, organic", unit: kilogram, location: GLO}
+    open:
+      activity: sulfolane-from-butadiene-sulfur-dioxide
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate from the library's butadiene-1 and sulfur-recovery-1
+        products, hydrogen and ASSUMED energy, lci/open/chemicals-feeds-c2.yaml (#309).
+    source: >-
+      Sulfolane make-up (btx-1 feed:SLF, 0.033 kg per t of aromatics, well under 1 % of the product). The
+      default is the generic organic chemical of the background.
+    notes: "not checked: no ecoinvent licence"
+  sylvinite:
+    activity: {name: "market for sylvinite, ore", reference_product: "sylvinite, ore", unit: kilogram, location: GLO}
+    open:
+      activity: sylvinite-ore-mining
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate: ASSUMED 0.04 kWh/kg of mine electricity,
+        lci/open/chemicals-feeds-c2.yaml (#309).
+    source: >-
+      Crushed sylvinite ore (potassium-chloride-1 feed:ORE, 27.3 wt% KCl, 3.996 kg per kg product).
+    notes: "not checked: no ecoinvent licence"
+  tert-butyl-chloride:
+    activity: {name: "market for chemical, organic", reference_product: "chemical, organic", unit: kilogram, location: GLO}
+    open:
+      activity: tert-butyl-chloride-from-tert-butanol-hcl
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate from the library's tert-butanol-1 and hydrogen-
+        chloride-1 products, lci/open/chemicals-feeds-c2.yaml (#309).
+    source: >-
+      tert-Butyl chloride, merchant (tert-butyldimethylsilyl-chloride-1 feed:TBUCLF, 0.819 kg per kg
+      TBSCl). The default is the generic organic chemical of the background.
+    notes: "not checked: no ecoinvent licence"
+  tetrachloroethylene:
+    activity: {name: "market for tetrachloroethylene", reference_product: "tetrachloroethylene", unit: kilogram, location: GLO}
+    open:
+      activity: tetrachloroethylene-from-ethylene-chlorine
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate from the library's ethylene-1 and chlor-alkali-1
+        products, lci/open/chemicals-feeds-c2.yaml (#309).
+    source: >-
+      Chloriding agent of catalytic-reforming-1 (feed:PCE, ASSUMED 1.75 g per t of naphtha).
+    notes: "not checked: no ecoinvent licence"
+  ilmenite-ore:
+    activity: {name: "market for ilmenite, 54% titanium dioxide", reference_product: "ilmenite, 54% titanium dioxide", unit: kilogram, location: GLO}
+    open:
+      activity: ilmenite-ore-mining
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate: ASSUMED 0.03 kWh/kg of mining and concentration
+        electricity, lci/open/chemicals-feeds-c2.yaml (#309). Used by the titanium-feedstock estimate; no
+        library process takes it.
+    source: >-
+      Ilmenite ore (about 50 wt% TiO2), the input of the titanium-feedstock open estimate only.
+    notes: "not checked: no ecoinvent licence"
+  titanium-feedstock:
+    activity: {name: "market for titanium dioxide, feedstock (slag, synthetic rutile)", reference_product: "titanium dioxide, feedstock (slag, synthetic rutile)", unit: kilogram, location: GLO}
+    open:
+      activity: titanium-slag-from-ilmenite-electric-smelting
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate: ilmenite (ASSUMED composition, mined with ASSUMED
+        electricity) smelted to an 88 wt% TiO2 slag with coal and ASSUMED 2 kWh/kg furnace electricity,
+        lci/open/chemicals-feeds-c2.yaml (#309). The synthetic-rutile share of the blend is not modelled.
+    source: >-
+      Slag and synthetic rutile blend, 88 wt% TiO2 (titanium-dioxide-1 feed:ORE, 1.214 kg per kg TiO2).
+    notes: "not checked: no ecoinvent licence"
+  triethylenediamine:
+    activity: {name: "market for chemical, organic", reference_product: "chemical, organic", unit: kilogram, location: GLO}
+    open:
+      activity: triethylenediamine-from-ethylene-oxide-ammonia
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate from the library's ethylene-oxide-1 product and
+        ammonia, lci/open/chemicals-feeds-c2.yaml (#309).
+    source: >-
+      DABCO catalyst (di-tert-butyl-dicarbonate-1 feed:DABCO, 0.0138 kg per kg Boc2O). The default is the
+      generic organic chemical of the background.
+    notes: "not checked: no ecoinvent licence"
+  trioctylamine:
+    activity: {name: "market for chemical, organic", reference_product: "chemical, organic", unit: kilogram, location: GLO}
+    open:
+      activity: trioctylamine-from-octanol-and-ammonia
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate from 2-ethylhexanol-1's product (standing for octanol)
+        and ammonia, lci/open/chemicals-feeds-c2.yaml (#309).
+    source: >-
+      Extractant make-up (cocarboxylase-1 feed:ORGF, trioctylamine and methyl isobutyl carbinol 75:25,
+      0.066 kg per kg product). The default is the generic organic chemical of the background.
+    notes: "not checked: no ecoinvent licence"
+  white-mineral-oil:
+    activity: {name: "market for white mineral oil", reference_product: "white mineral oil", unit: kilogram, location: GLO}
+    open:
+      activity: lube-oil
+      source: >-
+        The open profile (ADR 0052): the open lube-oil activity (DESNZ 2026 well-to-tank of lubricants,
+        1.1168 kg CO2e per kg; lci/open/fuels-waste.yaml) as a PROXY: a white (highly hydrotreated) oil
+        needs more hydrogen and processing than a lubricant, which is not counted, and the carbon of the oil
+        is the user's (#309).
+    source: >-
+      White mineral oil, liquid paraffin make-up for the still's heel of di-tert-butyl-dicarbonate-1
+      (feed:PARAF, 0.030 kg per kg Boc2O). A proxy by lubricating oil.
+    notes: "not checked: no ecoinvent licence"
+  polysorbate-80:
+    activity: {name: "market for chemical, organic", reference_product: "chemical, organic", unit: kilogram, location: GLO}
+    open:
+      activity: specialty-reagent-generic-ethylene-based
+      source: >-
+        The open profile (ADR 0052): the generic specialty-reagent PROXY (ethylene base plus ASSUMED batch
+        energy), lci/open/chemicals-feeds-c2.yaml (#309): a small reagent, well under 1 % of the consumer's
+        product mass; not a model of the substance.
+    source: >-
+      Polysorbate 80 of the formulation buffer (monoclonal-antibody-1 feed:PS80F, 0.10 kg per batch, 0.02
+      wt%). The default is the generic organic chemical of the background.
+    notes: "not checked: no ecoinvent licence"
+  tetrabutylammonium-bromide:
+    activity: {name: "market for chemical, organic", reference_product: "chemical, organic", unit: kilogram, location: GLO}
+    open:
+      activity: specialty-reagent-generic-ethylene-based
+      source: >-
+        The open profile (ADR 0052): the generic specialty-reagent PROXY (ethylene base plus ASSUMED batch
+        energy), lci/open/chemicals-feeds-c2.yaml (#309): a small reagent, well under 1 % of the consumer's
+        product mass; not a model of the substance.
+    source: >-
+      Phase-transfer catalyst (carbon-tetrabromide-1 feed:TBAB, 9.8 g per kg CBr4, not recovered). The
+      default is the generic organic chemical of the background.
+    notes: "not checked: no ecoinvent licence"
+  zinc-chloride:
+    activity: {name: "market for chemical, inorganic", reference_product: "chemical, inorganic", unit: kilogram, location: GLO}
+    open:
+      activity: specialty-reagent-generic-ethylene-based
+      source: >-
+        The open profile (ADR 0052): the generic specialty-reagent PROXY (ethylene base plus ASSUMED batch
+        energy), lci/open/chemicals-feeds-c2.yaml (#309): a small reagent, well under 1 % of the consumer's
+        product mass; not a model of the substance.
+    source: >-
+      Anhydrous zinc chloride catalyst (benzoyl-chloride-1 feed:ZNCL2, 3.6 g per kg product). The default
+      is the generic inorganic chemical of the background.
+    notes: "not checked: no ecoinvent licence"
+  zinc-acetate:
+    activity: {name: "market for chemical, inorganic", reference_product: "chemical, inorganic", unit: kilogram, location: GLO}
+    open:
+      activity: specialty-reagent-generic-ethylene-based
+      source: >-
+        The open profile (ADR 0052): the generic specialty-reagent PROXY (ethylene base plus ASSUMED batch
+        energy), lci/open/chemicals-feeds-c2.yaml (#309): a small reagent, well under 1 % of the consumer's
+        product mass; not a model of the substance.
+    source: >-
+      Zinc acetate catalyst make-up (bhet-pet-glycolysis-1 feed:CATF, 0.06 g per kg). The default is the
+      generic inorganic chemical of the background.
+    notes: "not checked: no ecoinvent licence"
 # Library-level screening proxies, written into the Atlas database itself as ordinary activities
 # (code proxy:<id>) whose inputs link to the background like any other exchange. They exist where
 # a dataset counts a flow in a unit ecoinvent has no activity for. Every amount is ASSUMED and
