@@ -391,8 +391,12 @@ class Report:
     #: mapping gaps (ADR 0022, ADR 0026): neither errors nor warnings, so ``--strict`` does not
     #: fail on them; one entry per dataset exchange (``lci/gaps.json``)
     gaps: list[dict] = field(default_factory=list)
-    #: the warnings that do not fail ``--strict``: a public process's benchmark gap (ADR 0026)
+    #: the warnings that do not fail ``--strict``: a public process's benchmark gap (ADR 0026), a
+    #: declared zero without a flow identity or mapping (ADR 0053)
     advisories: list[str] = field(default_factory=list)
+    #: ADR 0053: exchanges of amount 0 without a mapping or flow identity, left out of the export;
+    #: not gaps; one entry per dataset exchange
+    declared_zeros: list[dict] = field(default_factory=list)
     #: exchanges linked to an estimate proxy (ADR 0039): neither errors nor gaps; one entry per
     #: dataset exchange (``datapackage.json`` ``processes[].estimates``, ``index.json`` ``estimated``)
     estimates: list[dict] = field(default_factory=list)
@@ -933,6 +937,11 @@ def normalise_units(data: dict) -> dict:
 
 def _name(exchange: dict) -> str:
     return exchange["key"].split(":", 1)[1]
+
+
+#: ADR 0053: the provenances of an amount of exactly 0 that make it a declared zero (a flowsheet's
+#: result or a stated datum), not a placeholder
+DECLARED_ZERO_PROVENANCE = ("calculated", "given")
 
 
 #: A receiving compartment as core's ``Elementary`` states it, by the first biosphere3 category
@@ -2712,8 +2721,19 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
                     # ADR 0052: exported unlinked below, as a gap of link open (counted apart from the mapping gaps)
                     kind, target = "technosphere", {"name": _name(exchange), "unit": BW_UNITS[exchange["unit"]], "_open_gap": failure}
                 except GapError as failure:
-                    # a gap of a preliminary LCI, public or not (ADR 0026): exported unlinked (no database, no guess), never dropped
                     reason = str(failure).removeprefix(f"{dataset.path} {exchange['key']}: ")
+                    if float(exchange["amount"]) == 0.0 and exchange.get("provenance") in DECLARED_ZERO_PROVENANCE:
+                        # ADR 0053: a declared zero is a known zero, not a missing contribution: not a gap, not
+                        # exported (it would carry no amount), listed as an advisory. A zero assumed or estimated
+                        # may be a placeholder (lime-1's refractory lining: "no amount sourced") and stays a gap
+                        what = "flow identity" if failure.link == "biosphere" else f"{failure.link} mapping"
+                        entry = {"process": process.pid, "path": dataset.path, "key": exchange["key"], "link": failure.link}
+                        if entry not in report.declared_zeros:  # once per exchange, not per co-product
+                            report.declared_zeros.append(entry)
+                            report.advise(f"{process.pid}: {dataset.path} {exchange['key']}", f"declared zero, no {what}: not exported, not a gap (ADR 0053)")
+                        skipped.append(f"{exchange['key']} (declared zero, no {what})")
+                        continue
+                    # a gap of a preliminary LCI, public or not (ADR 0026): exported unlinked (no database, no guess), never dropped
                     report.gap(process.pid, dataset, exchange, failure.link, reason)
                     unlinked.append(f"{exchange['key']} ({reason})")
                     kind = "biosphere" if failure.link == "biosphere" else "technosphere"
@@ -4235,6 +4255,8 @@ def main(argv: list[str] | None = None) -> int:
                       f"and {len({g['activity'] for g in report.open_other})} market(s), exported unlinked -> {args.out / 'lci' / 'gaps.json'}")
             else:
                 print(f"lci: {len(report.gaps)} mapping gap(s) in {len(index['gaps'])} preliminary process(es), exported unlinked -> {args.out / 'lci' / 'gaps.json'}")
+        if report.declared_zeros:
+            print(f"lci: {len(report.declared_zeros)} declared zero(s) without a flow identity or mapping, not exported and not counted as gaps (advisories, ADR 0053)")
         if args.background:
             missing = ", ".join(f"{tid} ({n})" for tid, n in sorted(report.open_missing.items()))
             mapping = sum(1 for g in report.gaps if g["link"] != "open")

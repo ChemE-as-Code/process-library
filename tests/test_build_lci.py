@@ -1219,3 +1219,46 @@ def test_library_mappings_open_targets_resolve() -> None:
             assert build_lci._library_product(KIT, target["dataset"]["path"], target["dataset"]["product"]), tid
         elif "activity" in target:
             assert target["activity"] in found, tid
+
+
+# --- a declared zero without a flow identity or mapping is not a gap (ADR 0053) -------------------
+
+
+def _zeros(library: Path, provenance: str | None) -> None:
+    """fixture-ammonia's unmapped feed and emission at exactly 0, with *provenance*."""
+    _unmapped_feed_and_emission(library)
+    path = library / AMMONIA
+    data = yaml.safe_load(path.read_text())
+    for exchange in data["exchanges"]:
+        if exchange["key"] in ("feed:CATALYST", "emission:XE"):
+            exchange["amount"] = 0.0
+            if provenance:
+                exchange["provenance"] = provenance
+    path.write_text(yaml.safe_dump(data, sort_keys=False))
+
+
+@pytest.mark.parametrize("provenance", ["calculated", "given"])
+def test_a_declared_zero_is_an_advisory_not_a_gap(library: Path, tmp_path: Path, capsys, provenance: str) -> None:
+    _zeros(library, provenance)
+    out = tmp_path / "out"
+    assert build_lci.main(["--library", str(library), "--out", str(out), "--version", "0.1.0", "--strict"]) == 0
+    printed = capsys.readouterr()
+    assert "gap:" not in printed.err and "mapping gap(s)" not in printed.out
+    assert "lci: 2 declared zero(s) without a flow identity or mapping" in printed.out
+    assert f"fixture-ammonia: {AMMONIA} emission:XE: declared zero, no flow identity: not exported, not a gap (ADR 0053)" in printed.err
+    assert f"fixture-ammonia: {AMMONIA} feed:CATALYST: declared zero, no technosphere mapping" in printed.err
+    report = build_lci.build(library, tmp_path / "again", "0.1.0", commit="fixture")
+    assert report.gaps == [] and report.strict_failures == []
+    assert [(z["key"], z["link"]) for z in report.declared_zeros] == [("feed:CATALYST", "technosphere"), ("emission:XE", "biosphere")]
+    assert _json(out / "lci" / "gaps.json")["count"] == 0 and _json(out / "lci" / "index.json")["preliminary"] == []
+    ammonia = _activities(out / "lci" / f"{DB}.xlsx")[NH3]
+    assert not {"feed:CATALYST", "emission:XE"} & {e.get("atlas key") for e in ammonia["exchanges"]}
+    assert "emission:XE (declared zero, no flow identity)" in ammonia["meta"]["comment"]
+    assert "atlas gaps" not in ammonia["meta"]
+
+
+@pytest.mark.parametrize("provenance", [None, "assumed", "estimated"])
+def test_a_zero_that_may_be_a_placeholder_stays_a_gap(library: Path, tmp_path: Path, provenance: str | None) -> None:
+    _zeros(library, provenance)
+    report = _build(library, tmp_path / "out")
+    assert [g["key"] for g in report.gaps] == ["feed:CATALYST", "emission:XE"] and report.declared_zeros == []

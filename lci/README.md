@@ -225,7 +225,10 @@ identity) is a **gap**, for every process and in every build, `--public` and `--
 is exported **unlinked** (amount and unit kept, no `database`, categories or Atlas alternative,
 column `atlas gap` with the reason), never linked to a guess, dropped or zero-filled. An unlinked
 exchange counts no burden, so a preliminary inventory is incomplete and any result from it is too
-low by an unknown amount.
+low by an unknown amount. A **declared zero** is not a gap (ADR 0053): an exchange of amount
+exactly 0 with provenance `calculated` or `given` and no flow identity or mapping is left out of
+the export, listed under "Not exported" in the activity's comment and as an advisory in the build
+log; a zero assumed, estimated or without a provenance may be a placeholder and stays a gap.
 
 How it is marked: the activity's `atlas gaps` count and `atlas preliminary`, `PRELIMINARY` and
 `UNLINKED` comment lines, a line on the workbook's `about` sheet, `datapackage.json`

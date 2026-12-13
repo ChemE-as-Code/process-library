@@ -4,6 +4,7 @@
 - **Deciders:** the owner, as the library's maintainer (drafted by an agent session for #309 and
   #1790)
 - **Scope:** the LCI pipeline: `scripts/build_lci.py` (`Linker.elementary`, `Linker.resolve`,
+  `build_activities`, `Report.declared_zeros`, `DECLARED_ZERO_PROVENANCE`,
   `load_mappings`, `check_overrides`, `_stated_compartment`, `_biosphere_key`, `_cas_valid`,
   `COMPARTMENT_CATEGORY`), `lci/mappings.yaml` `biosphere:` and the exchange overrides of
   `lci/mappings.yaml` and `processes/<id>/lca/mappings.yaml`, with their schemas
@@ -94,6 +95,22 @@ Options considered:
   (acrylic acid, acetaldehyde, acrolein, acrylonitrile, monoethanolamine, pyrene, acetic acid,
   methyl acetate, NOx under CAS 11104-93-1, tetrachloroethylene, p-xylene) and the first two
   overrides (catalytic-reforming-1 `emission:PCE` and `emission:A8`, regeneration vent S34).
+- **A declared zero is not a gap** (amended 2026-12-13). An exchange of amount exactly 0 whose
+  provenance is `calculated` or `given` (`DECLARED_ZERO_PROVENANCE`: a flowsheet's result or a
+  stated datum) and that has no flow identity or mapping is a known zero, not a missing
+  contribution: the build leaves it out of the export (it would carry no amount; the activity's
+  comment lists it under "Not exported", as a free or pass-through exchange), records it in
+  `Report.declared_zeros`, logs an advisory ("declared zero, no flow identity: not exported, not
+  a gap"; it does not fail `--strict`) and a summary line, and does not count it in the gap totals,
+  `lci/gaps.json`, `atlas gaps` or `preliminary`. A zero of another provenance (`assumed`,
+  `estimated`, or none stated, core's default being assumed) may be a placeholder and stays a gap:
+  lime-1's `consumable:refractory-lining` is 0 because "no amount sourced". The rule sits in the
+  one handler of `GapError` in `build_activities`, which serves an emission or resource without a
+  flow identity and a technosphere exchange without a mapping alike; the semantics are the same
+  (an amount of 0 contributes nothing whatever it would link to), so both are handled. Not
+  handled: an exchange mapped to an estimate proxy the build cannot use, and an exchange without
+  an open target in the open variant (`OpenGap`): other code paths, and their gap says something
+  about the mapping, not only about the exchange.
 
 ## Consequences
 
@@ -101,8 +118,12 @@ Options considered:
   CAS number, without touching the processes' files and their CI jobs; an ambiguous component id
   is never decisive for those.
 - The strict build's elementary gaps go from 218 to 202 (17 linked, 1 added by the compartment
-  check). Of the 202, 151 are zero-amount exchanges (template components a flowsheet carries at
-  0 kg); the 51 with an amount are dust without a stated size (iron-steel-1, lime-1,
+  check), then to 52 with the declared-zero rule: 150 calculated zeros (template components a
+  flowsheet carries at 0 kg) are advisories now; all gaps go from 750 to 584, and the preliminary
+  processes from 149 to 145. No technosphere exchange qualifies today (the three zero inputs
+  without a mapping, cyanocobalamin-1's two heat inputs and lime-1's refractory lining, state no
+  provenance and stay gaps). One elementary gap of amount 0 stays for the same reason
+  (hydrogen-peroxide-1 `emission:DIBC`). The 51 with an amount are dust without a stated size (iron-steel-1, lime-1,
   npk-fertilizers-1, aluminium-1, silicon-carbide-1, silicon-metal-1, ammonium nitrate and
   sulfate, urea, the `PM` of five combustion estimates, kraft-pulp-1's Na2SO4) and species
   without a biosphere3 flow (diacetylene, HCN, undecane, 1,2,4-trimethylbenzene, isobutane,
@@ -117,6 +138,13 @@ Options considered:
   as a wrong component id did before. The library's entries keyed by component id stay; moving
   them to `<compartment>:<CAS>` keys would make them compartment-checked by key too, and is left
   open.
+- Consistency with [ADR 0029](0029-no-total-when-every-contribution-is-a-gap.md): that rule (no
+  total where every contribution is a gap) reads core's `lca/results.csv` and `lca/gaps.csv` in
+  the catalog and is not changed. It and this rule agree: a gap makes a total unknown, a declared
+  zero does not, since it adds nothing to any total. A process whose only gaps were declared zeros
+  is no longer preliminary in the LCI build and the catalog (`lci/gaps.json`).
+- A zero that is wrong (a flowsheet that should carry the species) is no longer flagged as a gap;
+  it shows as an advisory, and its process's balance and study own it, as for any other amount.
 - Core's crosswalk is the better home for these identities (the dataset would carry them, and
   core's own results would count them); the entries here can move there and then be removed.
 
@@ -130,7 +158,9 @@ Options considered:
   not, a CAS or component entry of another compartment does not apply, the component entry
   still comes first, an override names an entry and comes before the component entry, the six
   errors of an override that cannot apply, a CAS key with a wrong check digit, compartment or
-  prefix, and the schema errors of an override.
+  prefix, and the schema errors of an override; a declared zero (calculated or given) is an
+  advisory and not exported, for an emission and an input, and a zero assumed, estimated or
+  without a provenance stays a gap.
 - `lci/mappings.yaml` `biosphere:` (step of 2026-12-13, by compartment and CAS);
   `processes/catalytic-reforming-1/lca/mappings.yaml`.
 - `lci/README.md` (Linking).
