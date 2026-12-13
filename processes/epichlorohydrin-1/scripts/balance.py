@@ -14,8 +14,11 @@ a heat of reaction and every duty on simple, stated data:
 - the feed-effluent exchanger E-201 (Q1, the brine's outlet temperature S19) and the brine cooler (Q8);
 - the stripper C-201: reboiler (Q2) and condenser (Q3) at a steam to epichlorohydrin ratio of the
   overhead vapour (ASSUMED, from SRC-1's top distillate);
-- the drying column C-301 (Q4, Q5) and the vacuum finishing column C-302 (Q6, Q7, the heavy
-  ends' bubble point S24) at 1.3 times Underwood's minimum reflux;
+- the drying column C-301 (Q4, Q5);
+- the vacuum finishing column C-302: its reboiler (Q6), condenser (Q7) and the heavy ends'
+  temperature (S24) are DWSIM's (`cheme process simulate`, D-012), the product cooler Q9 follows
+  from the distillate's temperature S26 as DWSIM gives it; the Underwood estimate below is a
+  cross-check only (printed, never written to the balance output);
 - the pumps and the lime agitators (P1).
 
 Enthalpy basis: liquids from 298.15 K at a constant specific heat capacity (water-based
@@ -95,7 +98,7 @@ def val(stream, key):
 def hvap(name, t):
     """J/mol, Riedel at the normal boiling point, Watson to t."""
     n = CAS[name]
-    return Watson(t, Tb(n), Tc(n), Riedel(Tb(n), Tc(n), Pc(n)))
+    return Watson(t, Riedel(Tb(n), Tc(n), Pc(n)), Tb(n), Tc(n))
 
 
 def psat(name, t):
@@ -123,7 +126,7 @@ def main() -> None:
     flowsheet, streams = load()
     f = {sid: kmol(s) for sid, s in streams.items() if "composition" in s["state"]["design"]}
     m = {sid: val(s, "flow") for sid, s in streams.items() if "flow" in s["state"]["design"]}
-    T = {sid: val(s, "temperature") for sid, s in streams.items()}
+    T = {sid: val(s, "temperature") for sid, s in streams.items() if "temperature" in s["state"]["design"]}
     out: dict[str, dict] = {}
 
     # formation enthalpies, kJ/mol (liquids at 298.15 K)
@@ -193,7 +196,7 @@ def main() -> None:
     # C-201: reboiler and condenser
     ech_top = m["S17"] * f["S17"]["ECH"] * MW["ECH"] / sum(f["S17"][c] * MW[c] for c in f["S17"])
     w_vap = STEAM_RATIO * ech_top
-    latent = w_vap * H_VAP_WATER + ech_top / MW["ECH"] * hvap("ECH", T_AZEO) / 1000.0   # kJ/h
+    latent = w_vap * H_VAP_WATER + ech_top / MW["ECH"] * hvap("ECH", T_AZEO)   # kJ/h (kmol/h times J/mol)
     q3 = (latent + m["S17"] * CP_ORG * (T_AZEO - T["S17"])) / 3600.0
     h_feed = m["S16"] * CP_AQ * (t16 - T0)
     h_bot = m["S18"] * CP_AQ * (T["S18"] - T0)
@@ -219,7 +222,9 @@ def main() -> None:
     out["Q5"] = {"duty": round(q5, 1)}
     print(f"C-301: reboiler {q4:.0f} kW, condenser {q5:.0f} kW")
 
-    # C-302: finishing column at P_C302; Underwood for epichlorohydrin / trichloropropane
+    # C-302: the reboiler Q6, the condenser Q7 and the heavy ends' temperature S24 are DWSIM's
+    # (D-012, `cheme process simulate --fill`). Underwood for epichlorohydrin / trichloropropane
+    # on Clausius-Clapeyron data is printed as a cross-check of them.
     t_top = solve_t(lambda t: psat("ECH", t), P_C302, 250.0, 450.0)
     f24 = f["S24"]
     org = {c: n for c, n in f24.items() if c in CAS}
@@ -229,27 +234,26 @@ def main() -> None:
         return sum(n / tot * psat(c, t) for c, n in org.items())
 
     t24 = solve_t(bub, P_C302_BOT, 300.0, 600.0)
-    out["S24"] = {"temperature": round(t24, 2)}
     alpha = psat("ECH", t_top) / psat("TCP", t_top)
     nf22 = sum(f["S22"].values())
     xf = f["S22"]["ECH"] / nf22
-    nd = sum(f["S23"].values())
-    xd = f["S23"]["ECH"] / nd
+    nd = sum(f["S26"].values())
+    xd = f["S26"]["ECH"] / nd
     rmin = (xd / xf - alpha * (1 - xd) / (1 - xf)) / (alpha - 1)
     reflux = REFLUX_FACTOR * rmin
-    latent = (reflux + 1.0) * nd * hvap("ECH", t_top) / 1000.0      # kJ/h
-    # the dry crude S22 (391 K) is cooled on cooling water to the column's top temperature before
-    # it enters, so that it does not flash (ASSUMED); that duty is counted in Q7
-    q_feed_cooler = m["S22"] * CP_ORG * (T["S22"] - t_top) / 3600.0
-    q7 = (latent + m["S23"] * CP_ORG * (t_top - T["S23"])) / 3600.0 + q_feed_cooler
-    h_in = m["S22"] * CP_ORG * (t_top - T0)
-    h_top = m["S23"] * CP_ORG * (T["S23"] - T0)
-    h_bot = m["S24"] * CP_ORG * (t24 - T0)
-    q6 = q7 + (h_top + h_bot - h_in) / 3600.0
-    out["Q6"] = {"duty": round(q6, 1)}
-    out["Q7"] = {"duty": round(q7, 1)}
-    print(f"C-302: top {t_top:.1f} K at {P_C302} kPa, bottoms {t24:.1f} K, alpha {alpha:.2f}, "
-          f"Rmin {rmin:.3f}, R {reflux:.3f}, reboiler {q6:.0f} kW, condenser and cooler {q7:.0f} kW")
+    # latent heat: kmol/h times J/mol is kJ/h
+    latent = (reflux + 1.0) * nd * hvap("ECH", t_top)                 # kJ/h
+    q7_est = latent / 3600.0
+    q6_est = q7_est + (m["S26"] * CP_ORG * (t_top - T0) + m["S24"] * CP_ORG * (t24 - T0)
+                       - m["S22"] * CP_ORG * (T["S22"] - T0)) / 3600.0
+    print(f"C-302 cross-check (Underwood, alpha {alpha:.2f}, Rmin {reflux / REFLUX_FACTOR:.3f}, R {reflux:.3f}): "
+          f"top {t_top:.1f} K, bottoms {t24:.1f} K, reboiler {q6_est:.0f} kW, condenser {q7_est:.0f} kW")
+
+    # E-301: the distillate S26 (T from DWSIM, else the estimate) cooled to S23's temperature
+    t26 = T.get("S26", t_top)
+    q9 = m["S26"] * CP_ORG * (t26 - T["S23"]) / 3600.0
+    out["Q9"] = {"duty": round(q9, 1)}
+    print(f"E-301: distillate {t26:.1f} K to {T['S23']:.1f} K, {q9:.0f} kW")
 
     # pumps and agitators
     m3h = sum(m[s] for s in ("S1", "S3", "S7", "S10", "S12", "S18", "S22", "S23")) / RHO_LIQ
@@ -257,10 +261,15 @@ def main() -> None:
     out["P1"] = {"duty": round(p1, 1)}
 
     product = m["S23"]
-    for key in ("Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "P1"):
-        print(f"{key:3s} {out[key]['duty']:9.1f} kW  {out[key]['duty'] / product:.4f} kWh/kg product")
-    steam = out["Q2"]["duty"] + out["Q4"]["duty"] + out["Q6"]["duty"]
-    cw = out["Q3"]["duty"] + out["Q5"]["duty"] + out["Q7"]["duty"] + out["Q8"]["duty"]
+    # Q6 and Q7 are the flowsheet's (DWSIM's) values, read for the totals only
+    duty = {q["id"]: q["state"]["design"]["duty"]["value"] for q in flowsheet["streams"]
+            if q.get("kind") == "energy" and "duty" in q.get("state", {}).get("design", {})}
+    q6, q7 = duty.get("Q6", q6_est), duty.get("Q7", q7_est)
+    shown = {**{k: v["duty"] for k, v in out.items() if "duty" in v}, "Q6": q6, "Q7": q7}
+    for key in ("Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8", "Q9", "P1"):
+        print(f"{key:3s} {shown[key]:9.1f} kW  {shown[key] / product:.4f} kWh/kg product")
+    steam = out["Q2"]["duty"] + out["Q4"]["duty"] + q6
+    cw = out["Q3"]["duty"] + out["Q5"]["duty"] + q7 + out["Q8"]["duty"] + out["Q9"]["duty"]
     print(f"steam {steam / product:.3f} kWh/kg, cooling water {cw / product:.3f} kWh/kg, power {p1 / product:.4f} kWh/kg")
 
     target = os.environ.get("BALANCE_OUTPUT")

@@ -12,7 +12,7 @@ basis: 1 h of operation
 location: GLO
 year: 2026
 boundary: gate-to-gate foreground of the plant
-technology: 'Allyl chloride route: hypochlorination at 298-319 K in a dilute aqueous liquor with 4.0 wt%
+technology: 'Allyl chloride route: hypochlorination at 298-317 K in a dilute aqueous liquor with 4.0 wt%
   dichlorohydrin, equimolar chlorine, decanting of the organic phase, ring closure with 1.05 equivalents
   of milk of lime at 358-363 K, steam stripping at 101.3 kPa(a), azeotropic drying and finishing at 40
   kPa(a); heat recovered from the brine to the liquor; one train, 50 kt/a in 8000 h'
@@ -45,7 +45,7 @@ valid_until: 2031
 system_model: cutoff
 technology_level: current
 production_volume:
-  amount: 50000800.0
+  amount: 50000240.0
   unit: kg/a
   source: product:ECHP per hour x operation.hours_per_year (8000 h/a)
 classification:
@@ -170,10 +170,10 @@ exchanges:
 - key: feed:LPS
   title: LP steam 450 kPa(a)
   type: input
-  amount: 9727.9
+  amount: 11335.7
   unit: kWh
   link:
-    source: flowsheet energy streams Q2, Q4 and Q6 (the three reboilers), 1.56 kWh/kg (D-008)
+    source: flowsheet energy streams Q2, Q4 and Q6 (the three reboilers), 1.81 kWh/kg (D-008, D-012)
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       450 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh
       of condensing heat'
@@ -181,7 +181,7 @@ exchanges:
   - Q2
   - Q4
   - Q6
-  source: flowsheet energy streams Q2, Q4 and Q6 (the three reboilers), 1.56 kWh/kg (D-008)
+  source: flowsheet energy streams Q2, Q4 and Q6 (the three reboilers), 1.81 kWh/kg (D-008, D-012)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -214,7 +214,7 @@ exchanges:
 - key: product:ECHP
   title: Epichlorohydrin to storage
   type: product
-  amount: 6250.1
+  amount: 6250.03
   unit: kg
   provenance: calculated
   streams:
@@ -227,13 +227,13 @@ exchanges:
     phase: liquid
     pressure: 2.0
     temperature: 35.0
-    purity: 0.999992
+    purity: 0.999999
     basis: mole
     component: ECH
   composition:
     fractions:
-      TCP: 1.2999e-05
-      ECH: 0.999987001
+      TCP: 8.84e-07
+      ECH: 0.999999116
     formulas:
       TCP: C3H5Cl3
       ECH: C3H5ClO
@@ -275,7 +275,7 @@ exchanges:
 - key: product:HEAVY
   title: Heavy ends of the finishing column to the thermal oxidiser
   type: output
-  amount: 23.8061
+  amount: 23.8818
   unit: kg
   provenance: calculated
   link:
@@ -295,11 +295,11 @@ exchanges:
       0.0038 kg per kg of epichlorohydrin) to the site's thermal oxidiser (D-007, D-009)
   composition:
     fractions:
-      D23: 0.109358206
-      D13: 0.002343379
-      TCP: 0.337875938
-      BCE: 0.024292113
-      ECH: 0.526130364
+      D23: 0.109011306
+      D13: 0.002335955
+      TCP: 0.339975513
+      BCE: 0.024215133
+      ECH: 0.524462094
     formulas:
       D23: C3H6Cl2O
       D13: C3H6Cl2O
@@ -355,11 +355,11 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 14960.1
+  amount: 16052.05
   unit: kWh
   link:
-    source: flowsheet energy streams Q3, Q5, Q7 and Q8 (the column condensers and the brine cooler), 2.39
-      kWh/kg (D-008)
+    source: flowsheet energy streams Q3, Q5, Q7, Q8 and Q9 (the column condensers, the brine cooler and
+      the product cooler), 2.57 kWh/kg (D-008, D-012)
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling
       tower (processes/utility-cooling-tower), per kWh removed'
@@ -368,8 +368,9 @@ exchanges:
   - Q5
   - Q7
   - Q8
-  source: flowsheet energy streams Q3, Q5, Q7 and Q8 (the column condensers and the brine cooler), 2.39
-    kWh/kg (D-008)
+  - Q9
+  source: flowsheet energy streams Q3, Q5, Q7, Q8 and Q9 (the column condensers, the brine cooler and
+    the product cooler), 2.57 kWh/kg (D-008, D-012)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -385,8 +386,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:bbdfbeb90114755c3e02cf922476759fcf5deacc9bbb436f75a4302ccfa4fb52
-    lca/lca.yaml: sha256:f7c4f0eccbd8b7a9972b3d4f122c4cbce58c640880038794ac769a8f579d9584
-    process.yaml: sha256:5ac113ea2b861d859f3cbe20d3eb6837ffc74283cd980a9d748f9c9b5e548b69
-    process/flowsheet.yaml: sha256:03a7d08082f9b332f9882db987809ce78ecf07ef067031fd2de517e4e4f3de65
-    process/materials.yaml: sha256:da7f34ebff7e21eb639390d4403a50e05481c8ac2065771b7a31cd13a03ac802
-    process/simulation.yaml: sha256:6d816106b283f0622de30ae21509423932fe21c12aa807d936c39eccf527a315
+    lca/lca.yaml: sha256:a386ea9ed427f6a40beb106200ac2c45affc5684d3e9ec9c905c9f78f497b14e
+    process.yaml: sha256:bc2a2170872618f69bfccefe30480f2136554df17a7a63d53415cbfe09e719a1
+    process/flowsheet.yaml: sha256:e326641eb41ed6b011619bddfa9849b1bf38a0e7b16b85f3189c26d94b7c00cd
+    process/materials.yaml: sha256:b08731a398d7e2e03a0a789299a724f5e2e2c85c797666ffcf94c60a16b20481
+    process/simulation.yaml: sha256:bfd14fbbb939c9455f5b2866257c3c6aef1e1217598ee0a6ac9ea9125a2b77d3

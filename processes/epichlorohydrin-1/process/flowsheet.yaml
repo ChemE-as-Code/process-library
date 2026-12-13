@@ -103,6 +103,7 @@ products:
       - {id: c301, direction: in, kind: energy}
       - {id: c302, direction: in, kind: energy}
       - {id: e203, direction: in, kind: energy}
+      - {id: e301, direction: in, kind: energy}
 
 blocks:
   - id: HYP
@@ -132,6 +133,7 @@ blocks:
       - {id: cw2, direction: out, kind: energy}
       - {id: cw3, direction: out, kind: energy}
       - {id: cw4, direction: out, kind: energy}
+      - {id: cw5, direction: out, kind: energy}
 
 steps:
   # ---------------------------------------------------------------- hypochlorination (D-004)
@@ -296,16 +298,24 @@ steps:
     class: Distilling
     recovery:
       outlets:
-        top: {ECH: 0.998, TCP: 0.01}
+        top: {ECH: 0.998, TCP: 0.00068}
       provenance: assumed
-      source: "D-007: ASSUMED; epichlorohydrin overhead with 0.2 % of it left in the heavy ends (dichlorohydrins, trichloropropane, chloroethers, chlorodiol), relative volatility to trichloropropane about 3 (scripts/balance.py)"
+      source: "D-007: ASSUMED; epichlorohydrin overhead with 0.2 % of it left in the heavy ends (dichlorohydrins, trichloropropane, chloroethers, chlorodiol); D-012: the trichloropropane's 0.068 % overhead is DWSIM's rigorous column (24 stages, reflux 0.63 = 1.3 times the minimum, PR), which replaces the earlier ASSUMED 1 %"
     links: [{target: equipment, ref: C-302}]
     ports:
       - {id: in, direction: in}
-      - {id: top, direction: out, delegates: ech}
+      - {id: top, direction: out}
       - {id: bot, direction: out, delegates: heavy}
       - {id: reb, direction: in, kind: energy, delegates: stm3}
       - {id: cond, direction: out, kind: energy, delegates: cw3}
+  - id: E301
+    block: SAP
+    title: Product cooler and pump to storage (distillate from the vacuum column to 308 K)
+    class: ExchangingThermalEnergy
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: ech}
+      - {id: cw, direction: out, kind: energy, delegates: cw5}
   - id: M202
     block: SAP
     title: Brine and dryer water
@@ -327,7 +337,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-003: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {ALC: 1.0}, provenance: assumed, source: "D-003: taken as pure allyl chloride (allyl-chloride-1's product, 99.8 wt%)"}
-        flow: {value: 6147.68, provenance: calculated, source: 'cheme process propagate: spec ratio (S1 ALC per S2 CL2 (mole) 1)', fingerprint: 3c46fed11368bcad}
+        flow: {value: 6147.68, provenance: calculated, source: 'cheme process propagate: spec ratio (S1 ALC per S2 CL2 (mole) 1)', fingerprint: a49928768cee5156}
   - id: S2
     title: Chlorine gas
     from: CL2.out
@@ -339,7 +349,7 @@ streams:
         pressure: {value: 400, provenance: assumed, source: "D-003: chlor-alkali-1's chlorine at 400 kPa(a)"}
         phase: {value: vapor, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {CL2: 1.0}, provenance: assumed, source: "D-003: taken free of oxygen"}
-        flow: {value: 5695.94, provenance: calculated, source: 'cheme process propagate: spec capacity (S23 ECH flow kg/h 6250)', fingerprint: 3c46fed11368bcad}
+        flow: {value: 5695.94, provenance: calculated, source: 'cheme process propagate: spec capacity (S23 ECH flow kg/h 6250)', fingerprint: a49928768cee5156}
   - id: S3
     title: Process water
     from: WAT.out
@@ -351,7 +361,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-003"}
-        flow: {value: 221300.0, provenance: calculated, source: 'cheme process propagate: spec dilution (S5 D23 mass fraction 0.028)', fingerprint: 3c46fed11368bcad}
+        flow: {value: 221300.0, provenance: calculated, source: 'cheme process propagate: spec dilution (S5 D23 mass fraction 0.028)', fingerprint: a49928768cee5156}
   - id: S4
     title: Reactor feed
     from: M101.out
@@ -371,7 +381,7 @@ streams:
     template: process
     state:
       design:
-        temperature: {value: 319.38, provenance: assumed, source: "scripts/balance.py: the adiabatic temperature of the reaction heat (D-008)"}
+        temperature: {value: 317.13, provenance: assumed, source: "scripts/balance.py: the adiabatic temperature of the reaction heat (D-008)"}
         pressure: {value: 190, provenance: assumed, source: "D-004"}
         phase: {value: liquid, provenance: assumed, source: "D-004"}
         flow: {value: 233144.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4', fingerprint: 0c40ae0fdd7b7f4a}
@@ -383,7 +393,7 @@ streams:
     template: process
     state:
       design:
-        temperature: {value: 319.38, provenance: assumed, source: "scripts/balance.py: as S5, the decanter takes no heat (D-008)"}
+        temperature: {value: 317.13, provenance: assumed, source: "scripts/balance.py: as S5, the decanter takes no heat (D-008)"}
         pressure: {value: 150, provenance: assumed, source: "D-004"}
         phase: {value: liquid, provenance: assumed, source: "D-004"}
         flow: {value: 1135.0, provenance: calculated, source: 'cheme process propagate: separator S101 from S5', fingerprint: 4d272b80d130ea7b}
@@ -395,7 +405,7 @@ streams:
     template: process
     state:
       design:
-        temperature: {value: 319.38, provenance: assumed, source: "scripts/balance.py: as S5, the decanter takes no heat (D-008)"}
+        temperature: {value: 317.13, provenance: assumed, source: "scripts/balance.py: as S5, the decanter takes no heat (D-008)"}
         pressure: {value: 300, provenance: assumed, source: "D-004: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-004"}
         flow: {value: 232009.0, provenance: calculated, source: 'cheme process propagate: separator S101 from S5', fingerprint: 4d272b80d130ea7b}
@@ -423,7 +433,7 @@ streams:
         pressure: {value: 101.325, provenance: assumed, source: "D-005"}
         phase: {value: liquid, provenance: assumed, source: "D-005: a solid (the phase vocabulary has no solid); counted as a liquid-phase feed"}
         composition: {basis: mass_fraction, values: {CAO: 1.0}, provenance: assumed, source: "D-005: counted as pure CaO (lime-1's commercial quicklime is 93.6 wt% CaO, the link scales for it)"}
-        flow: {value: 4328.42, provenance: calculated, source: 'cheme process propagate: spec lime (S12 CAOH2 per S7 HCL (mole) 1.0331)', fingerprint: 3c46fed11368bcad}
+        flow: {value: 4328.42, provenance: calculated, source: 'cheme process propagate: spec lime (S12 CAOH2 per S7 HCL (mole) 1.0331)', fingerprint: a49928768cee5156}
   - id: S10
     title: Slaking water
     from: SLW.out
@@ -435,7 +445,7 @@ streams:
         pressure: {value: 200, provenance: assumed, source: "D-005"}
         phase: {value: liquid, provenance: assumed, source: "D-005"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-005"}
-        flow: {value: 33797.9, provenance: calculated, source: 'cheme process propagate: spec milk (S12 CAOH2 mass fraction 0.15)', fingerprint: 3c46fed11368bcad}
+        flow: {value: 33797.9, provenance: calculated, source: 'cheme process propagate: spec milk (S12 CAOH2 mass fraction 0.15)', fingerprint: a49928768cee5156}
   - id: S11
     title: Quicklime and water to the slaker
     from: M102.out
@@ -539,7 +549,7 @@ streams:
     template: process
     state:
       design:
-        temperature: {value: 335.14, provenance: assumed, source: "scripts/balance.py: the brine after giving Q1 to the liquor (D-008)"}
+        temperature: {value: 333.16, provenance: assumed, source: "scripts/balance.py: the brine after giving Q1 to the liquor (D-008)"}
         pressure: {value: 150, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
         flow: {value: 263710.0, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S18', fingerprint: 864b4edd27d91da3}
@@ -580,18 +590,30 @@ streams:
         phase: {value: liquid, provenance: assumed, source: "D-007"}
         flow: {value: 6273.91, provenance: calculated, source: 'cheme process propagate: separator C301 from S17', fingerprint: 9f0b716bbdd7daad}
         composition: {basis: mole_fraction, values: {ALC: 0.0, CL2: 0.0, H2O: 0.0, HCL: 0.0, D23: 0.000297858, D13: 6.38265e-06, TCP: 0.000813274, BCE: 3.5566e-05, ECH: 0.998847, MCH: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S17', fingerprint: 9f0b716bbdd7daad}
+  - id: S26
+    title: Distillate of the finishing column
+    from: C302.top
+    to: E301.in
+    template: process
+    state:
+      design:
+        phase: {value: liquid, provenance: assumed, source: "D-007: condensed at the column's top"}
+        flow: {value: 6250.03, provenance: calculated, source: 'cheme process propagate: separator C302 from S22', fingerprint: 56b1389d409ac13b}
+        composition: {basis: mole_fraction, values: {ALC: 0.0, CL2: 0.0, H2O: 0.0, HCL: 0.0, D23: 0.0, D13: 0.0, TCP: 5.54774e-07, BCE: 0.0, ECH: 0.999999, MCH: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S22', fingerprint: 56b1389d409ac13b}
+        pressure: {value: 40.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: d2bbc0076f41554d, origin: simulated}
+        temperature: {value: 363.191, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: d2bbc0076f41554d, origin: simulated}
   - id: S23
     title: Epichlorohydrin to storage
-    from: C302.top
+    from: E301.out
     to: ECHP.in
     template: process
     state:
       design:
         temperature: {value: 308.15, provenance: assumed, source: "D-007: condensed and cooled to storage"}
-        pressure: {value: 200, provenance: assumed, source: "D-007"}
+        pressure: {value: 200, provenance: assumed, source: "D-007: pumped from the column's 40 kPa(a), the pump's work in P1"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 6250.1, provenance: calculated, source: 'cheme process propagate: separator C302 from S22', fingerprint: e3114ecb02fc8e5d}
-        composition: {basis: mole_fraction, values: {ALC: 0.0, CL2: 0.0, H2O: 0.0, HCL: 0.0, D23: 0.0, D13: 0.0, TCP: 8.15838e-06, BCE: 0.0, ECH: 0.999992, MCH: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S22', fingerprint: e3114ecb02fc8e5d}
+        flow: {value: 6250.03, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S26', fingerprint: 5fc241dfdea980a9}
+        composition: {basis: mole_fraction, values: {ALC: 0.0, CL2: 0.0, H2O: 0.0, HCL: 0.0, D23: 0.0, D13: 0.0, TCP: 5.54774e-07, BCE: 0.0, ECH: 0.999999, MCH: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S26', fingerprint: 5fc241dfdea980a9}
   - id: S24
     title: Heavy ends to the thermal oxidiser
     from: C302.bot
@@ -599,11 +621,11 @@ streams:
     template: process
     state:
       design:
-        temperature: {value: 373.8, provenance: assumed, source: "scripts/balance.py: bubble point of the heavy ends at 45 kPa(a) (D-008)"}
-        pressure: {value: 200, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 23.8061, provenance: calculated, source: 'cheme process propagate: separator C302 from S22', fingerprint: e3114ecb02fc8e5d}
-        composition: {basis: mole_fraction, values: {ALC: 0.0, CL2: 0.0, H2O: 0.0, HCL: 0.0, D23: 0.0947795, D13: 0.00203098, TCP: 0.256199, BCE: 0.0113172, ECH: 0.635673, MCH: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S22', fingerprint: e3114ecb02fc8e5d}
+        flow: {value: 23.8818, provenance: calculated, source: 'cheme process propagate: separator C302 from S22', fingerprint: 56b1389d409ac13b}
+        composition: {basis: mole_fraction, values: {ALC: 0.0, CL2: 0.0, H2O: 0.0, HCL: 0.0, D23: 0.0945514, D13: 0.0020261, TCP: 0.257989, BCE: 0.01129, ECH: 0.634144, MCH: 0.0, CAO: 0.0, CAOH2: 0.0, CACL2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C302 from S22', fingerprint: 56b1389d409ac13b}
+        pressure: {value: 45.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: d2bbc0076f41554d, origin: simulated}
+        temperature: {value: 372.585, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: d2bbc0076f41554d, origin: simulated}
   - id: S25
     title: Brine and dryer water to wastewater treatment
     from: M202.out
@@ -617,12 +639,27 @@ streams:
         flow: {value: 263861.0, provenance: calculated, source: 'cheme process propagate: mixer M202 from S20 S21', fingerprint: 8afa3e8101f534cb}
         composition: {basis: mole_fraction, values: {ALC: 9.98316e-19, CL2: 0.0, H2O: 0.994269, HCL: 0.0, D23: 6.94802e-05, D13: 1.48886e-06, TCP: 7.90126e-08, BCE: 6.77251e-07, ECH: 8.69376e-05, MCH: 0.000149751, CAO: 0.0, CAOH2: 0.00030221, CACL2: 0.0051202}, provenance: calculated, source: 'cheme process propagate: mixer M202 from S20 S21', fingerprint: 1d2cc333b5ba97b6}
   # ---------------------------------------------------------------- energy streams (scripts/balance.py, D-008)
-  - {id: Q1, title: "Feed-effluent exchanger E-201 (brine heat to the liquor)", kind: energy, from: E202.hot, to: E201.hot, state: {design: {duty: {value: 11706.9, provenance: assumed, source: "scripts/balance.py: S7 heated to 363.15 K at 4.15 kJ/(kg K) (D-006, D-008)"}}}}
-  - {id: Q2, title: "C-201 reboiler", kind: energy, from: LPS.c201, to: C201.reb, state: {design: {duty: {value: 8959.4, provenance: assumed, source: "scripts/balance.py: the feed heated to 373.65 K and 1.5 kg of water vapour per kg of epichlorohydrin overhead, ASSUMED (D-007, D-008)"}}}}
-  - {id: Q3, title: "C-201 condenser", kind: energy, from: C201.cond, to: CW.c201, state: {design: {duty: {value: 6078.4, provenance: assumed, source: "scripts/balance.py: the overhead vapour condensed at the azeotrope's 361.15 K (ASSUMED) and the organic layer cooled to 313.15 K (D-007, D-008)"}}}}
+  - {id: Q1, title: "Feed-effluent exchanger E-201 (brine heat to the liquor)", kind: energy, from: E202.hot, to: E201.hot, state: {design: {duty: {value: 12308.6, provenance: assumed, source: "scripts/balance.py: S7 heated to 363.15 K at 4.15 kJ/(kg K) (D-006, D-008)"}}}}
+  - {id: Q2, title: "C-201 reboiler", kind: energy, from: LPS.c201, to: C201.reb, state: {design: {duty: {value: 9660.4, provenance: assumed, source: "scripts/balance.py: the feed heated to 373.65 K and 1.5 kg of water vapour per kg of epichlorohydrin overhead, ASSUMED (D-007, D-008)"}}}}
+  - {id: Q3, title: "C-201 condenser", kind: energy, from: C201.cond, to: CW.c201, state: {design: {duty: {value: 6779.5, provenance: assumed, source: "scripts/balance.py: the overhead vapour condensed at the azeotrope's 361.15 K (ASSUMED) and the organic layer cooled to 313.15 K (D-007, D-008)"}}}}
   - {id: Q4, title: "C-301 reboiler", kind: energy, from: LPS.c301, to: C301.reb, state: {design: {duty: {value: 661.1, provenance: assumed, source: "scripts/balance.py: the column's energy balance at a reflux of 3 kg per kg of distillate, ASSUMED (D-007, D-008)"}}}}
   - {id: Q5, title: "C-301 condenser", kind: energy, from: C301.cond, to: CW.c301, state: {design: {duty: {value: 388.2, provenance: assumed, source: "scripts/balance.py: four times the distillate condensed, the distillate cooled to 313.15 K (D-007, D-008)"}}}}
-  - {id: Q6, title: "C-302 reboiler", kind: energy, from: LPS.c302, to: C302.reb, state: {design: {duty: {value: 107.4, provenance: assumed, source: "scripts/balance.py: the column's energy balance at R = 1.3 Rmin (Underwood, epichlorohydrin / trichloropropane, relative volatility 3.4) (D-007, D-008)"}}}}
-  - {id: Q7, title: "C-302 condenser, product cooler and feed cooler", kind: energy, from: C302.cond, to: CW.c302, state: {design: {duty: {value: 288.3, provenance: assumed, source: "scripts/balance.py: the reflux and product condensed at 360 K and 40 kPa(a), the product cooled to 308.15 K and the dry crude cooled from 391 K to the column's top temperature (D-007, D-008)"}}}}
-  - {id: Q8, title: "Brine cooler E-202", kind: energy, from: E203.cw, to: CW.e203, state: {design: {duty: {value: 8205.2, provenance: assumed, source: "scripts/balance.py: the brine cooled from the exchanger's outlet to 308.15 K (D-007, D-008)"}}}}
+  - id: Q6
+    title: "C-302 reboiler"
+    kind: energy
+    from: LPS.c302
+    to: C302.reb
+    state:
+      design:
+        duty: {value: 1014.2, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: d2bbc0076f41554d, origin: simulated}
+  - id: Q7
+    title: "C-302 condenser"
+    kind: energy
+    from: C302.cond
+    to: CW.c302
+    state:
+      design:
+        duty: {value: 1089.95, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: d2bbc0076f41554d, origin: simulated}
+  - {id: Q8, title: "Brine cooler E-202", kind: energy, from: E203.cw, to: CW.e203, state: {design: {duty: {value: 7603.3, provenance: assumed, source: "scripts/balance.py: the brine cooled from the exchanger's outlet to 308.15 K (D-007, D-008)"}}}}
+  - {id: Q9, title: "Product cooler E-301 (distillate from the column's top temperature to 308.15 K)", kind: energy, from: E301.cw, to: CW.e301, state: {design: {duty: {value: 191.1, provenance: assumed, source: "scripts/balance.py: the distillate S26 cooled from the temperature DWSIM gives its top (363.19 K) to 308.15 K at 2.0 kJ/(kg K) (ASSUMED), the pump's work in P1 (D-007, D-012)"}}}}
   - {id: P1, title: "Liquid pumps and the lime agitators", kind: energy, from: POWER.pumps, to: C201.pw, state: {design: {duty: {value: 154.6, provenance: assumed, source: "scripts/balance.py: the liquid streams pumped by 300 kPa at 50 % efficiency plus 20 kW of agitators, ASSUMED (D-008)"}}}}
