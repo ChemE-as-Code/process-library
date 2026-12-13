@@ -1,0 +1,213 @@
+"""End-to-end climate check of the open LCI background (ADR 0052, #1755): do the open activities, solved
+with their chains by bw2calc, give the climate result their ``source:`` texts claim?
+
+The activities of ``lci/open/*.yaml`` are written into a temporary Brightway project (biosphere3 as
+shipped with bw2io, packaged data, no network) and every technosphere input of ``use:`` form is linked
+the way the open build links it: the ``open:`` target of ``lci/mappings.yaml`` at the default site (DE),
+else its fallback. Inputs from a library dataset (``dataset:``) and the proxies need the Atlas build and
+are left out here (``SKIPPED`` names them); the cases below assert only activities whose chain is closed.
+
+The characterisation is an OWN minimal GWP100 table (tests/fixtures/ar6-gwp100.yaml, IPCC AR6 WG1
+Table 7.15, cited facts), no LCIA method of a database. Note the basis of the sources: DESNZ states its
+per-gas columns on AR5 GWPs (CH4 28, N2O 265) and the generator of the electricity uses AR5 WGIII figures,
+so a hand sum with AR6 factors differs slightly; the tolerance of each case says how much.
+
+    uv run --python 3.12 --with pytest --with pyyaml --with bw2calc --with bw2io pytest -m brightway \
+        tests/test_open_background_climate.py
+"""
+
+from __future__ import annotations
+
+import os
+import tempfile
+from pathlib import Path
+
+import pytest
+
+pytestmark = pytest.mark.brightway
+
+os.environ["BRIGHTWAY2_DIR"] = tempfile.mkdtemp(prefix="atlas-open-gwp-")
+
+if os.environ.get("ATLAS_REQUIRE_BRIGHTWAY"):  # CI: a missing package is a failure, not a skip
+    import bw2calc as bc
+    import bw2data as bd
+    import bw2io as bi
+    import yaml
+else:
+    yaml = pytest.importorskip("yaml")
+    bd = pytest.importorskip("bw2data")
+    bi = pytest.importorskip("bw2io")
+    bc = pytest.importorskip("bw2calc")
+
+KIT = Path(__file__).resolve().parents[1]
+DB = "open-gwp"
+METHOD = ("atlas-test", "climate change", "own AR6 GWP100")
+SITE = "DE"  # default_site_location of lci/mappings.yaml
+
+#: unused inputs by activity code, filled by the fixture: (activity, location) -> [what was left out]
+SKIPPED: dict[str, list[str]] = {}
+
+
+def _load_open() -> dict[tuple[str, str], dict]:
+    activities = {}
+    for path in sorted((KIT / "lci" / "open").glob("*.yaml")):
+        for act in yaml.safe_load(path.read_text(encoding="utf-8"))["activities"]:
+            activities[(act["id"], act["location"])] = act
+    return activities
+
+
+def _target(open_id: str, versions: dict[str, set[str]], fallback: str | None) -> tuple[str, str] | None:
+    locations = versions.get(open_id, set())
+    if SITE in locations and fallback:  # a version that follows the site
+        return open_id, SITE
+    if fallback and fallback in locations:
+        return open_id, fallback
+    return (open_id, next(iter(locations))) if len(locations) == 1 else None
+
+
+@pytest.fixture(scope="module")
+def gwp():
+    bd.projects.set_current("atlas-open-gwp")
+    if "biosphere3" not in bd.databases:
+        bi.create_default_biosphere3()
+    table = yaml.safe_load((KIT / "tests" / "fixtures" / "ar6-gwp100.yaml").read_text(encoding="utf-8"))["flows"]
+    mappings = yaml.safe_load((KIT / "lci" / "mappings.yaml").read_text(encoding="utf-8"))["technosphere"]
+    activities = _load_open()
+    versions: dict[str, set[str]] = {}
+    for open_id, location in activities:
+        versions.setdefault(open_id, set()).add(location)
+
+    if DB in bd.databases:
+        del bd.databases[DB]
+    data = {}
+    for (open_id, location), act in activities.items():
+        key = (DB, f"{open_id}:{location}")
+        exchanges = [{"input": key, "amount": 1.0, "type": "production"}]
+        SKIPPED[key[1]] = []
+        for inp in act.get("inputs", []):
+            use = inp.get("use")
+            open_target = (mappings.get(use) or {}).get("open") or {}
+            target = _target(open_target["activity"], versions, open_target.get("fallback")) if "activity" in open_target else None
+            if target is None:
+                SKIPPED[key[1]].append(use or "dataset")
+                continue
+            exchanges.append({"input": (DB, f"{target[0]}:{target[1]}"), "amount": float(inp["amount"]), "type": "technosphere"})
+        for em in act.get("emissions", []):
+            exchanges.append({"input": ("biosphere3", em["flow"]["uuid"]), "amount": float(em["amount"]), "type": "biosphere"})
+        data[key] = {
+            "name": act["name"], "reference product": act["reference_product"], "unit": act["unit"],
+            "location": location, "type": "process", "exchanges": exchanges,
+        }
+    bd.Database(DB).write(data)
+
+    method = bd.Method(METHOD)
+    method.register(unit="kg CO2-eq")
+    method.write([(("biosphere3", uuid), float(row["gwp100"])) for uuid, row in table.items()])
+    return table
+
+
+def _score(open_id: str, location: str) -> float:
+    lca = bc.LCA({bd.get_node(database=DB, code=f"{open_id}:{location}"): 1.0}, METHOD)
+    lca.lci()
+    lca.lcia()
+    return float(lca.score)
+
+
+# --- the flows ---------------------------------------------------------------------------------
+
+
+def test_every_flow_of_the_open_files_is_in_biosphere3_with_its_compartment_and_has_a_gwp_decision(gwp) -> None:
+    """Every uuid is known to biosphere3 as shipped with bw2io, with the name, compartment and unit the
+    open file gives, and the GWP table decides it (a flow with no entry would be silently zero)."""
+    problems = []
+    for (open_id, location), act in _load_open().items():
+        for em in act.get("emissions", []):
+            flow = em["flow"]
+            try:
+                node = bd.get_node(database="biosphere3", code=flow["uuid"])
+            except Exception:  # noqa: BLE001 - bw2data raises its own error classes
+                problems.append(f"{open_id}:{location}: uuid {flow['uuid']} ({flow['name']}) is not in biosphere3")
+                continue
+            if (node["name"], tuple(node["categories"]), node["unit"]) != (flow["name"], tuple(flow["categories"]), flow["unit"]):
+                problems.append(f"{open_id}:{location}: {flow['uuid']} is {node['name']} {node['categories']} {node['unit']} in biosphere3, {flow['name']} {flow['categories']} {flow['unit']} here")
+            if flow["uuid"] not in gwp:
+                problems.append(f"{open_id}:{location}: flow {flow['name']} {flow['uuid']} has no entry in the GWP table")
+    assert problems == []
+
+
+def test_the_gwp_table_names_flows_as_biosphere3_does(gwp) -> None:
+    for uuid, row in gwp.items():
+        node = bd.get_node(database="biosphere3", code=uuid)
+        assert (node["name"], list(node["categories"])) == (row["name"], list(row["categories"])), uuid
+
+
+# --- per-unit climate results ------------------------------------------------------------------
+# (activity, location, expected kg CO2e per unit, relative tolerance, what the figure is)
+EXACT = [
+    ("platinum", "GLO", 12500.0, 1e-9, "Nuss and Eckelman 2014 Table S38, Pt TOTAL, kg/kg"),
+    ("rhodium", "GLO", 35100.0, 1e-9, "Nuss and Eckelman 2014 Table S38, Rh TOTAL, kg/kg"),
+    ("cobalt-oxide", "GLO", 8.3 * 58.933 / 74.932, 1e-4, "Co 8.3 kg/kg times the Co fraction of CoO"),
+    ("natural-gas-supply", "GLO", 0.3366, 1e-9, "DESNZ 2026 WTT natural gas, per m3"),
+    ("diesel-supply", "GLO", 0.752, 1e-9, "DESNZ 2026 WTT diesel, per kg"),
+    ("lube-oil", "GLO", 1.1168, 1e-9, "DESNZ 2026 WTT lubricants, per kg"),
+    # lorry per tkm: tank-to-wheel CO2 0.10205 + CH4 7e-7 x 29.8 + N2O 5.6e-6 x 273 + diesel 0.03225 kg x 0.752
+    ("lorry-freight", "GLO", 0.10205 + 7e-7 * 29.8 + 5.6e-6 * 273 + 0.03225 * 0.752, 1e-9, "DESNZ 2026 average HGV, tank-to-wheel plus the diesel's well-to-tank"),
+    # furnace per MJ heat: CO2 0.064361 + CH4 3.5e-6 x 29.8 + N2O 1.1e-7 x 273 + gas 0.031826 m3 x the site's gas supply
+    ("heat-natural-gas-furnace", "GLO", None, 1e-9, "DESNZ 2026 natural gas, 0.87 efficiency, the site's gas supply chain included"),
+    # limestone: the quarry diesel's CO2 + DE grid electricity + diesel supply (a derived value through the chain)
+    ("limestone", "GLO", None, 1e-9, "own CO2 0.0028062 + 0.0029845 kWh x grid DE + 0.00088683 kg x diesel supply"),
+]
+
+
+@pytest.mark.parametrize(("open_id", "location", "expected", "rel", "what"), EXACT, ids=[f"{c[0]}" for c in EXACT])
+def test_per_unit_result_matches_the_figure_of_the_source(gwp, open_id, location, expected, rel, what) -> None:
+    got = _score(open_id, location)
+    if open_id == "limestone":
+        assert SKIPPED[f"{open_id}:{location}"] == []
+        expected = 0.0028062 + 0.0029845 * _score("electricity-mv", SITE) + 0.00088683 * 0.752
+    if open_id == "heat-natural-gas-furnace":
+        expected = 0.064361 + 3.5e-6 * 29.8 + 1.1e-7 * 273 + 0.031826 * _score("natural-gas-supply", SITE)
+    assert SKIPPED[f"{open_id}:{location}"] == [], "a closed chain is asserted here"
+    assert got == pytest.approx(expected, rel=rel), what
+
+
+def test_coke_counts_coal_supply_firing_and_electricity_and_only_its_steam_is_left_to_the_proxy(gwp) -> None:
+    """Coke per MJ (EU Iron and Steel BREF 2013): coal supply 0.016048 + firing 0.0040483 kg CO2e, plus the
+    plant electricity 0.00043908 kWh at the site grid. Its steam (steam-heat, a unit proxy) is not solved here."""
+    got = _score("coke-oven-coke", "GLO")
+    assert SKIPPED["coke-oven-coke:GLO"] == ["steam-heat"]
+    expected = 0.016048 + 0.0040483 + 0.00043908 * _score("electricity-mv", SITE)
+    assert got == pytest.approx(expected, rel=1e-6)
+    assert 29.294 * got == pytest.approx(0.594, rel=0.02)  # about 0.59 kg CO2e per kg coke before steam
+
+
+# Grid electricity, kg CO2e per kWh at medium voltage, 2024 generation mix with life cycle factors and
+# grid losses. Ranges, not exact: the generator's own numbers (tests/test_open_electricity.py checks them by
+# hand); here a plausibility band from outside knowledge, per country: FR nuclear dominated (about 55 g),
+# DE about 0.35 to 0.45, IN coal heavy (0.75 to 0.95 with the loss of 14 %), GLO about 0.45 to 0.60.
+BANDS = {"FR": (0.04, 0.08), "DE": (0.33, 0.50), "IN": (0.70, 0.95), "GLO": (0.42, 0.60)}
+
+
+@pytest.mark.parametrize("location", sorted(BANDS))
+def test_grid_electricity_is_plausible_and_ordered_by_voltage(gwp, location) -> None:
+    low, high = BANDS[location]
+    medium, hv = _score("electricity-mv", location), _score("electricity-hv", location)
+    assert low < medium < high, medium
+    assert 0.8 * medium < hv < medium  # high voltage carries one third of the loss only
+
+
+def test_electricity_climate_result_is_dominated_by_co2_and_methane_and_n2o_follow_ar6(gwp) -> None:
+    """CH4 and N2O are characterised with 29.8 and 273: their share of a coal-heavy grid is small, never the bulk."""
+    act = _load_open()[("electricity-mv", "IN")]
+    by_flow = {e["flow"]["name"]: e["amount"] * gwp[e["flow"]["uuid"]]["gwp100"] for e in act["emissions"]}
+    total = sum(by_flow.values())
+    assert by_flow["Carbon dioxide, fossil"] / total > 0.97
+    assert _score("electricity-mv", "IN") == pytest.approx(total, rel=1e-9)
+
+
+def test_no_activity_of_the_open_files_has_a_negative_or_absurd_climate_result(gwp) -> None:
+    """A sweep: every activity solves, no result is negative (a sign slip) or above the figure of the
+    heaviest sourced metal (rhodium). Cases that leave a dataset input out are only bounded from below."""
+    for (open_id, location), _ in _load_open().items():
+        score = _score(open_id, location)
+        assert 0.0 <= score <= 35100.0 * 1.001, f"{open_id}:{location} {score}"

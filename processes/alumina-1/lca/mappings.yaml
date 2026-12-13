@@ -4,11 +4,13 @@
 # exchange's `chemical` slug, a `dataset` (an Atlas producer, with a `content` when the exchange
 # counts one component of that product, ADR 0043), `atlas: false`, or a `properties_reason`.
 #
-# Bauxite, quicklime, caustic soda 50 % and the residue treatment have no shared technosphere
-# entry yet: they stay unmapped (reported gaps, ADR on LCI gaps) and are listed in DESIGN.md
-# section 4 for the consolidated PR to lci/mappings.yaml and chemicals/chemicals.yaml.
+# Lime and caustic soda 50 % are mapped below (Atlas producers); bauxite uses the shared technosphere
+# entry `bauxite` (open: mining and an ASSUMED sea haul, #1797). The residue treatment (product:RES, an
+# alkaline red-mud residue, not an inert waste) has no shared treatment entry yet: it stays unmapped (a
+# reported gap, ADR on LCI gaps), listed in DESIGN.md section 4.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
+  "feed:BX": {use: bauxite, source: "bauxite as received (10 % moisture, D-003) per kg: the shared entry counts the market per kg; the open profile adds mining and an ASSUMED 8500 km sea haul (#1797)"}
   "feed:NG": {use: natural-gas, source: "calciner natural gas counted by mass as methane (LHV 50 MJ/kg, D-008)"}
   "feed:MPS": {use: steam-heat, source: "MP steam 1000 kPa(a) to the digestion heaters, counted as heat delivered (kWh, condensate returned); the slug steam is counted by mass"}
   "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the liquor heater and evaporators, counted as heat delivered (kWh, condensate returned)"}

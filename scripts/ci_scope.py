@@ -91,6 +91,7 @@ TOOLING_SCRIPTS = (
     "lci_activities",
     "markets",
     "open_electricity",
+    "open_gas",
     "publication",
     "reactions",
     "reference_impacts",

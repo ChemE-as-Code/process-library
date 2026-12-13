@@ -1,0 +1,241 @@
+# Open background activities for the raw-material feeds of the integrated steel works and the same
+# chemicals elsewhere (ADR 0052, open background tracker #1755, umbrella #309): iron ore, iron ore
+# pellets, hard coal, steel scrap, argon, ferroalloys and clay. Tier-0 estimates written by hand, all
+# screening, climate change only. Hard coal is a DESNZ 2026 well-to-tank figure (OGL v3.0); the mining,
+# pelletising, scrap, argon and clay figures are ASSUMED engineering values (no document is read for
+# them here), each with its arithmetic; ferroalloys use Nuss and Eckelman 2014 (CC BY 4.0).
+# Not counted anywhere: sea freight (left to the shipping activities) and infrastructure.
+schema: cheme-as-code/lci-open-background/v1
+activities:
+- id: iron-ore
+  name: "iron ore, fines or lump, as received, mined and beneficiated at the mine (open Tier-0 estimate)"
+  reference_product: "iron ore"
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: electricity
+    amount: 0.017
+    source: >-
+      ASSUMED 17 kWh per tonne of ore for crushing, screening and grinding of the beneficiation plant
+      (a round engineering figure, not read from a document here) = 0.017 kWh per kg; medium voltage is ASSUMED
+  - use: diesel
+    amount: 0.0034
+    source: >-
+      ASSUMED 3.4 kg diesel per tonne of ore for drilling, loading and haulage of an open pit (a round
+      engineering figure, not read from a document here) = 0.0034 kg per kg
+  emissions:
+  - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+    amount: 0.010759
+    source: >-
+      Combustion of the mine diesel: 0.0034 kg times 3.16433 kg CO2 per kg of mineral diesel (DESNZ 2026,
+      as lci/open/lorry.yaml) = 0.010759; CH4 and N2O of off-road engines are not counted
+  data_quality:
+    status: screening
+    sources:
+    - citation: UK Government GHG Conversion Factors for Company Reporting 2026 (DESNZ and Defra), diesel (100 % mineral) CO2 per tonne, as in lci/open/lorry.yaml
+      licence: OGL-UK-3.0
+      terms: Contains public sector information licensed under the Open Government Licence v3.0 (attribution in lci/open/NOTICE.md).
+      url: https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026
+    - citation: "Library estimate: the mine's electricity and diesel use are stated assumptions of this activity"
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: A generic open-pit mine (GLO); ore grade and stripping ratio are not modelled
+    notes: >-
+      ASSUMED figures, order of magnitude only. Not counted: explosives, tailings, land use, water, mine
+      infrastructure, and any transport from the mine (rail, port, sea freight, which is left to the shipping
+      activities and not added here). Real mines range widely with grade and stripping ratio. Climate
+      change only.
+  source: >-
+    Iron ore per kg as received from an open pit: ASSUMED electricity 0.017 kWh and diesel 0.0034 kg
+    (with its well-to-tank from the diesel entry and its CO2 0.010759 kg), per kg. No transport, no
+    explosives. Tier-0 screening, ASSUMED.
+- id: iron-ore-pellets
+  name: "iron ore pellets, indurated, from ore concentrate (open Tier-0 estimate)"
+  reference_product: "iron ore pellets"
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: iron-ore
+    amount: 1.02
+    source: >-
+      ASSUMED 2 % mass loss in grinding, balling and induration (dust, moisture, binder not counted):
+      1.02 kg iron ore per kg of pellets
+  - use: heat-natural-gas-furnace
+    amount: 1.0
+    source: >-
+      ASSUMED induration heat 1.0 GJ per tonne of pellets (a round figure of the order of 0.8 to 1.5 GJ/t,
+      not read from a document here) = 1.0 MJ per kg, taken as natural-gas furnace heat (the open entry
+      with its combustion CO2, CH4 and N2O and its efficiency); a works that fires coal or its own gas
+      differs
+  - use: electricity
+    amount: 0.04
+    source: ASSUMED 40 kWh per tonne of pellets for grinding, balling, fans and conveying = 0.04 kWh per kg; medium voltage is ASSUMED
+  data_quality:
+    status: screening
+    sources:
+    - citation: "Library estimate: ore loss, induration heat and electricity are stated assumptions of this activity"
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: A generic pelletising plant (GLO)
+    notes: >-
+      ASSUMED figures, order of magnitude only. Binder (bentonite), the ore's transport to the plant,
+      the pellets' sea freight and infrastructure are not counted. Climate change only.
+  source: >-
+    Pellets per kg: 1.02 kg of the iron-ore activity, 1.0 MJ of natural-gas furnace heat and 0.04 kWh of
+    electricity (all ASSUMED). Tier-0 screening.
+- id: hard-coal
+  name: "hard coal, supply chain well-to-tank, per kg (DESNZ 2026, CO2e carried as fossil CO2)"
+  reference_product: "hard coal"
+  unit: kilogram
+  location: GLO
+  emissions:
+  - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+    amount: 0.41815
+    source: >-
+      DESNZ 2026 "WTT- fuels", Solid fuels, Coal (industrial), tonnes: 418.14964 kg CO2e per tonne (id
+      11_102_1025_15_1), i.e. 0.41815 kg CO2e per kg. A CO2e figure that DESNZ does not split by gas,
+      carried as fossil CO2 (climate change only)
+  data_quality:
+    status: screening
+    sources:
+    - citation: "DESNZ and DEFRA, UK Government GHG Conversion Factors for Company Reporting 2026, flat file (revised, 2026-07-31), sheet Factors by Category, WTT- fuels, Solid fuels, Coal (industrial), tonnes, id 11_102_1025_15_1"
+      licence: OGL-UK-3.0
+      terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
+      url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+    reference_year: 2026
+    geography: "Great Britain: the UK average supply chain of industrial coal (mostly imported); a screening proxy elsewhere (GLO)"
+    notes: >-
+      The supply chain only (mining, processing and transport as DESNZ counts them for the UK); the
+      combustion of the coal is emitted by its user (the process that burns or injects it). Coal mine
+      methane beyond what DESNZ carries is not counted. Used for steam and pulverised-injection coal; the
+      same entry serves any hard-coal feed.
+  source: >-
+    Hard coal supply chain per kg: DESNZ 2026 well-to-tank of industrial coal, 418.14964 kg CO2e per
+    tonne = 0.41815 kg CO2e per kg, carried as fossil CO2 (OGL v3.0). The combustion is the user's.
+- id: steel-scrap
+  name: "steel scrap, collected and processed, cut-off (open Tier-0 estimate)"
+  reference_product: "steel scrap"
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: electricity
+    amount: 0.05
+    source: ASSUMED 50 kWh per tonne for shredding, shearing and sorting = 0.05 kWh per kg; medium voltage is ASSUMED
+  - use: diesel
+    amount: 0.005
+    source: ASSUMED 5 kg diesel per tonne for collection, yard handling and loading = 0.005 kg per kg
+  emissions:
+  - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+    amount: 0.015822
+    source: >-
+      Combustion of the yard diesel: 0.005 kg times 3.16433 kg CO2 per kg of mineral diesel (DESNZ 2026,
+      as lci/open/lorry.yaml) = 0.015822
+  data_quality:
+    status: screening
+    sources:
+    - citation: UK Government GHG Conversion Factors for Company Reporting 2026 (DESNZ and Defra), diesel (100 % mineral) CO2 per tonne, as in lci/open/lorry.yaml
+      licence: OGL-UK-3.0
+      terms: Contains public sector information licensed under the Open Government Licence v3.0 (attribution in lci/open/NOTICE.md).
+      url: https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026
+    - citation: "Library estimate: scrap processing energy and the cut-off convention are stated assumptions of this activity"
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: A generic scrap yard (GLO)
+    notes: >-
+      Cut-off convention (docs/system-model.md section 3): material sent to recycling leaves its producer
+      without a burden and the recycled input enters the next system burden-free; this activity therefore
+      carries only the collection and processing of the scrap, none of the steel's earlier life and no
+      credit. The energies are ASSUMED round figures. Transport to the works is not counted.
+  source: >-
+    Steel scrap per kg, cut-off: no burden of the scrap's earlier life; ASSUMED shredding electricity
+    0.05 kWh and yard diesel 0.005 kg (with its CO2 0.015822 kg). Tier-0 screening.
+- id: argon
+  name: "argon, liquid, from cryogenic air separation (open Tier-0 estimate)"
+  reference_product: "argon"
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: electricity
+    amount: 1.0
+    source: >-
+      ASSUMED 1.0 kWh per kg of argon for the argon column, its share of the compression and the
+      liquefaction. For scale, the library's air separation unit (processes/asu-1, no argon column) uses
+      10465 kWh/h for 20860 + 12510 + 470 + 470 = 34310 kg/h of gaseous oxygen, gaseous nitrogen and the
+      liquid products: 0.305 kWh per kg of product; argon is a 0.93 % component that needs extra
+      separation and liquefaction, so a figure of about three times that is taken; medium voltage is ASSUMED
+  data_quality:
+    status: screening
+    sources:
+    - citation: "The library's own process asu-1 (processes/asu-1/lca/dataset.yaml, feed:POWER and the products), for the order of magnitude"
+      licence: own-work
+      terms: Computed by this library; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2026
+    geography: A generic air separation plant (GLO)
+    notes: >-
+      No library process recovers argon (markets/argon.yaml is planned, not exported: the Atlas has no
+      argon-producing process), so an `atlas:` target is not possible yet; replace this entry by one when
+      an argon column is added. The electricity figure is ASSUMED and the result is the grid's carbon of
+      that electricity only: no refrigerant leaks, no transport of the liquid.
+  source: >-
+    Argon per kg: ASSUMED 1.0 kWh of electricity (about three times the library's air separation unit per
+    kg of product, arithmetic in the input). Tier-0 screening.
+- id: ferroalloys
+  name: "ferroalloys, ASSUMED mix of ferromanganese, ferrochromium and ferrotitanium (open Tier-0 estimate)"
+  reference_product: "ferroalloys"
+  unit: kilogram
+  location: GLO
+  emissions:
+  - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+    amount: 1.9917
+    source: >-
+      ASSUMED mix of a deoxidation and alloying addition of a steel ladle: 0.70 kg manganese alloys,
+      0.20 kg chromium alloys, 0.10 kg titanium alloys per kg. Nuss and Eckelman 2014 Table S38 global
+      cradle-to-gate GWP: Mn TOTAL 1.0 kg CO2-eq per kg (0.8 to 1.3), Cr TOTAL 2.4 (2.2 to 2.7), Ti TOTAL
+      8.1 (7.6 to 8.7). 0.70 x 1.0 + 0.20 x 2.4 + 0.10 x 8.1 = 0.70 + 0.48 + 0.81 = 1.99 kg CO2-eq per kg;
+      carried as fossil CO2 (climate change only)
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis, PLOS ONE 9(7): e101298, doi:10.1371/journal.pone.0101298, Supporting Information S1 Table S38 (global production-weighted cradle-to-gate GWP 100a, Mn, Cr and Ti TOTAL rows)'
+      licence: CC-BY-4.0
+      terms: Open access under CC BY 4.0 (copyright line of the article, checked on the journal page 2026-12-12); credit the authors (lci/open/NOTICE.md). The figures are the paper's published results, used as published; the authors computed part of them on a licensed background database, which the maintainer accepted for a cited, openly licensed result (decision 2026-12-13, ADR 0052).
+      url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0101298
+    reference_year: 2008
+    geography: Global production mix of 2008
+    notes: >-
+      ASSUMED alloy mix (no silicon alloy: Table S38 has no silicon row, so ferrosilicon is left out of the
+      mix and the share goes to manganese alloys). The element's GWP is used for the alloy's mass: the
+      iron in the alloy and the alloy's smelting carbon are not separated, so the figure is likely LOW
+      for a ferroalloy (the IPCC 2006 Tier 1 direct smelting CO2 of ferromanganese and ferrosilicon alone is of
+      the order of 1 to 4 kg per kg alloy, recalled and not re-read). Climate change only.
+  source: >-
+    Ferroalloys per kg: ASSUMED mix 0.70 Mn, 0.20 Cr, 0.10 Ti alloys times Nuss and Eckelman 2014 Table S38
+    GWP of Mn (1.0), Cr (2.4) and Ti (8.1) = 1.99 kg CO2-eq, as one fossil CO2 flow. Probably low.
+- id: clay
+  name: "clay, quarried, as received (open Tier-0 estimate, limestone quarry as proxy)"
+  reference_product: "clay"
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: limestone
+    amount: 1.0
+    source: >-
+      ASSUMED that digging, loading and crushing a kilogram of clay costs the energy of the library's
+      crushed limestone quarry (electricity and diesel of Kittipongvises 2017, as in metals-minerals.yaml):
+      1.0 kg per kg
+  data_quality:
+    status: screening
+    sources:
+    - citation: "The library's own open activity limestone (lci/open/metals-minerals.yaml), used as a proxy"
+      licence: own-work
+      terms: Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052).
+    reference_year: 2017
+    geography: One quarry (limestone proxy), used as a global Tier-0 value
+    notes: >-
+      A proxy, not a clay dataset: clay is soft and needs no blasting, so the proxy may be high; drying,
+      transport, land use and infrastructure are not counted. Climate change only.
+  source: >-
+    Clay per kg as the library's crushed limestone quarry (ASSUMED proxy, 1.0 kg per kg). Tier-0 screening.
