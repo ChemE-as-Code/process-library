@@ -236,3 +236,19 @@ a work of the US Government (public domain), and two single figures (electric an
 Europe's Rail Joint Undertaking, Net-Zero Logistics: The Contribution of Rail Transport, Final Report (EY and Blue Arches,
 June 2025), which states no licence; they are used as cited facts in our own form, no table copied. The DESNZ 2026 figures
 are used under the Open Government Licence v3.0 as in the other open files.
+
+## EU Polymers BREF and the US DOE bandwidth study for plastics
+
+`polymers.yaml` and `plastics-conversion.yaml` (#1811 batch 7) use single figures and their midpoints from the Joint
+Research Centre's Best Available Techniques Reference Document for the Production of Polymers (Delgado Sancho et
+al. 2007, adopted August 2007: Tables 3.10 and 3.11 for the EVA and HDPE plants, Tables 4.10, 4.12 and 4.14 for the
+GPPS, HIPS and EPS plants, Table 6.6 for the unsaturated polyester plants and Table 7.3 for the ESBR plants), under
+the same terms as the BREF documents above: free re-use under Commission Decision 2011/833/EU, except for
+third-party parts, with acknowledgement; each number is a single cited fact in our own form with its table cited,
+no table is copied, and every split, recipe and ASSUMED value is our own.
+
+The conversion energies of the plastics-conversion activities are single figures of Table 3-2 of the U.S. Department
+of Energy, Advanced Manufacturing Office, "Bandwidth Study on Energy Use and Potential Energy Saving Opportunities in
+U.S. Plastics and Rubber Manufacturing" (DOE/EE-1573, 2017): a work of the US Government, public domain, attribution
+requested. Changes: converted from Btu per lb of resin to kWh per kg and split into electricity and gas heat by our
+own ASSUMED shares. The Plastics Europe eco-profiles and any other licensed result are not used as a value.
