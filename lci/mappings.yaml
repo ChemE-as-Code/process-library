@@ -2058,13 +2058,15 @@ technosphere:
   propylene:
     activity: {name: "market for propylene", reference_product: "propylene", unit: kilogram, location: GLO}
     open:
-      atlas: propylene
+      dataset: {path: processes/propylene-pdh-1/lca/dataset.yaml, product: "product:propylene"}
       source: >-
-        The open profile (ADR 0052): the Atlas market of propylene (markets/propylene.yaml: propane
-        dehydrogenation propylene-pdh-1 and methanol-to-olefins mto-olefins-1 by route share), polymer and
-        chemical grades taken as one by mass (the registry has no grades for propylene; the 0.4 to 5 mol%
-        propane of the consumers' grades is within a screening result). Shares of the market that no Atlas
-        route covers (steam cracker, refinery) are gaps of the market (#309).
+        The open profile (ADR 0052): propylene-pdh-1's polymer-grade propylene (GLO, per kg), pinned as the
+        plant the other propylene consumers link. The entry is GLO and markets/propylene.yaml exports a
+        market for CN only (RER and US are planned), so `atlas: propylene` resolved to the first of three
+        producing plants by code, ethylene-1's ethane-cracker propylene, without anyone choosing it; ethane
+        crackers make little propylene and are not a representative supply. Polymer and chemical grades taken
+        as one by mass (the registry has no grades for propylene; the 0.4 to 5 mol% propane of the consumers'
+        grades is within a screening result). Revisit when a GLO or RER market of propylene is exported.
     source: >-
       Propylene (cumene-1 feed:PRF, chemical grade 95 mol%), counted by mass of the stream; the other
       propylene consumers link propylene-pdh-1 directly.
@@ -2072,10 +2074,12 @@ technosphere:
   naphtha:
     activity: {name: "market for naphtha", reference_product: "naphtha", unit: kilogram, location: RER}
     open:
-      atlas: naphtha
+      dataset: {path: processes/refinery-distillation-1/lca/dataset.yaml, product: "product:naphtha"}
       source: >-
         The open profile (ADR 0052): refinery-distillation-1's stabilised full-range naphtha (C5 to 180
-        degC, untreated; no Atlas market of naphtha exists, so its plant, chosen by the build). Does not fit
+        degC, untreated; no Atlas market of naphtha exists, so the plant is pinned: with `atlas: naphtha` the
+        build took the first producer by code, which became e-fuels-1's Fischer-Tropsch naphtha once that
+        process declared one, a synthetic fuel cut, not the refinery feed). Does not fit
         completely: catalytic-reforming-1 takes hydrotreated heavy naphtha, whose naphtha hydrotreater
         (hydrogen, heat) is not counted, and the full-range cut has a lighter lump composition (#309).
     source: >-

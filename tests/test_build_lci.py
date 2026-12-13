@@ -1051,6 +1051,39 @@ def test_open_variant_links_an_entry_only_to_its_explicit_target(library: Path, 
     assert "1 exchange(s) without an open target" in capsys.readouterr().out
 
 
+def _second_hydrogen_plant(library: Path) -> None:
+    """A second producing process of hydrogen (a copy of fixture-electrolysis) and no hydrogen market."""
+    source = library / "processes" / "fixture-electrolysis"
+    copy = library / "processes" / "fixture-electrolysis-b"
+    shutil.copytree(source, copy)
+    for path in copy.rglob("*"):
+        if path.is_file() and path.suffix in (".yaml", ".json"):
+            text = path.read_text(encoding="utf-8").replace("fixture-electrolysis", "fixture-electrolysis-b")
+            text = text.replace('title: "Fixture: water electrolysis"', 'title: "Fixture: water electrolysis, second plant"')
+            path.write_text(text.replace("5b0c1a52-2f0e-5a7e-9d3a-0c3c6c1f7a10", "5b0c1a52-2f0e-5a7e-9d3a-0c3c6c1f7a11"), encoding="utf-8")
+    (library / "markets" / "hydrogen.yaml").unlink()
+
+
+def test_an_atlas_target_with_several_producers_and_no_market_is_a_gap_until_pinned(library: Path, tmp_path: Path) -> None:
+    """ADR 0052 (amended 2026-12-13): `atlas: <chemical>` with no market of it and more than one
+    producing process would take the first by code, so a producer added later redirects every
+    consumer unseen (e-fuels-1's naphtha took the refinery's place). Such a target is a gap naming
+    the processes; `dataset: {path, product}` pins one and links it."""
+    _open_library(library)
+    _second_hydrogen_plant(library)
+    report = _build_open(library, tmp_path / "out")
+    assert report.errors == [] and report.open_gaps == 1
+    [gap] = report.gaps
+    assert (gap["process"], gap["key"], gap["link"]) == ("fixture-ammonia", "feed:hydrogen", "open")
+    assert "no market and 2 producing processes (fixture-electrolysis, fixture-electrolysis-b)" in gap["reason"]
+    _edit_yaml(library / "lci" / "mappings.yaml", lambda m: m["technosphere"]["hydrogen"].update(
+        open={"dataset": {"path": "processes/fixture-electrolysis-b/lca/dataset.yaml", "product": "product:H2"}, "source": "fixture: pinned"}))
+    report = _build_open(library, tmp_path / "pinned")
+    assert report.errors == [] and report.gaps == [] and report.open_gaps == 0
+    exchange = _exchange(_activities(tmp_path / "pinned" / "lci" / f"{OPEN}.xlsx")[NH3], "feed:hydrogen")
+    assert exchange["atlas code"].startswith("fixture-electrolysis-b:") and exchange["atlas link"] == "open"
+
+
 def test_a_market_leg_without_an_open_target_is_counted_with_the_gaps(library: Path, tmp_path: Path) -> None:
     """gaps.json count is every exchange exported unlinked: a market's transport leg too."""
     _open_library(library)
