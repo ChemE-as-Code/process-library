@@ -222,11 +222,39 @@ lime (an open-tray or packed design). 1,2,3-Trichloropropane is a persistent, to
 (its classification not looked up here): hence the thermal oxidation. The epoxide polymerises and
 hydrolyses on heating with water and base: short residence times (D-006, SRC-5).
 
+## D-011 Simulation scope: DWSIM tried, not usable (2026-12-13)
+
+Decided: the flowsheet is solved by `cheme process propagate` and `scripts/balance.py` (D-008),
+and `cheme process simulate` is not claimed. DWSIM 9.0.5 (the `cheme-dwsim:9.0.5` image) was
+tried on the sections an organic, non-electrolyte package could cover: the drying column C-301
+(a specified split) and the vacuum finishing column C-302 (a shortcut column, ECH and
+trichloropropane as keys, the stripper's overhead S17 as feed), with NRTL and no interaction
+parameters (`interaction_parameters_available: false`, liquid-liquid expected). Two findings
+stopped it:
+- **Compounds**: the image's compound database (1490 entries, listed by the worker) holds allyl
+  chloride (107-05-1) and 1,2,3-trichloropropane (96-18-4) but not epichlorohydrin (106-89-8),
+  2,3-dichloro-1-propanol (616-23-9), 1,3-dichloro-2-propanol (96-23-1), 3-chloro-1,2-propanediol
+  (96-24-2) or the chloroether, which has no CAS number. The run fails with "compound D23 is not
+  in the DWSIM database". A user-defined compound or a surrogate of another substance would put
+  invented properties under the product, so none was mapped under `components:`.
+- **Stripper**: the C-201 feed carries calcium chloride and calcium hydroxide, and core refuses
+  to compute them as neutral molecules (`cheme.process-sim-electrolyte`; no route models this
+  electrolyte). The stripping of epichlorohydrin from the brine therefore stays a specified
+  split in any case.
+
+Rerun when the ECH family has DWSIM compounds (or a library property route for them): the
+specs sketched above (C-302 shortcut with ECH/TCP keys at 40 kPa(a), reflux 0.52, 1.3 times
+the minimum of D-008) give the check against the script's duties. `process/simulation.yaml`
+stays the adiabatic-mode record of the propagated model; nothing in the flowsheet is marked
+simulated.
+
 ## Limits
 
-- **L-1** DWSIM could not be run here (no .NET runtime), and would not cover the system anyway;
-  the library's other route (`cheme process propagate` plus a balance script) was used, as
-  allyl-chloride-1 does. `cheme process simulate` is not claimed.
+- **L-1** DWSIM is available here (Docker), but cannot run this system: epichlorohydrin, the
+  dichloropropanols, the chlorodiol and the chloroether are not in its compound database, and
+  the stripper feed is a calcium chloride electrolyte (D-011). The library's other route
+  (`cheme process propagate` plus a balance script) was used, as allyl-chloride-1 does.
+  `cheme process simulate` is not claimed.
 - **L-2** No benchmarked property package covers the chlorinated C3 compounds in water or a calcium
   chloride brine; `process/materials.yaml` declares the property method a placeholder. No
   `cheme process props` or phase result is given.

@@ -37,5 +37,6 @@ The glycerol (Epicerol type) route is recorded as the alternative in DESIGN.md D
 
 ## Status
 
-Maturity concept, validation unreviewed. DWSIM was not run (no property package for the system):
-see DESIGN.md L-1 to L-7. Check with `cheme validate` and `cheme assess lca --check`.
+Maturity concept, validation unreviewed. DWSIM was tried but cannot run this system (its compound database lacks ECH and the
+dichloropropanols; DESIGN.md D-011); the flowsheet is propagated and the duties come from the
+balance script. See DESIGN.md L-1 to L-7. Check with `cheme validate` and `cheme assess lca --check`.
