@@ -227,11 +227,6 @@ def _library(tmp: Path, consumer: dict | None = None, mappings_change=None) -> P
     library = tmp / "library"
     for folder in ("chemicals", "lci", "taxonomy"):
         shutil.copytree(KIT / folder, library / folder)
-    # the library-wide `exchanges:` overrides name processes of the whole library: this one holds a few
-    shared_path = library / "lci" / "mappings.yaml"
-    shared = yaml.safe_load(shared_path.read_text())
-    shared["exchanges"] = {}
-    shared_path.write_text(yaml.safe_dump(shared, sort_keys=False))
     # the markets of ASU-1's products only: the other markets' suppliers (demineralised-water-1,
     # ammonia-1, chlor-alkali-1, ...) are not in this fixture, so the boiler's feedwater stays on
     # the background, as before demineralised-water-1 existed

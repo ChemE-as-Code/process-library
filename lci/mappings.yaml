@@ -1611,27 +1611,6 @@ proxies:
     source: >-
       Converts rock counted by mass to the background's P2O5 basis.
 
-# Library-wide overrides (schemas/lci-mappings.schema.json `exchanges`) for exchanges of processes whose
-# slug counts a different basis than the feed: a solution counted by the mass of the solution, where
-# the slug's entry counts the pure substance (#309, group B). The keys are "<process-id>/<exchange key>".
-exchanges:
-  "cocarboxylase-1/feed:NAOHX": {use: sodium-hydroxide-10, atlas: false, source: "NaOH 10 wt-% solution counted by mass of the solution (the exchange's composition NAOH 0.1): the proxy takes 0.10 kg of NaOH 100 % per kg."}
-  "cocarboxylase-1/feed:NAOHC": {use: sodium-hydroxide-1-5, atlas: false, source: "NaOH 1.5 wt-% solution counted by mass of the solution (composition NAOH 0.015)."}
-  "cocarboxylase-1/feed:NAOHS": {use: sodium-hydroxide-20, atlas: false, source: "NaOH 20 wt-% solution counted by mass of the solution (composition NAOH 0.2)."}
-  "cocarboxylase-1/feed:H3PF": {use: phosphoric-acid-85, atlas: false, source: "Phosphoric acid 85 wt-% counted by mass of the solution (composition H3PO4 0.85)."}
-  "cyanocobalamin-1/feed:NAOHF": {use: sodium-hydroxide-32, atlas: false, source: "NaOH 32 wt-% solution counted by mass of the solution (composition NAOH 0.32)."}
-  "acrylonitrile-1/feed:NG": {atlas: false, source: "Natural gas support fuel of the oxidiser: the natural-gas background, not an Atlas biomethane or e-methane plant (the slug methane has several Atlas producers, none a fuel gas supply)."}
-  "ethylene-glycol-1/feed:MET": {atlas: false, source: "Methane ballast make-up: pipeline natural gas by the natural-gas background, not an Atlas biomethane or e-methane plant."}
-  "bhet-pet-glycolysis-1/feed:PETF": {atlas: false, source: "Washed post-consumer flake: not pet-1's virgin bottle-grade chips (another material); the entry's background stands for it."}
-  "di-tert-butyl-dicarbonate-1/feed:CO2": {atlas: false, source: "Merchant CO2 gas, a by-product supply: not the dense-phase capture product of carbon-capture-1 or direct-air-capture-1 (a CO2 made for the purpose, 153 bar)."}
-  "urea-1/feed:CO2": {atlas: false, source: "CO2 from the ammonia plant's CO2 removal, a by-product: not the dense-phase capture product of carbon-capture-1 or direct-air-capture-1."}
-  "ibuprofen-1/feed:COF": {atlas: false, source: "Merchant carbon monoxide: not the pilot-skid CO of co2-electrolysis-bpm-1 (0.1 kg/h bench cells)."}
-  "hydrogen-peroxide-1/consumable:sodium-hydroxide": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, content: {component: NaOH, fraction: 0.5}, source: "NaOH 100 % basis from the Atlas producer chlor-alkali-1 (50 wt-% caustic soda), 1 kg of NaOH takes 2 kg of solution (ADR 0043)."}
-  "neopentyl-glycol-1/feed:TEAF": {dataset: {path: processes/ethylamines-1/lca/dataset.yaml, product: "product:TEAP"}, source: "Triethylamine make-up from the Atlas producer ethylamines-1 (99.7 mol%), kg for kg."}
-  "tris-1/consumable:triethylamine": {dataset: {path: processes/ethylamines-1/lca/dataset.yaml, product: "product:TEAP"}, source: "Triethylamine from the Atlas producer ethylamines-1 (99.7 mol%), kg for kg."}
-  "biodiesel-1/feed:CATF": {use: sodium-methoxide-25, source: "Sodium methoxide 25 wt-% in methanol counted by mass of the solution (composition NAOME 0.25, MEOH 0.75)."}
-  "thiamine-1/feed:NAOMEF": {use: sodium-methoxide-30, source: "Sodium methoxide 30 wt-% in methanol counted by mass of the solution (composition NAOME 0.3, MEOH 0.7)."}
-
 # Flows the cut-off model leaves out of the producer's system (docs/system-model.md, "Wastes and
 # recyclables"): material sent to recycling leaves burden-free, the recycler carries the
 # recycling, and the producer gets no credit. An exchange that resolves to one of these ids is

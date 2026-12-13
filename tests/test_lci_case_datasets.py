@@ -140,10 +140,7 @@ def skids_build(tmp_path_factory) -> tuple[Path, dict[str, dict]]:
     (library / "chemicals").mkdir()
     shutil.copy(KIT / "chemicals" / "chemicals.yaml", library / "chemicals")
     (library / "lci").mkdir()
-    # the library-wide `exchanges:` overrides name processes of the whole library: keep this library's own
-    shared = yaml.safe_load((KIT / "lci" / "mappings.yaml").read_text())
-    shared["exchanges"] = {k: v for k, v in (shared.get("exchanges") or {}).items() if k.startswith(f"{SKIDS}/")}
-    (library / "lci" / "mappings.yaml").write_text(yaml.safe_dump(shared, sort_keys=False))
+    shutil.copy(KIT / "lci" / "mappings.yaml", library / "lci")
     shutil.copytree(KIT / "lci" / "open", library / "lci" / "open")  # the mappings' open: targets resolve here
     out = tmp / "out"
     report = build_lci.build(library, out, "0.1.0", commit="skids")

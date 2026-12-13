@@ -247,11 +247,6 @@ def test_utility_links_resolve_in_both_formats(tmp_path: Path) -> None:
     library = tmp_path / "library"
     for folder in ("chemicals", "lci"):
         shutil.copytree(KIT / folder, library / folder)
-    # the library-wide `exchanges:` overrides name processes of the whole library: this one holds a few
-    shared_path = library / "lci" / "mappings.yaml"
-    shared = yaml.safe_load(shared_path.read_text())
-    shared["exchanges"] = {}
-    shared_path.write_text(yaml.safe_dump(shared, sort_keys=False))
     for manifest in sorted((KIT / "processes").glob("utility-*/process.yaml")):
         shutil.copytree(manifest.parent, library / "processes" / manifest.parent.name)
     assert build_lci.build(library, tmp_path / "out", "0.1.0", commit="test").errors == []
