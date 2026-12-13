@@ -1,16 +1,57 @@
-# Simulation settings. Schema: `cheme schema process-simulation`.
-# Not run in DWSIM (tried, DESIGN.md D-011): its compound database lacks epichlorohydrin, the
-# dichloropropanols, the chlorodiol and the chloroether, and the stripper feed is a calcium
-# chloride electrolyte (L-1, L-2); the flowsheet is solved by core's
-# `cheme process propagate` and scripts/balance.py gives every duty. This file records the
-# energy mode of the conversion steps: the hypochlorination reactor R101, the slaker R102 and
-# the neutralisation and ring-closure steps are adiabatic (the dilute liquor takes up the heat
-# of reaction as a temperature rise: about 21 K in R101, a few kelvin in the others, D-004 to D-008).
+# The DWSIM model of epichlorohydrin-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-012 in DESIGN.md. Scope: the vacuum finishing column C302 only
+# (a rigorous column on the dry crude S22, DWSIM with user-defined compounds, core ADR 0106).
+# Everything else is excluded, with the reason in D-012: the hypochlorination liquor and the
+# ring-closure section carry hydrochloric acid, calcium hydroxide and calcium chloride in water
+# (core refuses them as molecules, `cheme.process-sim-electrolyte`), the stripper C201 takes that
+# brine, the drying column C301 separates a heterogeneous water-epichlorohydrin azeotrope that
+# Peng-Robinson without interaction parameters does not give (a shortcut run asked for a minimum
+# reflux of 21 where the flowsheet assumes 3 kg per kg of distillate), the decanter S101 is a
+# liquid-liquid split, and E301 (product cooler and pump) and E201 to E203 are sensible-heat
+# exchange the balance script keeps. The streams of the excluded part keep their propagated
+# flows and compositions and the design temperatures; its duties come from scripts/balance.py.
+# The old record of the adiabatic mode of the conversion steps stays below (their selectivities
+# are propagated, not simulated).
 schema: cheme/simulation/v1
 kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 1.5               # the highest pressure of the simulated part: the dry crude S22, 150 kPa(a); the column runs at 40 to 45 kPa(a)
+    pressure_unit: bar(a)
+    is_polar: true                    # epichlorohydrin, the dichloropropanols (alcohols) and trichloropropane, chlorinated and oxygenated
+    is_electrolyte: false             # the simulated part is anhydrous organic; the brine and the lime are in the excluded part
+    has_pseudocomponents: false       # pure compounds; the chloroether (BCE) stands for the C6H10Cl4O of the patents, one isomer, estimated constants
+    interaction_parameters_available: false  # no sourced pair for these compounds is recorded in this project
+    liquid_liquid_expected: false     # no water in the dry crude (S22: below 1 ppm by the propagated balance)
+    vapor_association_expected: false # no carboxylic acids or HF
+  substitution: >-
+    The selection recommends an activity-coefficient model for this polar mixture. Core refuses
+    those with user-defined compounds (ADR 0106: no interaction parameters), and epichlorohydrin,
+    the dichloropropanols and the chloroether are DWSIM user-defined compounds, so
+    Peng-Robinson (kij 0) is the only route; the maintainer's brief of 2026-12-13 asked for PR or
+    SRK. Peng-Robinson is not qualified for this chlorinated, oxygenated system (methods.yml
+    benchmarks DWSIM PR for N2, O2 and Ar only); the column's separation of epichlorohydrin from
+    1,2,3-trichloropropane and the dichloropropanols rests on the pure-component vapour pressures
+    (the relative volatility is mostly a vapour-pressure ratio), not on liquid activity
+    coefficients, which is the reason it is simulated and the water columns are not (D-012).
+exclude: [M101, R101, S101, E201, M102, R102, M201, N201, R201, R202, C201, E202, E203, C301, E301, M202]
 specs:
+  # ---- conversion steps: the old record of the energy mode (excluded, propagated)
   R101: {mode: adiabatic}
   R102: {mode: adiabatic}
   N201: {mode: adiabatic}
   R201: {mode: adiabatic}
   R202: {mode: adiabatic}
+  # ---- C302, the finishing column (D-007, D-012)
+  C302:
+    stages: 24                        # ASSUMED: condenser and reboiler included; DWSIM's shortcut asks for 23.1 theoretical stages at R = 0.63 (minimum 9.6 stages)
+    feed_stage: 16                    # ASSUMED: the feed is 99.9 mol% epichlorohydrin, so most stages strip; the result the duties change by under 2 % between stages 10 and 20
+    condenser: total
+    condenser_spec: {reflux_ratio: 0.63}      # D-007 and D-012: 1.3 times DWSIM's minimum reflux of 0.484
+    # D-007's heavy ends as a flow: the propagated S24, 23.81 kg/h = 0.212962 kmol/h (0.2 % of the epichlorohydrin, with the dichlorohydrins, trichloropropane, chloroethers)
+    reboiler_spec: {flow: {value: 0.212962, unit: kmol/h, provenance: assumed, source: "D-007: the heavy ends of the flowsheet (S24 as propagated, 23.81 kg/h), 0.2 % of the epichlorohydrin recovered in them"}}
+    condenser_pressure: {value: 40, provenance: assumed, source: "D-007: vacuum finishing column, top at 40 kPa(a)"}
+    reboiler_pressure: {value: 45, provenance: assumed, source: "D-008: 45 kPa(a) at the bottom, 5 kPa across the trays (ASSUMED)"}
+    outlets: {top: distillate, bot: bottoms}
