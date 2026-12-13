@@ -605,14 +605,15 @@ def test_open_variant_installs_without_a_background_and_follows_the_site(project
     _drop(db)
     with pytest.raises(ValueError, match="links no background database"):
         install(out / "lci", background="stub-fixture")
-    result = install(out / "lci", location="DE")
+    # the stub method is keyed by biosphere3: the open variant's FEDEFL flows are linked back to it (ADR 0060)
+    result = install(out / "lci", location="DE", flows="biosphere3")
     assert result.ok, result.summary()
     assert result.background == "" and "no background" in result.summary() and result.warnings == []
     assert {l.provider_code for l in result.atlas_links} >= {"open:grid-electricity-mv:DE", "market:hydrogen:GLO", "open:water-deionised"}
     assert _score(h2, db) == pytest.approx(expected(0.4)[0], rel=1e-6)
     assert _score(ammonia, db) == pytest.approx(expected(0.4)[1], rel=1e-6)
 
-    result = install(out / "lci", location="FR", overwrite=True)
+    result = install(out / "lci", location="FR", overwrite=True, flows="biosphere3")
     assert result.ok and result.warnings == ["open:grid-electricity-mv has no version for the site location FR: its fallback GLO is used (open background, ADR 0052)"]
     assert _score(h2, db) == pytest.approx(expected(0.5)[0], rel=1e-6)
     assert _score(ammonia, db) == pytest.approx(expected(0.5)[1], rel=1e-6)
@@ -621,7 +622,7 @@ def test_open_variant_installs_without_a_background_and_follows_the_site(project
     from cheme_as_code_lci import install_multifunctional
 
     _drop(f"{db}-multifunctional")
-    unallocated = install_multifunctional(out / "lci", location="FR")
+    unallocated = install_multifunctional(out / "lci", location="FR", flows="biosphere3")
     assert unallocated.ok and unallocated.background == "" and len(unallocated.warnings) == 1, unallocated.summary()
     assert _score(h2, f"{db}-multifunctional") == pytest.approx(expected(0.5)[0], rel=1e-6)
 
@@ -629,3 +630,122 @@ def test_open_variant_installs_without_a_background_and_follows_the_site(project
     assert build_lci.build(library, tmp_path / "default", "fxo", commit="fixture").errors == []
     with pytest.raises(ValueError, match="links its background by name"):
         install(tmp_path / "default" / "lci", background=None)
+
+
+# --- the open flow list and its method (ADR 0060) -----------------------------------------------
+
+AR6 = ("ChemE-as-Code", "IPCC AR6", "climate change", "GWP100")
+AR6_20 = ("ChemE-as-Code", "IPCC AR6", "climate change", "GWP20")
+FEDEFL = "fedefl-1.4.0"
+#: biosphere3 UUIDs the fixture adds to its open activities: fossil methane, N2O (non-urban air or high
+#: stacks), non-fossil methane, non-fossil CO2
+CH4_FOSSIL, N2O_HIGH, CH4_BIO, CO2_BIO = (
+    "0795345f-c7ae-410c-ad25-1845784c75f5", "afd6d670-bbb0-4625-9730-04088a5b035e", "da1157e2-7593-4dfd-80dd-a3449b37a4d8", "eba59fd6-f37e-41dc-9ca3-c7ea22d602c7",
+)
+
+
+def _ghg_library(tmp_path: Path) -> Path:
+    """The open fixture library, its grid (DE) emitting methane and N2O beside CO2 and its steel
+    biogenic methane and CO2: a small chain with every kind of factor of the AR6 method."""
+    from test_build_lci import _open_library
+
+    library = tmp_path / "library"
+    shutil.copytree(FIXTURES / "library", library)
+    _open_library(library)
+    path = library / "lci" / "open" / "fixture.yaml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    for act in data["activities"]:
+        more = []
+        if (act["id"], act["location"]) == ("grid-electricity-mv", "DE"):
+            more = [(CH4_FOSSIL, "Methane, fossil", ["air"], 0.001), (N2O_HIGH, "Dinitrogen monoxide", ["air", "non-urban air or from high stacks"], 0.0001)]
+        if act["id"] == "steel":
+            more = [(CH4_BIO, "Methane, non-fossil", ["air"], 0.01), (CO2_BIO, "Carbon dioxide, non-fossil", ["air"], 1.0)]
+        for uuid, name, categories, amount in more:
+            act["emissions"].append({"flow": {"uuid": uuid, "name": name, "categories": categories, "unit": "kilogram"}, "amount": amount, "source": "fixture: synthetic"})
+    path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    return library
+
+
+def _ar6(code: str, database: str, method: tuple = AR6) -> float:
+    lca = bc.LCA({bd.get_node(database=database, code=code): 1.0}, method)
+    lca.lci()
+    lca.lcia()
+    return float(lca.score)
+
+
+def test_open_variant_installs_its_open_flow_list_and_the_ar6_method_without_biosphere3(tmp_path: Path) -> None:
+    """In a project without biosphere3, the open variant creates its FEDEFL flows and the IPCC AR6
+    GWP methods, and every elementary exchange links to them; the scores are the hand sums."""
+    library = _ghg_library(tmp_path)
+    out = tmp_path / "out"
+    report = build_lci.build(library, out, "fxg", commit="fixture", background="open")
+    assert report.errors == [] and report.open_gaps == 0
+    db = "cheme-as-code-atlas-fxg-open"
+
+    bd.projects.set_current("atlas-open-flows-no-biosphere3")
+    assert "biosphere3" not in bd.databases
+    result = install(out / "lci", location="DE")
+    assert result.ok, result.summary()
+    assert result.flow_list == "open" and result.biosphere == FEDEFL and result.biosphere_by_name == 0
+    assert set(result.methods) == {" | ".join(AR6), " | ".join(AR6_20)}
+    assert [d for d in bd.databases if "biosphere" in d] == []
+    # every elementary exchange of the database is a FEDEFL flow, by its UUID
+    for node in bd.Database(db):
+        for exc in node.biosphere():
+            assert exc.input["database"] == FEDEFL and exc.input["code"] == exc["atlas flow uuid"]
+    river = bd.get_node(database=FEDEFL, name="Water, fresh", categories=("resource", "water", "fresh water body", "river"))
+    assert river["unit"] == "kilogram"
+    water = next(e for e in bd.get_node(database=db, code="open:water-deionised").biosphere())
+    assert water["amount"] == pytest.approx(0.0011 * 1000) and water["atlas biosphere3 factor"] == pytest.approx(0.001)  # m3 -> kg
+
+    # hand sums, IPCC AR6 Table 7.15 and 7.SM.7: CO2 1, CH4 fossil 29.8 (GWP20 82.5), non-fossil 27.0 (79.7),
+    # N2O 273, biogenic CO2 0 (the method's convention)
+    grid = 0.4 + 0.001 * 29.8 + 0.0001 * 273
+    steel = 2.0 + 0.01 * 27.0 + 1.0 * 0
+    assert _ar6("open:grid-electricity-mv:DE", db) == pytest.approx(grid, rel=1e-9)
+    assert _ar6("open:grid-electricity-mv:DE", db, AR6_20) == pytest.approx(0.4 + 0.001 * 82.5 + 0.0001 * 273, rel=1e-9)
+    assert _ar6("open:steel", db) == pytest.approx(steel, rel=1e-9)
+    # a chain: deionised water takes 0.001 kWh of the site's grid
+    assert _ar6("open:water-deionised", db) == pytest.approx(0.001 * grid, rel=1e-9)
+    # the hydrogen plant of the fixture (as test_open_variant_installs_without_a_background_and_follows_the_site)
+    share = 41.7 / (41.7 + 333.6)
+    h2 = share / 41.7 * (375.3 * 0.001 * grid + 2293.5 * grid + 0.25 * 0.5 * grid + 0.5 * steel)
+    assert _ar6("fixture-electrolysis:fixture-electrolysis:product:H2", db) == pytest.approx(h2, rel=1e-6)
+
+    # again: the flows exist, none is added, the methods are rewritten, not doubled
+    again = install(out / "lci", location="DE", overwrite=True)
+    assert again.ok and again.flows_added == 0
+    assert _ar6("open:steel", db) == pytest.approx(steel, rel=1e-9)
+
+    # the unallocated form links to the same flows and gives the same result
+    from cheme_as_code_lci import install_multifunctional
+
+    unallocated = install_multifunctional(out / "lci", location="DE")
+    assert unallocated.ok and unallocated.flow_list == "open", unallocated.summary()
+    assert _ar6("fixture-electrolysis:fixture-electrolysis:product:H2", f"{db}-multifunctional") == pytest.approx(h2, rel=1e-6)
+
+
+def test_open_variant_links_biosphere3_on_request_and_the_ar6_method_agrees(tmp_path: Path) -> None:
+    """flows="biosphere3": the same open database on biosphere3 (an ecoinvent user's methods apply);
+    the AR6 method written for biosphere3 gives the score of the FEDEFL install."""
+    library = _ghg_library(tmp_path)
+    out = tmp_path / "out"
+    assert build_lci.build(library, out, "fxb", commit="fixture", background="open").errors == []
+    db = "cheme-as-code-atlas-fxb-open"
+    bd.projects.set_current("atlas-open-flows-biosphere3")
+    if "biosphere3" not in bd.databases:
+        bi.create_default_biosphere3()
+    result = install(out / "lci", location="DE", flows="biosphere3")
+    assert result.ok and result.flow_list == "biosphere3" and result.biosphere == "biosphere3", result.summary()
+    assert FEDEFL not in bd.databases
+    water = next(e for e in bd.get_node(database=db, code="open:water-deionised").biosphere())
+    assert (water.input["database"], water.input["name"], water["amount"]) == ("biosphere3", "Water, river", pytest.approx(0.0011))
+    n2o = next(e for e in bd.get_node(database=db, code="open:grid-electricity-mv:DE").biosphere() if e.input["code"] == N2O_HIGH)
+    assert n2o["amount"] == pytest.approx(0.0001)
+    assert _ar6("open:grid-electricity-mv:DE", db) == pytest.approx(0.4 + 0.001 * 29.8 + 0.0001 * 273, rel=1e-9)
+    assert _ar6("open:steel", db) == pytest.approx(2.0 + 0.01 * 27.0, rel=1e-9)
+
+    # the default database names biosphere3 already and cannot take the open flow list
+    assert build_lci.build(library, tmp_path / "default", "fxb", commit="fixture").errors == []
+    with pytest.raises(ValueError, match="names biosphere3 flows"):
+        install(tmp_path / "default" / "lci", background="x", flows="open")

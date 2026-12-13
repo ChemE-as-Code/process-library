@@ -22,9 +22,11 @@ Atlas fields in the workbook steer it:
   system model, allocation, boundary); the report lists them all, and the supply chains;
 - a technosphere amount is the quantity of the linked reference product (as in plantcode's
   study), so an exchange linked to a treatment activity (production -1) gets its sign flipped;
-- ``atlas flow uuid``: the biosphere3 UUID of an elementary flow. The flow whose code is that
-  UUID in *biosphere* is taken first (when its unit agrees); name, categories and unit are the
-  fallback for a biosphere database with other codes;
+- ``atlas flow uuid``: the UUID of an elementary flow (biosphere3's, or in the open variant the
+  open flow list's, FEDEFL). The flow whose code is that UUID in *biosphere* is taken first (when
+  its unit agrees); name, categories and unit are the fallback for a biosphere database with other
+  codes; ``atlas biosphere3 uuid`` and ``atlas biosphere3 factor``: in the open variant, the
+  biosphere3 flow an exchange stands for, and its units per unit (``flows="biosphere3"``);
 - ``atlas pedigree``: the five pedigree scores of the exchange, written as Brightway's
   ``pedigree`` (reliability, completeness, temporal, geographical and further technological
   correlation); the lognormal itself is in the standard uncertainty columns;
@@ -38,7 +40,10 @@ The open background variant (``cheme-as-code-atlas-<version>-open``, the databas
 ``atlas background profile: open``, process-library ADR 0052) links every input inside itself:
 it is installed with no background database, against the biosphere only. An exchange to an open
 background activity that follows the site (``atlas open fallback``) takes the activity's version
-at *location*, else the stated fallback location, with a warning in the report.
+at *location*, else the stated fallback location, with a warning in the report. Its elementary
+flows are the US EPA's open FEDEFL list (ADR 0060): ``install`` creates them in their own biosphere
+database (``fedefl-<version>``) and writes the IPCC AR6 GWP methods the workbook carries, so no
+biosphere3 is needed; ``flows="biosphere3"`` links biosphere3 instead (``flows.py``).
 """
 
 from __future__ import annotations
@@ -49,6 +54,8 @@ import json
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from cheme_as_code_lci import flows as fl
 
 DEFAULT_BACKGROUND = "ecoinvent-3.11-cutoff"
 TECHNOSPHERE_FIELDS = ("name", "reference product", "unit", "location")
@@ -125,6 +132,11 @@ class InstallReport:
     #: elementary flows linked by their biosphere3 UUID, and by name, categories and unit
     biosphere_by_uuid: int = 0
     biosphere_by_name: int = 0
+    #: ADR 0060: what the elementary exchanges link to ("open": the FEDEFL flows; "biosphere3"), the
+    #: flows added to the open flow list's database, and the methods written
+    flow_list: str = "biosphere3"
+    flows_added: int = 0
+    methods: list[str] = field(default_factory=list)
 
     @property
     def ok(self) -> bool:
@@ -165,8 +177,11 @@ class InstallReport:
             f"linked inside the Atlas: {len(self.atlas_links)}"
             + (f" ({', '.join(f'{k} {v}' for k, v in sorted(kinds.items()))})" if kinds else "")
             + f"; treatment links with flipped sign: {len(self.sign_flipped)}",
-            f"elementary flows linked by biosphere3 UUID: {self.biosphere_by_uuid}; by name and categories: {self.biosphere_by_name}",
+            f"elementary flows ({'the open list, FEDEFL' if self.flow_list == 'open' else 'biosphere3'}) linked by UUID: {self.biosphere_by_uuid}; "
+            f"by name and categories: {self.biosphere_by_name}" + (f"; flows added to {self.biosphere!r}: {self.flows_added}" if self.flows_added else ""),
         ]
+        if self.methods:
+            lines.append(f"methods written: {', '.join(self.methods)}")
         if self.superseded:
             lines.append(f"deprecated activities (installed, superseded): {len(self.superseded)}")
             lines += [f"  - {text}" for text in self.superseded]
@@ -254,15 +269,35 @@ def _open_profile(meta: dict, background: str | None, expect: dict[str, str] | N
     refuses another background than the untouched default, and *expect*; a database linked by
     name refuses None."""
     if str(meta.get("atlas background profile") or "") == "open":
-        if background not in (None, DEFAULT_BACKGROUND) or any((expect or {}).values()):
+        if background not in (None, DEFAULT_BACKGROUND, "open") or any((expect or {}).values()):
             raise ValueError(
                 "this is the open background variant of the Atlas database (ADR 0052): it links no background database, "
                 "only the biosphere; call install() without background and expect"
             )
         return None
-    if background is None:
+    if background is None or background == "open":
         raise ValueError("this database links its background by name: pass background=<your background database> (or install the -open variant)")
     return background
+
+
+def _flow_biosphere(bd, meta: dict, flows: str, biosphere: str | None, background: str | None, expect: dict[str, str] | None) -> str:
+    """The biosphere database to link (ADR 0060): the open flow list's own (``fedefl-<version>``,
+    created or completed later) for ``flows="open"``, else biosphere3 as before."""
+    if flows == "open":
+        return biosphere or str(meta.get("atlas flow list"))
+    return _check_background(bd, background, biosphere, expect) if background is not None else _biosphere(bd, biosphere)
+
+
+def _prepare_flows(bd, importer_data: list[dict], flows: str, bio: str, tables: dict[str, list[dict]], report: InstallReport) -> None:
+    """Before linking: complete the open flow list's database, or turn the open variant's flows
+    back into biosphere3 ones (``flows.py``)."""
+    report.flow_list = flows
+    rows = tables.get("elementary_flows") or []
+    if flows == "open":
+        report.flows_added = fl.ensure_open_flows(bd, bio, rows)
+    else:
+        for ds in importer_data:
+            fl.to_biosphere3(ds["exchanges"], rows)
 
 
 def _site_version(exc: dict, location: str, codes: set[str], report: InstallReport) -> None:
@@ -356,6 +391,8 @@ def install(
     overwrite: bool = False,
     expect: dict[str, str] | None = None,
     pin: Iterable[str] = (),
+    flows: str | None = None,
+    methods: bool = True,
 ) -> InstallReport:
     """Import the Atlas workbook into the current project, linked to *background* (e.g. your
     ecoinvent database) and *biosphere* (default ``biosphere3``, else the one ``*biosphere``
@@ -378,7 +415,12 @@ def install(
     and the supply chains (``report.chains()``).
 
     The open background variant (``-open``, ADR 0052) is installed with no background: leave
-    *background* and *expect* out; it links inside itself and to the biosphere only."""
+    *background* and *expect* out (or pass ``background="open"``); it links inside itself and to the
+    biosphere only. Its elementary flows (ADR 0060): *flows* ``"open"`` (its default) creates the
+    FEDEFL flows it names in the biosphere database ``fedefl-<version>`` (or *biosphere*) and, with
+    *methods*, the IPCC AR6 GWP100 and GWP20 methods it carries; ``"biosphere3"`` links the same
+    exchanges to biosphere3 (*biosphere*, default as above) through its crosswalk, so that your
+    ecoinvent methods apply, and writes the AR6 methods for those flows too."""
     import bw2data as bd
     import bw2io as bi
     from bw2io.strategies import link_iterable_by_fields
@@ -389,7 +431,9 @@ def install(
     path = resolve(path_or_version)
     importer = bi.ExcelImporter(str(path))
     background = _open_profile(importer.metadata, background, expect)
-    bio = _check_background(bd, background, biosphere, expect) if background is not None else _biosphere(bd, biosphere)
+    flow_list = fl.flow_list_of(importer.metadata, flows)
+    tables = fl.read_workbook_tables(path)
+    bio = _flow_biosphere(bd, importer.metadata, flow_list, biosphere, background, expect)
     name = importer.db_name
     if name in bd.databases and not overwrite:
         raise ValueError(f"database {name!r} exists in project {bd.projects.current!r}; pass overwrite=True to replace it")
@@ -439,13 +483,16 @@ def install(
         s for s in importer.strategies if not (isinstance(s, functools.partial) and s.func is link_iterable_by_fields)
     ]
     importer.apply_strategies()
+    _prepare_flows(bd, importer.data, flow_list, bio, tables, report)
     _link_external(bd, importer, background, bio, report)
     if report.unlinked:
         return report
 
     if name in bd.databases:
         del bd.databases[name]
-    importer.metadata.update({"atlas background": background or "", "atlas biosphere": bio, "atlas site location": report.location, "atlas prefer_atlas": prefer_atlas})
+    importer.metadata.update({"atlas background": background or "", "atlas biosphere": bio, "atlas site location": report.location, "atlas prefer_atlas": prefer_atlas, "atlas flows": flow_list})
     importer.write_database(activate_parameters=False)
     report.written = True
+    if methods:
+        report.methods = fl.write_methods(bd, bio, flow_list, tables)
     return report
