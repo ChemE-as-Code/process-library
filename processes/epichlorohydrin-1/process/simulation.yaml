@@ -1,0 +1,16 @@
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run in DWSIM (tried, DESIGN.md D-011): its compound database lacks epichlorohydrin, the
+# dichloropropanols, the chlorodiol and the chloroether, and the stripper feed is a calcium
+# chloride electrolyte (L-1, L-2); the flowsheet is solved by core's
+# `cheme process propagate` and scripts/balance.py gives every duty. This file records the
+# energy mode of the conversion steps: the hypochlorination reactor R101, the slaker R102 and
+# the neutralisation and ring-closure steps are adiabatic (the dilute liquor takes up the heat
+# of reaction as a temperature rise: about 21 K in R101, a few kelvin in the others, D-004 to D-008).
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  R101: {mode: adiabatic}
+  R102: {mode: adiabatic}
+  N201: {mode: adiabatic}
+  R201: {mode: adiabatic}
+  R202: {mode: adiabatic}

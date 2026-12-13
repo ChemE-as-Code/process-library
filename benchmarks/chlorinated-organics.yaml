@@ -348,6 +348,19 @@ kpis:
     title: Chlorine consumption per kg of allyl chloride (high-temperature chlorination)
     unit: kg/kg
     no_open_reference: "No open source with a plant's chlorine use per kg of allyl chloride found (searched 2026-12-10: Google Patents US 6 011 186 A, US 6 004 517 A, US 4 319 062 A, US 5 118 889 A and US 3 085 117 A read; PubChem CID 7850 (HSDB) gives the route only). US 6 011 186 A's Example 1 is the dataset's own basis, not an independent reference. Only the stoichiometric floor, 0.9265 kg/kg, is known."
+  ech-specific-allyl-chloride:
+    title: Allyl chloride consumption per kg of epichlorohydrin (hypochlorination route)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's allyl chloride use per kg of epichlorohydrin found (searched 2026-12-13: Google Patents US 4 634 784 A, US 5 344 945 A, US 2 858 345 A, US 2 860 146 A and JP 2002-532450 A read, laboratory examples and background statements only; PubChem CID 7835 (HSDB) names the route without figures). The patents' step yields (about 93 % of the allyl chloride to dichlorohydrin, 95.5-97 % of the dichlorohydrin to epoxide) are single laboratory values and the dataset's own basis (DESIGN.md D-004, D-006). Only the stoichiometric floor, 0.827 kg/kg, is known."
+  ech-specific-chlorine:
+    title: Chlorine consumption per kg of epichlorohydrin (allyl chloride route, hypochlorination step only)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's chlorine use per kg of epichlorohydrin found (searched 2026-12-13 as for ech-specific-allyl-chloride). US 2008/0015369 A1 states two equivalents of chlorine per molecule of epichlorohydrin for the allyl chloride route (the allyl chloride's own included); this dataset counts the hypochlorination's chlorine only (the allyl chloride's comes with its feed), whose floor is 0.766 kg/kg."
+  ech-specific-lime:
+    title: Lime (as CaO) consumption per kg of epichlorohydrin
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's lime use per kg of epichlorohydrin found (searched 2026-12-13 as for ech-specific-allyl-chloride). US 4 634 784 A states 1.0-1.5 (preferably 1.03-1.3) equivalents of alkali per dichloropropanol; the dataset's 1.05 is inside it by design (D-005). The stoichiometric floor, one mol of CaO per mol of epichlorohydrin for the dichlorohydrin and its hydrochloric acid, is 0.606 kg/kg."
+
 datasets:
   - process: vcm-1
     dataset: vinyl-chloride-monomer-by-the-balanced-edc-process-oxygen-based-oxychlorination-300-kt-a
@@ -446,3 +459,10 @@ datasets:
     kpis:
       alc-specific-propylene: {expression: feed:C3F / product:ALCP, per: product:ALCP, reference: us6004517-alc-selectivity}
       alc-specific-chlorine: {expression: feed:CL2 / product:ALCP, per: product:ALCP}
+  - process: epichlorohydrin-1
+    dataset: epichlorohydrin-from-allyl-chloride-chlorine-and-lime-one-train
+    conditions: {technology: "hypochlorination of allyl chloride in a dilute aqueous liquor (4.0 wt% dichlorohydrin), ring closure with milk of lime at 1.05 equivalents, steam stripping at 101.3 kPa(a), drying and finishing at 40 kPa(a)", basis: "concept balance, ASSUMED selectivities and splits (DESIGN.md D-004 to D-007)"}
+    kpis:
+      ech-specific-allyl-chloride: {expression: feed:ALCF / product:ECHP, per: product:ECHP}
+      ech-specific-chlorine: {expression: feed:CL2 / product:ECHP, per: product:ECHP}
+      ech-specific-lime: {expression: feed:CAO / product:ECHP, per: product:ECHP}
