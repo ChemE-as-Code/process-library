@@ -947,6 +947,83 @@ kpis:
           locator: "Table 1, calculated plant material balance (vent gas by-product per kg)"
           kind: other
           accessed: "2026-12-12"
+  ipa-specific-propylene:
+    title: Propylene converted per kg of isopropanol
+    unit: kg/kg
+    no_open_reference: >-
+      No open source with a plant's propylene consumption per kg of isopropanol found (searched
+      2026-12-13: the Tokuyama Soda direct-hydration paper (J-STAGE, J. Jpn. Pet. Inst. 15, 1972,
+      abstract only), DE 2034963 A1 (vapour-phase hydration over phosphoric acid, an old
+      per-pass figure), Intratec's isopropanol cost-analysis previews (paid), TAMU and UCF
+      theses on isopropanol routes (not read in full)). The stoichiometric floor is 0.7003 kg/kg
+      (42.081 / 60.096), a limit, not a range of real plants; the dataset's 0.706 kg/kg
+      follows from US 4,760,203 Example 6's conversion and selectivity (99.4 % to isopropanol,
+      which the dataset takes as its input, so it is not an independent check) and 1.1 % of
+      the isopropanol lost with the residual gas and the light ends.
+  ipa-specific-heat:
+    title: Heat (steam) per kg of isopropanol
+    unit: kWh/kg
+    no_open_reference: >-
+      No open source with a direct-hydration plant's steam figure found (2026-12-13). DE 2034963
+      A1 states about 2 t of steam per t of product for an old vapour-phase design at 5.5 %
+      per-pass conversion, not comparable to a liquid-phase counterflow train and not bound.
+      The dataset's value is the LP and MP steam of its own balance (isopropanol-1 DESIGN.md D-008).
+  ipa-specific-electricity:
+    title: Electricity per kg of isopropanol
+    unit: kWh/kg
+    no_open_reference: >-
+      No open source with an isopropanol plant's electricity figure found (2026-12-13). The
+      dataset's value is the pumps' power of its own balance, mainly the 100 bar feed pumps
+      (isopropanol-1 DESIGN.md D-008).
+  butanols-specific-propylene:
+    title: Propylene feed per kg of butanols (n + iso) recovered (low-pressure oxo, hydrogenation)
+    unit: kg/kg
+    references:
+      - id: us7935850-lpo-propylene-as-butanols
+        range: [0.6245, 0.6644]
+        basis: unallocated
+        note: "US 7 935 850 B2's propylene feed per kg of n- plus isobutyraldehyde recovered in a calculated low-pressure Rh oxo plant balance, 0.642 kg/kg with 99.5 mol% propylene and 0.683 with 95.0 mol% (the rest mainly propane), converted to butanols by our own arithmetic: each kg of aldehyde hydrogenated gives 74.123 / 72.106 = 1.0280 kg of butanol at 100 % hydrogenation, so 0.642 / 1.0280 = 0.6245 and 0.683 / 1.0280 = 0.6644 kg per kg. The hydrogenation's own losses would raise both. Two cases of one source, not a margin. Independent of oxo-butanols-1, whose oxo basis is Union Carbide's US 4 247 486 A and US 4 148 830 A with an ASSUMED per-pass conversion and purge. The stoichiometric floor is 0.5677 kg/kg (42.081 / 74.123)."
+        conditions: {technology: "low-pressure oxo, rhodium with a phosphine ligand (triphenylphosphine in its kinetic tests), gas recycle with a vent to fuel gas; syngas H2/CO 1.18 with 2 mol% methane and CO2; propylene 95.0 or 99.5 mol%; aldehydes taken as hydrogenated completely", region: generic, year: 2004}
+        source:
+          citation: "Caers, R. F.; Van Driessche, E. T. A. (ExxonMobil Chemical Patents Inc.) (2011) Process for hydroformylation of propylene. US Patent 7,935,850 B2 (priority 2004-03-22)"
+          url: https://patents.google.com/patent/US7935850
+          locator: "Table 1, calculated plant material balance (propylene feed per kg), converted to butanols"
+          kind: other
+          accessed: "2026-12-12"
+  butanols-specific-hydrogen:
+    title: Hydrogen consumption (hydrogenation make-up) per kg of butanols (n + iso)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's hydrogen make-up per kg of butanols found (searched 2026-12-13: US 4 762 817 A gives the hydrogenation's hydrogen to aldehyde ratio at the reactor (13 : 1 in its example 1, with a gas recycle) and the product's residual aldehyde, not the make-up per product; US 4 247 486 A and US 4 148 830 A cover the oxo step only). The stoichiometric floor is 0.0272 kg/kg (2.016 / 74.123, one mole per mole of butanol)."
+
+  acrylate-ester-specific-acrylic-acid:
+    title: Acrylic acid consumption per kg of n-butyl acrylate (esterification with n-butanol)
+    unit: kg/kg
+    description: >-
+      Glacial acrylic acid (72.063 kg/kmol) fed per kg of n-butyl acrylate (128.170 kg/kmol), the
+      stoichiometric minimum 0.5622 kg/kg divided by the overall yield of the acid to the ester.
+    references:
+      - id: hoechst-nippon-shokubai-ester-yields
+        range: [0.5749, 0.5821]
+        basis: unallocated
+        note: >-
+          From the overall yields of acrylic acid to ester that two patents report for their
+          continuous trains: 96.6 to 96.9 % (US 4 280 010 A, n-butyl acrylate, Example 3) and 97.5
+          to 97.8 % (US 4 464 229 A, resin bed, methyl and ethyl acrylate examples), the stoichiometric
+          0.5622 kg/kg divided by each yield (0.5749 at 97.8 %, 0.5821 at 96.6 %). Examples of the
+          patents, not plant data. NOT independent of acrylate-esters-1, which calibrates its
+          heavy by-product (the dimer) to these yields (DESIGN.md D-005), so the KPI tests the
+          mass balance of the whole train, not new data.
+        conditions: {technology: "esterification of acrylic acid with the alcohol over a sulfonic acid resin or sulfuric/sulfonic acid, water removed overhead, alcohol and acid recycled, heavy ends purged", region: US, year: 1981}
+        source:
+          citation: "Hoechst AG (1981) Process for the preparation of acrylic acid esters, US Patent 4,280,010 A; Nippon Shokubai Kagaku Kogyo (1984) Process for the production of acrylic esters, US Patent 4,464,229 A"
+          url: https://patents.google.com/patent/US4280010A/en
+          locator: "US 4 280 010 A, Example 3 (yield); US 4 464 229 A, Examples 1 and 2 (overall acid yield)"
+          kind: other
+          accessed: "2026-12-13"
+  acrylate-ester-specific-lp-steam:
+    title: Steam heat to the distillation train per kg of n-butyl acrylate
+    unit: kWh/kg
+    no_open_reference: "No open source with a plant's steam use per kg of acrylate ester found (searched 2026-12-13: Google Patents US 4 464 229 A, US 4 280 010 A, US 4 280 009 A and US 6 846 948 B2, which give column reflux ratios but no steam per kg; the EU LVOC BREF 2017 has no acrylate chapter; no IEA or open LCA report with a butyl acrylate steam figure found). The dataset's value is scripts/ester_balance.py's reboiler and preheater duties (DESIGN.md D-010)."
 
 datasets:
   - process: terephthalic-acid-1
@@ -1102,6 +1179,15 @@ datasets:
         reference: mitsubishi-patents-aa-yield
       acrylic-acid-specific-lp-steam: {expression: feed:LPS / product:PRODUCT, per: product:PRODUCT}
       acrylic-acid-specific-hp-steam-export: {expression: product:STMX / product:PRODUCT, per: product:PRODUCT}
+  - process: acrylate-esters-1
+    dataset: acrylate-esters-by-resin-catalysed-esterification-one-plant-four-esters
+    conditions: {technology: "n-butyl acrylate (base case) from acrylic acid and n-butanol over a sulfonic acid resin bed at 353 K, dehydration column, decanter, alcohol recovery, light-ends column, rectifier and a thin-film evaporator on the heavy ends; continuous, 79 kt/a", basis: "concept balance with ASSUMED per-pass conversions and separator recoveries, the dimer calibrated to the patents' yields; duties from pure-component data (DESIGN.md D-004 to D-010)"}
+    kpis:
+      acrylate-ester-specific-acrylic-acid:
+        expression: feed:AAF / product:PRODUCT
+        per: product:PRODUCT
+        reference: hoechst-nippon-shokubai-ester-yields
+      acrylate-ester-specific-lp-steam: {expression: feed:LPS / product:PRODUCT, per: product:PRODUCT}
   - process: acrolein-1
     dataset: acrolein-by-propylene-partial-oxidation-60-kt-a-concept
     conditions: {technology: "single-stage propylene oxidation with air, steam and recycled off-gas in a salt-cooled multitubular reactor whose HP steam, let down, heats the recovery's reboilers, acid quench with the acid water burnt in the plant's incinerator, absorption in water, desorption and rectification to about 97 wt% acrolein; continuous, 60 kt/a", basis: "concept balance, US 5,821,390 A's conversion and selectivity, ASSUMED by-product split and recoveries after US 3,433,840 A and US 9,115,067 B1; gas section by DWSIM, recovery duties from pure-component data (DESIGN.md D-004 to D-012)"}
@@ -1256,3 +1342,28 @@ datasets:
           loop's purge fraction, and fitting it to this range (a 20 % purge gives 0.077 kg/kg)
           would only vent synthesis gas (D-009 amendment). The same open review item as
           butanals-specific-propylene (process-library#1764).
+  - process: isopropanol-1
+    dataset: isopropanol-by-direct-hydration-of-the-propylene-of-a-c3-cut-over-acidic-resin-100-kt-a
+    conditions: {technology: "direct hydration of the propylene of a C3 cut (92 mol%) with 10 kg of water per kg of cut in four counterflow ion-exchange resin reactors at 150 degC and 100 bar, crude column, azeotropic dehydration with cyclohexane and a decanter", basis: "concept balance after US 4,760,203 Example 6, shares of the separators ASSUMED, column duties on modified UNIFAC (isopropanol-1 DESIGN.md D-004 to D-008)"}
+    kpis:
+      ipa-specific-propylene: {expression: feed:PRC / product:IPAP, per: product:IPAP}
+      ipa-specific-heat: {expression: (feed:LPS + feed:MPS) / product:IPAP, per: product:IPAP}
+      ipa-specific-electricity: {expression: feed:POWER / product:IPAP, per: product:IPAP}
+  - process: oxo-butanols-1
+    dataset: n-butanol-and-isobutanol-by-low-pressure-rh-pph3-hydroformylation-aldehyde-hydrogenation-and-distillation-100-kt-a-n-butanol
+    conditions: {technology: "low-pressure Rh/triphenylphosphine hydroformylation of propylene at 1.8 MPa and 368 K with gas recycle (1.5 % purge), vapour-phase Cu/ZnO hydrogenation of the mixed butyraldehydes at 0.8 MPa with a hydrogen cycle, light-ends, isobutanol and n-butanol columns; propylene with 0.5 mol% propane, syngas H2/CO about 1:1 with 1 mol% inerts; 100 kt/a of n-butanol", basis: "concept balance, the conditions of US 4 247 486 A, US 4 148 830 A and US 4 762 817 A, ASSUMED per-pass conversions, splits and purges (DESIGN.md D-004, D-005)", region: generic, year: 2026}
+    kpis:
+      butanols-specific-propylene:
+        expression: feed:C3 / (product:NBOL + product:IBOL)
+        reference: us7935850-lpo-propylene-as-butanols
+        out_of_range_reason: >-
+          Below the range (0.602 kg/kg against 0.6245 to 0.6644): the oxo loop of DESIGN.md D-004
+          in processes/oxo-butanols-1 recycles the unreacted propylene and purges only 1.5 % of
+          the cycle gas (ASSUMED, no open source gives the purge), so about 95 % of the propylene
+          fed leaves as butanol; the reference's balance at 99.5 mol% propylene converts about
+          94.6 % to aldehyde and loses the rest with its vent. The per-pass conversion (40 %) and
+          the purge are ASSUMED, not sourced: the difference is an open review item shared with
+          n-butyraldehyde-1 (process-library#1764), not a validated advantage.
+      butanols-specific-hydrogen:
+        expression: feed:H2F / (product:NBOL + product:IBOL)
+

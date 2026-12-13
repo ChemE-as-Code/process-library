@@ -1,0 +1,45 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Acrylate esters by resin-catalysed esterification, issue ChemE-as-Code/process-library#1104.
+# Values marked ASSUMED are engineering choices of this concept study, not licensor data; every
+# decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: one plant making one acrylate ester at a time (a case each), the acrylic acid feed fixed
+  acrylic_acid_feed: {value: 5707.4, unit: kg/h, provenance: assumed}   # ASSUMED (D-002): 79.2 kmol/h in every case
+  butyl_acrylate: {value: 9918, unit: kg/h, provenance: calculated}     # the base case, 79 kt/a in 8000 h
+  methyl_acrylate: {value: 6642, unit: kg/h, provenance: calculated}
+  ethyl_acrylate: {value: 7740, unit: kg/h, provenance: calculated}
+  ethylhexyl_acrylate: {value: 14235, unit: kg/h, provenance: calculated}
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}         # ASSUMED (D-002)
+  turndown: {value: 60, unit: "%", provenance: assumed}                   # ASSUMED, not checked
+feeds:
+  - name: Glacial acrylic acid (acrylic-acid-1), liquid at the battery limit
+    source_of_values: "ASSUMED (D-003): pure acid, the 0.06 wt% acetic acid and 200 ppm MEHQ of the product of acrylic-acid-1 neglected"
+    conditions: {temperature: {value: 303.15, unit: K, provenance: assumed}, pressure: {value: 300, unit: "kPa{a}", provenance: assumed}}
+  - name: "The case's alcohol: methanol (methanol-1), ethanol (ethanol-1), n-butanol (shared entry of lci/mappings.yaml), 2-ethylhexanol (2-ethylhexanol-1)"
+    source_of_values: "ASSUMED (D-003): pure alcohols, each with its own line and tank; the alcohol to acid ratio of the bed's feed 0.9 mol/mol (D-004)"
+  - name: 4-Methoxyphenol (process inhibitor 0.05 wt% of the acid, product stabiliser 15 ppm)
+    source_of_values: "US 4 464 229 A (hydroquinone, with MEHQ and phenothiazine named), ASSUMED 15 ppm (D-009)"
+products:
+  - name: Methyl, ethyl, n-butyl or 2-ethylhexyl acrylate
+    purity: "model 99.95 wt% or more of the ester, at most 0.05 wt% 2-ethylhexanol (the case that has the most), water at most 0.0025 wt%, acid below 1 ppm, 15 ppm MEHQ; typical commercial specifications are not quoted (open input)"
+    delivery: {temperature: {value: 303.15, unit: K, provenance: assumed}, pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, battery_limit: "storage under air (oxygen activates the MEHQ); tank farm outside the boundary"}
+  - name: Wastewater
+    note: "the bottoms of the alcohol recovery column (water with 0.04 wt% of alcohol), to biological treatment (D-007)"
+  - name: Heavy ends to incineration
+    note: "the residue of the thin-film evaporator (acrylic acid dimer, acid, ester, inhibitor), 90 to 160 kg/h (D-009)"
+utilities:
+  - {name: Electric power, use: "product pump P-101 standing for the pumps and vacuum systems (0.006 kWh/kg ester, ASSUMED, D-010)"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "the columns' condensers, the evaporator's condenser and the bed's cooler", note: ASSUMED}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, use: "the preheater, the four reboilers and the evaporator", note: ASSUMED}
+site:
+  location: ASSUMED generic chemical site with acrylic acid and alcohol supplies, a steam header, wastewater treatment and an incinerator, not chosen
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "ASSUMED capacity: 79.2 kmol/h of acrylic acid in every case, so one molar rate of ester (about 77 kmol/h: 79 kt/a butyl acrylate in 8000 h) (D-002)."
+  - "Bed as US 4 464 229 A: strongly acidic resin, liquid phase, 353 K (60 to 90 degC claimed), per-pass conversion of the alcohol 74 to 80 % ASSUMED, the acid in excess at 0.9 mol alcohol per mol acid (D-004)."
+  - "Dehydration column, decanter, recovery column, light-ends column and rectifier as component splits ASSUMED to the distillate compositions and the train of US 4 464 229 A and the columns of US 4 280 009 A (D-006 to D-009)."
+  - "Heavy by-products lumped as the acrylic acid dimer, 1.5 % of the acid entering the bed, so that the overall acid yield is 97.4 to 97.7 % (US 4 464 229 A: 97.5 to 97.8 %); ethers and alkoxypropionates not modelled (D-005, L-2)."
+  - "All flows, temperatures and duties are concept estimates (scripts/ester_balance.py, propagate, DWSIM for the preheater); accuracy +/-30 % not demonstrated."

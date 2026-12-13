@@ -1,0 +1,55 @@
+# The DWSIM model of pmma-1 (`cheme process simulate`; schema `cheme schema process-simulation`).
+# Decision D-012 in DESIGN.md. Scope: the monomer recovery, from the extruder's two vapour
+# streams to the recycle and the purge: the vacuum booster K101, the mixer M201, the condenser
+# E103 (outlet temperature specified, condensation by Peng-Robinson VLE), the receiver V103 (an
+# isothermal flash, so that the vent is predicted, not specified) and the purge splitter X201.
+# The polymer (PMMA and PMA units, lumps without a DWSIM compound), the reactors, the preheater,
+# the extruder's vent flashes and the pelletiser are excluded (a copolymer melt with monomer needs
+# a polymer-solution model that no package here covers, D-012): their streams keep their
+# propagated flows, compositions and design temperatures, the vapour streams S7 and S9 enter the
+# simulation as feeds, and the duties Q1 to Q3 and Q5 stay with core's conversion model and
+# scripts/pmma_balance.py. Every spec repeats a design choice of DESIGN.md or is ASSUMED with
+# its reason. Peng-Robinson is a substitute and the result is a cross-check of the script and of
+# the flowsheet's assumed recoveries, not a validated model.
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 0.21              # the highest pressure of the simulated part: the vapour recovery at 21 kPa(a) (D-007)
+    pressure_unit: bar(a)
+    is_polar: false                   # two esters, no water or alcohol in the model
+    is_electrolyte: false
+    has_pseudocomponents: false       # two pure compounds with CAS numbers in the simulated part (process/materials.yaml)
+    interaction_parameters_available: false  # none recorded for MMA-MA; the pair is close to ideal (two homologous esters)
+    liquid_liquid_expected: false
+    vapor_association_expected: false
+  substitution: >-
+    The two esters form a near-ideal mixture at 21 kPa(a), where an equation of state with the
+    default (zero) binary parameters is adequate for the condensation and the vapour recovery;
+    Peng-Robinson is the package the DWSIM route runs. It is not benchmarked for methacrylates
+    (core's methods.yml qualifies N2, O2 and Ar only), so the run is a cross-check, not evidence
+    for the property model (D-012).
+# Methyl acrylate (96-33-3) is not in DWSIM's compound database (checked in the image's
+# AvailableCompounds, 2026-12-13): ethyl acetate stands in for it, a recorded substitution
+# (D-012): the same carbon number family, normal boiling point 350.2 K against 353.25 K, molar
+# mass 88.1 against 86.09 kg/kmol; MA is 5 wt% of the monomer, so the error is small and enters
+# the condenser's duty and the vent only.
+components: {MA: Ethyl acetate}
+exclude: [M101, R101, R102, E101, V101, V102, P201, X301]
+specs:
+  K101:
+    outlet_pressure: {value: 21, provenance: assumed, source: "D-007: the first vent's 21 kPa(a), where the condenser works"}
+    efficiency: {value: 0.55, provenance: assumed, source: "D-009: isentropic efficiency of a hot-vapour vacuum booster (ASSUMED)"}
+    drive_efficiency: {value: 0.90, provenance: assumed, source: "D-009: motor"}
+  E103:
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-008: condensate at 40 C on cooling water"}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-008: the vacuum leaves no room for a pressure drop"}
+  V103:
+    unit: flash
+    outlets: {vent: vapor, liquid: liquid}
+    temperature: {value: 313.15, provenance: assumed, source: "D-008: the condenser's outlet"}
+    pressure: {value: 21, provenance: assumed, source: D-007}
+  X201:
+    split: {recycle: {value: 0.962528, unit: "1", provenance: assumed, source: "cheme process propagate: spec purge (2 wt% of the pellets, D-007)"}}

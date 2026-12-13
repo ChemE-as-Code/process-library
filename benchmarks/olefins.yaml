@@ -173,6 +173,23 @@ kpis:
       (2026-11-19); the dataset's value follows from the coke of US 7 138 557 B2's Table 1
       (2.85 % of the methanol's carbon) burnt completely.
 
+  lao-ethylene-per-olefins:
+    title: Ethylene per kg of linear alpha-olefins by full-range oligomerisation
+    unit: kg/kg
+    no_open_reference: >-
+      No open source read with a plant's ethylene use per kg of linear alpha-olefins (2026-12-13):
+      US 4,020,121 A, Keim (2013) and Forestiere et al. (2009) give the chemistry and the
+      distribution, not a plant consumption. The stoichiometric floor is 1.000 kg/kg, since the
+      olefins are oligomers of ethylene; the dataset's value follows from complete conversion
+      (DESIGN.md D-005).
+  lao-specific-power:
+    title: Electric power per t of linear alpha-olefins by full-range oligomerisation
+    unit: kWh/t
+    no_open_reference: >-
+      No open source read with a plant's electricity per tonne of linear alpha-olefins
+      (2026-12-13); the dataset's value is the single-stage ethylene compression and recycle of the
+      concept flowsheet (DESIGN.md D-010).
+
 datasets:
   - process: mto-olefins-1
     dataset: ethylene-and-propylene-from-methanol-mto-1800-kt-a-methanol
@@ -218,3 +235,9 @@ datasets:
         per: product:BDP
         reference: basf-bd-extraction-yield
         out_of_range_reason: "0.961 (0.960 on the butadiene in the product alone), below BASF's above 98 % and US 7 994 378 B2's conventional 97 %: EPA's typical cut holds 0.65 wt% propyne, four times BASF's example feed, and the propyne column overhead carries 65 kg of butadiene per 35 kg of propyne (US 7 994 378 B2's off-gas), 3.1 % of the butadiene; the raffinate (0.3 wt%, the patent's upper bound), the acetylene off-gas and the final bottoms take 0.9 % more (butadiene-1 DESIGN.md D-007, D-013)."
+  - process: linear-alpha-olefins-1
+    dataset: linear-alpha-olefins-by-ni-catalysed-ethylene-oligomerisation-200-kt-a
+    conditions: {technology: "nickel-catalysed full-range ethylene oligomerisation (SHOP type) in 1,4-butanediol, two-step ethylene recovery, six-column fractionation", basis: "concept flowsheet, 200 kt/a of olefins, Schulz-Flory K = 0.75 ASSUMED"}
+    kpis:
+      lao-ethylene-per-olefins: {expression: feed:ETHYLENE / ( product:C4 + product:C6 + product:C8 + product:C10 + product:C12C14 + product:C16C18 + product:C20P )}
+      lao-specific-power: {expression: feed:POWER / ( product:C4 + product:C6 + product:C8 + product:C10 + product:C12C14 + product:C16C18 + product:C20P )}

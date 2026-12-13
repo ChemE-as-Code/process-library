@@ -1,0 +1,125 @@
+# Components and templates of acrylate-esters-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# One plant, four esters (DESIGN.md D-001): the components of all four cases are listed, and a
+# case simply carries zero of the other three alcohols and esters. Ideal-gas data printed by
+# `cheme chemistry thermo CAS --fit 298.15,600` (chemicals 1.5.2 and thermo 0.6.1, the method of
+# each value named in its source; single values with their source, not open data, library ADR
+# 0037). The reactor's duty (cheme process propagate) uses them. Two components have no
+# tabulated ideal-gas data and carry a Joback group-contribution ESTIMATE (thermo 0.6.1,
+# `thermo.group_contribution.joback.Joback`, the atoms counted from the structure), their
+# entropies ASSUMED (not used: the reactor is a conversion step, not an equilibrium step):
+# DAA, the acrylic acid dimer (2-carboxyethyl acrylate), standing for all heavy Michael adducts
+# (DESIGN.md D-005), and MEHQ, the inhibitor. Normal boiling points from chemicals/thermo.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: AA
+    name: Acrylic acid
+    formula: C3H4O2
+    cas: 79-10-7
+    molar_mass: 72.063
+    normal_boiling_point: 415.15
+    critical: {Tc: 615.0, Pc: 5674.2, omega: 0.56, source: "chemicals: Tc PSRK, Pc PSRK, omega PSRK"}
+    ideal_gas: {dHf_298: -330583.17, S_298: 307.65, cp_R: [1.76991, 0.024889, 2.62082e-05, -7.71185e-08, 4.63463e-11], temperature_range: [298.15, 600], source: "chemicals: dHf_298 WEBBOOK, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-600 K (max deviation 0.01%)"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    critical: {Tc: 647.096, Pc: 22064.0, omega: 0.3443, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.3833, -0.00362312, 1.14057e-05, -1.18881e-08, 4.79285e-12], temperature_range: [298.15, 600], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-600 K (max deviation 0.00%)"}
+  - id: MEOH
+    name: Methanol
+    formula: CH4O
+    cas: 67-56-1
+    molar_mass: 32.042
+    normal_boiling_point: 337.63
+    critical: {Tc: 513.38, Pc: 8215.85, omega: 0.5625, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -200700.0, S_298: 239.9, cp_R: [6.96616, -0.0283636, 0.000114339, -1.48134e-07, 6.91509e-11], temperature_range: [298.15, 600], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-600 K (max deviation 0.01%)"}
+  - id: ETOH
+    name: Ethanol
+    formula: C2H6O
+    cas: 64-17-5
+    molar_mass: 46.068
+    normal_boiling_point: 351.57
+    critical: {Tc: 514.71, Pc: 6268.0, omega: 0.646, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -234570.0, S_298: 281.6, cp_R: [6.13253, -0.0196303, 0.000135901, -2.00611e-07, 1.00877e-10], temperature_range: [298.15, 600], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-600 K (max deviation 0.02%)"}
+  - id: BUOH
+    name: 1-Butanol
+    formula: C4H10O
+    cas: 71-36-3
+    molar_mass: 74.122
+    normal_boiling_point: 390.75
+    critical: {Tc: 563.0, Pc: 4414.0, omega: 0.59, source: "chemicals: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -274900.0, S_298: 361.98, cp_R: [3.87583, 0.0163013, 8.5522e-05, -1.4728e-07, 7.52201e-11], temperature_range: [298.15, 600], source: "chemicals: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-600 K (max deviation 0.01%)"}
+  - id: EHOH
+    name: 2-Ethylhexanol
+    formula: C8H18O
+    cas: 104-76-7
+    molar_mass: 130.228
+    normal_boiling_point: 459.35
+    critical: {Tc: 640.6, Pc: 2800.0, omega: 0.5518, source: "chemicals: Tc IUPAC, Pc IUPAC, omega PSRK"}
+    ideal_gas: {dHf_298: -365300.0, S_298: 498.12, cp_R: [-0.0932111, 0.0966677, -5.35212e-05, 1.12214e-08], temperature_range: [298.15, 600], source: "chemicals: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo JOBACK 298.15-600 K (max deviation 0.00%)"}
+  - id: MA
+    name: Methyl acrylate
+    formula: C4H6O2
+    cas: 96-33-3
+    molar_mass: 86.089
+    normal_boiling_point: 353.25
+    critical: {Tc: 536.0, Pc: 4249.57, omega: 0.3475, source: "chemicals: Tc PSRK, Pc PSRK, omega PSRK"}
+    ideal_gas: {dHf_298: -333000.0, S_298: 366.32, cp_R: [2.6063, 0.0371666, -1.46853e-05, -3.96899e-10], temperature_range: [298.15, 600], source: "chemicals: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo JOBACK 298.15-600 K (max deviation 0.00%)"}
+  - id: EA
+    name: Ethyl acrylate
+    formula: C5H8O2
+    cas: 140-88-5
+    molar_mass: 100.116
+    normal_boiling_point: 372.05
+    critical: {Tc: 552.0, Pc: 3749.03, omega: 0.4, source: "chemicals: Tc PSRK, Pc PSRK, omega PSRK"}
+    ideal_gas: {dHf_298: -354200.0, S_298: 407.49, cp_R: [2.49697, 0.0485924, -2.12281e-05, 1.03434e-09], temperature_range: [298.15, 600], source: "chemicals: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo JOBACK 298.15-600 K (max deviation 0.00%)"}
+  - id: BA
+    name: n-Butyl acrylate
+    formula: C7H12O2
+    cas: 141-32-2
+    molar_mass: 128.169
+    normal_boiling_point: 419.75
+    critical: {Tc: 597.4, Pc: 2760.0, omega: 0.3184, source: "chemicals: Tc CRC, Pc CRC, omega PSRK"}
+    ideal_gas: {dHf_298: -375300.0, S_298: 485.89, cp_R: [2.27832, 0.0714442, -3.43137e-05, 3.89682e-09], temperature_range: [298.15, 600], source: "chemicals: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo JOBACK 298.15-600 K (max deviation 0.00%)"}
+  - id: EHA
+    name: 2-Ethylhexyl acrylate
+    formula: C11H20O2
+    cas: 103-11-7
+    molar_mass: 184.275
+    normal_boiling_point: 489.15
+    critical: {Tc: 655.0, Pc: 2070.0, omega: 0.673, source: "chemicals: Tc PINAMARTINES, Pc PINAMARTINES, omega YAWS"}
+    ideal_gas: {dHf_298: -470000.0, S_298: 642.68, cp_R: [1.63871, 0.11786, -6.08698e-05, 9.56165e-09], temperature_range: [298.15, 600], source: "chemicals: dHf_298 YAWS, S_298 YAWS, cp_R fitted to thermo JOBACK 298.15-600 K (max deviation 0.00%)"}
+  - id: DAA
+    name: Acrylic acid dimer (2-carboxyethyl acrylate), lumped heavy by-product
+    formula: C6H8O4
+    cas: 24615-84-7
+    molar_mass: 144.126
+    normal_boiling_point: 537.29
+    ideal_gas: {dHf_298: -709290.0, S_298: 480.0, cp_R: [2.94089963, 0.06612574, -3.65e-05, 1.0e-08], temperature_range: [298.15, 600], source: "ESTIMATE, not tabulated: thermo 0.6.1 Joback group contribution for C=CC(=O)OCCC(=O)O (dHf_298, cp, normal boiling point); S_298 ASSUMED (sum of two acrylic acid minus 135 J/(mol K)), unused by a conversion step (D-005)"}
+  - id: MEHQ
+    name: 4-Methoxyphenol (MEHQ, inhibitor)
+    formula: C7H8O2
+    cas: 150-76-5
+    molar_mass: 124.137
+    normal_boiling_point: 526.15
+    ideal_gas: {dHf_298: -260810.0, S_298: 365.0, cp_R: [-2.50166498, 0.08194396, -6.417e-05, 2.0e-08], temperature_range: [298.15, 600], source: "ESTIMATE, not tabulated: thermo 0.6.1 Joback group contribution for COc1ccc(O)cc1 (dHf_298, cp); S_298 ASSUMED (phenol 314.6 plus 50 J/(mol K) for the methoxy group), unused by a conversion step (D-005)"}
+templates:
+  - {id: aa, title: Acrylic acid, components: [AA]}
+  - {id: meoh, title: Methanol, components: [MEOH]}
+  - {id: etoh, title: Ethanol, components: [ETOH]}
+  - {id: buoh, title: n-Butanol, components: [BUOH]}
+  - {id: ehoh, title: 2-Ethylhexanol, components: [EHOH]}
+  - {id: mehq, title: Inhibitor, components: [MEHQ]}
+  - {id: process, title: Process liquid, components: [AA, H2O, MEOH, ETOH, BUOH, EHOH, MA, EA, BA, EHA, DAA, MEHQ]}
+# property_method stays a placeholder: no benchmarked property package of core covers the
+# acrylates, their alcohols and water with acrylic acid (cheme process props --coverage),
+# DESIGN.md L-2.
+property_method:
+  adapter: thermo
+  status: placeholder

@@ -95,6 +95,31 @@ def test_a_design_case_dataset_is_exported_beside_the_study_dataset(tmp_path: Pa
     assert len(names) == 2 and len(set(names)) == 2, names
 
 
+def test_a_flow_with_a_case_names_its_own_chemical_in_that_cases_dataset_only(tmp_path: Path) -> None:
+    """ADR 0061: a plant whose cases make different products under one inventory key names each
+    product's chemical in process.yaml (``case:``); the study's dataset and the other cases keep
+    the flow without a case."""
+    library = tmp_path / "library"
+    shutil.copytree(LIBRARY, library)
+    _case_dataset(library)
+    manifest = library / "processes" / "fixture-electrolysis" / "process.yaml"
+    text = manifest.read_text()
+    line = '    - {chemical: hydrogen, role: main-product, inventory_key: "product:H2"}\n'
+    assert line in text
+    manifest.write_text(text.replace(line, line + '    - {chemical: oxygen, role: main-product, inventory_key: "product:H2", case: low}\n'))
+    out = tmp_path / "out"
+    report = build_lci.build(library, out, "0.1.0", commit="fixture")
+    assert report.errors == [], report.errors
+    acts = _activities(out)
+    def reference(code: str) -> str:
+        return acts[code]["meta"]["reference product"]
+
+    base = reference("fixture-electrolysis:fixture-electrolysis:product:H2")
+    case = reference("fixture-electrolysis:fixture-electrolysis-low:product:H2")
+    assert "ydrogen" in base and "xygen" not in base
+    assert "xygen" in case
+
+
 def test_a_hand_written_twin_is_still_refused(tmp_path: Path) -> None:
     """Only a dataset core generated for a case gets the case in its name: a hand-written copy
     is still two activities the installer cannot tell apart."""

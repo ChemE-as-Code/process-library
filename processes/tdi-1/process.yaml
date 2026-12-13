@@ -1,0 +1,103 @@
+# Process Atlas manifest of tdi-1. Schema: schemas/process.schema.json (cheme-as-code/process/v1).
+# plant.yaml stays the engineering manifest; sheets and results are derived from the
+# ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: tdi-1
+title: TDI (80:20) from toluene by mixed-acid nitration, hydrogenation and liquid-phase phosgenation (100 kt/a)
+summary: >-
+  Toluene nitrated with mixed acid to dinitrotoluene (the sulfuric acid reconcentrated and
+  recycled), washed and hydrogenated to toluenediamine, distilled; the TDA phosgenated in
+  o-dichlorobenzene with phosgene from phosgene-1, HCl and phosgene recovered, the solvent
+  recycled, TDI distilled off; the HCl exported as a co-product. Concept stage, sourced ratios,
+  preliminary LCI.
+description: |
+  Toluene (btx-1) is nitrated in two stages with mixed acid (nitric acid 60 wt% from
+  nitric-acid-1, 2.04 mol per mol toluene, circulating sulfuric acid at 72 wt% in stage 2, 60 and
+  70 C) to dinitrotoluene (DNT); the spent acid is flashed at 10 kPa(a) back to 91.7 wt% and
+  recycled with a small make-up from sulfuric-acid-1, and the crude DNT is washed with the flash
+  condensate, dilute caustic soda (chlor-alkali-1) and demineralised water. The DNT is
+  hydrogenated with hydrogen (hydrogen-1) over a nickel catalyst in a loop reactor at 120 C;
+  the reaction water, the lights with the vicinal toluenediamine and the high boilers are
+  distilled off, leaving toluenediamine (TDA). The TDA, as a 15 wt% solution in
+  o-dichlorobenzene, meets a 30 wt% phosgene solution (5 mol phosgene per mol TDA; liquid
+  phosgene from phosgene-1) in a cold and a hot stage (0 to 160 C); HCl and phosgene are
+  stripped, the phosgene is absorbed in chilled solvent and recycled, the solvent is distilled
+  off and recycled, and TDI is distilled off under vacuum (residue 0.054 kg per kg of TDI). The
+  HCl is polished to an anhydrous co-product. The route and ratios are those of the EU LVOC BREF
+  (2017, Chapter 10) with the dinitrotoluene, hydrogenation and TDI distillation conditions of
+  open patents.
+
+  Every flow and composition is calculated by cheme process propagate (DWSIM covers only the wash
+  water heater, DESIGN.md D-013): conversion reactors, component separators with ASSUMED recovery fractions, three
+  recycles converged at tears and ten design specifications that set the feeds and two splits
+  from the sourced ratios. The duties are ASSUMED estimates with their arithmetic in the
+  flowsheet; core has no property package for the mixed acid or the amine and isocyanate
+  mixtures (DESIGN.md L-2). Phosgene is 1.20 kg per kg of TDI (the BREF's 1.1 to 1.7 t per
+  t range), HCl 0.88 kg per kg (stoichiometric 0.84). Preliminary cradle-to-gate LCI with mass
+  allocation between TDI and HCl; toluene, nitric acid, sulfuric acid, caustic soda, hydrogen and
+  phosgene linked to their library producers, the o-dichlorobenzene make-up a recorded
+  chlorobenzene proxy. Issue #1161. Needs cheme-as-code 1.17.0.
+families: [nitrogen-organics]
+keywords: [TDI, toluene diisocyanate, toluenediamine, TDA, dinitrotoluene, DNT, nitration, mixed acid, hydrogenation, phosgene, phosgenation, o-dichlorobenzene, hydrogen chloride, isocyanates, polyurethanes]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, absorption, extraction]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Ratios are sourced from the BREF and
+# patents, the separator splits and duties are assumed (DESIGN.md D-004..D-009).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances (cheme validate, cheme process
+    propagate: three tears and ten specifications converged). Ratios and conditions from the
+    LVOC BREF (2017) and open patents; DNT, TDA and TDI isomers lumped; separator splits and
+    duties ASSUMED; DWSIM only for one heater. Preliminary cradle-to-gate LCI. cheme maturity reaches no level
+    (assumed separations and duties). Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: toluene, role: feedstock, inventory_key: "feed:TOLF", note: "Toluene (btx-1), 0.615 kg per kg of TDI (theoretical 0.529)"}
+    - {chemical: nitric-acid, role: feedstock, inventory_key: "feed:NAF", note: "Weak nitric acid 60 wt% (nitric-acid-1), counted by mass of the solution, 1.430 kg per kg of TDI"}
+    - {chemical: sulfuric-acid, role: reactant, inventory_key: "feed:SAF", note: "Sulfuric acid 98.5 wt% (sulfuric-acid-1), 0.049 kg per kg of TDI: the make-up of the reconcentrated and recycled acid"}
+    - {chemical: sodium-hydroxide, role: reactant, inventory_key: "feed:NAOHF", note: "Caustic soda 50 wt% (chlor-alkali-1), counted by mass of the solution, 6.0 g per kg of TDI, for the alkaline wash"}
+    - {chemical: water, role: utility, inventory_key: "feed:DMW", note: "Demineralised water for the caustic dilution and the neutral wash, 0.488 kg per kg of TDI"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen (hydrogen-1), 0.082 kg per kg of TDI, the purge of the excess included"}
+    - {chemical: phosgene, role: feedstock, inventory_key: "feed:PHOSF", note: "Liquid phosgene (phosgene-1), 1.196 kg per kg of TDI, 5 mol per mol TDA with the absorber recycle"}
+    - {chemical: o-dichlorobenzene, role: feedstock, inventory_key: "feed:ODCBF", note: "o-Dichlorobenzene make-up (no library process), 0.91 g per kg of TDI, the solvent that leaves with the residues and the HCl"}
+  outputs:
+    - {chemical: toluene-diisocyanate, role: main-product, inventory_key: "product:TDIP", note: "TDI (80:20 2,4-/2,6-isomers, modelled as one component), 12.5 t/h, 100 kt/a; mass allocation, 53.1 % of the burdens"}
+    - {chemical: hydrogen-chloride, role: co-product, inventory_key: "product:HCLG", note: "Anhydrous HCl gas to an adjacent consumer, 0.882 kg per kg of TDI; mass allocation, 46.9 % of the burdens"}
+    - {chemical: nitric-oxide, role: waste, inventory_key: "product:OFFG", note: "Nitrous gases of the nitration (modelled as NO), 1.6 g per kg of TDI, to the waste-gas treatment"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WWA", note: "Acidic and neutral wash water and flash condensate, 1.12 kg per kg of TDI"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WWB", note: "Alkaline wash water with dinitrocresolates, 0.27 kg per kg of TDI"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WWC", note: "Hydrogenation water with ammonia and toluidine, 0.48 kg per kg of TDI"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.054 kWh per kg of TDI, ASSUMED allowances"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.071 kWh of LP steam heat per kg of TDI (ASSUMED estimates): the wash water and condensate heaters"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "2.615 kWh of MP steam heat per kg of TDI (ASSUMED estimates): the phosgenation, the solvent column, the dehydration, TDA, dephosgenation and TDI columns"}
+    - {chemical: steam, role: utility, inventory_key: "feed:HPS", note: "0.818 kWh of HP steam heat per kg of TDI (ASSUMED estimates): the acid concentrator and the TDA lights column"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "5.04 kWh removed per kg of TDI, 39 % of it the hydrogenation heat that is not recovered (L-3)"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:REFR", note: "Refrigerated brine at 248 K for the phosgene absorber and the HCl polishing, 0.372 kWh removed per kg of TDI"}
+basis:
+  capacity: "12.5 t/h TDI (100 kt/a at 8000 h), set by the share of phosgene-1's 17.3 t/h phosgene the plant takes (ASSUMED, DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic (not chosen), integrated with toluene, nitric acid, sulfuric acid, hydrogen, phosgene and chlor-alkali plants
+references:
+  - {title: "European Commission JRC (2017) Best Available Techniques Reference Document for the Production of Large Volume Organic Chemicals, EUR 28882 EN, Chapter 10 (nitration, hydrogenation, TDI)", url: "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf"}
+  - {title: "Bayer AG (1994) US 5 345 012 A: Process for the preparation of dinitrotoluene", url: "https://patents.google.com/patent/US5345012A/en"}
+  - {title: "Bayer AG (1997) US 5 689 018 A: Process for the production of dinitrotoluene", url: "https://patents.google.com/patent/US5689018A/en"}
+  - {title: "BASF SE (2011) EP 2 571 844 B1: Verfahren zur Herstellung von Toluylendiamin durch Hydrierung von Dinitrotoluol", url: "https://patents.google.com/patent/EP2571844B1/en"}
+  - {title: "Bayer AG (2003) EP 1 371 635 A1: Process for the purification of mixtures of toluenediisocyanate incorporating a dividing-wall distillation column", url: "https://patents.google.com/patent/EP1371635A1/en"}
+  - {title: "Sphera for ISOPA / PlasticsEurope (2021) Eco-profile and EPD: TDI and MDI (reference year 2018)", url: "https://www.pu-europe.eu/wp-content/uploads/2023/06/ISOPA_Eco-profile_TDI_MDI_2021.pdf"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/tdi-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

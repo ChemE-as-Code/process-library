@@ -1,0 +1,42 @@
+# The reactions of pmma-1. Schema cheme/reactions/v1 (`cheme schema process-reactions`).
+#
+# Free-radical bulk copolymerisation of methyl methacrylate (MMA) with a small share of methyl
+# acrylate (MA), initiated by a peroxide and regulated by a mercaptan (US 3,968,059 A; US
+# 5,637,662 A; DESIGN.md D-001, D-004, D-005). Initiation, propagation, chain transfer and
+# termination are lumped into one reaction per monomer and repeat unit, written per kmol of
+# repeat units (materials.yaml). The chain length distribution, the initiator and the chain
+# transfer agent (0.3 wt% of the monomer, incorporated as end groups) and the MMA dimers and
+# oligomers are not modelled (L-1). Both monomers convert by the same fraction in each reactor
+# (the drift of the copolymer's composition with the reactivity ratios is neglected, D-004).
+#
+# The conversion per pass of each reactor is a design input on its step (flowsheet.yaml): R101
+# 0.45, R102 0.364 of its inlet monomer, 0.65 over the train (D-005).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: POLYMMA
+    equation: n C5H8O2 (MMA, l) -> (C5H8O2)n (PMMA units, melt), per kmol of repeat units
+    stoichiometry: {MMA: -1, PMMA: 1}
+    reversible: false
+    phase: liquid
+    conversion: {key: MMA, value: 0.65, provenance: assumed, source: "D-005: 0.65 of the monomer over the two reactors, the 45 and 65 wt% polymer of US 3,968,059 A, Examples 1 to 5 (first and second reactor)"}
+    heat_of_reaction:
+      value: -57800
+      temperature: 298.15
+      provenance: assumed
+      source: "D-005: 57.8 kJ/mol of MMA polymerised (Composites Part A 2017, vacuum-assisted resin transfer moulding study, as read in the search excerpt; arXiv 1311.5448 gives 54.2 +/- 2.7 kJ/mol by DSC); temperature ASSUMED, the sources state none"
+    sources:
+      - "Mitsubishi Rayon (1976) US 3,968,059 A, Examples 1 to 5"
+  - id: POLYMA
+    equation: n C4H6O2 (MA, l) -> (C4H6O2)n (PMA units, melt), per kmol of repeat units
+    stoichiometry: {MA: -1, PMA: 1}
+    reversible: false
+    phase: liquid
+    conversion: {key: MA, value: 0.65, provenance: assumed, source: "D-004: the same conversion as MMA, ASSUMED (the reactivity-ratio drift of the copolymer is neglected)"}
+    heat_of_reaction:
+      value: -78200
+      temperature: 298.15
+      provenance: assumed
+      source: "D-005: 78.2 kJ/mol of MA (18.7 kcal/mol, NIST J. Res. 44 (1950), 'Heats of polymerization', as read in the search excerpt, not the whole table); temperature ASSUMED"
+    sources:
+      - "NIST Journal of Research 44 (1950) 221, Heats of polymerization: a summary of published values"

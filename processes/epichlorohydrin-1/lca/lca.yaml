@@ -1,0 +1,90 @@
+# Goal and scope of the epichlorohydrin-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-009): every exchange of the plant
+# with its amount per kg of epichlorohydrin from the design case of process/flowsheet.yaml. This
+# study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero, and no values from licensed databases. In the Atlas
+# LCI (scripts/build_lci.py) lca/mappings.yaml links the allyl chloride to allyl-chloride-1, the
+# chlorine to chlor-alkali-1, the quicklime to lime-1, the LP steam as heat, the process water to
+# deionised water and the wastes to the shared treatment entries.
+#
+# One product leaves with a use: the epichlorohydrin. The organic phase (trichloropropane,
+# chloroethers), the heavy ends and the brine are wastes to treatment, so no allocation is needed.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of epichlorohydrin made by the allyl chloride
+  route: hypochlorination of allyl chloride with chlorine in dilute aqueous solution, ring closure
+  of the dichlorohydrins with milk of lime, steam stripping, drying and vacuum finishing, at the
+  concept stage: which raw materials, utilities, wastes and effluents the plant exchanges per kg
+  of epichlorohydrin, as the foreground for a cradle-to-gate study with the library's allyl
+  chloride, chlorine and quicklime.
+functional_unit: {product: ECHP, amount: 1, unit: kg, source: "1 kg of epichlorohydrin (above 99.9 wt%) at the plant gate to storage, stream S23 (D-002, D-007)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Allyl chloride route: hypochlorination at 298-319 K in a dilute aqueous liquor with 4.0 wt% dichlorohydrin, equimolar chlorine, decanting of the organic phase, ring closure with 1.05 equivalents of milk of lime at 358-363 K, steam stripping at 101.3 kPa(a), azeotropic drying and finishing at 40 kPa(a); heat recovered from the brine to the liquor; one train, 50 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:ALCF
+    missing: "linked to processes/allyl-chloride-1 (lca/mappings.yaml): allyl chloride by high-temperature chlorination of propylene"
+    source: "flowsheet stream S1, 0.984 kg/kg, 84.1 mol% of it ends in the epichlorohydrin (D-003, D-004)"
+  - key: feed:CL2
+    missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): dry chlorine gas 400 kPa(a) from membrane electrolysis; this feed is taken free of oxygen, whose liquefaction is not counted"
+    source: "flowsheet stream S2, 0.911 kg/kg (equimolar to the allyl chloride, D-003, D-004)"
+  - key: feed:WAT
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml), an over-estimate of the process water's burden; connect to: process or surface water treated for process use, per kg"
+    source: "flowsheet stream S3, 35.4 kg/kg: the dilution to 4.0 wt% dichlorohydrin (D-004)"
+  - key: feed:CAO
+    missing: "linked to processes/lime-1 (lca/mappings.yaml) at its CaO content: this exchange counts pure CaO; connect to: quicklime, per kg of CaO"
+    source: "flowsheet stream S9, 0.693 kg/kg of CaO as pure CaO (1.05 equivalents, D-005)"
+  - key: feed:SLW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: process water, per kg"
+    source: "flowsheet stream S10, 5.41 kg/kg: the slaking water of a 15 wt% milk of lime (D-005)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy stream P1, 0.025 kWh/kg: pumps and the lime agitators (D-008)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q2, Q4 and Q6 (the three reboilers), 1.56 kWh/kg (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q3, Q5, Q7 and Q8 (the column condensers and the brine cooler), 2.39 kWh/kg (D-008)"
+  # --- wastes to treatment
+  - key: product:OIL
+    treatment: {kind: waste, route: "the organic phase of the hypochlorination (79 mol% 1,2,3-trichloropropane, 17 mol% chloroether, 3 mol% dichlorohydrins; 0.182 kg per kg of epichlorohydrin) to the site's thermal oxidiser with HCl recovery (D-004, D-009)"}
+    missing: "linked in the Atlas LCI to thermal oxidation at the nearest fossil carbon level (lca/mappings.yaml); connect to: thermal oxidation of chlorinated organic liquid with HCl recovery, per kg"
+    source: "flowsheet stream S6, 0.182 kg/kg"
+  - key: product:HEAVY
+    treatment: {kind: waste, route: "the finishing column's heavy ends (mostly epichlorohydrin and 2,3-dichlorohydrin with trichloropropane; 0.0038 kg per kg of epichlorohydrin) to the site's thermal oxidiser (D-007, D-009)"}
+    missing: "linked in the Atlas LCI to thermal oxidation at the nearest fossil carbon level (lca/mappings.yaml); connect to: thermal oxidation of chlorinated organic liquid with HCl recovery, per kg"
+    source: "flowsheet stream S24, 0.0038 kg/kg"
+  - key: product:BRINE
+    treatment: {kind: waste, route: "the calcium chloride brine (about 3.1 wt% CaCl2 with traces of dichlorohydrin, epichlorohydrin, chlorodiol and lime) and the dryer water to wastewater treatment; the chloride is discharged (D-009)"}
+    missing: "linked in the Atlas LCI by the shared wastewater mapping (wastewater-kg proxy); connect to: treatment of a saline process wastewater, per kg, with the receiving water's chloride load"
+    source: "flowsheet stream S25, 42.2 kg/kg"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of allyl chloride, chlorine, epichlorohydrin and the chlorinated by-products from flanges, seals and valves are not estimated at the concept stage (D-009)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The breathing of the allyl chloride, epichlorohydrin and by-product tanks (nitrogen-blanketed, vented to the thermal oxidiser, ASSUMED) is not estimated (D-009)."}
+  - {id: vacuum-system-vent, method: non-routine, equipment: [C-302], reason: "The vent of the finishing column's vacuum system and the decanter and column vents of C-201 carry traces of epichlorohydrin and chlorinated organics that no open source quantified; not estimated (D-009)."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011", cpc: "34110"}   # ISIC Rev.4 2011 Manufacture of basic chemicals; CPC 2.1 34110 hydrocarbons and their halogenated derivatives, as allyl-chloride-1 (to verify against UNSD)
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with allyl chloride, chlorine and quicklime delivered, a thermal oxidiser with HCl recovery and a wastewater treatment, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Sonnet 5.5) for issue #1119, unreviewed"

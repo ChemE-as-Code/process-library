@@ -1,0 +1,97 @@
+# Goal and scope of the linear-alpha-olefins-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Cradle-to-gate foreground inventory per kg of 1-hexene (D-013): the exchanges of the continuous
+# plant from the flowsheet's design case, shared among the seven olefin cuts by mass (D-014). The
+# fresh ethylene links to processes/ethylene-1, the steam and electricity and cooling water to the
+# library's shared entries (lca/mappings.yaml). The nickel catalyst make-up and the butanediol
+# solvent make-up are ASSUMED small consumables (D-009). No values from licensed databases.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary cradle-to-gate life cycle inventory of 1-hexene, co-produced with 1-butene, 1-octene,
+  1-decene and the C12 and heavier alpha-olefin cuts by the nickel-catalysed oligomerisation of
+  ethylene (Shell Higher Olefin Process type) at the concept stage (issues #1131 and #1351): the
+  ethylene, utilities and make-up materials the plant takes per kg of 1-hexene, shared by mass
+  among the olefin cuts, as the comonomer supply of a later LLDPE process.
+functional_unit: {product: C6, amount: 1, unit: kg, source: "1 kg of the 1-hexene cut (about 99.6 mol% 1-hexene) at the plant gate to storage, stream S19 of process/flowsheet.yaml (D-007, D-013)"}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Continuous plant: ethylene compressed to 8.5 MPa(a) and oligomerised at 363 K and 8.2 MPa(a) over a nickel catalyst with a phosphine-enolate type ligand in 1,4-butanediol (SHOP type, Schulz-Flory chain growth, K = 0.75 ASSUMED), 0.75 conversion per pass; the olefin phase flashed at 1.1 MPa and 350 kPa, the ethylene recompressed to the reactor, the olefins split in six distillation columns (C4, C6, C8, C10, C12-C14, C16-C18 and C20+); 200 kt/a of olefins in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  coproducts: [C6, C4, C8, C10, C12C14, C16C18, C20P]
+  source: >-
+    D-014: mass allocation among the seven olefin cuts of one reactor and one fractionation train.
+    No subdivision: the reaction and its utilities serve every cut together, and the cuts are what
+    the separation leaves (all are marketed, none is a waste). Exergy and energy content (hierarchy
+    step 2) do not separate them: every cut is a liquid hydrocarbon of nearly the same chemical
+    exergy and heating value per kg.
+  deviation: >-
+    D-014: the hierarchy's step 3 asks for the WBCSD price ratio of the co-products, and no open,
+    dated prices of 1-hexene, 1-octene, 1-decene and the other cuts were sourced (the registry has
+    none), so the ratio is not computed. Mass is the preliminary choice and is to be re-tested once
+    prices are sourced; the comonomers 1-hexene and 1-octene are generally priced above the
+    heavier cuts, so economic allocation would move burden towards them (not quantified).
+flows:
+  # --- raw materials
+  - key: feed:ETHYLENE
+    missing: "linked to processes/ethylene-1 in the Atlas build (lca/mappings.yaml): polymer-grade ethylene by ethane steam cracking, per kg"
+    source: "flowsheet stream S1, fresh ethylene 25 000 kg/h, all converted, 1.000 kg per kg of olefins (scripts/lao_balance.py, D-002, D-005)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas build by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams of K-101, K-102, K-103 and P-201 (DWSIM, drive efficiency 0.95 ASSUMED, D-010)"
+  - key: feed:HPS
+    missing: "linked as heat from steam in the Atlas build (lca/mappings.yaml); connect to: steam in the chemical industry, from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams of the reboilers of C-201 to C-206 (DWSIM shortcut columns, D-007)"
+  - key: feed:LPS
+    missing: "linked as heat from steam in the Atlas build (lca/mappings.yaml); connect to: steam, 500 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "flowsheet energy stream of the LP flash heater E-103 (DWSIM, D-006)"
+  - key: product:CW
+    missing: "linked in the Atlas build by the shared mapping (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams of the intercoolers and aftercooler, the reactor cooling, the condensers of C-201 to C-206 and E-102 (DWSIM, D-010)"
+  # --- emissions
+  # The model has no vent, purge or effluent (D-005, D-009): the flowsheet has no emission stream,
+  # and the exclusions below say what is left out instead of declaring it zero.
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating time 8000 h/a (ASSUMED, D-002); 25 a service life ASSUMED; no construction inventory at this stage"
+# Make-up of what circulates inside the reactor block (D-009), ASSUMED amounts at the concept stage.
+consumables:
+  - id: butanediol-solvent
+    title: 1,4-Butanediol make-up of the catalyst solvent loop
+    unit: kg
+    per_year: 100000
+    source: "ASSUMED (D-009): 0.5 kg of solvent lost per tonne of olefin to the olefin phase and the product cuts, x 200 000 t/a; no open loss figure read"
+    missing: "linked to processes/1-4-butanediol-1 in the Atlas build (lca/mappings.yaml), per kg"
+  - id: nickel-catalyst
+    title: Nickel of the oligomerisation catalyst, make-up, counted by its metal content
+    unit: kg
+    per_year: 4000
+    source: "ASSUMED (D-009): 0.02 kg of nickel per tonne of olefin x 200 000 t/a; the ligand and the borohydride activator are counted with it and not separately (about 1 % of the inputs, below the cut-off, ASSUMED)"
+    missing: "linked to the shared nickel entry of lci/mappings.yaml (global production-mix of nickel), per kg of metal"
+    disposal:
+      kind: waste
+      route: "spent catalyst returned for nickel recovery"
+      source: "ASSUMED: the whole make-up leaves as spent catalyst"
+      missing: "linked to the shared material-recovery entry of lci/mappings.yaml (cut-off at recycling, no credit)"
+emission_exclusions:
+  - {id: fugitive-leaks, method: equipment-leaks, reason: "fugitive ethylene and olefins from flanges, seals and valves are not estimated, not claimed negligible: an equipment-leak estimate needs the P&ID component counts, which do not exist at the concept stage (D-009)"}
+  - {id: c4-ethylene-vent, method: effluent, equipment: [C-201], reason: "the C4 cut carries about 10.5 mol% dissolved ethylene because a shortcut column has no partial condenser; a real plant vents or recycles it. It is counted as part of the C4 product here, not as an emission (D-008)"}
+  - {id: solvent-purge, method: effluent, reason: "a purge of the 1,4-butanediol loop (heavy oligomers, catalyst residues) is not modelled; the solvent make-up is counted as a consumable (D-009)"}
+  - {id: storage-tanks, method: storage-tank, reason: "product storage is outside the battery limit (D-001): breathing losses are not estimated"}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic petrochemical site with an ethylene pipeline and steam header, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Sonnet 5.5) for issues #1131 and #1351, unreviewed"

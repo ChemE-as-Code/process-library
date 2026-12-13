@@ -1,0 +1,20 @@
+# acrylate-esters-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml or names a
+# library producer's dataset.
+#
+# The four alcohol feeds are idle in the other cases (zero flow); each links its own producer.
+# MEHQ is a trace reagent (about 0.05 wt% of the acid in the columns and 15 ppm in the product).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:AAF": {dataset: {path: processes/acrylic-acid-1/lca/dataset.yaml, product: "product:PRODUCT"}, source: "the Atlas producer acrylic-acid-1, glacial acrylic acid (99.92 wt%, 200 ppm MEHQ), kg for kg (D-002)"}
+  "feed:ALCB": {dataset: {path: processes/oxo-butanols-1/lca/dataset.yaml, product: "product:NBOL"}, source: "the Atlas producer oxo-butanols-1, n-butanol 99.3 wt% by low-pressure oxo synthesis and hydrogenation, kg for kg (D-003, D-004; relinked from the shared n-butanol entry when oxo-butanols-1 joined the library)"}
+  "feed:ALCM": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, Grade AA methanol, kg for kg (D-004)"}
+  "feed:ALCE": {dataset: {path: processes/ethanol-1/lca/dataset.yaml, product: "product:ETOH"}, source: "the Atlas producer ethanol-1, anhydrous ethanol, kg for kg (D-004)"}
+  "feed:ALCH": {dataset: {path: processes/2-ethylhexanol-1/lca/dataset.yaml, product: "product:EHP"}, source: "the Atlas producer 2-ethylhexanol-1, 2-ethylhexanol 99.98 wt%, kg for kg (D-004)"}
+  "feed:MEHQF": {use: 4-methoxyphenol, source: "the shared 4-methoxyphenol entry of lci/mappings.yaml (a generic ASSUMED organic-chemical Tier-0 estimate), the inhibitor of the columns and the product stabiliser (D-005)"}
+  "feed:POWER": {use: electricity, source: "the library default: the design states no supply voltage"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the heater, reboilers and evaporator, counted as heat delivered (kWh); the shared entry does not distinguish pressure levels"}
+  "product:CW": {chemical: cooling-water, source: "heat rejected to cooling water (kWh)"}
+  "product:WW": {use: wastewater, source: "the aqueous bleed of the alcohol recovery column to treatment, counted by mass (kg)"}
+  "product:HEAVY": {use: incineration-c45, source: "incineration of the heavy ends; mostly acrylic acid dimer (about 50 wt% carbon), so the nearest level is c45 (ADR 0054)"}
