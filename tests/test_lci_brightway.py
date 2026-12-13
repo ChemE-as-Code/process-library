@@ -634,6 +634,34 @@ def test_open_variant_installs_without_a_background_and_follows_the_site(project
         install(tmp_path / "default" / "lci", background=None)
 
 
+
+def test_install_leaves_out_mapping_gaps_only_when_asked(project, tmp_path: Path) -> None:
+    """A database with a mapping gap is refused by default; leave_out_gaps=True writes it without
+    the gap's exchange and lists it, as the EcoSpold2 archive and the results table do (ADR 0065)."""
+    from test_build_lci import _open_library
+
+    library = tmp_path / "library"
+    shutil.copytree(FIXTURES / "library", library)
+    _open_library(library, hydrogen=False)  # ammonia's hydrogen feed has no open target
+    out = tmp_path / "out"
+    report = build_lci.build(library, out, "fxgap", commit="fixture", background="open")
+    assert report.errors == [] and report.open_gaps == 1
+    db = "cheme-as-code-atlas-fxgap-open"
+    ammonia = "fixture-ammonia:fixture-ammonia-hb:product:ammonia"
+    _drop(db)
+
+    refused = install(out / "lci", location="DE", flows="biosphere3")
+    assert not refused.written and db not in bd.databases and refused.gaps_left_out == []
+    result = install(out / "lci", location="DE", flows="biosphere3", leave_out_gaps=True)
+    assert result.ok and result.written, result.summary()
+    assert len(result.gaps_left_out) == 1 and "feed:hydrogen" in result.gaps_left_out[0]
+    assert "mapping gaps left out" in result.summary()
+    node = bd.get_node(database=db, code=ammonia)
+    assert all(exc.get("atlas key") != "feed:hydrogen" for exc in node.exchanges())
+    # without hydrogen: nitrogen (the proxy's 0.5 kWh per kg) and the 0.4 kWh of power, grid DE 0.4
+    assert _score(ammonia, db) == pytest.approx(0.823 * 0.5 * 0.4 + 0.4 * 0.4, rel=1e-6)
+
+
 # --- the open flow list and its method (ADR 0060) -----------------------------------------------
 
 
@@ -761,6 +789,134 @@ def test_open_variant_links_biosphere3_on_request_and_the_ar6_method_agrees(tmp_
     assert build_lci.build(library, tmp_path / "default", "fxb", commit="fixture").errors == []
     with pytest.raises(ValueError, match="names biosphere3 flows"):
         install(tmp_path / "default" / "lci", background="x", flows="open")
+
+
+def _jsonld_scores(path: Path, category: str) -> dict[str, float]:
+    """Our own calculation over the openLCA JSON-LD package alone (ADR 0064): every product of a
+    process allocated by its default allocation factors, inputs linked to their default providers,
+    the impact category's factors on the package's elementary flows; one linear solve. Returns the
+    score per Atlas product flow id."""
+    import json
+    import zipfile
+
+    import numpy as np
+
+    with zipfile.ZipFile(path) as package:
+        entities = {n: json.loads(package.read(n)) for n in package.namelist()}
+    flows = {d["@id"]: d for n, d in entities.items() if n.startswith("flows/")}
+    factors = {f["flow"]["@id"]: f["value"] for f in entities[f"lcia_categories/{category}.json"]["impactFactors"]}
+    nodes = {}
+    for name, process in entities.items():
+        if name.startswith("processes/"):
+            products = [e for e in process["exchanges"] if not e.get("isInput") and flows[e["flow"]["@id"]]["flowType"] == "PRODUCT_FLOW"]
+            for product in products:
+                nodes[(process["@id"], product["flow"]["@id"])] = (process, product, products)
+    index = {key: i for i, key in enumerate(sorted(nodes))}
+    matrix, direct = np.eye(len(index)), np.zeros(len(index))
+    for key, (process, product, products) in nodes.items():
+        given = {f.get("exchange", {}).get("internalId"): f["value"] for f in process.get("allocationFactors", [])
+                 if f["allocationType"] == process.get("defaultAllocationMethod") and f["product"]["@id"] == product["flow"]["@id"]}
+        for exchange in process["exchanges"]:
+            if exchange in products:
+                continue
+            share = given.get(exchange["internalId"], given.get(None, 1.0)) if len(products) > 1 else 1.0
+            amount = exchange["amount"] * share / product["amount"]
+            if flows[exchange["flow"]["@id"]]["flowType"] == "ELEMENTARY_FLOW":
+                if exchange["flow"]["@id"] in factors:
+                    assert not exchange.get("isInput")  # the method characterises emissions to air only
+                    direct[index[key]] += factors[exchange["flow"]["@id"]] * amount
+            elif exchange.get("defaultProvider"):
+                matrix[index[(exchange["defaultProvider"]["@id"], exchange["flow"]["@id"])], index[key]] -= amount
+    found = np.linalg.solve(matrix.T, direct)
+    return {flow: float(found[index[(pid, flow)]]) for pid, flow in nodes}
+
+
+def test_open_results_jsonld_and_ecospold2_agree_with_brightway(tmp_path: Path, own_project) -> None:
+    """One chain, four paths (ADR 0064-0066): the open workbook installed with install() and
+    computed by bw2calc; the build's results table (lci-results.csv); our own solve over the openLCA
+    JSON-LD package and its AR6 method; and the EcoSpold2 archive imported with bw2io's
+    SingleOutputEcospold2Importer into a project with biosphere3, linked completely, with the AR6
+    method written for biosphere3. Every activity's GWP100 and GWP20 agree."""
+    import zipfile
+
+    import export_ecospold2
+    import export_formats
+    from bw2io.utils import es2_activity_hash
+    from cheme_as_code_lci import flows as fl
+
+    library = _ghg_library(tmp_path)
+    out = tmp_path / "out"
+    assert build_lci.build(library, out, "fxr", commit="fixture", background="open").errors == []
+    db = "cheme-as-code-atlas-fxr-open"
+    lci = out / "lci"
+    bd.projects.set_current("atlas-open-results")
+    assert install(lci).ok
+    rows = {(r["code"], r["indicator"]): r for r in csv.DictReader((lci / f"{db}-lcia-results.csv").open(encoding="utf-8-sig"))}
+    codes = sorted({code for code, _ in rows})
+    assert codes == sorted(node["code"] for node in bd.Database(db))
+    brightway = {}
+    for code in codes:
+        for method in (AR6, AR6_20):
+            brightway[(code, method[-1])] = _ar6(code, db, method)
+            assert float(rows[(code, f"IPCC AR6 {method[-1]}")]["value"]) == pytest.approx(brightway[(code, method[-1])], rel=1e-7, abs=1e-12), (code, method)
+    assert brightway[("open:grid-electricity-mv:DE", "GWP100")] == pytest.approx(0.4 + 0.001 * 29.8 + 0.0001 * 273, rel=1e-9)
+
+    jsonld = lci / f"{db}-olca-jsonld.zip"
+    for indicator in ("GWP100", "GWP20"):
+        found = _jsonld_scores(jsonld, export_formats.atlas_uuid("impact category", "ipcc-ar6-gwp", indicator.lower()))
+        for code in codes:
+            assert found[export_formats.atlas_uuid("flow", code)] == pytest.approx(brightway[(code, indicator)], rel=1e-9, abs=1e-12), (code, indicator)
+
+    bd.projects.set_current("atlas-open-ecospold2")
+    if "biosphere3" not in bd.databases:
+        bi.create_default_biosphere3()
+    folder = tmp_path / "ecospold2"
+    with zipfile.ZipFile(lci / f"{db}-ecospold2.zip") as archive:
+        archive.extractall(folder)
+    importer = bi.SingleOutputEcospold2Importer(str(folder / "datasets"), "atlas-ecospold2", use_mp=False)
+    importer.apply_strategies()
+    assert importer.statistics()[2:] == (0, 0)  # every exchange linked: inside the archive, or to biosphere3
+    importer.write_database()
+    assert fl.write_methods(bd, "biosphere3", "biosphere3", fl.read_workbook_tables(lci / f"{db}.xlsx"))
+    workbook = {node["code"]: node for node in bd.Database("atlas-ecospold2")}
+    assert len(workbook) == len(codes)
+    rows_by_code = {code: rows[(code, "IPCC AR6 GWP100")] for code in codes}
+    for code in codes:
+        row = rows_by_code[code]
+        key = es2_activity_hash(export_ecospold2.activity_id("cutoff-open", code), export_ecospold2.product_id(row["reference product"], row["unit"]))
+        for method in (AR6, AR6_20):
+            assert _ar6(key, "atlas-ecospold2", method) == pytest.approx(brightway[(code, method[-1])], rel=1e-9, abs=1e-12), (code, method)
+
+
+def test_plain_bw2io_silently_drops_the_default_archives_unlinked_background_inputs(tmp_path: Path, own_project) -> None:
+    """The reason the docs and the archive's README say not to import the default variant with plain
+    bw2io: its background inputs have no activityLinkId; bw2io deletes them and reports 0 unlinked."""
+    import xml.etree.ElementTree as ET
+    import zipfile
+
+    import export_ecospold2
+
+    library = _ghg_library(tmp_path)
+    out = tmp_path / "out"
+    assert build_lci.build(library, out, "fxr", commit="fixture").errors == []
+    archive = out / "lci" / "cheme-as-code-atlas-fxr-ecospold2.zip"
+    folder = tmp_path / "ecospold2"
+    with zipfile.ZipFile(archive) as z:
+        z.extractall(folder)
+        assert "NOT LINKED" in z.read("README.txt").decode()
+    ns = {"es": export_ecospold2.NS}
+    exchanges = [e for f in (folder / "datasets").glob("*.spold") for e in ET.parse(f).iterfind(".//es:intermediateExchange", ns) if e.findtext("es:inputGroup", namespaces=ns) == "5"]
+    unlinked = [e for e in exchanges if e.get("activityLinkId") is None]
+    assert unlinked  # background inputs by name
+    bd.projects.set_current("atlas-default-plain-bw2io")
+    if "biosphere3" not in bd.databases:
+        bi.create_default_biosphere3()
+    importer = bi.SingleOutputEcospold2Importer(str(folder / "datasets"), "atlas-default-plain", use_mp=False)
+    importer.apply_strategies()
+    assert importer.statistics()[2:] == (0, 0)  # reported fully linked ...
+    importer.write_database()
+    kept = sum(1 for node in bd.Database("atlas-default-plain") for e in node.technosphere())
+    assert kept == len(exchanges) - len(unlinked)  # ... because the unlinked inputs are gone
 
 
 # --- a market route without an Atlas process (ADR 0047, ADR 0059) --------------------------------

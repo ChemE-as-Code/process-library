@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["pyyaml>=6", "jsonschema>=4.23", "openpyxl>=3.1", "olca-schema==2.6.2"]
+# dependencies = ["pyyaml>=6", "jsonschema>=4.23", "openpyxl>=3.1", "olca-schema==2.6.2", "scipy>=1.11"]
 # ///
 """Build the Atlas LCI export: a Brightway foreground database from a process library.
 
@@ -28,7 +28,15 @@ Output (``--out``; ``<out>/lci/`` is replaced):
   ``Database`` section, then per activity its metadata rows and an ``Exchanges`` table.
 - ``lci/cheme-as-code-atlas-<version>-olca-jsonld.zip`` (openLCA JSON-LD) and
   ``lci/cheme-as-code-atlas-<version>-multifunctional.json`` (Brightway ``multifunctional``): the
-  unallocated multi-output datasets, written by ``export_formats.py`` from the same activities;
+  unallocated multi-output datasets, written by ``export_formats.py`` from the same activities; the
+  JSON-LD package carries its unit groups and flow properties and, in the open variant, the IPCC AR6
+  method, so it imports into an empty openLCA database and calculates (ADR 0064);
+- ``lci/cheme-as-code-atlas-<version>-ecospold2.zip``: the same activities in EcoSpold 2 (ecoSpold02),
+  one ``.spold`` per activity with ``MasterData/``, elementary flows by biosphere3 UUID in both
+  variants (``export_ecospold2.py``, ADR 0065);
+- the open variant only: ``lci/cheme-as-code-atlas-<version>-open-lcia-results.csv``, the cradle-to-gate
+  IPCC AR6 GWP100 and GWP20 of every activity with its data quality, sources and flags, from one sparse
+  solve of the linked database (``lci_results.py``, ADR 0066): computed results, in no entry (ADR 0015);
 - ``lci/datapackage.json``: version, library commit, per process its title, maturity, data and
   factor status, allocation, functional unit and activities; and ``activities``, per exported
   activity what its Atlas page shows (exchanges per reference unit with provenance, pedigree and
@@ -180,9 +188,11 @@ from referencing import Registry, Resource
 
 import benchmarks as bm
 import check_mappings
+import export_ecospold2
 import export_formats
 import lci_activities
 import lci_flows
+import lci_results
 import markets as mk
 import regions as rg
 import reference_impacts
@@ -244,16 +254,7 @@ BW_UNITS = {
     "Sm3": "standard cubic meter",
 }
 EXCHANGE_TYPES = ("product", "input", "output", "emission", "resource")
-#: Ciroth, Muller, Weidema, Lesage (2016), Int J LCA 21:1338-1348: the empirically based
-#: uncertainty factors (squared geometric standard deviations) of the pedigree scores 1 to 5,
-#: as core's ``foundation.uncertainty.PEDIGREE``. Order of the scores in a dataset's pedigree.
-PEDIGREE_FACTORS = (
-    ("reliability", (1.00, 1.54, 1.61, 1.69, 1.69)),
-    ("completeness", (1.00, 1.03, 1.04, 1.08, 1.08)),
-    ("temporal correlation", (1.00, 1.03, 1.10, 1.19, 1.29)),
-    ("geographical correlation", (1.00, 1.04, 1.08, 1.11, 1.11)),
-    ("further technological correlation", (1.00, 1.18, 1.65, 2.08, 2.80)),
-)
+PEDIGREE_FACTORS = export_formats.PEDIGREE_FACTORS  # moved to export_formats: the EcoSpold2 writer splits the basic variance off with it
 UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 KEY = re.compile(r"^[a-z][a-z-]*:[A-Za-z0-9_.\-]+$")
 PROPORTIONAL = ("mass", "economic", "energy", "exergy", "shares")
@@ -4534,11 +4535,22 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
             lci, db_name, multi_output_datasets(processes, activities, products), built.markets, [*proxies, *built.open_activities], model, default,
             mappings["default_site_location"], database_meta, about[:1] + about[3:5], caveat_list,
             extra={"elementary_flows": flow_rows, **({"method": method_rows} if background == "open" else {})},
+            lcia=lci_flows.method_meta(method) if background == "open" else None,
         )
     except export_formats.FormatError as failure:
         report.errors.append(str(failure))
         return report
     workbook_format = {"name": xlsx_name, "format": "bw2io ExcelImporter workbook", "format_version": "bw2io 0.9 Excel layout", "mediatype": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}
+    # ADR 0065: EcoSpold2, both variants; ADR 0066: the LCIA results table, the open variant (written below, after the datapackage's activities)
+    ecospold2_name = f"{db_name}-ecospold2.zip"
+    formats.append({"name": ecospold2_name, "format": export_ecospold2.ECOSPOLD2_FORMAT, "format_version": export_ecospold2.ECOSPOLD2_FORMAT_VERSION, "mediatype": "application/zip"})
+    results_name = f"{db_name}-lcia-results.csv" if background == "open" else None
+    if results_name:
+        formats.append({
+            "name": results_name, "format": lci_results.RESULTS_FORMAT, "format_version": lci_results.RESULTS_SCHEMA, "mediatype": "text/csv",
+            "method": f"{method['title']} (lci/methods/ipcc-ar6-gwp.yaml, ADR 0060)", "columns": list(lci_results.RESULT_COLUMNS),
+            "description": "Cradle-to-gate results per exported activity, computed by the build from this database and the library's method (ADR 0066); computed results, not data of an entry (ADR 0015).",
+        })
 
     def activity_list(rows: list[dict]) -> list[dict]:
         return [{"code": r["code"], "name": r["name"], "reference_product": r["reference product"], "unit": r["unit"], "location": r["location"], **({"chemical": r["chemical"], "grade": r["grade"]} if "chemical" in r else {}), **({"state": r["state"]} if r.get("state") else {}), **({"carrier": r["carrier"]} if r.get("carrier") else {}), **({"superseded_by": r["superseded_by"]} if r.get("superseded_by") else {})} for r in rows]
@@ -4656,8 +4668,34 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     datapackage["activities"] = lci_activities.entries(
         activities, proxies, processes, products, taxonomy, db_name, model, SYSTEM_MODELS[model], datapackage["resources"], library, version, mappings["default_site_location"],
         markets=built.markets, market_entries=built.market_entries, default=default, open_activities=built.open_activities,
+        variant=model + ("-open" if background == "open" else ""),
     )
     datapackage["pedigree_indicators"] = list(lci_activities.PEDIGREE_INDICATORS)
+    # ADR 0065, ADR 0066: the EcoSpold2 archive and the open variant's results, from the network the installer would link
+    every_activity = [*activities, *proxies, *built.markets, *built.open_activities]
+    try:
+        nodes = lci_results.network(every_activity, db_name)
+        io_codes = {a.row["code"] for a in built.open_activities if a.row.get("input_output")}
+        activity_facts = lci_results.facts(datapackage["activities"], {p.pid: p.manifest for p in processes}, built.market_entries, io_codes)
+        citation = lci_activities.database_citation(version)
+        readme = [
+            "Open background variant (ADR 0052): every input links inside the archive; elementary flows are biosphere3 flows (the FEDEFL flows of the open variant, back through lci/flows/fedefl-crosswalk.yaml, ADR 0060)."
+            if background == "open" else
+            "Default variant: the background inputs are NAMED (ecoinvent 3.11 cut-off's activity, reference product and location in the comment), NOT LINKED (no activityLinkId): map them to your own ecoinvent in your tool. "
+            "A tool that drops inputs without a link (bw2io's EcoSpold2 importer does, and then reports none unlinked) gives silently low results: do not import this variant with plain bw2io; "
+            "use the Brightway installer (cheme_as_code_lci.install, which links them) or the open variant. "
+            "An input your background models as a waste treatment must be mapped to the waste flow as an output (the installer flips its sign).",
+            "Plain bw2io (SingleOutputEcospold2Importer) reads the open variant only: unzip this archive first, point the importer at the datasets/ folder and have biosphere3 in the project (bw2io.create_default_biosphere3()).",
+            f"System model: {SYSTEM_MODELS[model]}; methodology {METHODOLOGY_VERSION}; library commit {commit or 'unknown'}.",
+        ]
+        variant = model + ("-open" if background == "open" else "")  # also passed to lci_activities.entries above
+        export_formats.write_zip(lci / ecospold2_name, export_ecospold2.build_ecospold2(nodes, activity_facts, db_name, version, variant, background == "open", crosswalk, citation, readme))
+        if results_name:
+            result = lci_results.scores(nodes, method_rows, mappings["default_site_location"])
+            lci_results.write_results(lci / results_name, lci_results.results_rows(result, nodes, activity_facts, method))
+    except (lci_results.NetworkError, export_ecospold2.EcoSpoldError) as failure:
+        report.errors.append(str(failure))
+        return report
     _write_json(lci / "datapackage.json", datapackage)
     # the stored report of the benchmark comparison (docs/benchmarks.md), allocated values included
     rows = [{"process": e["id"], "dataset": d["id"], **k} for e in process_entries for d in e["datasets"] for k in d["benchmarks"]]

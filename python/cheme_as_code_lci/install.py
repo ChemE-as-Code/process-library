@@ -297,6 +297,8 @@ class InstallReport:
     #: stand-in (an estimate), and those left out (a cut-off: the market is short by their share)
     route_stand_ins: list[str] = field(default_factory=list)
     route_gaps: list[str] = field(default_factory=list)
+    #: ``leave_out_gaps=True``: the mapping gaps left out of the database (process-library ADR 0065)
+    gaps_left_out: list[str] = field(default_factory=list)
 
     @property
     def ok(self) -> bool:
@@ -429,6 +431,9 @@ class InstallReport:
             )
             lines += [f"  - stand-in: {text}" for text in self.route_stand_ins]
             lines += [f"  - left out: {text}" for text in self.route_gaps]
+        if self.gaps_left_out:
+            lines.append(f"mapping gaps left out (leave_out_gaps=True; they count as nothing, the results are low): {len(self.gaps_left_out)}")
+            lines += [f"  - left out: {text}" for text in self.gaps_left_out]
         lines += [f"warning: {w}" for w in self.warnings]
         if self.unlinked:
             lines.append(f"NOT WRITTEN: {len(self.unlinked)} unlinked exchange(s):")
@@ -725,6 +730,20 @@ def _route_gaps(data: list[dict], report: InstallReport) -> None:
     report.unlinked = [u for u in report.unlinked if (u["activity"], str(u.get("atlas key") or "")) not in cut]
 
 
+def _leave_out_gaps(data: list[dict], report: InstallReport) -> None:
+    """``leave_out_gaps=True`` (process-library ADR 0065): a mapping gap (``atlas gap``, not a
+    market's route) is left out of its activity and listed, as the EcoSpold2 archive and the
+    results table leave it out, instead of blocking the write."""
+    for ds in data:
+        kept = []
+        for exc in ds["exchanges"]:
+            if exc.get("atlas gap") and not _route_gap(exc):
+                report.gaps_left_out.append(f"{_label(ds)}: {exc.get('atlas key')} ({exc['amount']:.4g} {exc.get('unit', '')}): {exc['atlas gap']}")
+                continue
+            kept.append(exc)
+        ds["exchanges"] = kept
+
+
 def _label(ds: dict) -> str:
     return f"{ds.get('name')} | {ds.get('reference product', '')}"
 
@@ -740,6 +759,7 @@ def install(
     pin: Iterable[str] = (),
     flows: str | None = None,
     methods: bool = True,
+    leave_out_gaps: bool = False,
 ) -> InstallReport:
     """Import the Atlas workbook into the current project, linked to *background* (e.g. your
     ecoinvent database) and *biosphere* (default ``biosphere3``, else the one ``*biosphere``
@@ -767,7 +787,12 @@ def install(
     FEDEFL flows it names in the biosphere database ``fedefl-<version>`` (or *biosphere*) and, with
     *methods*, the IPCC AR6 GWP100 and GWP20 methods it carries; ``"biosphere3"`` links the same
     exchanges to biosphere3 (*biosphere*, default as above) through its crosswalk, so that your
-    ecoinvent methods apply, and writes the AR6 methods for those flows too."""
+    ecoinvent methods apply, and writes the AR6 methods for those flows too.
+
+    *leave_out_gaps*: a database with mapping gaps (``atlas gap``, ``lci/gaps.json``) is refused
+    by default; ``True`` leaves those exchanges out (they count as nothing, so the results of the
+    activities that reach them are low) and lists them in ``report.gaps_left_out``, as the
+    EcoSpold2 archive and the open variant's results table do (process-library ADR 0065)."""
     import bw2data as bd
     import bw2io as bi
     from bw2io.strategies import link_iterable_by_fields
@@ -846,6 +871,8 @@ def install(
         s for s in importer.strategies if not (isinstance(s, functools.partial) and s.func is link_iterable_by_fields)
     ]
     importer.apply_strategies()
+    if leave_out_gaps:
+        _leave_out_gaps(importer.data, report)
     _prepare_flows(bd, importer.data, flow_list, bio, tables, report)
     _link_external(bd, importer, background, bio, report)
     _route_gaps(importer.data, report)
