@@ -355,6 +355,32 @@ def test_batch_1811_6_glass_carbonate_co2_is_the_stoichiometry_of_the_batch(gwp)
     assert acts["glass-container"]["emissions"][0]["amount"] < acts["glass-flat-float"]["emissions"][0]["amount"]  # more cullet, less lime
     # dolomitic lime: 2 CO2 per CaO.MgO
     assert acts["dolomitic-lime"]["emissions"][0]["amount"] == pytest.approx(2 * 44.0095 / (56.0774 + 40.3044), rel=1e-4)
+
+
+# --- #1811 batch 9: wood, paper, pulp and fibres ----------------------------------------------------------------
+
+
+def test_batch_1811_9_wood_and_paper_by_hand(gwp) -> None:
+    """Open-only chains of batch 9 against hand sums of their stated inputs (the Atlas-linked inputs, kraft pulp,
+    PET, urea and formalin, are not in this harness and are compared in the PR from the installed open build).
+    Biogenic CO2 is not a flow, so the wood chain is the machine diesel, the haul and the mill energy."""
+    mv, lorry, diesel = _score("electricity-mv", SITE), _score("lorry-freight", "GLO"), _score("diesel-supply", "GLO")
+    bio = _score("steam-boiler-biomass", "GLO")
+    steam = _score("heat-from-steam", SITE) if ("heat-from-steam", SITE) in _load_open() else _score("heat-from-steam", "GLO")
+    dsl = 1.7 * 0.835 / 900
+    wood = dsl * diesel + dsl * 43.0 * 74.1 / 1000 + 0.1 * lorry
+    assert _score("wood-roundwood-industrial", "GLO") == pytest.approx(wood, rel=1e-4)
+    saw = 1.9 * wood + 0.06 * mv + 0.35 * (0.8 * bio + 0.2 * 3.6 * steam)
+    assert _score("sawnwood", "GLO") == pytest.approx(saw, rel=1e-4)
+    tmp = 1.9 * wood + 2.6 * mv + 0.33 * (0.5 * bio + 0.5 * 3.6 * steam)
+    assert _score("pulp-mechanical", "GLO") == pytest.approx(tmp, rel=1e-4)
+    paper = 0.1 * lorry + 0.05 * mv
+    assert _score("paper-recovered-collection", "GLO") == pytest.approx(paper, rel=1e-4)
+    pulp = 1.25 * paper + 0.45 * mv + 0.243 * (0.5 * bio + 0.5 * 3.6 * steam)
+    assert _score("pulp-recycled-recovered-paper", "GLO") == pytest.approx(pulp, rel=1e-4)
+    # no activity of the batch emits biogenic CO2 or a negative total
+    assert 0 < _score("wood-roundwood-industrial", "GLO") < 0.05
+
 # --- #1811 batch 2: transport services and waste treatment -----------------------------------------
 def test_batch_1811_2_transport_and_waste_by_hand(gwp) -> None:
     """Road: DESNZ direct gases plus the diesel chain; ships and aircraft: direct gases plus the DESNZ well-to-tank;
