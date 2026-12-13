@@ -769,6 +769,144 @@ technosphere:
       Refrigerant R-134a (registry slug 1-1-1-2-tetrafluoroethane) bought as make-up for the
       losses of a refrigeration circuit (processes/utility-chiller). Not checked against a
       licensed background yet (scripts/check_mappings.py).
+  # --- building materials of #1811 batch 6 -----------------------------------------------------
+  # Products of the open screening activities that other activities consume; named by the Atlas's own names
+  # (no background equivalent is claimed). The default build never links them; the open build does.
+  heat-natural-gas-kiln:
+    activity: {name: "heat, natural gas burned in a kiln or furnace, fuel input (Atlas open activity)", reference_product: "heat, direct-fired, natural gas, fuel input", unit: megajoule, location: GLO}
+    open:
+      activity: heat-natural-gas-kiln
+      source: >-
+        The open profile (#1811 batch 1): natural gas burned in a direct-fired kiln, per MJ of fuel on the net calorific value, the site's gas chain plus IPCC 2006 combustion factors (lci/open/heat.yaml).
+    source: >-
+      Kiln and furnace fuel per MJ of fuel input (cement, glass, ceramics, gypsum and asphalt activities of #1811 batch 6); the process CO2 of the charge is the user's.
+    notes: "not checked: no ecoinvent licence"
+  water-tap:
+    activity: {name: "water, tap, supplied (Atlas open activity)", reference_product: "water, tap", unit: cubic meter, location: GLO}
+    open:
+      activity: water-tap
+      source: >-
+        The open profile (#1811 batch 1): tap water per m3 from pumping electricity and the DESNZ 2026 supply factor (lci/open/water.yaml).
+    source: >-
+      Tap water per m3 for mixing water of concrete, mortar and emulsions (#1811 batch 6).
+    notes: "not checked: no ecoinvent licence"
+  bitumen:
+    activity: {name: "bitumen, supply chain (Atlas open activity)", reference_product: "bitumen", unit: kilogram, location: GLO}
+    open:
+      activity: bitumen-supply
+      source: >-
+        The open profile (#1811 batch 1): bitumen taken as the supply chain of residual fuel oil (lci/open/fuels-supply.yaml); its carbon stays in the product.
+    source: >-
+      Bitumen as binder of asphalt, emulsion and roofing (#1811 batch 6).
+    notes: "not checked: no ecoinvent licence"
+  aggregates-sand-gravel:
+    activity: {name: "sand and gravel for construction (Atlas open activity)", reference_product: "sand and gravel", unit: kilogram, location: GLO}
+    open:
+      activity: aggregates-sand-gravel
+      source: >-
+        The open profile (#1811 batch 6): ASSUMED half the energy of the open crushed limestone quarry (lci/open/cement-concrete.yaml).
+    source: >-
+      Construction sand and gravel by mass (concrete, mortar, aerated and calcium silicate products).
+    notes: "not checked: no ecoinvent licence"
+  gypsum-natural:
+    activity: {name: "gypsum, natural rock (Atlas open activity)", reference_product: "gypsum, natural", unit: kilogram, location: GLO}
+    open:
+      activity: gypsum-natural
+      source: >-
+        The open profile (#1811 batch 6): ASSUMED half the energy of the open crushed limestone quarry (lci/open/cement-concrete.yaml).
+    source: >-
+      Natural gypsum rock by mass (cement setting regulator, plaster).
+    notes: "not checked: no ecoinvent licence"
+  fly-ash:
+    activity: {name: "fly ash, supplementary cementitious material (Atlas open activity)", reference_product: "fly ash", unit: kilogram, location: GLO}
+    open:
+      activity: fly-ash
+      source: >-
+        The open profile (#1811 batch 6): a burden-free by-product with ASSUMED handling and haul (lci/open/cement-concrete.yaml).
+    source: >-
+      Fly ash by mass (blended cement).
+    notes: "not checked: no ecoinvent licence"
+  slag-ggbs:
+    activity: {name: "ground granulated blast furnace slag (Atlas open activity)", reference_product: "ground granulated blast furnace slag", unit: kilogram, location: GLO}
+    open:
+      activity: slag-ggbs
+      source: >-
+        The open profile (#1811 batch 6): burden-free granulated slag with ASSUMED drying, grinding and haul (lci/open/cement-concrete.yaml).
+    source: >-
+      Ground slag by mass (CEM III cement).
+    notes: "not checked: no ecoinvent licence"
+  cement-cem-i:
+    activity: {name: "cement, Portland CEM I (Atlas open activity)", reference_product: "Portland cement CEM I", unit: kilogram, location: GLO}
+    open:
+      activity: cement-cem-i
+      source: >-
+        The open profile (#1811 batch 6): the library's clinker with gypsum and ASSUMED grinding (lci/open/cement-concrete.yaml).
+    source: >-
+      Portland cement CEM I by mass (concrete, mortar, aerated concrete).
+    notes: "not checked: no ecoinvent licence"
+  cement-cem-ii-a-ll:
+    activity: {name: "cement, Portland-limestone CEM II/A-LL (Atlas open activity)", reference_product: "Portland-limestone cement CEM II/A-LL", unit: kilogram, location: GLO}
+    open:
+      activity: cement-cem-ii-a-ll
+      source: >-
+        The open profile (#1811 batch 6): the library's clinker with limestone, gypsum and ASSUMED grinding (lci/open/cement-concrete.yaml).
+    source: >-
+      CEM II/A-LL cement by mass (concrete, mortar, screed).
+    notes: "not checked: no ecoinvent licence"
+  plaster-gypsum:
+    activity: {name: "gypsum plaster, calcined (Atlas open activity)", reference_product: "gypsum plaster", unit: kilogram, location: GLO}
+    open:
+      activity: plaster-gypsum
+      source: >-
+        The open profile (#1811 batch 6): stucco from natural gypsum by stoichiometry (lci/open/building-products.yaml).
+    source: >-
+      Gypsum plaster by mass (plasterboard core).
+    notes: "not checked: no ecoinvent licence"
+  glass-cullet-recycled:
+    activity: {name: "cullet, recycled glass (Atlas open activity)", reference_product: "cullet", unit: kilogram, location: GLO}
+    open:
+      activity: glass-cullet-recycled
+      source: >-
+        The open profile (#1811 batch 6): burden-free cullet with ASSUMED treatment and haul (lci/open/glass.yaml).
+    source: >-
+      Bought cullet by mass (glass furnaces).
+    notes: "not checked: no ecoinvent licence"
+  glass-flat-float:
+    activity: {name: "float glass, annealed (Atlas open activity)", reference_product: "float glass", unit: kilogram, location: GLO}
+    open:
+      activity: glass-flat-float
+      source: >-
+        The open profile (#1811 batch 6): soda-lime float glass by stoichiometry and the BREF melting energy (lci/open/glass.yaml).
+    source: >-
+      Float glass by mass (tempered glass).
+    notes: "not checked: no ecoinvent licence"
+  glass-wool:
+    activity: {name: "glass wool, uncoated (Atlas open activity)", reference_product: "glass wool", unit: kilogram, location: GLO}
+    open:
+      activity: glass-wool
+      source: >-
+        The open profile (#1811 batch 6): glass wool melt by stoichiometry and the BREF melting energy (lci/open/glass.yaml).
+    source: >-
+      Glass wool by mass (mineral wool average).
+    notes: "not checked: no ecoinvent licence"
+  stone-wool:
+    activity: {name: "stone wool, uncoated (Atlas open activity)", reference_product: "stone wool", unit: kilogram, location: GLO}
+    open:
+      activity: stone-wool
+      source: >-
+        The open profile (#1811 batch 6): cupola-melted stone wool, the BREF midpoint energy with an ASSUMED coke share (lci/open/glass.yaml).
+    source: >-
+      Stone wool by mass (mineral wool average).
+    notes: "not checked: no ecoinvent licence"
+  glass-borosilicate:
+    activity: {name: "borosilicate glass, melted (Atlas open activity)", reference_product: "borosilicate glass", unit: kilogram, location: GLO}
+    open:
+      activity: glass-borosilicate
+      source: >-
+        The open profile (#1811 batch 6): borosilicate melt by stoichiometry and the BREF melting energy (lci/open/glass.yaml).
+    source: >-
+      Borosilicate glass by mass (pharmaceutical tubing).
+    notes: "not checked: no ecoinvent licence"
   lorry:
     activity: {name: "market for transport, freight, lorry, unspecified", reference_product: "transport, freight, lorry, unspecified", unit: ton kilometer, location: RER}
     open:

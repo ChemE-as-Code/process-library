@@ -47,13 +47,14 @@ crude steel and its two routes) is not additive.
 
 ## 2. Result
 
-951 candidates: **181 are Atlas products**, **211 have an open activity**,
-**559 are not covered** (all open activities are at `screening`, #1791). By category:
+<!-- coverage:counts:start -->
+951 candidates: **181 are Atlas products**, **263 have an open activity**,
+**507 are not covered** (all open activities are at `screening`, #1791). By category:
 
 | category | candidates | Atlas product | open activity | uncovered |
 |---|---:|---:|---:|---:|
-| building-materials | 53 | 0 | 2 | 51 |
-| cement-lime | 27 | 2 | 3 | 22 |
+| building-materials | 53 | 0 | 21 | 32 |
+| cement-lime | 27 | 2 | 24 | 1 |
 | chemicals-inorganic | 108 | 35 | 67 | 6 |
 | chemicals-organic | 189 | 91 | 14 | 84 |
 | crops-food | 102 | 0 | 4 | 98 |
@@ -61,7 +62,7 @@ crude steel and its two routes) is not additive.
 | fertilisers | 23 | 2 | 14 | 7 |
 | fibres-textiles | 13 | 0 | 0 | 13 |
 | fuels | 41 | 15 | 19 | 7 |
-| glass | 18 | 0 | 0 | 18 |
+| glass | 18 | 0 | 12 | 6 |
 | industrial-gases | 23 | 10 | 8 | 5 |
 | metals | 91 | 1 | 29 | 61 |
 | paper-pulp | 24 | 1 | 0 | 23 |
@@ -71,6 +72,7 @@ crude steel and its two routes) is not additive.
 | transport | 35 | 0 | 2 | 33 |
 | waste-treatment | 48 | 0 | 7 | 41 |
 | water | 20 | 3 | 8 | 9 |
+<!-- coverage:counts:end -->
 
 The two covered columns are not the same quality: an Atlas product is a gate-to-gate process dataset of a
 concept-level plant whose background is the open profile; an open activity is a Tier-0 or single-source
@@ -79,21 +81,18 @@ the batches.
 
 ### The 30 highest ranked uncovered products
 
+<!-- coverage:top30:start -->
 | rank | id | category | volume | kg CO2e per unit | relevance, Mt CO2e/a | batch |
 |---:|---|---|---:|---:|---:|---:|
 | 7 | `cattle-beef` | crops-food | 70 Mt/a | 60 | 4,200 | 8 |
-| 9 | `concrete-ready-mix` | cement-lime | 30000 Mt/a | 0.11 | 3,300 | 6 |
-| 16 | `cement-portland` | cement-lime | 4100 Mt/a | 0.65 | 2,665 | 6 |
-| 18 | `pig-iron` | metals | 1330 Mt/a | 1.9 | 2,527 | 5 |
-| 20 | `milk-cow` | crops-food | 930 Mt/a | 2.4 | 2,232 | 8 |
-| 21 | `rice-paddy` | crops-food | 790 Mt/a | 2.7 | 2,133 | 8 |
-| 22 | `rice-milled` | crops-food | 530 Mt/a | 3.5 | 1,855 | 8 |
+| 18 | `pig-iron` | metals | 1330 Mt/a | 1.9 | 2,530 | 5 |
+| 20 | `milk-cow` | crops-food | 930 Mt/a | 2.4 | 2,230 | 8 |
+| 21 | `rice-paddy` | crops-food | 790 Mt/a | 2.7 | 2,130 | 8 |
+| 22 | `rice-milled` | crops-food | 530 Mt/a | 3.5 | 1,860 | 8 |
 | 24 | `steel-hot-rolled-coil` | steel | 800 Mt/a | 2.2 | 1,760 | 5 |
 | 25 | `passenger-car-average` | transport | 10000 Gpkm/a | 0.17 | 1,700 | 2 |
 | 33 | `wheat` | crops-food | 800 Mt/a | 1.5 | 1,200 | 8 |
 | 37 | `animal-feed-compound` | crops-food | 1300 Mt/a | 0.8 | 1,040 | 8 |
-| 38 | `cement-blended-cem-ii` | cement-lime | 1600 Mt/a | 0.6 | 960 | 6 |
-| 39 | `ceramic-tile` | building-materials | 1100 Mt/a | 0.8 | 880 | 6 |
 | 41 | `vegetable-oil-blend` | crops-food | 220 Mt/a | 3.8 | 836 | 8 |
 | 42 | `pork` | crops-food | 115 Mt/a | 7.2 | 828 | 8 |
 | 47 | `flour-wheat` | crops-food | 700 Mt/a | 1.1 | 770 | 8 |
@@ -111,9 +110,14 @@ the batches.
 | 70 | `freight-lorry-16-32t` | transport | 3000 Gtkm/a | 0.15 | 450 | 2 |
 | 72 | `eggs` | crops-food | 93 Mt/a | 4.7 | 437 | 8 |
 | 74 | `aluminium-extrusion` | metals | 25 Mt/a | 16.5 | 412 | 5 |
+| 77 | `passenger-air-long-haul` | transport | 4000 Gpkm/a | 0.1 | 400 | 2 |
+| 78 | `sheep-goat-meat` | crops-food | 16 Mt/a | 25 | 400 | 8 |
+| 81 | `crude-steel-eaf` | steel | 540 Mt/a | 0.7 | 378 | 5 |
+| 82 | `steel-low-alloy` | steel | 150 Mt/a | 2.5 | 375 | 5 |
+<!-- coverage:top30:end -->
 
 Before batch 1 the top of the list was made of the energy carriers and the heat and steam of industry; with
-those covered (section 8) it is concrete and cement, pig iron and steel products, and the food commodities that
+those covered (section 8), and after batch 6 the cement, concrete, glass and ceramics rows, it is pig iron and steel products, and the food commodities that
 dominate agriculture, with the T&D service of batch 1 (skipped: not a product) the one energy row left. Chemicals other than
 the very large ones rank low by climate relevance; they rank high by the Atlas's own need (and these are
 largely covered already).
@@ -476,3 +480,56 @@ factor of 24300, but no activity can emit it), so the fugitive losses of the flu
 gas are not counted; the process emissions of these productions would need those flows and the IPCC 2006 Vol. 3 Ch. 3
 defaults, which could not be read. HCFC-22 is not a product of this batch. The R-134a activity of batch 0 (`r134a-from-ethylene-chlorine-hf`)
 is likewise a production lower bound.
+
+### Batch 6: cement, concrete, lime, glass, ceramics and building materials (2026-12-13)
+
+Of the 82 products of batch 6, **50 are covered by 48 new open activities** (aliases share one: `glass-flat` and
+`glass-flat-float`, `glass-bottle-light-weight` and `glass-container`, `glass-fibre-wool` and `glass-wool`,
+`glass-fibre-reinforcement` and `glass-fibre-continuous`), **2 are covered by activities that already existed**
+(`concrete-ready-mix` by `concrete`, the C25/30 mix of `metals-minerals.yaml`; `aggregates-crushed-stone` by
+`limestone`), **none was an Atlas product** (the Atlas has the clinker and the quicklime, `cement-clinker-1` and
+`lime-1`, and both are consumed here), and **30 are skipped** (left `uncovered` with `batch: 6`). The open database
+has 455 activities (407 before). Three new files: `cement-concrete.yaml`, `glass.yaml`, `building-products.yaml`; 15 new
+technosphere entries in `lci/mappings.yaml` name the products that other activities consume.
+
+| group | activities (`lci/open`) | method and source |
+|---|---|---|
+| constituents | `aggregates-sand-gravel`, `gypsum-natural` (0.5 of the open crushed limestone quarry, ASSUMED), `fly-ash`, `slag-ggbs`, `silica-fume` (cut-off by-products with ASSUMED handling, drying, grinding and haul), `metakaolin-calcined-clay` (clay by stoichiometry, ASSUMED kiln gas) | own work, ASSUMED energies |
+| cement and lime | `cement-cem-i`, `-cem-ii-a-ll`, `-cem-iii-a`, `-fly-ash-blended`, `-white`, `-calcium-aluminate`, `dolomitic-lime` | the library's clinker (cement-clinker-1, product:CLK, a dataset input) with gypsum, limestone, slag or fly ash in ASSUMED shares inside the EN 197-1 ranges, ASSUMED grinding electricity (CLM BREF: 90 to 150 kWh per tonne for the whole plant); white and aluminate cement and dolime by stoichiometry of the carbonates (IPCC 2006 Vol 3 Ch 2 factors are the same numbers) with ASSUMED kiln gas (CLM BREF Table 2.23 for lime) |
+| concrete and cement products | `concrete-lean` (C8/10), `-c30-37`, `-high-strength` (C50/60), `-precast-element`, `shotcrete`, `mortar-cement`, `screed-cement`, `grout-cementitious`, `aerated-concrete-block`, `brick-calcium-silicate` | ASSUMED mix designs of the usual order per strength class, the open cement and aggregates, tap water, ASSUMED batching electricity and hauls (cement 100 km, aggregate 30 km); autoclave steam and lime-1 quicklime for the autoclaved products |
+| glass | `glass-flat-float`, `-solar-low-iron`, `-flat-tempered`, `glass-container`, `-tableware`, `-wool`, `stone-wool`, `insulation-mineral-wool`, `glass-fibre-continuous`, `glass-borosilicate`, `-pharma-tubing`, `glass-cullet-recycled`, `soda-lime-glass-batch` | batch by stoichiometry of an ASSUMED oxide composition (the Atlas soda ash, dolomite, limestone, quartz, boric acid), carbonate CO2 from molar masses, melting energy: midpoint of the EU Glass BREF Table 4.43 range of the sector as kiln gas, cullet rates from its Section 3.2.3, ASSUMED electricity |
+| ceramics and gypsum | `brick-clay-fired`, `roof-tile-clay`, `ceramic-tile`, `sanitaryware-ceramic`, `refractory-bricks`, `plaster-gypsum`, `plasterboard` | EU Ceramics BREF Table 1.2 sector energy (GJ per tonne, 2003; ASSUMED 92 % kiln gas, 8 % electricity), ASSUMED clay bodies and carbonate CO2; gypsum by stoichiometry of the dehydration with ASSUMED gas |
+| asphalt, roofing, insulation | `asphalt-mixture`, `-warm`, `bitumen-emulsion`, `bitumen-roofing-membrane`, `insulation-cellulose` | ASSUMED mixes, a heating balance for the drum dryer, the open bitumen (residual fuel oil chain); recovered paper burden-free (cut-off) |
+
+Skipped, with the reason: `steel-structural-fabricated`, `rebar-epoxy-coated`, `cast-iron-pipe`, `copper-pipe`,
+`aluminium-window-frame` (metals and steel are batch 5, written in parallel; the forming and coating of each needs its
+own source); `paint-water-based`, `paint-solvent-based`, `varnish-coating-powder`, `adhesive-polyurethane`,
+`adhesive-acrylic-dispersion`, `adhesive-epoxy`, `sealant-silicone`, `pvc-pipe`, `pe-pipe`, `pvc-window-profile`,
+`insulation-eps`, `insulation-xps`, `insulation-pur-foam`, `carbon-fibre` (formulated products and polymer articles
+that need the polymers and resins of batch 7 and a source for the converting); `cement-board-fibre`,
+`cement-fibre-pipe` (a fibre input the library does not have); `marble-granite-slab`, `stone-natural-dimension`
+(no open sawing and quarrying figure read); `insulation-wood-fibre` (no defensible refining energy); `glass-flat-laminated`
+(no PVB interlayer), `glass-display-lcd`, `glass-optical-fibre`, `glass-ceramic`, `glass-vial-pharma`, `enamel-frit`
+(no open converting or melting source read; the chains are not the soda-lime melts of the BREF).
+
+Results (IPCC AR6 GWP100 from the open build installed for DE), kg CO2e per kg unless stated: CEM I 0.87, CEM II/A-LL
+0.74, CEM III/A 0.47, fly ash blended 0.58, white cement 0.84, calcium aluminate 0.74, dolomitic lime 1.24, calcined
+clay 0.23, GGBS 0.065, fly ash 0.014, sand and gravel 0.0023; concrete per m3: lean 128, C30/37 269, C50/60 412, precast
+389, shotcrete 491 (about 0.05 to 0.21 per kg at 2.3 to 2.4 t per m3); mortar 0.125, screed 0.11, grout 0.31, aerated
+concrete 0.37, calcium silicate brick 0.15; float glass 0.85, tempered 1.08, low-iron 0.96, container 0.57, tableware 0.83,
+glass wool 0.77, stone wool 0.93, mineral wool 0.85, continuous fibre 1.23, borosilicate 1.31, tubing 1.65, cullet 0.044;
+brick and roof tile 0.18, tile 0.41, sanitaryware 1.51, refractory 0.40; plaster 0.12, plasterboard 0.29; asphalt 0.068
+(warm 0.064), emulsion 0.43, roofing membrane 0.45, cellulose insulation 0.090. The clinker is the partial result of
+`cement-clinker-1` (a concept-stage kiln with coal at 3.1 GJ per tonne), so the cements are as good as that kiln.
+Benchmarks: the GCCA global average of CO2 per tonne of cementitious product (about 0.56 for 2020 as the Transition
+Pathway Initiative quotes it, 0.63 in the older GNR report; the GCCA pages could not be fetched, so these are second-hand
+and not values of the library) lies between CEM III/A and CEM II/A-LL here, as a mix of CEM I, II and slag cements should.
+EPD programme averages were not read. Against the ranking's order-of-magnitude intensities (written from memory, section
+3, not a benchmark) more than a factor 2 apart: `refractory-bricks` (0.40 against 1.5: fireclay only; magnesia and chrome
+bricks need sintered magnesia, not covered), `insulation-cellulose` (0.09 against 0.3: recovered paper at cut-off, no
+biogenic credit), `glass-cullet-recycled` (0.044 against 0.15: cut-off, treatment and haul only), `gypsum-natural`
+(0.0023 against 0.03: a quarry proxy; the ranking figure is likely an FGD-gypsum or processed value), `silica-fume`
+(0.050 against 0.02: the ASSUMED 300 km haul), `ceramic-tile` (0.41 against 0.8, 1.97x: the 2003 sector energy at
+92 % gas), and `glass-fibre-continuous` (1.23 against 2.5, 2.03x: melting only, no sizing or winding). The glass wool
+and roofing membrane results are lower bounds (binder, polyester carrier not counted). Sanitaryware at 21.9 GJ per
+tonne is the BREF sector average including rejects and is 1.3 times the ranking figure.
