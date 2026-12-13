@@ -48,25 +48,25 @@ crude steel and its two routes) is not additive.
 ## 2. Result
 
 <!-- coverage:counts:start -->
-951 candidates: **180 are Atlas products**, **353 have an open activity**,
-**418 are not covered** (all open activities are at `screening`, #1791). By category:
+951 candidates: **186 are Atlas products**, **536 have an open activity**,
+**229 are not covered** (all open activities are at `screening`, #1791). By category:
 
 | category | candidates | Atlas product | open activity | uncovered |
 |---|---:|---:|---:|---:|
 | building-materials | 53 | 0 | 28 | 25 |
 | cement-lime | 27 | 2 | 24 | 1 |
-| chemicals-inorganic | 108 | 33 | 21 | 54 |
-| chemicals-organic | 189 | 91 | 14 | 84 |
+| chemicals-inorganic | 108 | 35 | 67 | 6 |
+| chemicals-organic | 189 | 93 | 90 | 6 |
 | crops-food | 102 | 0 | 4 | 98 |
 | electricity | 23 | 1 | 17 | 5 |
-| fertilisers | 23 | 1 | 2 | 20 |
+| fertilisers | 23 | 2 | 14 | 7 |
 | fibres-textiles | 13 | 0 | 6 | 7 |
 | fuels | 41 | 15 | 19 | 7 |
 | glass | 18 | 0 | 12 | 6 |
-| industrial-gases | 23 | 9 | 1 | 13 |
+| industrial-gases | 23 | 10 | 8 | 5 |
 | metals | 91 | 1 | 89 | 1 |
 | paper-pulp | 24 | 2 | 15 | 7 |
-| plastics | 64 | 12 | 1 | 51 |
+| plastics | 64 | 12 | 43 | 9 |
 | steam-heat | 23 | 6 | 14 | 3 |
 | steel | 26 | 4 | 22 | 0 |
 | transport | 35 | 0 | 28 | 7 |
@@ -98,9 +98,7 @@ the batches.
 | 64 | `electricity-transmission-loss-service` | electricity | 28000 TWh/a | 0.02 | 560 | 1 |
 | 67 | `fish-farmed-aquaculture` | crops-food | 100 Mt/a | 5 | 500 | 8 |
 | 69 | `cheese` | crops-food | 22 Mt/a | 21 | 462 | 8 |
-| 71 | `refrigerant-r134a` | industrial-gases | 0.3 Mt/a | 1500 | 450 | 4 |
 | 72 | `eggs` | crops-food | 93 Mt/a | 4.7 | 437 | 8 |
-| 73 | `refrigerant-r410a` | industrial-gases | 0.2 Mt/a | 2100 | 420 | 4 |
 | 78 | `sheep-goat-meat` | crops-food | 16 Mt/a | 25 | 400 | 8 |
 | 84 | `cattle-beef-dairy-herd` | crops-food | 15 Mt/a | 25 | 375 | 8 |
 | 93 | `soybeans` | crops-food | 370 Mt/a | 0.9 | 333 | 8 |
@@ -110,10 +108,12 @@ the batches.
 | 103 | `tomatoes` | crops-food | 190 Mt/a | 1.4 | 266 | 8 |
 | 104 | `cassava` | crops-food | 330 Mt/a | 0.8 | 264 | 8 |
 | 105 | `palm-oil` | crops-food | 78 Mt/a | 3.3 | 257 | 8 |
-| 107 | `sulfur-hexafluoride` | industrial-gases | 0.01 Mt/a | 25000 | 250 | 4 |
 | 108 | `yoghurt-fresh-dairy` | crops-food | 100 Mt/a | 2.5 | 250 | 8 |
 | 110 | `shale-oil-tight-oil` | fuels | 400 Mt/a | 0.6 | 240 | 1 |
-| 113 | `plastic-injection-moulded-part` | plastics | 100 Mt/a | 2.4 | 240 | 7 |
+| 114 | `cotton-fabric` | fibres-textiles | 20 Mt/a | 12 | 240 | 9 |
+| 115 | `sugar-raw-cane` | crops-food | 120 Mt/a | 2 | 240 | 8 |
+| 116 | `waste-municipal-open-dump-burning` | waste-treatment | 400 Mt/a | 0.6 | 240 | 2 |
+| 117 | `palm-fruit` | crops-food | 770 Mt/a | 0.3 | 231 | 8 |
 <!-- coverage:top30:end -->
 
 The tables above are generated from `lci/open/coverage/candidates.yaml` by `scripts/open_coverage_report.py`
@@ -458,6 +458,72 @@ Norwegian grid is below 0.68 (the grid decides: India gives 0.64).
 
 Skipped, with the reason: `barium-metal` (Nuss and Eckelman give barite, 0.2, no metal row; the metal needs an
 aluminothermic or electrolytic step with no open source read).
+### Batch 4: inorganic chemicals, industrial gases, refrigerants and fertilisers (2026-12-13)
+
+Of the 87 products of batch 4, **60 are new open activities** (61 activities: the R-125 that R-410A consumes is the
+one without a row), **4 were already Atlas products** (hydrochloric acid, aqua ammonia, ammonia as a refrigerant,
+fluorosilicic acid), **5 were already open** (R-134a and propane as a refrigerant by existing activities; sodium
+hydrosulfite, chlorine dioxide and chromium chemicals by the screening proxies `sodium-dithionite`,
+`chlorine-dioxide-solution-1` and `sodium-dichromate` of `lci/mappings.yaml`) and **18 are skipped** (left
+`uncovered` with `batch: 4`). The activities are in `lci/open/inorganics-gases-fertilisers.yaml`; seven of them (R-32, R-125,
+sodium silicate, magnesia, copperas, calcium carbide, borax) have a technosphere entry because another estimate
+consumes them. The open database has 468 activities (407 before the batch, 61 added). Every energy figure comes from
+the EU BREFs LVIC-AAF and LVIC-S (2007) and the cement, lime and magnesium oxide BREF (2013), each cited with its table, or is
+`ASSUMED` with its basis; process CO2 is the stoichiometry of the reaction (IPCC 2006 Vol. 3 Ch. 3 could not be read:
+the IPCC site refused automated access, so no default of that chapter is used). Per-country versions: none, no product of the batch is
+dominated by its grid alone (the electrolytic products, such as persulfate and fluorine for SF6, reach the country through the
+site electricity of their inputs).
+
+| group | activities | method and source |
+|---|---|---|
+| refrigerants and gases | R-32, R-125, R-410A, SF6, dry ice, nitrous oxide | R-32 and R-125 by fluorination of dichloromethane and tetrachloroethylene at stoichiometry, energy ASSUMED as for the existing R-134a; R-410A 50:50 by mass; SF6 from sulfur and F2 by HF electrolysis (Faraday, ASSUMED 9.5 V, 95 %); dry ice from liquid CO2 with an ASSUMED 15 % loss; N2O by the decomposition of the Atlas ammonium nitrate |
+| alkalis, acids and salts | hypochlorite, bicarbonate, silicate, aluminate, polyaluminium chloride, 40 % HF, potassium carbonate, STPP, percarbonate, perborate, borax, persulfate, P2S5, sulfamic acid, natural soda ash | stoichiometry with the Atlas chlorine, caustic soda, soda ash, acids and the open entries; STPP, percarbonate, perborate and silicate raw material and energy from LVIC-S Tables 6.6 to 6.8, 7.83, 7.85, 7.55; trona soda ash 6.1 to 7.7 GJ/t (LVIC-S Table 2.1) |
+| magnesium, zinc, copper, lead, iron | MgO, Mg(OH)2, MgCl2, MgSO4, ZnO, ZnSO4, CuSO4, PbO, copperas, iron oxide pigment | magnesia 6 to 12 GJ/t and the carbonate CO2 (CLM BREF); ZnO and PbO on the metals of Nuss and Eckelman with the energy of LVIC-S Tables 7.95 and 7.43; copperas 0.1 to 0.6 GJ/t and the pigment 28 GJ/t (LVIC-S Tables 7.18, 7.34) |
+| fertilisers | UAN-30, MAP, SSP, TSP, ASN, UAP, UAS, coated urea, APP 10-34-0, KNO3, Ca(NO3)2, NH4HCO3, K2SO4, langbeinite, DCD | UAN from the BREF's raw material table (LVIC-AAF Table 8.12); MAP, SSP, TSP energy from LVIC-AAF Tables 7.3, 10.3, 10.4; blends of Atlas urea, ammonium nitrate and sulfate and the DAP estimate by mass with an ASSUMED mixing energy |
+| other inorganic | calcium carbide, TiCl4, synthetic graphite, precipitated silica, Li2CO3 and LiOH | carbide: lime, coke, electrodes and 3000 to 3300 kWh/t (LVIC-S 7.2.3.4) with the carbon balance; precipitated silica 15 to 24 GJ/t, water glass and acid (LVIC-S Tables 5.10, 5.11); Li on the lithium of Nuss and Eckelman (7.1 kg CO2e per kg Li); TiCl4 and graphite ASSUMED energy |
+| mined minerals | ground limestone, agricultural lime, anhydrite, barite, talc, diatomite, kaolin, bentonite, natural graphite | the library's crushed limestone (a quarry's electricity and diesel) as the mining proxy at an ASSUMED ore ratio plus ASSUMED milling and drying energy (the dolomite precedent); USGS Mineral Commodity Summaries as context only |
+
+Skipped, with the reason: the four pesticide rows (herbicide, insecticide, fungicide, glyphosate: organic fine chemicals
+of many routes, no open energy figure read); `manure-cattle-slurry-as-fertiliser`, `compost`, `digestate` (agricultural
+residues and field emissions, belong to the agriculture batch #1815, no product route); `rare-earth-oxides` (a mixture;
+the oxides of Nuss and Eckelman are per element, none mapped to a market of mixed oxides); `manganese-dioxide` (electrolytic
+or chemical grade, no open energy figure read); `uranium-hexafluoride` (the conversion and enrichment chain, no open
+figure read); `helium`, `neon`, `krypton`, `xenon` (co-products of natural gas and of air separation: no allocation
+without an economic key, no open figure read); `heavy-water-deuterium-oxide`, `ozone` (no open energy figure read),
+`refrigerant-r1234yf` (a four-step route from a chlorinated propene, no open figure read) and `sodium-borohydride`.
+
+Results (IPCC AR6 GWP100 from the open build installed for DE; in brackets for CN where the grid matters), kg CO2e per
+kg: R-32 3.0 (4.4), R-125 4.7 (7.0), R-410A 3.9 (5.7), SF6 5.0 (7.7), dry ice 0.64, N2O 2.8, hypochlorite 1.1 (1.8),
+bicarbonate 0.62, silicate 0.87, aluminate 0.83 (1.2), PAC 0.64 (1.0), 40 % HF 0.37, K2CO3 0.89, MgO 1.8,
+Mg(OH)2 1.3, MgCl2 1.4 (1.9), MgSO4 0.81, ZnO 2.7, ZnSO4 1.5, CuSO4 1.3, PbO 1.4, copperas 0.026, iron oxide pigment 2.2,
+Li2CO3 1.3, LiOH 2.1, UAN-30 1.0, MAP 0.93, SSP 0.12, TSP 0.46, ASN 1.1, UAP 1.3, UAS 1.1, coated urea 1.2, APP 0.64, KNO3 1.3,
+Ca(NO3)2 1.4, NH4HCO3 0.45, K2SO4 0.62, langbeinite 0.13, calcium carbide 3.2, DCD 7.2, TiCl4 1.5 (2.0), synthetic graphite
+3.2 (4.4), precipitated silica 2.7, STPP 1.4, percarbonate 1.1 (1.4), borax 0.31, perborate 0.67, persulfate 0.94 (1.2), P2S5
+2.9 (3.8), sulfamic acid 0.81, natural soda ash 0.67, ground limestone 0.035, agricultural lime 0.012, anhydrite 0.016, barite
+0.053, talc 0.078, diatomite 0.44, kaolin 0.44, bentonite 0.27, natural graphite 0.28.
+Against the ranking's order-of-magnitude intensities (not a benchmark: written from memory, section 3) more than a factor 2
+apart: low in the open estimate: `single-superphosphate` (0.12 against 0.5) and `triple-superphosphate` (0.46 against 1.3: the
+Atlas acids and the BREF's modest granulation energy), `lithium-carbonate` (1.3 against 8: the ranking's figure reads as per
+kg of lithium; Nuss and Eckelman give 7.1 per kg Li, 1.3 per kg Li2CO3), `titanium-tetrachloride` (1.5 against 4.0),
+`synthetic-graphite` (3.2 against 8: ASSUMED 5 kWh/kg), `ammonium-persulfate` (0.94 against 3.0), `copper-sulfate` (1.3 against
+3.0: the metal of the ranking is primary), `sulfamic-acid` (0.81 against 2.0), `ammonium-polyphosphate` (0.64 against 1.8),
+`borax` (0.31 against 0.8), `perborate` (0.67 against 1.5), `barite` (0.053 against 0.2), `natural-graphite` (0.28 against 0.8),
+`copperas` (0.026 against 0.2: cut-off, only the crystalliser energy), `hydrofluoric-acid-solution` (0.37 against 2.0: a 40 %
+solution, 0.92 per kg HF); high: `precipitated-silica` (2.7 against 0.5: the BREF's 15 to 24 GJ/t drying energy),
+`magnesium-chloride` (1.4 against 0.5: the magnesia route, brines are far cheaper), `sodium-hypochlorite` (1.1 per kg of
+NaOCl against 0.4: 0.15 per kg of a 15 % bleach), `kaolin` (0.44 against 0.2), `refrigerants` (R-32 3.0, R-125 4.7, R-410A
+3.9 and SF6 5.0 are production footprints against the ranking's use-phase GWPs of 700 to 25000: the two are different
+quantities). The R-134a, ammonia and propane rows keep the activities that exist. Open benchmarks: none exists for these products
+(Fertilizers Europe's published carbon footprints of fertiliser products are not used as values; the Atlas plants they
+would benchmark are in the Atlas already).
+
+Gaps recorded, not invented: the open flow list and the AR6 method hold no flow for HFC-23 (the by-product of
+HCFC-22 production), HFC-32 and HFC-125, and the crosswalk from biosphere3 holds none for SF6 (the method has the FEDEFL
+factor of 24300, but no activity can emit it), so the fugitive losses of the fluorinated gases and the N2O of the medical
+gas are not counted; the process emissions of these productions would need those flows and the IPCC 2006 Vol. 3 Ch. 3
+defaults, which could not be read. HCFC-22 is not a product of this batch. The R-134a activity of batch 0 (`r134a-from-ethylene-chlorine-hf`)
+is likewise a production lower bound.
+
 ### Batch 6: cement, concrete, lime, glass, ceramics and building materials (2026-12-13)
 
 Of the 82 products of batch 6, **50 are covered by 48 new open activities** (aliases share one: `glass-flat` and
@@ -593,3 +659,88 @@ of 0.077 against a net credit of -0.2: cut-off has no credit). Against EPA/DESNZ
 passenger-km is 3 times the US EPA bus (UK occupancy), `inland-barge-freight` is an upper proxy, and the hub's landfill of
 inert materials (0.022 per kg) is 17 times DESNZ's 0.00127 used by `inert-waste-landfill`.
 
+
+### Batch 3: organic chemicals, monomers, rubbers, resins, surfactants and fermentation products (2026-12-13)
+
+Of the 84 products of batch 3, **78 are covered**: **75 by new open activities** (`lci/open/chemicals-organics-b3.yaml`,
+one per product, no aliases), **2 were Atlas products** (`fatty-acid-methyl-ester` is the `biodiesel` of `biodiesel-1`;
+`propane-dehydrogenation-propylene` is `propylene-pdh-1`) and **1 already had an entry** (`white-mineral-oil`, the
+proxy of `lube-base-oils-1`). Six entries of `lci/mappings.yaml` were added for the products that another activity of
+the file consumes (`melamine`, `isoprene`, `fatty-alcohols-c12-c18`, `sorbitol`, `carbon-black`,
+`styrene-butadiene-rubber`); nothing else of the vocabulary changed and no registry entry was added (the activities are
+standalone screening products, as those of batches 1 and 6). The open build now holds 530 activities.
+
+| group | activities | method |
+|---|---|---|
+| intermediates and solvents | cyclohexane, cyclohexanol, DME, ETBE, MIBK, n-butyl and isopropyl acetate, glycol ethers (EGBE, mixed), GBL, DMSO, benzaldehyde, DMC, ethylene and propylene carbonate, DPC, chloroform, CCl4, TCE, aromatic solvent naphtha, methacrylic acid, MDA, DMT | the main route's stoichiometry (atom-balanced in the generator) from Atlas products and entries; yield and the burnt loss as fossil CO2 by the carbon balance where a selectivity is assumed |
+| plasticisers, polyols, resins | DOTP, DEHP, polyether and polyester polyols, silicone oil, epoxy, PF, UF (65 % and UFC 85), MF, alkyd, acrylic and PVAc dispersions, hydrocarbon resin, melamine | route stoichiometry; ASSUMED recipes where the product is a mixture (stated in the row) |
+| rubbers and carbon black | emulsion SBR, NBR, butyl, EPDM, polyisoprene, polyisobutylene, chloroprene, isoprene (Prins), carbon black, tyre compound | monomer shares and yield ASSUMED; carbon black by the carbon balance of an ASSUMED oil yield (tail-gas CO2); natural rubber replaced by synthetic in the tyre compound |
+| oleochemicals and surfactants | fatty alcohols, lauric acid, soap, alcohol ethoxylate, SLES, LAS, crude glycerine | refined soybean oil as the proxy of the lauric and palm oils (land-use change excluded, as in `soybean-oil-refined`); ethoxylation and sulfation by stoichiometry |
+| fermentation and sugars | starch, HFCS, sorbitol, lysine, MSG, citric acid, threonine, tryptophan, gluconic acid, xanthan, vitamin C | glucose of `glucose-corn-wet-milling`; the yield per kg of glucose and the energy ASSUMED; fermentation CO2 and biomass are biogenic and not counted |
+| cellulose derivatives, pulping by-products | cellulose acetate, nitrocellulose, CMC, methyl cellulose, tall oil, turpentine, lignosulfonate, recovered glycol | the cellulose of `kraft-pulp-1` as a proxy for dissolving pulp; the by-products of pulping and the spent glycol at cut-off (collection and processing only) |
+
+All electricity and steam figures are ASSUMED (the BREF on large volume organic chemicals was not read in this pass) and
+each row states the unit operations it stands for; no co-product credit is taken (HCl, glycerol, salts, the second
+product of a shared plant), so chlorinations and alkoxylations are high for their products.
+
+Skipped, with the reason: `natural-rubber` (a plantation crop; no open per-kg figure read, belongs with batch 8's land-use
+decisions); `vitamin-e` (the isophytol and trimethylhydroquinone chains have no open source and no Atlas intermediate);
+`vanillin` (the guaiacol or lignin routes have no Atlas feed and no open source); `rosin-gum` (pine tapping, forestry);
+`isopentane`, `cyclopentane` (no C5 cut among the Atlas products: the NGL of `natural-gas-processing-1` holds ethane and
+propane only, the naphtha has no resolved C5 fraction).
+
+Results (IPCC AR6 GWP100 from the open build installed for DE; in brackets CN, where it differs by more than 30 %), kg
+CO2e per kg: solvents and intermediates 1.0 to 2.8 (cyclohexane 1.46, DME 1.04, ETBE 2.1, MIBK 2.4, EGBE 2.7, DMC 1.3,
+chloroform 1.27, TCE 1.7, MAA 2.8, MDA 2.7); melamine 5.5; plasticisers 1.7 (DOTP) and 1.9 (DEHP); silicone oil 5.2;
+resins 0.8 (UF 65 %) to 3.6 (MF); SBR 3.4, NBR 3.5, butyl 3.2, EPDM 2.7, polyisoprene 5.2, chloroprene 3.6, carbon black
+3.2, tyre compound 2.5; starch 0.56, HFCS 1.2, sorbitol 1.3 (1.9), lysine 4.2 (6.3), MSG 3.9 (6.0), citric acid 3.1 (4.5),
+tryptophan 10.7 (16.2), vitamin C 6.9 (10.6); fatty alcohols 1.25, lauric acid 1.09, soap 0.81, LAS 1.48, SLES 1.52,
+ethoxylate 1.95; cellulose acetate 2.7, CMC 1.7, methyl cellulose 2.7; tall oil 0.17, turpentine 0.07, lignosulfonate 0.57.
+There is no open benchmark for any of these products (the Plastics Europe and Cefic eco-profiles are not read as values),
+so the comparison is with the ranking's rounded intensities, written from memory (section 3). More than a factor 2 apart:
+`polyester-polyol` (12.3 against 3.5: the adipic acid of `adipic-acid-1`, 0.82 kg per kg, carries about 15 kg CO2e per kg
+in the Atlas dataset, an open question about that process), `isoprene` (4.0 against 1.7: the on-purpose Prins route, an
+upper bound for the cracker's by-product isoprene), `turpentine` (0.07 against 1.0) and `monoethylene-glycol-recycled`
+(0.23 against 1.0) and `tall-oil-crude` (0.17 against 0.3, within 2x): by-products at cut-off carry only their processing,
+`fatty-alcohols` (1.25 against 3.0), `lauric-acid` (1.09 against 2.5), `alkyd-resin` (1.10 against 3.0), `vitamin-c` (6.9
+against 15) and the oleochemical glycerine (0.49 against 1.0): refined soybean oil without land-use change as the oil,
+`diphenyl-carbonate` (1.64 against 4.0), `acrylic-polymer-dispersion` and `polyvinyl-acetate-emulsion` (1.2 and 1.0 against
+3.0 and 2.5: counted per kg of a 50 % dispersion, so 2.5 and 2.0 per kg of solids), `carboxymethylcellulose` (1.7 against
+3.5). The activities that consume `ethylene-oxide-1` (ethylene carbonate, ethoxylate, SLES) and `vinyl-acetate-1` come out
+lower at CN than at DE, which is not the site dependence of the other activities (cause not investigated here; both Atlas
+plants export steam); it is left to those processes.
+
+### Batch 7: plastics, polymers and conversion (2026-12-13)
+
+Of the 51 products of batch 7, **42 are new open activities** (43 activities with the helper `polyether-polyol`, which
+the foams and TPU consume), **0 were Atlas products** (the base polymers PE, PP, PS, PVC, PET, PA, PC are already
+Atlas processes and are inputs here, never duplicated) and **9 are skipped** (left `uncovered` with `batch: 7`):
+PTFE, PVDF, PPS, polyimide, PEEK, polysulfone and liquid crystal polymer (specialty polymers with no open energy or
+route figure and no Atlas monomer plant; the fluoropolymers need chlorodifluoromethane, the others multi-step
+aromatics), the PVC heat stabiliser and the nucleating additive (unspecified chemistry). The rubbers, UF, alkyd and
+liquid epoxy, phenol-formaldehyde and melamine-formaldehyde resins of the polymer family are rows of batch 3, written
+in parallel; the epoxy, phenolic and melamine activities here build their resin inline so that no activity is
+duplicated. The open database has 498 activities (455 before). Files: `lci/open/polymers.yaml` (29),
+`plastics-conversion.yaml` (14); 33 technosphere entries in `lci/mappings.yaml` (30 Atlas monomer and polymer plants
+with ids ending `-atlas`, so that no Atlas process exchange is relinked by its chemical slug, and 3 open activities).
+
+| group | activities | method and source |
+|---|---|---|
+| commodity and engineering polymers | ABS, SAN, EPS beads, EVA, PE wax, EVOH, PBT, PBAT, PLA, POM, PHA, thermoplastic starch, SBS, TPO | the library's monomer plants by stoichiometry or an ASSUMED recipe; polymerisation energy from the EU Polymers BREF (Tables 3.10, 3.11, 4.10, 4.12, 4.14, 7.3: EPS 1.8 GJ, GPPS 1.08, HIPS 1.48, EVA 1250 kWh per tonne, ESBR steam and power), else ASSUMED |
+| polyurethanes | polyether polyol, flexible foam (TDI), rigid foam (polymeric MDI, pentane), TPU | ASSUMED recipes, CO2 of the water-isocyanate reaction as fossil CO2, foaming energy DOE Table 3-2 |
+| resins | cured epoxy, unsaturated polyester, melamine laminate, phenolic moulding compound, silicone rubber | inline stoichiometry from BPA and epichlorohydrin, maleic and phthalic anhydride and glycol (BREF Table 6.6 energy), melamine from urea, novolac, chlorosilane |
+| plasticisers, additives | DINP, ATBC citrate, TBBPA, ATH, white masterbatch | stoichiometry from phthalic anhydride, butanol, bromine (HBr recycled), aluminium hydroxide, TiO2; ASSUMED energies |
+| conversion | injection moulding, blown film, bag, extruded profile, blow moulding, thermoforming, BOPP and PET film, PET fibre, PVC flooring | polymer plus the on-site energy per lb of resin of the US DOE bandwidth study (Table 3-2, public domain), split ASSUMED 60 % electricity, 40 % gas heat, with an ASSUMED yield |
+| recycled pellets | HDPE, LDPE, PP, PET | burden-free bales (cut-off, ADR 0056), ASSUMED sorting and washing energy, DOE sheet-extrusion energy; PET from the library's washed flake |
+
+The Plastics Europe eco-profiles and other licensed results were not used as values. Results (AR6 GWP100, kg CO2e per
+kg, open build for DE): ABS 2.44, SAN 2.34, EPS beads 2.16, EPS foam 2.68, EVA 2.54, PE wax 2.38, EVOH 4.38, PBT 1.77,
+PBAT 6.68, PLA 4.03, POM 1.35, PHA 5.87, starch 0.88, SBS 2.79, TPO 1.67; polyol 2.98, flexible foam 2.99, rigid foam
+2.76, TPU 2.55; epoxy 3.52, UP resin 2.70, melamine laminate 1.89, phenolic compound 0.83, silicone rubber 4.46; DINP
+1.81, ATBC 2.86, TBBPA 2.30, ATH 0.65, masterbatch 3.35; injection part 2.59, PE film 2.81, bag 2.95, profile 2.27,
+bottle 3.00, tray 3.07, BOPP 2.40, PET film 2.99, PET fibre 2.32, PVC flooring 1.30; recycled HDPE, LDPE, PP 0.51, PET
+0.61. Against the ranking's from-memory intensities (not a benchmark) six are off by more than a factor 2: PLA (4.0
+against 1.8: the ranking's value is probably a biogenic-credit figure), PBT (1.8 against 4.0), POM (1.35 against 4.0),
+phenolic compound (0.83 against 3.0: wood flour and the allocated phenol), TBBPA (2.3 against 5.0: HBr recycled) and PVC
+flooring (1.3 against 2.8: 40 % limestone filler). The energies of the conversion steps are US averages including base
+load, which makes the conversion of a kg of plastic 1 to 1.5 kg CO2e on a grid of 0.4 to 0.5 kg per kWh.

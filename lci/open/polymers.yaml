@@ -1,0 +1,1167 @@
+# Open screening activities for polymers, resins, foams, elastomers, plasticisers and plastic additives (#1811 batch 7,
+# ADR 0063). Generated once from a worksheet, now maintained by hand; standalone screening products that the open build
+# exports whether or not an Atlas process consumes them.
+#
+# Method: the monomers are the library's own plants (Atlas processes: styrene, acrylonitrile, butadiene, ethylene,
+# terephthalic acid, 1,4-butanediol, bisphenol A, MDI, TDI, ...; lci/mappings.yaml entries ending -atlas) or existing
+# open activities, by stoichiometry or an ASSUMED recipe, plus the polymerisation energy as single facts of the EU
+# Polymers BREF (Tables 3.10, 3.11, 4.10, 4.12, 4.14, 6.6, 7.3) where it has one, else ASSUMED. Eco-profiles of Plastics
+# Europe and any other licensed result are not used as a value (user decision 2026-12-13). Climate change only (#1791).
+schema: cheme-as-code/lci-open-background/v1
+activities:
+- id: abs-resin
+  name: acrylonitrile butadiene styrene resin (open screening)
+  reference_product: ABS resin
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: styrene-monomer
+    amount: 0.5887
+    source: 'ASSUMED 58% styrene in the resin, 1.5 % ASSUMED monomer loss: 0.58 x 1.015 = 0.5887 kg per kg'
+  - use: acrylonitrile-atlas
+    amount: 0.2233
+    source: 'ASSUMED 22% acrylonitrile in the resin, 1.5 % ASSUMED monomer loss: 0.22 x 1.015 = 0.2233 kg per kg'
+  - use: butadiene-atlas
+    amount: 0.203
+    source: 'ASSUMED 20% butadiene in the resin, 1.5 % ASSUMED monomer loss: 0.2 x 1.015 = 0.203 kg per kg'
+  - use: heat-from-steam
+    amount: 1.554
+    source: 'BREF POL Table 4.12 (HIPS, average total energy 1.48 GJ per tonne) x 1.5 ASSUMED = 2.22 MJ per kg; 70% of it
+      ASSUMED steam: 2.22 x 0.7 = 1.554 MJ per kg'
+  - use: electricity
+    amount: 0.185
+    source: 'BREF POL Table 4.12 (HIPS, average total energy 1.48 GJ per tonne) x 1.5 ASSUMED = 2.22 MJ per kg; the other
+      30% ASSUMED electricity: 2.22 x 0.3 / 3.6 = 0.185 kWh per kg'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Delgado Sancho L et al. (2007), Reference Document on Best Available Techniques in the Production of Polymers,
+        JRC (BREF POL, final draft October 2006, adopted August 2007): Table 3.10 (EVA), 3.11 (HDPE), 4.10, 4.12 and 4.14
+        (GPPS, HIPS, EPS per tonne), 6.6 (unsaturated polyester plants), 7.3 (ESBR)'
+      licence: cited-facts
+      terms: European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own form; no
+        table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/polymer-production
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; the monomer plants are the library's, steam and grid follow the site
+    notes: BREF HIPS energy (Table 4.12, 1.08 to 1.80 GJ per tonne, average 1.48) is for the bulk process; the emulsion
+      ABS route uses more, the factor 1.5 is an ASSUMED allowance. The butadiene is the library's butadiene plant, not the
+      polybutadiene rubber.
+  source: 'ABS resin per kg from the library''s styrene, acrylonitrile and butadiene plants in an ASSUMED composition (58
+    % styrene, 22 % acrylonitrile, 20 % butadiene by mass, inside the usual ranges), 1.5 % ASSUMED monomer loss, and the
+    energy of the HIPS plants of the BREF scaled ASSUMED by 1.5 for the emulsion grafting, coagulation and drying. Left
+    out: the additives and antioxidants, the compounding, the emission of residual monomers, infrastructure.'
+- id: san-resin
+  name: styrene acrylonitrile copolymer (open screening)
+  reference_product: SAN resin
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: styrene-monomer
+    amount: 0.76125
+    source: 'ASSUMED 75 % styrene, 1.5 % loss: 0.75 x 1.015 = 0.76125 kg per kg'
+  - use: acrylonitrile-atlas
+    amount: 0.25375
+    source: 'ASSUMED 25 % acrylonitrile, 1.5 % loss: 0.25 x 1.015 = 0.25375 kg per kg'
+  - use: heat-from-steam
+    amount: 0.756
+    source: 'BREF POL Table 4.10 (GPPS, average total energy 1.08 GJ per tonne); 70% of it ASSUMED steam: 1.08 x 0.7 = 0.756
+      MJ per kg'
+  - use: electricity
+    amount: 0.09
+    source: 'BREF POL Table 4.10 (GPPS, average total energy 1.08 GJ per tonne); the other 30% ASSUMED electricity: 1.08
+      x 0.3 / 3.6 = 0.09 kWh per kg'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Delgado Sancho L et al. (2007), Reference Document on Best Available Techniques in the Production of Polymers,
+        JRC (BREF POL, final draft October 2006, adopted August 2007): Table 3.10 (EVA), 3.11 (HDPE), 4.10, 4.12 and 4.14
+        (GPPS, HIPS, EPS per tonne), 6.6 (unsaturated polyester plants), 7.3 (ESBR)'
+      licence: cited-facts
+      terms: European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own form; no
+        table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/polymer-production
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; the monomer plants are the library's, steam and grid follow the site
+    notes: GPPS plants (average total energy 1.08 GJ per tonne) stand for the bulk copolymerisation and devolatilisation
+      of SAN.
+  source: 'SAN per kg from the library''s styrene and acrylonitrile plants (ASSUMED 75 % styrene, 25 % acrylonitrile), 1.5
+    % ASSUMED loss, and the energy of the bulk GPPS plants of the BREF. Left out: additives, residual monomer emissions,
+    infrastructure.'
+- id: polystyrene-expandable
+  name: polystyrene, expandable beads (open screening)
+  reference_product: expandable polystyrene beads
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: styrene-monomer
+    amount: 0.939
+    source: BREF POL Table 4.14, EPS, styrene 0.939 t per tonne of product (average of the top 50 % of plants)
+  - use: n-butane
+    amount: 0.065
+    source: BREF POL Table 4.14, EPS, pentane 0.065 t per tonne; the library's n-butane supply is an ASSUMED stand-in for
+      pentane
+  - use: heat-from-steam
+    amount: 1.26
+    source: 'BREF POL Table 4.14, EPS total energy 1.8 GJ per tonne; 70% of it ASSUMED steam: 1.8 x 0.7 = 1.26 MJ per kg'
+  - use: electricity
+    amount: 0.15
+    source: 'BREF POL Table 4.14, EPS total energy 1.8 GJ per tonne; the other 30% ASSUMED electricity: 1.8 x 0.3 / 3.6
+      = 0.15 kWh per kg'
+  - use: water-tap
+    amount: 0.0021
+    source: BREF POL Table 4.14, process water 2.1 t per tonne = 2.1 m3 per tonne = 0.0021 m3 per kg
+  - use: nitrogen
+    amount: 0.01
+    source: BREF POL Table 4.14, nitrogen 0.01 t per tonne = 0.01 kg per kg
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Delgado Sancho L et al. (2007), Reference Document on Best Available Techniques in the Production of Polymers,
+        JRC (BREF POL, final draft October 2006, adopted August 2007): Table 3.10 (EVA), 3.11 (HDPE), 4.10, 4.12 and 4.14
+        (GPPS, HIPS, EPS per tonne), 6.6 (unsaturated polyester plants), 7.3 (ESBR)'
+      licence: cited-facts
+      terms: European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own form; no
+        table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/polymer-production
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: European plants of 2000 (EU Polymers BREF), used as a global Tier-0 screening value
+    notes: The pentane of the beads is released later in the expansion and is counted there (plastic-foam-packaging-eps).
+      The 70/30 steam-electricity split of the 1.8 GJ is ASSUMED.
+  source: 'EPS beads per kg from the BREF''s EPS plants (Table 4.14): 0.939 t of styrene and 0.065 t of pentane per tonne,
+    1.8 GJ per tonne of total energy, 2.1 t of process water and 0.01 t of nitrogen per tonne (average of the top 50 % of
+    the plants). The pentane is the library''s n-butane supply as an ASSUMED stand-in. Left out: additives, coating, the
+    pentane that leaves in the plant''s vents (1 kg per tonne), infrastructure.'
+- id: plastic-foam-packaging-eps
+  name: foam packaging, moulded expanded polystyrene (open screening)
+  reference_product: moulded EPS foam packaging
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: polystyrene-expandable
+    amount: 1.03
+    source: 'ASSUMED 3 % trim and scrap loss: 1 x 1.03 = 1.03 kg of beads per kg of foam'
+  - use: heat-from-steam
+    amount: 3.0
+    source: ASSUMED 3 MJ of steam per kg for pre-expansion and moulding (about 1.3 kg of 3 bar steam at 2.3 MJ/kg); no open
+      source read
+  - use: electricity
+    amount: 0.2
+    source: ASSUMED 0.2 kWh per kg for the pre-expander, the moulding machine and the vacuum
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.152495
+    source: 'ASSUMED 0.05 kg of pentane released per kg of foam, as fossil CO2 by carbon: 0.05 x (5 x 12.011 / 72.15) x
+      44.01 / 12.01 = 0.1526 kg'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; steam and grid follow the site
+    notes: The steam and electricity of the moulding step have no open source read (ASSUMED, order of magnitude); the pentane
+      release is the larger climate term besides the beads.
+  source: 'Moulded EPS foam per kg: expandable beads (this library) with 3 % ASSUMED trim and scrap, steam for the pre-expansion
+    and the moulding (ASSUMED 3 MJ per kg of foam, about 1.3 kg of steam), ASSUMED 0.2 kWh of electricity, and the blowing
+    agent released: ASSUMED 5 % of the foam mass as pentane leaves in the expansion and the curing, counted as fossil CO2
+    by its carbon (0.05 x 60.05 / 72.15 x 44.01 / 12.01). Left out: the edge trim regrind credit, infrastructure.'
+- id: ethylene-vinyl-acetate
+  name: ethylene vinyl acetate copolymer, 18 % vinyl acetate (open screening)
+  reference_product: EVA copolymer
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: ethylene
+    amount: 0.8364
+    source: 'BREF POL Table 3.10: 1020 kg monomer per tonne; 82 wt% ethylene: 0.82 x 1.02 = 0.8364 kg per kg'
+  - use: vinyl-acetate-atlas
+    amount: 0.1836
+    source: 'BREF POL Table 3.10: 1020 kg monomer per tonne; 18 wt% vinyl acetate: 0.18 x 1.02 = 0.1836 kg per kg'
+  - use: electricity
+    amount: 1.25
+    source: 'BREF POL Table 3.10: direct power 1250 kWh per tonne = 1.25 kWh per kg'
+  - use: water-tap
+    amount: 0.0028
+    source: 'BREF POL Table 3.10: water 2.8 m3 per tonne = 0.0028 m3 per kg'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Delgado Sancho L et al. (2007), Reference Document on Best Available Techniques in the Production of Polymers,
+        JRC (BREF POL, final draft October 2006, adopted August 2007): Table 3.10 (EVA), 3.11 (HDPE), 4.10, 4.12 and 4.14
+        (GPPS, HIPS, EPS per tonne), 6.6 (unsaturated polyester plants), 7.3 (ESBR)'
+      licence: cited-facts
+      terms: European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own form; no
+        table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/polymer-production
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: European high-pressure plants (EU Polymers BREF), used as a global Tier-0 screening value; the grid follows
+      the site
+    notes: The BREF figures are for a copolymer with 18 wt% VA; other grades (up to 40 %) use more VA and more power.
+  source: 'EVA per kg from the BREF''s high-pressure EVA lines (Table 3.10, 18 wt% vinyl acetate): 1020 kg of monomer and
+    1250 kWh of power per tonne, 2.8 m3 of water per tonne. The monomers are the library''s ethylene and vinyl acetate plants
+    in the 82/18 split. Left out: the residual VA to air (4.5 kg per tonne VOC), additives, infrastructure.'
+- id: polyethylene-wax
+  name: polyethylene wax, polymerised (open screening)
+  reference_product: polyethylene wax
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: ethylene
+    amount: 1.02
+    source: 'ASSUMED 2 % ethylene loss: 1 x 1.02 = 1.02 kg per kg'
+  - use: heat-from-steam
+    amount: 1.26
+    source: 'BREF POL Table 3.11, HDPE European average direct energy 700 kWh per tonne = 2.52 MJ per kg; 50% of it ASSUMED
+      steam: 2.52 x 0.5 = 1.26 MJ per kg'
+  - use: electricity
+    amount: 0.35
+    source: 'BREF POL Table 3.11, HDPE European average direct energy 700 kWh per tonne = 2.52 MJ per kg; the other 50%
+      ASSUMED electricity: 2.52 x 0.5 / 3.6 = 0.35 kWh per kg'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Delgado Sancho L et al. (2007), Reference Document on Best Available Techniques in the Production of Polymers,
+        JRC (BREF POL, final draft October 2006, adopted August 2007): Table 3.10 (EVA), 3.11 (HDPE), 4.10, 4.12 and 4.14
+        (GPPS, HIPS, EPS per tonne), 6.6 (unsaturated polyester plants), 7.3 (ESBR)'
+      licence: cited-facts
+      terms: European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own form; no
+        table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/polymer-production
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; steam and grid follow the site
+    notes: 'ASSUMED analogue: a wax grade polymerised directly in a solution or high-pressure reactor with a chain-transfer
+      agent; the HDPE energy may be low for the finishing (prilling, flaking).'
+  source: 'Polyethylene wax per kg from ethylene (2 % ASSUMED loss) and the direct energy of the BREF''s HDPE plants (Table
+    3.11, European average 700 kWh per tonne, as delivered) as an ASSUMED stand-in for a low-molecular-weight polymerisation.
+    Left out: the thermal-degradation route from polyethylene, oxidation (oxidised grades), additives, infrastructure.'
+- id: ethylene-vinyl-alcohol
+  name: ethylene vinyl alcohol copolymer, 32 mol% ethylene (open screening)
+  reference_product: EVOH
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: ethylene
+    amount: 0.235179
+    source: 'stoichiometry: 32 mol% x 28.05 = 8.98 of 38.93 g per mol of copolymer = 0.2306 kg ethylene per kg, x 1.02 loss
+      ASSUMED'
+  - use: polyvinyl-alcohol
+    amount: 0.784821
+    source: 'stoichiometry: 68 mol% x 44.05 = 29.95 of 38.93 g per mol = 0.7694 kg vinyl alcohol units per kg, as the library''s
+      polyvinyl alcohol, x 1.02 loss ASSUMED'
+  - use: heat-from-steam
+    amount: 2.1
+    source: 'ASSUMED 3 MJ per kg for the solution copolymerisation in methanol, the solvent recovery and the pelletising;
+      70% of it ASSUMED steam: 3 x 0.7 = 2.1 MJ per kg'
+  - use: electricity
+    amount: 0.25
+    source: 'ASSUMED 3 MJ per kg for the solution copolymerisation in methanol, the solvent recovery and the pelletising;
+      the other 30% ASSUMED electricity: 3 x 0.3 / 3.6 = 0.25 kWh per kg'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; steam and grid follow the site
+    notes: The vinyl alcohol units are taken as the library's polyvinyl alcohol (fully hydrolysed vinyl acetate), which
+      includes its own saponification; the copolymerisation energy is ASSUMED.
+  source: 'EVOH per kg by stoichiometry of the 32/68 mol% ethylene / vinyl alcohol copolymer: ethylene (the library''s)
+    and the library''s polyvinyl alcohol activity for the vinyl alcohol units (the saponified vinyl acetate with its methanol),
+    2 % ASSUMED loss, ASSUMED energy for the copolymerisation in methanol and the saponification. Left out: the methyl acetate
+    by-product beyond what the PVOH activity counts, additives, infrastructure.'
+- id: polybutylene-terephthalate
+  name: polybutylene terephthalate (open screening)
+  reference_product: PBT resin
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: terephthalic-acid-atlas
+    amount: 0.761926
+    source: stoichiometry 166.13 / 220.22 = 0.7544, x 1.01 ASSUMED loss
+  - use: butanediol-atlas
+    amount: 0.458334
+    source: stoichiometry 90.12 / 220.22 = 0.4092, x 1.12 ASSUMED THF loss
+  - use: heat-from-steam
+    amount: 1.5
+    source: 'ASSUMED 2.5 MJ per kg for esterification, polycondensation under vacuum and pelletising (no open source read);
+      60% of it ASSUMED steam: 2.5 x 0.6 = 1.5 MJ per kg'
+  - use: electricity
+    amount: 0.277778
+    source: 'ASSUMED 2.5 MJ per kg for esterification, polycondensation under vacuum and pelletising (no open source read);
+      the other 40% ASSUMED electricity: 2.5 x 0.4 / 3.6 = 0.2778 kWh per kg'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; steam and grid follow the site
+    notes: ASSUMED extra BDO share typical of the polycondensation; THF is a co-product not credited (cut-off).
+  source: 'PBT per kg by stoichiometry of the polyesterification of PTA and 1,4-butanediol (the library''s plants): 166.13
+    / 220.22 = 0.7544 kg PTA and 90.12 / 220.22 = 0.4092 kg BDO per kg, 12 % ASSUMED extra BDO lost as tetrahydrofuran by
+    cyclisation, 1 % ASSUMED PTA loss, ASSUMED energy. Left out: the THF by-product, catalyst, additives, infrastructure.'
+- id: polybutylene-adipate-terephthalate
+  name: polybutylene adipate terephthalate (open screening)
+  reference_product: PBAT resin
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: butanediol-atlas
+    amount: 0.482419
+    source: 'stoichiometry: 90.12 g of 209.2 g per repeat unit = 0.4307, x 1.12 ASSUMED THF loss'
+  - use: adipic-acid-atlas
+    amount: 0.388006
+    source: 'stoichiometry: 0.55 x 146.14 = 80.38 g of 209.2 g = 0.3842, x 1.01 ASSUMED loss'
+  - use: terephthalic-acid-atlas
+    amount: 0.360884
+    source: 'stoichiometry: 0.45 x 166.13 = 74.76 g of 209.2 g = 0.3573, x 1.01 ASSUMED loss'
+  - use: heat-from-steam
+    amount: 1.5
+    source: 'ASSUMED 2.5 MJ per kg for esterification, polycondensation and pelletising; 60% of it ASSUMED steam: 2.5 x
+      0.6 = 1.5 MJ per kg'
+  - use: electricity
+    amount: 0.277778
+    source: 'ASSUMED 2.5 MJ per kg for esterification, polycondensation and pelletising; the other 40% ASSUMED electricity:
+      2.5 x 0.4 / 3.6 = 0.2778 kWh per kg'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; steam and grid follow the site
+    notes: ASSUMED mol ratio inside the usual range of the commercial copolyesters.
+  source: 'PBAT per kg by stoichiometry of the polyesterification of 1,4-butanediol, adipic acid and PTA (the library''s
+    plants) at an ASSUMED 1 : 0.55 : 0.45 mol ratio, 12 % ASSUMED extra BDO lost as THF, 1 % ASSUMED acid loss, ASSUMED
+    energy. Left out: chain extender, catalyst, additives, infrastructure.'
+- id: polylactic-acid
+  name: polylactic acid, via lactide (open screening)
+  reference_product: PLA resin
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: lactic-acid-atlas
+    amount: 1.32507
+    source: stoichiometry 90.08 / 72.06 = 1.2501, x 1.06 ASSUMED loss = 1.3251 kg per kg
+  - use: heat-from-steam
+    amount: 2.4
+    source: 'ASSUMED 3 MJ per kg for prepolymerisation, lactide distillation, ring-opening polymerisation and devolatilisation;
+      80% of it ASSUMED steam: 3 x 0.8 = 2.4 MJ per kg'
+  - use: electricity
+    amount: 0.166667
+    source: 'ASSUMED 3 MJ per kg for prepolymerisation, lactide distillation, ring-opening polymerisation and devolatilisation;
+      the other 20% ASSUMED electricity: 3 x 0.2 / 3.6 = 0.1667 kWh per kg'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; steam and grid follow the site
+    notes: The lactic acid of the library is made from glucose by fermentation; the biogenic carbon of the PLA is not credited
+      here (cradle to gate, fossil CO2 only).
+  source: 'PLA per kg from the library''s lactic acid plant by stoichiometry of the polycondensation to lactide and ring-opening
+    polymerisation: 90.08 / 72.06 = 1.25 kg of lactic acid per kg, 6 % ASSUMED loss in the lactide purification, ASSUMED
+    energy for the vacuum distillations. Left out: catalyst, additives, infrastructure.'
+- id: polyoxymethylene
+  name: polyoxymethylene copolymer, via trioxane (open screening)
+  reference_product: POM resin
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: formalin-atlas
+    amount: 2.1
+    source: 'stoichiometry: 1 kg CH2O per kg POM = 2 kg of 50 wt% formalin, x 1.05 ASSUMED loss = 2.1 kg per kg'
+  - use: heat-from-steam
+    amount: 8.0
+    source: ASSUMED 8 MJ per kg for water removal, trioxane synthesis and distillation
+  - use: electricity
+    amount: 0.3
+    source: ASSUMED 0.3 kWh per kg for polymerisation, devolatilisation and compounding
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; steam and grid follow the site
+    notes: ASSUMED 8 MJ of steam per kg (concentrating the formalin by about 1 kg of water per kg of CH2O, the trioxane
+      distillation and the stripping) has no open source read.
+  source: 'POM per kg from the library''s formalin plant: 1 kg of CH2O per kg polymer as 2 kg of 50 wt% formalin, 5 % ASSUMED
+    loss, ASSUMED steam for the water removal, trioxane synthesis and distillation, and polymerisation. Left out: the comonomer
+    (dioxolane, about 2 %), stabilisers, infrastructure.'
+- id: polyhydroxyalkanoate
+  name: polyhydroxyalkanoate, fermentation (open screening)
+  reference_product: PHA resin
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: glucose
+    amount: 3.33333
+    source: 'ASSUMED yield 0.30 kg PHA per kg glucose: 1 / 0.30 = 3.333 kg per kg'
+  - use: heat-from-steam
+    amount: 30.0
+    source: ASSUMED 30 MJ per kg for sterilisation, the fermentation and the extraction and drying
+  - use: electricity
+    amount: 3.0
+    source: ASSUMED 3 kWh per kg for aeration, agitation, centrifuges and drying
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; steam and grid follow the site
+    notes: Yield and the 30 MJ of steam are ASSUMED order-of-magnitude values (no open source read); published ranges are
+      wide, and the result is a lower-confidence screening value. Biogenic carbon is not credited.
+  source: 'PHA per kg from glucose (the library''s corn wet-milling glucose) at an ASSUMED yield of 0.30 kg PHA per kg glucose,
+    with ASSUMED steam and electricity for the fermentation, the extraction and the drying. Left out: nutrients, solvents,
+    the biomass residue, infrastructure.'
+- id: thermoplastic-starch
+  name: thermoplastic starch (open screening)
+  reference_product: thermoplastic starch granulate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: glucose
+    amount: 0.7
+    source: ASSUMED 70 % starch, glucose supply as the stand-in
+  - use: glycerol-atlas
+    amount: 0.3
+    source: ASSUMED 30 % glycerol plasticiser
+  - use: electricity
+    amount: 0.4
+    source: ASSUMED 0.4 kWh per kg for gelatinising extrusion and pelletising
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; the grid follows the site
+    notes: The ASSUMED composition and the glucose stand-in make this a rough screening value.
+  source: 'Thermoplastic starch per kg: ASSUMED 70 % starch (the library''s glucose supply, an ASSUMED stand-in for native
+    starch that overstates the milling) and 30 % glycerol (the library''s refined glycerol), extruded with ASSUMED 0.4 kWh
+    of electricity. Left out: other plasticisers, additives, infrastructure.'
+- id: polyether-polyol
+  name: polyether polyol, propylene oxide on glycerol (open screening)
+  reference_product: polyether polyol
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: propylene-oxide-atlas
+    amount: 0.9797
+    source: 'ASSUMED 97 % PO by mass, 1 % loss: 0.97 x 1.01 = 0.9797 kg per kg'
+  - use: glycerol-atlas
+    amount: 0.0303
+    source: 'ASSUMED 3 % glycerol starter, 1 % loss: 0.03 x 1.01 = 0.0303 kg per kg'
+  - use: heat-from-steam
+    amount: 1.05
+    source: 'ASSUMED 1.5 MJ per kg for the alkoxylation heating, the neutralisation and the vacuum stripping; 70% of it
+      ASSUMED steam: 1.5 x 0.7 = 1.05 MJ per kg'
+  - use: electricity
+    amount: 0.125
+    source: 'ASSUMED 1.5 MJ per kg for the alkoxylation heating, the neutralisation and the vacuum stripping; the other
+      30% ASSUMED electricity: 1.5 x 0.3 / 3.6 = 0.125 kWh per kg'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; steam and grid follow the site
+    notes: A generic triol; the rigid-foam polyols (sucrose, aromatic polyester) are taken as this one.
+  source: 'Polyether polyol per kg from the library''s propylene oxide plant (ASSUMED 97 % by mass) with glycerol (3 % starter),
+    1 % ASSUMED loss, and ASSUMED steam and electricity for the alkoxylation, neutralisation and stripping. Left out: the
+    catalyst, the EO tip, additives, infrastructure.'
+- id: polyurethane-flexible-foam
+  name: polyurethane flexible foam, slabstock (open screening)
+  reference_product: flexible PU foam
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: polyether-polyol
+    amount: 0.711999
+    source: 'ASSUMED recipe: 100 parts polyol per 140.4 parts of foam (total 149.0 parts less 8.55 parts CO2 released) =
+      0.7120 kg per kg'
+  - use: tdi-atlas
+    amount: 0.31328
+    source: ASSUMED 44 parts TDI per 140.4 parts of foam = 0.3133 kg per kg
+  - use: water-tap
+    amount: 2.492e-05
+    source: 'ASSUMED 3.5 parts water: 0.0249 kg = 2.492e-05 m3 per kg'
+  - use: electricity
+    amount: 0.12134
+    source: 'DOE bandwidth study Table 3-2, polyurethanes, flexible foam slabstock: 313 Btu per lb of resin x 0.00064612
+      = 0.2022 kWh per kg on site; 60 % ASSUMED electricity (inferred from the study''s off-site losses of 319.95 TBtu on
+      265.18 TBtu on site at a primary factor of about 3): 0.2022 x 0.6 = 0.1213 kWh per kg'
+  - use: heat-natural-gas-furnace
+    amount: 0.291215
+    source: 'the other 40 % of the DOE on-site energy (polyurethanes, flexible foam slabstock) ASSUMED natural-gas heat:
+      0.2022 x 0.4 x 3.6 = 0.2912 MJ per kg'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.0608786
+    source: 'water + TDI -> urea + CO2: 3.5 / 18.015 x 44.01 = 8.55 parts per 140.4 parts of foam = 0.0609 kg fossil CO2
+      per kg (the carbon is the isocyanate''s)'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'U.S. Department of Energy, Advanced Manufacturing Office (2017), Bandwidth Study on Energy Use and Potential
+        Energy Saving Opportunities in U.S. Plastics and Rubber Manufacturing, DOE/EE-1573: Table 3-2, on-site current typical
+        energy intensity in Btu per lb of resin by conversion process (2010)'
+      licence: public-domain
+      terms: Work of the US Government (public domain); single energy-intensity figures are used, each with the row of Table
+        3-2 named; no table is copied. Re-read from the PDF text on 2026-12-13.
+      url: https://www.energy.gov/sites/prod/files/2017/12/f46/Plastics_and_rubber_bandwidth_study_2017.pdf
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2010
+    geography: US industry average of 2010 for the foaming energy; the monomer plants are the library's, grid and heat follow
+      the site
+    notes: The DOE flexible foam figure (313 Btu per lb) is on site and low; the chemistry carries the burden.
+  source: 'Slabstock foam per kg from an ASSUMED water-blown TDI recipe (100 parts polyether polyol, 44 parts TDI, 3.5 parts
+    water, 1.5 parts additives, which the foam balance ignores), the CO2 of the water-isocyanate reaction released as fossil
+    CO2 (8.55 parts of 149), and the DOE on-site foam energy. Left out: the additives, the cutting and trim waste, the stabilisers
+    and catalysts, infrastructure.'
+- id: polyurethane-rigid-foam
+  name: polyurethane rigid foam, pentane-blown (open screening)
+  reference_product: rigid PU foam
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: polyether-polyol
+    amount: 0.411801
+    source: ASSUMED 100 parts polyol per 242.8 parts of foam = 0.4118 kg per kg
+  - use: mdi-polymeric-atlas
+    amount: 0.535342
+    source: ASSUMED 130 parts polymeric MDI per 242.8 parts = 0.5353 kg per kg
+  - use: n-butane
+    amount: 0.0617702
+    source: ASSUMED 15 parts pentane (n-butane supply as stand-in) per 242.8 parts = 0.0618 kg per kg
+  - use: water-tap
+    amount: 6.17702e-06
+    source: 'ASSUMED 1.5 parts water: 6.177e-06 m3 per kg'
+  - use: electricity
+    amount: 1.09089
+    source: 'DOE bandwidth study Table 3-2, polyurethanes, rigid foam: 2814 Btu per lb of resin x 0.00064612 = 1.818 kWh
+      per kg on site; 60 % ASSUMED electricity (inferred from the study''s off-site losses of 319.95 TBtu on 265.18 TBtu
+      on site at a primary factor of about 3): 1.818 x 0.6 = 1.091 kWh per kg'
+  - use: heat-natural-gas-furnace
+    amount: 2.61814
+    source: 'the other 40 % of the DOE on-site energy (polyurethanes, rigid foam) ASSUMED natural-gas heat: 1.818 x 0.4
+      x 3.6 = 2.618 MJ per kg'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.0150902
+    source: 1.5 / 18.015 x 44.01 = 3.66 parts per 242.8 parts of foam = 0.0151 kg fossil CO2 per kg
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'U.S. Department of Energy, Advanced Manufacturing Office (2017), Bandwidth Study on Energy Use and Potential
+        Energy Saving Opportunities in U.S. Plastics and Rubber Manufacturing, DOE/EE-1573: Table 3-2, on-site current typical
+        energy intensity in Btu per lb of resin by conversion process (2010)'
+      licence: public-domain
+      terms: Work of the US Government (public domain); single energy-intensity figures are used, each with the row of Table
+        3-2 named; no table is copied. Re-read from the PDF text on 2026-12-13.
+      url: https://www.energy.gov/sites/prod/files/2017/12/f46/Plastics_and_rubber_bandwidth_study_2017.pdf
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2010
+    geography: US industry average of 2010 for the foaming energy; the monomer plants are the library's, grid and heat follow
+      the site
+    notes: The pentane is the library's n-butane supply as an ASSUMED stand-in.
+  source: 'Rigid foam per kg from an ASSUMED recipe (100 parts polyol, 130 parts polymeric MDI, 15 parts pentane, 1.5 parts
+    water, 3 parts catalysts and surfactant, which the balance ignores), the CO2 of the water reaction as fossil CO2, and
+    the DOE on-site rigid-foam energy. The pentane stays in the cells (its later release is the use phase''s). Left out:
+    additives, facings, trim, infrastructure.'
+- id: polyurethane-thermoplastic
+  name: polyurethane, thermoplastic (TPU, open screening)
+  reference_product: thermoplastic polyurethane
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: mdi-atlas
+    amount: 0.3535
+    source: 'ASSUMED 35 % pure MDI, 1 % loss: 0.35 x 1.01 = 0.3535 kg per kg'
+  - use: butanediol-atlas
+    amount: 0.101
+    source: 'ASSUMED 10 % butanediol, 1 % loss: 0.101 kg per kg'
+  - use: polyether-polyol
+    amount: 0.5555
+    source: 'ASSUMED 55 % polyol, 1 % loss: 0.5555 kg per kg'
+  - use: electricity
+    amount: 0.4
+    source: ASSUMED 0.4 kWh per kg for the reactive extrusion, underwater pelletising and drying
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; the grid follows the site
+    notes: The soft segment is the library's generic polyether polyol; polyester TPU grades differ.
+  source: 'TPU per kg from an ASSUMED composition (35 % MDI, 10 % 1,4-butanediol chain extender, 55 % polyether polyol soft
+    segment), 1 % ASSUMED loss, and ASSUMED 0.4 kWh of electricity for the reactive extrusion and pelletising. Left out:
+    additives, catalyst, infrastructure.'
+- id: thermoplastic-elastomer-sbs
+  name: styrene-butadiene-styrene block copolymer (open screening)
+  reference_product: SBS thermoplastic elastomer
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: styrene-monomer
+    amount: 0.306
+    source: 'ASSUMED 30 % styrene, 2 % loss: 0.306 kg per kg'
+  - use: butadiene-atlas
+    amount: 0.714
+    source: 'ASSUMED 70 % butadiene, 2 % loss: 0.714 kg per kg'
+  - use: heat-from-steam
+    amount: 5.5
+    source: BREF POL Table 7.3 (ESBR) steam 3 to 8 GJ per tonne, midpoint 5.5 GJ = 5.5 MJ per kg
+  - use: electricity
+    amount: 0.416667
+    source: BREF POL Table 7.3 electricity 1 to 2 GJ per tonne, midpoint 1.5 GJ = 1.5 MJ = 0.4167 kWh per kg
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Delgado Sancho L et al. (2007), Reference Document on Best Available Techniques in the Production of Polymers,
+        JRC (BREF POL, final draft October 2006, adopted August 2007): Table 3.10 (EVA), 3.11 (HDPE), 4.10, 4.12 and 4.14
+        (GPPS, HIPS, EPS per tonne), 6.6 (unsaturated polyester plants), 7.3 (ESBR)'
+      licence: cited-facts
+      terms: European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own form; no
+        table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/polymer-production
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: European plants (EU Polymers BREF), used as a global Tier-0 screening value; steam and grid follow the site
+    notes: Table 7.3 is for ESBR (steam 3 to 8 GJ, electricity 1 to 2 GJ per tonne); solution plants with devolatilisation
+      extruders may differ.
+  source: 'SBS per kg from the library''s styrene and butadiene plants (ASSUMED 30 / 70 by mass), 2 % ASSUMED loss, and
+    the steam and electricity of the BREF''s emulsion SBR plants (Table 7.3, midpoints 5.5 GJ steam and 1.5 GJ electricity
+    per tonne) as an ASSUMED stand-in for the anionic solution polymerisation, finishing and drying. Left out: the solvent
+    make-up, additives, infrastructure.'
+- id: thermoplastic-polyolefin-elastomer
+  name: thermoplastic polyolefin elastomer, reactor blend (open screening)
+  reference_product: TPO elastomer
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: polypropylene-granulate
+    amount: 0.7
+    source: ASSUMED 70 % polypropylene pellets
+  - use: ethylene
+    amount: 0.153
+    source: 'ASSUMED 15 % ethylene in the rubber phase, 2 % loss: 0.153 kg per kg'
+  - use: propylene
+    amount: 0.153
+    source: 'ASSUMED 15 % propylene in the rubber phase, 2 % loss: 0.153 kg per kg'
+  - use: heat-from-steam
+    amount: 3.108
+    source: 'ASSUMED 3 MJ per kg for the rubber-phase gas-phase reactor and 0.4 kWh (1.44 MJ) for compounding; 70% of it
+      ASSUMED steam: 4.44 x 0.7 = 3.108 MJ per kg'
+  - use: electricity
+    amount: 0.37
+    source: 'ASSUMED 3 MJ per kg for the rubber-phase gas-phase reactor and 0.4 kWh (1.44 MJ) for compounding; the other
+      30% ASSUMED electricity: 4.44 x 0.3 / 3.6 = 0.37 kWh per kg'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; steam and grid follow the site
+    notes: ASSUMED composition and energies.
+  source: 'TPO per kg as an ASSUMED reactor blend of 70 % polypropylene (the library''s pellets) and 30 % ethylene-propylene
+    rubber made in the library''s ethylene and propylene (15 % each, 2 % ASSUMED loss), and ASSUMED 3 MJ per kg for the
+    second-stage gas-phase reactor and 0.4 kWh for compounding. Left out: fillers, additives, infrastructure.'
+- id: epoxy-resin-cured
+  name: epoxy resin, DGEBA cured with a polyamine (open screening)
+  reference_product: cured epoxy resin
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: bisphenol-a-atlas
+    amount: 0.607879
+    source: stoichiometry 228.29 / 340.4 = 0.6707 per kg of resin, x 0.88 resin share x 1.03 loss
+  - use: epichlorohydrin-atlas
+    amount: 0.492715
+    source: stoichiometry 2 x 92.52 / 340.4 = 0.5436 per kg of resin, x 0.88 x 1.03 loss (the excess recovers)
+  - use: sodium-hydroxide
+    amount: 0.42604
+    source: 'stoichiometry 2 x 40.0 / 340.4 = 0.2350 kg NaOH per kg of resin, x 0.88 x 1.03, as 50 % solution: / 0.5'
+  - use: ethyleneamines-atlas
+    amount: 0.12
+    source: ASSUMED 12 % amine hardener (ethylene diamine as the library's ethyleneamines product)
+  - use: heat-from-steam
+    amount: 2.544
+    source: 'ASSUMED 3 MJ per kg of resin for the dehydrochlorination, washing and distillation, and 0.15 kWh for the cure;
+      80% of it ASSUMED steam: 3.18 x 0.8 = 2.544 MJ per kg'
+  - use: electricity
+    amount: 0.176667
+    source: 'ASSUMED 3 MJ per kg of resin for the dehydrochlorination, washing and distillation, and 0.15 kWh for the cure;
+      the other 20% ASSUMED electricity: 3.18 x 0.2 / 3.6 = 0.1767 kWh per kg'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; steam and grid follow the site
+    notes: The liquid resin is built inline in this activity so that it does not duplicate a separate liquid-epoxy activity.
+      ASSUMED hardener share and yields.
+  source: 'Cured epoxy per kg: 88 % liquid DGEBA resin by the stoichiometry of the library''s bisphenol A and epichlorohydrin
+    with sodium hydroxide (0.6706 kg BPA, 0.5436 kg epichlorohydrin and 0.2350 kg NaOH per kg of resin at the n=0 molecule
+    340.4 g/mol, 3 % ASSUMED loss, the NaCl brine not counted) and 12 % ethylene diamine as the library''s ethyleneamine
+    (ASSUMED hardener), ASSUMED steam for the resin finishing and electricity for the cure. Left out: fillers, accelerators,
+    infrastructure.'
+- id: unsaturated-polyester-resin
+  name: unsaturated polyester resin, 35 % styrene (open screening)
+  reference_product: unsaturated polyester resin
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: phthalic-anhydride-atlas
+    amount: 0.260254
+    source: 'stoichiometry: 148.12 of 369.9 g per mol-set = 0.4004 per kg polyester, x 0.65'
+  - use: maleic-anhydride-atlas
+    amount: 0.172296
+    source: 'stoichiometry: 98.06 of 369.9 = 0.2651 per kg polyester, x 0.65'
+  - use: propylene-glycol-atlas
+    amount: 0.280757
+    source: 'stoichiometry: 2.1 x 76.09 = 159.8 of 369.9 = 0.4319 per kg polyester, x 0.65'
+  - use: styrene-monomer
+    amount: 0.35
+    source: ASSUMED 35 % styrene reactive diluent
+  - use: heat-from-steam
+    amount: 3.06
+    source: 'BREF POL Table 6.6, resin-only energy 3.2 to 3.6 GJ per tonne, midpoint 3.4 GJ; 90% of it ASSUMED steam: 3.4
+      x 0.9 = 3.06 MJ per kg'
+  - use: electricity
+    amount: 0.0944444
+    source: 'BREF POL Table 6.6, resin-only energy 3.2 to 3.6 GJ per tonne, midpoint 3.4 GJ; the other 10% ASSUMED electricity:
+      3.4 x 0.1 / 3.6 = 0.09444 kWh per kg'
+  - use: water-tap
+    amount: 0.001
+    source: 'BREF POL Table 6.6: water 1 m3 per tonne = 0.001 m3 per kg'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Delgado Sancho L et al. (2007), Reference Document on Best Available Techniques in the Production of Polymers,
+        JRC (BREF POL, final draft October 2006, adopted August 2007): Table 3.10 (EVA), 3.11 (HDPE), 4.10, 4.12 and 4.14
+        (GPPS, HIPS, EPS per tonne), 6.6 (unsaturated polyester plants), 7.3 (ESBR)'
+      licence: cited-facts
+      terms: European Commission JRC reference document; free re-use under Commission Decision 2011/833/EU except third-party
+        parts; only single figures or ranges and their midpoints are used, each with its table cited, in our own form; no
+        table is copied (CLAUDE.md, ADR 0037). Re-read from the PDF text on 2026-12-13.
+      url: https://eippcb.jrc.ec.europa.eu/reference/polymer-production
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: European plants (EU Polymers BREF), used as a global Tier-0 screening value; steam and grid follow the site
+    notes: ASSUMED recipe; the 3.4 GJ per tonne is the BREF's midpoint of resin-only energy, split ASSUMED 90 % steam.
+  source: 'UP resin per kg: an ASSUMED orthophthalic polyester (molar 1 phthalic anhydride : 1 maleic anhydride : 2.1 propylene
+    glycol, 2 mol of condensation water) at 65 %, dissolved in 35 % styrene, from the library''s plants, with the energy
+    of the BREF''s UP plants (Table 6.6, 3.2 to 3.6 GJ per tonne for the resin only, midpoint 3.4). Left out: inhibitors,
+    promoters, infrastructure.'
+- id: melamine-resin-laminate
+  name: melamine resin decorative laminate (open screening)
+  reference_product: melamine decorative laminate
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: kraft-pulp-atlas
+    amount: 0.65
+    source: ASSUMED 65 % paper, bleached kraft pulp as a stand-in
+  - use: urea-atlas
+    amount: 0.63753
+    source: stoichiometry 6 x 60.06 / 126.12 = 2.857 kg urea per kg melamine, x 0.2188 kg melamine per kg x 1.02 loss ASSUMED
+  - use: formalin-atlas
+    amount: 0.42
+    source: ASSUMED 1.2 kg of 50 wt% formalin per kg of resin solids x 0.35 = 0.42 kg per kg
+  - use: heat-from-steam
+    amount: 5.625
+    source: ASSUMED 12 MJ of steam per kg melamine (0.2188 x 12) and 3 MJ per kg for impregnation, drying and pressing
+  - use: electricity
+    amount: 0.3
+    source: ASSUMED 0.3 kWh per kg for the press and the drives
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.229001
+    source: 'stoichiometry: 3 CO2 per melamine, 3 x 44.01 / 126.12 = 1.047 kg per kg melamine x 0.2188 = 0.2290 kg fossil
+      CO2 per kg (the carbon is the natural-gas CO2 of the urea)'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; steam and grid follow the site
+    notes: Inline resin so that it does not duplicate a melamine-formaldehyde resin activity. All shares and energies ASSUMED.
+  source: 'Laminate per kg: ASSUMED 65 % paper (the library''s bleached kraft pulp as the stand-in) and 35 % melamine-formaldehyde
+    resin solids. The resin is built inline: melamine from urea (stoichiometry 6 urea to 1 melamine with 3 CO2 and 6 NH3,
+    2.857 kg of urea per kg melamine, ASSUMED 12 MJ of steam per kg melamine, CO2 released as fossil CO2) and 50 wt% formalin
+    (ASSUMED 1.2 kg per kg of resin solids) at 62.5 % melamine. Left out: the impregnation drying solvent, overlay, infrastructure.'
+- id: phenolic-resin-moulding
+  name: phenolic moulding compound, novolac with wood flour (open screening)
+  reference_product: phenolic moulding compound
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: phenol-atlas
+    amount: 0.499031
+    source: 'stoichiometry: x (1 + 0.8 x 30.03/94.11 - 0.8 x 18.015/94.11) = 1 gives 0.9073 kg phenol per kg novolac, x
+      0.55'
+  - use: formalin-atlas
+    amount: 0.254781
+    source: 0.8 x 30.03 / 94.11 = 0.2553 kg CH2O per kg phenol x 0.9073 x 0.55, as 50 wt% formalin (x 2)
+  - use: wood-chips
+    amount: 0.4
+    source: ASSUMED 40 % wood flour, the wood-chip supply as a stand-in
+  - use: heat-from-steam
+    amount: 0.825
+    source: ASSUMED 1.5 MJ of steam per kg novolac (reaction heat, vacuum dehydration) x 0.55
+  - use: electricity
+    amount: 0.3
+    source: ASSUMED 0.3 kWh per kg for hot-roll or extruder compounding and grinding
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; steam and grid follow the site
+    notes: Inline resin (no separate novolac activity). The phenol is the co-product of the cumene route with the library's
+      allocation.
+  source: 'Moulding compound per kg: ASSUMED 55 % novolac resin (phenol and 50 wt% formalin at an ASSUMED 0.8 formaldehyde
+    to phenol mol ratio, water of condensation leaves; the library''s phenol from cumene and its formalin plant), 40 % wood
+    flour (the library''s wood-chip supply as a stand-in) and 5 % additives (not counted), with ASSUMED steam for the resin
+    and electricity for the compounding. Left out: hexamine curing agent, additives, infrastructure.'
+- id: silicone-rubber
+  name: silicone rubber, peroxide-cured HTV (open screening)
+  reference_product: silicone rubber
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: dichlorodimethylsilane
+    amount: 1.25492
+    source: 'stoichiometry 0.5745 kg PDMS per kg silane: 0.70 / 0.5745 x 1.03 ASSUMED loss'
+  - use: silicon-dioxide
+    amount: 0.28
+    source: ASSUMED 28 % fumed silica filler, quartz supply as a stand-in for the mineral
+  - use: heat-natural-gas-furnace
+    amount: 8.4
+    source: 'ASSUMED 30 MJ of furnace heat per kg fumed silica (flame hydrolysis): 0.28 x 30 = 8.4 MJ per kg'
+  - use: heat-from-steam
+    amount: 3.0
+    source: ASSUMED 3 MJ per kg for hydrolysis, condensation and stripping
+  - use: electricity
+    amount: 0.5
+    source: ASSUMED 0.5 kWh per kg for the kneader, mill and calender
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; heat and grid follow the site
+    notes: The fumed silica stand-in (quartz and an ASSUMED furnace heat) is rough; the real chain (silicon tetrachloride)
+      is not modelled.
+  source: 'HTV silicone rubber per kg: ASSUMED 70 % polydimethylsiloxane gum made from the library''s dichlorodimethylsilane
+    (74.15 / 129.06 = 0.5745 kg PDMS per kg silane, 3 % ASSUMED loss, the HCl by-product not counted), 28 % fumed silica
+    (the library''s quartz supply as a stand-in plus ASSUMED 30 MJ of furnace heat per kg for the flame hydrolysis) and
+    2 % ASSUMED additives (not counted), ASSUMED steam for the hydrolysis and electricity for the compounding. Left out:
+    peroxide, infrastructure.'
+- id: plasticiser-dinp
+  name: diisononyl phthalate (open screening)
+  reference_product: DINP plasticiser
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: phthalic-anhydride-atlas
+    amount: 0.360923
+    source: stoichiometry 148.12 / 418.6 = 0.3538, x 1.02 ASSUMED loss
+  - use: 2-ethylhexanol-atlas
+    amount: 0.702986
+    source: stoichiometry 2 x 144.25 / 418.6 = 0.6892, x 1.02 ASSUMED loss; 2-ethylhexanol as a stand-in for isononanol
+  - use: heat-from-steam
+    amount: 1.2
+    source: 'ASSUMED 1.5 MJ per kg for the esterification, excess-alcohol stripping and filtration; 80% of it ASSUMED steam:
+      1.5 x 0.8 = 1.2 MJ per kg'
+  - use: electricity
+    amount: 0.0833333
+    source: 'ASSUMED 1.5 MJ per kg for the esterification, excess-alcohol stripping and filtration; the other 20% ASSUMED
+      electricity: 1.5 x 0.2 / 3.6 = 0.08333 kWh per kg'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; steam and grid follow the site
+    notes: The alcohol stand-in understates the carbon and the oxo chain by a few per cent.
+  source: 'DINP per kg by esterification of the library''s phthalic anhydride (148.12 / 418.6 = 0.3538 kg per kg) with isononanol
+    (2 x 144.25 / 418.6 = 0.6892 kg per kg), 2 % ASSUMED loss; the isononanol is the library''s 2-ethylhexanol as an ASSUMED
+    stand-in (C8 for C9 alcohol, mass for mass), ASSUMED energy. Left out: catalyst, neutralisation wastewater, infrastructure.'
+- id: plasticiser-citrate
+  name: acetyl tributyl citrate (open screening)
+  reference_product: ATBC plasticiser
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: glucose
+    amount: 0.688291
+    source: stoichiometry 192.12 / 402.5 = 0.4773 kg citric acid per kg, x 1.03 loss x ASSUMED 1.4 kg glucose per kg
+  - use: n-butanol
+    amount: 0.569021
+    source: stoichiometry 3 x 74.12 / 402.5 = 0.5524, x 1.03 ASSUMED loss
+  - use: acetic-anhydride-atlas
+    amount: 0.261249
+    source: stoichiometry 102.09 / 402.5 = 0.2536, x 1.03 ASSUMED loss
+  - use: heat-from-steam
+    amount: 5.45391
+    source: 'ASSUMED 10 MJ of steam per kg citric acid (fermentation, crystallisation) x 0.4916 plus 1.5 MJ per kg for the
+      esterification; 85% of it ASSUMED steam: 6.41636 x 0.85 = 5.454 MJ per kg'
+  - use: electricity
+    amount: 0.267348
+    source: 'ASSUMED 10 MJ of steam per kg citric acid (fermentation, crystallisation) x 0.4916 plus 1.5 MJ per kg for the
+      esterification; the other 15% ASSUMED electricity: 6.41636 x 0.15 / 3.6 = 0.2673 kWh per kg'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; steam and grid follow the site
+    notes: The citric acid fermentation (yield 1.4 kg glucose per kg, 10 MJ steam) is ASSUMED.
+  source: 'ATBC per kg by esterification of citric acid with n-butanol and acetylation with acetic anhydride (stoichiometry
+    per 402.5 g/mol: 192.12 g citric acid, 3 x 74.12 g butanol, 102.09 g anhydride), 3 % ASSUMED loss; citric acid from
+    the library''s glucose at an ASSUMED 1.4 kg per kg with 10 MJ of steam, ASSUMED esterification energy. Left out: catalyst,
+    wash water, infrastructure.'
+- id: flame-retardant-brominated
+  name: tetrabromobisphenol A (open screening)
+  reference_product: TBBPA flame retardant
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: bisphenol-a-atlas
+    amount: 0.428122
+    source: stoichiometry 228.29 / 543.9 = 0.4197, x 1.02 ASSUMED loss
+  - use: bromine-atlas
+    amount: 0.599398
+    source: 'stoichiometry 4 Br atoms into the product: 2 Br2 x 159.81 / 543.9 = 0.5876, x 1.02 (the other half returns
+      from the HBr oxidation)'
+  - use: hydrogen-peroxide
+    amount: 0.255122
+    source: 2 H2O2 x 34.01 / 543.9 = 0.1251 kg, as 50 % solution / 0.5 = 0.2501, x 1.02
+  - use: heat-from-steam
+    amount: 1.6
+    source: 'ASSUMED 2 MJ per kg for the reaction heat removal, crystallisation, drying and the bromine recovery; 80% of
+      it ASSUMED steam: 2 x 0.8 = 1.6 MJ per kg'
+  - use: electricity
+    amount: 0.111111
+    source: 'ASSUMED 2 MJ per kg for the reaction heat removal, crystallisation, drying and the bromine recovery; the other
+      20% ASSUMED electricity: 2 x 0.2 / 3.6 = 0.1111 kWh per kg'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; steam and grid follow the site
+    notes: ASSUMED that the HBr is recycled to bromine (no HBr co-product credit under the cut-off).
+  source: 'TBBPA per kg by stoichiometry of the bromination of the library''s bisphenol A (228.29 / 543.9 = 0.4197) with
+    bromine (4 Br2 per BPA, 1.175 kg per kg), the 4 HBr per BPA recovered as bromine by hydrogen peroxide (ASSUMED, 2 H2O2
+    per 4 HBr: 0.2501 kg of 50 % solution per kg, net bromine 0.5875 kg per kg), 2 % ASSUMED loss, ASSUMED steam. Left out:
+    solvent, infrastructure.'
+- id: flame-retardant-ath
+  name: aluminium hydroxide, ground flame retardant (open screening)
+  reference_product: ATH flame retardant
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: aluminium-hydroxide
+    amount: 1.02
+    source: ASSUMED 2 % loss in grinding and classification
+  - use: electricity
+    amount: 0.35
+    source: ASSUMED 0.35 kWh per kg for fine grinding and air classification
+  - use: heat-natural-gas-furnace
+    amount: 0.5
+    source: ASSUMED 0.5 MJ per kg for flash drying
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2006
+    geography: global Tier-0 screening value; the grid and heat follow the site
+    notes: ASSUMED milling and drying energies.
+  source: 'Ground ATH per kg: the library''s aluminium hydroxide with 2 % ASSUMED loss and an ASSUMED 0.35 kWh per kg for
+    the fine grinding and classification and 0.5 MJ of furnace heat for the flash drying. Left out: surface coating, packaging,
+    infrastructure.'
+- id: masterbatch-colour
+  name: colour masterbatch, white, 50 % pigment (open screening)
+  reference_product: colour masterbatch
+  unit: kilogram
+  location: GLO
+  inputs:
+  - use: polyethylene-lldpe
+    amount: 0.4545
+    source: 'ASSUMED 45 % carrier, 1 % loss: 0.4545 kg per kg'
+  - use: titanium-dioxide-atlas
+    amount: 0.505
+    source: 'ASSUMED 50 % pigment, 1 % loss: 0.505 kg per kg'
+  - use: electricity
+    amount: 0.903651
+    source: 'DOE bandwidth study Table 3-2, other extruded products: 2331 Btu per lb of resin x 0.00064612 = 1.506 kWh per
+      kg on site; 60 % ASSUMED electricity (inferred from the study''s off-site losses of 319.95 TBtu on 265.18 TBtu on
+      site at a primary factor of about 3): 1.506 x 0.6 = 0.9037 kWh per kg'
+  - use: heat-natural-gas-furnace
+    amount: 2.16876
+    source: 'the other 40 % of the DOE on-site energy (other extruded products) ASSUMED natural-gas heat: 1.506 x 0.4 x
+      3.6 = 2.169 MJ per kg'
+  data_quality:
+    status: screening
+    sources:
+    - citation: 'U.S. Department of Energy, Advanced Manufacturing Office (2017), Bandwidth Study on Energy Use and Potential
+        Energy Saving Opportunities in U.S. Plastics and Rubber Manufacturing, DOE/EE-1573: Table 3-2, on-site current typical
+        energy intensity in Btu per lb of resin by conversion process (2010)'
+      licence: public-domain
+      terms: Work of the US Government (public domain); single energy-intensity figures are used, each with the row of Table
+        3-2 named; no table is copied. Re-read from the PDF text on 2026-12-13.
+      url: https://www.energy.gov/sites/prod/files/2017/12/f46/Plastics_and_rubber_bandwidth_study_2017.pdf
+    - citation: 'Library estimate: stoichiometry, ASSUMED recipes, yields and energies, and the Atlas monomer plants of
+        this library'
+      licence: own-work
+      terms: Computed by this library from stated assumptions and its own open data; published under the library's CC BY
+        4.0 (ADR 0052).
+    reference_year: 2010
+    geography: US industry average of 2010 for the extrusion energy; the grid and heat follow the site
+    notes: A white masterbatch; coloured grades with organic pigments are underestimated.
+  source: 'Masterbatch per kg: ASSUMED 45 % LLDPE carrier (the library''s film-grade pellets), 50 % pigment (titanium dioxide
+    of the library''s chloride plant, as an ASSUMED stand-in for a white; organic colour pigments would cost more) and 5
+    % additives (not counted), 1 % ASSUMED loss, compounded on the DOE energy of ''other extruded products''. Left out:
+    additives, infrastructure.'

@@ -196,6 +196,27 @@ own form with the table named and no table copied, of:
   figures (see the section above for the reuse terms).
 - IPCC 2006 Guidelines, Vol 2 Tables 1.2 and 1.3 (net calorific value and carbon content of coke and coal) and Vol 3
   Ch 4 Tables 4.1 and 4.5 (benchmarks): recalled, not re-read, because the IPCC site refused the download.
+## EU BREFs for large volume inorganic chemicals and for cement, lime and magnesium oxide (batch 4 of #1811)
+
+`inorganics-gases-fertilisers.yaml` uses single figures (raw material and energy consumption per tonne of
+product, with the table or section cited in each row) from:
+
+- European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large
+  Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF), Joint Research Centre, IPPC Bureau
+  (Tables 7.3, 8.12, 10.3 and 10.4).
+- European Commission (2007), Reference Document on Best Available Techniques for the Manufacture of Large
+  Volume Inorganic Chemicals - Solids and Others industry (LVIC-S), Joint Research Centre, IPPC Bureau
+  (Tables 2.1, 5.10, 5.11, 6.6 to 6.8, 7.18, 7.34, 7.43, 7.55, 7.83, 7.85, 7.95 and Section 7.2.3.4).
+- Schorcht F., Kourti I., Scalet B.M., Roudier S., Delgado Sancho L. (2013), Best Available Techniques (BAT)
+  Reference Document for the Production of Cement, Lime and Magnesium Oxide, EUR 26129 EN, doi:10.2788/12850
+  (the energy demand and the Table 3.5 stoichiometry of magnesia).
+
+The documents state free re-use under Commission Decision 2011/833/EU with acknowledgement, except for
+third-party data. As for the Iron and Steel BREF above, each number is used as a single cited fact in our own
+form, none of the tables is copied, and the sums, mid-points and the conversion to kWh are our own calculation.
+The US Geological Survey Mineral Commodity Summaries 2025 (public domain) are named as context of the mined
+minerals; no figure is taken from them.
+
 ## EU BREF documents for cement, lime, glass and ceramics
 
 `cement-concrete.yaml`, `glass.yaml` and `building-products.yaml` (#1811 batch 6) use single figures and ranges
@@ -218,3 +239,19 @@ a work of the US Government (public domain), and two single figures (electric an
 Europe's Rail Joint Undertaking, Net-Zero Logistics: The Contribution of Rail Transport, Final Report (EY and Blue Arches,
 June 2025), which states no licence; they are used as cited facts in our own form, no table copied. The DESNZ 2026 figures
 are used under the Open Government Licence v3.0 as in the other open files.
+
+## EU Polymers BREF and the US DOE bandwidth study for plastics
+
+`polymers.yaml` and `plastics-conversion.yaml` (#1811 batch 7) use single figures and their midpoints from the Joint
+Research Centre's Best Available Techniques Reference Document for the Production of Polymers (Delgado Sancho et
+al. 2007, adopted August 2007: Tables 3.10 and 3.11 for the EVA and HDPE plants, Tables 4.10, 4.12 and 4.14 for the
+GPPS, HIPS and EPS plants, Table 6.6 for the unsaturated polyester plants and Table 7.3 for the ESBR plants), under
+the same terms as the BREF documents above: free re-use under Commission Decision 2011/833/EU, except for
+third-party parts, with acknowledgement; each number is a single cited fact in our own form with its table cited,
+no table is copied, and every split, recipe and ASSUMED value is our own.
+
+The conversion energies of the plastics-conversion activities are single figures of Table 3-2 of the U.S. Department
+of Energy, Advanced Manufacturing Office, "Bandwidth Study on Energy Use and Potential Energy Saving Opportunities in
+U.S. Plastics and Rubber Manufacturing" (DOE/EE-1573, 2017): a work of the US Government, public domain, attribution
+requested. Changes: converted from Btu per lb of resin to kWh per kg and split into electricity and gas heat by our
+own ASSUMED shares. The Plastics Europe eco-profiles and any other licensed result are not used as a value.

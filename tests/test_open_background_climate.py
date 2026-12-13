@@ -289,6 +289,28 @@ def test_batch_1811_5_carbon_balance_of_the_furnace_activities(gwp) -> None:
     sinter = 0.0453 * 0.8234 * c2co2 + 0.163 * 0.4397
     assert direct("iron-ore-sinter") == pytest.approx(sinter, rel=2e-4)
     assert 1.0 < direct("pig-iron") < 1.6 and 2.5 < direct("ferrosilicon") < 3.5  # IPCC Table 4.1 and 4.5 scale, recalled
+# --- #1811 batch 4: inorganic chemicals, gases, refrigerants and fertilisers ------------------------
+
+
+def test_batch_1811_4_mined_minerals_metal_salts_and_process_co2_by_hand(gwp) -> None:
+    """Closed chains: the quarry-proxy minerals (limestone plus grinding electricity), the elements counted by
+    their content (lithium, boron), and the process CO2 of the stoichiometric reactions (a lower bound where an
+    Atlas dataset input is left out of this test, as SKIPPED says)."""
+    grid = _score("electricity-mv", SITE)
+    lime = _score("limestone", "GLO")
+    assert _score("calcium-carbonate-ground-limestone-filler", "GLO") == pytest.approx(lime + 0.08 * grid, rel=1e-9)
+    assert _score("agricultural-lime-ground-limestone", "GLO") == pytest.approx(lime + 0.02 * grid, rel=1e-9)
+    assert _score("barite-mined-ground", "GLO") == pytest.approx(1.8 * lime + 0.12 * grid, rel=1e-9)
+    assert _score("lithium-carbonate-by-its-lithium", "GLO") == pytest.approx(2 * 6.94 / 73.891 * 7.1, rel=1e-4)
+    assert _score("lithium-hydroxide-by-its-lithium", "GLO") == pytest.approx(6.94 / 23.948 * 7.1, rel=1e-4)
+    assert _score("borax-pentahydrate-by-its-boron", "GLO") == pytest.approx(4 * 10.81 / 291.35 * 1.5, rel=1e-3)
+    # MgCO3 -> MgO + CO2: the carbonate CO2 alone is 44.01 / 40.30 per kg MgO; the chain only adds to it
+    assert _score("magnesium-oxide-magnesite-calcination", "GLO") > 44.01 / 40.30
+    # CaCO3 + 2 HNO3 -> Ca(NO3)2 + CO2 + H2O: 44.01 / 164.09 per kg
+    assert _score("calcium-nitrate-limestone-nitric-acid", "GLO") > 44.01 / 164.09
+    # the refrigerant blend is its two components half and half plus the blending electricity (closed)
+    r410a = 0.5 * _score("difluoromethane-from-dichloromethane-hf", "GLO") + 0.5 * _score("pentafluoroethane-from-tetrachloroethylene-hf", "GLO") + 0.02 * grid
+    assert _score("refrigerant-r410a-blend-r32-r125", "GLO") == pytest.approx(r410a, rel=1e-9)
 
 # --- #1811 batch 6: cement, concrete, glass, ceramics and gypsum products -------------------------
 
@@ -377,3 +399,70 @@ def test_batch_1811_2_transport_and_waste_by_hand(gwp) -> None:
     assert _score("msw-incineration", "GLO") == pytest.approx(0.43 * k, rel=1e-5)
     assert _score("methane-venting", "GLO") == pytest.approx(CH4_GWP, rel=1e-5)
 
+
+
+# --- #1811 batch 3: organic chemicals, monomers, rubbers, resins, surfactants, fermentation products ------
+
+
+def test_batch_1811_3_organic_chemicals_by_hand(gwp) -> None:
+    """Closed-chain activities of batch 3 against hand sums of their stated inputs (the steam heat is a proxy and the
+    Atlas feeds are dataset inputs, both left out of this test's chain, so equality holds for the inputs that remain),
+    and the process CO2 of the carbon balances against the stoichiometry of their source texts."""
+    acts = {i: a for (i, _), a in _load_open().items()}
+    mv, lorry = _score("electricity-mv", SITE), _score("lorry-freight", "GLO")
+    corn, glucose, soy = _score("corn-grain-farm-assumed", "GLO"), _score("glucose-corn-wet-milling", "GLO"), _score("soybean-oil-refined", "GLO")
+    assert _score("starch-maize-wet-milling", "GLO") == pytest.approx(corn / (0.60 * 0.95) + 0.25 * mv, rel=1e-6)
+    assert _score("high-fructose-corn-syrup-isomerisation", "GLO") == pytest.approx(glucose + 0.1 * mv, rel=1e-6)
+    assert _score("sorbitol-glucose-hydrogenation", "GLO") == pytest.approx(180.156 / 182.172 * glucose + 0.25 * mv, rel=1e-3)  # hydrogen is an Atlas entry
+    assert _score("lysine-hydrochloride-fermentation-glucose", "GLO") == pytest.approx(glucose / 0.45 + 2.0 * mv, rel=1e-6)  # ammonia, HCl: Atlas
+    assert _score("ethylene-glycol-recovered-distillation", "GLO") == pytest.approx(0.2 * lorry + 0.1 * mv, rel=1e-6)
+    assert _score("turpentine-sulfate-digester-relief", "GLO") == pytest.approx(0.03 * mv, rel=1e-6)
+    assert _score("soap-sodium-fatty-acid-saponification", "GLO") == pytest.approx(0.96946 * soy + 0.1 * mv, rel=1e-4)  # NaOH: Atlas
+    # process CO2 by carbon balance (fossil CO2 of the activity itself)
+    def co2(open_id: str) -> float:
+        return next(e["amount"] for e in acts[open_id]["emissions"] if e["flow"]["uuid"] == "349b29d1-3e58-4c66-98b9-9d1a076efd2e")
+    c_co2 = 44.009 / 12.011
+    assert co2("melamine-from-urea") == pytest.approx(3 * 44.009 / 126.123, rel=1e-3)  # 3 CO2 per melamine
+    assert co2("carbon-black-furnace-aromatic-oil") == pytest.approx((1 / 0.60 * 0.90 - 0.97) * c_co2, rel=1e-4)  # oil C minus black C
+    assert co2("dimethyl-carbonate-oxidative-carbonylation") == pytest.approx(0.31095 * (1 / 0.9 - 1) * 44.009 / 28.010, rel=1e-3)
+    assert co2("methyl-isobutyl-ketone-acetone") == pytest.approx(1.15973 * (1 / 0.9 - 1) * 36.033 / 58.080 * c_co2, rel=1e-3)
+    assert co2("dimethyl-terephthalate-witten-process") == pytest.approx(0.54673 * (1 / 0.92 - 1) * 96.088 / 106.17 * c_co2, rel=1e-3)
+    assert co2("benzaldehyde-toluene-chlorination-hydrolysis") == pytest.approx(0.86824 * (1 / 0.85 - 1) * 84.077 / 92.14 * c_co2, rel=1e-3)
+    # the synthetic-rubber recipes use the monomer shares of their texts and the yield
+    sbr = {i.get("dataset", {}).get("product", i.get("use")): i["amount"] for i in acts["styrene-butadiene-rubber-emulsion"]["inputs"]}
+    assert sbr["product:BDP"] == pytest.approx(0.765 / 0.97, rel=1e-3) and sbr["styrene-monomer"] == pytest.approx(0.235 / 0.97, rel=1e-3)
+
+
+def test_batch_1811_7_plastics_recycling_and_conversion_by_hand(gwp) -> None:
+    """Batch 7: the recycled-pellet activities (closed chains of grid, steam, gas and water) against hand sums of
+    their stated inputs, and the DOE Btu per lb conversions and BREF per-tonne figures of the polymer activities."""
+    acts = {i: a for (i, _), a in _load_open().items()}
+    mv = _score("electricity-mv", SITE)
+    steam = _score("heat-from-steam", SITE)
+    gas = _score("heat-natural-gas-furnace", "GLO")
+    tap, ww = _score("water-tap", "GLO"), _score("wastewater-treatment", "GLO")
+    kwh = 1141 * 0.000293071 / 0.45359237  # DOE Table 3-2 sheet production, kWh per kg on site
+    # sorting and washing per kg of flake over the 0.80 yield, then the extruder: 60 % electricity, 40 % gas heat
+    hdpe = (0.35 * mv + 1.0 * steam + 0.0005 * tap + 0.0005 * ww) / 0.8 + 0.6 * kwh * mv + 0.4 * kwh * 3.6 * gas
+    assert _score("plastic-recycled-pellet-hdpe", "GLO") == pytest.approx(hdpe, rel=1e-4)
+    assert _score("plastic-recycled-pellet-pp", "GLO") == pytest.approx(hdpe, rel=1e-4)
+
+    def amount(act: str, use: str) -> float:
+        return sum(i["amount"] for i in acts[act]["inputs"] if i.get("use") == use)
+
+    btu = 0.000293071 / 0.45359237
+    # conversion: the DOE intensity splits 60 % electricity, 40 % gas heat
+    assert amount("plastic-blow-moulded-bottle-hdpe", "electricity") == pytest.approx(0.6 * 3081 * btu, rel=1e-3)
+    assert amount("plastic-blow-moulded-bottle-hdpe", "heat-natural-gas-furnace") == pytest.approx(0.4 * 3081 * btu * 3.6, rel=1e-3)
+    assert amount("polypropylene-film-biaxially-oriented", "polypropylene-granulate") == pytest.approx(1 / 0.95, rel=1e-3)
+    # EPS (BREF Table 4.14): 0.939 t styrene, 0.065 t pentane, 1.8 GJ per tonne
+    assert amount("polystyrene-expandable", "styrene-monomer") == pytest.approx(0.939)
+    assert amount("polystyrene-expandable", "heat-from-steam") + amount("polystyrene-expandable", "electricity") * 3.6 == pytest.approx(1.8, rel=1e-3)
+    # EVA (BREF Table 3.10): 1020 kg monomer and 1250 kWh per tonne
+    assert amount("ethylene-vinyl-acetate", "ethylene") + amount("ethylene-vinyl-acetate", "vinyl-acetate-atlas") == pytest.approx(1.02, rel=1e-4)
+    assert amount("ethylene-vinyl-acetate", "electricity") == pytest.approx(1.25)
+    # PBT: stoichiometry of PTA and butanediol over the 220.22 repeat unit
+    assert amount("polybutylene-terephthalate", "terephthalic-acid-atlas") == pytest.approx(166.13 / 220.22 * 1.01, rel=1e-4)
+    # flexible foam: the CO2 of 3.5 parts of water, fossil, per kg of foam
+    co2 = acts["polyurethane-flexible-foam"]["emissions"][0]["amount"]
+    assert co2 == pytest.approx(3.5 / 18.015 * 44.01 / (100 + 44 + 3.5 + 1.5 - 3.5 / 18.015 * 44.01), rel=1e-3)
