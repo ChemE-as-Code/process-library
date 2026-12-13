@@ -391,8 +391,9 @@ refused); the default build does not change with anything below.
   (`lci/open/sources/ember-2024-generation.csv`, CC BY 4.0, extract of the columns used;
   `--extract` rebuilds it from the full file, pinned by sha256) and `lci/open/sources/electricity-factors.yaml`
   (every factor with its source: IPCC 2006 Table 2.2 combustion factors times the fuel input,
-  AR5 Annex III upstream and life cycle medians, losses from Eurostat and EIA or an ASSUMED default,
-  one third of the loss at transmission). Net imports are ignored in phase 1.
+  AR5 Annex III upstream and life cycle medians, losses from Eurostat (EU members) and the US EIA international
+  electricity data (all other locations, 2024, public domain), one third of the loss at
+  transmission, ASSUMED). Net imports are ignored in phase 1.
 - **The other files of `lci/open/`** (#1755; all `screening`, read each activity's `source` and
   `data_quality` before use):
   - `heat-from-steam.yaml`: heat from steam per MJ through the library's gas-fired boiler
