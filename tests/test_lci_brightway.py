@@ -633,6 +633,88 @@ def test_open_variant_installs_without_a_background_and_follows_the_site(project
         install(tmp_path / "default" / "lci", background=None)
 
 
+# --- a market route without an Atlas process (ADR 0047, ADR 0059) --------------------------------
+
+ROUTE_MARKET = """\
+schema: cheme-as-code/markets/v1
+markets:
+  - product: hydrogen
+    region: GLO
+    layer: production-mix
+    consumption: {equals_production: true, reason: "fixture: a world market"}
+    statistic: {basis: production, year: 2025}
+    suppliers:
+      - process: fixture-electrolysis
+        technology: electrolysis
+        share: {value: 0.75, status: cited, source: "fixture: a synthetic statistic", url: "https://example.org/fixture-statistic", locator: "table 1", accessed: "2026-12-12"}
+      - technology: coal-gasification
+        gap: "fixture: no Atlas process of the route"
+        share: {value: 0.25, status: cited, source: "fixture: a synthetic statistic", url: "https://example.org/fixture-statistic", locator: "table 1", accessed: "2026-12-12"}
+    distribution:
+      - {mode: pipeline, distance: {value: 0, unit: km, status: assumed, source: "fixture: on site"}}
+"""
+
+
+def test_a_market_route_without_an_atlas_process_takes_its_stand_in_or_is_left_out(project, tmp_path: Path) -> None:
+    """The default variant links the route to the build's stand-in, the product's background market
+    (an estimate); the open variant, whose profile counts the route a gap of the market, installs
+    with the route left out (a cut-off, not renormalised). Either way the workbook installs."""
+    from test_build_lci import _open_library
+
+    library = tmp_path / "library"
+    shutil.copytree(FIXTURES / "library", library)
+    (library / "markets" / "hydrogen.yaml").write_text(ROUTE_MARKET, encoding="utf-8")
+    share = 41.7 / (41.7 + 333.6)  # mass allocation
+    h2 = share / 41.7 * (375.3 * 0.001 + 2293.5 * 0.4 + 0.25 * 0.5 + 0.5 * 2.0)
+
+    assert build_lci.build(library, tmp_path / "default", "fxr", commit="fixture").errors == []
+    _stub_background("stub-fixture", project, FIXTURE_STUB)
+    _drop("cheme-as-code-atlas-fxr")
+    result = install(tmp_path / "default" / "lci", background="stub-fixture")
+    assert result.ok, result.summary()
+    assert result.route_gaps == [] and result.route_stand_ins == [
+        "market for hydrogen | Hydrogen: route:coal-gasification (0.25 kilogram) <- market for hydrogen, gaseous | hydrogen, gaseous [GLO]"
+    ]
+    assert "1 linked to the build's background stand-in" in result.summary()
+    assert _score("market:hydrogen:GLO", "cheme-as-code-atlas-fxr") == pytest.approx(0.75 * h2 + 0.25 * 10.0, rel=1e-6)
+
+    _open_library(library)
+    assert build_lci.build(library, tmp_path / "open", "fxr", commit="fixture", background="open").errors == []
+    db = "cheme-as-code-atlas-fxr-open"
+    _drop(db)
+    result = install(tmp_path / "open" / "lci", location="DE")
+    assert result.ok, result.summary()
+    assert result.route_stand_ins == [] and result.route_gaps == [
+        "market for hydrogen | Hydrogen: route:coal-gasification (0.25 kilogram): unlinked, no Atlas process of the route coal-gasification: fixture: no Atlas process of the route"
+    ]
+    assert "1 left out (a cut-off" in result.summary()
+    h2_open = share / 41.7 * (375.3 * 0.001 * 0.4 + 2293.5 * 0.4 + 0.25 * 0.5 * 0.4 + 0.5 * 2.0)  # the open fixture's water and wastewater
+    assert _score("market:hydrogen:GLO", db) == pytest.approx(0.75 * h2_open, rel=1e-6)
+
+    from cheme_as_code_lci import install_multifunctional  # the unallocated form, the same way
+
+    _drop(f"{db}-multifunctional")
+    unallocated = install_multifunctional(tmp_path / "open" / "lci", location="DE")
+    assert unallocated.ok and len(unallocated.route_gaps) == 1, unallocated.summary()
+
+
+def test_the_summary_of_a_large_chain_is_bounded(project) -> None:
+    """A whole library has millions of supply-chain paths: chains() stops at its limit and the
+    summary gives one line per top activity instead of every path (it ran out of memory before)."""
+    from cheme_as_code_lci.install import CHAIN_LINES, AtlasLink, InstallReport
+
+    report = InstallReport("db", "", "", "biosphere3", "GLO", True, True)
+    # 20 layers of 3 activities, each taking all 3 of the layer below: 3**20 paths from each top
+    for layer in range(20):
+        for a in range(3):
+            for b in range(3):
+                report.atlas_links.append(AtlasLink(f"L{layer}A{a}", f"{layer}:{a}", "feed:X", f"L{layer + 1}A{b}", f"{layer + 1}:{b}", "plant", ""))
+    assert len(report.chains(limit=50)) == 50
+    assert report.chain_summary() == [{"activity": f"L0A{a}", "code": f"0:{a}", "inputs": 3, "reached": 60, "levels": 20} for a in range(3)]
+    summary = report.summary()
+    assert f"more than {CHAIN_LINES} paths" in summary and "L0A1: 3 inputs, reaches 60, 20 levels" in summary
+
+
 # --- regional supply chains (#1752, ADR 0059) --------------------------------------------------
 
 

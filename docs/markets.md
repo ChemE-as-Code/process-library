@@ -108,9 +108,12 @@ the library has a process of it or not:
   They are **never renormalised** over the routes the Atlas has: a route without an Atlas process
   keeps its share.
 - **A gap** (`gap:` with the reason) is exported as an unlinked exchange (`atlas gap`, named
-  "<product>, <route> route (no Atlas process)"), like a dataset's mapping gap: the market is
-  `atlas preliminary`, counts the routes in `atlas gaps`, and `install()` refuses it until the
-  route is covered.
+  "<product>, <route> route (no Atlas process)"), like a dataset's mapping gap, and stays a gap
+  of the market's coverage. At install it takes the background stand-in the default build names
+  for it (`atlas stand-in activity`: the product's own entry of `lci/mappings.yaml`, the market a
+  consumer takes without the Atlas; an estimate the report lists); without one (the open variant,
+  whose profile counts it a gap of the market, or no entry for the product) it is left out of the
+  market, a cut-off the report lists with its amount, never renormalised (ADR 0059, decision 10).
 - **A proxy** (`proxy:` with the reason) links the route to a stand-in: another Atlas process of
   the same product, or an `lci/mappings.yaml` technosphere entry in the market's unit (a
   background activity, or an estimate proxy of the same chemical, ADR 0039). The exchange is

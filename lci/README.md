@@ -56,7 +56,10 @@ prefer_atlas=True, overwrite=False, expect=None, pin=())`:
 - the report lists **every Atlas-to-Atlas link** (`report.atlas_links`: inputs, a market's
   suppliers, `link.dataset`) with the build's compatibility check (grade, unit, system model,
   allocation, boundary), for each input the region requested and used and the reason of a
-  fallback (`requested`, `used`, `fallback`), the supply chains (`report.chains()`) and, per
+  fallback (`requested`, `used`, `fallback`), the supply chains (`report.chains(limit=1000)`,
+  the first paths; `report.chain_summary()`, per top activity the Atlas activities its chain
+  reaches and its levels, which `summary()` prints instead of the paths when there are more than
+  200) and, per
   activity, the chain-level share of regional inputs (`report.regional("<code>")`: regional,
   fallback, plant, with every fallback, every market a pinned input bypasses and every pin that
   yielded to the install region's market; a pin with `regional: {fixed: ...}`, `atlas pin fixed`
@@ -73,7 +76,12 @@ prefer_atlas=True, overwrite=False, expect=None, pin=())`:
   `report.unlinked` lists each exchange that found no partner (fix the name in your background
   or in `lci/mappings.yaml`; an `atlas gap` exchange has no mapping yet and is never linked). So
   a database with gaps, the current public one included, does not install this way until they are
-  mapped; `lci/gaps.json` lists them. Nothing is dropped silently;
+  mapped; `lci/gaps.json` lists them. Nothing is dropped silently. The exception is a market's
+  route without an Atlas process (`atlas key: route:<technology>`, ADR 0047): it links to the
+  build's background stand-in (`atlas stand-in activity`, `... reference product`, `...
+  location`: the product's own entry, default variant only), else it is left out of the market
+  as a cut-off; `report.route_stand_ins` and `report.route_gaps` list them, and `summary()` counts
+  them (ADR 0059);
 - refuses to replace an existing database of the same name unless `overwrite=True`.
 
 Without the helper, plain bw2io works too (`bi.ExcelImporter(path)`, `apply_strategies()`,

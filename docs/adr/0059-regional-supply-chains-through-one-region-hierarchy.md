@@ -118,6 +118,23 @@ install's relocation already gives the regional plant.
    producer.
 9. **No invented shares.** A region gets a market only where a statistic gives its route shares
    (ADR 0047). Where none exists the input falls back up the hierarchy, and the report says so.
+10. **A market's route without an Atlas process installs.** Such a route (`route:<technology>`
+    with `atlas gap`, ADR 0047) made `install()` refuse every database with a production mix:
+    135 routes in the full open workbook. In the default variant the build now names its
+    background stand-in (`atlas stand-in activity`, `... reference product`, `... location`): the
+    market product's own entry of `lci/mappings.yaml` (named as its chemical, of the market's unit,
+    at a fixed location), the background market a consumer takes without the Atlas; the installer
+    links the route to it and reports it as an estimate (`report.route_stand_ins`). A route with
+    no stand-in (the open variant, whose profile counts such routes as gaps of the market: the
+    product's open target would be the Atlas market itself; or a product without an entry) is
+    left out of its market at install, a cut-off listed with its amount and reason
+    (`report.route_gaps`): the market is short by that share, never renormalised. The route stays
+    a gap of the market's coverage (`datapackage.json` `markets[].coverage`) in both variants.
+11. **The install summary is bounded.** `InstallReport.chains()` enumerated every supply-chain
+    path, which on the full open database ran out of memory (29 GB). It now yields the first
+    `limit` paths (default 1000); `chain_summary()` gives, per activity nothing in the Atlas takes,
+    its Atlas inputs, the Atlas activities its chain reaches and its levels, in linear time; and
+    `summary()` lists the paths only when there are at most 200, else one line per activity.
 
 ## Consequences
 
@@ -156,6 +173,13 @@ install's relocation already gives the regional plant.
     KE, argon for `RER`;
   - nitrogen and oxygen outside `RER`, ethylene and propylene outside CN, hydrogen for `RAS`;
   - nearly every product for `RME`, `RLA` and `OCE`.
+- The full open workbook installs for CN apart from the 2 known mapping gaps (aluminium-1's C,
+  polyamide-6-1's CYD, elementary flows without a biosphere identity): its 135 market routes
+  without an Atlas process are left out (cut-offs), and the summary takes 2882 lines and under
+  200 MB. In the default variant 33 of the 135 routes have a stand-in (ammonia, ethylene,
+  hydrogen, methanol, propylene, soda ash, sulfuric acid); the routes of chlorine, cement
+  clinker, crude steel, ethanol, PVC, titanium dioxide and wood pulp, whose products have no
+  entry, are cut-offs there too until an entry or an Atlas process exists.
 - The installer gains a database lookup for site exchanges (`bw2data`'s `ActivityDataset`, by
   name); with another bw2data layout it skips the fallback and the exchange is matched as before.
 - `RME` is M49 Western Asia with Iran (decision 1); Egypt stays in `RAF` (Africa). A market

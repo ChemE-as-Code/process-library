@@ -22,10 +22,17 @@ natural gas) take it, and every Atlas input the market of that location, else of
 region up the hierarchy the workbook carries (country -> region -> GLO), else the plant gate, so
 the chain stays in the region all the way down. A dataset's pin to a plant yields to that
 market too ("pin yielded to market"), unless the build marked it fixed (`atlas pin fixed`, a
-technical reason such as a grade or an integrated site). The report names, per link, the region requested
-and used and flags every fallback with its reason; `report.regional("<activity code>")` gives the
+technical reason such as a grade or an integrated site). The report names, per link, the
+region requested and used and flags every fallback with its reason; `report.regional("<activity code>")` gives the
 share of an activity's Atlas inputs, down its chain, that are regional, fell back or are plants.
 Without `location`, the build's links stay (each activity at its own location).
+
+A market's route without an Atlas process (`route:<technology>`) links to the background
+stand-in the build names (the product's background market, default variant), reported in
+`report.route_stand_ins` as an estimate; without one (the open variant) it is left out of the
+market, a cut-off listed in `report.route_gaps`, never renormalised. `report.chains(limit=1000)`
+gives the first supply-chain paths and `report.chain_summary()` one bounded line per top
+activity, which `summary()` prints when a database has more than 200 paths.
 
 The unallocated multi-output datasets (`cheme-as-code-atlas-<version>-multifunctional.json`)
 install as a Brightway `multifunctional` database, whose allocation you choose (exergy, mass,

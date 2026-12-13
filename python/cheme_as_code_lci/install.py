@@ -6,7 +6,12 @@ background activities by name, reference product, unit and location only, and bi
 name, categories and unit. ``install`` reads it with ``bw2io.ExcelImporter``, applies the
 importer's standard strategies, links the rest against *background* and *biosphere* with
 ``match_database``, and writes the database only when every exchange is linked; otherwise it
-returns the unlinked exchanges (nothing is dropped, nothing is written).
+returns the unlinked exchanges (nothing is dropped, nothing is written). The one exception is a
+market's route without an Atlas process (``atlas key: route:<technology>`` with ``atlas gap``,
+ADR 0047): it links to the background stand-in the build names (``atlas stand-in activity`` /
+``... reference product`` / ``... location``, the default variant), reported as an estimate;
+without one (the open variant, or no entry for the product) it is left out of the market, a
+cut-off the report lists with its share, never renormalised over the other routes.
 
 Atlas fields in the workbook steer it:
 
@@ -45,8 +50,9 @@ fallback changes only the route mix and the delivery of that one input. Without 
 build's links stay: each activity's inputs take the markets of its own location. The report
 lists, for every link, the region requested and the region used, flags every fallback with its
 reason, and gives the chain-level share of regional inputs (``InstallReport.regional``). A
-pinned input (``link.dataset``) keeps its plant in every region; the report says when a market
-on its chain is bypassed.
+pinned input (``link.dataset``) yields to the market of its product on the install region's
+chain, unless the build marked the pin fixed (``atlas pin fixed``); without *location* every
+pin stays, and the report says when a market on its chain is bypassed.
 
 The open background variant (``cheme-as-code-atlas-<version>-open``, the database metadata
 ``atlas background profile: open``, process-library ADR 0052) links every input inside itself:
@@ -59,12 +65,17 @@ from __future__ import annotations
 
 import functools
 import hashlib
+import itertools
 import json
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path
 
 DEFAULT_BACKGROUND = "ecoinvent-3.11-cutoff"
+#: ``InstallReport.chains()``'s default bound, and the most paths ``summary()`` lists before it
+#: summarises per activity instead (the paths of a whole library do not fit in memory)
+CHAIN_LIMIT = 1000
+CHAIN_LINES = 200
 TECHNOSPHERE_FIELDS = ("name", "reference product", "unit", "location")
 BIOSPHERE_FIELDS = ("name", "categories", "unit")
 #: The order of the scores in ``atlas pedigree``, as Brightway names them.
@@ -270,30 +281,61 @@ class InstallReport:
     #: relocated the Atlas inputs (False: the build's links, each activity at its own location)
     parents: dict[str, str] = field(default_factory=dict)
     relocated: bool = False
+    #: ADR 0047, ADR 0059: market routes without an Atlas process, linked to the build's background
+    #: stand-in (an estimate), and those left out (a cut-off: the market is short by their share)
+    route_stand_ins: list[str] = field(default_factory=list)
+    route_gaps: list[str] = field(default_factory=list)
 
     @property
     def ok(self) -> bool:
         return self.written and not self.unlinked
 
-    def chains(self) -> list[str]:
-        """The supply chains of the inputs linked inside the Atlas: ``consumer <- market <- plant``."""
+    def _graph(self) -> tuple[dict[str, list[AtlasLink]], list[AtlasLink]]:
+        """The Atlas links by consumer, and the links of the activities nothing in the Atlas takes."""
         by_consumer: dict[str, list[AtlasLink]] = {}
         for link in self.atlas_links:
             by_consumer.setdefault(link.consumer_code, []).append(link)
         providers = {link.provider_code for link in self.atlas_links}
+        return by_consumer, [link for link in self.atlas_links if link.consumer_code not in providers]
 
-        def down(link: AtlasLink, seen: tuple[str, ...]) -> list[str]:
+    def _paths(self) -> Iterator[str]:
+        by_consumer, tops = self._graph()
+
+        def down(link: AtlasLink, seen: tuple[str, ...]) -> Iterator[str]:
             below = [x for x in by_consumer.get(link.provider_code, []) if x.provider_code not in seen]
             if not below:
-                return [link.provider]
-            return [f"{link.provider} <- {tail}" for x in below for tail in down(x, (*seen, x.provider_code))]
+                yield link.provider
+            for x in below:
+                for tail in down(x, (*seen, x.provider_code)):
+                    yield f"{link.provider} <- {tail}"
 
-        return [
-            f"{link.consumer} <- {tail}"
-            for link in self.atlas_links
-            if link.consumer_code not in providers  # start at the activities nothing in the Atlas takes
-            for tail in down(link, (link.consumer_code, link.provider_code))
-        ]
+        for link in tops:
+            for tail in down(link, (link.consumer_code, link.provider_code)):
+                yield f"{link.consumer} <- {tail}"
+
+    def chains(self, limit: int | None = CHAIN_LIMIT) -> list[str]:
+        """The supply chains of the inputs linked inside the Atlas: ``consumer <- market <- plant``,
+        from the activities nothing in the Atlas takes, the first *limit* of them (None: all; a
+        whole library has far more paths than fit in memory, so prefer ``chain_summary``)."""
+        return list(itertools.islice(self._paths(), limit))
+
+    def chain_summary(self) -> list[dict]:
+        """Per activity nothing in the Atlas takes, its supply chain in bounded form: its Atlas
+        inputs, the Atlas activities its chain reaches (markets, plants, proxies; each once) and
+        the number of levels down to the deepest of them (the shortest way to each)."""
+        by_consumer, tops = self._graph()
+        labels = {link.consumer_code: link.consumer for link in tops}
+        rows = []
+        for code in dict.fromkeys(link.consumer_code for link in tops):
+            seen, level, depth = {code}, [code], 0
+            while level:
+                below = [x.provider_code for c in level for x in by_consumer.get(c, []) if x.provider_code and x.provider_code not in seen]
+                below = list(dict.fromkeys(below))
+                seen.update(below)
+                depth += bool(below)
+                level = below
+            rows.append({"activity": labels[code], "code": code, "inputs": len(by_consumer[code]), "reached": len(seen) - 1, "levels": depth})
+        return rows
 
     def regional(self, code: str | None = None) -> dict:
         """The chain-level check (ADR 0059): of the Atlas inputs of activity *code* and of
@@ -357,10 +399,21 @@ class InstallReport:
             lines.append(f"deprecated activities (installed, superseded): {len(self.superseded)}")
             lines += [f"  - {text}" for text in self.superseded]
         lines += [f"  - {link}" for link in self.atlas_links]
-        chains = self.chains()
-        if chains:
-            lines.append("supply chains inside the Atlas:")
-            lines += [f"  - {chain}" for chain in chains]
+        chains = self.chains(limit=CHAIN_LINES + 1)
+        if len(chains) <= CHAIN_LINES:
+            if chains:
+                lines.append("supply chains inside the Atlas:")
+                lines += [f"  - {chain}" for chain in chains]
+        else:  # bounded: one line per activity, never every path (a library has millions)
+            lines.append(f"supply chains inside the Atlas (more than {CHAIN_LINES} paths: per activity nothing in the Atlas takes, its Atlas inputs, the Atlas activities its chain reaches and its levels; report.chains(limit=...) lists paths):")
+            lines += [f"  - {row['activity']}: {row['inputs']} inputs, reaches {row['reached']}, {row['levels']} levels" for row in self.chain_summary()]
+        if self.route_stand_ins or self.route_gaps:
+            lines.append(
+                f"market routes without an Atlas process (ADR 0047): {len(self.route_stand_ins)} linked to the build's background stand-in (an estimate), "
+                f"{len(self.route_gaps)} left out (a cut-off: the market is short by their share, not renormalised)"
+            )
+            lines += [f"  - stand-in: {text}" for text in self.route_stand_ins]
+            lines += [f"  - left out: {text}" for text in self.route_gaps]
         lines += [f"warning: {w}" for w in self.warnings]
         if self.unlinked:
             lines.append(f"NOT WRITTEN: {len(self.unlinked)} unlinked exchange(s):")
@@ -603,6 +656,40 @@ def _yield_pin(exc: dict, requested: str, parents: dict[str, str], rows: dict[st
     return (requested, region, reason or "", markets, f"pin yielded to market (pinned to {plant})")
 
 
+def _route_gap(exc: dict) -> bool:
+    """A market's route without an Atlas process, exported unlinked by the build (ADR 0047)."""
+    return exc.get("type") == "technosphere" and bool(exc.get("atlas gap")) and str(exc.get("atlas key") or "").startswith("route:")
+
+
+def _route_stand_ins(data: list[dict]) -> None:
+    """ADR 0059: with a background, a market's route without an Atlas process takes the stand-in
+    the build names (the product's background activity), to be linked like any background input."""
+    for ds in data:
+        for exc in ds["exchanges"]:
+            if _route_gap(exc) and exc.get("atlas stand-in activity"):
+                exc.update({"name": exc["atlas stand-in activity"], "reference product": exc["atlas stand-in reference product"], "location": exc["atlas stand-in location"]})
+
+
+def _route_gaps(data: list[dict], report: InstallReport) -> None:
+    """After linking (ADR 0047, ADR 0059): a market's route linked to its stand-in is reported as
+    an estimate; one left without a partner is taken out of its market (a cut-off, reported with
+    its amount and reason, never renormalised) instead of blocking the write."""
+    cut: set[tuple[str, str]] = set()
+    for ds in data:
+        kept = []
+        for exc in ds["exchanges"]:
+            if _route_gap(exc):
+                route = f"{_label(ds)}: {exc['atlas key']} ({exc['amount']:.4g} {exc.get('unit', '')})"
+                if not exc.get("input"):
+                    report.route_gaps.append(f"{route}: {exc['atlas gap']}")
+                    cut.add((_label(ds), str(exc["atlas key"])))
+                    continue
+                report.route_stand_ins.append(f"{route} <- {exc['name']} | {exc.get('reference product', '')} [{exc.get('location', '')}]")
+            kept.append(exc)
+        ds["exchanges"] = kept
+    report.unlinked = [u for u in report.unlinked if (u["activity"], str(u.get("atlas key") or "")) not in cut]
+
+
 def _label(ds: dict) -> str:
     return f"{ds.get('name')} | {ds.get('reference product', '')}"
 
@@ -708,6 +795,7 @@ def install(
 
     if background is not None:
         _background_sites(bd, background, importer.data, name, report)
+        _route_stand_ins(importer.data)
 
     # The importer's own biosphere step links against config.biosphere; link against *bio* instead.
     importer.strategies = [
@@ -715,6 +803,7 @@ def install(
     ]
     importer.apply_strategies()
     _link_external(bd, importer, background, bio, report)
+    _route_gaps(importer.data, report)
     if report.unlinked:
         return report
 

@@ -51,6 +51,8 @@ from cheme_as_code_lci.install import (
     _open_profile,
     _parents,
     _relocate,
+    _route_gaps,
+    _route_stand_ins,
     _sha256,
     _site_version,
     _yield_pin,
@@ -192,7 +194,9 @@ def install_multifunctional(
             report.warnings.append(f"incompatible Atlas link: {link}")
     if background is not None:
         _background_sites(bd, background, importer.data, name, report)
+        _route_stand_ins(importer.data)
     _link_external(bd, importer, background, bio, report)
+    _route_gaps(importer.data, report)
     for ds in importer.data:
         for exc in ds["exchanges"]:
             if id(exc) in functional:

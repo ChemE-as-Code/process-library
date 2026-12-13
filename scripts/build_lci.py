@@ -336,6 +336,9 @@ EXCHANGE_COLUMNS = (
     "atlas proxy",
     "atlas estimate",
     "atlas gap",
+    "atlas stand-in activity",
+    "atlas stand-in reference product",
+    "atlas stand-in location",
 )
 #: ADR 0039: the further-technological-correlation pedigree score (the fifth; the TfS TeR) an
 #: exchange linked to an estimate proxy gets at least: "data on related processes or materials"
@@ -3594,9 +3597,27 @@ def _route(linker: Linker, market: mk.Market, row: dict, supplier: dict, weight:
     exchange.update({
         "name": f"{product[:1].lower()}{product[1:]}, {technology} route (no Atlas process)", "unit": row["unit"],
         "atlas gap": f"unlinked, no Atlas process of the route {technology}: {gap}",
+        **_route_stand_in(linker, market, row),
     })
     route.update(covered_by="gap", gap=gap)
     return exchange, route
+
+
+def _route_stand_in(linker: Linker, market: mk.Market, row: dict) -> dict:
+    """ADR 0059: the background activity the installer links a route without an Atlas process to
+    (``atlas stand-in ...``), in the default variant: the market product's own entry of
+    lci/mappings.yaml (named as its chemical, of the market's unit, at a fixed location), the
+    background market a consumer takes without the Atlas. The route stays a gap of the market's
+    coverage; install reports the stand-in as an estimate, and leaves a route without one out
+    (a cut-off). None in the open variant, whose profile counts such routes as gaps of the market
+    (an open target of the product would be the Atlas market itself)."""
+    entry = linker.mappings["technosphere"].get(market.chemical) or {}
+    activity = entry.get("activity")
+    if linker.background == "open" or market.grade or not activity or "proxy" in entry:
+        return {}
+    if activity["unit"] != row["unit"] or activity["location"] == "site":
+        return {}
+    return {"atlas stand-in activity": activity["name"], "atlas stand-in reference product": activity["reference_product"], "atlas stand-in location": activity["location"]}
 
 
 def _market_activity(linker: Linker, market: mk.Market, row: dict, suppliers: list[dict | None], report: Report, db_name: str, commit: str | None, version: str, links: list[dict], public: bool = False) -> tuple[Activity | None, list[str], list[dict]]:
