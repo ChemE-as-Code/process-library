@@ -16,7 +16,8 @@ licence page refused automated access), under which the rest of `lci/` is publis
 
 The platinum, rhodium, cobalt oxide, molybdenum trioxide and stainless steel activities of
 `metals-minerals.yaml`, the palladium, silver, nickel, copper, lead, tin, antimony, vanadium, chromium, manganese, cobalt,
-titanium and bismuth activities of `consumables-w7.yaml`, the ferroalloys of `steel-feeds.yaml` and the zinc of
+titanium and bismuth activities of `consumables-w7.yaml`, the tungsten, boron and lithium activities of
+`feeds-w8c.yaml` (lithium only as the ASSUMED stand-in of caesium), the ferroalloys of `steel-feeds.yaml` and the zinc of
 `chemicals-feeds-w7.yaml` use single figures (Table S38 of the Supporting Information) of:
 
 Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis. PLOS ONE 9(7):
