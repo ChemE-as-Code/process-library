@@ -11,10 +11,13 @@ script's recoveries, and writes both reactors' heat (Q3, Q5). Core does not solv
 equilibrium reactor (DESIGN.md L-2), so this script is the source of R-102's conversion. It gives
 what core has no model for:
 
-- the feeds: hydrogen (dry, from the electrolysis plant) and CO2 at the stoichiometric ratio of
-  four (D5.9 appendix 8.4: the ASPEN model's basis), with carbon-capture-1's 500 ppm water;
-- the hydrogen compressor's power, two intercooled stages, ideal gas, and the heat its coolers
-  reject (D-006);
+- the feeds: hydrogen (dry, at 3000 kPa(a) from hydrogen-pem-electrolysis-1) and CO2 at the
+  stoichiometric ratio of four (D5.9 appendix 8.4: the ASPEN model's basis), with
+  carbon-capture-1's 500 ppm water;
+- the hydrogen let-down through the pressure control valve (3000 to 1530 kPa(a), isenthalpic,
+  Helmholtz equation of state in CoolProp) and the temperature of the mixed feed (D-012); there
+  is no hydrogen compressor, and the CO2 comes at pressure (D-003), so no compressor remains;
+  the work the old K-101 took from 120 kPa(a) is computed for comparison only (D-006, D-012);
 - the CO2 let-down heater's duty, dense CO2 at 15.3 MPa and 303.15 K to gas at 1.53 MPa and
   313.15 K, from the Span-Wagner equation of state in CoolProp 8.0.0 (D-003);
 - the feed/effluent exchanger, the coolers and the electric preheater of the polishing reactor,
@@ -27,7 +30,7 @@ what core has no model for:
   condensate tank (D-007, L-4);
 - the polishing reactor's ideal-gas equilibrium of the Sabatier and reverse water-gas shift
   reactions, and its conversion of the CO2 given to the flowsheet (D-005);
-- the electricity, computed part by part: the compressor, the electric preheater, the chiller
+- the electricity, computed part by part: the electric preheater, the chiller
   of the 10 C coolers and the fans and pumps (D-006); the grid injection compressor at 0.1 kWh
   per Nm3 of SNG (D5.9 Table 4-2) and the heat of its aftercooler (D-008);
 - cross-checks against the source: SNG output, methanation efficiency (HHV), heat, and the
@@ -63,8 +66,9 @@ X_R101 = 0.92          # D5.9 Table 4-1: honeycomb conversion rate, measured and
 
 # temperatures (K) and pressures (kPa(a)), D-004 to D-008
 T_FEED = 303.15        # hydrogen from the electrolysis plant, ASSUMED
-P_H2_IN = 120.0        # ASSUMED, an atmospheric alkaline electrolyser's outlet (D-006)
-T_IC = 313.15          # after each intercooler / aftercooler, ASSUMED
+P_H2_IN = 3000.0       # kPa(a), hydrogen-pem-electrolysis-1's delivery at the dryer outlet (its design basis, DESIGN.md D-003, D-012)
+P_H2_ATM = 120.0       # kPa(a), the previous ASSUMED atmospheric electrolyser's outlet, for the avoided K-101 work only (D-012)
+T_IC = 313.15          # CO2 after the let-down heater E-100, ASSUMED (D-003); also the old K-101's coolers (the comparison)
 P_REACT = 1500.0       # D5.9 section 2.1: compressed up to 14 bar, read as gauge (ASSUMED)
 T_CO2_PIPE, P_CO2_PIPE = 303.15, 15300.0   # carbon-capture-1's dense-phase product
 T_R101_IN = 523.15     # ASSUMED light-off temperature of the nickel honeycomb (D-004)
@@ -251,14 +255,16 @@ def main():
     n_co2 = N_H2 / STOICH
     s3 = dict(z, CO2=n_co2, H2O=n_co2 * Y_H2O_CO2 / (1 - Y_H2O_CO2))
 
-    # hydrogen compressor K-101 (D-006): the first stage from the feed, the second after the
-    # intercooler at T_IC; the coolers take the work less the gas's warming to T_IC
-    w_k101, t_k101 = compressor_power(s1, [T_FEED, T_IC], P_H2_IN, P_REACT + 30.0)
-    q_ic = w_k101 - (H(s1, T_IC) - H(s1, T_FEED))
-    # the as-built configuration (the mixed feed compressed, D5.9 section 2.1) under the same
-    # assumptions, a cross-check of the measured 41 kW only (D-006)
-    w_mixed, _ = compressor_power({c: s1[c] + s3[c] for c in comps}, [T_FEED, T_IC], P_H2_IN,
-                                  P_REACT + 30.0)
+    # hydrogen arrives at 3000 kPa(a) and is let down to the reaction pressure through a pressure
+    # control valve (D-012): isenthalpic, real hydrogen (Helmholtz EOS, CoolProp); no compressor
+    p_valve_out = P_REACT + 30.0
+    h_h2 = PropsSI("H", "T", T_FEED, "P", P_H2_IN * 1e3, "Hydrogen")
+    t_h2_valve = PropsSI("T", "H", h_h2, "P", p_valve_out * 1e3, "Hydrogen")
+    # the work of the old K-101 (two intercooled stages from 120 kPa(a)) and of the as-built mixed
+    # feed compressor, under the same assumptions: comparisons only (D-006, D-012)
+    w_k101_old, _ = compressor_power(s1, [T_FEED, T_IC], P_H2_ATM, p_valve_out)
+    w_mixed, _ = compressor_power({c: s1[c] + s3[c] for c in comps}, [T_FEED, T_IC], P_H2_ATM,
+                                  p_valve_out)
     # CO2 let-down heater E-100 (D-003): Span-Wagner via CoolProp, pure CO2
     h_in = PropsSI("H", "T", T_CO2_PIPE, "P", P_CO2_PIPE * 1e3, "CO2")
     h_out = PropsSI("H", "T", T_IC, "P", (P_REACT + 30.0) * 1e3, "CO2")
@@ -267,7 +273,17 @@ def main():
 
     s5 = {c: s1[c] + s3[c] for c in comps}
     # feed/effluent exchanger E-101 cold side
-    q_e101 = H(s5, T_R101_IN) - H(s5, T_IC)
+    # M101 mixes the let-down hydrogen with the CO2 from E-100 (adiabatic, ideal gas)
+    h_mix = H(s1, t_h2_valve) + H(s3, T_IC)
+    lo, hi = 280.0, 340.0
+    for _ in range(100):
+        mid = 0.5 * (lo + hi)
+        if H(s5, mid) > h_mix:
+            hi = mid
+        else:
+            lo = mid
+    t_mix = 0.5 * (lo + hi)
+    q_e101 = H(s5, T_R101_IN) - H(s5, t_mix)
     # R-101 (core computes the outlet; repeated here for the duties)
     x = X_R101 * s5["CO2"]
     s7 = {c: s5[c] + SAB.get(c, 0) * x for c in comps}
@@ -331,10 +347,10 @@ def main():
     # electricity of the methanation unit, part by part (D-006): the chiller of the 10 C coolers
     # and the fans and pumps of the heat rejected to air
     w_chill = (q_e103 + q_e105_chill) / COP_CHILL
-    q_air = q_ic + q_e102 + q_e105_air + q_oil + q_k201
+    q_air = q_e102 + q_e105_air + q_oil + q_k201
     w_aux = F_AUX * q_air
     w_bop = round(w_chill, 2) + round(w_aux, 2)
-    w_meth = round(w_k101, 2) + round(w_e104, 2) + w_bop
+    w_meth = round(w_e104, 2) + w_bop
 
     # cross-checks against D5.9 Table 4-1
     hhv_h2 = 285830.0  # J/mol, H2O(l) -285.830 kJ/mol (CODATA 1989), as the registry derives HHVs
@@ -356,8 +372,8 @@ def main():
         "methanation_unit_kW": round(w_meth, 2), "el_meth_kWh_per_Nm3": round(w_meth / nm3_sng, 3),
         "D5.9_el_meth": "41 kW, 0.8 kWh/m3 as built (mixed feed compressed); 0.7 kWh/m3 with a changed compressor configuration",
         "D5.9_0.7_kWh_per_m3_as_kW": round(KWH_METH_OPT * nm3_sng, 2),
-        "K101_kW": round(w_k101, 2), "K101_stage_outlet_K": round(t_k101, 1),
-        "K101_mixed_feed_as_built_kW": round(w_mixed, 2),
+        "H2_valve_outlet_K": round(t_h2_valve, 2), "S5_mixed_feed_K": round(t_mix, 2),
+        "K101_avoided_kW": round(w_k101_old, 2), "K101_mixed_feed_as_built_kW": round(w_mixed, 2),
         "E104_kW": round(w_e104, 2), "chiller_kW": round(w_chill, 2), "fans_pumps_kW": round(w_aux, 2),
         "BoP_kW": round(w_bop, 2), "electricity_total_kW": round(w_meth + round(w_k201, 2), 2),
         "electricity_kWh_per_kg": round((w_meth + round(w_k201, 2)) / mass_flow(s16), 4),
@@ -374,7 +390,7 @@ def main():
         "water_condensed_at_60C_kmol_h": round(liq_air["H2O"], 4), "S7_water_kmol_h": round(s7["H2O"], 4),
         "KO1_cooling_kW": round(q_ko1, 2), "E102_air_kW": round(q_e102, 2), "E103_chilled_kW": round(q_e103, 2),
         "KO2_cooling_kW": round(q_ko2, 2), "E105_air_kW": round(q_e105_air, 2), "E105_chilled_kW": round(q_e105_chill, 2),
-        "intercoolers_kW": round(q_ic, 2), "K201_aftercooler_kW": round(q_k201, 2),
+        "K201_aftercooler_kW": round(q_k201, 2),
         "heat_to_air_kW": round(q_air, 2),
         "vent_kg_h": {c: round(v * MW[c], 5) for c, v in vent.items()},
         "vent_kg_per_kg_SNG": {c: round(v * MW[c] / mass_flow(s16), 7) for c, v in vent.items()},
@@ -385,9 +401,9 @@ def main():
     cases = {"design": {
         "S1": {"flow": round(mass_flow(s1), 6), "composition": {c: round(v, 7) for c, v in mol_frac(s1).items()}},
         "S3": {"flow": round(mass_flow(s3), 6), "composition": {c: round(v, 7) for c, v in mol_frac(s3).items()}},
+        "S2": {"temperature": round(t_h2_valve, 2)},
+        "S5": {"temperature": round(t_mix, 2)},
         "S8": {"temperature": round(t_s8, 2), "phase": "two-phase"},
-        "W1": {"duty": round(w_k101, 2)},
-        "Q0": {"duty": round(q_ic, 2)},
         "Q1": {"duty": round(q_e100, 2)},
         "Q2": {"duty": round(q_e101, 2)},
         "Q4": {"duty": round(q_ko1, 2)},

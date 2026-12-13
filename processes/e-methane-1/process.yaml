@@ -11,8 +11,8 @@ summary: >-
   98.99 mol% methane, preliminary LCI with the hydrogen linked to PEM electrolysis in the
   Atlas build.
 description: |
-  9.0045 kmol/h (200 Nm3/h) of dry hydrogen from an electrolysis plant, compressed in two
-  intercooled stages from 120 to 1530 kPa(a), and 2.2511 kmol/h of CO2 (H2/CO2 = 4), let down
+  9.0045 kmol/h (200 Nm3/h) of dry hydrogen at 3000 kPa(a) from hydrogen-pem-electrolysis-1, let down to
+  1530 kPa(a) through a pressure control valve (no feed compressor), and 2.2511 kmol/h of CO2 (H2/CO2 = 4), let down
   from carbon-capture-1's dense-phase pipeline at 15.3 MPa with a thermal-oil heater, are mixed,
   preheated to 523 K against the effluent and fed to an oil-cooled honeycomb reactor at about
   623 K, where 92 % of the CO2 is converted to methane: the measured and simulated value of the
@@ -27,8 +27,9 @@ description: |
   measured 99 vol-% CH4; the grid takes below 2 vol-% each of H2 and CO2), 555 kW on HHV, 289
   t/a in 8000 h. The methanation efficiency (HHV) is 77.7 %, against 77.5 % measured and 78.0 %
   in the source's ASPEN model. The electricity, computed part by part with ASSUMED efficiencies,
-  is 0.92 kWh per Nm3 of SNG: 41.8 kW for the methanation unit (the source measured 41 kW with
-  the mixed feed compressed and gives 0.7 kWh/m3 for a changed compressor configuration) and
+  is 0.36 kWh per Nm3 of SNG: 13.1 kW for the methanation unit (the source measured 41 kW with
+  the mixed feed compressed and gives 0.7 kWh/m3 for a changed compressor configuration; here
+  the hydrogen arrives at pressure) and
   0.1 kWh/Nm3 for injection. The reactors give 101.5 kW to the oil, of which 94.7 kW at about
   180-200 C would be usable (1.86 kWh/Nm3; 86 kW, 1.7 kWh/Nm3 used at Falkenhagen) but go to an
   air cooler at this generic site. The CO2, methane and hydrogen dissolved in the condensate
@@ -37,7 +38,7 @@ description: |
   the polishing bed at the equilibrium conversion the balance script solves from the same data
   on the same feed, checked by `cheme process reactors`: ln(Q/K) 0.0001), component separators
   for the knock-outs, the dryer and the condensate tank, mixers and pass-through steps
-  (DESIGN.md D-004, D-005, D-007, L-1, L-2). The screening carbon footprint is 0.26 kg CO2-eq
+  (DESIGN.md D-004, D-005, D-007, L-1, L-2). The screening carbon footprint is 0.12 kg CO2-eq
   per kg of SNG: the plant's electricity (UK grid factor as a proxy) and the methane and CO2
   released from the condensate; the electrolytic hydrogen, about 29 kWh of electrolyser power
   per kg of SNG, is not in that figure: the Atlas build links it to hydrogen-pem-electrolysis-1
@@ -73,12 +74,13 @@ validation:
     (Span-Wagner, CoolProp) and the electricity part by part (ASSUMED efficiencies), and
     reproduces the source's SNG output (555.2 against 549 kW measured and 557 kW ASPEN, HHV),
     methanation efficiency (77.7 against 77.5 and 78.0 %) and methane content (98.99 against 99
-    vol-%); its methanation unit's electricity, 0.82 kWh/Nm3, compares with 0.8 measured as
-    built (the mixed feed compressed) and 0.7 for a changed compressor configuration. Not
+    vol-%); its methanation unit's electricity, 0.26 kWh/Nm3 (no feed compressor, the hydrogen
+    at 3 MPa(a), D-012), is below the 0.8 measured as built (the mixed feed compressed) and the
+    0.7 for a changed compressor configuration. Not
     modelled: kinetics and hot spots, carbon deposition, start-up and part load, the dryers'
     regeneration. Preliminary gate-to-gate LCI: the hydrogen linked to hydrogen-pem-electrolysis-1, the CO2 linked to
     carbon-capture-1 in the Atlas build, electricity linked to the shared entry; screening
-    carbon footprint 0.26 kg CO2-eq/kg from the plant's electricity and the gases released from
+    carbon footprint 0.12 kg CO2-eq/kg from the plant's electricity and the gases released from
     the condensate. cheme maturity reaches no level (assumed feeds and separations); the claim
     `maturity: concept` is the lowest value of the schema, not an evidenced level. Not
     reviewed. Needs cheme-as-code 1.13.0.
@@ -91,7 +93,7 @@ chemistry:
     - {chemical: wastewater, role: waste, inventory_key: "product:COND", note: "Process condensate (the reaction water), degassed, 2.240 kg/kg SNG, to treatment"}
     - {chemical: carbon-dioxide, role: emission, inventory_key: "product:VENT", note: "Gases dissolved in the condensate and released at the condensate tank: 0.0041 kg CO2 and 0.0007 kg CH4 per kg SNG, fossil (D-007)"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "1.297 kWh/kg SNG, computed part by part in scripts/balance.py (DESIGN.md D-006): hydrogen compressor 28.1 kW (isentropic efficiency 0.70 ASSUMED), electric preheater 7.2 kW, chiller, fans and pumps 6.4 kW (COP and specific power ASSUMED), together 41.8 kW for the methanation unit (STORE&GO D5.9 Table 4-1 measured 41 kW as built, with the mixed feed compressed: a cross-check, not the source of the split), and the injection compressor at 0.1 kWh/Nm3 (D5.9 Table 4-2)"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.502 kWh/kg SNG, computed part by part in scripts/balance.py (DESIGN.md D-006, D-012): no feed compressor (hydrogen at 3 MPa(a)), electric preheater 7.2 kW, chiller, fans and pumps 5.9 kW (COP and specific power ASSUMED), together 13.1 kW for the methanation unit (STORE&GO D5.9 Table 4-1 measured 41 kW as built, with the mixed feed compressed: a cross-check, not the source of the split), and the injection compressor at 0.1 kWh/Nm3 (D5.9 Table 4-2)"}
 basis:
   capacity: "200 Nm3/h hydrogen (9.0045 kmol/h) and 50 Nm3/h CO2, 36.13 kg/h (50.82 Nm3/h) SNG, 289 t/a in 8000 h: the Falkenhagen methanation unit at its 95 % load point (STORE&GO D5.9 Table 4-1), DESIGN.md D-002"
   operating_hours_per_year: 8000

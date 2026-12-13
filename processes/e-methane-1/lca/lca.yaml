@@ -25,7 +25,7 @@ boundary: cradle-to-gate
 case: design
 year: 2026
 location: DE
-technology: "Two-stage catalytic CO2 methanation on nickel after the STORE&GO Falkenhagen demonstration: dry electrolytic hydrogen compressed to 1.53 MPa(a), CO2 let down from a 15.3 MPa dense-phase pipeline, mixed 4:1, preheated to 523 K, an oil-cooled honeycomb reactor at 623 K (92 % conversion), cooling to 283 K with water knock-out (the condensate degassed in an atmospheric tank), an electric preheater and an oil-cooled fixed-bed polishing reactor at 513 K to equilibrium (99.77 % hydrogen conversion overall), cooling and knock-out, two adsorption dryers and an injection compressor to 5.0 MPa(a); the reaction heat rejected through the thermal oil cooler at a site without a heat user"
+technology: "Two-stage catalytic CO2 methanation on nickel after the STORE&GO Falkenhagen demonstration: dry electrolytic hydrogen at 3.0 MPa(a) let down to 1.53 MPa(a) through a control valve (no feed compressor), CO2 let down from a 15.3 MPa dense-phase pipeline, mixed 4:1, preheated to 523 K, an oil-cooled honeycomb reactor at 623 K (92 % conversion), cooling to 283 K with water knock-out (the condensate degassed in an atmospheric tank), an electric preheater and an oil-cooled fixed-bed polishing reactor at 513 K to equilibrium (99.77 % hydrogen conversion overall), cooling and knock-out, two adsorption dryers and an injection compressor to 5.0 MPa(a); the reaction heat rejected through the thermal oil cooler at a site without a heat user"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 system_model: cutoff
 flows:
@@ -41,8 +41,8 @@ flows:
   - key: feed:POWER
     factor: desnz-ghg-2026:electricity-gb
     proxy: "UK grid electricity (DESNZ 2026) for the undecided site's grid (DE assumed); the Atlas build links the library's shared entry `electricity` (medium voltage, site country) instead (lca/mappings.yaml)"
-    source: "flowsheet energy streams W1 (hydrogen compressor), W2 (chiller, fans and pumps), W3 (electric preheater) and W4 (injection compressor): computed part by part in scripts/balance.py with ASSUMED efficiencies (41.8 kW for the methanation unit, against STORE&GO D5.9's 41 kW measured as built, Table 4-1) and 0.1 kWh/Nm3 for the injection (D5.9 Table 4-2), D-006, D-008"
-  - {key: product:AMBIENT, free: true, source: "heat rejected to air and cooling water by the hydrogen compressor's coolers (Q0), the product coolers (Q4, Q6), the thermal oil cooler (Q8) and the injection compressor's coolers (Q9), D-006 to D-009: no burden; Q8 is the heat a user at about 180 C could take (D-009)"}
+    source: "flowsheet energy streams W2 (chiller, fans and pumps), W3 (electric preheater) and W4 (injection compressor): computed part by part in scripts/balance.py with ASSUMED efficiencies (13.1 kW for the methanation unit, with no feed compressor since the hydrogen arrives at 3 MPa, D-012; STORE&GO D5.9 measured 41 kW as built with the mixed feed compressed, Table 4-1) and 0.1 kWh/Nm3 for the injection (D5.9 Table 4-2), D-006, D-008"
+  - {key: product:AMBIENT, free: true, source: "heat rejected to air and cooling water by the product coolers (Q4, Q6), the thermal oil cooler (Q8) and the injection compressor's coolers (Q9), D-006 to D-009: no burden; Q8 is the heat a user at about 180 C could take (D-009)"}
   # outputs
   - key: product:COND
     treatment: {kind: waste, route: "process condensate (the reaction water, degassed in the condensate tank; its dissolved gases are counted in product:VENT) to the site's wastewater treatment; its reuse as electrolyser feed water after polishing is an option not taken in this case (D-007)"}
