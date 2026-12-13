@@ -2923,6 +2923,100 @@ technosphere:
     source: >-
       p-Toluenesulfonic acid catalyst make-up of thf-1 (feed:PTSAF), by mass.
     notes: "not checked: no ecoinvent licence"
+  # --- Wave 8C: remaining feeds (#309) ------------------------------------------------------------
+  # Brine, crude glycerol, LNG, raw gas, syngas, potassium borate, the caesium tungstate catalyst, mineral salts and
+  # the phosphogypsum stack, each a screening proxy of the Wave 8C block of `proxies:` over existing entries, plus
+  # three elements of lci/open/feeds-w8c.yaml (Nuss and Eckelman 2014, CC BY 4.0). Every amount not read from a
+  # library dataset or a cited single figure is ASSUMED in the proxy that holds it.
+  tungsten:
+    activity: {name: "market for tungsten", reference_product: "tungsten", unit: kilogram, location: GLO}
+    open:
+      activity: tungsten
+      source: >-
+        The open profile (ADR 0052): the global production-weighted cradle-to-gate GWP of tungsten of Nuss and Eckelman 2014 Table S38, 12.6 kg CO2-eq per kg (CC BY 4.0), as fossil CO2, climate change only (lci/open/feeds-w8c.yaml, #309).
+    source: >-
+      Tungsten metal, the tungsten of the caesium tungstate catalyst proxy (methanethiol-1).
+    notes: "not checked: no ecoinvent licence"
+  boron:
+    activity: {name: "market for boric acid", reference_product: "boric acid", unit: kilogram, location: GLO}
+    open:
+      activity: boron
+      source: >-
+        The open profile (ADR 0052): the global cradle-to-gate GWP of boron of Nuss and Eckelman 2014 Table S38, 1.5 kg CO2-eq per kg (CC BY 4.0), read as per kg of contained boron (ASSUMED), as fossil CO2, climate change only (lci/open/feeds-w8c.yaml, #309).
+    source: >-
+      Boron as contained in boric acid or borax, counted by its boron. The kilogram of this entry is a kilogram of B; the
+      default build's boric acid market is per kg of acid (17.5 wt% B), so there it overstates the boron proxy
+      by a factor of about 5.7: ASSUMED acceptable for a screening estimate of a minor consumable.
+    notes: "not checked: no ecoinvent licence"
+  lithium:
+    activity: {name: "market for lithium", reference_product: "lithium", unit: kilogram, location: GLO}
+    open:
+      activity: lithium
+      source: >-
+        The open profile (ADR 0052): the global cradle-to-gate GWP of lithium of Nuss and Eckelman 2014 Table S38, 7.1 kg CO2-eq per kg (CC BY 4.0), as fossil CO2, climate change only (lci/open/feeds-w8c.yaml, #309). Used only as the ASSUMED stand-in of caesium.
+    source: >-
+      Lithium metal, the ASSUMED stand-in of the caesium of the caesium tungstate catalyst proxy (the paper has no caesium).
+    notes: "not checked: no ecoinvent licence"
+  potassium-borate:
+    proxy: potassium-borate
+    source: >-
+      Potassium borate, taken as potassium tetraborate K2B4O7 (adiponitrile-1 consumable:potassium-borate, make-up of
+      the electrolyte). No background activity is curated for it, so the screening proxy of the Wave 8C block of `proxies:`
+      stands for it (boron and potassium hydroxide at stoichiometry).
+  caesium-tungstate-catalyst:
+    proxy: caesium-tungstate-catalyst
+    source: >-
+      Caesium tungstate (25 wt% Cs2WO4) on alumina, the thiolation catalyst of methanethiol-1 (consumable:thiolation-catalyst).
+      No background activity is curated for it, so the screening proxy of the Wave 8C block of `proxies:` stands for it.
+  brine-bromine-wellfield:
+    proxy: brine-bromine-wellfield
+    source: >-
+      Bromide brine from a deep wellfield (bromine-1 feed:BRINE), counted by mass of the brine as pumped: the lifting power
+      only (Wave 8C proxy); the brine is a natural resource and is not an input row.
+  brine-iodine-wellfield:
+    proxy: brine-iodine-wellfield
+    source: >-
+      Iodide brine from a deep wellfield (iodine-1 feed:BRINE), counted by mass of the brine as pumped: the lifting power
+      only (Wave 8C proxy); the brine is a natural resource and is not an input row.
+  crude-glycerol-60:
+    proxy: crude-glycerol-60
+    source: >-
+      Crude glycerol of 59.8 wt% glycerol (glycerol-1 feed:CRUDE), counted by its glycerol from biodiesel-1's crude glycerol
+      (86.8 wt% glycerol, product:CGLY) with that process's allocation share (Wave 8C proxy).
+  lng-rundown:
+    proxy: lng-rundown
+    source: >-
+      LNG at the outlet of a liquefaction train (lng-terminal-1 feed:RUNDOWN), counted by mass: natural gas plus an
+      ASSUMED liquefaction fuel (Wave 8C proxy). The library has no liquefaction process.
+  natural-gas-raw:
+    proxy: natural-gas-raw
+    source: >-
+      Raw natural gas at the plant inlet (natural-gas-processing-1 feed:RAWGAS), counted by mass of the wet gas as the
+      open production and transport emissions of the supply chain (Wave 8C proxy; an upper bound, it may include
+      some processing).
+  synthesis-gas-methanol:
+    proxy: synthesis-gas-methanol
+    source: >-
+      Make-up synthesis gas of methanol-1 (feed:SYNGAS; 12.2 wt% H2, 53.6 CO, 29.4 CO2, 3.6 CH4, 1.2 N2), by an
+      oxygen-blown reforming of natural gas with steam (Wave 8C proxy). No library process makes this grade.
+  mineral-salts:
+    proxy: mineral-salts
+    source: >-
+      Mineral salts and trace metals of the fermentation medium (cyanocobalamin-1 feed:SALF), an ASSUMED half and half mix of
+      sodium chloride and sodium sulfate (Wave 8C proxy).
+  phosphogypsum-stack:
+    proxy: phosphogypsum-stack
+    treatment: true
+    source: >-
+      Phosphogypsum cake to a stack on land (phosphoric-acid-1 product:PG), a treatment activity: an engineered
+      stack taken as an inert-waste landfill plus the pumping of its slurry (Wave 8C proxy). Radon, fluoride and
+      leachate are not counted.
+  phosphogypsum-pond-water:
+    proxy: phosphogypsum-pond-water
+    treatment: true
+    source: >-
+      Condensates and scrubber liquor to the stack's pond water, recycled in a closed loop (phosphoric-acid-1 product:POND):
+      only the pumping of the loop is counted (Wave 8C proxy).
 # Library-level screening proxies, written into the Atlas database itself as ordinary activities
 # (code proxy:<id>) whose inputs link to the background like any other exchange. They exist where
 # a dataset counts a flow in a unit ecoinvent has no activity for. Every amount is ASSUMED and
@@ -3818,6 +3912,144 @@ proxies:
       - {use: acetic-acid-glacial, amount: 0.4901, source: "2 CH3COOH 120.1 / 245.1 kg per kg, the acetate as acetic acid"}
     source: >-
       Manganese acetate as the manganese metal and the acetic acid of the acetate; the neutralisation, crystallisation and the water of crystallisation are not counted.
+
+  # --- Wave 8C: remaining feeds (#309) ------------------------------------------------------------
+  # Screening proxies without a basis (ADR 0039: unit and component proxies whose ASSUMED amounts are stated in
+  # their inputs). Pumping figures follow the energy of lifting: g x head / pump efficiency.
+  potassium-borate:
+    name: "potassium borate, as K2B4O7, by boron and potassium hydroxide (Atlas screening proxy)"
+    reference_product: "potassium borate, estimated"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: boron, amount: 0.18526, source: "4 B 43.244 / K2B4O7 233.433 kg per kg (IUPAC 2021 atomic weights): the boron of the borax or boric acid the borate is made from, counted at the element's figure. ASSUMED K2B4O7 as the form of 'potassium borate' (the dataset names no formula)"}
+      - {use: potassium-hydroxide, amount: 0.48072, source: "2 KOH 112.211 / 233.433 kg per kg by 2 KOH + 4 H3BO3 -> K2B4O7 + 7 H2O, KOH counted as 100 %"}
+      - {use: electricity, amount: 0.05, source: "ASSUMED 0.05 kWh per kg for the dissolution, filtration and drying; no source"}
+    source: >-
+      Potassium tetraborate from boric acid (or borax) and potassium hydroxide at stoichiometry. Not counted: the
+      mining of the boron mineral beyond the element's figure, yield loss, water of crystallisation, packaging,
+      transport. The boron figure is Nuss and Eckelman 2014's (per kg B, ASSUMED reading). Screening.
+  caesium-tungstate-catalyst:
+    name: "caesium tungstate on alumina catalyst, 25 wt% Cs2WO4, by its components (Atlas screening proxy)"
+    reference_product: "caesium tungstate on alumina catalyst, estimated"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: tungsten, amount: 0.08948, source: "W 183.84 / Cs2WO4 513.646 = 0.35792 of 25 wt% (methanethiol-1 DESIGN.md, US 5,866,721 A, US 5,852,219 A: 15 to 40 wt%, 25 wt% named); IUPAC 2021 atomic weights"}
+      - {use: lithium, amount: 0.12937, source: "Cs 2 x 132.905 / 513.646 = 0.51748 of 25 wt%. ASSUMED the lithium figure of Nuss and Eckelman 2014 (7.1 kg CO2-eq per kg) as the stand-in of caesium, which the paper does not cover; caesium from pollucite is likely higher, so low"}
+      - {use: alumina-support, amount: 0.75, source: "the alumina support, the rest of the mass: 0.75 kg, counted as the library's alumina-1 by its Al2O3"}
+    source: >-
+      Caesium tungstate catalyst as its tungsten, a lithium stand-in for the caesium and the alumina support. Not counted:
+      the oxygen of the tungstate, the precursor salts, impregnation and calcination, packaging, transport; no recovered
+      metal is credited (cut-off). Screening, likely low by an unknown amount.
+  brine-bromine-wellfield:
+    name: "bromide brine from a deep wellfield, per kg, by the pumping power (Atlas screening proxy)"
+    reference_product: "bromide brine, at the plant fence"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: electricity, amount: 0.00545, source: "ASSUMED total dynamic head of 1000 m (Smackover-type wells of about 2 500 m; the pumped level stands well above the reservoir, plus friction and gathering pressure) and an ASSUMED pump and motor efficiency of 0.5: 9.81 m/s2 x 1000 m / 0.5 = 19.6 kJ per kg = 0.00545 kWh per kg. Own estimate, no source"}
+    source: >-
+      Lifting energy of a bromide brine wellfield, own physical estimate. The brine is a natural resource taken from the
+      formation (with its bromide and salt); it is not an input row, as the rock salt of the open sodium chloride estimate.
+      Not counted: wells, drilling, gathering pipeline, re-injection of the spent brine, and the methane or CO2 that
+      comes with some brines.
+  brine-iodine-wellfield:
+    name: "iodide brine from a deep wellfield, per kg, by the pumping power (Atlas screening proxy)"
+    reference_product: "iodide brine, at the plant fence"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: electricity, amount: 0.008175, source: "ASSUMED total dynamic head of 1500 m (production wells of 2000 to 4000 m, iodine-1 stream S1; the pumped level stands above the reservoir) and an ASSUMED efficiency of 0.5: 9.81 x 1500 / 0.5 = 29.4 kJ per kg = 0.008175 kWh per kg. Own estimate, no source"}
+    source: >-
+      Lifting energy of an iodide brine wellfield, own physical estimate. The brine, with its iodide, salt and water, is a
+      natural resource and not an input row. Not counted: degassing and de-oiling, gathering lines, wells, re-injection.
+  crude-glycerol-60:
+    name: "crude glycerol, 59.8 wt% glycerol, from biodiesel-1's crude glycerol, per kg (Atlas estimate proxy)"
+    reference_product: "crude glycerol, 60 wt%"
+    unit: kilogram
+    location: GLO
+    chemical: crude-glycerol
+    basis: non-mass
+    basis_reason: >-
+      The amount counts glycerol: the 59.8 wt% crude of the consumer holds 0.59841 kg glycerol per kg, taken from a richer
+      crude (86.8 wt%) by its glycerol content, so the linked mass (0.689 kg) is not 1 kg.
+    inputs:
+      - {dataset: {path: processes/biodiesel-1/lca/dataset.yaml, product: "product:CGLY"}, amount: 0.59841, content: {component: GLY, fraction: 0.868453584}, source: "glycerol-1 S1 holds 0.59841 kg glycerol per kg (its dataset's composition); biodiesel-1's product:CGLY (87 wt%, GLY 0.868454, S32) counted by its glycerol, so the build links 0.59841 / 0.868454 = 0.689 kg of it. The methanol, methoxide and fatty matter of S1 are not counted (the Thompson and He composition differs from biodiesel-1's); the allocation share of biodiesel-1 (shares: BD 0.8931, CGLY 0.1069, mass, D-011 there) applies to that crude glycerol"}
+    source: >-
+      Crude glycerol as the co-product of the library's biodiesel plant, allocated by that plant's own rule (cut-off; no credit
+      back to the biodiesel). biodiesel-1 is preliminary (its soybean oil is a gap), so this link carries that gap.
+  lng-rundown:
+    name: "LNG at the liquefaction train outlet, per kg, from natural gas and fuel gas (Atlas screening proxy)"
+    reference_product: "liquefied natural gas, by mass"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: natural-gas-m3, amount: 1.393728, source: "1 kg of gas per kg of LNG (1.393728 m3 per kg, as the natural-gas-kg proxy converts methane), taken as methane (the terminal's feed gas is mostly methane, lng-terminal-1 S-06); the open supply chain of the site's country counts production and transport"}
+      - {use: heat-natural-gas-furnace, amount: 4.5, source: "ASSUMED fuel gas of the liquefaction (gas-turbine compressor drives, the acid gas removal and dehydration): about 9 % of the LNG's energy, 13.9 kWh LHV per kg x 0.09 = 1.25 kWh = 4.5 MJ of fired heat per kg. No library or open source; plants differ (electric drives would use less)"}
+    source: >-
+      LNG as natural gas and an ASSUMED liquefaction fuel, the combustion CO2 included in the furnace entry. Not counted:
+      the acid gas CO2 vented, the flaring, the infrastructure. A screening estimate, to be replaced by a library
+      liquefaction plant.
+  natural-gas-raw:
+    name: "raw natural gas at the plant inlet, per kg, as supply-chain gas (Atlas screening proxy)"
+    reference_product: "natural gas, unprocessed, by mass"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: natural-gas-m3, amount: 1.393728, source: "1 kg per kg of raw gas (1.393728 m3 per kg, methane basis of the natural-gas-kg proxy). The open supply chain (lci/open/natural-gas-country.yaml: Climate TRACE production and transport emissions of the country, per m3 dry gas) is used for the wet raw gas; the water and heavy hydrocarbons are counted as gas. ASSUMED; it may contain the emissions of a gas plant of the country, which natural-gas-processing-1 models itself, so it is an upper bound (a possible double count of processing)"}
+    source: >-
+      Raw gas as the open natural gas supply chain per kg. A double count of processing cannot be excluded because the
+      emissions of the source are not split by process. The default build uses the market for high-pressure gas, which
+      includes processing: a larger overlap. Screening, an upper bound.
+  synthesis-gas-methanol:
+    name: "synthesis gas for methanol, H2 12 / CO 54 / CO2 29 wt%, from natural gas, steam and oxygen (Atlas screening proxy)"
+    reference_product: "synthesis gas, methanol grade, estimated"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: natural-gas-m3, amount: 0.62690, source: "carbon balance: the gas holds 19.137 mol CO + 6.676 mol CO2 + 2.225 mol CH4 per kg (methanol-1 S1 composition, registry molar masses) = 28.038 mol C, all from methane: 28.038 x 16.043 / 1000 = 0.4498 kg CH4 per kg of gas = 0.6269 m3 at 0.7175 kg/m3 (as natural-gas-kg), the unconverted methane included. ASSUMED natural gas as pure methane and a reformer fed with it"}
+      - {use: water, amount: 0.160291, source: "hydrogen balance: 8.898 mol H2O per kg of gas (the H atoms of 60.52 mol H2 and 2.225 mol CH4 exceed those of the methane by 17.8 mol H), 0.1603 kg as deionised water"}
+      - {use: oxygen, amount: 0.377431, source: "oxygen balance: the O of 19.137 mol CO and 6.676 mol CO2 (32.49 mol) less the water's 8.90 mol leaves 11.80 mol O2 = 0.3774 kg O2 per kg of gas, as the oxygen entry (asu-1 gaseous oxygen in the open build). ASSUMED an oxygen-blown (autothermal) reformer"}
+    source: >-
+      Oxygen-blown steam reforming of natural gas with the net reaction fixed by the make-up gas composition (a mass balance
+      of 0.9875 kg in per kg of gas, the rest N2 of the oxygen and the gas). The net heat of reaction is -0.27 MJ per kg
+      (exothermic, formation enthalpies CH4 -74.873, H2O(l) -285.83, CO -110.53, CO2 -393.51 kJ/mol), so no external heat is
+      counted. Not counted: compression to 2600 kPa(a), gas cooling, sulfur removal, heat losses, the catalyst, and the credit
+      of methanol-1's purge, which fuels the reformer (cut-off). Screening, likely low.
+  mineral-salts:
+    name: "mineral salts and trace metals of a fermentation medium, per kg (Atlas screening proxy)"
+    reference_product: "mineral salts mix, estimated"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: sodium-chloride, amount: 0.5, source: "ASSUMED 50 wt% chloride salts (sodium, potassium chlorides), as sodium chloride; cyanocobalamin-1 states the lump (1.5 g/L) as ash with no formula (D-004)"}
+      - {use: sodium-sulfate, amount: 0.5, source: "ASSUMED 50 wt% sulfate salts (magnesium, iron, zinc sulfates), as sodium sulfate; trace metals are grams per tonne and are not counted"}
+    source: >-
+      A screening mix of two common salts for the mineral lump of the medium; the composition is ASSUMED because the
+      dataset states only an ash lump. The burdens of the salts are small, so the choice changes little.
+  phosphogypsum-stack:
+    name: "phosphogypsum stack, per kg of wet cake, as an inert landfill plus slurry pumping (Atlas screening proxy)"
+    reference_product: "phosphogypsum, for stack disposal"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: inert-waste-landfill, amount: 1.0, source: "1 kg per kg of cake: an engineered gypsum stack is a land disposal of a mineral solid, as an inert-waste landfill (UK conversion factor of construction aggregates in landfill). ASSUMED; the cake is acidic and carries P2O5, fluoride, cadmium and radionuclides (phosphoric-acid-1 D-010), which the factor does not cover"}
+      - {use: electricity, amount: 0.003, source: "ASSUMED slurrying and pumping of the cake to the stack at about 4 kg of slurry per kg of cake (25 wt% solids), a total head of 150 m (lift and 5 km of pipeline friction) and an efficiency of 0.6: 4 x 9.81 x 150 / 0.6 = 9.8 kJ per kg = 0.0027 kWh, rounded to 0.003. Own estimate, no source"}
+    source: >-
+      Stacking of phosphogypsum, a treatment activity (production -1). Not counted: the radon and radionuclides, the
+      fluoride, the acid run-off and seepage, the long-term emissions, the land occupation, the closure of the stack; the
+      landfill factor is that of an inert waste.
+  phosphogypsum-pond-water:
+    name: "phosphogypsum stack pond water, recirculated, per kg (Atlas screening proxy)"
+    reference_product: "pond water, recirculated"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: electricity, amount: 0.0005, source: "ASSUMED return pumping of the pond water to the plant in a closed loop: 9.81 x 100 m (lift and friction) / 0.6 = 1.6 kJ per kg = 0.00045 kWh, rounded to 0.0005. Own estimate, no source"}
+    source: >-
+      The pond water is recycled in a closed loop (phosphoric-acid-1 D-010) and is not an effluent to a treatment plant, so
+      only the pumping is counted. Not counted: evaporation and seepage, the make-up, the lime treatment of a blow-down.
 
 # Flows the cut-off model leaves out of the producer's system (docs/system-model.md, "Wastes and
 # recyclables"): material sent to recycling leaves burden-free, the recycler carries the
