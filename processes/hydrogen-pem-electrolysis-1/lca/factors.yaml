@@ -1,0 +1,41 @@
+# The project's characterised factors. Schema: `cheme schema lca_factors`.
+#
+# Open sources only (DESIGN.md D-011, D-012; no licensed database data):
+# - the baseline's electricity: onshore wind under a power purchase agreement, the IPCC AR5 WGIII
+#   Annex III life cycle median (one cited value, the factor below);
+# - ember-2025: Ember Yearly Electricity Data, release of 2026-09-15, data year 2025, CC BY 4.0,
+#   life-cycle emissions intensity of gross generation (no T&D losses): the German grid of the
+#   scenario grid-de, which shows what the same plant's hydrogen weighs on grid power.
+# The plant's own emission (the vented hydrogen) has no climate-change factor in the packaged
+# method; it is counted in the inventory, not in the footprint (D-012). A flow these profiles do
+# not cover is a gap in the results, never 0.
+schema: cheme/lca/v1
+kind: lca_factors
+include: [ember-2025]
+categories:
+  # elementary: the packaged method that characterises the plant's own emissions (mapped
+  # elementary: {compartment, origin} in lca/lca.yaml) in this category, by CAS number
+  - {id: climate-change, title: Climate change, unit: kg CO2-eq, method: "GWP100", elementary: ipcc2021-gwp100}
+sources:
+  - id: ipcc-ar5-annex-iii
+    title: "IPCC AR5 WGIII (2014), Annex III Technology-specific cost and performance parameters, Table A.III.2 (life cycle emissions of electricity supply technologies)"
+    provider: Intergovernmental Panel on Climate Change, Working Group III
+    version: Fifth Assessment Report, 2014
+    url: https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf
+    licence: "cited-facts: one single life cycle median used as a fact with its table cited; no table copied (as in the library's lci/open/sources/electricity-factors.yaml; IPCC's reuse terms were not readable automatically, library #1758)"
+    publication: public
+    geography: GLO
+    year: 2014
+    method: "life cycle (cradle to grave) emissions per kWh generated, harmonised literature review, GWP100 of AR5; onshore wind median 11 g CO2eq/kWh, range 7.0-56"
+factors:
+  - id: electricity-wind-onshore
+    title: Electricity from onshore wind, per kWh generated (life cycle median)
+    unit: kWh
+    values: {climate-change: 0.011}
+    status: PUBLISHED
+    basis: "IPCC AR5 WGIII Annex III Table A.III.2: wind onshore, life cycle median 11 g CO2eq per kWh (7.0-56); the value the library's open background gives the same supply (lci/open/electricity-renewable.yaml)"
+    validity: "a wind farm under a power purchase agreement at the plant's connection: no grid loss, no storage or backup supply; any site (a global median)"
+    source: "IPCC AR5 WGIII (2014) Annex III, Table A.III.2, wind onshore, median"
+    source_id: ipcc-ar5-annex-iii
+    year: 2014
+    location: GLO

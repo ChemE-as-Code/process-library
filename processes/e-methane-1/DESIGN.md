@@ -349,6 +349,16 @@ alkaline plant that it calls inefficient, 63.7 % HHV).
 Assumptions: start-up flaring, fugitive methane and the dryers' regeneration are excluded and
 listed in lca.yaml; no construction phase.
 
+Revised 2026-12-13 (issue #117): the Atlas build links the hydrogen to the library's new
+producer hydrogen-pem-electrolysis-1 (PEM water electrolysis on onshore wind, 57.3 kWh and
+0.63 kg CO2-eq per kg of hydrogen in its own screening; lca/mappings.yaml), so it is no longer a
+gap of the Atlas database; core's study here still names no background for it, so the 0.26 above
+is unchanged. With that producer the hydrogen adds about 0.32 kg CO2-eq per kg of SNG (0.5024 x
+0.630). The producer delivers at 3000 kPa(a), while this design takes the hydrogen at 120 kPa(a)
+from an atmospheric alkaline electrolyser (D-003) and compresses it in K-101 (28.1 kW, 0.78 kWh
+per kg of SNG): the link lets the pressure down and keeps K-101, which overstates the
+electricity; taking the hydrogen at pressure and dropping K-101 is open.
+
 ## Core limits
 
 - **L-1** No kinetic model of the honeycomb reactor: R-101 is a conversion step at the measured
@@ -370,5 +380,5 @@ listed in lca.yaml; no construction phase.
   isotherms), its regeneration heat and gas are not counted.
 - **L-6** Steady state at one load point: no start-up (hydrogen circulation, flaring), no part
   load or load changes, which SRC-1 tested at 40-100 %; fugitive emissions not estimated.
-- **L-7** The electrolyser and the CO2 capture are outside the boundary; core's cell model
-  (`process/cells.yaml`) could model an electrolyser in a later entry or case.
+- **L-7** The electrolyser and the CO2 capture are outside the boundary; the electrolyser is the
+  library entry hydrogen-pem-electrolysis-1 (core's cell model), linked in the Atlas build (D-011).

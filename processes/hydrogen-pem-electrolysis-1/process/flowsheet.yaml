@@ -1,0 +1,416 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Hydrogen by PEM water electrolysis: 100 differential-pressure stacks (28 000 cells of 1000 cm2
+# at 2 A/cm2 and 1.996 V, 80 C), the cathode at 3.1 MPa so the hydrogen leaves at 30 bar without
+# a compressor, the anode near ambient pressure; the system configuration of Wang, Star and
+# Ahluwalia (2023, SRC-1) with the lifetime-average voltage of the US DOE's 2022 status stack
+# (SRC-2); oxygen vented (DESIGN.md D-001 to D-010).
+# Where the values come from:
+# - the make-up water (S1), the stacks' outlets (S5, S6), the temperatures of the tank, the
+#   low-pressure separator and the deoxo bed, every duty and every electricity stream come from
+#   scripts/balance.py, given as `assumed` with the script's path; its inputs are sourced (SRC-1,
+#   SRC-2, IAPWS-95) or ASSUMED;
+# - the DC power W0 is the Faraday balance of process/cells.yaml (`cheme process cell`: 28 000 x
+#   2000 A x 1.996 V), which the script reproduces;
+# - the water tank (mixer), the separators (component separators with the script's recoveries)
+#   and the deoxo bed (conversion reactor, 99 % of the O2) are calculated by `cheme process
+#   propagate --fill`;
+# - temperatures and pressures are the sources' (SRC-1 Table 1 and sections 4.1 to 4.3) or design
+#   choices (ASSUMED, D-005 to D-008).
+schema: cheme/process/v1
+kind: flowsheet
+title: Hydrogen by PEM water electrolysis (100 stacks, 111.8 MW DC, 2071 kg/h H2 at 3.0 MPa)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  normal_conditions: {temperature: 273.15, pressure: 101.325, basis: ideal_gas}
+cases:
+  - {id: design, description: "Design case: 28 000 cells at 2 A/cm2 and the lifetime-average 1.996 V (SRC-2), 80 C, cathode 3.1 MPa, 8000 h/a (D-002 to D-004)", default: true}
+# balances: |in - out| <= abs + rel * max(in, out), kg/h. abs 0.5 kg/h: propagate writes flows to
+# six significant digits, about 0.5 kg/h on the 131 t/h of recovered water (3 ppm of the stacks'
+# water), which a component balance of a block (the 17 kg/h of crossover O2) would otherwise see
+tolerance: {abs: 0.5, rel: 0.001}
+
+feeds:
+  - {id: DMW, title: "Demineralised water (demineralised-water-1, 5 bar(a))", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power (AC, onshore wind under a power purchase agreement)
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: t101, direction: out, kind: energy}
+      - {id: h101, direction: out, kind: energy}
+      - {id: v105, direction: out, kind: energy}
+      - {id: v103, direction: out, kind: energy}
+      - {id: a201, direction: out, kind: energy}
+products:
+  - {id: H2, title: "Hydrogen, dry, 99.999 mol%, 3000 kPa(a)", category: product, ports: [{id: in, direction: in}]}
+  - {id: VENTO2, title: "Oxygen vented to atmosphere (with the crossover hydrogen and water vapour)", category: emission, ports: [{id: in, direction: in}]}
+  - {id: VENTH2, title: "Hydrogen released from the recovered water at the low-pressure separator", category: emission, ports: [{id: in, direction: in}]}
+  - id: AMBIENT
+    title: Heat rejected to air (rectifier losses, radiator, oxygen cooler, chiller, TSA regeneration)
+    category: utility
+    utility: {kind: air_cooling}
+    ports:
+      - {id: t101, direction: in, kind: energy}
+      - {id: h101, direction: in, kind: energy}
+      - {id: v105, direction: in, kind: energy}
+      - {id: v103, direction: in, kind: energy}
+      - {id: a201, direction: in, kind: energy}
+
+blocks:
+  - id: PWR
+    title: Power conversion (transformer-rectifiers)
+    class: ProcessStep
+    ports:
+      - {id: ac, direction: in, kind: energy}
+      - {id: dc, direction: out, kind: energy}
+      - {id: loss, direction: out, kind: energy}
+  - id: ELY
+    title: PEM stacks and anode water loop (water tank, circulation pump, radiator)
+    class: ReactingChemicals
+    ports:
+      - {id: dmw, direction: in}
+      - {id: o2c, direction: in}
+      - {id: lphs, direction: in}
+      - {id: tsa, direction: in}
+      - {id: dc, direction: in, kind: energy}
+      - {id: cath, direction: out}
+      - {id: an, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: heat, direction: out, kind: energy}
+  - id: OXY
+    title: Oxygen cooling and venting
+    class: Separating
+    ports:
+      - {id: in, direction: in}
+      - {id: vent, direction: out}
+      - {id: cond, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: cool, direction: out, kind: energy}
+  - id: HYD
+    title: Hydrogen processing (water separators, chiller, deoxo, TSA dryer)
+    class: Separating
+    ports:
+      - {id: in, direction: in}
+      - {id: h2, direction: out}
+      - {id: vent, direction: out}
+      - {id: water, direction: out}
+      - {id: tsa, direction: out}
+      - {id: power1, direction: in, kind: energy}
+      - {id: power2, direction: in, kind: energy}
+      - {id: cool1, direction: out, kind: energy}
+      - {id: cool2, direction: out, kind: energy}
+
+steps:
+  # PWR (D-005)
+  - id: T101
+    block: PWR
+    title: Transformer-rectifiers (AC to DC, 95 %)
+    class: ProcessStep
+    links: [{target: equipment, ref: T-101}]
+    ports:
+      - {id: ac, direction: in, kind: energy, delegates: ac}
+      - {id: dc, direction: out, kind: energy, delegates: dc}
+      - {id: loss, direction: out, kind: energy, delegates: loss}
+  # ELY (D-003 to D-005, D-009)
+  - id: M101
+    block: ELY
+    title: Water tank of the anode loop (make-up and recovered water)
+    class: Mixing
+    links: [{target: equipment, ref: T-102}]
+    ports:
+      - {id: mk, direction: in, delegates: dmw}
+      - {id: o2c, direction: in, delegates: o2c}
+      - {id: lphs, direction: in, delegates: lphs}
+      - {id: tsa, direction: in, delegates: tsa}
+      - {id: out, direction: out}
+  - id: X101
+    block: ELY
+    title: PEM electrolysis stacks (100 x 280 cells)
+    class: ReactingChemicals
+    reactions: [WS]
+    links: [{target: equipment, ref: X-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: dc, direction: in, kind: energy, delegates: dc}
+      - {id: cath, direction: out, delegates: cath}
+      - {id: an, direction: out, delegates: an}
+      - {id: heat, direction: out, kind: energy}
+  - id: H101
+    block: ELY
+    title: Anode water loop (circulation pump, air-cooled radiator)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: P-101}, {target: equipment, ref: E-101}]
+    ports:
+      - {id: stack, direction: in, kind: energy}
+      - {id: power, direction: in, kind: energy, delegates: power}
+      - {id: out, direction: out, kind: energy, delegates: heat}
+  # OXY (D-005, D-010)
+  - id: V105
+    block: OXY
+    title: Oxygen cooler and knock-out (air-cooled, 40 C), vent stack
+    class: Separating
+    links: [{target: equipment, ref: E-102}, {target: equipment, ref: V-105}]
+    recovery:
+      outlets:
+        gas: {H2: 1.0, O2: 1.0, H2O: 0.09986}
+      provenance: assumed
+      source: "scripts/balance.py: the gas leaves saturated with water at 313.15 K and 105 kPa(a) (IAPWS-95, Raoult/Dalton); the condensate returns to the water tank (D-005)"
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: gas, direction: out, delegates: vent}
+      - {id: cond, direction: out, delegates: cond}
+      - {id: power, direction: in, kind: energy, delegates: power}
+      - {id: cool, direction: out, kind: energy, delegates: cool}
+  # HYD (D-006 to D-008)
+  - id: V102
+    block: HYD
+    title: High-pressure water separator (80 C)
+    class: Separating
+    links: [{target: equipment, ref: V-102}]
+    recovery:
+      outlets:
+        gas: {H2: 0.997, O2: 1.0, H2O: 0.002207454}
+      provenance: assumed
+      source: "scripts/balance.py: 0.3 % of the hydrogen leaves dissolved in the recovered water (SRC-1 section 4.6); the gas leaves saturated with water at 353.15 K and 3080 kPa(a) (IAPWS-95) (D-007)"
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out}
+  - id: V103
+    block: HYD
+    title: Hydrogen chiller and knock-out (30 C)
+    class: Separating
+    links: [{target: equipment, ref: E-103}, {target: equipment, ref: V-103}]
+    recovery:
+      outlets:
+        gas: {H2: 1.0, O2: 1.0, H2O: 0.089184}
+      provenance: assumed
+      source: "scripts/balance.py: the gas leaves saturated with water at 303.15 K and 3050 kPa(a) (IAPWS-95); chilled below 30 C as in SRC-1 section 4.3 (D-007)"
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: cond, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power1}
+      - {id: cool, direction: out, kind: energy, delegates: cool1}
+  - id: V104
+    block: HYD
+    title: Low-pressure hydrogen separator (recovered water degassed at 120 kPa(a))
+    class: Separating
+    links: [{target: equipment, ref: V-104}]
+    recovery:
+      outlets:
+        vent: {H2: 1.0, O2: 1.0, H2O: 0.0002728}
+      provenance: assumed
+      source: "scripts/balance.py: adiabatic flash at 120 kPa(a); the dissolved hydrogen is vented (SRC-1 section 4.3) with the water vapour that saturates it at the flash temperature (D-007)"
+    ports:
+      - {id: l1, direction: in}
+      - {id: l2, direction: in}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: water, direction: out, delegates: water}
+  - id: R201
+    block: HYD
+    title: Deoxo bed (palladium catalyst, adiabatic)
+    class: ReactingChemicals
+    reactions: [DEOXO]
+    reactor: conversion
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: A201
+    block: HYD
+    title: TSA dryer (two beds, closed regeneration loop with heater, blower and chiller)
+    class: Adsorbing
+    links: [{target: equipment, ref: A-201}]
+    recovery:
+      outlets:
+        out: {H2: 1.0, O2: 1.0, H2O: 0.0}
+      provenance: assumed
+      source: "D-008: the water removed to a dew point below the product specification (a few ppm, not counted); regenerated with 20 % of the dry hydrogen in a closed loop (SRC-1 section 4.3), its condensate returned to the water tank"
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: h2}
+      - {id: water, direction: out, delegates: tsa}
+      - {id: power, direction: in, kind: energy, delegates: power2}
+      - {id: cool, direction: out, kind: energy, delegates: cool2}
+
+streams:
+  # feed and the anode loop (scripts/balance.py; D-003, D-004, D-009)
+  - {id: S1, title: Demineralised water make-up, from: DMW.out, to: M101.mk, template: water, state: {design: {temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: demineralised-water-1's product (D-009)"}, pressure: {value: 500.0, provenance: assumed, source: "D-009: demineralised-water-1 delivers at 5 bar(a)"}, flow: {value: 19363.3511, basis: mass, provenance: assumed, source: "scripts/balance.py: the water the stacks take less the water returned (O2 knock-out, low-pressure separator, TSA), D-009"}, composition: {basis: mole_fraction, values: {H2O: 1.0, H2: 0.0, O2: 0.0}, provenance: assumed, source: "scripts/balance.py: demineralised water (D-009)"}}}}
+  - id: S4
+    title: Water to the stacks
+    from: M101.out
+    to: X101.in
+    template: water
+    state:
+      design:
+        temperature: {value: 344.51, provenance: assumed, source: "scripts/balance.py: the adiabatic mixture of the make-up and the returned water (D-005)"}
+        pressure: {value: 300.0, provenance: assumed, source: "D-005: the circulation pump's discharge"}
+        flow: {value: 156978.0, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S8 S16 S19', fingerprint: 5075f7779dc2a409}
+        composition: {basis: mole_fraction, values: {H2O: 1.0, H2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S8 S16 S19', fingerprint: 99dc81cffae6b72f}
+  - id: S5
+    title: Cathode outlet (hydrogen with dragged water)
+    from: X101.cath
+    to: V102.in
+    template: water
+    state:
+      design:
+        temperature: {value: 353.15, provenance: given, source: "SRC-1 Table 1: 80 degC"}
+        pressure: {value: 3100.0, provenance: given, source: "SRC-1 section 4.6: cathode at 3.10 MPa"}
+        phase: {value: two-phase, provenance: assumed, source: "scripts/balance.py: hydrogen saturated with water vapour and the liquid water dragged through the membrane (D-007)"}
+        flow: {value: 133336.517, basis: mass, provenance: assumed, source: "scripts/balance.py: the cathode's hydrogen (Faraday, less the 1.3 % that crosses the membrane, SRC-1 section 4.6), the crossover O2 (ASSUMED 0.1 % of the O2 formed), water vapour at saturation (IAPWS-95) and the liquid dragged water that dissolves 0.3 % of the hydrogen (SRC-1 section 4.6), D-004, D-007"}
+        composition: {basis: mole_fraction, values: {H2: 0.123982926, O2: 6.2196e-05, H2O: 0.875954879}, provenance: assumed, source: "scripts/balance.py (D-004, D-007)"}
+  - id: S6
+    title: Anode gas (oxygen with the crossover hydrogen, saturated)
+    from: X101.an
+    to: V105.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 353.15, provenance: given, source: "SRC-1 Table 1: 80 degC"}
+        pressure: {value: 110.0, provenance: assumed, source: "D-005: the anode near ambient pressure (SRC-1 section 4.2)"}
+        flow: {value: 23641.2596, basis: mass, provenance: assumed, source: "scripts/balance.py: the O2 formed less 0.1 % to the cathode (ASSUMED), a quarter (ASSUMED) of the 1.3 % of the H2 that crosses the membrane (SRC-1 section 4.6), the rest oxidised to water in the membrane's recombination layer, saturated with water at 353.15 K and 110 kPa(a) (IAPWS-95), D-004, D-005"}
+        composition: {basis: mole_fraction, values: {H2: 0.003713984, O2: 0.565245343, H2O: 0.431040673}, provenance: assumed, source: "scripts/balance.py (D-004, D-005)"}
+  # oxygen (D-005, D-010)
+  - id: S7
+    title: Oxygen vent
+    from: V105.gas
+    to: VENTO2.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: air cooler to 40 C (ASSUMED)"}
+        pressure: {value: 105.0, provenance: assumed, source: D-005}
+        flow: {value: 17251.2, provenance: calculated, source: 'cheme process propagate: separator V105 from S6', fingerprint: 49798b616c6be9de}
+        composition: {basis: mole_fraction, values: {H2: 0.00606857, O2: 0.923599, H2O: 0.0703325}, provenance: calculated, source: 'cheme process propagate: separator V105 from S6', fingerprint: 49798b616c6be9de}
+  - id: S8
+    title: Oxygen cooler condensate to the water tank
+    from: V105.cond
+    to: M101.o2c
+    template: water
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: D-005}
+        pressure: {value: 105.0, provenance: assumed, source: D-005}
+        flow: {value: 6390.06, provenance: calculated, source: 'cheme process propagate: separator V105 from S6', fingerprint: 49798b616c6be9de}
+        composition: {basis: mole_fraction, values: {H2: 0.0, O2: 0.0, H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: separator V105 from S6', fingerprint: 49798b616c6be9de}
+  # hydrogen (D-006 to D-008)
+  - id: S9
+    title: Hydrogen from the high-pressure water separator
+    from: V102.gas
+    to: V103.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: D-007}
+        pressure: {value: 3080.0, provenance: assumed, source: "D-007: pressure drops ASSUMED"}
+        flow: {value: 2378.69, provenance: calculated, source: 'cheme process propagate: separator V102 from S5', fingerprint: 9f8b66c991cb1434}
+        composition: {basis: mole_fraction, values: {H2O: 0.0153943, H2: 0.984111, O2: 0.000495164}, provenance: calculated, source: 'cheme process propagate: separator V102 from S5', fingerprint: 9f8b66c991cb1434}
+  - id: S10
+    title: Recovered water with dissolved hydrogen
+    from: V102.liq
+    to: V104.l1
+    template: water
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: D-007}
+        pressure: {value: 3080.0, provenance: assumed, source: D-007}
+        flow: {value: 130958.0, provenance: calculated, source: 'cheme process propagate: separator V102 from S5', fingerprint: 9f8b66c991cb1434}
+        composition: {basis: mole_fraction, values: {H2O: 0.999575, H2: 0.000425379, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V102 from S5', fingerprint: 9f8b66c991cb1434}
+  - id: S12
+    title: Chilled hydrogen to the deoxo bed
+    from: V103.gas
+    to: R201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 303.15, provenance: given, source: "SRC-1 section 4.3: cooled below 30 C in a chiller"}
+        pressure: {value: 3050.0, provenance: assumed, source: D-007}
+        flow: {value: 2114.82, provenance: calculated, source: 'cheme process propagate: separator V103 from S9', fingerprint: 5a4ca756124908e8}
+        composition: {basis: mole_fraction, values: {H2: 0.998105, O2: 0.000502205, H2O: 0.00139245}, provenance: calculated, source: 'cheme process propagate: separator V103 from S9', fingerprint: 5a4ca756124908e8}
+  - id: S13
+    title: Chiller condensate
+    from: V103.cond
+    to: V104.l2
+    template: water
+    state:
+      design:
+        temperature: {value: 303.15, provenance: given, source: "SRC-1 section 4.3"}
+        pressure: {value: 3050.0, provenance: assumed, source: D-007}
+        flow: {value: 263.871, provenance: calculated, source: 'cheme process propagate: separator V103 from S9', fingerprint: 5a4ca756124908e8}
+        composition: {basis: mole_fraction, values: {H2: 0.0, O2: 0.0, H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: separator V103 from S9', fingerprint: 5a4ca756124908e8}
+  - id: S15
+    title: Hydrogen vent of the low-pressure separator
+    from: V104.vent
+    to: VENTH2.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 352.9, provenance: assumed, source: "scripts/balance.py: adiabatic flash of the recovered water and condensate at 120 kPa(a) (D-007)"}
+        pressure: {value: 120.0, provenance: assumed, source: D-007}
+        flow: {value: 42.0316, provenance: calculated, source: 'cheme process propagate: separator V104 from S10 S13', fingerprint: 950ca03b9d243d72}
+        composition: {basis: mole_fraction, values: {H2O: 0.391109, H2: 0.608891, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V104 from S10 S13', fingerprint: 950ca03b9d243d72}
+  - id: S16
+    title: Degassed water to the water tank
+    from: V104.water
+    to: M101.lphs
+    template: water
+    state:
+      design:
+        temperature: {value: 352.9, provenance: assumed, source: "scripts/balance.py: adiabatic flash at 120 kPa(a) (D-007)"}
+        pressure: {value: 120.0, provenance: assumed, source: D-007}
+        flow: {value: 131180.0, provenance: calculated, source: 'cheme process propagate: separator V104 from S10 S13', fingerprint: 950ca03b9d243d72}
+        composition: {basis: mole_fraction, values: {H2O: 1.0, H2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V104 from S10 S13', fingerprint: 950ca03b9d243d72}
+  - id: S17
+    title: Hydrogen after the deoxo bed
+    from: R201.out
+    to: A201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 311.48, provenance: assumed, source: "scripts/balance.py: adiabatic temperature of the deoxo bed's outlet (D-006)"}
+        pressure: {value: 3030.0, provenance: assumed, source: D-006}
+        flow: {value: 2114.82, provenance: calculated, source: 'cheme process propagate: reactor R201 from S12', fingerprint: c189330503453dff}
+        composition: {basis: mole_fraction, values: {H2: 0.997607, O2: 5.02455e-06, H2O: 0.002388}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S12', fingerprint: dd7b2a5dc02ffb2b}
+  - id: S19
+    title: TSA regeneration condensate to the water tank
+    from: A201.water
+    to: M101.tsa
+    template: water
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-008: condensed in the regeneration loop's chiller at 30 C (SRC-1 section 4.3)"}
+        pressure: {value: 120.0, provenance: assumed, source: D-008}
+        flow: {value: 44.2881, provenance: calculated, source: 'cheme process propagate: separator A201 from S17', fingerprint: 1d30f5ef6d1c2f4d}
+        composition: {basis: mole_fraction, values: {H2: 0.0, O2: 0.0, H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: separator A201 from S17', fingerprint: 1d30f5ef6d1c2f4d}
+  - id: S18
+    title: Hydrogen product
+    from: A201.out
+    to: H2.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 311.48, provenance: assumed, source: "scripts/balance.py: the deoxo bed's outlet temperature, the dryer's heat of adsorption neglected (D-008)"}
+        pressure: {value: 3000.0, provenance: given, source: "SRC-1 Table 1 and SRC-2 footnote f: 30 bar outlet (D-002)"}
+        flow: {value: 2070.53, provenance: calculated, source: 'cheme process propagate: separator A201 from S17', fingerprint: 1d30f5ef6d1c2f4d}
+        composition: {basis: mole_fraction, values: {H2: 0.999995, O2: 5.03658e-06, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator A201 from S17', fingerprint: 1d30f5ef6d1c2f4d}
+  # energy (scripts/balance.py; W0 also process/cells.yaml)
+  - {id: W1, title: AC power to the transformer-rectifiers, kind: energy, from: POWER.t101, to: T101.ac, state: {design: {duty: {value: 117658.95, provenance: assumed, source: "scripts/balance.py: W0 / 0.95, the transformer-rectifier efficiency at rated power (SRC-1 Eq. 15), D-005"}}}}
+  - {id: W0, title: DC power to the stacks, kind: energy, from: T101.dc, to: X101.dc, state: {design: {duty: {value: 111776.0, provenance: assumed, source: "scripts/balance.py: 28 000 cells x 2000 A x 1.996 V (D-003, D-004); = cheme process cell"}}}}
+  - {id: Q1, title: Transformer-rectifier losses, kind: energy, from: T101.loss, to: AMBIENT.t101, state: {design: {duty: {value: 5882.95, provenance: assumed, source: "scripts/balance.py: W1 - W0 (D-005)"}}}}
+  - {id: Q2, title: Stack heat to the anode water loop, kind: energy, from: X101.heat, to: H101.stack, state: {design: {duty: {value: 23808.91, provenance: assumed, source: "scripts/balance.py: W0 less the enthalpy the cathode and anode outlets carry above the water fed (ideal-gas H2, O2 and vapour, process/materials.yaml; liquid water from its CODATA formation enthalpy and 75.3 J/(mol K)), D-005"}}}}
+  - {id: W2, title: Anode loop pump and radiator fans, kind: energy, from: POWER.h101, to: H101.power, state: {design: {duty: {value: 631.95, provenance: assumed, source: "scripts/balance.py: the circulation pump (183 x the water consumed, SRC-1 Table 1; 300 kPa head and efficiency 0.75 ASSUMED) and the radiator's fans (0.01 kW per kW rejected, ASSUMED), D-005"}}}}
+  - {id: Q3, title: Heat rejected by the radiator, kind: energy, from: H101.out, to: AMBIENT.h101, state: {design: {duty: {value: 24440.86, provenance: assumed, source: "scripts/balance.py: Q2 + W2 (D-005)"}}}}
+  - {id: W3, title: Oxygen cooler fans, kind: energy, from: POWER.v105, to: V105.power, state: {design: {duty: {value: 45.93, provenance: assumed, source: "scripts/balance.py: 0.01 kW per kW rejected (ASSUMED), D-005"}}}}
+  - {id: Q4, title: Heat of the oxygen cooler, kind: energy, from: V105.cool, to: AMBIENT.v105, state: {design: {duty: {value: 4639.17, provenance: assumed, source: "scripts/balance.py: the anode gas from 353.15 to 313.15 K with the heat of condensation of its water (ideal gas, liquid water at constant heat capacity), plus W3 (D-005)"}}}}
+  - {id: W4, title: Hydrogen chiller power, kind: energy, from: POWER.v103, to: V103.power, state: {design: {duty: {value: 150.0, provenance: assumed, source: "scripts/balance.py: the cooling duty over a COP of 4.0 (ASSUMED), D-007"}}}}
+  - {id: Q5, title: Heat rejected by the hydrogen chiller, kind: energy, from: V103.cool, to: AMBIENT.v103, state: {design: {duty: {value: 750.0, provenance: assumed, source: "scripts/balance.py: the hydrogen from 353.15 to 303.15 K with the heat of condensation of its water, plus W4 (D-007)"}}}}
+  - {id: W5, title: "TSA regeneration heater, blower and chiller", kind: energy, from: POWER.a201, to: A201.power, state: {design: {duty: {value: 183.07, provenance: assumed, source: "scripts/balance.py: 20 % of the dry hydrogen heated from 303.15 to 473.15 K (SRC-1 section 4.3) half of the time (ASSUMED), a blower of 41.4 kPa (6 psi, SRC-1) at efficiency 0.6 (ASSUMED), the regeneration chiller at a COP of 4.0 (ASSUMED), D-008"}}}}
+  - {id: Q7, title: Heat rejected by the TSA regeneration loop, kind: energy, from: A201.cool, to: AMBIENT.a201, state: {design: {duty: {value: 183.07, provenance: assumed, source: "scripts/balance.py: the closed loop's heater, blower and chiller power, rejected by the chiller (D-008)"}}}}
+layout: {bfd: {}, pfd: {}}

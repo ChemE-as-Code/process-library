@@ -8,7 +8,8 @@ summary: >-
   Power-to-gas after the STORE&GO Falkenhagen demonstration: electrolytic hydrogen and pipeline
   CO2 (4:1) react on nickel in an oil-cooled honeycomb reactor (92 %) and a polishing bed to
   equilibrium; the gas is dried and injected into the grid. Concept stage, 50.8 Nm3/h SNG of
-  98.99 mol% methane, preliminary LCI with the hydrogen an open gap.
+  98.99 mol% methane, preliminary LCI with the hydrogen linked to PEM electrolysis in the
+  Atlas build.
 description: |
   9.0045 kmol/h (200 Nm3/h) of dry hydrogen from an electrolysis plant, compressed in two
   intercooled stages from 120 to 1530 kPa(a), and 2.2511 kmol/h of CO2 (H2/CO2 = 4), let down
@@ -38,8 +39,9 @@ description: |
   for the knock-outs, the dryer and the condensate tank, mixers and pass-through steps
   (DESIGN.md D-004, D-005, D-007, L-1, L-2). The screening carbon footprint is 0.26 kg CO2-eq
   per kg of SNG: the plant's electricity (UK grid factor as a proxy) and the methane and CO2
-  released from the condensate; the electrolytic hydrogen, about 31 kWh of electrolyser power
-  per kg of SNG at the demonstration's efficiency, is an open gap, so the result is far from a
+  released from the condensate; the electrolytic hydrogen, about 29 kWh of electrolyser power
+  per kg of SNG, is not in that figure: the Atlas build links it to hydrogen-pem-electrolysis-1
+  (PEM on onshore wind, about 0.32 kg CO2-eq per kg of SNG more), so the figure is far from a
   complete footprint. The CO2 links to carbon-capture-1 in the Atlas build; its carbon is
   fossil. See DESIGN.md for every assumption.
 families: [synthetic-fuels]
@@ -74,7 +76,7 @@ validation:
     vol-%); its methanation unit's electricity, 0.82 kWh/Nm3, compares with 0.8 measured as
     built (the mixed feed compressed) and 0.7 for a changed compressor configuration. Not
     modelled: kinetics and hot spots, carbon deposition, start-up and part load, the dryers'
-    regeneration. Preliminary gate-to-gate LCI: the hydrogen an open gap, the CO2 linked to
+    regeneration. Preliminary gate-to-gate LCI: the hydrogen linked to hydrogen-pem-electrolysis-1, the CO2 linked to
     carbon-capture-1 in the Atlas build, electricity linked to the shared entry; screening
     carbon footprint 0.26 kg CO2-eq/kg from the plant's electricity and the gases released from
     the condensate. cheme maturity reaches no level (assumed feeds and separations); the claim
@@ -82,7 +84,7 @@ validation:
     reviewed. Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: hydrogen, role: feedstock, note: "feed:H2: dry electrolytic hydrogen, 0.5024 kg/kg SNG (200 Nm3/h) at 120 kPa(a); supplier not chosen, an open gap: no library electrolysis entry (hydrogen-1 is SMR), lca/mappings.yaml"}
+    - {chemical: hydrogen, role: feedstock, note: "feed:H2: dry electrolytic hydrogen, 0.5024 kg/kg SNG (200 Nm3/h) at 120 kPa(a); linked in the Atlas build to hydrogen-pem-electrolysis-1 (PEM water electrolysis on onshore wind, delivered at 3000 kPa(a) and let down), lca/mappings.yaml; hydrogen-1 (SMR) is the wrong supply"}
     - {chemical: carbon-dioxide/dense-153bara-99.95, role: feedstock, inventory_key: "feed:CO2", note: "Dense-phase CO2, 99.95 mol% with 500 ppm water, 15.3 MPa, from carbon-capture-1 (linked in lca/mappings.yaml), 2.743 kg/kg SNG; captured CO2 of fossil carbon (an ammonia plant's stripper vent)"}
   outputs:
     - {chemical: methane/synthetic-natural-gas, role: main-product, inventory_key: "product:SNG", note: "Synthetic natural gas, 98.99 mol% CH4, 0.93 mol% H2, 0.08 mol% CO2, dry, 5000 kPa(a), to the transport grid; 36.13 kg/h, 50.82 Nm3/h, 0.9965 kg CH4 and 50.0 MJ LHV per kg"}

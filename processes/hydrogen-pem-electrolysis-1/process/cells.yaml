@@ -1,0 +1,50 @@
+# The PEM electrolysis cells of hydrogen-pem-electrolysis-1 (DESIGN.md D-003, D-004). Schema
+# `cheme schema process-cells`; `cheme process cell` gives the Faraday, element, charge and
+# energy balance. Specified performance only: the voltage is a sourced input, never predicted (no
+# polarisation model in core).
+#
+# 100 stacks of 280 cells of 1000 cm2 in series as one DC load: a design simplification (D-003);
+# the split into stacks and rectifier circuits does not change the balance. The losses of the
+# cell are gas crossover through the membrane (SRC-1 section 4.6): 1.3 % of the hydrogen the
+# current makes crosses to the anode; an ASSUMED three quarters of it is oxidised back to water
+# by the membrane's recombination layer (SRC-1 section 4.1), which to this model is a Faradaic
+# loss (the current makes hydrogen that does not leave the cell, faradaic_efficiency 0.99025),
+# and the rest leaves with the anode's oxygen (crossover H2, 0.3282 % of the hydrogen formed);
+# an ASSUMED 0.1 % of the oxygen formed reaches the cathode, where the deoxo bed R-201
+# recombines it (D-004, D-006). scripts/balance.py derives both numbers.
+schema: cheme/electrochemical-cells/v1
+kind: electrochemical_cells
+cells:
+  - id: X101
+    title: PEM electrolysis stacks (100 x 280 cells, one DC circuit)
+    performance: specified
+    reaction: WS
+    electrons: 2
+    electrodes:
+      anode: {equation: "H2O -> 1/2 O2 + 2 H+ + 2 e-", species: {H2O: -1, O2: 0.5, H+: 2, e-: 2}}
+      cathode: {equation: "2 H+ + 2 e- -> H2", species: {H+: -2, e-: -2, H2: 1}}
+    cells: 28000
+    current: {value: 2000, unit: A, provenance: given, origin: literature, source: "2 A/cm2 (SRC-1 Table 1; SRC-2 section 'System Electricity Usage and Lifetime') on 1000 cm2 of active area (D-003)"}
+    active_area: {value: 1000, unit: cm2, provenance: given, origin: literature, source: "SRC-1 section 4.1: cells of nearly 1000 cm2 active area in a 1 MW stack"}
+    faradaic_efficiency: {value: 0.99025, provenance: assumed, origin: literature, source: "D-004, scripts/balance.py: 1 - 0.013 x 0.75: the crossover hydrogen (1.3 %, SRC-1 section 4.6) that the membrane's recombination layer oxidises back to water (an ASSUMED 0.75 of it, from SRC-1's 2 % H2 in O2 at 350 mA/cm2, section 4.6)"}
+    voltage: {value: 1.996, unit: V, provenance: assumed, origin: literature, source: "D-004: the lifetime average of SRC-2's stack: 1.9 V at 2 A/cm2 at the beginning of life (SRC-1 Table 1, SRC-2) plus 4.8 mV per 1000 h (SRC-2) over half of the 40 000 h stack life (SRC-2), 1.9 + 0.0048 x 20 = 1.996 V"}
+    crossover:
+      H2: 0.003282
+      O2: 0.001
+    thermal:
+      kind: isothermal
+      temperature: {value: 353.15, unit: K, provenance: given, origin: literature, source: "SRC-1 Table 1: 80 degC"}
+    operating_range:
+      temperature: [348.15, 358.15]
+      current_density: [19000, 21000]
+      source: "D-004: the voltage is a point value at 2 A/cm2 and 80 degC (SRC-1 Table 1, SRC-2); +/- 1000 A/m2 and +/- 5 K are the range this design claims for it (ASSUMED)"
+    electrolyte: "perfluorosulfonic acid membrane (Nafion N117 class, crossover-mitigated), deionised water fed to the anode; no liquid electrolyte (SRC-1 sections 4.1, 4.2)"
+    # Q2 carries the stack's heat to the anode loop from scripts/balance.py's energy balance of the
+    # step: the heat core gives here less the latent heat of the vapour that leaves with the two
+    # gases and the sensible heat of the feed water from 344 to 353 K (D-005, L-2), so it is about
+    # 6 MW below core's isothermal Q (cheme.cell-flowsheet-duty, a warning explained there).
+    flowsheet: {step: X101, electricity: W0, heat: Q2}
+    sources:
+      - "Wang, X.; Star, A.G.; Ahluwalia, R.K. (2023) Energies 16, 4964, doi:10.3390/en16134964 (CC BY 4.0): Table 1, sections 4.1, 4.6"
+      - "US DOE Hydrogen Program Record 24005 (2024), Clean Hydrogen Production Cost Scenarios with PEM Electrolyzer Technology (public domain)"
+      - "crossover: H2 0.003282 of the hydrogen formed, the quarter (ASSUMED) of SRC-1 section 4.6's 1.3 % crossover (N117, 3.10 MPa, 2 A/cm2) that reaches the anode gas, scripts/balance.py; O2 0.001 ASSUMED (D-006)"

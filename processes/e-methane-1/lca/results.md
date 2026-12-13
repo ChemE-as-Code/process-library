@@ -55,7 +55,7 @@ Carbon balance of the dataset (kg C per 1 h of operation): in 27.0386 (biogenic 
 
 | flow | phase | per functional unit | provenance | background |
 |---|---|---|---|---|
-| feed:H2 (input) | operation | 0.502442 kg | assumed | missing: not mapped yet (D-011); no library process makes electrolytic hydrogen (hydrogen-1 is steam methane reforming, the wrong supply for an e-fuel). Connect to: hydrogen, gaseous, low pressure, from water electrolysis (alkaline or PEM) on renewable electricity, at plant; a library electrolysis entry would close it. It dominates the footprint: 0.50 kg H2 and about 31 kWh of electrolyser power per kg of SNG at Falkenhagen's measured 22.4 kWh per Nm3 SNG (STORE&GO D5.9 Table 4-2) |
+| feed:H2 (input) | operation | 0.502442 kg | assumed | missing: linked in the Atlas build to processes/hydrogen-pem-electrolysis-1 (lca/mappings.yaml): PEM water electrolysis on onshore wind, 57.3 kWh per kg of hydrogen, 0.63 kg CO2-eq per kg in its own screening; core's study here names no background for it (D-011). It dominates the footprint: 0.50 kg H2 per kg of SNG, about 29 kWh of electrolyser power |
 | feed:CO2 (input) | operation | 2.74279 kg | assumed | missing: linked in the Atlas build to processes/carbon-capture-1 (lca/mappings.yaml): dense-phase CO2, 99.95 mol%, 15.3 MPa, from an ammonia plant's CO2 stripper vent (fossil carbon) |
 | feed:POWER (input) | operation | 1.29678 kWh | assumed | factor:desnz-ghg-2026:electricity-gb |
 | product:SNG (output) | operation | 1 kg | calculated | coproduct |
@@ -77,7 +77,7 @@ These exchanges have no burden in the category: the totals exclude them (they ar
 
 | category | flow | quantity | why |
 |---|---|---|---|
-| climate-change | feed:H2 | 0.502442 kg | declared missing: no background available (not mapped yet (D-011); no library process makes electrolytic hydrogen (hydrogen-1 is steam methane reforming, the wrong supply for an e-fuel). Connect to: hydrogen, gaseous, low pressure, from water electrolysis (alkaline or PEM) on renewable electricity, at plant; a library electrolysis entry would close it. It dominates the footprint: 0.50 kg H2 and about 31 kWh of electrolyser power per kg of SNG at Falkenhagen's measured 22.4 kWh per Nm3 SNG (STORE&GO D5.9 Table 4-2)) |
+| climate-change | feed:H2 | 0.502442 kg | declared missing: no background available (linked in the Atlas build to processes/hydrogen-pem-electrolysis-1 (lca/mappings.yaml): PEM water electrolysis on onshore wind, 57.3 kWh per kg of hydrogen, 0.63 kg CO2-eq per kg in its own screening; core's study here names no background for it (D-011). It dominates the footprint: 0.50 kg H2 per kg of SNG, about 29 kWh of electrolyser power) |
 | climate-change | feed:CO2 | 2.74279 kg | declared missing: no background available (linked in the Atlas build to processes/carbon-capture-1 (lca/mappings.yaml): dense-phase CO2, 99.95 mol%, 15.3 MPa, from an ammonia plant's CO2 stripper vent (fossil carbon)) |
 | climate-change | product:COND | 2.2404 kg | declared missing: no background available (not mapped in core's study; the Atlas build links the shared entry `wastewater` by mass (lca/mappings.yaml)) |
 

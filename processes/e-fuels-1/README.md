@@ -56,7 +56,8 @@ The functional unit is 1 kg of kerosene. The three cuts share the burdens by ene
 kerosene 61 %, diesel 18 %, naphtha 21 %. This is the library's rule for co-produced fuels
 (`lci/mappings.yaml`, `allocation.e-fuels-1`).
 
-- **Hydrogen.** An open gap: the library has no electrolytic hydrogen producer, and hydrogen-1
+- **Hydrogen.** Not in core's screening; the Atlas build links both hydrogen feeds to the
+  library's hydrogen-pem-electrolysis-1 (PEM water electrolysis on onshore wind, 30 bar). hydrogen-1
   (steam methane reforming) is the wrong supply for an e-fuel.
 - **Linked in the Atlas build.** The CO2 to carbon-capture-1, whose dense-phase product's carbon
   is fossil. The demineralised water to demineralised-water-1. Electricity and wastewater to the

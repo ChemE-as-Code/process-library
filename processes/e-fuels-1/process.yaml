@@ -8,7 +8,8 @@ summary: >-
   Power-to-liquid after the DLR concept of König et al. (2015): pipeline CO2 and electrolytic
   hydrogen to a fired RWGS reformer at 900 C, cobalt slurry Fischer-Tropsch (ASF alpha 0.85) with
   tail-gas recycle, wax hydrocracking and fractionation. Concept stage, balance solved by core;
-  61.8 MW of fuels from 100 MW of hydrogen; preliminary LCI, the hydrogen an open gap.
+  61.8 MW of fuels from 100 MW of hydrogen; preliminary LCI, the hydrogen linked to PEM
+  electrolysis in the Atlas build.
 description: |
   100 MW (LHV) of electrolytic hydrogen (3001 kg/h at 3.0 MPa, König et al. 2015's capacity) and
   23.0 t/h of CO2, let down from carbon-capture-1's 15.3 MPa pipeline with FT steam, are mixed with
@@ -35,7 +36,8 @@ description: |
   to cooling water at a generic site without a steam user. The products share the burdens by
   energy (LHV): kerosene 61 %, diesel 18 %, naphtha 21 %. The screening carbon footprint, 1.57 kg
   CO2-eq per kg of kerosene, is the furnace's CO2 and the plant's electricity only: the
-  hydrogen, 1.62 MJ (LHV) per MJ of fuel, is an open gap. See
+  hydrogen, 1.62 MJ (LHV) per MJ of fuel, is not in it (the Atlas build links it to
+  hydrogen-pem-electrolysis-1, PEM on onshore wind). See
   DESIGN.md for every assumption.
 families: [synthetic-fuels]
 keywords: [e-fuels, e-kerosene, e-diesel, power-to-liquid, PtL, Fischer-Tropsch, reverse water-gas shift, RWGS, cobalt catalyst, slurry bubble column, ASF distribution, hydrocracking, synthetic paraffinic kerosene, sustainable aviation fuel, CO2 utilisation, CCU, electrolytic hydrogen]
@@ -64,15 +66,15 @@ validation:
     CO2, 4.99 against 5.5 t/h of fuels, carbon conversion 67.0 against 73.7 %, FT recycle ratio
     5.41 against 5.44. Not modelled: FT kinetics and olefins and oxygenates, a column model of
     the fractionator, coking, start-up, the catalysts' make-up. Preliminary gate-to-gate LCI:
-    hydrogen an open gap, CO2 linked to carbon-capture-1 and demineralised water to
+    hydrogen linked to hydrogen-pem-electrolysis-1, CO2 to carbon-capture-1 and demineralised water to
     demineralised-water-1 in the Atlas build, electricity to the shared entry; energy allocation
     between the three fuel cuts. cheme maturity reaches no level (assumed separations); the claim
     `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed.
     Needs cheme-as-code 1.13.0.
 chemistry:
   inputs:
-    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2", note: "Dry electrolytic hydrogen at 3.0 MPa(a) to the synthesis, 3001.25 kg/h (100 MW LHV), 0.981 kg per kg of kerosene before allocation; supplier not chosen, an open gap: no library electrolysis entry (hydrogen-1 is SMR), lca/mappings.yaml"}
-    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2HC", note: "The same electrolytic hydrogen to the hydrocracker, 15.8 kg/h (an open gap as feed:H2)"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2", note: "Dry electrolytic hydrogen at 3.0 MPa(a) to the synthesis, 3001.25 kg/h (100 MW LHV), 0.981 kg per kg of kerosene before allocation; linked in the Atlas build to hydrogen-pem-electrolysis-1 (PEM water electrolysis on onshore wind at 3000 kPa(a)), lca/mappings.yaml; hydrogen-1 (SMR) is the wrong supply"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2HC", note: "The same electrolytic hydrogen to the hydrocracker, 15.8 kg/h (linked as feed:H2)"}
     - {chemical: carbon-dioxide/dense-153bara-99.95, role: feedstock, inventory_key: "feed:CO2", note: "Dense-phase CO2, 99.95 mol% with 500 ppm water, 15.3 MPa, from carbon-capture-1 (linked in lca/mappings.yaml), 23.0 t/h; captured CO2 of fossil carbon (an ammonia plant's stripper vent)"}
     - {chemical: water/demineralised, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water for the reformer's process steam, 2.31 t/h, from demineralised-water-1 (linked in lca/mappings.yaml)"}
     - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Combustion air of the reformer furnace, 31.9 t/h, free"}

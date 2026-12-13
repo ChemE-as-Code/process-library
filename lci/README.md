@@ -435,6 +435,9 @@ refused); the default build does not change with anything below.
   burner, so the two are not the same boundary.
 - **The other files of `lci/open/`** (#1755; all `screening`, read each activity's `source` and
   `data_quality` before use):
+  - `electricity-renewable.yaml`: onshore wind electricity per kWh generated (`GLO`, the
+    IPCC AR5 Annex III life cycle median, the same value as the grid mixes' wind share; no grid
+    loss), the target of `electricity-wind-onshore`, a power purchase agreement (#117);
   - `heat-from-steam.yaml`: heat from steam per MJ through the library's gas-fired boiler
     (processes/utility-steam-ng-boiler), by the steam-mp proxy's enthalpy;
   - `wastewater-treatment.yaml`: wastewater treatment per m3 through processes/utility-wwtp;
