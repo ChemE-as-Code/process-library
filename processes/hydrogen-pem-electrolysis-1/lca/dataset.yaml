@@ -279,6 +279,211 @@ exchanges:
     formulas:
       O2: O2
     source: stream table (S7, S15)
+- key: consumable:anode-ir-catalyst
+  title: Iridium of the anode catalyst layers (IrO2 on TiO2), 28 000 cells x 1000 cm2
+  type: input
+  amount: 0.0014
+  unit: kg
+  link:
+    source: 2 mg Ir/cm2 on the anode (SRC-1 Table 1, the 2022 status; SRC-8 Table 1) x 1000 cm2 x 28 000
+      cells = 56.0 kg of iridium per stack life of 40 000 h (0.5 g/kW at 2 A/cm2 and 1.996 V); D-014
+    missing: 'linked in the Atlas build to the shared iridium entry (lca/mappings.yaml): Nuss and Eckelman
+      2014, primary iridium, fossil CO2 only; the oxide, its titania support and the coating are not counted'
+  source: 2 mg Ir/cm2 on the anode (SRC-1 Table 1, the 2022 status; SRC-8 Table 1) x 1000 cm2 x 28 000
+    cells = 56.0 kg of iridium per stack life of 40 000 h (0.5 g/kW at 2 A/cm2 and 1.996 V); D-014
+  pedigree:
+    scores: [4, 4, 1, 1, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  metals:
+    Ir: 1.0
+- key: disposal:consumable.anode-ir-catalyst
+  title: 'Disposal: Iridium of the anode catalyst layers (IrO2 on TiO2), 28 000 cells x 1000 cm2 (spent
+    stacks to a precious-metal refiner)'
+  type: output
+  amount: 0.0014
+  unit: kg
+  free: true
+  streams:
+  - consumable:anode-ir-catalyst
+  source: 'D-014: cut-off at the point of recycling, no credit for the recovered iridium'
+  pedigree:
+    scores: [4, 4, 1, 1, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  treatment:
+    kind: recyclable
+    route: spent stacks to a precious-metal refiner
+  metals:
+    Ir: 1.0
+- key: consumable:pt-cathode-catalyst
+  title: Platinum of the cathode catalyst layers (Pt/C) and of the membranes' recombination layers, 28
+    000 cells x 1000 cm2
+  type: input
+  amount: 0.0007175
+  unit: kg
+  link:
+    source: (1 mg Pt/cm2 cathode + 0.025 mg Pt/cm2 recombination layer) (SRC-1 Table 1, status) x 1000
+      cm2 x 28 000 cells = 28.7 kg of platinum per stack life; D-014
+    missing: 'linked in the Atlas build to the shared platinum entry (lca/mappings.yaml): Nuss and Eckelman
+      2014, fossil CO2 only; the carbon support is not counted'
+  source: (1 mg Pt/cm2 cathode + 0.025 mg Pt/cm2 recombination layer) (SRC-1 Table 1, status) x 1000 cm2
+    x 28 000 cells = 28.7 kg of platinum per stack life; D-014
+  pedigree:
+    scores: [4, 4, 1, 1, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  metals:
+    Pt: 1.0
+- key: disposal:consumable.pt-cathode-catalyst
+  title: 'Disposal: Platinum of the cathode catalyst layers (Pt/C) and of the membranes'' recombination
+    layers, 28 000 cells x 1000 cm2 (spent stacks to a precious-metal refiner)'
+  type: output
+  amount: 0.0007175
+  unit: kg
+  free: true
+  streams:
+  - consumable:pt-cathode-catalyst
+  source: 'D-014: cut-off at the point of recycling, no credit for the recovered platinum'
+  pedigree:
+    scores: [4, 4, 1, 1, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  treatment:
+    kind: recyclable
+    route: spent stacks to a precious-metal refiner
+  metals:
+    Pt: 1.0
+- key: consumable:pt-ti-coating
+  title: Platinum coating of the anode porous transport layers and the bipolar plates, 28 000 cells
+  type: input
+  amount: 0.000465
+  unit: kg
+  link:
+    source: ASSUMED coated area 3100 cm2 per cell (the transport layer's 1100 cm2 and both faces of the
+      1000 cm2 bipolar plate flow field) x 0.1 um (SRC-8, the transport layer's coating) x 21.45 g/cm3
+      = 0.665 g per cell x 28 000 cells = 18.6 kg per stack life; the film is taken at the projected area
+      of the sintered layer; D-014
+    missing: linked in the Atlas build to the shared platinum entry (lca/mappings.yaml); the vapour deposition
+      is not counted
+  uncertainty:
+    gsd2: 2.0
+    source: ASSUMED coated area and film thickness on the bipolar plates (SRC-8 gives the thickness for
+      the transport layer only)
+  source: ASSUMED coated area 3100 cm2 per cell (the transport layer's 1100 cm2 and both faces of the
+    1000 cm2 bipolar plate flow field) x 0.1 um (SRC-8, the transport layer's coating) x 21.45 g/cm3 =
+    0.665 g per cell x 28 000 cells = 18.6 kg per stack life; the film is taken at the projected area
+    of the sintered layer; D-014
+  pedigree:
+    scores: [4, 4, 1, 1, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  metals:
+    Pt: 1.0
+- key: disposal:consumable.pt-ti-coating
+  title: 'Disposal: Platinum coating of the anode porous transport layers and the bipolar plates, 28 000
+    cells (spent stacks to a precious-metal refiner)'
+  type: output
+  amount: 0.000465
+  unit: kg
+  free: true
+  streams:
+  - consumable:pt-ti-coating
+  source: 'D-014: cut-off at the point of recycling, no credit for the recovered platinum'
+  pedigree:
+    scores: [4, 4, 1, 1, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  treatment:
+    kind: recyclable
+    route: spent stacks to a precious-metal refiner
+  metals:
+    Pt: 1.0
+- key: consumable:ti-ptl-bipolar-plates
+  title: Titanium of the anode porous transport layers and the bipolar plates, 28 000 cells
+  type: input
+  amount: 0.823175
+  unit: kg
+  link:
+    source: 'per cell, 1.176 kg: a 1.5 mm bipolar plate of 1500 cm2 (SRC-8 thickness; the footprint ASSUMED
+      1.5 x the 1000 cm2 active area) and an ASSUMED 0.5 mm sintered transport layer of 1100 cm2 at 35
+      % porosity (SRC-1 section 4.1 ranges: 0.25-3 mm, 20-50 %), at 4.51 g/cm3; x 28 000 cells = 32.9
+      t per stack life; D-014'
+    missing: 'linked in the Atlas build to the shared titanium entry (lca/mappings.yaml): Nuss and Eckelman
+      2014, the element, fossil CO2 only; sintering, stamping and machining are not counted'
+  uncertainty:
+    gsd2: 1.5
+    source: ASSUMED transport-layer thickness and porosity, plate footprint
+  source: 'per cell, 1.176 kg: a 1.5 mm bipolar plate of 1500 cm2 (SRC-8 thickness; the footprint ASSUMED
+    1.5 x the 1000 cm2 active area) and an ASSUMED 0.5 mm sintered transport layer of 1100 cm2 at 35 %
+    porosity (SRC-1 section 4.1 ranges: 0.25-3 mm, 20-50 %), at 4.51 g/cm3; x 28 000 cells = 32.9 t per
+    stack life; D-014'
+  pedigree:
+    scores: [4, 4, 1, 1, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+- key: disposal:consumable.ti-ptl-bipolar-plates
+  title: 'Disposal: Titanium of the anode porous transport layers and the bipolar plates, 28 000 cells
+    (titanium scrap for material recycling)'
+  type: output
+  amount: 0.823175
+  unit: kg
+  free: true
+  streams:
+  - consumable:ti-ptl-bipolar-plates
+  source: 'D-014: cut-off at the point of recycling, no credit'
+  pedigree:
+    scores: [4, 4, 1, 1, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  treatment:
+    kind: recyclable
+    route: titanium scrap for material recycling
+- key: consumable:pfsa-membrane
+  title: Perfluorosulfonic-acid membranes (Nafion N117 type), 28 000 cells
+  type: input
+  amount: 0.0299
+  unit: kg
+  link:
+    source: N117 is 7 mil, 178 um (SRC-1 Section 5; SRC-8 Table 1) x an ASSUMED membrane area of 1200
+      cm2 per cell (1.2 x the active area, the sealed border) x an ASSUMED dry density of 2.0 g/cm3 =
+      42.7 g per cell x 28 000 cells = 1196 kg per stack life; the ionomer in the catalyst layers (about
+      10 wt% of them, SRC-1 section 4.1) is not counted; D-014
+    missing: 'linked in the Atlas build to the shared pfsa-membrane screening proxy (lca/mappings.yaml):
+      the polymer''s fluorine as hydrogen fluoride, LOW by an unknown factor (no open fluoropolymer figure)'
+  uncertainty:
+    gsd2: 1.5
+    source: ASSUMED membrane area and density
+  source: N117 is 7 mil, 178 um (SRC-1 Section 5; SRC-8 Table 1) x an ASSUMED membrane area of 1200 cm2
+    per cell (1.2 x the active area, the sealed border) x an ASSUMED dry density of 2.0 g/cm3 = 42.7 g
+    per cell x 28 000 cells = 1196 kg per stack life; the ionomer in the catalyst layers (about 10 wt%
+    of them, SRC-1 section 4.1) is not counted; D-014
+  pedigree:
+    scores: [4, 4, 1, 1, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+- key: disposal:consumable.pfsa-membrane
+  title: 'Disposal: Perfluorosulfonic-acid membranes (Nafion N117 type), 28 000 cells (incineration of
+    the spent membrane)'
+  type: output
+  amount: 0.0299
+  unit: kg
+  link:
+    source: 'D-014: ASSUMED about 22 wt% carbon of the polymer; the fluorine and sulfur emissions are
+      not characterised'
+    missing: linked in the Atlas build to incineration level c15 (lca/mappings.yaml); the hydrogen fluoride
+      formed is not counted
+  streams:
+  - consumable:pfsa-membrane
+  source: 'D-014: ASSUMED about 22 wt% carbon of the polymer; the fluorine and sulfur emissions are not
+    characterised'
+  pedigree:
+    scores: [4, 4, 1, 1, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  treatment:
+    kind: waste
+    route: incineration of the spent membrane
 allocation:
   method: none
   source: 'DESIGN.md D-010: hydrogen is the only product. The oxygen is vented at the generic site (no
@@ -290,8 +495,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:eabf0e5d586d3ea4d8178801fe8236ab0702b4f42588acfe7ddd556e4453db5d
-    lca/lca.yaml: sha256:c5856f77ae3123a027f2098b15e86b23c62a20f739a4b4c31b87ffefdba8c21f
-    process.yaml: sha256:389c0fe82682c2963c898933f91c6407b3d9c6ac9f804522a989f7c400bfdbb0
+    lca/lca.yaml: sha256:eb78b0e57af5bd0de2aa02637c1ed7175a28957c2fd7aabcdbce1bd4e80e0e7b
+    process.yaml: sha256:4e831b341301bfde5680176e4fffd28a83147aae7b344bb3ee4288482c9283cf
     process/flowsheet.yaml: sha256:b339e0fff4f44a42caa31590d263225e120d77b38fecd669244a3930f8260953
     process/materials.yaml: sha256:502fb9a44571a9f8bd5631235dc2dec9f6e70eda3a3980a69073932e8b6db7c9
     process/simulation.yaml: sha256:9c903f0233ac95eee12d395feeee86b8b16ee73700367bb70252e53f59357459

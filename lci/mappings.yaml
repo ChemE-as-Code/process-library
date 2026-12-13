@@ -744,6 +744,12 @@ technosphere:
       source: >-
         The open profile (ADR 0052): rhodium, global production mix, cradle to gate, Nuss and Eckelman 2014 (CC BY 4.0), fossil CO2 only (screening, climate change only); high impact per kg, review (lci/open/metals-minerals.yaml, #1757).
     source: Rhodium; used by the pt-rh-gauze proxy only.
+  pfsa-membrane:
+    proxy: pfsa-membrane
+    source: >-
+      Perfluorosulfonic-acid (PFSA, Nafion-type) ion-exchange membrane of a PEM electrolyser stack
+      (hydrogen-pem-electrolysis-1 consumable:pfsa-membrane), counted by its mass. Screening proxy:
+      the library has no PTFE or fluoropolymer entry (ADR 0039).
   pt-rh-gauze:
     proxy: pt-rh-gauze
     source: >-
@@ -2395,6 +2401,17 @@ technosphere:
       Palladium as the element, per kg, the metal of a catalyst, electrode or consumable counted by its metal
       content (Wave 7A proxies). ASSUMED that the background's market stands for the form the consumer buys.
     notes: "not checked: no ecoinvent licence"
+  iridium:
+    activity: {name: "market for iridium", reference_product: "iridium", unit: kilogram, location: GLO}
+    open:
+      activity: iridium
+      source: >-
+        The open profile (ADR 0052): the global production GWP of iridium (Ir) of Nuss and Eckelman 2014 (CC BY 4.0), one flow of fossil
+        CO2, climate change only (lci/open/consumables-w7.yaml, #309); high impact per kg, review.
+    source: >-
+      Iridium as the element, per kg, the metal of an anode catalyst counted by its metal content
+      (hydrogen-pem-electrolysis-1 consumable:anode-ir-catalyst). ASSUMED that the background's market stands for the form the consumer buys.
+    notes: "not checked: no ecoinvent licence"
   silver:
     activity: {name: "market for silver", reference_product: "silver", unit: kilogram, location: GLO}
     open:
@@ -3821,6 +3838,18 @@ proxies:
       - {use: styrene-monomer, amount: 1.0, source: "ASSUMED 1.0 kg of styrene per kg of resin: the polymer's mass, a dry bead; drained or moist resin holds about half water, which the amount of the consumer counts, so this is high by up to a factor 2, and the divinylbenzene, the sulfonation or amination and the polymerisation are not counted, so it is low in the process energy"}
     source: >-
       Cross-linked polystyrene resin (strong-acid cation, weak-base anion, macroporous adsorbent) as its styrene. Also used, ASSUMED, for the ion-exchange membrane polymer of co2-electrolysis-bpm-1 and for agarose and polymethacrylate chromatography media of monoclonal-antibody-1 (Protein A, ion exchange), which are not polystyrene: a proxy by mass, likely low for the Protein A ligand's fermentation.
+  pfsa-membrane:
+    name: "PFSA ion-exchange membrane (Nafion-type), by its fluorine as hydrogen fluoride (Atlas screening proxy)"
+    reference_product: "perfluorosulfonic acid membrane, estimated"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: hydrogen-fluoride, amount: 0.71, source: "ASSUMED: fluorine is 67.7 wt% of a PFSA of equivalent weight 1100 g/eq (our own sum for a repeat unit of 6.56 tetrafluoroethylene units and one sulfonated perfluorovinyl-ether side chain, C7HF13O5S, 444 g/mol), as 0.713 kg of HF per kg; HF is the fluorine source of every fluoropolymer"}
+    source: >-
+      A screening proxy: the polymer's fluorine as the library's anhydrous hydrogen fluoride. The chloroform and
+      tetrafluoroethylene steps, the sulfonyl-fluoride monomer, polymerisation, hydrolysis and film casting are not
+      counted, nor the HF and chlorine losses of those steps, so the proxy is LOW by an unknown, probably large factor.
+      A fluoropolymer figure of an open source would replace it.
   single-use-plastic-film:
     name: "single-use polyethylene film assemblies, by the polymer (Atlas screening proxy)"
     reference_product: "single-use polyethylene film, estimated"

@@ -2,13 +2,15 @@
 # never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
 #
 # e-Methane (synthetic natural gas) by two-stage catalytic CO2 methanation on nickel, after the
-# STORE&GO demonstration at Falkenhagen (STORE&GO D5.9, DVGW 2020): electrolytic hydrogen
-# compressed to 1.5 MPa, CO2 let down from a dense-phase pipeline (carbon-capture-1), a cooled
+# STORE&GO demonstration at Falkenhagen (STORE&GO D5.9, DVGW 2020): electrolytic hydrogen at
+# 3.0 MPa from hydrogen-pem-electrolysis-1 let down to 1.5 MPa through a control valve (no
+# compressor), CO2 let down from a dense-phase pipeline (carbon-capture-1), a cooled
 # honeycomb reactor (92 % conversion), cooling and knock-out at 10 C, an isothermal polishing
 # reactor, cooling and knock-out again, adsorption drying and compression into a transport grid
-# (DESIGN.md D-001 to D-010).
+# (DESIGN.md D-001 to D-012).
 # Where the values come from:
-# - the feeds, the compressor, exchanger, cooler and electric heater duties, the electricity,
+# - the feeds, the hydrogen valve outlet and mixed feed temperatures, the exchanger, cooler and
+#   electric heater duties, the electricity,
 #   the effluent's two-phase state after E-101 (S8), the knock-outs' split (water saturation and
 #   the gases dissolved in the condensate) and the polishing reactor's equilibrium conversion
 #   come from scripts/balance.py (D-002 to D-008), given as `assumed` with the script's path;
@@ -36,14 +38,13 @@ cases:
 tolerance: {abs: 0.05, rel: 0.001}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
 
 feeds:
-  - {id: H2, title: "Hydrogen from the electrolysis plant (dry, 120 kPa(a))", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: H2, title: "Hydrogen from hydrogen-pem-electrolysis-1 (dry, 3000 kPa(a))", category: raw_material, ports: [{id: out, direction: out}]}
   - {id: CO2, title: "CO2 from the dense-phase pipeline (15.3 MPa, carbon-capture-1)", category: raw_material, ports: [{id: out, direction: out}]}
   - id: POWER
     title: Electric power (AC, grid)
     category: utility
     utility: {kind: electricity}
     ports:
-      - {id: k101, direction: out, kind: energy}
       - {id: e104, direction: out, kind: energy}
       - {id: u101, direction: out, kind: energy}
       - {id: k201, direction: out, kind: energy}
@@ -52,11 +53,10 @@ products:
   - {id: COND, title: Process condensate (reaction water) to treatment, category: wastewater, ports: [{id: in, direction: in}]}
   - {id: VENT, title: "Gases released from the condensate at the condensate tank (CO2, CH4, H2), to atmosphere", category: emission, ports: [{id: in, direction: in}]}
   - id: AMBIENT
-    title: Heat rejected to air and cooling water (intercoolers and aftercoolers, product coolers, thermal oil cooler)
+    title: Heat rejected to air and cooling water (product coolers, thermal oil cooler, injection compressor coolers)
     category: utility
     utility: {kind: air_cooling}
     ports:
-      - {id: k101, direction: in, kind: energy}
       - {id: v101, direction: in, kind: energy}
       - {id: v102, direction: in, kind: energy}
       - {id: oil, direction: in, kind: energy}
@@ -64,14 +64,12 @@ products:
 
 blocks:
   - id: FEED
-    title: Feed conditioning (hydrogen compression, CO2 let-down, mixing)
-    class: Compressing
+    title: Feed conditioning (hydrogen and CO2 let-down, mixing)
+    class: ExchangingThermalEnergy
     ports:
       - {id: h2, direction: in}
       - {id: co2, direction: in}
       - {id: feed, direction: out}
-      - {id: power, direction: in, kind: energy}
-      - {id: cool, direction: out, kind: energy}
       - {id: heat, direction: in, kind: energy}
   - id: METH
     title: Two-stage methanation (honeycomb reactor, knock-out, polishing reactor, knock-out)
@@ -109,17 +107,14 @@ blocks:
       - {id: cool, direction: out, kind: energy}
 
 steps:
-  # FEED (D-003, D-006)
-  - id: K101
+  # FEED (D-003, D-012)
+  - id: V100
     block: FEED
-    title: Hydrogen compressor (two stages, intercooled)
-    class: Compressing
-    links: [{target: equipment, ref: K-101}]
+    title: Hydrogen pressure control valve (let-down from 3000 to 1530 kPa(a))
+    class: RegulatingFlow
     ports:
       - {id: in, direction: in, delegates: h2}
       - {id: out, direction: out}
-      - {id: power, direction: in, kind: energy, delegates: power}
-      - {id: cool, direction: out, kind: energy, delegates: cool}
   - id: E100
     block: FEED
     title: CO2 let-down heater and pressure control valve
@@ -289,19 +284,19 @@ steps:
 
 streams:
   # feeds (scripts/balance.py; D-002, D-003)
-  - {id: S1, title: Hydrogen feed, from: H2.out, to: K101.in, template: process_gas, state: {design: {temperature: {value: 303.15, provenance: assumed, source: D-006}, pressure: {value: 120.0, provenance: assumed, source: "D-006: an atmospheric alkaline electrolyser's outlet"}, flow: {value: 18.152172, basis: mass, provenance: assumed, source: "scripts/balance.py: 9.0045 kmol/h, 200 Nm3/h (STORE&GO D5.9 section 4.1, 95 % load)"}, composition: {basis: mole_fraction, values: {H2: 1.0, CO2: 0.0, CH4: 0.0, CO: 0.0, H2O: 0.0}, provenance: assumed, source: "scripts/balance.py: dry hydrogen from the electrolysis plant (D-003)"}}}}
+  - {id: S1, title: Hydrogen feed, from: H2.out, to: V100.in, template: process_gas, state: {design: {temperature: {value: 303.15, provenance: assumed, source: "hydrogen-pem-electrolysis-1's delivery (303-311 K, its D-006); the cold end ASSUMED, D-012"}, pressure: {value: 3000.0, provenance: assumed, source: "hydrogen-pem-electrolysis-1: 3000 kPa(a) at the dryer outlet, no compressor (its design basis, SRC-1 Table 1 and SRC-2 there), D-012"}, flow: {value: 18.152172, basis: mass, provenance: assumed, source: "scripts/balance.py: 9.0045 kmol/h, 200 Nm3/h (STORE&GO D5.9 section 4.1, 95 % load)"}, composition: {basis: mole_fraction, values: {H2: 1.0, CO2: 0.0, CH4: 0.0, CO: 0.0, H2O: 0.0}, provenance: assumed, source: "scripts/balance.py: dry hydrogen from hydrogen-pem-electrolysis-1 (99.999 mol% H2 there; its 5 ppm O2 not counted, D-003, L-4)"}}}}
   - {id: S3, title: CO2 from the pipeline, from: CO2.out, to: E100.in, template: process_gas, state: {design: {temperature: {value: 303.15, provenance: assumed, source: "D-003: carbon-capture-1's product, 15.3 MPa and 30 C"}, pressure: {value: 15300.0, provenance: assumed, source: D-003}, flow: {value: 99.091173, basis: mass, provenance: assumed, source: "scripts/balance.py: stoichiometric H2/CO2 of 4 (STORE&GO D5.9 appendix 8.4), 2.2511 kmol/h CO2"}, composition: {basis: mole_fraction, values: {H2: 0.0, CO2: 0.9995, CH4: 0.0, CO: 0.0, H2O: 0.0005}, provenance: assumed, source: "scripts/balance.py: carbon-capture-1's 99.95 mol% CO2 with 500 ppm water (D-003)"}}}}
   - id: S2
-    title: Compressed hydrogen
-    from: K101.out
+    title: Hydrogen let down to the reaction pressure
+    from: V100.out
     to: M101.h2
     template: process_gas
     state:
       design:
-        temperature: {value: 313.15, provenance: assumed, source: "D-006: after the aftercooler"}
-        pressure: {value: 1530.0, provenance: assumed, source: D-006}
-        flow: {value: 18.152172, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S1', fingerprint: ba103882fa8597ee}
-        composition: {basis: mole_fraction, values: {H2: 1.0, CO2: 0.0, CH4: 0.0, CO: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S1', fingerprint: ba103882fa8597ee}
+        temperature: {value: 303.62, provenance: assumed, source: "scripts/balance.py: isenthalpic let-down of hydrogen from 3000 kPa(a) and 303.15 K to 1530 kPa(a), Helmholtz equation of state (CoolProp 8.0.0): a warming of 0.5 K, D-012"}
+        pressure: {value: 1530.0, provenance: assumed, source: "D-012: the pressure control valve's outlet, the CO2 let-down's pressure (D-003)"}
+        flow: {value: 18.152172, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through V100 from S1', fingerprint: ba103882fa8597ee}
+        composition: {basis: mole_fraction, values: {H2: 1.0, CO2: 0.0, CH4: 0.0, CO: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through V100 from S1', fingerprint: ba103882fa8597ee}
   - id: S4
     title: CO2 let down to the reaction pressure
     from: E100.out
@@ -320,7 +315,7 @@ streams:
     template: process_gas
     state:
       design:
-        temperature: {value: 313.15, provenance: assumed, source: D-004}
+        temperature: {value: 305.96, provenance: assumed, source: "scripts/balance.py: adiabatic mixing of S2 (303.62 K) and S4 (313.15 K), ideal gas (process/materials.yaml), D-012"}
         pressure: {value: 1500.0, provenance: assumed, source: "D-004: STORE&GO D5.9 section 2.1, compressed up to 14 bar (read as gauge)"}
         flow: {value: 117.243, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S4', fingerprint: 878f37d1ec6d4ae0}
         composition: {basis: mole_fraction, values: {H2: 0.79992, CO2: 0.19998, CH4: 0.0, CO: 0.0, H2O: 0.00010004}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S4', fingerprint: d72faa3a69a50818}
@@ -353,9 +348,9 @@ streams:
     template: process_gas
     state:
       design:
-        temperature: {value: 442.3, provenance: assumed, source: "scripts/balance.py: the effluent's enthalpy less the feed's preheat Q2, below its dew point of 445.5 K, so 0.67 of the 4.14 kmol/h of water condensed (IAPWS-95), D-007"}
+        temperature: {value: 441.94, provenance: assumed, source: "scripts/balance.py: the effluent's enthalpy less the feed's preheat Q2, below its dew point of 445.5 K, so 0.73 of the 4.14 kmol/h of water condensed (IAPWS-95), D-007"}
         pressure: {value: 1440.0, provenance: assumed, source: D-007}
-        phase: {value: two-phase, vapor_fraction: 0.9058, provenance: assumed, source: "scripts/balance.py: molar vapour fraction at 442.3 K and 1440 kPa(a), the gas saturated with water (IAPWS-95), D-007"}
+        phase: {value: two-phase, vapor_fraction: 0.8968, provenance: assumed, source: "scripts/balance.py: molar vapour fraction at 441.94 K and 1440 kPa(a), the gas saturated with water (IAPWS-95), D-007"}
         flow: {value: 117.243, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S7', fingerprint: 9e4d11600d6e1182}
         composition: {basis: mole_fraction, values: {H2: 0.10125, CO2: 0.0253124, CH4: 0.291093, CO: 0.0, H2O: 0.582345}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S7', fingerprint: 9e4d11600d6e1182}
   - id: S9
@@ -491,16 +486,14 @@ streams:
         flow: {value: 36.1279, provenance: calculated, source: 'cheme process propagate: pass-through K201 from S16', fingerprint: cedf094eaa9ab8ac}
         composition: {basis: mole_fraction, values: {H2: 0.00925498, CO2: 0.000827935, CH4: 0.989917, CO: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K201 from S16', fingerprint: cedf094eaa9ab8ac}
   # energy (scripts/balance.py; Q3 and Q5 from the reactors' conversion steps, core)
-  - {id: W1, title: Hydrogen compressor power, kind: energy, from: POWER.k101, to: K101.power, state: {design: {duty: {value: 28.14, provenance: assumed, source: "scripts/balance.py: two stages, suction at 303.15 K and, after the intercooler, 313.15 K, ideal gas, isentropic efficiency 0.70 ASSUMED (D-006)"}}}}
-  - {id: Q0, title: Heat of the hydrogen intercoolers and aftercooler, kind: energy, from: K101.cool, to: AMBIENT.k101, state: {design: {duty: {value: 27.41, provenance: assumed, source: "scripts/balance.py: the compression work less the hydrogen's warming from 303.15 to 313.15 K (ideal gas), D-006"}}}}
   - {id: Q1, title: Thermal oil to the CO2 let-down heater, kind: energy, from: H301.co2, to: E100.heat, state: {design: {duty: {value: 6.78, provenance: assumed, source: "scripts/balance.py: CO2 from 15.3 MPa, 303.15 K to 1.53 MPa, 313.15 K, Span-Wagner equation of state (CoolProp 8.0.0), D-003"}}}}
-  - {id: Q2, title: Feed/effluent exchanger duty, kind: energy, from: E102.heat, to: E101.heat, state: {design: {duty: {value: 20.8, provenance: assumed, source: "scripts/balance.py: the feed from 313.15 to 523.15 K, ideal gas (process/materials.yaml), D-004"}}}}
+  - {id: Q2, title: Feed/effluent exchanger duty, kind: energy, from: E102.heat, to: E101.heat, state: {design: {duty: {value: 21.49, provenance: assumed, source: "scripts/balance.py: the feed from 305.96 to 523.15 K, ideal gas (process/materials.yaml), D-004"}}}}
   - {id: Q3, title: Honeycomb reactor heat to the thermal oil, kind: energy, from: R101.heat, to: H301.r101, state: {design: {duty: {value: 93.0329, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S6 S7', fingerprint: fd9b3127cfbc97b8}}}}
-  - {id: Q4, title: Heat of the air cooler and the 10 C water cooler before the first knock-out, kind: energy, from: V101.cool, to: AMBIENT.v101, state: {design: {duty: {value: 55.48, provenance: assumed, source: "scripts/balance.py: the two-phase effluent from 442.3 to 283.15 K and the heat of condensation of its water (IAPWS-95): 49.19 kW in the air cooler E-102 to 333.15 K, 6.29 kW in the chilled-water cooler E-103, D-007"}}}}
+  - {id: Q4, title: Heat of the air cooler and the 10 C water cooler before the first knock-out, kind: energy, from: V101.cool, to: AMBIENT.v101, state: {design: {duty: {value: 54.79, provenance: assumed, source: "scripts/balance.py: the two-phase effluent from 441.94 to 283.15 K and the heat of condensation of its water (IAPWS-95): 48.50 kW in the air cooler E-102 to 333.15 K, 6.29 kW in the chilled-water cooler E-103, D-007"}}}}
   - {id: W3, title: Electric preheater of the polishing reactor, kind: energy, from: POWER.e104, to: E104.heat, state: {design: {duty: {value: 7.21, provenance: assumed, source: "scripts/balance.py: the gas from 283.15 to 513.15 K, ideal gas; electric as at Falkenhagen (STORE&GO D5.9 appendix 8.4), D-005"}}}}
   - {id: Q5, title: Polishing reactor heat to the thermal oil, kind: energy, from: R102.heat, to: H301.r102, state: {design: {duty: {value: 8.4983, provenance: calculated, source: 'cheme process propagate: conversion duty R102 from S11 S12', fingerprint: f707e34bb0115f58}}}}
   - {id: Q6, title: Heat of the product gas coolers before the second knock-out, kind: energy, from: V102.cool, to: AMBIENT.v102, state: {design: {duty: {value: 11.02, provenance: assumed, source: "scripts/balance.py: the gas from 513.15 to 283.15 K and the heat of condensation of its water (IAPWS-95): 9.14 kW by air to 333.15 K, 1.87 kW by chilled water, D-007"}}}}
-  - {id: W2, title: Balance of plant of the methanation unit, kind: energy, from: POWER.u101, to: U101.power, state: {design: {duty: {value: 6.42, provenance: assumed, source: "scripts/balance.py: the chiller of the 10 C coolers (8.16 kW of cold at a COP of 3.0 ASSUMED, 2.72 kW) and the fans and pumps (0.02 kW per kW of the 184.9 kW rejected to air, ASSUMED, 3.70 kW), D-006"}}}}
+  - {id: W2, title: Balance of plant of the methanation unit, kind: energy, from: POWER.u101, to: U101.power, state: {design: {duty: {value: 5.86, provenance: assumed, source: "scripts/balance.py: the chiller of the 10 C coolers (8.16 kW of cold at a COP of 3.0 ASSUMED, 2.72 kW) and the fans and pumps (0.02 kW per kW of the 156.8 kW rejected to air, ASSUMED, 3.14 kW), D-006"}}}}
   - {id: W4, title: Grid injection compressor power, kind: energy, from: POWER.k201, to: K201.power, state: {design: {duty: {value: 5.08, provenance: assumed, source: "scripts/balance.py: 0.1 kWh per Nm3 of SNG (STORE&GO D5.9 Table 4-2, injection unit), D-008"}}}}
   - {id: Q8, title: Thermal oil cooler (the heat a user at about 180 C could take), kind: energy, from: H301.out, to: AMBIENT.oil, state: {design: {duty: {value: 94.75, provenance: assumed, source: "scripts/balance.py: Q3 + Q5 - Q1; no heat user at the generic site, so rejected to air (D-009)"}}}}
   - {id: Q9, title: Heat of the injection compressor's coolers, kind: energy, from: K201.cool, to: AMBIENT.k201, state: {design: {duty: {value: 4.41, provenance: assumed, source: "scripts/balance.py: the compression work W4 less the SNG's warming from 283.15 to 313.15 K (ideal gas), D-008"}}}}

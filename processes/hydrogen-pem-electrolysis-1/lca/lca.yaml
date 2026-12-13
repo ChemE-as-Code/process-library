@@ -9,6 +9,8 @@
 # entry `electricity-wind-onshore` (lca/mappings.yaml). The demineralised water is linked in the
 # Atlas build to demineralised-water-1, which carries the raw water and the reverse-osmosis and
 # ion-exchange reject; core's study here names no background for it (a gap of 9.35 kg per kg).
+# The stack replacement (iridium, platinum, titanium and the PFSA membrane every 40 000 h) is booked as
+# consumables from D-014; the precious metals are counted as bought, with no credit for their recovery.
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -50,10 +52,66 @@ flows:
   - {key: emission:H2, elementary: {compartment: air, subcompartment: unspecified}, source: "hydrogen vented with the oxygen and from the low-pressure separator, S7 and S15 (D-007, D-010); no climate-change factor in the packaged method (an indirect greenhouse gas, D-012)"}
   - {key: emission:O2, free: true, source: "the oxygen formed in the stacks, vented to atmosphere: no burden (D-010)"}
   - {key: emission:H2O, free: true, source: "water vapour in the vented gases (D-010)"}
+# The stack replacement (DESIGN.md D-014): every 40 000 h (SRC-2) the whole stack is replaced,
+# so each part of 28 000 cells (100 stacks x 280) of 1000 cm2 is bought anew every 5 years at
+# 8000 h/a (every_years = 40 000 / 8000). The amounts are per replacement (kg for all cells),
+# from the per-cell values of D-014 x 28 000 cells. Precious metals are counted as bought: no
+# credit for the metal recovered at the end of the stack life (cut-off, docs/system-model.md);
+# the recovery is the refiner's.
+consumables:
+  - id: anode-ir-catalyst
+    title: "Iridium of the anode catalyst layers (IrO2 on TiO2), 28 000 cells x 1000 cm2"
+    unit: kg
+    per_replacement: 56.0
+    every_years: 5
+    catalyst: true
+    metals: {Ir: 1.0}
+    missing: "linked in the Atlas build to the shared iridium entry (lca/mappings.yaml): Nuss and Eckelman 2014, primary iridium, fossil CO2 only; the oxide, its titania support and the coating are not counted"
+    source: "2 mg Ir/cm2 on the anode (SRC-1 Table 1, the 2022 status; SRC-8 Table 1) x 1000 cm2 x 28 000 cells = 56.0 kg of iridium per stack life of 40 000 h (0.5 g/kW at 2 A/cm2 and 1.996 V); D-014"
+    disposal: {kind: recyclable, route: "spent stacks to a precious-metal refiner", source: "D-014: cut-off at the point of recycling, no credit for the recovered iridium"}
+  - id: pt-cathode-catalyst
+    title: "Platinum of the cathode catalyst layers (Pt/C) and of the membranes' recombination layers, 28 000 cells x 1000 cm2"
+    unit: kg
+    per_replacement: 28.7
+    every_years: 5
+    catalyst: true
+    metals: {Pt: 1.0}
+    missing: "linked in the Atlas build to the shared platinum entry (lca/mappings.yaml): Nuss and Eckelman 2014, fossil CO2 only; the carbon support is not counted"
+    source: "(1 mg Pt/cm2 cathode + 0.025 mg Pt/cm2 recombination layer) (SRC-1 Table 1, status) x 1000 cm2 x 28 000 cells = 28.7 kg of platinum per stack life; D-014"
+    disposal: {kind: recyclable, route: "spent stacks to a precious-metal refiner", source: "D-014: cut-off at the point of recycling, no credit for the recovered platinum"}
+  - id: pt-ti-coating
+    title: "Platinum coating of the anode porous transport layers and the bipolar plates, 28 000 cells"
+    unit: kg
+    per_replacement: 18.6
+    every_years: 5
+    catalyst: true
+    metals: {Pt: 1.0}
+    missing: "linked in the Atlas build to the shared platinum entry (lca/mappings.yaml); the vapour deposition is not counted"
+    source: "ASSUMED coated area 3100 cm2 per cell (the transport layer's 1100 cm2 and both faces of the 1000 cm2 bipolar plate flow field) x 0.1 um (SRC-8, the transport layer's coating) x 21.45 g/cm3 = 0.665 g per cell x 28 000 cells = 18.6 kg per stack life; the film is taken at the projected area of the sintered layer; D-014"
+    uncertainty: {gsd2: 2.0, source: "ASSUMED coated area and film thickness on the bipolar plates (SRC-8 gives the thickness for the transport layer only)"}
+    disposal: {kind: recyclable, route: "spent stacks to a precious-metal refiner", source: "D-014: cut-off at the point of recycling, no credit for the recovered platinum"}
+  - id: ti-ptl-bipolar-plates
+    title: "Titanium of the anode porous transport layers and the bipolar plates, 28 000 cells"
+    unit: kg
+    per_replacement: 32927
+    every_years: 5
+    missing: "linked in the Atlas build to the shared titanium entry (lca/mappings.yaml): Nuss and Eckelman 2014, the element, fossil CO2 only; sintering, stamping and machining are not counted"
+    source: "per cell, 1.176 kg: a 1.5 mm bipolar plate of 1500 cm2 (SRC-8 thickness; the footprint ASSUMED 1.5 x the 1000 cm2 active area) and an ASSUMED 0.5 mm sintered transport layer of 1100 cm2 at 35 % porosity (SRC-1 section 4.1 ranges: 0.25-3 mm, 20-50 %), at 4.51 g/cm3; x 28 000 cells = 32.9 t per stack life; D-014"
+    uncertainty: {gsd2: 1.5, source: "ASSUMED transport-layer thickness and porosity, plate footprint"}
+    disposal: {kind: recyclable, route: "titanium scrap for material recycling", source: "D-014: cut-off at the point of recycling, no credit"}
+  - id: pfsa-membrane
+    title: "Perfluorosulfonic-acid membranes (Nafion N117 type), 28 000 cells"
+    unit: kg
+    per_replacement: 1196
+    every_years: 5
+    missing: "linked in the Atlas build to the shared pfsa-membrane screening proxy (lca/mappings.yaml): the polymer's fluorine as hydrogen fluoride, LOW by an unknown factor (no open fluoropolymer figure)"
+    source: "N117 is 7 mil, 178 um (SRC-1 Section 5; SRC-8 Table 1) x an ASSUMED membrane area of 1200 cm2 per cell (1.2 x the active area, the sealed border) x an ASSUMED dry density of 2.0 g/cm3 = 42.7 g per cell x 28 000 cells = 1196 kg per stack life; the ionomer in the catalyst layers (about 10 wt% of them, SRC-1 section 4.1) is not counted; D-014"
+    uncertainty: {gsd2: 1.5, source: "ASSUMED membrane area and density"}
+    disposal: {kind: waste, route: "incineration of the spent membrane", missing: "linked in the Atlas build to incineration level c15 (lca/mappings.yaml); the hydrogen fluoride formed is not counted", source: "D-014: ASSUMED about 22 wt% carbon of the polymer; the fluorine and sulfur emissions are not characterised"}
 operation:
   hours_per_year: 8000
   life_years: 20
-  source: "design basis operating_time 8000 h/a (ASSUMED full-load equivalent, D-002); 20 a plant life ASSUMED; the stacks are replaced every 40 000 h (SRC-2), outside the inventory (D-012)"
+  source: "design basis operating_time 8000 h/a (ASSUMED full-load equivalent, D-002); 20 a plant life ASSUMED; the stacks are replaced every 40 000 h (SRC-2), their materials counted as consumables (D-014)"
 emission_exclusions:
   - {id: start-up-purge, method: storage-tank, equipment: [X-101, V-102, V-105], reason: "The nitrogen purge and off-spec hydrogen vented at start-up and shutdown are not estimated: continuous operation at the design point is assumed (D-002, D-012)."}
   - {id: anode-tank-vent, method: storage-tank, equipment: [T-102], reason: "The anode water tank is the gas-liquid separator of the anode loop: its gas is the anode's oxygen, which the flowsheet carries through the oxygen cooler to the vent (S6, S7); it has no other vent (D-010)."}

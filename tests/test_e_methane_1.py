@@ -8,8 +8,8 @@ lca/ are checked against them:
 - the honeycomb reactor converts 92 % of the CO2 (D5.9 Table 4-1);
 - the SNG holds about 99 mol% methane and less than 2 mol% each of H2 and CO2 (D5.9);
 - the methanation efficiency (HHV) is within a point of the source's 77.5 % and 78.0 %;
-- the electricity adds up part by part, close to the measured 41 kW, plus 0.1 kWh/Nm3 for
-  injection;
+- the electricity adds up part by part with no feed compressor (the hydrogen arrives at 3000
+  kPa(a) and is let down, the CO2 at 15.3 MPa, D-012), plus 0.1 kWh/Nm3 for injection;
 - the effluent after E-101 is below its dew point and given as two-phase;
 - carbon, hydrogen and oxygen balance over the plant, the vent included;
 - the thermal oil's balance, and the stated key numbers (efficiency, footprint, ln(Q/K) of both
@@ -115,16 +115,22 @@ def _duties(sheet) -> dict[str, float]:
 
 def test_electricity_part_by_part(sheet, streams, materials):
     duty = _duties(sheet)
-    meth = duty["W1"] + duty["W2"] + duty["W3"]
-    # computed part by part (D-006); within 5 % of the 41 kW D5.9 measured as built (Table 4-1)
-    assert meth == pytest.approx(41.77, abs=0.01)
-    assert meth == pytest.approx(41.0, rel=0.05)
+    # no hydrogen compressor: the hydrogen arrives at 3000 kPa(a) and the CO2 at 15.3 MPa (D-012)
+    assert "W1" not in duty and "Q0" not in duty
+    assert streams["S1"]["pressure"]["value"] == 3000.0
+    assert streams["S2"]["pressure"]["value"] == pytest.approx(1530.0)
+    assert streams["S3"]["pressure"]["value"] > streams["S2"]["pressure"]["value"]
+    meth = duty["W2"] + duty["W3"]
+    # computed part by part (D-006, D-012); below the 41 kW D5.9 measured as built with the
+    # mixed feed compressed (Table 4-1)
+    assert meth == pytest.approx(13.07, abs=0.01)
+    assert meth < 41.0
     nm3 = sum(kmol(streams["S18"], materials).values()) * V_N
     assert duty["W4"] / nm3 == pytest.approx(0.1, abs=0.001)                        # Table 4-2
     total = meth + duty["W4"]
-    assert total / streams["S18"]["flow"]["value"] == pytest.approx(1.297, abs=0.002)
-    # the coolers reject the compressors' work less the gas's warming (Q0, Q9)
-    assert duty["Q0"] < duty["W1"] and duty["Q9"] < duty["W4"]
+    assert total / streams["S18"]["flow"]["value"] == pytest.approx(0.5024, abs=0.002)
+    # the injection compressor's coolers reject its work less the gas's warming (Q9)
+    assert duty["Q9"] < duty["W4"]
 
 
 def test_effluent_two_phase_after_feed_effluent_exchanger(sheet, streams):
@@ -213,7 +219,7 @@ def test_register_decisions_limits_publication():
     design = (PROCESS / "DESIGN.md").read_text(encoding="utf-8")
     for i in range(1, 7):
         assert f"| SRC-{i} |" in design
-    for i in range(1, 12):
+    for i in range(1, 13):
         assert f"## D-{i:03d} " in design
     for i in range(1, 8):
         assert f"**L-{i}**" in design

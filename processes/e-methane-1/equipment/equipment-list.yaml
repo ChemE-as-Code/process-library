@@ -6,21 +6,16 @@
 schema: pac/equipment-list/0.2
 provenance: assumed
 equipment:
-  - id: eq_k101
-    TagName: K-101
-    type: ReciprocatingCompressor
-    EquipmentDescription: 'Hydrogen compressor, two stages with intercooler and aftercooler, 120 to 1530 kPa(a)'
-    note: '9.0045 kmol/h (200 Nm3/h) dry hydrogen; 28.1 kW shaft power at an isentropic efficiency of 0.70 (ASSUMED), stage outlet up to about 510 K before each cooler; the coolers reject 27.4 kW (Q0) (scripts/balance.py, D-006). Hydrogen service: materials resistant to hydrogen embrittlement, the casing purged with nitrogen before start-up (D-010).'
   - id: eq_e100
     TagName: E-100
     type: HeatExchanger
-    EquipmentDescription: 'CO2 let-down heater (thermal oil) with the pressure control valve, dense CO2 at 15.3 MPa to gas at 1.53 MPa'
+    EquipmentDescription: 'CO2 let-down heater (thermal oil) with the pressure control valve, dense CO2 at 15.3 MPa to gas at 1.53 MPa (the only gas let down by heater and valve; the hydrogen, at 3 MPa, has a plain control valve, D-012)'
     note: '6.8 kW (Q1), heated before and after the valve so the CO2 stays gaseous: isenthalpic let-down from 303.15 K would end at about 245 K, two-phase (Span-Wagner, CoolProp 8.0.0; scripts/balance.py, D-003). The pipeline side rated for 15.3 MPa; relief on the low-pressure side for a failed-open control valve (D-010).'
   - id: eq_e101
     TagName: E-101
     type: HeatExchanger
-    EquipmentDescription: 'Feed/effluent exchanger: feed 313.15 to 523.15 K against the honeycomb reactor''s effluent 623.15 to 442.3 K'
-    note: '20.8 kW (Q2, scripts/balance.py, D-004, D-007). The effluent (58 mol% water) reaches its dew point, 445.5 K at 1440 kPa(a), inside the exchanger and leaves two-phase with 0.67 of its 4.14 kmol/h of water condensed (IAPWS-95): a condensing hot side. Start-up heats the loop with circulated hydrogen and the oil heater (STORE&GO D5.9 section 4.1.1), not shown on the PFD.'
+    EquipmentDescription: 'Feed/effluent exchanger: feed 305.96 to 523.15 K against the honeycomb reactor''s effluent 623.15 to 441.94 K'
+    note: '21.49 kW (Q2, scripts/balance.py, D-004, D-007). The effluent (58 mol% water) reaches its dew point, 445.5 K at 1440 kPa(a), inside the exchanger and leaves two-phase with 0.73 of its 4.14 kmol/h of water condensed (IAPWS-95): a condensing hot side. Start-up heats the loop with circulated hydrogen and the oil heater (STORE&GO D5.9 section 4.1.1), not shown on the PFD.'
   - id: eq_r101
     TagName: R-101
     type: TubularReactor
@@ -30,7 +25,7 @@ equipment:
     TagName: E-102
     type: AirCooledHeatExchanger
     EquipmentDescription: Air cooler of the honeycomb reactor's effluent to 333.15 K
-    note: '49.2 kW of Q4 (55.5 kW with E-103): the two-phase effluent from 442.3 K to 333.15 K, condensing 3.43 kmol/h, so that 4.10 of the 4.14 kmol/h of reaction water is liquid at its outlet (scripts/balance.py; D5.9 section 2.1: air cooler to 60 C, and p. 39: the condensation heat at 60 C a usable heat source), D-007.'
+    note: '48.5 kW of Q4 (54.8 kW with E-103): the two-phase effluent from 441.94 K to 333.15 K, condensing 3.37 kmol/h, so that 4.10 of the 4.14 kmol/h of reaction water is liquid at its outlet (scripts/balance.py; D5.9 section 2.1: air cooler to 60 C, and p. 39: the condensation heat at 60 C a usable heat source), D-007.'
   - id: eq_e103
     TagName: E-103
     type: HeatExchanger

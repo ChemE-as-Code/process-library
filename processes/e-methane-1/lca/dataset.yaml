@@ -13,12 +13,13 @@ location: DE
 year: 2026
 boundary: gate-to-gate foreground of the plant
 technology: 'Two-stage catalytic CO2 methanation on nickel after the STORE&GO Falkenhagen demonstration:
-  dry electrolytic hydrogen compressed to 1.53 MPa(a), CO2 let down from a 15.3 MPa dense-phase pipeline,
-  mixed 4:1, preheated to 523 K, an oil-cooled honeycomb reactor at 623 K (92 % conversion), cooling to
-  283 K with water knock-out (the condensate degassed in an atmospheric tank), an electric preheater and
-  an oil-cooled fixed-bed polishing reactor at 513 K to equilibrium (99.77 % hydrogen conversion overall),
-  cooling and knock-out, two adsorption dryers and an injection compressor to 5.0 MPa(a); the reaction
-  heat rejected through the thermal oil cooler at a site without a heat user'
+  dry electrolytic hydrogen at 3.0 MPa(a) let down to 1.53 MPa(a) through a control valve (no feed compressor),
+  CO2 let down from a 15.3 MPa dense-phase pipeline, mixed 4:1, preheated to 523 K, an oil-cooled honeycomb
+  reactor at 623 K (92 % conversion), cooling to 283 K with water knock-out (the condensate degassed in
+  an atmospheric tank), an electric preheater and an oil-cooled fixed-bed polishing reactor at 513 K to
+  equilibrium (99.77 % hydrogen conversion overall), cooling and knock-out, two adsorption dryers and
+  an injection compressor to 5.0 MPa(a); the reaction heat rejected through the thermal oil cooler at
+  a site without a heat user'
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
 - key: emission-excluded:start-up-flaring
@@ -61,7 +62,7 @@ review:
 data_generator: 'ChemE-as-Code agent session (Claude Opus 5.5) for issue #520, unreviewed'
 exchanges:
 - key: feed:H2
-  title: Hydrogen from the electrolysis plant (dry, 120 kPa(a))
+  title: Hydrogen from hydrogen-pem-electrolysis-1 (dry, 3000 kPa(a))
   type: input
   amount: 18.152172
   unit: kg
@@ -120,25 +121,26 @@ exchanges:
 - key: feed:POWER
   title: Electric power (AC, grid)
   type: input
-  amount: 46.85
+  amount: 18.15
   unit: kWh
   link:
     factor: desnz-ghg-2026:electricity-gb
-    source: 'flowsheet energy streams W1 (hydrogen compressor), W2 (chiller, fans and pumps), W3 (electric
-      preheater) and W4 (injection compressor): computed part by part in scripts/balance.py with ASSUMED
-      efficiencies (41.8 kW for the methanation unit, against STORE&GO D5.9''s 41 kW measured as built,
-      Table 4-1) and 0.1 kWh/Nm3 for the injection (D5.9 Table 4-2), D-006, D-008'
+    source: 'flowsheet energy streams W2 (chiller, fans and pumps), W3 (electric preheater) and W4 (injection
+      compressor): computed part by part in scripts/balance.py with ASSUMED efficiencies (13.1 kW for
+      the methanation unit, with no feed compressor since the hydrogen arrives at 3 MPa, D-012; STORE&GO
+      D5.9 measured 41 kW as built with the mixed feed compressed, Table 4-1) and 0.1 kWh/Nm3 for the
+      injection (D5.9 Table 4-2), D-006, D-008'
     proxy: UK grid electricity (DESNZ 2026) for the undecided site's grid (DE assumed); the Atlas build
       links the library's shared entry `electricity` (medium voltage, site country) instead (lca/mappings.yaml)
   streams:
-  - W1
   - W3
   - W2
   - W4
-  source: 'flowsheet energy streams W1 (hydrogen compressor), W2 (chiller, fans and pumps), W3 (electric
-    preheater) and W4 (injection compressor): computed part by part in scripts/balance.py with ASSUMED
-    efficiencies (41.8 kW for the methanation unit, against STORE&GO D5.9''s 41 kW measured as built,
-    Table 4-1) and 0.1 kWh/Nm3 for the injection (D5.9 Table 4-2), D-006, D-008'
+  source: 'flowsheet energy streams W2 (chiller, fans and pumps), W3 (electric preheater) and W4 (injection
+    compressor): computed part by part in scripts/balance.py with ASSUMED efficiencies (13.1 kW for the
+    methanation unit, with no feed compressor since the hydrogen arrives at 3 MPa, D-012; STORE&GO D5.9
+    measured 41 kW as built with the mixed feed compressed, Table 4-1) and 0.1 kWh/Nm3 for the injection
+    (D5.9 Table 4-2), D-006, D-008'
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -235,21 +237,20 @@ exchanges:
       CH4: CH4
     source: stream table (S20)
 - key: product:AMBIENT
-  title: Heat rejected to air and cooling water (intercoolers and aftercoolers, product coolers, thermal
-    oil cooler)
+  title: Heat rejected to air and cooling water (product coolers, thermal oil cooler, injection compressor
+    coolers)
   type: output
-  amount: 193.07
+  amount: 164.97
   unit: kWh
   free: true
   streams:
-  - Q0
   - Q4
   - Q6
   - Q8
   - Q9
-  source: 'heat rejected to air and cooling water by the hydrogen compressor''s coolers (Q0), the product
-    coolers (Q4, Q6), the thermal oil cooler (Q8) and the injection compressor''s coolers (Q9), D-006
-    to D-009: no burden; Q8 is the heat a user at about 180 C could take (D-009)'
+  source: 'heat rejected to air and cooling water by the product coolers (Q4, Q6), the thermal oil cooler
+    (Q8) and the injection compressor''s coolers (Q9), D-006 to D-009: no burden; Q8 is the heat a user
+    at about 180 C could take (D-009)'
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -415,8 +416,8 @@ provenance:
   plant: e-Methane by two-stage CO2 methanation of electrolytic hydrogen (200 Nm3/h H2, 50.8 Nm3/h SNG)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:effc343508ea68dab937adfd118f1f33ad55572916436d6b8c406a884b0bab07
-    lca/lca.yaml: sha256:af01dddb8a20967c5b308e673c8e53113d7eacf9a0fc111896ed01c1e52e794c
-    process.yaml: sha256:c7117ce7179666f2ba5237f7691d20e171eb8c3f253f45ec14b761d8cec53fa5
-    process/flowsheet.yaml: sha256:64d8a9262b5b4fdf9ab345f20ab4ccf10d095ba8bdac16bbea51d729ae336fb8
+    equipment/equipment-list.yaml: sha256:dba87f5fb7992613fcf9fd58a77e50d100ed23053e6c9c4b8be194420530d3c9
+    lca/lca.yaml: sha256:2fb396559911606866b18a7f1a19ed192e4cb4b2476219732431fe9d0ddcce40
+    process.yaml: sha256:3732ffdddaa9edd73bb33d6f1968c107e2a3e82f446da39984108748db019796
+    process/flowsheet.yaml: sha256:78a568cdc895fe158647d66478d619b04198875b8184cd584635a427d4b8dc57
     process/materials.yaml: sha256:8ff923eec49dbfe560fcdb1b82cb7c79bf056e7fb37575141986281e06fd38ac
