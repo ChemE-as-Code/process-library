@@ -244,3 +244,48 @@ def test_batch_1811_1_steam_per_kg_and_the_chp_pair(gwp) -> None:
     pair = _score("electricity-chp-gas", "GLO") + 4.628571 * _score("heat-district-chp", "GLO")
     assert pair == pytest.approx(plant, rel=1e-4)
     assert _score("electricity-chp-gas", "GLO") / plant == pytest.approx(0.812923, rel=1e-4)  # exergy share, ADR 0056
+
+
+# --- #1811 batch 5: metals, ferro-alloys and steel ------------------------------------------------
+
+
+def test_batch_1811_5_single_factors_and_alloys_on_the_elements_by_hand(gwp) -> None:
+    """Nuss and Eckelman 2014 rows as single flows; alloys are the sum of their elements plus the melting electricity."""
+    for open_id, figure in (("gold", 12500.0), ("ruthenium", 2110.0), ("tantalum", 260.0), ("titanium-sponge", 45.1),
+                            ("manganese-metal-electrolytic", 2.6), ("copper-secondary", 1.8), ("lead-secondary", 0.7)):
+        assert _score(open_id, "GLO") == pytest.approx(figure, rel=1e-9), open_id
+    assert _score("ferronickel", "GLO") == pytest.approx(9.2 / 0.25, rel=1e-9)  # the 25 % Ni alloy row per kg of nickel
+    grid = _score("electricity-hv", SITE)
+    assert _score("brass", "GLO") == pytest.approx(0.63 * 2.8 + 0.37 * 3.1 + 0.35 * grid, rel=1e-9)
+    assert _score("vanadium-pentoxide", "GLO") == pytest.approx(0.5602 * 33.1, rel=1e-9)
+    assert _score("solder-tin-lead", "GLO") == pytest.approx(0.6 * 17.1 + 0.4 * 1.3 + 0.2 * grid, rel=1e-9)
+    assert _score("bronze", "GLO") == pytest.approx(0.88 * 2.8 + 0.12 * 17.1 + 0.35 * grid, rel=1e-9)
+
+
+def test_batch_1811_5_secondary_aluminium_and_chromite_by_hand(gwp) -> None:
+    """Secondary aluminium: diesel, shredding and furnace heat plus the plant's electricity; chromite: mine diesel and grid."""
+    mv = _score("electricity-mv", SITE)
+    expected = 0.005 * 0.752 + 0.2 * mv + 4.0 * _score("heat-natural-gas-furnace", "GLO")
+    assert _score("aluminium-secondary", "GLO") == pytest.approx(expected, rel=1e-6)
+    assert SKIPPED["aluminium-secondary:GLO"] == []
+    assert _score("chromite", "GLO") == pytest.approx(0.009493 + 0.03 * mv + 0.003 * 0.752, rel=1e-6)
+    # copper concentrate: 3.7 kWh and 0.463 kg diesel (its CO2 1.465 and its well-to-tank) per kg of copper
+    assert _score("copper-concentrate", "GLO") == pytest.approx(1.465 + 3.7 * mv + 0.463 * 0.752, rel=1e-6)
+
+
+def test_batch_1811_5_carbon_balance_of_the_furnace_activities(gwp) -> None:
+    """The direct CO2 of the ferro-alloy furnaces and of the iron making is the carbon balance of the row (coke 0.8234 kg C
+    per kg, electrode 0.98): a hand sum of the emission rows, independent of the inputs a dataset or proxy provides."""
+    acts = _load_open()
+    c2co2 = 44.009 / 12.011
+    def direct(open_id: str) -> float:
+        return sum(e["amount"] for e in acts[(open_id, "GLO")]["emissions"])
+    fesi = (0.75 * 24.022 / 28.086 / 0.85 + 0.075 * 0.98 - 0.002) * c2co2
+    assert direct("ferrosilicon") == pytest.approx(fesi, rel=2e-4)
+    femn = (0.52 * 0.8234 + 0.012 * 0.98 - 0.07) * c2co2
+    assert direct("ferromanganese-high-carbon") == pytest.approx(femn, rel=2e-4)
+    pig = (0.310 * 0.8234 + 0.170 * 0.6656 - 0.045) * c2co2
+    assert direct("pig-iron") == pytest.approx(pig, rel=2e-4)
+    sinter = 0.0453 * 0.8234 * c2co2 + 0.163 * 0.4397
+    assert direct("iron-ore-sinter") == pytest.approx(sinter, rel=2e-4)
+    assert 1.0 < direct("pig-iron") < 1.6 and 2.5 < direct("ferrosilicon") < 3.5  # IPCC Table 4.1 and 4.5 scale, recalled
