@@ -31,7 +31,10 @@ import export_formats  # noqa: E402
 
 FIXTURES = KIT / "tests" / "fixtures"
 ASU = FIXTURES / "asu-lca"
-CLASSES = {"processes": o.Process, "flows": o.Flow, "locations": o.Location}
+CLASSES = {
+    "processes": o.Process, "flows": o.Flow, "locations": o.Location, "unit_groups": o.UnitGroup, "flow_properties": o.FlowProperty,
+    "lcia_methods": o.ImpactMethod, "lcia_categories": o.ImpactCategory,
+}
 ALLOCATION_KEY = re.compile(r"^Atlas key (\S+?)[.;]")
 
 
@@ -76,49 +79,107 @@ def test_index_lists_every_format_with_checksum_and_version(fixture_build: Path)
     index = json.loads((fixture_build / "index.json").read_text())
     names = [f["name"] for f in index["files"]]
     db = "cheme-as-code-atlas-0.1.0"
-    assert names == [f"{db}.xlsx", f"{db}-olca-jsonld.zip", f"{db}-multifunctional.json", "datapackage.json", "benchmarks.json", "gaps.json"]
+    assert names == [f"{db}.xlsx", f"{db}-olca-jsonld.zip", f"{db}-multifunctional.json", f"{db}-ecospold2.zip", "datapackage.json", "benchmarks.json", "gaps.json"]
     for entry in index["files"]:
         assert entry["format"] and entry["format_version"] and len(entry["sha256"]) == 64
         assert entry["bytes"] == (fixture_build / entry["name"]).stat().st_size
     by_name = {f["name"]: f for f in index["files"]}
     assert by_name[f"{db}-olca-jsonld.zip"]["format_version"] == "2"
     assert by_name[f"{db}-multifunctional.json"]["format_version"] == export_formats.MULTIFUNCTIONAL_SCHEMA
+    # ADR 0065: the website's contract (file name and format string)
+    assert by_name[f"{db}-ecospold2.zip"]["format"] == "EcoSpold 2 (ecoSpold02)"
     resources = json.loads((fixture_build / "datapackage.json").read_text())["resources"]
-    assert [r["path"] for r in resources] == names[:3]
+    assert [r["path"] for r in resources] == names[:4]
 
 
-def test_jsonld_entities_load_with_olca_schema_and_references_resolve(fixture_build: Path) -> None:
-    path = fixture_build / "cheme-as-code-atlas-0.1.0-olca-jsonld.zip"
+def _refs(value):
+    if isinstance(value, dict):
+        if "@type" in value and "@id" in value:
+            yield value
+        for v in value.values():
+            yield from _refs(v)
+    elif isinstance(value, list):
+        for v in value:
+            yield from _refs(v)
+
+
+def _check_package(path: Path) -> dict[str, dict]:
+    """Every entity loads with olca-schema and writes back unchanged, and every reference resolves
+    inside the package (ADR 0064: it imports into an empty openLCA database): a root entity by its
+    file, a unit among the package's unit groups. Unit groups, units and flow properties carry
+    openLCA's reference-data identifiers and names (olca_schema.units). Returns the entities."""
     entities = _entities(path)
     assert entities.pop("olca-schema.json") == {"version": 2}
-    units = _reference_units()
-    ids = {name.split("/")[1].removesuffix(".json") for name in entities}
+    reference = _reference_units()
     for name, data in entities.items():
         folder, eid = name.split("/")
         assert data["@id"] == eid.removesuffix(".json")
         assert CLASSES[folder].from_dict(data).to_dict() == data, name  # nothing the schema does not know
         assert "lastChange" not in data  # reproducible: no time stamps
-
-    def refs(value):
-        if isinstance(value, dict):
-            if "@type" in value and "@id" in value and value is not None:
-                yield value
-            for v in value.values():
-                yield from refs(v)
-        elif isinstance(value, list):
-            for v in value:
-                yield from refs(v)
-
+    ids = {(data["@type"], data["@id"]) for data in entities.values()}
+    units = {}
     for name, data in entities.items():
-        for ref in refs({k: v for k, v in data.items() if k not in ("@id", "@type")}):
-            if ref["@type"] in ("Unit", "UnitGroup", "FlowProperty"):
-                assert ref["name"] in units.get(ref["@id"], set()), (name, ref)
+        if name.startswith("unit_groups/"):
+            assert data["name"] in reference[data["@id"]]
+            assert sum(1 for u in data["units"] if u.get("isRefUnit")) == 1, name
+            assert ("FlowProperty", data["defaultFlowProperty"]["@id"]) in ids
+            for unit in data["units"]:
+                assert unit["name"] in reference[unit["@id"]], (name, unit)
+                units[unit["@id"]] = unit["name"]
+        if name.startswith("flow_properties/"):
+            assert data["name"] in reference[data["@id"]] and ("UnitGroup", data["unitGroup"]["@id"]) in ids
+    for name, data in entities.items():
+        for ref in _refs({k: v for k, v in data.items() if k not in ("@id", "@type")}):
+            if ref["@type"] == "Unit":
+                assert units.get(ref["@id"]) == ref["name"], (name, ref)
             else:
-                assert ref["@id"] in ids, (name, ref)
+                assert (ref["@type"], ref["@id"]) in ids, (name, ref)
+    return entities
+
+
+def test_jsonld_entities_load_with_olca_schema_and_references_resolve(fixture_build: Path) -> None:
+    path = fixture_build / "cheme-as-code-atlas-0.1.0-olca-jsonld.zip"
+    entities = _check_package(path)
+    folders = {name.split("/")[0] for name in entities}
+    # ADR 0064: units and flow properties travel with the package; the default variant carries no method
+    assert folders == {"processes", "flows", "locations", "unit_groups", "flow_properties"}
+    groups = {d["name"]: d for n, d in entities.items() if n.startswith("unit_groups/")}
+    assert {u["name"]: u["conversionFactor"] for u in groups["Units of energy"]["units"]} == {"MJ": 1.0, "kWh": 3.6}
     with zipio.ZipReader(path) as reader:
         # the electrolyser (H2 and O2, one multi-output process), ammonia and the hydrogen market
         assert len(reader.ids_of(o.Process)) == 3
         assert all(reader.read_process(pid).exchanges for pid in reader.ids_of(o.Process))
+
+
+def test_open_jsonld_carries_the_ar6_method_keyed_by_its_own_flows(tmp_path: Path) -> None:
+    """ADR 0064: the open variant's package holds the IPCC AR6 method (GWP100, GWP20) of ADR 0060,
+    every factor on a FEDEFL flow of the package, so that it calculates in an empty database."""
+    from test_build_lci import _open_library
+
+    library = tmp_path / "library"
+    shutil.copytree(FIXTURES / "library", library)
+    _open_library(library)
+    assert build_lci.build(library, tmp_path / "out", "0.1.0", commit="fixture", background="open").errors == []
+    entities = _check_package(tmp_path / "out" / "lci" / "cheme-as-code-atlas-0.1.0-open-olca-jsonld.zip")
+    methods = [d for n, d in entities.items() if n.startswith("lcia_methods/")]
+    categories = {d["name"]: d for n, d in entities.items() if n.startswith("lcia_categories/")}
+    assert len(methods) == 1 and methods[0]["@id"] == export_formats.atlas_uuid("impact method", "ipcc-ar6-gwp")
+    assert sorted(categories) == ["climate change - GWP100 (IPCC AR6)", "climate change - GWP20 (IPCC AR6)"]
+    assert {c["@id"] for c in methods[0]["impactCategories"]} == {c["@id"] for c in categories.values()}
+    gwp100 = categories["climate change - GWP100 (IPCC AR6)"]
+    assert gwp100["refUnit"] == "kg CO2-Eq"
+    flows = {d["@id"]: d for n, d in entities.items() if n.startswith("flows/")}
+    by_name = {}
+    for factor in gwp100["impactFactors"]:
+        flow = flows[factor["flow"]["@id"]]
+        assert flow["flowType"] == "ELEMENTARY_FLOW" and flow["category"].startswith("Elementary flows/emission/air")
+        by_name.setdefault(flow["name"], set()).add(factor["value"])
+    method = yaml.safe_load((KIT / "lci" / "methods" / "ipcc-ar6-gwp.yaml").read_text(encoding="utf-8"))
+    for factor in method["factors"]:
+        assert by_name[factor["flowable"]] == {float(factor["gwp100"])}, factor["flowable"]
+    # the CO2 of the fixture's processes is the method's flow (FEDEFL), not a copy of it
+    used = {e["flow"]["@id"] for n, d in entities.items() if n.startswith("processes/") for e in d["exchanges"]}
+    assert used & {f["flow"]["@id"] for f in gwp100["impactFactors"]}
 
 
 def test_jsonld_allocation_gives_the_workbook_amounts_per_unit_of_each_product(fixture_build: Path) -> None:
