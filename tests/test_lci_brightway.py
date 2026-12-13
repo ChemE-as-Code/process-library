@@ -20,10 +20,13 @@ difference in the export (allocation, amounts, proxies, linking), not in the dat
 from __future__ import annotations
 
 import csv
+import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 import pytest
@@ -629,3 +632,91 @@ def test_open_variant_installs_without_a_background_and_follows_the_site(project
     assert build_lci.build(library, tmp_path / "default", "fxo", commit="fixture").errors == []
     with pytest.raises(ValueError, match="links its background by name"):
         install(tmp_path / "default" / "lci", background=None)
+
+
+# --- a full open build within a time and memory bound ---------------------------------------------
+
+#: install() and its report on the full library's open variant, in a child process that stops
+#: itself past the memory bound. The report's supply chains once wrote out every path through the
+#: Atlas links and took more than 18 GB here; they take about 2 s and 200 MB.
+FULL_INSTALL = """
+import json, os, resource, sys, threading, time
+LIMIT = int(sys.argv[2])
+SCALE = 1 if sys.platform == "darwin" else 1024  # ru_maxrss: bytes on macOS, KiB on Linux
+
+
+def peak() -> int:
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * SCALE
+
+
+def guard() -> None:
+    while True:
+        if peak() > LIMIT:
+            print(f"peak RSS {peak() / 2**20:.0f} MiB past the bound", file=sys.stderr, flush=True)
+            os._exit(3)
+        time.sleep(0.05)
+
+
+threading.Thread(target=guard, daemon=True).start()
+sys.path.insert(0, sys.argv[3])
+import bw2data as bd
+import bw2io as bi
+from cheme_as_code_lci import install
+
+bd.projects.set_current("atlas-full-open")
+bi.create_default_biosphere3()
+start = time.perf_counter()
+report = install(sys.argv[1], location="DE")
+summary, chains = report.summary(), report.chains()
+print(json.dumps({
+    "seconds": time.perf_counter() - start, "peak": peak(), "activities": report.activities, "links": len(report.atlas_links),
+    "chains": len(chains), "summary": len(summary), "unlinked": sorted(str(u["atlas key"]) for u in report.unlinked),
+}))
+"""
+
+
+def test_the_full_open_build_installs_within_a_minute_and_a_few_hundred_mb(tmp_path: Path) -> None:
+    """The whole library's open variant (ADR 0052; CI builds it, no test installed it): install()
+    with its summary and supply chains stays within the bounds, and leaves unlinked exactly the
+    exchanges the build exported as gaps (``atlas gap``: mapping gaps, production-mix routes
+    without an Atlas process, ADR 0047). The build takes about 30 s."""
+    out = tmp_path / "out"
+    assert build_lci.build(KIT, out, "full", commit="test", background="open").errors == []
+    workbook = out / "lci" / "cheme-as-code-atlas-full-open.xlsx"
+    gaps = sorted(str(e["atlas key"]) for a in build_lci.read_workbook(workbook).values() for e in a["exchanges"] if e.get("atlas gap"))
+
+    limit = 750 * 2**20
+    env = {**os.environ, "BRIGHTWAY2_DIR": str(tmp_path / "bw")}
+    (tmp_path / "bw").mkdir()
+    start = time.perf_counter()
+    run = subprocess.run(
+        [sys.executable, "-c", FULL_INSTALL, str(workbook), str(limit), str(KIT / "python")],
+        env=env, capture_output=True, text=True, timeout=120,
+    )
+    assert run.returncode == 0, run.stderr[-3000:]
+    result = json.loads(run.stdout.strip().splitlines()[-1])
+    assert result["seconds"] < 60 and time.perf_counter() - start < 120, result
+    assert result["peak"] < limit, result
+    assert result["activities"] > 500 and result["links"] > 1000 and result["chains"] > 0, result
+    assert result["unlinked"] == gaps
+
+
+def test_supply_chains_list_a_shared_supplier_once() -> None:
+    """A supplier that many chains reach is written out in the first; the others point to it.
+    Thirty layers of three activities that each take all three of the layer below: 3**30 paths,
+    one line per link."""
+    from cheme_as_code_lci.install import AtlasLink, InstallReport
+
+    def link(consumer: str, provider: str) -> AtlasLink:
+        return AtlasLink(consumer, consumer, "k", provider, provider, "market", "compatible")
+
+    report = InstallReport("db", "src", "", "biosphere3", "DE", False, True)
+    report.atlas_links = [link("a", "m"), link("b", "m"), link("m", "p"), link("p", "m")]  # m and p: a cycle
+    assert report.chains() == ["a <- m <- p", "b <- m <- ... (listed above)"]
+
+    report.atlas_links = [link("top", "0-0"), link("top", "0-1"), link("top", "0-2")]
+    report.atlas_links += [link(f"{n}-{i}", f"{n + 1}-{j}") for n in range(29) for i in range(3) for j in range(3)]
+    start = time.perf_counter()
+    chains = report.chains()
+    assert time.perf_counter() - start < 1 and len(chains) <= len(report.atlas_links)
+    assert chains[0] == "top <- " + " <- ".join(f"{n}-0" for n in range(30))
