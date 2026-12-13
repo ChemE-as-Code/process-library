@@ -96,13 +96,29 @@ solids (cake 70 wt% solids, filter presses for dry stacking); 6 ideal counter-cu
 at a wash ratio of 1.6 (wash water / last-underflow liquor), the solute carried into the last
 underflow from the Kremser-type relation (R - 1)/(R^(N+1) - 1); residue filtrate returns to
 the washers; overflow of the settler solids-free after security filtration. All ASSUMED.
-Caustic make-up (50 wt% NaOH) equals the sodium leaving with DSP, residue cake liquor and the
-product soda (solved, 15.5 kg NaOH/t alumina). The flash and evaporator condensate go to a hot
-water tank that supplies slaking, residue washing and hydrate washing; fresh water closes it
-(0.134 t/t). Rejected: thickener models from settling data (none available).
-Assumptions: no other soda losses (spills, liquor purge with oxalate and carbonate, sodium in
-scale): the caustic make-up is a lower bound and likely well below refinery practice; this
-is the most consequential open input of the LCI after the energy.
+Caustic make-up (50 wt% NaOH) equals the sodium leaving with DSP, residue cake liquor, the
+product soda and the other soda losses (revised 2026-12-13, #1797; solved, 40.5 kg NaOH/t
+alumina, 15.5 before). The flash and evaporator condensate go to a hot water tank that
+supplies slaking, residue washing and hydrate washing; fresh water closes it (0.109 t/t).
+Soda losses, per t alumina:
+- DSP 8.9 kg NaOH: kaolinite (21.6 kg/t, D-003) to a sodalite with 8 Na per 6 Si, the
+  stoichiometry of Rosenberg (ICSOBA 2017 AA08, eq. 6-7: Na6[Al6Si6O24].Na2X); about
+  0.41 kg NaOH per kg kaolinite (Bagshaw 2018 s. 6 gives 0.8 t caustic per t kaolinite,
+  basis not stated). Low because this bauxite has little reactive silica.
+- Product soda 5.2 kg NaOH (0.40 % Na2O, D-002).
+- Other losses 26.4 kg NaOH, of which the ideal-washing cake liquor is 1.4: residue washing
+  below ideal stages, spills, scale removal, oxalate and organics. Not resolvable from open
+  data for this flowsheet, so sized from a benchmark: the US alumina refining average of
+  63.4 kg caustic/t (Lian et al. 2025 Table 4, CC BY 4.0; read as kg NaOH, ASSUMED) less the
+  DSP soda of a typical bauxite (3.5 % kaolinite, the middle of the 2-5 % Bagshaw 2018 s. 6
+  calls the optimum, at 2.2 t dry bauxite/t: 31.8 kg; ASSUMED) less the product soda.
+  The part beyond the cake liquor (25.0 kg) leaves with the residue cake as NaOH (3.2 wt% of
+  the cake), the simplest place for losses that mostly end in the residue storage area.
+Cross-checks: Lian et al. (2025) Table 4: Europe 74.9, global 81.0 kg/t; Bagshaw (2018) s. 4:
+typically 100 kg caustic per t alumina. This plant is below them because of its low
+reactive silica. Rejected: thickener models from settling data (none available); closing the
+make-up to the global average (would charge this ore with DSP losses it does not have).
+Assumptions: the split of the other losses is unknown; ASSUMED as a lump.
 
 ## D-006 Liquor basis, precipitation and evaporation (2026-10-28)
 Decision: liquors carried as neutral NaOH + NaAlO2 + H2O (NaAlO2 = NaAl(OH)4 - 2 H2O), with
@@ -124,16 +140,16 @@ benchmark of the steam a low-temperature refinery uses.
   stages with a 10 K approach (slurry preheated to 392 K; 5 K before the revision: slurry
   heaters scale with DSP and are washed off line, Bagshaw 2018 s. 14), MP steam 1000 kPa(a)
   for the rest of the heating to 418 K plus the dissolution heat (20.6 kJ/mol from formation
-  enthalpies) and 3 % losses (68.1 MW); the pregnant liquor cooler recovers 70 % of its duty
+  enthalpies) and 3 % losses (67.1 MW); the pregnant liquor cooler recovers 70 % of its duty
   into the spent liquor, which, with the flash heat the slurry cannot take, heats the mill
-  feed to 373 K, LP steam covering the rest with 3 % tank and pipe losses (6.0 MW);
-  evaporators at an economy of 3.0 with 3 % losses (10.6 MW LP steam), their condenser
+  feed to 373 K, LP steam covering the rest with 3 % tank and pipe losses (6.1 MW);
+  evaporators at an economy of 3.0 with 3 % losses (11.8 MW LP steam), their condenser
   rejecting the steam heat less the losses; precipitator interstage cooling to cooling water.
 - Pre-desilication: the slurry is held at about 90 C for at least 8 h before digestion
   (Bagshaw 2018 s. 6); here 8 h at 373 K in 5 insulated tanks of 3000 m3 (slurry 1.40 kg/L,
   0.10 kW/m2 surface loss), LP steam making up the losses (0.6 MW, Q10). Small: holding a
   slurry already at temperature costs only its surface losses.
-- Benchmark closure: the bottom-up steam (85.3 MW, 2.46 GJ/t) misses users and losses a
+- Benchmark closure: the bottom-up steam (85.6 MW, 2.46 GJ/t) misses users and losses a
   real refinery has: steam injected into the slurry, whose condensate must be evaporated
   again (Bagshaw 2018 s. 7 describes digestion heated by injected steam; this flowsheet heats
   indirectly), pump seal water, rain on the residue area and other water the evaporators
@@ -143,12 +159,12 @@ benchmark of the steam a low-temperature refinery uses.
   (611 t/h live steam to process at 2.88 Mt/a; ARENA 2022 MVR summary report s. 3.3.1,
   CC BY 3.0 AU; 8760 h/a ASSUMED). The plant is closed to their mean, 1.85 t/t, at 2050 kJ
   per kg of steam (ASSUMED, between the latent heats of the MP and LP steam, condensate
-  returned): 131.7 MW. The difference, 46.3 MW (1.33 GJ/t), is an LP allowance (Q11, drawn
+  returned): 131.7 MW. The difference, 46.1 MW (1.33 GJ/t), is an LP allowance (Q11, drawn
   into the evaporator block, where the unmodelled water load lands); ASSUMED.
 - Electricity 152 kWh/t: the 2019 global average of the IAI 2019 LCI report Table 4 (547
   MJ/t Al2O3), lumped on the mill step.
 All values ASSUMED except the cited facts.
-Result per t alumina: steam heat 1.05 MWh (3.79 GJ: MP 1.96, LP 1.83, of which 1.33 the
+Result per t alumina: steam heat 1.05 MWh (3.79 GJ: MP 1.93, LP 1.86, of which 1.33 the
 allowance), calciner 2.80 GJ, electricity 0.55 GJ, about 7.1 GJ/t delivered (before the
 revision 2.42 GJ steam, 5.8 GJ/t). Cross-checks: steam is now 1.35 times the calciner; Bagshaw
 (2018) s. 18 splits a refinery of about 12 GJ/t into plant steam about 41 % (digestion 25,
@@ -193,7 +209,8 @@ set (open).
 Result (lca/inventory.csv, per kg alumina): bauxite 2.193 kg (wet), quicklime 0.052 kg,
 caustic soda 50 % 0.0310 kg (0.0155 kg NaOH), fresh water 0.134 kg, natural gas 0.056 kg,
 air 1.110 kg (free); electricity 0.152 kWh, MP steam heat 0.462 kWh, LP steam heat 0.210 kWh
-(MP 0.545 and LP 0.509 kWh since the D-007 revision of 2026-12-13),
+(MP 0.537 and LP 0.517 kWh, caustic soda 50 % 0.0810 kg (0.0405 kg NaOH), fresh water
+0.109 kg and residue cake 0.784 kg since the D-005 and D-007 revisions of 2026-12-13),
 heat to cooling water 0.567 kWh; bauxite residue cake 0.758 kg (0.530 kg dry solids); CO2 to
 air 0.154 kg (fossil), N2 0.853, O2 0.034, H2O 0.778 kg (free). Mass check: inputs 3.5767 kg =
 outputs 3.5767 kg (product 1 + residue 0.7585 + flue gas 1.8183); `cheme assess lca
@@ -270,4 +287,5 @@ Key recycles: spent liquor 2006 t/h (16.1 t/t alumina), seed slurry 853 t/h, was
 | Lian, Gao, Shen, Yu, Wang, Peng (2025) Life Cycle Assessment of Primary Aluminum Production, Processes 13:419, doi:10.3390/pr13020419 | Table 4 (inputs per t alumina by region: steam, caustic alkali) | full text read (2026-12-13, mdpi-res.com PDF) | CC BY 4.0; facts cited | steam benchmark (D-007), caustic benchmark (D-005) |
 | ARENA (2022) Mechanical Vapour Recompression (MVR) for Low Carbon Alumina Refining: Technical and Commercial Feasibility Studies, summary report | s. 1.2; s. 3.3.1 (Wagerup, low-temperature refinery: 611 t/h live steam to process at 2.88 Mt/a) | full text read (2026-12-13, arena.gov.au PDF) | CC BY 3.0 AU; facts cited | steam benchmark (D-007) |
 | Chatfield / Alcoa of Australia (2022) MVR for Low Carbon Alumina Refining: MVR Retrofit and Commercialisation Report (ARENA-funded) | s. 5 (process heat: heat exchange about 55 %, evaporation about 45 %) | full text read (2026-12-13, arena.gov.au PDF) | Alcoa copyright; single facts cited | steam split cross-check (D-007) |
+| Rosenberg, S. (2017) Impurity Removal in the Bayer Process, ICSOBA 2017 paper AA08 (Travaux 46) | s. 2 (desilication: eq. 6-7, DSP takes most of the caustic consumption) | full text read (2026-12-13, icsoba.org PDF) | ICSOBA copyright; single facts cited | DSP stoichiometry (D-005) |
 | Bagshaw, A. N. (2018) The Aluminium Story. Bauxite to Alumina: the Bayer Process, an introductory text (ISBN 978-0-646-97867-3) | s. 4 (caustic about 100 kg/t), s. 6 (pre-desilication at about 90 C for at least 8 h; kaolinite optimum 2-5 %), s. 7, s. 14 (DSP scale in heaters), s. 18 (energy about 12 GJ/t and its split) | full text read (2026-12-13, nzic.org.nz PDF) | author's copyright; single facts cited | D-005, D-007 |

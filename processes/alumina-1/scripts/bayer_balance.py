@@ -68,6 +68,16 @@ LIME = 52.0                    # kg CaO per t alumina: IAI 2019 LCI report, s. 3
                                # surveyed lime consumption ~52 kg/t alumina), used as the dose
 MILK = 0.15                    # Ca(OH)2 mass fraction of the milk of lime (ASSUMED)
 NAOH_MU = 0.50                 # NaOH mass fraction of the caustic make-up solution (ASSUMED)
+# Soda losses the balance does not resolve (D-005, rev. 2026-12-13): residue washing below the
+# ideal stages, spills, scale removal, oxalate and organics. Sized from a benchmark: the US
+# alumina refining average of 63.4 kg caustic per t alumina (Lian et al. 2025, Processes 13:419,
+# Table 4, CC BY 4.0; read as kg NaOH, ASSUMED) less the DSP soda of a bauxite with 3.5 wt%
+# kaolinite (middle of the 2-5 % range Bagshaw 2018, s. 6, calls the optimum; ASSUMED) at
+# 2.2 t dry bauxite per t alumina (ASSUMED) and less the product soda. The ideal-washing cake
+# liquor of this balance counts inside it; the rest leaves with the residue cake as NaOH.
+SODA_BENCH = 63.4              # kg NaOH/t alumina (Lian et al. 2025 Table 4, United States)
+KAOL_REF = 0.035               # kaolinite mass fraction of the benchmark bauxite (ASSUMED)
+BX_REF = 2.2                   # t dry bauxite per t alumina of the benchmark (ASSUMED)
 
 # --- clarification and washing (D-005) -------------------------------------------------------
 LS_SETTLER = 2.0               # kg liquor / kg solids in the settler underflow (ASSUMED)
@@ -261,6 +271,10 @@ def solve():
     n_na2o = S40["Na2O"] / MW["Na2O"]
     hyd = 2 * n_al2o3 * MW["AlOH3"]                         # dry hydrate to the calciner
     occl = 2 * n_na2o * MW["NaOH"]                           # occluded soda (fixed in the cake)
+    # soda losses other than DSP and product (kg NaOH/h): benchmark less the DSP of the
+    # benchmark bauxite (8/3 mol NaOH per mol kaolinite, R_DESIL) less the product soda
+    dsp_ref = KAOL_REF * BX_REF * 1000 * 8 / 3 * MW["NaOH"] / MW["Kaol"]   # kg/t alumina
+    soda_other = (SODA_BENCH - dsp_ref) * PRODUCT / 1000 - occl
 
     # initial guesses
     bx_dry = 2.0 * PRODUCT
@@ -314,12 +328,17 @@ def solve():
         last_solutes = scale(solutes, f_sol)
         last_liq = dict(last_solutes)
         last_liq["H2O"] = m_last_liq - total(last_solutes)
-        S15 = add(sol, last_liq)                            # washed mud to the filter
         m_cake_liq = LS_CAKE * total(sol)
-        S17 = add(sol, scale(last_liq, m_cake_liq / m_last_liq))   # residue cake
+        cake_liq = scale(last_liq, m_cake_liq / m_last_liq)
+        # other soda losses (SODA_BENCH): what the ideal-washing cake liquor does not carry
+        # leaves with the cake as NaOH, taken from the washer liquor
+        na_cake = (mol(cake_liq, "NaOH") + mol(cake_liq, "NaAlO2")) * MW["NaOH"]
+        soda_x = {"NaOH": max(soda_other - na_cake, 0.0)}
+        S15 = add(sol, last_liq, soda_x)                    # washed mud to the filter
+        S17 = add(sol, cake_liq, soda_x)                    # residue cake
         S16 = scale(last_liq, 1 - m_cake_liq / m_last_liq)         # residue filtrate
         S14 = {"H2O": wash_water}                           # wash water (condensate + PW)
-        ovf = add(liq_in, S14, S16, scale(last_liq, -1))
+        ovf = add(liq_in, S14, S16, scale(last_liq, -1), scale(soda_x, -1))
         wash_ovf_new = ovf                                  # washer overflow to the settler
         # E-401 cooling, R-401 precipitation with seed recycle
         preg_l = total(S12) / RHO_LIQ
@@ -359,7 +378,7 @@ def solve():
         S27 = {"H2O": evap}                                 # evaporator condensate
         S28 = add(S26, {"H2O": -evap})                      # evaporated spent liquor
         # sodium inventory: the make-up replaces what the liquor loses
-        # (DSP, residue cake liquor, occluded soda); M-501 mixes it in.
+        # (DSP, residue cake liquor and other losses, occluded soda); M-501 mixes it in.
         # The A/C of S28 differs slightly from AC_SPENT (filtrates, TCA): the circulation
         # carried to the mill is S28 itself (S30 = S28 + make-up) in the next pass.
         na_loss = 8 * mol(S6, "DSP") + mol(S17, "NaOH") + mol(S17, "NaAlO2") + mol(S24, "NaOH")
@@ -462,7 +481,7 @@ def yaml_streams(st: dict, du: dict) -> str:
         ("S2", "Quicklime", "LIME.out", "M101.lime", st["S2"], 298.15, 101.325, "52 kg CaO/t alumina (IAI 2019 LCI report), D-004"),
         ("S3", "Slaking water (condensate)", "T501.slk", "M101.water", st["S3"], 353.15, 300, "milk of lime 15 wt% Ca(OH)2, D-004"),
         ("S4", "Milk of lime", "M101.milk", "G101.milk", st["S4"], 353.15, 300, "D-004"),
-        ("S5", "Caustic soda make-up (50 wt% NaOH)", "NAOH.out", "M501.naoh", st["S31"], 298.15, 300, "replaces the sodium leaving with DSP, residue liquor and product, D-005"),
+        ("S5", "Caustic soda make-up (50 wt% NaOH)", "NAOH.out", "M501.naoh", st["S31"], 298.15, 300, "replaces the sodium leaving with DSP, residue liquor, product and the other soda losses (benchmark), D-005"),
         ("S6", "Evaporated spent liquor", "E501.liq", "M501.in", st["S28"], T_END, 101.325, "evaporated to C 250 g/L (Na2CO3), D-006"),
         ("S7", "Spent liquor with caustic make-up", "M501.out", "E101.in", s7, T_END, 500, "D-006"),
         ("S8", "Heated spent liquor to the mill", "E101.out", "G101.liq", s7, T_PDS, 400, "D-007"),
@@ -480,7 +499,7 @@ def yaml_streams(st: dict, du: dict) -> str:
         ("S20", "Washed mud", "T302.mud_out", "F301.in", st["S15"], 353.15, 101.325, "6 CCD stages, wash ratio 1.6, D-005"),
         ("S21", "Residue filtrate", "F301.filtrate", "T302.filtrate", st["S16"], 353.15, 101.325, "D-005"),
         ("S22", "Residue wash water (condensate)", "T501.wash", "T302.water", st["S14"], 353.15, 300, "D-005"),
-        ("S23", "Bauxite residue filter cake (70 wt% solids)", "F301.cake", "RES.in", st["S17"], 343.15, 101.325, "D-005"),
+        ("S23", "Bauxite residue filter cake (70 wt% solids)", "F301.cake", "RES.in", st["S17"], 343.15, 101.325, "cake liquor plus the other soda losses as NaOH, D-005"),
         ("S24", "Cooled pregnant liquor", "E401.out", "R401.in", st["S12"], T_FILL, 300, "D-006"),
         ("S25", "Seed slurry recycle", "S401.seed", "R401.seed", st["S20"], T_END, 300, "250 g/L seed charge, D-006"),
         ("S26", "Precipitator discharge", "R401.out", "S401.in", st["S19"], T_END, 101.325, "spent A/C 0.38, D-006"),
