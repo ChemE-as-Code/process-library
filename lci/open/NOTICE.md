@@ -111,4 +111,5 @@ The sucrose activity of `chemicals-feeds-w7.yaml` uses one figure (global mean o
 kg) of: Poore J, Nemecek T (2018), Reducing food's environmental impacts through producers and consumers, Science
 360(6392): 987-992, doi:10.1126/science.aaq0216, as reproduced by Our World in Data
 (https://ourworldindata.org/grapher/ghg-per-kg-poore, retrieved 2026-12-13). A cited single fact in our own form;
-no table or figure is copied.
+no table or figure is copied. Used under the library's rule for single cited facts (CLAUDE.md, "Facts and numbers may be
+used, in our own form, with the source"); unlike Nuss and Eckelman, not a source the maintainer has decided on separately.
