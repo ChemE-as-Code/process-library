@@ -65,7 +65,7 @@ HEADER = """\
 # hydro, wind, solar, bioenergy and other renewables carry the Table A.III.2 life cycle median as
 # `Carbon dioxide, fossil`. Every other impact category is zero for them (climate change only).
 # Biomass stack CO2 is biogenic and not emitted as a flow. Per kWh delivered: the mix is divided by
-# (1 - loss), the loss total from Eurostat (EU), EIA (US) or an ASSUMED default, one third of it
+# (1 - loss), the loss total from Eurostat (EU members and aggregate) or US EIA (all others), one third of it
 # at transmission (ASSUMED): high voltage carries the transmission loss, medium voltage the total.
 # Infrastructure, SF6 and transformers are excluded.
 #
@@ -156,14 +156,15 @@ def technology_emissions(tech: dict) -> dict[str, float]:
 
 def loss_for(code: str, loc: dict, losses: dict) -> tuple[float, str]:
     """(total loss share, source text) for a location."""
-    if code in losses["fixed"]:
-        fixed = losses["fixed"][code]
-        return fixed["value"], fixed["source"]
     key = loc.get("eurostat")
     if key:
         gwh = losses["eurostat_gwh"][key]
         return gwh["dl"] / (gwh["dl"] + gwh["fc_e"]), f"Eurostat nrg_bal_c 2024 ({key}): {losses['eurostat_definition']}"
-    return losses["total_default"]["value"], losses["total_default"]["source"]
+    key = loc.get("eia")
+    if key:
+        bkwh = losses["eia_bkwh"][key]
+        return bkwh["dl"] / (bkwh["dl"] + bkwh["nc"]), f"US EIA International Energy Data 2024 ({key}): {losses['eia_definition']}"
+    raise SystemExit(f"{code}: no sourced loss (give the location an eurostat or eia key)")
 
 
 def mix_emissions(shares: dict[str, float], technologies: dict) -> dict[str, float]:
@@ -242,12 +243,12 @@ def build(library: Path) -> str:
                         "sources": quality_sources
                         + (
                             [src_entry(src['eurostat'])]
-                            if loc.get("eurostat") and code not in losses["fixed"]
+                            if loc.get("eurostat")
                             else []
                         )
                         + (
                             [src_entry(src['eia'])]
-                            if code in losses["fixed"]
+                            if not loc.get("eurostat")
                             else []
                         ),
                         "reference_year": year,
@@ -257,7 +258,7 @@ def build(library: Path) -> str:
                     "source": (
                         f"Grid electricity at {vname} per kWh delivered: the {year} generation mix of {loc['ember']} (climate change "
                         f"only; imports ignored; infrastructure, SF6 and transformers excluded; efficiencies, the loss split of one third "
-                        f"to transmission, the oil and other fossil efficiency and upstream and a default loss are ASSUMED where "
+                        f"to transmission, the oil and other fossil efficiency and upstream are ASSUMED where "
                         f"electricity-factors.yaml says so)."
                     ),
                 }

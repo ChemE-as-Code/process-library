@@ -111,3 +111,19 @@ def test_france_medium_voltage_by_hand(library: Path) -> None:
     expected = busbar / (1 - loss)
     assert _co2eq(_activities(library)[("electricity-mv", "FR")]) == pytest.approx(expected, rel=1e-4)
     assert 0.04 < expected < 0.08  # nuclear-dominated: about 55 g CO2-eq/kWh
+
+
+def test_every_location_has_a_sourced_loss_in_range() -> None:
+    factors = oe.load_factors(ROOT)
+    assert "total_default" not in factors["losses"]  # no ASSUMED default loss any more
+    for code, loc in factors["locations"].items():
+        total, source = oe.loss_for(code, loc, factors["losses"])
+        assert 0.0 <= total <= 0.3 and ("Eurostat" in source or "EIA" in source), code
+
+
+def test_india_loss_from_eia_by_hand(library: Path) -> None:
+    loss = 291.918 / (291.918 + 1744.187)  # EIA 2024 series 2-9 over 2-9 plus 2-2, about 14.3 %
+    total, _ = oe.loss_for("IN", oe.load_factors(library)["locations"]["IN"], oe.load_factors(library)["losses"])
+    assert total == pytest.approx(loss, rel=1e-12)
+    note = _activities(library)[("electricity-mv", "IN")]["data_quality"]["notes"]
+    assert "14.34 %" in note
