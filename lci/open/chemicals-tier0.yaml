@@ -260,3 +260,44 @@ activities:
     geography: "global; generic brine field, a screening estimate"
     notes: "Mass balance per kg NaCl: salt 1 kg from the cavern (a resource, no row) + water 2.84615 kg = 3.84615 kg of brine at 26.0 wt-% NaCl; the activity's product is the NaCl of it (1 kg), so the water is an input of the NaCl by the unit proxy sodium-chloride-brine-26 (0.26 kg NaCl per kg of brine)."
   source: "Salt as brine from solution mining, counted as NaCl (the entry's basis; the unit proxy sodium-chloride-brine-26 turns 1 kg of solution into 0.26 kg of it). Counted: the dissolution water of the brine at 26 wt-% and an ASSUMED pumping electricity. Not counted: the cavern's drilling and its infrastructure, subsidence, the insoluble residue and the brine purification (soda-ash-1 D-003), a water supply from a raw source, transport by pipeline other than the pumping."
+- id: zeolite-a-from-alumina-sodium-hydroxide-silica
+  name: "zeolite, sodium aluminosilicate powder (NaA type, anhydrous, binder not counted), from alumina, caustic soda and silica (open Tier-0 estimate)"
+  reference_product: "zeolite, powder"
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset:
+      path: processes/alumina-1/lca/dataset.yaml
+      product: product:ALU
+    content:
+      component: Al2O3
+      fraction: 0.99
+    amount: 0.35888
+    source: "Al2O3 0.35888 kg per kg of Na2O.Al2O3.2SiO2 (formula mass 61.979 + 101.961 + 2 x 60.084 = 284.108 g/mol; 101.961 / 284.108), as smelter-grade alumina of alumina-1 counted by its Al2O3 fraction 0.99 (the build takes 1/0.99 kg of it). ASSUMED that smelter-grade alumina stands for the aluminium hydroxide that real plants dissolve (the Bayer hydrate before calcination; the calcination energy is therefore counted, a small overcount); its 0.4 % Na2O is not credited."
+  - dataset:
+      path: processes/chlor-alkali-1/lca/dataset.yaml
+      product: product:NAOH
+    content:
+      component: NaOH
+      fraction: 0.5
+    amount: 0.28156
+    source: "NaOH 0.28156 kg per kg zeolite: 2 NaOH per formula unit (2 x 39.997 / 284.108), the sodium of the framework and its charge balance. As chlor-alkali-1's 50 wt-% caustic soda counted by its NaOH fraction 0.5 (the build takes 2 kg of solution per kg of NaOH), at its allocation share of the plant (chlor-alkali-1 D-013, by mass of contained products). ASSUMED that all sodium comes as NaOH (no soda ash or sodium silicate solution)."
+  - use: limestone
+    amount: 0.42298
+    source: "SiO2 0.42298 kg per kg zeolite (2 x 60.084 / 284.108), as quarried, sized silica sand. No open silica activity exists: ASSUMED that its quarrying and sizing take the burden of the crushed limestone of lci/open/metals-minerals.yaml per kg (one quarry's crushing electricity and diesel, a few g CO2e per kg); the sand's further purification, if any, is not counted. The silica is dissolved by the caustic soda in the crystalliser."
+  - use: heat-natural-gas-furnace
+    amount: 5.0
+    source: "ASSUMED 5.0 MJ of heat delivered per kg: crystalliser heating of about 4 kg slurry water from 20 to 95 degC (1.25 MJ), drying a filter cake of about 1 kg water per kg zeolite (2.5 MJ, evaporation plus heating) and activation to 550 degC with desorption of the zeolitic water (about 0.22 kg x 3.5 MJ/kg plus 0.45 MJ of sensible heat = 1.2 MJ), 4.95 MJ rounded to 5.0. The furnace efficiency is the activity's own (0.87). A calculation from physical properties, not from a plant."
+  - use: electricity
+    amount: 0.3
+    source: "ASSUMED 0.3 kWh per kg for mixing, pumping, filtration, washing and milling of the zeolite slurry and powder; medium voltage. Not read from a plant."
+  data_quality:
+    status: screening
+    sources:
+    - citation: "Library estimate: stoichiometry of a sodium A-type zeolite (Na2O.Al2O3.2SiO2) by hydrothermal synthesis from aluminate, silica and caustic soda, from alumina-1 and chlor-alkali-1 of this library, with ASSUMED heat and electricity"
+      licence: own-work
+      terms: "Computed by this library from its own open data and stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+    reference_year: 2026
+    geography: "global; generic hydrothermal zeolite plant, a screening estimate"
+    notes: "Mass balance per kg anhydrous zeolite: Al2O3 0.35888 + SiO2 0.42298 + NaOH 0.28156 = 1.06342 kg in; zeolite 1 + water of the reaction 0.06342 (2 NaOH -> Na2O + H2O: 0.28156 kg NaOH less 0.21815 kg Na2O in the zeolite = 0.06341 kg) out; closes to rounding. The alumina and the caustic soda are counted as their Al2O3 and NaOH, so the water of the 50 % caustic soda and the 1 % of the alumina are not in this balance. The zeolite is counted dry; the water of crystallisation (about 20 wt-% in the as-made form) is driven off in the activation. NaX (13X) has a higher SiO2:Al2O3 ratio (2.5 per the usual composition) than NaA (2.0): the silica is a small burden, so the figure stands for both. A 13X bead holds about 15 to 20 wt-% clay binder and an activated alumina is calcined aluminium hydroxide, neither modelled (ASSUMED the same burden per kg). The aluminium oxide, caustic soda and heat are the large parts. Not counted: infrastructure, mother-liquor treatment, losses, transport, water."
+  source: "Zeolite powder (sodium aluminosilicate of the NaA and NaX family, molecular sieves 3A, 4A, 13X, and the activated alumina of the TSA beds as a proxy), counted anhydrous, per kg. Counted: alumina and caustic soda of this library at the stoichiometry of Na2O.Al2O3.2SiO2, quarried silica (the limestone entry as a proxy), an ASSUMED 5 MJ of natural-gas heat and 0.3 kWh of electricity. Not counted: clay binder of formed beads, infrastructure, losses, transport."

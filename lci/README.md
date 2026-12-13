@@ -405,13 +405,16 @@ refused); the default build does not change with anything below.
   - `fuels-waste.yaml`: natural gas supply per m3 (`GLO`, the fallback of every site; per-country
     supply is a later step), heat from a natural gas furnace, lubricating oil (a fuel-supply figure
     used as a proxy of production) and inert landfill (DESNZ 2026);
+  - `coke.yaml`: metallurgical coke per MJ (coking coal supply, DESNZ 2026, OGL v3.0, and oven
+    underfiring, energy-allocated against the by-products, ASSUMED);
   - `chemicals-tier0.yaml`: Tier-0 route estimates from library products (KOH, R134a, rock salt and
-    brine, liquid CO2, ferric chloride, sodium sulfite, SO3), the library's own work;
+    brine, liquid CO2, ferric chloride, sodium sulfite, SO3, zeolite adsorbent), the library's own work;
   - `metals-minerals.yaml`: platinum, rhodium, cobalt oxide and molybdenum trioxide (Nuss and
     Eckelman 2014, CC BY 4.0, climate change only), steel sections (iron-steel-1 plus hot rolling),
     stainless steel 18/8 (a stoichiometric estimate), crushed limestone (one quarry) and concrete
     per m3 (cement-clinker-1, a stated mix design).
-  Without an open target (gaps of the open variant): coke and adsorbent (#1756, #970).
+  Every background entry of `lci/mappings.yaml` has an open target; coke is a Tier-0 estimate until
+  the Atlas has a coke oven process (#970).
 - **Site location.** Several activities may share an id, one per location, when an entry with
   `location: site` names it (electricity, natural gas); they are coded `open:<id>:<location>`,
   and the entry's target names a `fallback` location (such an entry takes an `activity:` target
