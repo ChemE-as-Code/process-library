@@ -250,6 +250,53 @@ kpis:
           kind: bref
           accessed: "2026-12-03"
 
+  br-specific-butadiene:
+    title: Butadiene per t of polybutadiene rubber
+    unit: t/t
+    references:
+      - id: lbnl-2024-br-butadiene
+        range: [1.05, 1.05]
+        basis: unallocated
+        note: "A single figure, 'about 1.05 tonnes of butadiene to make 1 tonne of polybutadiene', taken by the source from its reference [121]; it is not a range and no margin is added. The source models global polybutadiene (all processes), without stating the monomer losses or the technology."
+        conditions: {technology: "polybutadiene, process not stated (global production)", region: global, year: 2019}
+        source:
+          citation: "Karali, N., Khanna, N., Shah, N. (2024) Climate Impact of Primary Plastic Production, Lawrence Berkeley National Laboratory, eScholarship (CC BY-NC-ND 4.0; only the stated figure is used here)"
+          url: https://escholarship.org/uc/item/12s624vf
+          locator: "section on polystyrene and ABS, p. 32 (PDF page 53)"
+          kind: other
+          accessed: "2026-12-13"
+  br-total-energy:
+    title: Process energy per t of polybutadiene rubber (power, steam heat and live steam heat)
+    unit: GJ/t
+    references:
+      - id: lbnl-2024-br-energy
+        range: [12.8, 25.9]
+        basis: unallocated
+        note: "The source's two estimates of the energy intensity of polybutadiene production, 12.8 GJ/t (its reference [49]) and 25.9 GJ/t (its reference [121]), which it calls significantly different; it adopts 19.4 GJ/t (its Appendix Table A.3 uses 5.1 GJ/t for the polymerisation step in its fuel split, so the definition of the system boundary is not stated and may include the monomer's own energy). The range spans the two estimates, not a measured distribution."
+        conditions: {technology: "polybutadiene production, not stated", region: global, year: 2019}
+        source:
+          citation: "Karali, N., Khanna, N., Shah, N. (2024) Climate Impact of Primary Plastic Production, Lawrence Berkeley National Laboratory, eScholarship (CC BY-NC-ND 4.0; only the stated figures are used here)"
+          url: https://escholarship.org/uc/item/12s624vf
+          locator: "section on polystyrene and ABS, p. 32 (PDF page 53)"
+          kind: other
+          accessed: "2026-12-13"
+  br-specific-electricity:
+    title: Electricity per t of polybutadiene rubber
+    unit: kWh/t
+    no_open_reference: >-
+      No open source with a measured electricity consumption per t of solution polybutadiene found
+      (2026-12-13). Read: the Karali et al. (2024) LBNL report, which gives total energy only; the
+      POL BREF (2007), which does not cover synthetic rubber; the patents US 5,017,539 A,
+      US 6,521,720 B1 and US 4,347,098 A, which give no plant consumptions.
+  br-voc-air:
+    title: Hydrocarbons (hexane, butadiene) to air per t of polybutadiene rubber
+    unit: kg/t
+    no_open_reference: >-
+      No open source with a specific VOC emission of a solution polybutadiene plant found
+      (2026-12-13). 40 CFR 63 subpart U sets control requirements for the elastomer group but no
+      figure per tonne of product; the plants' fugitive losses are not estimated in this dataset
+      (polybutadiene-1 DESIGN.md D-011).
+
 datasets:
   - process: pet-1
     dataset: bottle-grade-polyethylene-terephthalate-by-continuous-pta-esterification-melt-polycondensation-and-ssp-400-kt-a
@@ -337,3 +384,25 @@ datasets:
         reference: bref-pol-spvc-electricity
         out_of_range_reason: "The dataset's 139 kWh/t is the BREF's own example plant (Table 5.10), which leaves out off-site and utilities; the refrigeration of the chilled water (0.44 kWh of heat per kg) is a separate exchange, product:CHW, whose electricity a chiller at a COP of 4 to 5 would add (about 90 to 110 kWh/t), bringing the total into the range (D-008)."
       pvc-specific-wastewater: {expression: product:WW / product:PVCP, per: product:PVCP, reference: bref-pol-spvc-wastewater}
+  - process: polybutadiene-1
+    dataset: high-cis-polybutadiene-rubber-by-neodymium-solution-polymerisation-in-hexane-60-kt-a
+    conditions: {technology: "15 wt% butadiene in n-hexane, neodymium Ziegler-Natta catalyst, 98 % conversion per pass, steam stripping with 3 kg live steam per kg of butadiene, decanter, sieve dryer and monomer column recycling dry solvent and butadiene, hot-air drying and baling; 60 kt/a", basis: "concept balance, ASSUMED conversion, splits, steam ratio and drive powers (DESIGN.md D-004 to D-010)"}
+    constants:
+      lp-steam-heat:
+        value: 0.74453
+        unit: kWh/kg
+        provenance: calculated
+        source: "saturated steam at 450 kPa(a) (2743.4 kJ/kg) less liquid water at 15 degC and 101.325 kPa (63.1 kJ/kg), IAPWS-95 via CoolProp 8.0.0 (the same figure as polypropylene-1's): the heat the stripper's live steam carries above make-up water"
+    kpis:
+      br-specific-butadiene:
+        expression: feed:BDF / product:BRP
+        per: product:BRP
+        reference: lbnl-2024-br-butadiene
+        out_of_range_reason: "D-003 in processes/polybutadiene-1/DESIGN.md: the dataset's 0.996 t/t is the stoichiometry of 99.2 wt% polymer in the bale with all unconverted butadiene recycled and none lost; real plants lose monomer to the vents, crumb and waste water and make off-spec, which the reference's 1.05 t/t includes (not estimated here)."
+      br-total-energy:
+        expression: (feed:POWER + feed:LPS + feed:STM * const:lp-steam-heat) / product:BRP
+        per: product:BRP
+        reference: lbnl-2024-br-energy
+        out_of_range_reason: "D-010 in processes/polybutadiene-1/DESIGN.md: 10.3 GJ/t (0.48 electricity, 1.82 LP steam heat, 8.0 live steam heat), 20 % below the lower of the report's two estimates; the dataset counts process duties only, without heat integration but also without the tank farm, tracing, buildings, the catalyst preparation and the hot-water loop's pumping, and the report's boundary is not stated."
+      br-specific-electricity: {expression: feed:POWER / product:BRP, per: product:BRP}
+      br-voc-air: {expression: (emission:BD + emission:HEX) / product:BRP, per: product:BRP}
