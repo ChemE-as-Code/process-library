@@ -2208,13 +2208,16 @@ technosphere:
       activity: sodium-thiosulfate-from-sulfite-and-sulfur
       source: >-
         The open profile (ADR 0052): Tier-0 estimate from the open sodium sulfite and the library's sulfur,
-        per kg of Na2S2O3, lci/open/chemicals-feeds-c2.yaml (#309). Basis: the salt, not the 5 wt% solution
-        that iodomethane-1 counts (the consumer's amount is then 20 times too high until a 0.05 content is
-        applied to its exchange).
+        per kg of Na2S2O3, lci/open/chemicals-feeds-c2.yaml (#309). Basis: the salt; a consumer that counts a
+        solution uses sodium-thiosulfate-solution-5 (below).
     source: >-
-      Sodium thiosulfate counted as the salt (iodomethane-1 feed:THIO is a 5 wt% solution, 0.224 kg per
-      kg, ASSUMED). The default is the generic inorganic chemical of the background.
+      Sodium thiosulfate counted as the salt. The default is the generic inorganic chemical of the background.
     notes: "not checked: no ecoinvent licence"
+  sodium-thiosulfate-solution-5:
+    proxy: sodium-thiosulfate-solution-5
+    source: >-
+      Sodium thiosulfate as a 5 wt% aqueous solution, per kg of solution (iodomethane-1 feed:THIO, flowsheet
+      stream S13): 0.05 kg of the salt and 0.95 kg of deionised water (proxy below). Dissolving energy is not counted.
   sulfolane:
     activity: {name: "market for chemical, organic", reference_product: "chemical, organic", unit: kilogram, location: GLO}
     open:
@@ -2377,6 +2380,15 @@ technosphere:
 # route has co-products states them (`coproducts`, kg per kg) and an `allocation` (ADR 0050):
 # its inputs are the whole route's, and the build gives the proxy its share by the hierarchy.
 proxies:
+  sodium-thiosulfate-solution-5:
+    name: "sodium thiosulfate, 5 wt% aqueous solution (Atlas screening proxy)"
+    reference_product: "sodium thiosulfate solution, 5 wt%"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: sodium-thiosulfate, amount: 0.05, source: "5 wt% Na2S2O3 (iodomethane-1 stream S13)"}
+      - {use: water, amount: 0.95, source: "the balance, deionised water"}
+    source: Mixing by mass; dissolving and pumping energy are not counted.
   cooling-water:
     name: "cooling water service, per kWh heat rejected (Atlas screening proxy)"
     reference_product: "heat rejected to cooling water"
