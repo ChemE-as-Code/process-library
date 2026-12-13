@@ -1,0 +1,23 @@
+# pmma-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, names an
+# Atlas `dataset`, gives the exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# Linked here: the MMA to methyl-methacrylate-1, the methyl acrylate to the shared estimate proxy
+# (acrylic acid from acrylic-acid-1 and methanol), the hot oil's heat as heat from natural gas
+# (kWh absorbed, as polystyrene-1 and hda-1), the initiator and the chain transfer agent to the
+# shared generic organic additive (ASSUMED). Electricity and cooling water link by their
+# registry slugs and the shared entries. The purge's and the vent's thermal oxidation link to
+# the shared treatment entries (DESIGN.md D-011).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:SM": {dataset: {path: processes/methyl-methacrylate-1/lca/dataset.yaml, product: "product:MMAP"}, source: "the Atlas producer methyl-methacrylate-1 (acetone cyanohydrin route, its flowsheet-derived dataset): pure MMA, the grade of this feed (D-003); kg for kg"}
+  "feed:SC": {use: methyl-acrylate, source: "the shared estimate proxy methyl-acrylate (acrylic acid from acrylic-acid-1 esterified with methanol, stoichiometric); no library process makes methyl acrylate (D-004, D-011)"}
+  "feed:HOTOIL": {use: heat-natural-gas, source: "hot oil from a natural-gas-fired heater, counted as the heat absorbed (kWh), as polystyrene-1 and hda-1 count theirs; the background heat activity includes the combustion (D-008)"}
+  "consumable:di-tert-butyl-peroxide": {use: specialty-organic-additive, source: "a minor organic chemical without a route of its own, counted by mass as the generic organic chemical, ASSUMED (D-011); 1.8 t/a, 0.003 % of the monomer"}
+  "consumable:n-dodecyl-mercaptan": {use: specialty-organic-additive, source: "a minor organic chemical without a route of its own, counted by mass as the generic organic chemical, ASSUMED (D-011); 184 t/a, 0.3 % of the monomer"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:PURGE": {use: incineration-c60, source: "recycle purge (MMA, MA), a liquid, to the site's thermal oxidiser; 60.1 wt% carbon by the stream's stated composition, the level c60 (ADR 0054)"}
+  "product:VENT": {use: thermal-oxidation-c60, source: "vacuum system vent (MMA, MA) to the thermal oxidiser; 60.1 wt% carbon by the stream's stated composition, the level c60 (0.11 g per kg product: negligible, ADR 0054)"}

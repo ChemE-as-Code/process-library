@@ -1,0 +1,187 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg PELLETS",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:67ba4b91df2087ff905ec2415183d797e4debd9166fb7b5b041a05e295337545",
+    "process/materials.yaml": "sha256:f87d9960f580d1b33e2f4f17d2949ff1f7d6ccf692dcd8edac6118ec9e912029",
+    "process/flowsheet.yaml": "sha256:6b5e519eaf485d6e5713e0967e731185230ef75e63e5c3dbd9a6a01f1ec8101f",
+    "lca/lca.yaml": "sha256:f127903354a312b3cf4d6338faef6d1996dca9351bc5a051699e348abc2af2b9",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847",
+    "process/simulation.yaml": "sha256:161d49270234adadc35da97be68882c8bc5c5f842b663062224374b5483ed987"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:f1ba73ef932604dee2dbadc3e121ef6b95eaea0f1960ec0376515d431c24fe24",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.17"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 9,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:SM": "gap",
+      "feed:SC": "gap",
+      "feed:POWER": "gap",
+      "feed:HOTOIL": "gap",
+      "product:PELLETS": "none",
+      "product:PURGE": "gap",
+      "product:VENT": "gap",
+      "product:CW": "gap",
+      "consumable:di-tert-butyl-peroxide": "gap",
+      "consumable:n-dodecyl-mercaptan": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 3.7778,
+    "C": 4.0,
+    "dqr_pef": 2.6944,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 9
+  },
+  "balance": {
+    "dataset": "pmma-moulding-compound-by-continuous-bulk-copolymerisation-60-kt-a-concept",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "not-assessable",
+      "lci-carbon-origin": "not-assessable"
+    },
+    "problems": [
+      "element balance not assessable: no composition for consumable:di-tert-butyl-peroxide (no composition), consumable:n-dodecyl-mercaptan (no composition)",
+      "carbon balance not assessable: no composition for consumable:di-tert-butyl-peroxide (no composition), consumable:n-dodecyl-mercaptan (no composition)"
+    ],
+    "mass": {
+      "unit": "kg",
+      "in": 7673.9795,
+      "out": 7650.820756,
+      "residual": 23.158744,
+      "relative": 0.003018,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 4573.335519,
+        "out": 4573.347958,
+        "residual": -0.012439188,
+        "relative": -3e-06,
+        "closed": true
+      },
+      "H": {
+        "in": 612.3017599,
+        "out": 612.3034284,
+        "residual": -0.001668529,
+        "relative": -3e-06,
+        "closed": true
+      },
+      "O": {
+        "in": 2465.162721,
+        "out": 2465.169377,
+        "residual": -0.006655783,
+        "relative": -3e-06,
+        "closed": true
+      }
+    },
+    "no_composition": {
+      "consumable:di-tert-butyl-peroxide": "no composition",
+      "consumable:n-dodecyl-mercaptan": "no composition"
+    },
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 4573.335519,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 4483.20543,
+        "outputs": 90.14252809
+      },
+      "declared_outputs": {},
+      "in": 4573.335519,
+      "out": 4573.347958,
+      "residual": -0.012439188,
+      "relative": -3e-06,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 947.51764,
+        "heat": 505.6,
+        "heat rejected": 2316.941
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:HOTOIL": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "emission-excluded:fugitive": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:pellet-dust": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:reactor-vents": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:storage-breathing": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

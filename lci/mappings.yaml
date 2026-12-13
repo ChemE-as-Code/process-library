@@ -798,6 +798,13 @@ technosphere:
       acrylic-acid-1: no library process makes it and no background activity is curated for it,
       so the estimate proxy below stands for it (ADR 0039, with its co-product acetone allocated
       by ADR 0050); a library producer of it, once one exists, takes precedence automatically.
+  methyl-acrylate:
+    proxy: methyl-acrylate
+    source: >-
+      Methyl acrylate (registry methyl-acrylate), the comonomer of pmma-1: no library process makes
+      it and no background activity is curated for it, so the estimate proxy below stands for it
+      (ADR 0039, acrylic acid from acrylic-acid-1 and methanol, stoichiometric); a library
+      producer of it, once one exists, takes precedence automatically.
   inert-waste-landfill:
     activity: {name: "market for inert waste, for final disposal", reference_product: "inert waste, for final disposal", unit: kilogram, location: RoW}
     open:
@@ -3479,6 +3486,33 @@ proxies:
       the solvent (methyl isobutyl ketone), the acid catalyst, the heat, utilities, purification
       and transport; so the proxy is low by an unknown amount. Used by acrolein-1
       (consumable:hydroquinone-inhibitor, D-011 there) and acrylic-acid-1 (feed:HQ).
+  methyl-acrylate:
+    name: "methyl acrylate, by esterification of acrylic acid with methanol (Atlas estimate proxy)"
+    reference_product: "methyl acrylate, estimated"
+    unit: kilogram
+    location: GLO
+    chemical: methyl-acrylate
+    basis: stoichiometric
+    reaction: "C3H4O2 + CH4O -> C4H6O2 + H2O"
+    inputs:
+      - {dataset: {path: processes/acrylic-acid-1/lca/dataset.yaml, product: "product:PRODUCT"}, amount: 0.837714, content: {component: AA, fraction: 0.999230487}, source: "72.063 / 86.090 = 0.837100 kg acrylic acid per kg methyl acrylate by the reaction (registry molar masses, IUPAC 2021), counted by the acrylic acid of the library's acrylic-acid-1 (99.923 wt%): 0.837100 / 0.999230 kg"}
+      - {use: methanol, amount: 0.372192, source: "32.042 / 86.090 = 0.372192 kg methanol per kg methyl acrylate by the reaction (registry molar masses)"}
+    coproducts:
+      - {chemical: water, amount: 0.209250, source: "18.015 / 86.090 = 0.209250 kg water per kg methyl acrylate by the reaction (registry molar masses): the esterification's condensation water"}
+    allocation:
+      method: mass
+      source: >-
+        docs/system-model.md section 2, step 3: no price of methyl acrylate is recorded in the
+        registry (docs/registry.md, missing prices), so the hierarchy falls back to mass: methyl
+        acrylate takes 1 / 1.209250 = 0.827 of the route's inputs. The water carries no value, so
+        this understates methyl acrylate's burden by up to 17 %, which is within the proxy's
+        unknown shortfall below.
+    source: >-
+      Stoichiometric estimate of methyl acrylate by the acid-catalysed esterification of acrylic
+      acid with methanol (the usual route of acrylate esters, water the co-product). Not counted: the selectivity and recovery losses, the
+      excess methanol and its recovery, the acid catalyst (an ion-exchange resin), the
+      inhibitor, the distillation's heat and power, the water's treatment and transport; so
+      the proxy is low by an unknown amount. Used by pmma-1 (feed:SC, 5 wt% of its monomer).
 
   # --- chemical feeds (#309, group B): solutions and bases ---------------------------------------
   sodium-hydroxide-10:
