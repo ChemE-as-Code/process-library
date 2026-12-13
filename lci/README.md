@@ -405,6 +405,9 @@ refused); the default build does not change with anything below.
   - `fuels-waste.yaml`: natural gas supply per m3 (`GLO`, the fallback of every site; per-country
     supply is a later step), heat from a natural gas furnace, lubricating oil (a fuel-supply figure
     used as a proxy of production) and inert landfill (DESNZ 2026);
+  - `steel-feeds.yaml`: iron ore, pellets, hard coal (DESNZ 2026, OGL v3.0), steel scrap (cut-off), argon,
+    ferroalloys (Nuss and Eckelman 2014, CC BY 4.0) and clay; mining, pelletising, scrap and argon energies
+    are ASSUMED; no sea freight (#1755, #309);
   - `coke.yaml`: metallurgical coke per MJ (coking coal supply, DESNZ 2026, OGL v3.0, and oven
     underfiring, energy-allocated against the by-products, ASSUMED);
   - `chemicals-tier0.yaml`: Tier-0 route estimates from library products (KOH, R134a, rock salt and
