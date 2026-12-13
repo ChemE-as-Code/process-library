@@ -150,8 +150,6 @@ EXACT = [
     ("natural-gas-supply", "GLO", 0.3366, 1e-9, "DESNZ 2026 WTT natural gas, per m3"),
     ("diesel-supply", "GLO", 0.752, 1e-9, "DESNZ 2026 WTT diesel, per kg"),
     ("lube-oil", "GLO", 1.1168, 1e-9, "DESNZ 2026 WTT lubricants, per kg"),
-    # coke: 0.018944 + 0.003253 per MJ, times the 28.2 MJ/kg the source states: about 0.63 kg per kg coke
-    ("coke-oven-coke", "GLO", 0.0222, 2e-3, "source: 0.018944 + 0.003253 per MJ (about 0.626 kg per kg coke at 28.2 MJ/kg)"),
     # lorry per tkm: tank-to-wheel CO2 0.10205 + CH4 7e-7 x 29.8 + N2O 5.6e-6 x 273 + diesel 0.03225 kg x 0.752
     ("lorry-freight", "GLO", 0.10205 + 7e-7 * 29.8 + 5.6e-6 * 273 + 0.03225 * 0.752, 1e-9, "DESNZ 2026 average HGV, tank-to-wheel plus the diesel's well-to-tank"),
     # furnace per MJ heat: CO2 0.064361 + CH4 3.5e-6 x 29.8 + N2O 1.1e-7 x 273 + gas 0.031826 m3 x 0.3366
@@ -171,8 +169,14 @@ def test_per_unit_result_matches_the_figure_of_the_source(gwp, open_id, location
     assert got == pytest.approx(expected, rel=rel), what
 
 
-def test_the_coke_figure_per_kg_is_about_063() -> None:
-    assert 28.2 * (0.018944 + 0.003253) == pytest.approx(0.626, rel=1e-3)
+def test_coke_counts_coal_supply_firing_and_electricity_and_only_its_steam_is_left_to_the_proxy(gwp) -> None:
+    """Coke per MJ (EU Iron and Steel BREF 2013): coal supply 0.016048 + firing 0.0040483 kg CO2e, plus the
+    plant electricity 0.00043908 kWh at the site grid. Its steam (steam-heat, a unit proxy) is not solved here."""
+    got = _score("coke-oven-coke", "GLO")
+    assert SKIPPED["coke-oven-coke:GLO"] == ["steam-heat"]
+    expected = 0.016048 + 0.0040483 + 0.00043908 * _score("electricity-mv", SITE)
+    assert got == pytest.approx(expected, rel=1e-6)
+    assert 29.294 * got == pytest.approx(0.594, rel=0.02)  # about 0.59 kg CO2e per kg coke before steam
 
 
 # Grid electricity, kg CO2e per kWh at medium voltage, 2024 generation mix with life cycle factors and
