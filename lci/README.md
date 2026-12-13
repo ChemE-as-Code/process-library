@@ -35,7 +35,7 @@ goxp = bd.get_node(database="cheme-as-code-atlas-0.1.0", code="asu-1:asu-1-500-t
 ```
 
 `install(path_or_version, background="ecoinvent-3.11-cutoff", biosphere=None, location=None,
-prefer_atlas=True, overwrite=False, expect=None, pin=())`:
+prefer_atlas=True, overwrite=False, expect=None, pin=(), flows=None, methods=True, leave_out_gaps=False)`:
 
 - runs `bw2io.ExcelImporter` and its standard strategies, then `match_database` against
   `background` (name, reference product, unit, location) and the biosphere (name, categories,
@@ -76,7 +76,10 @@ prefer_atlas=True, overwrite=False, expect=None, pin=())`:
   `report.unlinked` lists each exchange that found no partner (fix the name in your background
   or in `lci/mappings.yaml`; an `atlas gap` exchange has no mapping yet and is never linked). So
   a database with gaps, the current public one included, does not install this way until they are
-  mapped; `lci/gaps.json` lists them. Nothing is dropped silently. The exception is a market's
+  mapped; `lci/gaps.json` lists them. `leave_out_gaps=True` installs it anyway without those
+  exchanges, as the EcoSpold2 archive and the results table leave them out: they count as nothing,
+  so the activities that reach them score low, and `report.gaps_left_out` and `summary()` list them
+  (ADR 0065). Nothing is dropped silently. The exception is a market's
   route without an Atlas process (`atlas key: route:<technology>`, ADR 0047): it links to the
   build's background stand-in (`atlas stand-in activity`, `... reference product`, `...
   location`: the product's own entry, default variant only), else it is left out of the market
@@ -98,6 +101,8 @@ to handle.
 | `lci/benchmarks.json` | the stored benchmark report of the build: every KPI result (process, dataset, value, allocated value, status, reference, reason) and the counts by status, in total and per process ([benchmarks](../docs/benchmarks.md)) |
 | `lci/cheme-as-code-atlas-<version>-olca-jsonld.zip` | the same database for **openLCA** (JSON-LD, olca-schema 2): one unallocated multi-output process per dataset with allocation factors (below); markets and proxies as single-output processes, the default provider of every exchange linked to them |
 | `lci/cheme-as-code-atlas-<version>-multifunctional.json` | the **unallocated multi-output** datasets for Brightway's `multifunctional` package, with allocation properties (below); `install_multifunctional()` |
+| `lci/cheme-as-code-atlas-<version>-ecospold2.zip` | the same activities in **EcoSpold 2** (ecoSpold02), ecoinvent's exchange format, for SimaPro, openLCA, bw2io and others: one `.spold` per activity in `datasets/`, the `MasterData/` they use, elementary flows by biosphere3 UUID in both variants (below, ADR 0065) |
+| `lci/cheme-as-code-atlas-<version>-open-lcia-results.csv` | open variant only: the cradle-to-gate **IPCC AR6 GWP100 and GWP20** of every activity, computed by the build, with data-quality status, reference year, main sources and flags (below, ADR 0066) |
 | `lci/gaps.json` | the mapping gaps (`cheme-as-code/lci-gaps/v1`): `preliminary`, the processes that have any, and per process each unlinked exchange with dataset, path, key, type, the link it lacks (`technosphere` or `biosphere`) and the reason; `count` 0 without gaps (Linking, below) |
 | `lci/index.json` | what the Atlas site reads: file names, sizes, sha256, `format` and `format_version` of every file, activities per process, exported markets, caveats, system model, `gaps` per process and `preliminary` |
 | `lci/changes.json`, `lci/CHANGES.md` | with `--previous`: the change report against the earlier build (below) |
@@ -710,10 +715,17 @@ linking): there is no second source of truth. `index.json` lists each file with 
   product and location in the exchange's description: map these flows to your background with
   openLCA's flow mapping. An input your background models as a waste treatment must be mapped to
   the waste flow as an output (the build cannot tell; the Brightway installer flips its sign);
-- units and flow properties are **references to openLCA's reference data** (UUIDs from
-  `olca_schema.units`); import into a database that has openLCA's reference units and flow
-  properties. A unit openLCA has no reference unit for (Brightway's standard cubic meter) fails
-  the build;
+- the package holds the **unit groups and flow properties** it uses (ADR 0064), written by the
+  build with openLCA's reference-data UUIDs as identifiers (`olca_schema.units`), only the units the
+  package uses and our own conversion factors (`export_formats.UNIT_GROUPS`): it imports into an
+  **empty** openLCA database and merges with an existing reference set (openLCA keeps its own entity
+  of the same UUID). A unit openLCA has no reference unit for (Brightway's standard cubic meter)
+  fails the build;
+- the **open variant's** package also holds the library's **IPCC AR6 method** (ADR 0060) as an
+  `ImpactMethod` "ChemE-as-Code Atlas: IPCC AR6 global warming potentials (GWP100, GWP20)" with an
+  `ImpactCategory` per indicator, every factor on a FEDEFL flow of the package: create a product
+  system and calculate with it, nothing else to import. The default variant has no method (its
+  biosphere3 flows meet your ecoinvent background, whose methods you use);
 - the lognormal is written as openLCA's (geometric mean, GSD); the pedigree scores are in the
   exchange's description (no data quality system is referenced);
 - identifiers (uuid5, namespace `uuid5(NAMESPACE_URL, "https://github.com/ChemE-as-Code/process-library/lci")`,
@@ -759,15 +771,62 @@ the default strategy they are the workbook's activities. The strategies `exergy`
 `share` are added to the project (`multifunctional.add_custom_property_allocation_to_project`).
 The allocated workbook stays the default download.
 
+**EcoSpold 2** (`-ecospold2.zip`, ecoSpold02, `scripts/export_ecospold2.py`, ADR 0065), both
+variants, laid out as ecoinvent's archives:
+
+- `datasets/<activity id>_<product id>.spold`: one single-output unit process per activity of the
+  workbook (allocated, cut-off, per 1 unit of its reference product), linked as `install()` links
+  the workbook with its defaults (site inputs at the default site `DE`, `prefer_atlas`). Each
+  carries activity name, geography, ISIC class, reference product with CPC class and production
+  volume, time period, technology level and text, the workbook's comment, data-quality status and
+  main sources, the licence (CC BY 4.0) and the citation, and per exchange its lognormal (`mu` = ln
+  amount, the variance the squared Brightway scale, pedigree included) and pedigree matrix;
+- an input another activity of the database provides names it (`activityLinkId`) and its product
+  (`intermediateExchangeId`, one id per reference product and unit, shared by its producers and
+  markets); in the default variant a background input names ecoinvent 3.11 cut-off's reference
+  product, the provider's name and location in its comment, without `activityLinkId`: map it to
+  your background;
+- **elementary flows are biosphere3 flows in both variants** (`elementaryExchangeId` = the biosphere3
+  UUID): the open variant's FEDEFL flows go back through the crosswalk (UUID, name, compartment,
+  unit, amount times `atlas biosphere3 factor`), so ecoinvent's and SimaPro's methods apply;
+- a mapping gap and a market's route without an Atlas process are left out of the dataset and named
+  in its general comment (the open variant links completely);
+- `MasterData/`: the intermediate and elementary exchanges, units, geographies, compartments and
+  activity names the datasets use, written by the build (no ecoinvent master data); `README.txt`;
+- identifiers: `atlas_uuid("ecospold2", "activity", <variant>, <code>)` (variant `cutoff`,
+  `cutoff-open`, `substitution`), `atlas_uuid("ecospold2", "intermediate exchange", <reference
+  product>, <unit>)`; a geography is the JSON-LD location id. `datapackage.json` names each
+  activity's file (`downloads[].member`).
+
+```python
+import bw2data as bd, bw2io as bi                       # the open variant, in a project with biosphere3
+imp = bi.SingleOutputEcospold2Importer("ecospold2/datasets", "atlas-open")
+imp.apply_strategies(); imp.statistics(); imp.write_database()
+```
+
+**LCIA results** (`-open-lcia-results.csv`, open variant only, `scripts/lci_results.py`, ADR 0066):
+per activity and indicator one row with the columns `code`, `activity`, `reference product`,
+`location`, `unit`, `indicator` (`IPCC AR6 GWP100`, `IPCC AR6 GWP20`), `value`, `value unit`
+(`kg CO2-Eq per <unit>`), `data-quality status`, `reference year`, `main sources` and `flags`. The
+build computes them from the database itself and the library's method (biogenic carbon 0/0), one
+sparse solve of the linked technosphere (as installed without `location`: site inputs at `DE`).
+`flags` lists what the result contains or leaves out anywhere in its supply chain: `mapping gap`
+(an unlinked exchange, counted as nothing), `route cut off` (a market route without an Atlas
+process), `input-output estimate N%` (with its direct share of GWP100), `estimate proxy`, `ASSUMED
+parts`, `site inputs at DE`. UTF-8 with a byte-order mark (Excel opens it as is; Python:
+`encoding="utf-8-sig"`). These are computed results of the library's own data, kept out of every
+`datapackage.json` entry (ADR 0015).
+
 **Not yet:** ILCD (EF 3.1 flavour) needs EF 3.1 elementary flow UUIDs and the EC's
-ILCD validator; EcoSpold2 / SimaPro CSV and PACT PCF are open (#51).
+ILCD validator; SimaPro CSV and PACT PCF are open (#51).
 
 ## Build
 
 ```sh
 uv run scripts/build_lci.py --library <process-library> --out <dir> --version 0.1.0 [--strict] \
     [--public] [--system-model substitution | --background open] [--previous <earlier build>]
-# -> <dir>/lci/cheme-as-code-atlas-0.1.0.xlsx, -olca-jsonld.zip, -multifunctional.json,
+# -> <dir>/lci/cheme-as-code-atlas-0.1.0.xlsx, -olca-jsonld.zip, -multifunctional.json, -ecospold2.zip,
+#    (--background open: also -open-lcia-results.csv)
 #    <dir>/lci/datapackage.json, benchmarks.json, gaps.json, index.json
 #    (+ changes.json, CHANGES.md with --previous)
 ```
@@ -832,10 +891,18 @@ the multi-output datasets give the workbook's activities code for code (fixture 
 ASU-1); re-allocated by mass, ASU-1 conserves the unallocated total.
 
 `tests/test_export_formats.py` checks the **JSON-LD** structurally: every entity loads with
-olca-schema and writes back unchanged, every reference resolves (in the package, or among
-openLCA's reference units), elementary flows keep their biosphere3 UUIDs, and openLCA's
-allocation of each multi-output process gives the workbook's amounts per unit of product. The
-import into openLCA itself (olca-ipc against a running openLCA) is not run in CI.
+olca-schema and writes back unchanged, every reference resolves inside the package (units among
+its own unit groups, which carry openLCA's reference identifiers), elementary flows keep their
+biosphere3 UUIDs, the open variant's AR6 method has the method file's factors on the package's
+flows, and openLCA's allocation of each multi-output process gives the workbook's amounts per unit
+of product. The import into openLCA itself (olca-ipc against a running openLCA) is not run in CI.
+`tests/test_export_ecospold2.py` checks the **EcoSpold2** archive (layout, links inside it,
+biosphere3 flows of both variants, a byte-identical archive) and `tests/test_lci_results.py` the
+**results table** (the solve and the flags, the columns, the files). One chain, four paths:
+`test_open_results_jsonld_and_ecospold2_agree_with_brightway` installs the open fixture with
+`install()` and computes every activity's GWP100 and GWP20 with bw2calc, and checks that the
+results table, our own solve over the JSON-LD package and its method, and the EcoSpold2 archive
+imported with bw2io (0 unlinked) give the same numbers.
 
 ```sh
 uv run --python 3.12 --with pytest --with pyyaml --with jsonschema --with openpyxl \

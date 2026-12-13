@@ -45,6 +45,11 @@ from cheme_as_code_lci import install_multifunctional
 report = install_multifunctional("lci/", background="ecoinvent-3.11-cutoff", location="FR")
 ```
 
+A database with mapping gaps (an exchange the build could not map, `lci/gaps.json`) is refused and
+nothing is written; `leave_out_gaps=True` installs it without those exchanges (they count as
+nothing, so the activities that reach them score low) and lists them in `report.gaps_left_out`,
+as the EcoSpold2 archive and the results table leave them out.
+
 ## The open variant
 
 The open build (`cheme-as-code-atlas-<version>-open`) needs no background database and no
