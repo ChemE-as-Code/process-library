@@ -2712,6 +2712,10 @@ technosphere:
     source: >-
       Nickel-molybdenum on alumina hydrocracking catalyst (hydrocracking-1). No background activity is curated for it, so the screening proxy of the Wave 7A block of `proxies:`
       stands for it (ADR 0039: a proxy without a basis, its ASSUMED shares stated in its inputs).
+  pt-alumina-catalyst:
+    proxy: pt-alumina-catalyst
+    source: >-
+      Platinum on an alumina-bound support, the isodewaxing and hydrofinishing catalysts of lube-base-oils-1. No background activity is curated for it, so the screening proxy of the `proxies:` block stands for it (ADR 0039: a proxy without a basis, its ASSUMED shares stated in its inputs).
   copper-chromite-catalyst:
     proxy: copper-chromite-catalyst
     source: >-
@@ -3803,6 +3807,16 @@ proxies:
       - {use: alumina-support, amount: 0.81, source: "the alumina support, the rest of the catalyst's mass: 0.81 kg of alumina, counted as the library's alumina-1 by its Al2O3 (smelter-grade, 99.0 wt% Al2O3). ASSUMED that Bayer alumina stands for the catalyst support; precipitation, forming and calcination are not counted"}
     source: >-
       Pretreat and cracking catalysts of hydrocracking-1 as MoO3, nickel and an alumina support; the zeolite and silica-alumina of the cracking catalyst and tungsten are not counted. The composition is ASSUMED. Not counted: the precursor salts and their by-products, forming, drying and calcination, packaging and transport, and no recovered metal is credited (cut-off); the proxy is therefore low by an unknown amount.
+  pt-alumina-catalyst:
+    name: "platinum on alumina-bound zeolite catalyst, 0.5 wt% Pt, by its components (Atlas screening proxy)"
+    reference_product: "platinum on alumina catalyst, estimated"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: platinum, amount: 0.005, source: "ASSUMED 0.5 wt% Pt (lube-base-oils-1 D-012; the hydroisomerisation patents name Pt or Pt-Pd at fractions of a percent on a zeolite with an alumina binder, sources in its DESIGN.md)"}
+      - {use: alumina-support, amount: 0.995, source: "the support and binder, the rest of the catalyst's mass: 0.995 kg of alumina, counted as the library's alumina-1 by its Al2O3 (smelter-grade, 99.0 wt% Al2O3). ASSUMED that Bayer alumina stands for the zeolite and binder; precipitation, forming and calcination are not counted"}
+    source: >-
+      Isodewaxing and hydrofinishing catalysts of lube-base-oils-1 as platinum and an alumina support; palladium and the zeolite are not counted. The composition is ASSUMED. Not counted: the precursor salts and their by-products, forming, drying and calcination, packaging and transport, and no recovered metal is credited (cut-off); the proxy is therefore low by an unknown amount.
   copper-chromite-catalyst:
     name: "copper chromite catalyst, by its components (Atlas screening proxy)"
     reference_product: "copper chromite catalyst, estimated"
@@ -4440,6 +4454,17 @@ allocation:
       defaults of the matching fuel categories (ASSUMED match), the steam by the heat it carries;
       given in the study (processes/fcc-1/lca/lca.yaml, DESIGN.md D-010). About 49 % to the
       gasoline and 1.6 % to the steam.
+  lube-base-oils-1:
+    method: energy
+    rule: physical-energy
+    reason: >-
+      The light, medium and heavy neutral base oils, the middle distillate, naphtha, LPG and the
+      hydrogen-rich off-gas to the fuel gas header are co-produced lubricants, fuels and fuel
+      feedstocks, so energy content (LHV) is the physical relationship (hierarchy step 2), as the
+      library's other refining entries. LHVs as the study gives them (lca/lca.yaml): IPCC 2006
+      defaults per product category (lubricants 40.2 MJ/kg for the three grades), the off-gas's
+      from its composition. The off-gas is an exported fuel, a co-product (ADR 0042); the H2S goes
+      to a cut-off exclusion, not a co-product (lube-base-oils-1 DESIGN.md D-013).
   hydrocracking-1:
     method: energy
     rule: physical-energy
