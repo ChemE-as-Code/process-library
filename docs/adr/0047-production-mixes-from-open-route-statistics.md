@@ -67,7 +67,9 @@ consumer learns what part of a market is real Atlas data.
      "<product>, <route> route (no Atlas process)"), as the build exports a dataset's mapping gaps
      ([ADR 0026](0026-public-processes-may-be-preliminary.md)). The market is then `atlas
      preliminary` and counts the routes in `atlas gaps`; `install()` refuses an unlinked exchange
-     until it is covered, as for a process gap.
+     until it is covered, as for a process gap. (Amended by [ADR 0059](0059-regional-supply-chains-through-one-region-hierarchy.md),
+     decision 10: `install()` links such a route to the build's background stand-in, else leaves
+     it out of the market as a reported cut-off, still not renormalised.)
 
    A proxy the build cannot use (its process is left out of a public build, or the estimate proxy
    is refused or unavailable) makes the route a gap, never a partial stand-in. A market needs at

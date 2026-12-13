@@ -80,7 +80,7 @@ def test_unmatched_names_carry_the_reason() -> None:
     assert by_entry[("technosphere.electricity", "NL")]["site"] is True
     assert ("technosphere.electricity", "DE") not in by_entry
     assert by_entry[("biosphere.CO2/fossil", None)]["reason"] == "uuid in the biosphere under another name or categories"
-    assert by_entry[("biosphere.H2", None)]["reason"] == "name and categories not in the biosphere"
+    assert by_entry[("biosphere.H2", None)]["reason"] == "uuid not in the biosphere"  # the entry has its uuid (ADR 0060)
     record = cm.record(MAPPINGS, checked, unmatched, database="bg", version="1", biosphere="biosphere3", sites=["DE", "NL"], checked_by="test", date=DATE)
     assert cm.validate(record) == []
     assert record["result"] == {"checked": checked, "matched": checked - len(unmatched), "unmatched": len(unmatched)}

@@ -40,8 +40,13 @@ prefer_atlas=True, overwrite=False, expect=None, pin=())`:
 - runs `bw2io.ExcelImporter` and its standard strategies, then `match_database` against
   `background` (name, reference product, unit, location) and the biosphere (name, categories,
   unit); `biosphere` defaults to `biosphere3`, else the one `*biosphere` database in the project;
-- `location` replaces the location of every input marked `atlas location rule: site`; without it
-  the workbook's default (`DE`) is used and the report says so;
+- `location` installs the database for one region (ADR 0059): it replaces the location of every
+  input marked `atlas location rule: site` (where your background has no activity of that
+  country, the first region up the hierarchy of `lci/regions.yaml` that it has, with a warning),
+  and with `prefer_atlas` links every Atlas input to the market of that location, else of its
+  regions up the hierarchy, else the plant gate, so that the whole chain is in the region.
+  Without it the workbook's default site (`DE`) is used for the site inputs, the Atlas inputs keep
+  the markets the build chose for each dataset's own location, and the report says so;
 - `prefer_atlas=True` (or `"market"`) links an input that another Atlas process makes (e.g.
   liquid nitrogen from ASU-1) to the Atlas **market** of its grade instead of the background:
   delivered, with transport and losses ([markets](../docs/markets.md)). `prefer_atlas="plant"`
@@ -50,7 +55,15 @@ prefer_atlas=True, overwrite=False, expect=None, pin=())`:
   the plant;
 - the report lists **every Atlas-to-Atlas link** (`report.atlas_links`: inputs, a market's
   suppliers, `link.dataset`) with the build's compatibility check (grade, unit, system model,
-  allocation, boundary) and the supply chains (`report.chains()`), prints the Atlas system model
+  allocation, boundary), for each input the region requested and used and the reason of a
+  fallback (`requested`, `used`, `fallback`), the supply chains (`report.chains(limit=1000)`,
+  the first paths; `report.chain_summary()`, per top activity the Atlas activities its chain
+  reaches and its levels, which `summary()` prints instead of the paths when there are more than
+  200) and, per
+  activity, the chain-level share of regional inputs (`report.regional("<code>")`: regional,
+  fallback, plant, with every fallback, every market a pinned input bypasses and every pin that
+  yielded to the install region's market; a pin with `regional: {fixed: ...}`, `atlas pin fixed`
+  in the workbook, keeps its plant, ADR 0059), prints the Atlas system model
   and methodology version, and warns (`report.warnings`) about an incompatible link, an unused
   pin, or a background that records another system model;
 - links an elementary flow by its biosphere3 UUID (`atlas flow uuid`) when the biosphere
@@ -63,7 +76,12 @@ prefer_atlas=True, overwrite=False, expect=None, pin=())`:
   `report.unlinked` lists each exchange that found no partner (fix the name in your background
   or in `lci/mappings.yaml`; an `atlas gap` exchange has no mapping yet and is never linked). So
   a database with gaps, the current public one included, does not install this way until they are
-  mapped; `lci/gaps.json` lists them. Nothing is dropped silently;
+  mapped; `lci/gaps.json` lists them. Nothing is dropped silently. The exception is a market's
+  route without an Atlas process (`atlas key: route:<technology>`, ADR 0047): it links to the
+  build's background stand-in (`atlas stand-in activity`, `... reference product`, `...
+  location`: the product's own entry, default variant only), else it is left out of the market
+  as a cut-off; `report.route_stand_ins` and `report.route_gaps` list them, and `summary()` counts
+  them (ADR 0059);
 - refuses to replace an existing database of the same name unless `overwrite=True`.
 
 Without the helper, plain bw2io works too (`bi.ExcelImporter(path)`, `apply_strategies()`,
@@ -74,7 +92,7 @@ to handle.
 
 | file | |
 |---|---|
-| `lci/cheme-as-code-atlas-<version>.xlsx` | the database `cheme-as-code-atlas-<version>`: an `about` sheet (skipped by the importer), a `database` sheet, one sheet per process, a `markets` sheet, a `proxies` sheet. Exchange columns beyond bw2io's: `atlas key`, `atlas flow uuid`, `atlas split` (ADR 0055), `atlas pedigree`, `atlas carrier`, the linking fields and, for an exchange linked to an estimate proxy, `atlas proxy` and `atlas estimate` (ADR 0039) |
+| `lci/cheme-as-code-atlas-<version>.xlsx` | the database `cheme-as-code-atlas-<version>`: an `about` sheet (skipped by the importer), a `database` sheet, one sheet per process, a `markets` sheet, a `proxies` sheet, an `elementary flows` sheet (the biosphere3-FEDEFL crosswalk, skipped by the importer; ADR 0060) and in the open variant a `method` sheet (IPCC AR6 GWP factors, skipped). Exchange columns beyond bw2io's: `atlas key`, `atlas flow uuid`, `atlas biosphere3 uuid` and `atlas biosphere3 factor` (open variant), `atlas split` (ADR 0055), `atlas pedigree`, `atlas carrier`, the linking fields, the regional markets of an Atlas input's product (`atlas markets`, `atlas market fallback`) and a pin kept in every region (`atlas pin fixed`, ADR 0059) and, for an exchange linked to an estimate proxy, `atlas proxy` and `atlas estimate` (ADR 0039); the `database` sheet holds the region hierarchy (`atlas regions`) |
 | `lci/datapackage.json` | version, library commit, per process: title, design maturity, review status, data status (exchanges by provenance), factor status of the study, allocation and shares, functional unit, activities (each with its `chemical` slug and registry `grade`, null when none), and per dataset its `property_checks` and `benchmarks` (below) |
 | | `activities`: one entry per exported activity (datasets, markets and proxies) with what its Atlas page `/lci/<code>/` shows: exchanges per unit of the reference product with unit, provenance, source, pedigree and lognormal, background link target by name or Atlas activity by code, elementary flows with biosphere3 UUID and compartment, the flowsheet `streams` an exchange derives from, `used_by`, header (geography, time, technology, classification with ISIC from the families and CPC/HS and CAS from the registry), allocation share, `closure` (or `not-assessed` with the reason), citation (the Process Atlas paper and the database version; DOI null), each database file that holds it with how to find it there (workbook and multifunctional JSON by code, or the dataset code of the unallocated form; openLCA JSON-LD by process id and member), a market's suppliers, shares, transport and losses with status and source (`market`, from `markets`), and `publication` (a market is public when all its suppliers are). No impact values (ADR 0015, `scripts/lci_activities.py`) |
 | `lci/benchmarks.json` | the stored benchmark report of the build: every KPI result (process, dataset, value, allocated value, status, reference, reason) and the counts by status, in total and per process ([benchmarks](../docs/benchmarks.md)) |
@@ -88,7 +106,9 @@ to handle.
 document and version, the exchanges excluded under cut-off with their decisions, allocation
 findings), the **markets** (every market of `markets/` with its status, suppliers and shares,
 and each number with its status and source), the **Atlas links** (`atlas_links`: every
-Atlas-to-Atlas link with its compatibility checks) and, per dataset, its **version**, `methodology_version`, `content_sha256`, `review`
+Atlas-to-Atlas link with its compatibility checks; an input's `region`: requested, used, the
+reason of a fallback and its product's regional markets), the **regions** (`regions`: the
+hierarchy of `lci/regions.yaml` with its source and how the inputs resolved, ADR 0059) and, per dataset, its **version**, `methodology_version`, `content_sha256`, `review`
 record (`unreviewed` by default), `valid_until`, and the allocation with the rule of the
 hierarchy that justifies it. These come from the dataset itself when it states them (core's
 dataset contract v2, below); otherwise the build's methodology version and `0.1.0`. A dataset
@@ -438,8 +458,15 @@ refused); the default build does not change with anything below.
   - `electricity-renewable.yaml`: onshore wind electricity per kWh generated (`GLO`, the
     IPCC AR5 Annex III life cycle median, the same value as the grid mixes' wind share; no grid
     loss), the target of `electricity-wind-onshore`, a power purchase agreement (#117);
-  - `heat-from-steam.yaml`: heat from steam per MJ through the library's gas-fired boiler
-    (processes/utility-steam-ng-boiler), by the steam-mp proxy's enthalpy;
+  - `steam.yaml` and `steam-boilers.yaml` (generated by `scripts/open_steam.py`, ADR 0058, #1750):
+    `heat-from-steam` per MJ for each of 49 locations (EU members and the EU from Eurostat nrg_bal_c
+    2024, the US from EIA MECS 2018, 11 countries, 3 regional tables applied to countries and the world
+    (`GLO`, the fallback) from EIA IEO 2023), the library's gas boiler (processes/utility-steam-ng-boiler)
+    and open boilers for hard coal, fuel oil and wood chips (`steam-boilers.yaml`, IPCC 2006 Table 2.3,
+    efficiencies of Regulation (EU) 2015/2402, per kWh of heat) weighted by the fuel mix of industrial heat.
+    The entry `heat-from-steam` follows the site through `open: {site: true, fallback: GLO}` although its
+    licensed activity stays `RER`; the steam-mp and steam-heat-kwh proxies reach it, so steam follows
+    `install(location=...)` in the open variant. No gas CHP, no distribution loss, climate change only;
   - `wastewater-treatment.yaml`: wastewater treatment per m3 through processes/utility-wwtp;
   - `lorry.yaml`: road diesel well-to-tank and the average HGV per tonne-kilometre (DESNZ 2026,
     OGL v3.0; attribution in `lci/open/NOTICE.md`);
@@ -486,8 +513,9 @@ refused); the default build does not change with anything below.
   and the entry's target names a `fallback` location (such an entry takes an `activity:` target
   only). The exchange links the version at the default site location (`DE`), else the fallback
   (an advisory in the build log), and keeps `atlas location rule: site` with
-  `atlas open fallback`. `install(location="FR")` takes the version for FR, else the fallback,
-  with a warning in the report.
+  `atlas open fallback`. `install(location="FR")` takes the version for FR, else the version of the
+  first region up the hierarchy that has one (`FR -> EU -> RER -> GLO`, ADR 0059), else the
+  fallback, with a warning in the report.
 - **Gaps.** An exchange whose entry has no `open:` target, or whose chain reaches one without (a
   proxy's or an open activity's input, a target not in the build), is exported unlinked
   (`atlas gap: unlinked, no open target: <chain>`) and listed in `lci/gaps.json` with link `open`;
@@ -505,8 +533,31 @@ refused); the default build does not change with anything below.
   ```
 
   `install()` and `install_multifunctional()` refuse a `background` (other than the untouched
-  default) and `expect` for it, and refuse `background=None` for the default database. Elementary
-  flows are still biosphere3 (#1790).
+  default or `"open"`) and `expect` for it, and refuse `background=None` or `"open"` for the
+  default database.
+- **Elementary flows: FEDEFL** (ADR 0060, #1790). The variant exports every elementary exchange
+  under its US EPA FEDEFL 1.4.0 identity (name = flowable, categories = context split at `/`,
+  FEDEFL's unit, `atlas flow uuid` = the FEDEFL UUID), with `atlas biosphere3 uuid` and, where the
+  units differ, `atlas biosphere3 factor` (biosphere3 units per exported unit) beside it. The
+  crosswalk is `lci/flows/fedefl-crosswalk.yaml` (schema `cheme-as-code/lci-flow-crosswalk/v1`,
+  licence and source in `lci/flows/NOTICE.md`): per biosphere3 UUID the FEDEFL flow, `match`
+  `exact` or `near` with a `review` reason, and `factor` (water: 1000 kg per m3, hydrogen:
+  142.857 MJ per kg; the amount and the lognormal's location move with it). An elementary
+  exchange without an entry fails the open build; `tests/test_flow_crosswalk.py` checks that every
+  flow the library can emit has one. The default build keeps biosphere3 and carries the same
+  crosswalk as data.
+- **Method: IPCC AR6 GWP100 and GWP20** (`lci/methods/ipcc-ar6-gwp.yaml`, schema
+  `cheme-as-code/lci-method/v1`): one factor per FEDEFL flowable to air, each with its table, row
+  and page of AR6 WG1 Chapter 7 (Table 7.15, Table 7.SM.7); biogenic carbon 0/0; species without
+  an AR6 row are listed in `not_characterised` with the reason. Carried as the workbook's
+  `method` sheet, the multifunctional file's `method` table and described (no factor) in
+  `datapackage.json` `elementary_flows.method`. Characterisation factors, not results (ADR 0015).
+- **Install with its own flow list** (default `flows="open"`): the FEDEFL flows go into the
+  biosphere database `fedefl-1.4.0` (codes = FEDEFL UUIDs) and the methods
+  `("ChemE-as-Code", "IPCC AR6", "climate change", "GWP100")` and `GWP20` are written; no
+  biosphere3 is needed. `flows="biosphere3"` links the open technosphere to the project's
+  biosphere3 through the crosswalk instead (for ecoinvent's LCIA methods), and writes the AR6
+  methods for biosphere3 flows too; `methods=False` writes none.
 
 ## Library utilities
 
@@ -660,7 +711,8 @@ linking): there is no second source of truth. `index.json` lists each file with 
   <reference product>, <unit>)`, locations `atlas_uuid("location", <code>)` (Atlas locations,
   not openLCA's reference locations);
 - **elementary flows** keep their **biosphere3 UUID** where the build has one (`atlas flow
-  uuid`: ecoinvent's elementary exchange id as distributed with bw2io). A flow without one gets
+  uuid`: ecoinvent's elementary exchange id as distributed with bw2io); in the open variant their
+  **FEDEFL UUID**, as the US EPA's openLCA flow list has it (ADR 0060). A flow without one gets
   `atlas_uuid("flow", "elementary", <name>, <categories>, <unit>)` and says in its description
   that it is not an EF 3.1 or ecoinvent UUID: map it by name and category. EF 3.1 UUIDs are not
   recorded by core yet and are never guessed. Whether a biosphere3 UUID matches a flow

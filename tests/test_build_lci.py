@@ -1009,7 +1009,10 @@ def test_open_variant_links_every_input_inside_its_own_database(library: Path, t
     assert {c for c in found if c.startswith("open:")} == {f"{GRID}:DE", f"{GRID}:GLO", "open:water-deionised", "open:wastewater-treatment", "open:steel"}
     assert _exchange(found["proxy:nitrogen-screening"], "proxy:electricity")["atlas code"] == f"{GRID}:DE"
     co2 = found[f"{GRID}:GLO"]["exchanges"][1]
-    assert (co2["type"], co2["atlas flow uuid"], co2["amount"], co2["unit"]) == ("biosphere", "349b29d1-3e58-4c66-98b9-9d1a076efd2e", 0.5, "kilogram")
+    # ADR 0060: under its FEDEFL identity (Carbon dioxide, emission/air), the biosphere3 flow kept beside it
+    assert (co2["type"], co2["atlas flow uuid"], co2["name"], co2["categories"], co2["amount"], co2["unit"]) == (
+        "biosphere", "b6f010fb-a764-3063-af2d-bcb8309a97b7", "Carbon dioxide", "emission::air", 0.5, "kilogram")
+    assert co2["atlas biosphere3 uuid"] == "349b29d1-3e58-4c66-98b9-9d1a076efd2e" and "atlas biosphere3 factor" not in co2
     assert found["open:water-deionised"]["meta"]["atlas data quality"] == "sourced"
 
     package = _json(lci / "datapackage.json")
@@ -1124,6 +1127,31 @@ def test_a_site_entry_falls_back_where_the_default_site_has_no_version(library: 
     assert (power["location"], power["atlas location rule"], power["atlas code"]) == ("GLO", "site", f"{GRID}:GLO")
     # the author learns that the default site has no version (the installer warns at each install too)
     assert any("technosphere.electricity.open" in a and "no version at the default site location DE" in a for a in report.advisories), report.advisories
+
+
+def test_a_fixed_entry_follows_the_site_when_its_open_target_says_so(library: Path, tmp_path: Path) -> None:
+    """ADR 0058: `open: {site: true, fallback}` on an entry whose licensed activity has a fixed location
+    (the steam market at RER): the open activity is exported per location and the exchange follows the site."""
+    _open_library(library)
+
+    def edit_mappings(m: dict) -> None:
+        m["technosphere"]["water"]["open"] = {"activity": "water-deionised", "site": True, "fallback": "GLO", "source": "fixture"}
+
+    def add_version(o: dict) -> None:
+        water = next(a for a in o["activities"] if a["id"] == "water-deionised")
+        o["activities"].append({**water, "location": "DE"})
+
+    _edit_yaml(library / "lci" / "mappings.yaml", edit_mappings)
+    _edit_yaml(library / "lci" / "open" / "fixture.yaml", add_version)
+    report = _build_open(library, tmp_path / "out")
+    assert report.errors == [], report.errors
+    found = _activities(tmp_path / "out" / "lci" / f"{OPEN}.xlsx")
+    water = _exchange(found[H2], "feed:WATER")
+    assert (water["location"], water["atlas location rule"], water["atlas open fallback"], water["atlas code"]) == ("DE", "site", "GLO", "open:water-deionised:DE")
+    assert {"open:water-deionised:DE", "open:water-deionised:GLO"} <= set(found)
+    # without a fallback the entry is refused
+    _edit_yaml(library / "lci" / "mappings.yaml", lambda m: m["technosphere"]["water"]["open"].pop("fallback"))
+    assert any("name the `fallback` location of water-deionised" in e for e in _build_open(library, tmp_path / "nofallback").errors)
 
 
 def test_a_gap_on_a_cycle_of_open_activities_is_a_gap_of_every_entry_on_it(library: Path, tmp_path: Path) -> None:

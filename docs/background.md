@@ -4,9 +4,10 @@
 > build variant ([ADR 0052](adr/0052-open-background-profile-as-a-build-variant.md)): every
 > background entry of the library has an open target, and the open variant has no exchange
 > without one. All 257 open background activities are marked `screening`. Still to come: the
-> strict completeness check (#1789), the choice of an open flow list (#1790), the share of
+> strict completeness check (#1789), the share of
 > screening data per result (#1791), steam per region (#1750) and the comparison with ecoinvent
-> (section 8). Sections marked *today* describe the build on `main`; sections marked *planned*
+> (section 8). The open variant names its elementary flows from the US EPA's FEDEFL and carries
+> an IPCC AR6 GWP method (#1790, section 5). Sections marked *today* describe the build on `main`; sections marked *planned*
 > describe work still open. The page was first written on 2026-12-12 for the tracker #1755.
 
 A plant dataset of the Atlas is a **foreground** dataset: it records what one plant takes in and
@@ -84,10 +85,10 @@ dependency.
 | | `platinum`, `rhodium` | market for platinum / rhodium | GLO | Nuss and Eckelman (2014), primary and secondary mix | #1757 |
 | | `limestone` | market for limestone, crushed, washed | RoW | Tier-0 quarry | #1757 |
 | | `concrete` | market for concrete, normal strength | RoW | C25/30 from cement and aggregate | #1757 |
-| electricity | `electricity`, `electricity-high-voltage` | market for electricity, medium / high voltage | site | grid mix of the site's country, 30 countries, EU and GLO; others take GLO | #1758 |
-| fuels and heat | `natural-gas-m3` | market for natural gas, high pressure | site | gas supply of the site's country, 30 countries, EU and GLO; others take GLO | #1759 |
+| electricity | `electricity`, `electricity-high-voltage` | market for electricity, medium / high voltage | site | grid mix of the site's country, 30 countries, EU and GLO; others take their region's (an EU member state the EU's), else GLO (ADR 0059) | #1758 |
+| fuels and heat | `natural-gas-m3` | market for natural gas, high pressure | site | gas supply of the site's country, 30 countries, EU and GLO; others take their region's, else GLO (ADR 0059) | #1759 |
 | | `heat-natural-gas-furnace` | market for heat, district or industrial, natural gas | Europe without Switzerland | gas furnace heat (UK conversion factors, efficiency ASSUMED) | #1759 |
-| | `heat-from-steam` | market for heat, from steam, in chemical industry | RER | utility-steam-ng-boiler (one location; per region with #1750) | #1750, #1759 |
+| | `heat-from-steam` | market for heat, from steam, in chemical industry | site (open target only; the licensed activity stays RER) | steam market of the site's country: gas boiler, coal, fuel oil and wood boilers by the fuel mix of industrial heat, 49 locations, GLO fallback (ADR 0058) | #1750 |
 | | `coke-mj` | market for coke | GLO | Tier-0 by-product coke oven (EU iron and steel BREF) | #1759 |
 | water and waste | `water` | market for water, deionised | RoW | Atlas market of demineralised water | #1760 |
 | | `wastewater-treatment` | treatment of wastewater, average, wastewater treatment | RoW | utility-wwtp | #1760 |
@@ -107,7 +108,7 @@ link target of each mapping key:
 | profile | technosphere links | elementary flows | who can compute it |
 |---|---|---|---|
 | `ecoinvent` (today's behaviour) | background names as in section 1, Atlas first with `prefer_atlas` | biosphere3 UUIDs | users holding a licence |
-| `open` | Atlas datasets, Atlas markets and open background datasets only | an open flow list with a crosswalk to biosphere3 (section 5) | anyone |
+| `open` | Atlas datasets, Atlas markets and open background datasets only | FEDEFL 1.4.0, with a crosswalk to biosphere3 (section 5) | anyone |
 
 - **Selection.** Each `technosphere:` entry gets an `open:` target beside its background name (the
   provider profiles of ChemE-as-Code/core#14). The profile is a build variant (`build_lci.py
@@ -199,8 +200,9 @@ distribution losses up to the voltage level (open national statistics).
   generation shares for 30 countries, the EU and `GLO`, climate change only; combustion factors
   from the IPCC 2006 guidelines and upstream and non-fossil life-cycle medians from AR5 WGIII
   Annex III as cited single facts; losses from Eurostat (EU) and the US EIA (all others); net
-  imports ignored, their share stated per country. A country without a version takes `GLO`
-  until the region hierarchy of #1752 exists.
+  imports ignored, their share stated per country. A country without a version takes the version of
+  its first region up the hierarchy of `lci/regions.yaml` that has one (an EU member state the EU
+  mix), else `GLO` (ADR 0059).
 
 ### 3.4 Fuels, heat and steam (#1759, #1750)
 
@@ -213,9 +215,10 @@ distribution losses up to the voltage level (open national statistics).
   and World Bank loss data (maintainer decision of 2026-12-13, their terms of reuse unclear).
 - **Heat from a gas furnace** is a screening activity from the UK conversion factors with an
   ASSUMED efficiency; a library utility with its own combustion emissions can replace it.
-- **Steam** links today to utility-steam-ng-boiler, one gas-fired boiler for every site. The site
-  steam market of [Regionalisation](regionalisation.md), section 3 (#1750), replaces it with a
-  boiler mix per region. Steam heat counted in kWh is converted on the condensing duty with full
+- **Steam** follows the site in the open profile (ADR 0058, #1750): the steam market of the site's
+  country weights the library's gas boiler (utility-steam-ng-boiler) and open coal, fuel oil and wood
+  boilers by the fuel mix of industrial heat ([Regionalisation](regionalisation.md), section 3). The
+  licensed profile keeps its European market. Steam heat counted in kWh is converted on the condensing duty with full
   condensate return, a lower bound (#1795).
 - **Coke** (soda-ash-1's lime kiln fuel) is a Tier-0 by-product coke oven from the EU iron and
   steel BREF (`lci/open/coke.yaml`); a coke-oven process (#970) can replace it.
@@ -256,25 +259,40 @@ build reports the share of exchanges, per dataset, that resolve fully under the 
 
 ## 5. Elementary flows and impact methods
 
-*Partly built (#1790).* Today the open variant uses the same biosphere3 flows as the default
-build, found by compartment and CAS or named per exchange
-([ADR 0053](adr/0053-elementary-flows-by-compartment-and-cas-and-per-exchange.md)), and
-`tests/test_open_background_climate.py` checks the climate result of the open activities end to
-end with the library's own AR6 GWP100 table. Still planned:
+*Today ([ADR 0060](adr/0060-an-open-elementary-flow-list-and-method-for-the-open-background.md),
+proposed 2026-12-13, #1790).* Flows are found as in the default build, by biosphere3 identity,
+compartment and CAS, or named per exchange
+([ADR 0053](adr/0053-elementary-flows-by-compartment-and-cas-and-per-exchange.md)); the open
+variant then exports each under its open identity.
 
-- **Flow list.** The open profile names elementary flows from an open list: the US Federal LCA
-  Commons Elementary Flow List (FEDEFL), published by the US EPA, or the EF 3.1 reference flows of
-  the European Commission's JRC; the choice is made with the implementation, after checking
-  each licence. A crosswalk keeps the biosphere3 UUID of every flow, so that installs into an
-  ecoinvent project keep linking as today.
-- **Impact methods.** The global warming potentials of the IPCC Sixth Assessment Report (AR6,
-  GWP100) first, because product carbon footprints are the first use; the EF 3.1
-  characterisation factors of the JRC for further categories later. Both are published by their
-  authors; the library records each method's version and source, and does not reimplement
-  factors without a source.
-- **No impact values in the build** still holds ([ADR 0015](adr/0015-datapackage-documents-every-activity.md)).
-  Whether results computed entirely from open data may be published, for example in the Atlas
-  web pages, is a separate decision.
+- **Flow list: FEDEFL 1.4.0**, the US Federal LCA Commons Elementary Flow List of the US EPA
+  (`fedelemflowlist`, MIT licence; `lci/flows/NOTICE.md`). EF 3.1 of the JRC was not chosen: its
+  download page states no licence, so redistribution under CC BY 4.0 could not be verified.
+- **Crosswalk** `lci/flows/fedefl-crosswalk.yaml`: one entry per biosphere3 flow the library can
+  emit (140 on 2026-12-13: 98 exact, 42 near with the reason, none unmatched), with the FEDEFL
+  UUID, flowable, context and unit and a unit factor where they differ (water m3 to kg, hydrogen
+  kg to MJ). FEDEFL publishes no ecoinvent mapping, so the crosswalk is the library's own: by
+  curated name, same name or CAS number, and a compartment rule. A test fails on a flow the build
+  can emit without an entry.
+- **Both builds carry the crosswalk** (workbook sheet `elementary flows`, the multifunctional
+  file, `datapackage.json` `elementary_flows`); the default build keeps biosphere3 on every
+  exchange. The open variant exports FEDEFL names, contexts, units and UUIDs, with the biosphere3
+  UUID beside each (`atlas biosphere3 uuid`).
+- **Impact method** `lci/methods/ipcc-ar6-gwp.yaml`: GWP100 and GWP20 of IPCC AR6 (WG1 Chapter 7,
+  Table 7.15 and Table 7.SM.7) for every greenhouse gas the Atlas emits, each factor with its
+  table and page; biogenic carbon at 0/0 (biogenic CO2 0, non-fossil methane 27.0). Species
+  without an AR6 row are listed with the reason. The open variant carries it as the sheet
+  `method`; the installer writes it as the Brightway methods
+  `("ChemE-as-Code", "IPCC AR6", "climate change", "GWP100")` and `GWP20`.
+- **Install** (`python/`): the open variant installs its FEDEFL flows as the biosphere database
+  `fedefl-1.4.0` and the methods, with no biosphere3 needed; `flows="biosphere3"` links the open
+  technosphere to biosphere3 through the crosswalk instead, so that ecoinvent's LCIA methods
+  apply. The default build installs as before.
+- **No impact values in the build** still holds ([ADR 0015](adr/0015-datapackage-documents-every-activity.md)):
+  the method is characterisation factors, not results. Whether results computed entirely from
+  open data may be published, for example in the Atlas web pages, is a separate decision.
+- **Later**: EF 3.1 flows and factors once their terms are verified, other impact categories, a
+  -1/+1 biogenic carbon variant if wanted.
 
 ## 6. Data quality of the open background
 
@@ -325,12 +343,12 @@ mapping check the same way).
 | tracker: provider profiles and comparison | #1755 | open; the profile is built (ADR 0052), the comparison waits for a licence holder |
 | chemicals and materials | #1756 | done: every entry has an Atlas or Tier-0 target |
 | metals and minerals | #1757 | done: Nuss and Eckelman metals, steel, minerals |
-| grid electricity per country | #1758 | done for phase 1 (30 countries, EU, GLO); fallback by region with #1752 |
-| natural gas, heat, steam and coke | #1759 | done: gas per country, coke, furnace heat; steam per region is #1750 |
+| grid electricity per country | #1758 | done for phase 1 (30 countries, EU, GLO); fallback up the region hierarchy (ADR 0059) |
+| natural gas, heat, steam and coke | #1759 | done: gas per country, coke, furnace heat, steam per country (#1750, open profile); fallback up the region hierarchy (ADR 0059) |
 | water and waste | #1760 | done |
 | freight transport | #1761 | done: lorry and bulk sea freight; other modes as markets need them |
 | completeness check in CI | #1789 | open: report only, strict to follow |
-| elementary flows and impact methods | #1790 | open: ADR 0053 and the AR6 GWP100 test are in; open flow list not chosen |
+| elementary flows and impact methods | #1790 | done for climate: FEDEFL 1.4.0 with a crosswalk, IPCC AR6 GWP100/GWP20 (ADR 0060); EF 3.1 later |
 | data-quality marks | #1791 | open: marks are in; screening share per result to follow |
 
 ## References

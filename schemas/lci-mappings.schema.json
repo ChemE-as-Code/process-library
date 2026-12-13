@@ -167,6 +167,13 @@
           "description": "ADR 0043: the exchange counts one component of the linked product, which is a mixture (a consumer counts pure CaO, the producer sells quicklime with 93.6 wt% CaO): the component as the product's composition names it and its mass fraction there. The build checks the fraction against the product's stated composition (within 0.0001; a component it does not state, or a product without a composition, is refused), checks that the exchange's own stated composition, if any, is that component alone, and links 1/fraction kg of the product per kg the exchange counts. Only with `dataset`, on an input in kilogram."
         },
         "atlas": {"type": "boolean", "description": "false: the exchange is never linked inside the Atlas (prefer_atlas), only to its background mapping, e.g. while the process has not decided which Atlas utility serves it."},
+        "regional": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fixed"],
+          "description": "ADR 0059: a pinned input (link.dataset, or `dataset` here) yields, in an install for a region (install(location=...)), to the market of its product on the consumer's region chain. `fixed` keeps the pin in every region, with the technical reason: a grade or quality the market product does not have, or an integrated or captive stream of the site that is not the market product.",
+          "properties": {"fixed": {"type": "string", "minLength": 20, "description": "Why this pin stays in every region (a grade, an integrated site stream, a captive supply)."}}
+        },
         "properties_reason": {"type": "string", "minLength": 10, "description": "Why a product's allocation property (exergy, energy) may differ from the chemicals registry's (build_lci.py property_checks)."},
         "pass_through": {
           "type": "string", "pattern": "^[A-Za-z0-9_.\\-]+$",
@@ -337,7 +344,7 @@
       "additionalProperties": false,
       "required": ["source"],
       "oneOf": [{"required": ["atlas"]}, {"required": ["dataset"]}, {"required": ["proxy"]}, {"required": ["activity"]}],
-      "dependentRequired": {"content": ["dataset"], "fallback": ["activity"]},
+      "dependentRequired": {"content": ["dataset"], "fallback": ["activity"], "site": ["activity"]},
       "properties": {
         "atlas": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+(-[a-z0-9]+)*)?$", "description": "A registry slug, or <slug>/<grade>: the Atlas market of it (markets.choose at the entry's location, else GLO, RER), else its first producer, as install(prefer_atlas=True) picks."},
         "dataset": {"$ref": "#/$defs/dataset_ref", "description": "An Atlas dataset's product, chosen by a curator (as an exchange override's `dataset`)."},
@@ -345,6 +352,7 @@
         "proxy": {"$ref": "#/$defs/id", "description": "An Atlas proxy of `proxies` (a screening, unit or ADR 0039 estimate proxy) in the entry's unit; its inputs resolve under the open profile."},
         "activity": {"$ref": "#/$defs/id", "description": "An open background activity's id (lci/open/*.yaml, schemas/lci-open-background.schema.json)."},
         "fallback": {"type": "string", "minLength": 2, "description": "With `activity` on an entry with `location: site`: the location of the open activity taken when it has no version at the install site (the install report warns). Required there."},
+        "site": {"type": "boolean", "description": "ADR 0058: with `activity` on an entry whose licensed activity has a fixed location (the European steam market): the open activity follows the install site like an entry with `location: site` (one version per location, a `fallback` required). The default build ignores it."},
         "source": {"type": "string", "minLength": 3, "description": "Why this target stands for the entry (unit, grade and boundary as checked)."}
       }
     },
