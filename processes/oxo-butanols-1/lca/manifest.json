@@ -1,0 +1,194 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg NBOL",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "shares",
+  "inputs": {
+    "process.yaml": "sha256:2f095a741d141d905c61dbf4de3231f2fb0e90d94284d7fd15bf1b02be01db66",
+    "process/materials.yaml": "sha256:9485ee0aa48225624b479232e72d03e30e70a7078af97a5f4b31558570dd974c",
+    "process/flowsheet.yaml": "sha256:61c92095e1d7828763328511216024ddeb95491dcc56fa6d1a1e0643675af7c1",
+    "lca/lca.yaml": "sha256:55c53b16720c213b69a8364eafe5fca9c4a92b6ee4d755aafab4be3b8a8d9919",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847",
+    "process/simulation.yaml": "sha256:43a27a8d3fd138fd096964b0af142de65a4141fed509919cc3ed043ecd494c11"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:59cce9fa2e390c3468eb751d48c956388f84d919633cc4c794aaa19f6a36dcdc",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.17"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 9,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:C3": "gap",
+      "feed:SYN": "gap",
+      "feed:H2F": "gap",
+      "feed:MPS": "gap",
+      "feed:POWER": "gap",
+      "product:NBOL": "none",
+      "product:IBOL": "none",
+      "product:OFFGAS": "none",
+      "product:LIGHTS": "gap",
+      "product:HVY": "gap",
+      "product:LPSX": "none",
+      "product:CW": "gap",
+      "consumable:rhodium-loss": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 3.7778,
+    "C": 4.0,
+    "dqr_pef": 2.6944,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 9
+  },
+  "balance": {
+    "dataset": "n-butanol-and-isobutanol-by-low-pressure-rh-pph3-hydroformylation-aldehyde-hydrogenation-and-distillation-100-kt-a-n-butanol",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "not-assessable",
+      "lci-carbon-origin": "not-assessable"
+    },
+    "problems": [
+      "element balance not assessable: no composition for consumable:rhodium-loss (no composition)",
+      "carbon balance not assessable: no composition for consumable:rhodium-loss (no composition)"
+    ],
+    "mass": {
+      "unit": "kg",
+      "in": 14632.56001,
+      "out": 14632.69,
+      "residual": -0.12998635,
+      "relative": -9e-06,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 9380.577871,
+        "out": 9380.664494,
+        "residual": -0.086623053,
+        "relative": -9e-06,
+        "closed": true
+      },
+      "H": {
+        "in": 2094.76018,
+        "out": 2094.77832,
+        "residual": -0.018139883,
+        "relative": -9e-06,
+        "closed": true
+      },
+      "N": {
+        "in": 115.7842391,
+        "out": 115.7840502,
+        "residual": 0.000188919,
+        "relative": 2e-06,
+        "closed": true
+      },
+      "O": {
+        "in": 3041.43771,
+        "out": 3041.463149,
+        "residual": -0.025439617,
+        "relative": -8e-06,
+        "closed": true
+      }
+    },
+    "no_composition": {
+      "consumable:rhodium-loss": "no composition"
+    },
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 9380.577871,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 9220.553955,
+        "outputs": 160.1105392
+      },
+      "declared_outputs": {},
+      "in": 9380.577871,
+      "out": 9380.664494,
+      "residual": -0.086623053,
+      "relative": -9e-06,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "steam": 12679.112,
+        "electricity": 468.6,
+        "heat rejected": 22887.2334
+      },
+      "outputs": {
+        "steam exported": 1817.2
+      },
+      "closure": 0.050429,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:MPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure",
+      "product:LPSX": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "cutoff:triphenylphosphine-make-up": {
+        "direction": "input",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:fugitive-losses": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:storage-breathing": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

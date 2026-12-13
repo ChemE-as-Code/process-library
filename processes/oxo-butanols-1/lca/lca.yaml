@@ -1,0 +1,126 @@
+# Goal and scope of the oxo-butanols-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of n-butanol from the design case of process/flowsheet.yaml. This
+# study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero, and no values from licensed databases. In the Atlas
+# LCI (scripts/build_lci.py) lca/mappings.yaml links the propylene to propylene-pdh-1, the
+# hydrogen to hydrogen-1, the MP steam as heat, the synthesis gas (no library producer of a 1:1
+# H2/CO gas) to the shared estimate proxy synthesis-gas-h2-co-1-1 and the rhodium consumable to
+# rhodium, and the shared lci/mappings.yaml links electricity and cooling water through its
+# proxies; the light ends and heavies are burnt on site at the point of energy recovery. The
+# isobutanol and the off-gas exported to the site's fuel gas are co-products allocated by
+# energy (D-010).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of n-butanol (with isobutanol as co-product) made
+  by low-pressure rhodium/triphenylphosphine hydroformylation of propylene with gas recycle,
+  vapour-phase hydrogenation of the mixed butyraldehydes and distillation of the alcohols, at the
+  concept stage: which raw materials, utilities, wastes and emissions the plant exchanges per
+  kg of n-butanol, as the foreground for a cradle-to-gate study with the library's propylene and
+  hydrogen and as the n-butanol supply of its consumers.
+functional_unit: {product: NBOL, amount: 1, unit: kg, source: "1 kg of n-butanol (99.5 mol%, with 0.3 mol% isobutanol and 0.2 mol% heavies, the n-butanol column's overhead) at the plant gate to storage, stream S31 (D-002, D-006)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Propylene hydroformylation at 1.8 MPa and 368 K over rhodium/triphenylphosphine with gas recycle and the aldehyde carried out as vapour (US 4 247 486 A, US 4 148 830 A), n/iso 10 : 1; vapour-phase hydrogenation of the mixed butyraldehydes over Cu/ZnO at 398 to 473 K and 0.8 MPa with a hydrogen cycle (US 4 762 817 A); light-ends, isobutanol and n-butanol columns; 100 kt/a of n-butanol in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: shares
+  coproducts: [NBOL, IBOL, OFFGAS, LPSX]
+  # LHV x flow, MJ/h: NBOL S31 12554.2 kg/h x 33.125 = 415852; IBOL S28 1228.5 x 33.033 = 40580;
+  # OFFGAS S33 608.8 x 53.013 = 32277; total 488709 (largest-remainder rounding to 4 places)
+  shares: {NBOL: 0.8509, IBOL: 0.0830, OFFGAS: 0.0661, LPSX: 0.0}
+  source: >-
+    D-010: energy (LHV) allocation between n-butanol, the isobutanol co-product and the off-gas
+    (S33) exported to the site's fuel gas header, written as its shares. The off-gas is an
+    exported fuel, so a co-product allocated by energy in the cut-off build and credited only in
+    the substitution variant (docs/system-model.md section 2); energy is then the one physical
+    basis for all three, as in n-butyraldehyde-1 and 2-ethylhexanol-1. LHV at 25 C with product
+    water as vapour, from the formation enthalpies of SRC-6 (chemicals 1.5.2: ATcT for the
+    gases, CRC for the liquids; CO2 -393.51 and H2O(g) -241.826 kJ/mol, CODATA 1989) and the
+    streams' compositions: n-butanol 33.13, isobutanol 33.03, off-gas 53.01 MJ/kg (85 mol%
+    hydrogen). The exported LP steam raised in R-201 leaves without a burden and without a
+    credit (conservative for the products), as 2-ethylhexanol-1 and phthalic-anhydride-1 do.
+  deviation: >-
+    Energy allocation is the library's rule for the exported fuel; applied to the two butanols
+    too it splits them by heating value, nearly their mass, for want of sourced prices for the
+    WBCSD price test. The isobutanol carries the whole oxo, hydrogenation and distillation
+    chain like the n-butanol, so the near-mass split is fair for the reactions, but the
+    energy-hungry isobutanol/n-butanol column (C-202) serves the isobutanol's purity as much as
+    the n-butanol's, which the split does not reflect. The library hierarchy allocates exported
+    steam by energy or exergy; the steam has no heating value and a zero share is the
+    conservative bound. Sourced prices and the substitution variant are open items.
+  # substitution (system expansion), for comparison only: the avoided fuel and steam are not mapped.
+  substitution:
+    OFFGAS: {missing: "not mapped yet (D-010); should connect to the avoided natural gas fired in the site's boilers, by the off-gas's LHV (53.0 MJ/kg), per MJ", source: "flowsheet stream S33, 0.0485 kg/kg: the oxo and hydrogenation purges to the fuel gas header (D-004, D-005)"}
+    LPSX: {missing: "not mapped yet (D-010); should connect to the avoided LP steam 300 kPa(a) from a natural-gas boiler (processes/utility-steam-ng-boiler), per kWh", source: "flowsheet energy stream Q5: the reaction heat of R-201 raising LP steam (D-005, D-008)"}
+flows:
+  # --- raw materials
+  - key: feed:C3
+    missing: "linked to processes/propylene-pdh-1 (lca/mappings.yaml): chemical-grade propylene with 0.5 mol% propane, kg for kg"
+    source: "flowsheet stream S1, 0.660 kg/kg (D-003, D-004)"
+  - key: feed:SYN
+    missing: "linked in the Atlas LCI to the estimate proxy synthesis-gas-h2-co-1-1 (lca/mappings.yaml, library ADR 0039): methane and CO2 by CH4 + CO2 -> 2 CO + 2 H2 and the reforming heat at the reaction enthalpy as fired natural-gas heat; without the gas plant's compression, CO2 removal and further losses, so a lower bound (D-010). No library process makes a 1:1 H2/CO synthesis gas. Connect to: synthesis gas H2/CO 1:1 from steam reforming with CO2 import, partial oxidation of natural gas or residue, or a steam-reformer syngas adjusted in a cold box, per kg"
+    source: "flowsheet stream S2, 0.464 kg/kg (D-003, D-004)"
+  - key: feed:H2F
+    missing: "linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen 99.9 mol% by steam methane reforming and PSA"
+    source: "flowsheet stream S16, 0.041 kg/kg (D-003, D-005)"
+  # --- utilities
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q4 (E-201) and Q7, Q9 and Q12 (the reboilers of C-201 to C-203), 1.010 kWh/kg before allocation (D-008, D-009)"
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-010; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (K-101), P2 (K-102), P5 (K-201), P4 (P-201) and P3 (the propylene feed pump and the other pumps), 0.037 kWh/kg (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q1, Q2, Q3, Q6, Q8, Q10, Q11, Q13 and Q14: the reactor's cooling, the two product condensers, the column condensers and the product coolers, 1.82 kWh/kg (D-008, D-009)"
+  # --- wastes to the site's fuel
+  # product:OFFGAS (S33, 0.0485 kg/kg to the site's fuel gas header) is a co-product allocated by
+  # energy (allocation above, D-010), not a waste
+  - key: product:LIGHTS
+    treatment: {kind: waste, route: "the light ends (unconverted butyraldehydes with some butanols) burnt as liquid fuel on site; a recycle to the hydrogenation is an option of the next stage"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: combustion of a waste organic liquid in the site's boiler with heat recovery (or recycle to R-201), per kg"
+    source: "flowsheet stream S25, 0.011 kg/kg (D-007)"
+  - key: product:HVY
+    treatment: {kind: waste, route: "the heavy ends (heavies with n-butanol) burnt as liquid fuel on site"}
+    missing: "not mapped (an Atlas gap, D-010); connect to: combustion of a heavy organic residue in the site's boiler or an incinerator with heat recovery, per kg"
+    source: "flowsheet stream S32, 0.0082 kg/kg (D-007)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of propylene, CO, aldehydes and hydrogen from flanges, seals and valves are not estimated at the concept stage (D-010)."}
+  - {id: storage-breathing, method: storage-tank, equipment: [R-101, V-201], reason: "R-101 is a closed pressure vessel at 1.8 MPa whose gas leaves only by the cycle gas and the purge the flowsheet carries; the breathing of the aldehyde and alcohol tanks and of V-201 (nitrogen-blanketed, vented to the fuel gas, ASSUMED) is not estimated (D-010)."}
+# Not inventoried, and not cut off: the Cu/ZnO hydrogenation catalyst's replacement; no open
+# source read here gives its life (DESIGN.md D-010, Open inputs). The triphenylphosphine ligand's
+# make-up: no open source read gives a rate (the ligand's excess over rhodium is a charge, not a
+# loss), so it is listed here with its reason, as n-butyraldehyde-1 lists the TPPTS ligand.
+cutoff:
+  - {id: triphenylphosphine-make-up, title: "Triphenylphosphine ligand make-up of the catalyst solution", unit: kg, catalyst: true, contains: [C, H, P], reason: "make-up rate not sourced (D-010): no open source read gives the ligand's oxidation and loss or the heavy-ends purge of the catalyst solution per tonne of aldehyde; should connect to the manufacture of triphenylphosphine and the spent solution's treatment"}
+# Rhodium is never cut: counted as a consumable at the upper bound of an open secondary source,
+# < 1 ppb of rhodium lost over a catalyst charge's life (Wikipedia, Hydroformylation, read
+# 2026-12-12, citing Baerns et al., Technische Chemie, 2006, not read; the value is stated for
+# the aqueous process and carried over to this catalyst solution as an ASSUMED bound, D-010), with
+# its basis ASSUMED as mass of rhodium per mass of aldehyde made: 1e-9 x 13650.8 kg/h (S10) x
+# 8000 h = 0.1092 kg/a.
+consumables:
+  - {id: rhodium-loss, title: "Rhodium lost from the catalyst solution (upper bound)", unit: kg, per_year: 0.1092, catalyst: true, metals: {Rh: 1.0}, missing: "linked in the Atlas LCI to rhodium (lca/mappings.yaml); the rhodium recovered from a spent charge is not credited (D-010)", source: "D-010: < 1 ppb Rh lost (Wikipedia, Hydroformylation, read 2026-12-12; a secondary source for the aqueous process, the textbook it cites not read), carried over to the homogeneous low-pressure catalyst as an ASSUMED bound; the basis per kg of aldehyde made ASSUMED"}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with propylene, synthesis gas, hydrogen and steam supply, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Sonnet 5.5) for issue #878, unreviewed"

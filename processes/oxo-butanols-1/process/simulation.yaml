@@ -1,0 +1,92 @@
+# The DWSIM model of oxo-butanols-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-009 in DESIGN.md. Every spec repeats a design choice of
+# DESIGN.md (source given) or is ASSUMED with its reason.
+#
+# Scope: the distillation of the crude alcohol S22: the light-ends column C-201, the isobutanol
+# column C-202, the n-butanol column C-203 and the product coolers E-202 and E-203. Its
+# components are the two butanals, the two butanols and the heavies (butyl butyrate); the light
+# gases are zero there (V201 releases them).
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+# NRTL with DWSIM's own parameters, and Raoult's law for a pair it holds none for: the closest
+# package the DWSIM route runs to the recommended UNIFAC (not run by it). The same recorded
+# substitution as processes/n-butyraldehyde-1 (accepted by the owner there on 2026-12-12), here
+# proposed by the agent in D-009 and to be reviewed.
+property_package: NRTL
+method_selection:
+  facts:
+    pressure_value: 1.5               # the highest pressure of the simulated part: the column feed S22, 150 kPa(a) (D-006)
+    pressure_unit: bar(a)
+    is_polar: true                    # alcohols and aldehydes are polar
+    is_electrolyte: false             # no ions
+    has_pseudocomponents: false       # five pure compounds with CAS numbers (materials.yaml); BUBU stands for the heavies (L-4)
+    interaction_parameters_available: false  # not checked which pairs DWSIM's NRTL set covers (butanol/butanal, the isobutanol/n-butanol pair); uncertain, so the conservative answer
+    liquid_liquid_expected: false     # no water in the simulated part: the alcohols and aldehydes are miscible
+    vapor_association_expected: false # no carboxylic acids or HF
+  substitution: >-
+    NRTL for UNIFAC: the selection recommends UNIFAC (or its Lyngby and Dortmund forms) for this
+    polar mixture without known interaction parameters at 1-2 bar(a), and the DWSIM route runs
+    none of them. The simulated part holds n-butanol and isobutanol (an isomeric pair, close to
+    ideal), the two butanals and about 0.5 mol% heavies (n-hexyl acetate as their surrogate):
+    the light-ends cut and the heavies cut rest on large volatility differences, and the
+    isobutanol/n-butanol split on the isomers' vapour pressures with DWSIM's own parameters.
+    Known limitation: no activity-coefficient check of the butanol pair or of the butanal/
+    butanol pairs against measured VLE; the minimum reflux of C-202 carries that uncertainty.
+    No water is present, so no liquid-liquid split is simulated (the butanol/water azeotrope and
+    decanter of a plant with wet crude are out of scope, L-5). Proposed by the agent in D-009.
+# DWSIM has no n-butyl butyrate: it stands in with its isomer n-hexyl acetate (C8H16O2, molar
+# mass 144.21 as butyl butyrate's, normal boiling point 444.7 K against 438.1 K), itself a
+# stand-in for the heavies (L-4). A property surrogate for about 1 wt% of the crude; D-009.
+components:
+  BUBU: "N-hexyl acetate"
+# Left out (D-009): the oxo and hydrogenation sections (M101 to K101, P201 to K201), whose balance
+# cheme process propagate solves with the design specifications and the two tears and whose
+# energy scripts/balance.py gives (no property package of core covers the Rh catalyst solution's
+# gas-recycle loop or the vapour-phase reactor, L-2); the off-gas collector M501.
+exclude: [M101, R101, R102, V101, C101, K102, M102, X101, K101, P201, M201, E201, R201, V201, X201, K201, M501]
+specs:
+  # ---- C-201 (D-006): the unconverted butanals overhead, the butanols below
+  C201:
+    unit: shortcut_column
+    light_key: NBAL
+    heavy_key: IBOL
+    light_key_in_bottoms: 0.00002     # D-006: ASSUMED; n-butanal, the heavier butanal, at 0.002 mol% in the bottoms (the butanals would otherwise end in the isobutanol)
+    heavy_key_in_distillate: 0.02     # D-006: ASSUMED; isobutanol at 2 mol% of the light-ends cut (an alcohol loss of about 0.2 % of the isobutanol)
+    reflux_ratio: 0.23                # D-006: 1.1 x the Underwood minimum DWSIM finds (0.207), ASSUMED factor
+    condenser: total
+    condenser_pressure: {value: 110, provenance: assumed, source: "D-006: atmospheric head with a vent-free condenser, ASSUMED"}
+    reboiler_pressure: {value: 125, provenance: assumed, source: "D-006: 0.5 kPa per theoretical plate, ASSUMED"}
+    outlets: {top: distillate, bot: bottoms}
+  # ---- C-202 (D-006): isobutanol overhead, n-butanol below
+  C202:
+    unit: shortcut_column
+    light_key: IBOL
+    heavy_key: NBOL
+    light_key_in_bottoms: 0.003       # D-006: ASSUMED; isobutanol at 0.3 mol% in the n-butanol bottoms
+    heavy_key_in_distillate: 0.005    # D-006: ASSUMED; n-butanol at 0.5 mol% in the isobutanol product
+    reflux_ratio: 27.2                # D-006: 1.1 x the Underwood minimum DWSIM finds (24.73), ASSUMED factor
+    condenser: total
+    condenser_pressure: {value: 100, provenance: assumed, source: "D-006: atmospheric head, ASSUMED"}
+    reboiler_pressure: {value: 140, provenance: assumed, source: "D-006: 0.5 kPa per theoretical plate over about 80 plates, ASSUMED"}
+    outlets: {top: distillate, bot: bottoms}
+  E202:
+    unit: cooler
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-006: isobutanol to storage"}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-006: neglected"}
+  # ---- C-203 (D-006): n-butanol overhead, the heavies below
+  C203:
+    unit: shortcut_column
+    light_key: NBOL
+    heavy_key: BUBU
+    light_key_in_bottoms: 0.4         # D-006: ASSUMED; the heavy cut keeps a pumpable alcohol content (40 mol% n-butanol), about 0.4 % of the n-butanol
+    heavy_key_in_distillate: 0.002088 # D-006: ASSUMED; heavies at 0.21 mol% in the n-butanol product, tuned so that the shortcut column's bottoms close to 1 within 0.001 (L-6)
+    reflux_ratio: 0.604               # D-006: 1.1 x the Underwood minimum DWSIM finds (0.549), ASSUMED factor
+    condenser: total
+    condenser_pressure: {value: 100, provenance: assumed, source: "D-006: atmospheric head, ASSUMED"}
+    reboiler_pressure: {value: 120, provenance: assumed, source: "D-006: 0.5 kPa per theoretical plate, ASSUMED"}
+    outlets: {top: distillate, bot: bottoms}
+  E203:
+    unit: cooler
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-006: n-butanol to storage"}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-006: neglected"}

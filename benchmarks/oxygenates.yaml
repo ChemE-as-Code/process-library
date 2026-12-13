@@ -975,6 +975,25 @@ kpis:
       No open source with an isopropanol plant's electricity figure found (2026-12-13). The
       dataset's value is the pumps' power of its own balance, mainly the 100 bar feed pumps
       (isopropanol-1 DESIGN.md D-008).
+  butanols-specific-propylene:
+    title: Propylene feed per kg of butanols (n + iso) recovered (low-pressure oxo, hydrogenation)
+    unit: kg/kg
+    references:
+      - id: us7935850-lpo-propylene-as-butanols
+        range: [0.6245, 0.6644]
+        basis: unallocated
+        note: "US 7 935 850 B2's propylene feed per kg of n- plus isobutyraldehyde recovered in a calculated low-pressure Rh oxo plant balance, 0.642 kg/kg with 99.5 mol% propylene and 0.683 with 95.0 mol% (the rest mainly propane), converted to butanols by our own arithmetic: each kg of aldehyde hydrogenated gives 74.123 / 72.106 = 1.0280 kg of butanol at 100 % hydrogenation, so 0.642 / 1.0280 = 0.6245 and 0.683 / 1.0280 = 0.6644 kg per kg. The hydrogenation's own losses would raise both. Two cases of one source, not a margin. Independent of oxo-butanols-1, whose oxo basis is Union Carbide's US 4 247 486 A and US 4 148 830 A with an ASSUMED per-pass conversion and purge. The stoichiometric floor is 0.5677 kg/kg (42.081 / 74.123)."
+        conditions: {technology: "low-pressure oxo, rhodium with a phosphine ligand (triphenylphosphine in its kinetic tests), gas recycle with a vent to fuel gas; syngas H2/CO 1.18 with 2 mol% methane and CO2; propylene 95.0 or 99.5 mol%; aldehydes taken as hydrogenated completely", region: generic, year: 2004}
+        source:
+          citation: "Caers, R. F.; Van Driessche, E. T. A. (ExxonMobil Chemical Patents Inc.) (2011) Process for hydroformylation of propylene. US Patent 7,935,850 B2 (priority 2004-03-22)"
+          url: https://patents.google.com/patent/US7935850
+          locator: "Table 1, calculated plant material balance (propylene feed per kg), converted to butanols"
+          kind: other
+          accessed: "2026-12-12"
+  butanols-specific-hydrogen:
+    title: Hydrogen consumption (hydrogenation make-up) per kg of butanols (n + iso)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's hydrogen make-up per kg of butanols found (searched 2026-12-13: US 4 762 817 A gives the hydrogenation's hydrogen to aldehyde ratio at the reactor (13 : 1 in its example 1, with a gas recycle) and the product's residual aldehyde, not the make-up per product; US 4 247 486 A and US 4 148 830 A cover the oxo step only). The stoichiometric floor is 0.0272 kg/kg (2.016 / 74.123, one mole per mole of butanol)."
 
 datasets:
   - process: terephthalic-acid-1
@@ -1291,3 +1310,21 @@ datasets:
       ipa-specific-propylene: {expression: feed:PRC / product:IPAP, per: product:IPAP}
       ipa-specific-heat: {expression: (feed:LPS + feed:MPS) / product:IPAP, per: product:IPAP}
       ipa-specific-electricity: {expression: feed:POWER / product:IPAP, per: product:IPAP}
+  - process: oxo-butanols-1
+    dataset: n-butanol-and-isobutanol-by-low-pressure-rh-pph3-hydroformylation-aldehyde-hydrogenation-and-distillation-100-kt-a-n-butanol
+    conditions: {technology: "low-pressure Rh/triphenylphosphine hydroformylation of propylene at 1.8 MPa and 368 K with gas recycle (1.5 % purge), vapour-phase Cu/ZnO hydrogenation of the mixed butyraldehydes at 0.8 MPa with a hydrogen cycle, light-ends, isobutanol and n-butanol columns; propylene with 0.5 mol% propane, syngas H2/CO about 1:1 with 1 mol% inerts; 100 kt/a of n-butanol", basis: "concept balance, the conditions of US 4 247 486 A, US 4 148 830 A and US 4 762 817 A, ASSUMED per-pass conversions, splits and purges (DESIGN.md D-004, D-005)", region: generic, year: 2026}
+    kpis:
+      butanols-specific-propylene:
+        expression: feed:C3 / (product:NBOL + product:IBOL)
+        reference: us7935850-lpo-propylene-as-butanols
+        out_of_range_reason: >-
+          Below the range (0.602 kg/kg against 0.6245 to 0.6644): the oxo loop of DESIGN.md D-004
+          in processes/oxo-butanols-1 recycles the unreacted propylene and purges only 1.5 % of
+          the cycle gas (ASSUMED, no open source gives the purge), so about 95 % of the propylene
+          fed leaves as butanol; the reference's balance at 99.5 mol% propylene converts about
+          94.6 % to aldehyde and loses the rest with its vent. The per-pass conversion (40 %) and
+          the purge are ASSUMED, not sourced: the difference is an open review item shared with
+          n-butyraldehyde-1 (process-library#1764), not a validated advantage.
+      butanols-specific-hydrogen:
+        expression: feed:H2F / (product:NBOL + product:IBOL)
+
