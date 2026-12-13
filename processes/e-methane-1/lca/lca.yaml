@@ -3,9 +3,9 @@
 # by hand.
 #
 # Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the plant
-# per kg of SNG, from the flowsheet's design case. The hydrogen stays an open gap: the library
-# has no electrolysis entry (hydrogen-1 is steam methane reforming, the wrong supply for an
-# e-fuel), as in e-fuels-1. The CO2 is linked in the Atlas build to carbon-capture-1's
+# per kg of SNG, from the flowsheet's design case. The hydrogen is linked in the Atlas build to
+# hydrogen-pem-electrolysis-1 (lca/mappings.yaml); core's study here names no background for it,
+# so it stays a gap of this study, as in e-fuels-1. The CO2 is linked in the Atlas build to carbon-capture-1's
 # dense-phase product (lca/mappings.yaml); core's study here names no background for it. The
 # electricity is linked to the shared library entry by lca/mappings.yaml for the Atlas build,
 # and screened here with the packaged open UK factor (a proxy geography, D-011).
@@ -31,7 +31,7 @@ system_model: cutoff
 flows:
   # raw materials
   - key: feed:H2
-    missing: "not mapped yet (D-011); no library process makes electrolytic hydrogen (hydrogen-1 is steam methane reforming, the wrong supply for an e-fuel). Connect to: hydrogen, gaseous, low pressure, from water electrolysis (alkaline or PEM) on renewable electricity, at plant; a library electrolysis entry would close it. It dominates the footprint: 0.50 kg H2 and about 31 kWh of electrolyser power per kg of SNG at Falkenhagen's measured 22.4 kWh per Nm3 SNG (STORE&GO D5.9 Table 4-2)"
+    missing: "linked in the Atlas build to processes/hydrogen-pem-electrolysis-1 (lca/mappings.yaml): PEM water electrolysis on onshore wind, 57.3 kWh per kg of hydrogen, 0.63 kg CO2-eq per kg in its own screening; core's study here names no background for it (D-011). It dominates the footprint: 0.50 kg H2 per kg of SNG, about 29 kWh of electrolyser power"
     source: "flowsheet stream S1 (D-002, D-003)"
   - key: feed:CO2
     co2_source: fossil-point-source

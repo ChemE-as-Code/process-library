@@ -1,0 +1,72 @@
+# Goal and scope of the hydrogen-pem-electrolysis-1 LCI. Schema: `cheme schema lca`. Outputs:
+# `cheme assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results)
+# and `cheme assess lca-scenarios --write`; never edit those by hand.
+#
+# Gate-to-gate foreground inventory with a screening carbon footprint (DESIGN.md D-011, D-012):
+# every exchange of the plant per kg of hydrogen, from the flowsheet's design case at the
+# lifetime-average stack voltage. The electricity is onshore wind under a power purchase
+# agreement (the IPCC AR5 life cycle median, lca/factors.yaml); the Atlas build links the shared
+# entry `electricity-wind-onshore` (lca/mappings.yaml). The demineralised water is linked in the
+# Atlas build to demineralised-water-1, which carries the raw water and the reverse-osmosis and
+# ion-exchange reject; core's study here names no background for it (a gap of 9.35 kg per kg).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Gate-to-gate life cycle inventory of hydrogen from PEM water electrolysis at the concept stage:
+  which feeds, utilities and emissions the plant exchanges per kg of dry hydrogen at 30 bar, as the
+  library's producer of electrolytic hydrogen for the e-fuel processes (e-methane-1, e-fuels-1)
+  and the hydrogen market's electrolysis route, with a screening carbon footprint of its
+  electricity from cradle to gate (onshore wind; the German grid as a scenario).
+functional_unit: {product: H2, amount: 1, unit: kg, source: "1 kg of hydrogen, dry, about 5 ppm(mol) O2, 3000 kPa(a), 303.15 K, at the dryer outlet, stream S18 (D-006, D-011); 120.0 MJ LHV per kg"}
+# The boundary key stays cradle-to-gate so that the purchased water remains an open link instead
+# of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: DE
+technology: "PEM water electrolysis, differential pressure: 100 stacks of 280 cells of 1000 cm2 at 2 A/cm2 and the lifetime-average 1.996 V (the US DOE 2022 status: 1.9 V at the beginning of life, 4.8 mV per 1000 h, 40 000 h), 80 C, cathode at 3.1 MPa(a) and anode near atmospheric pressure, transformer-rectifiers at 95 %, an anode water loop cooled by air with ion-exchange polishing, high-pressure water separator, chiller and knock-out, low-pressure degassing of the recovered water, a palladium deoxo bed and a two-bed TSA dryer; the hydrogen delivered at 30 bar without a compressor, the oxygen vented"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA); the system data of Wang, Star and Ahluwalia (2023) are CC BY 4.0 (NOTICE.md)"
+system_model: cutoff
+allocation:
+  method: none
+  source: >-
+    DESIGN.md D-010: hydrogen is the only product. The oxygen is vented at the generic site (no buyer,
+    no compression or purification designed), so it is an emission without burden, not a co-product;
+    no allocation. Selling it would make it a co-product to be allocated (docs/system-model.md).
+flows:
+  # raw materials
+  - key: feed:DMW
+    missing: "linked in the Atlas build to processes/demineralised-water-1 (lca/mappings.yaml): demineralised water by reverse osmosis and mixed-bed ion exchange, kg for kg, which carries its raw water (about 1.4 kg per kg) and reject; no packaged open factor here"
+    source: "flowsheet stream S1, the make-up that closes the water tank: the water split in the stacks plus the water vapour leaving with the two vents (the deoxo water and the TSA condensate return to the tank) (scripts/balance.py, D-009)"
+  # utilities
+  - key: feed:POWER
+    factor: electricity-wind-onshore
+    proxy: "the IPCC AR5 global life cycle median of onshore wind (2014) for a German wind farm under a power purchase agreement: the best open single value; a site's capacity factor moves it within 7-56 g CO2eq per kWh (D-011)"
+    source: "flowsheet energy streams W1 (transformer-rectifiers, AC to the 111.8 MW DC of the stacks), W2 (anode loop pump and radiator fans), W3 (oxygen cooler fan), W4 (hydrogen chiller) and W5 (TSA dryer): scripts/balance.py with the rectifier efficiency of SRC-1 and ASSUMED efficiencies (D-005); onshore wind under a power purchase agreement (D-011)"
+  - {key: product:AMBIENT, free: true, source: "heat rejected to air by the transformer-rectifiers (Q1), the anode loop radiator (Q3), the oxygen cooler (Q4), the hydrogen chiller (Q5) and the TSA regeneration loop (Q7), D-005: no burden, no heat user at the generic site"}
+  # emissions: the anode's oxygen with the crossover hydrogen, and the hydrogen released from the recovered water
+  - {key: product:VENTO2, emission: true, source: "stream S7: the anode's oxygen with the quarter (ASSUMED) of the crossover hydrogen (1.3 %, SRC-1 section 4.6) that the membrane's recombination layer does not oxidise and its water vapour, vented after the oxygen cooler (D-010)"}
+  - {key: product:VENTH2, emission: true, source: "stream S15: the hydrogen dissolved in the recovered water (0.3 % of the hydrogen formed, SRC-1 section 4.6), released at the low-pressure separator and vented with water vapour (D-007)"}
+  - {key: emission:H2, elementary: {compartment: air, subcompartment: unspecified}, source: "hydrogen vented with the oxygen and from the low-pressure separator, S7 and S15 (D-007, D-010); no climate-change factor in the packaged method (an indirect greenhouse gas, D-012)"}
+  - {key: emission:O2, free: true, source: "the oxygen formed in the stacks, vented to atmosphere: no burden (D-010)"}
+  - {key: emission:H2O, free: true, source: "water vapour in the vented gases (D-010)"}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_time 8000 h/a (ASSUMED full-load equivalent, D-002); 20 a plant life ASSUMED; the stacks are replaced every 40 000 h (SRC-2), outside the inventory (D-012)"
+emission_exclusions:
+  - {id: start-up-purge, method: storage-tank, equipment: [X-101, V-102, V-105], reason: "The nitrogen purge and off-spec hydrogen vented at start-up and shutdown are not estimated: continuous operation at the design point is assumed (D-002, D-012)."}
+  - {id: anode-tank-vent, method: storage-tank, equipment: [T-102], reason: "The anode water tank is the gas-liquid separator of the anode loop: its gas is the anode's oxygen, which the flowsheet carries through the oxygen cooler to the vent (S6, S7); it has no other vent (D-010)."}
+  - {id: tsa-regeneration, method: storage-tank, equipment: [A-201], reason: "The TSA dryer's regeneration is a closed loop with the condensate returned to the tank (SRC-1 section 4.3, ASSUMED tight); any purge of it is not counted (D-008)."}
+scenarios:
+  - {id: grid-de, title: "German grid instead of wind (Ember 2025)", factors: {"electricity-wind-onshore": "ember-2025:electricity-de"}, location: DE, year: 2025, electricity: grid-average, source: "Ember 2025, Germany gross generation, life cycle (no T&D losses): the same plant on grid power, which the EU rules for renewable hydrogen would not count as renewable (D-011)"}
+  - {id: grid-eu27, title: "EU-27 grid instead of wind (Ember 2025)", factors: {"electricity-wind-onshore": "ember-2025:electricity-eu27"}, location: EU27, year: 2025, electricity: grid-average, source: "Ember 2025, EU-27 gross generation, life cycle (no T&D losses), D-011"}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals (industrial gases)
+  modelling: {principle: attributional}
+  geography: {description: "Generic site in Germany next to an onshore wind farm under a power purchase agreement, not chosen (DE); one design case at the lifetime-average voltage"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #117, unreviewed"

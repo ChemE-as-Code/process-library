@@ -86,7 +86,10 @@ Rejected: a product-based capacity (SRC-1 sizes by hydrogen, which lets every fi
 Decision:
 - **Hydrogen.** Dry electrolytic hydrogen at 3.0 MPa(a) and 313 K (ASSUMED; SRC-1 runs the PEM
   electrolyser at the plant's pressure). In the LCI it stays an open gap (`atlas: false`, D-011):
-  the library has no electrolytic hydrogen producer.
+  the library has no electrolytic hydrogen producer. Revised 2026-12-13: the Atlas build links
+  both hydrogen feeds to hydrogen-pem-electrolysis-1 (PEM water electrolysis on onshore wind,
+  delivered at 3000 kPa(a), the pressure taken here; issue #117); core's own study still names no
+  background for them.
 - **CO2.** Dense-phase CO2 from carbon-capture-1 (99.95 mol%, 15.3 MPa, 303 K), let down to 2.9
   MPa(a) and heated to 313 K in E-100 with FT steam (isenthalpic let-down alone would end at
   about 266 K, Span-Wagner). In the Atlas build it links to the dataset on main,
@@ -309,7 +312,8 @@ for co-produced fuels (docs/system-model.md section 2, step 2; the curated entry
 a supply). The LHVs are those of the lumps from the formation enthalpies of process/materials.yaml
 (kerosene 44.52, diesel 44.26, naphtha 45.10 MJ/kg): kerosene 61.3 %, diesel 18.1 %, naphtha
 20.6 %; mass allocation gives almost the same. No steam or power is exported (D-009), so no utility
-co-product. The hydrogen feeds stay open gaps (D-003). The CO2 links to carbon-capture-1 and the
+co-product. The hydrogen feeds stay open gaps of core's study; since 2026-12-13 the Atlas build
+links them to hydrogen-pem-electrolysis-1 (D-003). The CO2 links to carbon-capture-1 and the
 demineralised water to demineralised-water-1 in the Atlas build; electricity to the shared entry
 (screened with the packaged UK factor as a proxy); the reaction water to the shared wastewater
 entry by mass; cooling water as heat rejected. The furnace's CO2 is fossil (carbon-capture-1's

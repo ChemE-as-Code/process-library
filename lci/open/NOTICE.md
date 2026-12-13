@@ -104,7 +104,8 @@ uses values of:
 - Single default emission factors of the IPCC 2006 Guidelines for National Greenhouse Gas Inventories
   (Vol 2, Ch 2, Tables 2.2 and 2.3; Table 2.3 also for the N2O of the biogas proxies of `lci/mappings.yaml`, Wave 8B) and single efficiency and life cycle median values of IPCC AR5 WGIII Annex III
   (Tables A.III.1 and A.III.2), each a cited fact with its table named in the file; no table is copied.
-  The IPCC's reuse terms could not be read automatically (#1758).
+  The IPCC's reuse terms could not be read automatically (#1758). `electricity-renewable.yaml` uses
+  one of these values, the onshore wind life cycle median of Table A.III.2, on the same terms.
 
 ## Poore and Nemecek 2018
 

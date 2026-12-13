@@ -1,0 +1,190 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg H2",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "none",
+  "inputs": {
+    "process.yaml": "sha256:389c0fe82682c2963c898933f91c6407b3d9c6ac9f804522a989f7c400bfdbb0",
+    "process/materials.yaml": "sha256:502fb9a44571a9f8bd5631235dc2dec9f6e70eda3a3980a69073932e8b6db7c9",
+    "process/flowsheet.yaml": "sha256:b339e0fff4f44a42caa31590d263225e120d77b38fecd669244a3930f8260953",
+    "lca/lca.yaml": "sha256:c5856f77ae3123a027f2098b15e86b23c62a20f739a4b4c31b87ffefdba8c21f",
+    "lca/factors.yaml": "sha256:1dfe32c5abbe68737680ce1315e0f11a6c0ec4076a9d295ec9b7c70e2f373491",
+    "process/simulation.yaml": "sha256:9c903f0233ac95eee12d395feeee86b8b16ee73700367bb70252e53f59357459"
+  },
+  "results": "sha256:91b6fcfde6c63b3cb8cb0ad0a2e3a08edee5821b621e576f7592261ac604f36c",
+  "mapping": "sha256:c93db08e3298041249d3e4b97a5d5bc3466a23d222f9226f6f20b6ecd31ff06d",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "ember-2025",
+        "fingerprint": "sha256:59a236406dd7d7778927977d471d3493a3a9da53d22d25affcd0eaf9751c6bfc"
+      }
+    ],
+    "sources": [
+      {
+        "id": "ember-2025",
+        "title": "Ember Yearly Electricity Data (global): emissions intensity of generation",
+        "provider": "Ember",
+        "version": "release of 2026-09-15 (downloaded 2026-10-25), data year 2025",
+        "url": "https://ember-energy.org/data/yearly-electricity-data/",
+        "licence": "CC-BY-4.0",
+        "attribution": "Ember (2026), Yearly Electricity Data (release 2026-09-15), https://ember-energy.org/data/yearly-electricity-data/, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); subset, converted to kg CO2e/kWh.",
+        "checksum": "sha256:91d30fb170dac8a62130f7b39e11ecbb301f902e08400e9561510882eadcd701",
+        "publication": "public"
+      },
+      {
+        "id": "ipcc-ar5-annex-iii",
+        "title": "IPCC AR5 WGIII (2014), Annex III Technology-specific cost and performance parameters, Table A.III.2 (life cycle emissions of electricity supply technologies)",
+        "provider": "Intergovernmental Panel on Climate Change, Working Group III",
+        "version": "Fifth Assessment Report, 2014",
+        "url": "https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf",
+        "licence": "cited-facts: one single life cycle median used as a fact with its table cited; no table copied (as in the library's lci/open/sources/electricity-factors.yaml; IPCC's reuse terms were not readable automatically, library #1758)",
+        "attribution": "",
+        "checksum": "",
+        "publication": "public"
+      }
+    ]
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline",
+      "grid-de",
+      "grid-eu27"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.17"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 1,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:DMW": "gap",
+      "feed:POWER": "PROXY",
+      "product:H2": "none",
+      "product:VENTO2": "none",
+      "product:VENTH2": "none",
+      "product:AMBIENT": "none",
+      "emission:H2": "none",
+      "emission:H2O": "none",
+      "emission:O2": "none"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 1.0,
+    "TiR": 1.0,
+    "dqr": 1.6667,
+    "P": 4.0,
+    "C": 4.0,
+    "dqr_pef": 2.25,
+    "primary_share": 0.0,
+    "weighted": true,
+    "basis": "climate-change",
+    "weakest": "TeR",
+    "exchanges": 3
+  },
+  "balance": {
+    "dataset": "hydrogen-by-pem-water-electrolysis-100-stacks-111.8-mw-dc-2071-kg-h-h2-at-3.0-mpa",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 19363.3511,
+      "out": 19363.7616,
+      "residual": -0.4105,
+      "relative": -2.1e-05,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "H": {
+        "in": 2166.889582,
+        "out": 2166.781883,
+        "residual": 0.107698797,
+        "relative": 5e-05,
+        "closed": true
+      },
+      "O": {
+        "in": 17196.46152,
+        "out": 17196.97972,
+        "residual": -0.518198797,
+        "relative": -3e-05,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 0.0,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {},
+      "declared_outputs": {},
+      "in": 0.0,
+      "out": 0,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 118669.9,
+        "heat rejected": 35896.05
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:POWER": "energy: in the energy closure",
+      "product:AMBIENT": "energy: in the energy closure",
+      "product:VENTH2": "counted by its emission:* or resource:* exchanges",
+      "product:VENTO2": "counted by its emission:* or resource:* exchanges"
+    },
+    "cutoff": {
+      "emission-excluded:anode-tank-vent": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:start-up-purge": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:tsa-regeneration": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

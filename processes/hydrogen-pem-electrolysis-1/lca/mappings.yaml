@@ -1,0 +1,12 @@
+# hydrogen-pem-electrolysis-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR
+# 0022). Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, links an
+# Atlas `dataset`, gives the exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
+#
+# Linked here (DESIGN.md D-009, D-011): the demineralised water to demineralised-water-1 (which
+# carries the raw water and the reverse-osmosis and ion-exchange reject), the electricity to the
+# shared onshore wind entry (a power purchase agreement), not the grid default.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:DMW": {dataset: {path: processes/demineralised-water-1/lca/dataset.yaml, product: "product:DEMIN"}, source: "the Atlas producer demineralised-water-1, demineralised water by reverse osmosis and mixed-bed ion exchange, kg for kg (D-009); the anode loop's own mixed-bed polisher is not counted (its resin is outside the inventory, D-012)"}
+  "feed:POWER": {use: electricity-wind-onshore, source: "onshore wind under a power purchase agreement (D-011): the transformer-rectifiers (W1) and the balance of plant (W2 to W5); the grid is the scenario grid-de of lca/lca.yaml"}

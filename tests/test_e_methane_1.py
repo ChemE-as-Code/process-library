@@ -198,7 +198,8 @@ def test_stated_numbers(streams, materials):
 
 def test_lci_links(sheet):
     mappings = _load("lca/mappings.yaml")["exchanges"]
-    assert mappings["feed:H2"]["atlas"] is False
+    assert mappings["feed:H2"]["dataset"] == {
+        "path": "processes/hydrogen-pem-electrolysis-1/lca/dataset.yaml", "product": "product:H2"}
     assert mappings["feed:CO2"]["dataset"]["path"].startswith("processes/carbon-capture-1/")
     lca = _load("lca/lca.yaml")
     keys = {f["key"]: f for f in lca["flows"]}

@@ -5,10 +5,10 @@
 # Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the plant per
 # kg of e-kerosene, from the flowsheet's design case, the burdens shared between kerosene, diesel
 # and naphtha by energy (LHV), the library's rule for co-produced fuels (docs/system-model.md
-# section 2, step 2; lci/mappings.yaml allocation.e-fuels-1). The hydrogen stays an open gap: the
-# library has no electrolysis entry, and hydrogen-1 (steam methane reforming) is the wrong supply
-# for an e-fuel (D-003). The CO2 links in the Atlas build to carbon-capture-1's dense-phase
-# product (lca/mappings.yaml); core's study here names no background for it.
+# section 2, step 2; lci/mappings.yaml allocation.e-fuels-1). The hydrogen and the CO2 link in the
+# Atlas build to hydrogen-pem-electrolysis-1 (PEM water electrolysis on onshore wind; hydrogen-1,
+# steam methane reforming, is the wrong supply for an e-fuel, D-003) and to carbon-capture-1's
+# dense-phase product (lca/mappings.yaml); core's study here names no background for either.
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -47,10 +47,10 @@ allocation:
 flows:
   # --- raw materials
   - key: feed:H2
-    missing: "not mapped yet (D-003, D-011); no library process makes electrolytic hydrogen (hydrogen-1 is steam methane reforming, the wrong supply for an e-fuel; chlor-alkali-1's hydrogen is a by-product). Connect to: hydrogen, gaseous, 3.0 MPa, from PEM water electrolysis on renewable electricity, at plant; a library electrolysis entry would close it. It dominates any footprint: 100 MW (LHV) of hydrogen for 61.8 MW of fuels"
+    missing: "linked in the Atlas build to processes/hydrogen-pem-electrolysis-1 (lca/mappings.yaml): PEM water electrolysis on onshore wind at 3.0 MPa, 57.3 kWh per kg of hydrogen; core's study here names no background for it (D-003, D-011). It dominates any footprint: 100 MW (LHV) of hydrogen for 61.8 MW of fuels"
     source: "flowsheet stream S2: 3001.25 kg/h to the synthesis, 100 MW LHV (König et al. 2015, D-002)"
   - key: feed:H2HC
-    missing: "not mapped yet, as feed:H2 (D-003, D-011): electrolytic hydrogen to the hydrocracker, the same supply"
+    missing: "linked in the Atlas build to processes/hydrogen-pem-electrolysis-1, as feed:H2 (D-003, D-011): electrolytic hydrogen to the hydrocracker, the same supply"
     source: "flowsheet stream S29, set by the design specification hc-h2 (1.5 wt% hydrogen in the hydrocracker feed, D-006)"
   - key: feed:CO2
     co2_source: fossil-point-source
