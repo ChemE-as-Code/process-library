@@ -1,0 +1,352 @@
+# The unallocated LCI dataset of design case ethyl (kind lci_dataset): generated
+# by cheme assess lca --write --case ethyl from the flowsheet and lca/lca.yaml; do
+# not edit (cheme assess lca --check --case ethyl finds it stale). Its id, title
+# and uuid name the case (ADR 0045); the study's own case is lca/dataset.yaml.
+schema: cheme/lci_dataset/v2
+kind: lci_dataset
+id: acrylate-esters-by-resin-catalysed-esterification-one-plant-four-esters-ethyl
+title: Acrylate esters by resin-catalysed esterification (one plant, four esters), case ethyl
+description: Unallocated foreground LCI of Acrylate esters by resin-catalysed esterification (one plant,
+  four esters), case ethyl, derived from the flowsheet by cheme assess lca.
+scope: foreground
+basis: 1 h of operation
+location: GLO
+year: 2026
+boundary: gate-to-gate foreground of the plant
+technology: 'Continuous plant: acrylic acid and the alcohol esterified at 353 K over a strongly acidic
+  ion-exchange resin bed, the ester, water and alcohol taken overhead in a dehydration column with the
+  acid recycled to the bed, the decanter and an alcohol recovery column, a light-ends column and a rectifier,
+  a thin-film evaporator purging the heavy ends; MEHQ as inhibitor; 8000 h/a; one plant, four cases (D-001)'
+rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
+cutoff:
+- key: emission-excluded:fugitive-leaks
+  title: equipment-leaks emissions of the plant
+  direction: output
+  reason: 'fugitive alcohol, ester and acrylic acid from flanges, seals and valves are not estimated,
+    not claimed negligible: an equipment-leak estimate needs the P&ID component counts, which do not exist
+    at the concept stage (D-011)'
+- key: emission-excluded:column-vents
+  title: effluent emissions of C-101, C-102, C-103, C-104
+  direction: output
+  reason: the vent condensers of the vacuum columns release the inhibitor air and leaked air with traces
+    of ester and alcohol; not quantified (no vacuum system designed) (D-011)
+- key: emission-excluded:storage-tanks
+  title: storage-tank emissions of the plant
+  direction: output
+  reason: 'alcohol, acid and ester storage is outside the battery limit: breathing losses are not estimated
+    (D-011)'
+- key: emission-excluded:resin-change
+  title: non-routine emissions of R-101
+  direction: output
+  reason: the sulfonic acid resin is replaced every few years; no open charge or life figure was read
+    for this design (D-011)
+uuid: 835f8100-71be-5018-8ff1-d7c061a69f28
+version: 0.1.0
+parent: abb38186-bc27-5ccf-ab26-2f7ab5c79e58
+geography:
+  description: Generic chemical site, not chosen (GLO); four cases of one design
+time:
+  start: 2026
+valid_until: 2031
+system_model: cutoff
+technology_level: current
+production_volume:
+  amount: 61916160.0
+  unit: kg/a
+  source: product:PRODUCT per hour x operation.hours_per_year (8000 h/a)
+classification:
+  isic: '2011'
+modelling:
+  principle: attributional
+review:
+- type: none
+data_generator: 'ChemE-as-Code agent session (Claude Sonnet 5.5) for issue #1104, unreviewed'
+exchanges:
+- key: feed:AAF
+  title: Glacial acrylic acid (acrylic-acid-1)
+  type: input
+  amount: 5707.4
+  unit: kg
+  link:
+    source: flowsheet stream S1 (D-002)
+    missing: 'linked to processes/acrylic-acid-1 (lca/mappings.yaml): glacial acrylic acid, per kg'
+  streams:
+  - S1
+  source: flowsheet stream S1 (D-002)
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  composition:
+    fractions:
+      AA: 1.0
+    formulas:
+      AA: C3H4O2
+    source: stream table (S1)
+- key: feed:ALCB
+  title: n-Butanol (the butyl acrylate case)
+  type: input
+  amount: 0.0
+  unit: kg
+  link:
+    source: flowsheet stream S2B (D-004)
+    missing: 'linked to the shared n-butanol entry of lci/mappings.yaml (lca/mappings.yaml): n-butanol,
+      per kg; the butyl case only'
+  streams:
+  - S2B
+  source: flowsheet stream S2B (D-004)
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+- key: feed:ALCM
+  title: Methanol (methanol-1; the methyl acrylate case)
+  type: input
+  amount: 0.0
+  unit: kg
+  link:
+    source: flowsheet stream S2M (D-004)
+    missing: linked to processes/methanol-1 (lca/mappings.yaml); the methyl case only
+  streams:
+  - S2M
+  source: flowsheet stream S2M (D-004)
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+- key: feed:ALCE
+  title: Ethanol (ethanol-1; the ethyl acrylate case)
+  type: input
+  amount: 3573.37
+  unit: kg
+  link:
+    source: flowsheet stream S2E (D-004)
+    missing: linked to processes/ethanol-1 (lca/mappings.yaml); the ethyl case only
+  streams:
+  - S2E
+  source: flowsheet stream S2E (D-004)
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  composition:
+    fractions:
+      ETOH: 1.0
+    formulas:
+      ETOH: C2H6O
+    source: stream table (S2E)
+- key: feed:ALCH
+  title: 2-Ethylhexanol (2-ethylhexanol-1; the 2-ethylhexyl acrylate case)
+  type: input
+  amount: 0.0
+  unit: kg
+  link:
+    source: flowsheet stream S2H (D-004)
+    missing: linked to processes/2-ethylhexanol-1 (lca/mappings.yaml); the ethylhexyl case only
+  streams:
+  - S2H
+  source: flowsheet stream S2H (D-004)
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+- key: feed:MEHQF
+  title: 4-Methoxyphenol (process inhibitor and product stabiliser)
+  type: input
+  amount: 2.9697
+  unit: kg
+  link:
+    source: flowsheet streams S22 and S24 (D-009)
+    missing: 'linked to the shared 4-methoxyphenol entry of lci/mappings.yaml (lca/mappings.yaml): inhibitor
+      in the columns and the product stabiliser, per kg'
+  streams:
+  - S22
+  - S24
+  source: flowsheet streams S22 and S24 (D-009)
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  composition:
+    fractions:
+      MEHQ: 1.0
+    formulas:
+      MEHQ: C7H8O2
+    source: stream table (S22, S24)
+- key: feed:POWER
+  title: Electric power
+  type: input
+  amount: 46.44
+  unit: kWh
+  link:
+    source: flowsheet energy stream Q1 (product pump, D-010)
+    missing: linked to the shared electricity entry (lca/mappings.yaml), per kWh
+  streams:
+  - Q1
+  source: flowsheet energy stream Q1 (product pump, D-010)
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  carrier:
+    kind: electricity
+    source: utility of POWER in process/flowsheet.yaml
+- key: feed:LPS
+  title: LP steam 450 kPa(a) to the heaters, reboilers and the evaporator
+  type: input
+  amount: 7857.8364
+  unit: kWh
+  link:
+    source: flowsheet energy streams Q2, Q4, Q6, Q8, Q10, Q12 (scripts/ester_balance.py, D-010)
+    missing: linked as heat from steam (lca/mappings.yaml), per kWh of heat delivered
+  streams:
+  - Q2
+  - Q4
+  - Q6
+  - Q8
+  - Q10
+  - Q12
+  source: flowsheet energy streams Q2, Q4, Q6, Q8, Q10, Q12 (scripts/ester_balance.py, D-010)
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  carrier:
+    kind: steam
+    temperature: 147.9
+    pressure: 4.5
+    level: LP
+    source: utility of LPS in process/flowsheet.yaml
+- key: product:PRODUCT
+  title: Acrylate ester (15 ppm MEHQ) to storage
+  type: product
+  amount: 7739.52
+  unit: kg
+  provenance: calculated
+  streams:
+  - S23
+  pedigree:
+    scores: [3, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (calculated, design maturity concept)
+  basic_uncertainty: 1.05
+  state:
+    phase: liquid
+    pressure: 3.0
+    temperature: 30.0
+    purity: 0.999828
+    basis: mole
+    component: EA
+  composition:
+    fractions:
+      AA: 5.9e-08
+      H2O: 1.7873e-05
+      ETOH: 2.782e-05
+      EA: 0.999939261
+      MEHQ: 1.4988e-05
+    formulas:
+      AA: C3H4O2
+      H2O: H2O
+      ETOH: C2H6O
+      EA: C5H8O2
+      MEHQ: C7H8O2
+    source: stream table (S23)
+- key: product:CW
+  title: Cooling water return
+  type: output
+  amount: 8553.864
+  unit: kWh
+  link:
+    source: flowsheet energy streams Q3, Q5, Q7, Q9, Q11, Q13 (D-010)
+    missing: linked to the shared cooling-water entry (lca/mappings.yaml), per kWh removed
+  streams:
+  - Q3
+  - Q5
+  - Q7
+  - Q9
+  - Q11
+  - Q13
+  source: flowsheet energy streams Q3, Q5, Q7, Q9, Q11, Q13 (D-010)
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  carrier:
+    kind: cold
+    temperature: 25.0
+    source: utility of CW in process/flowsheet.yaml
+- key: product:WW
+  title: Wastewater from the alcohol recovery column to treatment
+  type: output
+  amount: 1412.92
+  unit: kg
+  provenance: calculated
+  link:
+    source: flowsheet stream S16 (D-008)
+    missing: linked to the shared wastewater entry (lca/mappings.yaml), per kg
+  streams:
+  - S16
+  source: flowsheet stream S16 (D-008)
+  pedigree:
+    scores: [3, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (calculated, design maturity concept)
+  basic_uncertainty: 1.05
+  treatment:
+    kind: waste
+    route: biological treatment of the aqueous bleed of the alcohol recovery column (water with traces
+      of alcohol, acid and ester) at the site's wastewater treatment (D-008)
+  composition:
+    fractions:
+      AA: 0.000157634
+      H2O: 0.987385033
+      ETOH: 0.003725021
+      EA: 0.008732312
+    formulas:
+      AA: C3H4O2
+      H2O: H2O
+      ETOH: C2H6O
+      EA: C5H8O2
+    source: stream table (S16)
+- key: product:HEAVY
+  title: Heavy ends (dimer, acid, ester, inhibitor) to incineration
+  type: output
+  amount: 131.312
+  unit: kg
+  provenance: calculated
+  link:
+    source: flowsheet stream S11 (D-009)
+    missing: linked to the shared incineration entry (lca/mappings.yaml), per kg
+  streams:
+  - S11
+  source: flowsheet stream S11 (D-009)
+  pedigree:
+    scores: [3, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (calculated, design maturity concept)
+  basic_uncertainty: 1.05
+  treatment:
+    kind: waste
+    route: incineration of the heavy ends (acrylic acid, its dimer, Michael adducts, ester and inhibitor)
+      as a liquid organic waste (D-009)
+  composition:
+    fractions:
+      AA: 0.051444867
+      EA: 0.018641837
+      DAA: 0.908181111
+      MEHQ: 0.021732185
+    formulas:
+      AA: C3H4O2
+      EA: C5H8O2
+      DAA: C6H8O4
+      MEHQ: C7H8O2
+    source: stream table (S11)
+allocation: {}
+provenance:
+  generator: cheme assess lca
+  plant: Acrylate esters by resin-catalysed esterification (one plant, four esters)
+  case: ethyl
+  files:
+    equipment/equipment-list.yaml: sha256:942923f3978edc7c96a75095b1703cef9b4cf109c5a952ab6ec9420637a5876c
+    lca/lca.yaml: sha256:5b7152b770618830bca594914ef03bd28ecb32d9b381022432764842c94893c9
+    process.yaml: sha256:3f938f0e8d2a780d89507c07faef09ef3f9d6466c113ea3b13843292e1e89206
+    process/flowsheet.yaml: sha256:836c1af08053a8d24c06c42ca2c645b9806c12532733bffcb2b7fabcb48977fa
+    process/materials.yaml: sha256:e95a89dd9181221cad6b89a21a12f831f557569c537c2496c7c961067d127154
+    process/simulation.yaml: sha256:aeb36ab02b5465b5adb4057a3b63364def8a269751fe13e6fd6de8c3821c1211

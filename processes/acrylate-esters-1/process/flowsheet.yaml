@@ -1,0 +1,1237 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Acrylate esters by acid-catalysed esterification of acrylic acid with the alcohol: one plant
+# with one case per ester (n-butyl acrylate, the base case, methyl, ethyl and 2-ethylhexyl
+# acrylate), DESIGN.md D-001. A strongly acidic resin bed (R-101) esterifies at 353 K, the
+# dehydration column C-101 takes the ester, the water and the alcohol overhead and leaves the
+# acid and the heavies in its bottoms, which return to the bed (US 4 464 229 A); the decanter
+# D-101 splits the overhead, the aqueous phase goes to the alcohol recovery column C-102, the
+# organic phase to the light-ends column C-103 and the rectifier C-104, a slip of the recycle
+# and the rectifier's bottoms pass the thin-film evaporator E-102 that purges the heavies.
+# Where the values come from:
+# - the capacity of each case (one acrylic acid feed of 79.2 kmol/h in every case, D-002), the alcohol to acid
+#   ratio at the bed's inlet (D-004) and the inhibitor charge: design specifications below;
+# - every flow and composition of the process streams: `cheme process propagate --fill --case
+#   <case>` (the bed as a conversion reactor, the columns, the decanter and the evaporator as
+#   component separators with `recovery:` fractions ASSUMED in D-006 to D-009, the mixer, the
+#   splitter, the loops torn at S3 and S15);
+# - temperatures and pressures: ASSUMED design conditions of D-003 to D-009 (the columns run at
+#   the pressure of each ester, D-006);
+# - the duties of every heat exchanger except the bed's (core writes that one) and the bed's
+#   preheater (DWSIM, `cheme process simulate`, scope in process/simulation.yaml) and the product
+#   pump's power: the balance script scripts/ester_balance.py (D-010).
+schema: cheme/process/v1
+kind: flowsheet
+title: Acrylate esters by resin-catalysed esterification (one plant, four esters)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference: {state: ideal_gas, temperature: 298.15}
+cases:
+  - id: butyl
+    description: "Base case: n-butyl acrylate from n-butanol, 77.4 kmol/h (9 918 kg/h, 79 kt/a in 8000 h), columns at 40, 20 and 10 kPa(a) (D-002)"
+    default: true
+    capacity: "9 918 kg/h n-butyl acrylate"
+    provenance: assumed
+    source: "scripts/ester_balance.py and the design specifications of this file (D-002)"
+  - id: methyl
+    description: "Methyl acrylate from methanol, the same acrylic acid feed (79.2 kmol/h), columns at atmospheric pressure (D-002)"
+    capacity: "6 642 kg/h methyl acrylate"
+    provenance: assumed
+    source: "scripts/ester_balance.py and the design specifications of this file (D-002)"
+  - id: ethyl
+    description: "Ethyl acrylate from ethanol, the same acrylic acid feed (79.2 kmol/h), columns at atmospheric pressure (D-002)"
+    capacity: "7 740 kg/h ethyl acrylate"
+    provenance: assumed
+    source: "scripts/ester_balance.py and the design specifications of this file (D-002)"
+  - id: ethylhexyl
+    description: "2-Ethylhexyl acrylate from 2-ethylhexanol, the same acrylic acid feed (79.2 kmol/h), columns at 13, 8 and 4 kPa(a) (D-002)"
+    capacity: "14 235 kg/h 2-ethylhexyl acrylate"
+    provenance: assumed
+    source: "scripts/ester_balance.py and the design specifications of this file (D-002)"
+tolerance: {abs: 1.0, rel: 0.002}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+# The loops (D-007): the bed's feed S3 (acid, residue, alcohol and light-ends recycles) and the
+# decanter's recycle S15. The first guesses hold only acid, dimer and water, which every case has.
+tears:
+  - stream: S3
+    initial: {flow: 12000, unit: kg/h, basis: mass_fraction, composition: {AA: 0.95, DAA: 0.05}}
+  - stream: S15
+    initial: {flow: 200, unit: kg/h, basis: mass_fraction, composition: {H2O: 1.0}}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 1.0e-5, rel: 1.0e-8}}
+# Design specifications: the alcohol to acid ratio of the bed's feed by the case's alcohol feed
+# (each alcohol has its own feed, idle in the other cases; D-001, D-004). The acrylic acid feed
+# (79.2 kmol/h in every case) is the plant's capacity, given (D-002).
+specs:
+  - id: RATIO_butyl
+    vary: {stream: S2B, initial: 5800, unit: kg/h, high: 30000}
+    target: {stream: S4, component: BUOH, quantity: ratio, per: {stream: S4, component: AA}, basis: mole, value: 0.9}
+    cases: [butyl]
+    provenance: assumed
+    source: "D-004: 0.9 mol alcohol per mol acrylic acid at the bed's inlet, the acid in excess (US 4 464 229 A claims 0.5 to 1.0 in the total feed)"
+  - id: RATIO_methyl
+    vary: {stream: S2M, initial: 2500, unit: kg/h, high: 20000}
+    target: {stream: S4, component: MEOH, quantity: ratio, per: {stream: S4, component: AA}, basis: mole, value: 0.9}
+    cases: [methyl]
+    provenance: assumed
+    source: "D-004"
+  - id: RATIO_ethyl
+    vary: {stream: S2E, initial: 3500, unit: kg/h, high: 20000}
+    target: {stream: S4, component: ETOH, quantity: ratio, per: {stream: S4, component: AA}, basis: mole, value: 0.9}
+    cases: [ethyl]
+    provenance: assumed
+    source: "D-004"
+  - id: RATIO_ethylhexyl
+    vary: {stream: S2H, initial: 9000, unit: kg/h, high: 40000}
+    target: {stream: S4, component: EHOH, quantity: ratio, per: {stream: S4, component: AA}, basis: mole, value: 0.9}
+    cases: [ethylhexyl]
+    provenance: assumed
+    source: "D-004"
+
+feeds:
+  - {id: AAF, title: Glacial acrylic acid (acrylic-acid-1), category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ALCB, title: n-Butanol (the butyl acrylate case), category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ALCM, title: Methanol (methanol-1; the methyl acrylate case), category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ALCE, title: Ethanol (ethanol-1; the ethyl acrylate case), category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ALCH, title: 2-Ethylhexanol (2-ethylhexanol-1; the 2-ethylhexyl acrylate case), category: raw_material, ports: [{id: out, direction: out}]}
+  - id: MEHQF
+    title: 4-Methoxyphenol (process inhibitor and product stabiliser)
+    category: raw_material
+    ports: [{id: proc, direction: out}, {id: prod, direction: out}]
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: p101, direction: out, kind: energy}]
+  - id: LPS
+    title: LP steam 450 kPa(a) to the heaters, reboilers and the evaporator
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis (D-010), ASSUMED"}
+      supply_temperature: {value: 421.05, provenance: given, source: "saturation at 450 kPa(a), IAPWS-95 (chemicals 1.5.2 iapws95_Tsat)"}
+      min_approach: {value: 10, provenance: assumed, source: "design basis"}
+    ports:
+      - {id: e101, direction: out, kind: energy}
+      - {id: c101, direction: out, kind: energy}
+      - {id: c102, direction: out, kind: energy}
+      - {id: c103, direction: out, kind: energy}
+      - {id: c104, direction: out, kind: energy}
+      - {id: e102, direction: out, kind: energy}
+products:
+  - {id: PRODUCT, title: Acrylate ester (15 ppm MEHQ) to storage, category: product, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis"}
+      min_approach: {value: 5, provenance: assumed, source: "design basis"}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: c101, direction: in, kind: energy}
+      - {id: c102, direction: in, kind: energy}
+      - {id: c103, direction: in, kind: energy}
+      - {id: c104, direction: in, kind: energy}
+      - {id: e102, direction: in, kind: energy}
+  - {id: WW, title: Wastewater from the alcohol recovery column to treatment, category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: HEAVY, title: "Heavy ends (dimer, acid, ester, inhibitor) to incineration", category: solid_waste, ports: [{id: in, direction: in}]}
+
+blocks:
+  - id: REACT
+    title: Mixing, preheating and resin-bed esterification
+    class: ReactingChemicals
+    ports:
+      - {id: aa, direction: in}
+      - {id: alc_b, direction: in}
+      - {id: alc_m, direction: in}
+      - {id: alc_e, direction: in}
+      - {id: alc_h, direction: in}
+      - {id: rres, direction: in}
+      - {id: rdist, direction: in}
+      - {id: rrec, direction: in}
+      - {id: ralc, direction: in}
+      - {id: out, direction: out}
+      - {id: lps_e101, direction: in, kind: energy}
+      - {id: cw_r101, direction: out, kind: energy}
+  - id: DEHYD
+    title: Dehydration column and decanter
+    class: SeparatingByThermalProcess
+    ports:
+      - {id: feed, direction: in}
+      - {id: inh, direction: in}
+      - {id: recycle, direction: in}
+      - {id: rres, direction: out}
+      - {id: slip, direction: out}
+      - {id: org, direction: out}
+      - {id: aq, direction: out}
+      - {id: lps_c101, direction: in, kind: energy}
+      - {id: cw_c101, direction: out, kind: energy}
+  - id: RECOV
+    title: Alcohol recovery from the aqueous phase
+    class: Distilling
+    ports:
+      - {id: feed, direction: in}
+      - {id: rrec, direction: out}
+      - {id: dec, direction: out}
+      - {id: ww, direction: out}
+      - {id: lps_c102, direction: in, kind: energy}
+      - {id: cw_c102, direction: out, kind: energy}
+  - id: PURIF
+    title: Light-ends removal, ester rectification and stabilising
+    class: Distilling
+    ports:
+      - {id: feed, direction: in}
+      - {id: mehq, direction: in}
+      - {id: ralc, direction: out}
+      - {id: c104res, direction: out}
+      - {id: product, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: lps_c103, direction: in, kind: energy}
+      - {id: cw_c103, direction: out, kind: energy}
+      - {id: lps_c104, direction: in, kind: energy}
+      - {id: cw_c104, direction: out, kind: energy}
+  - id: HEAVYS
+    title: Heavy-ends purge (thin-film evaporator)
+    class: Evaporating
+    ports:
+      - {id: slip, direction: in}
+      - {id: c104, direction: in}
+      - {id: dist, direction: out}
+      - {id: res, direction: out}
+      - {id: lps_e102, direction: in, kind: energy}
+      - {id: cw_e102, direction: out, kind: energy}
+
+steps:
+  # --- REACT -----------------------------------------------------------------------------------
+  - id: M101
+    block: REACT
+    title: Feed mixer (fresh acid and alcohol, the four recycles)
+    class: Mixing
+    symbol: STATIC_MIXER_SHAPE
+    links: [{target: equipment, ref: M-101}]
+    ports:
+      - {id: aa, direction: in, delegates: aa}
+      - {id: alc_b, direction: in, delegates: alc_b}
+      - {id: alc_m, direction: in, delegates: alc_m}
+      - {id: alc_e, direction: in, delegates: alc_e}
+      - {id: alc_h, direction: in, delegates: alc_h}
+      - {id: rres, direction: in, delegates: rres}
+      - {id: rdist, direction: in, delegates: rdist}
+      - {id: rrec, direction: in, delegates: rrec}
+      - {id: ralc, direction: in, delegates: ralc}
+      - {id: out, direction: out}
+  - id: E101
+    block: REACT
+    title: Bed feed preheater
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q, direction: in, kind: energy, delegates: lps_e101}
+  - id: R101
+    block: REACT
+    title: Esterification bed (sulfonic acid resin, 353 K, liquid phase)
+    class: ReactingChemicals
+    reactions: [E_MA, E_EA, E_BA, E_EHA, D_AA]
+    reactor: conversion
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+      - {id: q, direction: out, kind: energy, delegates: cw_r101}
+  # --- DEHYD -----------------------------------------------------------------------------------
+  - id: C101
+    block: DEHYD
+    title: Dehydration column (ester, water and alcohol overhead, acid and heavies in the bottoms)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {H2O: 0.995, MEOH: 0.97, ETOH: 0.93, BUOH: 0.80, EHOH: 0.35, MA: 0.97, EA: 0.95, BA: 0.85, EHA: 0.70, AA: 0.0002}
+      provenance: assumed
+      source: "D-006: US 4 464 229 A (acid below 5 ppm in the distillate, the acid and the heavies in the residue); the fractions are ASSUMED, the bottoms taking the rest, which the loop returns to the bed"
+    links: [{target: equipment, ref: C-101}, {target: equipment, ref: E-103}, {target: equipment, ref: E-104}]
+    ports:
+      - {id: feed, direction: in, delegates: feed}
+      - {id: inh, direction: in, delegates: inh}
+      - {id: top, direction: out}
+      - {id: bottoms, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: lps_c101}
+      - {id: cond, direction: out, kind: energy, delegates: cw_c101}
+  - id: D101
+    block: DEHYD
+    title: Decanter (ester-rich and aqueous phases)
+    class: SeparatingByGravity
+    recovery:
+      outlets:
+        org: {H2O: 0.08, MEOH: 0.25, ETOH: 0.45, BUOH: 0.85, EHOH: 0.995, MA: 0.96, EA: 0.985, BA: 0.997, EHA: 0.9995, AA: 0.5}
+      provenance: assumed
+      source: "D-006: the phases of US 4 464 229 A's distillate (ester layer and water layer), with the distribution of each component ASSUMED from its solubility in water; the aqueous phase takes the rest"
+    links: [{target: equipment, ref: D-101}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: recycle, direction: in, delegates: recycle}
+      - {id: org, direction: out, delegates: org}
+      - {id: aq, direction: out, delegates: aq}
+  - id: SP101
+    block: DEHYD
+    title: Residue splitter (recycle to the bed, slip to the heavy-ends purge)
+    class: SplittingMaterial
+    split:
+      recycle: 0.90
+      slip: 0.10
+    ports:
+      - {id: in, direction: in}
+      - {id: recycle, direction: out, delegates: rres}
+      - {id: slip, direction: out, delegates: slip}
+  # --- RECOV -----------------------------------------------------------------------------------
+  - id: C102
+    block: RECOV
+    title: Alcohol recovery column (aqueous phase; alcohol draw to the bed, azeotrope draw to the decanter)
+    class: Distilling
+    recovery:
+      outlets:
+        rec: {MEOH: 0.97, ETOH: 0.95, H2O: 0.003}
+        dec: {BUOH: 0.99, EHOH: 0.99, MA: 0.90, EA: 0.90, BA: 0.95, EHA: 0.95, H2O: 0.12, AA: 0.02, MEOH: 0.02, ETOH: 0.04}
+      provenance: assumed
+      source: "D-007: methanol and ethanol distilled as a nearly dry draw back to the bed; n-butanol, 2-ethylhexanol and the dissolved ester as a water azeotrope back to the decanter (the heteroazeotropes of US 4 280 009 A and US 4 280 010 A); fractions ASSUMED, the bottoms taking the rest"
+    links: [{target: equipment, ref: C-102}, {target: equipment, ref: E-105}, {target: equipment, ref: E-106}]
+    ports:
+      - {id: feed, direction: in, delegates: feed}
+      - {id: rec, direction: out, delegates: rrec}
+      - {id: dec, direction: out, delegates: dec}
+      - {id: bottoms, direction: out, delegates: ww}
+      - {id: reb, direction: in, kind: energy, delegates: lps_c102}
+      - {id: cond, direction: out, kind: energy, delegates: cw_c102}
+  # --- PURIF -----------------------------------------------------------------------------------
+  - id: C103
+    block: PURIF
+    title: Light-ends column (alcohol, water and some ester overhead to the bed)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {H2O: 0.999, MEOH: 0.9995, ETOH: 0.9995, BUOH: 0.9995, EHOH: 0.995, MA: 0.03, EA: 0.04, BA: 0.06, EHA: 0.02}
+      provenance: assumed
+      source: "D-008: US 4 464 229 A (a low-boiler column removes alcohol, water and light impurities from the ester layer); fractions ASSUMED, the ester carried over by the alcohol-ester azeotropes included"
+    links: [{target: equipment, ref: C-103}, {target: equipment, ref: E-107}, {target: equipment, ref: E-108}]
+    ports:
+      - {id: feed, direction: in, delegates: feed}
+      - {id: top, direction: out, delegates: ralc}
+      - {id: bottoms, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: lps_c103}
+      - {id: cond, direction: out, kind: energy, delegates: cw_c103}
+  - id: C104
+    block: PURIF
+    title: Ester rectifier (product overhead, acid, dimer and inhibitor in the bottoms)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {MA: 0.995, EA: 0.995, BA: 0.993, EHA: 0.99, AA: 0.002, H2O: 1.0, MEOH: 1.0, ETOH: 1.0, BUOH: 1.0, EHOH: 1.0}
+      provenance: assumed
+      source: "D-008: US 4 464 229 A (a rectifier gives the product ester); fractions ASSUMED, 0.5 to 1 % of the ester left in the bottoms with the acid, the dimer and the inhibitor"
+    links: [{target: equipment, ref: C-104}, {target: equipment, ref: E-109}, {target: equipment, ref: E-110}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out}
+      - {id: bottoms, direction: out, delegates: c104res}
+      - {id: reb, direction: in, kind: energy, delegates: lps_c104}
+      - {id: cond, direction: out, kind: energy, delegates: cw_c104}
+  - id: P101
+    block: PURIF
+    title: Product pump (the plant's pumps and vacuum systems lumped here, D-010)
+    class: Pumping
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: M105
+    block: PURIF
+    title: Stabiliser dosing into the product
+    class: Mixing
+    links: [{target: equipment, ref: M-105}]
+    ports:
+      - {id: ester, direction: in}
+      - {id: mehq, direction: in, delegates: mehq}
+      - {id: out, direction: out, delegates: product}
+  # --- HEAVYS ----------------------------------------------------------------------------------
+  - id: E102
+    block: HEAVYS
+    title: Thin-film evaporator (distillate to the bed, residue to incineration)
+    class: Evaporating
+    recovery:
+      outlets:
+        dist: {AA: 0.97, H2O: 1.0, MEOH: 1.0, ETOH: 1.0, BUOH: 1.0, EHOH: 1.0, MA: 0.97, EA: 0.97, BA: 0.97, EHA: 0.97, DAA: 0.02}
+      provenance: assumed
+      source: "D-009: US 4 464 229 A (a slip of the residue to a thin-film evaporator removes the high boilers and polymer, the distillate returns) and US 4 280 010 A (0.1 to 2 wt% side stream at 120 to 180 degC); fractions ASSUMED, the residue taking the rest and all the inhibitor"
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: slip, direction: in, delegates: slip}
+      - {id: c104, direction: in, delegates: c104}
+      - {id: dist, direction: out, delegates: dist}
+      - {id: res, direction: out, delegates: res}
+      - {id: heat, direction: in, kind: energy, delegates: lps_e102}
+      - {id: cond, direction: out, kind: energy, delegates: cw_e102}
+
+streams:
+  - id: S1
+    title: Glacial acrylic acid feed
+    from: AAF.out
+    to: M101.aa
+    template: aa
+    state:
+      butyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {AA: 1.0}, provenance: assumed, source: "D-003: acrylic-acid-1's product, its 0.06 wt% acetic acid and 200 ppm MEHQ neglected"}
+        flow: {value: 5707.4, basis: mass, provenance: assumed, source: "scripts/ester_balance.py: 79.2 kmol/h of acrylic acid in every case, the capacity of the plant (D-002)"}
+      methyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {AA: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 5707.4, basis: mass, provenance: assumed, source: "scripts/ester_balance.py: 79.2 kmol/h of acrylic acid (D-002)"}
+      ethyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {AA: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 5707.4, basis: mass, provenance: assumed, source: "scripts/ester_balance.py: 79.2 kmol/h of acrylic acid (D-002)"}
+      ethylhexyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {AA: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 5707.4, basis: mass, provenance: assumed, source: "scripts/ester_balance.py: 79.2 kmol/h of acrylic acid (D-002)"}
+  - id: S2B
+    title: Fresh n-butanol feed
+    from: ALCB.out
+    to: M101.alc_b
+    template: buoh
+    state:
+      butyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {BUOH: 1.0}, provenance: assumed, source: "D-003: n-butanol"}
+        flow: {value: 5743.56, provenance: calculated, source: 'cheme process propagate: spec RATIO_butyl (S4 BUOH per S4 AA (mole) 0.9)', fingerprint: 0d9a26803fe5b13d}
+      methyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {BUOH: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 0.0, basis: mass, provenance: assumed, source: "D-001: the line is idle in this case"}
+      ethyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {BUOH: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 0.0, basis: mass, provenance: assumed, source: "D-001: the line is idle in this case"}
+      ethylhexyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {BUOH: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 0.0, basis: mass, provenance: assumed, source: "D-001: the line is idle in this case"}
+  - id: S2M
+    title: Fresh methanol feed
+    from: ALCM.out
+    to: M101.alc_m
+    template: meoh
+    state:
+      butyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {MEOH: 1.0}, provenance: assumed, source: "D-003: methanol (methanol-1)"}
+        flow: {value: 0.0, basis: mass, provenance: assumed, source: "D-001: the line is idle in this case"}
+      methyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {MEOH: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 2487.83, provenance: calculated, source: 'cheme process propagate: spec RATIO_methyl (S4 MEOH per S4 AA (mole) 0.9)', fingerprint: a129fa406988e08c}
+      ethyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {MEOH: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 0.0, basis: mass, provenance: assumed, source: "D-001: the line is idle in this case"}
+      ethylhexyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {MEOH: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 0.0, basis: mass, provenance: assumed, source: "D-001: the line is idle in this case"}
+  - id: S2E
+    title: Fresh ethanol feed
+    from: ALCE.out
+    to: M101.alc_e
+    template: etoh
+    state:
+      butyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {ETOH: 1.0}, provenance: assumed, source: "D-003: ethanol (ethanol-1)"}
+        flow: {value: 0.0, basis: mass, provenance: assumed, source: "D-001: the line is idle in this case"}
+      methyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {ETOH: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 0.0, basis: mass, provenance: assumed, source: "D-001: the line is idle in this case"}
+      ethyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {ETOH: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 3573.37, provenance: calculated, source: 'cheme process propagate: spec RATIO_ethyl (S4 ETOH per S4 AA (mole) 0.9)', fingerprint: 4dd8904cbe5ecaec}
+      ethylhexyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {ETOH: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 0.0, basis: mass, provenance: assumed, source: "D-001: the line is idle in this case"}
+  - id: S2H
+    title: Fresh 2-ethylhexanol feed
+    from: ALCH.out
+    to: M101.alc_h
+    template: ehoh
+    state:
+      butyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {EHOH: 1.0}, provenance: assumed, source: "D-003: 2-ethylhexanol (2-ethylhexanol-1)"}
+        flow: {value: 0.0, basis: mass, provenance: assumed, source: "D-001: the line is idle in this case"}
+      methyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {EHOH: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 0.0, basis: mass, provenance: assumed, source: "D-001: the line is idle in this case"}
+      ethyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {EHOH: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 0.0, basis: mass, provenance: assumed, source: "D-001: the line is idle in this case"}
+      ethylhexyl:
+        pressure: {value: 300.0, provenance: assumed, source: "battery limit (D-003)"}
+        temperature: {value: 303.15, provenance: assumed, source: "battery limit (D-003)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        composition: {basis: mass_fraction, values: {EHOH: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 10078.5, provenance: calculated, source: 'cheme process propagate: spec RATIO_ethylhexyl (S4 EHOH per S4 AA (mole) 0.9)', fingerprint: 8a5bd18af666bd49}
+  - id: S3
+    title: Mixed bed feed (tear)
+    from: M101.out
+    to: E101.in
+    template: process
+    state:
+      butyl:
+        pressure: {value: 400.0, provenance: assumed, source: "D-005: above the bubble point of the mixture at 353 K"}
+        temperature: {value: 345.15, provenance: assumed, source: "D-005: ASSUMED mixing temperature of the cold feeds and the hot recycles"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 19159.1, provenance: calculated, source: 'cheme process propagate: recycle M101 from S1 S10 S14 S17 S2B S2E S2H S2M S8 (tear, broyden)', fingerprint: e7af85aebafa5fac}
+        composition: {basis: mole_fraction, values: {AA: 0.448667, H2O: 0.0340175, MEOH: 0.0, ETOH: 0.0, BUOH: 0.403801, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.0817, EHA: 0.0, DAA: 0.0309731, MEHQ: 0.000841421}, provenance: calculated, source: 'cheme process propagate: recycle M101 from S1 S10 S14 S17 S2B S2E S2H S2M S8 (tear, broyden)', fingerprint: e7af85aebafa5fac}
+      methyl:
+        pressure: {value: 400.0, provenance: assumed, source: "D-005"}
+        temperature: {value: 345.15, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 12559.8, provenance: calculated, source: 'cheme process propagate: recycle M101 from S1 S10 S14 S17 S2B S2E S2H S2M S8 (tear, broyden)', fingerprint: 17f26fe529b5bf20}
+        composition: {basis: mole_fraction, values: {AA: 0.476761, H2O: 0.0370745, MEOH: 0.429085, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.0232497, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.0329132, MEHQ: 0.000916474}, provenance: calculated, source: 'cheme process propagate: recycle M101 from S1 S10 S14 S17 S2B S2E S2H S2M S8 (tear, broyden)', fingerprint: 17f26fe529b5bf20}
+      ethyl:
+        pressure: {value: 400.0, provenance: assumed, source: "D-005"}
+        temperature: {value: 345.15, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 14586.2, provenance: calculated, source: 'cheme process propagate: recycle M101 from S1 S10 S14 S17 S2B S2E S2H S2M S8 (tear, broyden)', fingerprint: 983937b07b250f2c}
+        composition: {basis: mole_fraction, values: {AA: 0.472137, H2O: 0.0357968, MEOH: 0.0, ETOH: 0.424923, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.0336659, BA: 0.0, EHA: 0.0, DAA: 0.0325919, MEHQ: 0.000885405}, provenance: calculated, source: 'cheme process propagate: recycle M101 from S1 S10 S14 S17 S2B S2E S2H S2M S8 (tear, broyden)', fingerprint: 983937b07b250f2c}
+      ethylhexyl:
+        pressure: {value: 400.0, provenance: assumed, source: "D-005"}
+        temperature: {value: 345.15, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 30011.0, provenance: calculated, source: 'cheme process propagate: recycle M101 from S1 S10 S14 S17 S2B S2E S2H S2M S8 (tear, broyden)', fingerprint: 5f1911b1cac73d45}
+        composition: {basis: mole_fraction, values: {AA: 0.424484, H2O: 0.0305334, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.382035, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.132888, DAA: 0.0293031, MEHQ: 0.000756261}, provenance: calculated, source: 'cheme process propagate: recycle M101 from S1 S10 S14 S17 S2B S2E S2H S2M S8 (tear, broyden)', fingerprint: 5f1911b1cac73d45}
+  - id: S4
+    title: Preheated bed feed
+    from: E101.out
+    to: R101.in
+    template: process
+    state:
+      butyl:
+        pressure: {value: 350.0, provenance: assumed, source: "D-005"}
+        temperature: {value: 353.15, provenance: assumed, source: "D-005: US 4 464 229 A, resin bed at 80 degC (60 to 90 degC claimed)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 19159.1, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S3', fingerprint: bcb4332c92260b4e}
+        composition: {basis: mole_fraction, values: {AA: 0.448667, H2O: 0.0340175, MEOH: 0.0, ETOH: 0.0, BUOH: 0.403801, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.0817, EHA: 0.0, DAA: 0.0309731, MEHQ: 0.000841421}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S3', fingerprint: bcb4332c92260b4e}
+      methyl:
+        pressure: {value: 350.0, provenance: assumed, source: "D-005"}
+        temperature: {value: 353.15, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 12559.8, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S3', fingerprint: f80c659e501100d1}
+        composition: {basis: mole_fraction, values: {AA: 0.476761, H2O: 0.0370745, MEOH: 0.429085, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.0232497, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.0329132, MEHQ: 0.000916474}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S3', fingerprint: f80c659e501100d1}
+      ethyl:
+        pressure: {value: 350.0, provenance: assumed, source: "D-005"}
+        temperature: {value: 353.15, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 14586.2, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S3', fingerprint: fb0674b218e1bb05}
+        composition: {basis: mole_fraction, values: {AA: 0.472137, H2O: 0.0357968, MEOH: 0.0, ETOH: 0.424923, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.0336659, BA: 0.0, EHA: 0.0, DAA: 0.0325919, MEHQ: 0.000885405}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S3', fingerprint: fb0674b218e1bb05}
+      ethylhexyl:
+        pressure: {value: 350.0, provenance: assumed, source: "D-005"}
+        temperature: {value: 353.15, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 30011.0, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S3', fingerprint: 27f2e28990bfae68}
+        composition: {basis: mole_fraction, values: {AA: 0.424484, H2O: 0.0305334, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.382035, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.132888, DAA: 0.0293031, MEHQ: 0.000756261}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S3', fingerprint: 27f2e28990bfae68}
+  - id: S5
+    title: Bed effluent
+    from: R101.out
+    to: C101.feed
+    template: process
+    state:
+      butyl:
+        pressure: {value: 300.0, provenance: assumed, source: "D-005"}
+        temperature: {value: 353.15, provenance: assumed, source: "D-005: isothermal bed, the heat removed by the bed's cooling"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 19159.1, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4', fingerprint: 8be082b0bc089ee9}
+        composition: {basis: mole_fraction, values: {AA: 0.127401, H2O: 0.350161, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0891362, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.398004, EHA: 0.0, DAA: 0.034454, MEHQ: 0.000844262}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4', fingerprint: 437783150aaa3bed}
+      methyl:
+        pressure: {value: 300.0, provenance: assumed, source: "D-005"}
+        temperature: {value: 353.15, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 12559.8, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4', fingerprint: 9cea996528b05464}
+        composition: {basis: mole_fraction, values: {AA: 0.126795, H2O: 0.381707, MEOH: 0.086125, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.367833, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.0366199, MEHQ: 0.000919763}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4', fingerprint: 23347aace92469df}
+      ethyl:
+        pressure: {value: 300.0, provenance: assumed, source: "D-005"}
+        temperature: {value: 353.15, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 14586.2, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4', fingerprint: 2f26be9d45785281}
+        composition: {basis: mole_fraction, values: {AA: 0.13409, H2O: 0.368542, MEOH: 0.0, ETOH: 0.0938153, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.366403, BA: 0.0, EHA: 0.0, DAA: 0.0362613, MEHQ: 0.000888551}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4', fingerprint: a9f64ac747f93375}
+      ethylhexyl:
+        pressure: {value: 300.0, provenance: assumed, source: "D-005"}
+        temperature: {value: 353.15, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 30011.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4', fingerprint: 60b2b6312864ce0e}
+        composition: {basis: mole_fraction, values: {AA: 0.135843, H2O: 0.31424, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0996464, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.416921, DAA: 0.0325905, MEHQ: 0.000758677}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4', fingerprint: 0d969ae1ee6e2e0d}
+  - id: S6
+    title: Dehydration column overhead (condensed)
+    from: C101.top
+    to: D101.feed
+    template: process
+    state:
+      butyl:
+        pressure: {value: 40.0, provenance: assumed, source: "D-006: 300 mmHg (US 4 280 010 A, Example 3)"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 13460.2, provenance: calculated, source: 'cheme process propagate: separator C101 from S5 S24', fingerprint: 86d008332910bcf2}
+        composition: {basis: mole_fraction, values: {AA: 3.36129e-05, H2O: 0.459615, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0940692, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.446282, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S5 S24', fingerprint: 86d008332910bcf2}
+      methyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-006: atmospheric (US 4 464 229 A)"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 9051.66, provenance: calculated, source: 'cheme process propagate: separator C101 from S5 S24', fingerprint: 9e768a1cda2ebd9e}
+        composition: {basis: mole_fraction, values: {AA: 3.09195e-05, H2O: 0.463077, MEOH: 0.101859, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.435033, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S5 S24', fingerprint: 9e768a1cda2ebd9e}
+      ethyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-006: atmospheric (US 4 464 229 A)"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 10588.9, provenance: calculated, source: 'cheme process propagate: separator C101 from S5 S24', fingerprint: 297091ddfe69093b}
+        composition: {basis: mole_fraction, values: {AA: 3.34365e-05, H2O: 0.457198, MEOH: 0.0, ETOH: 0.108781, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.433988, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S5 S24', fingerprint: 297091ddfe69093b}
+      ethylhexyl:
+        pressure: {value: 13.3, provenance: assumed, source: "D-006: 100 mmHg (US 4 280 009 A)"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 17441.6, provenance: calculated, source: 'cheme process propagate: separator C101 from S5 S24', fingerprint: 46e6e0bc1b4d38c3}
+        composition: {basis: mole_fraction, values: {AA: 4.24896e-05, H2O: 0.488991, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0545438, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.456423, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S5 S24', fingerprint: 46e6e0bc1b4d38c3}
+  - id: S7
+    title: Dehydration column bottoms (acid, ester, dimer)
+    from: C101.bottoms
+    to: SP101.in
+    template: process
+    state:
+      butyl:
+        pressure: {value: 45.0, provenance: assumed, source: "D-006"}
+        temperature: {value: 388.15, provenance: assumed, source: "D-006: ASSUMED, near the 96 degC reactor of US 4 280 010 A, Example 3, at 300 mmHg, raised for the acid-rich bottoms"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 5701.76, provenance: calculated, source: 'cheme process propagate: separator C101 from S5 S24', fingerprint: 86d008332910bcf2}
+        composition: {basis: mole_fraction, values: {AA: 0.526245, H2O: 0.00723335, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0736522, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.246649, EHA: 0.0, DAA: 0.142345, MEHQ: 0.00387556}, provenance: calculated, source: 'cheme process propagate: separator C101 from S5 S24', fingerprint: 86d008332910bcf2}
+      methyl:
+        pressure: {value: 106.0, provenance: assumed, source: "D-006"}
+        temperature: {value: 375.15, provenance: assumed, source: "D-006: still 102 degC (US 4 464 229 A, Example 1)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 3510.99, provenance: calculated, source: 'cheme process propagate: separator C101 from S5 S24', fingerprint: 9e768a1cda2ebd9e}
+        composition: {basis: mole_fraction, values: {AA: 0.704515, H2O: 0.0106066, MEOH: 0.0143591, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.0613264, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.203513, MEHQ: 0.00567944}, provenance: calculated, source: 'cheme process propagate: separator C101 from S5 S24', fingerprint: 9e768a1cda2ebd9e}
+      ethyl:
+        pressure: {value: 106.0, provenance: assumed, source: "D-006"}
+        temperature: {value: 383.15, provenance: assumed, source: "D-006: still 110 degC (US 4 464 229 A, Example 2)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 4000.19, provenance: calculated, source: 'cheme process propagate: separator C101 from S5 S24', fingerprint: 297091ddfe69093b}
+        composition: {basis: mole_fraction, values: {AA: 0.676944, H2O: 0.00930466, MEOH: 0.0, ETOH: 0.03316, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.0925065, BA: 0.0, EHA: 0.0, DAA: 0.183099, MEHQ: 0.00498521}, provenance: calculated, source: 'cheme process propagate: separator C101 from S5 S24', fingerprint: 297091ddfe69093b}
+      ethylhexyl:
+        pressure: {value: 18.0, provenance: assumed, source: "D-006"}
+        temperature: {value: 392.15, provenance: assumed, source: "D-006: reactor 119 degC at 100 mmHg (US 4 280 009 A)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 12572.2, provenance: calculated, source: 'cheme process propagate: separator C101 from S5 S24', fingerprint: 46e6e0bc1b4d38c3}
+        composition: {basis: mole_fraction, values: {AA: 0.376569, H2O: 0.00435637, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.179584, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.346792, DAA: 0.0903618, MEHQ: 0.00233726}, provenance: calculated, source: 'cheme process propagate: separator C101 from S5 S24', fingerprint: 46e6e0bc1b4d38c3}
+  - id: S8
+    title: Residue recycle to the bed
+    from: SP101.recycle
+    to: M101.rres
+    template: process
+    state:
+      butyl:
+        pressure: {value: 450.0, provenance: assumed, source: "recycle pump"}
+        temperature: {value: 388.15, provenance: assumed, source: "as S7"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 5131.58, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S7', fingerprint: 108bc066803ac6d1}
+        composition: {basis: mole_fraction, values: {AA: 0.526245, H2O: 0.00723335, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0736522, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.246649, EHA: 0.0, DAA: 0.142345, MEHQ: 0.00387556}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S7', fingerprint: 58928251d4f33b67}
+      methyl:
+        pressure: {value: 450.0, provenance: assumed, source: "recycle pump"}
+        temperature: {value: 375.15, provenance: assumed, source: "as S7"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 3159.89, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S7', fingerprint: 06024ced16dd1a75}
+        composition: {basis: mole_fraction, values: {AA: 0.704515, H2O: 0.0106066, MEOH: 0.0143591, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.0613264, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.203513, MEHQ: 0.00567944}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S7', fingerprint: 4a35f777cd9d6f29}
+      ethyl:
+        pressure: {value: 450.0, provenance: assumed, source: "recycle pump"}
+        temperature: {value: 383.15, provenance: assumed, source: "as S7"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 3600.17, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S7', fingerprint: a78f49009489ee71}
+        composition: {basis: mole_fraction, values: {AA: 0.676944, H2O: 0.00930466, MEOH: 0.0, ETOH: 0.03316, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.0925065, BA: 0.0, EHA: 0.0, DAA: 0.183099, MEHQ: 0.00498521}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S7', fingerprint: 3a10d576ad6c9a51}
+      ethylhexyl:
+        pressure: {value: 450.0, provenance: assumed, source: "recycle pump"}
+        temperature: {value: 392.15, provenance: assumed, source: "as S7"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 11315.0, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S7', fingerprint: b1ced85cf593a1b2}
+        composition: {basis: mole_fraction, values: {AA: 0.376569, H2O: 0.00435637, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.179584, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.346792, DAA: 0.0903618, MEHQ: 0.00233726}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S7', fingerprint: 0e45eae534f9445c}
+  - id: S9
+    title: Residue slip to the heavy-ends purge
+    from: SP101.slip
+    to: E102.slip
+    template: process
+    state:
+      butyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 388.15, provenance: assumed, source: "as S7"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 570.176, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S7', fingerprint: 108bc066803ac6d1}
+        composition: {basis: mole_fraction, values: {AA: 0.526245, H2O: 0.00723335, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0736522, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.246649, EHA: 0.0, DAA: 0.142345, MEHQ: 0.00387556}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S7', fingerprint: 58928251d4f33b67}
+      methyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 375.15, provenance: assumed, source: "as S7"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 351.099, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S7', fingerprint: 06024ced16dd1a75}
+        composition: {basis: mole_fraction, values: {AA: 0.704515, H2O: 0.0106066, MEOH: 0.0143591, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.0613264, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.203513, MEHQ: 0.00567944}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S7', fingerprint: 4a35f777cd9d6f29}
+      ethyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 383.15, provenance: assumed, source: "as S7"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 400.019, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S7', fingerprint: a78f49009489ee71}
+        composition: {basis: mole_fraction, values: {AA: 0.676944, H2O: 0.00930466, MEOH: 0.0, ETOH: 0.03316, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.0925065, BA: 0.0, EHA: 0.0, DAA: 0.183099, MEHQ: 0.00498521}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S7', fingerprint: 3a10d576ad6c9a51}
+      ethylhexyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 392.15, provenance: assumed, source: "as S7"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 1257.22, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S7', fingerprint: b1ced85cf593a1b2}
+        composition: {basis: mole_fraction, values: {AA: 0.376569, H2O: 0.00435637, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.179584, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.346792, DAA: 0.0903618, MEHQ: 0.00233726}, provenance: calculated, source: 'cheme process propagate: splitter SP101 from S7', fingerprint: 0e45eae534f9445c}
+  - id: S10
+    title: Evaporator distillate (condensed) to the bed
+    from: E102.dist
+    to: M101.rdist
+    template: process
+    state:
+      butyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-009: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 503.72, provenance: calculated, source: 'cheme process propagate: separator E102 from S9 S20', fingerprint: 8f6a7ba2e8cf6aa4}
+        composition: {basis: mole_fraction, values: {AA: 0.55351, H2O: 0.00783552, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0797836, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.355787, EHA: 0.0, DAA: 0.0030839, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E102 from S9 S20', fingerprint: 8f6a7ba2e8cf6aa4}
+      methyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-009: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 257.657, provenance: calculated, source: 'cheme process propagate: separator E102 from S9 S20', fingerprint: fd30a55f47c25dd2}
+        composition: {basis: mole_fraction, values: {AA: 0.790384, H2O: 0.012255, MEOH: 0.0165907, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.176067, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.00470285, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E102 from S9 S20', fingerprint: fd30a55f47c25dd2}
+      ethyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-009: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 307.823, provenance: calculated, source: 'cheme process propagate: separator E102 from S9 S20', fingerprint: c240af98cbb08eff}
+        composition: {basis: mole_fraction, values: {AA: 0.751312, H2O: 0.0106355, MEOH: 0.0, ETOH: 0.0379029, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.195964, BA: 0.0, EHA: 0.0, DAA: 0.00418576, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E102 from S9 S20', fingerprint: c240af98cbb08eff}
+      ethylhexyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-009: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 1241.64, provenance: calculated, source: 'cheme process propagate: separator E102 from S9 S20', fingerprint: 1b0bc9530fa97c1e}
+        composition: {basis: mole_fraction, values: {AA: 0.379022, H2O: 0.0045158, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.186156, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.428433, DAA: 0.00187338, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E102 from S9 S20', fingerprint: 1b0bc9530fa97c1e}
+  - id: S11
+    title: Heavy ends to incineration
+    from: E102.res
+    to: HEAVY.in
+    template: process
+    state:
+      butyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 408.15, provenance: assumed, source: "D-009: evaporator at 135 degC (US 4 280 010 A: 120 to 180 degC)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 136.593, provenance: calculated, source: 'cheme process propagate: separator E102 from S9 S20', fingerprint: 8f6a7ba2e8cf6aa4}
+        composition: {basis: mole_fraction, values: {AA: 0.0933255, H2O: 0.0, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.059988, EHA: 0.0, DAA: 0.8238, MEHQ: 0.0228869}, provenance: calculated, source: 'cheme process propagate: separator E102 from S9 S20', fingerprint: 8f6a7ba2e8cf6aa4}
+      methyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 408.15, provenance: assumed, source: "D-009"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 127.023, provenance: calculated, source: 'cheme process propagate: separator E102 from S9 S20', fingerprint: fd30a55f47c25dd2}
+        composition: {basis: mole_fraction, values: {AA: 0.0915909, H2O: 0.0, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.0204029, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.863419, MEHQ: 0.0245872}, provenance: calculated, source: 'cheme process propagate: separator E102 from S9 S20', fingerprint: fd30a55f47c25dd2}
+      ethyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 408.15, provenance: assumed, source: "D-009"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 131.312, provenance: calculated, source: 'cheme process propagate: separator E102 from S9 S20', fingerprint: c240af98cbb08eff}
+        composition: {basis: mole_fraction, values: {AA: 0.0967792, H2O: 0.0, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.0252428, BA: 0.0, EHA: 0.0, DAA: 0.854245, MEHQ: 0.0237331}, provenance: calculated, source: 'cheme process propagate: separator E102 from S9 S20', fingerprint: c240af98cbb08eff}
+      ethylhexyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 408.15, provenance: assumed, source: "D-009"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 159.572, provenance: calculated, source: 'cheme process propagate: separator E102 from S9 S20', fingerprint: 1b0bc9530fa97c1e}
+        composition: {basis: mole_fraction, values: {AA: 0.098349, H2O: 0.0, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.11117, DAA: 0.770154, MEHQ: 0.020327}, provenance: calculated, source: 'cheme process propagate: separator E102 from S9 S20', fingerprint: 1b0bc9530fa97c1e}
+  - id: S12
+    title: Ester-rich phase of the decanter
+    from: D101.org
+    to: C103.feed
+    template: process
+    state:
+      butyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-006: decanter at atmospheric pressure"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 12056.2, provenance: calculated, source: 'cheme process propagate: separator D101 from S6 S15', fingerprint: a98a3f1f51424348}
+        composition: {basis: mole_fraction, values: {AA: 2.91955e-05, H2O: 0.0710827, MEOH: 0.0, ETOH: 0.0, BUOH: 0.161494, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.767394, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S6 S15', fingerprint: a98a3f1f51424348}
+      methyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-006"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 7172.68, provenance: calculated, source: 'cheme process propagate: separator D101 from S6 S15', fingerprint: af88d3c568f445d0}
+        composition: {basis: mole_fraction, values: {AA: 3.11857e-05, H2O: 0.0831642, MEOH: 0.0516287, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.865176, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S6 S15', fingerprint: af88d3c568f445d0}
+      ethyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-006"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 8671.2, provenance: calculated, source: 'cheme process propagate: separator D101 from S6 S15', fingerprint: 4a01eb51ef9ad815}
+        composition: {basis: mole_fraction, values: {AA: 3.21958e-05, H2O: 0.0783869, MEOH: 0.0, ETOH: 0.0954269, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.826154, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S6 S15', fingerprint: 4a01eb51ef9ad815}
+      ethylhexyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-006"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 16042.9, provenance: calculated, source: 'cheme process propagate: separator D101 from S6 S15', fingerprint: eaf5a4dfbb01945d}
+        composition: {basis: mole_fraction, values: {AA: 3.86692e-05, H2O: 0.0792399, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0982814, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.82244, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S6 S15', fingerprint: eaf5a4dfbb01945d}
+  - id: S13
+    title: Aqueous phase of the decanter
+    from: D101.aq
+    to: C102.feed
+    template: process
+    state:
+      butyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-006"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 1851.15, provenance: calculated, source: 'cheme process propagate: separator D101 from S6 S15', fingerprint: a98a3f1f51424348}
+        composition: {basis: mole_fraction, values: {AA: 3.44169e-05, H2O: 0.963648, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0335958, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.00272208, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S6 S15', fingerprint: a98a3f1f51424348}
+      methyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-006"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 2337.21, provenance: calculated, source: 'cheme process propagate: separator D101 from S6 S15', fingerprint: af88d3c568f445d0}
+        composition: {basis: mole_fraction, values: {AA: 2.71805e-05, H2O: 0.833559, MEOH: 0.134994, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.0314192, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S6 S15', fingerprint: af88d3c568f445d0}
+      ethyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-006"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 2240.69, provenance: calculated, source: 'cheme process propagate: separator D101 from S6 S15', fingerprint: 4a01eb51ef9ad815}
+        composition: {basis: mole_fraction, values: {AA: 3.1237e-05, H2O: 0.874603, MEOH: 0.0, ETOH: 0.113159, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.0122063, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S6 S15', fingerprint: 4a01eb51ef9ad815}
+      ethylhexyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-006"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 1602.44, provenance: calculated, source: 'cheme process propagate: separator D101 from S6 S15', fingerprint: eaf5a4dfbb01945d}
+        composition: {basis: mole_fraction, values: {AA: 4.2391e-05, H2O: 0.998965, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.000541411, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.000451025, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D101 from S6 S15', fingerprint: eaf5a4dfbb01945d}
+  - id: S14
+    title: Alcohol draw of the recovery column to the bed
+    from: C102.rec
+    to: M101.rrec
+    template: process
+    state:
+      butyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 4.77231, provenance: calculated, source: 'cheme process propagate: separator C102 from S13', fingerprint: 910b69e89aecebfb}
+        composition: {basis: mole_fraction, values: {AA: 0.0, H2O: 1.0, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C102 from S13', fingerprint: 910b69e89aecebfb}
+      methyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 449.527, provenance: calculated, source: 'cheme process propagate: separator C102 from S13', fingerprint: e57e944d22978d3b}
+        composition: {basis: mole_fraction, values: {AA: 0.0, H2O: 0.0187394, MEOH: 0.981261, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C102 from S13', fingerprint: e57e944d22978d3b}
+      ethyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 504.775, provenance: calculated, source: 'cheme process propagate: separator C102 from S13', fingerprint: 9ed236d24f70ef26}
+        composition: {basis: mole_fraction, values: {AA: 0.0, H2O: 0.0238258, MEOH: 0.0, ETOH: 0.976174, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C102 from S13', fingerprint: 9ed236d24f70ef26}
+      ethylhexyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 4.76583, provenance: calculated, source: 'cheme process propagate: separator C102 from S13', fingerprint: f86c72e8117fe8ce}
+        composition: {basis: mole_fraction, values: {AA: 0.0, H2O: 1.0, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C102 from S13', fingerprint: f86c72e8117fe8ce}
+  - id: S15
+    title: Azeotrope draw of the recovery column to the decanter (tear)
+    from: C102.dec
+    to: D101.recycle
+    template: process
+    state:
+      butyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-007"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 447.171, provenance: calculated, source: 'cheme process propagate: recycle C102 from S13 (tear, broyden)', fingerprint: e7af85aebafa5fac}
+        composition: {basis: mole_fraction, values: {AA: 4.544e-06, H2O: 0.763365, MEOH: 0.0, ETOH: 0.0, BUOH: 0.21956, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.017071, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C102 from S13 (tear, broyden)', fingerprint: e7af85aebafa5fac}
+      methyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-007"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 458.232, provenance: calculated, source: 'cheme process propagate: recycle C102 from S13 (tear, broyden)', fingerprint: 17f26fe529b5bf20}
+        composition: {basis: mole_fraction, values: {AA: 4.14954e-06, H2O: 0.763538, MEOH: 0.0206091, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.215849, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C102 from S13 (tear, broyden)', fingerprint: 17f26fe529b5bf20}
+      ethyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-007"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 322.991, provenance: calculated, source: 'cheme process propagate: recycle C102 from S13 (tear, broyden)', fingerprint: 983937b07b250f2c}
+        composition: {basis: mole_fraction, values: {AA: 5.18605e-06, H2O: 0.871227, MEOH: 0.0, ETOH: 0.037574, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.0911941, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C102 from S13 (tear, broyden)', fingerprint: 983937b07b250f2c}
+      ethylhexyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-007"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 203.77, provenance: calculated, source: 'cheme process propagate: recycle C102 from S13 (tear, broyden)', fingerprint: 5f1911b1cac73d45}
+        composition: {basis: mole_fraction, values: {AA: 7.01599e-06, H2O: 0.992012, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.00443556, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.00354577, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C102 from S13 (tear, broyden)', fingerprint: 5f1911b1cac73d45}
+  - id: S16
+    title: Wastewater
+    from: C102.bottoms
+    to: WW.in
+    template: process
+    state:
+      butyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-007"}
+        temperature: {value: 373.15, provenance: assumed, source: "D-007: bottoms at the boiling point of water"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 1399.21, provenance: calculated, source: 'cheme process propagate: separator C102 from S13', fingerprint: 910b69e89aecebfb}
+        composition: {basis: mole_fraction, values: {AA: 3.9886e-05, H2O: 0.999402, MEOH: 0.0, ETOH: 0.0, BUOH: 0.00039729, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.000160951, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C102 from S13', fingerprint: 910b69e89aecebfb}
+      methyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-007"}
+        temperature: {value: 373.15, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 1429.45, provenance: calculated, source: 'cheme process propagate: separator C102 from S13', fingerprint: e57e944d22978d3b}
+        composition: {basis: mole_fraction, values: {AA: 3.62136e-05, H2O: 0.993857, MEOH: 0.00183528, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.00427153, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C102 from S13', fingerprint: e57e944d22978d3b}
+      ethyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-007"}
+        temperature: {value: 373.15, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 1412.92, provenance: calculated, source: 'cheme process propagate: separator C102 from S13', fingerprint: 9ed236d24f70ef26}
+        composition: {basis: mole_fraction, values: {AA: 3.97867e-05, H2O: 0.996903, MEOH: 0.0, ETOH: 0.00147072, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.00158645, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C102 from S13', fingerprint: 9ed236d24f70ef26}
+      ethylhexyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-007"}
+        temperature: {value: 373.15, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 1393.9, provenance: calculated, source: 'cheme process propagate: separator C102 from S13', fingerprint: f86c72e8117fe8ce}
+        composition: {basis: mole_fraction, values: {AA: 4.7415e-05, H2O: 0.999921, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 6.17935e-06, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 2.57387e-05, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C102 from S13', fingerprint: f86c72e8117fe8ce}
+  - id: S17
+    title: Light ends (alcohol, water, ester) to the bed
+    from: C103.top
+    to: M101.ralc
+    template: process
+    state:
+      butyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 2068.07, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: d41c29fbb4a57f4e}
+        composition: {basis: mole_fraction, values: {AA: 0.0, H2O: 0.255008, MEOH: 0.0, ETOH: 0.0, BUOH: 0.579646, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.165346, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: d41c29fbb4a57f4e}
+      methyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 497.473, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: 1c6a9cbd27289ed8}
+        composition: {basis: mole_fraction, values: {AA: 0.0, H2O: 0.51719, MEOH: 0.321235, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.161575, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: 1c6a9cbd27289ed8}
+      ethyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 892.679, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: 25bfaa5572a7ba12}
+        composition: {basis: mole_fraction, values: {AA: 0.0, H2O: 0.378789, MEOH: 0.0, ETOH: 0.461362, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.159849, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: 25bfaa5572a7ba12}
+      ethylhexyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 1663.68, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: 2c86a1a9e02b27b9}
+        composition: {basis: mole_fraction, values: {AA: 0.0, H2O: 0.409312, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.505637, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.0850509, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: 2c86a1a9e02b27b9}
+  - id: S18
+    title: Crude ester from the light-ends column
+    from: C103.bottoms
+    to: C104.feed
+    template: process
+    state:
+      butyl:
+        pressure: {value: 25.0, provenance: assumed, source: "D-008: column at 20 kPa(a)"}
+        temperature: {value: 365.15, provenance: assumed, source: "D-008: ester bubble point at the column pressure, estimated from its normal boiling point (ASSUMED)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 9988.13, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: d41c29fbb4a57f4e}
+        composition: {basis: mole_fraction, values: {AA: 4.04632e-05, H2O: 9.85164e-05, MEOH: 0.0, ETOH: 0.0, BUOH: 0.000111911, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.999749, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: d41c29fbb4a57f4e}
+      methyl:
+        pressure: {value: 106.0, provenance: assumed, source: "D-008"}
+        temperature: {value: 353.15, provenance: assumed, source: "D-008: the normal boiling point"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 6675.21, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: 1c6a9cbd27289ed8}
+        composition: {basis: mole_fraction, values: {AA: 3.71541e-05, H2O: 9.90804e-05, MEOH: 3.07548e-05, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.999833, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: 1c6a9cbd27289ed8}
+      ethyl:
+        pressure: {value: 106.0, provenance: assumed, source: "D-008"}
+        temperature: {value: 372.15, provenance: assumed, source: "D-008: the normal boiling point"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 7778.52, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: 25bfaa5572a7ba12}
+        composition: {basis: mole_fraction, values: {AA: 4.05864e-05, H2O: 9.88154e-05, MEOH: 0.0, ETOH: 6.01481e-05, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.9998, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: 25bfaa5572a7ba12}
+      ethylhexyl:
+        pressure: {value: 12.0, provenance: assumed, source: "D-008: column at 8 kPa(a)"}
+        temperature: {value: 395.15, provenance: assumed, source: "D-008: estimated from the normal boiling point (ASSUMED)"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 14379.2, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: 2c86a1a9e02b27b9}
+        composition: {basis: mole_fraction, values: {AA: 4.7941e-05, H2O: 9.82393e-05, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.000609232, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.999245, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: 2c86a1a9e02b27b9}
+  - id: S19
+    title: Rectifier distillate (product ester)
+    from: C104.top
+    to: P101.in
+    template: process
+    state:
+      butyl:
+        pressure: {value: 10.0, provenance: assumed, source: "D-008: column at 10 kPa(a)"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 9917.99, provenance: calculated, source: 'cheme process propagate: separator C104 from S18', fingerprint: 3afdf5bf466c3240}
+        composition: {basis: mole_fraction, values: {AA: 8.15001e-08, H2O: 9.92147e-05, MEOH: 0.0, ETOH: 0.0, BUOH: 0.000112704, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.999788, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C104 from S18', fingerprint: 3afdf5bf466c3240}
+      methyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-008"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 6641.63, provenance: calculated, source: 'cheme process propagate: separator C104 from S18', fingerprint: f64759d38c5d3bfb}
+        composition: {basis: mole_fraction, values: {AA: 7.46843e-08, H2O: 9.95819e-05, MEOH: 3.09105e-05, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.999869, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C104 from S18', fingerprint: f64759d38c5d3bfb}
+      ethyl:
+        pressure: {value: 101.3, provenance: assumed, source: "D-008"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 7739.4, provenance: calculated, source: 'cheme process propagate: separator C104 from S18', fingerprint: c498a9d909f281d5}
+        composition: {basis: mole_fraction, values: {AA: 8.1584e-08, H2O: 9.93159e-05, MEOH: 0.0, ETOH: 6.04528e-05, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.99984, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C104 from S18', fingerprint: c498a9d909f281d5}
+      ethylhexyl:
+        pressure: {value: 4.0, provenance: assumed, source: "D-008: column at 4 kPa(a)"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: condensate"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 14235.2, provenance: calculated, source: 'cheme process propagate: separator C104 from S18', fingerprint: f5b4609a53b3716d}
+        composition: {basis: mole_fraction, values: {AA: 9.68544e-08, H2O: 9.92356e-05, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.000615411, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.999285, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C104 from S18', fingerprint: f5b4609a53b3716d}
+  - id: S20
+    title: Rectifier bottoms to the heavy-ends purge
+    from: C104.bottoms
+    to: E102.c104
+    template: process
+    state:
+      butyl:
+        pressure: {value: 14.0, provenance: assumed, source: "D-008"}
+        temperature: {value: 365.15, provenance: assumed, source: "D-008: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 70.1366, provenance: calculated, source: 'cheme process propagate: separator C104 from S18', fingerprint: 3afdf5bf466c3240}
+        composition: {basis: mole_fraction, values: {AA: 0.00573724, H2O: 0.0, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.994263, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C104 from S18', fingerprint: 3afdf5bf466c3240}
+      methyl:
+        pressure: {value: 106.0, provenance: assumed, source: "D-008"}
+        temperature: {value: 368.15, provenance: assumed, source: "D-008: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 33.5811, provenance: calculated, source: 'cheme process propagate: separator C104 from S18', fingerprint: f64759d38c5d3bfb}
+        composition: {basis: mole_fraction, values: {AA: 0.00736259, H2O: 0.0, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.992637, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C104 from S18', fingerprint: f64759d38c5d3bfb}
+      ethyl:
+        pressure: {value: 106.0, provenance: assumed, source: "D-008"}
+        temperature: {value: 387.15, provenance: assumed, source: "D-008: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 39.1165, provenance: calculated, source: 'cheme process propagate: separator C104 from S18', fingerprint: c498a9d909f281d5}
+        composition: {basis: mole_fraction, values: {AA: 0.00803754, H2O: 0.0, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.991962, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C104 from S18', fingerprint: c498a9d909f281d5}
+      ethylhexyl:
+        pressure: {value: 8.0, provenance: assumed, source: "D-008"}
+        temperature: {value: 410.15, provenance: assumed, source: "D-008: ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 143.995, provenance: calculated, source: 'cheme process propagate: separator C104 from S18', fingerprint: f5b4609a53b3716d}
+        composition: {basis: mole_fraction, values: {AA: 0.00476531, H2O: 0.0, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.995235, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C104 from S18', fingerprint: f5b4609a53b3716d}
+  - id: S21
+    title: Ester from the product pump
+    from: P101.out
+    to: M105.ester
+    template: process
+    state:
+      butyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 9917.99, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S19', fingerprint: a2efa10962cf824c}
+        composition: {basis: mole_fraction, values: {AA: 8.15001e-08, H2O: 9.92147e-05, MEOH: 0.0, ETOH: 0.0, BUOH: 0.000112704, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.999788, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S19', fingerprint: a2efa10962cf824c}
+      methyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 6641.63, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S19', fingerprint: d807e6337fb6b338}
+        composition: {basis: mole_fraction, values: {AA: 7.46843e-08, H2O: 9.95819e-05, MEOH: 3.09105e-05, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.999869, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S19', fingerprint: d807e6337fb6b338}
+      ethyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 7739.4, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S19', fingerprint: b6cd699c68c721de}
+        composition: {basis: mole_fraction, values: {AA: 8.1584e-08, H2O: 9.93159e-05, MEOH: 0.0, ETOH: 6.04528e-05, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.99984, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S19', fingerprint: b6cd699c68c721de}
+      ethylhexyl:
+        pressure: {value: 300.0, provenance: assumed, source: "pump"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-008"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 14235.2, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S19', fingerprint: 74c2540360af2d83}
+        composition: {basis: mole_fraction, values: {AA: 9.68544e-08, H2O: 9.92356e-05, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.000615411, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.999285, DAA: 0.0, MEHQ: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S19', fingerprint: 74c2540360af2d83}
+  - id: S22
+    title: MEHQ to the product
+    from: MEHQF.prod
+    to: M105.mehq
+    template: mehq
+    state:
+      butyl:
+        pressure: {value: 300.0, provenance: assumed, source: "dosing pump"}
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        phase: {value: liquid, provenance: assumed, source: "dosed as a solution in product, modelled as pure MEHQ (D-009)"}
+        flow: {value: 0.149, basis: mass, provenance: assumed, source: "scripts/ester_balance.py: 15 ppm MEHQ in 9 918 kg/h of ester (D-009)"}
+        composition: {basis: mass_fraction, values: {MEHQ: 1.0}, provenance: assumed, source: "4-methoxyphenol"}
+      methyl:
+        pressure: {value: 300.0, provenance: assumed, source: "dosing pump"}
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        phase: {value: liquid, provenance: assumed, source: "dosed as a solution in product, modelled as pure MEHQ (D-009)"}
+        flow: {value: 0.0996, basis: mass, provenance: assumed, source: "scripts/ester_balance.py: 15 ppm MEHQ in 6 642 kg/h of ester (D-009)"}
+        composition: {basis: mass_fraction, values: {MEHQ: 1.0}, provenance: assumed, source: "4-methoxyphenol"}
+      ethyl:
+        pressure: {value: 300.0, provenance: assumed, source: "dosing pump"}
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        phase: {value: liquid, provenance: assumed, source: "dosed as a solution in product, modelled as pure MEHQ (D-009)"}
+        flow: {value: 0.116, basis: mass, provenance: assumed, source: "scripts/ester_balance.py: 15 ppm MEHQ in 7 740 kg/h of ester (D-009)"}
+        composition: {basis: mass_fraction, values: {MEHQ: 1.0}, provenance: assumed, source: "4-methoxyphenol"}
+      ethylhexyl:
+        pressure: {value: 300.0, provenance: assumed, source: "dosing pump"}
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        phase: {value: liquid, provenance: assumed, source: "dosed as a solution in product, modelled as pure MEHQ (D-009)"}
+        flow: {value: 0.214, basis: mass, provenance: assumed, source: "scripts/ester_balance.py: 15 ppm MEHQ in 14 235 kg/h of ester (D-009)"}
+        composition: {basis: mass_fraction, values: {MEHQ: 1.0}, provenance: assumed, source: "4-methoxyphenol"}
+  - id: S23
+    title: Acrylate ester product
+    from: M105.out
+    to: PRODUCT.in
+    template: process
+    state:
+      butyl:
+        pressure: {value: 300.0, provenance: assumed, source: "to storage"}
+        temperature: {value: 303.15, provenance: assumed, source: "D-009: storage"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 9918.14, provenance: calculated, source: 'cheme process propagate: mixer M105 from S21 S22', fingerprint: f68d8c84531892d9}
+        composition: {basis: mole_fraction, values: {AA: 8.14988e-08, H2O: 9.92132e-05, MEOH: 0.0, ETOH: 0.0, BUOH: 0.000112702, EHOH: 0.0, MA: 0.0, EA: 0.0, BA: 0.999772, EHA: 0.0, DAA: 0.0, MEHQ: 1.55089e-05}, provenance: calculated, source: 'cheme process propagate: mixer M105 from S21 S22', fingerprint: b580651a32b68b86}
+      methyl:
+        pressure: {value: 300.0, provenance: assumed, source: "to storage"}
+        temperature: {value: 303.15, provenance: assumed, source: "D-009: storage"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 6641.73, provenance: calculated, source: 'cheme process propagate: mixer M105 from S21 S22', fingerprint: b495bd590154a729}
+        composition: {basis: mole_fraction, values: {AA: 7.46836e-08, H2O: 9.95809e-05, MEOH: 3.09102e-05, ETOH: 0.0, BUOH: 0.0, EHOH: 0.0, MA: 0.999859, EA: 0.0, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 1.03988e-05}, provenance: calculated, source: 'cheme process propagate: mixer M105 from S21 S22', fingerprint: 886f0939882400c2}
+      ethyl:
+        pressure: {value: 300.0, provenance: assumed, source: "to storage"}
+        temperature: {value: 303.15, provenance: assumed, source: "D-009: storage"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 7739.52, provenance: calculated, source: 'cheme process propagate: mixer M105 from S21 S22', fingerprint: 96532471b0e13a46}
+        composition: {basis: mole_fraction, values: {AA: 8.1583e-08, H2O: 9.93147e-05, MEOH: 0.0, ETOH: 6.04521e-05, BUOH: 0.0, EHOH: 0.0, MA: 0.0, EA: 0.999828, BA: 0.0, EHA: 0.0, DAA: 0.0, MEHQ: 1.20864e-05}, provenance: calculated, source: 'cheme process propagate: mixer M105 from S21 S22', fingerprint: 01e5362f606257a5}
+      ethylhexyl:
+        pressure: {value: 300.0, provenance: assumed, source: "to storage"}
+        temperature: {value: 303.15, provenance: assumed, source: "D-009: storage"}
+        phase: {value: liquid, provenance: assumed, source: "liquid"}
+        flow: {value: 14235.4, provenance: calculated, source: 'cheme process propagate: mixer M105 from S21 S22', fingerprint: ca5d531f55022dfb}
+        composition: {basis: mole_fraction, values: {AA: 9.68523e-08, H2O: 9.92334e-05, MEOH: 0.0, ETOH: 0.0, BUOH: 0.0, EHOH: 0.000615397, MA: 0.0, EA: 0.0, BA: 0.0, EHA: 0.999263, DAA: 0.0, MEHQ: 2.23094e-05}, provenance: calculated, source: 'cheme process propagate: mixer M105 from S21 S22', fingerprint: 18215994ecc45aa8}
+  - id: S24
+    title: Process inhibitor to the dehydration column
+    from: MEHQF.proc
+    to: C101.inh
+    template: mehq
+    state:
+      butyl:
+        pressure: {value: 300.0, provenance: assumed, source: "dosing pump"}
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        phase: {value: liquid, provenance: assumed, source: "dosed as a solution, modelled as pure MEHQ (D-009)"}
+        composition: {basis: mass_fraction, values: {MEHQ: 1.0}, provenance: assumed, source: "4-methoxyphenol"}
+        flow: {value: 2.8537, basis: mass, provenance: assumed, source: "scripts/ester_balance.py: 0.05 wt% of the acrylic acid fed (US 4 464 229 A, hydroquinone 0.05 wt% on the acid; D-009)"}
+      methyl:
+        pressure: {value: 300.0, provenance: assumed, source: "dosing pump"}
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        flow: {value: 2.8537, basis: mass, provenance: assumed, source: "scripts/ester_balance.py: 0.05 wt% of the acrylic acid fed (D-009)"}
+        phase: {value: liquid, provenance: assumed, source: "dosed as a solution, modelled as pure MEHQ (D-009)"}
+        composition: {basis: mass_fraction, values: {MEHQ: 1.0}, provenance: assumed, source: "4-methoxyphenol"}
+      ethyl:
+        pressure: {value: 300.0, provenance: assumed, source: "dosing pump"}
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        flow: {value: 2.8537, basis: mass, provenance: assumed, source: "scripts/ester_balance.py: 0.05 wt% of the acrylic acid fed (D-009)"}
+        phase: {value: liquid, provenance: assumed, source: "dosed as a solution, modelled as pure MEHQ (D-009)"}
+        composition: {basis: mass_fraction, values: {MEHQ: 1.0}, provenance: assumed, source: "4-methoxyphenol"}
+      ethylhexyl:
+        pressure: {value: 300.0, provenance: assumed, source: "dosing pump"}
+        temperature: {value: 298.15, provenance: assumed, source: "design basis"}
+        flow: {value: 2.8537, basis: mass, provenance: assumed, source: "scripts/ester_balance.py: 0.05 wt% of the acrylic acid fed (D-009)"}
+        phase: {value: liquid, provenance: assumed, source: "dosed as a solution, modelled as pure MEHQ (D-009)"}
+        composition: {basis: mass_fraction, values: {MEHQ: 1.0}, provenance: assumed, source: "4-methoxyphenol"}
+  # --- energy: the duties of scripts/ester_balance.py (D-010); the bed's is core's --------------
+  - {id: Q1, title: "Product pump (pumps and vacuum systems lumped) power", kind: energy, from: POWER.p101, to: P101.power, state: {butyl: {duty: {value: 59.51, provenance: assumed, source: "scripts/ester_balance.py: 0.006 kWh/kg of ester, ASSUMED order of magnitude (D-010)"}}, methyl: {duty: {value: 39.85, provenance: assumed, source: "scripts/ester_balance.py: 0.006 kWh/kg of ester (D-010)"}}, ethyl: {duty: {value: 46.44, provenance: assumed, source: "scripts/ester_balance.py: 0.006 kWh/kg of ester (D-010)"}}, ethylhexyl: {duty: {value: 85.41, provenance: assumed, source: "scripts/ester_balance.py: 0.006 kWh/kg of ester (D-010)"}}}}
+  - id: Q2
+    title: Bed feed preheater E-101
+    kind: energy
+    from: LPS.e101
+    to: E101.q
+    state:
+      butyl:
+        pressure: {value: 450.0, provenance: assumed, source: "LP steam supply, design basis"}
+        duty: {value: 90.8462, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 601875c522392fa2, origin: simulated}
+      methyl:
+        pressure: {value: 450.0, provenance: assumed, source: "LP steam supply, design basis"}
+        duty: {value: 61.7989, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: b586c773cab40e87, origin: simulated}
+      ethyl:
+        pressure: {value: 450.0, provenance: assumed, source: "LP steam supply, design basis"}
+        duty: {value: 71.7364, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: a74e04a1c94c4bad, origin: simulated}
+      ethylhexyl:
+        pressure: {value: 450.0, provenance: assumed, source: "LP steam supply, design basis"}
+        duty: {value: 137.856, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: a35e816a6b0e78c3, origin: simulated}
+  - id: Q3
+    title: Bed cooling (heat of esterification)
+    kind: energy
+    from: R101.q
+    to: CW.r101
+    state:
+      butyl:
+        duty: {value: 246.003, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S4 S5', fingerprint: 44845439b7463d38}
+      methyl:
+        duty: {value: 936.603, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S4 S5', fingerprint: 5fffcdc74973259a}
+      ethyl:
+        duty: {value: 662.464, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S4 S5', fingerprint: 3daca315aaa1d34d}
+      ethylhexyl:
+        duty: {value: 340.879, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S4 S5', fingerprint: 607f96dca8d222b4}
+  - {id: Q4, title: "Dehydration column C-101 reboiler", kind: energy, from: LPS.c101, to: C101.reb, state: {butyl: {duty: {value: 4551.0, provenance: assumed, source: "scripts/ester_balance.py: energy balance of the column at reflux ratio 1 (ASSUMED), latent heat of the overhead from thermo at its top temperature (D-010)"}}, methyl: {duty: {value: 3967.5, provenance: assumed, source: "scripts/ester_balance.py: as the butyl case (D-010)"}}, ethyl: {duty: {value: 4321.4, provenance: assumed, source: "scripts/ester_balance.py: as the butyl case (D-010)"}}, ethylhexyl: {duty: {value: 5092.4, provenance: assumed, source: "scripts/ester_balance.py: as the butyl case (D-010)"}}}}
+  - {id: Q5, title: "Dehydration column C-101 condenser", kind: energy, from: C101.cond, to: CW.c101, state: {butyl: {duty: {value: 4775.3, provenance: assumed, source: "scripts/ester_balance.py: (1 + R) D at its top temperature condensed and cooled to 313 K (D-010)"}}, methyl: {duty: {value: 4146.4, provenance: assumed, source: "scripts/ester_balance.py: as the butyl case (D-010)"}}, ethyl: {duty: {value: 4516.1, provenance: assumed, source: "scripts/ester_balance.py: as the butyl case (D-010)"}}, ethylhexyl: {duty: {value: 5214.9, provenance: assumed, source: "scripts/ester_balance.py: as the butyl case (D-010)"}}}}
+  - {id: Q6, title: "Alcohol recovery column C-102 reboiler", kind: energy, from: LPS.c102, to: C102.reb, state: {butyl: {duty: {value: 847.0, provenance: assumed, source: "scripts/ester_balance.py: energy balance at reflux ratio 3 (US 4 280 009 A, column 9) (D-010)"}}, methyl: {duty: {value: 1344.0, provenance: assumed, source: "scripts/ester_balance.py: as the butyl case (D-010)"}}, ethyl: {duty: {value: 1241.0, provenance: assumed, source: "scripts/ester_balance.py: as the butyl case (D-010)"}}, ethylhexyl: {duty: {value: 648.5, provenance: assumed, source: "scripts/ester_balance.py: as the butyl case (D-010)"}}}}
+  - {id: Q7, title: "Alcohol recovery column C-102 condenser", kind: energy, from: C102.cond, to: CW.c102, state: {butyl: {duty: {value: 749.5, provenance: assumed, source: "scripts/ester_balance.py (D-010)"}}, methyl: {duty: {value: 1245.5, provenance: assumed, source: "scripts/ester_balance.py (D-010)"}}, ethyl: {duty: {value: 1143.0, provenance: assumed, source: "scripts/ester_balance.py (D-010)"}}, ethylhexyl: {duty: {value: 551.2, provenance: assumed, source: "scripts/ester_balance.py (D-010)"}}}}
+  - {id: Q8, title: "Light-ends column C-103 reboiler", kind: energy, from: LPS.c103, to: C103.reb, state: {butyl: {duty: {value: 1549.7, provenance: assumed, source: "scripts/ester_balance.py: energy balance at reflux ratio 2 (ASSUMED) (D-010)"}}, methyl: {duty: {value: 634.6, provenance: assumed, source: "scripts/ester_balance.py: as the butyl case (D-010)"}}, ethyl: {duty: {value: 977.6, provenance: assumed, source: "scripts/ester_balance.py: as the butyl case (D-010)"}}, ethylhexyl: {duty: {value: 1653.6, provenance: assumed, source: "scripts/ester_balance.py: as the butyl case (D-010)"}}}}
+  - {id: Q9, title: "Light-ends column C-103 condenser", kind: energy, from: C103.cond, to: CW.c103, state: {butyl: {duty: {value: 1264.9, provenance: assumed, source: "scripts/ester_balance.py (D-010)"}}, methyl: {duty: {value: 506.3, provenance: assumed, source: "scripts/ester_balance.py (D-010)"}}, ethyl: {duty: {value: 741.6, provenance: assumed, source: "scripts/ester_balance.py (D-010)"}}, ethylhexyl: {duty: {value: 963.0, provenance: assumed, source: "scripts/ester_balance.py (D-010)"}}}}
+  - {id: Q10, title: "Ester rectifier C-104 reboiler", kind: energy, from: LPS.c104, to: C104.reb, state: {butyl: {duty: {value: 1226.3, provenance: assumed, source: "scripts/ester_balance.py: energy balance at reflux ratio 0.5 (US 4 280 009 A, column 12) (D-010)"}}, methyl: {duty: {value: 1097.8, provenance: assumed, source: "scripts/ester_balance.py: as the butyl case (D-010)"}}, ethyl: {duty: {value: 1206.8, provenance: assumed, source: "scripts/ester_balance.py: as the butyl case (D-010)"}}, ethylhexyl: {duty: {value: 1934.9, provenance: assumed, source: "scripts/ester_balance.py: as the butyl case (D-010)"}}}}
+  - {id: Q11, title: "Ester rectifier C-104 condenser", kind: energy, from: C104.cond, to: CW.c104, state: {butyl: {duty: {value: 1509.1, provenance: assumed, source: "scripts/ester_balance.py (D-010)"}}, methyl: {duty: {value: 1225.2, provenance: assumed, source: "scripts/ester_balance.py (D-010)"}}, ethyl: {duty: {value: 1441.3, provenance: assumed, source: "scripts/ester_balance.py (D-010)"}}, ethylhexyl: {duty: {value: 2617.1, provenance: assumed, source: "scripts/ester_balance.py (D-010)"}}}}
+  - {id: Q12, title: "Thin-film evaporator E-102 heating", kind: energy, from: LPS.e102, to: E102.heat, state: {butyl: {duty: {value: 56.5, provenance: assumed, source: "scripts/ester_balance.py: feeds heated to 408 K and the distillate vaporised (D-010)"}}, methyl: {duty: {value: 35.4, provenance: assumed, source: "scripts/ester_balance.py (D-010)"}}, ethyl: {duty: {value: 39.3, provenance: assumed, source: "scripts/ester_balance.py (D-010)"}}, ethylhexyl: {duty: {value: 126.0, provenance: assumed, source: "scripts/ester_balance.py (D-010)"}}}}
+  - {id: Q13, title: "Thin-film evaporator E-102 condenser", kind: energy, from: E102.cond, to: CW.e102, state: {butyl: {duty: {value: 75.7, provenance: assumed, source: "scripts/ester_balance.py (D-010)"}}, methyl: {duty: {value: 41.6, provenance: assumed, source: "scripts/ester_balance.py (D-010)"}}, ethyl: {duty: {value: 49.4, provenance: assumed, source: "scripts/ester_balance.py (D-010)"}}, ethylhexyl: {duty: {value: 187.4, provenance: assumed, source: "scripts/ester_balance.py (D-010)"}}}}
+layout: {bfd: {}, pfd: {}}

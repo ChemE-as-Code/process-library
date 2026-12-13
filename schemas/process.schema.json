@@ -148,7 +148,8 @@
         "chemical": {"description": "Slug in chemicals/chemicals.yaml, or <slug>/<grade> for a grade of it (the graph joins by slug, the LCI export names the grade).", "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+([-.][a-z0-9]+)*)?$"},
         "role": {"enum": ["feedstock", "reactant", "main-product", "co-product", "by-product", "emission", "waste", "utility"]},
         "note": {"type": "string"},
-        "inventory_key": {"description": "Row key in lca/inventory.csv (e.g. product:GOXP) when the flow has one.", "type": "string"}
+        "inventory_key": {"description": "Row key in lca/inventory.csv (e.g. product:GOXP) when the flow has one.", "type": "string"},
+        "case": {"description": "A design case of the plant (plant.yaml, lca/datasets/<id>-<case>.yaml): the flow names this chemical in that case's own dataset only; the flow without a case is the default (the study's dataset and every other case). For a plant whose cases make different products under one inventory key (ADR 0061).", "type": "string"}
       }
     },
     "person": {
