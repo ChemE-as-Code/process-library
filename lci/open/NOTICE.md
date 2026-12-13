@@ -15,7 +15,7 @@ licence page refused automated access), under which the rest of `lci/` is publis
 ## Nuss and Eckelman 2014
 
 The platinum, rhodium, cobalt oxide, molybdenum trioxide and stainless steel activities of
-`metals-minerals.yaml` and the ferroalloys of `steel-feeds.yaml` use single figures (Table S38 of the Supporting Information) of:
+`metals-minerals.yaml`, the ferroalloys of `steel-feeds.yaml` and copper and zinc of `chemicals-feeds-w7.yaml` use single figures (Table S38 of the Supporting Information) of:
 
 Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis. PLOS ONE 9(7):
 e101298. https://doi.org/10.1371/journal.pone.0101298, licensed under CC BY 4.0
@@ -77,3 +77,11 @@ with its supply chain added; see the activity's `source`.
 - Eurostat, Imports of natural gas by partner country (nrg_ti_gas), 2024, CC BY 4.0 reuse policy,
   https://ec.europa.eu/eurostat/databrowser/view/nrg_ti_gas/default/table, accessed 2026-12-13.
   Changes: shares of the partner values of the EU members listed, combined with Climate TRACE and EIA.
+
+## Poore and Nemecek 2018
+
+The sucrose activity of `chemicals-feeds-w7.yaml` uses one figure (global mean of cane sugar, 3.2 kg CO2-eq per
+kg) of: Poore J, Nemecek T (2018), Reducing food's environmental impacts through producers and consumers, Science
+360(6392): 987-992, doi:10.1126/science.aaq0216, as reproduced by Our World in Data
+(https://ourworldindata.org/grapher/ghg-per-kg-poore, retrieved 2026-12-13). A cited single fact in our own form;
+no table or figure is copied.

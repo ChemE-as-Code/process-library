@@ -2344,11 +2344,11 @@ technosphere:
   zinc-chloride:
     activity: {name: "market for chemical, inorganic", reference_product: "chemical, inorganic", unit: kilogram, location: GLO}
     open:
-      activity: specialty-reagent-generic-ethylene-based
+      activity: zinc-chloride-from-zinc-and-hydrogen-chloride
       source: >-
-        The open profile (ADR 0052): the generic specialty-reagent PROXY (ethylene base plus ASSUMED batch
-        energy), lci/open/chemicals-feeds-c2.yaml (#309): a small reagent, well under 1 % of the consumer's
-        product mass; not a model of the substance.
+        The open profile (ADR 0052): Tier-0 estimate from zinc and hydrochloric acid at stoichiometry, with ASSUMED energy; zinc is the
+        Nuss and Eckelman 2014 figure (lci/open/chemicals-feeds-w7.yaml, #309). Replaces the generic
+        specialty-reagent proxy, a hydrocarbon base with no zinc.
     source: >-
       Anhydrous zinc chloride catalyst (benzoyl-chloride-1 feed:ZNCL2, 3.6 g per kg product). The default
       is the generic inorganic chemical of the background.
@@ -2356,14 +2356,162 @@ technosphere:
   zinc-acetate:
     activity: {name: "market for chemical, inorganic", reference_product: "chemical, inorganic", unit: kilogram, location: GLO}
     open:
-      activity: specialty-reagent-generic-ethylene-based
+      activity: zinc-acetate-from-zinc-and-acetic-acid
       source: >-
-        The open profile (ADR 0052): the generic specialty-reagent PROXY (ethylene base plus ASSUMED batch
-        energy), lci/open/chemicals-feeds-c2.yaml (#309): a small reagent, well under 1 % of the consumer's
-        product mass; not a model of the substance.
+        The open profile (ADR 0052): Tier-0 estimate from zinc and acetic acid of acetic-acid-1 at stoichiometry, with ASSUMED energy; zinc is the
+        Nuss and Eckelman 2014 figure (lci/open/chemicals-feeds-w7.yaml, #309). Replaces the generic
+        specialty-reagent proxy, a hydrocarbon base with no zinc.
     source: >-
       Zinc acetate catalyst make-up (bhet-pet-glycolysis-1 feed:CATF, 0.06 g per kg). The default is the
       generic inorganic chemical of the background.
+    notes: "not checked: no ecoinvent licence"
+  # --- Wave 7C: chemical feeds and outputs (#309) ---------------------------------------------
+  # Chemical feeds that were gaps, each with its `open:` target (ADR 0052): a library product, a Tier-0 estimate
+  # or a cited single figure of lci/open/chemicals-feeds-w7.yaml. The default-build names are plausible and not
+  # checked (no licensed copy). Wastes of the same wave are per-process overrides, not entries here.
+  triethyl-phosphate:
+    activity: {name: "market for triethyl phosphate", reference_product: "triethyl phosphate", unit: kilogram, location: GLO}
+    open:
+      activity: triethyl-phosphate-from-pocl3-ethanol
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate, from phosphorus-oxychloride-1 and ethanol-1 at stoichiometry (lci/open/chemicals-feeds-w7.yaml, #309). A screening figure; the energy is ASSUMED.
+    source: >-
+      Triethyl phosphate, the cracking catalyst make-up of acetic-anhydride-1 (feed:TEP), by mass.
+    notes: "not checked: no ecoinvent licence"
+  calcium-hydroxide:
+    activity: {name: "market for calcium hydroxide", reference_product: "calcium hydroxide", unit: kilogram, location: GLO}
+    open:
+      activity: calcium-hydroxide-from-quicklime-slaking
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate, lime-1 quicklime slaked with water, counted by its CaO content (lci/open/chemicals-feeds-w7.yaml, #309). A screening figure; the energy is ASSUMED.
+    source: >-
+      Hydrated lime Ca(OH)2 (bromine-1 and potassium-permanganate-1 feed:LIME), by mass.
+    notes: "not checked: no ecoinvent licence"
+  copper:
+    activity: {name: "market for copper, cathode", reference_product: "copper, cathode", unit: kilogram, location: GLO}
+    open:
+      activity: copper
+      source: >-
+        The open profile (ADR 0052): the global production-weighted cradle-to-gate GWP of copper of Nuss and Eckelman 2014 Table S38, 2.8 kg CO2-eq per kg (CC BY 4.0), as fossil CO2, climate change only (lci/open/chemicals-feeds-w7.yaml, #309). Cathode or clean scrap are not told apart.
+    source: >-
+      Copper metal, cathode or granules (copper-i-chloride-1 feed:CU) and the copper catalyst make-up of methylchlorosilanes-1 (feed:CUF), by mass.
+    notes: "not checked: no ecoinvent licence"
+  zinc:
+    activity: {name: "market for zinc", reference_product: "zinc", unit: kilogram, location: GLO}
+    open:
+      activity: zinc
+      source: >-
+        The open profile (ADR 0052): the global production-weighted cradle-to-gate GWP of zinc of Nuss and Eckelman 2014 Table S38, 3.1 kg CO2-eq per kg (CC BY 4.0), as fossil CO2, climate change only (lci/open/chemicals-feeds-w7.yaml, #309).
+    source: >-
+      Zinc metal, the raw material of the open zinc salt estimates zinc-chloride and zinc-acetate.
+    notes: "not checked: no ecoinvent licence"
+  butanone:
+    activity: {name: "market for methyl ethyl ketone", reference_product: "methyl ethyl ketone", unit: kilogram, location: GLO}
+    open:
+      activity: butanone-from-1-butene-wacker-oxidation
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate, from 1-butene and oxygen by Wacker oxidation over an ASSUMED 90 % yield (lci/open/chemicals-feeds-w7.yaml, #309). A screening figure; the energy is ASSUMED.
+    source: >-
+      Butanone (MEK) make-up of hydrazine-1 (feed:MEKF), by mass. The dataset names the 2-butanol route; the direct oxidation stands for it.
+    notes: "not checked: no ecoinvent licence"
+  disodium-hydrogen-phosphate:
+    activity: {name: "market for sodium phosphate", reference_product: "sodium phosphate", unit: kilogram, location: GLO}
+    open:
+      activity: disodium-hydrogen-phosphate-from-phosphoric-acid-soda-ash
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate, from phosphoric-acid-1 and soda ash, with the CO2 of the carbonate (lci/open/chemicals-feeds-w7.yaml, #309). A screening figure; the energy is ASSUMED.
+    source: >-
+      Disodium hydrogen phosphate make-up of hydrazine-1 (feed:PHOSF), by mass.
+    notes: "not checked: no ecoinvent licence"
+  2-ethylanthraquinone:
+    activity: {name: "market for 2-ethylanthraquinone", reference_product: "2-ethylanthraquinone", unit: kilogram, location: GLO}
+    open:
+      activity: 2-ethylanthraquinone-from-phthalic-anhydride-ethylbenzene
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate, from phthalic-anhydride-1 and ethylbenzene-1; the acylation and ring-closure reagents are not counted, a lower bound (lci/open/chemicals-feeds-w7.yaml, #309). A screening figure; the energy is ASSUMED.
+    source: >-
+      2-Ethylanthraquinone working-solution make-up of hydrogen-peroxide-1 (feed:MKQ), by mass.
+    notes: "not checked: no ecoinvent licence"
+  sulfur-dioxide:
+    activity: {name: "market for sulfur dioxide, liquid", reference_product: "sulfur dioxide, liquid", unit: kilogram, location: GLO}
+    open:
+      activity: sulfur-dioxide-liquid-from-sulfur-burning
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate, from the sulfur of sulfur-recovery-1 burnt with air, with ASSUMED liquefaction electricity (lci/open/chemicals-feeds-w7.yaml, #309). A screening figure; the energy is ASSUMED.
+    source: >-
+      Liquid sulfur dioxide (iodine-1 and thionyl-chloride-1 feed:SO2), by mass.
+    notes: "not checked: no ecoinvent licence"
+  sodium-sulfate:
+    activity: {name: "market for sodium sulfate, anhydrous", reference_product: "sodium sulfate, anhydrous", unit: kilogram, location: GLO}
+    open:
+      activity: sodium-sulfate-from-sulfuric-acid-and-caustic-soda
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate, from sulfuric acid and caustic soda: an ASSUMED upper bound, as most supply is a by-product (lci/open/chemicals-feeds-w7.yaml, #309). A screening figure; the energy is ASSUMED.
+    source: >-
+      Sodium sulfate saltcake make-up of kraft-pulp-1 (feed:SALT), by mass.
+    notes: "not checked: no ecoinvent licence"
+  sucrose:
+    activity: {name: "market for sugar, from sugarcane", reference_product: "sugar, from sugarcane", unit: kilogram, location: GLO}
+    open:
+      activity: sucrose-cane-sugar-footprint
+      source: >-
+        The open profile (ADR 0052): the global mean climate footprint of cane sugar, 3.2 kg CO2-eq per kg, of Poore and Nemecek 2018 as reproduced by Our World in Data (cited fact, lci/open/chemicals-feeds-w7.yaml, #309), as fossil CO2, climate change only. No agricultural inventory is built; ASSUMED that cane sugar stands for pharmacopoeial sucrose.
+    source: >-
+      Sucrose, pharmacopoeial grade (monoclonal-antibody-1 feed:SUCF), by mass.
+    notes: "not checked: no ecoinvent licence"
+  succinimide:
+    activity: {name: "market for succinimide", reference_product: "succinimide", unit: kilogram, location: GLO}
+    open:
+      activity: succinimide-from-maleic-anhydride-hydrogen-ammonia
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate, from maleic-anhydride-1, hydrogen and ammonia via succinic anhydride (lci/open/chemicals-feeds-w7.yaml, #309). A screening figure; the energy is ASSUMED.
+    source: >-
+      Succinimide (n-bromosuccinimide-1 feed:SUCC), by mass.
+    notes: "not checked: no ecoinvent licence"
+  n-methyldiethanolamine:
+    activity: {name: "market for N-methyldiethanolamine", reference_product: "N-methyldiethanolamine", unit: kilogram, location: GLO}
+    open:
+      activity: n-methyldiethanolamine-from-methylamine-ethylene-oxide
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate, from methylamines-1 monomethylamine and ethylene-oxide-1 ethylene oxide (lci/open/chemicals-feeds-w7.yaml, #309). A screening figure; the energy is ASSUMED.
+    source: >-
+      MDEA solvent make-up of natural-gas-processing-1 (consumable:MDEA, an ASSUMED rule-of-thumb amount), by mass.
+    notes: "not checked: no ecoinvent licence"
+  triethylene-glycol:
+    activity: {name: "market for triethylene glycol", reference_product: "triethylene glycol", unit: kilogram, location: GLO}
+    open:
+      dataset: {path: processes/ethylene-glycol-1/lca/dataset.yaml, product: "product:TEG"}
+      source: >-
+        The open profile (ADR 0052): ethylene-glycol-1's triethylene glycol (98.3 wt% TEG, per kg), pinned because no Atlas market exists; a mass-allocated co-product of the glycol train (#309).
+    source: >-
+      TEG make-up of natural-gas-processing-1 (consumable:TEG, an ASSUMED rule-of-thumb amount), by mass.
+    notes: "not checked: no ecoinvent licence"
+  ammonium-chloride:
+    activity: {name: "market for ammonium chloride", reference_product: "ammonium chloride", unit: kilogram, location: GLO}
+    open:
+      activity: ammonium-chloride-from-ammonia-hydrogen-chloride
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate, from ammonia and hydrochloric acid at stoichiometry (lci/open/chemicals-feeds-w7.yaml, #309). A screening figure; the energy is ASSUMED.
+    source: >-
+      Ammonium chloride (p-toluenesulfonyl-chloride-1 feed:NH4CL), by mass.
+    notes: "not checked: no ecoinvent licence"
+  dimethyl-disulfide:
+    activity: {name: "market for dimethyl disulfide", reference_product: "dimethyl disulfide", unit: kilogram, location: GLO}
+    open:
+      activity: dimethyl-disulfide-from-methanethiol-oxidation
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate, from methanethiol-1 methanethiol oxidised with air (lci/open/chemicals-feeds-w7.yaml, #309). A screening figure; the energy is ASSUMED.
+    source: >-
+      Dimethyl disulfide sulfiding agent of propylene-pdh-1 (consumable:dmds), by mass.
+    notes: "not checked: no ecoinvent licence"
+  p-toluenesulfonic-acid:
+    activity: {name: "market for p-toluenesulfonic acid", reference_product: "p-toluenesulfonic acid", unit: kilogram, location: GLO}
+    open:
+      activity: p-toluenesulfonic-acid-from-toluene-sulfuric-acid
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate, from toluene and sulfuric acid at stoichiometry (lci/open/chemicals-feeds-w7.yaml, #309). A screening figure; the energy is ASSUMED.
+    source: >-
+      p-Toluenesulfonic acid catalyst make-up of thf-1 (feed:PTSAF), by mass.
     notes: "not checked: no ecoinvent licence"
 # Library-level screening proxies, written into the Atlas database itself as ordinary activities
 # (code proxy:<id>) whose inputs link to the background like any other exchange. They exist where
