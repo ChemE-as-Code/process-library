@@ -1,0 +1,71 @@
+# Isopropanol by direct hydration of the propylene of a C3 cut
+
+> **AI-generated research output, not engineering advice.** This design was produced by AI coding
+> agents (Claude Code) under human direction and is checked by automated tools; it has had
+> no independent human review. It is not approved for construction, operation, procurement or
+> safety decisions and comes with no warranty. Check the design maturity and review status in
+> `process.yaml` before relying on any number.
+
+A plant design kept as plain files in git: DEXPI 2.0.1 P&IDs in `pid/`, engineering lists as
+YAML, decisions and progress as Markdown. Edited by people and by coding agents (Claude Code),
+checked by [`cheme-as-code`](https://github.com/ChemE-as-Code/core).
+
+A continuous plant for isopropanol (2-propanol, IPA) from the propylene of a C3 cut and water,
+after the conditions of US 4,760,203: C3H6 + H2O <=> (CH3)2CHOH on a strongly acidic
+ion-exchange resin in four counterflow reactors at 150 degC and 100 bar with about 10 kg of water
+per kg of cut. A high-pressure separator sends the residual gas to the fuel system; the aqueous
+crude heats the reactor water and goes to a crude column that returns the water and takes an
+isopropanol/water mixture just below the azeotrope overhead. An azeotropic column with
+cyclohexane and a decanter dries it to 99.9 wt% isopropanol. The indirect sulfuric-acid
+hydration and the acetone hydrogenation are recorded as alternatives (DESIGN.md D-001).
+
+`cheme process propagate` solves the whole material balance: three design specifications
+(`specs:`, core ADR 0070) set the feeds for 100 kt/a and the entrainer's loss, together with
+three tear streams (ADR 0060), the conversion step of the reactor train and the component
+separators (`recovery:`). Needs cheme-as-code 1.17.0.
+
+Headline numbers and their caveats:
+- 100 kt/a of isopropanol (12.5 t/h, ASSUMED), 99.96 wt% with 0.04 wt% water; 97.2 % of the
+  propylene converted, 99.4 % of it to isopropanol and 0.6 % to diisopropyl ether (US 4,760,203
+  Example 6, ASSUMED to carry over).
+- Per kg of product: 0.706 kg propylene converted (out of 0.793 kg of C3 cut, whose passing
+  propylene and propane go to the fuel system), 0.306 kg demineralised water; 1.310 kWh LP steam,
+  0.0451 kWh MP steam, 1.563 kWh to cooling water, 0.0423 kWh electricity.
+- The two columns take almost all the steam: C-101 7.31 MW, C-301 9.06 MW (the crude column's
+  reflux is 1.3 times its pinch-based minimum, modified UNIFAC); no heat integration of the
+  columns. The feed/effluent exchanger returns 2.14 MW to the reactor water.
+- The columns and the decanter are component splits with ASSUMED shares; there is no column
+  model and no liquid-liquid model (DESIGN.md L-1 to L-4). DWSIM simulates only the cold feed of the reactors (D-011), so the
+  energy balance is a script on thermo packages, not a rigorous simulation.
+- The LCI subdivides the C3 cut: only the converted propylene carries a burden (linked to
+  `propylene-pdh-1`); the passing propylene and the propane are outside the system (D-010).
+
+| path | what |
+|---|---|
+| `plant.yaml` | name, stage, sheets |
+| `process/design-basis.yaml` | capacity, feeds, products, utilities, site |
+| `process/materials.yaml`, `process/flowsheet.yaml`, `process/reactions.yaml` | components, blocks, steps, streams, design specifications, tears and the reactions: the source of the generated BFD and PFD (`process/*.xml`, `cheme process build`) |
+| `equipment/equipment-list.yaml`, `piping/line-list.yaml`, `control/instrument-list.yaml` | lists |
+| `lca/` | the preliminary cradle-to-gate LCI (`lca/lca.yaml`, `lca/mappings.yaml`; the rest written by `cheme assess lca --write`) |
+| `checks/checks.yaml` | engineering-step gates |
+| `DESIGN.md`, `PROGRESS.md`, `STAGES.md` | decisions, change log, stage definitions |
+| `scripts/balance.py` | the column duties, temperatures and powers core does not calculate (D-008) |
+
+## How this repository works
+
+- **This repository holds your plant**: drawings, lists, decisions. It does not hold the tools,
+  which come from [`cheme-as-code`](https://github.com/ChemE-as-Code/core).
+- **Licences.** This folder is part of the ChemE-as-Code process library. Its data and designs are
+  under CC BY 4.0 (`LICENSE-DATA`); its skills and scripts are under AGPL-3.0-or-later (`LICENSE`).
+  It is public (`publication` in `process.yaml`: public, CC-BY-4.0).
+
+## Working here
+
+```sh
+cheme validate                  # after every change
+cheme process build             # BFD and PFD from process/*.yaml
+cheme process streams           # stream table with provenance, block balances
+cheme process propagate --fill  # the feeds, the recycles, the splits and R101's duty
+cheme run scripts/balance.py    # the column duties and temperatures, then propagate again
+cheme assess lca --write        # the preliminary LCI
+```

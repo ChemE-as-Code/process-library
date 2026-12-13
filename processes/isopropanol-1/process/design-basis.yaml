@@ -1,0 +1,63 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Isopropanol by direct hydration of the propylene of a C3 cut over an acidic ion-exchange resin
+# in counterflow, with a crude column and a cyclohexane azeotropic dehydration, issue
+# ChemE-as-Code/process-library#1129 (and #1223). The reactor train follows Deutsche Texaco's US
+# 4 760 203 (DESIGN.md SRC-1); values marked ASSUMED are engineering choices of this concept
+# study, not owner, licensor or vendor data.
+schema: cheme/design_basis/v1
+provenance: specified  # cheme migrate: the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: dry isopropanol from the bottoms of the azeotropic column C-301, cooled to storage
+  product: {value: 300, unit: t/d}                  # 12.5 t/h
+  product_kg_per_h: 12500               # 99.96 wt% isopropanol; 100 kt/a, ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: C3 cut, its propylene converted
+    terminal: PRC
+    source_of_values: "US 4 760 203's C3 cut with 92 mol% propylene (Examples 1 to 4, 6, 7; SRC-1); the share the reactors convert, 97.2 % (Table II Example 6); booked apart from the rest of the cut for the LCI (D-003, D-010); flow solved for 100 kt/a"
+    composition_mol_percent: {propylene: 100}
+    conditions: {pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED liquid from storage, pumped
+  - name: C3 cut, its propylene that passes the reactors
+    terminal: PRU
+    source_of_values: "2.8 % of the cut's propylene, 0.0288 kg per kg converted (D-003, D-004); leaves in the residual gas"
+    composition_mol_percent: {propylene: 100}
+    conditions: {pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED
+  - name: C3 cut, its propane
+    terminal: PRA
+    source_of_values: "8 mol% of the cut, propane (D-003); leaves in the residual gas"
+    composition_mol_percent: {propane: 100}
+    conditions: {pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}   # ASSUMED
+  - name: Demineralised make-up water
+    terminal: DMW
+    source_of_values: "the site's demineralised water; solved so that the reactor feed holds 10 kg of water per kg of C3 cut (US 4 760 203 Examples 1 and 6; ASSUMED the same ratio, D-005); about 3.83 t/h: the water of reaction (3.77 t/h for the isopropanol and the ether) and what the residual gas, the light ends and the product carry (0.06 t/h)"
+    composition_wt: {water: {value: 100, unit: "%", provenance: assumed}}
+  - name: Cyclohexane make-up
+    terminal: CYH
+    source_of_values: "the entrainer's losses in the product and the crude column's bottoms only (50 g/h, ASSUMED trace losses, D-007); the loop's inventory is filled once at start-up and not booked"
+    composition_wt: {cyclohexane: {value: 100, unit: "%", provenance: assumed}}
+products:
+  - name: Isopropanol
+    terminal: IPAP
+    purity: "99.96 wt% isopropanol, 0.04 wt% water, below 1 wppm cyclohexane (C-301's split, ASSUMED, D-007); no commercial specification read"
+  - name: Residual gas
+    terminal: RGAS
+    use: "propane, the unconverted propylene and 79 % of the ether with 25 wt% water vapour (1.2 t/h), to the fuel gas system (D-005, D-010)"
+  - name: Light ends
+    terminal: LTE
+    use: "the ether of the crude with a little isopropanol and water (44 kg/h) to the fuel system (D-006, D-010)"
+utilities:
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 421.1, unit: K, provenance: assumed}, use: "reboilers of C-101 (388 K bottoms) and C-301 (369 K)", note: ASSUMED level}
+  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "trim heater E-102 (water to 408 K)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-008); both condensers and the product cooler"}
+  - {name: Electric power, use: "pumps, mainly the 100 bar feed pumps (electric drives ASSUMED, D-008)"}
+site:
+  location: ASSUMED generic site beside a refinery or steam cracker that supplies the C3 cut and takes the residual gas, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_temperature: {value: 288.15, unit: K}
+assumptions:
+  - "Four resin reactors in counterflow at 150 degC mean (423 K at the effluent) and 100 bar with 10 kg of water per kg of C3 cut, after US 4 760 203 (SRC-1, D-005); the train is one adiabatic conversion step converting 97.2 % of the propylene, 99.4 % of it to isopropanol and 0.6 % to diisopropyl ether (Table II Example 6, D-004)."
+  - "No propylene recycle: the counterflow train converts the propylene almost completely, so the residual gas (all propane, 2.8 % of the propylene) leaves the plant (D-005, D-010)."
+  - "The C3 cut is a two-component surrogate: propylene and propane (92/8 mol%, D-003)."
+  - "V101, C101, C301 and the decanter are component splits with ASSUMED shares; the column duties come from scripts/balance.py on modified UNIFAC (Dortmund) bubble points and liquid heat capacities, C-101 at 1.3 times its minimum reflux, C-301 without reflux beyond the organic phase (D-006 to D-008, L-1, L-2)."
+  - "The crude column's distillate (86 wt% isopropanol, just below the azeotrope) is dehydrated with cyclohexane in C-301 and a decanter: top composition after Chumjam's calculated top product (84.2 wt% cyclohexane), the isopropanol and water splits ASSUMED (D-007)."

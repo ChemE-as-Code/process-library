@@ -1,0 +1,41 @@
+# Reactions of isopropanol-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+# Model basis: conversion specifications, not kinetics. Propylene and water react in a
+# trickle-bed or sump reactor train of strongly acidic sulfonic-acid cation-exchange resin
+# (US 4 760 203, Deutsche Texaco 1987; DESIGN.md SRC-1). R101, the four-reactor train in
+# counterflow, converts 97.2 % of the propylene, of which 99.4 % goes to isopropanol and 0.6 % to
+# diisopropyl ether: Table II, Example 6 (150 degC, 100 bar, 8000 g/h water on 800 g/h of a C3
+# cut with 92 mol% propylene), taken as it stands. HYD and ETH are both keyed on propylene, so
+# that their conversions are the fractions of the propylene fed that end in each product (as
+# cumene-1 does): 0.972 x 0.994 = 0.96617 and 0.972 x 0.006 = 0.00583. Selectivities are on the
+# propylene basis; the ether takes two propylene (0.3 mol of ether per 100 mol converted). Not
+# modelled: n-propanol and isohexenes (below 0.1 % selectivity, SRC-1), the reverse reaction
+# (the conversion is the overall figure of the counterflow train, in which the equilibrium is
+# already included).
+# Heats of reaction on the liquid basis at 298.15 K, kJ/kmol of extent, negative = exothermic:
+# liquid formation enthalpies = the ideal-gas values of process/materials.yaml less thermo
+# 0.6.1's heats of vaporization at 298.15 K (water 43.99, isopropanol 45.77, diisopropyl ether
+# 32.09 kJ/mol), propylene taken as the gas it dissolves from (the enthalpy of solution is
+# neglected, ASSUMED): isopropanol -318.57, water -285.81, ether -351.29, propylene +20.37 kJ/mol.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: HYD
+    title: Hydration of propylene to isopropanol (acidic ion-exchange resin)
+    equation: C3H6 + H2O <=> C3H8O
+    stoichiometry: {C3H6: -1, H2O: -1, IPA: 1}
+    reversible: true
+    phase: mixed
+    catalyst: "strongly acidic sulfonic-acid cation-exchange resin (styrene-divinylbenzene), US 4 760 203"
+    conversion: {key: C3H6, value: 0.96617, provenance: assumed, source: "US 4 760 203 (Deutsche Texaco, 1987), Table II Example 6: 97.2 % propylene conversion at 99.4 % isopropanol selectivity, 0.972 x 0.994; the example's counterflow trickle reactors at 150 degC and 100 bar, taken as the design point (D-004)"}
+    heat_of_reaction: {value: -53130, temperature: 298.15, provenance: calculated, source: "liquid formation enthalpies at 298.15 K from chemicals 1.5.2 ideal-gas values less thermo 0.6.1 heats of vaporization (water, isopropanol), propylene as gas: -318.57 + 285.81 - 20.37 kJ/mol; header, D-008"}
+    sources: ["US 4 760 203 (Deutsche Texaco, 1987) Process for the production of isopropyl alcohol"]
+  - id: ETH
+    title: Formation of diisopropyl ether from propylene and water (side reaction)
+    equation: 2 C3H6 + H2O -> C6H14O
+    stoichiometry: {C3H6: -2, H2O: -1, DIPE: 1}
+    reversible: false
+    phase: mixed
+    catalyst: "the same resin"
+    conversion: {key: C3H6, value: 0.005832, provenance: assumed, source: "US 4 760 203, Table II Example 6: 0.6 % ether selectivity at 97.2 % conversion, 0.972 x 0.006, on the propylene basis (D-004)"}
+    heat_of_reaction: {value: -106217, temperature: 298.15, provenance: calculated, source: "liquid formation enthalpies at 298.15 K: ether -351.29, water -285.81, propylene +20.37 kJ/mol (-351.29 + 285.81 - 2 x 20.37)"}
+    sources: ["US 4 760 203 (Deutsche Texaco, 1987), Tables I and II (ether selectivity 0.5 to 1.5 % in counterflow)"]

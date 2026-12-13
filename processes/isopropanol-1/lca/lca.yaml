@@ -1,0 +1,97 @@
+# Goal and scope of the isopropanol-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of isopropanol from the design case of process/flowsheet.yaml. This
+# study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero, and no values from licensed databases. In the Atlas
+# LCI (scripts/build_lci.py) lca/mappings.yaml links the converted propylene to propylene-pdh-1,
+# both steam levels as heat and the process water to deionised water; the shared
+# lci/mappings.yaml links electricity and cooling water through its proxies.
+#
+# Subdivision of the C3 cut (D-010), as tert-butanol-1 does with its raffinate: the reactors take
+# only part of the cut's propylene; its propane and the propylene that passes the reactors go
+# out in the residual gas. The flowsheet books the one cut as three terminals: the propylene
+# converted (feed:PRC), which carries the burden per kg of propylene, the propylene passing
+# (feed:PRU) and the propane (feed:PRA), which are outside the system like the residual gas
+# they leave in (product:RGAS). Isopropanol is the one product and needs no allocation; the
+# residual gas and the light ends go to the fuel system, cut off at the point of energy
+# recovery without credit (ADR 0054).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of isopropanol (99.96 wt%) made by the direct
+  hydration of the propylene of a C3 cut with water over a strongly acidic ion-exchange resin in
+  four counterflow reactors, with a crude column and an azeotropic dehydration with cyclohexane,
+  at the concept stage: which raw materials, utilities and wastes the plant exchanges per kg of
+  isopropanol, as the foreground for a cradle-to-gate study with the library's propylene and as
+  the producer a consumer of isopropanol links.
+functional_unit: {product: IPAP, amount: 1, unit: kg, source: "1 kg of isopropanol (99.96 wt%, 0.04 wt% water) at the plant gate to storage, stream S24 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Direct hydration of the propylene of a C3 cut (92 mol% propylene, propane as the inert) with 10 kg of water per kg of cut on a strongly acidic ion-exchange resin in four reactors in counterflow at 423 K and 10 000 kPa(a) (US 4 760 203); 97.2 % of the propylene converted, 99.4 % of it to isopropanol, 0.6 % to diisopropyl ether; high-pressure separator with the residual gas to the fuel system, feed/effluent heat recovery, crude column at 150 kPa(a) with the water recycled to the reactors, azeotropic column with cyclohexane and a decanter dehydrating the near-azeotrope to 99.96 wt%; about 100 kt/a in 8000 h; no heat integration of the columns"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:PRC
+    missing: "linked to processes/propylene-pdh-1 (lca/mappings.yaml): the propylene of the C3 cut the reactors convert, by mass, polymer-grade propylene standing for the cut's propylene (D-003, D-010)"
+    source: "flowsheet stream S1, the cut's propylene converted to isopropanol and ether, 0.7061 kg/kg (D-003, D-004, D-010)"
+  - key: feed:PRU
+    free: true
+    source: "flowsheet stream S2: the cut's propylene that passes the reactors, 0.0203 kg/kg; it leaves in the residual gas (S8), outside the system by subdivision (D-010)"
+  - key: feed:PRA
+    free: true
+    source: "flowsheet stream S3: the cut's propane, 0.0662 kg/kg; all of it leaves in the residual gas (S8), outside the system by subdivision (D-010)"
+  - key: feed:DMW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S5, the make-up water, 0.3064 kg/kg: the water of reaction (0.3018 kg/kg) and what leaves with the residual gas, the light ends and the product (D-005)"
+  - key: feed:CYH
+    missing: "linked in the Atlas LCI to the shared generic organic chemical estimate (specialty-organic-additive, lca/mappings.yaml), ASSUMED; connect to: cyclohexane, by mass (no cyclohexane producer in the library)"
+    source: "flowsheet stream S25, the entrainer's make-up, 4.1 mg/kg: the losses in the product and the crude column's bottoms, ASSUMED trace losses (D-007, D-010)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (the 100 bar feed pumps, 0.0418 kWh/kg), P2 and P3, 0.0423 kWh/kg in all (D-008)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q2 (C-101's reboiler) and Q4 (C-301's reboiler), 1.310 kWh/kg (D-008)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy stream Q1 (the water trim heater E-102), 0.0451 kWh/kg (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q3 (C-101's condenser), Q5 (C-301's condenser and the decanter cooler), Q6 (the product cooler) and Q7 (the reactors, 24 kW), 1.563 kWh/kg (D-008)"
+  # --- outputs to the fuel system
+  - key: product:RGAS
+    treatment: {kind: waste, route: "the residual gas (propane, the unconverted propylene, ether and water vapour) burnt in the site's fuel gas system; its heat not credited (D-010)"}
+    missing: "linked in the Atlas LCI to the shared energy-recovery exclusion (lca/mappings.yaml); connect to: combustion of the residual gas in a site boiler, per kg, with the CO2 of its propane, propylene and ether"
+    source: "flowsheet stream S8: 0.0955 kg/kg, 69 wt% propane, 21 wt% propylene, 4 wt% water, 4 wt% ether (D-005, D-010)"
+  - key: product:LTE
+    treatment: {kind: waste, route: "the light ends (ether, isopropanol, water) burnt in the site's fuel system; its heat not credited (D-010)"}
+    missing: "linked in the Atlas LCI to the shared energy-recovery exclusion (lca/mappings.yaml); connect to: combustion of the light ends in a site boiler or the incinerator, per kg"
+    source: "flowsheet stream S13: 0.0035 kg/kg, 30 wt% ether, 48 wt% isopropanol, 22 wt% water (D-006, D-010)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of propylene, propane, isopropanol, ether and cyclohexane from flanges, seals and valves are not estimated at the concept stage (D-010)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The breathing of the isopropanol product tank and of the pressurised C3 cut and cyclohexane storage (blanketed, ASSUMED) is not estimated (D-010)."}
+  - {id: column-vents, method: flare, reason: "The columns' condenser vents and the reactor relief go to the site flare header (ASSUMED); no continuous vent is in the balance and the flare is not estimated (D-009, D-010)."}
+cutoff:
+  - {id: resin-replacement, title: "Acidic ion-exchange resin of the reactors R-101 to R-104", unit: kg, per_year: 58000, reason: "About 165 m3 of resin in the four reactors (110 to 220 m3 at a space velocity of 0.5 to 1 1/h, inside US 4 760 203's 0.2 to 3 1/h, on the train's feed, ASSUMED) at about 0.7 t/m3 moist (ASSUMED), replaced every two years (ASSUMED: no open source read here gives its life): about 58 t/a, 0.58 g per kg of product, 0.007 % of the input mass (7 of 109 000 kg/h); its manufacture and the spent resin's disposal cut off with the amount", source: "D-010; the volume and life ASSUMED"}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.2.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site beside a refinery or steam cracker that supplies the C3 cut, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Sonnet 5.5) for issues #1129 and #1223, unreviewed"
