@@ -135,6 +135,12 @@ co-product, in either build.
   system model") and `datapackage.json` (`system_model.excluded`). Independently of the
   mappings, a cut-off build refuses any negative technosphere amount (an avoided burden), and
   `lci/mappings.yaml` refuses a proxy with a negative input outside `substitution:`.
+- **The library's wastes** ([ADR 0053](adr/0053-wastes-link-by-their-route-to-treatment-or-recovery.md))
+  link by the route their dataset states first: energy and material recovery to the exclusions
+  `energy-recovery` and `material-recovery` (no credit in either build yet), thermal treatment
+  without recovery to `incineration-cNN` or `thermal-oxidation-cNN` at the level of the waste's
+  fossil carbon, a flare to the `flare-gas` utility, landfill to `inert-waste-landfill` or
+  `hazardous-waste-landfill`, effluents to `wastewater`.
 - **ASU-1:** its dataset carries end-of-life steel and aluminium recycling credits (90 %
   recovery, avoided primary metal), as its study models them. The database excludes them under
   cut-off (`cutoff_exclusions.steel-recycling`, `aluminium-recycling`); the substitution variant
