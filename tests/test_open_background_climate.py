@@ -289,6 +289,28 @@ def test_batch_1811_5_carbon_balance_of_the_furnace_activities(gwp) -> None:
     sinter = 0.0453 * 0.8234 * c2co2 + 0.163 * 0.4397
     assert direct("iron-ore-sinter") == pytest.approx(sinter, rel=2e-4)
     assert 1.0 < direct("pig-iron") < 1.6 and 2.5 < direct("ferrosilicon") < 3.5  # IPCC Table 4.1 and 4.5 scale, recalled
+# --- #1811 batch 4: inorganic chemicals, gases, refrigerants and fertilisers ------------------------
+
+
+def test_batch_1811_4_mined_minerals_metal_salts_and_process_co2_by_hand(gwp) -> None:
+    """Closed chains: the quarry-proxy minerals (limestone plus grinding electricity), the elements counted by
+    their content (lithium, boron), and the process CO2 of the stoichiometric reactions (a lower bound where an
+    Atlas dataset input is left out of this test, as SKIPPED says)."""
+    grid = _score("electricity-mv", SITE)
+    lime = _score("limestone", "GLO")
+    assert _score("calcium-carbonate-ground-limestone-filler", "GLO") == pytest.approx(lime + 0.08 * grid, rel=1e-9)
+    assert _score("agricultural-lime-ground-limestone", "GLO") == pytest.approx(lime + 0.02 * grid, rel=1e-9)
+    assert _score("barite-mined-ground", "GLO") == pytest.approx(1.8 * lime + 0.12 * grid, rel=1e-9)
+    assert _score("lithium-carbonate-by-its-lithium", "GLO") == pytest.approx(2 * 6.94 / 73.891 * 7.1, rel=1e-4)
+    assert _score("lithium-hydroxide-by-its-lithium", "GLO") == pytest.approx(6.94 / 23.948 * 7.1, rel=1e-4)
+    assert _score("borax-pentahydrate-by-its-boron", "GLO") == pytest.approx(4 * 10.81 / 291.35 * 1.5, rel=1e-3)
+    # MgCO3 -> MgO + CO2: the carbonate CO2 alone is 44.01 / 40.30 per kg MgO; the chain only adds to it
+    assert _score("magnesium-oxide-magnesite-calcination", "GLO") > 44.01 / 40.30
+    # CaCO3 + 2 HNO3 -> Ca(NO3)2 + CO2 + H2O: 44.01 / 164.09 per kg
+    assert _score("calcium-nitrate-limestone-nitric-acid", "GLO") > 44.01 / 164.09
+    # the refrigerant blend is its two components half and half plus the blending electricity (closed)
+    r410a = 0.5 * _score("difluoromethane-from-dichloromethane-hf", "GLO") + 0.5 * _score("pentafluoroethane-from-tetrachloroethylene-hf", "GLO") + 0.02 * grid
+    assert _score("refrigerant-r410a-blend-r32-r125", "GLO") == pytest.approx(r410a, rel=1e-9)
 
 # --- #1811 batch 6: cement, concrete, glass, ceramics and gypsum products -------------------------
 
