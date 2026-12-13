@@ -20,7 +20,8 @@ reviewed.
 | Electricity | 57.31 kWh per kg of hydrogen (AC): 56.83 to the rectifiers, 0.49 for the balance of plant; at the beginning of life 54.58 (the DOE gives 57.5 on average and 55.2 at the beginning of life, Wang et al. 55.3) |
 | Water | 9.35 kg of demineralised water per kg of hydrogen, from demineralised-water-1 (about 13 kg of raw water with its reject) |
 | Oxygen | 7.99 kg per kg of hydrogen, vented with 3.3 g of hydrogen and water vapour; no buyer at the generic site |
-| Screening carbon footprint | 0.63 kg CO2-eq per kg of hydrogen on onshore wind under a power purchase agreement (IPCC AR5 life cycle median, 11 g CO2eq/kWh); 19.1 on the German and 12.1 on the EU-27 grid of 2025 (Ember). Climate change only; the vented hydrogen (6.3 g/kg) has no factor in the method used and the water is linked only in the Atlas build |
+| Stack replacement | every 40 000 h, per kg of hydrogen: 0.68 mg iridium, 0.57 mg platinum, 0.40 g titanium and 14 mg PFSA membrane (status loadings of 2 mg Ir and 1 mg Pt per cm2, N117), counted as bought with no credit for recovery (D-014) |
+| Screening carbon footprint | 0.63 kg CO2-eq per kg of hydrogen on onshore wind under a power purchase agreement (IPCC AR5 life cycle median, 11 g CO2eq/kWh), 0.65 with the stack metals in the Atlas build (iridium 6 g); 19.1 on the German and 12.1 on the EU-27 grid of 2025 (Ember). Climate change only; the vented hydrogen (6.3 g/kg) has no factor in the method used and the water is linked only in the Atlas build |
 
 ## How it is modelled
 
@@ -31,7 +32,7 @@ water dragged through the membrane and the hydrogen dissolved in it (Henry's law
 vapour in every gas (IAPWS-95), the stack heat, every cooler's duty and the electricity of each
 balance-of-plant item, and compares the result with the sources. Not modelled: part load and
 turndown, start-up, the stacks' degradation over time (the voltage is the lifetime average), the
-stack replacement and the plant's materials. Every decision, source and limit is in
+the plant's materials; the stack replacement is booked as consumables in the LCI (DESIGN.md D-014). Every decision, source and limit is in
 [DESIGN.md](DESIGN.md).
 
 ## Files

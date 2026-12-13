@@ -15,7 +15,7 @@ licence page refused automated access), under which the rest of `lci/` is publis
 ## Nuss and Eckelman 2014
 
 The platinum, rhodium, cobalt oxide, molybdenum trioxide and stainless steel activities of
-`metals-minerals.yaml`, the palladium, silver, nickel, copper, lead, tin, antimony, vanadium, chromium, manganese, cobalt,
+`metals-minerals.yaml`, the palladium, iridium, silver, nickel, copper, lead, tin, antimony, vanadium, chromium, manganese, cobalt,
 titanium and bismuth activities of `consumables-w7.yaml`, the tungsten, boron and lithium activities of
 `feeds-w8c.yaml` (lithium only as the ASSUMED stand-in of caesium), the ferroalloys of `steel-feeds.yaml` and the zinc of
 `chemicals-feeds-w7.yaml` use single figures (Table S38 of the Supporting Information) of:

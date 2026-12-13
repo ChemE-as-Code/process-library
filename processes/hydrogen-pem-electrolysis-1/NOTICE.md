@@ -23,3 +23,15 @@ electrolysis are works of the US government (public domain). The onshore wind li
 is a single value of IPCC AR5 WGIII Annex III, Table A.III.2, used as a cited fact on the library's
 terms for IPCC values (lci/open/NOTICE.md). The formation enthalpy of liquid water is the CODATA
 Key Value (Cox, Wagman, Medvedev, Hemisphere, New York, 1989), used as a fact with its source.
+
+The stack replacement inventory (DESIGN.md D-014) uses facts of the NREL report Badgett et al.
+(2024), NREL/TP-6A20-87625, a work of a US government laboratory (public domain), and the global
+cradle-to-gate climate change figures of iridium, platinum and titanium (single values of Table S38)
+of
+
+> P. Nuss, M. J. Eckelman, "Life cycle assessment of metals: a scientific synthesis", PLOS ONE 9(7),
+> e101298 (2014), https://doi.org/10.1371/journal.pone.0101298
+
+licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: single figures
+carried as one flow of fossil CO2 in the library's open background (lci/open/NOTICE.md); no table
+is reproduced.

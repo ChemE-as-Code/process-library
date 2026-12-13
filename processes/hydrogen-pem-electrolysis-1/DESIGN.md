@@ -7,7 +7,7 @@ this file keeps the reasons.
 
 ## Source register
 
-The sources read for this entry (SRC-1 to SRC-5) and the packages queried for property values
+The sources read for this entry (SRC-1 to SRC-5, SRC-8, SRC-9) and the packages queried for property values
 (SRC-6, SRC-7); facts and numbers are restated in our own words with their locator. No table,
 figure or text is copied.
 
@@ -20,6 +20,8 @@ figure or text is copied.
 | SRC-5 | IPCC (2014) Annex III: Technology-specific cost and performance parameters, in *Climate Change 2014: Mitigation of Climate Change*, WGIII contribution to AR5, Table A.III.2 | cited facts (the library's terms for IPCC single values, lci/open/NOTICE.md) | onshore wind life cycle emissions, median 11 g CO2eq/kWh (7.0-56); the value of lca/factors.yaml and lci/open/electricity-renewable.yaml (D-011) |
 | SRC-6 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (Caleb Bell, MIT) through `cheme chemistry thermo hydrogen oxygen water --fit 250,600`: ideal-gas formation enthalpies (ATcT, `ATCT_G`), standard entropies (CRC), heat capacities fitted to `HEOS_FIT` (H2, O2) and `TRCIG` (H2O) over 250-600 K, critical constants (`HEOS`) | open-source packages; single values, facts only, with their source (library ADR 0037) | process/materials.yaml; every gas enthalpy of scripts/balance.py (D-005) |
 | SRC-7 | Wagner, W.; Pruss, A. (2002) The IAPWS formulation 1995 for water, J. Phys. Chem. Ref. Data 31, 387, as implemented in `chemicals` 1.5.2 (`iapws95_Psat`, `iapws95_rhol_sat`); CODATA Key Values (Cox, Wagman, Medvedev 1989) for the formation enthalpy of liquid water | open formulation; package values (ADR 0037); CODATA single values | the water vapour that saturates every gas, the anode loop's density (D-005, D-007); the heat of reaction of WS and the liquid water's enthalpy |
+| SRC-8 | Badgett, A.; Brauch, J.; Thatte, A.; Rubin, R.; Skangos, C.; Wang, X.; Ahluwalia, R.; Pivovar, B.; Ruth, M. (2024) *Updated Manufactured Cost Analysis for Proton Exchange Membrane Water Electrolyzers*, NREL/TP-6A20-87625 (PDF read 2026-12-13) | US government laboratory report, public domain; facts restated | Table 1 (baseline 1 MW stack): Nafion 117 membrane, iridium anode at 2 mg/cm2, platinum cathode at 1 mg/cm2, platinum-coated sintered titanium anode transport layer, carbon-paper cathode layer, platinum-coated titanium bipolar plates, thermoplastic frames, 300 cells of about 900 cm2; section 2.1.3: bipolar plates of 1.5 mm titanium (the text gives a literature range of 0.1 to 5 mm) with a physical-vapour-deposited platinum film; the platinum film of the transport layer is 0.1 um thick |
+| SRC-9 | Nuss, P.; Eckelman, M.J. (2014) Life cycle assessment of metals: a scientific synthesis, PLOS ONE 9(7): e101298, doi:10.1371/journal.pone.0101298, Supporting Information S1 Table S38 (read 2026-12-13) | CC BY 4.0 (NOTICE.md); single figures restated | global cradle-to-gate climate change of iridium (8 860 kg CO2-eq/kg, 95 % interval 7 000 to 11 200), platinum (12 500) and titanium (8.1), through the shared entries of lci/open (D-014) |
 
 Read but not used for numbers: Commission Delegated Regulation (EU) 2023/1184 is named as the
 context of the electricity decision (D-011) only; its articles were not read in this session.
@@ -242,15 +244,12 @@ model, one product. Inputs: demineralised water (linked to demineralised-water-1
 build; a gap in core's own study, which has no factor for it) and electricity. Outputs: the vented
 oxygen and hydrogen as emissions (the hydrogen as an elementary flow to air, 6.3 g per kg; the
 packaged GWP100 method has no factor for it, so it is a reported gap of the footprint, not 0),
-heat to air free. Excluded and stated: the stacks' replacement (membranes, iridium and platinum
-catalysts, titanium parts every 40 000 h), the ion-exchange resin, the adsorbent and the deoxo
-catalyst, start-up purges, and the plant itself (no construction phase).
+heat to air free, and the stack replacement as consumables (D-014). Excluded and stated: the ion-exchange
+resin, the adsorbent and the deoxo catalyst, start-up purges, and the plant itself (no construction phase).
 
-Result: 0.63 kg CO2-eq per kg of hydrogen on wind (lca/results.md), all from the electricity; 19.1
-on the German and 12.1 on the EU-27 grid of 2025.
-
-Rejected: an estimate of the stack materials (no open inventory of PEM stacks with a clear licence
-read; a later stage).
+Result: 0.63 kg CO2-eq per kg of hydrogen on wind (lca/results.md, the electricity, the only
+exchange with a factor in core's own study), 19.1 on the German and 12.1 on the EU-27 grid of 2025.
+The stack materials add 0.016 kg in the Atlas build (D-014).
 
 ## D-013 Maturity claim (2026-12-13)
 
@@ -258,6 +257,63 @@ Decision: `maturity: concept`, `validation: unreviewed`.
 
 Reason: the stack and the configuration are published status figures, the balance of plant
 assumed efficiencies, no equipment is sized and nothing is reviewed.
+
+## D-014 Stack replacement as consumables (2026-12-13)
+
+Decision: the replacement of the stacks every 40 000 h (SRC-2) is booked as five consumables of
+lca/lca.yaml, each `per_replacement` for all 28 000 cells with `every_years: 5` (40 000 h at
+8000 h/a): the iridium of the anode, the platinum of the cathode and recombination layers, the
+platinum coating of the titanium parts, the titanium of the transport layers and bipolar plates,
+and the PFSA membranes. Per kg of hydrogen the stack life of 40 000 h makes 82.8 t of hydrogen
+(2070.5 kg/h).
+
+What is replaced: the whole stack. SRC-2 costs the replacement at 11 % of the total installed
+capital (about 15 % of the direct capital, as H2A does) and says it "primarily" covers the stack,
+with minor parts; no source read says that only the membrane electrode assemblies are renewed. The
+inventory therefore counts the cell parts of SRC-8's stack that carry the metals and the polymer
+(membrane, catalysts, titanium transport layer and bipolar plate) and leaves out the carbon-paper
+cathode layer, the frames, the end plates and tie rods (not counted, small by mass of metals).
+
+Per cell of 1000 cm2 (28 000 cells; 56.0 kg of iridium per stack life is 0.5 g/kW at 2 A/cm2 and
+1.996 V):
+
+| part | per cell | per stack life (28 000 cells) | per kg of hydrogen | basis |
+|---|---|---|---|---|
+| Ir, anode | 2.0 g | 56.0 kg | 0.676 mg | 2 mg/cm2, SRC-1 Table 1 and SRC-8 Table 1 (status); the oxide and its titania support are not counted (ASSUMED) |
+| Pt, cathode and membrane layer | 1.025 g | 28.7 kg | 0.347 mg | 1 mg/cm2 cathode and 0.025 mg/cm2 recombination layer, SRC-1 Table 1 |
+| Pt, coating of titanium parts | 0.665 g | 18.6 kg | 0.225 mg | 0.1 um film (SRC-8, transport layer) at 21.45 g/cm3 on an ASSUMED 3100 cm2 (transport layer plus both faces of the bipolar plate flow field) |
+| Ti, transport layer and plates | 1.176 kg | 32.9 t | 0.398 g | bipolar plate 1.5 mm (SRC-8) on an ASSUMED 1500 cm2; transport layer an ASSUMED 0.5 mm, 35 % porosity, 1100 cm2 (SRC-1 section 4.1 gives 0.25-3 mm and 20-50 %); 4.51 g/cm3 |
+| PFSA membrane | 42.7 g | 1196 kg | 14.4 mg | N117, 7 mil = 178 um (SRC-1 Section 5, SRC-8); ASSUMED 1200 cm2 and 2.0 g/cm3 dry |
+
+The catalyst loadings are the 2022 status of SRC-1 and SRC-8; the next-generation values (0.4
+mg Ir/cm2, 0.1 mg Pt/cm2, SRC-1 Table 1) would cut the metals by a factor 5 to 10 and are not used,
+as the voltage of D-004 is the status voltage.
+
+Backgrounds (lca/mappings.yaml, lci/mappings.yaml): iridium is a new shared entry on Nuss and
+Eckelman (SRC-9, 8 860 kg CO2-eq/kg, a primary route only), platinum (12 500) and titanium (8.1) the
+existing ones. The metals are counted as bought: no credit for the metal recovered at the end of the
+stack life (cut-off, docs/system-model.md); their disposal goes to material recovery, burden-free. The
+PFSA has no open figure and the library no PTFE or fluoropolymer entry, so it uses a new screening
+proxy `pfsa-membrane` (ADR 0039 conventions, lci/mappings.yaml): the polymer's fluorine
+(67.7 wt% for an equivalent weight of 1100, our own sum) as 0.71 kg of the library's anhydrous
+hydrogen fluoride per kg. It is LOW by an unknown, probably large factor (the chloroform and
+tetrafluoroethylene steps and the polymerisation are not counted), but 10 mg of hydrogen fluoride per kg
+of hydrogen cannot move the result. The spent membrane goes to incineration at level c15 (about 22 wt%
+carbon; the fluoride is not counted).
+
+Result (Atlas build, open background, climate change): iridium 6.0 g, platinum 7.1 g, titanium 3.2 g
+CO2-eq per kg of hydrogen, 16.4 g together with the membrane's few mg: 0.647 against 0.630 kg on wind
+(+2.6 %), 19.17 on the German grid. Core's own study has no factor for these and lists them as gaps
+(gaps.csv), as for the water; its 0.63 is the electricity alone.
+
+Rejected: counting a credit for the recovered iridium and platinum (the library's rule for precious
+metals); only the MEAs (no source); the ionomer of the catalyst layers (about 10 wt% of them, SRC-1
+section 4.1, not quantified); a degradation of the loading with the 2030 targets.
+
+Assumptions: the stack at the status loadings is bought new every 40 000 h, 20 a plant life
+(four replacements; the first stack is the plant's, so the average here counts the stack life's
+share continuously); all areas, thicknesses, porosity and densities marked ASSUMED; the metal values
+of SRC-9 are 2008 production mixes with the secondary share inside the figure.
 
 ## Core limits
 
@@ -275,3 +331,6 @@ assumed efficiencies, no equipment is sized and nothing is reviewed.
   (core needs sourced isotherms); its regeneration energy is the script's estimate (D-008).
 - **L-5** One steady load point: no part load, turndown, start-up or degradation over time (the
   voltage is the lifetime average, D-004).
+- **L-6** The stack materials (D-014) are screening: the transport layer, plate and membrane areas
+  and the transport layer's thickness are ASSUMED, the PFSA is a hydrogen-fluoride proxy, and the
+  catalyst-layer ionomer, frames, end plates and carbon-paper layer are not counted.
