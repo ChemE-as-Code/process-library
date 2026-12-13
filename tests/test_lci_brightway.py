@@ -636,6 +636,16 @@ def test_open_variant_installs_without_a_background_and_follows_the_site(project
 
 # --- the open flow list and its method (ADR 0060) -----------------------------------------------
 
+
+@pytest.fixture
+def own_project():
+    """The tests below install into projects of their own; afterwards the module's project is
+    current again, so the tests after them find its biosphere and method."""
+    before = bd.projects.current
+    yield
+    bd.projects.set_current(before)
+
+
 AR6 = ("ChemE-as-Code", "IPCC AR6", "climate change", "GWP100")
 AR6_20 = ("ChemE-as-Code", "IPCC AR6", "climate change", "GWP20")
 FEDEFL = "fedefl-1.4.0"
@@ -675,7 +685,7 @@ def _ar6(code: str, database: str, method: tuple = AR6) -> float:
     return float(lca.score)
 
 
-def test_open_variant_installs_its_open_flow_list_and_the_ar6_method_without_biosphere3(tmp_path: Path) -> None:
+def test_open_variant_installs_its_open_flow_list_and_the_ar6_method_without_biosphere3(tmp_path: Path, own_project) -> None:
     """In a project without biosphere3, the open variant creates its FEDEFL flows and the IPCC AR6
     GWP methods, and every elementary exchange links to them; the scores are the hand sums."""
     library = _ghg_library(tmp_path)
@@ -727,7 +737,7 @@ def test_open_variant_installs_its_open_flow_list_and_the_ar6_method_without_bio
     assert _ar6("fixture-electrolysis:fixture-electrolysis:product:H2", f"{db}-multifunctional") == pytest.approx(h2, rel=1e-6)
 
 
-def test_open_variant_links_biosphere3_on_request_and_the_ar6_method_agrees(tmp_path: Path) -> None:
+def test_open_variant_links_biosphere3_on_request_and_the_ar6_method_agrees(tmp_path: Path, own_project) -> None:
     """flows="biosphere3": the same open database on biosphere3 (an ecoinvent user's methods apply);
     the AR6 method written for biosphere3 gives the score of the FEDEFL install."""
     library = _ghg_library(tmp_path)
@@ -802,7 +812,7 @@ def test_a_market_route_without_an_atlas_process_takes_its_stand_in_or_is_left_o
     assert build_lci.build(library, tmp_path / "open", "fxr", commit="fixture", background="open").errors == []
     db = "cheme-as-code-atlas-fxr-open"
     _drop(db)
-    result = install(tmp_path / "open" / "lci", location="DE")
+    result = install(tmp_path / "open" / "lci", location="DE", flows="biosphere3")  # scored with the biosphere3 test method (ADR 0060)
     assert result.ok, result.summary()
     assert result.route_stand_ins == [] and result.route_gaps == [
         "market for hydrogen | Hydrogen: route:coal-gasification (0.25 kilogram): unlinked, no Atlas process of the route coal-gasification: fixture: no Atlas process of the route"
