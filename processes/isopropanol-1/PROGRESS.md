@@ -1,0 +1,7 @@
+# Progress
+
+Newest first. One line per change: date, sheet or file, what, why.
+
+| date | where | what | why |
+|---|---|---|---|
+| 2026-12-13 | whole folder | concept entry created: design basis, materials, reactions, flowsheet solved by core with three specs and three tears, balance script, BFD/PFD, equipment list, preliminary cradle-to-gate LCI, DESIGN.md D-001 to D-010, README, benchmarks, tests | issues #1129 and #1223 (isopropanol by direct hydration of propylene) |
