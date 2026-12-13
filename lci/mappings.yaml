@@ -788,6 +788,369 @@ technosphere:
       Landfill of a mineral, non-hazardous solid waste (a treatment activity, production -1):
       chlor-alkali-1's brine filtration sludge (CaCO3, Mg(OH)2, insolubles, entrained brine).
       ASSUMED inert; a sludge with leachable brine may need a residual-material landfill instead.
+# --- chemical feeds (#309, group B) ---
+# Chemicals fed to library processes that had no technosphere entry (an input with no mapping is a
+# gap). Default build: an ecoinvent-style market by name, none checked (no licence, ADR 0017). Open
+# profile (ADR 0052): an Atlas product where the library makes the chemical at a matching basis, else a
+# Tier-0 estimate of lci/open/chemicals-feeds-b.yaml (stoichiometry from library products, ASSUMED energy).
+# An output of any of these chemicals (a purge, a vent, a waste) stays a reported gap: an output never
+# links to a supply (ADR 0042); it needs a treatment entry or a cut-off exclusion in the process's own
+# lca/mappings.yaml. Solutions counted by mass of the solution are proxies (below) reached by
+# `exchanges:` overrides at the end of this file's `proxies:` section.
+  activated-carbon:
+    activity: {name: "market for activated carbon, granular", reference_product: "activated carbon, granular", unit: kilogram, location: GLO}
+    open:
+      activity: activated-carbon-coal-steam-activation
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of a coal-based activated carbon from the supply
+        chain of hard coal, an ASSUMED yield and electricity and the fossil CO2 of the burnt carbon;
+        lci/open/chemicals-feeds-b.yaml (#309). Does not fit completely: wood and coconut carbons,
+        reactivation and the spent-carbon disposal are not covered.
+    source: >-
+      Activated carbon, a consumable of the decolourising and adsorber steps (hydrogen-peroxide-1,
+      iodomethane-1, 4-aminophenol-1, paracetamol-1, pentaerythritol-1, tris-1, tris-hydrochloride-1)
+      and the powdered carbon injected in waste-incineration-1 (feed:AC), counted by mass. ASSUMED that
+      the background's granular carbon stands for the powdered one.
+    notes: "not checked: no ecoinvent licence"
+  carbon-dioxide:
+    activity: {name: "market for carbon dioxide, liquid", reference_product: "carbon dioxide, liquid", unit: kilogram, location: RER}
+    open:
+      activity: carbon-dioxide-ammonia-plant-byproduct-gas
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of the by-product CO2 of an ammonia plant's CO2
+        removal, burden-free in the cut-off model, with an ASSUMED transfer electricity;
+        lci/open/chemicals-feeds-b.yaml (#309). Not the capture-and-liquefaction CO2 of
+        carbon-dioxide-liquid. Does not fit: a CO2 made for the purpose would carry its own burden.
+    source: >-
+      Carbon dioxide gas from an ammonia plant's CO2 removal or merchant CO2, counted by mass (urea-1,
+      npk-fertilizers-1, di-tert-butyl-dicarbonate-1, the raw CO2 of carbon-capture-1's stripper-vent
+      dataset). ASSUMED that the background's liquid CO2 stands for the gas; the entry
+      carbon-dioxide-liquid is the merchant liquid of a capture plant.
+    notes: "not checked: no ecoinvent licence"
+  sodium-hydroxide:
+    activity: {name: "market for sodium hydroxide, without water, in 50% solution state", reference_product: "sodium hydroxide, without water, in 50% solution state", unit: kilogram, location: GLO}
+    open:
+      dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}
+      content: {component: NaOH, fraction: 0.5}
+      source: >-
+        The open profile (ADR 0052): chlor-alkali-1's caustic soda (50 wt-% NaOH, GLO, per kg of
+        solution, a membrane-cell plant), pinned because no Atlas market of sodium hydroxide exists,
+        counted as NaOH without water, the entry's basis: 1 kg of NaOH takes 2 kg of the solution
+        (`content`, ADR 0043, checked against the product's stated composition). Chlorine and hydrogen
+        are the plant's co-products, allocated as the dataset states (#309).
+    source: >-
+      Sodium hydroxide counted as NaOH 100 %, the background's basis (hydrogen-peroxide-1
+      consumable:sodium-hydroxide, 100 % basis); used by the sodium-hydroxide-10, -1-5, -20 and -32
+      proxies, which count the solutions, and by open Tier-0 estimates.
+    notes: "not checked: no ecoinvent licence"
+  sodium-hydroxide-10:
+    proxy: sodium-hydroxide-10
+    source: >-
+      Sodium hydroxide 10 wt-% counted by mass of the solution (cocarboxylase-1 and cyanocobalamin-1
+      feeds, by an `exchanges:` override at the end of the proxies: the slug sodium-hydroxide would
+      count the solution as NaOH 100 %).
+  sodium-hydroxide-1-5:
+    proxy: sodium-hydroxide-1-5
+    source: >-
+      Sodium hydroxide 1.5 wt-% counted by mass of the solution (cocarboxylase-1 and cyanocobalamin-1
+      feeds, by an `exchanges:` override at the end of the proxies: the slug sodium-hydroxide would
+      count the solution as NaOH 100 %).
+  sodium-hydroxide-20:
+    proxy: sodium-hydroxide-20
+    source: >-
+      Sodium hydroxide 20 wt-% counted by mass of the solution (cocarboxylase-1 and cyanocobalamin-1
+      feeds, by an `exchanges:` override at the end of the proxies: the slug sodium-hydroxide would
+      count the solution as NaOH 100 %).
+  sodium-hydroxide-32:
+    proxy: sodium-hydroxide-32
+    source: >-
+      Sodium hydroxide 32 wt-% counted by mass of the solution (cocarboxylase-1 and cyanocobalamin-1
+      feeds, by an `exchanges:` override at the end of the proxies: the slug sodium-hydroxide would
+      count the solution as NaOH 100 %).
+  benzene:
+    activity: {name: "market for benzene", reference_product: "benzene", unit: kilogram, location: RER}
+    open:
+      dataset: {path: processes/btx-1/lca/dataset.yaml, product: "product:BENZENE"}
+      source: >-
+        The open profile (ADR 0052): btx-1's benzene (99.9 mol% benzene, liquid, RER, per kg), the same
+        plant as the toluene entry, pinned because no Atlas market of benzene exists; hda-1 (toluene
+        dealkylation) and styrene-1's by-product benzene are not taken. Fits: grade, unit and boundary
+        (plant gate, no delivery). btx-1 shares its burden by mass among five cuts, benzene's share
+        0.0089 (the dataset's own) (#309).
+    source: >-
+      Fresh benzene (caprolactam-1, cumene-1, ethylbenzene-1, linear-alkylbenzene-1 feeds), counted by
+      mass.
+    notes: "not checked: no ecoinvent licence"
+  triethylamine:
+    activity: {name: "market for triethylamine", reference_product: "triethylamine", unit: kilogram, location: GLO}
+    open:
+      dataset: {path: processes/ethylamines-1/lca/dataset.yaml, product: "product:TEAP"}
+      source: >-
+        The open profile (ADR 0052): ethylamines-1's triethylamine (99.7 mol%, liquid, GLO, per kg),
+        pinned because no Atlas market exists; mono- and diethylamine are the plant's other products,
+        allocated as the dataset states. Fits: grade, unit and boundary (plant gate) (#309).
+    source: >-
+      Triethylamine as a make-up solvent or catalyst (neopentyl-glycol-1, polycarbonate-1, tris-1),
+      counted by mass. ASSUMED that the background has a triethylamine activity; no such name is known
+      to be in it, a curator picks a proxy.
+    notes: "not checked: no ecoinvent licence"
+  phosphorus:
+    activity: {name: "market for phosphorus, white, liquid", reference_product: "phosphorus, white, liquid", unit: kilogram, location: GLO}
+    open:
+      activity: phosphorus-white-electric-furnace
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of white phosphorus by the electric-furnace
+        reduction of phosphate rock with coke, ASSUMED furnace electricity and recovery, the CO of the
+        furnace gas burnt; lci/open/chemicals-feeds-b.yaml (#309). Red phosphorus takes the same figure
+        (its conversion from white phosphorus is not counted).
+    source: >-
+      Phosphorus, white (P4, molten) or red, counted by mass of phosphorus (iodomethane-1 and
+      phosphorus-tribromide-1 feeds). ASSUMED that the background's white phosphorus stands for red
+      phosphorus too.
+    notes: "not checked: no ecoinvent licence"
+  n-hexane:
+    activity: {name: "market for hexane", reference_product: "hexane", unit: kilogram, location: RER}
+    open:
+      activity: n-hexane-from-btx-raffinate
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of a hexane cut of the raffinate of btx-1's
+        aromatics extraction, ASSUMED fractionation energy, mass allocation among the cuts;
+        lci/open/chemicals-feeds-b.yaml (#309). Does not fit completely: the cut is a mix of hexane
+        isomers and the purity of a solvent grade is not modelled.
+    source: >-
+      n-Hexane make-up as a solvent (di-tert-butyl-dicarbonate-1, ibuprofen-1,
+      tert-butyldimethylsilyl-chloride-1), counted by mass. ASSUMED that the background's hexane stands
+      for n-hexane.
+    notes: "not checked: no ecoinvent licence"
+  methanol:
+    activity: {name: "market for methanol", reference_product: "methanol", unit: kilogram, location: GLO}
+    open:
+      dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}
+      source: >-
+        The open profile (ADR 0052): methanol-1's Grade AA methanol (99.95 wt-% CH3OH, natural-gas
+        syngas, GLO, per kg), pinned instead of the Atlas market of methanol, whose shares for coal,
+        coke-oven-gas and other routes are gaps. Fits: grade, unit and boundary (plant gate, no
+        delivery) (#309).
+    source: >-
+      Methanol (grade AA) counted by mass; used by the sodium-methoxide solution proxies and open Tier-0
+      estimates. A methanol input of a dataset has its own link.dataset override where it exists; an
+      OUTPUT of methanol (a purge to the thermal oxidiser) never links to this supply and stays a
+      reported gap.
+    notes: "not checked: no ecoinvent licence"
+  methane:
+    proxy: natural-gas-kg
+    source: >-
+      Methane counted by mass as natural gas (acrylonitrile-1 feed:NG, the support fuel of the oxidiser;
+      ethylene-glycol-1 feed:MET, the ballast make-up): the natural-gas-kg unit proxy converts the mass
+      to the background's volume. ASSUMED that pipeline natural gas stands for methane of the stated
+      purity.
+  triphenylphosphine:
+    activity: {name: "market for triphenylphosphine", reference_product: "triphenylphosphine", unit: kilogram, location: GLO}
+    open:
+      activity: triphenylphosphine-from-pcl3-chlorobenzene-sodium
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate by the sodium route from phosphorus trichloride,
+        chlorobenzene (benzene and chlorine) and sodium made from sodium chloride, ASSUMED electricity
+        and steam heat; lci/open/chemicals-feeds-b.yaml (#309). A screening figure only.
+    source: >-
+      Triphenylphosphine (ibuprofen-1 catalyst, methyltriphenylphosphonium-bromide-1 feed:PPH3), counted
+      by mass. ASSUMED that the background has a triphenylphosphine activity; a curator picks a proxy
+      where it does not.
+    notes: "not checked: no ecoinvent licence"
+  sodium-methoxide:
+    activity: {name: "market for sodium methoxide", reference_product: "sodium methoxide", unit: kilogram, location: GLO}
+    open:
+      activity: sodium-methoxide-sodium-hydroxide-methanol
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of NaOMe 100 % from caustic soda (chlor-alkali-1)
+        and methanol (methanol-1) by reactive distillation, ASSUMED electricity and steam heat;
+        lci/open/chemicals-feeds-b.yaml (#309).
+    source: >-
+      Sodium methoxide counted as NaOMe 100 %; used by the sodium-methoxide-25 and -30 proxies, which
+      count the solutions in methanol. ASSUMED that the background has a sodium methoxide activity.
+    notes: "not checked: no ecoinvent licence"
+  sodium-methoxide-25:
+    proxy: sodium-methoxide-25
+    source: >-
+      Sodium methoxide, 25 wt-% in methanol, counted by mass of the solution (biodiesel-1 feed:CATF), by
+      an `exchanges:` override at the end of the proxies.
+  sodium-methoxide-30:
+    proxy: sodium-methoxide-30
+    source: >-
+      Sodium methoxide, 30 wt-% in methanol, counted by mass of the solution (thiamine-1 feed:NAOMEF),
+      by an `exchanges:` override at the end of the proxies.
+  polyethylene-terephthalate:
+    activity: {name: "market for polyethylene terephthalate, granulate, bottle grade", reference_product: "polyethylene terephthalate, granulate, bottle grade", unit: kilogram, location: RER}
+    open:
+      activity: polyethylene-terephthalate-post-consumer-flake
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of washed post-consumer flake in the cut-off model
+        (the bottles leave burden-free), ASSUMED electricity and steam heat for sorting, washing and
+        drying; lci/open/chemicals-feeds-b.yaml (#309). pet-1's virgin chips are not taken: they are
+        another material.
+    source: >-
+      Washed post-consumer PET bottle flake, the feed of bhet-pet-glycolysis-1 (feed:PETF), counted by
+      mass. DEFAULT build ASSUMED: virgin bottle-grade granulate stands for the flake (conservative: the
+      flake of a cut-off model carries only its sorting and washing; no flake activity is known in the
+      background). The open target is the flake itself.
+    notes: "not checked: no ecoinvent licence"
+  phosphorus-trichloride:
+    activity: {name: "market for phosphorus trichloride", reference_product: "phosphorus trichloride", unit: kilogram, location: GLO}
+    open:
+      activity: phosphorus-trichloride-from-phosphorus-chlorine
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate from white phosphorus (the open estimate) and
+        chlorine (chlor-alkali-1), ASSUMED electricity and steam heat; lci/open/chemicals-feeds-b.yaml
+        (#309).
+    source: >-
+      Phosphorus trichloride (acetyl-chloride-1 feed:PCL3, oxalyl-chloride-1 feed:PCL3F), counted by
+      mass. ASSUMED that the background has a phosphorus trichloride activity.
+    notes: "not checked: no ecoinvent licence"
+  phosphoric-acid:
+    activity: {name: "market for phosphoric acid, industrial grade, without water, in 85% solution state", reference_product: "phosphoric acid, industrial grade, without water, in 85% solution state", unit: kilogram, location: GLO}
+    open:
+      dataset: {path: processes/phosphoric-acid-1/lca/dataset.yaml, product: "product:MGA"}
+      content: {component: H3PO4, fraction: 0.74560403}
+      source: >-
+        The open profile (ADR 0052): phosphoric-acid-1's merchant-grade acid (54 wt-% P2O5, 74.6 wt-%
+        H3PO4, wet process, GLO), pinned because no Atlas market exists, counted as H3PO4 without water:
+        1 kg of H3PO4 takes 1/0.7456 kg of the acid (`content`, ADR 0043). Does not fit completely: a
+        wet-process acid with sulfuric acid and fluorosilicic acid, not the purified grade of a catalyst
+        or a food feed (#309).
+    source: >-
+      Phosphoric acid counted as H3PO4 100 % (ethanol-1 consumable:phosphoric-acid, as 100 % H3PO4); the
+      phosphoric-acid-85 proxy counts the 85 wt-% solution (cocarboxylase-1). ASSUMED that the
+      background's name counts the acid without water.
+    notes: "not checked: no ecoinvent licence"
+  phosphoric-acid-85:
+    proxy: phosphoric-acid-85
+    source: >-
+      Phosphoric acid 85 wt-% counted by mass of the solution (cocarboxylase-1 feed:H3PF) by an
+      `exchanges:` override at the end of the proxies.
+  phosphate-rock-p2o5:
+    activity: {name: "market for phosphate rock, as P2O5, beneficiated, dry", reference_product: "phosphate rock, as P2O5, beneficiated, dry", unit: kilogram, location: GLO}
+    open:
+      activity: phosphate-rock-p2o5-beneficiated
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of beneficiated rock per kg of P2O5 from ASSUMED
+        mining and beneficiation electricity and diesel; lci/open/chemicals-feeds-b.yaml (#309).
+    source: >-
+      Beneficiated phosphate rock counted by its P2O5, the background's basis; the phosphate-rock proxy
+      below counts the rock as it is.
+    notes: "not checked: no ecoinvent licence"
+  phosphate-rock:
+    proxy: phosphate-rock
+    source: >-
+      Phosphate rock counted by mass as it is, 79.1 wt-% fluorapatite, 0.334 kg P2O5 per kg
+      (phosphoric-acid-1 feed:ROCK, npk-fertilizers-1 feed:ROCK): the proxy converts the mass to the
+      background's P2O5.
+  oxygen:
+    activity: {name: "market for oxygen, liquid", reference_product: "oxygen, liquid", unit: kilogram, location: RER}
+    open:
+      dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GOXP"}
+      source: >-
+        The open profile (ADR 0052): the Atlas market of gaseous oxygen at 30 barg and 99.5 mol% in
+        Europe (market:oxygen/gox-30barg-99.5:RER, markets/oxygen.yaml, supplied by asu-1), the grade
+        the consumer states, in kilogram (#309).
+    source: >-
+      Oxygen, gaseous, 99.5 mol% (acetaldehyde-1 feed:OXY, a boundary feed 'e.g. from asu-1'), counted
+      by mass. ASSUMED that the background's liquid oxygen stands for the gas.
+    notes: "not checked: no ecoinvent licence"
+  oxalic-acid:
+    activity: {name: "market for oxalic acid", reference_product: "oxalic acid", unit: kilogram, location: GLO}
+    open:
+      activity: oxalic-acid-sodium-formate-route
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate by the sodium formate route from carbon monoxide,
+        caustic soda and sulfuric acid, ASSUMED electricity and steam heat, sodium sulfate not credited;
+        lci/open/chemicals-feeds-b.yaml (#309). The dihydrate and the oxidation routes are not covered.
+    source: >-
+      Oxalic acid, anhydrous (oxalyl-chloride-1 feed:OXAF; tris-1 pH adjustment), counted by mass.
+      ASSUMED that the background has an oxalic acid activity.
+    notes: "not checked: no ecoinvent licence"
+  n-butanol:
+    activity: {name: "market for 1-butanol", reference_product: "1-butanol", unit: kilogram, location: RER}
+    open:
+      activity: n-butanol-propylene-oxo-synthesis
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate by the oxo route from propylene (ethylene-1's
+        co-product), CO and hydrogen, ASSUMED electricity and steam heat;
+        lci/open/chemicals-feeds-b.yaml (#309).
+    source: >-
+      1-Butanol make-up (thiamine-1 feed:BUF), counted by mass.
+    notes: "not checked: no ecoinvent licence"
+  magnesium:
+    activity: {name: "market for magnesium", reference_product: "magnesium", unit: kilogram, location: GLO}
+    open:
+      activity: magnesium-pidgeon-process
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of the Pidgeon process from dolomite, silicon of
+        silicon-metal-1 and coal heat, ASSUMED electricity and heat, the fossil CO2 of calcination and
+        combustion; lci/open/chemicals-feeds-b.yaml (#309). An order of magnitude only: the retort heat
+        is ASSUMED.
+    source: >-
+      Magnesium turnings for Grignard reagents (methylmagnesium-bromide-1 feed:MG,
+      tert-butyldimethylsilyl-chloride-1 feed:MGF), counted by mass.
+    notes: "not checked: no ecoinvent licence"
+  ethylene:
+    activity: {name: "market for ethylene", reference_product: "ethylene", unit: kilogram, location: GLO}
+    open:
+      dataset: {path: processes/ethylene-1/lca/dataset.yaml, product: "product:ETHYLENE"}
+      source: >-
+        The open profile (ADR 0052): ethylene-1's polymer-grade ethylene (99.95 mol%, ethane steam
+        cracker, GLO, per kg), pinned: the only Atlas market of ethylene is the Chinese one
+        (market:ethylene:CN). Fits: grade, unit and boundary (plant gate); the cracker's co-products
+        carry the mass share the dataset states, ethylene's 0.9156 (#309).
+    source: >-
+      Ethylene, polymer grade (ethylbenzene-1 feed:ethylene), counted by mass.
+    notes: "not checked: no ecoinvent licence"
+  ethyl-acetate:
+    activity: {name: "market for ethyl acetate", reference_product: "ethyl acetate", unit: kilogram, location: GLO}
+    open:
+      activity: ethyl-acetate-acetaldehyde-tishchenko
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate by the Tishchenko reaction of acetaldehyde
+        (acetaldehyde-1), ASSUMED electricity and steam heat; lci/open/chemicals-feeds-b.yaml (#309).
+        The esterification route is not covered.
+    source: >-
+      Ethyl acetate make-up (thiamine-1 feed:EAF, trimethylolpropane-1 feed:ETF), counted by mass.
+    notes: "not checked: no ecoinvent licence"
+  corn-steep-liquor:
+    activity: {name: "market for corn steep liquor", reference_product: "corn steep liquor", unit: kilogram, location: GLO}
+    open:
+      activity: corn-steep-liquor-concentrated-steepwater
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate of the by-product steepwater of corn wet milling,
+        burden-free in the cut-off model, concentrated by evaporation, ASSUMED steam heat and
+        electricity; lci/open/chemicals-feeds-b.yaml (#309).
+    source: >-
+      Corn steep liquor, 50 wt-% water (cyanocobalamin-1, lactic-acid-1 fermentation nutrient), counted
+      by mass. ASSUMED that the background has a corn steep liquor activity.
+    notes: "not checked: no ecoinvent licence"
+  carbon-monoxide:
+    activity: {name: "market for carbon monoxide", reference_product: "carbon monoxide", unit: kilogram, location: GLO}
+    open:
+      activity: carbon-monoxide-natural-gas-steam-reforming
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate by steam reforming of natural gas with a cold box,
+        ASSUMED heat and electricity, shared with the hydrogen by mass; lci/open/chemicals-feeds-b.yaml
+        (#309). co2-electrolysis-bpm-1's CO (a pilot skid) is not taken.
+    source: >-
+      Carbon monoxide, merchant (ibuprofen-1 feed:COF), counted by mass.
+    notes: "not checked: no ecoinvent licence"
+  bromomethane:
+    activity: {name: "market for bromomethane", reference_product: "bromomethane", unit: kilogram, location: GLO}
+    open:
+      activity: bromomethane-methanol-hydrogen-bromide
+      source: >-
+        The open profile (ADR 0052): Tier-0 estimate from methanol (methanol-1) and hydrobromic acid
+        (hydrogen-bromide-1), ASSUMED electricity and steam heat; lci/open/chemicals-feeds-b.yaml
+        (#309).
+    source: >-
+      Liquefied methyl bromide (methylmagnesium-bromide-1 feed:MEBR,
+      methyltriphenylphosphonium-bromide-1 feed:MEBR), counted by mass.
+    notes: "not checked: no ecoinvent licence"
+
 # Library-level screening proxies, written into the Atlas database itself as ordinary activities
 # (code proxy:<id>) whose inputs link to the background like any other exchange. They exist where
 # a dataset counts a flow in a unit ecoinvent has no activity for. Every amount is ASSUMED and
@@ -1167,6 +1530,86 @@ proxies:
       the solvent (methyl isobutyl ketone), the acid catalyst, the heat, utilities, purification
       and transport; so the proxy is low by an unknown amount. Used by acrolein-1
       (consumable:hydroquinone-inhibitor, D-011 there) and acrylic-acid-1 (feed:HQ).
+
+  # --- chemical feeds (#309, group B): solutions and bases ---------------------------------------
+  sodium-hydroxide-10:
+    name: "sodium hydroxide, 10 wt-% in water, per kg of solution (Atlas unit proxy)"
+    reference_product: "sodium hydroxide, 10 wt-%"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: sodium-hydroxide, amount: 0.10, source: "NaOH mass fraction of the solution the feed states (0.10)"}
+    source: >-
+      Converts the solution's mass to the NaOH 100 % of the entry; the dilution water is not counted
+      (screening).
+  sodium-hydroxide-1-5:
+    name: "sodium hydroxide, 1.5 wt-% in water, per kg of solution (Atlas unit proxy)"
+    reference_product: "sodium hydroxide, 1.5 wt-%"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: sodium-hydroxide, amount: 0.015, source: "NaOH mass fraction of the solution the feed states (0.015)"}
+    source: >-
+      Converts the solution's mass to the NaOH 100 % of the entry; the dilution water is not counted
+      (screening).
+  sodium-hydroxide-20:
+    name: "sodium hydroxide, 20 wt-% in water, per kg of solution (Atlas unit proxy)"
+    reference_product: "sodium hydroxide, 20 wt-%"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: sodium-hydroxide, amount: 0.20, source: "NaOH mass fraction of the solution the feed states (0.20)"}
+    source: >-
+      Converts the solution's mass to the NaOH 100 % of the entry; the dilution water is not counted
+      (screening).
+  sodium-hydroxide-32:
+    name: "sodium hydroxide, 32 wt-% in water, per kg of solution (Atlas unit proxy)"
+    reference_product: "sodium hydroxide, 32 wt-%"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: sodium-hydroxide, amount: 0.32, source: "NaOH mass fraction of the solution the feed states (0.32)"}
+    source: >-
+      Converts the solution's mass to the NaOH 100 % of the entry; the dilution water is not counted
+      (screening).
+  sodium-methoxide-25:
+    name: "sodium methoxide, 25 wt-% in methanol, per kg of solution (Atlas unit proxy)"
+    reference_product: "sodium methoxide, 25 wt-% in methanol"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: sodium-methoxide, amount: 0.25, source: "NaOMe mass fraction of the solution the feed states (0.25)"}
+      - {use: methanol, amount: 0.75, source: "methanol mass fraction of the solution (0.75)"}
+    source: >-
+      The solution as NaOMe 100 % and methanol; mixing is not counted.
+  sodium-methoxide-30:
+    name: "sodium methoxide, 30 wt-% in methanol, per kg of solution (Atlas unit proxy)"
+    reference_product: "sodium methoxide, 30 wt-% in methanol"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: sodium-methoxide, amount: 0.30, source: "NaOMe mass fraction of the solution the feed states (0.30)"}
+      - {use: methanol, amount: 0.70, source: "methanol mass fraction of the solution (0.70)"}
+    source: >-
+      The solution as NaOMe 100 % and methanol; mixing is not counted.
+  phosphoric-acid-85:
+    name: "phosphoric acid, 85 wt-% in water, per kg of solution (Atlas unit proxy)"
+    reference_product: "phosphoric acid, 85 wt-%"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: phosphoric-acid, amount: 0.85, source: "H3PO4 mass fraction of the solution the feed states (0.85)"}
+    source: >-
+      Converts the solution's mass to H3PO4 100 %; the dilution water is not counted (screening).
+  phosphate-rock:
+    name: "phosphate rock, as it is, per kg, 0.334 kg P2O5 (Atlas unit proxy)"
+    reference_product: "phosphate rock, by mass"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: phosphate-rock-p2o5, amount: 0.334, source: "P2O5 per kg of rock: 0.7911 x 1.5 x 141.945 / 504.298 = 0.33400 (79.11 wt-% fluorapatite Ca5(PO4)3F of phosphoric-acid-1 and npk-fertilizers-1)"}
+    source: >-
+      Converts rock counted by mass to the background's P2O5 basis.
 
 # Flows the cut-off model leaves out of the producer's system (docs/system-model.md, "Wastes and
 # recyclables"): material sent to recycling leaves burden-free, the recycler carries the
