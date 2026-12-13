@@ -178,3 +178,15 @@ control device by Appendix B.2's method and normalised to the three biosphere3 s
   single figures with the table cited, as for `electricity.yaml`; not re-read against the PDF.
 - DESNZ and DEFRA, UK Government GHG Conversion Factors 2026, well-to-tank of fuel oil (id 11_101_1013_15_1),
   Open Government Licence v3.0, as for the other DESNZ figures above.
+
+## EU BREF documents for cement, lime, glass and ceramics
+
+`cement-concrete.yaml`, `glass.yaml` and `building-products.yaml` (#1811 batch 6) use single figures and ranges
+(and their midpoints) from three Best Available Techniques Reference Documents of the Joint Research Centre: the
+Glass BREF (Scalet et al. 2013, doi:10.2791/70161: Table 4.43 and Section 3.2.3), the Ceramics BREF (Schorcht et
+al. 2007: Tables 1.2 and 1.3) and the Cement, Lime and Magnesium Oxide BREF (Schorcht et al. 2013,
+doi:10.2791/94724: Table 1.3, Table 2.23 and the electricity range of Section 1.4). The documents state that they
+are subject to free re-use under Commission Decision 2011/833/EU, except for third-party parts such as tables and
+data, with acknowledgement of the source and without distortion of the meaning. As with the Iron and Steel BREF
+above, each number is used as a single cited fact in our own form with its table cited next to it; no table is
+copied, and the choice of a midpoint, the splits of fuel and electricity and every ASSUMED value are our own.
