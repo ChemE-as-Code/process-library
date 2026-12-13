@@ -1,0 +1,885 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# n-Butanol and isobutanol by low-pressure rhodium/triphenylphosphine hydroformylation of
+# propylene (gas recycle), vapour-phase hydrogenation of the mixed butyraldehydes and
+# distillation of the alcohols, 100 kt/a of n-butanol (DESIGN.md D-001, D-002). Where the values
+# come from:
+# - the feeds' compositions are the library producers' products or ASSUMED grades (D-003); their
+#   flows are solved by core's design specifications (`specs:`, core ADR 0070) for the n-butanol
+#   rate, the oxo reactor feed's CO and the hydrogenation feed's hydrogen;
+# - the conversion steps take the fractions of process/reactions.yaml (D-004, D-005); the
+#   separators' splits (`recovery:`) and the purges are ASSUMED design specifications inside what
+#   the patents state (D-004, D-005);
+# - the oxo cycle gas (S3) and the hydrogenation cycle gas (S17) are tear streams (core ADR
+#   0060) solved together with the specifications by `cheme process propagate --fill`, which
+#   writes every flow and composition of the oxo and hydrogenation sections but the feeds'
+#   compositions;
+# - the three alcohol columns C-201 to C-203 and the two product coolers are simulated by DWSIM
+#   (`cheme process simulate --fill`, process/simulation.yaml, D-006, D-009): their streams'
+#   states and duties are `calculated` by it;
+# - the oxo and hydrogenation sections' temperatures and pressures are ASSUMED design values
+#   inside the sources' ranges; their adiabatic outlet temperatures, duties and powers come
+#   from scripts/balance.py (D-008, balance-output contract of library ADR 0027), which reads
+#   the propagated streams.
+schema: cheme/process/v1
+kind: flowsheet
+title: n-Butanol and isobutanol by low-pressure Rh/PPh3 hydroformylation, aldehyde hydrogenation and distillation (100 kt/a n-butanol)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 100 kt/a n-butanol in C-201's feed (12.5 t/h in 8000 h), the route of US 4 148 830 A, US 4 247 486 A and US 4 762 817 A (D-002)"
+    default: true
+    capacity: 12.5 t/h n-butanol
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory, not a commercial plant claim"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S3
+    initial: {flow: 52000, unit: kg/h, basis: mole_fraction, composition: {C3H6: 0.18, C3H8: 0.058, CO: 0.12, H2: 0.58, N2: 0.06, NBAL: 0.0015, IBAL: 0.0005}}
+  - stream: S17
+    initial: {flow: 6000, unit: kg/h, basis: mole_fraction, composition: {H2: 0.96, N2: 0.02, C3H6: 0.01, C3H8: 0.01}}
+convergence: {method: wegstein, max_iterations: 300}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 8200}
+    target: {stream: S22, component: NBOL, quantity: annual, value: 100000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 100 kt/a of n-butanol in C-201's feed in 8000 h, ASSUMED normalisation basis; the product carries that less the n-butanol in C-201's overhead and C-203's bottoms"
+  - id: syngas
+    vary: {stream: S2, initial: 6000}
+    target: {stream: S2, component: CO, quantity: ratio, per: {stream: S1, component: C3H6}, basis: mole, value: 0.97}
+    provenance: assumed
+    source: "D-004: 0.96 mol CO in the fresh synthesis gas per mol fresh propylene, ASSUMED: the CO the aldehydes take (0.92 per mol propylene fed, the rest of the propylene goes to propane and the purge) plus the CO lost in the purge; it sets the CO level of the cycle gas near 12 mol% of the reactor feed, 216 kPa, below the 35 psia (241 kPa) SRC-2 prefers"
+  - id: hydrogen
+    vary: {stream: S16, initial: 450}
+    target: {stream: S18, component: H2, quantity: ratio, per: {stream: S18, component: NBAL}, basis: mole, value: 14.3}
+    provenance: assumed
+    source: "D-005: 13 mol hydrogen per mol aldehyde in the hydrogenation feed (SRC-3 example 1), 14.3 per mol n-butanal at the 10 : 1 n/iso ratio"
+
+feeds:
+  - {id: C3, title: "Propylene (chemical grade, propylene-pdh-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: SYN, title: "Synthesis gas H2/CO about 1:1", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: H2F, title: "Hydrogen 99.9 mol% (hydrogen-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: MPS
+    title: MP steam 1500 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1500, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 471.4, provenance: assumed, source: "saturation at 1500 kPa(a) (IAPWS-97), D-008"}
+    ports:
+      - {id: e201, direction: out, kind: energy}
+      - {id: c201, direction: out, kind: energy}
+      - {id: c202, direction: out, kind: energy}
+      - {id: c203, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: k101, direction: out, kind: energy}
+      - {id: k102, direction: out, kind: energy}
+      - {id: pumps, direction: out, kind: energy}
+      - {id: p201, direction: out, kind: energy}
+      - {id: k201, direction: out, kind: energy}
+products:
+  - {id: NBOL, title: n-Butanol to storage, category: product, ports: [{id: in, direction: in}]}
+  - {id: IBOL, title: Isobutanol to storage, category: by_product, ports: [{id: in, direction: in}]}
+  - {id: OFFGAS, title: Purge gases to the site's fuel gas, category: by_product, ports: [{id: in, direction: in}]}
+  - {id: LIGHTS, title: Light ends (unconverted butyraldehydes) to the site's fuel, category: by_product, ports: [{id: in, direction: in}]}
+  - {id: HVY, title: Heavy ends to the site's fuel, category: by_product, ports: [{id: in, direction: in}]}
+  - id: LPSX
+    title: LP steam 300 kPa(a) raised in R-201, exported
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 300, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 406.7, provenance: assumed, source: "saturation at 300 kPa(a) (IAPWS-97), D-008"}
+    ports:
+      - {id: r201, direction: in, kind: energy}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+      min_approach: {value: 5, unit: K, provenance: assumed, source: "D-008: least approach of a water-cooled condenser or cooler, ASSUMED"}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: r102, direction: in, kind: energy}
+      - {id: v101, direction: in, kind: energy}
+      - {id: v201, direction: in, kind: energy}
+      - {id: c201, direction: in, kind: energy}
+      - {id: c202, direction: in, kind: energy}
+      - {id: e202, direction: in, kind: energy}
+      - {id: c203, direction: in, kind: energy}
+      - {id: e203, direction: in, kind: energy}
+
+blocks:
+  - id: OXO
+    title: Low-pressure hydroformylation (Rh/PPh3, gas recycle) and crude degassing
+    class: ReactingChemicals
+    ports:
+      - {id: c3, direction: in}
+      - {id: syn, direction: in}
+      - {id: purge, direction: out}
+      - {id: crude, direction: out}
+      - {id: pw, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: pw3, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+  - id: HYD
+    title: Vapour-phase hydrogenation of the butyraldehydes (Cu/ZnO, hydrogen recycle)
+    class: ReactingChemicals
+    ports:
+      - {id: crude, direction: in}
+      - {id: h2, direction: in}
+      - {id: purge, direction: out}
+      - {id: alc, direction: out}
+      - {id: pw, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: mp, direction: in, kind: energy}
+      - {id: lp, direction: out, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: DIS
+    title: Alcohol distillation (light ends, isobutanol, n-butanol, heavy ends) and product coolers
+    class: Distilling
+    ports:
+      - {id: alc, direction: in}
+      - {id: lights, direction: out}
+      - {id: ibol, direction: out}
+      - {id: nbol, direction: out}
+      - {id: hvy, direction: out}
+      - {id: mp1, direction: in, kind: energy}
+      - {id: mp2, direction: in, kind: energy}
+      - {id: mp3, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: cw4, direction: out, kind: energy}
+      - {id: cw5, direction: out, kind: energy}
+  - id: COL
+    title: Off-gas collection
+    class: Mixing
+    ports:
+      - {id: oxo, direction: in}
+      - {id: hyd, direction: in}
+      - {id: offgas, direction: out}
+
+steps:
+  # ---------------------------------------------------------------- hydroformylation (D-004)
+  - id: M101
+    block: OXO
+    title: Reactor gas feed (propylene, synthesis gas, cycle gas)
+    class: Mixing
+    ports:
+      - {id: c3, direction: in, delegates: c3}
+      - {id: syn, direction: in, delegates: syn}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw3}
+  - id: R101
+    block: OXO
+    title: Hydroformylation reactor (stirred catalyst solution, 1.8 MPa, 368 K, product stripped by the gas)
+    class: ReactingChemicals
+    reactions: [HYN, HYI, HYD]
+    reactor: conversion
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: R102
+    block: OXO
+    title: Heavies formed in R-101 (second conversion step of the same vessel)
+    class: ReactingChemicals
+    reactions: [TISH]
+    reactor: conversion
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: V101
+    block: OXO
+    title: Product condenser and separator (cycle gas, crude aldehyde)
+    class: Separating
+    recovery:
+      outlets:
+        gas: {C3H6: 0.92, C3H8: 0.92, CO: 0.995, H2: 0.998, N2: 0.995, NBAL: 0.02, IBAL: 0.03}
+      provenance: assumed
+      source: "D-004: ASSUMED split at 313 K and 1750 kPa(a); SRC-2 condenses the aldehyde and heavies from the reactor vapour in a condenser and catchpot and recycles the unreacted gas"
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: C101
+    block: OXO
+    title: Crude degasser (flash to 600 kPa(a), dissolved gases to the cycle gas)
+    class: Separating
+    recovery:
+      outlets:
+        gas: {C3H6: 1.0, C3H8: 1.0, CO: 1.0, H2: 1.0, N2: 1.0, NBAL: 0.005, IBAL: 0.01}
+      provenance: assumed
+      source: "D-004: ASSUMED complete release of the dissolved propylene and gases on letdown to 600 kPa(a)"
+    links: [{target: equipment, ref: V-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out, delegates: crude}
+  - id: K102
+    block: OXO
+    title: Degasser gas compressor
+    class: Compressing
+    links: [{target: equipment, ref: K-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+  - id: M102
+    block: OXO
+    title: Cycle-gas mixer (V-101's gas and the compressed degasser gas)
+    class: Mixing
+    ports:
+      - {id: a, direction: in}
+      - {id: b, direction: in}
+      - {id: out, direction: out}
+  - id: X101
+    block: OXO
+    title: Oxo cycle-gas purge
+    class: SplittingMaterial
+    split: {purge: 0.015}
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out, delegates: purge}
+      - {id: out, direction: out}
+  - id: K101
+    block: OXO
+    title: Oxo cycle-gas compressor
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  # ---------------------------------------------------------------- hydrogenation (D-005)
+  - id: P201
+    block: HYD
+    title: Crude pump (degasser liquid up to the hydrogenation pressure)
+    class: Pumping
+    links: [{target: equipment, ref: P-201}]
+    ports:
+      - {id: in, direction: in, delegates: crude}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: M201
+    block: HYD
+    title: Hydrogenation feed (crude aldehyde, fresh hydrogen, hydrogen cycle gas)
+    class: Mixing
+    ports:
+      - {id: ald, direction: in}
+      - {id: h2, direction: in, delegates: h2}
+      - {id: rec, direction: in}
+      - {id: out, direction: out}
+  - id: E201
+    block: HYD
+    title: Feed vaporiser and superheater on MP steam
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: mp, direction: in, kind: energy, delegates: mp}
+  - id: R201
+    block: HYD
+    title: Hydrogenation reactor (boiling-water cooled fixed bed, Cu/ZnO, 398 to 473 K)
+    class: ReactingChemicals
+    reactions: [HGN, HGI]
+    reactor: conversion
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: lp, direction: out, kind: energy, delegates: lp}
+  - id: V201
+    block: HYD
+    title: Product condenser and separator (hydrogen cycle gas, crude alcohol)
+    class: Separating
+    recovery:
+      outlets:
+        gas: {C3H6: 1.0, C3H8: 1.0, CO: 1.0, H2: 1.0, N2: 1.0, NBAL: 0.01, IBAL: 0.02, NBOL: 0.003, IBOL: 0.005}
+      provenance: assumed
+      source: "D-005: ASSUMED split at 313 K and 780 kPa(a); the liquid is let down to 150 kPa(a) free of dissolved gas (ASSUMED)"
+    links: [{target: equipment, ref: V-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out, delegates: alc}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: X201
+    block: HYD
+    title: Hydrogen cycle-gas purge
+    class: SplittingMaterial
+    split: {purge: 0.03}
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out, delegates: purge}
+      - {id: out, direction: out}
+  - id: K201
+    block: HYD
+    title: Hydrogen cycle-gas compressor
+    class: Compressing
+    links: [{target: equipment, ref: K-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+  # ---------------------------------------------------------------- distillation (D-006, D-007)
+  - id: C201
+    block: DIS
+    title: Light-ends column (unconverted butyraldehydes overhead)
+    class: Distilling
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: feed, direction: in, delegates: alc}
+      - {id: top, direction: out, delegates: lights}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: mp1}
+      - {id: cond, direction: out, kind: energy, delegates: cw1}
+  - id: C202
+    block: DIS
+    title: Isobutanol column (isobutanol overhead)
+    class: Distilling
+    links: [{target: equipment, ref: C-202}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: mp2}
+      - {id: cond, direction: out, kind: energy, delegates: cw2}
+  - id: E202
+    block: DIS
+    title: Isobutanol cooler
+    class: Cooling
+    links: [{target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: ibol}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: C203
+    block: DIS
+    title: n-Butanol column (n-butanol overhead, heavy ends below)
+    class: Distilling
+    links: [{target: equipment, ref: C-203}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: hvy}
+      - {id: reb, direction: in, kind: energy, delegates: mp3}
+      - {id: cond, direction: out, kind: energy, delegates: cw4}
+  - id: E203
+    block: DIS
+    title: n-Butanol product cooler
+    class: Cooling
+    links: [{target: equipment, ref: E-203}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: nbol}
+      - {id: cw, direction: out, kind: energy, delegates: cw5}
+  # ---------------------------------------------------------------- collection
+  - id: M501
+    block: COL
+    title: Off-gas collector (oxo and hydrogenation purges to the site's fuel gas)
+    class: Mixing
+    ports:
+      - {id: oxo, direction: in, delegates: oxo}
+      - {id: hyd, direction: in, delegates: hyd}
+      - {id: out, direction: out, delegates: offgas}
+
+streams:
+  - id: S1
+    title: Fresh propylene
+    from: C3.out
+    to: M101.c3
+    template: gas
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 1900, provenance: assumed, source: "D-003: pumped liquid"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {C3H6: 0.995, C3H8: 0.005}, provenance: assumed, source: "D-003: chemical-grade propylene with 0.5 mol% propane, as n-butyraldehyde-1 and 2-ethylhexanol-1 take it from propylene-pdh-1"}
+        flow: {value: 8290.5, provenance: calculated, source: 'cheme process propagate: spec rate (S22 NBOL t/a 100000)', fingerprint: 373b82fa02576e86}
+  - id: S2
+    title: Fresh synthesis gas
+    from: SYN.out
+    to: M101.syn
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 1900, provenance: assumed, source: "D-003: delivered compressed"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {H2: 0.5, CO: 0.49, N2: 0.01}, provenance: assumed, source: "D-003: H2/CO about 1:1, 1 mol% inerts, ASSUMED (as n-butyraldehyde-1 D-003)"}
+        flow: {value: 5824.5, provenance: calculated, source: 'cheme process propagate: spec syngas (S2 CO per S1 C3H6 (mole) 0.97)', fingerprint: 373b82fa02576e86}
+  - id: S3
+    title: Compressed cycle gas
+    from: K101.out
+    to: M101.rec
+    template: gas
+    state:
+      design:
+        temperature: {value: 319.59, provenance: assumed, source: "scripts/balance.py: K-101's discharge, isentropic efficiency 0.75 (D-008)"}
+        pressure: {value: 1850, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 30487.6, provenance: calculated, source: 'cheme process propagate: recycle K101 from S14 (tear, broyden)', fingerprint: c48ef49a381f0a94}
+        composition: {basis: mole_fraction, values: {C3H6: 0.291973, C3H8: 0.231616, CO: 0.0493082, H2: 0.153798, N2: 0.26806, NBAL: 0.00450819, IBAL: 0.000737244, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K101 from S14 (tear, broyden)', fingerprint: c48ef49a381f0a94}
+  - id: S4
+    title: Reactor feed
+    from: M101.out
+    to: R101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 282.41, provenance: assumed, source: "scripts/balance.py: M101's inlets mixed adiabatically, the liquid propylene evaporating (D-008)"}
+        pressure: {value: 1800, provenance: assumed, source: "D-004"}
+        phase: {value: two-phase, provenance: assumed, source: "D-004: gas with the liquid propylene"}
+        flow: {value: 44602.6, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: 2f342dac0a8d6194}
+        composition: {basis: mole_fraction, values: {C3H6: 0.308385, C3H8: 0.144016, CO: 0.154341, H2: 0.22155, N2: 0.168461, NBAL: 0.00279065, IBAL: 0.000456368, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3', fingerprint: 23636d350cc81041}
+  - id: S5
+    title: Reactor contents after hydroformylation
+    from: R101.out
+    to: R102.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 368.15, provenance: assumed, source: "D-004: 95 C, SRC-2's example"}
+        pressure: {value: 1800, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-004: the aldehydes leave as vapour with the gas (SRC-2)"}
+        flow: {value: 44602.6, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4', fingerprint: 44673fa4cbd766a2}
+        composition: {basis: mole_fraction, values: {C3H6: 0.244083, C3H8: 0.193625, CO: 0.0412198, H2: 0.128572, N2: 0.224092, NBAL: 0.152884, IBAL: 0.0155244, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4', fingerprint: 9209e62d2e4d0838}
+  - id: S6
+    title: Reactor effluent (the catalyst solution not counted)
+    from: R102.out
+    to: V101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 368.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 1800, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 44602.6, provenance: calculated, source: 'cheme process propagate: reactor R102 from S5', fingerprint: 3f3af24806732338}
+        composition: {basis: mole_fraction, values: {C3H6: 0.24427, C3H8: 0.193773, CO: 0.0412513, H2: 0.12867, N2: 0.224263, NBAL: 0.151471, IBAL: 0.0155363, NBOL: 0.0, IBOL: 0.0, BUBU: 0.000765005}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S5', fingerprint: f957a10335959a98}
+  - id: S7
+    title: Cycle gas from the condenser
+    from: V101.gas
+    to: M102.a
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-004: condensed with cooling water"}
+        pressure: {value: 1750, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 29097.3, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: 84bbf34d2491c017}
+        composition: {basis: mole_fraction, values: {C3H6: 0.281229, C3H8: 0.223091, CO: 0.0513644, H2: 0.160698, N2: 0.279243, NBAL: 0.00379107, IBAL: 0.000583271, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: 84bbf34d2491c017}
+  - id: S8
+    title: Crude aldehyde with dissolved gases
+    from: V101.liq
+    to: C101.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 1750, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 15505.3, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: 84bbf34d2491c017}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0972678, C3H8: 0.07716, CO: 0.00102664, H2: 0.0012809, N2: 0.00558132, NBAL: 0.738864, IBAL: 0.0750116, NBOL: 0.0, IBOL: 0.0, BUBU: 0.00380779}, provenance: calculated, source: 'cheme process propagate: separator V101 from S6', fingerprint: 84bbf34d2491c017}
+  - id: S9
+    title: Degasser gas
+    from: C101.gas
+    to: K102.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 312.16, provenance: assumed, source: "scripts/balance.py: C-101 adiabatic, its gas and liquid at one temperature (D-008)"}
+        pressure: {value: 600, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 1854.52, provenance: calculated, source: 'cheme process propagate: separator C101 from S8', fingerprint: 3ede43080aafe4c9}
+        composition: {basis: mole_fraction, values: {NBAL: 0.019781, IBAL: 0.00401645, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0, C3H6: 0.520814, C3H8: 0.413148, CO: 0.00549708, H2: 0.00685849, N2: 0.0298848}, provenance: calculated, source: 'cheme process propagate: separator C101 from S8', fingerprint: 3ede43080aafe4c9}
+  - id: S10
+    title: Degassed crude aldehyde
+    from: C101.liq
+    to: P201.in
+    template: liquid
+    state:
+      design:
+        temperature: {value: 312.16, provenance: assumed, source: "scripts/balance.py: C-101 adiabatic, its gas and liquid at one temperature (D-008)"}
+        pressure: {value: 600, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 13650.8, provenance: calculated, source: 'cheme process propagate: separator C101 from S8', fingerprint: 3ede43080aafe4c9}
+        composition: {basis: mole_fraction, values: {NBAL: 0.904002, IBAL: 0.0913157, NBOL: 0.0, IBOL: 0.0, BUBU: 0.00468225, C3H6: 0.0, C3H8: 0.0, CO: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S8', fingerprint: 3ede43080aafe4c9}
+  - id: S11
+    title: Compressed degasser gas
+    from: K102.out
+    to: M102.b
+    template: gas
+    state:
+      design:
+        temperature: {value: 360.91, provenance: assumed, source: "scripts/balance.py: K-102's discharge, isentropic efficiency 0.75 (D-008)"}
+        pressure: {value: 1750, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 1854.52, provenance: calculated, source: 'cheme process propagate: pass-through K102 from S9', fingerprint: 6aa836951983567d}
+        composition: {basis: mole_fraction, values: {NBAL: 0.019781, IBAL: 0.00401645, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0, C3H6: 0.520814, C3H8: 0.413148, CO: 0.00549708, H2: 0.00685849, N2: 0.0298848}, provenance: calculated, source: 'cheme process propagate: pass-through K102 from S9', fingerprint: 6aa836951983567d}
+  - id: S12
+    title: Cycle gas before the purge
+    from: M102.out
+    to: X101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 316.16, provenance: assumed, source: "scripts/balance.py: M102 adiabatic (D-008)"}
+        pressure: {value: 1750, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 30951.8, provenance: calculated, source: 'cheme process propagate: mixer M102 from S7 S11', fingerprint: 58a9c5d9844a7d81}
+        composition: {basis: mole_fraction, values: {C3H6: 0.291974, C3H8: 0.231615, CO: 0.0493073, H2: 0.153798, N2: 0.26806, NBAL: 0.00450821, IBAL: 0.000737246, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S7 S11', fingerprint: 9e9e7a1da76a63f0}
+  - id: S13
+    title: Oxo purge
+    from: X101.purge
+    to: M501.oxo
+    template: gas
+    state:
+      design:
+        temperature: {value: 316.16, provenance: assumed, source: "scripts/balance.py: M102 adiabatic (D-008)"}
+        pressure: {value: 1750, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 464.277, provenance: calculated, source: 'cheme process propagate: splitter X101 from S12', fingerprint: 104495a9bd8a714f}
+        composition: {basis: mole_fraction, values: {C3H6: 0.291974, C3H8: 0.231615, CO: 0.0493073, H2: 0.153798, N2: 0.26806, NBAL: 0.00450821, IBAL: 0.000737246, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S12', fingerprint: 80c6cd32191f4524}
+  - id: S14
+    title: Cycle gas to the compressor
+    from: X101.out
+    to: K101.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 316.16, provenance: assumed, source: "scripts/balance.py: M102 adiabatic (D-008)"}
+        pressure: {value: 1750, provenance: assumed, source: "D-004"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 30487.5, provenance: calculated, source: 'cheme process propagate: splitter X101 from S12 S13', fingerprint: 640b636c300f8a05}
+        composition: {basis: mole_fraction, values: {C3H6: 0.291974, C3H8: 0.231615, CO: 0.0493073, H2: 0.153798, N2: 0.26806, NBAL: 0.00450821, IBAL: 0.000737246, NBOL: 0.0, IBOL: 0.0, BUBU: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S12', fingerprint: 80c6cd32191f4524}
+  - id: S15
+    title: Crude aldehyde to the hydrogenation
+    from: P201.out
+    to: M201.ald
+    template: liquid
+    state:
+      design:
+        temperature: {value: 312.16, provenance: assumed, source: "scripts/balance.py: the pump's work neglected in the stream (D-008)"}
+        pressure: {value: 900, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 13650.8, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S10', fingerprint: 6f6a8974011a377d}
+        composition: {basis: mole_fraction, values: {NBAL: 0.904002, IBAL: 0.0913157, NBOL: 0.0, IBOL: 0.0, BUBU: 0.00468225, C3H6: 0.0, C3H8: 0.0, CO: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S10', fingerprint: 6f6a8974011a377d}
+  - id: S16
+    title: Fresh hydrogen
+    from: H2F.out
+    to: M201.h2
+    template: gas
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 900, provenance: assumed, source: "D-003: delivered compressed"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mole_fraction, values: {H2: 0.999, N2: 0.001}, provenance: assumed, source: "D-003: hydrogen 99.9 mol% from hydrogen-1, the balance counted as inert"}
+        flow: {value: 517.56, provenance: calculated, source: 'cheme process propagate: spec hydrogen (S18 H2 per S18 NBAL (mole) 14.3)', fingerprint: 373b82fa02576e86}
+  - id: S17
+    title: Compressed hydrogen cycle gas
+    from: K201.out
+    to: M201.rec
+    template: gas
+    state:
+      design:
+        temperature: {value: 330.56, provenance: assumed, source: "scripts/balance.py: K-201's discharge, isentropic efficiency 0.75 (D-008)"}
+        pressure: {value: 900, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 4674.39, provenance: calculated, source: 'cheme process propagate: recycle K201 from S24 (tear, broyden)', fingerprint: c48ef49a381f0a94}
+        composition: {basis: mole_fraction, values: {C3H6: 7.48965e-23, C3H8: 0.0, CO: 0.0, H2: 0.995989, N2: 0.00373917, NBAL: 7.53967e-06, IBAL: 1.52335e-06, NBOL: 0.000224582, IBOL: 3.78867e-05, BUBU: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K201 from S24 (tear, broyden)', fingerprint: c48ef49a381f0a94}
+  - id: S18
+    title: Hydrogenation feed
+    from: M201.out
+    to: E201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 323.29, provenance: assumed, source: "scripts/balance.py: M201's inlets mixed adiabatically (D-008)"}
+        pressure: {value: 900, provenance: assumed, source: "D-005"}
+        phase: {value: two-phase, provenance: assumed, source: "D-005: liquid aldehyde with the gas"}
+        flow: {value: 18842.8, provenance: calculated, source: 'cheme process propagate: mixer M201 from S15 S16 S17', fingerprint: 9be6aae70059729b}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0646869, IBAL: 0.00653483, NBOL: 0.0001869, IBOL: 3.15297e-05, BUBU: 0.000335011, C3H6: 6.23297e-23, C3H8: 0.0, CO: 0.0, H2: 0.925017, N2: 0.00320802}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S15 S16 S17', fingerprint: 1f4fdb6759111b57}
+  - id: S19
+    title: Vaporised hydrogenation feed
+    from: E201.out
+    to: R201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 398.15, provenance: assumed, source: "D-005: 125 C inlet, SRC-3 example 1"}
+        pressure: {value: 850, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 18842.8, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S18', fingerprint: 432120def9324473}
+        composition: {basis: mole_fraction, values: {NBAL: 0.0646869, IBAL: 0.00653483, NBOL: 0.0001869, IBOL: 3.15297e-05, BUBU: 0.000335011, C3H6: 6.23297e-23, C3H8: 0.0, CO: 0.0, H2: 0.925017, N2: 0.00320802}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S18', fingerprint: 432120def9324473}
+  - id: S20
+    title: Hydrogenation reactor outlet
+    from: R201.out
+    to: V201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 473.15, provenance: assumed, source: "D-005: 200 C outlet, SRC-3 example 1 (196-201 C)"}
+        pressure: {value: 800, provenance: assumed, source: "D-005: about 0.8 MPa, SRC-3 example 1"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 18842.8, provenance: calculated, source: 'cheme process propagate: reactor R201 from S19', fingerprint: 71c2f75c1943d977}
+        composition: {basis: mole_fraction, values: {C3H6: 6.70579e-23, C3H8: 0.0, CO: 0.0, H2: 0.919329, N2: 0.00345137, NBAL: 0.000695939, IBAL: 7.03055e-05, NBOL: 0.0690991, IBOL: 0.00699417, BUBU: 0.000360424}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S19', fingerprint: 7a0570ebd9e2ab9e}
+  - id: S21
+    title: Hydrogen cycle gas from the condenser
+    from: V201.gas
+    to: X201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: condensed with cooling water"}
+        pressure: {value: 780, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 4818.97, provenance: calculated, source: 'cheme process propagate: separator V201 from S20', fingerprint: 530f3d5ececa3bda}
+        composition: {basis: mole_fraction, values: {C3H6: 7.26497e-23, C3H8: 0.0, CO: 0.0, H2: 0.995989, N2: 0.00373917, NBAL: 7.53971e-06, IBAL: 1.52336e-06, NBOL: 0.000224583, IBOL: 3.7887e-05, BUBU: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S20', fingerprint: 530f3d5ececa3bda}
+  - id: S22
+    title: Crude alcohol to the distillation
+    from: V201.liq
+    to: C201.feed
+    template: liquid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 150, provenance: assumed, source: "D-005: let down to C-201's feed pressure"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 14023.8, provenance: calculated, source: 'cheme process propagate: separator V201 from S20', fingerprint: 530f3d5ececa3bda}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, CO: 0.0, H2: 0.0, N2: 0.0, NBAL: 0.00895136, IBAL: 0.000895154, NBOL: 0.895056, IBOL: 0.0904153, BUBU: 0.0046827}, provenance: calculated, source: 'cheme process propagate: separator V201 from S20', fingerprint: 530f3d5ececa3bda}
+  - id: S23
+    title: Hydrogenation purge
+    from: X201.purge
+    to: M501.hyd
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 780, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 144.569, provenance: calculated, source: 'cheme process propagate: splitter X201 from S21', fingerprint: 4cb1b90df556dc44}
+        composition: {basis: mole_fraction, values: {C3H6: 7.26497e-23, C3H8: 0.0, CO: 0.0, H2: 0.995989, N2: 0.00373917, NBAL: 7.53971e-06, IBAL: 1.52336e-06, NBOL: 0.000224583, IBOL: 3.7887e-05, BUBU: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X201 from S21', fingerprint: 661176525e8e8aaf}
+  - id: S24
+    title: Hydrogen cycle gas to the compressor
+    from: X201.out
+    to: K201.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 780, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 4674.4, provenance: calculated, source: 'cheme process propagate: splitter X201 from S21 S23', fingerprint: 7b3929b40fba5bd9}
+        composition: {basis: mole_fraction, values: {C3H6: 7.26497e-23, C3H8: 0.0, CO: 0.0, H2: 0.995989, N2: 0.00373917, NBAL: 7.53971e-06, IBAL: 1.52336e-06, NBOL: 0.000224583, IBOL: 3.7887e-05, BUBU: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X201 from S21', fingerprint: 661176525e8e8aaf}
+  - id: S25
+    title: Light ends (butyraldehydes)
+    from: C201.top
+    to: LIGHTS.in
+    template: liquid
+    state:
+      design:
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {NBAL: 0.87614, IBAL: 0.0877834, NBOL: 0.0161257, IBOL: 0.02, BUBU: 1.39763e-06, C3H6: 0.0, C3H8: 0.0, CO: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        flow: {value: 138.651, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        pressure: {value: 110.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        temperature: {value: 350.292, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+  - id: S26
+    title: C-201 bottoms (butanols with heavies)
+    from: C201.bot
+    to: C202.feed
+    template: liquid
+    state:
+      design:
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {NBAL: 2.0e-05, IBAL: 2.73887e-07, NBOL: 0.904108, IBOL: 0.0911405, BUBU: 0.00473091, C3H6: 0.0, C3H8: 0.0, CO: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        flow: {value: 13885.2, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        pressure: {value: 125.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        temperature: {value: 396.271, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+  - id: S27
+    title: Isobutanol column overhead
+    from: C202.top
+    to: E202.in
+    template: liquid
+    state:
+      design:
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {NBAL: 0.000225043, IBAL: 3.08182e-06, NBOL: 0.005, IBOL: 0.99477, BUBU: 1.67729e-16, C3H6: 0.0, C3H8: 0.0, CO: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        flow: {value: 1228.49, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        pressure: {value: 100.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        temperature: {value: 380.474, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+  - id: S28
+    title: Isobutanol product
+    from: E202.out
+    to: IBOL.in
+    template: liquid
+    state:
+      design:
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {NBAL: 0.000225043, IBAL: 3.08182e-06, NBOL: 0.005, IBOL: 0.99477, BUBU: 1.67729e-16, C3H6: 0.0, C3H8: 0.0, CO: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        flow: {value: 1228.49, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        pressure: {value: 100.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+  - id: S29
+    title: C-202 bottoms (n-butanol with heavies)
+    from: C202.bot
+    to: C203.feed
+    template: liquid
+    state:
+      design:
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {NBAL: 1.19361e-19, IBAL: 2.28988e-26, NBOL: 0.991807, IBOL: 0.003, BUBU: 0.00519237, C3H6: 0.0, C3H8: 0.0, CO: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        flow: {value: 12656.7, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        pressure: {value: 140.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        temperature: {value: 400.758, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+  - id: S30
+    title: n-Butanol column overhead
+    from: C203.top
+    to: E203.in
+    template: liquid
+    state:
+      design:
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {NBAL: 1.19984e-19, IBAL: 2.30183e-26, NBOL: 0.994896, IBOL: 0.00301526, BUBU: 0.002088, C3H6: 0.0, C3H8: 0.0, CO: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        flow: {value: 12554.2, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        pressure: {value: 100.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        temperature: {value: 390.93, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+  - id: S31
+    title: n-Butanol product
+    from: E203.out
+    to: NBOL.in
+    template: liquid
+    state:
+      design:
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {NBAL: 1.19984e-19, IBAL: 2.30183e-26, NBOL: 0.994896, IBOL: 0.00301526, BUBU: 0.002088, C3H6: 0.0, C3H8: 0.0, CO: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        flow: {value: 12554.2, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        pressure: {value: 100.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+  - id: S32
+    title: Heavy ends
+    from: C203.bot
+    to: HVY.in
+    template: liquid
+    state:
+      design:
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mole_fraction, values: {NBAL: 2.50399e-24, IBAL: 2.78766e-32, NBOL: 0.4, IBOL: 7.68191e-05, BUBU: 0.599911, C3H6: 0.0, C3H8: 0.0, CO: 0.0, H2: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        flow: {value: 102.503, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        pressure: {value: 120.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+        temperature: {value: 408.256, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+  - id: S33
+    title: Purge gases to the fuel gas
+    from: M501.out
+    to: OFFGAS.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 314.04, provenance: assumed, source: "scripts/balance.py: M501's inlets mixed adiabatically (D-008)"}
+        pressure: {value: 780, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 608.846, provenance: calculated, source: 'cheme process propagate: mixer M501 from S13 S23', fingerprint: ec72bfc321eb8b3a}
+        composition: {basis: mole_fraction, values: {C3H6: 0.051372, C3H8: 0.040752, CO: 0.00867547, H2: 0.847808, N2: 0.0502456, NBAL: 0.000799419, IBAL: 0.000130972, NBOL: 0.000185068, IBOL: 3.12209e-05, BUBU: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M501 from S13 S23', fingerprint: 4b28f8ac51e35d3e}
+  # ---------------------------------------------------------------- energy streams
+  - {id: Q1, title: "R-101's cooling (hydroformylation heat, feed warmed to 368 K)", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 4251.8, provenance: assumed, source: "scripts/balance.py: S4 - S5 (D-008)"}}}}
+  - {id: Q2, title: "R-101's heat of the heavies formation", kind: energy, from: R102.cw, to: CW.r102, state: {design: {duty: {value: 28.2, provenance: assumed, source: "scripts/balance.py: the heavies step of R-101 (S5 - S6), D-008"}}}}
+  - {id: Q3, title: "V-101 product condenser", kind: energy, from: V101.cw, to: CW.v101, state: {design: {duty: {value: 2954.4, provenance: assumed, source: "scripts/balance.py: S6 cooled and condensed to S7 and S8 at 313 K (D-008)"}}}}
+  - {id: Q4, title: "E-201 vaporiser and superheater on MP steam", kind: energy, from: MPS.e201, to: E201.mp, state: {design: {duty: {value: 3693.5, provenance: assumed, source: "scripts/balance.py: S18 heated and vaporised to S19 (D-008)"}}}}
+  - {id: Q5, title: "LP steam raised in R-201 from the hydrogenation heat", kind: energy, from: R201.lp, to: LPSX.r201, state: {design: {duty: {value: 1817.2, provenance: assumed, source: "scripts/balance.py: S19 - S20, the reaction heat of the hydrogenation (D-008)"}}}}
+  - {id: Q6, title: "V-201 product condenser", kind: energy, from: V201.cw, to: CW.v201, state: {design: {duty: {value: 6676.1, provenance: assumed, source: "scripts/balance.py: S20 cooled and condensed to S21 and S22 at 313 K (D-008)"}}}}
+  - id: Q7
+    title: "C-201 reboiler"
+    kind: energy
+    from: MPS.c201
+    to: C201.reb
+    state:
+      design:
+        duty: {value: 934.402, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+  - id: Q8
+    title: "C-201 condenser"
+    kind: energy
+    from: C201.cond
+    to: CW.c201
+    state:
+      design:
+        duty: {value: 19.6223, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+  - id: Q9
+    title: "C-202 reboiler"
+    kind: energy
+    from: MPS.c202
+    to: C202.reb
+    state:
+      design:
+        duty: {value: 5152.53, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+  - id: Q10
+    title: "C-202 condenser"
+    kind: energy
+    from: C202.cond
+    to: CW.c202
+    state:
+      design:
+        duty: {value: 5064.85, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+  - id: Q11
+    title: "Isobutanol cooler E-202"
+    kind: energy
+    from: E202.cw
+    to: CW.e202
+    state:
+      design:
+        duty: {value: 71.5561, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+  - id: Q12
+    title: "C-203 reboiler"
+    kind: energy
+    from: MPS.c203
+    to: C203.reb
+    state:
+      design:
+        duty: {value: 2898.68, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+  - id: Q13
+    title: "C-203 condenser"
+    kind: energy
+    from: C203.cond
+    to: CW.c203
+    state:
+      design:
+        duty: {value: 3024.57, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+  - id: Q14
+    title: "n-Butanol cooler E-203"
+    kind: energy
+    from: E203.cw
+    to: CW.e203
+    state:
+      design:
+        duty: {value: 796.135, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 2f0053e51e132a59, origin: simulated}
+  - {id: P1, title: "Oxo cycle-gas compressor K-101", kind: energy, from: POWER.k101, to: K101.pw, state: {design: {duty: {value: 54.3, provenance: assumed, source: "scripts/balance.py: isentropic compression S14 to S3, efficiency 0.75, drive 0.95, ASSUMED (D-008)"}}}}
+  - {id: P2, title: "Degasser gas compressor K-102", kind: energy, from: POWER.k102, to: K102.pw, state: {design: {duty: {value: 49.6, provenance: assumed, source: "scripts/balance.py: isentropic compression S9 to S11, efficiency 0.75, drive 0.95, ASSUMED (D-008)"}}}}
+  - {id: P3, title: "Pumps (propylene, reflux, product and effluent)", kind: energy, from: POWER.pumps, to: M101.pw, state: {design: {duty: {value: 37.2, provenance: assumed, source: "scripts/balance.py: the propylene feed pump from 1000 to 1900 kPa(a) at 506 kg/m3 (thermo 0.6.1), efficiency 0.60 and drive 0.95, and 30 kW for the reflux, product and effluent pumps, ASSUMED (D-008)"}}}}
+  - {id: P4, title: "Crude pump P-201", kind: energy, from: POWER.p201, to: P201.pw, state: {design: {duty: {value: 2.5, provenance: assumed, source: "scripts/balance.py: S10 lifted from 600 to 900 kPa(a) at 790 kg/m3 (ASSUMED), pump efficiency 0.60 and drive 0.95, ASSUMED (D-008)"}}}}
+  - {id: P5, title: "Hydrogen cycle-gas compressor K-201", kind: energy, from: POWER.k201, to: K201.pw, state: {design: {duty: {value: 325.0, provenance: assumed, source: "scripts/balance.py: isentropic compression S24 to S17, efficiency 0.75, drive 0.95, ASSUMED (D-008)"}}}}
+layout: {bfd: {}, pfd: {}}
