@@ -111,6 +111,10 @@ Decision: the reactor vapour is condensed on cooling water to 343 K at 230 kPa(a
 let down to 150 kPa(a) (VLV101) and degassed in a drum (V-101), whose vapour joins the gases of E-101. The gases are
 condensed to 263 K on chilled brine (E-102, 142 kW), the condensate returns to the crude, and the vent gas (460 kg/h,
 24 mol% ethylene, 8.5 mol% HCl, 65 mol% oxygen, 1 mol% EDC) goes to the incinerator (D-010).
+The oxygen is the 0.81 wt% O2 of chlor-alkali-1's cell chlorine (S2, D-003, about 9.3 kmol/h): inert in the
+reactor, it passes the two condensers and leaves almost all in the vent, where it is concentrated as the EDC
+condenses out. No air ingress is modelled. The vent is therefore an ethylene-oxygen mixture well inside the
+flammable range: an open safety item (D-014, D-015), not resolved in this concept.
 
 Reason: SRC-1 11.2.2 and 11.4.1.1.3 (vent condensation down to -20 C in the EDC complex); the 263 K is 10 K above the brine supply
 (ASSUMED). The 150 kPa(a) of the drum is ASSUMED so that the crude is nearly free of the dissolved HCl and ethylene before the column.
@@ -225,6 +229,9 @@ range before the incinerator (not analysed: a flammability check of the vent and
 
 ## D-015 Open items
 
+- Open safety item, before any further use of the design: the vent S13 (65 mol% O2 from the chlorine's oxygen, 24 mol% ethylene, D-006) is
+  flammable as modelled. Needed: a flammability analysis of the vent train (E-101 to E-102 and the line to X-501), and a design that keeps it
+  out of the flammable range (inert-gas dilution, liquefied or oxygen-stripped chlorine, or a vent oxidiser of its own), with its effect on the inventory.
 - Stage 2 (basic engineering): the light-ends column and stripping of the dissolved gases, a rigorous heavy-ends column, a vent flammability study, the loop reactor's circulation, the FeCl3 make-up and its sludge, the P&IDs.
 - Use the reactor's steam for the reboiler (D-009), which removes the imported LP steam; the exported steam then falls to about 19 MW.
 - An open source for the per-t consumptions of a merchant EDC plant, to replace the `no_open_reference` of the benchmarks.
