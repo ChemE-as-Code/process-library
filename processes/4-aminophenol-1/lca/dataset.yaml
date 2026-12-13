@@ -332,13 +332,9 @@ exchanges:
   amount: 0.0232532
   unit: kg
   provenance: calculated
-  link:
-    source: flowsheet stream S8 (D-006)
-    missing: 'not mapped yet (D-012): the excess hydrogen (0.18 g per kg) purged with nitrogen to the
-      vent stack, an emission of hydrogen to air'
   streams:
   - S8
-  source: flowsheet stream S8 (D-006)
+  source: 'released to the environment: counted by its emission:* exchanges'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -454,6 +450,151 @@ exchanges:
     kind: cold
     temperature: 5.0
     source: utility of CHW in process/flowsheet.yaml
+- key: emission:AN
+  title: AN to the environment
+  type: emission
+  amount: 0.0
+  unit: kg
+  provenance: calculated
+  link:
+    source: the vent S8, flowsheet
+    missing: 'not a flow: 0 kg in the vent S8, whose stream template lists every component of the plant
+      (declared zero)'
+  cas: 62-53-3
+  streams:
+  - S8
+  source: the vent S8, flowsheet
+  pedigree:
+    scores: [3, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (calculated, design maturity concept)
+  basic_uncertainty: 1.5
+  composition:
+    fractions:
+      AN: 1.0
+    formulas:
+      AN: C6H7N
+    source: stream table (S8)
+- key: emission:H2
+  title: H2 to the environment
+  type: emission
+  amount: 0.0232532
+  unit: kg
+  provenance: calculated
+  link:
+    elementary: {}
+    source: the excess hydrogen of R-101's purge, vented unburnt through the vent stack (flowsheet stream
+      S8, D-006, D-012)
+  cas: 1333-74-0
+  streams:
+  - S8
+  source: the excess hydrogen of R-101's purge, vented unburnt through the vent stack (flowsheet stream
+    S8, D-006, D-012)
+  pedigree:
+    scores: [3, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (calculated, design maturity concept)
+  basic_uncertainty: 1.5
+  composition:
+    fractions:
+      H2: 1.0
+    formulas:
+      H2: H2
+    source: stream table (S8)
+- key: emission:H2O
+  title: H2O to the environment
+  type: emission
+  amount: 0.0
+  unit: kg
+  provenance: calculated
+  link:
+    source: the vent S8, flowsheet
+    missing: 'not a flow: 0 kg in the vent S8, whose stream template lists every component of the plant
+      (declared zero)'
+  cas: 7732-18-5
+  streams:
+  - S8
+  source: the vent S8, flowsheet
+  pedigree:
+    scores: [3, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (calculated, design maturity concept)
+  basic_uncertainty: 1.5
+  composition:
+    fractions:
+      H2O: 1.0
+    formulas:
+      H2O: H2O
+    source: stream table (S8)
+- key: emission:H2SO4
+  title: H2SO4 to the environment
+  type: emission
+  amount: 0.0
+  unit: kg
+  provenance: calculated
+  link:
+    source: the vent S8, flowsheet
+    missing: 'not a flow: 0 kg in the vent S8, whose stream template lists every component of the plant
+      (declared zero)'
+  cas: 7664-93-9
+  streams:
+  - S8
+  source: the vent S8, flowsheet
+  pedigree:
+    scores: [3, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (calculated, design maturity concept)
+  basic_uncertainty: 1.5
+  composition:
+    fractions:
+      H2SO4: 1.0
+    formulas:
+      H2SO4: H2SO4
+    source: stream table (S8)
+- key: emission:NB
+  title: NB to the environment
+  type: emission
+  amount: 0.0
+  unit: kg
+  provenance: calculated
+  link:
+    source: the vent S8, flowsheet
+    missing: 'not a flow: 0 kg in the vent S8, whose stream template lists every component of the plant
+      (declared zero)'
+  cas: 98-95-3
+  streams:
+  - S8
+  source: the vent S8, flowsheet
+  pedigree:
+    scores: [3, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (calculated, design maturity concept)
+  basic_uncertainty: 1.5
+  composition:
+    fractions:
+      NB: 1.0
+    formulas:
+      NB: C6H5NO2
+    source: stream table (S8)
+- key: emission:PAP
+  title: PAP to the environment
+  type: emission
+  amount: 0.0
+  unit: kg
+  provenance: calculated
+  link:
+    source: the vent S8, flowsheet
+    missing: 'not a flow: 0 kg in the vent S8, whose stream template lists every component of the plant
+      (declared zero)'
+  cas: 123-30-8
+  streams:
+  - S8
+  source: the vent S8, flowsheet
+  pedigree:
+    scores: [3, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (calculated, design maturity concept)
+  basic_uncertainty: 1.5
+  composition:
+    fractions:
+      PAP: 1.0
+    formulas:
+      PAP: C6H7NO
+    source: stream table (S8)
 - key: consumable:activated-carbon
   title: Activated carbon for the decolourisation of the hot liquor in R-103
   type: input
@@ -572,7 +713,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:24ed708631799fd8f063fc9cea6ed005af425c96ca1d49af849be96323f008d8
-    lca/lca.yaml: sha256:6995315cad121be2c3b939f51eb2942e1f7ffbb8f2fee0c3f7cfa24e2c257809
+    lca/lca.yaml: sha256:a25a7aa625f2fef65987bfc0435486b4aeea7e79e825adc7f4479ac77b4689a0
     process.yaml: sha256:3e48cef8cc951825e1aaeeaed7f69aaddc393c8181f97000286d8750428eb73f
     process/flowsheet.yaml: sha256:9da6e612eb7ee2d69b71c4f6807ad3ba33a18f2cb6733d8676ae649d45650ad1
     process/materials.yaml: sha256:980d08a3811ac5f419f45de8a68d9f7cc062a641b11c5e0298f810577b1078ee

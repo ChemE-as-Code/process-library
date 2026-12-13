@@ -1,6 +1,9 @@
 # 0053. An elementary flow is found by the exchange's compartment and CAS number, or named per exchange
 
 - **Status:** Proposed, 2026-12-13
+- **Amended by:** [ADR 0055](0055-emissions-without-a-flow-of-their-own-count-as-nmvoc-products-or-size-classes.md),
+  2026-12-13: a species without a flow of its own, and dust without a stated size, are mapped by its
+  rules (NMVOC, products in air or element, AP-42 size split) instead of staying gaps
 - **Deciders:** the owner, as the library's maintainer (drafted by an agent session for #309 and
   #1790)
 - **Scope:** the LCI pipeline: `scripts/build_lci.py` (`Linker.elementary`, `Linker.resolve`,

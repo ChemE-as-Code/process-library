@@ -103,7 +103,7 @@ caustic goes to treatment outside the boundary. H2S, red oil and dissolved hydro
 modelled. NaOH comes from the library's chlor-alkali-1 (boundary feed).
 The 3:1 ratio has no source: it is an ASSUMED excess (one third of the NaOH leaves unused), and
 the feed CO2 (0.2 mol%, D-003) is ASSUMED too. Together they set about 9 kg NaOH and 95 kg spent
-caustic per t ethylene with mass allocation (lca/results.md; 10 kg and 104 kg unallocated), so both LCI exchanges (feed:CAUSTIC, product:SPENTCAUSTIC) are flagged
+caustic per t ethylene with mass allocation (10 kg and 104 kg unallocated; 8.3 kg and 86 kg with the exergy allocation of D-020, lca/inventory.csv), so both LCI exchanges (feed:CAUSTIC, product:SPENTCAUSTIC) are flagged
 in `lca/lca.yaml` as upper-bound assumptions (review #9).
 
 ## D-010 Separation sequence and splits (ASSUMED)
@@ -154,8 +154,8 @@ whose overhead is 67 mol% ethylene near its critical point; ethylene for the C2 
 Upper bound (review 2026-10-28-pfd-lci-review#2): the refrigeration shaft power (Q402,
 78.3 MW, about twice the CGC's 40.6 MW, whereas the CGC is normally the largest machine of an
 ethane cracker) is therefore a conservative upper estimate, and so is feed:POWER
-(0.87 kWh/kg ethylene with mass allocation, 91.6 %; 0.95 kWh/kg unallocated, i.e. the 3.42 GJ/t
-of D-018). Crediting the T401/T502 reboilers and using mixture latent heats waits for
+(0.87 kWh/kg ethylene with mass allocation, 91.6 %, 0.79 kWh/kg with the exergy allocation of
+D-020, 82.6 %; 0.95 kWh/kg unallocated, i.e. the 3.42 GJ/t of D-018). Crediting the T401/T502 reboilers and using mixture latent heats waits for
 the qualified property package (D-012).
 
 ## D-015 Machine drives in the inventory
@@ -164,13 +164,14 @@ The CGC (40.6 MW) and refrigeration compressors (78.3 MW) are shown as electric 
 cracker drives them with SHP steam turbines, which would net most of the export against the
 power. Keeping both gross exchanges makes the inventory transparent; the netting is a later
 design choice.
-Consequence for the LCI (review #3): the SHP export carries no burden. It is outside the mass
+Consequence for the LCI (review #3, until D-020): the SHP export carried no burden. It is outside the mass
 allocation, while the fuel that preheats and superheats it (convection duty Q102, 196 MW, about
-32 % of the 611 MW fired) and that fuel's CO2 are allocated to the hydrocarbon products, and
-the compressors are charged again as grid power. The CO2 and power per kg ethylene are
+32 % of the 611 MW fired) and that fuel's CO2 were allocated to the hydrocarbon products, and
+the compressors are charged again as grid power. Since D-020 the steam is a co-product of the
+exergy allocation and takes its share (10.3 %). The CO2 and power per kg ethylene are
 therefore both gross. This is stated next to the CO2 figure in `process.yaml` and in the
-allocation `source:` of `lca/lca.yaml`. Open before the allocation is decided: a scenario that
-nets HPS against POWER (steam-turbine drives) or credits the export by substitution.
+allocation `source:` of `lca/lca.yaml`. Still open as scenarios: netting HPS against POWER
+(steam-turbine drives) or crediting the export by substitution.
 
 ## D-016 Preliminary gate-to-gate LCI
 Functional unit 1 kg polymer-grade ethylene at the gate. Every foreground exchange comes from
@@ -179,8 +180,9 @@ left unmapped (`missing:` names the activity to link: ethane from NGL fractionat
 electricity HV, site MP/LP steam from utility-steam-ng-boiler, cooling water from
 utility-cooling-tower, NaOH from chlor-alkali-1, wastewater treatment from utility-wwtp).
 These are gaps, not zeros (ADR 0022). Mass allocation over ethylene, propylene, crude C4 and
-pyrolysis gasoline is proposed (ethylene share 91.6 %). `lca/inventory.csv` is per functional
-unit with the mass allocation applied to the inputs and emissions, while the co-products are
+pyrolysis gasoline was proposed (ethylene share 91.6 %); D-020 replaced it with an exergy
+allocation that includes the exported steam (ethylene share 82.6 %). `lca/inventory.csv` is per functional
+unit with the allocation applied to the inputs and emissions, while the co-products are
 listed unallocated; `lca/dataset.yaml` (per hour) is the unallocated dataset (corrected after
 review #1). `lca/mappings.yaml` holds the overrides for the library's Atlas build: the steam
 bought in (MPS, LPS), counted as heat in kWh, uses the library's `steam-heat` entry instead of
@@ -191,10 +193,11 @@ the mass-based `steam` slug (as hda-1 and nitric-acid-1 do), and since the mappi
 times the MPS and LPS the plant buys; corrected 2026-11-19, as acrylonitrile-1 did). Its steam
 row under `chemistry.outputs` in process.yaml has no `inventory_key` either, on purpose: with one,
 the Atlas build gives product:HPS the registry slug `steam`, which is counted by mass (kg), and
-refuses the kWh exchange (as formaldehyde-1 found). It stays a
-reported gap in the Atlas build until the netting or crediting of D-015 is decided. Mass allocation departs from the library's WBCSD price-ratio
-hierarchy because no co-product prices are set at concept stage. The departure is stated as
-`allocation.deviation` in `lca/lca.yaml`, to be re-tested once prices exist. The zero flue-gas
+refuses the kWh exchange (as formaldehyde-1 found). It was a
+reported gap in the Atlas build until D-020 made it a co-product of the allocation. Mass allocation departed from the library's WBCSD price-ratio
+hierarchy because no co-product prices are set at concept stage (stated as
+`allocation.deviation`); the exergy allocation of D-020 is the library's own rule for exported
+steam (ADR 0056) and needs no deviation. The zero flue-gas
 C2H4 and C2H6 are elementary emissions to air, not `free`. An unburnt hydrocarbon is not
 burden-free, and the library's pass-through list does not hold them. At zero amount they are
 reported gaps without a GWP factor.
@@ -224,7 +227,8 @@ SO2 from sulphur doping, non-routine flaring, effluent loads. Each is declared i
   including steam and refrigeration, ours is shaft power only, and the refrigeration part is
   an upper estimate (D-014).
 - Furnace CO2 0.472 kg/kg ethylene unallocated; 0.433 kg/kg ethylene with mass allocation
-  (91.6 %). Both include the fuel for the exported SHP steam (D-015).
+  (91.6 %), 0.390 kg/kg with the exergy allocation of D-020 (82.6 %), which gives the exported
+  SHP steam its share of the fuel (D-015).
 
 ## D-019 Casing loss as its own stream; convection duty from core's model (2026-11-12)
 Context: since core 1.9.0 (its ADR 0059) a conversion step's model gives the duty of its heat
@@ -249,12 +253,34 @@ Rejected: taking the model's 204 845 kW (it would export the casing loss as stea
 than the convection section raises); dropping the casing loss (the natural-gas make-up that
 closes the firebox would then be overstated against the steam).
 
+## D-020 Exergy allocation including the exported SHP steam (2026-12-13)
+Context: the library's system model treats exported steam as a co-product, allocated by energy
+or exergy and never credited (docs/system-model.md section 2). Library ADR 0056 settles it as
+exergy, so the 337 MW SHP export no longer leaves without a burden (D-015, D-016).
+Decision: `lca/lca.yaml` allocates by exergy over ETHYLENE, PROPYLENE, CRUDEC4, PYGAS and HPS.
+The steam's exergy per kWh is core's Carnot factor of its carrier (520 C), an upper bound for
+superheated steam: by IAPWS-97 the heat taken up from boiler feed water carries about 0.47 kWh
+of exergy per kWh, not 0.62, so the steam's share would be about 8 % (ADR 0056; the fix, a
+mean-temperature exergy in core, is proposed there). Each hydrocarbon
+product's standard chemical exergy (kJ/kg) is computed from its stream composition: the
+ideal-gas formation enthalpy and absolute entropy of each component (the chemicals package
+1.5.2) with the element exergies of Szargut, Morris and Steward (1988, reference environment
+model II, 298.15 K), gas-phase basis, mixing and condensation terms neglected (about 1 %).
+Ethylene 48 524, propylene 47 581, crude C4 46 537, pyrolysis gasoline 42 246 (taken as
+benzene). Shares: ethylene 82.6 %, propylene 2.1 %, crude C4 2.8 %, pyrolysis gasoline 2.2 %,
+SHP steam 10.3 %. Per kg ethylene: CO2 0.390 kg, power 0.79 kWh (lca/results.md).
+The library build (lci/mappings.yaml) uses the same method (rule physical-exergy); the steam has
+no `inventory_key`, so it does not become an Atlas supplier of `steam` to other plants.
+Rejected: energy allocation (it weighs 1 kWh of heat as 1 kWh of chemical energy and would give
+the steam 16 %); keeping the steam outside the allocation (a burden-free export, against the
+system model); a substitution credit (the library's cut-off model gives none).
+
 ## Open inputs and next stage
 Sourced feed specification and capacity; sourced hydrogenation selectivities; a coke make and
 decoking schedule; quench and dilution steam heat integration; drive choice (D-015); a
 qualified property package for columns and the energy balance. Next stage: basic
 engineering of the separation train with simulated columns once core's property-package qualification allows. Before that:
-link the LCI backgrounds (library processes first) and decide the allocation.
+link the LCI backgrounds (library processes first).
 No stage sign-off (review #10): this case study is not taken to a concept sign-off in this
 issue. The concept gate `layout-plot-plan` (and the basic and detail gates for P&IDs, layout,
 lifting, MTO and datasheets) fail on purpose because the plot plan, P&IDs and layout are outside

@@ -40,7 +40,8 @@ Headline numbers and their caveats:
   water chiller sized on this design's water rate.
 - Co-products per kg: HCN 0.036 kg, acetonitrile 0.039 kg, quench liquor 0.24 kg (about 28 wt%
   ammonium sulfate). Fossil CO2 0.46 kg/kg (reactor and oxidiser). The preliminary LCI allocates
-  by mass (93.0 % to acrylonitrile, D-011).
+  by exergy over the nitriles and the exported HP steam (78.0 % to acrylonitrile, 17.2 % to the
+  steam, D-011).
 - Hazards: acrylonitrile and HCN are toxic and flammable; liquid HCN self-polymerises unless
   acid-stabilised and acrylonitrile polymerises explosively with strong alkali, and neither
   stabiliser is modelled or screened (D-007); the reactor feed is a flammable

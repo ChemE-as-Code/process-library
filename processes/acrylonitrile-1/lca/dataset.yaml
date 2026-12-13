@@ -61,12 +61,19 @@ classification:
   isic: '2011'
 modelling:
   principle: attributional
-  multifunctionality: 'unallocated multi-output dataset; default allocation mass: D-011 (agent proposal,
-    for the LCA practitioner to confirm): the three nitriles come from one reactor whose split the catalyst
-    fixes; no physical relationship separates their burdens (docs/system-model.md), and no prices are
-    sourced at the concept stage, so mass allocation of the library''s hierarchy is used. HCN and acetonitrile
-    together are 7.0 % of the nitrile mass. The exported HP steam is not allocated: it stays a gap with
-    its avoided-steam background open (D-011).'
+  multifunctionality: 'unallocated multi-output dataset; default allocation exergy: D-011 (revised for
+    library ADR 0056): exergy allocation over the three nitriles and the exported HP steam (product:HPS),
+    the library''s rule for exported steam (docs/system-model.md section 2): the nitriles come from one
+    reactor whose split the catalyst fixes, and the reaction heat leaves as steam at 252 C, a different
+    thermodynamic quality, which energy content would weigh like the nitriles'' chemical energy (it would
+    give the steam 33 %). About 78.0 % to acrylonitrile, 2.0 % to HCN, 2.8 % to acetonitrile and 17.2
+    % to the steam. Mass allocation among the nitriles alone (HCN and acetonitrile together are 7.0 %
+    of the nitrile mass) is the comparison; economic allocation waits for sourced prices. Each product''s
+    standard chemical exergy is computed from its stream composition: the ideal-gas formation enthalpy
+    and absolute entropy of each component (the chemicals package 1.5.2, Hfg and S0g) with the element
+    exergies of Szargut, Morris and Steward (1988), reference environment model II, 298.15 K; gas-phase
+    basis, mixing and condensation terms neglected (about 1 %); the steam''s exergy per kWh is core''s
+    Carnot factor of its carrier.'
 review:
 - type: none
 data_generator: 'ChemE-as-Code agent session (Claude Opus 5.5) for issue #460, unreviewed'
@@ -448,22 +455,16 @@ exchanges:
     source: stream table (S34)
 - key: product:HPS
   title: HP steam raised (reactor coils, effluent boiler, oxidiser boiler)
-  type: output
+  type: product
   amount: 71000.44
   unit: kWh
-  link:
-    source: flowsheet energy streams Q4 (reactor coils, calculated by cheme), Q5 (effluent boiler, scripts/utilities.py)
-      and Q6 (thermal oxidiser boiler, calculated by cheme), D-009
-    missing: 'not linked, on purpose, here and in the Atlas build (D-011): exported HP steam (4100 kPa(a))
-      is a co-product; its credit or allocation needs the avoided steam of the receiving site (e.g. processes/utility-steam-ng-boiler,
-      per kWh) and a decision of the LCA practitioner. It is gross: the plant''s own LP steam (Q7) is
-      a separate input'
+  properties:
+    exergy: 1555.542857
+    source: Carnot factor at 251.85 °C, T0 = 298.15 K
   streams:
   - Q4
   - Q5
   - Q6
-  source: flowsheet energy streams Q4 (reactor coils, calculated by cheme), Q5 (effluent boiler, scripts/utilities.py)
-    and Q6 (thermal oxidiser boiler, calculated by cheme), D-009
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -918,25 +919,41 @@ exchanges:
     rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
 allocation:
+  method: exergy
   coproducts:
   - ACNP
   - HCNP
   - MECNP
-  source: 'D-011 (agent proposal, for the LCA practitioner to confirm): the three nitriles come from one
-    reactor whose split the catalyst fixes; no physical relationship separates their burdens (docs/system-model.md),
-    and no prices are sourced at the concept stage, so mass allocation of the library''s hierarchy is
-    used. HCN and acetonitrile together are 7.0 % of the nitrile mass. The exported HP steam is not allocated:
-    it stays a gap with its avoided-steam background open (D-011).'
-  deviation: Mass allocation, not the economic allocation the WBCSD rule would ask for if the price ratio
-    exceeds 5; HCN and acetonitrile prices are not sourced. All burdens to acrylonitrile is the conservative
-    bound (7.5 % more per kg).
+  - HPS
+  properties:
+    ACNP:
+      exergy: 33407.0
+      source: standard chemical exergy of the stream composition, kJ/kg (D-011)
+    HCNP:
+      exergy: 23987.0
+      source: standard chemical exergy of the stream composition, kJ/kg (D-011)
+    MECNP:
+      exergy: 30708.0
+      source: standard chemical exergy of the stream composition, kJ/kg (D-011)
+  source: 'D-011 (revised for library ADR 0056): exergy allocation over the three nitriles and the exported
+    HP steam (product:HPS), the library''s rule for exported steam (docs/system-model.md section 2): the
+    nitriles come from one reactor whose split the catalyst fixes, and the reaction heat leaves as steam
+    at 252 C, a different thermodynamic quality, which energy content would weigh like the nitriles''
+    chemical energy (it would give the steam 33 %). About 78.0 % to acrylonitrile, 2.0 % to HCN, 2.8 %
+    to acetonitrile and 17.2 % to the steam. Mass allocation among the nitriles alone (HCN and acetonitrile
+    together are 7.0 % of the nitrile mass) is the comparison; economic allocation waits for sourced prices.
+    Each product''s standard chemical exergy is computed from its stream composition: the ideal-gas formation
+    enthalpy and absolute entropy of each component (the chemicals package 1.5.2, Hfg and S0g) with the
+    element exergies of Szargut, Morris and Steward (1988), reference environment model II, 298.15 K;
+    gas-phase basis, mixing and condensation terms neglected (about 1 %); the steam''s exergy per kWh
+    is core''s Carnot factor of its carrier.'
 provenance:
   generator: cheme assess lca
   plant: Acrylonitrile (SOHIO propylene ammoxidation), 15 t/h
   case: design
   files:
     equipment/equipment-list.yaml: sha256:4eb6ecc9dc2bc80a970a50159910a0a2f8b7beaccfa2349ba45f767254eb8f74
-    lca/lca.yaml: sha256:ae7bab6c7fc333bd3a2382e1692c6118461a3b78cc4640f2bf35018d4d5697a5
-    process.yaml: sha256:f5dccc1a2f70ad8615c5493900a1cfcef9c3ff0b5a7a4418da9e802d1edd5f90
+    lca/lca.yaml: sha256:e92b920f7e9ac2a92cb314a8df2ffe9df4560de629c0c1349d060204ec0c3bde
+    process.yaml: sha256:49b94cbf5d9d28b9d4271b378d00cf555e8b7591176a5c10d63e6de5bd883efc
     process/flowsheet.yaml: sha256:044f39ee4fbc7d151b20eb8840c5375c585b2522d393ce11b415c3b802669377
     process/materials.yaml: sha256:dc41c31b024ba0f100282068884a20fc020951aa78ba6ba21e5fc6b3c0c5430a

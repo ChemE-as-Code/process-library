@@ -33,11 +33,12 @@ Headline numbers and their caveats:
   (99.96 mol%), 2.92 kg of methanol per kg of the two (two commercial DMTO units report 2.85 and
   2.97 t/t), plus 10.1 t/h of a C4 olefin cut, 5.0 t/h of C5+ and 4.2 t/h of tail gas. The yields are one patent example's (D-005); the separations
   are ASSUMED recoveries, not rigorous columns (D-010).
-- 2.44 t/h of coke burns to 8.93 t/h of fossil CO2 in the regenerator, 0.093 kg per kg of any
-  hydrocarbon product with mass allocation (D-007, D-012).
+- 2.44 t/h of coke burns to 8.93 t/h of fossil CO2 in the regenerator, 0.093 kg per kg of
+  ethylene with the exergy allocation, which includes the exported HP steam (D-007, D-012).
 - The utilities are gross upper estimates: no heat integration is counted (the feed is vaporised
   on 80 MW of MP steam, the quench rejects 144 MW to cooling water), the drives are electric
-  (22.7 MW) and the 27 MW of HP steam raised is exported without a credit (D-011, D-012). The
+  (22.7 MW) and the 27 MW of HP steam raised is exported as a co-product of the exergy allocation
+  (0.9 %), without a credit (D-011, D-012). The
   shortcut duties close the plant's energy balance within 1.7 MW of about 290 MW.
 - The preliminary LCI links the methanol to methanol-1 and counts the steam as heat; every other
   background is a gap (D-012).

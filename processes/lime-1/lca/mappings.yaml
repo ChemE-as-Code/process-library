@@ -5,9 +5,29 @@
 # Linked here: the limestone to the shared limestone entry (crushed, washed, by mass as charged),
 # the natural gas to the shared natural-gas entry by mass, as the Tier 1 dataset did. Electricity is
 # linked by the shared lci/mappings.yaml. The by-product lime is a co-product of the dataset (mass
-# allocation), not an input or output to link. The dust keys stay gaps (no particulate-matter
-# identity in the crosswalk), as in the Tier 1 dataset.
+# allocation), not an input or output to link. The dust keys have no particulate-matter
+# identity in the crosswalk: their overrides below name an AP-42 size split (ADR 0055).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:STONE": {use: limestone, source: "kiln-grade limestone, crushed and screened, the shared background entry counted 1:1 by mass as charged (2 wt% moisture); no Atlas producer of limestone (as soda-ash-1)"}
   "feed:FUEL": {use: natural-gas, atlas: false, source: "pipeline natural gas by mass, taken as methane (the shared unit proxy); not linked to an Atlas producer of the slug methane, which is hda-1's fuel gas (as the Tier 1 dataset and styrene-1)"}
+  # Wave 8A (ADR 0055, #309): the dataset states no particle size (and mostly no compartment); each dust key names
+  # the elementary-flow entry of lci/mappings.yaml biosphere that splits it by a cited AP-42 size distribution.
+  "emission:AL2O3":
+    biosphere: "dust.lime-kiln-fabric-filter"
+    source: "the alumina of the kiln dust in the stack after the fabric filter (S8, to the stack; D-008), to air."
+  "emission:CACO3":
+    biosphere: "dust.lime-kiln-fabric-filter"
+    source: "the residual carbonate of the kiln dust in the stack after the fabric filter (S8, to the stack; D-008), to air."
+  "emission:CAO":
+    biosphere: "dust.lime-kiln-fabric-filter"
+    source: "the lime of the kiln dust in the stack after the fabric filter (S8, to the stack; D-008), to air."
+  "emission:FE2O3":
+    biosphere: "dust.lime-kiln-fabric-filter"
+    source: "the iron oxide of the kiln dust in the stack after the fabric filter (S8, to the stack; D-008), to air."
+  "emission:MGO":
+    biosphere: "dust.lime-kiln-fabric-filter"
+    source: "the MgO of the kiln dust in the stack after the fabric filter (S8, to the stack; D-008), to air."
+  "emission:SIO2":
+    biosphere: "dust.lime-kiln-fabric-filter"
+    source: "the inert oxides of the kiln dust in the stack after the fabric filter (S8, to the stack; D-008), to air."

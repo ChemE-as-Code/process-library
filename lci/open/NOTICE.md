@@ -16,7 +16,8 @@ licence page refused automated access), under which the rest of `lci/` is publis
 
 The platinum, rhodium, cobalt oxide, molybdenum trioxide and stainless steel activities of
 `metals-minerals.yaml`, the palladium, silver, nickel, copper, lead, tin, antimony, vanadium, chromium, manganese, cobalt,
-titanium and bismuth activities of `consumables-w7.yaml`, the ferroalloys of `steel-feeds.yaml` and the zinc of
+titanium and bismuth activities of `consumables-w7.yaml`, the tungsten, boron and lithium activities of
+`feeds-w8c.yaml` (lithium only as the ASSUMED stand-in of caesium), the ferroalloys of `steel-feeds.yaml` and the zinc of
 `chemicals-feeds-w7.yaml` use single figures (Table S38 of the Supporting Information) of:
 
 Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis. PLOS ONE 9(7):
@@ -101,7 +102,7 @@ uses values of:
   and net consumption, 2024 (public domain, https://www.eia.gov/international/data/world), for the
   countries outside Eurostat. Changes: a loss fraction per country.
 - Single default emission factors of the IPCC 2006 Guidelines for National Greenhouse Gas Inventories
-  (Vol 2, Ch 2, Table 2.2) and single efficiency and life cycle median values of IPCC AR5 WGIII Annex III
+  (Vol 2, Ch 2, Tables 2.2 and 2.3; Table 2.3 also for the N2O of the biogas proxies of `lci/mappings.yaml`, Wave 8B) and single efficiency and life cycle median values of IPCC AR5 WGIII Annex III
   (Tables A.III.1 and A.III.2), each a cited fact with its table named in the file; no table is copied.
   The IPCC's reuse terms could not be read automatically (#1758).
 
@@ -113,3 +114,15 @@ kg) of: Poore J, Nemecek T (2018), Reducing food's environmental impacts through
 (https://ourworldindata.org/grapher/ghg-per-kg-poore, retrieved 2026-12-13). A cited single fact in our own form;
 no table or figure is copied. Used under the library's rule for single cited facts (CLAUDE.md, "Facts and numbers may be
 used, in our own form, with the source"); unlike Nuss and Eckelman, not a source the maintainer has decided on separately.
+
+## US EPA AP-42
+
+The particle size splits of `lci/mappings.yaml` `biosphere:` (the `dust.*` entries, block "Wave 8A",
+ADR 0055) and the PM2.5 overrides of ethylene-1, power-generation-1 and refinery-distillation-1 use single
+figures (cumulative mass percentages at 2.5, 6 and 10 um, collection efficiencies by size range, and the
+statement that particulate matter of gas firing is below 1 um) of US Environmental Protection Agency,
+AP-42, Compilation of Air Pollutant Emission Factors, 5th ed., Vol. I: sections 1.4, 3.1, 8.2, 8.3, 10.2,
+11.17, 12.1, 12.4, 12.5 and 13.5 (flare destruction, in the biogas proxies of Wave 8B), and Appendices B.1 and B.2 (https://gaftp.epa.gov/ap42/). A work of the US
+Government, in the public domain in the United States. Changes: the distributions are carried through the
+control device by Appendix B.2's method and normalised to the three biosphere3 size classes; each entry's
+`source` names the table and gives the arithmetic. No table is copied.

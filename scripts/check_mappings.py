@@ -52,6 +52,15 @@ LIBRARY = HERE.parent
 SITE = "site"
 
 
+def _subcompartment_category(category: str, subcompartment: str) -> str:
+    """biosphere3's second category of *subcompartment* of the compartment whose first category is
+    *category* (build_lci's table, ADR 0055; imported here, as build_lci imports this module)."""
+    import build_lci
+
+    compartment = next(c for c, cat in build_lci.COMPARTMENT_CATEGORY.items() if cat == category)
+    return build_lci.SUBCOMPARTMENT_CATEGORY[(compartment, subcompartment)]
+
+
 def targets(mappings: dict) -> list[dict]:
     """Every background name of *mappings* that a background must hold, in file order. An
     activity keeps ``location: site`` unexpanded, so the list (and its hash) does not depend on
@@ -64,8 +73,13 @@ def targets(mappings: dict) -> list[dict]:
             if activity:
                 found.append({"entry": f"{section}.{tid}", "kind": "technosphere", "name": activity["name"], "reference_product": activity["reference_product"], "unit": activity["unit"], "location": activity["location"]})
     for fid, entry in (mappings.get("biosphere") or {}).items():
-        flow = entry["flow"]
-        found.append({"entry": f"biosphere.{fid}", "kind": "biosphere", "name": flow["name"], "categories": list(flow["categories"]), **({"uuid": flow["uuid"]} if flow.get("uuid") else {})})
+        # ADR 0055: every flow of an entry that splits an exchange (``with``), and each sub-compartment variant
+        parts = [(entry["flow"], entry.get("subcompartments") or {})] + [(item["flow"], item.get("subcompartments") or {}) for item in entry.get("with") or []]
+        for flow, variants in parts:
+            found.append({"entry": f"biosphere.{fid}", "kind": "biosphere", "name": flow["name"], "categories": list(flow["categories"]), **({"uuid": flow["uuid"]} if flow.get("uuid") else {})})
+            for sub, uuid in variants.items():
+                category = _subcompartment_category(flow["categories"][0], sub)
+                found.append({"entry": f"biosphere.{fid}", "kind": "biosphere", "name": flow["name"], "categories": [flow["categories"][0], category], "uuid": uuid})
     return found
 
 

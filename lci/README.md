@@ -74,7 +74,7 @@ to handle.
 
 | file | |
 |---|---|
-| `lci/cheme-as-code-atlas-<version>.xlsx` | the database `cheme-as-code-atlas-<version>`: an `about` sheet (skipped by the importer), a `database` sheet, one sheet per process, a `markets` sheet, a `proxies` sheet. Exchange columns beyond bw2io's: `atlas key`, `atlas flow uuid`, `atlas pedigree`, `atlas carrier`, the linking fields and, for an exchange linked to an estimate proxy, `atlas proxy` and `atlas estimate` (ADR 0039) |
+| `lci/cheme-as-code-atlas-<version>.xlsx` | the database `cheme-as-code-atlas-<version>`: an `about` sheet (skipped by the importer), a `database` sheet, one sheet per process, a `markets` sheet, a `proxies` sheet. Exchange columns beyond bw2io's: `atlas key`, `atlas flow uuid`, `atlas split` (ADR 0055), `atlas pedigree`, `atlas carrier`, the linking fields and, for an exchange linked to an estimate proxy, `atlas proxy` and `atlas estimate` (ADR 0039) |
 | `lci/datapackage.json` | version, library commit, per process: title, design maturity, review status, data status (exchanges by provenance), factor status of the study, allocation and shares, functional unit, activities (each with its `chemical` slug and registry `grade`, null when none), and per dataset its `property_checks` and `benchmarks` (below) |
 | | `activities`: one entry per exported activity (datasets, markets and proxies) with what its Atlas page `/lci/<code>/` shows: exchanges per unit of the reference product with unit, provenance, source, pedigree and lognormal, background link target by name or Atlas activity by code, elementary flows with biosphere3 UUID and compartment, the flowsheet `streams` an exchange derives from, `used_by`, header (geography, time, technology, classification with ISIC from the families and CPC/HS and CAS from the registry), allocation share, `closure` (or `not-assessed` with the reason), citation (the Process Atlas paper and the database version; DOI null), each database file that holds it with how to find it there (workbook and multifunctional JSON by code, or the dataset code of the unallocated form; openLCA JSON-LD by process id and member), a market's suppliers, shares, transport and losses with status and source (`market`, from `markets`), and `publication` (a market is public when all its suppliers are). No impact values (ADR 0015, `scripts/lci_activities.py`) |
 | `lci/benchmarks.json` | the stored benchmark report of the build: every KPI result (process, dataset, value, allocated value, status, reference, reason) and the counts by status, in total and per process ([benchmarks](../docs/benchmarks.md)) |
@@ -294,7 +294,20 @@ compartment and is not looked up by CAS. An exchange override may name the entry
 (`biosphere: air:127-18-4`, with a `source`), checked against the compartment, CAS number and
 origin the exchange states; an entry found by lookup whose compartment differs from the stated
 one does not apply (ADR 0053). Order: identity, `link.biosphere`, the override's entry,
-`<component>/<origin>`, `<component>`, `<compartment>:<CAS>/<origin>`, `<compartment>:<CAS>`. `install()` links an
+`<component>/<origin>`, `<component>`, `<compartment>:<CAS>/<origin>`, `<compartment>:<CAS>`.
+
+**Emissions without a flow of their own** (ADR 0055). An entry may count an exchange as several
+flows or at a factor, with a `basis`: `size` (dust of unknown size split into biosphere3's
+< 2.5, 2.5-10 and > 10 um classes by a cited US EPA AP-42 distribution of the same kind of source
+and control device; the factors sum to 1), `reaction` (a species that hydrolyses in moist air as
+its products, by the stated `reaction`) or `element` (a species as its element or ion by mass,
+HBr as Bromine). The first flow is `flow` (with `factor`), the others are `with:` items. An entry
+or `with` item may list `subcompartments:` (core's ids to the biosphere3 UUID of the same flow
+there): an exchange that states one (`link.elementary.subcompartment`) takes that flow. Organic
+species without a biosphere3 air flow are counted by mass as NMVOC (`air:<CAS>` entries). The
+build exports one exchange per flow, all with the dataset exchange's key and each with the column
+`atlas split` (`datapackage.json` `flow.split`) saying what it counts. Dust whose dataset states no
+compartment is named to air by its process's override. `install()` links an
 elementary flow by its code in the biosphere database first (when the unit agrees) and falls back
 to name, categories and unit; the report counts both. EF 3.1 identities are not used here: core
 records none yet (`uuid: null`).
@@ -458,6 +471,7 @@ refused); the default build does not change with anything below.
     per m3 (cement-clinker-1, a stated mix design), bauxite delivered by sea (Lian et al. 2025, CC BY 4.0, mining
     diesel and electricity; an ASSUMED haul on the bulk carrier of `freight-sea.yaml`, DESNZ 2026, OGL v3.0).
   - `consumables-w7.yaml`: the metals of catalysts, electrodes and consumables that were mapping gaps (#309, wave 7A: palladium, silver, nickel, copper, lead, tin, antimony, vanadium, chromium, manganese, cobalt, titanium, bismuth, and a manganese ore by its contained manganese), single figures of Nuss and Eckelman 2014 (CC BY 4.0, climate change only); the catalysts, resins and other consumables are estimate proxies of `lci/mappings.yaml` over them, with ASSUMED compositions.
+  - `feeds-w8c.yaml`: tungsten, boron (read per kg of contained boron, ASSUMED) and lithium (the ASSUMED stand-in of caesium), single figures of Nuss and Eckelman 2014 (CC BY 4.0, climate change only), under the Wave 8C block of `lci/mappings.yaml` (#309): screening proxies for wellfield brine (pumping power), crude glycerol (biodiesel-1's co-product by its glycerol content), LNG, raw gas and methanol syngas (natural gas, ASSUMED liquefaction fuel and an oxygen-blown reformer balance), potassium borate, the caesium tungstate catalyst, mineral salts and the phosphogypsum stack and pond (inert landfill plus ASSUMED pumping; radon and fluoride not counted). Soybean oil stays a gap.
   - `waste-treatment.yaml`: flaring through processes/utility-flare, thermal treatment without energy
     recovery at a level of the waste's fossil carbon (`incineration-cNN`, `thermal-oxidation-cNN`: the
     carbon's CO2 plus ASSUMED support fuel and power) and hazardous-waste landfill (ADR 0054, #309).

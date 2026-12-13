@@ -28,20 +28,26 @@ technology: "Fluid-bed ammoxidation of propylene over a multicomponent bismuth m
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 system_model: cutoff
 allocation:
-  # Mass allocation between the three nitrile products (D-011).
-  method: mass
-  coproducts: [ACNP, HCNP, MECNP]
+  method: exergy
+  coproducts: [ACNP, HCNP, MECNP, HPS]
+  properties:
+    ACNP: {exergy: 33407, source: "standard chemical exergy of the stream composition, kJ/kg (D-011)"}
+    HCNP: {exergy: 23987, source: "standard chemical exergy of the stream composition, kJ/kg (D-011)"}
+    MECNP: {exergy: 30708, source: "standard chemical exergy of the stream composition, kJ/kg (D-011)"}
   source: >-
-    D-011 (agent proposal, for the LCA practitioner to confirm): the three nitriles come from one
-    reactor whose split the catalyst fixes; no physical relationship separates their burdens
-    (docs/system-model.md), and no prices are sourced at the concept stage, so mass allocation
-    of the library's hierarchy is used. HCN and acetonitrile together are 7.0 % of the nitrile
-    mass. The exported HP steam is not allocated: it stays a gap with its avoided-steam
-    background open (D-011).
-  deviation: >-
-    Mass allocation, not the economic allocation the WBCSD rule would ask for if the price ratio
-    exceeds 5; HCN and acetonitrile prices are not sourced. All burdens to acrylonitrile is the
-    conservative bound (7.5 % more per kg).
+    D-011 (revised for library ADR 0056): exergy allocation over the three nitriles and the
+    exported HP steam (product:HPS), the library's rule for exported steam (docs/system-model.md
+    section 2): the nitriles come from one reactor whose split the catalyst fixes, and the
+    reaction heat leaves as steam at 252 C, a different thermodynamic quality, which energy content
+    would weigh like the nitriles' chemical energy (it would give the steam 33 %). About 78.0 % to
+    acrylonitrile, 2.0 % to HCN, 2.8 % to acetonitrile and 17.2 % to the steam. Mass allocation
+    among the nitriles alone (HCN and acetonitrile together are 7.0 % of the nitrile mass) is the
+    comparison; economic allocation waits for sourced prices.
+    Each product's standard chemical exergy is computed from its stream composition:
+    the ideal-gas formation enthalpy and absolute entropy of each component (the chemicals package
+    1.5.2, Hfg and S0g) with the element exergies of Szargut, Morris and Steward (1988), reference
+    environment model II, 298.15 K; gas-phase basis, mixing and condensation terms neglected (about
+    1 %); the steam's exergy per kWh is core's Carnot factor of its carrier.
 flows:
   # raw materials
   - key: feed:C3
@@ -65,9 +71,6 @@ flows:
   - key: feed:LPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: LP steam 700 kPa(a) of the site, per kWh of condensing heat"
     source: "flowsheet energy stream Q7, the reboilers of all columns as one lump: the hot utility of Li et al. (2025) less its fired feed preheat, scaled (scripts/utilities.py, D-009)"
-  - key: product:HPS
-    missing: "not linked, on purpose, here and in the Atlas build (D-011): exported HP steam (4100 kPa(a)) is a co-product; its credit or allocation needs the avoided steam of the receiving site (e.g. processes/utility-steam-ng-boiler, per kWh) and a decision of the LCA practitioner. It is gross: the plant's own LP steam (Q7) is a separate input"
-    source: "flowsheet energy streams Q4 (reactor coils, calculated by cheme), Q5 (effluent boiler, scripts/utilities.py) and Q6 (thermal oxidiser boiler, calculated by cheme), D-009"
   - key: product:CW
     missing: "not linked in this folder's LCI; the Atlas build links it through process.yaml's chemistry slug cooling-water (lci/mappings.yaml, D-011); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
     source: "flowsheet energy stream Q8, the coolers and condensers of the plant as one lump scaled from Li et al. (2025) plus the chiller's condenser (scripts/utilities.py, D-009)"

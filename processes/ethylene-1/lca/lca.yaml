@@ -7,7 +7,8 @@
 # linked to later): no factor, no licensed value. The result is a foreground inventory with gaps,
 # not an impact assessment (library ADR 0022: an unmapped exchange is a
 # reported gap). The library's Atlas build links the steam bought in (MPS, LPS) and the natural
-# gas through lca/mappings.yaml; the exported SHP steam (product:HPS) stays a gap there.
+# gas through lca/mappings.yaml; the exported SHP steam (product:HPS) is a co-product of the
+# exergy allocation (D-020, library ADR 0056).
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -21,24 +22,28 @@ technology: "ethane steam cracking, 1000 kt/a ethylene, front-end demethaniser, 
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 case: design
 allocation:
-  # method: mass (D-016) is the default and is left unset on purpose: core does not write a
-  # default method into lca/dataset.yaml, and the strict library build (scripts/build_lci.py)
-  # would flag an explicit 'mass' here as differing from the dataset's None.
-  coproducts: [ETHYLENE, PROPYLENE, CRUDEC4, PYGAS]
+  # D-020 (library ADR 0056): exergy over the hydrocarbon products and the exported
+  # SHP steam; the steam's exergy per kWh is core's Carnot factor of its carrier (520 C).
+  method: exergy
+  coproducts: [ETHYLENE, PROPYLENE, CRUDEC4, PYGAS, HPS]
+  properties:
+    ETHYLENE: {exergy: 48524, source: "standard chemical exergy of the stream composition, kJ/kg (D-020)"}
+    PROPYLENE: {exergy: 47581, source: "standard chemical exergy of the stream composition, kJ/kg (D-020)"}
+    CRUDEC4: {exergy: 46537, source: "standard chemical exergy of the stream composition, kJ/kg (D-020)"}
+    PYGAS: {exergy: 42246, source: "standard chemical exergy of the stream composition, kJ/kg (D-020) (pyrolysis gasoline taken as benzene, as the flowsheet does)"}
   source: >-
-    D-016: mass allocation among the hydrocarbon products, the usual physical basis for steam
-    cracker outputs that are all chemical feedstocks. Preliminary: the allocation is the LCA
-    practitioner's decision; substitution and economic allocation are to be compared once
-    backgrounds and prices exist. The SHP steam export is an energy output, kept as its own
-    exchange (product:HPS) and not allocated. Consequence: the fuel that preheats and
-    superheats that steam (convection duty Q102, about 32 % of the fired duty) and its CO2 stay
-    with the hydrocarbon products, and the compressors are charged as grid power as well
-    (D-015), so the CO2 and power per kg ethylene are gross. A scenario netting HPS against
-    POWER or crediting it by substitution is open (D-015).
-  deviation: >-
-    D-016: the WBCSD price-ratio test cannot be applied at concept stage because no co-product
-    prices are set; mass allocation is kept as the physical relationship among co-products that
-    are all hydrocarbon feedstocks, to be re-tested once prices exist.
+    D-020: exergy allocation over the four hydrocarbon products and the exported SHP steam
+    (product:HPS), the library's rule for exported steam (docs/system-model.md section 2, ADR
+    0056): the products leave in different thermodynamic qualities, chemical energy and heat at
+    520 C, which energy content would weigh alike. About 82.6 % to ethylene, 7.4 % to the
+    propylene, crude C4 and pyrolysis gasoline together and 10.3 % to the steam. Among the
+    hydrocarbons alone exergy is within a few per cent of mass (their exergy per kg differs by
+    15 % at most). Each product's standard chemical exergy is computed from its stream composition:
+    the ideal-gas formation enthalpy and absolute entropy of each component (the chemicals package
+    1.5.2, Hfg and S0g) with the element exergies of Szargut, Morris and Steward (1988), reference
+    environment model II, 298.15 K; gas-phase basis, mixing and condensation terms neglected (about
+    1 %). The fuel that raises and superheats the steam and its CO2 now go with it in
+    part; netting HPS against POWER or crediting it by substitution stay open scenarios (D-015).
 flows:
   # --- raw materials
   - key: feed:ETHANE
@@ -69,9 +74,6 @@ flows:
   - key: product:CW
     missing: "background to link: heat rejected to a recirculating cooling water system (library process utility-cooling-tower: pumping, fans, make-up, blowdown)"
     source: "coolers and condensers Q201, Q302, Q304, Q403, Q602, Q604, Q606 (D-014)"
-  - key: product:HPS
-    missing: "background to link: SHP steam exported to the site; under substitution it would avoid steam from a natural-gas boiler (utility-steam-ng-boiler), in an integrated design it drives the compressor turbines instead of the electric motors (D-015)"
-    source: "TLE and convection-section steam Q102, Q103 (D-007)"
   - key: product:AMBIENT
     free: true
     source: "firebox casing loss Q105, 1.5 % of the fired duty, to the ambient air (D-013, D-019): warm air leaves without a burden and is not an emission of any impact category used here"
