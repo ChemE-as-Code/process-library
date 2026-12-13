@@ -131,23 +131,32 @@ class InstallReport:
         return self.written and not self.unlinked
 
     def chains(self) -> list[str]:
-        """The supply chains of the inputs linked inside the Atlas: ``consumer <- market <- plant``."""
+        """The supply chains of the inputs linked inside the Atlas: ``consumer <- market <- plant``.
+
+        Each provider's own supply is written out once, in the first chain that reaches it; a
+        later chain through it ends at ``<provider> <- ... (listed above)``. Every path written
+        out would grow exponentially with shared suppliers (a full open build, ADR 0052, has
+        hundreds of consumers of the same grid and utility activities)."""
         by_consumer: dict[str, list[AtlasLink]] = {}
         for link in self.atlas_links:
             by_consumer.setdefault(link.consumer_code, []).append(link)
         providers = {link.provider_code for link in self.atlas_links}
+        listed: set[str] = set()  # providers whose supply is written out
 
-        def down(link: AtlasLink, seen: tuple[str, ...]) -> list[str]:
-            below = [x for x in by_consumer.get(link.provider_code, []) if x.provider_code not in seen]
+        def down(link: AtlasLink, path: frozenset[str]) -> list[str]:
+            below = [x for x in by_consumer.get(link.provider_code, []) if x.provider_code not in path]
             if not below:
                 return [link.provider]
-            return [f"{link.provider} <- {tail}" for x in below for tail in down(x, (*seen, x.provider_code))]
+            if link.provider_code in listed:
+                return [f"{link.provider} <- ... (listed above)"]
+            listed.add(link.provider_code)
+            return [f"{link.provider} <- {tail}" for x in below for tail in down(x, path | {x.provider_code})]
 
         return [
             f"{link.consumer} <- {tail}"
             for link in self.atlas_links
             if link.consumer_code not in providers  # start at the activities nothing in the Atlas takes
-            for tail in down(link, (link.consumer_code, link.provider_code))
+            for tail in down(link, frozenset((link.consumer_code, link.provider_code)))
         ]
 
     def summary(self) -> str:

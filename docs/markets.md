@@ -184,7 +184,9 @@ Every Atlas-to-Atlas link is checked: a consumer's input to a market or a plant,
 suppliers, a consumption mix's imports, and an explicit `link.dataset`. The result is written into
 the workbook (`atlas check`, `atlas plant check`) and into `datapackage.json` (`atlas_links`:
 consumer, key, provider, kind, compatible, checks). `install()` lists every link with it, and the
-supply chains (`report.chains()`, e.g. *inerting <- market for nitrogen, liquid <- ASU-1 LIN*).
+supply chains (`report.chains()`, e.g. *inerting <- market for nitrogen, liquid <- ASU-1 LIN*;
+a supplier many chains share is written out once, and a later chain through it ends at
+*<supplier> <- ... (listed above)*).
 
 | aspect | ok | note | mismatch |
 |---|---|---|---|
