@@ -277,6 +277,25 @@ air; off-grade, start-ups and an oligomer purge are not in the flowsheet. Plants
 organics to the wastewater (SRC-1 Table 9.3's 4.3 to 5.7 kg/t of COD before treatment suggests
 about 2 kg/t, against the model's 0.055 kg/t in the purge).
 
+## D-011 Water vapour of the dryer purge; the oligomer sublimate stays open (2026-12-13)
+
+**Water vapour (H2O), decided.** The dryer loop's nitrogen purge S18 (62.5 kg/h of N2 at 313.15 K,
+101.325 kPa) is taken to leave saturated with water vapour (ASSUMED: the loop's condenser leaves the gas
+cold and wet; a colder vent carries less, so this is an upper bound): vapour pressure of water at
+313.15 K 7.385 kPa (IAPWS-95, CoolProp 8.0.0), y = 0.07288, 0.05056 kg of water per kg of nitrogen, 3.16
+kg/h or 0.5 g per kg of chips. It is `emission_estimates` dryer-purge-water on S18, added to the
+flowsheet's 0 kg. The water vapour of the scrubber's fume air is not estimated: the fume air is not
+modelled (D-006, S8 carries the caprolactam only), so no basis exists; this remains a stated
+omission. No impact method of the library characterises water vapour; biosphere3 counts Water to air in
+m3, so the entry `water-vapour-air` of lci/mappings.yaml converts kg to m3 (`basis: volume`, 0.001 m3 per
+kg; a build_lci.py addition, tests/test_lci_biosphere_split.py) and is named by this process's override only.
+
+**Oligomer sublimate (CYD), left open.** The POL BREF (2006, Tables 9.3 and 9.5) gives caprolactam,
+HTM and VOC to air for continuous PA6 but no oligomer or dust figure ("dust and aerosols" appear only
+for the batch process and the fibre spinning, and partly in VOC); no AP-42 section covers nylon-6 resin
+and the cyclic dimer's vapour pressure and the fume's loading were not found in an open source.
+Without a defensible figure the exchange stays a reported gap (zero is not a figure).
+
 ## Method and dependency table
 
 | result | method | depends on |

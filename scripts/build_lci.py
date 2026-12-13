@@ -987,6 +987,7 @@ ENTRY_BASIS = {
     "size": "particle size split",
     "reaction": "as the products it forms in air",
     "element": "by the mass of the element or ion",
+    "volume": "as the volume of liquid water (1 kg = 0.001 m3), the unit of biosphere3's Water",
 }
 
 
@@ -1016,6 +1017,8 @@ def _biosphere_entry_problem(entry: dict) -> str | None:
         return f"basis {basis} on one flow at factor 1: the entry neither scales nor splits"
     if basis == "size" and abs(sum(f for _, f, _ in flows) - 1.0) > SPLIT_TOLERANCE:
         return f"a size split whose factors sum to {sum(f for _, f, _ in flows):.6g}, not 1"
+    if basis == "volume" and len(flows) > 1:
+        return "basis volume counts a mass as a volume of one flow (water vapour in m3): one flow"
     if basis == "element" and (len(flows) > 1 or flows[0][1] >= 1.0):
         return "basis element counts one element or ion of the species: one flow, at a factor below 1"
     category = next(iter(compartments))
@@ -2028,7 +2031,8 @@ class Linker:
         subcompartment = (link.get("elementary") or {}).get("subcompartment")
         parts = []
         for flow, factor, variants in flows:
-            part = {"name": flow["name"], "categories": list(flow["categories"]), "unit": BW_UNITS[unit], "amount factor": factor}
+            # basis volume: the flow is in m3 (biosphere3's Water to air), the exchange in kg, the factor m3 per kg
+            part = {"name": flow["name"], "categories": list(flow["categories"]), "unit": BW_UNITS["m3"] if basis == "volume" else BW_UNITS[unit], "amount factor": factor}
             uuid = flow.get("uuid")
             if compartment and subcompartment in variants:
                 part["categories"] = [flow["categories"][0], SUBCOMPARTMENT_CATEGORY[(compartment, subcompartment)]]

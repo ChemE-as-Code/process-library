@@ -321,6 +321,17 @@ The main hazards of a smelter, for the HAZOP of a later stage; no safeguard is d
   smelter (pitch volatiles, SRC-1 4.2.2.2.1), is outside the boundary (D-003) and belongs to the
   anode plant's own hazard and emission assessment.
 
+## D-014 Carbon dust stays open (2026-12-13)
+
+Decision: the carbon dust of the anodes (emission:C) is **not estimated** and stays a reported gap.
+US EPA AP-42 section 12.1 names "alumina and carbon from anode dusting" among the particulate of
+the reduction cells but gives no carbon share or factor, and the NFM BREF (4.2.3.2.6 and Table 4.13) gives
+the total dust only (0.6 to 1.7 kg/t, roof and stack), which includes the carbon. The model's dust
+(1.07 kg/t of alumina, AlF3 and cryolite, D-007) is already inside that range; a carbon figure added to
+it would count the same dust twice or exceed the BREF range, and a share taken from nowhere would be
+invented. The anode carbon's CO2 is counted (D-005). Taking carbon as part of the BREF's total dust
+would need a measured composition of the roof and stack dust.
+
 ## Method and dependency table
 
 | quantity | how | where |

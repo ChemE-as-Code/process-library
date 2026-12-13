@@ -300,8 +300,9 @@ one does not apply (ADR 0053). Order: identity, `link.biosphere`, the override's
 flows or at a factor, with a `basis`: `size` (dust of unknown size split into biosphere3's
 < 2.5, 2.5-10 and > 10 um classes by a cited US EPA AP-42 distribution of the same kind of source
 and control device; the factors sum to 1), `reaction` (a species that hydrolyses in moist air as
-its products, by the stated `reaction`) or `element` (a species as its element or ion by mass,
-HBr as Bromine). The first flow is `flow` (with `factor`), the others are `with:` items. An entry
+its products, by the stated `reaction`), `element` (a species as its element or ion by mass,
+HBr as Bromine) or `volume` (water vapour counted in m3 of liquid water, biosphere3's unit of Water to air:
+one flow, `factor` 0.001 m3 per kg, exported in cubic meter). The first flow is `flow` (with `factor`), the others are `with:` items. An entry
 or `with` item may list `subcompartments:` (core's ids to the biosphere3 UUID of the same flow
 there): an exchange that states one (`link.elementary.subcompartment`) takes that flow. Organic
 species without a biosphere3 air flow are counted by mass as NMVOC (`air:<CAS>` entries). The

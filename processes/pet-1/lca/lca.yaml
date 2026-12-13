@@ -84,7 +84,7 @@ flows:
   # the vents' templates list every melt component; these are 0 kg in S21 and S34
   - {key: emission:PTA, missing: "not a flow: 0 kg in the vents, whose template lists the melt's components (D-006)", source: "flowsheet streams S21, S34"}
   - {key: emission:IPA, missing: "not a flow: 0 kg in the vents (template component)", source: "flowsheet streams S21, S34"}
-  - {key: emission:PETU, missing: "not a flow: 0 kg in the vents (template component); polymer dust of the SSP loop not modelled", source: "flowsheet streams S21, S34"}
+  - {key: emission:PETU, missing: "polymer dust of the SSP loop, crystallisers and conveying: 0 kg in the vents (S21, S34), estimated (emission_estimates polymer-dust, D-012); linked to particulate matter by size in lca/mappings.yaml", source: "estimate polymer-dust (D-012)"}
   - {key: emission:PEIU, missing: "not a flow: 0 kg in the vents (template component)", source: "flowsheet streams S21, S34"}
   - {key: emission:DEGU, missing: "not a flow: 0 kg in the vents (template component)", source: "flowsheet streams S21, S34"}
   - {key: emission:EGE, missing: "not a flow: 0 kg in the vents (template component)", source: "flowsheet streams S21, S34"}
@@ -105,12 +105,22 @@ cutoff:
   - {id: htm-losses, title: "Heat-transfer medium make-up", unit: kg, per_year: 0, reason: "The POL BREF gives HTM losses for the DMT processes (50 to 90 g/t) and none for the TPA process; not estimated here, its manufacture and its emission left out (D-010)", source: "D-010"}
   - {id: oxidiser-catalyst, title: "Pt/Pd catalyst of the SSP gas cleaning R-202", unit: kg, per_year: 500, reason: "About 1 t of oxidation catalyst changed every 2 years, ASSUMED order of magnitude (no open figure read): 1.25 g per t of PET; cut off with the amount", source: "D-006, D-010; ASSUMED"}
   - {id: dryer-sieve, title: "Molecular sieve of the SSP loop's gas dryer", unit: kg, per_year: 2000, reason: "About 10 t of sieve changed every 5 years, ASSUMED order of magnitude: 5 g per t of PET; cut off with the amount", source: "D-006, D-010; ASSUMED"}
+emission_estimates:
+  - id: polymer-dust
+    title: PET dust of the crystallisers, the SSP reactor and the chip conveying (after the loop's filters and the dust filters of the silos)
+    method: combustion
+    exchange: product:PET
+    source: "D-012: dust per t of PET chips, times the chip product PET; polymer dust is not in the flowsheet's vents"
+    add: true
+    cas: {PETU: 25038-59-9}
+    factors:
+      PETU: {value: 56, unit: g/t, source: "ASSUMED, transferred from HDPE: no figure for PET dust to air exists in the POL BREF 2007 (Tables 10.4 to 10.6 give none). The BREF's dust of polymer plants is of the same order across polymers (LDPE 17-61 g/t, Table 3.9; HDPE 56-175, Table 3.11; HDPE BAT-AEL 56, Table 13.4), and its dust measures (section 12.1.5) apply to pneumatic conveying of any pellet; the HDPE BAT-AEL of 56 g/t is taken for a new plant (D-012)"}
 emission_exclusions:
   - {id: htm-heater-flue-gas, method: combustion, equipment: [H-401], reason: "The heat-transfer-medium heater's flue gas (CO2, NOx, CO of the natural gas) belongs to the background heat activity the HTM heat links (heat from natural gas, lca/mappings.yaml), not to this foreground (D-010)."}
   - {id: glycol-tank-breathing, method: storage-tank, equipment: [T-103], reason: "The recovered glycol tank holds glycol at about 323 K (vapour pressure about 0.03 kPa, thermo 0.6.1) under a nitrogen blanket, ASSUMED; its breathing losses are negligible and not estimated (D-006)."}
   - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of glycol, acetaldehyde and HTM vapour are not estimated at the concept stage (D-010)."}
   - {id: column-water-acetaldehyde, method: storage-tank, equipment: [C-101], reason: "The acetaldehyde of the process column water (0.25 g/kg) is sent with the water to treatment; in plants it is often stripped and burnt in the HTM heater, and what escapes from the reflux drum's vent is not estimated (D-007)."}
-  - {id: chip-dust, method: storage-tank, equipment: [CR-201A, CR-201B, R-201], reason: "Polymer dust and oligomer from the crystallisers, the SSP reactor and the conveying are caught in the loop's filters; the POL BREF's polymer waste (up to 0.67 kg/t for continuous SSP) is not modelled (D-006)."}
+  - {id: chip-dust, method: storage-tank, equipment: [CR-201A, CR-201B, R-201], reason: "The oligomer and the polymer waste collected in the loop's filters (the POL BREF's polymer waste, up to 0.67 kg/t for continuous SSP) are not modelled; the dust to air is estimated (emission_estimates polymer-dust, D-012; D-006)."}
 operation:
   hours_per_year: 8000
   life_years: 20

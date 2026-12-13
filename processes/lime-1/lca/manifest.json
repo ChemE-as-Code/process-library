@@ -8,11 +8,11 @@
     "process.yaml": "sha256:f31f033ed459e910f74cdd8069fdb173ffff3d8e5b4424bc1efb1b7957c050a9",
     "process/materials.yaml": "sha256:81d899dfc82f03e50944a43950a8a0c9702a55589e8e08ae6789528638186e7b",
     "process/flowsheet.yaml": "sha256:b132ad19ef61ee792b03a425b1a3b85ecaecdc308b51ba7d7d34a249f64ba884",
-    "lca/lca.yaml": "sha256:6b66ddf5f5aada76c39c9436f8c162a8e6063df53f14b9a01f91636ef87c86d4",
+    "lca/lca.yaml": "sha256:94922d8c60d5d236dd4c322b41f3c215958514c88e4697c09a79697dce00b4a5",
     "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
   },
   "results": "sha256:af74504295dca0e4c488d0b6426f8788da9fab8226249639f8ffb195a61e9cfc",
-  "mapping": "sha256:5b1b4fb85e267afb46dfa7d02896b8f4679d0be7fac5c97901a59c6e87f0af16",
+  "mapping": "sha256:f569f38ccbce87d4b476f35fcbd012d41f3dc87e664876d4eae279bb15eb9e21",
   "background": {
     "backend": "factors",
     "profiles": [
@@ -42,7 +42,7 @@
   "result": {
     "classification": "partial",
     "label": "partial screening carbon footprint",
-    "gaps": 10,
+    "gaps": 9,
     "publication": "public",
     "publishable": true,
     "factors_published": false,
@@ -71,8 +71,7 @@
       "emission:SIO2": "gap",
       "emission:NOx": "none",
       "emission:SO2": "none",
-      "emission:CO": "none",
-      "consumable:refractory-lining": "gap"
+      "emission:CO": "none"
     }
   },
   "data_quality": {
@@ -87,7 +86,7 @@
     "weighted": true,
     "basis": "climate-change",
     "weakest": "TeR",
-    "exchanges": 17
+    "exchanges": 16
   },
   "balance": {
     "dataset": "quicklime-by-calcination-of-limestone-in-a-natural-gas-fired-parallel-flow-regenerative-kiln-500-t-d",
@@ -96,13 +95,10 @@
     "tolerance_basis": "design maturity concept (sourced screening)",
     "status": {
       "lci-mass-balance": "closed",
-      "lci-element-balance": "not-assessable",
-      "lci-carbon-origin": "not-assessable"
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
     },
-    "problems": [
-      "element balance not assessable: no composition for consumable:refractory-lining (no composition)",
-      "carbon balance not assessable: no composition for consumable:refractory-lining (no composition)"
-    ],
+    "problems": [],
     "mass": {
       "unit": "kg",
       "in": 70983.24,
@@ -184,9 +180,7 @@
         "closed": true
       }
     },
-    "no_composition": {
-      "consumable:refractory-lining": "no composition"
-    },
+    "no_composition": {},
     "carbon": {
       "unit": "kg C",
       "inputs": {
@@ -230,6 +224,11 @@
       "product:STACK": "counted by its emission:* or resource:* exchanges"
     },
     "cutoff": {
+      "cutoff:refractory-lining": {
+        "direction": "input",
+        "amount": 2.8125,
+        "unit": "kg"
+      },
       "emission-excluded:diffuse-dust": {
         "direction": "output",
         "amount": null,

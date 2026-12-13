@@ -67,9 +67,9 @@ cutoff:
 - key: emission-excluded:chip-dust
   title: storage-tank emissions of CR-201A, CR-201B, R-201
   direction: output
-  reason: Polymer dust and oligomer from the crystallisers, the SSP reactor and the conveying are caught
-    in the loop's filters; the POL BREF's polymer waste (up to 0.67 kg/t for continuous SSP) is not modelled
-    (D-006).
+  reason: The oligomer and the polymer waste collected in the loop's filters (the POL BREF's polymer waste,
+    up to 0.67 kg/t for continuous SSP) are not modelled; the dust to air is estimated (emission_estimates
+    polymer-dust, D-012; D-006).
 uuid: fe0b209d-dfc3-5b69-b118-bdeaaef5c758
 version: 0.2.0
 geography:
@@ -723,20 +723,29 @@ exchanges:
 - key: emission:PETU
   title: PETU to the environment
   type: emission
-  amount: 0.0
+  amount: 2.8
   unit: kg
-  provenance: calculated
+  provenance: estimated
   link:
-    source: flowsheet streams S21, S34
-    missing: 'not a flow: 0 kg in the vents (template component); polymer dust of the SSP loop not modelled'
+    source: estimate polymer-dust (D-012)
+    missing: 'polymer dust of the SSP loop, crystallisers and conveying: 0 kg in the vents (S21, S34),
+      estimated (emission_estimates polymer-dust, D-012); linked to particulate matter by size in lca/mappings.yaml'
   cas: 25038-59-9
   streams:
   - S21
   - S34
-  source: flowsheet streams S21, S34
+  - emission_estimates.polymer-dust
+  - product:PET
+  source: 'estimate polymer-dust (D-012); estimated (combustion, emission_estimates polymer-dust): D-012:
+    dust per t of PET chips, times the chip product PET; polymer dust is not in the flowsheet''s vents;
+    PETU 56 g/t (ASSUMED, transferred from HDPE: no figure for PET dust to air exists in the POL BREF
+    2007 (Tables 10.4 to 10.6 give none). The BREF''s dust of polymer plants is of the same order across
+    polymers (LDPE 17-61 g/t, Table 3.9; HDPE 56-175, Table 3.11; HDPE BAT-AEL 56, Table 13.4), and its
+    dust measures (section 12.1.5) apply to pneumatic conveying of any pellet; the HDPE BAT-AEL of 56
+    g/t is taken for a new plant (D-012))'
   pedigree:
-    scores: [3, 4, 1, 3, 3]
-    rule: cheme default pedigree v1 (calculated, design maturity concept)
+    scores: [3, 4, 3, 3, 3]
+    rule: cheme default pedigree v1 (estimated, design maturity concept)
   basic_uncertainty: 1.5
   composition:
     fractions:
@@ -808,7 +817,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:852f9aef88c840dc8f2d5b6ac6cf5ac8db25e401e814815dcf2e6d4b69f45d99
-    lca/lca.yaml: sha256:25f8a39a56f958bdaf1f5bdeac77f01ea15584bcc2ec5e758c147d9134bf400d
+    lca/lca.yaml: sha256:bc92d522f729af479fceaf2bddabfe684275596ef38ff022b4a0e47599acfbbc
     process.yaml: sha256:c1d52c10af108a253aa91253bbe892e32036154336fa72dc0b8328b2447f2348
     process/flowsheet.yaml: sha256:4e571b3c9e867168cb2e8f087e4b0633f8a3e0d3b429f9326143380749b0e589
     process/materials.yaml: sha256:81ed48d44316990dc66fe16adb8f00332c535b41628ba0548a64da1063199600

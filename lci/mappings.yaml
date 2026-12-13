@@ -5327,6 +5327,98 @@ biosphere:
       efficiency of Table B.2-3), above 10 um at the 6-10 um efficiency (ASSUMED: B.2 gives none)
       (fabric filter: 99, 99.5, 99.5 %). Air; the sub-compartment the dataset states, else unspecified
       (names and UUIDs from biosphere3 as shipped with bw2io 0.9.17 (ecoinvent elementary flows 3.9)).
+  # Wave 9 (#309): dust of polymer plants and of the iron and steel plant, by the process's override (lca/mappings.yaml).
+  "dust.polymer-fines-fabric-filter":
+    flow: {name: "Particulate Matter, < 2.5 um", categories: [air], uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498}
+    factor: 0.4615
+    subcompartments: {urban-close-to-ground: 230d8a0a-517c-43fe-8357-1818dd12997a, non-urban-high-stack: 66f50b33-fd62-4fdd-a373-c5b0de7de00d, lower-stratosphere: ddd99a3a-be86-423d-b36a-a9dc8af1b1f8}
+    with:
+      - flow: {name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], uuid: b967e1bf-f09b-4c89-8740-ace21db47bba}
+        factor: 0.4231
+        subcompartments: {urban-close-to-ground: ccb169c3-8aae-4727-89bb-a7dd122946f3, non-urban-high-stack: 295c9740-6fdb-4676-9eb8-15e3786f713d, lower-stratosphere: 604f9273-f26b-46be-83a7-3a65280011d1}
+      - flow: {name: "Particulate Matter, > 10 um", categories: [air], uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a}
+        factor: 0.1154
+        subcompartments: {urban-close-to-ground: 1eb1b94c-e9d8-47ab-969b-9cca920157d8, non-urban-high-stack: 7678cec7-b8e1-439d-8242-99cd452834b1, lower-stratosphere: e22e8f39-d8f2-4702-bed3-0b95babb7788}
+    basis: size
+    source: >-
+      ASSUMED size distribution (no source gives one for polymer dust: the Polymers BREF 2007, section 12.1.5, gives
+      the dust as a mass, US EPA AP-42 has none). Polymer dust and fines of powder dryers, pneumatic conveying and
+      silos after cyclones and dust filters (polyethylene-1: PEU; pet-1: PETU). The mechanical-attrition case of US
+      EPA AP-42, 5th ed., Vol. I, Appendix B.2, Table B.2-2 category 4 (mechanically generated, crushing): 30 % at or
+      below 2.5 um, 62 % at or below 6 um, 85 % at or below 10 um; then Appendix B.2 (9/90, reformatted 1/95),
+      section B.2.3: the uncontrolled distribution's mass in 0-2.5, 2.5-6 and 6-10 um times (1 - the collection
+      efficiency of Table B.2-3), above 10 um at the 6-10 um efficiency (ASSUMED: B.2 gives none) (fabric filter: 99,
+      99.5, 99.5 %), the arithmetic of dust.sic-crushing-fabric-filter; the BREF names fabric filters the better
+      technique for fine dust. Air; the sub-compartment the dataset states, else unspecified (names and UUIDs from
+      biosphere3 as shipped with bw2io 0.9.17 (ecoinvent elementary flows 3.9)).
+  "dust.sinter-stack-above-10um":
+    flow: {name: "Particulate Matter, > 10 um", categories: [air], uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a}
+    subcompartments: {urban-close-to-ground: 1eb1b94c-e9d8-47ab-969b-9cca920157d8, non-urban-high-stack: 7678cec7-b8e1-439d-8242-99cd452834b1, lower-stratosphere: e22e8f39-d8f2-4702-bed3-0b95babb7788}
+    source: >-
+      Dust of a sinter strand's stack that is above 10 um, stated as such (iron-steel-1: PM-SINTER-GT10): the sinter
+      stack's total dust less its PM10, both from the Iron and Steel BREF Table 3.4 (the estimate sinter-stack); the
+      whole exchange counts as particulate matter above 10 um, so no distribution is needed. Air; the sub-compartment
+      the dataset states, else unspecified (names and UUIDs from biosphere3 as shipped with bw2io 0.9.17 (ecoinvent
+      elementary flows 3.9)).
+  "dust.casthouse-roof-monitor":
+    flow: {name: "Particulate Matter, < 2.5 um", categories: [air], uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498}
+    factor: 0.23
+    subcompartments: {urban-close-to-ground: 230d8a0a-517c-43fe-8357-1818dd12997a, non-urban-high-stack: 66f50b33-fd62-4fdd-a373-c5b0de7de00d, lower-stratosphere: ddd99a3a-be86-423d-b36a-a9dc8af1b1f8}
+    with:
+      - flow: {name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], uuid: b967e1bf-f09b-4c89-8740-ace21db47bba}
+        factor: 0.28
+        subcompartments: {urban-close-to-ground: ccb169c3-8aae-4727-89bb-a7dd122946f3, non-urban-high-stack: 295c9740-6fdb-4676-9eb8-15e3786f713d, lower-stratosphere: 604f9273-f26b-46be-83a7-3a65280011d1}
+      - flow: {name: "Particulate Matter, > 10 um", categories: [air], uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a}
+        factor: 0.49
+        subcompartments: {urban-close-to-ground: 1eb1b94c-e9d8-47ab-969b-9cca920157d8, non-urban-high-stack: 7678cec7-b8e1-439d-8242-99cd452834b1, lower-stratosphere: e22e8f39-d8f2-4702-bed3-0b95babb7788}
+    basis: size
+    source: >-
+      Dust of a blast furnace's cast house and charging (iron-steel-1: PM-CASTHOUSE, the estimate cast-house). US EPA
+      AP-42, 5th ed., Vol. I, section 12.5 (10/86, reformatted 1/95), Table 12.5-2, uncontrolled cast house, roof
+      monitor (rating C): 23 % at or below 2.5 um and 51 % at or below 10 um. ASSUMED for the dust after abatement
+      that the BREF figures give (AP-42 has no distribution after a filter) and for the charging dust. Air; the
+      sub-compartment the dataset states, else unspecified (names and UUIDs from biosphere3 as shipped with bw2io
+      0.9.17 (ecoinvent elementary flows 3.9)).
+  "dust.hot-stove-gas-combustion":
+    flow: {name: "Particulate Matter, < 2.5 um", categories: [air], uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498}
+    subcompartments: {urban-close-to-ground: 230d8a0a-517c-43fe-8357-1818dd12997a, non-urban-high-stack: 66f50b33-fd62-4fdd-a373-c5b0de7de00d, lower-stratosphere: ddd99a3a-be86-423d-b36a-a9dc8af1b1f8}
+    source: >-
+      Dust of the hot stoves' flue gas (iron-steel-1: PM-STOVES, the estimate hot-stoves, a cleaned blast furnace gas
+      burnt). ASSUMED all below 2.5 um: US EPA AP-42, 5th ed., Vol. I, section 1.4 (7/98), Table 1.4-2 footnote c, takes
+      the particulate of gaseous-fuel combustion as all below 1 um; AP-42 has no distribution for blast furnace gas,
+      which is taken like natural gas. Air; the sub-compartment the dataset states, else unspecified (names and UUIDs
+      from biosphere3 as shipped with bw2io 0.9.17 (ecoinvent elementary flows 3.9)).
+  "dust.bof-closed-hood-scrubber":
+    flow: {name: "Particulate Matter, < 2.5 um", categories: [air], uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498}
+    factor: 0.65
+    subcompartments: {urban-close-to-ground: 230d8a0a-517c-43fe-8357-1818dd12997a, non-urban-high-stack: 66f50b33-fd62-4fdd-a373-c5b0de7de00d, lower-stratosphere: ddd99a3a-be86-423d-b36a-a9dc8af1b1f8}
+    with:
+      - flow: {name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], uuid: b967e1bf-f09b-4c89-8740-ace21db47bba}
+        factor: 0.02
+        subcompartments: {urban-close-to-ground: ccb169c3-8aae-4727-89bb-a7dd122946f3, non-urban-high-stack: 295c9740-6fdb-4676-9eb8-15e3786f713d, lower-stratosphere: 604f9273-f26b-46be-83a7-3a65280011d1}
+      - flow: {name: "Particulate Matter, > 10 um", categories: [air], uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a}
+        factor: 0.33
+        subcompartments: {urban-close-to-ground: 1eb1b94c-e9d8-47ab-969b-9cca920157d8, non-urban-high-stack: 7678cec7-b8e1-439d-8242-99cd452834b1, lower-stratosphere: e22e8f39-d8f2-4702-bed3-0b95babb7788}
+    basis: size
+    source: >-
+      Dust of a BOF plant after abatement (iron-steel-1: PM-BOF, the estimate bof-plant). US EPA AP-42, 5th ed., Vol. I,
+      section 12.5 (10/86, reformatted 1/95), Table 12.5-2, top-blown BOF melting and refining controlled by a closed
+      hood vented to a scrubber (rating C): 65 % at or below 2.5 um and 67 % at or below 10 um. ASSUMED for all the
+      plant's dust (AP-42's charging and tapping distributions are for uncontrolled sources). Air; the sub-compartment
+      the dataset states, else unspecified (names and UUIDs from biosphere3 as shipped with bw2io 0.9.17 (ecoinvent
+      elementary flows 3.9)).
+  "water-vapour-air":
+    flow: {name: Water, categories: [air], uuid: 075e433b-4be4-448e-9510-9a5029c1ce94}
+    factor: 0.001
+    subcompartments: {urban-close-to-ground: 5d368100-b1bc-4456-8420-e469edccf349, non-urban-high-stack: 09872080-d143-4fb1-a3a5-647b077107ff, lower-stratosphere: f14b59ff-d438-442d-8bad-b53694b8263a}
+    basis: volume
+    source: >-
+      Water vapour released to air as an emission that the study quantifies (polyamide-6-1: H2O of the dryer loop's
+      purge, an estimate). biosphere3's Water to air is in m3 (liquid water): 1 kg of water is 0.001 m3 at the density
+      of water (about 1000 kg/m3). Named only by a process's override: the free, declared-zero H2O exchanges of other
+      processes stay in pass_through (not exported). No impact method of the library characterises it. Air; the
+      sub-compartment the dataset states, else unspecified (names and UUIDs from biosphere3 as shipped with bw2io 0.9.17
+      (ecoinvent elementary flows 3.9)).
   "dust.silicon-furnace-baghouse":
     flow: {name: "Particulate Matter, < 2.5 um", categories: [air], uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498}
     factor: 0.64

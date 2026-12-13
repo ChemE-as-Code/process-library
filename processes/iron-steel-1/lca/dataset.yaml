@@ -1699,46 +1699,53 @@ exchanges:
   basic_uncertainty: 1.5
   balance_exclusion: 'estimated (emission_estimates sinter-stack): an emission-factor estimate, outside
     the flowsheet''s mass balance'
-- key: emission:PM-unspecified
-  title: PM-unspecified to the environment (estimated)
+- key: emission:PM-SINTER-GT10
+  title: PM-SINTER-GT10 to the environment (estimated)
   type: emission
-  amount: 147.756519
+  amount: 79.3854005
   unit: kg
   provenance: estimated
   link:
-    source: estimates sinter-stack, cast-house, hot-stoves and bof-plant (D-012)
-    missing: 'particulate matter has no CAS number: link to ''particulate matter, unspecified size, to
-      air'' (the dust above 10 um of the sinter stack and the dust of the other sources, size not given)'
+    source: estimate sinter-stack (D-017)
+    missing: 'particulate matter has no CAS number: the dust above 10 um of the sinter stack, linked to
+      particulate matter > 10 um in lca/mappings.yaml'
   streams:
   - emission_estimates.sinter-stack
   - S7
-  - emission_estimates.cast-house
-  - S19
-  - emission_estimates.hot-stoves
-  - S24
-  - emission_estimates.bof-plant
-  - S35
   source: 'estimated (combustion, emission_estimates sinter-stack): D-012: the EU sinter plants'' stack
     emissions per t of sinter after abatement (Iron and Steel BREF Table 3.4, 2004): the midpoint of each
-    min-max range (our choice; midpoints of plant ranges are not averages), times the sinter S7; PM-unspecified
+    min-max range (our choice; midpoints of plant ranges are not averages), times the sinter S7; PM-SINTER-GT10
     178.3 g/t (BREF Table 3.4: dust 40.7 to 559.4 g/t sinter, midpoint 300.05, less the PM10 midpoint
-    (our arithmetic)); estimated (combustion, emission_estimates cast-house): D-012: per t of hot metal
-    after abatement (Iron and Steel BREF Tables 6.4, 6.5 and 6.6), midpoints of the ranges (our choice)
-    or the mean the source gives, times the hot metal S19; PM-unspecified 63.2 g/t (BREF Table 6.5 cast
-    house dust 0.42 to 41.95 g/t HM (midpoint 21.2) plus Table 6.4 charging dust 2.7 to 81.4 g/t HM (midpoint
-    42.05)); estimated (combustion, emission_estimates hot-stoves): D-012: annual-average concentrations
-    of seven EU installations (Iron and Steel BREF Table 6.9), midpoints (our choice), reference oxygen
-    not stated by the source, applied to the dry flue gas (ASSUMED); PM-unspecified 6 mg/Nm3 (BREF Table
-    6.9: dust <0.1 to 12 mg/Nm3); estimated (combustion, emission_estimates bof-plant): D-012: per t of
-    liquid steel after abatement (Iron and Steel BREF Tables 7.3 and 7.4, 2004), midpoints of the ranges
-    (our choice), times the crude steel S35; the bracketed abnormal values are left out; PM-unspecified
-    78.5 g/t (BREF Table 7.3: dust 14 to 143 g/t LS)'
+    (our arithmetic): the dust above 10 um, a source of its own (D-017))'
   pedigree:
     scores: [3, 4, 3, 3, 3]
     rule: cheme default pedigree v1 (estimated, design maturity concept)
   basic_uncertainty: 1.5
-  balance_exclusion: 'estimated (emission_estimates sinter-stack, cast-house, hot-stoves, bof-plant):
-    an emission-factor estimate, outside the flowsheet''s mass balance'
+  balance_exclusion: 'estimated (emission_estimates sinter-stack): an emission-factor estimate, outside
+    the flowsheet''s mass balance'
+- key: emission:PM-CASTHOUSE
+  title: PM-CASTHOUSE to the environment (estimated)
+  type: emission
+  amount: 26.781316
+  unit: kg
+  provenance: estimated
+  link:
+    source: estimate cast-house (D-017)
+    missing: 'particulate matter has no CAS number: the dust of the cast house and the BF charging, linked
+      by size in lca/mappings.yaml'
+  streams:
+  - emission_estimates.cast-house
+  - S19
+  source: 'estimated (combustion, emission_estimates cast-house): D-012: per t of hot metal after abatement
+    (Iron and Steel BREF Tables 6.4, 6.5 and 6.6), midpoints of the ranges (our choice) or the mean the
+    source gives, times the hot metal S19; PM-CASTHOUSE 63.2 g/t (BREF Table 6.5 cast house dust 0.42
+    to 41.95 g/t HM (midpoint 21.2) plus Table 6.4 charging dust 2.7 to 81.4 g/t HM (midpoint 42.05))'
+  pedigree:
+    scores: [3, 4, 3, 3, 3]
+    rule: cheme default pedigree v1 (estimated, design maturity concept)
+  basic_uncertainty: 1.5
+  balance_exclusion: 'estimated (emission_estimates cast-house): an emission-factor estimate, outside
+    the flowsheet''s mass balance'
 - key: emission:H2S
   title: H2S to the environment (estimated)
   type: emission
@@ -1763,6 +1770,52 @@ exchanges:
   basic_uncertainty: 1.5
   balance_exclusion: 'estimated (emission_estimates cast-house): an emission-factor estimate, outside
     the flowsheet''s mass balance'
+- key: emission:PM-STOVES
+  title: PM-STOVES to the environment (estimated)
+  type: emission
+  amount: 2.339724
+  unit: kg
+  provenance: estimated
+  link:
+    source: estimate hot-stoves (D-017)
+    missing: 'particulate matter has no CAS number: the dust of the hot stoves'' flue gas, linked by size
+      in lca/mappings.yaml'
+  streams:
+  - emission_estimates.hot-stoves
+  - S24
+  source: 'estimated (combustion, emission_estimates hot-stoves): D-012: annual-average concentrations
+    of seven EU installations (Iron and Steel BREF Table 6.9), midpoints (our choice), reference oxygen
+    not stated by the source, applied to the dry flue gas (ASSUMED); PM-STOVES 6 mg/Nm3 (BREF Table 6.9:
+    dust <0.1 to 12 mg/Nm3)'
+  pedigree:
+    scores: [3, 4, 3, 3, 3]
+    rule: cheme default pedigree v1 (estimated, design maturity concept)
+  basic_uncertainty: 1.5
+  balance_exclusion: 'estimated (emission_estimates hot-stoves): an emission-factor estimate, outside
+    the flowsheet''s mass balance'
+- key: emission:PM-BOF
+  title: PM-BOF to the environment (estimated)
+  type: emission
+  amount: 39.2500785
+  unit: kg
+  provenance: estimated
+  link:
+    source: estimate bof-plant (D-017)
+    missing: 'particulate matter has no CAS number: the dust of the BOF plant after abatement, linked
+      by size in lca/mappings.yaml'
+  streams:
+  - emission_estimates.bof-plant
+  - S35
+  source: 'estimated (combustion, emission_estimates bof-plant): D-012: per t of liquid steel after abatement
+    (Iron and Steel BREF Tables 7.3 and 7.4, 2004), midpoints of the ranges (our choice), times the crude
+    steel S35; the bracketed abnormal values are left out; PM-BOF 78.5 g/t (BREF Table 7.3: dust 14 to
+    143 g/t LS)'
+  pedigree:
+    scores: [3, 4, 3, 3, 3]
+    rule: cheme default pedigree v1 (estimated, design maturity concept)
+  basic_uncertainty: 1.5
+  balance_exclusion: 'estimated (emission_estimates bof-plant): an emission-factor estimate, outside the
+    flowsheet''s mass balance'
 allocation:
   method: shares
   coproducts:
@@ -1797,7 +1850,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:6c33919b3226a15b7550213f309cb137dc7ec551dbd93bd9cd2056904f6f03ed
-    lca/lca.yaml: sha256:8aed79bbfe3b998c923cc3bb9645b0b68f53408d44fd3c1628abc904b08b6cca
+    lca/lca.yaml: sha256:014b049e37be75dfa7626eeeb7042c251dfd028a0586c747ea1c926a931c8c90
     process.yaml: sha256:2f00c5427119232c42952eedea85a9ecf40df64550924c4b4112051dc97f0510
     process/flowsheet.yaml: sha256:96f3ff366920c09f622ab71455b58ed82a22985dbe0f71d9b5bde7902b69ce43
     process/materials.yaml: sha256:8febd07f93faf215d40d5b4de0144481fcbc6bdccfc185039956e278210cd660
