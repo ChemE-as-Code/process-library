@@ -92,11 +92,30 @@ T_DIG = 418.15                 # K, digestion (low-temperature digestion of gibb
                                # per the ICSOBA 2024 paper AA05 introduction)
 T_FLASH = 379.15               # K, last flash tank (ASSUMED, near atmospheric)
 N_FLASH = 3                    # flash / regenerative heater stages (ASSUMED)
-DT_APP = 5.0                   # K, approach in each regenerative heater (ASSUMED)
+DT_APP = 10.0                  # K, approach in each regenerative heater (ASSUMED; was 5 K before
+                               # 2026-12-13: slurry heaters scale with DSP, Bagshaw 2018 s. 14)
 LAMBDA_FLASH = 2230.0          # kJ/kg, latent heat of the flash vapour (~ 383-413 K steam tables)
 DH_DIG = 20.6                  # kJ/mol Al(OH)3(s) + NaOH(aq) -> NaAl(OH)4(aq), endothermic, from
                                # formation enthalpies (process/reactions.yaml, ASSUMED)
 LOSS_DIG = 0.03                # heat losses of digestion as a fraction of the steam duty (ASSUMED)
+LOSS_LP = 0.03                 # tank and pipe losses of the LP heaters and evaporators, fraction of
+                               # their steam duty (ASSUMED, as LOSS_DIG; added 2026-12-13)
+# Pre-desilication (D-004, D-007 rev. 2026-12-13): the slurry is held at about 90 C for at least
+# 8 h (Bagshaw 2018, s. 6); the holding tanks lose heat that LP steam makes up.
+PDS_HOURS = 8.0                # h residence (Bagshaw 2018 s. 6, "at least 8 hours")
+RHO_SLURRY = 1.40              # kg/L mill discharge slurry (ASSUMED)
+V_PDS_TANK = 3000.0            # m3 per holding tank, height = diameter (ASSUMED)
+Q_TANK_LOSS = 0.10             # kW/m2 heat loss of an insulated tank at 373 K outdoors (ASSUMED)
+# Benchmark of the steam delivered (D-007 rev. 2026-12-13). The sensible-heat balance misses
+# steam users and losses (direct-injection condensate, pump seal water and other water to be
+# evaporated, side streams, tracing, distribution losses); the difference to the benchmark is
+# carried as an LP allowance. Benchmark: 1.83 t steam/t alumina, US alumina refining average
+# (Lian et al. 2025 Table 4), and 1.86 t/t at the low-temperature Wagerup refinery (611 t/h live
+# steam to process at 2.88 Mt/a over 8760 h; ARENA 2022, MVR feasibility studies summary report,
+# s. 3.3.1, CC BY 3.0 AU). Heat per t of steam: 2050 kJ/kg (ASSUMED, between the latent heats
+# of the MP 1000 kPa(a) and LP 450 kPa(a) steam of this plant; condensate returned).
+STEAM_BENCH = 1.85             # t steam per t alumina (mean of the two figures above)
+H_STEAM_BENCH = 2050.0         # kJ/kg heat delivered per kg of benchmark steam (ASSUMED)
 T_PREG = 373.15                # K, pregnant liquor leaving the settler (ASSUMED)
 T_FILL = 351.15                # K, precipitation fill after the liquor coolers (ASSUMED)
 T_END = 335.15                 # K, last precipitator (ASSUMED)
@@ -394,17 +413,28 @@ def solve():
               + (CP_LIQ * S1["H2O"] + CP_S * total(solid(S1))) * (T_PDS - T_AMB)
               + CP_LIQ * (total(S4) + total(S31)) * (T_PDS - T_AMB)) / 3600
     q_rec = q_e401 * REC_E401 + q_vent
-    q_e101 = max(q_need - q_rec, 0.0)
+    q_e101 = max(q_need - q_rec, 0.0) / (1 - LOSS_LP)
     q_vent_cw = max(q_rec - q_need, 0.0)
     q_r401 = (cp12 * (T_FILL - T_END) - n_prec * DH_PREC * 1000) / 3600
     lps = evap / ECONOMY
-    q_e501 = lps * LAMBDA_LPS / 3600
-    q_e501_cw = q_e501
+    q_e501 = lps * LAMBDA_LPS / 3600 / (1 - LOSS_LP)
+    q_e501_cw = lps * LAMBDA_LPS / 3600
+    # R-101 pre-desilication tanks: PDS_HOURS of mill discharge in tanks of V_PDS_TANK with
+    # height = diameter; LP steam makes up the surface losses at T_PDS (D-004, D-007)
+    v_pds = total(S5) / RHO_SLURRY / 1000 * PDS_HOURS       # m3
+    n_tank = -(-v_pds // V_PDS_TANK)                         # whole tanks
+    d_tank = (4 * V_PDS_TANK / 3.141592653589793) ** (1 / 3)
+    a_tank = 3.141592653589793 * d_tank ** 2 * 1.5          # two ends + shell, m2
+    q_pds = n_tank * a_tank * Q_TANK_LOSS                   # kW
+    # benchmark allowance for the steam the balance does not resolve (D-007)
+    q_bench = STEAM_BENCH * PRODUCT * H_STEAM_BENCH / 3600  # kW (kg steam/kg alumina basis)
+    q_other = max(q_bench - (q_e202 + q_e101 + q_e501 + q_pds), 0.0)
     duties = {"Q_E201_rec": q_e201, "Q_flash_surplus": q_vent, "Q_E101_need": q_need,
               "Q_E101_rec": q_rec, "Q_E101": q_e101, "Q_vent_cw": q_vent_cw, "Q_E202": q_e202,
               "Q_E401_cw": q_e401_cw, "Q_E401_rec": q_e401 * REC_E401, "Q_R401_cw": q_r401,
               "Q_E501": q_e501, "Q_E501_cw": q_e501_cw, "Q_power": POWER_T * PRODUCT / 1000,
-              "Q_fuel_MW": q_fuel / 3600, "t_e201": t_e201, "lps_kg_h": lps}
+              "Q_fuel_MW": q_fuel / 3600, "t_e201": t_e201, "lps_kg_h": lps,
+              "Q_PDS": q_pds, "n_pds_tanks": n_tank, "Q_other": q_other, "Q_bench": q_bench}
     return st, duties, info, it, err
 
 
@@ -438,7 +468,7 @@ def yaml_streams(st: dict, du: dict) -> str:
         ("S8", "Heated spent liquor to the mill", "E101.out", "G101.liq", s7, T_PDS, 400, "D-007"),
         ("S9", "Mill discharge slurry", "G101.out", "R101.in", st["S5"], T_PDS, 101.325, "D-004"),
         ("S10", "Desilicated slurry", "R101.out", "E201.in", st["S6"], T_PDS, 101.325, "kaolinite to DSP, lime to TCA, D-004"),
-        ("S11", "Slurry preheated by flash vapour", "E201.out", "E202.in", st["S6"], round(t_e201, 2), 800, "3 flash stages, 5 K approach, D-007"),
+        ("S11", "Slurry preheated by flash vapour", "E201.out", "E202.in", st["S6"], round(t_e201, 2), 800, "3 flash stages, 10 K approach, D-007"),
         ("S12", "Slurry heated to digestion", "E202.out", "R201.in", st["S6"], T_DIG, 700, "D-007"),
         ("S13", "Digester blow-off (A/C 0.70)", "R201.out", "F201.in", st["S8"], T_DIG, 600, "98 % of the gibbsite dissolved, D-004"),
         ("S14", "Flash vapour", "F201.vap", "E201.vap", st["S9"], 393.15, 200, "flash from 418 K to 379 K, D-007"),
@@ -483,10 +513,12 @@ def yaml_streams(st: dict, du: dict) -> str:
                    f"        flow: {{value: {m:.1f}, basis: mass, provenance: assumed, source: \"{SRC}: {note}\"}}\n"
                    f"        composition: {{basis: mass_fraction, values: {{{comp}}}, provenance: assumed, source: \"{SRC}\"}}")
     e = [
-        ("Q1", "E-202 digestion heater (MP steam)", "MPS.e202", "E202.heat", du["Q_E202"], "slurry to 418 K plus dissolution heat, 3 % losses"),
-        ("Q2", "E-101 spent liquor heater (LP steam)", "LPS.e101", "E101.heat", du["Q_E101"], "mill feed to 373 K less the recovered heat Q8, Q9"),
-        ("Q3", "E-501 evaporator (LP steam)", "LPS.e501", "E501.heat", du["Q_E501"], "economy 3.0 kg/kg"),
-        ("Q4", "E-501 surface condenser", "E501.cw", "CW.e501", du["Q_E501_cw"], "equal to the steam heat"),
+        ("Q1", "E-202 digestion heater (MP steam)", "MPS.e202", "E202.heat", du["Q_E202"], "slurry from the 10 K-approach regenerative heaters to 418 K plus dissolution heat, 3 % losses"),
+        ("Q2", "E-101 spent liquor heater (LP steam)", "LPS.e101", "E101.heat", du["Q_E101"], "mill feed to 373 K less the recovered heat Q8, Q9, 3 % losses"),
+        ("Q3", "E-501 evaporator (LP steam)", "LPS.e501", "E501.heat", du["Q_E501"], "economy 3.0 kg/kg, 3 % losses"),
+        ("Q4", "E-501 surface condenser", "E501.cw", "CW.e501", du["Q_E501_cw"], "equal to the steam heat less losses"),
+        ("Q10", "R-101 pre-desilication tanks, heat losses made up (LP steam)", "LPS.r101", "R101.heat", du["Q_PDS"], "8 h at 373 K (Bagshaw 2018), %d tanks of 3000 m3, 0.10 kW/m2" % du["n_pds_tanks"]),
+        ("Q11", "Other LP steam users and losses (benchmark allowance)", "LPS.other", "E501.other", du["Q_other"], "closes the steam heat to 1.85 t/t x 2050 kJ/kg (Lian et al. 2025; ARENA 2022)"),
         ("Q5", "E-401 liquor cooler, part to cooling water", "E401.cw", "CW.e401", du["Q_E401_cw"], "30 % of the 373 -> 351 K duty"),
         ("Q6", "R-401 precipitator interstage coolers", "R401.cw", "CW.r401", du["Q_R401_cw"], "351 -> 335 K plus precipitation heat"),
         ("Q7", "Electric power (lumped: mills, pumps, agitators, filters, fans)", "POWER.aux", "G101.power", du["Q_power"], "152 kWh/t (IAI 2019 LCI report Table 4)"),

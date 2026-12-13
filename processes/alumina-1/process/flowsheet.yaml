@@ -52,7 +52,7 @@ feeds:
       min_approach: {value: 10, provenance: assumed, source: D-007}
     ports: [{id: e202, direction: out, kind: energy}]
   - id: LPS
-    title: LP steam 450 kPa(a) to the liquor heater and the evaporators (condensate returned)
+    title: LP steam 450 kPa(a) to the liquor heater, pre-desilication tanks, evaporators and other users (condensate returned)
     category: utility
     utility:
       kind: steam
@@ -62,7 +62,9 @@ feeds:
       min_approach: {value: 10, provenance: assumed, source: D-007}
     ports:
       - {id: e101, direction: out, kind: energy}
+      - {id: r101, direction: out, kind: energy}
       - {id: e501, direction: out, kind: energy}
+      - {id: other, direction: out, kind: energy}
   - id: POWER
     title: Electric power
     category: utility
@@ -99,6 +101,7 @@ blocks:
       - {id: heat, direction: in, kind: energy}
       - {id: rec, direction: in, kind: energy}
       - {id: flash, direction: in, kind: energy}
+      - {id: pds, direction: in, kind: energy}
   - id: DIG
     title: Digestion (418 K) and flash heat recovery
     class: ReactingChemicals
@@ -142,6 +145,7 @@ blocks:
       - {id: wash, direction: out}
       - {id: hwash, direction: out}
       - {id: heat, direction: in, kind: energy}
+      - {id: other, direction: in, kind: energy}
       - {id: cw, direction: out, kind: energy}
   - id: CAL
     title: Hydrate calcination (gas suspension calciner)
@@ -196,6 +200,7 @@ steps:
     ports:
       - {id: in, direction: in}
       - {id: out, direction: out, delegates: out}
+      - {id: heat, direction: in, kind: energy, delegates: pds}
   # DIG (D-004, D-007)
   - id: E201
     block: DIG
@@ -320,6 +325,7 @@ steps:
       - {id: liq, direction: out}
       - {id: cond, direction: out}
       - {id: heat, direction: in, kind: energy, delegates: heat}
+      - {id: other, direction: in, kind: energy, delegates: other}
       - {id: cw, direction: out, kind: energy, delegates: cw}
   - id: M501
     block: EVA
@@ -477,7 +483,7 @@ streams:
     state:
       design:
         pressure: {value: 800, provenance: assumed, source: "D-007"}
-        temperature: {value: 397.4, provenance: assumed, source: "scripts/bayer_balance.py: 3 flash stages, 5 K approach, D-007"}
+        temperature: {value: 392.4, provenance: assumed, source: "scripts/bayer_balance.py: 3 flash stages, 10 K approach, D-007"}
         flow: {value: 2341784.9, basis: mass, provenance: assumed, source: "scripts/bayer_balance.py: slurry side of E201 unchanged (indirect heaters), D-007"}
         composition: {basis: mass_fraction, values: {AlOH3: 0.0852390, AlOOH: 0.0013626, SiO2: 0.0002599, FeOOH: 0.0111628, Fe2O3: 0.0028087, TiO2: 0.0033834, H2O: 0.7131623, NaAlO2: 0.0981932, NaOH: 0.0767989, DSP: 0.0013879, TCA: 0.0062413}, provenance: assumed, source: "scripts/bayer_balance.py"}
   - id: S12
@@ -767,13 +773,15 @@ streams:
         flow: {value: 227281.9, basis: mass, provenance: assumed, source: "scripts/bayer_balance.py: D-008"}
         composition: {basis: mass_fraction, values: {H2O: 0.4278010, O2: 0.0184286, N2: 0.4692835, CO2: 0.0844868}, provenance: assumed, source: "scripts/bayer_balance.py"}
   # Energy streams (duties from scripts/bayer_balance.py, D-007; ASSUMED)
-  - {id: Q1, title: "E-202 digestion heater (MP steam)", kind: energy, from: MPS.e202, to: E202.heat, state: {design: {duty: {value: 57752.9, provenance: assumed, source: "scripts/bayer_balance.py: slurry to 418 K plus dissolution heat, 3 % losses (D-007)"}}}}
-  - {id: Q2, title: "E-101 spent liquor heater (LP steam)", kind: energy, from: LPS.e101, to: E101.heat, state: {design: {duty: {value: 15877.5, provenance: assumed, source: "scripts/bayer_balance.py: mill feed to 373 K less the recovered heat Q8, Q9 (D-007)"}}}}
-  - {id: Q3, title: "E-501 evaporator (LP steam)", kind: energy, from: LPS.e501, to: E501.heat, state: {design: {duty: {value: 10328.3, provenance: assumed, source: "scripts/bayer_balance.py: economy 3.0 kg/kg (D-007)"}}}}
-  - {id: Q4, title: "E-501 surface condenser", kind: energy, from: E501.cw, to: CW.e501, state: {design: {duty: {value: 10328.3, provenance: assumed, source: "scripts/bayer_balance.py: equal to the steam heat (D-007)"}}}}
+  - {id: Q1, title: "E-202 digestion heater (MP steam)", kind: energy, from: MPS.e202, to: E202.heat, state: {design: {duty: {value: 68104.4, provenance: assumed, source: "scripts/bayer_balance.py: slurry from the 10 K-approach regenerative heaters to 418 K plus dissolution heat, 3 % losses (D-007)"}}}}
+  - {id: Q2, title: "E-101 spent liquor heater (LP steam)", kind: energy, from: LPS.e101, to: E101.heat, state: {design: {duty: {value: 6017.1, provenance: assumed, source: "scripts/bayer_balance.py: mill feed to 373 K less the recovered heat Q8, Q9, 3 % losses (D-007)"}}}}
+  - {id: Q3, title: "E-501 evaporator (LP steam)", kind: energy, from: LPS.e501, to: E501.heat, state: {design: {duty: {value: 10647.8, provenance: assumed, source: "scripts/bayer_balance.py: economy 3.0 kg/kg, 3 % losses (D-007)"}}}}
+  - {id: Q4, title: "E-501 surface condenser", kind: energy, from: E501.cw, to: CW.e501, state: {design: {duty: {value: 10328.3, provenance: assumed, source: "scripts/bayer_balance.py: equal to the steam heat less losses (D-007)"}}}}
+  - {id: Q10, title: "R-101 pre-desilication tanks, heat losses made up (LP steam)", kind: energy, from: LPS.r101, to: R101.heat, state: {design: {duty: {value: 575.7, provenance: assumed, source: "scripts/bayer_balance.py: 8 h at 373 K (Bagshaw 2018), 5 tanks of 3000 m3, 0.10 kW/m2 (D-007)"}}}}
+  - {id: Q11, title: "Other LP steam users and losses (benchmark allowance)", kind: energy, from: LPS.other, to: E501.other, state: {design: {duty: {value: 46339.1, provenance: assumed, source: "scripts/bayer_balance.py: closes the steam heat to 1.85 t/t x 2050 kJ/kg (Lian et al. 2025; ARENA 2022) (D-007)"}}}}
   - {id: Q5, title: "E-401 liquor cooler, part to cooling water", kind: energy, from: E401.cw, to: CW.e401, state: {design: {duty: {value: 13625.8, provenance: assumed, source: "scripts/bayer_balance.py: 30 % of the 373 -> 351 K duty (D-007)"}}}}
   - {id: Q6, title: "R-401 precipitator interstage coolers", kind: energy, from: R401.cw, to: CW.r401, state: {design: {duty: {value: 46922.3, provenance: assumed, source: "scripts/bayer_balance.py: 351 -> 335 K plus precipitation heat (D-007)"}}}}
   - {id: Q7, title: "Electric power (lumped: mills, pumps, agitators, filters, fans)", kind: energy, from: POWER.aux, to: G101.power, state: {design: {duty: {value: 19000.0, provenance: assumed, source: "scripts/bayer_balance.py: 152 kWh/t (IAI 2019 LCI report Table 4) (D-007)"}}}}
   - {id: Q8, title: "E-401 heat recovered into the spent liquor", kind: energy, from: E401.rec, to: E101.rec, state: {design: {duty: {value: 31793.5, provenance: assumed, source: "scripts/bayer_balance.py: 70 % of the E-401 duty (D-007)"}}}}
-  - {id: Q9, title: "Flash vapour heat beyond E-201, to the spent liquor heater", kind: energy, from: E201.surplus, to: E101.flash, state: {design: {duty: {value: 34600.9, provenance: assumed, source: "scripts/bayer_balance.py: flash heat not taken by the slurry (D-007)"}}}}
+  - {id: Q9, title: "Flash vapour heat beyond E-201, to the spent liquor heater", kind: energy, from: E201.surplus, to: E101.flash, state: {design: {duty: {value: 44641.8, provenance: assumed, source: "scripts/bayer_balance.py: flash heat not taken by the slurry (D-007)"}}}}
 layout: {bfd: {}, pfd: {}}

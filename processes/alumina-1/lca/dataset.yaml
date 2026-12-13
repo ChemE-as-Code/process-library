@@ -207,15 +207,15 @@ exchanges:
 - key: feed:MPS
   title: MP steam 1000 kPa(a) to the digestion heaters (condensate returned)
   type: input
-  amount: 57752.9
+  amount: 68104.4
   unit: kWh
   link:
-    source: 'Q1: digestion heaters (D-007)'
+    source: 'Q1: digestion heaters, after regenerative heaters with a 10 K approach (D-007)'
     missing: 'no background linked yet. Connect: heat from MP steam 1000 kPa(a) of the site''s boiler
       or CHP plant (natural gas or coal fired, to be decided; condensate returned), per kWh of heat delivered'
   streams:
   - Q1
-  source: 'Q1: digestion heaters (D-007)'
+  source: 'Q1: digestion heaters, after regenerative heaters with a 10 K approach (D-007)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -227,18 +227,25 @@ exchanges:
     level: MP
     source: utility of MPS in process/flowsheet.yaml
 - key: feed:LPS
-  title: LP steam 450 kPa(a) to the liquor heater and the evaporators (condensate returned)
+  title: LP steam 450 kPa(a) to the liquor heater, pre-desilication tanks, evaporators and other users
+    (condensate returned)
   type: input
-  amount: 26205.8
+  amount: 63579.7
   unit: kWh
   link:
-    source: 'Q2 + Q3: spent liquor heater trim and evaporators (D-007)'
+    source: 'Q2 + Q3 + Q10 + Q11: spent liquor heater trim, evaporators, pre-desilication tank losses
+      and the allowance for other users and losses that closes the plant''s steam heat to a sourced benchmark
+      of 1.85 t steam/t alumina (D-007, ASSUMED)'
     missing: 'no background linked yet. Connect: heat from LP steam 450 kPa(a) of the site''s boiler or
       CHP plant (condensate returned), per kWh of heat delivered'
   streams:
   - Q2
   - Q3
-  source: 'Q2 + Q3: spent liquor heater trim and evaporators (D-007)'
+  - Q10
+  - Q11
+  source: 'Q2 + Q3 + Q10 + Q11: spent liquor heater trim, evaporators, pre-desilication tank losses and
+    the allowance for other users and losses that closes the plant''s steam heat to a sourced benchmark
+    of 1.85 t steam/t alumina (D-007, ASSUMED)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -494,8 +501,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:007de26ef99073a67990473828a90dba2baf7d1a23fcb13fe94be47041fd600c
-    lca/lca.yaml: sha256:b8fc715fde67e5cd56df7c6382d406c9fe1ad7df8429d42a0483c4d4f496df53
+    lca/lca.yaml: sha256:229088fcfc344b130b9d3ec33de7964dcbdbed6f1b229323a215e745c0fe2ccc
     process.yaml: sha256:18f63ab3917beff1c9a933ad77d2999fb5897878f153672b03f80aec0035ef6d
-    process/flowsheet.yaml: sha256:521c0670306f87257a0848ad78e9bb3dd7c7932a48ab88379645fd33eceec3f8
+    process/flowsheet.yaml: sha256:e74c527ada37040b82243847c513b2dfd0d9d7481f373f3ed9ddfb1ad9bc7f47
     process/materials.yaml: sha256:1d4eb6f6dc1f087a297bbb80c72a219401b79d8bad6dd3fb51c8747f8d7095db
     process/simulation.yaml: sha256:c0e640912e079e1e164cf43e497d73db69e97a818aeb04845575909aa63aa1c2

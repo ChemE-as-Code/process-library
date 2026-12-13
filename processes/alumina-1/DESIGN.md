@@ -117,24 +117,50 @@ Assumptions: carbonate, oxalate, organics, chloride and sulfate of real liquors 
 carried; the A/C values are typical design choices to be replaced by a sourced or simulated
 equilibrium.
 
-## D-007 Utilities and duties (2026-10-28)
-Decision: duties from a lumped sensible-heat balance in the script: liquor cp 3.35, solids
-1.0 kJ/kg K; 3 flash/regenerative stages with 5 K approach (slurry preheated to 397 K), MP
-steam 1000 kPa(a) for the rest of the heating to 418 K plus the dissolution heat (20.6 kJ/mol
-from formation enthalpies) and 3 % losses (57.8 MW); the pregnant liquor cooler recovers 70 %
-of its duty into the spent liquor, which, with the flash heat the slurry cannot take, heats the
-mill feed to 373 K, LP steam covering the rest (15.9 MW); evaporators at an economy of 3.0
-(10.3 MW LP steam), their condenser rejecting the same heat; precipitator interstage cooling
-to cooling water. Electricity 152 kWh/t: the 2019 global average of the IAI 2019 LCI report
-Table 4 (547 MJ/t Al2O3), lumped on the mill step. All ASSUMED.
-Result per t alumina: steam heat 0.67 MWh (2.42 GJ: MP 1.66, LP 0.75), calciner 2.80 GJ,
-electricity 0.55 GJ, about 5.8 GJ/t delivered. Cross-check: the IAI 2019 global average of
-fuel and electricity is about 10.5 GJ/t (Table 4, summed), which includes high-temperature
-digestion, coal-fired steam and older plants; the ICSOBA 2024 AA05 abstract puts steam at
-about 55 % and calcination at about 35 % of a refinery's energy, i.e. steam about 1.6 times
-the calciner; here it is 0.9 times. The steam figure is therefore likely LOW: no tank and
-pipe losses, no heat for pre-desilication residence, ideal heat recovery and no steam to
-other users. Rejected: DWSIM (refuses the electrolytes and solids).
+## D-007 Utilities and duties (2026-10-28, revised 2026-12-13, #1797)
+Decision: duties from a lumped sensible-heat balance in the script, closed to a sourced
+benchmark of the steam a low-temperature refinery uses.
+- Process duties (bottom-up): liquor cp 3.35, solids 1.0 kJ/kg K; 3 flash/regenerative
+  stages with a 10 K approach (slurry preheated to 392 K; 5 K before the revision: slurry
+  heaters scale with DSP and are washed off line, Bagshaw 2018 s. 14), MP steam 1000 kPa(a)
+  for the rest of the heating to 418 K plus the dissolution heat (20.6 kJ/mol from formation
+  enthalpies) and 3 % losses (68.1 MW); the pregnant liquor cooler recovers 70 % of its duty
+  into the spent liquor, which, with the flash heat the slurry cannot take, heats the mill
+  feed to 373 K, LP steam covering the rest with 3 % tank and pipe losses (6.0 MW);
+  evaporators at an economy of 3.0 with 3 % losses (10.6 MW LP steam), their condenser
+  rejecting the steam heat less the losses; precipitator interstage cooling to cooling water.
+- Pre-desilication: the slurry is held at about 90 C for at least 8 h before digestion
+  (Bagshaw 2018 s. 6); here 8 h at 373 K in 5 insulated tanks of 3000 m3 (slurry 1.40 kg/L,
+  0.10 kW/m2 surface loss), LP steam making up the losses (0.6 MW, Q10). Small: holding a
+  slurry already at temperature costs only its surface losses.
+- Benchmark closure: the bottom-up steam (85.3 MW, 2.46 GJ/t) misses users and losses a
+  real refinery has: steam injected into the slurry, whose condensate must be evaporated
+  again (Bagshaw 2018 s. 7 describes digestion heated by injected steam; this flowsheet heats
+  indirectly), pump seal water, rain on the residue area and other water the evaporators
+  remove, liquor side streams, tracing and distribution losses (the list is ASSUMED, not
+  quantified one by one). Sourced benchmarks: 1.83 t steam/t alumina, the US average of
+  Lian et al. (2025) Table 4 (CC BY 4.0), and 1.86 t/t at Wagerup, a low-temperature refinery
+  (611 t/h live steam to process at 2.88 Mt/a; ARENA 2022 MVR summary report s. 3.3.1,
+  CC BY 3.0 AU; 8760 h/a ASSUMED). The plant is closed to their mean, 1.85 t/t, at 2050 kJ
+  per kg of steam (ASSUMED, between the latent heats of the MP and LP steam, condensate
+  returned): 131.7 MW. The difference, 46.3 MW (1.33 GJ/t), is an LP allowance (Q11, drawn
+  into the evaporator block, where the unmodelled water load lands); ASSUMED.
+- Electricity 152 kWh/t: the 2019 global average of the IAI 2019 LCI report Table 4 (547
+  MJ/t Al2O3), lumped on the mill step.
+All values ASSUMED except the cited facts.
+Result per t alumina: steam heat 1.05 MWh (3.79 GJ: MP 1.96, LP 1.83, of which 1.33 the
+allowance), calciner 2.80 GJ, electricity 0.55 GJ, about 7.1 GJ/t delivered (before the
+revision 2.42 GJ steam, 5.8 GJ/t). Cross-checks: steam is now 1.35 times the calciner; Bagshaw
+(2018) s. 18 splits a refinery of about 12 GJ/t into plant steam about 41 % (digestion 25,
+evaporation 12, clarification 3, precipitation 1) and calcination about 30 %, i.e. 1.37
+times; the ICSOBA 2024 AA05 abstract gives about 1.6 times. The process-steam split of the
+Alcoa 2022 MVR retrofit report s. 5 (heat exchange about 55 %, evaporation about 45 %) shows where the
+allowance belongs: the bottom-up evaporation here is 12 % of the steam. The IAI 2019 global
+average of fuel and electricity, about 10.5 GJ/t (Table 4, summed), includes high-temperature
+digestion, coal-fired steam and older plants; Lian et al. (2025) Table 4 gives 2.33 t steam/t
+for the global average. Rejected: DWSIM (refuses the electrolytes and solids); a bottom-up
+model of the missing users (no sourced data for this flowsheet); switching E-202 to direct
+steam injection (a flowsheet and equipment change, left open, section 5).
 
 ## D-008 Calcination (2026-10-28)
 Decision: gas suspension calciner on natural gas (taken as methane, LHV 50 MJ/kg), specific
@@ -166,7 +192,8 @@ raw materials and utilities are not mapped free (as soda-ash-1 D-010). Calciner 
 set (open).
 Result (lca/inventory.csv, per kg alumina): bauxite 2.193 kg (wet), quicklime 0.052 kg,
 caustic soda 50 % 0.0310 kg (0.0155 kg NaOH), fresh water 0.134 kg, natural gas 0.056 kg,
-air 1.110 kg (free); electricity 0.152 kWh, MP steam heat 0.462 kWh, LP steam heat 0.210 kWh,
+air 1.110 kg (free); electricity 0.152 kWh, MP steam heat 0.462 kWh, LP steam heat 0.210 kWh
+(MP 0.545 and LP 0.509 kWh since the D-007 revision of 2026-12-13),
 heat to cooling water 0.567 kWh; bauxite residue cake 0.758 kg (0.530 kg dry solids); CO2 to
 air 0.154 kg (fossil), N2 0.853, O2 0.034, H2O 0.778 kg (free). Mass check: inputs 3.5767 kg =
 outputs 3.5767 kg (product 1 + residue 0.7585 + flue gas 1.8183); `cheme assess lca
@@ -217,7 +244,9 @@ Key recycles: spent liquor 2006 t/h (16.1 t/t alumina), seed slurry 853 t/h, was
 - **Open process inputs** (would replace ASSUMED values): a refinery or licensor liquor
   specification (caustic, A/C, temperatures), the soda loss breakdown (D-005), the bauxite
   moisture and a full assay with organic carbon and carbonate, settling and filtration data,
-  a sourced steam balance of a low-temperature refinery (D-007), the calciner emission factors
+  a sourced steam balance of a low-temperature refinery that resolves the D-007 allowance
+  (Q11, 1.33 GJ/t) into its users, the choice between indirect and injected steam in
+  digestion (E-202, with its water balance), the calciner emission factors
   (NOx, CO, SO2, dust) from the non-ferrous metals BREF or the IAI LCI averages, flocculant and
   other reagents (not inventoried).
 - **Sources to audit**: the ICSOBA 2017 AA22 and 2024 AA05 papers were used at abstract level
@@ -238,3 +267,7 @@ Key recycles: spent liquor 2006 t/h (16.1 t/t alumina), seed slurry 853 t/h, was
 | ICSOBA 2024 AA05 (digestion waste heat recovery) | abstract / introduction | search abstract only | facts cited | digestion temperature, energy split (D-004, D-007) |
 | IAI Bayer refining process overview (alustory) | web page | read in the #178 preparation | facts cited | operation sequence (section 1) |
 | NBS tables (Wagman et al. 1982); Robie and Hemingway (1995) | formation enthalpies | recalled, not checked in this run | facts | heats of reaction (process/reactions.yaml), ASSUMED |
+| Lian, Gao, Shen, Yu, Wang, Peng (2025) Life Cycle Assessment of Primary Aluminum Production, Processes 13:419, doi:10.3390/pr13020419 | Table 4 (inputs per t alumina by region: steam, caustic alkali) | full text read (2026-12-13, mdpi-res.com PDF) | CC BY 4.0; facts cited | steam benchmark (D-007), caustic benchmark (D-005) |
+| ARENA (2022) Mechanical Vapour Recompression (MVR) for Low Carbon Alumina Refining: Technical and Commercial Feasibility Studies, summary report | s. 1.2; s. 3.3.1 (Wagerup, low-temperature refinery: 611 t/h live steam to process at 2.88 Mt/a) | full text read (2026-12-13, arena.gov.au PDF) | CC BY 3.0 AU; facts cited | steam benchmark (D-007) |
+| Chatfield / Alcoa of Australia (2022) MVR for Low Carbon Alumina Refining: MVR Retrofit and Commercialisation Report (ARENA-funded) | s. 5 (process heat: heat exchange about 55 %, evaporation about 45 %) | full text read (2026-12-13, arena.gov.au PDF) | Alcoa copyright; single facts cited | steam split cross-check (D-007) |
+| Bagshaw, A. N. (2018) The Aluminium Story. Bauxite to Alumina: the Bayer Process, an introductory text (ISBN 978-0-646-97867-3) | s. 4 (caustic about 100 kg/t), s. 6 (pre-desilication at about 90 C for at least 8 h; kaolinite optimum 2-5 %), s. 7, s. 14 (DSP scale in heaters), s. 18 (energy about 12 GJ/t and its split) | full text read (2026-12-13, nzic.org.nz PDF) | author's copyright; single facts cited | D-005, D-007 |
