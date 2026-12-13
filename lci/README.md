@@ -203,7 +203,7 @@ own overrides live with it in `processes/<id>/lca/mappings.yaml` (schema
 `schemas/lci-process-mappings.schema.json`): `exchanges:` keyed by the dataset's exchange key
 (`<kind>:<id>`), each entry `use`s a technosphere entry, gives the exchange's `chemical` slug,
 a `dataset` (an Atlas producer, `{path, product}`, for an input the background vocabulary does not
-hold), `atlas: false` or a `properties_reason`. The build merges them; the same exchange overridden in
+hold), `atlas: false`, a `properties_reason`, or for an emission or a resource a `biosphere` entry (ADR 0053). The build merges them; the same exchange overridden in
 `lci/mappings.yaml` (`"<id>/<key>"`) too is an error (ADR 0022). Per exchange: an override, else
 the dataset exchange's own `link` (a Brightway activity, biosphere flow or another Atlas
 dataset), else its chemical slug, else its `link.factor` id, in `technosphere:`.
@@ -283,7 +283,15 @@ a model substance in kg is exported as another in kg, e.g. utility-wwtp's CH2O a
 UUID goes in the `atlas flow uuid` column. `biosphere:` of the mappings is keyed by flow
 identity too: an entry keyed by a UUID corrects the name and categories the dataset gives; an
 entry keyed by component (`CO2/biogenic`, `CH4/fossil`, ...) serves a dataset without identities
-(v1, hand-written), and its optional `flow.uuid` is exported the same way. `install()` links an
+(v1, hand-written), and its optional `flow.uuid` is exported the same way. An entry keyed by
+receiving compartment and CAS number (`air:79-10-7`, optionally `/<origin>`) serves an exchange
+that states both (`cas`, and `link.elementary`, whose compartment defaults to air), whatever its
+component id is called in its process; an exchange without `link.elementary` states no
+compartment and is not looked up by CAS. An exchange override may name the entry
+(`biosphere: air:127-18-4`, with a `source`), checked against the compartment, CAS number and
+origin the exchange states; an entry found by lookup whose compartment differs from the stated
+one does not apply (ADR 0053). Order: identity, `link.biosphere`, the override's entry,
+`<component>/<origin>`, `<component>`, `<compartment>:<CAS>/<origin>`, `<compartment>:<CAS>`. `install()` links an
 elementary flow by its code in the biosphere database first (when the unit agrees) and falls back
 to name, categories and unit; the report counts both. EF 3.1 identities are not used here: core
 records none yet (`uuid: null`).

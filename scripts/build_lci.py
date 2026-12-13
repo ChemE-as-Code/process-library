@@ -502,6 +502,14 @@ def load_mappings(path: Path) -> dict:
                 f"{path}: proxies.{pid}: negative input of {', '.join(credits)} is an avoided-burden credit; "
                 "credits belong in substitution.proxies, never in the cut-off build"
             )
+    for fid, entry in data["biosphere"].items():
+        compartment, cas, _ = _biosphere_key(fid)
+        if cas is None:
+            continue
+        if not _cas_valid(cas):
+            raise BuildError(f"{path}: biosphere.{fid}: {cas} is not a CAS number (check digit)")
+        if entry["flow"]["categories"][0] != COMPARTMENT_CATEGORY[compartment]:
+            raise BuildError(f"{path}: biosphere.{fid}: the flow is to {entry['flow']['categories'][0]}, the key says {compartment} (ADR 0053)")
     for tid in data["cutoff_exclusions"]:
         if tid in data["technosphere"]:
             raise BuildError(f"{path}: cutoff_exclusions.{tid} is also a technosphere entry: a flow is linked or excluded, not both")
@@ -927,6 +935,45 @@ def _name(exchange: dict) -> str:
     return exchange["key"].split(":", 1)[1]
 
 
+#: A receiving compartment as core's ``Elementary`` states it, by the first biosphere3 category
+#: of its flows (ADR 0053).
+COMPARTMENT_CATEGORY = {"air": "air", "water": "water", "soil": "soil", "resource": "natural resource"}
+
+
+def _stated_compartment(exchange: dict) -> str | None:
+    """The receiving compartment the dataset states for an emission or a resource: its
+    ``link.elementary.compartment``, air when ``link.elementary`` gives none (core's default), and
+    None without ``link.elementary``: core then states no compartment (a drain is water, a vent is
+    air) and the build does not guess one either (ADR 0053)."""
+    spec = (exchange.get("link") or {}).get("elementary")
+    if spec is None:
+        return None
+    return spec.get("compartment") or "air"
+
+
+def _cas(value: Any) -> str | None:
+    """A CAS number without leading zeros (``000079-10-7`` is ``79-10-7``), or None."""
+    if not value:
+        return None
+    text = str(value).strip()
+    return text.lstrip("0") or None
+
+
+def _cas_valid(cas: str) -> bool:
+    """The CAS check digit: the digits before it, from the right, weighted 1, 2, 3, ..."""
+    digits = cas.replace("-", "")
+    body, check = digits[:-1], int(digits[-1])
+    return sum(int(d) * i for i, d in enumerate(reversed(body), 1)) % 10 == check
+
+
+def _biosphere_key(key: str) -> tuple[str | None, str | None, str | None]:
+    """A ``biosphere:`` entry id's compartment and CAS number (``<compartment>:<CAS>``, else
+    None, None) and origin (``/<origin>``, else None)."""
+    head, _, origin = key.partition("/")
+    compartment, colon, cas = head.partition(":")
+    return (compartment, cas, origin or None) if colon else (None, None, origin or None)
+
+
 def _properties(exchange: dict, allocation: dict) -> dict:
     """A product's properties: the study's (allocation.properties, prices) over the dataset's."""
     own = dict(exchange.get("properties") or {})
@@ -1245,6 +1292,8 @@ def check_overrides(library: Path, processes: list[Process], mappings: dict, reg
         chemical = entry.get("chemical")
         if chemical and chemical not in registry and chemical not in mappings["technosphere"] and chemical not in mappings["cutoff_exclusions"]:
             report.error("lci mappings", f"exchanges.{key}: chemical {chemical!r} is not in the registry or the mappings")
+        if entry.get("biosphere") and entry["biosphere"] not in mappings["biosphere"]:
+            report.error("lci mappings", f"exchanges.{key}: biosphere {entry['biosphere']!r} is not an entry of lci/mappings.yaml biosphere (ADR 0053)")
         if key in every:
             continue
         pid, slash, exchange = key.partition("/")
@@ -1582,6 +1631,10 @@ class Linker:
                 f"{where}: a content on {what}: a content counts a component of an Atlas product the exchange takes in, "
                 "so it applies to a linked input only, never to a free exchange, an output, an emission or a resource (ADR 0043)"
             )
+        if override.get("biosphere") and (exchange.get("free") or exchange["type"] not in ("emission", "resource")):
+            # ADR 0053: refused before any skip, which would otherwise ignore it silently
+            what = f"a free {exchange['type']}" if exchange.get("free") else ("an " if exchange["type"][0] in "aeiou" else "a ") + exchange["type"]
+            raise BuildError(f"{where}: a biosphere override on {what}: it names the elementary flow of a linked emission or resource only (ADR 0053)")
         if exchange.get("free"):
             if exchange["type"] == "emission":
                 component = _name(exchange)
@@ -1609,7 +1662,7 @@ class Linker:
         content = override.get("content") if override.get("dataset") else None  # ADR 0043
 
         if exchange["type"] in ("emission", "resource"):
-            return "biosphere", self.elementary(exchange, where)
+            return "biosphere", self.elementary(exchange, where, override.get("biosphere"))
 
         if link.get("biosphere"):
             flow = link["biosphere"]
@@ -1725,15 +1778,21 @@ class Linker:
         )
         return {"amount factor": factor, "atlas content": text}
 
-    def elementary(self, exchange: dict, where: str) -> dict:
+    def elementary(self, exchange: dict, where: str, named: str | None = None) -> dict:
         """The biosphere flow of an emission or a resource, by the first of: its biosphere3
         identity (``flow:``; a curated ``biosphere:`` entry keyed by that UUID may
         correct the name and categories), ``link.biosphere``, the curated ``biosphere:`` entry
-        of its component (``<component>/<origin>``, else ``<component>``). The result carries
-        ``amount factor`` (the list's unit per unit of the exchange; the caller removes it)."""
+        *named* by its override (ADR 0053), the entry of its component (``<component>/<origin>``,
+        else ``<component>``), the entry of its receiving compartment and CAS number
+        (``<compartment>:<CAS>/<origin>``, else ``<compartment>:<CAS>``; only when the dataset
+        states the compartment, ADR 0053). A curated entry to another compartment than the one
+        the exchange states is an error. The result carries ``amount factor`` (the list's unit
+        per unit of the exchange; the caller removes it)."""
         link = exchange.get("link") or {}
         unit = exchange["unit"]
         identity = next((f for f in _flow_identities(exchange) if f.get("list") == "biosphere3" and f.get("uuid")), None)
+        if identity and named:
+            raise BuildError(f"{where}: its override names biosphere entry {named!r}, but the dataset gives the flow's biosphere3 identity {identity['uuid']}: the override cannot apply (ADR 0053)")
         if identity:
             entry = self.mappings["biosphere"].get(identity["uuid"])
             flow = entry["flow"] if entry else identity
@@ -1761,15 +1820,53 @@ class Linker:
                 "amount factor": amount_factor,
             }
         if link.get("biosphere"):
+            if named:
+                raise BuildError(f"{where}: its override names biosphere entry {named!r}, but the dataset links the flow itself (link.biosphere): the override cannot apply (ADR 0053)")
             flow = link["biosphere"]
             return {"name": flow["name"], "categories": list(flow.get("categories") or []), "unit": BW_UNITS[unit], "amount factor": 1.0}
         component = _name(exchange)
-        origin = (link.get("elementary") or {}).get("origin") or exchange.get("origin") or "fossil"
-        entry = self.mappings["biosphere"].get(f"{component}/{origin}") or self.mappings["biosphere"].get(component)
+        stated_origin = (link.get("elementary") or {}).get("origin") or exchange.get("origin")
+        origin = stated_origin or "fossil"
+        compartment = _stated_compartment(exchange)
+        cas = _cas(exchange.get("cas"))
+        biosphere = self.mappings["biosphere"]
+        elsewhere: list[str] = []
+        if named:
+            entry, key = biosphere.get(named), named
+            if entry is None:
+                raise BuildError(f"{where}: its override names biosphere entry {named!r}, which is not in lci/mappings.yaml biosphere (ADR 0053)")
+            _, named_cas, named_origin = _biosphere_key(named)
+            if named_cas and cas and named_cas != cas:
+                raise BuildError(f"{where}: its override names biosphere entry {named!r}, of CAS {named_cas}, but the exchange is CAS {cas} (ADR 0053)")
+            if named_origin and stated_origin and named_origin != stated_origin:
+                raise BuildError(f"{where}: its override names biosphere entry {named!r}, of origin {named_origin}, but the exchange states origin {stated_origin} (ADR 0053)")
+        else:
+            candidates = [f"{component}/{origin}", component]
+            if compartment and cas:
+                # ADR 0053: by the exchange's own identity, as core's crosswalk (CAS, compartment, origin)
+                candidates += [f"{compartment}:{cas}/{origin}", f"{compartment}:{cas}"]
+            # an entry keyed by component id is to one compartment: it does not apply to an exchange
+            # that states another (ADR 0053)
+            elsewhere = [k for k in candidates if k in biosphere and compartment and biosphere[k]["flow"]["categories"][0] != COMPARTMENT_CATEGORY[compartment]]
+            key = next((k for k in candidates if k in biosphere and k not in elsewhere), None)
+            entry = biosphere.get(key) if key else None
         if entry is None:
+            if not cas:
+                looked = ""
+            elif compartment:
+                looked = f" (nor CAS {cas} to {compartment})"
+            else:
+                looked = f" (CAS {cas} is not looked up: the dataset states no receiving compartment; an override may name an entry)"
+            if elsewhere:
+                looked += "; " + ", ".join(f"biosphere.{k} is to {biosphere[k]['flow']['categories'][0]}" for k in elsewhere) + f", the exchange to {compartment}"
             raise GapError(
-                f"{where}: {exchange['type']} of {component} ({origin}) has no biosphere3 flow identity and is not in lci/mappings.yaml biosphere",
+                f"{where}: {exchange['type']} of {component} ({origin}) has no biosphere3 flow identity and is not in lci/mappings.yaml biosphere{looked}",
                 "biosphere",
+            )
+        if compartment and entry["flow"]["categories"][0] != COMPARTMENT_CATEGORY[compartment]:
+            raise BuildError(
+                f"{where}: lci/mappings.yaml biosphere.{key} is a flow to {entry['flow']['categories'][0]}, but the exchange states compartment {compartment} (link.elementary): "
+                "name an entry of that compartment (ADR 0053)"
             )
         found = {"name": entry["flow"]["name"], "categories": list(entry["flow"]["categories"]), "unit": BW_UNITS[unit], "amount factor": 1.0}
         if entry["flow"].get("uuid"):

@@ -133,7 +133,10 @@ a cross-check instead): the checker reports it as `duplicate`, which fails the j
   {component, fraction}` with the component's key and mass fraction in the product's stated
   composition: the build checks both and links 1/fraction kg of the product per kg counted
   ([ADR 0043](docs/adr/0043-a-dataset-link-may-count-a-component.md)). Never hand-scale a link
-  by another route.
+  by another route. An emission or a resource whose dataset states no receiving compartment, or
+  whose component id would find another substance's entry, names its flow: `biosphere:` with the
+  id of a `lci/mappings.yaml` `biosphere:` entry (e.g. `air:127-18-4`) and a `source`
+  ([ADR 0053](docs/adr/0053-elementary-flows-by-compartment-and-cas-and-per-exchange.md)).
 - **Shared vocabulary** gets its own PR in `lci/mappings.yaml`: a new technosphere entry,
   biosphere identity, proxy or pass-through decision.
 - **Gaps.** An exchange without a mapping is a gap, in a public process too: the strict build
