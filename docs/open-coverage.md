@@ -311,7 +311,7 @@ file. The ranking is repeated when a large batch lands or a tracker child (#1815
 
 ## 7. Writing a batch
 
-The pattern settled by batch 1 ([ADR 0062](adr/0062-every-open-activity-is-published-in-the-open-variant.md)); later
+The pattern settled by batch 1 ([ADR 0063](adr/0063-every-open-activity-is-published-in-the-open-variant.md)); later
 batches follow it. One worktree and branch per batch from `origin/main`, one PR "Open screening batch N: <scope> (#1811)".
 
 1. **Re-read and decide per product.** For each row of `candidates.yaml` with `batch: N`: is it already an Atlas
@@ -339,12 +339,12 @@ batches follow it. One worktree and branch per batch from `origin/main`, one PR 
    `water`, ... Those that follow the site (grid, gas, steam) are relinked at install to the study's country (ADR
    0059). Never copy another activity's numbers: take it as an input (`bitumen-supply` takes 1 kg of `fuel-oil`). A
    new product that a later batch will consume gets a technosphere entry with `open: {activity: <id>}`; a product
-   with per-country versions needs an entry with `location: site`, `open: {activity, fallback: GLO}` (ADR 0062
+   with per-country versions needs an entry with `location: site`, `open: {activity, fallback: GLO}` (ADR 0063
    decision 3). Per-country versions only where the grid or fuel mix dominates (#1750, #1752); everything else is
    one `GLO` activity that reaches the country through its site inputs.
 5. **Verify** (core pin from `.github/workflows/validate.yml`): the default and the `--background open` build with
    `--strict` (only the 2 known mapping gaps; the open build reports 0 exchanges without an open target and the
-   new count of open activities: every activity of `lci/open` is exported, ADR 0062); a climate result per new
+   new count of open activities: every activity of `lci/open` is exported, ADR 0063); a climate result per new
    activity (IPCC AR6 GWP100) from the open build installed for one or two sites, compared with an open benchmark
    where one exists, outliers above a factor 2 listed in the PR; hand-checked cases in
    `tests/test_open_background_climate.py` (one test per batch, `test_batch_1811_N_...`); the full suite and

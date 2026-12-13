@@ -1,4 +1,4 @@
-# 0062. Publish every open activity in the open variant; standalone screening products follow one pattern
+# 0063. Publish every open activity in the open variant; standalone screening products follow one pattern
 
 - **Status:** Proposed, 2026-12-13
 - **Deciders:** the maintainer (asked for reasonable decisions on #1811, 2026-12-13); drafted by an agent

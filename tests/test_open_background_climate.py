@@ -213,7 +213,7 @@ def test_no_activity_of_the_open_files_has_a_negative_or_absurd_climate_result(g
         assert 0.0 <= score <= 35100.0 * 1.001, f"{open_id}:{location} {score}"
 
 
-# --- #1811 batch 1: standalone screening products (ADR 0062) -------------------------------------
+# --- #1811 batch 1: standalone screening products (ADR 0063) -------------------------------------
 CH4_GWP, N2O_GWP = 29.8, 273.0
 
 

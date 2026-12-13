@@ -153,14 +153,13 @@
                     "enum": [
                       "CC0-1.0",
                       "CC-BY-4.0",
-                      "CC-BY-SA-4.0",
                       "OGL-UK-3.0",
                       "MIT",
                       "public-domain",
                       "own-work",
                       "cited-facts"
                     ],
-                    "description": "The source's licence, from an allow-list of open licences (ADR 0052): SPDX identifiers, `public-domain` (a work of the US Government and the like, no licence needed) or `own-work` (computed by this library from its own open data, published under its CC BY 4.0) or `cited-facts` (single facts and numbers, such as emission factors, taken from a work that is not openly licensed, e.g. the IPCC guidelines, used in our own form with the table cited, as the library's CLAUDE.md and ADR 0037 allow; never a copied table; `terms` then states the work's reuse terms). A licence not on the list (a non-commercial or a reuse policy without a standard licence) is added to the list by a decision, never by spelling it differently."
+                    "description": "The source's licence, from an allow-list of open licences (ADR 0052): SPDX identifiers, `public-domain` (a work of the US Government and the like, no licence needed) or `own-work` (computed by this library from its own open data, published under its CC BY 4.0) or `cited-facts` (single facts and numbers, such as emission factors, taken from a work that is not openly licensed, e.g. the IPCC guidelines, used in our own form with the table cited, as the library's CLAUDE.md and ADR 0037 allow; never a copied table; `terms` then states the work's reuse terms). A licence not on the list (a non-commercial or a share-alike licence, which the database's CC BY 4.0 cannot carry (ADR 0062), or a reuse policy without a standard licence) is added to the list by a decision, never by spelling it differently."
                   },
                   "terms": {
                     "type": "string",
@@ -187,10 +186,91 @@
             }
           }
         },
+        "input_output": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "model",
+            "sector",
+            "sector_name",
+            "region",
+            "currency",
+            "price"
+          ],
+          "description": "ADR 0062: the activity is an input-output estimate, not a process: a sector average of an environmentally extended input-output model, converted from the model's currency to the activity's unit with `price`. Named from the mappings only by an `open: {io: <id>}` target; has no `inputs` (the model's factors are cradle-to-gate totals, so an input would count the supply chain twice); data_quality.status is `screening`. Every exchange linked to it is labelled as low resolution and counted in datapackage.json background.input_output. A model is used only under a licence ADR 0062 accepts.",
+          "properties": {
+            "model": {
+              "type": "string",
+              "minLength": 3,
+              "description": "The model and its version, e.g. \"USEEIO v2.5\"."
+            },
+            "sector": {
+              "type": "string",
+              "minLength": 1,
+              "description": "The sector code in that model."
+            },
+            "sector_name": {
+              "type": "string",
+              "minLength": 3,
+              "description": "The sector's name in that model."
+            },
+            "region": {
+              "type": "string",
+              "minLength": 2,
+              "description": "The region the model's sector represents (ISO 3166 country or a region code)."
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}[0-9]{4}$",
+              "description": "The currency and price year of the model's factors, e.g. USD2022."
+            },
+            "price": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "source"
+              ],
+              "description": "The price per unit of the activity, in `currency`, that turns the model's factors per currency unit into factors per unit (emission per unit = factor per currency unit x value).",
+              "properties": {
+                "value": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 3,
+                  "description": "Where the price comes from (an open statistic with its year), and any deflation to the model's price year."
+                }
+              }
+            }
+          }
+        },
         "source": {
           "type": "string",
           "minLength": 3,
           "description": "What the activity models and leaves out."
+        }
+      },
+      "if": {
+        "required": [
+          "input_output"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "inputs"
+          ]
+        },
+        "properties": {
+          "data_quality": {
+            "properties": {
+              "status": {
+                "const": "screening"
+              }
+            }
+          }
         }
       }
     },
