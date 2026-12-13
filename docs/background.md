@@ -318,14 +318,24 @@ The rules of [ADR 0013](adr/0013-licences-and-no-third-party-content.md) and of 
 | public reports and papers | facts and numbers in our own form, with the citation (`cited-facts`) | IPCC guidelines and reports (single factors) |
 | peer-reviewed results under an open licence | used as published, with the citation, even when computed on a licensed database (maintainer decision of 2026-12-13) | Nuss and Eckelman (2014), CC BY 4.0 |
 | terms to check first | used only after the terms are checked and recorded | UNECE 2021 report, worldsteel and IAI data, UN Comtrade |
+| share-alike licences (CC BY-SA) | values not used, since the database is CC BY 4.0; facts and single numbers cited as `cited-facts` (ADR 0062) | EXIOBASE 3.8.2 |
 | terms unclear, not used | not used until the terms are settled (maintainer decision of 2026-12-13) | NETL natural gas reports, UNFCCC CRF tables, World Bank loss data (IEA-derived) |
 | licensed databases and their results | **never**, also not for calibration or as a "check value" in the repository | ecoinvent, commercial chemical LCI databases, IEA energy balances, EF secondary datasets (licensed for EF studies) |
 | discontinued or derived databases | not used | ELCD (discontinued); databases built partly on ecoinvent |
 
 Open fallback databases for small residual inputs (US Federal LCA Commons / USLCI, ProBas of the
-German Environment Agency, the multi-regional input-output tables EXIOBASE and BONSAI) may be
-used where their licence allows; an input-output value is marked as such, since it is a sector
-average, not a process.
+German Environment Agency) may be used where their licence allows. Input-output models are a
+backstop for inputs no process covers
+([ADR 0062](adr/0062-an-input-output-backstop-for-the-open-background.md), #1812).
+- **Accepted:** USEEIO of the US EPA (public domain).
+- **Not accepted by licence:**
+  - EXIOBASE 3.8 is share-alike.
+  - EXIOBASE 3.9 and later are non-commercial and forbid publishing their coefficients.
+  - BONSAI's data licence is not confirmed.
+
+Each estimate is an open activity marked as such (`input_output`), named with `open: {io: ...}`,
+never used where an Atlas process makes the product, and every exchange linked to it is labelled
+as a low-resolution sector average and counted in `datapackage.json`.
 
 ## 8. Comparing the profiles
 
@@ -350,6 +360,7 @@ mapping check the same way).
 | completeness check in CI | #1789 | open: report only, strict to follow |
 | elementary flows and impact methods | #1790 | done for climate: FEDEFL 1.4.0 with a crosswalk, IPCC AR6 GWP100/GWP20 (ADR 0060); EF 3.1 later |
 | data-quality marks | #1791 | open: marks are in; screening share per result to follow |
+| input-output backstop | #1812 | open: the machinery and the licence decision are in (ADR 0062, USEEIO only); no estimate, sector crosswalk or price data yet |
 
 ## References
 
