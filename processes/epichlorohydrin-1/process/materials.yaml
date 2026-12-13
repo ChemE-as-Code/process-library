@@ -53,6 +53,17 @@ components:
     name: 2,3-Dichloro-1-propanol (glycerol 1,2-dichlorohydrin)
     formula: C3H6Cl2O
     cas: 616-23-9
+    simulator_compound: user-defined
+    vapour_pressure:
+      a: 5.59606
+      b: 2513.87745
+      c: 0.0
+      form: log10
+      pressure_unit: bar
+      temperature_unit: K
+      temperature_range: [360, 450]
+      provenance: assumed
+      source: "two-constant fit log10 P/bar = a - b/T (maximum deviation 1.0 % in P) to the Antoine correlation of thermo 0.6.1 (Landolt-Boernstein set), valid 384-420 K there, extrapolated over 360-450 K, refitted because DWSIM's bubble point fails on that Antoine's negative C (D-012); ASSUMED fit, not data"
     inchikey: ZXCYIJGIGSDJQQ-UHFFFAOYSA-N
     molar_mass: 128.980
     normal_boiling_point: 449.15
@@ -61,6 +72,17 @@ components:
     name: 1,3-Dichloro-2-propanol (glycerol 1,3-dichlorohydrin)
     formula: C3H6Cl2O
     cas: 96-23-1
+    simulator_compound: user-defined
+    vapour_pressure:
+      a: 5.72188
+      b: 2558.00839
+      c: 0.0
+      form: log10
+      pressure_unit: bar
+      temperature_unit: K
+      temperature_range: [360, 450]
+      provenance: assumed
+      source: "two-constant fit log10 P/bar = a - b/T (maximum deviation 1.8 % in P) to the Antoine correlation of thermo 0.6.1 (Landolt-Boernstein set), valid 301-448 K, refitted because DWSIM's bubble point fails on that Antoine's negative C (D-012); ASSUMED fit, not data"
     inchikey: DEWLEGDTCGBNGU-UHFFFAOYSA-N
     molar_mass: 128.980
     normal_boiling_point: 444.15
@@ -77,10 +99,51 @@ components:
     name: Bis(dichloropropyl) ether (the chloroethers of the hypochlorination)
     formula: C6H10Cl4O
     molar_mass: 239.945
+    simulator_compound: user-defined
+    # Estimated constants for the DWSIM run (DESIGN.md D-012), ASSUMED: Joback group contribution
+    # (thermo 0.6.1) for the structure ClCC(Cl)COCC(Cl)CCl (bis(2,3-dichloropropyl) ether, one
+    # isomer of the C6H10Cl4O; groups 4 Cl, 4 CH2, 2 CH, 1 ether O), acentric factor from the
+    # Lee-Kesler relation (chemicals 1.5.2 LK_omega) and the vapour pressure a two-constant fit of
+    # the Lee-Kesler vapour-pressure correlation over 400-520 K. No measured value was found.
+    normal_boiling_point: 508.14
+    critical:
+      Tc: 708.32
+      Pc: 2648.83
+      omega: 0.5494
+      provenance: assumed
+      source: "Joback estimate (thermo 0.6.1) of Tc and Pc, Lee-Kesler omega from Tb, Tc, Pc (chemicals 1.5.2); D-012"
+    ideal_gas:
+      dHf_298: -372910
+      S_298: 515.6
+      cp_R: [8.5554537, 0.0661016863, -3.36282e-05, 4.9e-09]
+      temperature_range: [250, 1000]
+      provenance: assumed
+      source: "Joback estimate (thermo 0.6.1): formation enthalpy and the heat-capacity polynomial; S_298 from Joback's Gibbs energy of formation (-157.96 kJ/mol) and the standard entropies of C(graphite), H2, Cl2 and O2 (S_298 is not used by the run); D-012"
+    vapour_pressure:
+      a: 5.6121
+      b: 2844.438
+      c: 0.0
+      form: log10
+      pressure_unit: bar
+      temperature_unit: K
+      temperature_range: [400, 520]
+      provenance: assumed
+      source: "two-constant fit log10 P/bar = a - b/T (maximum deviation 4.5 %) to the Lee-Kesler vapour pressure from the Joback Tb, Tc, Pc and omega above; ASSUMED, D-012"
   - id: ECH
     name: Epichlorohydrin (1-chloro-2,3-epoxypropane)
     formula: C3H5ClO
     cas: 106-89-8
+    simulator_compound: user-defined
+    vapour_pressure:
+      a: 5.29716
+      b: 2068.411
+      c: 0.0
+      form: log10
+      pressure_unit: bar
+      temperature_unit: K
+      temperature_range: [320, 400]
+      provenance: assumed
+      source: "two-constant fit log10 P/bar = a - b/T (maximum deviation 1.4 % in P) to the Antoine correlation of thermo 0.6.1 (Landolt-Boernstein set), valid 256-391 K, refitted because DWSIM's bubble point fails on that Antoine's negative C (D-012); ASSUMED fit, not data"
     inchikey: BRLQWZUYTZBJKN-UHFFFAOYSA-N
     molar_mass: 92.522
     normal_boiling_point: 391.05
