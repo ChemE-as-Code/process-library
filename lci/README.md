@@ -440,6 +440,7 @@ refused); the default build does not change with anything below.
   - `chemicals-feeds-b.yaml`: Tier-0 route estimates of chemical feeds (#309 group B: activated carbon,
     by-product CO2, phosphorus and its trichloride, triphenylphosphine, sodium methoxide, oxalic acid,
     n-hexane, CO, n-butanol, ethyl acetate, bromomethane, magnesium, PET flake and others), own work;
+  - `chemicals-feeds-c1.yaml`: Tier-0 estimates of 39 single-use chemical feeds (#309, group C1: route stoichiometry from library products with ASSUMED energy; maize, glucose, molasses, crude oil, charcoal and fluorspar as documented placeholders; a generic organic-chemical average for trace reagents), the library's own work;
   - `metals-minerals.yaml`: platinum, rhodium, cobalt oxide and molybdenum trioxide (Nuss and
     Eckelman 2014, CC BY 4.0, climate change only), steel sections (iron-steel-1 plus hot rolling),
     stainless steel 18/8 (a stoichiometric estimate), crushed limestone (one quarry) and concrete
