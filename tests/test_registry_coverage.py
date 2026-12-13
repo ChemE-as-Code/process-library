@@ -120,6 +120,8 @@ NO_REGISTRY_IDENTITY = {
     "formaldehyde-1/consumable:femo-catalyst": CATALYST,
     "formaldehyde-1/consumable:oil-filters": ARTICLE,
     "hydrocracking-1/consumable:hydrocracking-catalyst": CATALYST,
+    "lube-base-oils-1/consumable:hydrocracking-catalyst": CATALYST,
+    "lube-base-oils-1/consumable:dewaxing-finishing-catalyst": CATALYST,
     "hydrogen-peroxide-1/feed:MKS": "the working-solution solvent make-up, a blend of C9 aromatic solvent and diisobutylcarbinol (process.yaml note), not one substance",
     "hydrogen-peroxide-1/consumable:ion-exchange-resin": SORBENT,
     "hydrogen-peroxide-1/consumable:palladium-catalyst-loss": PRECIOUS_METAL_LOSS,

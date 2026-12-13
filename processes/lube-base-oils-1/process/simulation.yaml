@@ -1,0 +1,18 @@
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# DWSIM is not run (DESIGN.md D-015, L-1): the DWSIM route takes no petroleum pseudocomponents
+# (core#44), and no property package is qualified for the heavy surrogate lumps (C20 to C30
+# paraffins, squalane, hexadecylcyclohexane) with hydrogen, H2S and water. The material balance is
+# solved by `cheme process propagate` (conversion steps, component splits, one torn gas loop,
+# five design specifications) and the energy balance by scripts/balance.py (Peng-Robinson on
+# thermo 0.6.1 data), as in hydrocracking-1 and catalytic-reforming-1. This file records the
+# energy mode of the four reactors (D-011): R101 to R104 are adiabatic (insulated, heat losses
+# neglected), their heat of reaction stays in the effluent, and their outlet temperatures come
+# from scripts/balance.py. The heaters' combustion steps B101 to B104 give their heat to the
+# process coils by Q1, Q3, Q9 and Q12.
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  R101: {mode: adiabatic}
+  R102: {mode: adiabatic}
+  R103: {mode: adiabatic}
+  R104: {mode: adiabatic}
