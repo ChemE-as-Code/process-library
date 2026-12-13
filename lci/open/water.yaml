@@ -1,0 +1,147 @@
+# Open background activities for water supply (#1811 batch 1, ADR 0062): tap water, pumped ground and
+# surface water, and desalinated seawater by reverse osmosis and by thermal distillation. Hand-written;
+# standalone screening products that the open build exports whether or not an Atlas process consumes
+# them (ADR 0062). Demineralised water is the Atlas process demineralised-water-1 (entry `water`).
+#
+# Climate change only: the energy of pumping and treatment through the open electricity and steam
+# entries, which follow the site. The water withdrawn (a resource flow), treatment chemicals and
+# infrastructure are not counted. Every other impact category is zero here, which is not a result.
+schema: cheme-as-code/lci-open-background/v1
+activities:
+  - id: water-tap
+    name: "tap water, treated and distributed, per m3 (DESNZ 2026, CO2e carried as fossil CO2)"
+    reference_product: "tap water"
+    unit: cubic meter
+    location: GLO
+    emissions:
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.1913
+        source: >-
+          DESNZ 2026 "Water supply", cubic metres: 0.1913 kg CO2e per m3 (id 17_404_4005_1_1; 191.30156 per
+          million litres); carried as fossil CO2.
+    data_quality:
+      status: screening
+      sources:
+        - citation: "DESNZ and DEFRA, UK Government GHG Conversion Factors for Company Reporting 2026, flat file (revised, 2026-07-31), sheet Factors by Category, Water supply, cubic metres, id 17_404_4005_1_1; read 2026-12-13"
+          licence: OGL-UK-3.0
+          terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
+          url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+      reference_year: 2026
+      geography: "Great Britain: the UK water industry's abstraction, treatment and distribution (UK grid); a proxy elsewhere (GLO)"
+      notes: >-
+        One CO2e figure for the UK; it scales with the grid (the UK's is low-carbon) and with the source
+        (groundwater pumping, desalination). The wastewater treatment is a separate entry.
+    source: >-
+      Drinking (tap) water per m3 delivered: DESNZ 2026, 0.1913 kg CO2e per m3, carried as fossil CO2.
+
+  - id: water-groundwater-pumped
+    name: "groundwater, pumped from a well, per m3 (open Tier-0 estimate)"
+    reference_product: "groundwater, pumped"
+    unit: cubic meter
+    location: GLO
+    inputs:
+      - use: electricity
+        amount: 0.227006
+        source: >-
+          rho g H / eta: 1000 kg/m3 x 9.80665 m/s2 x 50 m total head (ASSUMED: lift plus delivery pressure) /
+          0.6 wire-to-water efficiency of pump and motor (ASSUMED) = 817,221 J = 0.227006 kWh per m3, at
+          medium voltage of the site's grid.
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library estimate: the hydraulic energy of lifting water (physics) with an ASSUMED head and pump efficiency"
+          licence: own-work
+          terms: "Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "A generic well; the grid of the site's country (electricity follows the site)"
+      notes: >-
+        Untreated, at the wellhead. The head varies from 10 m (shallow aquifer) to more than 200 m (deep
+        irrigation wells): the result scales linearly with it.
+    source: >-
+      Groundwater pumped from a well per m3: the electricity of a 50 m head at 60 % pump efficiency.
+
+  - id: water-surface-pumped
+    name: "surface water, pumped from a river or lake, per m3 (open Tier-0 estimate)"
+    reference_product: "surface water, pumped"
+    unit: cubic meter
+    location: GLO
+    inputs:
+      - use: electricity
+        amount: 0.045401
+        source: >-
+          rho g H / eta: 1000 x 9.80665 x 10 m head (ASSUMED) / 0.6 (ASSUMED) = 98,067 J = 0.045401 kWh per m3
+          at medium voltage of the site's grid.
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Library estimate: the hydraulic energy of lifting water (physics) with an ASSUMED head and pump efficiency"
+          licence: own-work
+          terms: "Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+      reference_year: 2026
+      geography: "A generic intake; the grid of the site's country (electricity follows the site)"
+      notes: >-
+        Raw water at the intake pump's outlet (irrigation withdrawal, once-through cooling, raw water of a
+        treatment plant), untreated. Canal conveyance over long distances is not counted.
+    source: >-
+      Surface water pumped from a river, lake or the sea per m3: the electricity of a 10 m head at 60 % pump
+      efficiency.
+
+  - id: water-desalinated-ro
+    name: "desalinated water, seawater reverse osmosis, per m3 (open)"
+    reference_product: "desalinated water"
+    unit: cubic meter
+    location: GLO
+    inputs:
+      - use: electricity
+        amount: 4.0
+        source: >-
+          Schunke et al. (2020): seawater reverse osmosis needs 3.5 to 4.5 kWh per m3 of product water (3 to
+          6.7 with feed conditions and plant efficiency); the middle, 4.0 kWh per m3, at medium voltage of the
+          site's grid.
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Schunke A.J., Hernandez Herrera G.A., Padhye L., Berry T.-A. (2020), Energy Recovery in SWRO Desalination: Current Status and New Possibilities, Frontiers in Sustainable Cities 2:9, doi:10.3389/frsc.2020.00009"
+          licence: CC-BY-4.0
+          terms: "Open access under the Creative Commons Attribution License (CC BY), as the article states; one range used in our own form."
+          url: "https://www.frontiersin.org/journals/sustainable-cities/articles/10.3389/frsc.2020.00009/full"
+      reference_year: 2020
+      geography: "A generic seawater RO plant with energy recovery; the grid of the site's country"
+      notes: >-
+        Electricity only: intake, pretreatment, high-pressure pumps and energy recovery as the review's
+        specific energy counts them. Chemicals, membranes, brine discharge and distribution are not counted.
+    source: >-
+      Desalinated water from seawater reverse osmosis per m3 of product: 4.0 kWh of grid electricity.
+
+  - id: water-desalinated-thermal
+    name: "desalinated water, thermal distillation (MSF or MED), per m3 (open)"
+    reference_product: "desalinated water, thermal"
+    unit: cubic meter
+    location: GLO
+    inputs:
+      - use: heat-from-steam
+        amount: 360.0
+        source: >-
+          Thabit et al. (2022): multi-stage flash and multi-effect distillation take 80 to 120 kWh of thermal
+          energy per m3; the middle, 100 kWh = 360 MJ of heat from the site steam market.
+      - use: electricity
+        amount: 2.75
+        source: >-
+          Thabit et al. (2022): 1.5 to 4 kWh of electricity per m3; the middle, 2.75 kWh, at medium voltage of
+          the site's grid.
+    data_quality:
+      status: screening
+      sources:
+        - citation: "Thabit Q., Nassour A., Nelles M. (2022), Water Desalination Using the Once-through Multi-Stage Flash Concept: Design and Modeling, Materials 15(17):6131, doi:10.3390/ma15176131 (introduction, citing its reference 4)"
+          licence: CC-BY-4.0
+          terms: "MDPI open access article; MDPI publishes under CC BY 4.0. Two ranges used in our own form."
+          url: "https://www.mdpi.com/1996-1944/15/17/6131"
+      reference_year: 2022
+      geography: "A generic thermal desalination plant; the steam and the grid of the site's country"
+      notes: >-
+        The heat is taken at the full burden of the site's boilers: an upper bound, since most thermal
+        plants in the Gulf take low-pressure steam from a power plant (cogeneration), whose exergy share is
+        smaller. Chemicals and brine discharge are not counted.
+    source: >-
+      Desalinated water from thermal distillation (MSF or MED) per m3: 360 MJ of steam heat and 2.75 kWh of
+      grid electricity.

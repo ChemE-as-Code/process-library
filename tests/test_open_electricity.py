@@ -61,15 +61,16 @@ def test_deterministic_and_check_fails_when_stale(library: Path, capsys: pytest.
 def test_locations_and_flows(library: Path) -> None:
     acts = _activities(library)
     factors = oe.load_factors(library)
-    assert len(factors["locations"]) == 32  # the 30 countries, EU and GLO
+    assert len(factors["locations"]) == 40  # the 30 countries of #1758, 8 more of #1811, EU and GLO
     for code in factors["locations"]:
-        for vid in ("electricity-mv", "electricity-hv"):
+        for vid in ("electricity-mv", "electricity-hv", "electricity-lv"):
             a = acts[(vid, code)]
             assert a["data_quality"]["status"] == "screening" and a["data_quality"]["reference_year"] == 2024
             assert a["unit"] == "kilowatt hour" and a["emissions"] and a["data_quality"]["sources"]
             assert {e["flow"]["uuid"] for e in a["emissions"]} <= {CO2, CH4, N2O}
         mv, hv = acts[("electricity-mv", code)], acts[("electricity-hv", code)]
         assert _co2eq(hv) < _co2eq(mv)  # high voltage carries a third of the loss only
+        assert _co2eq(acts[("electricity-lv", code)]) == pytest.approx(_co2eq(mv))  # the total loss, as medium voltage
 
 
 def test_shares_sum_to_one_per_country(library: Path) -> None:
@@ -127,3 +128,22 @@ def test_india_loss_from_eia_by_hand(library: Path) -> None:
     assert total == pytest.approx(loss, rel=1e-12)
     note = _activities(library)[("electricity-mv", "IN")]["data_quality"]["notes"]
     assert "14.34 %" in note
+
+
+def test_technology_activities_by_hand(library: Path) -> None:
+    """#1811: one technology per kWh generated, GLO, the factors of the mixes (no grid loss)."""
+    acts = _activities(library)
+    techs = {oid for oid, loc in acts if loc == "GLO" and not oid.startswith(("electricity-mv", "electricity-hv", "electricity-lv"))}
+    assert techs == set(oe.load_factors(library)["technology_activities"])
+    coal = 94600 * 3.6 / 0.39 / 1e6 + 0.060 + 29.8 * 1 * 3.6 / 0.39 / 1e6 + 273 * 1.5 * 3.6 / 0.39 / 1e6
+    assert _co2eq(acts[("electricity-coal", "GLO")]) == pytest.approx(coal, rel=1e-5)
+    gt = 3.6 / 0.3447 / 1e6
+    assert _co2eq(acts[("electricity-gas-open-cycle", "GLO")]) == pytest.approx(56100 * gt + 0.191 + 29.8 * gt + 273 * 0.1 * gt, rel=1e-5)
+    biogas = acts[("electricity-biogas", "GLO")]
+    assert _co2eq(biogas) == pytest.approx(0.0436 + 29.8 * 3.6 / 0.4248 / 1e6 + 273 * 0.1 * 3.6 / 0.4248 / 1e6, rel=1e-5)  # biogenic CO2 not written
+    for oid, g in (("electricity-nuclear", 12), ("electricity-hydro", 24), ("electricity-wind-offshore", 12), ("electricity-solar-pv-rooftop", 41),
+                   ("electricity-solar-pv-utility", 48), ("electricity-solar-csp", 27), ("electricity-geothermal", 38), ("electricity-biomass", 230)):
+        assert _co2eq(acts[(oid, "GLO")]) == pytest.approx(g / 1000.0), oid
+    for oid in techs:
+        a = acts[(oid, "GLO")]
+        assert a["reference_product"] == "electricity, high voltage" and a["data_quality"]["status"] == "screening"

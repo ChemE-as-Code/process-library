@@ -3166,6 +3166,8 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
     open_built: list[Activity] = []
     if background == "open":
         try:
+            for where, problem, fatal in open_standalone(linker):
+                (report.errors.append(f"{where}: {problem}") if fatal else report.advise(where, problem))
             open_closure(linker)
             open_built = open_background_activities(linker, version, commit)
         except BuildError as failure:
@@ -3274,6 +3276,30 @@ def _open_input_target(linker: Linker, item: dict, where: str) -> dict:
             raise BuildError(f"{where}: input {_input_label(item)}: {problem or 'a content scales kilogram only'} (ADR 0043)")
         target["amount factor"] = 1.0 / item["content"]["fraction"]
     return target
+
+
+def open_standalone(linker: Linker) -> list[tuple[str, str, bool]]:
+    """ADR 0062: every activity of lci/open is exported in the open variant, also one that no
+    exchange of the build reaches (a standalone screening product of #1811, published for studies
+    outside the Atlas chains), when its inputs resolve under the open profile. Marks each such
+    activity used and returns the problems as (where, text, fatal): an activity that no technosphere
+    entry names and whose inputs have no open target is an error (a published dataset may not have a
+    gap); one that an entry names is left out with an advisory (its consumers, if any, are gaps)."""
+    named = {e["open"]["activity"] for e in linker.mappings["technosphere"].values() if (e.get("open") or {}).get("activity")}
+    problems: list[tuple[str, str, bool]] = []
+    for oid in sorted(set(linker.open_activities) - linker.open_used):
+        versions = linker.open_activities[oid]
+        inputs = [item for version in versions for item in version.get("inputs") or []]
+        problem, _, _ = linker._open_inputs(inputs, f"open:{oid}", {})
+        if problem is None:
+            linker.open_used.add(oid)
+            continue
+        where = f"{versions[0]['_file']} {oid}"
+        if oid in named:
+            problems.append((where, f"not exported: an input has no open target ({problem}) (ADR 0062)", False))
+        else:
+            problems.append((where, f"a standalone open activity has an input without an open target ({problem}): it cannot be published (ADR 0062)", True))
+    return problems
 
 
 def open_closure(linker: Linker) -> None:
