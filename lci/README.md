@@ -405,8 +405,9 @@ refused); the default build does not change with anything below.
   - `fuels-waste.yaml`: natural gas supply per m3 (`GLO`, the fallback of every site; per-country
     supply is a later step), heat from a natural gas furnace, lubricating oil (a fuel-supply figure
     used as a proxy of production) and inert landfill (DESNZ 2026);
-  - `coke.yaml`: metallurgical coke per MJ (coking coal supply, DESNZ 2026, OGL v3.0, and oven
-    underfiring, energy-allocated against the by-products, ASSUMED);
+  - `coke.yaml`: metallurgical coke per MJ (coking coal supply, DESNZ 2026, OGL v3.0; oven coal,
+    underfiring, electricity and steam from the EU Iron and Steel BREF 2013, single figures as
+    `cited-facts`; energy-allocated against the by-products coke oven gas, tar and benzole);
   - `chemicals-tier0.yaml`: Tier-0 route estimates from library products (KOH, R134a, rock salt and
     brine, liquid CO2, ferric chloride, sodium sulfite, SO3, zeolite adsorbent), the library's own work;
   - `metals-minerals.yaml`: platinum, rhodium, cobalt oxide and molybdenum trioxide (Nuss and
