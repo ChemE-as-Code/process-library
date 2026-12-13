@@ -92,6 +92,7 @@ TOOLING_SCRIPTS = (
     "markets",
     "open_electricity",
     "open_gas",
+    "open_steam",
     "publication",
     "reactions",
     "reference_impacts",

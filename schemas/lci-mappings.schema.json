@@ -337,7 +337,7 @@
       "additionalProperties": false,
       "required": ["source"],
       "oneOf": [{"required": ["atlas"]}, {"required": ["dataset"]}, {"required": ["proxy"]}, {"required": ["activity"]}],
-      "dependentRequired": {"content": ["dataset"], "fallback": ["activity"]},
+      "dependentRequired": {"content": ["dataset"], "fallback": ["activity"], "site": ["activity"]},
       "properties": {
         "atlas": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(/[a-z0-9]+(-[a-z0-9]+)*)?$", "description": "A registry slug, or <slug>/<grade>: the Atlas market of it (markets.choose at the entry's location, else GLO, RER), else its first producer, as install(prefer_atlas=True) picks."},
         "dataset": {"$ref": "#/$defs/dataset_ref", "description": "An Atlas dataset's product, chosen by a curator (as an exchange override's `dataset`)."},
@@ -345,6 +345,7 @@
         "proxy": {"$ref": "#/$defs/id", "description": "An Atlas proxy of `proxies` (a screening, unit or ADR 0039 estimate proxy) in the entry's unit; its inputs resolve under the open profile."},
         "activity": {"$ref": "#/$defs/id", "description": "An open background activity's id (lci/open/*.yaml, schemas/lci-open-background.schema.json)."},
         "fallback": {"type": "string", "minLength": 2, "description": "With `activity` on an entry with `location: site`: the location of the open activity taken when it has no version at the install site (the install report warns). Required there."},
+        "site": {"type": "boolean", "description": "ADR 0058: with `activity` on an entry whose licensed activity has a fixed location (the European steam market): the open activity follows the install site like an entry with `location: site` (one version per location, a `fallback` required). The default build ignores it."},
         "source": {"type": "string", "minLength": 3, "description": "Why this target stands for the entry (unit, grade and boundary as checked)."}
       }
     },

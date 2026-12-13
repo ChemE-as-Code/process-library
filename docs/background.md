@@ -87,7 +87,7 @@ dependency.
 | electricity | `electricity`, `electricity-high-voltage` | market for electricity, medium / high voltage | site | grid mix of the site's country, 30 countries, EU and GLO; others take GLO | #1758 |
 | fuels and heat | `natural-gas-m3` | market for natural gas, high pressure | site | gas supply of the site's country, 30 countries, EU and GLO; others take GLO | #1759 |
 | | `heat-natural-gas-furnace` | market for heat, district or industrial, natural gas | Europe without Switzerland | gas furnace heat (UK conversion factors, efficiency ASSUMED) | #1759 |
-| | `heat-from-steam` | market for heat, from steam, in chemical industry | RER | utility-steam-ng-boiler (one location; per region with #1750) | #1750, #1759 |
+| | `heat-from-steam` | market for heat, from steam, in chemical industry | site (open target only; the licensed activity stays RER) | steam market of the site's country: gas boiler, coal, fuel oil and wood boilers by the fuel mix of industrial heat, 49 locations, GLO fallback (ADR 0058) | #1750 |
 | | `coke-mj` | market for coke | GLO | Tier-0 by-product coke oven (EU iron and steel BREF) | #1759 |
 | water and waste | `water` | market for water, deionised | RoW | Atlas market of demineralised water | #1760 |
 | | `wastewater-treatment` | treatment of wastewater, average, wastewater treatment | RoW | utility-wwtp | #1760 |
@@ -213,9 +213,10 @@ distribution losses up to the voltage level (open national statistics).
   and World Bank loss data (maintainer decision of 2026-12-13, their terms of reuse unclear).
 - **Heat from a gas furnace** is a screening activity from the UK conversion factors with an
   ASSUMED efficiency; a library utility with its own combustion emissions can replace it.
-- **Steam** links today to utility-steam-ng-boiler, one gas-fired boiler for every site. The site
-  steam market of [Regionalisation](regionalisation.md), section 3 (#1750), replaces it with a
-  boiler mix per region. Steam heat counted in kWh is converted on the condensing duty with full
+- **Steam** follows the site in the open profile (ADR 0058, #1750): the steam market of the site's
+  country weights the library's gas boiler (utility-steam-ng-boiler) and open coal, fuel oil and wood
+  boilers by the fuel mix of industrial heat ([Regionalisation](regionalisation.md), section 3). The
+  licensed profile keeps its European market. Steam heat counted in kWh is converted on the condensing duty with full
   condensate return, a lower bound (#1795).
 - **Coke** (soda-ash-1's lime kiln fuel) is a Tier-0 by-product coke oven from the EU iron and
   steel BREF (`lci/open/coke.yaml`); a coke-oven process (#970) can replace it.
@@ -326,7 +327,7 @@ mapping check the same way).
 | chemicals and materials | #1756 | done: every entry has an Atlas or Tier-0 target |
 | metals and minerals | #1757 | done: Nuss and Eckelman metals, steel, minerals |
 | grid electricity per country | #1758 | done for phase 1 (30 countries, EU, GLO); fallback by region with #1752 |
-| natural gas, heat, steam and coke | #1759 | done: gas per country, coke, furnace heat; steam per region is #1750 |
+| natural gas, heat, steam and coke | #1759 | done: gas per country, coke, furnace heat, steam per country (#1750, open profile) |
 | water and waste | #1760 | done |
 | freight transport | #1761 | done: lorry and bulk sea freight; other modes as markets need them |
 | completeness check in CI | #1789 | open: report only, strict to follow |
