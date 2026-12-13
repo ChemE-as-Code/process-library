@@ -314,7 +314,7 @@ entries:
     feeds: [plastic-pyrolysis]
     open_sources: [bref-pol, plasticseurope-eco]
     tier: 2
-    covered_by: [{process: polyethylene-1, tier: 2, note: "HDPE slurry variant only: one vertical loop in isobutane at 373 K and 4100 kPa(a), Ziegler-Natta catalyst, 1-butene comonomer (1.6 wt%), hydrogen for Mn about 20 000 g/mol, 97 % of the ethylene per pass; flash at 150 kPa(a), nitrogen purge column, vent recovery, recycle compressor and condenser, lights column with a purge to the flare, extruder with underwater pelletiser, air-swept silos (POL BREF section 3.2.3, Plastics Europe eco-profile 2026); the polymer per structural unit with a chain-end hydrogen; four design specifications, one tear; ethylene from ethylene-1, 1-butene and isobutane gaps; 300 kt/a; LLDPE gas phase and LDPE not covered; concept, unreviewed"}]
+    covered_by: [{process: polyethylene-1, tier: 2, note: "HDPE slurry variant only: one vertical loop in isobutane at 373 K and 4100 kPa(a), Ziegler-Natta catalyst, 1-butene comonomer (1.6 wt%), hydrogen for Mn about 20 000 g/mol, 97 % of the ethylene per pass; flash at 150 kPa(a), nitrogen purge column, vent recovery, recycle compressor and condenser, lights column with a purge to the flare, extruder with underwater pelletiser, air-swept silos (POL BREF section 3.2.3, Plastics Europe eco-profile 2026); the polymer per structural unit with a chain-end hydrogen; four design specifications, one tear; ethylene from ethylene-1, 1-butene and isobutane gaps; 300 kt/a; LLDPE gas phase and LDPE not covered; concept, unreviewed"}, {process: lldpe-1, tier: 2, note: "LLDPE gas-phase variant (lldpe-gas-phase): one fluidised bed at 358 K and 2000 kPa(a), Ziegler-Natta catalyst, 1-hexene comonomer (6 wt%) from linear-alpha-olefins-1, hydrogen for Mn about 32 000 g/mol, condensed-mode cycle gas with isopentane (about 17 wt% liquid), 10 % of the ethylene per pass; degassing vessel, nitrogen purge bin, recovery compressors, vent recovery, flare, extruder with underwater pelletiser (POL BREF section 3.2.3.2, Plastics Europe eco-profile 2026, US 4,543,399 A, US 5,352,749 A); the recycle gas loop simulated in DWSIM with Peng-Robinson; ethylene from ethylene-1, isopentane a gap; 300 kt/a; HDPE and LDPE not covered; concept, unreviewed"}]
   - rank: 16
     id: polypropylene
     title: Polypropylene
@@ -2509,6 +2509,7 @@ entries:
     note: >-
       Rank provisional: appended with its covering folder, not yet ranked on the criteria (see
       n-butanol, rank 176). Issue #878. No open world production figure was read, so the band
+      stays n/a.
   - rank: 178
     id: linear-alpha-olefins
     title: Linear alpha-olefins (1-hexene, 1-octene, 1-decene) by ethylene oligomerisation
@@ -2591,3 +2592,58 @@ entries:
       Rank provisional: appended with its covering folder (issue #1217), not yet ranked on the
       criteria (183, renumbered when seven new processes were merged together, so the ranks stay contiguous). No open
       world production figure was read, so the band stays n/a.
+  - rank: 184
+    id: polybutadiene
+    title: High-cis polybutadiene rubber (BR)
+    chemical: polybutadiene
+    family: polymers
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    variants:
+      - {id: neodymium-solution, title: "Neodymium solution polymerisation in hexane, steam stripping"}
+      - {id: lithium-solution, title: "Lithium (low-cis) solution polymerisation", market_mix: true}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by: [{process: polybutadiene-1, tier: 2, note: "neodymium-solution variant: 15 wt% butadiene in n-hexane, neodymium versatate / DIBAH / EASC catalyst as consumables, 98 % conversion per pass (US 5,017,539 A, US 6,521,720 B1), short-stop water and phenolic antioxidant, steam-stripping coagulation with 3 kg live steam per kg of butadiene (US 4,347,098 A), overhead condenser, decanter, molecular-sieve dryer and shortcut monomer column recycling dry hexane and butadiene (DWSIM, Peng-Robinson, specified decanter and dryer splits), dewatering, hot-air drying and baling; polymer as a repeat-unit lump outside DWSIM; two design specifications, one tear, 60 kt/a; butadiene from butadiene-1, short-stop water from demineralised-water-1; catalyst neodymium and chloride components are LCI gaps; concept, unreviewed"}]
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (184,
+      renumbered when four new processes were merged after the seven of rank 174 to 183, so the
+      ranks stay contiguous, tests/test_registry.py). Issue #809. No open world production figure
+      was read, so the band stays n/a. The lithium variant is not covered.
+  - rank: 185
+    id: ethylene-dichloride
+    title: 1,2-Dichloroethane (ethylene dichloride, EDC), merchant plant
+    chemical: ethylene-dichloride
+    family: chlorinated-organics
+    volume: {band: "n/a"}
+    relevance: {ghg: low, other: [chlorinated emissions]}
+    feeds: [vcm]
+    open_sources: [bref-lvoc]
+    tier: 2
+    covered_by: [{process: ethylene-dichloride-1, tier: 2, note: "stand-alone EDC plant by high-temperature direct chlorination (boiling EDC, FeCl3, 386 K, 250 kPa(a), 99.2 % of the chlorine to EDC), the reaction heat raised as LP steam (27 MW, not credited), condensation, degassing and a vacuum heavy-ends column, the vent and heavy ends incinerated with caustic scrubbing; 400 kt/a; reactor and purification simulated in DWSIM (Peng-Robinson), the incinerator and scrubber by core and a balance script; links ethylene-1 and chlor-alkali-1; the oxychlorination of the balanced process is in vcm-1, LTC and the light-ends column are not covered; concept, unreviewed"}]
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (185,
+      renumbered when four new processes were merged after the seven of rank 174 to 183, so the
+      ranks stay contiguous, tests/test_registry.py). Issue #905. The merchant EDC of the
+      world trade (sold to VCM plants without direct chlorination or to other users); vcm-1 makes
+      its EDC internally and sells none. No open world production figure was read, so the band
+      stays n/a.
+  - rank: 186
+    id: lubricant-base-oils
+    title: Lubricant base oils (API Group II)
+    chemical: lubricant-base-oil
+    family: refining
+    volume: {band: "n/a"}
+    relevance: {ghg: medium}
+    feeds: []
+    open_sources: [bref-ref]
+    tier: 2
+    covered_by:
+      - {process: lube-base-oils-1, tier: 2, note: "API Group II base oils from vacuum gas oil (refinery-distillation-1): lube hydrocracker with once-through cracking, isodewaxing and hydrofinishing with a make-up hydrogen cascade, atmospheric stripper and vacuum column to light, medium and heavy neutral, with middle distillate, naphtha, LPG and off-gas as co-products by energy (Group I solvent route, Group III and PAO not covered); lumped surrogate components, conversions and grade cuts ASSUMED, viscosity index and pour point not predicted; DWSIM not run (no pseudocomponents), concept, unreviewed"}
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (186,
+      renumbered when four new processes were merged after the seven of rank 174 to 183, so the
+      ranks stay contiguous, tests/test_registry.py). No candidate issue named base oils (searched
+      "base oil"); the issue linked is #858 (lubricants). No open world production figure was read,
+      so the band stays n/a.

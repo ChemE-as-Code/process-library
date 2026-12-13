@@ -123,7 +123,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 12 | `refinery-distillation` | Crude oil distillation (atmospheric and vacuum) | refining | n/a, to be sourced | high | - | catalytic-reforming, hydrotreating, fcc, hydrocracking, ethylene | 2 | refinery-distillation-1 (T2) |
 | 13 | `steam-generation` **next** | Steam generation (boiler, CHP) | steam-and-heat | n/a, to be sourced | high | gas-boiler, chp, electric-boiler, heat-pump | ammonia, methanol, ethylene-oxide, styrene, bioethanol | 2 | utility-steam-ng-boiler (T2) |
 | 14 | `ethylene-oxide` | Ethylene oxide and ethylene glycols | oxygenates | n/a, to be sourced | medium | oxygen-based, air-based, omega | pet, ethanolamines | 1 | ethylene-glycol-1 (T2), ethylene-oxide-1 (T2) |
-| 15 | `polyethylene` | Polyethylene (HDPE, LLDPE, LDPE) | polyolefins | n/a, to be sourced | medium | hdpe-slurry, lldpe-gas-phase, ldpe-high-pressure | plastic-pyrolysis | 2 | polyethylene-1 (T2) |
+| 15 | `polyethylene` | Polyethylene (HDPE, LLDPE, LDPE) | polyolefins | n/a, to be sourced | medium | hdpe-slurry, lldpe-gas-phase, ldpe-high-pressure | plastic-pyrolysis | 2 | lldpe-1 (T2), polyethylene-1 (T2) |
 | 16 | `polypropylene` | Polypropylene | polyolefins | n/a, to be sourced | medium | bulk-loop, gas-phase | plastic-pyrolysis | 2 | polypropylene-1 (T2) |
 | 17 | `propylene-pdh` | Propylene by propane dehydrogenation | olefins | n/a, to be sourced | medium | pdh, fcc, metathesis | polypropylene, propylene-oxide, acrylonitrile, cumene-phenol, acrylic-acid, 2-ethylhexanol | 2 | propylene-pdh-1 (T2) |
 | 18 | `btx` | Benzene, toluene and xylenes | aromatics | n/a, to be sourced | medium | reformate, pygas, hda | styrene, cumene-phenol, terephthalic-acid, caprolactam, mdi-tdi, linear-alkylbenzene | 2 | btx-1 (T2) |
@@ -292,6 +292,9 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 181 | `ethyl-acrylate` | Ethyl acrylate (esterification of acrylic acid with ethanol) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | acrylate-esters-1 (T2) |
 | 182 | `2-ethylhexyl-acrylate` | 2-Ethylhexyl acrylate (esterification of acrylic acid with 2-ethylhexanol) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | acrylate-esters-1 (T2) |
 | 183 | `polymethyl-methacrylate` | Poly(methyl methacrylate) moulding compound | polymers | n/a, to be sourced | low | - | - | 2 | pmma-1 (T2) |
+| 184 | `polybutadiene` | High-cis polybutadiene rubber (BR) | polymers | n/a, to be sourced | n/a | neodymium-solution, lithium-solution | - | 2 | polybutadiene-1 (T2) |
+| 185 | `ethylene-dichloride` | 1,2-Dichloroethane (ethylene dichloride, EDC), merchant plant | chlorinated-organics | n/a, to be sourced | low | - | vcm | 2 | ethylene-dichloride-1 (T2) |
+| 186 | `lubricant-base-oils` | Lubricant base oils (API Group II) | refining | n/a, to be sourced | medium | - | - | 2 | lube-base-oils-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);

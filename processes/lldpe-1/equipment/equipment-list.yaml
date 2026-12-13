@@ -1,0 +1,93 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties of the balance (300 kt/a design case, 37.5 t/h of pellets). Volumes, design
+# pressures, temperatures and materials are not set yet (basic engineering). All values ASSUMED
+# unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_k101
+    TagName: K-101
+    type: Compressor
+    EquipmentDescription: 'Ethylene feed compressor, 1900 to 2000 kPa(a), with the ethylene purification beds upstream'
+    note: 'Isentropic efficiency 0.75 ASSUMED; the cycle gas loop takes the heat (D-008).'
+  - id: eq_k102
+    TagName: K-102
+    type: Compressor
+    EquipmentDescription: 'Cycle gas compressor, 2000 to 2200 kPa(a), about 1.14 million kg/h of gas'
+    note: '3.4 MW (DWSIM, Peng-Robinson), isentropic efficiency 0.78 ASSUMED (D-008).'
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: 'Cycle gas cooler on cooling water, cools below the dew point (condensed mode)'
+    note: '39.7 MW (DWSIM) to 318 K; about 17 wt% of the gas condenses (D-003, US 4,543,399 A, US 5,352,749 A).'
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: 'Cycle gas separator: gas and condensed hexene and isopentane'
+    note: 'Split recoveries copied from the DWSIM run into the flowsheet (D-009).'
+  - id: eq_p101
+    TagName: P-101
+    type: CentrifugalPump
+    EquipmentDescription: 'Make-up liquid pump (fresh hexene and isopentane), to 2100 kPa(a)'
+    note: '3 kW (DWSIM).'
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Fluidised-bed reactor with disengagement zone and product discharge system, 358 K, 2000 kPa(a), Ziegler-Natta catalyst'
+    note: 'POL BREF Table 3.7: 80-105 degC, 0.7-2 MPa; adiabatic, the cycle gas (with vaporising liquid) takes the heat; bed heat residual 0.8 % (D-003, D-004). Not sized.'
+  - id: eq_v201
+    TagName: V-201
+    type: Vessel
+    EquipmentDescription: 'Degassing vessel at 150 kPa(a)'
+    note: 'POL BREF section 3.2.3.2: degassing at about 0.15 MPa (D-006).'
+  - id: eq_c201
+    TagName: C-201
+    type: Vessel
+    EquipmentDescription: 'Purge bin: nitrogen sweep of the powder'
+    note: 'Nitrogen rate ASSUMED (D-006).'
+  - id: eq_k201
+    TagName: K-201
+    type: Compressor
+    EquipmentDescription: 'Recovery gas compressor, three stages with intercoolers, 150 to 2000 kPa(a)'
+    note: '116 kW shaft 110 kW, cooling 362 kW (DWSIM) (D-006).'
+  - id: eq_v202
+    TagName: V-202
+    type: Vessel
+    EquipmentDescription: 'Recovery gas separator: condensed hexene and isopentane'
+    note: 'D-006, D-009.'
+  - id: eq_k203
+    TagName: K-203
+    type: Compressor
+    EquipmentDescription: 'Vent recovery compressor for purge-bin gas, three stages, 110 to 2100 kPa(a)'
+    note: '73 kW, cooling 139 kW (DWSIM) (D-006).'
+  - id: eq_e203
+    TagName: E-203
+    type: HeatExchanger
+    EquipmentDescription: 'Vent recovery chiller on chilled glycol, 278 K'
+    note: '58 kW (DWSIM); chiller compressor 19 kW at a coefficient of performance of 3.0 ASSUMED (balance script).'
+  - id: eq_v203
+    TagName: V-203
+    type: Vessel
+    EquipmentDescription: 'Vent recovery separator'
+    note: 'Off-gas to the flare through a let-down valve (D-006, D-007).'
+  - id: eq_p102
+    TagName: P-102
+    type: CentrifugalPump
+    EquipmentDescription: 'Recovered liquid pump, to 2100 kPa(a)'
+    note: '0.2 kW (DWSIM).'
+  - id: eq_x301
+    TagName: X-301
+    type: Package
+    EquipmentDescription: 'Extruder with melt pump, underwater pelletiser, pellet water loop and centrifugal dryer'
+    note: 'About 5.2 MW main drive and 5.0 MW pellet water cooling, from the polymer enthalpy rise (balance script, ASSUMED heat capacities) (D-008).'
+  - id: eq_t401
+    TagName: T-401
+    type: Silo
+    EquipmentDescription: 'Blending and degassing silos with air sweep and pneumatic conveying'
+    note: 'Air sweep and 10 kWh/t for conveying ASSUMED; 0.40 MW (D-006).'
+  - id: eq_x401
+    TagName: X-401
+    type: Flare
+    EquipmentDescription: 'Elevated flare for the vent recovery off-gas'
+    note: '98 % combustion efficiency ASSUMED (D-007).'

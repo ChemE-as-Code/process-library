@@ -1,0 +1,73 @@
+# The DWSIM model of lldpe-1 (`cheme process simulate`; schema `cheme schema process-simulation`).
+# Decision D-012 in DESIGN.md. Scope: the cycle gas loop with its condensed mode (K101, M101, K102,
+# E101, V101, S101, M102), the make-up liquid and recovered liquid pumps, the recovery gas
+# compressor with its condenser (K201, V202) and the vent recovery (K203, M203, E203, V203, the
+# let-down VV01), all with Peng-Robinson. The polymer is a solid-phase lump that no DWSIM package
+# of this route carries: the bed R101, the discharge X101, the degassing vessel V201, the purge
+# bin C201, the extruder X301, the silos T401 and the flare keep their propagated flows and
+# design temperatures (D-012); the streams they hand to the simulated part (S16 the bed gas, S21
+# the degassing gas, S25 the purge-bin gas) are its feeds. The bed's heat balance on PR enthalpies
+# is closed by scripts/balance.py (D-008). The separators V101, V202 and V203 are flashes: their
+# splits in process/flowsheet.yaml are ASSUMED from earlier runs of this model and the run reports
+# any deviation. Every spec repeats a design choice of DESIGN.md or is ASSUMED with its source.
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 22                # the highest pressure of the simulated part: the compressed cycle gas S6, 2200 kPa(a) (D-004)
+    pressure_unit: bar(a)
+    is_polar: false                   # ethylene, ethane, hydrogen, nitrogen, 1-hexene and isopentane: nonpolar hydrocarbons and permanent gases
+    is_electrolyte: false             # no salts or ions in the model
+    has_pseudocomponents: false       # six pure compounds with CAS numbers in the simulated part (the polymer units are at zero there)
+    interaction_parameters_available: false  # uncertain: no sourced PR kij for hydrogen or nitrogen with 1-hexene or isopentane is recorded in this project; DWSIM's own database is used, the conservative answer
+    liquid_liquid_expected: false     # hydrocarbon liquids are miscible
+    vapor_association_expected: false # no carboxylic acids or HF
+exclude: [R101, X101, V201, C201, X301, T401, M401, R401]
+specs:
+  # ---- CYC (D-004)
+  K101:
+    outlet_pressure: {value: 2000, provenance: assumed, source: "D-004: to the cycle gas junction"}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-008: isentropic efficiency of a reciprocating or integrally geared compressor"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-008: motor and gear"}
+  K102:
+    outlet_pressure: {value: 2200, provenance: assumed, source: "D-004: the cycle gas compressor lifts the gas by 200 kPa against the cooler, the lines and the distributor plate"}
+    efficiency: {value: 0.78, provenance: assumed, source: "D-008: isentropic efficiency of the single-stage centrifugal cycle gas compressor"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-008: motor"}
+  E101:
+    outlet_temperature: {value: 318.15, provenance: assumed, source: "D-004: cooling water 298 to 308 K with a 10 K approach; below the dew point, condensed mode"}
+    pressure_drop: {value: 100, unit: kPa, provenance: assumed, source: "D-004: 2200 to 2100 kPa(a)"}
+  V101:
+    outlets: {vap: vapor, liq: liquid}   # adiabatic at the cooler outlet, 318.15 K and 2100 kPa(a) (D-004)
+  # ---- make-up and recovered liquid (D-004, D-006)
+  P101:
+    outlet_pressure: {value: 2100, provenance: assumed, source: "D-004: into the reactor feed"}
+    efficiency: {value: 0.65, provenance: assumed, source: "D-008: centrifugal pump"}
+    drive_efficiency: {value: 0.90, provenance: assumed, source: "D-008: motor"}
+  P102:
+    outlet_pressure: {value: 2100, provenance: assumed, source: "D-004: into the reactor feed"}
+    efficiency: {value: 0.65, provenance: assumed, source: "D-008: centrifugal pump"}
+    drive_efficiency: {value: 0.90, provenance: assumed, source: "D-008: motor"}
+  # ---- REC (D-006)
+  K201:
+    outlet_pressure: {value: 2000, provenance: assumed, source: "D-006: back to the cycle gas junction"}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-008: isentropic efficiency per stage"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-008: motor"}
+    stages: 3
+    outlet_temperature: {value: 318.15, provenance: assumed, source: "D-006: every stage cooled with cooling water to 318 K"}
+  V202:
+    outlets: {vap: vapor, liq: liquid}   # at 318.15 K and 2000 kPa(a) (D-006)
+  K203:
+    outlet_pressure: {value: 2100, provenance: assumed, source: "D-006: to the vent recovery chiller"}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-008: isentropic efficiency per stage"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-008: motor"}
+    stages: 3
+    outlet_temperature: {value: 318.15, provenance: assumed, source: "D-006: every stage cooled with cooling water to 318 K"}
+  E203:
+    outlet_temperature: {value: 278.15, provenance: assumed, source: "D-006: chilled glycol 268 to 273 K with a 5 K approach"}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-006"}
+  V203:
+    outlets: {vap: vapor, liq: liquid}   # at 278.15 K and 2100 kPa(a) (D-006)
+  VV01:
+    outlet_pressure: {value: 120, provenance: assumed, source: "D-007: flare header"}

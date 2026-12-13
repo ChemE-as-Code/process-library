@@ -734,12 +734,15 @@ technosphere:
   lube-oil:
     activity: {name: "market for lubricating oil", reference_product: "lubricating oil", unit: kilogram, location: RER}
     open:
-      activity: lube-oil
+      dataset: {path: processes/lube-base-oils-1/lca/dataset.yaml, product: "product:BO2"}
       source: >-
-        The open profile (ADR 0052): no open production dataset of lubricating oil exists; the
-        well-to-tank of lubricants from the UK Government GHG conversion factors 2026 (OGL v3.0), a
-        fuel-supply figure used as a screening proxy of the production burden, CO2e carried as fossil
-        CO2 (lci/open/fuels-waste.yaml, #1756).
+        The open profile (ADR 0052): lube-base-oils-1's medium neutral base oil (API Group II, about
+        6 cSt, from vacuum gas oil by hydrocracking, isodewaxing and hydrofinishing), kg for kg, the
+        base-oil production dataset the former screening proxy (the DESNZ 2026 well-to-tank of
+        lubricants, lci/open/fuels-waste.yaml lube-oil) was to be replaced by. ASSUMED that the base
+        oil stands for the finished lubricating oil: the additives (a few to about 20 wt%), blending
+        and packaging are not counted, nor the synthetic (polyolester, glycol) oils some machines use;
+        plant gate, no delivery (#1755, #1756).
     source: Machine lubricating oil top-up.
   1-1-1-2-tetrafluoroethane:
     activity: {name: "market for refrigerant R134a", reference_product: "refrigerant R134a", unit: kilogram, location: GLO}
@@ -2414,12 +2417,12 @@ technosphere:
   white-mineral-oil:
     activity: {name: "market for white mineral oil", reference_product: "white mineral oil", unit: kilogram, location: GLO}
     open:
-      activity: lube-oil
+      dataset: {path: processes/lube-base-oils-1/lca/dataset.yaml, product: "product:BO2"}
       source: >-
-        The open profile (ADR 0052): the open lube-oil activity (DESNZ 2026 well-to-tank of lubricants,
-        1.1168 kg CO2e per kg; lci/open/fuels-waste.yaml) as a PROXY: a white (highly hydrotreated) oil
-        needs more hydrogen and processing than a lubricant, which is not counted, and the carbon of the oil
-        is the user's (#309).
+        The open profile (ADR 0052): lube-base-oils-1's medium neutral base oil (API Group II, about
+        6 cSt at 100 C, near an ISO VG 32 white oil), kg for kg, as a PROXY: a white (highly
+        hydrotreated) oil needs a further severe hydrotreating that is not counted, and the carbon of the
+        oil is the user's (#309). Replaces the former proxy by the DESNZ 2026 well-to-tank of lubricants.
     source: >-
       White mineral oil, liquid paraffin make-up for the still's heel of di-tert-butyl-dicarbonate-1
       (feed:PARAF, 0.030 kg per kg Boc2O). A proxy by lubricating oil.
@@ -2712,6 +2715,10 @@ technosphere:
     source: >-
       Nickel-molybdenum on alumina hydrocracking catalyst (hydrocracking-1). No background activity is curated for it, so the screening proxy of the Wave 7A block of `proxies:`
       stands for it (ADR 0039: a proxy without a basis, its ASSUMED shares stated in its inputs).
+  pt-alumina-catalyst:
+    proxy: pt-alumina-catalyst
+    source: >-
+      Platinum on an alumina-bound support, the isodewaxing and hydrofinishing catalysts of lube-base-oils-1. No background activity is curated for it, so the screening proxy of the `proxies:` block stands for it (ADR 0039: a proxy without a basis, its ASSUMED shares stated in its inputs).
   copper-chromite-catalyst:
     proxy: copper-chromite-catalyst
     source: >-
@@ -2866,14 +2873,16 @@ technosphere:
     source: >-
       Styrene as the monomer of a polystyrene resin (Wave 7A proxy ion-exchange-resin). Named by an id other than the registry slug, so exchanges of the chemical styrene are not affected.
     notes: "not checked: no ecoinvent licence"
-  polyethylene-hdpe:
-    activity: {name: "market for polyethylene, high density, granulate", reference_product: "polyethylene, high density, granulate", unit: kilogram, location: GLO}
+  polyethylene-lldpe:
+    activity: {name: "market for polyethylene, linear low density, granulate", reference_product: "polyethylene, linear low density, granulate", unit: kilogram, location: GLO}
     open:
-      dataset: {path: processes/polyethylene-1/lca/dataset.yaml, product: "product:HDPE"}
+      dataset: {path: processes/lldpe-1/lca/dataset.yaml, product: "product:PE"}
       source: >-
-        The open profile (ADR 0052): the Atlas polyethylene-1's HDPE, kg for kg (#309).
+        The open profile (ADR 0052): the Atlas lldpe-1's film-grade LLDPE pellets (1-hexene
+        copolymer), kg for kg (#309, #1514). Until lldpe-1 existed, polyethylene-1's HDPE stood for it.
     source: >-
-      HDPE granulate as the polymer of single-use film (Wave 7A proxy single-use-plastic-film).
+      LLDPE granulate as the polymer of single-use film (Wave 7A proxy single-use-plastic-film): film
+      bags and liners are LLDPE and LDPE grades, not HDPE.
     notes: "not checked: no ecoinvent licence"
   polypropylene-granulate:
     activity: {name: "market for polypropylene, granulate", reference_product: "polypropylene, granulate", unit: kilogram, location: GLO}
@@ -3803,6 +3812,16 @@ proxies:
       - {use: alumina-support, amount: 0.81, source: "the alumina support, the rest of the catalyst's mass: 0.81 kg of alumina, counted as the library's alumina-1 by its Al2O3 (smelter-grade, 99.0 wt% Al2O3). ASSUMED that Bayer alumina stands for the catalyst support; precipitation, forming and calcination are not counted"}
     source: >-
       Pretreat and cracking catalysts of hydrocracking-1 as MoO3, nickel and an alumina support; the zeolite and silica-alumina of the cracking catalyst and tungsten are not counted. The composition is ASSUMED. Not counted: the precursor salts and their by-products, forming, drying and calcination, packaging and transport, and no recovered metal is credited (cut-off); the proxy is therefore low by an unknown amount.
+  pt-alumina-catalyst:
+    name: "platinum on alumina-bound zeolite catalyst, 0.5 wt% Pt, by its components (Atlas screening proxy)"
+    reference_product: "platinum on alumina catalyst, estimated"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: platinum, amount: 0.005, source: "ASSUMED 0.5 wt% Pt (lube-base-oils-1 D-012; the hydroisomerisation patents name Pt or Pt-Pd at fractions of a percent on a zeolite with an alumina binder, sources in its DESIGN.md)"}
+      - {use: alumina-support, amount: 0.995, source: "the support and binder, the rest of the catalyst's mass: 0.995 kg of alumina, counted as the library's alumina-1 by its Al2O3 (smelter-grade, 99.0 wt% Al2O3). ASSUMED that Bayer alumina stands for the zeolite and binder; precipitation, forming and calcination are not counted"}
+    source: >-
+      Isodewaxing and hydrofinishing catalysts of lube-base-oils-1 as platinum and an alumina support; palladium and the zeolite are not counted. The composition is ASSUMED. Not counted: the precursor salts and their by-products, forming, drying and calcination, packaging and transport, and no recovered metal is credited (cut-off); the proxy is therefore low by an unknown amount.
   copper-chromite-catalyst:
     name: "copper chromite catalyst, by its components (Atlas screening proxy)"
     reference_product: "copper chromite catalyst, estimated"
@@ -3941,9 +3960,9 @@ proxies:
     unit: kilogram
     location: GLO
     inputs:
-      - {use: polyethylene-hdpe, amount: 1.0, source: "ASSUMED 1.0 kg of polyethylene per kg of bag and film assembly (the multilayer film's EVOH, the polycarbonate and silicone parts are taken as polyethylene)"}
+      - {use: polyethylene-lldpe, amount: 1.0, source: "ASSUMED 1.0 kg of polyethylene per kg of bag and film assembly (the multilayer film's EVOH, the polycarbonate and silicone parts are taken as polyethylene)"}
     source: >-
-      Single-use bags, liners and tubing sets as polyethylene (HDPE from polyethylene-1); film extrusion, welding, gamma irradiation and packaging are not counted.
+      Single-use bags, liners and tubing sets as polyethylene (film-grade LLDPE from lldpe-1); film extrusion, welding, gamma irradiation and packaging are not counted.
   single-use-polypropylene-parts:
     name: "single-use filter capsules and membrane cassettes, by the polymer (Atlas screening proxy)"
     reference_product: "single-use filter capsules, estimated"
@@ -4440,6 +4459,17 @@ allocation:
       defaults of the matching fuel categories (ASSUMED match), the steam by the heat it carries;
       given in the study (processes/fcc-1/lca/lca.yaml, DESIGN.md D-010). About 49 % to the
       gasoline and 1.6 % to the steam.
+  lube-base-oils-1:
+    method: energy
+    rule: physical-energy
+    reason: >-
+      The light, medium and heavy neutral base oils, the middle distillate, naphtha, LPG and the
+      hydrogen-rich off-gas to the fuel gas header are co-produced lubricants, fuels and fuel
+      feedstocks, so energy content (LHV) is the physical relationship (hierarchy step 2), as the
+      library's other refining entries. LHVs as the study gives them (lca/lca.yaml): IPCC 2006
+      defaults per product category (lubricants 40.2 MJ/kg for the three grades), the off-gas's
+      from its composition. The off-gas is an exported fuel, a co-product (ADR 0042); the H2S goes
+      to a cut-off exclusion, not a co-product (lube-base-oils-1 DESIGN.md D-013).
   hydrocracking-1:
     method: energy
     rule: physical-energy
@@ -5177,6 +5207,22 @@ biosphere:
       counted by its own mass as NMVOC, non-methane volatile organic compounds (ADR 0055); air, the sub-
       compartment the dataset states (names and UUIDs from biosphere3 as shipped with bw2io 0.9.17
       (ecoinvent elementary flows 3.9)).
+  "air:592-41-6":
+    flow: {name: "NMVOC, non-methane volatile organic compounds", categories: [air], uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108}
+    subcompartments: {urban-close-to-ground: 175baa64-d985-4c5e-84ef-67cc3a1cf952, non-urban-high-stack: 33b38ccb-593b-4b11-b965-10d747ba3556, lower-stratosphere: 36c96aed-9335-4564-8cdd-46f01a13700c}
+    source: >-
+      1-Hexene (CAS 592-41-6) from lldpe-1's silo air and unburnt from the flare (C6H12, S41, S45):
+      biosphere3 has no hexene flow, so it is counted by its own mass as NMVOC, non-methane volatile
+      organic compounds (ADR 0055); air, the sub-compartment the dataset states (names and UUIDs from
+      biosphere3 as shipped with bw2io 0.9.17 (ecoinvent elementary flows 3.9)).
+  "air:78-78-4":
+    flow: {name: "NMVOC, non-methane volatile organic compounds", categories: [air], uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108}
+    subcompartments: {urban-close-to-ground: 175baa64-d985-4c5e-84ef-67cc3a1cf952, non-urban-high-stack: 33b38ccb-593b-4b11-b965-10d747ba3556, lower-stratosphere: 36c96aed-9335-4564-8cdd-46f01a13700c}
+    source: >-
+      Isopentane (CAS 78-78-4) from lldpe-1's silo air and unburnt from the flare (IC5, S41, S45):
+      biosphere3 has no isopentane flow, so it is counted by its own mass as NMVOC, non-methane volatile
+      organic compounds (ADR 0055); air, the sub-compartment the dataset states (names and UUIDs from
+      biosphere3 as shipped with bw2io 0.9.17 (ecoinvent elementary flows 3.9)).
   "air:75-52-5":
     flow: {name: "NMVOC, non-methane volatile organic compounds", categories: [air], uuid: d3260d0e-8203-4cbb-a45a-6a13131a5108}
     subcompartments: {urban-close-to-ground: 175baa64-d985-4c5e-84ef-67cc3a1cf952, non-urban-high-stack: 33b38ccb-593b-4b11-b965-10d747ba3556, lower-stratosphere: 36c96aed-9335-4564-8cdd-46f01a13700c}

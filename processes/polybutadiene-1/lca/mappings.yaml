@@ -1,0 +1,21 @@
+# polybutadiene-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (lca/dataset.yaml, written from the flowsheet, DESIGN.md D-011).
+# Linked here: the butadiene and the short-stop water to their Atlas producers, the LP steam
+# (heat and live steam) to the shared steam heat, the hexane and the antioxidant to the shared
+# vocabulary. Electricity, cooling water and the waste water link through the shared
+# lci/mappings.yaml by their chemical slugs in process.yaml. The neodymium catalyst component
+# stays a reported gap; the aluminium alkyls go to the triethylaluminium proxy.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:BDF": {dataset: {path: processes/butadiene-1/lca/dataset.yaml, product: "product:BDP"}, source: "the Atlas producer butadiene-1, 1,3-butadiene by extraction from the C4 cut of steam cracking, kg for kg, the monomer S1 (D-003)"}
+  "feed:HXF": {use: n-hexane, source: "n-hexane solvent make-up, S2 (D-006); the shared n-hexane entry"}
+  "feed:AOF": {use: specialty-organic-additive, source: "hindered phenol antioxidant (BHT surrogate): ASSUMED the generic organic chemical"}
+  "feed:SSW": {dataset: {path: processes/demineralised-water-1/lca/dataset.yaml, product: "product:DEMIN"}, source: "the Atlas producer demineralised-water-1, demineralised water by RO and mixed-bed ion exchange, kg for kg, the short-stop water (D-006)"}
+  "feed:STM": {dataset: {path: processes/utility-steam-ng-boiler/lca/dataset.yaml, product: "product:steam"}, source: "live LP steam to the stripper (S12, kg): the library's natural-gas boiler (its 11 bar(a) steam; the 450 kPa(a) of this plant is a lower grade, so the burden is slightly conservative), D-007"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the monomer column reboiler, the column feed preheater and the dryer air heater (Q6, Q13, Q10), counted as the heat it delivers (kWh), D-010"}
+  "consumable:dibah": {use: triethylaluminium, source: "diisobutylaluminium hydride as the triethylaluminium proxy (an aluminium alkyl, kg for kg), ASSUMED (D-004, D-011)"}
+  "consumable:easc": {use: triethylaluminium, source: "ethylaluminium sesquichloride as the triethylaluminium proxy (an aluminium alkyl, kg for kg; its chloride is not counted), ASSUMED (D-004, D-011)"}
+  "consumable:nd-versatate": {use: specialty-organic-additive, source: "neodymium versatate as the generic organic chemical of the shared entry, ASSUMED: the neodymium (about 22 wt% of the salt) and its rare-earth mining and separation burden are NOT counted, so this exchange understates the catalyst (0.98 g/kg of bales, D-004, D-011)"}
+  "emission:BD": {biosphere: "C4H6", source: "1,3-Butadiene (CAS 106-99-0) in the dryer vent S26 to air; the dataset states no receiving compartment, so the air flow is named here (ADR 0053)"}
+  "emission:HEX": {biosphere: "C6H14", source: "n-Hexane (CAS 110-54-3) in the dryer vent S26 to air; the dataset states no receiving compartment, so the air flow is named here (ADR 0053)"}

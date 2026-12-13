@@ -413,6 +413,14 @@ kpis:
       No independent open range found (2026-12-03). The REF BREF range (section 3.13.2, 50 to 110
       l/t) guided the wash water the flowsheet assumes (hydrocracking-1 DESIGN.md D-007), so it is
       not an independent check; US DOE (2007, Table 4-4) gives 2 gal/bbl, per barrel (file comment).
+  lube-base-oil-yield:
+    title: Base oils (light, medium and heavy neutral) per t of fresh vacuum gas oil, lube hydrocracking with catalytic dewaxing
+    unit: kg/kg
+    no_open_reference: >-
+      No open per-tonne yield range found (2026-12-13): the REF BREF's base oil section (2.3, 2.15)
+      names the processes and the Group II definition but no yield, and a base oil yield depends on
+      the feed's wax content and the viscosity index target; the dataset's yield follows from ASSUMED
+      conversions and cut recoveries (lube-base-oils-1 DESIGN.md D-005 to D-010).
 
 datasets:
   - process: refinery-distillation-1
@@ -567,3 +575,18 @@ datasets:
       hc-specific-electricity: {expression: feed:POWER / feed:VGO, reference: bref-ref-hc-electricity}
       hc-specific-fuel: {expression: feed:FUEL * const:ch4-lhv / feed:VGO, reference: bref-ref-hc-fuel}
       hc-sour-water: {expression: product:SW / feed:VGO}
+  - process: lube-base-oils-1
+    dataset: lubricating-base-oils-api-group-ii-from-vacuum-gas-oil-by-hydrocracking-isodewaxing-and-hydrofinishing-0.8-mt-a-of-vgo
+    conditions: {technology: "API Group II base oils from VGO: single-stage once-through lube hydrocracking at 17 MPa, isodewaxing and hydrofinishing with a make-up hydrogen cascade, atmospheric stripper and vacuum column, 0.8 Mt/a; feed 1.00 wt-% S", basis: "concept balance solved by core on surrogate lumps (assumed conversions and cut recoveries), energy balance by scripts/balance.py, start of run; the hydrocracking ranges of the REF BREF cover the unit's hydrocracker, which carries about two thirds of its fuel and most of its hydrogen, the dewaxing and fractionation sections add the rest, so the comparison is a plausibility check of the whole plant against the hydrocracker service", region: EU}
+    constants:
+      ch4-lhv:
+        value: 50.01
+        unit: MJ/kg
+        provenance: sourced
+        source: "chemicals/chemicals.yaml methane lhv (the heater fuel is taken as methane, DESIGN.md D-012)"
+    kpis:
+      hc-hydrogen-consumption: {expression: feed:H2 / feed:VGO, reference: bref-ref-hc-vgo-hydrogen}
+      hc-specific-electricity: {expression: feed:POWER / feed:VGO, reference: bref-ref-hc-electricity}
+      hc-specific-fuel: {expression: feed:FUEL * const:ch4-lhv / feed:VGO, reference: bref-ref-hc-fuel}
+      hc-sour-water: {expression: product:SW / feed:VGO}
+      lube-base-oil-yield: {expression: (product:BO1 + product:BO2 + product:BO3) / feed:VGO}

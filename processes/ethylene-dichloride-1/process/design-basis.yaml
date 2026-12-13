@@ -1,0 +1,55 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# 1,2-dichloroethane (ethylene dichloride, EDC) as a merchant product by high-temperature direct
+# chlorination of ethylene, issue ChemE-as-Code/process-library#905. An independent concept design:
+# the EU LVOC BREF (2017, chapter 11) describes the route and is the source of its operating window.
+# Values marked ASSUMED are engineering choices of this concept study, not client or licensor data;
+# every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: EDC product stream to storage (incl. its dissolved gases and traces of by-products)
+  product: {value: 400000, unit: t/a, provenance: assumed}             # ASSUMED (D-002): the size of one direct-chlorination train of a world-scale EDC/VCM complex
+  product_kg_per_h: 50328.6           # = 402.6 kt/a / 8000 h (set by the chlorine rate, D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}      # ASSUMED (D-002)
+  turndown: {value: 50, unit: "%", provenance: assumed}                # ASSUMED, not checked
+feeds:
+  - name: Ethylene (polymer grade, pipeline from ethylene-1, outside the boundary)
+    source_of_values: ASSUMED (D-003)
+    composition: {basis: mole, unit: "%", values: {ethylene: 99.95, ethane_impurity_of_the_ethylene: 0.05}}   # ethylene-1's product grade; the ethane leaves in the vent
+    conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}  # ASSUMED battery limit, let down from the pipeline
+    flow: 1.005 mol per mol of chlorine (D-004); stream S1 of process/flowsheet.yaml
+  - name: Chlorine (dry gas from chlor-alkali-1, outside the boundary)
+    source_of_values: ASSUMED (D-003)
+    composition: {basis: mass, unit: "%", values: {chlorine: 99.19, o2: 0.81}}   # chlor-alkali-1's product grade
+    conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}  # ASSUMED battery limit
+    flow: 36600 kg/h (ASSUMED, sets the capacity, D-002); stream S2
+  - name: Natural gas (support fuel of the incinerator) and combustion air
+    source_of_values: ASSUMED (D-010)
+    flow: 20 kg/h of natural gas (streams S30); air from the energy balance (scripts/edc_balance.py, S31)
+  - name: Caustic soda 50 wt% (chlor-alkali-1) and process water
+    source_of_values: ASSUMED (D-010)
+    flow: caustic at 5 % excess over the incinerator's HCl (design specification of the flowsheet); quench water 3070 kg/h
+products:
+  - name: 1,2-Dichloroethane (EDC)
+    purity: "99.6 mol% EDC, 0.15 mol% 1,1,2-trichloroethane, 0.09 mol% chloroethane, 0.15 mol% dissolved ethylene, ethane, oxygen and hydrogen chloride (the model; ASSUMED design target of at least 99.5 wt% EDC, D-002, D-007); the dissolved gases would be stripped in a real plant (D-007)"
+    delivery: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}, battery_limit: product tanks or the VCM or other users (outside the boundary)}
+  - name: Low-pressure steam raised from the reaction heat
+    use: exported to the site steam network, 27.4 MW at 150 kPa(a) (outside the boundary; not credited in the LCI, D-009)
+  - name: Heavy ends (1,1,2-trichloroethane and EDC), vent gas
+    use: burnt in the plant's incinerator with caustic scrubbing (D-010)
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-009)}
+  - {name: LP steam, pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 406.7, unit: K, provenance: assumed}, use: "reboiler of the heavy-ends column C-201", note: ASSUMED level (D-009)}
+  - {name: Steam raised, pressure: {value: 150, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 384.5, unit: K, provenance: assumed}, use: "R-101's reaction heat", note: ASSUMED level (D-009)}
+  - {name: Chilled brine, supply_temperature: {value: 253.15, unit: K, provenance: assumed}, return_temperature: {value: 258.15, unit: K, provenance: assumed}, use: "vent condenser E-102", note: ASSUMED (D-009)}
+  - {name: Electric power, use: "product pump P-201", note: ASSUMED electric drive (D-009)}
+site:
+  location: ASSUMED generic site with ethylene and chlorine by pipeline, not chosen
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "ASSUMED direct chlorination in a boiling-EDC loop reactor with FeCl3 (HTC), modelled as a conversion reactor at 386 K outlet and 250 kPa(a): 99.2 % of the chlorine to EDC, 0.6 % to 1,1,2-trichloroethane, 0.2 % to heavies and light ends (D-004, D-005)."
+  - "ASSUMED purification: reactor overhead condensed on cooling water to 343 K, the crude degassed at 150 kPa(a), the vents condensed to 263 K on brine, the heavy-ends column at 60 kPa(a) as a shortcut model; the light-ends column of real plants is not modelled (D-006, D-007)."
+  - "ASSUMED incineration of the vent and the heavy ends at 1373 K with caustic scrubbing; not simulated in DWSIM (electrolyte, D-010, D-012)."
+  - "ASSUMED pump efficiency 0.65; pressure drops 10 to 150 kPa per unit (D-005, D-009)."
+  - "All flows, temperatures and duties are concept estimates from an unqualified property method (Peng-Robinson, D-012, D-013); accuracy not stated."

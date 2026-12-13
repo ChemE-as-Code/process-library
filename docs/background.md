@@ -76,7 +76,7 @@ dependency.
 | | `sulfur-trioxide` | market for sulfur trioxide | RER | Tier-0: contact process | #1756 |
 | | `sulfuric-acid` | market for sulfuric acid | RER | Atlas market of sulfuric acid | #1756 |
 | | `toluene` | market for toluene, liquid | GLO | btx-1 dataset | #1756 |
-| | `lube-oil` | market for lubricating oil | RER | screening proxy from the well-to-tank of lubricants (UK conversion factors) | #1756 |
+| | `lube-oil` | market for lubricating oil | RER | lube-base-oils-1 dataset (medium neutral base oil; additives not counted) | #1756 |
 | | `ferric-chloride` | market for iron(III) chloride, without water, in 40% solution state | GLO | Tier-0: scrap iron and chlorine | #1756 |
 | | `adsorbent` | market for zeolite, powder | GLO | Tier-0: zeolite A from alumina, caustic soda and silica | #1756 |
 | metals and minerals | `aluminium` | market for aluminium, primary, ingot | IAI Area, EU27 & EFTA | Atlas market of aluminium (aluminium-1 with alumina-1) | #1757 |
