@@ -1,19 +1,139 @@
 # Open background activities for metals and minerals (ADR 0052, #1757), written by hand.
-# Steel sections: the library's crude steel (iron-steel-1) plus rolling energy and scale loss
-# (European Commission ferrous metals processing reference document, 2001). Limestone: one quarry's
-# electricity (Kittipongvises 2017, CC BY 4.0); diesel follows with the diesel entry. Concrete: a C25/30
-# mix design on the library's cement clinker (cement-clinker-1) with limestone as the aggregate proxy.
-# Platinum, rhodium, cobalt oxide, molybdenum trioxide and stainless steel (Nuss and Eckelman 2014) are
-# held back until the maintainer rules on the source (branch feat/open-metals-nuss-eckelman).
+# Platinum, rhodium, cobalt oxide and molybdenum trioxide: Nuss and Eckelman (2014), PLOS ONE (CC BY 4.0),
+# the global cradle-to-gate GWP of the element as `Carbon dioxide, fossil` (screening, climate change only; every
+# other category is zero); the oxides take the metal's mass fraction (stoichiometry) and do not count oxidation.
+# Steel sections and stainless steel: the library's crude steel (iron-steel-1) plus rolling energy and scale loss
+# (European Commission ferrous metals processing reference document, 2001). Limestone: one quarry's electricity
+# (Kittipongvises 2017, CC BY 4.0); diesel follows with the lorry/diesel entry. Concrete: a C25/30 mix design on
+# the library's cement clinker (cement-clinker-1) with limestone as the aggregate proxy.
+# Platinum group metals are flagged HIGH IMPACT PER KG: a few grams can dominate a process's footprint.
 schema: cheme-as-code/lci-open-background/v1
 activities:
+- id: platinum
+  name: platinum, primary and secondary production mix, cradle to gate (open)
+  reference_product: platinum
+  unit: kilogram
+  location: GLO
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories: &id001
+      - air
+      unit: kilogram
+    amount: 12500
+    source: 'Nuss and Eckelman 2014 Table S38, Pt TOTAL: 12500 kg CO2-eq per kg (95 % interval 9650 to
+      16200); 63 % primary South Africa, 14 % primary Russia, 23 % secondary. Carried as fossil CO2 (screening,
+      climate change only).'
+  data_quality:
+    status: screening
+    sources:
+    - &id002
+      citation: 'Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis,
+        PLOS ONE 9(7): e101298, doi:10.1371/journal.pone.0101298, Supporting Information S1 Table S38
+        (global production-weighted cradle-to-gate GWP 100a)'
+      licence: CC-BY-4.0
+      terms: Open access under CC BY 4.0 (copyright line of the article, checked on the journal page 2026-12-12);
+        credit the authors (lci/open/NOTICE.md). The figures are the paper's published results, used as
+        published; the authors computed part of them on a licensed background database, which the maintainer
+        accepted for a cited, openly licensed result (decision 2026-12-13, ADR 0052).
+      url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0101298
+    reference_year: 2008
+    geography: Global production mix of 2008 (South Africa, Russia, secondary refining)
+    notes: 'HIGH IMPACT PER KG (#1757): about 8000 times the figure of pig iron (1.5) per kg; small masses
+      (catalyst gauze losses) can dominate a process''s footprint. Review before use. Climate change only:
+      every other impact category is zero.'
+  source: 'Platinum, cradle to gate, per kg: the global production-weighted GWP 100a of Nuss and Eckelman
+    2014 as one flow of fossil CO2 (screening, climate change only; all other categories and flows are
+    missing). Reference year is that of the paper''s production weights (2008).'
+- id: rhodium
+  name: rhodium, primary and secondary production mix, cradle to gate (open)
+  reference_product: rhodium
+  unit: kilogram
+  location: GLO
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories: *id001
+      unit: kilogram
+    amount: 35100
+    source: 'Nuss and Eckelman 2014 Table S38, Rh TOTAL: 35100 kg CO2-eq per kg (95 % interval 26700 to
+      45500); 65 % primary South Africa, 12 % primary Russia, 23 % secondary. Carried as fossil CO2 (screening,
+      climate change only).'
+  data_quality:
+    status: screening
+    sources:
+    - *id002
+    reference_year: 2008
+    geography: Global production mix of 2008 (South Africa, Russia, secondary refining)
+    notes: 'HIGH IMPACT PER KG (#1757): about 23000 times the figure of pig iron (1.5) per kg; the highest
+      of the platinum group metals. Review before use. Climate change only: every other impact category
+      is zero.'
+  source: 'Rhodium, cradle to gate, per kg: the global production-weighted GWP 100a of Nuss and Eckelman
+    2014 as one flow of fossil CO2 (screening, climate change only; all other categories and flows are
+    missing).'
+- id: cobalt-oxide
+  name: cobalt(II) oxide, from the cobalt metal figure (open)
+  reference_product: cobalt oxide
+  unit: kilogram
+  location: GLO
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories: *id001
+      unit: kilogram
+    amount: 6.528
+    source: 'Nuss and Eckelman 2014 Table S38, Co TOTAL: 8.3 kg CO2-eq per kg cobalt (95 % interval 6.0
+      to 11.5), times the cobalt mass fraction of CoO 0.7865 (58.933 / 74.932), stoichiometry. ASSUMED
+      that oxidation and calcination are not counted. Carried as fossil CO2 (screening, climate change
+      only).'
+  data_quality:
+    status: screening
+    sources:
+    - *id002
+    reference_year: 2008
+    geography: Global production mix of 2008 (cobalt metal)
+    notes: 'ASSUMED: the oxide is CoO (the catalyst compositions state CoO); the energy and emissions
+      of oxidation or calcination are not counted, so the figure is a lower bound. Climate change only.'
+  source: 'Cobalt oxide per kg: the cobalt metal figure of Nuss and Eckelman 2014 times the metal mass
+    fraction of CoO; the oxidation step is not counted (ASSUMED). Screening, climate change only.'
+- id: molybdenum-trioxide
+  name: molybdenum trioxide, from the molybdenum metal figure (open)
+  reference_product: molybdenum trioxide
+  unit: kilogram
+  location: GLO
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories: *id001
+      unit: kilogram
+    amount: 3.799
+    source: 'Nuss and Eckelman 2014 Table S38, Mo TOTAL: 5.7 kg CO2-eq per kg molybdenum (95 % interval
+      4.5 to 7.3), times the molybdenum mass fraction of MoO3 0.6666 (95.95 / 143.94), stoichiometry.
+      ASSUMED that oxidation and calcination are not counted. Carried as fossil CO2 (screening, climate
+      change only).'
+  data_quality:
+    status: screening
+    sources:
+    - *id002
+    reference_year: 2008
+    geography: Global production mix of 2008 (molybdenum metal)
+    notes: 'ASSUMED: roasting of the concentrate to MoO3 is the main route and is partly inside the metal
+      figure; the further oxidation or calcination is not counted, so the figure is a lower bound. Climate
+      change only.'
+  source: 'Molybdenum trioxide per kg: the molybdenum metal figure of Nuss and Eckelman 2014 times the
+    metal mass fraction of MoO3; the oxidation step is not counted (ASSUMED). Screening, climate change
+    only.'
 - id: steel-sections
   name: steel, low-alloyed, hot rolled, from crude steel with reheating and rolling (open)
   reference_product: steel, low-alloyed, hot rolled
   unit: kilogram
   location: GLO
   inputs:
-  - dataset:
+  - dataset: &id003
       path: processes/iron-steel-1/lca/dataset.yaml
       product: product:STEEL
     amount: 1.017
@@ -33,7 +153,8 @@ activities:
   data_quality:
     status: screening
     sources:
-    - citation: 'European Commission (2001), Reference Document on Best Available Techniques in the Ferrous
+    - &id004
+      citation: 'European Commission (2001), Reference Document on Best Available Techniques in the Ferrous
         Metals Processing Industry, Part A Chapter 3: Table A.3-2 (reheating furnaces, energy 1.1 to 2.2
         GJ/t), Table A.3-4 (hot rolling, deformation energy 72 to 140 kWh/t), scale generated 12.7 to
         16 kg/t oil-free and 1.9 to 3.5 kg/t oily'
@@ -53,6 +174,54 @@ activities:
   source: 'Hot-rolled low-alloyed steel per kg: the library''s crude steel (iron-steel-1) times the scale
     loss, plus reheating fuel and rolling electricity from the European Commission''s reference document
     (midpoints of the stated ranges). Fuel and power are background inputs; screening.'
+- id: stainless-steel
+  name: steel, chromium steel 18/8, hot rolled, stoichiometric screening estimate (open)
+  reference_product: steel, chromium steel 18/8, hot rolled
+  unit: kilogram
+  location: GLO
+  inputs:
+  - dataset: *id003
+    amount: 0.7526
+    source: Iron share 0.74 kg per kg (18 % Cr, 8 % Ni, balance Fe; carbon and minor elements ignored)
+      as the library's crude steel (iron-steel-1 product:STEEL), times the rolling scale loss 1.017 (see
+      steel-sections). ASSUMED that crude steel stands for the iron units (real stainless is mostly melted
+      from scrap with ferroalloys)
+  - use: natural-gas
+    amount: 0.033
+    source: Reheating fuel as for steel-sections (European Commission 2001, Table A.3-2 midpoint, ASSUMED
+      lower heating value 50 MJ/kg); stainless slabs need more heat, not counted
+  - use: electricity
+    amount: 0.656
+    source: 'Rolling electricity 0.106 kWh/kg as for steel-sections (European Commission 2001, Table A.3-4)
+      plus ASSUMED 0.55 kWh/kg for melting and refining the alloy in an electric arc furnace (no source:
+      ASSUMED screening value)'
+  emissions:
+  - flow:
+      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
+      name: Carbon dioxide, fossil
+      categories: *id001
+      unit: kilogram
+    amount: 0.9682
+    source: Chromium 0.18 kg per kg times 2.4 kg CO2-eq per kg (Nuss and Eckelman 2014 Table S38, Cr TOTAL,
+      mostly ferrochromium) plus nickel 0.08 kg per kg times 6.5 (Ni TOTAL, primary and secondary mix)
+      = 0.952 kg CO2-eq per kg, times the scale loss 1.017. Carried as fossil CO2 (screening, climate
+      change only); the alloying metals' other burdens are not counted
+  data_quality:
+    status: screening
+    sources:
+    - *id002
+    - *id004
+    - citation: The library's own process iron-steel-1 (processes/iron-steel-1), crude steel product:STEEL
+      licence: own-work
+    reference_year: 2008
+    geography: Global production mix (alloying metals); Europe (rolling); crude steel as modelled in iron-steel-1
+    notes: 'Nuss and Eckelman 2014 has no stainless steel row (Table S38 lists the elements only): a stoichiometric
+      screening estimate, not a measured product. Ferrochromium and nickel are carried as one CO2 flow
+      because no open ferrochromium or nickel activity exists yet. Stainless steel from scrap would have
+      a much smaller iron footprint. Climate change only for the alloying metals.'
+  source: 'Chromium steel 18/8 per kg: 0.74 kg of the library''s crude steel, the chromium and nickel
+    figures of Nuss and Eckelman 2014 as one fossil CO2 flow, rolling fuel and power and an ASSUMED melting
+    electricity. Stoichiometric screening estimate; climate change only for the alloying metals.'
 - id: limestone
   name: limestone, crushed (open, Tier-0 quarry)
   reference_product: limestone, crushed, washed

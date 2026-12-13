@@ -379,7 +379,8 @@ refused); the default build does not change with anything below.
   variant only, when an exchange reaches them, on the sheet `open background` with code
   `open:<id>` and in `datapackage.json` (`activities` of kind `open`, `background.open_activities`
   with their data quality). Built from open data only: never a licensed database's names or
-  values, and never calibrated against or derived from licensed results; an activity whose text
+  values, and never calibrated against or derived from licensed results (a peer-reviewed result
+  published under an open licence is used as published, cited, ADR 0052); an activity whose text
   names a licensed database (ecoinvent, GaBi, Sphera, ...), even to deny using it, is refused.
   Every build checks the files and the targets that name them: a typo in an id, a chemical, a
   grade or a dataset path fails the default build; versions of one id share name, reference
@@ -405,10 +406,11 @@ refused); the default build does not change with anything below.
     used as a proxy of production) and inert landfill (DESNZ 2026);
   - `chemicals-tier0.yaml`: Tier-0 route estimates from library products (KOH, R134a, rock salt and
     brine, liquid CO2, ferric chloride, sodium sulfite, SO3), the library's own work;
-  - `metals-minerals.yaml`: steel sections (iron-steel-1 plus hot rolling), crushed limestone (one
-    quarry, CC BY 4.0) and concrete per m3 (cement-clinker-1, a stated mix design).
-  Without an open target (gaps of the open variant): coke, stainless steel, adsorbent, platinum,
-  rhodium, cobalt oxide and molybdenum trioxide (#1756, #1757, #970).
+  - `metals-minerals.yaml`: platinum, rhodium, cobalt oxide and molybdenum trioxide (Nuss and
+    Eckelman 2014, CC BY 4.0, climate change only), steel sections (iron-steel-1 plus hot rolling),
+    stainless steel 18/8 (a stoichiometric estimate), crushed limestone (one quarry) and concrete
+    per m3 (cement-clinker-1, a stated mix design).
+  Without an open target (gaps of the open variant): coke and adsorbent (#1756, #970).
 - **Site location.** Several activities may share an id, one per location, when an entry with
   `location: site` names it (electricity, natural gas); they are coded `open:<id>:<location>`,
   and the entry's target names a `fallback` location (such an entry takes an `activity:` target

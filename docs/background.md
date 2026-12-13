@@ -120,7 +120,9 @@ link target of each mapping key:
 market of the same grade; (2) an Atlas dataset built from open sources for the purpose (Tier 1);
 (3) a Tier-0 estimate ([Coverage](coverage.md), Tiers) with its route recorded; (4) an open
 third-party dataset whose licence allows republication under CC BY 4.0. A target is never derived
-from or calibrated against a licensed dataset or result (section 7).
+from or calibrated against a licensed dataset or result (section 7); a peer-reviewed result
+published under an open licence may be used as published, with its citation, even when its
+authors computed it on a licensed database (ADR 0052).
 
 ### 3.1 Chemicals and materials (#1756)
 

@@ -118,7 +118,10 @@ Options considered:
    utilities), on a workbook sheet `open background`, with code `open:<id>`, or
    `open:<id>:<location>` for an activity that follows the site. **Never ecoinvent names, never
    values from a licensed database, and no open dataset may be calibrated against or derived
-   from licensed results** (scores, contribution shares, ratios to an ecoinvent activity). The
+   from licensed results** (scores, contribution shares, ratios to an ecoinvent activity). A peer-reviewed result published under a licence on the allow-list (for example the metal
+   figures of Nuss and Eckelman 2014, CC BY 4.0) may be used as published, cited, even when its
+   authors computed it on a licensed database: it is their published result, not ours derived
+   from one (maintainer decision, 2026-12-13); `terms` says so. The
    build refuses an open activity any of whose texts (name, sources, citations, notes, the source
    of each input and flow), or an `open:` target's source, names a licensed database or
    restricted terms (ecoinvent, GaBi, Sphera, thinkstep, proprietary, all rights reserved, EULA,

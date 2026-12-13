@@ -11,3 +11,13 @@ The values are facts recorded in our own form with the source row of the DESNZ f
 (`source:` and `data_quality.sources`); no table or file is copied. The Open Government Licence v3.0 is
 compatible with CC BY 4.0 (The National Archives' statement; not re-read in this session, because the
 licence page refused automated access), under which the rest of `lci/` is published.
+
+## Nuss and Eckelman 2014
+
+The platinum, rhodium, cobalt oxide, molybdenum trioxide and stainless steel activities of
+`metals-minerals.yaml` use single figures (Table S38 of the Supporting Information) of:
+
+Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis. PLOS ONE 9(7):
+e101298. https://doi.org/10.1371/journal.pone.0101298, licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). Changes: the figures are carried as one flow of fossil
+CO2 per kilogram, the oxides scaled by the metal's mass fraction; see each activity's `source`.
