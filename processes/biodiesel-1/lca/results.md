@@ -62,7 +62,7 @@ Carbon balance of the dataset (kg C per 1 h of operation): in 3320.43 (biogenic 
 
 | flow | phase | per functional unit | provenance | background |
 |---|---|---|---|---|
-| feed:OIL (input) | operation | 0.897347 kg | assumed | missing: not mapped yet (D-011); no library process makes vegetable oil. Connect to: refined, bleached soybean oil from soybean crushing (hexane extraction), degumming and alkali refining, per kg; the crushing's meal is its co-product (Pradhan and Shrestha 2009 allocate 20.6 % of the farming and crushing energy to the oil, p. 7) |
+| feed:OIL (input) | operation | 0.897347 kg | assumed | missing: linked to the open activity soybean-oil-refined (lca/mappings.yaml, D-013): excluding land-use change, mass allocation 20.6 % to the oil |
 | feed:MEOHF (input) | operation | 0.093153 kg | assumed | missing: linked to processes/methanol-1 (lca/mappings.yaml): Grade AA methanol |
 | feed:CATF (input) | operation | 0.00897347 kg | calculated | missing: not mapped yet (D-011); no library process makes sodium methoxide. Connect to: sodium methoxide, 25 wt% solution in methanol, made from sodium hydroxide and methanol with water removal (or from sodium metal or sodium amalgam and methanol), per kg of solution; its methanol 0.75 kg/kg from processes/methanol-1, its sodium from processes/chlor-alkali-1 (recorded proxy, not linked) |
 | feed:PW (input) | operation | 1.02298 kg | assumed | missing: not mapped yet (D-011); connect to: softened process water from the site water treatment, per kg (processes/demineralised-water-1 when merged, a stricter grade) |
@@ -84,7 +84,7 @@ These exchanges have no burden in the category: the totals exclude them (they ar
 
 | category | flow | quantity | why |
 |---|---|---|---|
-| climate-change | feed:OIL | 0.897347 kg | declared missing: no background available (not mapped yet (D-011); no library process makes vegetable oil. Connect to: refined, bleached soybean oil from soybean crushing (hexane extraction), degumming and alkali refining, per kg; the crushing's meal is its co-product (Pradhan and Shrestha 2009 allocate 20.6 % of the farming and crushing energy to the oil, p. 7)) |
+| climate-change | feed:OIL | 0.897347 kg | declared missing: no background available (linked to the open activity soybean-oil-refined (lca/mappings.yaml, D-013): excluding land-use change, mass allocation 20.6 % to the oil) |
 | climate-change | feed:MEOHF | 0.093153 kg | declared missing: no background available (linked to processes/methanol-1 (lca/mappings.yaml): Grade AA methanol) |
 | climate-change | feed:CATF | 0.00897347 kg | declared missing: no background available (not mapped yet (D-011); no library process makes sodium methoxide. Connect to: sodium methoxide, 25 wt% solution in methanol, made from sodium hydroxide and methanol with water removal (or from sodium metal or sodium amalgam and methanol), per kg of solution; its methanol 0.75 kg/kg from processes/methanol-1, its sodium from processes/chlor-alkali-1 (recorded proxy, not linked)) |
 | climate-change | feed:PW | 1.02298 kg | declared missing: no background available (not mapped yet (D-011); connect to: softened process water from the site water treatment, per kg (processes/demineralised-water-1 when merged, a stricter grade)) |
