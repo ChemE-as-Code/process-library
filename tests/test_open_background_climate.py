@@ -246,6 +246,93 @@ def test_batch_1811_1_steam_per_kg_and_the_chp_pair(gwp) -> None:
     assert _score("electricity-chp-gas", "GLO") / plant == pytest.approx(0.812923, rel=1e-4)  # exergy share, ADR 0056
 
 
+# --- #1811 batch 5: metals, ferro-alloys and steel ------------------------------------------------
+
+
+def test_batch_1811_5_single_factors_and_alloys_on_the_elements_by_hand(gwp) -> None:
+    """Nuss and Eckelman 2014 rows as single flows; alloys are the sum of their elements plus the melting electricity."""
+    for open_id, figure in (("gold", 12500.0), ("ruthenium", 2110.0), ("tantalum", 260.0), ("titanium-sponge", 45.1),
+                            ("manganese-metal-electrolytic", 2.6), ("copper-secondary", 1.8), ("lead-secondary", 0.7)):
+        assert _score(open_id, "GLO") == pytest.approx(figure, rel=1e-9), open_id
+    assert _score("ferronickel", "GLO") == pytest.approx(9.2 / 0.25, rel=1e-9)  # the 25 % Ni alloy row per kg of nickel
+    grid = _score("electricity-hv", SITE)
+    assert _score("brass", "GLO") == pytest.approx(0.63 * 2.8 + 0.37 * 3.1 + 0.35 * grid, rel=1e-9)
+    assert _score("vanadium-pentoxide", "GLO") == pytest.approx(0.5602 * 33.1, rel=1e-9)
+    assert _score("solder-tin-lead", "GLO") == pytest.approx(0.6 * 17.1 + 0.4 * 1.3 + 0.2 * grid, rel=1e-9)
+    assert _score("bronze", "GLO") == pytest.approx(0.88 * 2.8 + 0.12 * 17.1 + 0.35 * grid, rel=1e-9)
+
+
+def test_batch_1811_5_secondary_aluminium_and_chromite_by_hand(gwp) -> None:
+    """Secondary aluminium: diesel, shredding and furnace heat plus the plant's electricity; chromite: mine diesel and grid."""
+    mv = _score("electricity-mv", SITE)
+    expected = 0.005 * 0.752 + 0.2 * mv + 4.0 * _score("heat-natural-gas-furnace", "GLO")
+    assert _score("aluminium-secondary", "GLO") == pytest.approx(expected, rel=1e-6)
+    assert SKIPPED["aluminium-secondary:GLO"] == []
+    assert _score("chromite", "GLO") == pytest.approx(0.009493 + 0.03 * mv + 0.003 * 0.752, rel=1e-6)
+    # copper concentrate: 3.7 kWh and 0.463 kg diesel (its CO2 1.465 and its well-to-tank) per kg of copper
+    assert _score("copper-concentrate", "GLO") == pytest.approx(1.465 + 3.7 * mv + 0.463 * 0.752, rel=1e-6)
+
+
+def test_batch_1811_5_carbon_balance_of_the_furnace_activities(gwp) -> None:
+    """The direct CO2 of the ferro-alloy furnaces and of the iron making is the carbon balance of the row (coke 0.8234 kg C
+    per kg, electrode 0.98): a hand sum of the emission rows, independent of the inputs a dataset or proxy provides."""
+    acts = _load_open()
+    c2co2 = 44.009 / 12.011
+    def direct(open_id: str) -> float:
+        return sum(e["amount"] for e in acts[(open_id, "GLO")]["emissions"])
+    fesi = (0.75 * 24.022 / 28.086 / 0.85 + 0.075 * 0.98 - 0.002) * c2co2
+    assert direct("ferrosilicon") == pytest.approx(fesi, rel=2e-4)
+    femn = (0.52 * 0.8234 + 0.012 * 0.98 - 0.07) * c2co2
+    assert direct("ferromanganese-high-carbon") == pytest.approx(femn, rel=2e-4)
+    pig = (0.310 * 0.8234 + 0.170 * 0.6656 - 0.045) * c2co2
+    assert direct("pig-iron") == pytest.approx(pig, rel=2e-4)
+    sinter = 0.0453 * 0.8234 * c2co2 + 0.163 * 0.4397
+    assert direct("iron-ore-sinter") == pytest.approx(sinter, rel=2e-4)
+    assert 1.0 < direct("pig-iron") < 1.6 and 2.5 < direct("ferrosilicon") < 3.5  # IPCC Table 4.1 and 4.5 scale, recalled
+
+# --- #1811 batch 6: cement, concrete, glass, ceramics and gypsum products -------------------------
+
+
+def test_batch_1811_6_building_materials_by_hand(gwp) -> None:
+    """Closed-chain activities of batch 6 against hand sums of their stated inputs (stoichiometry and the
+    ASSUMED amounts of the source texts); the cement and concrete chains reach the library's clinker
+    (a dataset input) and are compared in the PR from the installed open build instead."""
+    mv, kiln, lorry, lime = _score("electricity-mv", SITE), _score("heat-natural-gas-kiln", "GLO"), _score("lorry-freight", "GLO"), _score("limestone", "GLO")
+    sand_gravel = _score("aggregates-sand-gravel", "GLO")
+    assert sand_gravel == pytest.approx(0.5 * lime, rel=1e-9)
+    assert _score("gypsum-natural", "GLO") == pytest.approx(0.5 * lime, rel=1e-9)
+    assert _score("fly-ash", "GLO") == pytest.approx(0.002 * mv + 0.1 * lorry, rel=1e-9)
+    assert _score("slag-ggbs", "GLO") == pytest.approx(0.07 * mv + 0.4 * kiln + 0.1 * lorry, rel=1e-9)
+    stucco = 172.1676 / 145.1469 * 0.5 * lime + 1.6 * kiln + 0.03 * mv
+    assert _score("plaster-gypsum", "GLO") == pytest.approx(stucco, rel=1e-6)
+    assert _score("plasterboard", "GLO") == pytest.approx(0.94 * stucco + 2.2 * kiln + 0.05 * mv + 0.1 * lorry, rel=1e-6)
+    # brick: BREF 2.31 GJ/t, 92 % fuel, 8 % electricity; 1.25 % CaCO3 calcined; 1.15 kg clay (the open quarry proxy) hauled 50 km
+    brick = 1.15 * _score("clay", "GLO") + 2.31 * 0.92 * kiln + 2.31 * 0.08 / 3.6 * mv + 0.0575 * lorry + 0.0125 * 44.0095 / 100.0869
+    assert _score("brick-clay-fired", "GLO") == pytest.approx(brick, rel=1e-6)
+    # asphalt: 5 % bitumen (fuel oil chain), 95 % rock, 0.30 MJ gas, 4 kWh/t, 0.05 tkm
+    asphalt = 0.05 * _score("bitumen-supply", "GLO") + 0.95 * lime + 0.30 * kiln + 0.004 * mv + 0.05 * lorry
+    assert _score("asphalt-mixture", "GLO") == pytest.approx(asphalt, rel=1e-6)
+    # white cement's process CO2: 0.95 x 0.67 CaO per kg of cement x 44.009 / 56.077
+    white = next(a for (i, _), a in _load_open().items() if i == "cement-white")
+    assert white["emissions"][0]["amount"] == pytest.approx(0.95 * 0.67 * 44.0095 / 56.0774, rel=1e-4)
+
+
+def test_batch_1811_6_glass_carbonate_co2_is_the_stoichiometry_of_the_batch(gwp) -> None:
+    """The CO2 of the soda ash, dolomite and limestone of the float batch (13.8 % Na2O, 8.6 % CaO, 4.1 % MgO)
+    is 0.2102 kg per kg of glass (IPCC 2006 carbonate factors 0.415, 0.477, 0.440 are the same numbers),
+    times 1 - cullet share; the melting gas is the BREF midpoint of 6 GJ per tonne."""
+    acts = {i: a for (i, _), a in _load_open().items()}
+    na2co3 = 0.138 * 105.9884 / 61.9789
+    dolomite = 0.041 / (40.3044 / 184.4013)
+    limestone = (0.086 - dolomite * 56.0774 / 184.4013) * 100.0869 / 56.0774
+    co2 = na2co3 * 44.0095 / 105.9884 + dolomite * 2 * 44.0095 / 184.4013 + limestone * 44.0095 / 100.0869
+    assert co2 == pytest.approx(0.2102, abs=2e-4)
+    assert acts["glass-flat-float"]["emissions"][0]["amount"] == pytest.approx(0.8 * co2, rel=1e-4)
+    gas = next(i for i in acts["glass-flat-float"]["inputs"] if i.get("use") == "heat-natural-gas-kiln")
+    assert gas["amount"] == pytest.approx(6.0)
+    assert acts["glass-container"]["emissions"][0]["amount"] < acts["glass-flat-float"]["emissions"][0]["amount"]  # more cullet, less lime
+    # dolomitic lime: 2 CO2 per CaO.MgO
+    assert acts["dolomitic-lime"]["emissions"][0]["amount"] == pytest.approx(2 * 44.0095 / (56.0774 + 40.3044), rel=1e-4)
 # --- #1811 batch 2: transport services and waste treatment -----------------------------------------
 def test_batch_1811_2_transport_and_waste_by_hand(gwp) -> None:
     """Road: DESNZ direct gases plus the diesel chain; ships and aircraft: direct gases plus the DESNZ well-to-tank;

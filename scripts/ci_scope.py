@@ -91,6 +91,7 @@ TOOLING_SCRIPTS = (
     "lci_activities",
     "lci_flows",
     "markets",
+    "open_coverage_report",
     "open_electricity",
     "open_gas",
     "open_steam",
