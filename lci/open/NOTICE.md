@@ -209,3 +209,12 @@ above, each number is used as a single cited fact in our own form with its table
 copied, and the choice of a midpoint, the splits of fuel and electricity and every ASSUMED value are our own.
 
 `wood-products.yaml`, `pulp-paper.yaml` and `fibres-textiles.yaml` (#1811 batch 9) use single figures and midpoints from three JRC Best Available Techniques Reference Documents: Pulp, Paper and Board (Suhr et al. 2015: Tables 2.9, 5.17, 6.1, 6.25), Wood-based Panels (Brinkmann et al. 2016: Tables 1.1, 3.1, 3.2) and the Textiles Industry (2003: sections 3.3.2.3 and 3.3.3.1), free to re-use under Commission Decision 2011/833/EU except third-party parts; each number is a cited fact in our own form, no table is copied. The diesel use of forest machines (1.7 L per m3) is one figure of a Skogforsk survey (2006), recorded as a fact and not re-read in the original report.
+
+## US EPA GHG Emission Factors Hub and Europe's Rail JU (batch 2)
+
+`transport.yaml` and `waste-screening.yaml` use single factors from the US EPA, Emission Factors for Greenhouse Gas
+Inventories (GHG Emission Factors Hub, 15 January 2025: Table 8 rail and waterborne freight, Table 9 WARM waste factors),
+a work of the US Government (public domain), and two single figures (electric and diesel rail traction, Table 1) from
+Europe's Rail Joint Undertaking, Net-Zero Logistics: The Contribution of Rail Transport, Final Report (EY and Blue Arches,
+June 2025), which states no licence; they are used as cited facts in our own form, no table copied. The DESNZ 2026 figures
+are used under the Open Government Licence v3.0 as in the other open files.

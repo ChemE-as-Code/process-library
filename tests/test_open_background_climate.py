@@ -358,3 +358,22 @@ def test_batch_1811_9_wood_and_paper_by_hand(gwp) -> None:
     assert _score("pulp-recycled-recovered-paper", "GLO") == pytest.approx(pulp, rel=1e-4)
     # no activity of the batch emits biogenic CO2 or a negative total
     assert 0 < _score("wood-roundwood-industrial", "GLO") < 0.05
+
+# --- #1811 batch 2: transport services and waste treatment -----------------------------------------
+def test_batch_1811_2_transport_and_waste_by_hand(gwp) -> None:
+    """Road: DESNZ direct gases plus the diesel chain; ships and aircraft: direct gases plus the DESNZ well-to-tank;
+    the electric ones are the site's grid times the energy per unit; waste: the EPA hub figures."""
+    diesel = _score("diesel-supply", "GLO")
+    assert _score("lorry-articulated-over-33t", "GLO") == pytest.approx(
+        0.07708 + 1e-5 / 28 * CH4_GWP + 0.00125 / 265 * N2O_GWP + 0.07708 / 3.16433 * diesel, rel=2e-5)
+    container = 0.01612 + 0.00365  # DESNZ total (CO2e) of the average container ship plus its well-to-tank, per tonne-km
+    assert _score("container-ship-freight", "GLO") == pytest.approx(container, rel=0.01)  # AR5 against AR6 weights of CH4, N2O
+    grid_hv, grid_lv = _score("electricity-hv", SITE), _score("electricity-lv", SITE)
+    assert _score("rail-freight-electric", "GLO") == pytest.approx(0.14 / 3.6 * grid_hv, rel=1e-5)
+    assert _score("passenger-car-electric", "GLO") == pytest.approx(0.20358 / 1.6 * grid_lv, rel=1e-5)
+    # landfill of mixed MSW: 0.58 t CO2e per short ton, AR4 methane carries all but 0.02 t of it
+    k = 1000 / 907.185
+    assert _score("msw-landfill", "GLO") == pytest.approx(0.02 * k + (0.58 - 0.02) * k / 25 * 27.0, rel=1e-5)
+    assert _score("msw-incineration", "GLO") == pytest.approx(0.43 * k, rel=1e-5)
+    assert _score("methane-venting", "GLO") == pytest.approx(CH4_GWP, rel=1e-5)
+

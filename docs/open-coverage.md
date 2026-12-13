@@ -48,8 +48,8 @@ crude steel and its two routes) is not additive.
 ## 2. Result
 
 <!-- coverage:counts:start -->
-951 candidates: **180 are Atlas products**, **306 have an open activity**,
-**465 are not covered** (all open activities are at `screening`, #1791). By category:
+951 candidates: **180 are Atlas products**, **353 have an open activity**,
+**418 are not covered** (all open activities are at `screening`, #1791). By category:
 
 | category | candidates | Atlas product | open activity | uncovered |
 |---|---:|---:|---:|---:|
@@ -69,8 +69,8 @@ crude steel and its two routes) is not additive.
 | plastics | 64 | 12 | 1 | 51 |
 | steam-heat | 23 | 6 | 14 | 3 |
 | steel | 26 | 4 | 22 | 0 |
-| transport | 35 | 0 | 2 | 33 |
-| waste-treatment | 48 | 0 | 7 | 41 |
+| transport | 35 | 0 | 28 | 7 |
+| waste-treatment | 48 | 0 | 28 | 20 |
 | water | 20 | 3 | 8 | 9 |
 <!-- coverage:counts:end -->
 
@@ -88,32 +88,32 @@ the batches.
 | 20 | `milk-cow` | crops-food | 930 Mt/a | 2.4 | 2,230 | 8 |
 | 21 | `rice-paddy` | crops-food | 790 Mt/a | 2.7 | 2,130 | 8 |
 | 22 | `rice-milled` | crops-food | 530 Mt/a | 3.5 | 1,860 | 8 |
-| 25 | `passenger-car-average` | transport | 10000 Gpkm/a | 0.17 | 1,700 | 2 |
 | 33 | `wheat` | crops-food | 800 Mt/a | 1.5 | 1,200 | 8 |
 | 37 | `animal-feed-compound` | crops-food | 1300 Mt/a | 0.8 | 1,040 | 8 |
 | 41 | `vegetable-oil-blend` | crops-food | 220 Mt/a | 3.8 | 836 | 8 |
 | 42 | `pork` | crops-food | 115 Mt/a | 7.2 | 828 | 8 |
 | 47 | `flour-wheat` | crops-food | 700 Mt/a | 1.1 | 770 | 8 |
-| 49 | `waste-gas-venting-methane` | waste-treatment | 30 Mt/a | 25 | 750 | 2 |
-| 54 | `freight-lorry-over-32t` | transport | 8000 Gtkm/a | 0.08 | 640 | 2 |
 | 59 | `poultry-chicken-meat` | crops-food | 100 Mt/a | 6.1 | 610 | 8 |
 | 61 | `waste-municipal-landfill-no-recovery` | waste-treatment | 400 Mt/a | 1.5 | 600 | 2 |
 | 64 | `electricity-transmission-loss-service` | electricity | 28000 TWh/a | 0.02 | 560 | 1 |
-| 65 | `waste-municipal-landfill` | waste-treatment | 800 Mt/a | 0.7 | 560 | 2 |
 | 67 | `fish-farmed-aquaculture` | crops-food | 100 Mt/a | 5 | 500 | 8 |
 | 69 | `cheese` | crops-food | 22 Mt/a | 21 | 462 | 8 |
-| 70 | `freight-lorry-16-32t` | transport | 3000 Gtkm/a | 0.15 | 450 | 2 |
 | 71 | `refrigerant-r134a` | industrial-gases | 0.3 Mt/a | 1500 | 450 | 4 |
 | 72 | `eggs` | crops-food | 93 Mt/a | 4.7 | 437 | 8 |
 | 73 | `refrigerant-r410a` | industrial-gases | 0.2 Mt/a | 2100 | 420 | 4 |
-| 77 | `passenger-air-long-haul` | transport | 4000 Gpkm/a | 0.1 | 400 | 2 |
 | 78 | `sheep-goat-meat` | crops-food | 16 Mt/a | 25 | 400 | 8 |
 | 84 | `cattle-beef-dairy-herd` | crops-food | 15 Mt/a | 25 | 375 | 8 |
-| 87 | `waste-food-landfill` | waste-treatment | 300 Mt/a | 1.2 | 360 | 2 |
 | 93 | `soybeans` | crops-food | 370 Mt/a | 0.9 | 333 | 8 |
 | 95 | `steel-structural-fabricated` | building-materials | 150 Mt/a | 2 | 300 | 6 |
 | 96 | `waste-manure-storage` | waste-treatment | 3000 Mt/a | 0.1 | 300 | 2 |
 | 101 | `fish-wild-capture` | crops-food | 92 Mt/a | 3 | 276 | 8 |
+| 103 | `tomatoes` | crops-food | 190 Mt/a | 1.4 | 266 | 8 |
+| 104 | `cassava` | crops-food | 330 Mt/a | 0.8 | 264 | 8 |
+| 105 | `palm-oil` | crops-food | 78 Mt/a | 3.3 | 257 | 8 |
+| 107 | `sulfur-hexafluoride` | industrial-gases | 0.01 Mt/a | 25000 | 250 | 4 |
+| 108 | `yoghurt-fresh-dairy` | crops-food | 100 Mt/a | 2.5 | 250 | 8 |
+| 110 | `shale-oil-tight-oil` | fuels | 400 Mt/a | 0.6 | 240 | 1 |
+| 113 | `plastic-injection-moulded-part` | plastics | 100 Mt/a | 2.4 | 240 | 7 |
 <!-- coverage:top30:end -->
 
 The tables above are generated from `lci/open/coverage/candidates.yaml` by `scripts/open_coverage_report.py`
@@ -526,3 +526,70 @@ Of the 45 products of batch 9, **28 are new open activities** (30 activities wit
 Skipped, with the reason: `cotton-lint`, `cotton-fabric`, `wool-greasy`, `leather-bovine`, `jute-fibre`, `flax-linen-fibre`, `bamboo-products` (agricultural fibres: land use and farm inputs belong to batch 8 and #1815, #1816; cotton fabric needs cotton lint); `pulp-chemical-kraft-unbleached`, `pulp-semi-chemical` (no open energy and chemical figure read; the Atlas kraft pulp is bleached); `black-liquor-kraft`, `kraft-lignin`, `tall-oil-pitch` (co-products of kraft pulping: allocation belongs with kraft-pulp-1); `timber-treated`, `paper-labels-self-adhesive`, `paperboard-cartonboard-liquid-packaging`, `carpet-synthetic` (preservative, adhesive, polyethylene and backing chains without a source or a batch 7 product on main).
 
 Results (IPCC AR6 GWP100, kg CO2e per kg, open build installed for DE; CN in brackets): roundwood 0.019, sawnwood 0.083 (0.107), plywood 0.28, particleboard 0.31 (0.41), MDF 0.55 (0.77), OSB 0.19 (0.26), mechanical pulp 1.06 (1.68), recycled pulp 0.24 (0.38), newsprint 0.91, printing and writing paper 0.81, tissue 0.98, containerboard 0.42, folding boxboard 1.19, corrugated board 0.61, polyester fibre 2.07, nylon fibre 6.41, acrylic fibre 3.59, viscose fibre 3.86, polyester fabric 5.65, nonwoven PP 1.62. Outliers above 2x against the ranking figure (all lower): `sawnwood` 0.083 against 0.2 (2.4x), `oriented-strand-board` 0.19 against 0.5 (2.6x, no pMDI chain), `paper-tissue` 0.98 against 2.3 (2.4x), `polyester-fibre` 2.07 against 4.5 (2.2x; the Atlas PET is a concept process), `pulp-dissolving` 0.42 against 1.8 (4.3x). The low paper and pulp values trace to the Atlas kraft-pulp-1, whose fossil CO2 is the lime-kiln gas only (0.31 kg per kg of dissolving pulp divided by 1.35, against 0.9 in the ranking): an open question of the cut-off treatment of the black-liquor power and of biogenic carbon.
+
+### Batch 2: transport services and waste treatment (2026-12-13)
+
+Of the 74 products of batch 2, **43 are new open activities** (`lci/open/transport.yaml`, 26 activities;
+`lci/open/waste-screening.yaml`, 17), **4 are covered by an existing open activity** (`incineration-c90`,
+`inert-waste-landfill` for three) and **27 are skipped** (left `uncovered` with `batch: 2`). No product was an Atlas product:
+`waste-incineration-1` makes net electricity and heat from a burden-free waste (cut-off), not the treatment service.
+The open database has 450 activities (407 before). A new unit, `person kilometer`, was added to the open-activity
+schema and to the openLCA unit table for the passenger activities.
+
+| group | activities | method and source |
+|---|---|---|
+| road freight | `lorry-articulated-over-33t`, `lorry-rigid-over-17t`, `lorry-articulated-tanker-empty-return`, `lorry-refrigerated`, `van-freight-diesel` | DESNZ 2026 (OGL v3.0) direct CO2, CH4, N2O per tonne-km; diesel (with its well-to-tank) as an input at the CO2 of the fuel; tanker = the 50 % laden row (full out, empty back, ASSUMED) |
+| sea and air freight | `container-ship-freight`, crude, products, chemical, LNG tankers, `roro-ferry-freight`, `ropax-ferry-freight`, `reefer-ship-freight`, `air-freight-long-haul`, `air-freight-short-haul` | DESNZ 2026 fleet averages plus its well-to-tank (CO2e as fossil CO2); aircraft without radiative forcing |
+| rail, barge | `rail-freight-diesel`, `inland-barge-freight`, `rail-freight-electric` | US EPA GHG Emission Factors Hub 2025 Table 8 (public domain) with the diesel input; barge = the US waterborne average (ASSUMED proxy); electric rail 0.14 MJ per tonne-km (Europe's Rail JU 2025, single fact) on the site's high-voltage grid |
+| passenger | `passenger-car-average`, `passenger-car-electric`, `passenger-bus-local`, `passenger-rail-national`, `passenger-air-long-haul`, `-short-haul`, `passenger-ferry`, `passenger-motorcycle` | DESNZ 2026 per passenger-km; cars and motorcycles per vehicle-km at an ASSUMED occupancy of 1.6 and 1.1; the battery electric car is DESNZ's 0.204 kWh per km on the site's low-voltage grid |
+| landfill | `msw-landfill`, `food-waste-landfill`, `wood-waste-landfill`, `plastic-waste-landfill`, `textile-waste-landfill` | EPA hub Table 9 (WARM) split into transport and equipment (fossil CO2) and the methane of decomposition (AR4 GWP 25, non-fossil methane); textiles from DESNZ 2026 |
+| incineration, composting | `msw-incineration`, `plastic-waste-incineration`, `wood-waste-incineration`, `food-waste-incineration`, `tyre-waste-combustion`, `biowaste-composting` | EPA hub Table 9 combusted and composted factors; energy recovery follows the cut-off rule: no credit, recovered energy burden-free (the hub excludes the credit) |
+| recycling (burden only) | `plastic-waste-recycling-sorting`, `paper-waste-recycling-sorting`, `glass-cullet-sorting`, `construction-waste-recycling` | EPA hub Table 9 recycled factors (collection and sorting); no avoided-material credit |
+| venting, burning | `methane-venting`, `agricultural-residue-open-burning` | mass balance; IPCC 2006 Vol. 4 Table 2.5 factors (2.7 g CH4, 0.07 g N2O per kg dry matter), ASSUMED, entered from memory, not re-read |
+
+Electric rail and the battery electric car take the site's grid through the `electricity-high-voltage` and
+`electricity-low-voltage` entries (`location: site`), so one `GLO` activity reaches any country; no per-country copies were
+written. Vehicles, ships, rolling stock and infrastructure are not counted (stated in each activity).
+
+The IPCC 2006 and 2019 Refinement Vol. 5 chapters could not be read (the IPCC site returns HTTP 403 to automated
+access), so no first-order-decay landfill model with DOC, DOCf, MCF and oxidation, and no IPCC fossil carbon fractions,
+was built: the EPA hub's typical-practice factors stand in, and the activities say so. `ASSUMED`: occupancies, the tanker
+empty return, the barge proxy, the agricultural residue burning factors, `plastic-waste-landfill` as transport only.
+
+Skipped, with the reason: `waste-municipal-landfill-no-recovery` (the hub gives only typical practice, the IPCC chapter was
+not readable); `waste-manure-storage`, `waste-municipal-open-dump-burning` (IPCC Vol. 4 and 5 factors, not readable);
+`waste-nitrous-oxide-abatement`, `waste-co2-capture-storage` (avoided or negative burden, not a cut-off treatment);
+`freight-last-mile-van` (no load factor source), `freight-cryogenic-lorry`, `freight-pressurised-gas-trailer` (payload
+fractions not sourced), `freight-pipeline-gas`, `-oil`, `-products` (no open energy-per-tonne-km figure read),
+`freight-tank-wagon-chemicals` (no empty-return figure for rail); `waste-weee-treatment`,
+`waste-battery-lithium-ion-recycling`, `waste-battery-lead-acid-recycling`, `waste-plastic-recycling-chemical`,
+`waste-hazardous-solvent-recovery`, `waste-oil-used-regeneration`, `waste-hazardous-cement-kiln`,
+`waste-sewage-sludge-incineration`, `-agriculture`, `-anaerobic-digestion` (no open process-energy or emission figure read);
+`waste-metal-scrap-collection` (metals, batch 5), `waste-tailings-mining`, `waste-slag-treatment`,
+`waste-red-mud-disposal`, `waste-phosphogypsum-stack` (storage or utilisation, no open emission figure; the stack proxy
+of `lci/mappings.yaml` exists for phosphogypsum).
+
+Results (IPCC AR6 GWP100 from the open build, GLO; the electric ones for DE), kg CO2e per unit: articulated lorry over 33 t
+0.097, rigid over 17 t 0.21, tanker lorry 0.12, refrigerated lorry 0.15, van 0.79, container ship 0.020, crude tanker 0.0056,
+products tanker 0.011, chemical tanker 0.013, LNG 0.014, roro 0.063, RoPax ferry 0.46, reefer ship 0.016, air freight long
+0.67 and short 0.96, diesel rail 0.018, barge 0.066, electric rail 0.014 per tkm; car 0.13, battery car 0.048 (DE), bus
+0.13, rail 0.040, air long 0.12 and short 0.098, ferry 0.14, motorcycle 0.13 per pkm; landfill of MSW 0.69, food 0.81,
+wood 0.20, plastic 0.022, textiles 0.50; incineration of MSW 0.47, plastic 2.6, wood 0.055, food 0.055, tyres 2.4;
+composting 0.14; sorting for recycling: plastic 0.24, paper 0.077, glass 0.055, concrete 0.011; methane venting 29.8;
+agricultural residue burning 0.092 per kg.
+
+Benchmarks (US EPA hub Table 8 and 10, public domain, tank-to-wheel only, converted: 1 short ton-mile = 1.46 tonne-km): US
+trucks 0.127 per tonne-km (the DESNZ UK average HGV 0.104 plus its well-to-tank 0.024: agree), aircraft 0.74 (DESNZ air
+freight 0.53 plus 0.14), car 0.185 per vehicle-km (DESNZ 0.165 + 0.044), bus 0.041 per passenger-km. DESNZ household
+residual waste landfill 0.50 against 0.69 of the EPA MSW factor, food waste 0.70 against 0.81.
+
+Outliers above a factor 2 against the ranking's order-of-magnitude intensities (not a benchmark, section 3):
+`freight-ferry` (0.46 against 0.1: DESNZ puts the whole RoPax vessel's fuel on the freight), `freight-ro-ro-sea` (0.063
+against 0.03), `waste-tyres-treatment` (2.4 against 0.6: the hub's fossil carbon of burnt tyres; the ranking assumed a
+credit), `waste-agricultural-residue-burning` (0.092 against 0.4: the ranking counted CO2, biogenic here; ASSUMED
+factors), `waste-municipal-composting` (0.14 against 0.05), `waste-glass-recycling` (0.055 against 0.02),
+`waste-wood-landfill` (0.20 against 0.5), `waste-plastic-landfill` (0.022 against 0.05), `waste-paper-recycling` (a burden
+of 0.077 against a net credit of -0.2: cut-off has no credit). Against EPA/DESNZ: the DESNZ local bus 0.125 per
+passenger-km is 3 times the US EPA bus (UK occupancy), `inland-barge-freight` is an upper proxy, and the hub's landfill of
+inert materials (0.022 per kg) is 17 times DESNZ's 0.00127 used by `inert-waste-landfill`.
+
