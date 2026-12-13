@@ -348,6 +348,18 @@ kpis:
     title: Chlorine consumption per kg of allyl chloride (high-temperature chlorination)
     unit: kg/kg
     no_open_reference: "No open source with a plant's chlorine use per kg of allyl chloride found (searched 2026-12-10: Google Patents US 6 011 186 A, US 6 004 517 A, US 4 319 062 A, US 5 118 889 A and US 3 085 117 A read; PubChem CID 7850 (HSDB) gives the route only). US 6 011 186 A's Example 1 is the dataset's own basis, not an independent reference. Only the stoichiometric floor, 0.9265 kg/kg, is known."
+  edc-specific-ethylene:
+    title: Ethylene consumption per kg of EDC (direct chlorination, merchant plant)
+    unit: kg/kg
+    no_open_reference: "No open source with a stand-alone EDC plant's ethylene use per kg of EDC found (searched 2026-12-13 in the sources already read for vcm-1: the LVOC BREF 2017 chapter 11 gives consumptions per t of VCM of the balanced complex in Table 11.12 and the direct chlorination's selectivity only as 'more than 99 % EDC' in the crude, no plant figure per t EDC). The stoichiometric floor is 0.2835 kg/kg (C2H4 + Cl2 -> C2H4Cl2); a limit, not a range of real plants, so not recorded as one."
+  edc-specific-chlorine:
+    title: Chlorine (Cl2) consumption per kg of EDC (direct chlorination, merchant plant)
+    unit: kg/kg
+    no_open_reference: "No open source with a stand-alone EDC plant's chlorine use per kg of EDC found (searched 2026-12-13 as for edc-specific-ethylene). The stoichiometric floor is 0.7166 kg/kg; a limit, not a range of real plants. The balanced complex's 0.59 kg Cl2 per kg of VCM (BREF Table 11.12) is a different basis."
+  edc-specific-steam-import:
+    title: LP steam heat imported per kg of EDC (heavy-ends column reboiler)
+    unit: kWh/kg
+    no_open_reference: "No open source with the steam use of a merchant EDC plant's purification per kg of EDC found (searched 2026-12-13 as for edc-specific-ethylene). The BREF's Table 11.13 gives steam 0.3 to 1.7 GJ/t of VCM for the balanced complex, whose direct-chlorination heat serves its columns, a different basis."
 datasets:
   - process: vcm-1
     dataset: vinyl-chloride-monomer-by-the-balanced-edc-process-oxygen-based-oxychlorination-300-kt-a
@@ -365,6 +377,13 @@ datasets:
         per: product:VCMP
         reference: ipcc-2006-vcm-balanced-co2
         out_of_range_reason: "0.264 t/t from the two stacks (furnace 0.197, incinerator with its vents, residues and support fuel 0.067): the furnace burns 3.58 GJ/t at 90.8 % on the LHV and the oxygen-based oxychlorinator burns only 0.13 % of its ethylene (US 6 180 841 B1), where the IPCC default averages older plants (2003 LVOC BREF data); it lies between the default and the EU ETS mean of the 10 % best plants (0.171 t/t, which also counts steam and hydrogen fuel), recorded beside it (vcm-1 DESIGN.md D-008, D-013)."
+  - process: ethylene-dichloride-1
+    dataset: 1-2-dichloroethane-edc-by-high-temperature-direct-chlorination-of-ethylene-about-400-kt-a
+    conditions: {technology: "high-temperature direct chlorination in boiling EDC with FeCl3, reaction heat raised as LP steam, vacuum heavy-ends column, vent and heavy ends incinerated with caustic scrubbing", basis: "concept balance, reactor and purification simulated in DWSIM (ethylene-dichloride-1 DESIGN.md D-004 to D-010)"}
+    kpis:
+      edc-specific-ethylene: {expression: feed:ETH / product:EDCP, per: product:EDCP}
+      edc-specific-chlorine: {expression: feed:CL2 * 0.9918815 / product:EDCP, per: product:EDCP}
+      edc-specific-steam-import: {expression: feed:STEAM / product:EDCP, per: product:EDCP}
   - process: benzyl-chloroformate-1
     dataset: benzyl-chloroformate-by-semi-batch-phosgenation-of-benzyl-alcohol-1000-t-a
     conditions: {technology: "phosgenation of neat benzyl alcohol with phosgene gas at 278 K and 50 kPa(a), semi-batch, degassed, not distilled, caustic off-gas scrubber", basis: "concept balance, ratios from the patent's Ex. 3 and ASSUMED kinetics (DESIGN.md D-004, D-005)"}
