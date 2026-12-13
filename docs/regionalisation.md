@@ -16,9 +16,9 @@ follow the region, while the foreground of a process stays one design.
 
 | driver | example | today | planned |
 |---|---|---|---|
-| grid electricity | coal-heavy versus hydro-heavy grids | **follows the site**: `install(location=...)` | open grid mix per country under the open profile ([Background](background.md), 3.3) |
-| natural gas supply | upstream methane emissions per supplying region | **follows the site** (background) | open gas supply per region ([Background](background.md), 3.4) |
-| steam and heat | coal-fired versus gas-fired industrial steam | **does not follow the site**: fixed to `RER` | site steam market, section 3 (#1750) |
+| grid electricity | coal-heavy versus hydro-heavy grids | **follows the site**: `install(location=...)`; in the open variant, the open grid mix of the site's country (30 countries, EU, `GLO`; [Background](background.md), 3.3) | fallback by region instead of `GLO` (#1752) |
+| natural gas supply | upstream methane emissions per supplying region | **follows the site** (background); in the open variant, the open gas supply of the site's country (30 countries, EU, `GLO`; [Background](background.md), 3.4) | fallback by region instead of `GLO` (#1752) |
+| steam and heat | coal-fired versus gas-fired industrial steam | **does not follow the site**: fixed to `RER` (default build) or to utility-steam-ng-boiler (open variant) | site steam market, section 3 (#1750) |
 | route mix of a product | coal-based versus gas-based methanol | **production mixes with route shares** from open statistics, per region (section 5, ADR 0047); the suppliers are the Atlas designs as built | more products and regions (#1751) |
 | origin of the inputs | imports of a feedstock from other regions | production taken as consumption | consumption mixes, section 6 (#1753) |
 | regional supply chains | a plant in one country buying that country's intermediates | markets of a few countries, `RER` and `GLO`, chosen for the consumer dataset's location at build time | region hierarchy and regional markets, sections 4 and 7 (#1752) |
@@ -220,9 +220,10 @@ default only in its grid and gas, which `install(location=...)` already provides
 | consumption mixes from trade data | #1753 | P3 | trade data terms, #1751 |
 | regional export | #1754 | P3 | #1750, #1751, #1752 |
 
-The open background profile ([Background](background.md)) runs in parallel: its grid mixes
-(#1758) and fuel supplies (#1759) are the open counterparts of the first two rows of section 1,
-and the steam market of section 3 is shared by both profiles.
+The open background profile ([Background](background.md)) is built (ADR 0052): its grid mixes
+(#1758) and gas supplies (#1759) per country are the open counterparts of the first two rows of
+section 1. The steam market of section 3 is to serve both profiles, and is now the largest part
+of regionalisation still missing.
 
 ## References
 
