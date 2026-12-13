@@ -17,6 +17,22 @@ year: 2026
 technology: "metal oxide (iron molybdate) methanol oxidation, off-gas recycle, absorption to 50 wt% formalin, catalytic oxidiser with steam recovery; 20 t/h formalin"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 
+allocation:
+  method: exergy
+  coproducts: [FORMALIN, MPS]
+  properties:
+    FORMALIN: {exergy: 9166, source: "standard chemical exergy of the stream composition, kJ/kg (D-012): 0.5 HCHO and 0.0028 methanol on the gas-phase basis, the water as liquid (50 kJ/kg); the Gibbs energy of solution of the formaldehyde is not counted"}
+  source: >-
+    D-012 (library ADR 0056): exergy allocation between the formalin and the exported
+    MP steam (product:MPS), the library's rule for exported steam (docs/system-model.md section 2):
+    the oxidation's heat leaves as saturated steam at 198 C, a different thermodynamic quality from
+    the formalin's chemical energy, which energy content would weigh alike (it would give the steam
+    21 %). About 92.5 % to the formalin and 7.5 % to the steam.
+    Each product's standard chemical exergy is computed from its stream composition:
+    the ideal-gas formation enthalpy and absolute entropy of each component (the chemicals package
+    1.5.2, Hfg and S0g) with the element exergies of Szargut, Morris and Steward (1988), reference
+    environment model II, 298.15 K; gas-phase basis, mixing and condensation terms neglected (about
+    1 %); the steam's exergy per kWh is core's Carnot factor of its carrier.
 flows:
   - {key: feed:AIR, free: true, source: "ambient air (oxidant and the water it carries): a resource taken from nature without burden"}
   - key: feed:MEOH
@@ -31,15 +47,6 @@ flows:
   - key: feed:POWER
     missing: "grid electricity at medium voltage of the site's country (site not chosen), e.g. 'market for electricity, medium voltage' of that country"
     source: "streams Q1 (blower 1609.9 kW) and Q2 (pumps 80 kW ASSUMED) (D-007)"
-  - key: product:MPS
-    missing: >-
-      exported MP steam (1500 kPa(a), saturated) is a co-product; its credit or allocation needs
-      the avoided steam of the receiving site (e.g. 'heat production, natural gas, at industrial
-      furnace' or an MP steam dataset per MJ) and an allocation decision by the LCA practitioner
-      (D-010). Not linked, on purpose, here and in the Atlas build: linked as steam it would be
-      booked as steam bought in. Boiler feed water and its preparation are inside that steam
-      system.
-    source: "streams Q3 (reactor, 10 143.7 kW) and Q4 (ECS, 1081.8 kW) (D-007, D-008)"
   - key: product:CW
     missing: "heat rejected to the site cooling-water system (circulation pumping, cooling-tower fans, make-up water and blowdown), e.g. a cooling-tower utility dataset per MJ rejected"
     source: "stream Q5, 13 099.2 kW (D-006)"

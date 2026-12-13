@@ -2923,6 +2923,22 @@ technosphere:
     source: >-
       p-Toluenesulfonic acid catalyst make-up of thf-1 (feed:PTSAF), by mass.
     notes: "not checked: no ecoinvent licence"
+  # Wave 8B: co-products and boundary outputs (ADR 0056, #309)
+  # The surplus biogas of cyanocobalamin-1 (its own digester gas), burnt on site without heat
+  # recovery (flared) or for the finishing suite's heat: emission proxies per kWh, so that the
+  # dataset's consumables surplus-biogas-flared and gmp-sip-heat-surplus carry their combustion's
+  # own elementary flows (cyanocobalamin-1 DESIGN.md D-010, D-011).
+  cyanocobalamin-surplus-biogas-flared:
+    proxy: cyanocobalamin-surplus-biogas-flared
+    source: >-
+      cyanocobalamin-1's surplus biogas flared on site, per kWh (LHV) of its methane, as its dataset
+      books it (consumable surplus-biogas-flared, factor flare-surplus-biogas); ADR 0056.
+  cyanocobalamin-surplus-biogas-heat:
+    proxy: cyanocobalamin-surplus-biogas-heat
+    source: >-
+      Heat of cyanocobalamin-1's surplus biogas fired in its own boiler for the finishing suite, per
+      kWh of heat, as its dataset books it (consumable gmp-sip-heat-surplus, factor
+      heat-surplus-biogas); ADR 0056.
 # Library-level screening proxies, written into the Atlas database itself as ordinary activities
 # (code proxy:<id>) whose inputs link to the background like any other exchange. They exist where
 # a dataset counts a flow in a unit ecoinvent has no activity for. Every amount is ASSUMED and
@@ -3819,6 +3835,59 @@ proxies:
     source: >-
       Manganese acetate as the manganese metal and the acetic acid of the acetate; the neutralisation, crystallisation and the water of crystallisation are not counted.
 
+  # Wave 8B: co-products and boundary outputs (ADR 0056, #309)
+  # Emission proxies: elementary flows only, no inputs. cyanocobalamin-1's surplus biogas (flowsheet
+  # stream S69, 32.36 wt% CH4 and 67.64 wt% CO2; 10.29 % of its carbon fossil, the acetone, DMBI
+  # and cyanide carbon of the plant's one well-mixed carbon pool, its D-011), per the dataset's
+  # kWh. Carbon is conserved: every carbon atom of the gas leaves as CO2 or as unburnt CH4, and the
+  # fossil carbon is all counted as fossil CO2, as the study's factors count it.
+  cyanocobalamin-surplus-biogas-flared:
+    name: "flaring of cyanocobalamin-1's surplus biogas, per kWh (LHV) of its methane (Atlas emission proxy)"
+    reference_product: "surplus biogas, flared on site, per kWh of its methane"
+    unit: kilowatt hour
+    location: GLO
+    emissions:
+      - flow: {uuid: eba59fd6-f37e-41dc-9ca3-c7ea22d602c7, name: "Carbon dioxide, non-fossil", categories: [air], unit: kilogram}
+        amount: 0.308069
+        source: "CO2 of the flare less the fossil part: 0.071963 kg CH4 per kWh (1 / 13.896 kWh/kg, the study's LHV) x 98 % burnt x 44.009/16.043, plus the gas's own CO2, 0.150410 kg (67.64/32.36 x the methane); 0.343871 kg in all"
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.035802
+        source: "the gas's fossil carbon, 10.29 % of its 0.094927 kg C per kWh, as CO2 (cyanocobalamin-1 D-011; the study's factor counts 0.035801)"
+      - flow: {uuid: da1157e2-7593-4dfd-80dd-a3449b37a4d8, name: "Methane, non-fossil", categories: [air], unit: kilogram}
+        amount: 0.001439
+        source: "2 % of the methane left unburnt (US EPA AP-42 ch. 13.5: 98 % destruction for a properly operated flare, ASSUMED as the study does, D-010)"
+      - flow: {uuid: afd6d670-bbb0-4625-9730-04088a5b035e, name: "Dinitrogen monoxide", categories: [air], unit: kilogram}
+        amount: 3.6e-7
+        source: "0.1 kg N2O per TJ of fuel (2006 IPCC Guidelines Vol. 2 ch. 2 Table 2.3, other biogas, a stationary-combustion default taken for the flare, ASSUMED) x 3.6e-6 TJ per kWh"
+    source: >-
+      The combustion of cyanocobalamin-1's surplus biogas in its flare, per kWh (LHV) of the methane
+      flared, the unit its dataset books (consumable surplus-biogas-flared); no heat credited (cut-off,
+      D-010). The study's climate factor flare-surplus-biogas counts the same CH4 and fossil CO2;
+      here they are elementary flows, so the biogenic methane is characterised as non-fossil.
+  cyanocobalamin-surplus-biogas-heat:
+    name: "heat from cyanocobalamin-1's surplus biogas fired in its own boiler, per kWh (Atlas emission proxy)"
+    reference_product: "heat, from the plant's own surplus biogas"
+    unit: kilowatt hour
+    location: GLO
+    emissions:
+      - flow: {uuid: eba59fd6-f37e-41dc-9ca3-c7ea22d602c7, name: "Carbon dioxide, non-fossil", categories: [air], unit: kilogram}
+        amount: 0.336328
+        source: "CO2 of the boiler less the fossil part: 0.078064 kg CH4 fired per kWh of heat (1 / 12.81 kWh/kg, core's calculated boiler duty, D-010) x 99 % burnt x 44.009/16.043, plus the gas's own CO2, 0.163160 kg; 0.375165 kg in all"
+      - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+        amount: 0.038837
+        source: "the gas's fossil carbon, 10.29 % of its carbon, as CO2 (cyanocobalamin-1 D-011; the study's factor counts 0.03885)"
+      - flow: {uuid: da1157e2-7593-4dfd-80dd-a3449b37a4d8, name: "Methane, non-fossil", categories: [air], unit: kilogram}
+        amount: 0.000781
+        source: "1 % of the methane left unburnt, the boiler's reaction BOIL (cyanocobalamin-1 D-010)"
+      - flow: {uuid: afd6d670-bbb0-4625-9730-04088a5b035e, name: "Dinitrogen monoxide", categories: [air], unit: kilogram}
+        amount: 3.9e-7
+        source: "0.1 kg N2O per TJ of fuel (2006 IPCC Guidelines Vol. 2 ch. 2 Table 2.3, other biogas) x 1.0848 kWh of methane (LHV) per kWh of heat"
+    source: >-
+      The combustion of cyanocobalamin-1's surplus biogas in its own boiler for the finishing suite's
+      air heating and steam-in-place, per kWh of heat, the unit its dataset books (consumable
+      gmp-sip-heat-surplus, 0 in the base case). The boiler and its fuel are the plant's own, so the
+      heat carries only its combustion's emissions (ADR 0056).
+
 # Flows the cut-off model leaves out of the producer's system (docs/system-model.md, "Wastes and
 # recyclables"): material sent to recycling leaves burden-free, the recycler carries the
 # recycling, and the producer gets no credit. An exchange that resolves to one of these ids is
@@ -4068,6 +4137,48 @@ allocation:
       boundary), which energy content would treat as equal. The products are in kWh, so the WBCSD
       price-ratio rule (per kg) does not apply. Exergy per kWh is in the dataset's product
       properties (electricity 3600 kJ; heat the Carnot factor at the boundary temperature).
+
+  # Wave 8B: co-products and boundary outputs (ADR 0056, #309)
+  # Exported steam is a co-product, allocated by exergy (docs/system-model.md section 2): the
+  # product's standard chemical exergy from its stream composition, the steam's the Carnot factor
+  # of its carrier, both in the study (lca/lca.yaml allocation.properties and core's carrier exergy).
+  ethylene-1:
+    method: exergy
+    rule: physical-exergy
+    reason: >-
+      Ethylene, propylene, crude C4 and pyrolysis gasoline with the SHP steam (520 C) the TLEs and the
+      convection sections raise: the steam is an exported utility, a co-product allocated by energy
+      or exergy and never credited (docs/system-model.md section 2, ADR 0042), and it leaves in a
+      different thermodynamic quality from the hydrocarbons' chemical energy, so exergy is the
+      physical relationship (step 2a; ADR 0056). Energy would give the steam 16 % instead of 10 %.
+      Same method as the study (ethylene-1 DESIGN.md D-020): about 82.6 % to ethylene and 10.3 % to
+      the steam; among the hydrocarbons alone exergy is within a few per cent of mass.
+  mto-olefins-1:
+    method: exergy
+    rule: physical-exergy
+    reason: >-
+      Ethylene, propylene, C4, C5+ and the tail gas with the HP steam (250 C) of the catalyst and flue
+      gas coolers: exported steam is a co-product allocated by exergy (step 2a, ADR 0056), as for
+      ethylene-1. Same method as the study (mto-olefins-1 DESIGN.md D-012): about 34.7 % to
+      ethylene, 44.6 % to propylene and 0.9 % to the steam.
+  acrylonitrile-1:
+    method: exergy
+    rule: physical-exergy
+    reason: >-
+      Acrylonitrile, HCN and acetonitrile from one ammoxidation reactor, with the HP steam (252 C) its
+      reaction heat raises: exported steam is a co-product allocated by exergy (step 2a, ADR 0056);
+      energy content would weigh a kWh of 252 C heat like a kWh of the nitriles' chemical energy and
+      give the steam 33 % instead of 17 %. No sourced prices, so the WBCSD ratio among the nitriles
+      is unknown, and the steam is in kWh, so the ratio would not apply. Same method as the study
+      (acrylonitrile-1 DESIGN.md D-011): about 78.0 % to acrylonitrile and 17.2 % to the steam.
+  formaldehyde-1:
+    method: exergy
+    rule: physical-exergy
+    reason: >-
+      Formalin (50 wt%) with the saturated MP steam (198 C) the reactor and the catalytic oxidiser
+      raise: exported steam is a co-product allocated by exergy (step 2a, ADR 0056); energy content
+      would give the steam 21 % instead of 7.5 %. Same method as the study (formaldehyde-1 DESIGN.md
+      D-012): about 92.5 % to the formalin.
 
 # Emissions of the plant itself, by component (emission:<component>), to biosphere3 flows. None
 # of the ASU's emissions is a burden (see pass_through), so this list is for other processes.

@@ -82,8 +82,14 @@ flows:
     missing: "not mapped yet (D-012); connect to: recovery of ammonium sulfate from a process liquor by evaporative crystallisation (no library process; processes/ammonium-sulfate-1 makes the product another way), per kg of liquor, about 0.85 kg of water evaporated and 0.14 kg of ammonium sulfate recovered per kg; or a dedicated treatment with nitrification and denitrification"
     source: "flowsheet stream S28 (D-008)"
   - key: product:VENT
-    missing: "not mapped yet (D-012): the excess hydrogen (0.18 g per kg) purged with nitrogen to the vent stack, an emission of hydrogen to air"
-    source: "flowsheet stream S8 (D-006)"
+    emission: true
+    source: "flowsheet stream S8 (D-006): the excess hydrogen (0.18 g per kg) purged with nitrogen to the vent stack, released to air (D-012; library ADR 0056)"
+  - {key: emission:H2, elementary: {compartment: air, subcompartment: unspecified}, source: "the excess hydrogen of R-101's purge, vented unburnt through the vent stack (flowsheet stream S8, D-006, D-012)"}
+  - {key: emission:AN, missing: "not a flow: 0 kg in the vent S8, whose stream template lists every component of the plant (declared zero)", source: "the vent S8, flowsheet"}
+  - {key: emission:H2O, missing: "not a flow: 0 kg in the vent S8, whose stream template lists every component of the plant (declared zero)", source: "the vent S8, flowsheet"}
+  - {key: emission:H2SO4, missing: "not a flow: 0 kg in the vent S8, whose stream template lists every component of the plant (declared zero)", source: "the vent S8, flowsheet"}
+  - {key: emission:NB, missing: "not a flow: 0 kg in the vent S8, whose stream template lists every component of the plant (declared zero)", source: "the vent S8, flowsheet"}
+  - {key: emission:PAP, missing: "not a flow: 0 kg in the vent S8, whose stream template lists every component of the plant (declared zero)", source: "the vent S8, flowsheet"}
 # What the batch plant uses per batch and the flowsheet does not carry (library ADR 0035, core
 # ADR 0053), converted with the recipe's batches per year (process/recipe.yaml).
 consumables:

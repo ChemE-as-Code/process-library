@@ -164,21 +164,25 @@ exchange from the balanced flowsheet (`lca/lca.yaml`, written by `cheme assess l
 --write` to `lca/inventory.csv`, `dataset.yaml`, `gaps.csv`); no background linked: every
 input, the heat to cooling water and the exported steam are declared `missing:` with the
 activity each should connect to. The exported steam is a co-product; its credit or allocation
-is the LCA practitioner's decision and is left open (cheme's default puts 100 % on the formalin,
-the only material product). Catalysts, oil and filters are consumables from the BREF waste
+was left open (cheme's default put 100 % on the formalin, the only material product) until D-012
+allocated by exergy. Catalysts, oil and filters are consumables from the BREF waste
 rates; NOx from the ECS is an emission estimate; fugitives, storage and wastewater are
 excluded with their reasons; paraformaldehyde residue is cut off (7 g/t formalin).
 Reason: the run's scope (preliminary inventory, backgrounds as gaps, ADR 0022). The steam
 export (terminal `MPS`, exchange `product:MPS`) is also left open in the library's Atlas build:
 `lca/mappings.yaml` has no override and the steam row of `process.yaml` chemistry has no
-`inventory_key`, so the build reports the export as a gap. An earlier override mapped it to the
+`inventory_key`, so the build reported the export as a gap (until D-012). An earlier override mapped it to the
 library's `steam-heat` entry; a positive technosphere exchange is a consumption, so that booked
 the exported steam as 2.02 MJ of steam heat bought in per kg formalin (the `steam-heat` cases of
 hda-1, nitric-acid-1, chlor-alkali-1 and soda-ash-1 are steam inputs, not exports). The terminal
 was called `STEAM` before; that key resolved to the registry slug `steam`, counted in kg, and the
 build stopped on the kWh/kg unit mismatch, hence the new name (2026-11-19, audit fix).
 
-### LCI result (per kg formalin 50 wt%, design case)
+### LCI result (per kg formalin 50 wt%, design case, unallocated)
+
+Since D-012 `lca/inventory.csv` gives the formalin 92.5 % of these inputs and emissions (methanol
+0.531 kg, fossil CO2 0.0473 kg); the table keeps the unallocated amounts of the flowsheet.
+
 
 | exchange | amount | provenance |
 |---|---|---|
@@ -233,9 +237,27 @@ steam on the override.
   technosphere entry for methanol (link methanol-1), formaldehyde/formalin, iron molybdate and
   platinum oxidation catalysts, heat-transfer oil, and biosphere identities for methanol,
   formaldehyde and dimethyl ether emissions to air.
-- **Allocation of the steam export** (LCA practitioner's decision, D-010).
+- **Allocation of the steam export**: settled by exergy (D-012); a substitution credit or
+  economic allocation stays a scenario.
 
 ## D-011 Lists (2026-10-28)
 Decision: equipment and line lists hold the items of the PFD; design pressure 3.5 barg for the
 gas loop and 15 barg for the steam sides, design temperatures operating + 25 K; line sizes from
 20 m/s gas and 1.5 m/s liquid velocity. All ASSUMED concept values.
+
+## D-012 Exergy allocation between the formalin and the exported MP steam (2026-12-13)
+Context: the library's system model treats exported steam as a co-product, allocated by energy
+or exergy and never credited (docs/system-model.md section 2); library ADR 0056 settles it as
+exergy, so the 2.02 MJ of MP steam per kg formalin no longer leaves without a burden.
+Decision: `lca/lca.yaml` allocates by exergy between FORMALIN and MPS. The formalin's standard
+chemical exergy, 9166 kJ/kg, is computed from its composition: formaldehyde and methanol on the
+ideal-gas basis (formation enthalpy and absolute entropy from the chemicals package 1.5.2, element
+exergies of Szargut, Morris and Steward 1988, model II, 298.15 K), the water as liquid (50 kJ/kg);
+the Gibbs energy of solution of the formaldehyde is not counted. The steam's exergy per kWh is
+core's Carnot factor of its carrier (198 C). Shares: formalin 92.5 %, MP steam 7.5 %; fossil CO2
+0.047 kg per kg formalin (lca/results.md). The library build uses the same method (rule
+physical-exergy); the steam row in process.yaml keeps no `inventory_key`, so it does not become an
+Atlas supplier of `steam` to other plants.
+Rejected: energy allocation (it weighs heat like the formalin's chemical energy and would give the
+steam 21 %); 100 % to the formalin (a burden-free export, against the system model); a
+substitution credit (the cut-off model gives none).

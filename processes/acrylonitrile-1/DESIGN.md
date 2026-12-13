@@ -226,16 +226,23 @@ fuel 0.014).
   chemistry slugs (electricity, cooling-water, wastewater) to the shared entries of
   lci/mappings.yaml (medium-voltage electricity, the cooling-water and wastewater-treatment
   services). Gaps there, each with its connection named in lca.yaml: natural gas, the quench
-  liquor, the exported HP steam, the catalyst make-up (60 t/a, ASSUMED order of magnitude) and
+  liquor, the catalyst make-up (60 t/a, ASSUMED order of magnitude) and
   the emissions without a characterisation. In this folder's own LCI (`cheme assess lca`,
   lca/gaps.csv) every background is a gap.
 - The exported HP steam (product:HPS) has no mapping on purpose: the build writes every linked
   non-product exchange as a positive technosphere amount, i.e. a consumption, so linking it as
-  steam heat would book the export as 71 MWh/h of steam bought in. Its credit or allocation needs
-  the receiving site's avoided steam and the practitioner's decision; until then it is a gap.
-- Allocation by mass between acrylonitrile (93.0 %), HCN (3.4 %) and acetonitrile (3.6 %): one
-  reactor fixes the split, no physical relationship and no sourced prices (docs/system-model.md).
-  All burdens to acrylonitrile is the conservative bound (+7.5 %).
+  steam heat would book the export as 71 MWh/h of steam bought in. Until 2026-12-13 it was a gap.
+- Allocation by exergy between acrylonitrile (78.0 %), HCN (2.0 %), acetonitrile (2.8 %) and the
+  exported HP steam (17.2 %) (amended 2026-12-13, library ADR 0056; before, by mass between the
+  three nitriles, 93.0 %, 3.4 % and 3.6 %). One reactor fixes the nitrile split and its heat
+  leaves as steam at 252 C; exported steam is a co-product allocated by exergy and never credited
+  (docs/system-model.md section 2). Energy content would weigh the heat like the nitriles'
+  chemical energy and give the steam 33 %. Each nitrile's standard chemical exergy (kJ/kg) is
+  computed from its stream composition with the chemicals package 1.5.2 and the element exergies
+  of Szargut, Morris and Steward (1988, model II): acrylonitrile 33 407, HCN 23 987, acetonitrile
+  30 708; the steam's is core's Carnot factor at 251.85 C. The steam has no `inventory_key` in
+  process.yaml, so it does not become an Atlas supplier of `steam` to other plants. All burdens to
+  acrylonitrile is the conservative bound (+28 %).
 - Benchmarks (`benchmarks/nitrogen-organics.yaml`): propylene 0.999 against SRC-4's 1.09 t/t and
   process CO2 0.46 against 0.79 t/t (HCN and acetonitrile recovered): both below, recorded with
   the reason (a newer catalyst than the 2003 plants). HCN 36 kg/t and acetonitrile 39 kg/t
@@ -300,6 +307,6 @@ fuel 0.014).
 ## Open inputs
 Kinetics or licensor data for the reactor; a qualified VLE/LLE model and the column designs,
 with the absorber water rate (D-006); the HCN and product stabilisers and an HCN hazard screen
-(D-007); the credit or allocation of the exported steam (D-011);
+(D-007);
 plant steam, power and catalyst figures; the HCN user; the ammonium sulfate recovery; prices for
 an economic allocation; the start-up and flare emissions.
