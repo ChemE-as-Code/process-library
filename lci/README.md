@@ -74,7 +74,7 @@ to handle.
 
 | file | |
 |---|---|
-| `lci/cheme-as-code-atlas-<version>.xlsx` | the database `cheme-as-code-atlas-<version>`: an `about` sheet (skipped by the importer), a `database` sheet, one sheet per process, a `markets` sheet, a `proxies` sheet. Exchange columns beyond bw2io's: `atlas key`, `atlas flow uuid`, `atlas split` (ADR 0055), `atlas pedigree`, `atlas carrier`, the linking fields and, for an exchange linked to an estimate proxy, `atlas proxy` and `atlas estimate` (ADR 0039) |
+| `lci/cheme-as-code-atlas-<version>.xlsx` | the database `cheme-as-code-atlas-<version>`: an `about` sheet (skipped by the importer), a `database` sheet, one sheet per process, a `markets` sheet, a `proxies` sheet, an `elementary flows` sheet (the biosphere3-FEDEFL crosswalk, skipped by the importer; ADR 0060) and in the open variant a `method` sheet (IPCC AR6 GWP factors, skipped). Exchange columns beyond bw2io's: `atlas key`, `atlas flow uuid`, `atlas biosphere3 uuid` and `atlas biosphere3 factor` (open variant), `atlas split` (ADR 0055), `atlas pedigree`, `atlas carrier`, the linking fields and, for an exchange linked to an estimate proxy, `atlas proxy` and `atlas estimate` (ADR 0039) |
 | `lci/datapackage.json` | version, library commit, per process: title, design maturity, review status, data status (exchanges by provenance), factor status of the study, allocation and shares, functional unit, activities (each with its `chemical` slug and registry `grade`, null when none), and per dataset its `property_checks` and `benchmarks` (below) |
 | | `activities`: one entry per exported activity (datasets, markets and proxies) with what its Atlas page `/lci/<code>/` shows: exchanges per unit of the reference product with unit, provenance, source, pedigree and lognormal, background link target by name or Atlas activity by code, elementary flows with biosphere3 UUID and compartment, the flowsheet `streams` an exchange derives from, `used_by`, header (geography, time, technology, classification with ISIC from the families and CPC/HS and CAS from the registry), allocation share, `closure` (or `not-assessed` with the reason), citation (the Process Atlas paper and the database version; DOI null), each database file that holds it with how to find it there (workbook and multifunctional JSON by code, or the dataset code of the unallocated form; openLCA JSON-LD by process id and member), a market's suppliers, shares, transport and losses with status and source (`market`, from `markets`), and `publication` (a market is public when all its suppliers are). No impact values (ADR 0015, `scripts/lci_activities.py`) |
 | `lci/benchmarks.json` | the stored benchmark report of the build: every KPI result (process, dataset, value, allocated value, status, reference, reason) and the counts by status, in total and per process ([benchmarks](../docs/benchmarks.md)) |
@@ -505,8 +505,31 @@ refused); the default build does not change with anything below.
   ```
 
   `install()` and `install_multifunctional()` refuse a `background` (other than the untouched
-  default) and `expect` for it, and refuse `background=None` for the default database. Elementary
-  flows are still biosphere3 (#1790).
+  default or `"open"`) and `expect` for it, and refuse `background=None` or `"open"` for the
+  default database.
+- **Elementary flows: FEDEFL** (ADR 0060, #1790). The variant exports every elementary exchange
+  under its US EPA FEDEFL 1.4.0 identity (name = flowable, categories = context split at `/`,
+  FEDEFL's unit, `atlas flow uuid` = the FEDEFL UUID), with `atlas biosphere3 uuid` and, where the
+  units differ, `atlas biosphere3 factor` (biosphere3 units per exported unit) beside it. The
+  crosswalk is `lci/flows/fedefl-crosswalk.yaml` (schema `cheme-as-code/lci-flow-crosswalk/v1`,
+  licence and source in `lci/flows/NOTICE.md`): per biosphere3 UUID the FEDEFL flow, `match`
+  `exact` or `near` with a `review` reason, and `factor` (water: 1000 kg per m3, hydrogen:
+  142.857 MJ per kg; the amount and the lognormal's location move with it). An elementary
+  exchange without an entry fails the open build; `tests/test_flow_crosswalk.py` checks that every
+  flow the library can emit has one. The default build keeps biosphere3 and carries the same
+  crosswalk as data.
+- **Method: IPCC AR6 GWP100 and GWP20** (`lci/methods/ipcc-ar6-gwp.yaml`, schema
+  `cheme-as-code/lci-method/v1`): one factor per FEDEFL flowable to air, each with its table, row
+  and page of AR6 WG1 Chapter 7 (Table 7.15, Table 7.SM.7); biogenic carbon 0/0; species without
+  an AR6 row are listed in `not_characterised` with the reason. Carried as the workbook's
+  `method` sheet, the multifunctional file's `method` table and described (no factor) in
+  `datapackage.json` `elementary_flows.method`. Characterisation factors, not results (ADR 0015).
+- **Install with its own flow list** (default `flows="open"`): the FEDEFL flows go into the
+  biosphere database `fedefl-1.4.0` (codes = FEDEFL UUIDs) and the methods
+  `("ChemE-as-Code", "IPCC AR6", "climate change", "GWP100")` and `GWP20` are written; no
+  biosphere3 is needed. `flows="biosphere3"` links the open technosphere to the project's
+  biosphere3 through the crosswalk instead (for ecoinvent's LCIA methods), and writes the AR6
+  methods for biosphere3 flows too; `methods=False` writes none.
 
 ## Library utilities
 
@@ -660,7 +683,8 @@ linking): there is no second source of truth. `index.json` lists each file with 
   <reference product>, <unit>)`, locations `atlas_uuid("location", <code>)` (Atlas locations,
   not openLCA's reference locations);
 - **elementary flows** keep their **biosphere3 UUID** where the build has one (`atlas flow
-  uuid`: ecoinvent's elementary exchange id as distributed with bw2io). A flow without one gets
+  uuid`: ecoinvent's elementary exchange id as distributed with bw2io); in the open variant their
+  **FEDEFL UUID**, as the US EPA's openLCA flow list has it (ADR 0060). A flow without one gets
   `atlas_uuid("flow", "elementary", <name>, <categories>, <unit>)` and says in its description
   that it is not an EF 3.1 or ecoinvent UUID: map it by name and category. EF 3.1 UUIDs are not
   recorded by core yet and are never guessed. Whether a biosphere3 UUID matches a flow
