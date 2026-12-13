@@ -1009,7 +1009,10 @@ def test_open_variant_links_every_input_inside_its_own_database(library: Path, t
     assert {c for c in found if c.startswith("open:")} == {f"{GRID}:DE", f"{GRID}:GLO", "open:water-deionised", "open:wastewater-treatment", "open:steel"}
     assert _exchange(found["proxy:nitrogen-screening"], "proxy:electricity")["atlas code"] == f"{GRID}:DE"
     co2 = found[f"{GRID}:GLO"]["exchanges"][1]
-    assert (co2["type"], co2["atlas flow uuid"], co2["amount"], co2["unit"]) == ("biosphere", "349b29d1-3e58-4c66-98b9-9d1a076efd2e", 0.5, "kilogram")
+    # ADR 0060: under its FEDEFL identity (Carbon dioxide, emission/air), the biosphere3 flow kept beside it
+    assert (co2["type"], co2["atlas flow uuid"], co2["name"], co2["categories"], co2["amount"], co2["unit"]) == (
+        "biosphere", "b6f010fb-a764-3063-af2d-bcb8309a97b7", "Carbon dioxide", "emission::air", 0.5, "kilogram")
+    assert co2["atlas biosphere3 uuid"] == "349b29d1-3e58-4c66-98b9-9d1a076efd2e" and "atlas biosphere3 factor" not in co2
     assert found["open:water-deionised"]["meta"]["atlas data quality"] == "sourced"
 
     package = _json(lci / "datapackage.json")

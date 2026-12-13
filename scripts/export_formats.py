@@ -119,7 +119,8 @@ def _process_id(code: str, own_uuid: str | None, model: str, default: bool) -> s
 
 
 def _is_resource(entry: dict) -> bool:
-    return str(entry.get("categories", "")).split("::")[0].startswith("natural resource")
+    first = str(entry.get("categories", "")).split("::")[0]
+    return first.startswith("natural resource") or first == "resource"  # biosphere3, FEDEFL (ADR 0060)
 
 
 def _identity(entry: dict) -> tuple:
@@ -187,7 +188,13 @@ class _Olca:
             return ref, None, f"UNLINKED ({entry['atlas gap']})."
         if entry["type"] == "biosphere":
             categories = [c for c in str(entry.get("categories", "")).split("::") if c]
-            if entry.get("atlas flow uuid"):
+            if entry.get("atlas biosphere3 uuid"):  # the open variant (ADR 0060)
+                fid = entry["atlas flow uuid"]
+                note = (
+                    "Identified by its FEDEFL flow UUID (US EPA Federal LCA Commons Elementary Flow List); biosphere3 "
+                    f"{entry['atlas biosphere3 uuid']}" + (f", {entry['atlas biosphere3 factor']} biosphere3 units per unit" if entry.get("atlas biosphere3 factor") else "") + "."
+                )
+            elif entry.get("atlas flow uuid"):
                 fid = entry["atlas flow uuid"]
                 note = "Identified by its biosphere3 UUID (the ecoinvent elementary exchange id, as distributed with bw2io); not an EF 3.1 UUID."
             else:
@@ -406,7 +413,7 @@ def _strategy(dataset: dict) -> str:
     return "share"
 
 
-def build_multifunctional(datasets: list[dict], proxies: list, markets: list, db_name: str, database_meta: dict, header: list[str], caveats: list[str]) -> dict:
+def build_multifunctional(datasets: list[dict], proxies: list, markets: list, db_name: str, database_meta: dict, header: list[str], caveats: list[str], extra: dict | None = None) -> dict:
     """The multifunctional database as JSON-ready data. Exchanges keep the workbook's linking
     fields; an exchange to an Atlas activity names its code in this database: ``atlas code`` for
     an exchange linked inside the Atlas (a market's supplier, link.dataset, a proxy), ``atlas
@@ -487,20 +494,21 @@ def build_multifunctional(datasets: list[dict], proxies: list, markets: list, db
         "metadata": dict(database_meta),
         "allocation_properties": PROPERTY_UNITS,
         "processes": sorted(processes, key=lambda p: p["code"]),
+        **(extra or {}),  # ADR 0060: the elementary flow list (and the open variant's method)
     }
 
 
 # --- entry point ---------------------------------------------------------------------------------
 
 
-def write_formats(lci: Path, db_name: str, datasets: list[dict], markets: list, proxies: list, model: str, default: bool, site: str, database_meta: dict, header: list[str], caveats: list[str]) -> list[dict]:
+def write_formats(lci: Path, db_name: str, datasets: list[dict], markets: list, proxies: list, model: str, default: bool, site: str, database_meta: dict, header: list[str], caveats: list[str], extra: dict | None = None) -> list[dict]:
     """Write the JSON-LD zip and the multifunctional JSON into *lci*; return their resource
     entries (name, format, format_version, mediatype) for datapackage.json and index.json.
     Raises FormatError when a dataset cannot be expressed."""
     jsonld = f"{db_name}-olca-jsonld.zip"
     write_zip(lci / jsonld, build_jsonld(datasets, proxies, markets, db_name, model, default, site, header, caveats))
     multifunctional = f"{db_name}-multifunctional.json"
-    data = build_multifunctional(datasets, proxies, markets, db_name, database_meta, header, caveats)
+    data = build_multifunctional(datasets, proxies, markets, db_name, database_meta, header, caveats, extra)
     (lci / multifunctional).write_text(json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
     return [
         {"name": jsonld, "format": JSONLD_FORMAT, "format_version": JSONLD_FORMAT_VERSION, "written_with": OLCA_SCHEMA_PACKAGE, "mediatype": "application/zip"},

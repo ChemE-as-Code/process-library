@@ -175,6 +175,7 @@ import benchmarks as bm
 import check_mappings
 import export_formats
 import lci_activities
+import lci_flows
 import markets as mk
 import reference_impacts
 import registry as reg
@@ -306,6 +307,8 @@ EXCHANGE_COLUMNS = (
     "comment",
     "atlas key",
     "atlas flow uuid",
+    "atlas biosphere3 uuid",
+    "atlas biosphere3 factor",
     "atlas split",
     "atlas pedigree",
     "atlas carrier",
@@ -356,7 +359,9 @@ OPEN_CAVEAT = (
     "Open background variant (ADR 0052): no licensed background is needed or linked. Every input links inside this database: an "
     "Atlas activity, a proxy or an open background activity (code open:*, lci/open/*.yaml, each with its data quality: screening or "
     "sourced). An input whose background entry has no open target yet is a gap (lci/gaps.json, link open): exported unlinked, so "
-    "results are incomplete until the open profile is."
+    "results are incomplete until the open profile is. Elementary flows are those of the US EPA's open Federal LCA Commons Elementary "
+    "Flow List (FEDEFL, ADR 0060), each with the biosphere3 flow it stands for (atlas biosphere3 uuid); install() creates them and the "
+    "IPCC AR6 GWP method (sheets elementary flows and method), or links biosphere3 instead with flows='biosphere3'."
 )
 
 
@@ -3728,7 +3733,7 @@ def _activity_block(activity: Activity) -> list[list[Any]]:
     return rows
 
 
-def write_workbook(path: Path, db_name: str, database_meta: dict, activities: list[Activity], proxies: list[Activity], about: list[str], markets: list[Activity] | None = None, open_activities: list[Activity] | None = None) -> None:
+def write_workbook(path: Path, db_name: str, database_meta: dict, activities: list[Activity], proxies: list[Activity], about: list[str], markets: list[Activity] | None = None, open_activities: list[Activity] | None = None, tables: dict[str, list[list[Any]]] | None = None) -> None:
     wb = Workbook()
     ws = wb.active
     ws.title = "about"
@@ -3763,6 +3768,10 @@ def write_workbook(path: Path, db_name: str, database_meta: dict, activities: li
         for activity in open_activities:
             for row in _activity_block(activity):
                 ws.append(row)
+    for title, rows in (tables or {}).items():  # ADR 0060: skipped by the importer (A1 = skip)
+        ws = wb.create_sheet(title)
+        for row in rows:
+            ws.append(row)
     wb.properties.creator = "ChemE-as-Code Process Atlas (build_lci.py)"
     wb.properties.created = FIXED_TIME
     wb.properties.modified = FIXED_TIME
@@ -4104,6 +4113,12 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     open_activities, open_site, problems = load_open_background(mappings_path.parent / "open", mappings)
     for message in problems:
         report.errors.append(f"{mappings_path.parent.name}/{message}" if message.startswith("open/") else message)
+    # ADR 0060: the crosswalk to the open flow list (FEDEFL) and the method keyed by it, checked in every build
+    flows_base = mappings_path.parent if (mappings_path.parent / "flows").is_dir() else _base_dir("lci")
+    crosswalk, problems = lci_flows.load_crosswalk(flows_base / "flows" / "fedefl-crosswalk.yaml", _base_dir("schemas") / "lci-flow-crosswalk.schema.json")
+    method, more = lci_flows.load_method(flows_base / "methods" / "ipcc-ar6-gwp.yaml", _base_dir("schemas") / "lci-method.schema.json")
+    report.errors.extend(f"lci/flows/{m}" for m in problems)
+    report.errors.extend(f"lci/methods/{m}" for m in more)
     if report.errors:
         return report
     foreign = frozenset() if mappings_path.resolve().parent == (library / "lci").resolve() else frozenset(mappings["exchanges"])
@@ -4173,6 +4188,30 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
         return report
     if not activities:
         report.warn(str(library), "no process has an LCI dataset (processes/<id>/lca/dataset.yaml or lca/datasets/*.yaml)")
+    flow_list = f"fedefl-{crosswalk['to']['version']}" if background == "open" else DEFAULT_BIOSPHERE
+    if background == "open":
+        # ADR 0060: every elementary exchange under its FEDEFL identity, the biosphere3 UUID kept beside it
+        for activity in [*activities, *proxies, *built.markets, *built.open_activities]:
+            try:
+                lci_flows.to_open(activity.exchanges, crosswalk, activity.row["code"])
+            except lci_flows.FlowError as failure:
+                report.errors.append(str(failure))
+        if report.errors:
+            return report
+    exported = [e for a in [*activities, *proxies, *built.markets, *built.open_activities] for e in a.exchanges]
+    flow_rows = lci_flows.flow_table(crosswalk, method)
+    tables = {"elementary flows": lci_flows.sheet_rows(lci_flows.FLOW_COLUMNS, flow_rows, (
+        "ADR 0060: the crosswalk of the library's elementary flows, biosphere3 to the US EPA Federal LCA Commons Elementary Flow List (FEDEFL "
+        f"{crosswalk['to']['version']}, MIT); factor = FEDEFL units per biosphere3 unit. "
+        + ("This open variant exports the FEDEFL flows; install() creates them as its biosphere database." if background == "open" else
+           "This database exports the biosphere3 flows; the open variant (-open) exports the FEDEFL ones.")
+    ))}
+    method_rows = lci_flows.method_table(crosswalk, method) if background == "open" else []
+    if background == "open":
+        tables["method"] = lci_flows.sheet_rows(lci_flows.METHOD_COLUMNS, method_rows, (
+            f"ADR 0060: {method['title']} keyed by the FEDEFL flows of this database, for install() to create as Brightway methods. "
+            "Characterisation factors with their source, not impact results (ADR 0015)."
+        ))
 
     lci = out / "lci"
     if lci.exists():
@@ -4187,7 +4226,7 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     caveat_list = [OPEN_CAVEAT, *CAVEATS[1:]] if background == "open" else list(CAVEATS)
     install_line = (
         "Import: pip install the helper (process-library python/, package cheme-as-code-lci), then cheme_as_code_lci.install(path, location=<site country>): "
-        "no background database, the biosphere only (ADR 0052)."
+        "no background database; it creates the FEDEFL flows and the IPCC AR6 GWP method of this workbook (ADR 0052, ADR 0060)."
         if background == "open" else
         "Import: pip install the helper (process-library python/, package cheme-as-code-lci), then cheme_as_code_lci.install(path, background=<your ecoinvent database>, location=<site country>)."
     )
@@ -4208,14 +4247,15 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
         "atlas default site location": mappings["default_site_location"],
         "atlas system model": model,
         "atlas methodology version": METHODOLOGY_VERSION,
-        **({"atlas background profile": background} if background else {}),
+        **({"atlas background profile": background, "atlas flow list": flow_list} if background else {}),
     }
-    write_workbook(lci / xlsx_name, db_name, database_meta, activities, proxies, about, built.markets, built.open_activities)
+    write_workbook(lci / xlsx_name, db_name, database_meta, activities, proxies, about, built.markets, built.open_activities, tables)
     # the other exchange formats (process-library#51): written from the same activities
     try:
         formats = export_formats.write_formats(
             lci, db_name, multi_output_datasets(processes, activities, products), built.markets, [*proxies, *built.open_activities], model, default,
             mappings["default_site_location"], database_meta, about[:1] + about[3:5], caveat_list,
+            extra={"elementary_flows": flow_rows, **({"method": method_rows} if background == "open" else {})},
         )
     except export_formats.FormatError as failure:
         report.errors.append(str(failure))
@@ -4311,13 +4351,19 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
         "governance": {"document": "docs/governance.md", "versioning": "semantic: database release and every dataset"},
         "format": "bw2io ExcelImporter workbook",
         "library": {"commit": commit, "dirty": dirty},
-        "brightway": {"database": db_name, "default_background": None if background == "open" else DEFAULT_BACKGROUND, "default_biosphere": DEFAULT_BIOSPHERE, "default_site_location": mappings["default_site_location"], "background_check": background_check},
+        "brightway": {"database": db_name, "default_background": None if background == "open" else DEFAULT_BACKGROUND, "default_biosphere": flow_list, "default_site_location": mappings["default_site_location"], "background_check": background_check},
         "resources": [{"path": f["name"], **{k: v for k, v in f.items() if k != "name"}} for f in (workbook_format, *formats)],
         "processes": process_entries,
         "proxies": activity_list([p.row for p in proxies]),
         "markets": built.market_entries,
         "atlas_links": built.links,
         "caveats": [*caveat_list, *variant_caveats],
+    }
+    # ADR 0060: the flow list of this build, the crosswalk to the other one, and (open variant) the method it carries
+    datapackage["elementary_flows"] = {
+        "list": flow_list, "decision": "docs/adr/0060-an-open-elementary-flow-list-and-method-for-the-open-background.md",
+        "crosswalk": lci_flows.crosswalk_meta(crosswalk), **({"method": lci_flows.method_meta(method)} if background == "open" else {}),
+        "flows": lci_flows.used_flows(exported, crosswalk, background == "open"),
     }
     if background == "open":
         # ADR 0052: the profile, its open activities with their data quality, and what still has no target

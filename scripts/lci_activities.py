@@ -176,6 +176,9 @@ def _exchange(entry: dict, source: dict | None, db_name: str, codes: dict[tuple,
             "compartment": [c for c in str(entry.get("categories") or "").split("::") if c],
             "database": entry.get("database"),
         }
+        if entry.get("atlas biosphere3 uuid"):
+            # ADR 0060: the open variant names the FEDEFL flow; the biosphere3 flow it stands for, and its units per unit
+            out["flow"]["biosphere3"] = {"uuid": entry["atlas biosphere3 uuid"], **({"factor": entry["atlas biosphere3 factor"]} if entry.get("atlas biosphere3 factor") else {})}
         if entry.get("atlas split"):
             # ADR 0055: one of the flows an entry splits the exchange into, or a species counted as another
             out["flow"]["split"] = entry["atlas split"]

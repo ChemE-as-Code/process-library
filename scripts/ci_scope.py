@@ -89,6 +89,7 @@ TOOLING_SCRIPTS = (
     "fetch_issues",
     "fetch_prices",
     "lci_activities",
+    "lci_flows",
     "markets",
     "open_electricity",
     "open_gas",
