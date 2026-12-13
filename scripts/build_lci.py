@@ -1721,6 +1721,13 @@ class Linker:
         others = sorted(c for c, f in fractions.items() if c != component and float(f) > 0)
         if others:
             raise BuildError(f"{where}: its override releases it unchanged as {component}, but its stated composition also has {', '.join(others)} (ADR 0056)")
+        if not any(c == component and float(f) > 0 for c, f in fractions.items()) and not exchange["key"].startswith("disposal:consumable."):
+            # without a stated composition only a consumable's own disposal is known to be that consumable
+            # (a vent without one could carry anything: its VOC would be hidden)
+            raise BuildError(
+                f"{where}: its override releases it unchanged as {component}, but it states no composition of {component} and is not a "
+                "consumable's own disposal (disposal:consumable.*): state the composition (ADR 0056)"
+            )
         decision = " ".join(self.mappings["pass_through"][component]["decision"].split())
         why = " ".join(str(override.get("source", "")).split())
         return f"{exchange['key']} (released unchanged as {component}, pass-through: {decision}" + (f" {why})" if why else ")")
@@ -1738,6 +1745,17 @@ class Linker:
             raise BuildError(f"{where}: its internal override is counted by {', '.join(missing)}, which dataset {dataset.data['id']} does not have (ADR 0056)")
         if exchange["type"] not in ("input", "output"):
             raise BuildError(f"{where}: an internal override on an exchange of type {exchange['type']}: it applies to a technosphere input or output only (ADR 0056)")
+        # what counts the burden must itself be counted: a nonzero exchange the build exports, not
+        # another internal or released-unchanged flow (two internals naming each other drop both)
+        by_key = {e["key"]: e for e in dataset.data["exchanges"]}
+        pid = dataset.path.split("/")[1] if dataset.path.startswith("processes/") else ""
+        for key in counted:
+            other = by_key[key]
+            other_override = self.mappings["exchanges"].get(f"{pid}/{key}") or self.mappings["exchanges"].get(key) or {}
+            if float(other["amount"]) == 0.0:
+                raise BuildError(f"{where}: its internal override is counted by {key}, whose amount is 0: it counts nothing (ADR 0056)")
+            if other.get("free") or other_override.get("internal") or other_override.get("pass_through"):
+                raise BuildError(f"{where}: its internal override is counted by {key}, which is itself not exported (free, internal or released unchanged) (ADR 0056)")
         return f"{exchange['key']} (internal to the plant, its burden counted by {', '.join(counted)}: {' '.join(str(override.get('source', '')).split())})"
 
     def resolve(self, process: Process, dataset: Dataset, exchange: dict) -> tuple[str, dict | str]:

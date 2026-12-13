@@ -30,9 +30,10 @@ waste to treat nor a product of the Atlas, and a few inputs that are not purchas
    monoclonal-antibody-1's culture off-gas with biogenic CO2), declared as `missing` outputs in
    the studies.
 4. **Flows inside one plant** whose burden the dataset already counts: cyanocobalamin-1's spare
-   heat of its own biogas boiler (the boiler's flue gas is in the dataset's emissions),
-   iodomethane-1's vent to its own activated-carbon adsorber (the carbon and its incineration are
-   in the dataset).
+   heat of its own biogas boiler (the boiler's flue gas is in the dataset's emissions).
+   (iodomethane-1's vent to its own adsorber was first taken as one; review found its
+   iodomethane, loaded on the carbon, counted nowhere, so it goes to incineration with the carbon,
+   `incineration-c15`, 8.5 wt% carbon.)
 5. **A combustion booked as a technosphere exchange**: cyanocobalamin-1's surplus biogas, flared
    or fired for heat, whose CO2, methane slip and N2O no background activity holds.
 6. **A by-product sold for use**: aluminium-1's bath withdrawn (excess bath sold, spent pot lining
@@ -49,7 +50,15 @@ an override kind in the build (this decision).
 - **Exported steam is allocated by exergy, in the study and in the database.** The study
   (`lca/lca.yaml`) lists the steam in `allocation.coproducts` with `method: exergy`; core writes
   it as a product and computes its exergy per kWh from its carrier (Carnot factor,
-  T0 = 298.15 K). Each material product's standard chemical exergy (kJ/kg) is stated in
+  T0 = 298.15 K). For saturated steam this is close to the real exergy of the heat taken up from
+  boiler feed water (within 3 to 7 %); for superheated steam it is an upper bound, since most of
+  that heat goes in well below the supply temperature: ethylene-1's SHP steam (115 bar, 520 C) by
+  IAPWS-97 has about 0.47 kWh of exergy per kWh against a Carnot factor of 0.62, so its steam
+  share is about 8 % rather than the 10.3 % stated. The fix is core's: the Carnot factor of the
+  mean thermodynamic temperature (dh/ds) of the heating, not of the supply temperature (proposed
+  to core). The internal override refuses a `counted_by` exchange of amount 0, a free one, or one
+  that is itself internal or released unchanged; a `pass_through` without a stated composition
+  applies only to a consumable's own disposal (`disposal:consumable.*`) (amended after review). Each material product's standard chemical exergy (kJ/kg) is stated in
   `allocation.properties` with its source: computed from the stream composition, the ideal-gas
   formation enthalpy and absolute entropy of each component (the `chemicals` package 1.5.2) with
   the element exergies of Szargut, Morris and Steward (1988, reference environment model II,
@@ -89,8 +98,8 @@ an override kind in the build (this decision).
     `cyanocobalamin-surplus-biogas-heat` and `-flared` (biogenic CO2, the fossil share of the
     gas's carbon as fossil CO2, the methane left unburnt as the study assumes it, 2 % in the flare
     and 1 % in the boiler, N2O by IPCC 2006 Vol. 2 Table 2.3); no heat credited;
-  - iodomethane-1: the vent to its adsorber `internal`, counted by the activated carbon and its
-    disposal;
+  - iodomethane-1: the vent to its adsorber, whose iodomethane is incinerated with the spent
+    carbon: `incineration-c15` (the carbon's disposal counts the fresh carbon only);
   - aluminium-1: the bath withdrawn to `material-recovery`; the landfilled share of the spent pot
     lining is not counted (a lower bound).
 

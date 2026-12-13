@@ -258,7 +258,10 @@ Context: the library's system model treats exported steam as a co-product, alloc
 or exergy and never credited (docs/system-model.md section 2). Library ADR 0056 settles it as
 exergy, so the 337 MW SHP export no longer leaves without a burden (D-015, D-016).
 Decision: `lca/lca.yaml` allocates by exergy over ETHYLENE, PROPYLENE, CRUDEC4, PYGAS and HPS.
-The steam's exergy per kWh is core's Carnot factor of its carrier (520 C). Each hydrocarbon
+The steam's exergy per kWh is core's Carnot factor of its carrier (520 C), an upper bound for
+superheated steam: by IAPWS-97 the heat taken up from boiler feed water carries about 0.47 kWh
+of exergy per kWh, not 0.62, so the steam's share would be about 8 % (ADR 0056; the fix, a
+mean-temperature exergy in core, is proposed there). Each hydrocarbon
 product's standard chemical exergy (kJ/kg) is computed from its stream composition: the
 ideal-gas formation enthalpy and absolute entropy of each component (the chemicals package
 1.5.2) with the element exergies of Szargut, Morris and Steward (1988, reference environment

@@ -47,8 +47,8 @@ them:
 1. **Subdivision** where the data allow. A dataset that is subdivided has one product and needs
    no allocation (`rule: single-output`).
 2. **A physical relationship, where one is clear:**
-   - **exergy** for products of one separation that leave it in different thermodynamic states
-     (`rule: physical-exergy`);
+   - **exergy** for products of one separation that leave it in different thermodynamic states,
+     and for exported steam beside material products (`rule: physical-exergy`, ADR 0056);
    - **energy content (LHV)** for co-produced fuels and hydrogen (`rule: physical-energy`),
      unless one of the co-products has no energy content; then step 3 applies.
 3. **Otherwise the WBCSD rule:** economic allocation when the ratio of the highest to the
@@ -70,7 +70,10 @@ them:
 
 Exported steam, heat and fuels are co-products: in the cut-off build they are allocated by
 energy or exergy (documented per process), never credited. Credits for them belong to the
-substitution variant. **Exported steam is allocated by exergy**
+substitution variant. **Exported steam is allocated by exergy** from ADR 0056 on (ethylene-1,
+mto-olefins-1, acrylonitrile-1, formaldehyde-1); the earlier curated rules that allocate a small
+steam export by energy (fcc-1 1.6 %, propylene-pdh-1 2.1 %) stand until those processes are
+revised
 ([ADR 0056](adr/0056-exported-steam-by-exergy-and-outputs-that-are-not-products.md),
 `rule: physical-exergy`): the steam's exergy per kWh is the Carnot factor of its carrier
 (core computes it), each material product's is its standard chemical exergy from its stream

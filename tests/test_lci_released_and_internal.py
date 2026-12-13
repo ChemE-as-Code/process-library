@@ -96,8 +96,9 @@ def test_without_the_override_the_purge_is_a_gap(library: Path, tmp_path: Path) 
         (True, {**PURGE, "key": "feed:N2", "type": "input"}, "it applies only to an output released unchanged"),
         (False, PURGE, "which is not an entry of lci/mappings.yaml pass_through"),
         (True, {**PURGE, "composition": {"fractions": {"N2": 0.9, "CO2": 0.1}}}, "its stated composition also has CO2"),
+        (True, {**PURGE, "key": "product:VENT"}, "states no composition of N2 and is not a consumable's own disposal"),
     ],
-    ids=["input", "no-entry", "mixture"],
+    ids=["input", "no-entry", "mixture", "vent-without-composition"],
 )
 def test_a_pass_through_override_that_cannot_apply_fails(library: Path, tmp_path: Path, pass_through: bool, exchange: dict, message: str) -> None:
     if pass_through:
@@ -137,12 +138,16 @@ def test_an_internal_flow_is_not_exported(library: Path, tmp_path: Path) -> None
     [
         (["emission:CO2"], "is counted by emission:CO2, which dataset"),
         ([BOILER["key"]], "names the exchange itself in counted_by"),
+        (["consumable:zero-heat"], "whose amount is 0: it counts nothing"),
+        (["consumable:other-boiler-heat"], "which is itself not exported"),
     ],
-    ids=["missing", "itself"],
+    ids=["missing", "itself", "zero", "circular"],
 )
 def test_an_internal_override_that_cannot_apply_fails(library: Path, tmp_path: Path, counted_by: list, message: str) -> None:
-    _add(library, BOILER)
-    _overrides(library, {BOILER["key"]: {"internal": {"counted_by": counted_by}, "source": "test"}})
+    other = {**BOILER, "key": "consumable:other-boiler-heat"}
+    _add(library, BOILER, other, {**BOILER, "key": "consumable:zero-heat", "amount": 0.0})
+    _overrides(library, {BOILER["key"]: {"internal": {"counted_by": counted_by}, "source": "test"},
+                         other["key"]: {"internal": {"counted_by": [BOILER["key"]]}, "source": "test"}})
     report = _build(library, tmp_path / "out")
     assert any(BOILER["key"] in e and message in e for e in report.errors), report.errors
 
