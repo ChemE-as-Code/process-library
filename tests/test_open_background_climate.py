@@ -289,3 +289,38 @@ def test_batch_1811_6_glass_carbonate_co2_is_the_stoichiometry_of_the_batch(gwp)
     assert acts["glass-container"]["emissions"][0]["amount"] < acts["glass-flat-float"]["emissions"][0]["amount"]  # more cullet, less lime
     # dolomitic lime: 2 CO2 per CaO.MgO
     assert acts["dolomitic-lime"]["emissions"][0]["amount"] == pytest.approx(2 * 44.0095 / (56.0774 + 40.3044), rel=1e-4)
+
+
+def test_batch_1811_7_plastics_recycling_and_conversion_by_hand(gwp) -> None:
+    """Batch 7: the recycled-pellet activities (closed chains of grid, steam, gas and water) against hand sums of
+    their stated inputs, and the DOE Btu per lb conversions and BREF per-tonne figures of the polymer activities."""
+    acts = {i: a for (i, _), a in _load_open().items()}
+    mv = _score("electricity-mv", SITE)
+    steam = _score("heat-from-steam", SITE)
+    gas = _score("heat-natural-gas-furnace", SITE)
+    tap, ww = _score("water-tap", "GLO"), _score("wastewater-treatment", "GLO")
+    kwh = 1141 * 0.000293071 / 0.45359237  # DOE Table 3-2 sheet production, kWh per kg on site
+    # sorting and washing per kg of flake over the 0.80 yield, then the extruder: 60 % electricity, 40 % gas heat
+    hdpe = (0.35 * mv + 1.0 * steam + 0.0005 * tap + 0.0005 * ww) / 0.8 + 0.6 * kwh * mv + 0.4 * kwh * 3.6 * gas
+    assert _score("plastic-recycled-pellet-hdpe", "GLO") == pytest.approx(hdpe, rel=1e-6)
+    assert _score("plastic-recycled-pellet-pp", "GLO") == pytest.approx(hdpe, rel=1e-6)
+
+    def amount(act: str, use: str) -> float:
+        return sum(i["amount"] for i in acts[act]["inputs"] if i.get("use") == use)
+
+    btu = 0.000293071 / 0.45359237
+    # conversion: the DOE intensity splits 60 % electricity, 40 % gas heat
+    assert amount("plastic-blow-moulded-bottle-hdpe", "electricity") == pytest.approx(0.6 * 3081 * btu, rel=1e-3)
+    assert amount("plastic-blow-moulded-bottle-hdpe", "heat-natural-gas-furnace") == pytest.approx(0.4 * 3081 * btu * 3.6, rel=1e-3)
+    assert amount("polypropylene-film-biaxially-oriented", "polypropylene-granulate") == pytest.approx(1 / 0.95, rel=1e-3)
+    # EPS (BREF Table 4.14): 0.939 t styrene, 0.065 t pentane, 1.8 GJ per tonne
+    assert amount("polystyrene-expandable", "styrene-monomer") == pytest.approx(0.939)
+    assert amount("polystyrene-expandable", "heat-from-steam") + amount("polystyrene-expandable", "electricity") * 3.6 == pytest.approx(1.8, rel=1e-3)
+    # EVA (BREF Table 3.10): 1020 kg monomer and 1250 kWh per tonne
+    assert amount("ethylene-vinyl-acetate", "ethylene") + amount("ethylene-vinyl-acetate", "vinyl-acetate-atlas") == pytest.approx(1.02, rel=1e-4)
+    assert amount("ethylene-vinyl-acetate", "electricity") == pytest.approx(1.25)
+    # PBT: stoichiometry of PTA and butanediol over the 220.22 repeat unit
+    assert amount("polybutylene-terephthalate", "terephthalic-acid-atlas") == pytest.approx(166.13 / 220.22 * 1.01, rel=1e-4)
+    # flexible foam: the CO2 of 3.5 parts of water, fossil, per kg of foam
+    co2 = acts["polyurethane-flexible-foam"]["emissions"][0]["amount"]
+    assert co2 == pytest.approx(3.5 / 18.015 * 44.01 / (100 + 44 + 3.5 + 1.5 - 3.5 / 18.015 * 44.01), rel=1e-3)

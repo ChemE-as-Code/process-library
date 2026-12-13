@@ -47,8 +47,9 @@ crude steel and its two routes) is not additive.
 
 ## 2. Result
 
-951 candidates: **177 are Atlas products**, **198 have an open activity**,
-**576 are not covered** (all open activities are at `screening`, #1791). By category:
+<!-- coverage:counts:start -->
+951 candidates: **177 are Atlas products**, **240 have an open activity**,
+**534 are not covered** (all open activities are at `screening`, #1791). By category:
 
 | category | candidates | Atlas product | open activity | uncovered |
 |---|---:|---:|---:|---:|
@@ -65,12 +66,13 @@ crude steel and its two routes) is not additive.
 | industrial-gases | 23 | 9 | 1 | 13 |
 | metals | 91 | 1 | 29 | 61 |
 | paper-pulp | 24 | 1 | 0 | 23 |
-| plastics | 64 | 12 | 1 | 51 |
+| plastics | 64 | 12 | 43 | 9 |
 | steam-heat | 23 | 6 | 14 | 3 |
 | steel | 26 | 2 | 2 | 22 |
 | transport | 35 | 0 | 2 | 33 |
 | waste-treatment | 48 | 0 | 7 | 41 |
 | water | 20 | 3 | 8 | 9 |
+<!-- coverage:counts:end -->
 
 The two covered columns are not the same quality: an Atlas product is a gate-to-gate process dataset of a
 concept-level plant whose background is the open profile; an open activity is a Tier-0 or single-source
@@ -79,13 +81,14 @@ the batches.
 
 ### The 30 highest ranked uncovered products
 
+<!-- coverage:top30:start -->
 | rank | id | category | volume | kg CO2e per unit | relevance, Mt CO2e/a | batch |
 |---:|---|---|---:|---:|---:|---:|
 | 7 | `cattle-beef` | crops-food | 70 Mt/a | 60 | 4,200 | 8 |
-| 18 | `pig-iron` | metals | 1330 Mt/a | 1.9 | 2,527 | 5 |
-| 20 | `milk-cow` | crops-food | 930 Mt/a | 2.4 | 2,232 | 8 |
-| 21 | `rice-paddy` | crops-food | 790 Mt/a | 2.7 | 2,133 | 8 |
-| 22 | `rice-milled` | crops-food | 530 Mt/a | 3.5 | 1,855 | 8 |
+| 18 | `pig-iron` | metals | 1330 Mt/a | 1.9 | 2,530 | 5 |
+| 20 | `milk-cow` | crops-food | 930 Mt/a | 2.4 | 2,230 | 8 |
+| 21 | `rice-paddy` | crops-food | 790 Mt/a | 2.7 | 2,130 | 8 |
+| 22 | `rice-milled` | crops-food | 530 Mt/a | 3.5 | 1,860 | 8 |
 | 24 | `steel-hot-rolled-coil` | steel | 800 Mt/a | 2.2 | 1,760 | 5 |
 | 25 | `passenger-car-average` | transport | 10000 Gpkm/a | 0.17 | 1,700 | 2 |
 | 33 | `wheat` | crops-food | 800 Mt/a | 1.5 | 1,200 | 8 |
@@ -111,6 +114,11 @@ the batches.
 | 74 | `aluminium-extrusion` | metals | 25 Mt/a | 16.5 | 412 | 5 |
 | 77 | `passenger-air-long-haul` | transport | 4000 Gpkm/a | 0.1 | 400 | 2 |
 | 78 | `sheep-goat-meat` | crops-food | 16 Mt/a | 25 | 400 | 8 |
+<!-- coverage:top30:end -->
+
+The tables above are generated from `lci/open/coverage/candidates.yaml` by `scripts/open_coverage_report.py`
+(a batch updates the ranking and runs it; CI checks that they are current). The batches written so far are in
+section 8.
 
 Before batch 1 the top of the list was made of the energy carriers and the heat and steam of industry; with
 those covered (section 8), and after batch 6 the cement, concrete, glass and ceramics rows, it is pig iron and steel products, and the food commodities that
@@ -353,7 +361,9 @@ batches follow it. One worktree and branch per batch from `origin/main`, one PR 
    (`open-activity` or `atlas-product`), `covered_by` (a list: `["lci/open: <id>"]` or `["processes/<id>", ...]`) and
    `batch: null`, keeping the row on one line;
    correct a re-read volume or intensity that moves the product by more than a tier; leave skipped products
-   `uncovered` with their batch. Then update section 2's counts and add the batch to section 8 below: products
+   `uncovered` with their batch. Then run `scripts/open_coverage_report.py` (it rewrites section 2's counts and
+   top 30; `tests/test_open_coverage_report.py` checks them; after a merge conflict in those tables take either side
+   and run it again) and add the batch to section 8 below: products
    covered (new, Atlas, existing), skipped with reasons, results and outliers.
 
 ## 8. Batches written
@@ -463,3 +473,38 @@ biogenic credit), `glass-cullet-recycled` (0.044 against 0.15: cut-off, treatmen
 92 % gas), and `glass-fibre-continuous` (1.23 against 2.5, 2.03x: melting only, no sizing or winding). The glass wool
 and roofing membrane results are lower bounds (binder, polyester carrier not counted). Sanitaryware at 21.9 GJ per
 tonne is the BREF sector average including rejects and is 1.3 times the ranking figure.
+
+### Batch 7: plastics, polymers and conversion (2026-12-13)
+
+Of the 51 products of batch 7, **42 are new open activities** (43 activities with the helper `polyether-polyol`, which
+the foams and TPU consume), **0 were Atlas products** (the base polymers PE, PP, PS, PVC, PET, PA, PC are already
+Atlas processes and are inputs here, never duplicated) and **9 are skipped** (left `uncovered` with `batch: 7`):
+PTFE, PVDF, PPS, polyimide, PEEK, polysulfone and liquid crystal polymer (specialty polymers with no open energy or
+route figure and no Atlas monomer plant; the fluoropolymers need chlorodifluoromethane, the others multi-step
+aromatics), the PVC heat stabiliser and the nucleating additive (unspecified chemistry). The rubbers, UF, alkyd and
+liquid epoxy, phenol-formaldehyde and melamine-formaldehyde resins of the polymer family are rows of batch 3, written
+in parallel; the epoxy, phenolic and melamine activities here build their resin inline so that no activity is
+duplicated. The open database has 498 activities (455 before). Files: `lci/open/polymers.yaml` (29),
+`plastics-conversion.yaml` (14); 33 technosphere entries in `lci/mappings.yaml` (30 Atlas monomer and polymer plants
+with ids ending `-atlas`, so that no Atlas process exchange is relinked by its chemical slug, and 3 open activities).
+
+| group | activities | method and source |
+|---|---|---|
+| commodity and engineering polymers | ABS, SAN, EPS beads, EVA, PE wax, EVOH, PBT, PBAT, PLA, POM, PHA, thermoplastic starch, SBS, TPO | the library's monomer plants by stoichiometry or an ASSUMED recipe; polymerisation energy from the EU Polymers BREF (Tables 3.10, 3.11, 4.10, 4.12, 4.14, 7.3: EPS 1.8 GJ, GPPS 1.08, HIPS 1.48, EVA 1250 kWh per tonne, ESBR steam and power), else ASSUMED |
+| polyurethanes | polyether polyol, flexible foam (TDI), rigid foam (polymeric MDI, pentane), TPU | ASSUMED recipes, CO2 of the water-isocyanate reaction as fossil CO2, foaming energy DOE Table 3-2 |
+| resins | cured epoxy, unsaturated polyester, melamine laminate, phenolic moulding compound, silicone rubber | inline stoichiometry from BPA and epichlorohydrin, maleic and phthalic anhydride and glycol (BREF Table 6.6 energy), melamine from urea, novolac, chlorosilane |
+| plasticisers, additives | DINP, ATBC citrate, TBBPA, ATH, white masterbatch | stoichiometry from phthalic anhydride, butanol, bromine (HBr recycled), aluminium hydroxide, TiO2; ASSUMED energies |
+| conversion | injection moulding, blown film, bag, extruded profile, blow moulding, thermoforming, BOPP and PET film, PET fibre, PVC flooring | polymer plus the on-site energy per lb of resin of the US DOE bandwidth study (Table 3-2, public domain), split ASSUMED 60 % electricity, 40 % gas heat, with an ASSUMED yield |
+| recycled pellets | HDPE, LDPE, PP, PET | burden-free bales (cut-off, ADR 0056), ASSUMED sorting and washing energy, DOE sheet-extrusion energy; PET from the library's washed flake |
+
+The Plastics Europe eco-profiles and other licensed results were not used as values. Results (AR6 GWP100, kg CO2e per
+kg, open build for DE): ABS 2.44, SAN 2.34, EPS beads 2.16, EPS foam 2.68, EVA 2.54, PE wax 2.38, EVOH 4.38, PBT 1.77,
+PBAT 6.68, PLA 4.03, POM 1.35, PHA 5.87, starch 0.88, SBS 2.79, TPO 1.67; polyol 2.98, flexible foam 2.99, rigid foam
+2.76, TPU 2.55; epoxy 3.52, UP resin 2.70, melamine laminate 1.89, phenolic compound 0.83, silicone rubber 4.46; DINP
+1.81, ATBC 2.86, TBBPA 2.30, ATH 0.65, masterbatch 3.35; injection part 2.59, PE film 2.81, bag 2.95, profile 2.27,
+bottle 3.00, tray 3.07, BOPP 2.40, PET film 2.99, PET fibre 2.32, PVC flooring 1.30; recycled HDPE, LDPE, PP 0.51, PET
+0.61. Against the ranking's from-memory intensities (not a benchmark) six are off by more than a factor 2: PLA (4.0
+against 1.8: the ranking's value is probably a biogenic-credit figure), PBT (1.8 against 4.0), POM (1.35 against 4.0),
+phenolic compound (0.83 against 3.0: wood flour and the allocated phenol), TBBPA (2.3 against 5.0: HBr recycled) and PVC
+flooring (1.3 against 2.8: 40 % limestone filler). The energies of the conversion steps are US averages including base
+load, which makes the conversion of a kg of plastic 1 to 1.5 kg CO2e on a grid of 0.4 to 0.5 kg per kWh.
