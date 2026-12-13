@@ -401,7 +401,8 @@ refused); the default build does not change with anything below.
   `atlas: <chemical>[/<grade>]` (the Atlas market of the product at the entry's location, else
   GLO or RER, else its first producer: as `prefer_atlas` picks it), `dataset: {path, product}`
   (an explicit Atlas product, with an optional `content`, ADR 0043), `proxy: <id>` (an Atlas
-  proxy in the entry's unit) or `activity: <id>` (an open background activity, below). A unit
+  proxy in the entry's unit), `activity: <id>` (an open background activity, below) or `io: <id>`
+  (an input-output estimate, below). A unit
   proxy entry (`steam`, `natural-gas`, `wastewater`, ...) has none: its proxy's inputs resolve
   under the open profile. Today `ammonia`, `nitrogen` (their Atlas markets), `lorry` and `diesel` (open background activities) have one.
 - **Linked at build time, explicit targets only.** The target is the exchange's own link inside
@@ -526,6 +527,18 @@ refused); the default build does not change with anything below.
   markets' legs; `processes` lists the datasets' gaps. On a cycle of open activities a gap
   anywhere on it is a gap of every entry on it. `--strict` fails on them in this
   variant. CI builds it in the library job, report only.
+- **Input-output estimates** ([ADR 0062](../docs/adr/0062-an-input-output-backstop-for-the-open-background.md),
+  #1812). An open activity with an `input_output` block (`model`, `sector`, `sector_name`,
+  `region`, `currency` such as `USD2022`, and the `price` per unit that turns the model's factors
+  per currency unit into factors per unit) is a sector average, not a process. It has no `inputs`,
+  is always `screening`, has one location, and comes only from a model of `IO_MODELS` in
+  `scripts/build_lci.py` (today USEEIO, public domain). An entry names it with
+  `open: {io: <id>, chemical: <slug>}`, never with `activity:`. When the build has an Atlas
+  activity of `chemical`, the target is a gap until it is linked with `atlas:` or `dataset:`.
+  Every exchange linked to an estimate has an `atlas check` starting "input-output estimate, low
+  resolution". `datapackage.json` `background.input_output` lists the estimates and counts the
+  exchanges per consuming activity, and `index.json` has `input_output_exchanges`. The library
+  has no estimate yet.
 - **Install** with no background database, the biosphere only:
 
   ```python

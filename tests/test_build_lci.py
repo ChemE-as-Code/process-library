@@ -1272,6 +1272,93 @@ def test_open_background_files_and_targets_are_checked_in_every_build(library: P
     assert any(message in e for e in report.errors), report.errors
 
 
+IO_STEEL = {
+    "id": "steel-io", "name": "steel products, sector average (fixture input-output estimate)", "reference_product": "steel products, sector average",
+    "unit": "kilogram", "location": "US",
+    "input_output": {"model": "USEEIO v2.5", "sector": "331110", "sector_name": "iron and steel mills (fixture)", "region": "US", "currency": "USD2022",
+                     "price": {"value": 0.8, "source": "fixture: synthetic unit value"}},
+    "emissions": [{"flow": {"uuid": "349b29d1-3e58-4c66-98b9-9d1a076efd2e", "name": "Carbon dioxide, fossil", "categories": ["air"], "unit": "kilogram"},
+                   "amount": 1.6, "source": "fixture: 2.0 kg per USD x 0.8 USD per kg"}],
+    "data_quality": {"status": "screening", "sources": [{"citation": "fixture, synthetic", "licence": "public-domain"}], "reference_year": 2022, "geography": "fixture: US"},
+    "source": "fixture: an input-output estimate",
+}
+
+
+def _io_library(library: Path, target: dict | None = None, entry: str = "steel-sections") -> None:
+    """The open fixture library with the input-output estimate IO_STEEL in lci/open/ and *entry*
+    linked to it (``open: {io: steel-io}``, or *target*)."""
+    _open_library(library)
+    _edit_yaml(library / "lci" / "open" / "fixture.yaml", lambda o: o["activities"].append(json.loads(json.dumps(IO_STEEL))))
+    _edit_yaml(library / "lci" / "mappings.yaml", lambda m: m["technosphere"][entry].update(open=target or {"io": "steel-io", "source": "fixture: no process covers it"}))
+
+
+def test_an_input_output_estimate_is_linked_labelled_and_counted(library: Path, tmp_path: Path) -> None:
+    """ADR 0062: an `io:` target links its estimate inside the open database like an open
+    activity, but every exchange linked to it says it is a low-resolution sector average, the
+    estimate's metadata says which model, sector and price, and datapackage.json and index.json
+    count the exchanges apart from the process data."""
+    _io_library(library)
+    report = _build_open(library, tmp_path / "out")
+    assert report.errors == [] and report.open_gaps == 0
+    lci = tmp_path / "out" / "lci"
+    found = _activities(lci / f"{OPEN}.xlsx")
+    steel = _exchange(found[H2], "construction:steel")
+    assert (steel["atlas code"], steel["atlas link"], steel["database"], steel["location"]) == ("open:steel-io", "open", OPEN, "US")
+    assert steel["atlas check"].startswith(build_lci.IO_LABEL) and "USEEIO v2.5 sector 331110" in steel["atlas check"]
+    estimate = found["open:steel-io"]
+    assert "Input-output estimate, low resolution" in estimate["meta"]["comment"] and "0.8 USD2022 per kilogram" in estimate["meta"]["comment"]
+    assert [e["type"] for e in estimate["exchanges"]] == ["production", "biosphere"]
+    package = _json(lci / "datapackage.json")
+    io = package["background"]["input_output"]
+    # the plant is allocated to H2 and O2, each activity with its share of the steel
+    assert io["exchanges"] == 2 and io["by_activity"] == {H2: 1, H2.replace("product:H2", "product:O2"): 1}
+    assert [e["code"] for e in io["estimates"]] == ["open:steel-io"] and io["estimates"][0]["sector"] == "331110"
+    assert _json(lci / "index.json")["input_output_exchanges"] == 2
+    # the default build ignores open targets and estimates alike
+    assert _build(library, tmp_path / "default").errors == []
+    assert "input_output_exchanges" not in _json(tmp_path / "default" / "lci" / "index.json")
+
+
+def test_a_process_dataset_wins_over_an_input_output_estimate(library: Path, tmp_path: Path) -> None:
+    """ADR 0062: an `io:` target whose `chemical` an Atlas activity of the build makes is a gap
+    until the curator links that activity: the estimate is never taken where a process exists."""
+    _io_library(library, {"io": "steel-io", "chemical": "hydrogen", "source": "fixture"}, entry="hydrogen")
+    report = _build_open(library, tmp_path / "out")
+    assert report.errors == [] and report.open_gaps == 1
+    [gap] = report.gaps
+    assert gap["key"] == "feed:hydrogen" and "a process dataset always wins over an input-output estimate" in gap["reason"]
+
+
+def _io_change(change):
+    def apply(m: dict, o: dict) -> None:
+        o["activities"].append(json.loads(json.dumps(IO_STEEL)))
+        m["technosphere"]["steel-sections"]["open"] = {"io": "steel-io", "source": "fixture"}
+        change(m, o)
+    return apply
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        # only a model whose licence ADR 0062 accepts; a share-alike or non-commercial one is refused
+        (lambda m, o: o["activities"][-1]["input_output"].update(model="EXIOBASE 3.8.2"), "input-output model 'EXIOBASE 3.8.2' is not one ADR 0062 accepts"),
+        (lambda m, o: o["activities"][-1]["input_output"].update(model="USEEIOX"), "input-output model 'USEEIOX' is not one"),
+        # an estimate is a cradle-to-gate total: no inputs (they would count the chain twice), and screening only
+        (lambda m, o: o["activities"][-1].update(inputs=[{"use": "water", "amount": 1.0, "source": "x" * 3}]), "should not be valid under {'required': ['inputs']}"),
+        (lambda m, o: o["activities"][-1]["data_quality"].update(status="sourced"), "'screening' was expected"),
+        (lambda m, o: o["activities"][-1]["input_output"].update(currency="USD"), "does not match"),
+        # the mappings say which link is an estimate: io: names an estimate, activity: never does
+        (lambda m, o: m["technosphere"]["steel-sections"].update(open={"activity": "steel-io", "source": "fixture"}), "steel-io is an input-output estimate: name it with `io:`"),
+        (lambda m, o: m["technosphere"]["steel-sections"].update(open={"io": "steel", "source": "fixture"}), "io: steel has no input_output block"),
+        (lambda m, o: m["technosphere"]["steel-sections"]["open"].update(chemical="hydrogenn"), "chemical: 'hydrogenn' is not a chemical"),
+        (lambda m, o: m["technosphere"]["steel-sections"]["open"].update(fallback="GLO"), "technosphere/steel-sections/open"),
+        (lambda m, o: m["technosphere"]["electricity"].update(open={"io": "steel-io", "source": "fixture"}), "the entry follows the site, but"),
+    ],
+)
+def test_input_output_estimates_and_targets_are_checked_in_every_build(library: Path, tmp_path: Path, change, message: str) -> None:
+    test_open_background_files_and_targets_are_checked_in_every_build(library, tmp_path, _io_change(change), message)
+
+
 def test_library_mappings_open_targets_resolve() -> None:
     """The library's own `open:` targets load and name what exists: an open activity of lci/open/,
     a chemical and grade of the registry, a product of a library dataset (the default build checks
