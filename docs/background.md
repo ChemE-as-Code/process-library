@@ -85,8 +85,8 @@ dependency.
 | | `platinum`, `rhodium` | market for platinum / rhodium | GLO | Nuss and Eckelman (2014), primary and secondary mix | #1757 |
 | | `limestone` | market for limestone, crushed, washed | RoW | Tier-0 quarry | #1757 |
 | | `concrete` | market for concrete, normal strength | RoW | C25/30 from cement and aggregate | #1757 |
-| electricity | `electricity`, `electricity-high-voltage` | market for electricity, medium / high voltage | site | grid mix of the site's country, 30 countries, EU and GLO; others take GLO | #1758 |
-| fuels and heat | `natural-gas-m3` | market for natural gas, high pressure | site | gas supply of the site's country, 30 countries, EU and GLO; others take GLO | #1759 |
+| electricity | `electricity`, `electricity-high-voltage` | market for electricity, medium / high voltage | site | grid mix of the site's country, 30 countries, EU and GLO; others take their region's (an EU member state the EU's), else GLO (ADR 0059) | #1758 |
+| fuels and heat | `natural-gas-m3` | market for natural gas, high pressure | site | gas supply of the site's country, 30 countries, EU and GLO; others take their region's, else GLO (ADR 0059) | #1759 |
 | | `heat-natural-gas-furnace` | market for heat, district or industrial, natural gas | Europe without Switzerland | gas furnace heat (UK conversion factors, efficiency ASSUMED) | #1759 |
 | | `heat-from-steam` | market for heat, from steam, in chemical industry | site (open target only; the licensed activity stays RER) | steam market of the site's country: gas boiler, coal, fuel oil and wood boilers by the fuel mix of industrial heat, 49 locations, GLO fallback (ADR 0058) | #1750 |
 | | `coke-mj` | market for coke | GLO | Tier-0 by-product coke oven (EU iron and steel BREF) | #1759 |
@@ -200,8 +200,9 @@ distribution losses up to the voltage level (open national statistics).
   generation shares for 30 countries, the EU and `GLO`, climate change only; combustion factors
   from the IPCC 2006 guidelines and upstream and non-fossil life-cycle medians from AR5 WGIII
   Annex III as cited single facts; losses from Eurostat (EU) and the US EIA (all others); net
-  imports ignored, their share stated per country. A country without a version takes `GLO`
-  until the region hierarchy of #1752 exists.
+  imports ignored, their share stated per country. A country without a version takes the version of
+  its first region up the hierarchy of `lci/regions.yaml` that has one (an EU member state the EU
+  mix), else `GLO` (ADR 0059).
 
 ### 3.4 Fuels, heat and steam (#1759, #1750)
 
@@ -342,8 +343,8 @@ mapping check the same way).
 | tracker: provider profiles and comparison | #1755 | open; the profile is built (ADR 0052), the comparison waits for a licence holder |
 | chemicals and materials | #1756 | done: every entry has an Atlas or Tier-0 target |
 | metals and minerals | #1757 | done: Nuss and Eckelman metals, steel, minerals |
-| grid electricity per country | #1758 | done for phase 1 (30 countries, EU, GLO); fallback by region with #1752 |
-| natural gas, heat, steam and coke | #1759 | done: gas per country, coke, furnace heat, steam per country (#1750, open profile) |
+| grid electricity per country | #1758 | done for phase 1 (30 countries, EU, GLO); fallback up the region hierarchy (ADR 0059) |
+| natural gas, heat, steam and coke | #1759 | done: gas per country, coke, furnace heat, steam per country (#1750, open profile); fallback up the region hierarchy (ADR 0059) |
 | water and waste | #1760 | done |
 | freight transport | #1761 | done: lorry and bulk sea freight; other modes as markets need them |
 | completeness check in CI | #1789 | open: report only, strict to follow |

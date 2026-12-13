@@ -215,13 +215,16 @@ def test_a_region_is_never_given_another_regions_route_shares() -> None:
     assert mk.choose([de, glo], "hydrogen", None, "FR")[0] is glo
 
 
-def test_a_world_region_market_is_chosen_only_by_its_own_code() -> None:
-    """RAS, RAF, ... have no country list before #1752: a consumer in JP never gets the RAS mix;
-    it falls back to GLO as before. A consumer located in RAS takes it."""
+def test_a_country_falls_back_to_its_world_region_market() -> None:
+    """ADR 0059: a consumer in JP takes the RAS mix before GLO (JP -> RAS -> GLO); one in SA the
+    RAS mix through RME; one in BR, outside Asia, takes GLO, and with no GLO market none (RAS
+    holds route shares, so it is no market for every region)."""
     ras = mk.Market("m", _mix(region="RAS", statistic={"basis": "production", "year": 2024, "area": "fixture: the countries of Asia in the table"}), "hydrogen", None)
     glo = mk.Market("m", _mix(region="GLO"), "hydrogen", None)
-    assert mk.choose([ras, glo], "hydrogen", None, "JP")[0] is glo
-    assert mk.choose([ras], "hydrogen", None, "JP")[0] is None
+    assert mk.choose([ras, glo], "hydrogen", None, "JP")[0] is ras
+    assert mk.choose([ras], "hydrogen", None, "SA")[0] is ras
+    assert mk.choose([ras, glo], "hydrogen", None, "BR")[0] is glo
+    assert mk.choose([ras], "hydrogen", None, "BR")[0] is None
     assert mk.choose([ras, glo], "hydrogen", None, "RAS")[0] is ras
 
 

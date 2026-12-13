@@ -614,7 +614,9 @@ def test_open_variant_installs_without_a_background_and_follows_the_site(project
     assert _score(ammonia, db) == pytest.approx(expected(0.4)[1], rel=1e-6)
 
     result = install(out / "lci", location="FR", overwrite=True, flows="biosphere3")
-    assert result.ok and result.warnings == ["open:grid-electricity-mv has no version for the site location FR: its fallback GLO is used (open background, ADR 0052)"]
+    assert result.ok and result.warnings == [
+        "open:grid-electricity-mv has no version for the site location FR: GLO is used (none for FR -> EU -> RER: the world (GLO); open background ADR 0052, region hierarchy ADR 0059)"
+    ]
     assert _score(h2, db) == pytest.approx(expected(0.5)[0], rel=1e-6)
     assert _score(ammonia, db) == pytest.approx(expected(0.5)[1], rel=1e-6)
 
@@ -749,3 +751,184 @@ def test_open_variant_links_biosphere3_on_request_and_the_ar6_method_agrees(tmp_
     assert build_lci.build(library, tmp_path / "default", "fxb", commit="fixture").errors == []
     with pytest.raises(ValueError, match="names biosphere3 flows"):
         install(tmp_path / "default" / "lci", background="x", flows="open")
+
+
+# --- a market route without an Atlas process (ADR 0047, ADR 0059) --------------------------------
+
+ROUTE_MARKET = """\
+schema: cheme-as-code/markets/v1
+markets:
+  - product: hydrogen
+    region: GLO
+    layer: production-mix
+    consumption: {equals_production: true, reason: "fixture: a world market"}
+    statistic: {basis: production, year: 2025}
+    suppliers:
+      - process: fixture-electrolysis
+        technology: electrolysis
+        share: {value: 0.75, status: cited, source: "fixture: a synthetic statistic", url: "https://example.org/fixture-statistic", locator: "table 1", accessed: "2026-12-12"}
+      - technology: coal-gasification
+        gap: "fixture: no Atlas process of the route"
+        share: {value: 0.25, status: cited, source: "fixture: a synthetic statistic", url: "https://example.org/fixture-statistic", locator: "table 1", accessed: "2026-12-12"}
+    distribution:
+      - {mode: pipeline, distance: {value: 0, unit: km, status: assumed, source: "fixture: on site"}}
+"""
+
+
+def test_a_market_route_without_an_atlas_process_takes_its_stand_in_or_is_left_out(project, tmp_path: Path) -> None:
+    """The default variant links the route to the build's stand-in, the product's background market
+    (an estimate); the open variant, whose profile counts the route a gap of the market, installs
+    with the route left out (a cut-off, not renormalised). Either way the workbook installs."""
+    from test_build_lci import _open_library
+
+    library = tmp_path / "library"
+    shutil.copytree(FIXTURES / "library", library)
+    (library / "markets" / "hydrogen.yaml").write_text(ROUTE_MARKET, encoding="utf-8")
+    share = 41.7 / (41.7 + 333.6)  # mass allocation
+    h2 = share / 41.7 * (375.3 * 0.001 + 2293.5 * 0.4 + 0.25 * 0.5 + 0.5 * 2.0)
+
+    assert build_lci.build(library, tmp_path / "default", "fxr", commit="fixture").errors == []
+    _stub_background("stub-fixture", project, FIXTURE_STUB)
+    _drop("cheme-as-code-atlas-fxr")
+    result = install(tmp_path / "default" / "lci", background="stub-fixture")
+    assert result.ok, result.summary()
+    assert result.route_gaps == [] and result.route_stand_ins == [
+        "market for hydrogen | Hydrogen: route:coal-gasification (0.25 kilogram) <- market for hydrogen, gaseous | hydrogen, gaseous [GLO]"
+    ]
+    assert "1 linked to the build's background stand-in" in result.summary()
+    assert _score("market:hydrogen:GLO", "cheme-as-code-atlas-fxr") == pytest.approx(0.75 * h2 + 0.25 * 10.0, rel=1e-6)
+
+    _open_library(library)
+    assert build_lci.build(library, tmp_path / "open", "fxr", commit="fixture", background="open").errors == []
+    db = "cheme-as-code-atlas-fxr-open"
+    _drop(db)
+    result = install(tmp_path / "open" / "lci", location="DE")
+    assert result.ok, result.summary()
+    assert result.route_stand_ins == [] and result.route_gaps == [
+        "market for hydrogen | Hydrogen: route:coal-gasification (0.25 kilogram): unlinked, no Atlas process of the route coal-gasification: fixture: no Atlas process of the route"
+    ]
+    assert "1 left out (a cut-off" in result.summary()
+    h2_open = share / 41.7 * (375.3 * 0.001 * 0.4 + 2293.5 * 0.4 + 0.25 * 0.5 * 0.4 + 0.5 * 2.0)  # the open fixture's water and wastewater
+    assert _score("market:hydrogen:GLO", db) == pytest.approx(0.75 * h2_open, rel=1e-6)
+
+    from cheme_as_code_lci import install_multifunctional  # the unallocated form, the same way
+
+    _drop(f"{db}-multifunctional")
+    unallocated = install_multifunctional(tmp_path / "open" / "lci", location="DE")
+    assert unallocated.ok and len(unallocated.route_gaps) == 1, unallocated.summary()
+
+
+def test_the_summary_of_a_large_chain_is_bounded(project) -> None:
+    """A whole library has millions of supply-chain paths: chains() stops at its limit and the
+    summary gives one line per top activity instead of every path (it ran out of memory before)."""
+    from cheme_as_code_lci.install import CHAIN_LINES, AtlasLink, InstallReport
+
+    report = InstallReport("db", "", "", "biosphere3", "GLO", True, True)
+    # 20 layers of 3 activities, each taking all 3 of the layer below: 3**20 paths from each top
+    for layer in range(20):
+        for a in range(3):
+            for b in range(3):
+                report.atlas_links.append(AtlasLink(f"L{layer}A{a}", f"{layer}:{a}", "feed:X", f"L{layer + 1}A{b}", f"{layer + 1}:{b}", "plant", ""))
+    assert len(report.chains(limit=50)) == 50
+    assert report.chain_summary() == [{"activity": f"L0A{a}", "code": f"0:{a}", "inputs": 3, "reached": 60, "levels": 20} for a in range(3)]
+    summary = report.summary()
+    assert f"more than {CHAIN_LINES} paths" in summary and "L0A1: 3 inputs, reaches 60, 20 levels" in summary
+
+
+# --- regional supply chains (#1752, ADR 0059) --------------------------------------------------
+
+
+def test_a_chain_installed_for_a_region_links_its_markets_and_reports_each_fallback(project, tmp_path: Path) -> None:
+    """The acceptance test of #1752 on the fixture chain (test_regions.chain_library): nitric acid
+    <- ammonia (markets of CN and GLO) <- hydrogen (markets of RAS and GLO) <- the electrolyser,
+    and hydrogen pinned to the electrolyser. Installed for CN, the ammonia links CN's market, the
+    ammonia plant's hydrogen falls back to RAS (CN's region), and the pinned hydrogen yields to
+    that RAS market ("pin yielded to market"); each link names the region requested and used.
+    Without a location the build's links stay, pin included; installed for DE all fall back to
+    GLO. A pin its override fixes (regional.fixed) keeps its plant in every region."""
+    from test_regions import H2, NH3, NITRIC, chain_library
+
+    co2 = project
+    library = chain_library(tmp_path)
+    out = tmp_path / "out"
+    assert build_lci.build(library, out, "fxr", commit="fixture").errors == []
+    stub = {**FIXTURE_STUB, ("market for electricity, medium voltage", "electricity, medium voltage", "kilowatt hour", "CN"): (0.6, 1),
+            ("market for ammonia, anhydrous, liquid", "ammonia, anhydrous, liquid", "kilogram", "GLO"): (2.0, 1)}
+    _stub_background("stub-regional", co2, stub)
+    db = "cheme-as-code-atlas-fxr"
+    _drop(db)
+
+    result = install(out / "lci", background="stub-regional", location="CN")
+    assert result.ok, result.summary()
+    links = {(l.consumer_code, l.key): l for l in result.atlas_links}
+    ammonia, hydrogen, pinned = links[(NITRIC, "feed:ammonia")], links[(NH3, "feed:hydrogen")], links[(NITRIC, "feed:hydrogen")]
+    assert (ammonia.provider_code, ammonia.requested, ammonia.used, ammonia.fallback, ammonia.regional) == ("market:ammonia:CN", "CN", "CN", "", "regional")
+    assert (hydrogen.provider_code, hydrogen.used, hydrogen.fallback, hydrogen.regional) == ("market:hydrogen:RAS", "RAS", "none for CN: its region RAS", "fallback")
+    assert (pinned.provider_code, pinned.kind, pinned.regional, pinned.note) == ("market:hydrogen:RAS", "market", "fallback", f"pin yielded to market (pinned to {H2})")
+    # the database: the nitric acid takes CN's ammonia market and RAS hydrogen; the ammonia plant takes RAS hydrogen
+    node = bd.get_node(database=db, code=NITRIC)
+    assert {e.input["code"] for e in node.technosphere()} >= {"market:ammonia:CN", "market:hydrogen:RAS"}
+    assert "market:hydrogen:RAS" in {e.input["code"] for e in bd.get_node(database=db, code=NH3).technosphere()}
+    # the chain-level check of the nitric acid: its inputs, and everything the Atlas supplies it, down the chain
+    chain = result.regional(NITRIC)
+    assert (chain["inputs"], chain["regional"], chain["fallback"], chain["plant"]) == (3, 1, 2, 0)
+    assert chain["share_regional"] == pytest.approx(1 / 3) and chain["location"] == "CN"
+    assert "Fixture: ammonia synthesis (manifest only) | Ammonia <- market for hydrogen | Hydrogen (feed:hydrogen): CN -> RAS: none for CN: its region RAS" in chain["fallbacks"]
+    assert chain["yielded"] == [f"Fixture: nitric acid (manifest only) | Nitric acid (feed:hydrogen): pin yielded to market (pinned to {H2}), now market:hydrogen:RAS"]
+    assert chain["bypassed"] == []
+    summary = result.summary()
+    assert "every Atlas input installed for CN" in summary and "FALLBACK: none for CN: its region RAS" in summary and "pin yielded to market" in summary
+
+    # without a location: the build's links (each activity at its own location, GLO here); the pin stays
+    result = install(out / "lci", background="stub-regional", overwrite=True)
+    assert result.ok and not result.relocated
+    links = {(l.consumer_code, l.key): l for l in result.atlas_links}
+    assert (links[(NITRIC, "feed:ammonia")].provider_code, links[(NITRIC, "feed:ammonia")].regional) == ("market:ammonia:GLO", "regional")
+    assert (links[(NITRIC, "feed:hydrogen")].provider_code, links[(NITRIC, "feed:hydrogen")].kind) == (H2, "pinned")
+    assert "the build links" in result.summary()
+
+    # installed for DE: no market of DE, EU or RER: all three fall back to GLO, with their reasons
+    result = install(out / "lci", background="stub-regional", location="DE", overwrite=True)
+    assert result.ok
+    chain = result.regional(NITRIC)
+    assert (chain["regional"], chain["fallback"], chain["plant"]) == (0, 3, 0)
+    assert all(text.endswith("none for DE -> EU -> RER: the world (GLO)") for text in chain["fallbacks"])
+
+    # the unallocated form relocates the same way
+    from cheme_as_code_lci import install_multifunctional
+
+    _drop(f"{db}-multifunctional")
+    unallocated = install_multifunctional(out / "lci", background="stub-regional", location="CN")
+    assert unallocated.ok, unallocated.summary()
+    links = {(l.key, l.provider_code) for l in unallocated.atlas_links if l.regional}
+    assert {("feed:ammonia", "market:ammonia:CN"), ("feed:hydrogen", "market:hydrogen:RAS")} <= links
+    assert H2 not in {code for _, code in links} and unallocated.regional()["fallback"] == 2
+
+    # a pin fixed by its override (regional.fixed, a technical reason) keeps its plant in every region
+    mappings = library / "lci" / "mappings.yaml"
+    data = yaml.safe_load(mappings.read_text(encoding="utf-8"))
+    data["exchanges"] = {"fixture-nitric/feed:hydrogen": {"regional": {"fixed": "fixture: the electrolyser's 30 bar hydrogen, a grade the market does not deliver"}, "source": "fixture"}}
+    mappings.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    assert build_lci.build(library, out, "fxr", commit="fixture").errors == []
+    result = install(out / "lci", background="stub-regional", location="CN", overwrite=True)
+    pinned = next(l for l in result.atlas_links if (l.consumer_code, l.key) == (NITRIC, "feed:hydrogen"))
+    assert (pinned.provider_code, pinned.kind, pinned.regional) == (H2, "pinned", "plant")
+    assert pinned.note == "pin fixed in every region: fixture: the electrolyser's 30 bar hydrogen, a grade the market does not deliver"
+    assert result.regional(NITRIC)["bypassed"][0].endswith("not taken: market:hydrogen:RAS (pin fixed in every region: fixture: the electrolyser's 30 bar hydrogen, a grade the market does not deliver)")
+
+
+def test_a_site_input_the_background_lacks_falls_back_up_the_hierarchy(project, tmp_path: Path) -> None:
+    """Grid electricity follows the site; a background without the site's country takes the
+    first region up the hierarchy that it has (ADR 0059), with a warning; with none it stays
+    unlinked and nothing is written, as before."""
+    co2 = project
+    out = tmp_path / "out"
+    assert build_lci.build(FIXTURES / "library", out, "fxs").errors == []
+    stub = {**FIXTURE_STUB, ("market for electricity, medium voltage", "electricity, medium voltage", "kilowatt hour", "RER"): (0.3, 1)}
+    _stub_background("stub-sites", co2, stub)
+    _drop("cheme-as-code-atlas-fxs")
+    result = install(out / "lci", background="stub-sites", location="FR")
+    assert result.ok, result.summary()
+    assert "stub-sites: market for electricity, medium voltage has no activity for the site location FR: RER is used (none for FR -> EU: its region RER; region hierarchy, ADR 0059)" in result.warnings
+    result = install(out / "lci", background="stub-sites", location="CN", overwrite=True)
+    assert not result.written and {u["location"] for u in result.unlinked} == {"CN"}

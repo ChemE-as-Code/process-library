@@ -16,12 +16,12 @@ follow the region, while the foreground of a process stays one design.
 
 | driver | example | today | planned |
 |---|---|---|---|
-| grid electricity | coal-heavy versus hydro-heavy grids | **follows the site**: `install(location=...)`; in the open variant, the open grid mix of the site's country (30 countries, EU, `GLO`; [Background](background.md), 3.3) | fallback by region instead of `GLO` (#1752) |
-| natural gas supply | upstream methane emissions per supplying region | **follows the site** (background); in the open variant, the open gas supply of the site's country (30 countries, EU, `GLO`; [Background](background.md), 3.4) | fallback by region instead of `GLO` (#1752) |
+| grid electricity | coal-heavy versus hydro-heavy grids | **follows the site**: `install(location=...)`; in the open variant, the open grid mix of the site's country (30 countries, EU, `GLO`; [Background](background.md), 3.3); a country without one takes its region's, up the hierarchy (section 4) | |
+| natural gas supply | upstream methane emissions per supplying region | **follows the site** (background); in the open variant, the open gas supply of the site's country (30 countries, EU, `GLO`; [Background](background.md), 3.4); fallback up the hierarchy | |
 | steam and heat | coal-fired versus gas-fired industrial steam | open variant: **follows the site** (per-country fuel mix, 49 locations, `GLO`, ADR 0058); default build: fixed to `RER` | default build per country (not planned, section 3) |
 | route mix of a product | coal-based versus gas-based methanol | **production mixes with route shares** from open statistics, per region (section 5, ADR 0047); the suppliers are the Atlas designs as built | more products and regions (#1751) |
 | origin of the inputs | imports of a feedstock from other regions | production taken as consumption | consumption mixes, section 6 (#1753) |
-| regional supply chains | a plant in one country buying that country's intermediates | markets of a few countries, `RER` and `GLO`, chosen for the consumer dataset's location at build time | region hierarchy and regional markets, sections 4 and 7 (#1752) |
+| regional supply chains | a plant in one country buying that country's intermediates | **follows the install location**: `install(location=...)` links every Atlas input to the market of that location along the region hierarchy, down the chain, and reports each fallback (sections 4 and 7, ADR 0059) | more regional markets (#1751) |
 | plant performance | older or smaller plants, other efficiencies | one design case per process | design cases and deployments (outside this page) |
 
 The first two rows cost the library almost nothing: they are links to datasets of the site's
@@ -37,13 +37,17 @@ country; otherwise the exchange does not link and `install()` refuses to write t
 (nothing is dropped silently, [LCI export](lci.md)).
 
 What follows the site today: grid electricity (medium and high voltage) and natural gas at high
-pressure. What does not: steam and heat (`heat-from-steam` and the furnace heat entry have fixed
-locations), transport, and every input that another Atlas process makes (those link to Atlas
-markets chosen at build time for the consumer dataset's own location, else `GLO`, else `RER`, not for the install location).
+pressure, each falling back up the region hierarchy where the background has no activity of the
+site's country (section 4), and every input that another Atlas process makes: with a location,
+`install` links it to the market of that location along the hierarchy (section 7). What does
+not: steam and heat (`heat-from-steam` and the furnace heat entry have fixed locations) and
+transport. Without a location the Atlas inputs keep the markets the build chose for each
+dataset's own location.
 
 A regional result today is therefore "this design, at a plant in country X, with country X's
-grid and gas, and European steam and supply chains". The install report states the location
-used; this page's sections 3 to 7 remove the remaining fixed parts.
+grid and gas, the markets of X (or of its regions) for its Atlas inputs, every plant of the
+chain at X's site, and European steam". The install report states the location used and every
+fallback; sections 3 and 8 remove the remaining fixed parts.
 
 ## 3. Steam and heat follow the site
 
@@ -87,25 +91,46 @@ recorded with the implementation.
 
 ## 4. Region hierarchy
 
-*Planned (#1752).* Every regional link resolves through one hierarchy:
+*Today (#1752, [ADR 0059](adr/0059-regional-supply-chains-through-one-region-hierarchy.md)).*
+Every regional link resolves through one hierarchy, `lci/regions.yaml`:
 
-    country (ISO 3166-1 alpha-2)  ->  world region  ->  GLO
+    country (ISO 3166-1 alpha-2)  ->  region (-> its parent region)  ->  GLO
 
-The world regions follow common LCI practice (for example `RER` for Europe, `RNA` for North
-America, `RAS` for Asia, `RLA` for Latin America, `RAF` for Africa, `RME` for the Middle East);
-the exact list, and which country belongs where, is a data file of the library with its source.
-Today the markets schema allows ISO 3166-1 alpha-2 codes, `GLO`, `RoW` and the world regions
-`RER`, `RNA`, `RLA`, `RAS`, `RME`, `RAF` and `OCE` (Oceania), so that a statistic of a world
-region can be filed ([ADR 0047](adr/0047-production-mixes-from-open-route-statistics.md)); each
-such market states its countries in `statistic.area`. The country membership and the fallback
-from a country to its world region come with #1752; until then a world-region market is chosen
-only by a consumer located in that code, and a country falls back to `GLO`, then `RER`, as before.
+| region | name | basis (UN M49, open) | parent |
+|---|---|---|---|
+| `RER` | Europe | M49 150 Europe, without the EU member states | `GLO` |
+| `EU` | European Union | the 27 member states (EU's list; Cyprus included, though M49 places it in Western Asia) | `RER` |
+| `RAS` | Asia | M49 142 Asia, without Western Asia and Iran; Taiwan (not in M49) | `GLO` |
+| `RME` | Middle East | M49 145 Western Asia, and Iran (M49 Southern Asia; the maintainer's departure); Egypt stays in `RAF` | `RAS` |
+| `RAF` | Africa | M49 002 Africa | `GLO` |
+| `RNA` | North America | M49 021 Northern America | `GLO` |
+| `RLA` | Latin America and the Caribbean | M49 419 | `GLO` |
+| `OCE` | Oceania | M49 009 Oceania | `GLO` |
+
+So `FR -> EU -> RER -> GLO`, `SA -> RME -> RAS -> GLO`, `CN -> RAS -> GLO`; a subdivision takes
+its country (`CA-BC -> CA -> RNA -> GLO`), and an unknown code goes to `GLO`. The file is read by
+`scripts/regions.py`, which checks that a country is in one region only and that every chain ends
+at `GLO`; the build writes the tree into the workbook (`atlas regions`) for the installer. A
+market's region must be a country or region of the file, or `RoW`. A market statistic of a world
+region still states the countries it covers in `statistic.area`
+([ADR 0047](adr/0047-production-mixes-from-open-route-statistics.md)): a statistic's grouping
+rarely matches the file's.
 
 **Fallback rule.** A link asks for the most specific region (the site's country). If no target
-exists there, it tries the parent region, then `GLO`. Every fallback is written into the install
-report and `datapackage.json` (region requested, region used, reason); a link never falls back
-silently. `RoW` is used only where a background names it, never as a target of the Atlas's own
-markets.
+exists there, it tries the parent regions, then `GLO`:
+
+- an Atlas input's market: the chain, then `RER` (the last fallback, outside the hierarchy, kept
+  from before #1752), then the product's only market when it weights the Atlas's own producers,
+  else the plant gate;
+- an open background activity that follows the site (grid electricity, natural gas): its version
+  at the first region of the chain that has one, else its stated `fallback`;
+- a background activity that follows the site: the first region up the chain at which the
+  background has the activity; with none the exchange is reported unlinked, as before;
+- the site steam market (section 3) is to use the same rule.
+
+Every fallback is written into the install report and `datapackage.json` (region requested,
+region used, reason); a link never falls back silently. `RoW` is used only where a background
+names it, never as a target of the Atlas's own markets.
 
 ## 5. Production mixes per region
 
@@ -146,9 +171,9 @@ products and regions, with completeness rules set in its own ADR; deployment fil
 summed into shares.
 
 **Regions without data.** A region gets a production mix only where a statistic gives its route
-shares; it is never given another region's. A consumer in a region without one falls back as
-today (`GLO`, else `RER`, else the only market unless it holds another country's route shares;
-section 4 and #1752 add the parent region and record each fallback).
+shares; it is never given another region's. A consumer in a region without one falls back up the
+hierarchy (its regions, `GLO`, then `RER`, else the only market unless it holds another country's
+route shares; section 4), and the report records each fallback.
 
 ## 6. Consumption mixes
 
@@ -178,18 +203,49 @@ leg by mode and distance. A domestic share links to the region's own production 
 
 ## 7. Regional supply chains
 
-*Planned (#1752).* With production mixes and markets per region, a chain can stay in its region:
-a plant installed for country X links its Atlas inputs to the markets of X (or of X's parent
-region, section 4), and those markets' suppliers are plants installed for their own regions. The
-build resolves the chain to its end and reports:
+*Today (#1752, [ADR 0059](adr/0059-regional-supply-chains-through-one-region-hierarchy.md)).*
+`install(location="CN")` installs the whole database for one region:
 
-- per link, the region requested and the region used;
-- per dataset, the share of its Atlas inputs that are regional, and the share that fell back;
+- every site input takes CN (grid electricity, natural gas; section 2);
+- every Atlas input takes the market of CN, else of the first region up the hierarchy that has
+  one (section 4), else the plant gate. The build names, per input, the regional markets of its
+  product (`atlas markets`); the installer picks among them;
+- every plant in the database is installed with CN's site inputs, so a market's suppliers, their
+  Atlas inputs and those inputs' markets are CN's too: the chain stays in the region all the way
+  down. With one generic plant per product, "the regional market" of a single-route product is
+  that plant with the region's grid and gas; a production mix adds the region's route shares
+  (section 5). A fallback therefore changes the route mix and the delivery of one input, never the
+  site inputs of the plants behind it;
+- an input pinned to a plant (`link.dataset`) yields to the market of its product on CN's
+  chain where one exists ("pin yielded to market" in the report); only a pin whose override
+  states a technical reason, `regional: {fixed: "<reason>"}` (a grade the market does not
+  deliver, an integrated site's own stream, a route that defines the product), keeps its plant
+  in every region. Without a location every pin stays;
+- a plant's exported electricity or steam (iron-steel-1's power, ammonia-1's export steam) is
+  never the automatic supplier of a grid or site energy input; only a pin links it;
+- without a location, the build's links stay: each dataset's Atlas inputs take the markets of its
+  own location.
+
+The reports:
+
+- per link, the region requested and the region used, and each fallback with its reason:
+  `datapackage.json` `atlas_links[].region` (each consumer at its own location, as built), the
+  install report's `atlas_links` (`requested`, `used`, `fallback`) and its summary;
+- per dataset, the chain-level check: `report.regional("<code>")` counts the Atlas inputs down
+  its chain that took the market of the region (`regional`), fell back (`fallback`) or are plants
+  (`plant`), with their shares, every fallback and every bypassed market; `datapackage.json`
+  `regions.links` gives the build's totals;
 - every refusal of the compatibility check of [Markets](markets.md) (grade, unit, carrier,
-  system model, allocation, boundary), as today.
+  system model, allocation, boundary), as before.
+
+**What the data allows today.** Installed for CN, PTA's 72 Atlas inputs down its chain take 6
+markets of CN (methanol, chlorine and sulfuric acid, through pins that yield), 20 fall back to
+`GLO` (demineralised water, hydrogen, ammonia, whose CN markets are planned) and 46 are plants.
+The regional markets the chains still need are listed in ADR 0059 (Consequences): mostly
+production mixes of their own intermediates (#1751).
 
 **Double counting** is avoided by the rules of [Markets](markets.md) (one market per product and
-region; a process enters a chain once). An integrated site keeps its own pinned links first.
+region; a process enters a chain once).
 
 ## 8. A regional export
 
@@ -218,7 +274,7 @@ default only in its grid and gas, which `install(location=...)` already provides
 |---|---|---|---|
 | steam and heat follow the site | #1750 | P1 | boiler utilities (#45) |
 | production mixes for the core products | #1751 | P2 | ADR 0047 (statistics, not a census): format and build done, data per product |
-| region hierarchy and regional supply chains | #1752 | P2 | #1751 |
+| region hierarchy and regional supply chains | #1752 | P2 | #1751; hierarchy, relocation and reports done (ADR 0059), regional markets per #1751 |
 | consumption mixes from trade data | #1753 | P3 | trade data terms, #1751 |
 | regional export | #1754 | P3 | #1750, #1751, #1752 |
 

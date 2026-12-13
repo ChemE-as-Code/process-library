@@ -108,9 +108,12 @@ the library has a process of it or not:
   They are **never renormalised** over the routes the Atlas has: a route without an Atlas process
   keeps its share.
 - **A gap** (`gap:` with the reason) is exported as an unlinked exchange (`atlas gap`, named
-  "<product>, <route> route (no Atlas process)"), like a dataset's mapping gap: the market is
-  `atlas preliminary`, counts the routes in `atlas gaps`, and `install()` refuses it until the
-  route is covered.
+  "<product>, <route> route (no Atlas process)"), like a dataset's mapping gap, and stays a gap
+  of the market's coverage. At install it takes the background stand-in the default build names
+  for it (`atlas stand-in activity`: the product's own entry of `lci/mappings.yaml`, the market a
+  consumer takes without the Atlas; an estimate the report lists); without one (the open variant,
+  whose profile counts it a gap of the market, or no entry for the product) it is left out of the
+  market, a cut-off the report lists with its amount, never renormalised (ADR 0059, decision 10).
 - **A proxy** (`proxy:` with the reason) links the route to a stand-in: another Atlas process of
   the same product, or an `lci/mappings.yaml` technosphere entry in the market's unit (a
   background activity, or an estimate proxy of the same chemical, ADR 0039). The exchange is
@@ -122,9 +125,11 @@ the library has a process of it or not:
 - **A region whose routes are all gaps** has no Atlas supplier: it is `planned`, and keeps its
   sourced gap routes.
 - **World regions.** A statistic of a world region (`RNA`, `RLA`, `RAS`, `RME`, `RAF`, `OCE`, and
-  `RER`) states the countries it covers in `statistic.area`: the regions have no country list
-  yet (#1752). A statistic of another grouping (an association's region, such as IAI's Gulf
-  Cooperation Council) is filed under the nearest code with its area.
+  `RER`) states the countries it covers in `statistic.area`: the statistic's grouping rarely
+  matches the countries of the region hierarchy (`lci/regions.yaml`, ADR 0059). A statistic of
+  another grouping (an association's region, such as IAI's Gulf Cooperation Council) is filed
+  under the nearest code with its area. A market's region is a country or region of
+  `lci/regions.yaml`, or `RoW`.
 - **Grades.** A market of the substance (no grade) takes a supplier's product of one grade of it
   when the supplier makes the substance under no other grade: `market:wood-pulp:<region>` takes
   kraft-pulp-1's `wood-pulp/bleached-kraft`. A market of a grade takes only that grade.
@@ -157,16 +162,23 @@ beside the input's background link, and `install(prefer_atlas=True)` links to it
    refused**: LIN never stands in for pipeline GAN. A refusal is recorded in `atlas_links`, and
    the input keeps its background link.
 2. **The market** of the input's grade (or of the first candidate's grade when the input names
-   only the substance) is the default target: the market of the consumer's region, else `GLO`,
-   else `RER`, else the only one (`markets.choose`), unless that one holds another country's route
-   shares ([ADR 0047](adr/0047-production-mixes-from-open-route-statistics.md)). A market supplied
-   only by the consumer's own process is never chosen. A world-region market (`RAS`, `RAF`, ...)
-   is chosen only by a consumer located in that code: countries are not mapped to their world
-   region before the hierarchy of #1752.
+   only the substance) is the default target: the market of the consumer's region, else of its
+   regions up the hierarchy (`lci/regions.yaml`: `FR -> EU -> RER -> GLO`, `JP -> RAS -> GLO`),
+   else `RER`, else the only one (`markets.choose`), unless that one holds another country's
+   route shares ([ADR 0047](adr/0047-production-mixes-from-open-route-statistics.md)). A market
+   supplied only by the consumer's own process is never chosen. The build chooses for the
+   consumer dataset's own location and names the product's other regional markets beside it
+   (`atlas markets`); `install(location=...)` picks the market of the install location along the
+   same hierarchy, down the whole chain, and reports each fallback
+   ([ADR 0059](adr/0059-regional-supply-chains-through-one-region-hierarchy.md),
+   [Regionalisation](regionalisation.md), section 7).
 3. **The plant** stays beside the market (`atlas plant activity`) for pinning:
    `install(prefer_atlas="plant")` links every Atlas input to its plant, and
    `install(pin=["<activity code>"])` (or `"<code>/<atlas key>"`) pins single inputs. A dataset
-   pins a plant itself with `link.dataset`.
+   pins a plant itself with `link.dataset`; in an install for a region such a pin yields to the
+   region's market of its product unless its override keeps it with a technical reason
+   (`regional: {fixed: ...}`, ADR 0059). A plant's exported electricity or steam is never an
+   automatic producer of the grid or site commodity; only a pin links it.
 4. **Without a market** of the grade, the link goes to the plant gate, and the build warns
    (`--strict` fails). A consumer of "nitrogen, liquid" must therefore find a market: the test
    `test_a_consumer_of_liquid_nitrogen_links_to_the_market` checks it for ASU-1's LIN. A site
@@ -185,6 +197,8 @@ suppliers, a consumption mix's imports, and an explicit `link.dataset`. The resu
 the workbook (`atlas check`, `atlas plant check`) and into `datapackage.json` (`atlas_links`:
 consumer, key, provider, kind, compatible, checks). `install()` lists every link with it, and the
 supply chains (`report.chains()`, e.g. *inerting <- market for nitrogen, liquid <- ASU-1 LIN*).
+Each input's link also records the region requested and the region used, with the reason of a
+fallback (`atlas_links[].region`, ADR 0059).
 
 | aspect | ok | note | mismatch |
 |---|---|---|---|
@@ -218,10 +232,11 @@ warning in the report. The report prints the Atlas system model and methodology 
 that follows the site, production and consumption mixes per region, the region hierarchy and its
 fallbacks, and an optional regional export.
 
-A market is per region; the plant datasets stay the same foreground. Core's regional scenarios
-(`lca/scenarios/`) change a plant's background (grid, location), and the markets of
-other regions take those plant variants as their suppliers once they are exported as datasets of
-their own. A technology market (`layer: technology`) keeps a single technology's supply for
+A market is per region; the plant datasets stay the same foreground. `install(location=X)`
+installs every plant with X's site inputs and links every Atlas input to the market of X along the
+region hierarchy, so a market's suppliers are the plants of X's install (ADR 0059). Core's regional
+scenarios (`lca/scenarios/`) change a plant's background (grid, location); the regional export
+(#1754) is to write such variants as datasets of their own for tools without an install step. A technology market (`layer: technology`) keeps a single technology's supply for
 comparisons (for example cryogenic versus PSA oxygen) without changing the regional mix.
 
 ## The first markets

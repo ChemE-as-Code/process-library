@@ -281,13 +281,17 @@ def test_consumption_mix_with_imports_and_a_technology_market(library: Path, tmp
     assert _exchange(activities[NH3], "feed:hydrogen")["atlas code"] == "market:hydrogen:GLO"
 
 
-def test_choose_prefers_the_consumers_region_then_glo_then_rer() -> None:
+def test_choose_walks_the_region_hierarchy_then_rer() -> None:
+    """ADR 0059: the consumer's region, then its regions up lci/regions.yaml (FR -> EU -> RER ->
+    GLO), then RER outside the hierarchy, then the only market."""
     def market(region: str, layer: str = "production-mix", **extra) -> mk.Market:
         return mk.Market("m", {"product": "hydrogen", "region": region, "layer": layer, "suppliers": [{"process": "p"}], **extra}, "hydrogen", None)
 
     found = [market("RER"), market("DE"), market("GLO"), market("NL", "technology", technology="pem")]
     assert mk.choose(found, "hydrogen", None, "DE")[0].region == "DE"
-    assert mk.choose(found, "hydrogen", None, "FR")[0].region == "GLO"
+    assert mk.choose(found, "hydrogen", None, "FR")[0].region == "RER"  # its region, before the world
+    assert mk.choose(found, "hydrogen", None, "JP")[0].region == "GLO"  # JP -> RAS -> GLO
+    assert mk.choose(found[:2], "hydrogen", None, "JP")[0].region == "RER"  # the last fallback, outside the hierarchy
     assert mk.choose([market("DE"), market("NL")], "hydrogen", None, "FR")[0] is None  # several, none fits: the caller warns
     assert mk.choose(found[:2], "hydrogen", None, "FR")[0].region == "RER"
     assert mk.choose(found[1:2], "hydrogen", None, "FR")[0].region == "DE"  # the only one
