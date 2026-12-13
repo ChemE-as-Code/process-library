@@ -47,8 +47,8 @@ crude steel and its two routes) is not additive.
 
 ## 2. Result
 
-951 candidates: **165 are Atlas products**, **110 have an open activity**,
-**676 are not covered** (all open activities are at `screening`, #1791). By category:
+951 candidates: **177 are Atlas products**, **146 have an open activity**,
+**628 are not covered** (all open activities are at `screening`, #1791). By category:
 
 | category | candidates | Atlas product | open activity | uncovered |
 |---|---:|---:|---:|---:|
@@ -57,20 +57,20 @@ crude steel and its two routes) is not additive.
 | chemicals-inorganic | 108 | 33 | 21 | 54 |
 | chemicals-organic | 189 | 91 | 14 | 84 |
 | crops-food | 102 | 0 | 4 | 98 |
-| electricity | 23 | 0 | 3 | 20 |
+| electricity | 23 | 1 | 17 | 5 |
 | fertilisers | 23 | 1 | 2 | 20 |
 | fibres-textiles | 13 | 0 | 0 | 13 |
-| fuels | 41 | 13 | 11 | 17 |
+| fuels | 41 | 15 | 19 | 7 |
 | glass | 18 | 0 | 0 | 18 |
 | industrial-gases | 23 | 9 | 1 | 13 |
 | metals | 91 | 1 | 29 | 61 |
 | paper-pulp | 24 | 1 | 0 | 23 |
 | plastics | 64 | 12 | 1 | 51 |
-| steam-heat | 23 | 0 | 6 | 17 |
+| steam-heat | 23 | 6 | 14 | 3 |
 | steel | 26 | 2 | 2 | 22 |
 | transport | 35 | 0 | 2 | 33 |
 | waste-treatment | 48 | 0 | 7 | 41 |
-| water | 20 | 0 | 2 | 18 |
+| water | 20 | 3 | 8 | 9 |
 
 The two covered columns are not the same quality: an Atlas product is a gate-to-gate process dataset of a
 concept-level plant whose background is the open profile; an open activity is a Tier-0 or single-source
@@ -81,12 +81,8 @@ the batches.
 
 | rank | id | category | volume | kg CO2e per unit | relevance, Mt CO2e/a | batch |
 |---:|---|---|---:|---:|---:|---:|
-| 3 | `electricity-coal` | electricity | 10400 TWh/a | 1 | 10,400 | 1 |
-| 6 | `electricity-grid-world-lv` | electricity | 9000 TWh/a | 0.52 | 4,680 | 1 |
 | 7 | `cattle-beef` | crops-food | 70 Mt/a | 60 | 4,200 | 8 |
 | 9 | `concrete-ready-mix` | cement-lime | 30000 Mt/a | 0.11 | 3,300 | 6 |
-| 11 | `electricity-gas` | electricity | 6600 TWh/a | 0.49 | 3,234 | 1 |
-| 14 | `steam-medium-pressure` | steam-heat | 15000 Mt/a | 0.2 | 3,000 | 1 |
 | 16 | `cement-portland` | cement-lime | 4100 Mt/a | 0.65 | 2,665 | 6 |
 | 18 | `pig-iron` | metals | 1330 Mt/a | 1.9 | 2,527 | 5 |
 | 20 | `milk-cow` | crops-food | 930 Mt/a | 2.4 | 2,232 | 8 |
@@ -94,26 +90,31 @@ the batches.
 | 22 | `rice-milled` | crops-food | 530 Mt/a | 3.5 | 1,855 | 8 |
 | 24 | `steel-hot-rolled-coil` | steel | 800 Mt/a | 2.2 | 1,760 | 5 |
 | 25 | `passenger-car-average` | transport | 10000 Gpkm/a | 0.17 | 1,700 | 2 |
-| 29 | `heat-natural-gas-boiler` | steam-heat | 20000 PJ/a | 0.065 | 1,300 | 1 |
-| 31 | `heat-natural-gas-direct-kiln` | steam-heat | 20000 PJ/a | 0.06 | 1,200 | 1 |
-| 32 | `heat-coal-kiln` | steam-heat | 12000 PJ/a | 0.1 | 1,200 | 1 |
 | 33 | `wheat` | crops-food | 800 Mt/a | 1.5 | 1,200 | 8 |
-| 35 | `steam-high-pressure` | steam-heat | 5000 Mt/a | 0.22 | 1,100 | 1 |
 | 37 | `animal-feed-compound` | crops-food | 1300 Mt/a | 0.8 | 1,040 | 8 |
 | 38 | `cement-blended-cem-ii` | cement-lime | 1600 Mt/a | 0.6 | 960 | 6 |
 | 39 | `ceramic-tile` | building-materials | 1100 Mt/a | 0.8 | 880 | 6 |
-| 40 | `steam-low-pressure` | steam-heat | 5000 Mt/a | 0.17 | 850 | 1 |
 | 41 | `vegetable-oil-blend` | crops-food | 220 Mt/a | 3.8 | 836 | 8 |
 | 42 | `pork` | crops-food | 115 Mt/a | 7.2 | 828 | 8 |
 | 47 | `flour-wheat` | crops-food | 700 Mt/a | 1.1 | 770 | 8 |
 | 48 | `steel-cold-rolled-coil` | steel | 300 Mt/a | 2.5 | 750 | 5 |
 | 49 | `waste-gas-venting-methane` | waste-treatment | 30 Mt/a | 25 | 750 | 2 |
-| 50 | `compressed-air-service` | steam-heat | 6000 Mt/a | 0.12 | 720 | 1 |
-| 51 | `gasoline` | fuels | 1250 Mt/a | 0.55 | 688 | 1 |
 | 52 | `aluminium-semis-rolled` | metals | 40 Mt/a | 17 | 680 | 5 |
+| 54 | `freight-lorry-over-32t` | transport | 8000 Gtkm/a | 0.08 | 640 | 2 |
+| 59 | `poultry-chicken-meat` | crops-food | 100 Mt/a | 6.1 | 610 | 8 |
+| 61 | `waste-municipal-landfill-no-recovery` | waste-treatment | 400 Mt/a | 1.5 | 600 | 2 |
+| 64 | `electricity-transmission-loss-service` | electricity | 28000 TWh/a | 0.02 | 560 | 1 |
+| 65 | `waste-municipal-landfill` | waste-treatment | 800 Mt/a | 0.7 | 560 | 2 |
+| 67 | `fish-farmed-aquaculture` | crops-food | 100 Mt/a | 5 | 500 | 8 |
+| 68 | `steel-rebar` | steel | 400 Mt/a | 1.2 | 480 | 5 |
+| 69 | `cheese` | crops-food | 22 Mt/a | 21 | 462 | 8 |
+| 70 | `freight-lorry-16-32t` | transport | 3000 Gtkm/a | 0.15 | 450 | 2 |
+| 71 | `refrigerant-r134a` | industrial-gases | 0.3 Mt/a | 1500 | 450 | 4 |
+| 72 | `eggs` | crops-food | 93 Mt/a | 4.7 | 437 | 8 |
 
-The top of the list is made of the energy carriers, the heat and steam of industry, concrete and cement, pig
-iron and steel products, and the food commodities that dominate agriculture. Chemicals other than
+Before batch 1 the top of the list was made of the energy carriers and the heat and steam of industry; with
+those covered (section 8) it is concrete and cement, pig iron and steel products, and the food commodities that
+dominate agriculture, with the T&D service of batch 1 (skipped: not a product) the one energy row left. Chemicals other than
 the very large ones rank low by climate relevance; they rank high by the Atlas's own need (and these are
 largely covered already).
 
@@ -349,7 +350,8 @@ batches follow it. One worktree and branch per batch from `origin/main`, one PR 
    `tests/test_open_background_climate.py` (one test per batch, `test_batch_1811_N_...`); the full suite and
    `mkdocs build --strict`.
 6. **Update the ranking.** In `lci/open/coverage/candidates.yaml` set, per covered product, `status`
-   (`open-activity` or `atlas-product`), `covered_by` (`lci/open: <id>` or `processes/<id>`) and `batch: null`;
+   (`open-activity` or `atlas-product`), `covered_by` (a list: `["lci/open: <id>"]` or `["processes/<id>", ...]`) and
+   `batch: null`, keeping the row on one line;
    correct a re-read volume or intensity that moves the product by more than a tier; leave skipped products
    `uncovered` with their batch. Then update section 2's counts and add the batch to section 8 below: products
    covered (new, Atlas, existing), skipped with reasons, results and outliers.
@@ -359,7 +361,7 @@ batches follow it. One worktree and branch per batch from `origin/main`, one PR 
 ### Batch 1: energy carriers, utilities and water (2026-12-13)
 
 Of the 72 products of batch 1, **36 are new open activities**, **12 were already Atlas products** (the ranking had
-missed the utility processes), and **24 are skipped**. 90 activities were added to the open database (407 in all, with `lube-oil` and `steam-boiler-electric`, which an entry names but no dataset used, now exported too):
+missed the utility processes), and **24 are skipped** (left `uncovered` with `batch: 1` in `candidates.yaml`). 90 activities were added to the open database (407 in all, with `lube-oil` and `steam-boiler-electric`, which an entry names but no dataset used, now exported too):
 the low-voltage grid of all 40 locations, the medium- and high-voltage grid of 8 more of the largest producers
 (Viet Nam, South Africa, Egypt, Norway, Argentina, Pakistan, the Philippines, Kazakhstan; Iraq left out, its EIA loss
 share is 51 %), and the activities below.
