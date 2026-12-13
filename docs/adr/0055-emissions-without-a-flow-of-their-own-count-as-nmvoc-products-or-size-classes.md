@@ -164,6 +164,15 @@ lasting fix.
 - Core's crosswalk could hold the NMVOC and size rules as crosswalk entries with `elementary.flow`
   per study, and a split as a crosswalk feature; the library's entries would then move there.
 
+## Amendment (2026-12-13): basis volume
+
+biosphere3's Water to air is in m3, not kg. An exchange of water vapour in kg therefore needs a fourth
+basis, `volume`. It counts the mass as the volume of liquid water, as one flow at `factor` 0.001 m3
+per kg, exported in cubic meter. The entry is refused if it has more than one flow. The first user is
+`water-vapour-air`, named by polyamide-6-1's dryer purge (#309, wave 9). Tests:
+`tests/test_lci_biosphere_split.py` (the volume cases, and the unit check that expects m3 for
+`basis: volume`).
+
 ## Evidence
 
 - Issues #309, #1801.
