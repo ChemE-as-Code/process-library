@@ -1,0 +1,107 @@
+# Reactions of epichlorohydrin-1 (DESIGN.md D-004, D-005, D-006). Schema cheme/reactions/v1
+# (`cheme schema process-reactions`).
+#
+# Hypochlorination (SRC-1 to SRC-4): allyl chloride, chlorine and water in a dilute aqueous
+# medium form the glycerol dichlorohydrins (2,3-dichloro-1-propanol and 1,3-dichloro-2-propanol)
+# and hydrochloric acid; the hypochlorous acid is not carried as a component (it exists in
+# equilibrium with the dissolved chlorine), so the overall reactions are written with Cl2. The
+# organic side reactions are the chloride addition (1,2,3-trichloropropane, TCP) and the
+# chloroether (BCE), which grow with the organic phase (SRC-2, SRC-3).
+# Ring closure (SRC-1, SRC-5, SRC-6): the dichlorohydrins react with calcium hydroxide to
+# epichlorohydrin and calcium chloride; the hydrochloric acid of the first step is neutralised
+# by the same lime. The epoxide hydrolyses in the hot liquor to the chlorodiol (MCH), here
+# written as the parallel path of the dichlorohydrin.
+#
+# Model basis (D-004): not kinetics but selectivities, mol of product per mol of key consumed
+# (Sum over the reactions of the key's coefficient times the selectivity = 1).
+#   R101 key CL2 (all converted): D23 0.630, D13 0.270, TCP 0.070, BCE 0.015 (two Cl2 each);
+#        DCH 0.900 of the allyl chloride (ASSUMED, below SRC-3's about 93 % and SRC-4's 86-96 %), isomers 70:30 (ASSUMED), TCP and
+#        chloroether the rest (ASSUMED split).
+#   R202 key D23 (98 % converted): ECH 0.970, MCH 0.030 (SRC-1: 97.0 % epichlorohydrin).
+#   R201 key D13 (99.9 % converted): the same selectivities; the 1,3-isomer closes about 30
+#        times as fast as the 2,3-isomer (SRC-1).
+# Heats of reaction in J/mol (negative = exothermic) are computed by scripts/balance.py from the
+# formation enthalpies of chemicals 1.5.2 and the NBS aqueous values it cites (D-008).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: HYD23
+    title: Hypochlorination to 2,3-dichloro-1-propanol
+    equation: C3H5Cl + Cl2 + H2O -> C3H6Cl2O + HCl
+    stoichiometry: {ALC: -1, CL2: -1, H2O: -1, D23: 1, HCL: 1}
+    phase: liquid
+    catalyst: none (aqueous, dilute)
+    heat_of_reaction: {value: -256900, provenance: assumed, source: "scripts/balance.py: formation enthalpies of chemicals 1.5.2 (liquid allyl chloride from the gas value less the estimated heat of vaporization, liquid dichlorohydrin, liquid water, chlorine gas) with aqueous HCl from the NBS tables, D-008; an estimate, ASSUMED"}
+    sources: ["US 5 344 945 A (Dow): hypochlorination of allyl chloride at 20-70 C to a 2-12 wt% dichloropropanol solution (SRC-2)", "US 2 858 345 A (Shell): chlorine equimolar to allyl chloride, 3.3-4.3 wt% dichlorohydrin, about 93 % of the allyl chloride converted (SRC-3)"]
+  - id: HYD13
+    title: Hypochlorination to 1,3-dichloro-2-propanol
+    equation: C3H5Cl + Cl2 + H2O -> C3H6Cl2O + HCl
+    stoichiometry: {ALC: -1, CL2: -1, H2O: -1, D13: 1, HCL: 1}
+    phase: liquid
+    catalyst: none (aqueous, dilute)
+    heat_of_reaction: {value: -260700, provenance: assumed, source: "scripts/balance.py, as HYD23, D-008; ASSUMED"}
+    sources: ["US 4 634 784 A (background): the product is a mixture of the 2,3- and 1,3-dichloropropanols (SRC-1)"]
+  - id: TCP
+    title: Chlorine addition to 1,2,3-trichloropropane
+    equation: C3H5Cl + Cl2 -> C3H5Cl3
+    stoichiometry: {ALC: -1, CL2: -1, TCP: 1}
+    phase: liquid
+    catalyst: none (organic phase)
+    heat_of_reaction: {value: -224700, provenance: assumed, source: "scripts/balance.py: liquid allyl chloride and liquid trichloropropane formation enthalpies of chemicals 1.5.2, chlorine as gas, D-008; ASSUMED"}
+    sources: ["US 4 634 784 A, JP 2002-532450 A (SRC-1, SRC-4): higher allyl chloride concentrations form an organic phase that favours 1,2,3-trichloropropane; without a surfactant 18-34 % of the products, with it 4-5 %"]
+  - id: BCE
+    title: Chloroether formation
+    equation: 2 C3H5Cl + 2 Cl2 + H2O -> C6H10Cl4O + 2 HCl
+    stoichiometry: {ALC: -2, CL2: -2, H2O: -1, BCE: 1, HCL: 2}
+    phase: liquid
+    catalyst: none
+    heat_of_reaction: {value: -513800, provenance: assumed, source: "ASSUMED: twice the 2,3-dichlorohydrin's hypochlorination heat, no formation enthalpy of the ether in chemicals 1.5.2 (D-008)"}
+    sources: ["JP 2002-532450 A (SRC-4): dichloropropyl ether 0.7-5 % of the products; US 5 344 945 A (SRC-2): C6H10OCl4 among the chloroaliphatic impurities"]
+  - id: NEUT
+    title: Neutralisation of the hydrochloric acid by lime
+    equation: HCl + 0.5 Ca(OH)2 -> 0.5 CaCl2 + H2O
+    stoichiometry: {HCL: -1, CAOH2: -0.5, CACL2: 0.5, H2O: 1}
+    phase: liquid
+    catalyst: none
+    heat_of_reaction: {value: -64600, provenance: assumed, source: "scripts/balance.py: aqueous HCl and CaCl2 (NBS tables), solid Ca(OH)2 of chemicals 1.5.2, D-008; ASSUMED"}
+    sources: ["US 5 344 945 A (SRC-2): the alkali also neutralises the hydrochloric acid of the hypochlorination"]
+  - id: SAP13E
+    title: Ring closure of 1,3-dichloro-2-propanol to epichlorohydrin
+    equation: C3H6Cl2O + 0.5 Ca(OH)2 -> C3H5ClO + 0.5 CaCl2 + H2O
+    stoichiometry: {D13: -1, CAOH2: -0.5, ECH: 1, CACL2: 0.5, H2O: 1}
+    phase: liquid
+    catalyst: none
+    heat_of_reaction: {value: 4500, provenance: assumed, source: "scripts/balance.py: liquid formation enthalpies of chemicals 1.5.2 and the NBS aqueous CaCl2, D-008; thermoneutral within the data's uncertainty, ASSUMED"}
+    sources: ["US 4 634 784 A: saponification of dichloropropanol with lime at 60-100 C, 1.03-1.3 equivalents, 97.0 % selectivity to epichlorohydrin in its example (SRC-1)", "US 2 860 146 A: lime or sodium hydroxide, 70-100 C for 5-25 min, epichlorohydrin recovered by steam distillation (SRC-5)"]
+  - id: SAP13M
+    title: 1,3-dichloro-2-propanol to the chlorodiol (epoxide hydrolysis)
+    equation: C3H6Cl2O + 0.5 Ca(OH)2 -> C3H7ClO2 + 0.5 CaCl2
+    stoichiometry: {D13: -1, CAOH2: -0.5, MCH: 1, CACL2: 0.5}
+    phase: liquid
+    catalyst: none
+    heat_of_reaction: {value: -85900, provenance: assumed, source: "scripts/balance.py, as SAP13E, D-008; ASSUMED"}
+    sources: ["US 4 634 784 A: about 1.9 % glycerol and 1.1 % other products besides epichlorohydrin in the example (SRC-1)"]
+  - id: SAP23E
+    title: Ring closure of 2,3-dichloro-1-propanol to epichlorohydrin
+    equation: C3H6Cl2O + 0.5 Ca(OH)2 -> C3H5ClO + 0.5 CaCl2 + H2O
+    stoichiometry: {D23: -1, CAOH2: -0.5, ECH: 1, CACL2: 0.5, H2O: 1}
+    phase: liquid
+    catalyst: none
+    heat_of_reaction: {value: 700, provenance: assumed, source: "scripts/balance.py, as SAP13E, D-008; ASSUMED"}
+    sources: ["US 4 634 784 A (SRC-1): 88.2 % conversion of 2,3-dichloropropanol and 97.0 % selectivity at 100 C in one stage"]
+  - id: SAP23M
+    title: 2,3-dichloro-1-propanol to the chlorodiol (epoxide hydrolysis)
+    equation: C3H6Cl2O + 0.5 Ca(OH)2 -> C3H7ClO2 + 0.5 CaCl2
+    stoichiometry: {D23: -1, CAOH2: -0.5, MCH: 1, CACL2: 0.5}
+    phase: liquid
+    catalyst: none
+    heat_of_reaction: {value: -89700, provenance: assumed, source: "scripts/balance.py, as SAP13E, D-008; ASSUMED"}
+    sources: ["US 4 634 784 A (SRC-1)"]
+  - id: SLAKE
+    title: Slaking of quicklime
+    equation: CaO + H2O -> Ca(OH)2
+    stoichiometry: {CAO: -1, H2O: -1, CAOH2: 1}
+    phase: liquid
+    catalyst: none
+    heat_of_reaction: {value: -64500, provenance: given, source: "standard formation enthalpies of chemicals 1.5.2: CaO(s) -634.9, Ca(OH)2(s) -985.2, H2O(l) -285.83 kJ/mol (SRC-9)"}
+    sources: ["US 4 634 784 A (SRC-1): a calcium hydroxide slurry (9.5 wt% in its example) as the alkali"]
