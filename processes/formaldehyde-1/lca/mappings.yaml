@@ -9,4 +9,10 @@
 # The other gaps of this process in the Atlas build (methanol, the catalysts, oil and filters and
 # their disposal) need shared entries of lci/mappings.yaml, not overrides here: see D-010.
 schema: cheme-as-code/lci-process-mappings/v1
-exchanges: {}
+exchanges:
+  # Waste, recovery and slug-less inputs (#309, ADR 0053): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "disposal:consumable.oil-filters": {use: incineration-c75, source: "incineration of waste oil and filters; ASSUMED 75 wt% fossil carbon; level c75 (ADR 0053)"}
+  "feed:MEOH": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, which this feed names"}
+  "consumable:oil-filters": {use: lube-oil, source: "heat-transfer and lubricating oil top-up counted as lubricating oil; the filters not counted"}

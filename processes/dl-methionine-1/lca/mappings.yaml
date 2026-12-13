@@ -20,3 +20,9 @@ exchanges:
   "feed:WASHF": {use: water, chemical: water, source: "demineralised wash water for the centrifuge cake, by mass (D-007)"}
   "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to C-101, EV-401 and DR-501, counted as heat delivered (kWh, condensate returned)"}
   "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a) to R-301 and T-301, counted as heat delivered (kWh, condensate returned)"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0053): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:OFFGAS": {use: thermal-oxidation-c30, source: "thermal oxidation of the MMP vent; 33.4 wt% fossil carbon by the stream's stated composition, the nearest level c30 (ADR 0053)"}
+  "product:RES": {use: incineration-c60, source: "incineration of the MMP column residue; 58.6 wt% fossil carbon by the stream's stated composition, the nearest level c60 (ADR 0053)"}
+  "product:PURGE": {use: wastewater, source: "mother-liquor purge to treatment; ASSUMED biological wastewater treatment (a salt-rich liquor may need incineration) (ADR 0053)"}

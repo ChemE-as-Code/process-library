@@ -21,3 +21,13 @@ exchanges:
   "feed:STEAMD":
     atlas: false
     source: "direct LP steam supplier undecided (site boiler, processes/utility-steam-ng-boiler, or a site network) (D-010)"
+  # Waste, recovery and slug-less inputs (#309, ADR 0053): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:SPENT": {use: energy-recovery, source: "co-processing in a cement kiln (the first route named): cut-off at the point of energy recovery, no credit (ADR 0053)"}
+  "disposal:consumable.nitric-acid": {use: wastewater, source: "neutralised nitrate to biological treatment (ADR 0053)"}
+  "disposal:consumable.sodium-hydroxide": {use: wastewater, source: "neutralised sodium salts to biological treatment (ADR 0053)"}
+  "disposal:consumable.activated-carbon": {use: incineration-c60, source: "incineration of the spent carbon (the first route named); ASSUMED 60 wt% fossil carbon; level c60 (ADR 0053)"}
+  "disposal:consumable.ion-exchange-resin": {use: incineration-c45, source: "incineration of the spent resin; ASSUMED 45 wt% fossil carbon (wet polystyrene resin); level c45 (ADR 0053)"}
+  "feed:MKQ": {chemical: 2-ethylanthraquinone, source: "2-ethylanthraquinone make-up"}
+  "feed:ALU": {use: adsorbent, source: "activated alumina, which the shared adsorbent entry stands for"}

@@ -15,3 +15,9 @@
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the column reboilers, the hydrolyser and its feed preheater, counted as heat delivered (kWh)"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0053): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:PURGE": {use: incineration-c30, source: "incineration of the methanolic formate purge; 36.6 wt% fossil carbon by the stream's stated composition, the nearest level c30 (ADR 0053)"}
+  "feed:MEOH": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, which this feed names"}
+  "feed:CO": {chemical: carbon-monoxide, source: "carbon monoxide 99 mol%"}

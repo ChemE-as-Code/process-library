@@ -18,3 +18,7 @@ exchanges:
   "feed:MEOH": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, Grade AA methanol; the flowsheet models US 7 138 557 B2's 99.85 wt% feed, 0.05 wt% wetter than Grade AA's water limit (D-003)"}
   "feed:MPS": {use: steam-heat, source: "MP steam 1800 kPa(a) to the feed vaporiser, counted as heat delivered (kWh), D-011"}
   "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the oxygenate stripper and the column reboilers, counted as heat delivered (kWh), D-011"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0053): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:SPENT": {use: wastewater, source: "spent caustic to treatment; ASSUMED biological wastewater treatment, its oxidation not counted (ADR 0053)"}

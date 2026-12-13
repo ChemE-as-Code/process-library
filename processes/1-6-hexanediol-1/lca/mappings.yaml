@@ -17,3 +17,9 @@ exchanges:
   "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to R-101's feed heater and the reboilers of C-101 and C-102, counted as heat delivered (kWh), D-008"}
   "feed:MPS": {use: steam-heat, source: "MP steam 2000 kPa(a) to the reboilers of C-103 and C-301, counted as heat delivered (kWh), D-008"}
   "feed:HPS": {use: steam-heat, source: "HP steam 4000 kPa(a) to the feed superheater E-202 and the reboilers of C-302 and C-303, counted as heat delivered (kWh), D-008"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0053): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:PURGE": {use: energy-recovery, source: "hydrogen loop purge to the site's fuel gas: cut-off at the point of energy recovery, no credit (ADR 0053)"}
+  "product:LIGHTS": {use: energy-recovery, source: "light ends burnt with heat recovery: cut-off at the point of energy recovery, no credit (ADR 0053)"}
+  "product:RESID": {use: energy-recovery, source: "residue burnt in an incinerator or the site's boiler with heat recovery: cut-off at the point of energy recovery, no credit (ADR 0053)"}

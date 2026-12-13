@@ -14,3 +14,7 @@ exchanges:
   "feed:SM": {dataset: {path: processes/styrene-1/lca/dataset.yaml, product: "product:STYRENE"}, source: "the Atlas producer styrene-1 (ethylbenzene dehydrogenation, its flowsheet-derived dataset): 99.85 % styrene, the grade of this feed (D-003); kg for kg"}
   "feed:HOTOIL": {use: heat-natural-gas, source: "hot oil from a natural-gas-fired heater, counted as the heat absorbed (kWh), as hda-1 counts its feed heater; the background heat activity includes the combustion (D-008)"}
   "consumable:nitrogen": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)); the blankets and purges need only a few hundred kPa"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0053): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "disposal:consumable.nitrogen": {use: thermal-oxidation-c00, source: "blanketing nitrogen through the site's thermal oxidiser, heated there; level c00 (ADR 0053)"}

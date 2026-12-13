@@ -122,7 +122,8 @@ def test_lci_links_the_library_producers():
     assert maps["feed:MEOHF"]["dataset"]["path"] == "processes/methanol-1/lca/dataset.yaml"
     assert maps["feed:H2F"]["dataset"]["path"] == "processes/hydrogen-1/lca/dataset.yaml"
     for key in ("product:PURGE", "product:LIGHTS", "product:RESID"):
-        assert key not in maps  # wastes stay gaps, never linked to a supply (ADR 0042)
+        # wastes burnt with heat recovery: cut off at energy recovery, never a supply (ADR 0042, ADR 0053)
+        assert maps[key]["use"] == "energy-recovery" and "dataset" not in maps[key]
 
 
 def test_trip_of_d009_is_interlock_i01():

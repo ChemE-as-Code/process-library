@@ -22,3 +22,8 @@ exchanges:
       (dataset: in lca/lca.yaml) when the backgrounds are connected; until then the exchange
       keeps its background mapping or stays a gap.
   "feed:NBF": {dataset: {path: processes/nitrobenzene-1/lca/dataset.yaml, product: "product:NBP"}, source: "the Atlas producer nitrobenzene-1, nitrobenzene by adiabatic mixed-acid nitration of benzene (99.96 wt%, 200 ppm dinitrobenzene), sized for this plant's 33.2 t/h; S1 takes it as pure nitrobenzene at 500 kPa(a) and 313 K, the producer's product state (D-002)"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0053): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:FUELGAS": {use: energy-recovery, source: "loop purge burnt in the site's fuel-gas system: cut-off at the point of energy recovery, no credit (ADR 0053)"}
+  "product:RESIDUE": {use: incineration-c90, source: "incineration of the low boilers and residue; 83.6 wt% fossil carbon by the stream's stated composition, the nearest level c90 (ADR 0053)"}

@@ -123,7 +123,9 @@ def test_specific_consumptions_as_stated(streams):
 def test_lci_links_and_dataset():
     maps = _load("lca/mappings.yaml")["exchanges"]
     assert maps["feed:ACEF"]["dataset"] == {"path": "processes/acetone-1/lca/dataset.yaml", "product": "product:ACETONE"}
-    assert "product:RES" not in maps and "feed:KOHF" not in maps  # reported gaps (D-011)
+    assert "feed:KOHF" not in maps  # a reported gap (D-011)
+    # the residue to incineration, at the level of its fossil carbon (ADR 0053), never a supply (ADR 0042)
+    assert maps["product:RES"]["use"] == "incineration-c75"
     dataset = (PROCESS / "lca" / "dataset.yaml").read_text(encoding="utf-8")
     assert "isophorone-by-liquid-phase-condensation-of-acetone-with-potassium-hydroxide-40-kt-a" in dataset
 

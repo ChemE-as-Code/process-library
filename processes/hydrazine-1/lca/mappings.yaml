@@ -26,3 +26,11 @@ exchanges:
   # holds. What is still unmapped is a gap (lci/gaps.json), and this process is marked preliminary.
   "feed:ACOHF": {dataset: {path: processes/acetic-acid-1/lca/dataset.yaml, product: "product:HAC"}, source: "the Atlas producer acetic-acid-1, glacial acetic acid"}
   "feed:NH3F": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, liquid ammonia, which this exchange's design names"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0053): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:BUOHB": {use: energy-recovery, source: "butanol bleed burnt with heat recovery: cut-off at the point of energy recovery, no credit (ADR 0053)"}
+  "product:HEAVY": {use: incineration-c30, source: "hazardous-waste incineration of the pyrazoline purge; 34.3 wt% fossil carbon by the stream's stated composition, the nearest level c30 (ADR 0053)"}
+  "product:WSP": {use: incineration-c15, source: "hazardous-waste incineration of the working-solution purge (the first route named); 19.4 wt% fossil carbon by the stream's stated composition, the nearest level c15 (ADR 0053)"}
+  "feed:MEKF": {chemical: butanone, source: "methyl ethyl ketone make-up"}
+  "feed:PHOSF": {chemical: disodium-hydrogen-phosphate, source: "disodium hydrogen phosphate make-up"}

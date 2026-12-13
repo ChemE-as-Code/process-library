@@ -23,3 +23,11 @@ exchanges:
   "feed:NAOHS": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt-%, per kg of solution as this exchange counts it"}
   "feed:POWER": {use: electricity, source: "the library default: the design states no supply voltage"}
   "product:CW": {chemical: cooling-water, source: "heat rejected to cooling water (kWh)"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0053): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:SALT": {use: hazardous-waste-landfill, source: "landfill of the salt cake with adhering organics (ADR 0053)"}
+  "product:FOOTS": {use: energy-recovery, source: "anaerobic digestion to biogas (the first route named): cut-off at the point of energy recovery, no credit (ADR 0053)"}
+  "product:SPAC": {use: material-recovery, source: "thermal regeneration of the spent carbon (the first route named): cut-off at the point of recycling, no credit (ADR 0053)"}
+  "product:WW": {use: wastewater, source: "biological wastewater treatment (ADR 0053)"}
+  "feed:ACF": {chemical: activated-carbon, source: "activated carbon, fresh"}

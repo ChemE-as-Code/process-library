@@ -19,3 +19,7 @@ exchanges:
   "feed:CATF": {dataset: {path: processes/sulfuric-acid-1/lca/dataset.yaml, product: "product:ACID"}, source: "the Atlas producer sulfuric-acid-1, sulfuric acid 98.5 wt%, the concentrated acid this make-up takes, counted kg for kg (the balance takes it as 100 %, D-004)"}
   "consumable:nitrogen": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)); the purges, the pressing and the vacuum breaks need only a few hundred kPa"}
   "feed:LPS": {use: steam-heat, source: "LP steam 350 kPa(a) to R-101's hot-water jacket (Q1), the dryer's hot-water circuit (Q4) and the still C-301 (Q6), counted as heat delivered (kWh), D-010"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0053): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:RESID": {use: incineration-c45, source: "hazardous-waste incineration of the still residue; 47.1 wt% fossil carbon by the stream's stated composition, the nearest level c45 (ADR 0053)"}

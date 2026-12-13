@@ -13,3 +13,9 @@ schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "consumable:caustic-50": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, per kg of solution as this exchange counts it (D-012)"}
   "consumable:chlorine": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:CL2"}, source: "the Atlas producer chlor-alkali-1, dry chlorine gas 400 kPa(a); the design's chlorine is probably delivered liquid, whose liquefaction is not counted (screening, D-012)"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0053): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "disposal:consumable.activated-alumina": {use: inert-waste-landfill, source: "spent adsorbent to landfill; ASSUMED inert (ADR 0053)"}
+  "consumable:dmds": {chemical: dimethyl-disulfide, source: "dimethyl disulfide"}
+  "consumable:activated-alumina": {use: adsorbent, source: "activated alumina, which the shared adsorbent entry stands for"}

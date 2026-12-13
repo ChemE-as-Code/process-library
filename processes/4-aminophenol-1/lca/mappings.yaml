@@ -15,3 +15,7 @@ exchanges:
   "consumable:nitrogen": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)); the purges and blankets need only a few hundred kPa"}
   "feed:LPS": {use: steam-heat, source: "LP steam 350 kPa(a) to R-101's jacket (Q1), R-102's jacket (Q3, Q11), R-103's jacket and coil and the water preheater E-105 (Q5, Q13) and the dryer's hot-water loop (Q9), counted as heat delivered (kWh), D-009"}
   "feed:NBF": {dataset: {path: processes/nitrobenzene-1/lca/dataset.yaml, product: "product:NBP"}, source: "the Atlas producer nitrobenzene-1, nitrobenzene by adiabatic mixed-acid nitration of benzene (99.96 wt%), the feed this plant charges as nitrobenzene, kg for kg (D-004)"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0053): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "disposal:consumable.activated-carbon": {use: incineration-c60, source: "spent carbon with its liquor to hazardous-waste incineration; ASSUMED 60 wt% fossil carbon (wet, loaded spent carbon); level c60 (ADR 0053)"}
