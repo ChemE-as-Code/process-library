@@ -2960,9 +2960,20 @@ technosphere:
       source: >-
         The open profile (ADR 0052): the global cradle-to-gate GWP of boron of Nuss and Eckelman 2014 Table S38, 1.5 kg CO2-eq per kg (CC BY 4.0), read as per kg of contained boron (ASSUMED), as fossil CO2, climate change only (lci/open/feeds-w8c.yaml, #309).
     source: >-
-      Boron as contained in boric acid or borax, counted by its boron. The kilogram of this entry is a kilogram of B; the
-      default build's boric acid market is per kg of acid (17.5 wt% B), so there it overstates the boron proxy
-      by a factor of about 5.7: ASSUMED acceptable for a screening estimate of a minor consumable.
+      Boron as contained in boric acid or borax, counted by its boron (kg of B). Only the open build's boric-acid
+      activity uses it; a consumer of boric acid links boric-acid (below), whose default market is per kg of acid. The
+      default activity named here is per kg of acid (17.5 wt% B), so a kg of B linked to it directly would be
+      understated about 5.7 times: no exchange links boron directly.
+    notes: "not checked: no ecoinvent licence"
+  boric-acid:
+    activity: {name: "market for boric acid", reference_product: "boric acid", unit: kilogram, location: GLO}
+    open:
+      activity: boric-acid-by-its-boron
+      source: >-
+        The open profile (ADR 0052): boric acid by its boron (0.17484 kg B per kg H3BO3) at Nuss and Eckelman 2014's
+        figure, lci/open/feeds-w8c.yaml (#309). Refining beyond the paper's boundary is not counted.
+    source: >-
+      Boric acid H3BO3, per kg of acid (the boron source of the potassium-borate proxy, adiponitrile-1).
     notes: "not checked: no ecoinvent licence"
   lithium:
     activity: {name: "market for lithium", reference_product: "lithium", unit: kilogram, location: GLO}
@@ -3990,13 +4001,13 @@ proxies:
     unit: kilogram
     location: GLO
     inputs:
-      - {use: boron, amount: 0.18526, source: "4 B 43.244 / K2B4O7 233.433 kg per kg (IUPAC 2021 atomic weights): the boron of the borax or boric acid the borate is made from, counted at the element's figure. ASSUMED K2B4O7 as the form of 'potassium borate' (the dataset names no formula)"}
-      - {use: potassium-hydroxide, amount: 0.48072, source: "2 KOH 112.211 / 233.433 kg per kg by 2 KOH + 4 H3BO3 -> K2B4O7 + 7 H2O, KOH counted as 100 %"}
+      - {use: boric-acid, amount: 1.05956, source: "4 H3BO3 247.33 / K2B4O7 233.433 kg per kg by 2 KOH + 4 H3BO3 -> K2B4O7 + 7 H2O (IUPAC 2021 atomic weights). ASSUMED K2B4O7 as the form of 'potassium borate'"}
+      - {use: potassium-hydroxide, amount: 0.48069, source: "2 KOH 112.211 / 233.433 kg per kg by 2 KOH + 4 H3BO3 -> K2B4O7 + 7 H2O, KOH counted as 100 %"}
       - {use: electricity, amount: 0.05, source: "ASSUMED 0.05 kWh per kg for the dissolution, filtration and drying; no source"}
     source: >-
       Potassium tetraborate from boric acid (or borax) and potassium hydroxide at stoichiometry. Not counted: the
       mining of the boron mineral beyond the element's figure, yield loss, water of crystallisation, packaging,
-      transport. The boron figure is Nuss and Eckelman 2014's (per kg B, ASSUMED reading). Screening.
+      transport. The boric acid is counted by its boron at Nuss and Eckelman 2014's figure (per kg B, ASSUMED reading). Screening.
   caesium-tungstate-catalyst:
     name: "caesium tungstate on alumina catalyst, 25 wt% Cs2WO4, by its components (Atlas screening proxy)"
     reference_product: "caesium tungstate on alumina catalyst, estimated"
@@ -4054,7 +4065,7 @@ proxies:
     location: GLO
     inputs:
       - {use: natural-gas-m3, amount: 1.393728, source: "1 kg of gas per kg of LNG (1.393728 m3 per kg, as the natural-gas-kg proxy converts methane), taken as methane (the terminal's feed gas is mostly methane, lng-terminal-1 S-06); the open supply chain of the site's country counts production and transport"}
-      - {use: heat-natural-gas-furnace, amount: 4.5, source: "ASSUMED fuel gas of the liquefaction (gas-turbine compressor drives, the acid gas removal and dehydration): about 9 % of the LNG's energy, 13.9 kWh LHV per kg x 0.09 = 1.25 kWh = 4.5 MJ of fired heat per kg. No library or open source; plants differ (electric drives would use less)"}
+      - {use: heat-natural-gas-furnace, amount: 4.5, source: "ASSUMED fuel gas of the liquefaction (gas-turbine compressor drives, the acid gas removal and dehydration): about 9 % of the LNG's energy as heat delivered (about 10 % as fuel, after the furnace entry's efficiency), 13.9 kWh LHV per kg x 0.09 = 1.25 kWh = 4.5 MJ of fired heat per kg. No library or open source; plants differ (electric drives would use less)"}
     source: >-
       LNG as natural gas and an ASSUMED liquefaction fuel, the combustion CO2 included in the furnace entry. Not counted:
       the acid gas CO2 vented, the flaring, the infrastructure. A screening estimate, to be replaced by a library
@@ -5098,8 +5109,8 @@ biosphere:
     reaction: "2 SCl2 + 2 H2O -> SO2 + S + 4 HCl"
     source: >-
       Sulfur dichloride (CAS 10545-99-0) slip of thionyl-chloride-1's scrubber (SCL2, S43), hydrolysed
-      in moist air; its products vary, taken as the disproportionation of disulfur dichloride's
-      hydrolysis (ASSUMED): per kg SCl2 (102.96 g/mol) 64.058/(2 x 102.96) = 0.31108 kg SO2 and 4 x
+      in moist air; its real products vary (S, SO2, H2S, thiosulfate), so ASSUMED: the scheme taken for
+      disulfur dichloride below, applied to SCl2: per kg SCl2 (102.96 g/mol) 64.058/(2 x 102.96) = 0.31108 kg SO2 and 4 x
       36.458/(2 x 102.96) = 0.70820 kg HCl; the elemental sulfur (0.1557 kg) has no flow and is not
       counted (ADR 0055) (names and UUIDs from biosphere3 as shipped with bw2io 0.9.17 (ecoinvent
       elementary flows 3.9)).
@@ -5115,7 +5126,8 @@ biosphere:
     reaction: "2 S2Cl2 + 2 H2O -> SO2 + 3 S + 4 HCl"
     source: >-
       Disulfur dichloride (CAS 10025-67-9) slip of thionyl-chloride-1's scrubber (S2CL2, S43),
-      hydrolysed in moist air: per kg S2Cl2 (135.02 g/mol) 64.058/(2 x 135.02) = 0.23722 kg SO2 and 4 x
+      hydrolysed in moist air; its real products vary (S, SO2, H2S, thiosulfate), so ASSUMED the
+      scheme above: per kg S2Cl2 (135.02 g/mol) 64.058/(2 x 135.02) = 0.23722 kg SO2 and 4 x
       36.458/(2 x 135.02) = 0.54004 kg HCl; the elemental sulfur (0.3562 kg) has no flow and is not
       counted (ADR 0055) (names and UUIDs from biosphere3 as shipped with bw2io 0.9.17 (ecoinvent
       elementary flows 3.9)).
@@ -5238,6 +5250,8 @@ biosphere:
         subcompartments: {urban-close-to-ground: 1eb1b94c-e9d8-47ab-969b-9cca920157d8, non-urban-high-stack: 7678cec7-b8e1-439d-8242-99cd452834b1, lower-stratosphere: e22e8f39-d8f2-4702-bed3-0b95babb7788}
     basis: size
     source: >-
+      VERY UNCERTAIN (review 2026-12-13): an uncontrolled distribution carried through a scrubber, applied to a dust
+      the BREF states after control, so the coarse share is likely overstated.
       Dust of a calcium ammonium nitrate granulation after scrubbers, filters and cyclones (ammonium-
       nitrate-1, dataset calcium-ammonium-nitrate-granulation: PM). US EPA AP-42, 5th ed., Vol. I,
       section 8.3 (1/95), Table 8.3-3, rotary drum granulator uncontrolled: 0.07 % at or below 2.5 um,

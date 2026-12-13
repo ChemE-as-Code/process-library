@@ -102,7 +102,7 @@ uses values of:
   and net consumption, 2024 (public domain, https://www.eia.gov/international/data/world), for the
   countries outside Eurostat. Changes: a loss fraction per country.
 - Single default emission factors of the IPCC 2006 Guidelines for National Greenhouse Gas Inventories
-  (Vol 2, Ch 2, Table 2.2) and single efficiency and life cycle median values of IPCC AR5 WGIII Annex III
+  (Vol 2, Ch 2, Tables 2.2 and 2.3; Table 2.3 also for the N2O of the biogas proxies of `lci/mappings.yaml`, Wave 8B) and single efficiency and life cycle median values of IPCC AR5 WGIII Annex III
   (Tables A.III.1 and A.III.2), each a cited fact with its table named in the file; no table is copied.
   The IPCC's reuse terms could not be read automatically (#1758).
 
@@ -122,7 +122,7 @@ ADR 0055) and the PM2.5 overrides of ethylene-1, power-generation-1 and refinery
 figures (cumulative mass percentages at 2.5, 6 and 10 um, collection efficiencies by size range, and the
 statement that particulate matter of gas firing is below 1 um) of US Environmental Protection Agency,
 AP-42, Compilation of Air Pollutant Emission Factors, 5th ed., Vol. I: sections 1.4, 3.1, 8.2, 8.3, 10.2,
-11.17, 12.1, 12.4 and 12.5, and Appendices B.1 and B.2 (https://gaftp.epa.gov/ap42/). A work of the US
+11.17, 12.1, 12.4, 12.5 and 13.5 (flare destruction, in the biogas proxies of Wave 8B), and Appendices B.1 and B.2 (https://gaftp.epa.gov/ap42/). A work of the US
 Government, in the public domain in the United States. Changes: the distributions are carried through the
 control device by Appendix B.2's method and normalised to the three biosphere3 size classes; each entry's
 `source` names the table and gives the arithmetic. No table is copied.
