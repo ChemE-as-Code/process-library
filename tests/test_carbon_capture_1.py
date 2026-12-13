@@ -104,7 +104,7 @@ def test_the_lci_links_and_keeps_the_high_purity_dataset():
     assert links["feed:NAOHF"]["dataset"] == {"path": "processes/chlor-alkali-1/lca/dataset.yaml", "product": "product:NAOH"}
     assert links["consumable:teg"]["dataset"]["path"] == "processes/ethylene-glycol-1/lca/dataset.yaml"
     assert links["feed:LPS"]["use"] == "steam-heat"
-    assert "product:RW" not in links  # a reported gap: no hazardous-waste treatment entry
+    assert links["product:RW"]["use"] == "incineration-c15"  # hazardous-waste incineration at its carbon level (ADR 0054, #309); was a reported gap
     flows = {f["key"]: f for f in _load("lca/lca.yaml")["flows"]}
     for key in ("feed:FG", "emission:CO2", "emission:N2", "emission:O2", "emission:AR", "emission:H2O"):
         assert flows[key]["free"] is True
