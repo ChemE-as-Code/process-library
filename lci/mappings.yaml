@@ -734,12 +734,15 @@ technosphere:
   lube-oil:
     activity: {name: "market for lubricating oil", reference_product: "lubricating oil", unit: kilogram, location: RER}
     open:
-      activity: lube-oil
+      dataset: {path: processes/lube-base-oils-1/lca/dataset.yaml, product: "product:BO2"}
       source: >-
-        The open profile (ADR 0052): no open production dataset of lubricating oil exists; the
-        well-to-tank of lubricants from the UK Government GHG conversion factors 2026 (OGL v3.0), a
-        fuel-supply figure used as a screening proxy of the production burden, CO2e carried as fossil
-        CO2 (lci/open/fuels-waste.yaml, #1756).
+        The open profile (ADR 0052): lube-base-oils-1's medium neutral base oil (API Group II, about
+        6 cSt, from vacuum gas oil by hydrocracking, isodewaxing and hydrofinishing), kg for kg, the
+        base-oil production dataset the former screening proxy (the DESNZ 2026 well-to-tank of
+        lubricants, lci/open/fuels-waste.yaml lube-oil) was to be replaced by. ASSUMED that the base
+        oil stands for the finished lubricating oil: the additives (a few to about 20 wt%), blending
+        and packaging are not counted, nor the synthetic (polyolester, glycol) oils some machines use;
+        plant gate, no delivery (#1755, #1756).
     source: Machine lubricating oil top-up.
   1-1-1-2-tetrafluoroethane:
     activity: {name: "market for refrigerant R134a", reference_product: "refrigerant R134a", unit: kilogram, location: GLO}
@@ -2414,12 +2417,12 @@ technosphere:
   white-mineral-oil:
     activity: {name: "market for white mineral oil", reference_product: "white mineral oil", unit: kilogram, location: GLO}
     open:
-      activity: lube-oil
+      dataset: {path: processes/lube-base-oils-1/lca/dataset.yaml, product: "product:BO2"}
       source: >-
-        The open profile (ADR 0052): the open lube-oil activity (DESNZ 2026 well-to-tank of lubricants,
-        1.1168 kg CO2e per kg; lci/open/fuels-waste.yaml) as a PROXY: a white (highly hydrotreated) oil
-        needs more hydrogen and processing than a lubricant, which is not counted, and the carbon of the oil
-        is the user's (#309).
+        The open profile (ADR 0052): lube-base-oils-1's medium neutral base oil (API Group II, about
+        6 cSt at 100 C, near an ISO VG 32 white oil), kg for kg, as a PROXY: a white (highly
+        hydrotreated) oil needs a further severe hydrotreating that is not counted, and the carbon of the
+        oil is the user's (#309). Replaces the former proxy by the DESNZ 2026 well-to-tank of lubricants.
     source: >-
       White mineral oil, liquid paraffin make-up for the still's heel of di-tert-butyl-dicarbonate-1
       (feed:PARAF, 0.030 kg per kg Boc2O). A proxy by lubricating oil.
@@ -2870,14 +2873,16 @@ technosphere:
     source: >-
       Styrene as the monomer of a polystyrene resin (Wave 7A proxy ion-exchange-resin). Named by an id other than the registry slug, so exchanges of the chemical styrene are not affected.
     notes: "not checked: no ecoinvent licence"
-  polyethylene-hdpe:
-    activity: {name: "market for polyethylene, high density, granulate", reference_product: "polyethylene, high density, granulate", unit: kilogram, location: GLO}
+  polyethylene-lldpe:
+    activity: {name: "market for polyethylene, linear low density, granulate", reference_product: "polyethylene, linear low density, granulate", unit: kilogram, location: GLO}
     open:
-      dataset: {path: processes/polyethylene-1/lca/dataset.yaml, product: "product:HDPE"}
+      dataset: {path: processes/lldpe-1/lca/dataset.yaml, product: "product:PE"}
       source: >-
-        The open profile (ADR 0052): the Atlas polyethylene-1's HDPE, kg for kg (#309).
+        The open profile (ADR 0052): the Atlas lldpe-1's film-grade LLDPE pellets (1-hexene
+        copolymer), kg for kg (#309, #1514). Until lldpe-1 existed, polyethylene-1's HDPE stood for it.
     source: >-
-      HDPE granulate as the polymer of single-use film (Wave 7A proxy single-use-plastic-film).
+      LLDPE granulate as the polymer of single-use film (Wave 7A proxy single-use-plastic-film): film
+      bags and liners are LLDPE and LDPE grades, not HDPE.
     notes: "not checked: no ecoinvent licence"
   polypropylene-granulate:
     activity: {name: "market for polypropylene, granulate", reference_product: "polypropylene, granulate", unit: kilogram, location: GLO}
@@ -3955,9 +3960,9 @@ proxies:
     unit: kilogram
     location: GLO
     inputs:
-      - {use: polyethylene-hdpe, amount: 1.0, source: "ASSUMED 1.0 kg of polyethylene per kg of bag and film assembly (the multilayer film's EVOH, the polycarbonate and silicone parts are taken as polyethylene)"}
+      - {use: polyethylene-lldpe, amount: 1.0, source: "ASSUMED 1.0 kg of polyethylene per kg of bag and film assembly (the multilayer film's EVOH, the polycarbonate and silicone parts are taken as polyethylene)"}
     source: >-
-      Single-use bags, liners and tubing sets as polyethylene (HDPE from polyethylene-1); film extrusion, welding, gamma irradiation and packaging are not counted.
+      Single-use bags, liners and tubing sets as polyethylene (film-grade LLDPE from lldpe-1); film extrusion, welding, gamma irradiation and packaging are not counted.
   single-use-polypropylene-parts:
     name: "single-use filter capsules and membrane cassettes, by the polymer (Atlas screening proxy)"
     reference_product: "single-use filter capsules, estimated"
