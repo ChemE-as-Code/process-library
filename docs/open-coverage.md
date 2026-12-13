@@ -48,24 +48,24 @@ crude steel and its two routes) is not additive.
 ## 2. Result
 
 <!-- coverage:counts:start -->
-951 candidates: **179 are Atlas products**, **278 have an open activity**,
-**494 are not covered** (all open activities are at `screening`, #1791). By category:
+951 candidates: **180 are Atlas products**, **306 have an open activity**,
+**465 are not covered** (all open activities are at `screening`, #1791). By category:
 
 | category | candidates | Atlas product | open activity | uncovered |
 |---|---:|---:|---:|---:|
-| building-materials | 53 | 0 | 21 | 32 |
+| building-materials | 53 | 0 | 28 | 25 |
 | cement-lime | 27 | 2 | 24 | 1 |
 | chemicals-inorganic | 108 | 33 | 21 | 54 |
 | chemicals-organic | 189 | 91 | 14 | 84 |
 | crops-food | 102 | 0 | 4 | 98 |
 | electricity | 23 | 1 | 17 | 5 |
 | fertilisers | 23 | 1 | 2 | 20 |
-| fibres-textiles | 13 | 0 | 0 | 13 |
+| fibres-textiles | 13 | 0 | 6 | 7 |
 | fuels | 41 | 15 | 19 | 7 |
 | glass | 18 | 0 | 12 | 6 |
 | industrial-gases | 23 | 9 | 1 | 13 |
 | metals | 91 | 1 | 89 | 1 |
-| paper-pulp | 24 | 1 | 0 | 23 |
+| paper-pulp | 24 | 2 | 15 | 7 |
 | plastics | 64 | 12 | 1 | 51 |
 | steam-heat | 23 | 6 | 14 | 3 |
 | steel | 26 | 4 | 22 | 0 |
@@ -113,7 +113,7 @@ the batches.
 | 93 | `soybeans` | crops-food | 370 Mt/a | 0.9 | 333 | 8 |
 | 95 | `steel-structural-fabricated` | building-materials | 150 Mt/a | 2 | 300 | 6 |
 | 96 | `waste-manure-storage` | waste-treatment | 3000 Mt/a | 0.1 | 300 | 2 |
-| 100 | `polyester-fibre` | fibres-textiles | 62 Mt/a | 4.5 | 279 | 9 |
+| 101 | `fish-wild-capture` | crops-food | 92 Mt/a | 3 | 276 | 8 |
 <!-- coverage:top30:end -->
 
 The tables above are generated from `lci/open/coverage/candidates.yaml` by `scripts/open_coverage_report.py`
@@ -510,3 +510,19 @@ biogenic credit), `glass-cullet-recycled` (0.044 against 0.15: cut-off, treatmen
 92 % gas), and `glass-fibre-continuous` (1.23 against 2.5, 2.03x: melting only, no sizing or winding). The glass wool
 and roofing membrane results are lower bounds (binder, polyester carrier not counted). Sanitaryware at 21.9 GJ per
 tonne is the BREF sector average including rejects and is 1.3 times the ranking figure.
+
+### Batch 9: wood, paper, pulp, fibres and textiles (2026-12-13)
+
+Of the 45 products of batch 9, **28 are new open activities** (30 activities with the two intermediates `resin-urea-formaldehyde` and `textile-wet-processing-synthetic`), **1 is an Atlas product** (`pulp-chemical-kraft-bleached`, `processes/kraft-pulp-1`; paper and board take its market pulp through the entry `kraft-pulp-bleached`) and **16 are skipped** (left `uncovered` with `batch: 9`). Files: `wood-products.yaml`, `pulp-paper.yaml`, `fibres-textiles.yaml`; the open database has 561 activities. Biogenic CO2 of wood and fibre is not a flow (convention of the open background); land use and land-use change are excluded (#1816).
+
+| group | activities | method and source |
+|---|---|---|
+| wood | `wood-roundwood-industrial`, `sawnwood`, `plywood`, `glulam-clt-engineered-timber` | machine diesel 1.7 L per m3 (Skogforsk 2006 survey, one figure, found by search and not re-read in the report) plus ASSUMED haul; sawnwood, plywood, glulam yields and energy ASSUMED |
+| panels | `particleboard`, `fibreboard-mdf`, `oriented-strand-board`, `resin-urea-formaldehyde` | EU Wood-based Panels BREF (2016) Table 3.2 site-level power and heat per m3 (midpoints), Table 1.1 densities, Table 3.1 composition; heat 80 % wood-residue boiler (ASSUMED); UF resin from Atlas urea-1 and formaldehyde-1 (stoichiometry); pMDI of OSB not modelled (UF stand-in) |
+| pulp | `pulp-mechanical`, `pulp-recycled-recovered-paper`, `pulp-dissolving`, `paper-recovered-collection` | EU Pulp, Paper and Board BREF (2015) Table 2.9 note 8 (TMP) and Table 6.1 (stock preparation); recovered paper burden-free with ASSUMED collection (cut-off); dissolving pulp as 1.35 times Atlas kraft pulp (ASSUMED) |
+| paper and board | `paper-newsprint`, `-uncoated-woodfree`, `-coated`, `-printing-writing`, `-specialty`, `-tissue`, `-kraft-sack`, `paperboard-containerboard`, `-folding-boxboard`, `cardboard-recycled`, `corrugated-board-box` | BREF Tables 2.9, 5.17 and 6.25 midpoints of power and heat per tonne; furnish ASSUMED; heat 50 % biomass boiler, 50 % site steam (ASSUMED) |
+| fibres and fabrics | `polyester-fibre`, `nylon-fibre`, `acrylic-fibre`, `viscose-fibre`, `polyester-fabric`, `nonwoven-polypropylene`, `textile-wet-processing-synthetic` | Atlas pet-1, polyamide-6-1, acrylonitrile-1, polypropylene-1 plus ASSUMED spinning and forming electricity; viscose recipe ASSUMED; wet processing from the 2003 EU Textiles BREF (3.5 to 17 kWh per kg, electricity 1.5 to 6) |
+
+Skipped, with the reason: `cotton-lint`, `cotton-fabric`, `wool-greasy`, `leather-bovine`, `jute-fibre`, `flax-linen-fibre`, `bamboo-products` (agricultural fibres: land use and farm inputs belong to batch 8 and #1815, #1816; cotton fabric needs cotton lint); `pulp-chemical-kraft-unbleached`, `pulp-semi-chemical` (no open energy and chemical figure read; the Atlas kraft pulp is bleached); `black-liquor-kraft`, `kraft-lignin`, `tall-oil-pitch` (co-products of kraft pulping: allocation belongs with kraft-pulp-1); `timber-treated`, `paper-labels-self-adhesive`, `paperboard-cartonboard-liquid-packaging`, `carpet-synthetic` (preservative, adhesive, polyethylene and backing chains without a source or a batch 7 product on main).
+
+Results (IPCC AR6 GWP100, kg CO2e per kg, open build installed for DE; CN in brackets): roundwood 0.019, sawnwood 0.083 (0.107), plywood 0.28, particleboard 0.31 (0.41), MDF 0.55 (0.77), OSB 0.19 (0.26), mechanical pulp 1.06 (1.68), recycled pulp 0.24 (0.38), newsprint 0.91, printing and writing paper 0.81, tissue 0.98, containerboard 0.42, folding boxboard 1.19, corrugated board 0.61, polyester fibre 2.07, nylon fibre 6.41, acrylic fibre 3.59, viscose fibre 3.86, polyester fabric 5.65, nonwoven PP 1.62. Outliers above 2x against the ranking figure (all lower): `sawnwood` 0.083 against 0.2 (2.4x), `oriented-strand-board` 0.19 against 0.5 (2.6x, no pMDI chain), `paper-tissue` 0.98 against 2.3 (2.4x), `polyester-fibre` 2.07 against 4.5 (2.2x; the Atlas PET is a concept process), `pulp-dissolving` 0.42 against 1.8 (4.3x). The low paper and pulp values trace to the Atlas kraft-pulp-1, whose fossil CO2 is the lime-kiln gas only (0.31 kg per kg of dissolving pulp divided by 1.35, against 0.9 in the ranking): an open question of the cut-off treatment of the black-liquor power and of biogenic carbon.
