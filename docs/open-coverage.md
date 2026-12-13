@@ -513,7 +513,7 @@ tonne is the BREF sector average including rejects and is 1.3 times the ranking 
 
 ### Batch 9: wood, paper, pulp, fibres and textiles (2026-12-13)
 
-Of the 45 products of batch 9, **28 are new open activities** (30 activities with the two intermediates `resin-urea-formaldehyde` and `textile-wet-processing-synthetic`), **1 is an Atlas product** (`pulp-chemical-kraft-bleached`, `processes/kraft-pulp-1`; paper and board take its market pulp through the entry `kraft-pulp-bleached`) and **16 are skipped** (left `uncovered` with `batch: 9`). Files: `wood-products.yaml`, `pulp-paper.yaml`, `fibres-textiles.yaml`; the open database has 561 activities. Biogenic CO2 of wood and fibre is not a flow (convention of the open background); land use and land-use change are excluded (#1816).
+Of the 45 products of batch 9, **28 are new open activities** (30 activities with the two intermediates `resin-urea-formaldehyde` and `textile-wet-processing-synthetic`), **1 is an Atlas product** (`pulp-chemical-kraft-bleached`, `processes/kraft-pulp-1`; paper and board take its market pulp through the entry `kraft-pulp-bleached`) and **16 are skipped** (left `uncovered` with `batch: 9`). Files: `wood-products.yaml`, `pulp-paper.yaml`, `fibres-textiles.yaml`; the open database has 604 activities. Biogenic CO2 of wood and fibre is not a flow (convention of the open background); land use and land-use change are excluded (#1816).
 
 | group | activities | method and source |
 |---|---|---|
