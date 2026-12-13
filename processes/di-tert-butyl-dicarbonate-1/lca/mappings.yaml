@@ -19,3 +19,10 @@ exchanges:
   "consumable:nitrogen": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)); the purges and vacuum breaks need only a few hundred kPa"}
   "feed:LPS": {use: steam-heat, source: "LP steam 350 kPa(a) to the tempered and hot-water circuits of E-102, R-101, V-201, E-201 and C-301 (Q4 to Q8, Q10 to Q12), counted as heat delivered (kWh), D-009"}
   "feed:CO2": {atlas: false, source: "Merchant CO2 gas, a by-product supply: not the dense-phase capture product of carbon-capture-1 or direct-air-capture-1 (a CO2 made for the purpose, 153 bar)."}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:WSOLV": {use: incineration-c75, source: "hazardous-waste incineration of the solvent waste; 74.1 wt% fossil carbon by the stream's stated composition, the nearest level c75 (ADR 0054)"}
+  "product:RES": {use: incineration-c75, source: "hazardous-waste incineration of the heel purge; 78.8 wt% fossil carbon by the stream's stated composition, the nearest level c75 (ADR 0054)"}
+  "product:VENT": {use: thermal-oxidation-c45, source: "the site's thermal oxidiser; 38.8 wt% fossil carbon by the stream's stated composition, the nearest level c45 (ADR 0054)"}
+  "disposal:consumable.nitrogen": {use: thermal-oxidation-c00, source: "inerting nitrogen through the site's thermal oxidiser, heated there; level c00 (ADR 0054)"}

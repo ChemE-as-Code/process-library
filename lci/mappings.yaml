@@ -167,8 +167,9 @@ technosphere:
   # entry here when the installer is told prefer_atlas=False. (The open background variant, ADR
   # 0052, links an entry's own `open:` target instead.) Provider profiles that select a
   # background per study do not exist yet; until then this is the only alternative.
-  # Utilities without an entry here (instrument-air, flare-gas) have no curated background name
-  # yet: a consumer of one is a gap until it is added (TODO). chilled-water has one above, with
+  # Utilities without an entry here (instrument-air) have no curated background name yet: a
+  # consumer of one is a gap until it is added (TODO). flare-gas has one in the waste-treatment
+  # block below (ADR 0054). chilled-water has one above, with
   # its operating range (ADR 0048) and its colder levels (ADR 0049).
   steam:
     proxy: steam-mp
@@ -1151,6 +1152,208 @@ technosphere:
       methyltriphenylphosphonium-bromide-1 feed:MEBR), counted by mass.
     notes: "not checked: no ecoinvent licence"
 
+
+  # --- waste treatment (ADR 0054, #309) -----------------------------------------------------
+  # Treatment entries (treatment: true) for a plant's wastes and vents: flaring (the Atlas
+  # utility-flare), thermal treatment without energy recovery at a level of the waste's fossil
+  # carbon (incineration-cNN for liquids, sludges and solids, thermal-oxidation-cNN for vent gases;
+  # NN = wt% C of the waste, the level nearest to its stated composition) and hazardous-waste
+  # landfill. A per-process override (processes/<id>/lca/mappings.yaml) names the entry by the
+  # route the dataset states; wastes to energy or material recovery go to the cut-off exclusions
+  # energy-recovery and material-recovery below. The background names are not checked (no
+  # ecoinvent licence); every entry has an open target.
+  flare-gas:
+    proxy: flare-gas-kg
+    treatment: true
+    source: >-
+      Waste gas burnt in the site's flare (registry flare-gas, a utility: the service of
+      processes/utility-flare), counted by mass as methane. With install(prefer_atlas=True) a
+      consumer's output of it links that Atlas utility; the unit proxy below converts kg to the
+      background's cubic meter. A gas far from methane (hydrogen, inert-rich) goes to
+      thermal-oxidation-cNN instead (ADR 0054).
+  flare-gas-m3:
+    activity: {name: "treatment of waste natural gas, sweet, burned in production flare", reference_product: "waste natural gas, sweet", unit: cubic meter, location: GLO}
+    open:
+      activity: flare-gas-m3
+      source: >-
+        The open profile (ADR 0052, ADR 0054): the Atlas flare service (processes/utility-flare, per kg
+        of gas as methane) in the entry's cubic meter, lci/open/waste-treatment.yaml.
+    treatment: true
+    notes: "not checked: no ecoinvent licence"
+    source: >-
+      Flaring of a methane-rich waste gas per cubic meter (a treatment activity); used by the
+      flare-gas-kg proxy only.
+  incineration-c00:
+    proxy: incineration-c00
+    treatment: true
+    source: >-
+      Thermal treatment without energy recovery of a liquid, sludge or solid waste in a hazardous-waste incinerator that carries no fossil carbon to burn (or whose
+      carbon's CO2 the dataset counts itself): the support fuel and power only, a unit proxy that
+      both builds resolve through its inputs (ADR 0054).
+  incineration-c15:
+    activity: {name: "market for hazardous waste, for incineration", reference_product: "hazardous waste, for incineration", unit: kilogram, location: RoW}
+    open:
+      activity: incineration-c15
+      source: >-
+        The open profile (ADR 0052, ADR 0054): incineration per kg of a waste with 15 wt% fossil
+        carbon, its CO2 (0.5496 kg/kg) plus ASSUMED support fuel and power (lci/open/waste-treatment.yaml).
+    treatment: true
+    notes: "not checked: no ecoinvent licence"
+    source: >-
+      Thermal treatment without energy recovery of a liquid, sludge or solid waste in a hazardous-waste incinerator whose fossil carbon is about 15 wt%
+      (the level nearest to the carbon of its stated composition, ADR 0054). The background name is
+      the average hazardous waste of the background, not this carbon level.
+  incineration-c30:
+    activity: {name: "market for hazardous waste, for incineration", reference_product: "hazardous waste, for incineration", unit: kilogram, location: RoW}
+    open:
+      activity: incineration-c30
+      source: >-
+        The open profile (ADR 0052, ADR 0054): incineration per kg of a waste with 30 wt% fossil
+        carbon, its CO2 (1.0992 kg/kg) plus ASSUMED support fuel and power (lci/open/waste-treatment.yaml).
+    treatment: true
+    notes: "not checked: no ecoinvent licence"
+    source: >-
+      Thermal treatment without energy recovery of a liquid, sludge or solid waste in a hazardous-waste incinerator whose fossil carbon is about 30 wt%
+      (the level nearest to the carbon of its stated composition, ADR 0054). The background name is
+      the average hazardous waste of the background, not this carbon level.
+  incineration-c45:
+    activity: {name: "market for hazardous waste, for incineration", reference_product: "hazardous waste, for incineration", unit: kilogram, location: RoW}
+    open:
+      activity: incineration-c45
+      source: >-
+        The open profile (ADR 0052, ADR 0054): incineration per kg of a waste with 45 wt% fossil
+        carbon, its CO2 (1.6488 kg/kg) plus ASSUMED support fuel and power (lci/open/waste-treatment.yaml).
+    treatment: true
+    notes: "not checked: no ecoinvent licence"
+    source: >-
+      Thermal treatment without energy recovery of a liquid, sludge or solid waste in a hazardous-waste incinerator whose fossil carbon is about 45 wt%
+      (the level nearest to the carbon of its stated composition, ADR 0054). The background name is
+      the average hazardous waste of the background, not this carbon level.
+  incineration-c60:
+    activity: {name: "market for hazardous waste, for incineration", reference_product: "hazardous waste, for incineration", unit: kilogram, location: RoW}
+    open:
+      activity: incineration-c60
+      source: >-
+        The open profile (ADR 0052, ADR 0054): incineration per kg of a waste with 60 wt% fossil
+        carbon, its CO2 (2.1984 kg/kg) plus ASSUMED support fuel and power (lci/open/waste-treatment.yaml).
+    treatment: true
+    notes: "not checked: no ecoinvent licence"
+    source: >-
+      Thermal treatment without energy recovery of a liquid, sludge or solid waste in a hazardous-waste incinerator whose fossil carbon is about 60 wt%
+      (the level nearest to the carbon of its stated composition, ADR 0054). The background name is
+      the average hazardous waste of the background, not this carbon level.
+  incineration-c75:
+    activity: {name: "market for hazardous waste, for incineration", reference_product: "hazardous waste, for incineration", unit: kilogram, location: RoW}
+    open:
+      activity: incineration-c75
+      source: >-
+        The open profile (ADR 0052, ADR 0054): incineration per kg of a waste with 75 wt% fossil
+        carbon, its CO2 (2.748 kg/kg) plus ASSUMED support fuel and power (lci/open/waste-treatment.yaml).
+    treatment: true
+    notes: "not checked: no ecoinvent licence"
+    source: >-
+      Thermal treatment without energy recovery of a liquid, sludge or solid waste in a hazardous-waste incinerator whose fossil carbon is about 75 wt%
+      (the level nearest to the carbon of its stated composition, ADR 0054). The background name is
+      the average hazardous waste of the background, not this carbon level.
+  incineration-c90:
+    activity: {name: "market for hazardous waste, for incineration", reference_product: "hazardous waste, for incineration", unit: kilogram, location: RoW}
+    open:
+      activity: incineration-c90
+      source: >-
+        The open profile (ADR 0052, ADR 0054): incineration per kg of a waste with 90 wt% fossil
+        carbon, its CO2 (3.2977 kg/kg) plus ASSUMED support fuel and power (lci/open/waste-treatment.yaml).
+    treatment: true
+    notes: "not checked: no ecoinvent licence"
+    source: >-
+      Thermal treatment without energy recovery of a liquid, sludge or solid waste in a hazardous-waste incinerator whose fossil carbon is about 90 wt%
+      (the level nearest to the carbon of its stated composition, ADR 0054). The background name is
+      the average hazardous waste of the background, not this carbon level.
+  thermal-oxidation-c00:
+    proxy: thermal-oxidation-c00
+    treatment: true
+    source: >-
+      Thermal treatment without energy recovery of a vent gas in a thermal oxidiser that carries no fossil carbon to burn (or whose
+      carbon's CO2 the dataset counts itself): the support fuel and power only, a unit proxy that
+      both builds resolve through its inputs (ADR 0054).
+  thermal-oxidation-c15:
+    activity: {name: "market for hazardous waste, for incineration", reference_product: "hazardous waste, for incineration", unit: kilogram, location: RoW}
+    open:
+      activity: thermal-oxidation-c15
+      source: >-
+        The open profile (ADR 0052, ADR 0054): thermal oxidation per kg of a waste with 15 wt% fossil
+        carbon, its CO2 (0.5496 kg/kg) plus ASSUMED support fuel and power (lci/open/waste-treatment.yaml).
+    treatment: true
+    notes: "not checked: no ecoinvent licence"
+    source: >-
+      Thermal treatment without energy recovery of a vent gas in a thermal oxidiser whose fossil carbon is about 15 wt%
+      (the level nearest to the carbon of its stated composition, ADR 0054). The background name is
+      the average hazardous waste of the background, not this carbon level, and a vent gas is not a hazardous waste: a curator with a licence checks it.
+  thermal-oxidation-c30:
+    activity: {name: "market for hazardous waste, for incineration", reference_product: "hazardous waste, for incineration", unit: kilogram, location: RoW}
+    open:
+      activity: thermal-oxidation-c30
+      source: >-
+        The open profile (ADR 0052, ADR 0054): thermal oxidation per kg of a waste with 30 wt% fossil
+        carbon, its CO2 (1.0992 kg/kg) plus ASSUMED support fuel and power (lci/open/waste-treatment.yaml).
+    treatment: true
+    notes: "not checked: no ecoinvent licence"
+    source: >-
+      Thermal treatment without energy recovery of a vent gas in a thermal oxidiser whose fossil carbon is about 30 wt%
+      (the level nearest to the carbon of its stated composition, ADR 0054). The background name is
+      the average hazardous waste of the background, not this carbon level, and a vent gas is not a hazardous waste: a curator with a licence checks it.
+  thermal-oxidation-c45:
+    activity: {name: "market for hazardous waste, for incineration", reference_product: "hazardous waste, for incineration", unit: kilogram, location: RoW}
+    open:
+      activity: thermal-oxidation-c45
+      source: >-
+        The open profile (ADR 0052, ADR 0054): thermal oxidation per kg of a waste with 45 wt% fossil
+        carbon, its CO2 (1.6488 kg/kg) plus ASSUMED support fuel and power (lci/open/waste-treatment.yaml).
+    treatment: true
+    notes: "not checked: no ecoinvent licence"
+    source: >-
+      Thermal treatment without energy recovery of a vent gas in a thermal oxidiser whose fossil carbon is about 45 wt%
+      (the level nearest to the carbon of its stated composition, ADR 0054). The background name is
+      the average hazardous waste of the background, not this carbon level, and a vent gas is not a hazardous waste: a curator with a licence checks it.
+  thermal-oxidation-c60:
+    activity: {name: "market for hazardous waste, for incineration", reference_product: "hazardous waste, for incineration", unit: kilogram, location: RoW}
+    open:
+      activity: thermal-oxidation-c60
+      source: >-
+        The open profile (ADR 0052, ADR 0054): thermal oxidation per kg of a waste with 60 wt% fossil
+        carbon, its CO2 (2.1984 kg/kg) plus ASSUMED support fuel and power (lci/open/waste-treatment.yaml).
+    treatment: true
+    notes: "not checked: no ecoinvent licence"
+    source: >-
+      Thermal treatment without energy recovery of a vent gas in a thermal oxidiser whose fossil carbon is about 60 wt%
+      (the level nearest to the carbon of its stated composition, ADR 0054). The background name is
+      the average hazardous waste of the background, not this carbon level, and a vent gas is not a hazardous waste: a curator with a licence checks it.
+  thermal-oxidation-c75:
+    activity: {name: "market for hazardous waste, for incineration", reference_product: "hazardous waste, for incineration", unit: kilogram, location: RoW}
+    open:
+      activity: thermal-oxidation-c75
+      source: >-
+        The open profile (ADR 0052, ADR 0054): thermal oxidation per kg of a waste with 75 wt% fossil
+        carbon, its CO2 (2.748 kg/kg) plus ASSUMED support fuel and power (lci/open/waste-treatment.yaml).
+    treatment: true
+    notes: "not checked: no ecoinvent licence"
+    source: >-
+      Thermal treatment without energy recovery of a vent gas in a thermal oxidiser whose fossil carbon is about 75 wt%
+      (the level nearest to the carbon of its stated composition, ADR 0054). The background name is
+      the average hazardous waste of the background, not this carbon level, and a vent gas is not a hazardous waste: a curator with a licence checks it.
+  hazardous-waste-landfill:
+    activity: {name: "market for hazardous waste, for underground deposit", reference_product: "hazardous waste, for underground deposit", unit: kilogram, location: RoW}
+    open:
+      activity: hazardous-waste-landfill
+      source: >-
+        The open profile (ADR 0052, ADR 0054): landfill operation and transport as for inert waste
+        (DESNZ 2026) plus an ASSUMED binder for the stabilisation (lci/open/waste-treatment.yaml).
+    treatment: true
+    notes: "not checked: no ecoinvent licence"
+    source: >-
+      Disposal of a hazardous or soluble solid waste (salt cakes, spent desiccants and catalysts not
+      recovered, flue-gas cleaning residue, neutralised metal-hydroxide cake) in a landfill for
+      hazardous waste or underground storage (a treatment activity, production -1), ADR 0054. A
+      mineral, non-hazardous solid goes to inert-waste-landfill.
 # Library-level screening proxies, written into the Atlas database itself as ordinary activities
 # (code proxy:<id>) whose inputs link to the background like any other exchange. They exist where
 # a dataset counts a flow in a unit ecoinvent has no activity for. Every amount is ASSUMED and
@@ -1610,6 +1813,39 @@ proxies:
       - {use: phosphate-rock-p2o5, amount: 0.334, source: "P2O5 per kg of rock: 0.7911 x 1.5 x 141.945 / 504.298 = 0.33400 (79.11 wt-% fluorapatite Ca5(PO4)3F of phosphoric-acid-1 and npk-fertilizers-1)"}
     source: >-
       Converts rock counted by mass to the background's P2O5 basis.
+  # --- waste treatment (ADR 0054, #309): unit proxies of the treatment entries above ---------
+  flare-gas-kg:
+    name: "waste gas to the flare, per kg as methane (Atlas unit proxy)"
+    reference_product: "flare gas, by mass"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: flare-gas-m3, amount: 1.393728, source: "1 / 0.7175 kg/m3, the density of methane at 0 degC and 1.01325 bar (chemicals/chemicals.yaml, NIST SRD 69), as the natural-gas-kg proxy. ASSUMED that the background's m3 is at 0 degC"}
+    source: Converts flare gas counted by mass (as methane) to the background's volume; background alternative of processes/utility-flare.
+  incineration-c00:
+    name: "incineration without energy recovery, no fossil carbon in the waste, per kg (Atlas screening proxy)"
+    reference_product: "waste without carbon, for thermal treatment"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: heat-natural-gas-furnace, amount: 2.0, source: "ASSUMED support fuel per kg treated (a non-combustible or aqueous waste: evaporation and heating to the 850 to 1100 degC of the combustion chamber), ADR 0054"}
+      - {use: electricity, amount: 0.1, source: "ASSUMED fans, pumps and flue-gas cleaning per kg treated, ADR 0054"}
+    source: >-
+      Screening proxy of ADR 0054: the incineration service for a waste without fossil carbon
+      (inorganic residues, inert gas, or a stream whose carbon the producer's dataset already counts as
+      CO2). Flue-gas cleaning reagents, residues to landfill and infrastructure are not counted.
+  thermal-oxidation-c00:
+    name: "thermal oxidation without energy recovery, no fossil carbon in the waste, per kg (Atlas screening proxy)"
+    reference_product: "vent gas without carbon, for thermal treatment"
+    unit: kilogram
+    location: GLO
+    inputs:
+      - {use: heat-natural-gas-furnace, amount: 0.3, source: "ASSUMED support fuel per kg treated (a lean vent heated to about 850 degC in a recuperative oxidiser, about two thirds of the heat recovered), ADR 0054"}
+      - {use: electricity, amount: 0.02, source: "ASSUMED fans, pumps and flue-gas cleaning per kg treated, ADR 0054"}
+    source: >-
+      Screening proxy of ADR 0054: the thermal oxidation service for a waste without fossil carbon
+      (inorganic residues, inert gas, or a stream whose carbon the producer's dataset already counts as
+      CO2). Flue-gas cleaning reagents, residues to landfill and infrastructure are not counted.
 
 # Flows the cut-off model leaves out of the producer's system (docs/system-model.md, "Wastes and
 # recyclables"): material sent to recycling leaves burden-free, the recycler carries the
@@ -1642,6 +1878,24 @@ cutoff_exclusions:
       gives its burdens to its sulfur and exported steam, its DESIGN.md D-010), and no
       avoided-sulfur credit is given.
 
+  # --- waste to recovery (ADR 0054, #309) ---------------------------------------------------
+  energy-recovery:
+    decision: >-
+      A waste or purge burnt with its heat recovered: to the site's fuel-gas header or boiler, a
+      waste incinerator or furnace with heat recovery, a cement kiln (co-processing) or an anaerobic
+      digester, as the dataset's route states it first (ADR 0054). Cut-off at the point of energy
+      recovery (docs/system-model.md section 3): the waste leaves burden-free, the user of the
+      recovered energy carries its combustion, and no avoided-fuel credit is given. A fuel sold as a
+      product is a co-product instead (section 2), never this exclusion.
+  material-recovery:
+    decision: >-
+      A waste sent to recycling or recovery of its material: a spent catalyst to a metal reclaimer,
+      a spent adsorbent to thermal regeneration, a dilute acid to acid recovery, a residue to the
+      recovery and sale of its components, a process condensate re-used as make-up water, bottom ash
+      to metal recovery and use as aggregate, as the dataset's route states it first (ADR 0054).
+      Cut-off at the point of recycling (docs/system-model.md section 3): burden-free, the recycler
+      carries the recovery, and no avoided-material credit is given.
+
 # The substitution variant (--system-model substitution): a separate database,
 # cheme-as-code-atlas-<version>-substitution, never mixed into the default build. It adds the
 # avoided-burden credits of end-of-life recycling as the ASU study models them. Multi-
@@ -1664,6 +1918,18 @@ substitution:
     acid-gas-to-sulfur-recovery:
       proxy: acid-gas-sulfur-credit
       source: Acid gas H2S sent to Claus recovery, credited as avoided sulfur. Substitution variant only.
+    energy-recovery:
+      proxy: recovery-no-credit
+      source: >-
+        Energy recovery of a waste (ADR 0054): no credit is quantified yet, because the heating value
+        of each waste is not in the mappings; the variant leaves these flows burden-free, as the
+        cut-off build does (a lower bound of the credit).
+    material-recovery:
+      proxy: recovery-no-credit
+      source: >-
+        Material recovery of a waste (ADR 0054): no credit is quantified yet, because the recovered
+        material and its yield differ per waste; burden-free, as in the cut-off build (a lower bound
+        of the credit).
   proxies:
     steel-scrap-credit:
       name: "steel scrap to recycling, avoided primary steel credit (Atlas screening proxy)"
@@ -1697,6 +1963,14 @@ substitution:
       inputs:
         - {use: sulfur, amount: -0.926725, source: "32.06 / 34.076 kg S per kg H2S (IUPAC 2021 abridged) x 0.985, sulfur-recovery-1's recovery (REF BREF median for catalytic direct oxidation); ASSUMED 1:1 displacement of market sulfur, the recovery's own burden not counted (an upper bound of the credit)"}
       source: Avoided burden of the recovered sulfur; substitution variant only.
+    recovery-no-credit:
+      name: "waste to energy or material recovery, credit not quantified (Atlas placeholder)"
+      reference_product: "waste, for recovery"
+      unit: kilogram
+      location: GLO
+      inputs:
+        - {use: heat-natural-gas-furnace, amount: 0, source: "no credit quantified (ADR 0054): the avoided heat or material of each waste is not curated yet; zero keeps the flow burden-free and uncredited"}
+      source: Placeholder of the substitution variant for energy-recovery and material-recovery (ADR 0054); substitution variant only.
 
 # Multi-functionality in the database (docs/system-model.md, "Multi-functionality"), by
 # "<process-id>" or "<process-id>/<dataset-id>". The study keeps its own choice for its own

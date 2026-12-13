@@ -15,3 +15,8 @@ exchanges:
   "feed:TOL": {dataset: {path: processes/btx-1/lca/dataset.yaml, product: "product:TOLUENE"}, source: "the Atlas producer btx-1, toluene from the solvent extraction of catalytic reformate, a co-product of btx-1's flowsheet dataset (Tier 2 since #633; toluene 99.88 wt%, mass allocation)"}
   "consumable:nitrogen": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)); the purges need only a few hundred kPa"}
   "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to R-101's heat-up (Q1) and the still C-101 (Q7, Q9), counted as heat delivered (kWh), D-009"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:RES": {use: incineration-c45, source: "hazardous-waste incineration of the still residue; 37.8 wt% fossil carbon by the stream's stated composition, the nearest level c45 (ADR 0054)"}
+  "product:PURGE": {use: incineration-c90, source: "hazardous-waste incineration of the toluene purge; 87.3 wt% fossil carbon by the stream's stated composition, the nearest level c90 (ADR 0054)"}

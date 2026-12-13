@@ -26,3 +26,9 @@ exchanges:
   "feed:FUELNG": {use: natural-gas, source: "natural gas by mass, taken as methane (the shared unit proxy)"}
   "feed:NG": {use: natural-gas, source: "natural gas by mass, taken as methane (the shared unit proxy)"}
   "feed:OXY": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GOXP"}, source: "the Atlas producer asu-1, GOX (99.7 mol% O2); its 31 bar(a) is not reduced to this feed's pressure; the feed is 99.5 mol%"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:SLUDGE": {use: incineration-c15, source: "incineration of the soot sludge (10 wt% carbon); 10.0 wt% fossil carbon by the stream's stated composition, the nearest level c15 (ADR 0054)"}
+  "product:RESIDUE": {use: incineration-c60, source: "incineration of the NMP regeneration residue; 60.6 wt% fossil carbon by the stream's stated composition, the nearest level c60 (ADR 0054)"}
+  "feed:NMP": {chemical: n-methyl-2-pyrrolidone, source: "N-methyl-2-pyrrolidone make-up"}

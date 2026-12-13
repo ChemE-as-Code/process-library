@@ -11,3 +11,8 @@ exchanges:
   "feed:HCLF": {dataset: {path: processes/hydrogen-chloride-1/lca/dataset.yaml, product: "product:HCLACID"}, source: "the Atlas producer hydrogen-chloride-1, hydrochloric acid 33 wt%, the grade this feed takes; kg for kg (D-004)"}
   "feed:ETOHF": {dataset: {path: processes/ethanol-1/lca/dataset.yaml, product: "product:ETOH"}, source: "the Atlas producer ethanol-1, ethanol; kg for kg (D-004)"}
   "feed:LPS": {use: steam-heat, source: "LP steam 350 kPa(a) to the evaporator, the dryer and the reboiler of C-101, counted as heat delivered (kWh), D-007"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:EINC": {use: incineration-c00, source: "incineration of the ethanol losses; its carbon's CO2 is the dataset's own emission estimate, so level c00; level c00 (ADR 0054)"}
+  "disposal:consumable.activated-carbon": {use: incineration-c60, source: "spent carbon to incineration; ASSUMED 60 wt% fossil carbon; level c60 (ADR 0054)"}

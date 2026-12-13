@@ -14,3 +14,8 @@ exchanges:
   "feed:MEOH": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, Grade AA methanol"}
   "consumable:nitrogen": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)); inerting and filtration need only a few hundred kPa"}
   "feed:LPS": {use: steam-heat, source: "LP steam 350 kPa(a) to the still (Q3) and the filter-dryer (Q7), counted as heat delivered (kWh), D-012"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:PURGE": {use: wastewater, source: "azide and hydrazine oxidised, then wastewater treatment; the oxidant not counted (ADR 0054)"}
+  "product:OFFGAS": {use: thermal-oxidation-c15, source: "the site's thermal oxidiser; 12.6 wt% fossil carbon by the stream's stated composition, the nearest level c15 (ADR 0054)"}

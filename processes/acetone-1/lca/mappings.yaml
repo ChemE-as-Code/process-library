@@ -32,3 +32,7 @@ exchanges:
   # exchange names (process.yaml chemistry, inventory_key feed:CUM), the only Atlas producer of it.
   # Pinned explicitly so that a later second producer never replaces it silently.
   "feed:CUM": {dataset: {path: processes/cumene-1/lca/dataset.yaml, product: "product:CUMENE"}, source: "the Atlas producer cumene-1, cumene 99.97 wt% per kg (exergy-allocated); S01 is taken as pure cumene (D-001), the 0.03 wt% benzene and DIPB are not counted"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:TAR": {use: energy-recovery, source: "residue burnt with heat recovery in a site furnace or steam boiler: cut-off at the point of energy recovery, no credit (ADR 0054)"}

@@ -14,3 +14,7 @@ exchanges:
   "feed:H2F": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1, hydrogen 99.9 mol% at 2850 kPa(a), the delivery pressure K-101 takes (D-003)"}
   "feed:HPS": {use: steam-heat, source: "HP steam 4000 kPa(a) to the reboilers of C-101 and C-103, counted as heat delivered (kWh), D-009"}
   "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a) to E-102 and the reboilers of C-201 to C-205, counted as heat delivered (kWh), D-009"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:PURGE": {use: energy-recovery, source: "loop purge to the site's fuel gas (the first route named): cut-off at the point of energy recovery, no credit (ADR 0054)"}

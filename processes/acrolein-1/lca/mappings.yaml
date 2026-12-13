@@ -17,3 +17,7 @@ exchanges:
   "feed:NGF": {use: natural-gas, atlas: false, source: "the support fuel of the acid-water incinerator X-502 (S28), natural gas by mass taken as methane (the shared unit proxy), D-016; not linked to an Atlas producer of the slug methane, which is hda-1's fuel gas"}
   "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a), the make-up to C-402's reboiler (Q12), counted as heat delivered (kWh), D-010, D-015"}
   "feed:STMF": {dataset: {path: processes/utility-steam-ng-boiler/lca/dataset.yaml, product: "product:steam"}, source: "diluent steam 1100 kPa(a) from the site boiler: the library's natural-gas boiler at 11 bar(a), the grade of the feed (D-004), as acrylic-acid-1 and styrene-1 link their process steam"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "disposal:consumable.oxidation-catalyst": {use: material-recovery, source: "spent Bi-Mo catalyst returned for molybdenum and bismuth recovery: cut-off at the point of recycling, no credit (ADR 0054)"}

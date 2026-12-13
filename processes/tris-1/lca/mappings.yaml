@@ -19,3 +19,11 @@ exchanges:
   "feed:MUF": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, methanol Grade AA, kg for kg: the fresh make-up of the 95 % recovery (D-009)"}
   "feed:LPS": {use: steam-heat, source: "LP steam 350 kPa(a) to E-101, the dissolver, the dryer and the reboilers of C-301 and C-401, counted as heat delivered (kWh), D-010"}
   "consumable:triethylamine": {dataset: {path: processes/ethylamines-1/lca/dataset.yaml, product: "product:TEAP"}, source: "Triethylamine from the Atlas producer ethylamines-1 (99.7 mol%), kg for kg."}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:SNI": {use: material-recovery, source: "catalyst cake to regeneration and nickel recovery: cut-off at the point of recycling, no credit (ADR 0054)"}
+  "product:RES": {use: incineration-c00, source: "incineration of the mother-liquor purge; its carbon's CO2 is the dataset's own emission estimate, so level c00 (support fuel and power only); level c00 (ADR 0054)"}
+  "product:MLINC": {use: incineration-c00, source: "incineration of the methanol losses; its carbon's CO2 is the dataset's own emission estimate, so level c00; level c00 (ADR 0054)"}
+  "disposal:consumable.activated-carbon": {use: incineration-c60, source: "spent carbon to incineration; ASSUMED 60 wt% fossil carbon; level c60 (ADR 0054)"}
+  "disposal:consumable.raney-nickel": {use: material-recovery, source: "spent nickel catalyst to metal recovery: cut-off at the point of recycling, no credit (ADR 0054)"}

@@ -11,3 +11,11 @@
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:MPS": {use: steam-heat, source: "MP steam 1100 kPa(a) to the column reboilers, counted as the heat it delivers (kWh, condensate returned, D-008); the slug steam is counted by mass"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:OFFGAS": {use: thermal-oxidation-c30, source: "thermal oxidation (or flare) of the CO-rich scrubbed vent; 34.7 wt% fossil carbon by the stream's stated composition, the nearest level c30 (ADR 0054)"}
+  "product:HEAVY": {use: incineration-c45, source: "hazardous-waste incineration of the heavy ends; 42.9 wt% fossil carbon by the stream's stated composition, the nearest level c45 (ADR 0054)"}
+  "feed:MEOH": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, methanol Grade AA, which this feed names"}
+  "feed:MEI": {dataset: {path: processes/iodomethane-1/lca/dataset.yaml, product: "product:MEI"}, source: "the Atlas producer iodomethane-1, iodomethane (methyl iodide)"}
+  "feed:COGAS": {chemical: carbon-monoxide, source: "carbon monoxide gas, 98.9 wt% CO"}

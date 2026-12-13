@@ -19,3 +19,9 @@ exchanges:
     source: "The supplier is not decided: hda-1 is one route, styrene-1's by-product benzene another and btx-1's reformate extraction a third. Link one explicitly once chosen (as cumene-1 and ethylbenzene-1)."
   "feed:LPS": {use: steam-heat, source: "LP steam 500 kPa(a) to the lactam evaporator (Q4), the ammonium sulfate crystalliser (Q8) and its dryer's air heater (Q13), counted as heat delivered (kWh), D-009, D-010"}
   "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a) to the lactam column's reboiler (Q6), counted as heat delivered (kWh), D-009"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "product:PURGE": {use: wastewater, source: "mother-liquor purge to biological treatment with nitrification (ADR 0054)"}
+  "product:ORGW": {use: incineration-c45, source: "incineration of the organic residues in the site incinerator; 52.2 wt% fossil carbon by the stream's stated composition, the nearest level c45 (ADR 0054)"}
+  "product:COND": {use: material-recovery, source: "surplus condensate re-used as cooling-tower or boiler make-up after polishing: cut-off at the point of recycling, no credit (ADR 0054)"}

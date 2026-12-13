@@ -26,3 +26,9 @@ exchanges:
   "feed:NAOHF": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt-%, per kg of solution as this exchange counts it, which this feed names (D-012)"}
   "feed:NG": {use: natural-gas, source: "natural gas by mass, taken as methane (the shared unit proxy); not linked to an Atlas producer of the slug methane, which is hda-1's fuel gas", atlas: false}
   "feed:NH3F": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, liquid ammonia, which this exchange's design names (D-012)"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "disposal:consumable.phosphate-makeup": {use: wastewater, source: "with the ammonia recovery water to cyanide destruction and wastewater treatment (ADR 0054)"}
+  "consumable:phosphate-makeup": {dataset: {path: processes/phosphoric-acid-1/lca/dataset.yaml, product: "product:MGA"}, content: {component: H3PO4, fraction: 0.745604}, source: "the Atlas producer phosphoric-acid-1 at its H3PO4 content (ADR 0043), as hydrogen-cyanide-1 links the same make-up"}
+  "consumable:hcn-stabiliser": {use: sulfuric-acid, source: "sulfuric acid counted 1:1 (the dataset names 100 % H2SO4; the entry counts acid as sold)"}

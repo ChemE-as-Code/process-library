@@ -27,3 +27,7 @@ exchanges:
     atlas: false
     source: "High-purity dataset: raw CO2 stripper vent of an ammonia plant, cut before conditioning (docs/system-model.md section 2, step 4): no burden of the source plant. ammonia-1 vents this stream (product:CO2V, counted as emissions), so it is not a co-product to link; link it once a source dataset gives the CO2 as a co-product with a co2-cutoff share of 0."
   "input:TEG": {dataset: {path: processes/ethylene-glycol-1/lca/dataset.yaml, product: "product:TEG"}, source: "High-purity dataset: the Atlas producer ethylene-glycol-1, triethylene glycol of 98.3 wt% from its vacuum columns; the dryer's grade is not stated by the source"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "output:spent-TEG": {use: incineration-c45, source: "spent triethylene glycol to waste disposal; ASSUMED incineration, the carbon of TEG (48 wt%); level c45 (ADR 0054)"}

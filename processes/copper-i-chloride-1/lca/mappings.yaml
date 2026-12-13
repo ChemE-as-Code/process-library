@@ -18,3 +18,10 @@ exchanges:
   "feed:ETOH": {dataset: {path: processes/ethanol-1/lca/dataset.yaml, product: "product:ETOH"}, source: "the Atlas producer ethanol-1, anhydrous ethanol"}
   "consumable:nitrogen": {dataset: {path: processes/asu-1/lca/dataset.yaml, product: "product:GANP"}, source: "the Atlas producer asu-1, gaseous nitrogen to the battery limit (99.97 mol% N2, 9 bar(a)); the purges and the pressing need only a few hundred kPa"}
   "feed:LPS": {use: steam-heat, source: "LP steam 350 kPa(a) to R-101's jacket (Q1) and the filter-dryer's hot-water circuit (Q5), counted as heat delivered (kWh), D-009"}
+  # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
+  # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
+  # at the level of its fossil carbon.
+  "disposal:consumable.rinse-water": {use: wastewater, source: "rinse water with the copper-bearing brine to wastewater treatment (ADR 0054)"}
+  "feed:NACL": {chemical: sodium-chloride, source: "sodium chloride, vacuum salt, counted 1:1 as NaCl"}
+  "feed:CU": {chemical: copper, source: "copper cathode or clean scrap"}
+  "consumable:rinse-water": {use: water, source: "process water from the site water treatment"}
