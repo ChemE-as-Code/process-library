@@ -103,7 +103,7 @@ def test_france_medium_voltage_by_hand(library: Path) -> None:
     per_kwh = {  # kg CO2-eq per kWh generated: fossil CO2 + CH4 + N2O (AR6) + upstream, else the AR5 median
         "Coal": (94600 * 3.6 / 0.39 / 1e6 + 0.060) + 29.8 * 1 * 3.6 / 0.39 / 1e6 + 273 * 1.5 * 3.6 / 0.39 / 1e6,
         "Gas": (56100 * 3.6 / 0.55 / 1e6 + 0.120) + 29.8 * 1 * 3.6 / 0.55 / 1e6 + 273 * 0.1 * 3.6 / 0.55 / 1e6,
-        "Other fossil": (77400 * 3.6 / 0.35 / 1e6 + 0.090) + 29.8 * 3 * 3.6 / 0.35 / 1e6 + 273 * 0.6 * 3.6 / 0.35 / 1e6,
+        "Other fossil": (77400 * 3.6 / 0.321 / 1e6 + 0.090) + 29.8 * 3 * 3.6 / 0.321 / 1e6 + 273 * 0.6 * 3.6 / 0.321 / 1e6,
         "Nuclear": 0.012, "Hydro": 0.024, "Wind": 0.011, "Solar": 0.048, "Bioenergy": 0.230, "Other renewables": 0.038,
     }
     busbar = sum(twh.get(s, 0.0) / total * v for s, v in per_kwh.items())

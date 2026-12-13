@@ -31,7 +31,26 @@ Production, Joint Research Centre, EUR 25521 EN, doi:10.2791/97469. The document
 subject to free re-use under Commission Decision 2011/833/EU, except for third-party parts such as
 tables and data, with acknowledgement of the source and without distortion of the meaning. The figures
 are facts recorded in our own form with the table or figure cited next to each; no table or figure is
-copied, and the allocation and the conversion to MJ are our own calculation.
+copied, and the allocation and the conversion to MJ are our own calculation. `steel-feeds.yaml` also
+uses two single figure ranges of the same document (Table 4.1, electricity of pellet plants, and Section
+4.2.2.4, specific energy of pellet plants), of which it takes the midpoints, and `metals-minerals.yaml`
+cites its Table 8.1 for scale only.
+
+## Jackson and Brodal 2019
+
+The liquefaction electricity of `chemicals-tier0.yaml` (carbon-dioxide-liquid-capture-liquefaction) is one
+figure (Table 4: 88.7 kWh per tonne at 15 bara and 25 degC cooling) of:
+
+Jackson S, Brodal E (2019), Optimization of the CO2 Liquefaction Process-Performance Study with Varying
+Ambient Temperature. Applied Sciences 9(20): 4467. https://doi.org/10.3390/app9204467, licensed under
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: converted to kWh per kg.
+
+## US EIA heat rate
+
+The oil-fired generation efficiency of `electricity.yaml` uses one figure (petroleum, 2024, 11,200 Btu per
+kWh) of US Energy Information Administration, Electric Power Annual, Table 8.1
+(https://www.eia.gov/electricity/annual/html/epa_08_01.html), public domain. Changes: converted to an
+efficiency and to the net calorific basis.
 
 ## Lian et al. 2025
 

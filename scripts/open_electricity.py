@@ -189,6 +189,7 @@ def build(library: Path) -> str:
         src_entry(src['ember'], src['ember']['attribution']),
         src_entry(src['ipcc-2006']),
         src_entry(src['ipcc-ar5']),
+        src_entry(src['eia-heat-rate']),
     ]
     activities = []
     for code in sorted(factors["locations"]):
@@ -258,7 +259,7 @@ def build(library: Path) -> str:
                     "source": (
                         f"Grid electricity at {vname} per kWh delivered: the {year} generation mix of {loc['ember']} (climate change "
                         f"only; imports ignored; infrastructure, SF6 and transformers excluded; efficiencies, the loss split of one third "
-                        f"to transmission, the oil and other fossil efficiency and upstream are ASSUMED where "
+                        f"to transmission and the oil and other fossil upstream are ASSUMED where "
                         f"electricity-factors.yaml says so)."
                     ),
                 }
