@@ -421,7 +421,8 @@ refused); the default build does not change with anything below.
   `sourced`, `sources` with their licence (an allow-list: `CC0-1.0`, `CC-BY-4.0`,
   `CC-BY-SA-4.0`, `OGL-UK-3.0`, `MIT`, `public-domain`, `own-work`, `cited-facts` for single numbers from a work that is not
   openly licensed, cited by table; the reuse terms in words in `terms`), `reference_year`, `geography`. Exported in this
-  variant only, when an exchange reaches them, on the sheet `open background` with code
+  variant only, every one of them whether an exchange reaches it or not (ADR 0062: a standalone
+  screening product of #1811 is published too; one whose input has no open target fails the build), on the sheet `open background` with code
   `open:<id>` and in `datapackage.json` (`activities` of kind `open`, `background.open_activities`
   with their data quality). Built from open data only: never a licensed database's names or
   values, and never calibrated against or derived from licensed results (a peer-reviewed result
