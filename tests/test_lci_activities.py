@@ -78,6 +78,10 @@ def test_every_exported_activity_has_an_entry_with_its_workbook_exchanges(librar
             elif download["path"].endswith("-multifunctional.json"):
                 multi = json.loads((tmp_path / "out" / "lci" / download["path"]).read_text(encoding="utf-8"))
                 assert download["value"] in {p["code"] for p in multi["processes"]}
+            elif download["path"].endswith("-ecospold2.zip"):  # ADR 0065: the activity's dataset file
+                with zipfile.ZipFile(tmp_path / "out" / "lci" / download["path"]) as archive:
+                    assert download["member"] in archive.namelist() and download["select"] == "activity"
+                    assert f'<activity id="{download["value"]}"' in archive.read(download["member"]).decode("utf-8")
             else:
                 assert download == {**download, "select": "code", "value": code}
         assert not _keys(entry) & IMPACT_KEYS

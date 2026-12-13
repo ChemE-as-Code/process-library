@@ -59,6 +59,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+from export_ecospold2 import dataset_member
 from export_formats import _process_id
 from publication import is_public
 
@@ -70,6 +71,8 @@ FORMATS = {
     ".xlsx": "Brightway (bw2io ExcelImporter workbook)",
     "-olca-jsonld.zip": "openLCA JSON-LD",
     "-multifunctional.json": "Brightway multifunctional (unallocated)",
+    "-ecospold2.zip": "EcoSpold 2 (ecoSpold02)",
+    "-lcia-results.csv": "Atlas LCIA results (CSV)",
 }
 CLOSURE_SOURCE = "lca/manifest.json balance"
 #: The paper the database is cited by, its authors as CITATION.cff lists them (tests check that).
@@ -227,12 +230,13 @@ def _exchange(entry: dict, source: dict | None, db_name: str, codes: dict[tuple,
 MARKET_NOTE = re.compile(r"^(?P<title>.*?) \((?P<status>cited|calculated|assumed|given): (?P<source>.*)\)$", re.S)
 
 
-def _downloads(resources: list[dict], code: str, *, dataset_code: str | None = None, dataset_uuid: str | None = None, products: int = 1, model: str = "cutoff", default: bool = True) -> list[dict]:
+def _downloads(resources: list[dict], code: str, *, dataset_code: str | None = None, dataset_uuid: str | None = None, products: int = 1, model: str = "cutoff", default: bool = True, row: dict | None = None, variant: str | None = None) -> list[dict]:
     """The database files of the build that hold the activity, and how to find it in each: the
-    workbook and the multifunctional JSON by code (the multifunctional file holds a dataset with
-    several products under the dataset's code, unallocated), the openLCA JSON-LD package by
-    process id (a dataset's unallocated multi-output process, with its allocation factors).
-    A file with this activity alone does not exist."""
+    workbook, the multifunctional JSON and the results table by code (the multifunctional file
+    holds a dataset with several products under the dataset's code, unallocated), the openLCA
+    JSON-LD package by process id (a dataset's unallocated multi-output process, with its
+    allocation factors), the EcoSpold2 archive by its dataset file (ADR 0065; *row*: the activity's
+    reference product and unit, *variant*: the build's). A file with this activity alone does not exist."""
     found = []
     for r in resources:
         path = r["path"]
@@ -244,6 +248,9 @@ def _downloads(resources: list[dict], code: str, *, dataset_code: str | None = N
             entry.update(select="process", value=pid, member=f"processes/{pid}.json")
             if dataset_code and products > 1:
                 entry["note"] = "the dataset's unallocated multi-output process; this product's allocation factor is in it"
+        elif path.endswith("-ecospold2.zip") and row is not None:
+            member = dataset_member(variant or model, code, row["reference product"], row["unit"])
+            entry.update(select="activity", value=member.split("/")[1].split("_")[0], member=member)
         elif path.endswith("-multifunctional.json"):
             single = not dataset_code or products == 1
             entry.update(select="code", value=code if single else dataset_code)
@@ -280,6 +287,7 @@ def entries(
     quality)."""
     markets = list(markets or [])
     open_activities = list(open_activities or [])
+    variant = model + ("-open" if open_activities or db_name.endswith("-open") else "")  # the EcoSpold2 identifiers' (ADR 0065)
     codes = {_identity(a.exchanges[0]): a.row["code"] for a in [*activities, *proxies, *markets, *open_activities]}
     datasets = {(p.pid, d.data["id"]): (p, d) for p in processes for d in p.datasets}
     out: list[dict] = []
@@ -345,7 +353,7 @@ def entries(
                     "authors": authors,
                     "doi": None,
                 },
-                "downloads": _downloads(resources, row["code"], dataset_code=f"{process.pid}:{doc['id']}", dataset_uuid=doc.get("uuid"), products=dataset_products, model=model, default=default),
+                "downloads": _downloads(resources, row["code"], dataset_code=f"{process.pid}:{doc['id']}", dataset_uuid=doc.get("uuid"), products=dataset_products, model=model, default=default, row=row, variant=variant),
                 "publication": "public" if is_public(process.manifest) else "preview",
                 "preliminary": gaps_of[row["code"]] > 0,
                 "gaps": gaps_of[row["code"]],
@@ -379,7 +387,7 @@ def entries(
                 "closure": {"status": "not-assessed", "reason": f"{'an estimate' if estimate else 'a screening'} proxy of lci/mappings.yaml, not a dataset"},
                 "estimate": estimate,
                 "citation": {"text": f"{row['name']}, ChemE-as-Code Process Atlas LCI database {version}, activity {row['code']}. {database_citation(version)}", "authors": [], "doi": None},
-                "downloads": _downloads(resources, row["code"], model=model, default=default),
+                "downloads": _downloads(resources, row["code"], model=model, default=default, row=row, variant=variant),
                 "publication": "preview" if any(publication_of.get(c) == "preview" for c in providers) else "public",
                 "preliminary": any(gaps_of.get(c, 0) > 0 for c in providers),
                 "gaps": 0,
@@ -404,7 +412,7 @@ def entries(
                 "closure": {"status": "not-assessed", "reason": f"an open background activity ({row['file']}), not a dataset"},
                 "data_quality": row["data_quality"],
                 "citation": {"text": f"{row['name']}, {row['location']}, ChemE-as-Code Process Atlas LCI database {version}, activity {row['code']}. {database_citation(version)}", "authors": [], "doi": None},
-                "downloads": _downloads(resources, row["code"], model=model, default=default),
+                "downloads": _downloads(resources, row["code"], model=model, default=default, row=row, variant=variant),
                 "publication": "public",
                 "preliminary": any(e.get("atlas gap") for e in activity.exchanges[1:]),
                 "gaps": sum(1 for e in activity.exchanges[1:] if e.get("atlas gap")),
@@ -448,7 +456,7 @@ def entries(
                 },
                 "closure": {"status": "not-assessed", "reason": "a market (markets/): its losses are stated as fractions, not balanced"},
                 "citation": {"text": f"{row['name']}, {row['location']}, ChemE-as-Code Process Atlas LCI database {version}, activity {row['code']}. {database_citation(version)}", "authors": [], "doi": None},
-                "downloads": _downloads(resources, row["code"], model=model, default=default),
+                "downloads": _downloads(resources, row["code"], model=model, default=default, row=row, variant=variant),
                 # set below: public when every supplier is
                 "publication": None,
                 # its own gaps are the routes without an Atlas process (ADR 0047)
