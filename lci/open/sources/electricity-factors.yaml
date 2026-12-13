@@ -44,49 +44,53 @@ sources:
     accessed: "2026-12-12"
     query: "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_bal_c?format=JSON&lang=EN&nrg_bal=DL&nrg_bal=FC_E&siec=E7000&unit=GWH&time=2024&geo=<code>"
   eia:
-    citation: "US EIA, Frequently asked questions: How much electricity is lost in transmission and distribution in the United States? (about 5 % in 2018 through 2022)"
+    citation: "US EIA, International Energy Data (bulk file INTL.zip), electricity series 2-9 Electricity distribution losses and 2-2 Electricity net consumption, billion kilowatthours, annual, 2024 (series INTL.2-9-<geography>-BKWH.A and INTL.2-2-<geography>-BKWH.A)"
     licence: public-domain
     terms: >-
-      US government publication (eia.gov/about/copyrights_reuse.php); attribution requested.
-    url: "https://www.eia.gov/tools/faqs/faq.php?id=105&t=3"
-    accessed: "2026-12-12"
+      US government work (eia.gov/about/copyrights_reuse.php): public domain, attribution requested. EIA's distribution losses are all transmission and distribution losses of the grid (the series is named after distribution); net consumption is consumption net of those losses.
+    url: "https://www.eia.gov/international/data/world"
+    file_url: "https://www.eia.gov/opendata/bulk/INTL.zip"
+    accessed: "2026-12-13"
+    last_updated: "2026-11-19"
+    sha256: 0785dd8fa0aec64ca79e4942951a443a618e14e94f2dcbfe9cc841d08137b83f
+    sha256_note: "sha256 of the unzipped INTL.txt; the 2024 values are copied to losses.eia_bkwh below, rounded to 0.001 billion kWh, no table is committed"
 
 # Locations: the 30 countries of #1758 (ISO 3166-1 alpha-2, as lci/mappings.yaml uses them), GLO from
 # Ember's World and EU from Ember's EU aggregate (no ISO code: Ember's own name, area type Region).
 # `ember` is the Ember Area name (a country is joined by its ISO 3 code, an aggregate by its name).
 locations:
-  AE: {iso3: ARE, ember: United Arab Emirates}
-  AU: {iso3: AUS, ember: Australia}
+  AE: {iso3: ARE, ember: United Arab Emirates, eia: ARE}
+  AU: {iso3: AUS, ember: Australia, eia: AUS}
   BE: {iso3: BEL, ember: Belgium, eurostat: BE}
-  BR: {iso3: BRA, ember: Brazil}
-  CA: {iso3: CAN, ember: Canada}
-  CH: {iso3: CHE, ember: Switzerland}
-  CN: {iso3: CHN, ember: China}
+  BR: {iso3: BRA, ember: Brazil, eia: BRA}
+  CA: {iso3: CAN, ember: Canada, eia: CAN}
+  CH: {iso3: CHE, ember: Switzerland, eia: CHE}
+  CN: {iso3: CHN, ember: China, eia: CHN}
   DE: {iso3: DEU, ember: Germany, eurostat: DE}
   ES: {iso3: ESP, ember: Spain, eurostat: ES}
   FR: {iso3: FRA, ember: France, eurostat: FR}
-  GB: {iso3: GBR, ember: United Kingdom}
-  ID: {iso3: IDN, ember: Indonesia}
-  IN: {iso3: IND, ember: India}
-  IR: {iso3: IRN, ember: Iran}
+  GB: {iso3: GBR, ember: United Kingdom, eia: GBR}
+  ID: {iso3: IDN, ember: Indonesia, eia: IDN}
+  IN: {iso3: IND, ember: India, eia: IND}
+  IR: {iso3: IRN, ember: Iran, eia: IRN}
   IT: {iso3: ITA, ember: Italy, eurostat: IT}
-  JP: {iso3: JPN, ember: Japan}
-  KR: {iso3: KOR, ember: South Korea}
-  MX: {iso3: MEX, ember: Mexico}
-  MY: {iso3: MYS, ember: Malaysia}
+  JP: {iso3: JPN, ember: Japan, eia: JPN}
+  KR: {iso3: KOR, ember: South Korea, eia: KOR}
+  MX: {iso3: MEX, ember: Mexico, eia: MEX}
+  MY: {iso3: MYS, ember: Malaysia, eia: MYS}
   NL: {iso3: NLD, ember: Netherlands, eurostat: NL}
   PL: {iso3: POL, ember: Poland, eurostat: PL}
-  QA: {iso3: QAT, ember: Qatar}
-  RU: {iso3: RUS, ember: Russia}
-  SA: {iso3: SAU, ember: Saudi Arabia}
+  QA: {iso3: QAT, ember: Qatar, eia: QAT}
+  RU: {iso3: RUS, ember: Russia, eia: RUS}
+  SA: {iso3: SAU, ember: Saudi Arabia, eia: SAU}
   SE: {iso3: SWE, ember: Sweden, eurostat: SE}
-  SG: {iso3: SGP, ember: Singapore}
-  TH: {iso3: THA, ember: Thailand}
-  TR: {iso3: TUR, ember: "Türkiye"}
-  TW: {iso3: TWN, ember: Taiwan (China)}
-  US: {iso3: USA, ember: United States}
+  SG: {iso3: SGP, ember: Singapore, eia: SGP}
+  TH: {iso3: THA, ember: Thailand, eia: THA}
+  TR: {iso3: TUR, ember: "Türkiye", eia: TUR}
+  TW: {iso3: TWN, ember: Taiwan (China), eia: TWN}
+  US: {iso3: USA, ember: United States, eia: USA}
   EU: {ember: EU, eurostat: EU27_2020}
-  GLO: {ember: World}
+  GLO: {ember: World, eia: WLD}
 
 # Technologies per kWh generated. Ember source -> factors.
 technologies:
@@ -141,9 +145,9 @@ technologies:
 
 # Transmission and distribution losses, as a share of the electricity leaving the grid.
 losses:
-  total_default: {value: 0.08, source: "ASSUMED, one default for a location without an open reading in this file (the Eurostat readings below span 0.041 to 0.094, the US 0.05)"}
   transmission_share: {fraction: [1, 3], source: "ASSUMED: one third of the total loss occurs at transmission (high voltage); medium voltage carries transmission and distribution"}
   eurostat_definition: "L = DL / (DL + FC_E): Eurostat distribution losses over losses plus final energy consumption of electricity, 2024; the energy sector's own use is not in the denominator"
+  eia_definition: "L = DL / (DL + NC): EIA electricity distribution losses (series 2-9) over losses plus electricity net consumption (series 2-2), 2024, billion kWh; the same form as the Eurostat reading (the location key `eia` is EIA's geography code, WLD the world)"
   eurostat_gwh:
     BE: {dl: 3316.6, fc_e: 76877.8}
     DE: {dl: 26093.0, fc_e: 453015.0}
@@ -154,7 +158,30 @@ losses:
     NL: {dl: 4957.0, fc_e: 103418.887}
     PL: {dl: 8633.0, fc_e: 141028.417}
     SE: {dl: 9428.0, fc_e: 121837.63}
-  fixed: {US: {value: 0.05, source: "US EIA FAQ id 105: about 5 % in 2018 through 2022"}}
+  eia_bkwh:
+    ARE: {dl: 7.544, nc: 169.863}
+    AUS: {dl: 13.179, nc: 272.805}
+    BRA: {dl: 112.492, nc: 633.067}
+    CAN: {dl: 25.732, nc: 581.938}
+    CHE: {dl: 4.289, nc: 57.456}
+    CHN: {dl: 350.801, nc: 9704.349}
+    GBR: {dl: 26.794, nc: 274.756}
+    IDN: {dl: 29.587, nc: 451.668}
+    IND: {dl: 291.918, nc: 1744.187}
+    IRN: {dl: 39.120, nc: 358.893}
+    JPN: {dl: 48.452, nc: 917.215}
+    KOR: {dl: 19.966, nc: 607.177}
+    MEX: {dl: 43.519, nc: 335.508}
+    MYS: {dl: 13.412, nc: 194.335}
+    QAT: {dl: 3.243, nc: 55.229}
+    RUS: {dl: 98.610, nc: 1104.076}
+    SAU: {dl: 39.727, nc: 425.175}
+    SGP: {dl: 0.136, nc: 58.825}
+    THA: {dl: 15.189, nc: 230.670}
+    TUR: {dl: 28.866, nc: 318.394}
+    TWN: {dl: 7.455, nc: 278.239}
+    USA: {dl: 212.029, nc: 4194.340}
+    WLD: {dl: 2120.137, nc: 28831.172}
 
 # Imports: ignored in phase 1. The net import share (Ember Net imports / (generation + net imports))
 # is recorded per activity; above 10 % in 2024: Italy, Thailand, Belgium.
