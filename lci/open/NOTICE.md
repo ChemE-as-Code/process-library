@@ -15,7 +15,9 @@ licence page refused automated access), under which the rest of `lci/` is publis
 ## Nuss and Eckelman 2014
 
 The platinum, rhodium, cobalt oxide, molybdenum trioxide and stainless steel activities of
-`metals-minerals.yaml` and the ferroalloys of `steel-feeds.yaml` use single figures (Table S38 of the Supporting Information) of:
+`metals-minerals.yaml`, the palladium, silver, nickel, copper, lead, tin, antimony, vanadium, chromium, manganese, cobalt,
+titanium and bismuth activities of `consumables-w7.yaml`, the ferroalloys of `steel-feeds.yaml` and the zinc of
+`chemicals-feeds-w7.yaml` use single figures (Table S38 of the Supporting Information) of:
 
 Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthesis. PLOS ONE 9(7):
 e101298. https://doi.org/10.1371/journal.pone.0101298, licensed under CC BY 4.0
@@ -102,3 +104,12 @@ uses values of:
   (Vol 2, Ch 2, Table 2.2) and single efficiency and life cycle median values of IPCC AR5 WGIII Annex III
   (Tables A.III.1 and A.III.2), each a cited fact with its table named in the file; no table is copied.
   The IPCC's reuse terms could not be read automatically (#1758).
+
+## Poore and Nemecek 2018
+
+The sucrose activity of `chemicals-feeds-w7.yaml` uses one figure (global mean of cane sugar, 3.2 kg CO2-eq per
+kg) of: Poore J, Nemecek T (2018), Reducing food's environmental impacts through producers and consumers, Science
+360(6392): 987-992, doi:10.1126/science.aaq0216, as reproduced by Our World in Data
+(https://ourworldindata.org/grapher/ghg-per-kg-poore, retrieved 2026-12-13). A cited single fact in our own form;
+no table or figure is copied. Used under the library's rule for single cited facts (CLAUDE.md, "Facts and numbers may be
+used, in our own form, with the source"); unlike Nuss and Eckelman, not a source the maintainer has decided on separately.

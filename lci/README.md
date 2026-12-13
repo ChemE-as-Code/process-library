@@ -447,11 +447,17 @@ refused); the default build does not change with anything below.
     trioctylamine, oleum, quartz, sylvinite, a generic specialty-reagent proxy), DESNZ 2026 (OGL v3.0)
     supply chains of n-butane, propane, petroleum coke and wood chips, and treatment of the residues
     potash tailings and brine, char, sugar residue, glycol residue and a nitrous off-gas;
+  - `chemicals-feeds-w7.yaml`: chemical feeds that were mapping gaps, wave 7C (#309): Tier-0 route estimates
+    from library products (triethyl phosphate, hydrated lime, butanone, disodium phosphate, 2-ethylanthraquinone,
+    liquid SO2, sodium sulfate, succinimide, MDEA, ammonium chloride, DMDS, p-toluenesulfonic acid, zinc chloride
+    and acetate), copper and zinc (Nuss and Eckelman 2014, CC BY 4.0) and sucrose (a cited Poore and Nemecek 2018
+    figure);
   - `metals-minerals.yaml`: platinum, rhodium, cobalt oxide and molybdenum trioxide (Nuss and
     Eckelman 2014, CC BY 4.0, climate change only), steel sections (iron-steel-1 plus hot rolling),
     stainless steel 18/8 (a stoichiometric estimate), crushed limestone (one quarry) and concrete
     per m3 (cement-clinker-1, a stated mix design), bauxite delivered by sea (Lian et al. 2025, CC BY 4.0, mining
     diesel and electricity; an ASSUMED haul on the bulk carrier of `freight-sea.yaml`, DESNZ 2026, OGL v3.0).
+  - `consumables-w7.yaml`: the metals of catalysts, electrodes and consumables that were mapping gaps (#309, wave 7A: palladium, silver, nickel, copper, lead, tin, antimony, vanadium, chromium, manganese, cobalt, titanium, bismuth, and a manganese ore by its contained manganese), single figures of Nuss and Eckelman 2014 (CC BY 4.0, climate change only); the catalysts, resins and other consumables are estimate proxies of `lci/mappings.yaml` over them, with ASSUMED compositions.
   - `waste-treatment.yaml`: flaring through processes/utility-flare, thermal treatment without energy
     recovery at a level of the waste's fossil carbon (`incineration-cNN`, `thermal-oxidation-cNN`: the
     carbon's CO2 plus ASSUMED support fuel and power) and hazardous-waste landfill (ADR 0054, #309).
