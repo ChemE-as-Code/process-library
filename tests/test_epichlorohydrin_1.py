@@ -16,6 +16,7 @@ process.yaml and lca/lca.yaml are checked against them:
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -147,14 +148,14 @@ def test_specific_numbers_as_stated(streams):
     assert per["S24"] == pytest.approx(0.0038, abs=5e-5)
     assert per["S25"] == pytest.approx(42.2, abs=0.05)
     steam = sum(_duty(streams, q) for q in ("Q2", "Q4", "Q6")) / p
-    cw = sum(_duty(streams, q) for q in ("Q3", "Q5", "Q7", "Q8")) / p
+    cw = sum(_duty(streams, q) for q in ("Q3", "Q5", "Q7", "Q8", "Q9")) / p
     power = _duty(streams, "P1") / p
-    assert steam == pytest.approx(1.56, abs=5e-3)
-    assert cw == pytest.approx(2.39, abs=5e-3)
+    assert steam == pytest.approx(1.81, abs=5e-3)
+    assert cw == pytest.approx(2.57, abs=5e-3)
     assert power == pytest.approx(0.025, abs=5e-4)
     readme = _text("README.md")
     for stated in ("0.984 kg allyl chloride", "0.911 kg chlorine", "0.693 kg CaO", "35.4 kg process water",
-                   "1.56 kWh of LP steam", "2.39 kWh to cooling water", "42.2 kg of brine"):
+                   "1.81 kWh of LP steam", "2.57 kWh to cooling water", "42.2 kg of brine"):
         assert stated in readme, stated
 
 
@@ -183,3 +184,28 @@ def test_registry_and_publication():
             assert item["chemical"].split("/")[0] in slugs, item["chemical"]
     assert manifest["publication"] == {"status": "public", "license": "CC-BY-4.0"}
     assert re.search(r"cheme-as-code>=1\.17", (PROCESS / "plant.yaml").read_text(encoding="utf-8"))
+
+
+def test_finishing_column_is_simulated(streams, materials):
+    # D-012: C302 (only) is a DWSIM run; its duties and the heavy ends' state are calculated values
+    sim = _load("process/simulation.yaml")
+    assert sim["simulator"] == "dwsim"
+    assert sim["property_package"] == "Peng-Robinson (PR)"
+    assert "C302" not in sim["exclude"] and "C301" in sim["exclude"] and "C201" in sim["exclude"]
+    assert sim["specs"]["C302"]["stages"] == 24
+    for cas_id in ("ECH", "D23", "D13", "BCE"):
+        assert materials[cas_id]["simulator_compound"] == "user-defined", cas_id
+    assert "simulator_compound" not in materials["MCH"]   # absent from every simulated stream
+    for sid, quantity in (("Q6", "duty"), ("Q7", "duty"), ("S24", "temperature"), ("S26", "temperature")):
+        assert streams[sid][quantity]["provenance"] == "calculated", (sid, quantity)
+    # reboiler, condenser and the script's Underwood cross-check: the column is ~1 MW, not 0.1 MW
+    assert 900.0 < _duty(streams, "Q6") < 1100.0
+    assert 1000.0 < _duty(streams, "Q7") < 1200.0
+    assert 350.0 < streams["S26"]["temperature"]["value"] < 370.0
+    # the product is the distillate cooled: same flow and composition as S26
+    assert _flow(streams, "S23") == pytest.approx(_flow(streams, "S26"), rel=1e-6)
+    record = json.loads((PROCESS / "process" / "simulation-run.json").read_text(encoding="utf-8"))
+    assert record["cases"]["design"]["converged"] is True
+    text = _text("DESIGN.md")
+    for stated in ("D-012", "Peng-Robinson", "96-24-2", "unqualified"):
+        assert stated in text, stated

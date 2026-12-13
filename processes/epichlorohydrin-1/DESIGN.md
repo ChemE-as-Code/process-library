@@ -110,7 +110,7 @@ Decided: equimolar chlorine and allyl chloride (SRC-3) in a large excess of wate
 leaves the reactor at 4.0 wt% dichlorohydrin (SRC-3 gives 3.3-4.3 wt% and below 5 wt% for yield;
 SRC-2 gives 2-12 wt% as the industrial window; a design specification `dilution` sets the water
 at 0.028 of the 2,3-isomer, 70 % of 4.0 wt%). Adiabatic, feeds at 298 K, so the 5.7 MW of
-reaction heat warms the liquor 21 K to 319 K (D-008), inside the 20-70 C window of SRC-2. The
+reaction heat warms the liquor 19 K to 317 K (D-008), inside the 20-70 C window of SRC-2. The
 dilution keeps the allyl chloride from forming an organic phase, where it adds chlorine to
 trichloropropane and forms chloroethers (SRC-1, SRC-3, SRC-4).
 
@@ -168,8 +168,8 @@ All are component separators with ASSUMED splits; only the water share is derive
 - **Drying column C-301**: the water leaves overhead as the azeotrope with 0.3 % of the
   epichlorohydrin, to wastewater treatment with the brine; the dry crude at 391 K.
 - **Finishing column C-302** at 40 kPa(a): 99.8 % of the epichlorohydrin overhead (relative
-  volatility to trichloropropane 3.4, 1.3 times the minimum reflux), with 1 % of the
-  trichloropropane; the heavy ends (0.0038 kg per kg of product) are mostly epichlorohydrin and
+  volatility to trichloropropane 3.4, 1.3 times the minimum reflux), with 0.068 % of the
+  trichloropropane (DWSIM, D-012; first ASSUMED 1 %); the heavy ends (0.0038 kg per kg of product) are mostly epichlorohydrin and
   2,3-dichlorohydrin and go to the thermal oxidiser. The vacuum keeps the column below the
   temperature at which the epoxide polymerises (ASSUMED reason, not sourced here).
 The overall yield on allyl chloride is 84.1 mol%; the losses are the 10 % not to dichlorohydrin
@@ -179,23 +179,26 @@ the columns' 0.5 % in total.
 ## D-008 Energy, heat integration and utilities (2026-12-13)
 
 No property package of core covers these components with water and a calcium chloride brine
-(L-2), so scripts/balance.py gives every duty and every temperature that follows from a heat, on
-simple data stated at its head:
-- reaction heats from SRC-8 and SRC-9 (kJ/mol): hypochlorination -257 and -261, trichloropropane
-  addition -225, neutralisation -64.6, ring closures about +0.7 to +4.5, the chlorodiol paths
+(L-2), so scripts/balance.py gives every duty and every temperature that follows from a heat,
+except those of the finishing column, which DWSIM calculates (D-012), on simple data stated at its
+head. Its heats of vaporization were corrected in D-012 (a Watson argument order and a unit
+factor), and every number below is the corrected one:
+- reaction heats from SRC-8 and SRC-9 (kJ/mol): hypochlorination -230 and -234, trichloropropane
+  addition -198, neutralisation -64.6, ring closures about +0.7 to +4.5, the chlorodiol paths
   -86 to -90, slaking -64.5; the ether's is ASSUMED twice the first. The liquid allyl chloride is
   the gas value less a Riedel-Watson heat of vaporization; the aqueous values are infinite-dilution
   values, a few kJ/mol off at the plant's 0.1-3 wt% salts (a source of error of a few kelvin);
 - liquors at 4.15 kJ/(kg K), organics at 2.0, both ASSUMED;
-- feed-effluent exchanger E-201: the liquor from 319 K to 363 K takes 11.7 MW from the brine
-  (374 K to 335 K), 10.5 K approach at the hot end: ASSUMED; without it the stripper's duty
+- feed-effluent exchanger E-201: the liquor from 317 K to 363 K takes 12.3 MW from the brine
+  (374 K to 333 K), 10.5 K approach at the hot end: ASSUMED; without it the stripper's duty
   would be 2.3 times higher;
-- stripper reboiler 9.0 MW on LP steam at 450 kPa(a) (421 K), condenser 6.1 MW; the steam is 1.56
-  kWh per kg of product in all, the stripper 92 % of it. The 1.5 kg water per kg of epichlorohydrin
+- stripper reboiler 9.7 MW on LP steam at 450 kPa(a) (421 K), condenser 6.8 MW; the steam is 1.81
+  kWh per kg of product in all (the finishing column's reboiler, 1.0 MW, is DWSIM's), the stripper
+  85 % of it. The 1.5 kg water per kg of epichlorohydrin
   in the overhead is the lever: at the azeotrope's own 0.33 the duty would fall to about 40 %.
-- the brine's 8.2 MW to cooling water is not recovered further (a low-grade heat source for a
-  later heat-integration study); the three columns' condensers and the product coolers reject 0.74
-  MW; pumps and agitators 155 kW (the 222 t/h of process water to 300 kPa, ASSUMED 50 %).
+- the brine's 7.6 MW to cooling water is not recovered further (a low-grade heat source for a
+  later heat-integration study); the drying and finishing columns' condensers and the product
+  cooler reject 1.7 MW; pumps and agitators 155 kW (the 222 t/h of process water to 300 kPa, ASSUMED 50 %).
 The script prints its table with `cheme run scripts/balance.py` and writes the balance-output
 JSON the library's CI compares to the flowsheet (ADR 0027).
 
@@ -222,7 +225,10 @@ lime (an open-tray or packed design). 1,2,3-Trichloropropane is a persistent, to
 (its classification not looked up here): hence the thermal oxidation. The epoxide polymerises and
 hydrolyses on heating with water and base: short residence times (D-006, SRC-5).
 
-## D-011 Simulation scope: DWSIM tried, not usable (2026-12-13)
+## D-011 Simulation scope: DWSIM tried, not usable (2026-12-13), superseded by D-012
+
+Superseded: core now registers user-defined compounds (ADR 0106) and C-302 is simulated (D-012);
+the findings below stay as the record of the first attempt.
 
 Decided: the flowsheet is solved by `cheme process propagate` and `scripts/balance.py` (D-008),
 and `cheme process simulate` is not claimed. DWSIM 9.0.5 (the `cheme-dwsim:9.0.5` image) was
@@ -248,21 +254,118 @@ the minimum of D-008) give the check against the script's duties. `process/simul
 stays the adiabatic-mode record of the propagated model; nothing in the flowsheet is marked
 simulated.
 
+## D-012 Simulation of the finishing column C-302 in DWSIM with user-defined compounds (2026-12-13)
+
+Decided: `cheme process simulate` runs the vacuum finishing column C-302 (DWSIM 9.0.5, image
+`cheme-dwsim:9.0.5`, core ADR 0106), and nothing else; D-011's two obstacles are partly lifted:
+the compound database gap by core's user-defined compounds, the electrolyte by leaving the brine
+section out. `process/simulation.yaml` records the specs; `process/simulation-run.json` the run.
+
+**Scope.** Simulated: C-302, a rigorous column (24 stages, total condenser, feed on stage 16,
+40 kPa(a) at the top and 45 kPa(a) at the bottom, reflux ratio 0.63 = 1.3 times DWSIM's minimum of
+0.484 from a shortcut run, bottoms flow of 0.212962 kmol/h = the flowsheet's heavy ends) on the dry
+crude S22, 391 K and 150 kPa(a), which flashes as it enters (the earlier assumed feed cooler is
+dropped). Excluded, each for a stated reason:
+- the hypochlorination (M101, R101, S101): the liquor carries hydrochloric acid in water, which
+  core refuses as a molecule (`cheme.process-sim-electrolyte`), the reactor's selectivities are not
+  DWSIM conversions, and the decanter is a liquid-liquid split;
+- the ring-closure section (E201, M102, R102, M201, N201, R201, R202) and the stripper C-201, E202,
+  E203: calcium hydroxide and calcium chloride in water (the same refusal), and the stripper is
+  reactive and heterogeneous;
+- the drying column C-301: a shortcut run with Peng-Robinson asked for a minimum reflux of 21,
+  where the flowsheet assumes 3 kg per kg of distillate, because PR with kij 0 does not give the
+  heterogeneous water-epichlorohydrin azeotrope the drying uses (L-4); a result would not be a
+  prediction;
+- E301 (the new product cooler, below) and M202: sensible heat and a mixer, in the balance script.
+The streams of the excluded part keep their propagated flows and compositions and their design
+temperatures. The flowsheet gains the cooler E301 and the stream S26 (the distillate, 363 K and
+40 kPa(a), calculated by DWSIM) ahead of S23, which stays the product to storage at 308 K, 200
+kPa(a); the product pump's work is in P1, the cooler's duty Q9 from the script. Q6 and Q7 are
+DWSIM's (`calculated`), Q7 is the condenser alone.
+
+**Property package.** Peng-Robinson, kij 0. It is not qualified for this polar, chlorinated and
+oxygenated system (methods.yml benchmarks the DWSIM route for N2, O2 and Ar only), and the
+selection would recommend an activity-coefficient model; core refuses those with user-defined
+compounds (no interaction parameters), so PR is the executable route, as for other library plants
+(`method_selection.substitution` in `process/simulation.yaml`). What the column result rests on is
+the ratio of the pure-component vapour pressures of epichlorohydrin and trichloropropane (3.4 in
+the script's Clausius-Clapeyron estimate; DWSIM's own is lower, as its higher minimum reflux
+shows), not on liquid non-ideality; a water-containing
+column would rest on it and is excluded for that reason.
+
+**Compound constants** (`process/materials.yaml`, `simulator_compound: user-defined`; core takes the
+molar mass, the normal boiling point, `critical`, `ideal_gas` and `vapour_pressure` recorded
+there, else chemicals 1.5.2 and thermo 0.6.1; water and 1,2,3-trichloropropane are DWSIM's own).
+Single facts, with the package named, no table copied:
+- epichlorohydrin (106-89-8): critical temperature, pressure and acentric factor from chemicals
+  (PSRK set: 610 K, 4.90 MPa, 0.256), also its critical volume and compressibility; ideal-gas heat
+  capacity Joback's (estimated, fitted as a quartic in T by core); vapour pressure: a two-constant
+  fit `log10 P/bar = 5.29716 - 2068.411 / T` over 320-400 K (within 1.4 %) to the Antoine
+  correlation thermo holds for it (Landolt-Boernstein set, 256-391 K), ASSUMED;
+- 2,3-dichloro-1-propanol (616-23-9) and 1,3-dichloro-2-propanol (96-23-1): critical constants from
+  chemicals (YAWS: 647 and 633 K, 4.5 MPa, acentric factor 0.70), Joback heat capacity (estimated),
+  vapour pressure two-constant fits over 360-450 K to thermo's Antoine sets (within 1.0 % and
+  1.8 %; the 2,3-isomer's set is valid only 384-420 K, so the fit is partly an extrapolation),
+  ASSUMED. Both are trace components in C-302 (0.03 mol% in the feed);
+- the chloroether (BCE, no CAS number; bis(2,3-dichloropropyl) ether stands for the C6H10Cl4O of
+  the patents, one isomer): every constant is an estimate, ASSUMED: Joback group contribution
+  (thermo) for the normal boiling point 508 K, Tc 708 K, Pc 2.65 MPa, the heat capacity and the
+  formation enthalpy; the acentric factor 0.549 from Lee-Kesler; the vapour pressure a two-constant
+  fit over 400-520 K to the Lee-Kesler correlation (within 4.5 %). No measured value was found.
+  It is 0.004 mol% of the feed and leaves with the heavy ends. S_298 is a placeholder from Joback's
+  Gibbs energy and is not used;
+- 3-chloro-1,2-propanediol (96-24-2): not registered. chemicals and thermo have no vapour pressure
+  for it, but the compound is absent from every simulated stream (it is formed in the ring closure
+  and leaves in the brine, D-006), so DWSIM never needs it; it is not marked user-defined and no
+  vapour pressure was invented.
+The heat capacities of the three chlorohydrins and the ether are estimates (Joback), so the
+column's duties rest on estimated liquid and vapour enthalpies. Fitting the vapour pressure with two
+constants was necessary: DWSIM's bubble point of a user-defined compound fails (a top temperature of
+44 K, the pole of the Antoine term) when the Antoine constant C is negative, as in the sets of
+thermo for epichlorohydrin (C -44.2); the two-constant form has none (reported to core).
+
+**Results and the earlier balance.** The energy balance of the plant boundary closes in DWSIM
+(residual 6e-10 kW, tolerance 0.91 kW); no utility-level or exchanger warning. C-302: reboiler
+1014 kW on LP steam, condenser 1090 kW, top 363.2 K, bottoms 372.6 K, heavy ends 23.83 kg/h of
+which 0.633 mol fraction epichlorohydrin and 0.259 trichloropropane. Compared with scripts/balance.py:
+- the flowsheet's assumed 1 % of the trichloropropane overhead (8.2 ppm in the product) becomes
+  0.068 % (0.55 ppm): the rigorous column separates it more sharply; the recovery in
+  `process/flowsheet.yaml` is set to DWSIM's 0.00068 (ASSUMED, from this run); the epichlorohydrin
+  recovery 0.998 and the heavy-ends flow are the specs, so they agree;
+- the top temperature is 363.2 K (script 360.3 K), the bottoms 372.6 K (script 373.8 K, now
+  DWSIM's); DWSIM's minimum reflux is 0.484 (the script's Underwood: 0.411, relative volatility 3.43);
+- the duties: the script gave a reboiler of 107 kW and a condenser block of 288 kW. DWSIM's
+  1014 and 1090 kW showed the script's latent heat to be wrong: two errors, the arguments of
+  chemicals' Watson relation in the wrong order (a heat of vaporization of 0.4 instead of 35 kJ/mol
+  for epichlorohydrin) and a factor 1000 too much in the unit of the latent heat of C-302 and of
+  the epichlorohydrin in C-201's overhead. Corrected, the script's cross-check gives 965 and
+  1072 kW (5 % and 2 % below DWSIM). The same Watson error understated the heat of vaporization of
+  allyl chloride in the hypochlorination heat, now -230 kJ/mol for the 2,3-isomer (was -257), so the
+  liquor warms 19 K to 317 K (was 21 K to 319 K), the feed-effluent exchanger takes 12.3 MW (11.7),
+  the stripper's reboiler is 9.7 MW (9.0) and its condenser 6.8 MW (6.1), the brine cooler 7.6 MW
+  (8.2). The totals per kg of product: LP steam 1.81 kWh (1.56), cooling water 2.57 kWh (2.39).
+  Everything the script feeds is updated in this change; the LCA files are regenerated with core.
+
+The product cooler E301 duty (Q9, 191 kW) takes the heat capacity of 2.0 kJ/(kg K) of the script
+(ASSUMED, high for epichlorohydrin liquid), so it is an upper estimate.
+
 ## Limits
 
-- **L-1** DWSIM is available here (Docker), but cannot run this system: epichlorohydrin, the
-  dichloropropanols, the chlorodiol and the chloroether are not in its compound database, and
-  the stripper feed is a calcium chloride electrolyte (D-011). The library's other route
-  (`cheme process propagate` plus a balance script) was used, as allyl-chloride-1 does.
-  `cheme process simulate` is not claimed.
+- **L-1** Only the vacuum finishing column C-302 is simulated (D-012). The hypochlorination and
+  the ring-closure section carry hydrochloric acid, calcium hydroxide and calcium chloride in
+  water (core refuses them as molecules), the stripper takes the brine and the drying column
+  needs the water-epichlorohydrin azeotrope; they stay propagated, with the script's duties
+  (`cheme process propagate` plus a balance script, as allyl-chloride-1 does).
 - **L-2** No benchmarked property package covers the chlorinated C3 compounds in water or a calcium
   chloride brine; `process/materials.yaml` declares the property method a placeholder. No
   `cheme process props` or phase result is given.
 - **L-3** The inert grit of the commercial quicklime and the settling of the slaker are not
   modelled; the carbonate and silica of the lime leave with the brine unquantified.
 - **L-4** The decanter and the azeotropic overhead are fixed splits, not liquid-liquid
-  calculations (core's extraction model needs NRTL pairs not available here); the azeotrope's
-  temperature (361 K) is an ASSUMED value.
+  calculations (core's extraction model needs NRTL pairs not available here, and PR without
+  interaction parameters does not give the heterogeneous water-epichlorohydrin azeotrope: the
+  drying column's shortcut run asked for a minimum reflux of 21); the azeotrope's temperature
+  (361 K) is an ASSUMED value.
 - **L-5** The reactions have no kinetics: selectivities and conversions are given. The residence
   time of the ring closure and the epoxide's hydrolysis are the main uncertainties.
 - **L-6** The NaOH variant and the glycerol route (D-001) are not modelled. No economics (TEA) at
@@ -270,9 +373,18 @@ simulated.
 - **L-7** No reviewed numbers: the isomer ratio, the dichlorohydrin selectivity, the by-product
   split, the lime excess, the separators' splits and the steam ratio are ASSUMED.
 
+- **L-8** The finishing column's PR model is unqualified for this chlorinated, oxygenated system
+  (no activity-coefficient model with user-defined compounds, no interaction parameters). The ideal-gas
+  heat capacities of the dichloropropanols, epichlorohydrin and the ether are Joback estimates;
+  every constant of the chloroether and the vapour-pressure fits of the three chlorohydrins are
+  ASSUMED (D-012). The duties of C-302 are therefore a concept estimate, not a validated result;
+  the script's independent Underwood estimate (Clausius-Clapeyron, constant relative volatility)
+  agrees within 5 %.
+
 ## Core features used
 
 `specs:` (five design specifications on feeds, core ADR 0070), `selectivity:` conversion
-reactors with parallel reactions, `recovery:` component separators, `process/simulation.yaml`
-adiabatic modes, the generated BFD and PFD (`cheme process build`), `cheme assess lca`, the
+reactors with parallel reactions, `recovery:` component separators, `process simulate` with
+DWSIM and user-defined compounds (`simulator_compound`, core ADR 0106) for a rigorous column,
+`process/simulation.yaml` adiabatic modes, the generated BFD and PFD (`cheme process build`), `cheme assess lca`, the
 balance-output contract (library ADR 0027).
