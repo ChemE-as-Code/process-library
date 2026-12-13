@@ -21,3 +21,14 @@ Nuss P, Eckelman MJ (2014), Life cycle assessment of metals: a scientific synthe
 e101298. https://doi.org/10.1371/journal.pone.0101298, licensed under CC BY 4.0
 (https://creativecommons.org/licenses/by/4.0/). Changes: the figures are carried as one flow of fossil
 CO2 per kilogram, the oxides scaled by the metal's mass fraction; see each activity's `source`.
+
+## EU Iron and Steel BREF 2013
+
+`coke.yaml` uses single figures (coal per tonne of coke, firing energy, electricity, steam, coke, coke
+oven gas, tar and benzole energy) from Table 5.2 and Figure 5.11 of: Remus R, Aguado Monsonet MA, Roudier
+S, Delgado Sancho L (2013), Best Available Techniques (BAT) Reference Document for Iron and Steel
+Production, Joint Research Centre, EUR 25521 EN, doi:10.2791/97469. The document states that it is
+subject to free re-use under Commission Decision 2011/833/EU, except for third-party parts such as
+tables and data, with acknowledgement of the source and without distortion of the meaning. The figures
+are facts recorded in our own form with the table or figure cited next to each; no table or figure is
+copied, and the allocation and the conversion to MJ are our own calculation.
