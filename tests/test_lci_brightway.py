@@ -888,6 +888,37 @@ def test_open_results_jsonld_and_ecospold2_agree_with_brightway(tmp_path: Path, 
             assert _ar6(key, "atlas-ecospold2", method) == pytest.approx(brightway[(code, method[-1])], rel=1e-9, abs=1e-12), (code, method)
 
 
+def test_plain_bw2io_silently_drops_the_default_archives_unlinked_background_inputs(tmp_path: Path, own_project) -> None:
+    """The reason the docs and the archive's README say not to import the default variant with plain
+    bw2io: its background inputs have no activityLinkId; bw2io deletes them and reports 0 unlinked."""
+    import xml.etree.ElementTree as ET
+    import zipfile
+
+    import export_ecospold2
+
+    library = _ghg_library(tmp_path)
+    out = tmp_path / "out"
+    assert build_lci.build(library, out, "fxr", commit="fixture").errors == []
+    archive = out / "lci" / "cheme-as-code-atlas-fxr-ecospold2.zip"
+    folder = tmp_path / "ecospold2"
+    with zipfile.ZipFile(archive) as z:
+        z.extractall(folder)
+        assert "NOT LINKED" in z.read("README.txt").decode()
+    ns = {"es": export_ecospold2.NS}
+    exchanges = [e for f in (folder / "datasets").glob("*.spold") for e in ET.parse(f).iterfind(".//es:intermediateExchange", ns) if e.findtext("es:inputGroup", namespaces=ns) == "5"]
+    unlinked = [e for e in exchanges if e.get("activityLinkId") is None]
+    assert unlinked  # background inputs by name
+    bd.projects.set_current("atlas-default-plain-bw2io")
+    if "biosphere3" not in bd.databases:
+        bi.create_default_biosphere3()
+    importer = bi.SingleOutputEcospold2Importer(str(folder / "datasets"), "atlas-default-plain", use_mp=False)
+    importer.apply_strategies()
+    assert importer.statistics()[2:] == (0, 0)  # reported fully linked ...
+    importer.write_database()
+    kept = sum(1 for node in bd.Database("atlas-default-plain") for e in node.technosphere())
+    assert kept == len(exchanges) - len(unlinked)  # ... because the unlinked inputs are gone
+
+
 # --- a market route without an Atlas process (ADR 0047, ADR 0059) --------------------------------
 
 ROUTE_MARKET = """\

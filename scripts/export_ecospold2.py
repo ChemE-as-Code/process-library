@@ -10,7 +10,7 @@ EcoSpold2 releases are, so that tools that read those read this:
   attribution), the reference product (output group 0, CPC where the registry has one, the annual
   production volume where the dataset states it), the technosphere inputs (input group 5) and the
   elementary exchanges (input or output group 4), each with its lognormal (``mu`` = ln of the amount,
-  the variance the squared Brightway scale, pedigree included) and pedigree matrix;
+  ``variance`` the basic uncertainty's (ln GSD)^2, ``varianceWithPedigreeUncertainty`` the total, the squared Brightway scale) and pedigree matrix;
 - ``MasterData/``: the intermediate and elementary exchanges, units, geographies, compartments and
   activity names that the datasets use (``IntermediateExchanges.xml``, ``ElementaryExchanges.xml``,
   ``Units.xml``, ``Geographies.xml``, ``Compartments.xml``, ``ActivityNames.xml``); written here,
@@ -50,7 +50,7 @@ import xml.etree.ElementTree as ET
 from typing import Any
 
 import lci_flows
-from export_formats import atlas_uuid
+from export_formats import PEDIGREE_FACTORS, atlas_uuid
 from lci_results import Node
 
 ECOSPOLD2_FORMAT = "EcoSpold 2 (ecoSpold02)"
@@ -135,18 +135,30 @@ def _amount(value: float) -> str:
 
 
 def _uncertainty(parent: ET.Element, entry: dict, amount: float, factor: float = 1.0) -> None:
-    """The lognormal of a positive amount (Brightway scale = ln GSD, pedigree included) with the
-    pedigree scores; nothing for a negative amount or an exchange without one."""
+    """The lognormal of a positive amount with the pedigree scores; nothing for a negative amount
+    or an exchange without one. ecoSpold02's ``variance`` is the variance of the underlying normal,
+    (ln GSD)^2: the *basic* uncertainty's only, and ``varianceWithPedigreeUncertainty`` the total
+    (Brightway's scale is ln GSD, pedigree included). The basic part is the total less the pedigree
+    scores' share, sum(ln U_i)^2 / 4 (the U_i are squared GSDs, ``PEDIGREE_FACTORS``). An exchange
+    without pedigree scores has no split: the total in both, and no pedigree matrix."""
     if entry.get("uncertainty type") != 2 or amount <= 0 or entry.get("scale") in (None, ""):
         return
-    variance = float(entry["scale"]) ** 2
-    block = _el(parent, "uncertainty")
-    _el(block, "lognormal", meanValue=_amount(amount), mu=_amount(math.log(amount)), variance=_amount(variance), varianceWithPedigreeUncertainty=_amount(variance))
+    total = float(entry["scale"]) ** 2
+    variance, scores = total, []
     if entry.get("atlas pedigree"):
         scores = [s.strip() for s in str(entry["atlas pedigree"]).split(",")]
-        if len(scores) == 5:
-            _el(block, "pedigreeMatrix", **dict(zip(PEDIGREE, scores, strict=True)))
-    _el(block, "comment", "Lognormal from the Atlas build: variance = the squared Brightway scale (ln of the geometric standard deviation), pedigree uncertainty included (variance and varianceWithPedigreeUncertainty are the same).", lang=True)
+        if len(scores) == 5 and all(s in "12345" and s for s in scores):
+            share = sum(math.log(factors[int(score) - 1]) ** 2 for (_, factors), score in zip(PEDIGREE_FACTORS, scores, strict=True)) / 4
+            variance = max(total - share, 0.0)
+        else:
+            scores = []
+    block = _el(parent, "uncertainty")
+    _el(block, "lognormal", meanValue=_amount(amount), mu=_amount(math.log(amount)), variance=_amount(variance), varianceWithPedigreeUncertainty=_amount(total))
+    if scores:
+        _el(block, "pedigreeMatrix", **dict(zip(PEDIGREE, scores, strict=True)))
+        _el(block, "comment", "Lognormal from the Atlas build: variance = (ln GSD)^2 of the basic uncertainty, varianceWithPedigreeUncertainty = (ln GSD)^2 with the pedigree scores of the matrix (Brightway's scale squared).", lang=True)
+    else:
+        _el(block, "comment", "Lognormal from the Atlas build: variance = varianceWithPedigreeUncertainty = (ln GSD)^2 (Brightway's scale squared); the build keeps no split of the basic and the pedigree part for this exchange.", lang=True)
 
 
 class _Master:
@@ -248,12 +260,13 @@ def _dataset(node: Node, nodes: dict[str, Node], fact: dict, variant: str, open_
 
     flow_data = _el(stem, "flowData")
     unit = _unit(row["unit"], where)
-    master.products.setdefault(pid, {"name": row["reference product"], "unit": unit, "cpc": fact.get("cpc") or [], "info": []})
+    product = master.products.setdefault(pid, {"name": row["reference product"], "unit": unit, "cpc": [], "info": []})
+    product["cpc"] = sorted({*product["cpc"], *(fact.get("cpc") or [])})  # whichever dataset states one, in any visiting order
     master.products[pid]["info"].append(code)
     volume = fact.get("volume")
     reference = _el(
         flow_data, "intermediateExchange", id=atlas_uuid("ecospold2", "exchange", variant, code, "0"), unitId=master.unit(unit), amount="1",
-        intermediateExchangeId=pid, productionVolumeAmount=_amount(volume["amount"]) if volume and str(volume.get("unit", "")).startswith(unit) else None,
+        intermediateExchangeId=pid, productionVolumeAmount=_amount(volume["amount"]) if volume and str(volume.get("unit", "")).strip() == f"{unit}/a" else None,
     )
     _el(reference, "name", row["reference product"], lang=True)
     _el(reference, "unitName", unit, lang=True)

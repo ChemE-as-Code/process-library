@@ -77,6 +77,12 @@ def test_a_background_input_by_name_cannot_be_scored() -> None:
         lci_results.network([_activity("y", "Y", [_input("missing", "M", 1.0)])], DB)
 
 
+def test_a_singular_technosphere_is_the_modules_own_error() -> None:
+    x = _activity("x", "X", [_input("x", "X", 1.0)])  # it needs as much as it makes
+    with pytest.raises(lci_results.NetworkError, match="singular"):
+        lci_results.scores(lci_results.network([x], DB), METHOD_ROWS)
+
+
 def test_the_csv_has_the_published_columns_and_one_row_per_activity_and_indicator(tmp_path: Path) -> None:
     nodes = _network()
     result = lci_results.scores(nodes, METHOD_ROWS)

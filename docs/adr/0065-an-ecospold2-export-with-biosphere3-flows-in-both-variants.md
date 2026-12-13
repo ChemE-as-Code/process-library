@@ -48,8 +48,9 @@ is the reference: every format must give the same activities.
    reference year, a market's statistic year; a market or proxy without one takes the latest of what it
    links; where nothing in the chain states a year the format's required period is 2026, said so in its
    comment), technology level and text, the lognormal of every positive amount (`mu` = ln amount; the
-   variance the squared Brightway scale, pedigree included, so `variance` and
-   `varianceWithPedigreeUncertainty` are the same) with the pedigree matrix, the activity comment of the
+   `variance` the basic uncertainty's (ln GSD)^2 and `varianceWithPedigreeUncertainty` the total, the
+   squared Brightway scale; the basic part is the total less the pedigree scores' share; an exchange
+   without pedigree scores has the total in both and no pedigree matrix) with the pedigree matrix, the activity comment of the
    workbook, data quality and main sources, the licence (CC BY 4.0) and the attribution, tags
    `ChemE-as-Code Atlas` and `CC-BY-4.0`. The organisation, not a person, is the data generator.
    Creation dates are fixed (2000-01-01, as the workbook's) and entries sorted: the archive is
@@ -76,7 +77,8 @@ is the reference: every format must give the same activities.
   one (4.8 MB). bw2io's `SingleOutputEcospold2Importer` links the open archive completely (8203 edges,
   0 unlinked), and its GWP100 equals the results table to 4e-8 (60 sampled activities).
 - In the default variant bw2io drops the background inputs it cannot link (its
-  `delete_exchanges_missing_activity`): use the installer or a tool's mapping for that variant.
+  `delete_exchanges_missing_activity`) and then reports none unlinked, so the results are silently low: use the
+  installer or a tool's mapping for that variant (the README of the archive and docs/using-the-lci-database.md say so).
 - A waste input of the default variant is a positive input of the waste product, as in the workbook;
   ecoinvent models wastes as outputs to treatment, so a mapped waste input may need its sign flipped (the
   installer does this, the README says so).

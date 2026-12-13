@@ -40,7 +40,7 @@ RESULTS_FORMAT = "Atlas LCIA results (CSV)"
 RESULTS_SCHEMA = "cheme-as-code/lci-lcia-results/v1"
 #: ADR 0066: the flags of a result, each true when anywhere in the supply chain (the activity included)
 RESULT_FLAGS = {
-    "mapping gap": "an exchange has no mapping yet and is exported unlinked (ADR 0022): it counts no burden, the result is low",
+    "mapping gap": "an exchange has no mapping yet and is exported unlinked (ADR 0022): it counts no burden, so the result may be low",
     "route cut off": "a market's route without an Atlas process is left out of its market (ADR 0047): its share counts no burden",
     "input-output estimate": "an input-output estimate (ADR 0062) stands for a process; the percentage is its direct share of GWP100",
     "estimate proxy": "an estimate proxy (ADR 0039) stands for a substance no library process makes",
@@ -156,7 +156,10 @@ def scores(nodes: dict[str, Node], method_rows: list[dict], site: str | None = N
             cols.append(index[code])
             data.append(-amount)
     technosphere = csc_matrix((data, (rows, cols)), shape=(len(codes), len(codes)))
-    lu = splu(technosphere.T.tocsc())  # A^T y = r: y_j sums r over activity j's supply chain
+    try:
+        lu = splu(technosphere.T.tocsc())  # A^T y = r: y_j sums r over activity j's supply chain
+    except RuntimeError as error:  # scipy: "Factor is exactly singular" (a loop of activities that feed each other)
+        raise NetworkError(f"the technosphere matrix is singular (a loop of activities that feed each other, or an activity that needs more than it makes): {error}") from error
 
     def through_chain(direct: np.ndarray) -> np.ndarray:
         return lu.solve(direct.astype(float))

@@ -17,7 +17,7 @@ licensed (ADR 0052), could not give a carbon footprint without a FEDEFL-keyed me
 Database providers such as ecoinvent ship openLCA databases that calculate as they are. #1846 asks for
 the same: import into an **empty** openLCA database, select a method, calculate.
 
-Constraints: openLCA's reference-data files may not be copied (CLAUDE.md); olca-schema (CC0) ships the
+Constraints: openLCA's reference-data files may not be copied (CLAUDE.md); olca-schema (CC0 1.0 Universal: GreenDelta/olca-schema `LICENSE.md`, the package's classifier) ships the
 names and UUIDs of openLCA's reference units, unit groups and flow properties (`olca_schema.units`),
 which the package already used as identifiers. Options for the method: (a) none (users import FEDEFL
 methods from the US EPA's LCIA formatter); (b) the library's AR6 method (ADR 0060) in the open variant;
@@ -27,9 +27,9 @@ methods from the US EPA's LCIA formatter); (b) the library's AR6 method (ADR 006
 
 1. **Both variants carry their unit groups and flow properties.** For every unit the package uses, the
    package holds the openLCA unit group and flow property it belongs to, written by the build: the
-   identifiers and names are openLCA's reference-data UUIDs (from `olca_schema.units`), so that an
-   import into a database that has the reference data merges with it (openLCA keeps its own entity of
-   the same UUID); the units are only those the package uses plus the group's reference unit, with our
+   identifiers and names are openLCA's reference-data UUIDs (from `olca_schema.units`; an import into a database that already has reference data
+   should use the import option that does not overwrite existing entities, openLCA's "never update" /
+   keep existing); the units are only those the package uses plus the group's reference unit, with our
    own conversion factors to it (`UNIT_GROUPS`: kWh = 3.6 MJ; the others 1, a normal cubic metre
    counts as a cubic metre, as Brightway keeps it a unit of its own and the build never converts it).
    A unit outside `UNIT_GROUPS` fails the build.
@@ -77,4 +77,4 @@ methods from the US EPA's LCIA formatter); (b) the library's AR6 method (ADR 006
 - `tests/test_export_formats.py` (`_check_package`, `test_jsonld_entities_load_with_olca_schema_and_references_resolve`,
   `test_open_jsonld_carries_the_ar6_method_keyed_by_its_own_flows`), `tests/test_lci_brightway.py`
   (`test_open_results_jsonld_and_ecospold2_agree_with_brightway`).
-- olca-schema 2.6.2 (CC0): `olca_schema/units/units.csv` names and UUIDs, used as identifiers only.
+- olca-schema 2.6.2 (CC0 1.0 Universal, GreenDelta/olca-schema `LICENSE.md`): `olca_schema/units/units.csv` names and UUIDs, used as identifiers only.

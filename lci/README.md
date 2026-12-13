@@ -718,8 +718,9 @@ linking): there is no second source of truth. `index.json` lists each file with 
 - the package holds the **unit groups and flow properties** it uses (ADR 0064), written by the
   build with openLCA's reference-data UUIDs as identifiers (`olca_schema.units`), only the units the
   package uses and our own conversion factors (`export_formats.UNIT_GROUPS`): it imports into an
-  **empty** openLCA database and merges with an existing reference set (openLCA keeps its own entity
-  of the same UUID). A unit openLCA has no reference unit for (Brightway's standard cubic meter)
+  **empty** openLCA database. The identifiers are openLCA's standard ones; importing into a database
+  that already has reference data, choose the import option that does not overwrite existing
+  entities ("never update", keep the existing). A unit openLCA has no reference unit for (Brightway's standard cubic meter)
   fails the build;
 - the **open variant's** package also holds the library's **IPCC AR6 method** (ADR 0060) as an
   `ImpactMethod` "ChemE-as-Code Atlas: IPCC AR6 global warming potentials (GWP100, GWP20)" with an
@@ -780,12 +781,13 @@ variants, laid out as ecoinvent's archives:
   carries activity name, geography, ISIC class, reference product with CPC class and production
   volume, time period, technology level and text, the workbook's comment, data-quality status and
   main sources, the licence (CC BY 4.0) and the citation, and per exchange its lognormal (`mu` = ln
-  amount, the variance the squared Brightway scale, pedigree included) and pedigree matrix;
+  amount; `variance` the basic uncertainty's (ln GSD)^2, `varianceWithPedigreeUncertainty` the total, the squared Brightway scale) and pedigree matrix;
 - an input another activity of the database provides names it (`activityLinkId`) and its product
   (`intermediateExchangeId`, one id per reference product and unit, shared by its producers and
   markets); in the default variant a background input names ecoinvent 3.11 cut-off's reference
   product, the provider's name and location in its comment, without `activityLinkId`: map it to
-  your background;
+  your background in your tool. A tool that drops unlinked inputs (bw2io's importer does, and reports
+  none unlinked) gives silently low results, so the default variant is not for plain bw2io;
 - **elementary flows are biosphere3 flows in both variants** (`elementaryExchangeId` = the biosphere3
   UUID): the open variant's FEDEFL flows go back through the crosswalk (UUID, name, compartment,
   unit, amount times `atlas biosphere3 factor`), so ecoinvent's and SimaPro's methods apply;
@@ -804,7 +806,10 @@ imp = bi.SingleOutputEcospold2Importer("ecospold2/datasets", "atlas-open")
 imp.apply_strategies(); imp.statistics(); imp.write_database()
 ```
 
-**LCIA results** (`-open-lcia-results.csv`, open variant only, `scripts/lci_results.py`, ADR 0066):
+Unzip the archive first and point the importer at `datasets/`. Use it for the open variant only:
+the default variant's background inputs have no link and bw2io drops them silently.
+
+**LCIA results** (`-open-lcia-results.csv`, UTF-8 with BOM, comma-separated, point decimals; in an Excel with a decimal-comma locale use Data > From Text/CSV, UTF-8, delimiter comma; open variant only, `scripts/lci_results.py`, ADR 0066):
 per activity and indicator one row with the columns `code`, `activity`, `reference product`,
 `location`, `unit`, `indicator` (`IPCC AR6 GWP100`, `IPCC AR6 GWP20`), `value`, `value unit`
 (`kg CO2-Eq per <unit>`), `data-quality status`, `reference year`, `main sources` and `flags`. The

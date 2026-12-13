@@ -39,10 +39,10 @@ under CC BY 4.0: cite the Process Atlas paper and the database version (each fil
 
 ## Brightway
 
-Install the data installer once (MIT licence; Python 3.12 to 3.14, Brightway 2.5):
+Install the data installer once (MIT licence; Python 3.12 to 3.14, Brightway 2.5; the `calc` extra adds `bw2calc` for the calculation below):
 
 ```sh
-pip install "cheme-as-code-lci @ git+https://github.com/ChemE-as-Code/process-library.git#subdirectory=python"
+pip install "cheme-as-code-lci[calc] @ git+https://github.com/ChemE-as-Code/process-library.git#subdirectory=python"
 ```
 
 **Default variant**, in a project that already holds your ecoinvent and biosphere3:
@@ -86,10 +86,15 @@ installs it without them. They then count as nothing, so the activities that use
 low; `report.gaps_left_out` names them. The EcoSpold2 archive and the results table leave them
 out the same way, and the results table flags the activities concerned.
 
-Plain bw2io works too: `bi.ExcelImporter` on the workbook, or `bi.SingleOutputEcospold2Importer`
-on the EcoSpold2 archive's `datasets/` folder (the open variant links completely to biosphere3).
-Without the installer, the site location, the links to Atlas markets and the sign of waste
-treatments are yours to handle.
+Plain bw2io works for the **open variant only**: `bi.ExcelImporter` on the workbook, or
+`bi.SingleOutputEcospold2Importer` on the EcoSpold2 archive. Unzip the archive first and point the
+importer at its `datasets/` folder; the project needs biosphere3 (`bi.bw2setup()`, or
+`bi.create_default_biosphere3()` for biosphere3 alone). The open variant links completely.
+**Do not import the default variant with plain bw2io.** Its background inputs are named, not
+linked (no `activityLinkId`); bw2io's EcoSpold2 importer deletes exchanges it cannot link and then
+reports none unlinked, so the database installs without them and every result is silently low.
+Use `install()` above, which links them to your ecoinvent. Without the installer, the site
+location, the links to Atlas markets and the sign of waste treatments are yours to handle.
 
 ## openLCA
 
@@ -122,8 +127,11 @@ matrix), data-quality status, main sources, licence and citation.
   methods you use with ecoinvent apply directly.
 - **Open variant:** links completely inside the archive.
 - **Default variant:** a background input names ecoinvent 3.11 cut-off's reference product (with
-  the provider's name and location in its comment) but no provider: map it to your licensed
-  background in your tool, as you would for any foreground dataset.
+  the provider's name and location in its comment) but is **not linked** to a provider: you must
+  map each one (over a thousand in a release) to your own ecoinvent in your tool, as you would for any
+  foreground dataset, or install the default variant with the Brightway installer instead. A
+  tool that drops inputs without a link (bw2io does, and reports nothing unlinked) gives
+  silently low results; check that the inputs are still there after the import.
 - A mapping gap or a market route without an Atlas process is left out of the dataset and named
   in its general comment.
 
@@ -131,11 +139,11 @@ matrix), data-quality status, main sources, licence and citation.
 
 - **The numbers:** the results table (`-open-lcia-results.csv`, open variant) holds the
   cradle-to-gate **IPCC AR6 GWP100 and GWP20** of every activity, computed by the build from the
-  open database (site inputs at `DE`). Open it in Excel as is. Its columns: `code`, `activity`,
+  open database (site inputs at `DE`). Open it in Excel as is, or, in a locale with a decimal comma, via **Data > From Text/CSV** (file origin UTF-8, delimiter comma); a double-click would put each row in one cell there. Its columns: `code`, `activity`,
   `reference product`, `location`, `unit`, `indicator`, `value`, `value unit` (e.g. `kg CO2-Eq per
   kilogram`), `data-quality status`, `reference year`, `main sources`, `flags`.
 - **The flags** say what a result contains or leaves out anywhere in its supply chain:
-  `mapping gap` (an exchange without a mapping, counted as nothing: the value is low), `route cut
+  `mapping gap` (an exchange without a mapping, counted as nothing: the value may be low), `route cut
   off` (a market route without an Atlas process, left out), `input-output estimate N%` (an
   economic estimate stands for a process; N is its share), `estimate proxy`, `ASSUMED parts`
   (assumed amounts), `site inputs at DE` (grid electricity and other site inputs taken in

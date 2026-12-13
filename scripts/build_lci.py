@@ -254,16 +254,7 @@ BW_UNITS = {
     "Sm3": "standard cubic meter",
 }
 EXCHANGE_TYPES = ("product", "input", "output", "emission", "resource")
-#: Ciroth, Muller, Weidema, Lesage (2016), Int J LCA 21:1338-1348: the empirically based
-#: uncertainty factors (squared geometric standard deviations) of the pedigree scores 1 to 5,
-#: as core's ``foundation.uncertainty.PEDIGREE``. Order of the scores in a dataset's pedigree.
-PEDIGREE_FACTORS = (
-    ("reliability", (1.00, 1.54, 1.61, 1.69, 1.69)),
-    ("completeness", (1.00, 1.03, 1.04, 1.08, 1.08)),
-    ("temporal correlation", (1.00, 1.03, 1.10, 1.19, 1.29)),
-    ("geographical correlation", (1.00, 1.04, 1.08, 1.11, 1.11)),
-    ("further technological correlation", (1.00, 1.18, 1.65, 2.08, 2.80)),
-)
+PEDIGREE_FACTORS = export_formats.PEDIGREE_FACTORS  # moved to export_formats: the EcoSpold2 writer splits the basic variance off with it
 UUID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
 KEY = re.compile(r"^[a-z][a-z-]*:[A-Za-z0-9_.\-]+$")
 PROPORTIONAL = ("mass", "economic", "energy", "exergy", "shares")
@@ -4677,6 +4668,7 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     datapackage["activities"] = lci_activities.entries(
         activities, proxies, processes, products, taxonomy, db_name, model, SYSTEM_MODELS[model], datapackage["resources"], library, version, mappings["default_site_location"],
         markets=built.markets, market_entries=built.market_entries, default=default, open_activities=built.open_activities,
+        variant=model + ("-open" if background == "open" else ""),
     )
     datapackage["pedigree_indicators"] = list(lci_activities.PEDIGREE_INDICATORS)
     # ADR 0065, ADR 0066: the EcoSpold2 archive and the open variant's results, from the network the installer would link
@@ -4689,11 +4681,14 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
         readme = [
             "Open background variant (ADR 0052): every input links inside the archive; elementary flows are biosphere3 flows (the FEDEFL flows of the open variant, back through lci/flows/fedefl-crosswalk.yaml, ADR 0060)."
             if background == "open" else
-            "Default variant: background inputs are named by ecoinvent 3.11 cut-off's activity, reference product and location (no activityLinkId): map them to your licensed background. "
-            "An input your background models as a waste treatment must be mapped to the waste flow as an output (the Brightway installer flips its sign).",
+            "Default variant: the background inputs are NAMED (ecoinvent 3.11 cut-off's activity, reference product and location in the comment), NOT LINKED (no activityLinkId): map them to your own ecoinvent in your tool. "
+            "A tool that drops inputs without a link (bw2io's EcoSpold2 importer does, and then reports none unlinked) gives silently low results: do not import this variant with plain bw2io; "
+            "use the Brightway installer (cheme_as_code_lci.install, which links them) or the open variant. "
+            "An input your background models as a waste treatment must be mapped to the waste flow as an output (the installer flips its sign).",
+            "Plain bw2io (SingleOutputEcospold2Importer) reads the open variant only: unzip this archive first, point the importer at the datasets/ folder and have biosphere3 in the project (bw2io.create_default_biosphere3()).",
             f"System model: {SYSTEM_MODELS[model]}; methodology {METHODOLOGY_VERSION}; library commit {commit or 'unknown'}.",
         ]
-        variant = model + ("-open" if background == "open" else "")
+        variant = model + ("-open" if background == "open" else "")  # also passed to lci_activities.entries above
         export_formats.write_zip(lci / ecospold2_name, export_ecospold2.build_ecospold2(nodes, activity_facts, db_name, version, variant, background == "open", crosswalk, citation, readme))
         if results_name:
             result = lci_results.scores(nodes, method_rows, mappings["default_site_location"])

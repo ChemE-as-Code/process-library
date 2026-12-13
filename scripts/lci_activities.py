@@ -279,6 +279,7 @@ def entries(
     market_entries: list[dict] | None = None,
     default: bool = True,
     open_activities: list | None = None,
+    variant: str | None = None,
 ) -> list[dict]:
     """The ``activities`` of ``datapackage.json``, sorted by code (see the module docstring).
     *markets* are the exported market activities, *market_entries* datapackage.json's
@@ -287,7 +288,8 @@ def entries(
     quality)."""
     markets = list(markets or [])
     open_activities = list(open_activities or [])
-    variant = model + ("-open" if open_activities or db_name.endswith("-open") else "")  # the EcoSpold2 identifiers' (ADR 0065)
+    if variant is None:  # the EcoSpold2 identifiers' (ADR 0065); build_lci passes the one it writes the archive with
+        variant = model + ("-open" if open_activities or db_name.endswith("-open") else "")
     codes = {_identity(a.exchanges[0]): a.row["code"] for a in [*activities, *proxies, *markets, *open_activities]}
     datasets = {(p.pid, d.data["id"]): (p, d) for p in processes for d in p.datasets}
     out: list[dict] = []

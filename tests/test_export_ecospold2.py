@@ -135,3 +135,50 @@ def test_the_archive_is_byte_identical_for_the_same_input(tmp_path: Path) -> Non
     second = _build(tmp_path, "open", "b")
     for name in ("cheme-as-code-atlas-0.1.0-open-ecospold2.zip", "cheme-as-code-atlas-0.1.0-open-lcia-results.csv"):
         assert (first / name).read_bytes() == (second / name).read_bytes(), name
+
+
+def test_variance_is_the_basic_part_and_the_total_is_with_pedigree() -> None:
+    """ecoSpold02: ``variance`` = (ln GSD)^2 of the basic uncertainty, ``varianceWithPedigreeUncertainty``
+    the total; without pedigree scores the total is in both and there is no pedigree matrix."""
+    math = export_ecospold2.math
+    basic_gsd2, scores = 1.5, [2, 3, 1, 1, 3]
+    terms = [math.log(basic_gsd2) ** 2] + [math.log(f[s - 1]) ** 2 for (_, f), s in zip(export_ecospold2.PEDIGREE_FACTORS, scores, strict=True)]
+    scale = math.log(math.exp(math.sqrt(sum(terms)))) / 2  # build_lci._uncertainty
+    entry = {"uncertainty type": 2, "scale": scale, "atlas pedigree": ",".join(map(str, scores))}
+    parent = ET.Element("x")
+    export_ecospold2._uncertainty(parent, entry, 2.0)
+    lognormal = parent.find(f".//{{{export_ecospold2.NS}}}lognormal")
+    assert float(lognormal.get("variance")) == pytest.approx((math.log(basic_gsd2) / 2) ** 2, rel=1e-12)
+    assert float(lognormal.get("varianceWithPedigreeUncertainty")) == pytest.approx(scale**2, rel=1e-12)
+    assert float(lognormal.get("variance")) < float(lognormal.get("varianceWithPedigreeUncertainty"))
+    assert parent.find(f".//{{{export_ecospold2.NS}}}pedigreeMatrix") is not None
+    bare = ET.Element("x")
+    export_ecospold2._uncertainty(bare, {"uncertainty type": 2, "scale": 0.2}, 2.0)
+    lognormal = bare.find(f".//{{{export_ecospold2.NS}}}lognormal")
+    assert float(lognormal.get("variance")) == float(lognormal.get("varianceWithPedigreeUncertainty")) == pytest.approx(0.04)
+    assert bare.find(f".//{{{export_ecospold2.NS}}}pedigreeMatrix") is None
+
+
+def test_a_product_keeps_the_cpc_class_whichever_dataset_visits_it_first() -> None:
+    from test_lci_results import DB, _activity, _input
+
+    import lci_results
+
+    # a consumer ("a") sorts before the provider ("b") of the product and visits it first
+    b = _activity("b", "B", [])
+    a = _activity("a", "A", [_input("b", "B", 1.0)])
+    nodes = lci_results.network([a, b], DB)
+    files = export_ecospold2.build_ecospold2(nodes, {"b": {"cpc": ["3411"]}}, "db", "0.1.0", "cutoff", False, {}, "cite", [])
+    master = ET.fromstring(files["MasterData/IntermediateExchanges.xml"])
+    product = next(e for e in master if e.findtext("es:name", namespaces=NS) == "B")
+    assert [v.text for v in product.iterfind("es:classification/es:classificationValue", NS)] == ["3411"]
+    assert files == export_ecospold2.build_ecospold2(nodes, {"b": {"cpc": ["3411"]}}, "db", "0.1.0", "cutoff", False, {}, "cite", [])
+
+
+def test_the_default_archive_names_but_does_not_link_its_background_and_says_so(tmp_path: Path) -> None:
+    files = _archive(_build(tmp_path) / "cheme-as-code-atlas-0.1.0-ecospold2.zip")
+    unlinked = [e for stem in _datasets(files).values() for e in stem.iterfind("es:flowData/es:intermediateExchange", NS)
+                if e.findtext("es:inputGroup", namespaces=NS) == "5" and e.get("activityLinkId") is None]
+    assert unlinked
+    readme = files["README.txt"].decode()
+    assert "NOT LINKED" in readme and "silently low" in readme and "plain bw2io" in readme.lower()

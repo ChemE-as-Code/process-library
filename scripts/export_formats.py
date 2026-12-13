@@ -18,7 +18,7 @@ Files (``<out>/lci/``):
   **unit groups and flow properties** the package uses (ADR 0064): written here, with openLCA's
   reference-data UUIDs (``olca_schema.units``) as their identifiers and only the units the package
   uses (conversion factors to the group's reference unit: ``UNIT_GROUPS``), so the package imports
-  into an empty openLCA database and merges with an existing reference set. The open variant also
+  into an empty openLCA database (into one with reference data, import without overwriting existing entities). The open variant also
   carries the library's **IPCC AR6 method** (``lci/methods/ipcc-ar6-gwp.yaml``, ADR 0060) as an
   ``ImpactMethod`` with one ``ImpactCategory`` per indicator (GWP100, GWP20), its factors keyed by
   the FEDEFL flows of the package (every flow the method names is in the package), so a product
@@ -134,6 +134,18 @@ METHOD_FOLDER = "ChemE-as-Code Atlas"
 
 class FormatError(Exception):
     """A dataset the writers cannot express in a format; the message says where and why."""
+
+
+#: Ciroth, Muller, Weidema, Lesage (2016), Int J LCA 21:1338-1348: the empirically based
+#: uncertainty factors (squared geometric standard deviations) of the pedigree scores 1 to 5,
+#: as core's ``foundation.uncertainty.PEDIGREE``. Order of the scores in a dataset's pedigree.
+PEDIGREE_FACTORS = (
+    ("reliability", (1.00, 1.54, 1.61, 1.69, 1.69)),
+    ("completeness", (1.00, 1.03, 1.04, 1.08, 1.08)),
+    ("temporal correlation", (1.00, 1.03, 1.10, 1.19, 1.29)),
+    ("geographical correlation", (1.00, 1.04, 1.08, 1.11, 1.11)),
+    ("further technological correlation", (1.00, 1.18, 1.65, 2.08, 2.80)),
+)
 
 
 def atlas_uuid(*parts: str) -> str:
