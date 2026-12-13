@@ -286,6 +286,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 175 | `isopropanol` | Isopropanol (2-propanol) | oxygenates | n/a, to be sourced | n/a | direct-hydration, indirect-hydration, acetone-hydrogenation | - | 2 | isopropanol-1 (T2) |
 | 176 | `n-butanol` | n-Butanol (propylene hydroformylation, isobutanol co-product) | oxygenates | n/a | n/a | - | - | 2 | oxo-butanols-1 (T2) |
 | 177 | `isobutanol` | Isobutanol (co-product of n-butanol by propylene hydroformylation) | oxygenates | n/a | n/a | - | - | 2 | oxo-butanols-1 (T2) |
+| 178 | `linear-alpha-olefins` | Linear alpha-olefins (1-hexene, 1-octene, 1-decene) by ethylene oligomerisation | olefins | n/a, to be sourced | n/a | shop, cr-on-purpose, ziegler | polyethylene | 2 | linear-alpha-olefins-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);

@@ -1,0 +1,85 @@
+# Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/materials.yaml sha256:622c295125313f4e27e2be97b256521f3ec279e31630cb3bf3adc36f94ad2bab
+#
+# The header of process/materials.yaml:
+# Components and templates of linear-alpha-olefins-1. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Ideal-gas and critical data: `cheme chemistry thermo 74-85-1 106-98-9 592-41-6 111-66-0 872-05-9
+# 112-41-4 1120-36-1 629-73-2 112-88-9 3452-07-1 --fit 298.15,700` (the `chemicals` package bundled
+# with cheme; single values with the method of each in `source`, not open data, library ADR 0037).
+# Molar masses and normal boiling points: `chemicals` 1.5.2 (MW, Tb).
+#
+# Every alpha-olefin is the pure 1-alkene (DESIGN.md D-005: the linearity and alpha purity of the
+# real product, a few per cent of internal and branched olefins, is not modelled). The heaviest
+# component, 1-eicosene (C20), stands for the whole C20+ tail of the distribution (D-004): its mass
+# is that of the tail, its molar mass is that of a pure C20, which is lower than the tail's mean.
+# The solvent 1,4-butanediol and the nickel catalyst stay inside the reactor loop and are not
+# flowsheet components; their make-up is a consumable of the LCA (lca/lca.yaml, D-009).
+schema: pac/components/0.1
+provenance: given
+
+components:
+  - id: ethylene_ethene
+    Label: Ethylene (ethene)
+    CASRegistryNumber: 74-85-1
+    MolecularFormula: C2H4
+    MolecularWeight: {value: 28.054, unit: kg/kmol}
+    NormalBoilingPoint: {value: 169.38, unit: K}
+  - id: c4
+    Label: 1-Butene
+    CASRegistryNumber: 106-98-9
+    MolecularFormula: C4H8
+    MolecularWeight: {value: 56.108, unit: kg/kmol}
+    NormalBoilingPoint: {value: 266.84, unit: K}
+  - id: c6
+    Label: 1-Hexene
+    CASRegistryNumber: 592-41-6
+    MolecularFormula: C6H12
+    MolecularWeight: {value: 84.162, unit: kg/kmol}
+    NormalBoilingPoint: {value: 336.55, unit: K}
+  - id: c8
+    Label: 1-Octene
+    CASRegistryNumber: 111-66-0
+    MolecularFormula: C8H16
+    MolecularWeight: {value: 112.216, unit: kg/kmol}
+    NormalBoilingPoint: {value: 394.45, unit: K}
+  - id: c10
+    Label: 1-Decene
+    CASRegistryNumber: 872-05-9
+    MolecularFormula: C10H20
+    MolecularWeight: {value: 140.270, unit: kg/kmol}
+    NormalBoilingPoint: {value: 444.15, unit: K}
+  - id: c12
+    Label: 1-Dodecene
+    CASRegistryNumber: 112-41-4
+    MolecularFormula: C12H24
+    MolecularWeight: {value: 168.324, unit: kg/kmol}
+    NormalBoilingPoint: {value: 486.55, unit: K}
+  - id: c14
+    Label: 1-Tetradecene
+    CASRegistryNumber: 1120-36-1
+    MolecularFormula: C14H28
+    MolecularWeight: {value: 196.378, unit: kg/kmol}
+    NormalBoilingPoint: {value: 524.25, unit: K}
+  - id: c16
+    Label: 1-Hexadecene
+    CASRegistryNumber: 629-73-2
+    MolecularFormula: C16H32
+    MolecularWeight: {value: 224.432, unit: kg/kmol}
+    NormalBoilingPoint: {value: 558.15, unit: K}
+  - id: c18
+    Label: 1-Octadecene
+    CASRegistryNumber: 112-88-9
+    MolecularFormula: C18H36
+    MolecularWeight: {value: 252.486, unit: kg/kmol}
+    NormalBoilingPoint: {value: 588.65, unit: K}
+  - id: c20
+    Label: 1-Eicosene (model of the C20+ tail)
+    CASRegistryNumber: 3452-07-1
+    MolecularFormula: C20H40
+    MolecularWeight: {value: 280.540, unit: kg/kmol}
+    NormalBoilingPoint: {value: 614.15, unit: K}

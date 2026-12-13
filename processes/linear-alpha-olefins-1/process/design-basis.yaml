@@ -1,0 +1,52 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Full-range ethylene oligomerisation to linear alpha-olefins on a nickel catalyst in
+# 1,4-butanediol (Shell SHOP type). An independent concept design from open sources: patent and
+# review facts (US 4,020,121 A, Keim 2013). Values marked ASSUMED are engineering choices of this
+# concept study, not client or licensor data; every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified
+capacity:
+  basis: Sum of the olefin products C4 to C20+ leaving the fractionation train
+  product: {value: 200000, unit: t/a, provenance: assumed}      # ASSUMED (D-002): one train below the 300 kt/a of the first SHOP plant (Keim 2013), not a client figure
+  product_kg_per_h: 25000.0           # = 200 kt/a / 8000 h
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}  # ASSUMED (D-002)
+  turndown: {value: 60, unit: "%", provenance: assumed}           # ASSUMED, not checked
+feeds:
+  - name: Ethylene (polymer grade, pipeline from ethylene-1, outside the boundary)
+    source_of_values: ASSUMED (D-003)
+    composition: "ASSUMED 100 mol% ethylene; ethane, methane, water and oxygenates are not modelled (no guard bed; catalyst poisons are outside the model)"
+    conditions: {pressure: {value: 2500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}  # ASSUMED battery limit
+    flow: 25000 kg/h, set by the product rate; every kilogram is converted (D-005); stream S1 of process/flowsheet.yaml
+products:
+  - name: 1-Hexene (comonomer cut)
+    purity: "about 99.6 mol% 1-hexene, the rest 0.3 mol% 1-octene and 0.08 mol% 1-butene (simulated, D-007); no linear-or-branched split, no alpha-isomer split (D-005); a LLDPE-grade specification is not checked"
+    delivery: {pressure: {value: 200, unit: "kPa{a}", provenance: assumed}, battery_limit: product tanks (outside the boundary)}
+  - name: 1-Octene (comonomer cut)
+    purity: "about 99.5 mol% 1-octene (simulated, D-007)"
+    delivery: {pressure: {value: 100, unit: "kPa{a}", provenance: assumed}, battery_limit: product tanks}
+  - name: 1-Decene
+    purity: "about 99.5 mol% 1-decene (simulated, D-007)"
+    delivery: {pressure: {value: 40, unit: "kPa{a}", provenance: assumed}, battery_limit: product tanks}
+  - name: C4 cut
+    purity: "1-butene with about 10.5 mol% dissolved ethylene and 0.3 mol% 1-hexene (simulated; the model has no vent at the C4 column, D-008)"
+    delivery: {pressure: {value: 700, unit: "kPa{a}", provenance: assumed}, battery_limit: butene purification or flare (outside the boundary)}
+  - name: C12-C14 cut, C16-C18 cut and C20+ cut
+    purity: "mixtures of linear alpha-olefins, the C20+ cut modelled as 1-eicosene (D-004)"
+    delivery: {pressure: {value: 10, unit: "kPa{a}", provenance: assumed}, battery_limit: product tanks or a downstream detergent or lubricant unit (outside the boundary)}
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-010)}
+  - {name: HP steam, pressure: {value: 6000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 548.7, unit: K, provenance: assumed}, use: "reboilers of C-201 to C-206, whose bottoms reach 523 K", note: ASSUMED level (D-007, D-010)}
+  - {name: LP steam, pressure: {value: 500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 425.0, unit: K, provenance: assumed}, use: "LP flash heater E-103", note: ASSUMED level (D-010)}
+  - {name: Electric power, use: "compressors K-101, K-102, K-103 and feed pump P-201", note: ASSUMED electric drives (D-010)}
+site:
+  location: ASSUMED generic site, not chosen
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "ASSUMED Schulz-Flory chain growth with K = 0.75 (mole ratio of Cn+2 to Cn), one lumped reaction per even carbon number, the C20+ tail lumped into 1-eicosene (D-004)."
+  - "ASSUMED conversion of 0.75 of the reactor inlet ethylene per pass at 363 K and 8.2 MPa(a); the olefins C4 and heavier do not react again in the loop (D-004)."
+  - "ASSUMED complete conversion of the fresh ethylene, no vent, no purge, no process effluent (D-005, D-009); the nickel catalyst, ligand, borohydride and the 1,4-butanediol solvent circulate inside the reactor block, only their make-up leaves the model (D-009)."
+  - "ASSUMED two-step ethylene recovery: flash at 1100 kPa(a) and 309 K, then at 350 kPa(a) and 330 K, the gas recompressed to the reactor (D-006)."
+  - "ASSUMED fractionation: six shortcut columns in direct sequence at 1.3 x the minimum reflux (0.30 for C-201), specified key recoveries (D-007)."
+  - "ASSUMED compressor efficiency 0.75, pump efficiency 0.65, motor 0.95, pressure drops 100 to 200 kPa per unit (D-010)."
+  - "All flows, temperatures and duties are concept estimates from an unqualified property method (Peng-Robinson, D-011); accuracy not stated."
