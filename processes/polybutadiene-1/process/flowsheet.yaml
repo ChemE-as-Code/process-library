@@ -1,0 +1,731 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# High-cis polybutadiene rubber (BR) by solution polymerisation of 1,3-butadiene in n-hexane with
+# a neodymium Ziegler-Natta catalyst, 60 kt/a of bales (D-001, D-002). Where the values come from:
+# - the reactor cascade R101 is one conversion step (process/reactions.yaml, D-004); the polymer
+#   is carried per repeat unit (materials.yaml, D-005);
+# - the separations are component splits (`recovery:`, ASSUMED unless a source is named, D-006 to
+#   D-009), solved with the mixers by `cheme process propagate --fill`; the solvent and monomer
+#   recycles are one tear (S5) and three design specifications (rate, monomer concentration,
+#   steam);
+# - the polymer-free recovery section (REC) and the feed section (M101, E101, P101) are
+#   simulated in DWSIM (`cheme process simulate --fill`, process/simulation.yaml, D-012):
+#   temperatures, pressures, duties and the shortcut column's split; the polymer-bearing steps
+#   (reactor, stabiliser mixer, coagulation and stripping, dewatering, drying, baling, waste water
+#   header) are a lump outside DWSIM: their stream values are propagated and their duties are
+#   ASSUMED with the arithmetic in the source (D-008, D-010).
+schema: cheme/process/v1
+kind: flowsheet
+title: High-cis polybutadiene rubber by neodymium solution polymerisation in hexane (60 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference: {state: ideal_gas, temperature: 298.15}
+cases:
+  - {id: design, description: "Design case: 7.5 t/h of BR bales in 8000 h, 15 wt% butadiene in the reactor feed, 98 % conversion per pass, 3 kg live steam per kg of butadiene (D-002, D-004, D-007)", default: true}
+tolerance: {abs: 2.0, rel: 0.005}
+tears:
+  - stream: S7
+    initial: {flow: 50700, unit: kg/h, basis: mass_fraction, composition: {BD: 0.15, HEX: 0.85, H2O: 0.0}}
+convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.01, rel: 1.0e-7}}
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 7470, with: {S9: 0.003012, S10: 0.02008, S12: 3.0}}
+    target: {stream: S28, quantity: annual, value: 60000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 60 kt/a of bales in 8000 h, ASSUMED. Per kg of fresh butadiene: 3.012 g antioxidant (0.30 wt% of the rubber, D-006), 20.1 g short-stop water (0.02 kg per kg of rubber, D-006), 3.0 kg live stripping steam (D-007)"
+  - id: monomer-concentration
+    vary: {stream: S2, initial: 30}
+    target: {stream: S7, component: BD, quantity: fraction, basis: mass, value: 0.15}
+    provenance: assumed
+    source: "D-004: 15 wt% butadiene in the reactor feed, ASSUMED inside the 16 wt% of the US 5,017,539 A example (45 g in 350 mL hexane) and the 18.5 wt% of the US 6,521,720 B1 continuous example; the hexane make-up closes the solvent loop"
+
+feeds:
+  - {id: BDF, title: "1,3-Butadiene from butadiene-1", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: HXF, title: "n-Hexane make-up", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AOF, title: "Antioxidant (phenolic)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: SSW, title: "Short-stop water (demineralised)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: STM
+    title: LP steam 450 kPa(a), live (stripping steam)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "D-007: live steam to the stripper at about 120 kPa(a), ASSUMED level"}
+      supply_temperature: {value: 421.0, provenance: given, source: "saturation at 450 kPa(a), IAPWS-95 (chemicals 1.5.2 iapws95_Tsat: 421.0 K)"}
+    ports: [{id: x201, direction: out}]
+  - id: LPS
+    title: LP steam 450 kPa(a), heat (reboiler and dryer air heater)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "D-010"}
+      supply_temperature: {value: 421.0, provenance: given, source: "saturation at 450 kPa(a), IAPWS-95 (chemicals 1.5.2 iapws95_Tsat: 421.0 K)"}
+      min_approach: {value: 10, provenance: assumed, source: "D-010"}
+    ports: [{id: c301, direction: out, kind: energy}, {id: e202, direction: out, kind: energy}, {id: x301, direction: out, kind: energy}]
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: p101, direction: out, kind: energy}
+      - {id: p201, direction: out, kind: energy}
+      - {id: v301, direction: out, kind: energy}
+      - {id: x301, direction: out, kind: energy}
+      - {id: b401, direction: out, kind: energy}
+products:
+  - {id: BRP, title: "BR bales (35 kg) to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Waste water (condensed steam, decanter water, regeneration purge) to treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: DVENT, title: "Dryer vent (water vapour with hexane and butadiene) to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "D-010"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "D-010"}
+      min_approach: {value: 5, provenance: assumed, source: "D-010"}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: e201, direction: in, kind: energy}
+      - {id: c301, direction: in, kind: energy}
+      - {id: e301, direction: in, kind: energy}
+
+blocks:
+  - id: RXN
+    title: Feed preparation and polymerisation
+    class: ReactingChemicals
+    ports:
+      - {id: bd, direction: in}
+      - {id: hx, direction: in}
+      - {id: bdrec, direction: in}
+      - {id: slvrec, direction: in}
+      - {id: pol, direction: out}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: FIN
+    title: Short-stop, coagulation and stripping, dewatering, drying and baling
+    class: Separating
+    ports:
+      - {id: pol, direction: in}
+      - {id: ao, direction: in}
+      - {id: sw, direction: in}
+      - {id: stm, direction: in}
+      - {id: aq, direction: in}
+      - {id: purge, direction: in}
+      - {id: ovh, direction: out}
+      - {id: ww, direction: out}
+      - {id: vent, direction: out}
+      - {id: bale, direction: out}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: pw3, direction: in, kind: energy}
+      - {id: pw4, direction: in, kind: energy}
+      - {id: lps1, direction: in, kind: energy}
+  - id: REC
+    title: Solvent and monomer recovery
+    class: Distilling
+    ports:
+      - {id: ovh, direction: in}
+      - {id: aq, direction: out}
+      - {id: purge, direction: out}
+      - {id: bdrec, direction: out}
+      - {id: slvrec, direction: out}
+      - {id: pw5, direction: in, kind: energy}
+      - {id: lps2, direction: in, kind: energy}
+      - {id: lps3, direction: in, kind: energy}
+      - {id: cw3, direction: out, kind: energy}
+      - {id: cw4, direction: out, kind: energy}
+      - {id: cw5, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- feed and reaction (D-004)
+  - id: M101
+    block: RXN
+    title: Reactor feed drum (fresh butadiene and hexane, butadiene and solvent recycles)
+    class: Mixing
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: bd, direction: in, delegates: bd}
+      - {id: hx, direction: in, delegates: hx}
+      - {id: bdrec, direction: in, delegates: bdrec}
+      - {id: slvrec, direction: in, delegates: slvrec}
+      - {id: out, direction: out}
+  - id: P101
+    block: RXN
+    title: Reactor feed pump
+    class: Pumping
+    links: [{target: equipment, ref: P-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: pw1}
+  - id: R101
+    block: RXN
+    title: Polymerisation reactor cascade (stirred tanks in series, adiabatic with cooled last stages)
+    class: ReactingChemicals
+    reactions: [POL]
+    reactor: conversion
+    conversion: {POL: 0.98}
+    energy_port: q
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: pol}
+      - {id: q, direction: out, kind: energy, delegates: cw2}
+  # ---------------------------------------------------------------- finishing (D-006, D-007)
+  - id: M201
+    block: FIN
+    title: Short-stop and antioxidant mixer (static mixers in the polymer solution line)
+    class: Mixing
+    ports:
+      - {id: pol, direction: in, delegates: pol}
+      - {id: ao, direction: in, delegates: ao}
+      - {id: sw, direction: in, delegates: sw}
+      - {id: out, direction: out}
+  - id: X201
+    block: FIN
+    title: Coagulation and steam stripping (two stripping vessels and crumb slurry tank, lumped)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {BD: 0.9995, HEX: 0.9995, H2O: 0.1913}
+      provenance: assumed
+      source: "D-007: 99.95 % of the hexane and the butadiene stripped overhead, 0.05 % left in the crumb (the crumb slurry tank leaves under 1 wt% solvent on the rubber, US 4,347,098 A; here 0.03 wt%); the overhead carries water at 0.10 kg per kg of hexane, about twice the hexane-water heterogeneous azeotrope (5.6 wt% water), ASSUMED; the rest of the 3 kg steam per kg condenses into the slurry water"
+    links: [{target: equipment, ref: X-201}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: stm, direction: in, delegates: stm}
+      - {id: top, direction: out, delegates: ovh}
+      - {id: bot, direction: out}
+  - id: V301
+    block: FIN
+    title: Dewatering screen and expander dryer (crumb to 12 wt% water)
+    class: SeparatingMechanically
+    recovery:
+      outlets:
+        wat: {BD: 0.1, HEX: 0.1, H2O: 0.944, BR: 0.002, AO: 0.0}
+      provenance: assumed
+      source: "D-008: the crumb leaves at 12 wt% water (1020 kg/h of 8.5 t/h), ASSUMED for a mechanical dewatering and expander extruder (US 4,347,098 A and the butadiene rubber recovery patent family report 20 to 50 wt% water after the first separation, then mechanical drying); 0.2 % of the rubber leaves as fines in the water, 10 % of the dissolved hexane and butadiene, ASSUMED"
+    links: [{target: equipment, ref: V-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: wat, direction: out}
+      - {id: crumb, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: pw2}
+  - id: X301
+    block: FIN
+    title: Hot-air oven dryer (belt, steam-heated air in a closed circuit)
+    class: SeparatingByPhysicalProcess
+    recovery:
+      outlets:
+        vent: {BD: 1.0, HEX: 0.806, H2O: 0.9816}
+      provenance: assumed
+      source: "D-008: the dried rubber at 0.25 wt% water and 0.05 wt% hexane (volatile matter 0.3 wt%, inside the 0.75 wt% maximum usual for commercial BR specifications, ASSUMED); the hexane left in the crumb is partly driven off (80.6 %), ASSUMED"
+    links: [{target: equipment, ref: X-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy, delegates: lps1}
+      - {id: power, direction: in, kind: energy, delegates: pw3}
+  - id: B401
+    block: FIN
+    title: Bale press, metal detector and wrapping (35 kg bales)
+    class: Compressing
+    links: [{target: equipment, ref: B-401}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: bale}
+      - {id: power, direction: in, kind: energy, delegates: pw4}
+  - id: M301
+    block: FIN
+    title: Waste water header
+    class: Mixing
+    ports:
+      - {id: aq, direction: in, delegates: aq}
+      - {id: purge, direction: in, delegates: purge}
+      - {id: wat, direction: in}
+      - {id: out, direction: out, delegates: ww}
+  # ---------------------------------------------------------------- solvent and monomer recovery (D-009)
+  - id: E201
+    block: REC
+    title: Stripper overhead condenser
+    class: Cooling
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in, delegates: ovh}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: V202
+    block: REC
+    title: Decanter (water from hydrocarbon)
+    class: SeparatingByPhysicalProcess
+    recovery:
+      outlets:
+        aq: {H2O: 0.999, HEX: 0.0001, BD: 0.0}
+      provenance: assumed
+      source: "D-009: the organic phase keeps the water dissolved in hexane at about 0.01 wt% (ASSUMED order of the mutual solubility at 313 K, no open value read) and loses 0.01 % of its hexane to the water"
+    links: [{target: equipment, ref: V-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: aq, direction: out, delegates: aq}
+      - {id: org, direction: out}
+  - id: P201
+    block: REC
+    title: Organic phase pump
+    class: Pumping
+    links: [{target: equipment, ref: P-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: pw5}
+  - id: E202
+    block: REC
+    title: Column feed preheater (LP steam)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: steam, direction: in, kind: energy, delegates: lps3}
+  - id: C301
+    block: REC
+    title: Monomer column (butadiene overhead, solvent bottoms)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {BD: 0.96445, HEX: 0.000603, H2O: 0.0}
+      provenance: assumed
+      source: "D-009: the split of the shortcut column's key specifications (0.02 mol% butadiene in the bottoms, 10 mol% hexane in the distillate) at the feed of this flowsheet, 96.4 % of the butadiene and 0.06 % of the hexane to the distillate; DWSIM's shortcut column (Fenske-Underwood-Gilliland, process/simulation.yaml) calculates the temperatures, the duties and the stage count"
+    links: [{target: equipment, ref: C-301}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out, delegates: bdrec}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: lps2}
+      - {id: cond, direction: out, kind: energy, delegates: cw4}
+  - id: V302
+    block: REC
+    title: Solvent dryer (molecular sieve beds, regenerated)
+    class: SeparatingByPhysicalProcess
+    recovery:
+      outlets:
+        wat: {H2O: 0.9995, HEX: 0.0001, BD: 0.0}
+      provenance: assumed
+      source: "D-009: the water dissolved in the recycle solvent adsorbed (99.95 %), 0.01 % of the hexane leaves with the regeneration purge, ASSUMED; the regeneration heat and nitrogen are not counted (D-010)"
+    links: [{target: equipment, ref: V-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: wat, direction: out, delegates: purge}
+      - {id: dry, direction: out}
+  - id: E301
+    block: REC
+    title: Recycle solvent cooler (column bottoms)
+    class: Cooling
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: slvrec}
+      - {id: cw, direction: out, kind: energy, delegates: cw5}
+
+streams:
+  - id: S1
+    title: 1,3-Butadiene from butadiene-1
+    from: BDF.out
+    to: M101.bd
+    template: solvent
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-003: ambient storage temperature"}
+        pressure: {value: 500, provenance: assumed, source: "D-003: above the vapour pressure at 303 K (about 3 bar), liquid"}
+        composition: {basis: mass_fraction, values: {BD: 1.0, HEX: 0.0, H2O: 0.0}, provenance: assumed, source: "D-003: butadiene-1's product (99.89 wt%, 100 mg/kg TBC) taken as pure; the impurities and the inhibitor are neglected"}
+        flow: {value: 7469.95, provenance: calculated, source: 'cheme process propagate: spec rate (S28 t/a 60000)', fingerprint: 428c5daf539809e4}
+  - id: S2
+    title: n-Hexane make-up
+    from: HXF.out
+    to: M101.hx
+    template: solvent
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 500, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {BD: 0.0, HEX: 1.0, H2O: 0.0}, provenance: assumed, source: "D-003: solvent-grade n-hexane taken as pure"}
+        flow: {value: 30.2304, provenance: calculated, source: 'cheme process propagate: spec monomer-concentration (S7 BD mass fraction 0.15)', fingerprint: 428c5daf539809e4}
+  - id: S3
+    title: Butadiene-rich recycle (monomer column distillate)
+    from: C301.top
+    to: M101.bdrec
+    template: solvent
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {BD: 0.899953, HEX: 0.100047, H2O: 0.0, BR: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S20', fingerprint: 3dd488cfdc69d5de}
+        flow: {value: 172.981, provenance: calculated, source: 'cheme process propagate: separator C301 from S20', fingerprint: 3dd488cfdc69d5de}
+        pressure: {value: 450.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+        temperature: {value: 318.206, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+  - id: S4
+    title: Dry solvent recycle
+    from: E301.out
+    to: M101.slvrec
+    template: solvent
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {BD: 0.000200017, HEX: 0.9998, H2O: 2.39247e-07, BR: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S21', fingerprint: 1f2fd603f93d4f2a}
+        flow: {value: 43142.3, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S21', fingerprint: 1f2fd603f93d4f2a}
+        pressure: {value: 450.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+  - id: S5
+    title: Reactor feed (mixed)
+    from: M101.out
+    to: P101.in
+    template: solvent
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {BD: 0.21945, HEX: 0.780549, H2O: 1.86538e-07, BR: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3 S4', fingerprint: 5d14c7673d0e11e9}
+        flow: {value: 50815.5, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2 S3 S4', fingerprint: 786185e9e098f35d}
+        pressure: {value: 450.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+        temperature: {value: 311.611, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+  - id: S7
+    title: Reactor feed to the cascade
+    from: P101.out
+    to: R101.in
+    template: solvent
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {BD: 0.21945, HEX: 0.78055, H2O: 1.86539e-07, BR: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle P101 from S5 (tear, broyden)', fingerprint: 3e5c6b9d48fe84c4}
+        flow: {value: 50815.4, provenance: calculated, source: 'cheme process propagate: recycle P101 from S5 (tear, broyden)', fingerprint: 3e5c6b9d48fe84c4}
+        pressure: {value: 700.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+        temperature: {value: 311.788, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+  - id: S8
+    title: Polymer solution from the cascade
+    from: R101.out
+    to: M201.pol
+    template: rubber
+    state:
+      design:
+        temperature: {value: 373.15, provenance: assumed, source: "D-004: the cascade's last stage at 100 C, inside the 70 to 120 C of US 6,521,720 B1 (adiabatic rise of about 85 K from a 40 C feed, the last stages cooled)"}
+        pressure: {value: 600, provenance: assumed, source: "D-004: above the hexane vapour pressure at 100 C (about 245 kPa) with margin"}
+        flow: {value: 50815.4, provenance: calculated, source: 'cheme process propagate: reactor R101 from S7', fingerprint: a47f8a1d966fbd1f}
+        composition: {basis: mole_fraction, values: {BD: 0.004389, HEX: 0.78055, H2O: 1.86539e-07, BR: 0.215061, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S7', fingerprint: 9bf252ab2224cc12}
+  - id: S9
+    title: Antioxidant
+    from: AOF.out
+    to: M201.ao
+    template: additive
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 600, provenance: assumed, source: "D-006"}
+        composition: {basis: mass_fraction, values: {AO: 1.0}, provenance: assumed, source: "D-006: dosed as a hexane dispersion in practice; carried as the pure antioxidant"}
+        flow: {value: 22.4995, provenance: calculated, source: 'cheme process propagate: spec rate (0.003012 x S1)', fingerprint: 428c5daf539809e4}
+  - id: S10
+    title: Short-stop water
+    from: SSW.out
+    to: M201.sw
+    template: water
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 600, provenance: assumed, source: "D-006"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006"}
+        flow: {value: 149.997, provenance: calculated, source: 'cheme process propagate: spec rate (0.02008 x S1)', fingerprint: 428c5daf539809e4}
+  - id: S11
+    title: Stabilised polymer solution
+    from: M201.out
+    to: X201.feed
+    template: rubber
+    state:
+      design:
+        temperature: {value: 372.0, provenance: assumed, source: "D-006: the S8 solution at 373 K mixed with 0.3 t/h of cold additive water, a drop of about 1 K"}
+        pressure: {value: 500, provenance: assumed, source: "D-006"}
+        flow: {value: 50987.9, provenance: calculated, source: 'cheme process propagate: mixer M201 from S8 S9 S10', fingerprint: 9070667457255a31}
+        composition: {basis: mole_fraction, values: {BD: 0.00433214, HEX: 0.770437, H2O: 0.0127989, BR: 0.212275, AO: 0.000156952}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S8 S9 S10', fingerprint: ec67b1fb80cc4bd5}
+  - id: S12
+    title: Live stripping steam
+    from: STM.x201
+    to: X201.stm
+    template: water
+    state:
+      design:
+        temperature: {value: 421.0, provenance: given, source: "saturation at 450 kPa(a), IAPWS-95"}
+        pressure: {value: 450, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-007"}
+        flow: {value: 22409.8, provenance: calculated, source: 'cheme process propagate: spec rate (3 x S1)', fingerprint: 428c5daf539809e4}
+  - id: S13
+    title: Stripper overhead vapour (hexane, butadiene, steam)
+    from: X201.top
+    to: E201.in
+    template: solvent
+    state:
+      design:
+        temperature: {value: 348.15, provenance: assumed, source: "D-007: water partial pressure about 39 kPa at 120 kPa(a) total with 0.10 kg water per kg hexane, saturation temperature 349 K (IAPWS); a vapour above its hexane dew point"}
+        pressure: {value: 120, provenance: assumed, source: "D-007: stripping vessel top at 120 kPa(a), slightly above atmospheric (US 4,347,098 A: 5 to 30 psia primary stripper)"}
+        flow: {value: 47639.6, provenance: calculated, source: 'cheme process propagate: separator X201 from S11 S12', fingerprint: f5c858a332b5c254}
+        composition: {basis: mole_fraction, values: {BD: 0.0037895, HEX: 0.673932, H2O: 0.322278, BR: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X201 from S11 S12', fingerprint: f5c858a332b5c254}
+  - id: S14
+    title: Crumb slurry
+    from: X201.bot
+    to: V301.in
+    template: rubber
+    state:
+      design:
+        temperature: {value: 372.0, provenance: assumed, source: "D-007: slurry water near its boiling point at the vessel pressure (US 4,347,098 A: crumb slurry tank at 99 to 104 C)"}
+        pressure: {value: 150, provenance: assumed, source: "D-007"}
+        flow: {value: 25758.1, provenance: calculated, source: 'cheme process propagate: separator X201 from S11 S12', fingerprint: f5c858a332b5c254}
+        composition: {basis: mole_fraction, values: {BD: 1.22409e-06, HEX: 0.000217695, H2O: 0.879731, BR: 0.119961, AO: 8.8697e-05}, provenance: calculated, source: 'cheme process propagate: separator X201 from S11 S12', fingerprint: f5c858a332b5c254}
+  - id: S15
+    title: Condensed overhead (two liquid phases)
+    from: E201.out
+    to: V202.in
+    template: solvent
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {BD: 0.0037895, HEX: 0.673932, H2O: 0.322278, BR: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S13', fingerprint: 4d032fd8d01bb37a}
+        flow: {value: 47639.6, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S13', fingerprint: 4d032fd8d01bb37a}
+        pressure: {value: 110.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+  - id: S16
+    title: Decanter water
+    from: V202.aq
+    to: M301.aq
+    template: solvent
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {BD: 0.0, HEX: 0.000209281, H2O: 0.999791, BR: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V202 from S15', fingerprint: f0e542ff30c0610e}
+        flow: {value: 4315.69, provenance: calculated, source: 'cheme process propagate: separator V202 from S15', fingerprint: f0e542ff30c0610e}
+        pressure: {value: 110.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+  - id: S17
+    title: Decanter organic phase (wet hexane with butadiene)
+    from: V202.org
+    to: V302.in
+    template: solvent
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {BD: 0.00558943, HEX: 0.993935, H2O: 0.000475353, BR: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V202 from S15', fingerprint: f0e542ff30c0610e}
+        flow: {value: 43323.9, provenance: calculated, source: 'cheme process propagate: separator V202 from S15', fingerprint: f0e542ff30c0610e}
+        pressure: {value: 110.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+  - id: S18
+    title: Dry organic phase
+    from: V302.dry
+    to: P201.in
+    template: solvent
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {BD: 0.00559264, HEX: 0.994407, H2O: 2.37813e-07, BR: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V302 from S17', fingerprint: eb8b6db1db0aabce}
+        flow: {value: 43315.3, provenance: calculated, source: 'cheme process propagate: separator V302 from S17', fingerprint: eb8b6db1db0aabce}
+        pressure: {value: 110.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+  - id: S19
+    title: Organic phase to the preheater
+    from: P201.out
+    to: E202.in
+    template: solvent
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {BD: 0.00559264, HEX: 0.994407, H2O: 2.37813e-07, BR: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S18', fingerprint: 6f25c13f5e03eb95}
+        flow: {value: 43315.3, provenance: calculated, source: 'cheme process propagate: pass-through P201 from S18', fingerprint: 6f25c13f5e03eb95}
+        pressure: {value: 520.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+        temperature: {value: 313.424, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+  - id: S20
+    title: Preheated column feed
+    from: E202.out
+    to: C301.feed
+    template: solvent
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {BD: 0.00559264, HEX: 0.994407, H2O: 2.37813e-07, BR: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S19', fingerprint: 1602a1b2acab969b}
+        flow: {value: 43315.3, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S19', fingerprint: 1602a1b2acab969b}
+        pressure: {value: 500.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+        temperature: {value: 373.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+  - id: S21
+    title: Monomer column bottoms (dry solvent)
+    from: C301.bot
+    to: E301.in
+    template: solvent
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {BD: 0.000200017, HEX: 0.9998, H2O: 2.39247e-07, BR: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S20', fingerprint: 3dd488cfdc69d5de}
+        flow: {value: 43142.3, provenance: calculated, source: 'cheme process propagate: separator C301 from S20', fingerprint: 3dd488cfdc69d5de}
+        pressure: {value: 470.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+        temperature: {value: 400.296, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+  - id: S23
+    title: Dryer regeneration purge
+    from: V302.wat
+    to: M301.purge
+    template: solvent
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {BD: 0.0, HEX: 0.173006, H2O: 0.826994, BR: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V302 from S17', fingerprint: eb8b6db1db0aabce}
+        flow: {value: 8.63025, provenance: calculated, source: 'cheme process propagate: separator V302 from S17', fingerprint: eb8b6db1db0aabce}
+        pressure: {value: 110.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+  - id: S24
+    title: Squeezed slurry water with fines
+    from: V301.wat
+    to: M301.wat
+    template: rubber
+    state:
+      design:
+        temperature: {value: 372.0, provenance: assumed, source: "D-008"}
+        pressure: {value: 120, provenance: assumed, source: "D-008"}
+        flow: {value: 17239.5, provenance: calculated, source: 'cheme process propagate: separator V301 from S14', fingerprint: c320048220e959b1}
+        composition: {basis: mole_fraction, values: {BD: 1.47352e-07, HEX: 2.62053e-05, H2O: 0.999685, BR: 0.000288809, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V301 from S14', fingerprint: c320048220e959b1}
+  - id: S25
+    title: Dewatered crumb
+    from: V301.crumb
+    to: X301.in
+    template: rubber
+    state:
+      design:
+        temperature: {value: 372.0, provenance: assumed, source: "D-008: the expander dryer flashes the crumb to atmospheric pressure near 100 C"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-008"}
+        flow: {value: 8518.57, provenance: calculated, source: 'cheme process propagate: separator V301 from S14', fingerprint: c320048220e959b1}
+        composition: {basis: mole_fraction, values: {BD: 6.50836e-06, HEX: 0.00115746, H2O: 0.291041, BR: 0.707272, AO: 0.000523992}, provenance: calculated, source: 'cheme process propagate: separator V301 from S14', fingerprint: c320048220e959b1}
+  - id: S26
+    title: Dryer vent
+    from: X301.vent
+    to: DVENT.in
+    template: solvent
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: "D-008: closed hot-air circuit, vent at 80 C"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-008"}
+        flow: {value: 1018.61, provenance: calculated, source: 'cheme process propagate: separator X301 from S25', fingerprint: 9fb229d38ac30589}
+        composition: {basis: mole_fraction, values: {BD: 2.27069e-05, HEX: 0.00325482, H2O: 0.996722, BR: 0.0, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X301 from S25', fingerprint: 9fb229d38ac30589}
+  - id: S27
+    title: Dried rubber
+    from: X301.out
+    to: B401.in
+    template: rubber
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-008: rubber leaves the oven at 70 C"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-008"}
+        flow: {value: 7499.96, provenance: calculated, source: 'cheme process propagate: separator X301 from S25', fingerprint: 9fb229d38ac30589}
+        composition: {basis: mole_fraction, values: {BD: 0.0, HEX: 0.000314767, H2O: 0.00750678, BR: 0.991444, AO: 0.000734525}, provenance: calculated, source: 'cheme process propagate: separator X301 from S25', fingerprint: 9fb229d38ac30589}
+  - id: S28
+    title: BR bales
+    from: B401.out
+    to: BRP.in
+    template: rubber
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-008: bales cooled to about 50 C"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-008"}
+        flow: {value: 7499.96, provenance: calculated, source: 'cheme process propagate: pass-through B401 from S27', fingerprint: f6558bed8eae930e}
+        composition: {basis: mole_fraction, values: {BD: 0.0, HEX: 0.000314767, H2O: 0.00750678, BR: 0.991444, AO: 0.000734525}, provenance: calculated, source: 'cheme process propagate: pass-through B401 from S27', fingerprint: f6558bed8eae930e}
+  - id: S29
+    title: Waste water
+    from: M301.out
+    to: WW.in
+    template: rubber
+    state:
+      design:
+        temperature: {value: 372.0, provenance: assumed, source: "D-008"}
+        pressure: {value: 120, provenance: assumed, source: "D-008"}
+        flow: {value: 21563.8, provenance: calculated, source: 'cheme process propagate: mixer M301 from S16 S23 S24', fingerprint: 108146791778541f}
+        composition: {basis: mole_fraction, values: {BD: 1.17824e-07, HEX: 0.000104724, H2O: 0.999664, BR: 0.000230934, AO: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S16 S23 S24', fingerprint: 74f8c848e62d1de4}
+  # ---------------------------------------------------------------- energy streams
+  - id: Q1
+    title: P-101 power
+    kind: energy
+    from: POWER.p101
+    to: P101.power
+    state:
+      design:
+        duty: {value: 9.30818, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+  - id: Q2
+    title: R-101 heat removed (cooled stages)
+    kind: energy
+    from: R101.q
+    to: CW.r101
+    state:
+      design:
+        duty: {value: 814.943, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S7 S8', fingerprint: 6e11e996be969755}
+  - id: Q4
+    title: E-201 condenser duty
+    kind: energy
+    from: E201.cw
+    to: CW.e201
+    state:
+      design:
+        duty: {value: 8050.87, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+  - id: Q5
+    title: P-201 power
+    kind: energy
+    from: POWER.p201
+    to: P201.power
+    state:
+      design:
+        duty: {value: 12.8292, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+  - id: Q6
+    title: C-301 reboiler duty
+    kind: energy
+    from: LPS.c301
+    to: C301.reb
+    state:
+      design:
+        duty: {value: 1057.21, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+  - id: Q7
+    title: C-301 condenser duty
+    kind: energy
+    from: C301.cond
+    to: CW.c301
+    state:
+      design:
+        duty: {value: 124.747, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+  - id: Q8
+    title: E-301 duty
+    kind: energy
+    from: E301.cw
+    to: CW.e301
+    state:
+      design:
+        duty: {value: 2682.43, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+  - id: Q13
+    title: E-202 duty
+    kind: energy
+    from: LPS.e202
+    to: E202.steam
+    state:
+      design:
+        duty: {value: 1742.34, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 974e7e0280fcc099, origin: simulated}
+  - id: Q9
+    title: V-301 dewatering and expander power
+    kind: energy
+    from: POWER.v301
+    to: V301.power
+    state:
+      design:
+        duty: {value: 746, provenance: assumed, source: "D-008: 0.10 kWh per kg of rubber for the dewatering screw and expander extruder (ASSUMED order of a rubber finishing line, no open value read) x 7455 kg/h"}
+  - id: Q10
+    title: X-301 dryer air heater duty (LP steam)
+    kind: energy
+    from: LPS.x301
+    to: X301.heat
+    state:
+      design:
+        duty: {value: 990, provenance: assumed, source: "D-008: 3.5 MJ per kg of water evaporated (2.26 MJ/kg latent heat at about 65 % thermal efficiency of a hot-air oven, ASSUMED) x 1020 kg/h of water in the crumb less 19 kg/h left, / 3600"}
+  - id: Q11
+    title: X-301 fans and belt drives power
+    kind: energy
+    from: POWER.x301
+    to: X301.power
+    state:
+      design:
+        duty: {value: 150, provenance: assumed, source: "D-008: 0.02 kWh per kg of rubber for the circulation fans and the conveyor, ASSUMED"}
+  - id: Q12
+    title: B-401 bale press and handling power
+    kind: energy
+    from: POWER.b401
+    to: B401.power
+    state:
+      design:
+        duty: {value: 75, provenance: assumed, source: "D-008: 0.01 kWh per kg of rubber for the bale press, conveyors and wrapping, ASSUMED"}
+layout: {bfd: {}, pfd: {}}
