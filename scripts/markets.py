@@ -40,6 +40,7 @@ from pathlib import Path
 import yaml
 from jsonschema import Draft202012Validator
 
+import regions as rg
 import registry as reg
 
 SCHEMA = "cheme-as-code/markets/v1"
@@ -49,12 +50,9 @@ SHARE_TOLERANCE = 1e-6
 ROUTE_SHARE_STATUS = ("cited", "calculated")
 #: How a route of a production mix is covered (``Market.coverage``).
 COVERED_BY = ("atlas", "proxy", "gap")
-#: A consumer in a region without its own market links to the first of these that exists.
-FALLBACK_REGIONS = ("GLO", "RER")
 #: The world regions a market may cover besides a country, GLO and RoW (ecoinvent-style codes,
-#: docs/regionalisation.md section 4). Which country belongs to which is #1752's data file; until
-#: then a world-region market is chosen only by a consumer located in that very code (``choose``),
-#: and a country never falls back to its world region.
+#: docs/regionalisation.md section 4). Which country belongs to which is lci/regions.yaml (ADR
+#: 0059): a consumer falls back from its country to these along that hierarchy (``choose``).
 WORLD_REGIONS = {
     "RER": "Europe", "RNA": "North America", "RLA": "Latin America and the Caribbean", "RAS": "Asia",
     "RME": "Middle East", "RAF": "Africa", "OCE": "Oceania",
@@ -191,7 +189,7 @@ def _check(market: Market, products: reg.Registry) -> list[str]:
     if statistic:
         problems.extend(_route_problems(suppliers))
         if market.region in WORLD_REGIONS and not statistic.get("area"):
-            problems.append(f"{market.region} has no country list yet (#1752): a world region's statistic states the area it covers (statistic.area)")
+            problems.append(f"{market.region}: a world region's statistic states the area it covers (statistic.area); it rarely matches the countries of lci/regions.yaml")
     layer = market.layer
     if layer == "technology":
         if not data.get("technology"):
@@ -260,8 +258,9 @@ def _route_problems(suppliers: list[dict]) -> list[str]:
     return problems
 
 
-def load(folder: Path, schema_path: Path, products: reg.Registry, root: Path | None = None) -> tuple[list[Market], list[str]]:
-    """The markets of ``markets/*.yaml`` and the problems found (empty when there is no folder)."""
+def load(folder: Path, schema_path: Path, products: reg.Registry, root: Path | None = None, hierarchy: rg.Hierarchy | None = None) -> tuple[list[Market], list[str]]:
+    """The markets of ``markets/*.yaml`` and the problems found (empty when there is no folder).
+    A market's region is a country or region of *hierarchy* (default: lci/regions.yaml), or RoW."""
     if not folder.is_dir():
         return [], []
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
@@ -287,6 +286,8 @@ def load(folder: Path, schema_path: Path, products: reg.Registry, root: Path | N
                 continue
             seen[market.code] = at
             found = _check(market, products)
+            if market.region != "RoW" and not (hierarchy or rg.default()).known(market.region):
+                found.append(f"region {market.region} is neither a country nor a region of lci/regions.yaml (ADR 0059)")
             problems.extend(f"{at}: {p}" for p in found)
             if not found:
                 markets.append(market)
@@ -299,18 +300,11 @@ def load(folder: Path, schema_path: Path, products: reg.Registry, root: Path | N
     return markets, problems
 
 
-def choose(markets: list[Market], chemical: str, grade: str | None, location: str | None, exclude: str | None = None) -> tuple[Market | None, list[Market]]:
-    """The market of ``<chemical>/<grade>`` an input at *location* links to by default, and the
-    other regional markets of the product: the market of the consumer's region, else the first
-    of :data:`FALLBACK_REGIONS`, else the only one, unless that one holds the route shares of
-    another region (ADR 0047: a region is never given another region's shares; the fallback to
-    ``GLO`` and ``RER`` is the hierarchy). A world region (:data:`WORLD_REGIONS`) other than
-    ``RER`` is matched only as the consumer's own location: no country is mapped to its world
-    region before #1752. None when there is none, or when only markets of
-    other regions exist (the caller reports it). Technology markets and planned markets are
-    never chosen by default; neither is a market whose only Atlas supplier is *exclude* (the
-    consumer's own process; its gap and proxy routes do not count)."""
-    candidates = sorted(
+def candidates(markets: list[Market], chemical: str, grade: str | None, exclude: str | None = None) -> list[Market]:
+    """The regional markets of ``<chemical>/<grade>`` an input may link to by default, by region:
+    no technology market (chosen explicitly), no planned market, and no market whose only Atlas
+    supplier is *exclude* (the consumer's own process; its gap and proxy routes do not count)."""
+    return sorted(
         (
             m for m in markets
             if m.chemical == chemical and m.grade == grade and m.layer != "technology" and not m.planned
@@ -318,11 +312,27 @@ def choose(markets: list[Market], chemical: str, grade: str | None, location: st
         ),
         key=lambda m: m.region,
     )
-    by_region = {m.region: m for m in candidates}
-    for region in (location, *FALLBACK_REGIONS):
-        if region in by_region:
-            chosen = by_region[region]
-            return chosen, [m for m in candidates if m is not chosen]
-    if len(candidates) == 1 and not candidates[0].statistic:
-        return candidates[0], []
-    return None, candidates
+
+
+def anywhere(found: list[Market]) -> Market | None:
+    """The market any location may take when its chain finds none: the product's only market,
+    unless it holds a region's route shares (ADR 0047: a region is never given another region's
+    shares). A market without a statistic weights the Atlas's own producers and stands for no
+    region's production."""
+    return found[0] if len(found) == 1 and not found[0].statistic else None
+
+
+def choose(markets: list[Market], chemical: str, grade: str | None, location: str | None, exclude: str | None = None, hierarchy: rg.Hierarchy | None = None) -> tuple[Market | None, list[Market]]:
+    """The market of ``<chemical>/<grade>`` an input at *location* links to by default, and the
+    other regional markets of the product (:func:`candidates`): the first market along the region
+    hierarchy (ADR 0059, ``regions.resolve``: the location, its regions, GLO, then RER), else the
+    product's only market (:func:`anywhere`). None when there is none, or when only markets of
+    regions off the chain exist (the caller reports it)."""
+    found = candidates(markets, chemical, grade, exclude)
+    by_region = {m.region: m for m in found}
+    other = anywhere(found)
+    region, _ = rg.resolve(by_region, location, hierarchy or rg.default(), other.region if other else None)
+    if region is None:
+        return None, found
+    chosen = by_region[region]
+    return chosen, [m for m in found if m is not chosen]

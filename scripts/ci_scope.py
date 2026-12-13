@@ -95,6 +95,7 @@ TOOLING_SCRIPTS = (
     "publication",
     "reactions",
     "reference_impacts",
+    "regions",
     "registry",
     "release_metadata",
     "render_previews",

@@ -17,6 +17,14 @@ An input that another Atlas process makes links to the Atlas market of its grade
 with transport and losses); `prefer_atlas="plant"` or `pin=["<activity code>"]` links it to the
 plant gate instead, and `prefer_atlas=False` to your background.
 
+`location` installs the whole database for one region: the site inputs (grid electricity,
+natural gas) take it, and every Atlas input the market of that location, else of the first
+region up the hierarchy the workbook carries (country -> region -> GLO), else the plant gate, so
+the chain stays in the region all the way down. The report names, per link, the region requested
+and used and flags every fallback with its reason; `report.regional("<activity code>")` gives the
+share of an activity's Atlas inputs, down its chain, that are regional, fell back or are plants.
+Without `location`, the build's links stay (each activity at its own location).
+
 The unallocated multi-output datasets (`cheme-as-code-atlas-<version>-multifunctional.json`)
 install as a Brightway `multifunctional` database, whose allocation you choose (exergy, mass,
 energy, price where stated, the build's share); with each process's default it reproduces the

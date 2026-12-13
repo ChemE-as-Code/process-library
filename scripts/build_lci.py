@@ -97,6 +97,12 @@ Modelling rules (``docs/system-model.md``; also written into every activity's ``
   carries a compatibility check (grade, unit, system model, allocation, boundary), written into
   the workbook (``atlas check``) and ``datapackage.json`` (``atlas_links``); a link at a plant
   gate because no market of the grade exists is a warning;
+- regions (ADR 0059): every regional fallback walks the hierarchy of ``lci/regions.yaml``
+  (``regions.py``: country -> region -> GLO), written into the workbook (``atlas regions``). An
+  Atlas input (and a pinned one) names the regional markets of its product (``atlas markets``,
+  ``atlas market fallback``) so that ``install(location=...)`` links the market of the install
+  location; ``atlas_links[].region`` gives the region requested and used and the reason of a
+  fallback, ``regions`` the tree and the counts;
 - a product's reference product is its registry grade's name when its flow has one
   (``registry.flow_grade``), else the substance's name with the exchange title; activity codes do
   not depend on it. ``datapackage.json`` activities carry ``chemical`` and ``grade``;
@@ -176,6 +182,7 @@ import check_mappings
 import export_formats
 import lci_activities
 import markets as mk
+import regions as rg
 import reference_impacts
 import registry as reg
 from publication import is_public
@@ -323,6 +330,8 @@ EXCHANGE_COLUMNS = (
     "atlas plant location",
     "atlas plant code",
     "atlas plant check",
+    "atlas markets",
+    "atlas market fallback",
     "atlas proxy",
     "atlas estimate",
     "atlas gap",
@@ -1434,6 +1443,8 @@ class Linker:
     proxies_used: set[str] = field(default_factory=set)
     model: str = "cutoff"
     markets: list[mk.Market] = field(default_factory=list)
+    #: the region hierarchy every regional fallback walks (lci/regions.yaml, ADR 0059)
+    hierarchy: rg.Hierarchy = field(default_factory=rg.default)
     #: market code -> its activity row (exported markets only)
     market_rows: dict[str, dict] = field(default_factory=dict)
     #: plant activity code -> the dataset it is allocated from (for the allocation check)
@@ -1588,7 +1599,7 @@ class Linker:
         grade), a current study dataset first. None when the build has none."""
         chemical, _, grade = spec.partition("/")
         location = entry["activity"]["location"]
-        market, _ = mk.choose(self.markets, chemical, grade or None, None if location == "site" else location)
+        market, _ = mk.choose(self.markets, chemical, grade or None, None if location == "site" else location, hierarchy=self.hierarchy)
         row = self.market_rows.get(market.code) if market else None
         if row is not None:
             return row
@@ -2090,11 +2101,20 @@ class Linker:
         plant = candidates[0][1]
         others = candidates[1:]
         grade = wanted or plant.get("grade")
-        market, unchosen = mk.choose(self.markets, chemical or "", grade, location, exclude=process.pid)
-        row = self.market_rows.get(market.code) if market else None
-        if row is not None and row["unit"] != unit:
-            row = None
-        return AtlasChoice(row or plant, plant if row else None, others, refused, [m.code for m in unchosen] if market is None else [])
+        markets, fallback = self.regional_markets(chemical or "", grade, unit, process.pid)
+        region, reason = rg.resolve({self.market_rows[c]["location"]: c for c in markets}, location, self.hierarchy, self.market_rows[fallback]["location"] if fallback else None)
+        row = next((self.market_rows[c] for c in markets if self.market_rows[c]["location"] == region), None) if region else None
+        return AtlasChoice(row or plant, plant if row else None, others, refused, markets if row is None else [], markets, fallback,
+                           {"requested": location, "used": region, "fallback": reason if markets else None, "markets": markets})
+
+    def regional_markets(self, chemical: str, grade: str | None, unit: str, exclude: str) -> tuple[list[str], str | None]:
+        """The exported markets of ``<chemical>/<grade>`` in *unit* an input of process *exclude*
+        may link to by default (``markets.candidates``), by code, and the one any location may
+        take when its chain finds none (``markets.anywhere``). The installer picks among them for
+        the install location along the region hierarchy (ADR 0059)."""
+        found = [m for m in mk.candidates(self.markets, chemical, grade, exclude) if m.code in self.market_rows and self.market_rows[m.code]["unit"] == unit]
+        other = mk.anywhere(found)
+        return [m.code for m in found], other.code if other else None
 
     def check(self, chemical: str | None, wanted: str | None, provider: dict, kind: str, need: dict | None = None) -> dict:
         """Compatibility of an Atlas-to-Atlas link: the provider's reference product
@@ -2155,6 +2175,11 @@ class AtlasChoice:
     others: list[tuple[str, dict]]
     refused: list[str]
     unchosen: list[str] = field(default_factory=list)
+    #: ADR 0059: the regional markets of the input's product (codes), the one any location may
+    #: take (``markets.anywhere``), and the region requested and used, with the fallback's reason
+    markets: list[str] = field(default_factory=list)
+    fallback: str | None = None
+    region: dict | None = None
 
 
 # --- activities ------------------------------------------------------------------------------
@@ -2804,15 +2829,16 @@ def penalised_rating(dataset: Dataset, penalties: dict[str, tuple[list[int] | No
     }
 
 
-def build_activities(processes: list[Process], mappings: dict, products: reg.Registry, db_name: str, commit: str | None, version: str, report: Report, model: str = "cutoff", excluded_log: list[dict] | None = None, markets: list[mk.Market] | None = None, public: bool = False, library: Path | None = None, background: str | None = None, open_activities: dict[str, list[dict]] | None = None, open_site: set[str] | None = None) -> Built:
+def build_activities(processes: list[Process], mappings: dict, products: reg.Registry, db_name: str, commit: str | None, version: str, report: Report, model: str = "cutoff", excluded_log: list[dict] | None = None, markets: list[mk.Market] | None = None, public: bool = False, library: Path | None = None, background: str | None = None, open_activities: dict[str, list[dict]] | None = None, open_site: set[str] | None = None, hierarchy: rg.Hierarchy | None = None) -> Built:
     """*mappings* is the profile of *model* (``profile()``); every exchange the cut-off model
     excludes is appended to *excluded_log*. *library* tells a library product an estimate proxy
     names that a public build does not hold from one the library does not have (ADR 0039).
     *background* ``open`` builds the open variant (ADR 0052) from *open_activities* (by id) and
-    the ids that follow the site, *open_site*."""
+    the ids that follow the site, *open_site*. *hierarchy* is the region tree every regional
+    fallback walks (ADR 0059; default lci/regions.yaml)."""
     utilities = {slug for slug, entry in products.chemicals.items() if entry.get("kind") == "utility"}
     linker = Linker(mappings, db_name, set(products.chemicals), utilities=utilities, model=model, markets=list(markets or []),
-                    background=background, open_activities=dict(open_activities or {}), open_site=set(open_site or ()))
+                    hierarchy=hierarchy or rg.default(), background=background, open_activities=dict(open_activities or {}), open_site=set(open_site or ()))
     excluded_log = [] if excluded_log is None else excluded_log
     links: list[dict] = []
     rows_by_process: dict[str, list[tuple[Dataset, dict]]] = {}
@@ -2947,7 +2973,11 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
                     chemical = _chemical(process, exchange, mappings, linker.registry)
                     check = linker.check(chemical, process.grades.get(exchange["key"]), provider, "pinned", exchange.get("carrier"))
                     entry["atlas check"] = check["text"]
-                    links.append(_link(row, exchange, provider, "pinned", check))
+                    # ADR 0059: a pinned input keeps its plant in every region; the markets of its
+                    # product are named so that the report can say which region's market it bypasses
+                    markets, fallback = linker.regional_markets(chemical or provider.get("chemical") or "", process.grades.get(exchange["key"]) or provider.get("grade"), provider["unit"], process.pid)
+                    _regional_fields(entry, markets, fallback)
+                    links.append({**_link(row, exchange, provider, "pinned", check), "region": {"requested": row["location"], "used": None, "fallback": None, "markets": markets}})
                 elif estimate:
                     # ADR 0039: a library producer of the chemical the proxy stands for takes precedence
                     proxy = mappings["proxies"][estimate]
@@ -3276,7 +3306,7 @@ def link_atlas(linker: Linker, process: Process, exchange: dict, row: dict, entr
     kind = "market" if market else "plant"
     if market is None and chemical not in linker.utilities:  # a site utility has no market yet (docs/markets.md)
         product = f"{chemical}/{choice.target['grade']}" if choice.target.get("grade") else chemical
-        regions = f" (only markets of other regions, none for {row['location']}, GLO or RER: {', '.join(choice.unchosen)})" if choice.unchosen else ""
+        regions = f" (only markets of other regions, {(choice.region or {}).get('fallback')}: {', '.join(choice.unchosen)})" if choice.unchosen else ""
         warn(f"no market of {product}{regions}: the Atlas link goes to the plant gate of {choice.target['name']} (no distribution or losses); add a market in markets/{chemical}.yaml (docs/markets.md)")
     check = linker.check(chemical, wanted, choice.target, kind, exchange.get("carrier"))
     if not check["compatible"]:
@@ -3291,7 +3321,46 @@ def link_atlas(linker: Linker, process: Process, exchange: dict, row: dict, entr
             "atlas plant activity": choice.plant["name"], "atlas plant reference product": choice.plant["reference product"],
             "atlas plant location": choice.plant["location"], "atlas plant code": choice.plant["code"], "atlas plant check": plant_check["text"],
         })
-    links.append(_link(row, exchange, choice.target, kind, check, choice.plant))
+    _regional_fields(entry, choice.markets, choice.fallback)
+    links.append({**_link(row, exchange, choice.target, kind, check, choice.plant), "region": choice.region})
+
+
+def _regional_fields(entry: dict, markets: list[str], fallback: str | None) -> None:
+    """ADR 0059: the regional markets an input may take (``atlas markets``, codes) and the one
+    any location may take (``atlas market fallback``), for the installer to pick the market of
+    the install location along the region hierarchy."""
+    if markets:
+        entry["atlas markets"] = " ".join(markets)
+    if fallback:
+        entry["atlas market fallback"] = fallback
+
+
+def regional_summary(links: list[dict], hierarchy: rg.Hierarchy) -> dict:
+    """``datapackage.json`` ``regions`` (ADR 0059): the hierarchy every regional fallback walks
+    and how the build's Atlas inputs resolved against it, each consumer at its own location:
+    a market of the region asked for (``regional``), a market further up the chain
+    (``fallback``, each listed with its reason in ``atlas_links[].region``), the plant gate (no
+    market on the chain), and pinned inputs (``link.dataset``), with those of them whose product
+    has a market for the consumer's chain (the pin bypasses it)."""
+    counts = {"regional": 0, "fallback": 0, "plant": 0, "pinned": 0, "pinned_bypassing_a_market": 0}
+    for link in links:
+        region = link.get("region")
+        if not region:
+            continue
+        if link["kind"] == "pinned":
+            counts["pinned"] += 1
+            available = {code.rsplit(":", 1)[1] for code in region["markets"]}
+            if rg.resolve(available, region["requested"], hierarchy)[0]:
+                counts["pinned_bypassing_a_market"] += 1
+        elif region["used"] is None:
+            counts["plant"] += 1
+        else:
+            counts["fallback" if region["fallback"] else "regional"] += 1
+    return {
+        "decision": "docs/adr/0059-regional-supply-chains-through-one-region-hierarchy.md",
+        "file": "lci/regions.yaml", "source": hierarchy.source, "parents": dict(sorted(hierarchy.parents.items())),
+        "last_fallback": rg.LAST_REGION, "links": counts,
+    }
 
 
 def _market_name(market: mk.Market, product: str) -> str:
@@ -4127,7 +4196,14 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     benchmarks, problems = bm.load(library / "benchmarks", _base_dir("schemas") / "benchmarks.schema.json", taxonomy)
     for message in problems:
         report.errors.append(message)
-    markets, problems = mk.load(library / "markets", _base_dir("schemas") / "markets.schema.json", products, library)
+    # ADR 0059: the region hierarchy beside the mappings, else the kit's
+    regions_path = mappings_path.parent / "regions.yaml"
+    try:
+        hierarchy = rg.load(regions_path) if regions_path.is_file() else rg.default()
+    except ValueError as failure:
+        report.errors.append(str(failure))
+        return report
+    markets, problems = mk.load(library / "markets", _base_dir("schemas") / "markets.schema.json", products, library, hierarchy)
     for message in problems:
         report.errors.append(message)
     if report.errors:
@@ -4164,7 +4240,7 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
     default = model == mappings["system_model"] and background is None
     excluded: list[dict] = []
     built = build_activities(processes, profile(mappings, model), products, db_name, commit, version, report, model, excluded, markets, public, library,
-                             background, open_activities, open_site)
+                             background, open_activities, open_site, hierarchy)
     activities, proxies, by_process = built.activities, built.proxies, built.by_process
     checks = {d.path: property_checks(p, d, products, mappings, report) for p in processes for d in p.datasets}
     kpis = benchmark_results(processes, benchmarks, public, report)
@@ -4208,6 +4284,8 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
         "atlas default site location": mappings["default_site_location"],
         "atlas system model": model,
         "atlas methodology version": METHODOLOGY_VERSION,
+        # ADR 0059: the region hierarchy (code -> parent) the installer walks for every regional fallback
+        "atlas regions": hierarchy.to_json(),
         **({"atlas background profile": background} if background else {}),
     }
     write_workbook(lci / xlsx_name, db_name, database_meta, activities, proxies, about, built.markets, built.open_activities)
@@ -4317,6 +4395,7 @@ def build(library: Path, out: Path, version: str, commit: str | None = None, map
         "proxies": activity_list([p.row for p in proxies]),
         "markets": built.market_entries,
         "atlas_links": built.links,
+        "regions": regional_summary(built.links, hierarchy),
         "caveats": [*caveat_list, *variant_caveats],
     }
     if background == "open":

@@ -40,8 +40,13 @@ prefer_atlas=True, overwrite=False, expect=None, pin=())`:
 - runs `bw2io.ExcelImporter` and its standard strategies, then `match_database` against
   `background` (name, reference product, unit, location) and the biosphere (name, categories,
   unit); `biosphere` defaults to `biosphere3`, else the one `*biosphere` database in the project;
-- `location` replaces the location of every input marked `atlas location rule: site`; without it
-  the workbook's default (`DE`) is used and the report says so;
+- `location` installs the database for one region (ADR 0059): it replaces the location of every
+  input marked `atlas location rule: site` (where your background has no activity of that
+  country, the first region up the hierarchy of `lci/regions.yaml` that it has, with a warning),
+  and with `prefer_atlas` links every Atlas input to the market of that location, else of its
+  regions up the hierarchy, else the plant gate, so that the whole chain is in the region.
+  Without it the workbook's default site (`DE`) is used for the site inputs, the Atlas inputs keep
+  the markets the build chose for each dataset's own location, and the report says so;
 - `prefer_atlas=True` (or `"market"`) links an input that another Atlas process makes (e.g.
   liquid nitrogen from ASU-1) to the Atlas **market** of its grade instead of the background:
   delivered, with transport and losses ([markets](../docs/markets.md)). `prefer_atlas="plant"`
@@ -50,7 +55,10 @@ prefer_atlas=True, overwrite=False, expect=None, pin=())`:
   the plant;
 - the report lists **every Atlas-to-Atlas link** (`report.atlas_links`: inputs, a market's
   suppliers, `link.dataset`) with the build's compatibility check (grade, unit, system model,
-  allocation, boundary) and the supply chains (`report.chains()`), prints the Atlas system model
+  allocation, boundary), for each input the region requested and used and the reason of a
+  fallback (`requested`, `used`, `fallback`), the supply chains (`report.chains()`) and, per
+  activity, the chain-level share of regional inputs (`report.regional("<code>")`: regional,
+  fallback, plant, with every fallback and every market a pinned input bypasses), prints the Atlas system model
   and methodology version, and warns (`report.warnings`) about an incompatible link, an unused
   pin, or a background that records another system model;
 - links an elementary flow by its biosphere3 UUID (`atlas flow uuid`) when the biosphere
@@ -74,7 +82,7 @@ to handle.
 
 | file | |
 |---|---|
-| `lci/cheme-as-code-atlas-<version>.xlsx` | the database `cheme-as-code-atlas-<version>`: an `about` sheet (skipped by the importer), a `database` sheet, one sheet per process, a `markets` sheet, a `proxies` sheet. Exchange columns beyond bw2io's: `atlas key`, `atlas flow uuid`, `atlas split` (ADR 0055), `atlas pedigree`, `atlas carrier`, the linking fields and, for an exchange linked to an estimate proxy, `atlas proxy` and `atlas estimate` (ADR 0039) |
+| `lci/cheme-as-code-atlas-<version>.xlsx` | the database `cheme-as-code-atlas-<version>`: an `about` sheet (skipped by the importer), a `database` sheet, one sheet per process, a `markets` sheet, a `proxies` sheet. Exchange columns beyond bw2io's: `atlas key`, `atlas flow uuid`, `atlas split` (ADR 0055), `atlas pedigree`, `atlas carrier`, the linking fields, the regional markets of an Atlas input's product (`atlas markets`, `atlas market fallback`, ADR 0059) and, for an exchange linked to an estimate proxy, `atlas proxy` and `atlas estimate` (ADR 0039); the `database` sheet holds the region hierarchy (`atlas regions`) |
 | `lci/datapackage.json` | version, library commit, per process: title, design maturity, review status, data status (exchanges by provenance), factor status of the study, allocation and shares, functional unit, activities (each with its `chemical` slug and registry `grade`, null when none), and per dataset its `property_checks` and `benchmarks` (below) |
 | | `activities`: one entry per exported activity (datasets, markets and proxies) with what its Atlas page `/lci/<code>/` shows: exchanges per unit of the reference product with unit, provenance, source, pedigree and lognormal, background link target by name or Atlas activity by code, elementary flows with biosphere3 UUID and compartment, the flowsheet `streams` an exchange derives from, `used_by`, header (geography, time, technology, classification with ISIC from the families and CPC/HS and CAS from the registry), allocation share, `closure` (or `not-assessed` with the reason), citation (the Process Atlas paper and the database version; DOI null), each database file that holds it with how to find it there (workbook and multifunctional JSON by code, or the dataset code of the unallocated form; openLCA JSON-LD by process id and member), a market's suppliers, shares, transport and losses with status and source (`market`, from `markets`), and `publication` (a market is public when all its suppliers are). No impact values (ADR 0015, `scripts/lci_activities.py`) |
 | `lci/benchmarks.json` | the stored benchmark report of the build: every KPI result (process, dataset, value, allocated value, status, reference, reason) and the counts by status, in total and per process ([benchmarks](../docs/benchmarks.md)) |
@@ -88,7 +96,9 @@ to handle.
 document and version, the exchanges excluded under cut-off with their decisions, allocation
 findings), the **markets** (every market of `markets/` with its status, suppliers and shares,
 and each number with its status and source), the **Atlas links** (`atlas_links`: every
-Atlas-to-Atlas link with its compatibility checks) and, per dataset, its **version**, `methodology_version`, `content_sha256`, `review`
+Atlas-to-Atlas link with its compatibility checks; an input's `region`: requested, used, the
+reason of a fallback and its product's regional markets), the **regions** (`regions`: the
+hierarchy of `lci/regions.yaml` with its source and how the inputs resolved, ADR 0059) and, per dataset, its **version**, `methodology_version`, `content_sha256`, `review`
 record (`unreviewed` by default), `valid_until`, and the allocation with the rule of the
 hierarchy that justifies it. These come from the dataset itself when it states them (core's
 dataset contract v2, below); otherwise the build's methodology version and `0.1.0`. A dataset
@@ -486,8 +496,9 @@ refused); the default build does not change with anything below.
   and the entry's target names a `fallback` location (such an entry takes an `activity:` target
   only). The exchange links the version at the default site location (`DE`), else the fallback
   (an advisory in the build log), and keeps `atlas location rule: site` with
-  `atlas open fallback`. `install(location="FR")` takes the version for FR, else the fallback,
-  with a warning in the report.
+  `atlas open fallback`. `install(location="FR")` takes the version for FR, else the version of the
+  first region up the hierarchy that has one (`FR -> EU -> RER -> GLO`, ADR 0059), else the
+  fallback, with a warning in the report.
 - **Gaps.** An exchange whose entry has no `open:` target, or whose chain reaches one without (a
   proxy's or an open activity's input, a target not in the build), is exported unlinked
   (`atlas gap: unlinked, no open target: <chain>`) and listed in `lci/gaps.json` with link `open`;

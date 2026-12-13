@@ -34,6 +34,20 @@ Atlas fields in the workbook steer it:
 The report also names the database's system model (``atlas system model``) and the version
 of the methodology it was built under.
 
+Regional supply chains (process-library ADR 0059): the workbook carries the region hierarchy
+(``atlas regions``: country -> region -> GLO) and, per Atlas input, the regional markets of its
+product (``atlas markets``, and ``atlas market fallback``, the market any location may take).
+*location* installs the whole database for one region: every site input takes that location,
+and every Atlas input the market of that location, else of the first region up the hierarchy
+that has one (then RER, as the build does), else the plant gate. The plants in the database are
+installed with the same site inputs, so the chain stays in the region all the way down; a
+fallback changes only the route mix and the delivery of that one input. Without *location* the
+build's links stay: each activity's inputs take the markets of its own location. The report
+lists, for every link, the region requested and the region used, flags every fallback with its
+reason, and gives the chain-level share of regional inputs (``InstallReport.regional``). A
+pinned input (``link.dataset``) keeps its plant in every region; the report says when a market
+on its chain is bypassed.
+
 The open background variant (``cheme-as-code-atlas-<version>-open``, the database metadata
 ``atlas background profile: open``, process-library ADR 0052) links every input inside itself:
 it is installed with no background database, against the biosphere only. An exchange to an open
@@ -66,6 +80,101 @@ SYSTEM_MODELS = {
 #: ``brightway.expect``).
 IDENTITY = ("provider", "version", "system_model")
 PREFER = ("market", "plant")
+#: process-library ADR 0059: the top of the region hierarchy, and the region a market link tries
+#: after the chain (as the build's ``regions.LAST_REGION``)
+TOP = "GLO"
+LAST_REGION = "RER"
+
+
+# --- the region hierarchy (process-library scripts/regions.py holds the same rules; its tests
+# check that the two agree) ------------------------------------------------------------------
+
+
+def _parents(meta: dict) -> dict[str, str]:
+    """The region hierarchy (code -> parent) the build wrote into the workbook; empty for a
+    workbook built before it (every chain is then the location, GLO)."""
+    text = meta.get("atlas regions")
+    return json.loads(str(text)) if text else {}
+
+
+def region_chain(location: str | None, parents: dict[str, str]) -> list[str]:
+    """The location, its parents up the hierarchy, and GLO: ``FR -> EU -> RER -> GLO``. A
+    subdivision (``CA-BC``) takes its country; an unknown code goes straight to GLO."""
+    found: list[str] = []
+    code = location
+    while code and code not in found:
+        found.append(code)
+        code = parents.get(code) or (code.split("-", 1)[0] if "-" in code else None)
+    if TOP not in found:
+        found.append(TOP)
+    return found
+
+
+def resolve_region(available, location: str | None, parents: dict[str, str], anywhere: str | None = None, last: str | None = LAST_REGION) -> tuple[str | None, str | None]:
+    """The region a link at *location* takes among *available*: the first of its chain, else
+    *last*, else *anywhere*; with the reason when it is not *location* itself."""
+    available = set(available)
+    path = region_chain(location, parents)
+    for number, region in enumerate((*path, *([last] if last else []))):
+        if region not in available:
+            continue
+        if region == location:
+            return region, None
+        if not location:
+            return region, f"no region asked for: {region}"
+        if number >= len(path):
+            return region, f"none for {' -> '.join(path)}: {region}, the last fallback outside the hierarchy (as before #1752)"
+        missing = " -> ".join(path[:number])
+        return region, f"none for {missing}: the world (GLO)" if region == TOP else f"none for {missing}: its region {region}"
+    tried = " -> ".join(path) if location else TOP
+    tried = tried if not last or last in path else f"{tried} or {last}"
+    if anywhere and anywhere in available:
+        return anywhere, f"none for {tried}: the stated fallback {anywhere}" if not last else (
+            f"none for {tried}: the only one, of {anywhere}, which weights the Atlas's own producers and stands for no region's production")
+    return None, f"none for {tried}"
+
+
+def _region_of(code: str) -> str:
+    return code.rsplit(":", 1)[1]
+
+
+def _relocate(exc: dict, requested: str | None, parents: dict[str, str], rows: dict[str, dict], key: str) -> tuple[str, str, tuple[str, ...]]:
+    """Point an input's Atlas alternative (``atlas activity``, its code under *key*) at the market
+    of *requested* along the hierarchy, among the regional markets the build named (``atlas
+    markets``), else at the plant gate. Returns the region used ("" for the plant), the reason of
+    a fallback and the markets. An input the build named no markets for is left as it is."""
+    markets = tuple(str(exc.get("atlas markets") or "").split())
+    if not markets:
+        return "", "", ()
+    anywhere = str(exc.get("atlas market fallback") or "")
+    by_region = {_region_of(code): code for code in markets}
+    region, reason = resolve_region(by_region, requested, parents, _region_of(anywhere) if anywhere else None)
+    want = by_region.get(region) if region else None
+    built, market = str(exc.get(key) or ""), exc.get("atlas link") == "market"
+    if want is None and market and exc.get("atlas plant activity"):
+        # the build's market is off this chain: the plant gate, as the build links an input without one
+        check = str(exc.get("atlas plant check") or "").rpartition("; boundary ")[0]
+        exc.update({
+            "atlas activity": exc.pop("atlas plant activity"), "atlas reference product": exc.pop("atlas plant reference product"),
+            "atlas location": exc.pop("atlas plant location"), key: exc.pop("atlas plant code"), "atlas link": "plant",
+            "atlas check": f"{check}; boundary plant gate: no market on the chain of {requested}, so no distribution or losses" if check else "",
+        })
+        exc.pop("atlas plant check", None)
+    elif want is not None and want != built:
+        row = rows[want]
+        base = str(exc.get("atlas check") or "")
+        if not market:  # the build linked the plant gate: the plant stays beside the market, for pinning
+            exc.update({
+                "atlas plant activity": exc["atlas activity"], "atlas plant reference product": exc["atlas reference product"],
+                "atlas plant location": exc["atlas location"], "atlas plant code": built, "atlas plant check": base,
+            })
+        head = base.rpartition("; boundary ")[0] or base
+        exc.update({
+            "atlas activity": row["name"], "atlas reference product": row["reference product"], "atlas location": row["location"], key: want,
+            "atlas link": "market",
+            "atlas check": f"{head}; boundary delivered (market of {row['location']}, chosen at install for {requested}: transport and losses included)" if head else "",
+        })
+    return (region or "") if want else "", reason or "", markets
 
 
 @dataclass
@@ -81,13 +190,43 @@ class AtlasLink:
     #: or link.dataset) | supply (a market's producer) | import (a consumption mix's other market)
     kind: str
     check: str
+    #: ADR 0059, for an input: the region asked for (the install location, else the consumer's
+    #: own), the region of the market used ("" for a plant), why it fell back ("" when it did
+    #: not), and the regional markets of the product (codes)
+    requested: str = ""
+    used: str = ""
+    fallback: str = ""
+    markets: tuple[str, ...] = ()
 
     @property
     def compatible(self) -> bool:
         return self.check.startswith("compatible")
 
+    @property
+    def regional(self) -> str:
+        """How an input resolved in the region hierarchy: ``regional`` (the market of the region
+        asked for), ``fallback`` (a market up the hierarchy, or a plant gate although the product
+        has markets elsewhere), ``plant`` (the plant gate or a pinned plant, installed with the
+        region's site inputs), or "" for a link that is not an input (a market's supplier)."""
+        if not self.requested:
+            return ""
+        if self.fallback:
+            return "fallback"
+        return "regional" if self.used else "plant"
+
+    def bypassed(self, parents: dict[str, str]) -> list[str]:
+        """The market a pinned input would take for the region asked for, were it not pinned."""
+        if self.kind != "pinned" or not self.requested:
+            return []
+        by_region = {_region_of(code): code for code in self.markets}
+        region, _ = resolve_region(by_region, self.requested, parents)
+        return [by_region[region]] if region else []
+
     def __str__(self) -> str:
-        return f"{self.consumer} <- {self.provider} [{self.kind}]: {self.check or 'no check recorded'}"
+        text = f"{self.consumer} <- {self.provider} [{self.kind}]: {self.check or 'no check recorded'}"
+        if self.requested:
+            text += f" (region {self.requested} -> {self.used or 'plant'}" + (f"; FALLBACK: {self.fallback}" if self.fallback else "") + ")"
+        return text
 
 
 @dataclass
@@ -125,6 +264,10 @@ class InstallReport:
     #: elementary flows linked by their biosphere3 UUID, and by name, categories and unit
     biosphere_by_uuid: int = 0
     biosphere_by_name: int = 0
+    #: ADR 0059: the region hierarchy of the workbook (code -> parent), and whether *location*
+    #: relocated the Atlas inputs (False: the build's links, each activity at its own location)
+    parents: dict[str, str] = field(default_factory=dict)
+    relocated: bool = False
 
     @property
     def ok(self) -> bool:
@@ -150,6 +293,38 @@ class InstallReport:
             for tail in down(link, (link.consumer_code, link.provider_code))
         ]
 
+    def regional(self, code: str | None = None) -> dict:
+        """The chain-level check (ADR 0059): of the Atlas inputs of activity *code* and of
+        everything it takes from the Atlas, down the chain (through markets to their suppliers
+        and their inputs), how many took the market of the region asked for (``regional``), fell
+        back (``fallback``: a market up the hierarchy, or the plant gate where the product has
+        markets of other regions), or are plants (``plant``: no market of the product, or pinned;
+        the plant is installed with the region's site inputs). Shares of the inputs, every
+        fallback with its reason, and the pinned inputs that bypass a market of their chain.
+        Without *code*: every input of the database."""
+        if code is None:
+            inputs = [link for link in self.atlas_links if link.regional]
+        else:
+            by_consumer: dict[str, list[AtlasLink]] = {}
+            for link in self.atlas_links:
+                by_consumer.setdefault(link.consumer_code, []).append(link)
+            inputs, seen, todo = [], {code}, [code]
+            while todo:
+                for link in by_consumer.get(todo.pop(), []):
+                    if link.regional:
+                        inputs.append(link)
+                    if link.provider_code and link.provider_code not in seen:
+                        seen.add(link.provider_code)
+                        todo.append(link.provider_code)
+        counts = {kind: sum(1 for link in inputs if link.regional == kind) for kind in ("regional", "fallback", "plant")}
+        total = len(inputs)
+        return {
+            "activity": code, "location": self.location if self.relocated else None, "inputs": total, **counts,
+            "share_regional": counts["regional"] / total if total else None, "share_fallback": counts["fallback"] / total if total else None,
+            "fallbacks": [f"{link.consumer} <- {link.provider} ({link.key}): {link.requested} -> {link.used or 'plant'}: {link.fallback}" for link in inputs if link.fallback],
+            "bypassed": [f"{link.consumer} ({link.key}) pinned to {link.provider}; not taken: {', '.join(link.bypassed(self.parents))}" for link in inputs if link.bypassed(self.parents)],
+        }
+
     def summary(self) -> str:
         kinds: dict[str, int] = {}
         for link in self.atlas_links:
@@ -167,6 +342,13 @@ class InstallReport:
             + f"; treatment links with flipped sign: {len(self.sign_flipped)}",
             f"elementary flows linked by biosphere3 UUID: {self.biosphere_by_uuid}; by name and categories: {self.biosphere_by_name}",
         ]
+        chain = self.regional()
+        if chain["inputs"]:
+            lines.append(
+                f"regional supply chains (ADR 0059): {'every Atlas input installed for ' + self.location if self.relocated else 'the build links, each activity at its own location (pass location=... to install the chain for one region)'}; "
+                f"{chain['inputs']} Atlas inputs: {chain['regional']} regional, {chain['fallback']} fallback, {chain['plant']} plant or pinned"
+                + (f" ({len(chain['bypassed'])} pinned past a market of their region)" if chain["bypassed"] else "")
+            )
         if self.superseded:
             lines.append(f"deprecated activities (installed, superseded): {len(self.superseded)}")
             lines += [f"  - {text}" for text in self.superseded]
@@ -268,21 +450,59 @@ def _open_profile(meta: dict, background: str | None, expect: dict[str, str] | N
 def _site_version(exc: dict, location: str, codes: set[str], report: InstallReport) -> None:
     """An exchange to an open background activity that follows the site (ADR 0052): the
     activity's version at the install *location* (code ``open:<id>:<location>`` among *codes*),
-    else its stated fallback (``atlas open fallback``), with a warning in the report."""
+    else at the first region up the hierarchy that has one (ADR 0059), else its stated fallback
+    (``atlas open fallback``), with a warning in the report."""
     fallback = exc.get("atlas open fallback")
     code = str(exc.get("atlas code") or "")
     if not fallback or not code.startswith("open:"):
         return
     base = code.rsplit(":", 1)[0]
-    if f"{base}:{location}" in codes:
-        chosen = location
-    else:
-        chosen = str(fallback)
-        warning = f"{base} has no version for the site location {location}: its fallback {chosen} is used (open background, ADR 0052)"
+    versions = {c.rsplit(":", 1)[1] for c in codes if c.rsplit(":", 1)[0] == base}
+    chosen, reason = resolve_region(versions, location, report.parents, str(fallback), last=None)
+    chosen = chosen or str(fallback)
+    if reason:
+        warning = f"{base} has no version for the site location {location}: {chosen} is used ({reason}; open background ADR 0052, region hierarchy ADR 0059)"
         if warning not in report.warnings:
             report.warnings.append(warning)
     exc["location"] = chosen
     exc["atlas code"] = f"{base}:{chosen}"
+
+
+def _background_sites(bd, background: str, data: list[dict], name: str, report: InstallReport) -> None:
+    """A background input that follows the site (``atlas location rule: site``; grid
+    electricity, natural gas) whose activity *background* does not hold at the site location
+    takes the first region up the hierarchy at which it does (ADR 0059), with a warning; where
+    none has it, the exchange stays at the site and is reported unlinked, as before."""
+    wanted = {
+        (exc.get("name"), exc.get("reference product"))
+        for ds in data for exc in ds["exchanges"]
+        if exc.get("atlas location rule") == "site" and exc.get("type") == "technosphere" and exc.get("database") != name and not exc.get("input") and not exc.get("atlas open fallback")
+    }
+    if not wanted:
+        return
+    try:
+        from bw2data.backends import ActivityDataset as AD
+    except ImportError:  # another bw2data layout: leave the site exchanges to the matching
+        return
+    names = sorted({n for n, _ in wanted if n})
+    locations: dict[tuple, set[str]] = {}
+    for row in AD.select(AD.name, AD.product, AD.location).where((AD.database == background) & (AD.name.in_(names))):
+        locations.setdefault((row.name, row.product), set()).add(row.location)
+    for ds in data:
+        for exc in ds["exchanges"]:
+            if exc.get("atlas location rule") != "site" or exc.get("type") != "technosphere" or exc.get("database") == name or exc.get("input") or exc.get("atlas open fallback"):
+                continue
+            found = locations.get((exc.get("name"), exc.get("reference product")), set())
+            site = str(exc.get("location") or "")
+            if site in found:
+                continue
+            chosen, reason = resolve_region(found, site, report.parents, last=None)
+            if chosen is None:
+                continue  # unlinked, and reported so
+            exc["location"] = chosen
+            warning = f"{background}: {exc.get('name')} has no activity for the site location {site}: {chosen} is used ({reason}; region hierarchy, ADR 0059)"
+            if warning not in report.warnings:
+                report.warnings.append(warning)
 
 
 def _check_background(bd, background: str, biosphere: str | None, expect: dict[str, str] | None) -> str:
@@ -343,6 +563,15 @@ def _check_system_model(bd, background: str | None, report: InstallReport) -> No
         report.warnings.append(f"background {background!r} records system model {theirs!r}; the Atlas database is {report.system_model!r}: do not mix them in one study")
 
 
+def _fixed_region(exc: dict, kind: str, requested: str) -> tuple:
+    """The region fields of a fixed Atlas link: a pinned input (``link.dataset``) asked for
+    *requested*, keeps its plant, and names the markets of its product; other links (a market's
+    suppliers, a proxy) are not inputs of a region."""
+    if kind != "pinned":
+        return ()
+    return (requested, "", "", tuple(str(exc.get("atlas markets") or "").split()))
+
+
 def _label(ds: dict) -> str:
     return f"{ds.get('name')} | {ds.get('reference product', '')}"
 
@@ -399,7 +628,9 @@ def install(
         system_model=str(importer.metadata.get("atlas system model") or ""), methodology_version=str(importer.metadata.get("atlas methodology version") or ""),
     )
     _check_system_model(bd, background, report)
+    report.parents, report.relocated = _parents(importer.metadata), location is not None
     codes = {str(ds.get("code") or "") for ds in importer.data}
+    rows = {str(ds.get("code") or ""): ds for ds in importer.data}
 
     pins, used = set(pin), set()
     for ds in importer.data:
@@ -417,22 +648,31 @@ def install(
                 continue
             # a market's supplier, link.dataset (an exchange on an Atlas proxy that names an Atlas
             # activity, such as wastewater to the utility's treatment, is an alternative below)
+            requested = location or str(ds.get("location") or "")
             if exc.get("database") == name and exc.get("atlas code") and not exc.get("atlas activity"):
                 provider = f"{exc.get('name')} | {exc.get('reference product', '')}"
-                report.atlas_links.append(AtlasLink(_label(ds), code, str(exc.get("atlas key") or ""), provider, exc["atlas code"], exc.get("atlas link") or "fixed", exc.get("atlas check") or ""))
+                kind = exc.get("atlas link") or "fixed"
+                region = _fixed_region(exc, kind, requested)
+                report.atlas_links.append(AtlasLink(_label(ds), code, str(exc.get("atlas key") or ""), provider, exc["atlas code"], kind, exc.get("atlas check") or "", *region))
             elif mode and exc.get("atlas activity"):
                 keys = {code, f"{code}/{exc.get('atlas key')}"} & pins
                 used |= keys
+                region = ("", "", tuple(str(exc.get("atlas markets") or "").split()))
+                if mode == "market" and not keys:  # ADR 0059: the market of the region asked for
+                    region = _relocate(exc, requested, report.parents, rows, "atlas code")
                 plant = (mode == "plant" or keys) and exc.get("atlas plant activity")
                 prefix, kind, check = ("atlas plant ", "pinned", exc.get("atlas plant check")) if plant else ("atlas ", exc.get("atlas link") or "plant", exc.get("atlas check"))
                 exc.update({"name": exc[f"{prefix}activity"], "reference product": exc[f"{prefix}reference product"], "location": exc[f"{prefix}location"], "database": name})
                 provider = f"{exc['name']} | {exc['reference product']}"
-                report.atlas_links.append(AtlasLink(_label(ds), code, str(exc.get("atlas key") or ""), provider, str(exc.get(f"{prefix}code") or ""), kind, check or ""))
+                report.atlas_links.append(AtlasLink(_label(ds), code, str(exc.get("atlas key") or ""), provider, str(exc.get(f"{prefix}code") or ""), kind, check or "", requested, *region))
     for unused in sorted(pins - used):
         report.warnings.append(f"pin {unused!r} matched no input linked inside the Atlas")
     for link in report.atlas_links:
         if link.check and not link.compatible:
             report.warnings.append(f"incompatible Atlas link: {link}")
+
+    if background is not None:
+        _background_sites(bd, background, importer.data, name, report)
 
     # The importer's own biosphere step links against config.biosphere; link against *bio* instead.
     importer.strategies = [
