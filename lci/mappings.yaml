@@ -841,7 +841,7 @@ proxies:
     unit: kilowatt hour
     location: GLO
     inputs:
-      - {use: heat-from-steam, amount: 3.6, source: "1 kWh = 3.6 MJ of heat delivered (condensing duty). Basis (#1795): the condensate returns to the boiler, so the boiler makes up the delivered heat only; through heat-from-steam (make-up water at 15 degC) 1 kWh is 1.32 kg of steam, the energy equivalent. ASSUMED full condensate return without loss: a lower bound; a plant that drains its condensate needs 1.81 kg (latent heat about 1.99 MJ/kg at 11 bar(a)), 37 % more"}
+      - {use: heat-from-steam, amount: 3.6, source: "1 kWh = 3.6 MJ of heat delivered (condensing duty). Basis (#1795): the condensate returns to the boiler, so the boiler makes up the delivered heat only; the consumer condenses about 1.81 kg of steam per kWh (latent heat about 1.99 MJ/kg at 11 bar(a)), and with its condensate returned the boiler makes up 3.6 MJ, through heat-from-steam (make-up water at 15 degC) 1.32 kg of steam-equivalent boiler output. ASSUMED full condensate return without loss: a lower bound; with the condensate drained the boiler makes up 1.81 x 2.7176 = 4.92 MJ, 37 % more"}
     source: Converts steam counted as heat delivered (kWh) to the background's heat from steam (MJ).
   heat-natural-gas-kwh:
     name: "heat from natural gas, industrial furnace, per kWh (Atlas unit proxy)"
