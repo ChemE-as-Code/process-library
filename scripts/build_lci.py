@@ -708,6 +708,13 @@ def _texts(value: Any) -> list[str]:
     return []
 
 
+def _follows_site(entry: dict) -> bool:
+    """Whether the entry's open target follows the install site: the entry is at ``location:
+    site``, or its ``open:`` says ``site: true`` (ADR 0058: the licensed activity is fixed, as the
+    European steam market, while the open one is per country)."""
+    return entry["activity"]["location"] == "site" or bool((entry.get("open") or {}).get("site"))
+
+
 def _entry_unit(entry: dict, proxies: dict) -> str:
     """The unit a technosphere entry counts in: its activity's, or its proxy's."""
     return entry["activity"]["unit"] if "activity" in entry else proxies[entry["proxy"]]["unit"]
@@ -775,7 +782,7 @@ def load_open_background(directory: Path, mappings: dict) -> tuple[dict[str, lis
         named = LICENSED_SOURCES.search(target["source"])
         if named:
             problems.append(f"{where}: names {named.group(0)!r}: an open target's source names no licensed database (ADR 0052)")
-        site = entry["activity"]["location"] == "site"
+        site = _follows_site(entry)
         if "proxy" in target:
             proxy = mappings["proxies"].get(target["proxy"])
             if proxy is None:
@@ -784,6 +791,8 @@ def load_open_background(directory: Path, mappings: dict) -> tuple[dict[str, lis
                 problems.append(f"{where}: proxy {target['proxy']!r} is in {proxy['unit']}, the entry in {unit}")
         if site and "activity" not in target:
             problems.append(f"{where}: the entry follows the site, but an Atlas activity, a dataset or a proxy has one location: name an open activity (`activity:`, one version per location, and a `fallback`)")
+        if target.get("site") and entry["activity"]["location"] != "site" and "activity" not in target:
+            problems.append(f"{where}: `site: true` needs an open `activity:`")
         if "activity" not in target:
             continue
         versions = found.get(target["activity"])
@@ -1677,7 +1686,7 @@ class Linker:
         if "activity" in target:
             oid = target["activity"]
             versions = {a["location"]: a for a in self.open_activities[oid]}
-            site = entry["activity"]["location"] == "site"
+            site = _follows_site(entry)
             location = (self.mappings["default_site_location"] if self.mappings["default_site_location"] in versions else target["fallback"]) if site else next(iter(versions))
             chosen = versions[location]
             self.open_used.add(oid)
