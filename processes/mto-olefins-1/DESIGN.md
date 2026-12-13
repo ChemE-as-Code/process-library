@@ -9,8 +9,8 @@ HAZOP, TEA, datasheets.
 
 Starting point (2026-11-19): library `main` with the core pin 0e85885 (v1.12.0 with QSDsan).
 Templates: `ethylene-1` (the recovery-train conventions: quench, five-stage compression with a
-caustic wash and dryers, cold separation with refrigeration, mass allocation, the steam
-exchanges as heat), `oxalyl-chloride-1` (structure and depth of a recent entry), `methanol-1`
+caustic wash and dryers, cold separation with refrigeration, mass allocation (exergy since
+2026-12-13, D-012), the steam exchanges as heat), `oxalyl-chloride-1` (structure and depth of a recent entry), `methanol-1`
 (the feed). Requires cheme-as-code 1.12 (plant.yaml).
 
 ## Source register
@@ -248,10 +248,23 @@ so the figures are gross. Amended 2026-12-03 (#596): the exported HP steam (prod
 mapped to `steam-heat`. A technosphere exchange is a consumption, so that override booked the
 27.5 MWh/h export as steam heat bought in; the Atlas build now refuses an output linked to a
 supply (library ADR 0042). The export is a reported gap, as ethylene-1's and acrylonitrile-1's,
-until its credit or allocation is decided. Per kg of any hydrocarbon product (mass allocation): methanol 2.335 kg,
-electricity 0.236 kWh, MP steam 0.825 kWh, LP steam 1.021 kWh, HP steam exported 0.285 kWh,
-cooling water 2.76 kWh removed, caustic solution 0.222 kg, CO2 0.093 kg (fossil, from the coke),
-reaction water 1.30 kg, spent caustic 0.230 kg. Unallocated per kg of ethylene: CO2 0.268 kg.
+until its credit or allocation is decided.
+Amended 2026-12-13 (library ADR 0056): the allocation is by exergy over ethylene, propylene,
+the C4 cut, the C5+ cut, the tail gas and the exported HP steam, the library's rule for exported
+steam (docs/system-model.md section 2), so the steam is a co-product with its share and no
+longer a gap. Each hydrocarbon product's standard chemical exergy (kJ/kg) is computed from its
+stream composition: ideal-gas formation enthalpy and absolute entropy of each component (the
+chemicals package 1.5.2) with the element exergies of Szargut, Morris and Steward (1988,
+model II, 298.15 K); ethylene 48 524, propylene 47 575, C4 47 280, C5+ 47 200, tail gas 48 911.
+The steam's exergy per kWh is core's Carnot factor of its carrier. Shares: ethylene 34.7 %,
+propylene 44.6 %, C4 10.3 %, C5+ 5.1 %, tail gas 4.5 %, HP steam 0.9 %; among the hydrocarbons
+exergy is within 4 % of mass. The steam has no `inventory_key` in process.yaml, so it does not
+become an Atlas supplier of `steam` to other plants. Rejected: energy allocation (heat and
+chemical energy weighed alike); a substitution credit (the cut-off model gives none).
+Per kg of ethylene (exergy allocation, lca/inventory.csv): methanol 2.343 kg,
+electricity 0.237 kWh, MP steam 0.828 kWh, LP steam 1.024 kWh, HP steam exported 0.825 kWh,
+cooling water 2.77 kWh removed, caustic solution 0.222 kg, CO2 0.093 kg (fossil, from the coke),
+reaction water 1.31 kg, spent caustic 0.231 kg. Unallocated per kg of ethylene: CO2 0.268 kg.
 Not counted (`emission_exclusions`): the regenerator's CO, NOx and dust, catalyst fines,
 fugitives, flaring, the organic acids of the reaction water and the spent caustic's
 hydrocarbons.

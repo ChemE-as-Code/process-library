@@ -16,8 +16,9 @@ the streams:
   less its feed preheat, both read from D-009, scaled by the factor D-009 states, which is
   SRC-2's capacity (section 3.1); the chiller is sized on S20; the reaction heat with the feed
   at the reactor temperature is the figure D-004 and README.md state;
-- the LCI allocates by mass with the shares D-011 states, links its three feeds to the library
-  producers, leaves the exported steam unmapped, and covers the oxidiser with a combustion
+- the LCI allocates by exergy over the nitriles and the exported steam with the shares D-011
+  states (until ADR 0056 by mass, which left the steam outside), links its three feeds to the
+  library producers, leaves the exported steam unmapped, and covers the oxidiser with a combustion
   exclusion; the benchmarks bind the dataset;
 - the process is public with CC-BY-4.0, its chemicals are in the registry, and coverage names it.
 """
@@ -270,16 +271,26 @@ def test_reaction_heat_on_the_sources_basis(streams, mw, comps, duty):
 def test_lca_links_and_allocation(streams, mw):
     lca = _load("lca/lca.yaml")
     assert lca["functional_unit"]["product"] == "ACNP"
-    assert lca["allocation"]["method"] == "mass"
-    assert set(lca["allocation"]["coproducts"]) == {"ACNP", "HCNP", "MECNP"}
-    masses = {"acrylonitrile": "S27", "HCN": "S25", "acetonitrile": "S22"}
-    total = sum(sum(kg(streams, mw, s).values()) for s in masses.values())
-    for name, sid in masses.items():  # the shares D-011 states
-        share = sum(kg(streams, mw, sid).values()) / total * 100
-        _stated(share, "DESIGN.md", rf"Allocation by mass between .*?{name} \(([0-9.]+) %\)", name)
-    acn_share = sum(kg(streams, mw, "S27").values()) / total * 100
-    _stated(acn_share, "README.md", r"by mass \(([0-9.]+) % to acrylonitrile")
-    _stated(100 - acn_share, "lca/lca.yaml", r"together are ([0-9.]+) % of the nitrile mass")
+    # exergy over the nitriles and the exported HP steam (library ADR 0056; D-011 amended)
+    assert lca["allocation"]["method"] == "exergy"
+    assert set(lca["allocation"]["coproducts"]) == {"ACNP", "HCNP", "MECNP", "HPS"}
+    nitriles = {"acrylonitrile": ("S27", "ACNP"), "HCN": ("S25", "HCNP"), "acetonitrile": ("S22", "MECNP")}
+    exergy = {  # kJ/h: mass times the stated standard chemical exergy (test_coproduct_exergy.py checks it)
+        name: sum(kg(streams, mw, sid).values()) * lca["allocation"]["properties"][node]["exergy"]
+        for name, (sid, node) in nitriles.items()
+    }
+    sheet = _load("process/flowsheet.yaml")
+    hps = next(n for n in sheet["products"] if n["id"] == "HPS")
+    t_steam = hps["utility"]["supply_temperature"]["value"]  # K, core's carrier temperature
+    duty = sum(s["state"]["design"]["duty"]["value"] for s in sheet["streams"] if s.get("to", "").startswith("HPS."))
+    exergy["the exported HP steam"] = duty * 3600 * (1 - 298.15 / t_steam)  # Carnot factor
+    total = sum(exergy.values())
+    for name, value in exergy.items():  # the shares D-011 states
+        _stated(value / total * 100, "DESIGN.md", rf"Allocation by exergy between .*?{name} \(([0-9.]+) %\)", name)
+    _stated(exergy["acrylonitrile"] / total * 100, "README.md", r"by exergy .*?\(([0-9.]+) % to acrylonitrile")
+    _stated(exergy["the exported HP steam"] / total * 100, "lca/lca.yaml", r"acetonitrile and ([0-9.]+) % to the steam")
+    mass = {name: sum(kg(streams, mw, sid).values()) for name, (sid, _) in nitriles.items()}
+    _stated((mass["HCN"] + mass["acetonitrile"]) / sum(mass.values()) * 100, "lca/lca.yaml", r"together are ([0-9.]+) % of the nitrile mass")
     mappings = _load("lca/mappings.yaml")["exchanges"]
     assert mappings["feed:C3"]["dataset"]["path"].startswith("processes/propylene-pdh-1/")
     assert mappings["feed:AMM"]["dataset"]["path"] == "processes/ammonia-1/lca/dataset.yaml"

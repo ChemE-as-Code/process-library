@@ -61,6 +61,16 @@ classification:
   isic: '2011'
 modelling:
   principle: attributional
+  multifunctionality: 'unallocated multi-output dataset; default allocation exergy: D-012 (library ADR
+    0056): exergy allocation between the formalin and the exported MP steam (product:MPS), the library''s
+    rule for exported steam (docs/system-model.md section 2): the oxidation''s heat leaves as saturated
+    steam at 198 C, a different thermodynamic quality from the formalin''s chemical energy, which energy
+    content would weigh alike (it would give the steam 21 %). About 92.5 % to the formalin and 7.5 % to
+    the steam. Each product''s standard chemical exergy is computed from its stream composition: the ideal-gas
+    formation enthalpy and absolute entropy of each component (the chemicals package 1.5.2, Hfg and S0g)
+    with the element exergies of Szargut, Morris and Steward (1988), reference environment model II, 298.15
+    K; gas-phase basis, mixing and condensation terms neglected (about 1 %); the steam''s exergy per kWh
+    is core''s Carnot factor of its carrier.'
   sampling: one concept design case; process data ranges from the EU BREF LVOC 2017 (chapter 6) and EPA-450/4-91-012,
     no plant measurements
 review:
@@ -221,20 +231,15 @@ exchanges:
     source: stream table (S13)
 - key: product:MPS
   title: MP steam export 1500 kPa(a) (hot-oil steam generator and ECS steam generator)
-  type: output
+  type: product
   amount: 11225.5
   unit: kWh
-  link:
-    source: streams Q3 (reactor, 10 143.7 kW) and Q4 (ECS, 1081.8 kW) (D-007, D-008)
-    missing: 'exported MP steam (1500 kPa(a), saturated) is a co-product; its credit or allocation needs
-      the avoided steam of the receiving site (e.g. ''heat production, natural gas, at industrial furnace''
-      or an MP steam dataset per MJ) and an allocation decision by the LCA practitioner (D-010). Not linked,
-      on purpose, here and in the Atlas build: linked as steam it would be booked as steam bought in.
-      Boiler feed water and its preparation are inside that steam system.'
+  properties:
+    exergy: 1323.080187
+    source: Carnot factor at 198.25 °C, T0 = 298.15 K
   streams:
   - Q3
   - Q4
-  source: streams Q3 (reactor, 10 143.7 kW) and Q4 (ECS, 1081.8 kW) (D-007, D-008)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -636,14 +641,33 @@ exchanges:
     kind: waste
     route: 'incineration of waste oil and filters (BREF s. 6.3.5: reclaimer or incineration)'
     hazardous: true
-allocation: {}
+allocation:
+  method: exergy
+  coproducts:
+  - FORMALIN
+  - MPS
+  properties:
+    FORMALIN:
+      exergy: 9166.0
+      source: 'standard chemical exergy of the stream composition, kJ/kg (D-012): 0.5 HCHO and 0.0028
+        methanol on the gas-phase basis, the water as liquid (50 kJ/kg); the Gibbs energy of solution
+        of the formaldehyde is not counted'
+  source: 'D-012 (library ADR 0056): exergy allocation between the formalin and the exported MP steam
+    (product:MPS), the library''s rule for exported steam (docs/system-model.md section 2): the oxidation''s
+    heat leaves as saturated steam at 198 C, a different thermodynamic quality from the formalin''s chemical
+    energy, which energy content would weigh alike (it would give the steam 21 %). About 92.5 % to the
+    formalin and 7.5 % to the steam. Each product''s standard chemical exergy is computed from its stream
+    composition: the ideal-gas formation enthalpy and absolute entropy of each component (the chemicals
+    package 1.5.2, Hfg and S0g) with the element exergies of Szargut, Morris and Steward (1988), reference
+    environment model II, 298.15 K; gas-phase basis, mixing and condensation terms neglected (about 1
+    %); the steam''s exergy per kWh is core''s Carnot factor of its carrier.'
 provenance:
   generator: cheme assess lca
   plant: Formaldehyde (Formox, iron molybdate), 20 t/h formalin 50 wt%
   case: design
   files:
     equipment/equipment-list.yaml: sha256:4ba4753db2a3a1c88afee0782732530bf9ded1026f080e59255a7821b0d2c771
-    lca/lca.yaml: sha256:09044a44b134cacbf2b18ff68007bb4fb38afaf0f08ac8002974b4fd8c2214ac
-    process.yaml: sha256:f719d0dbb7db158ac4df06d82b46039e64a59367cce32c4be7dd0d177c315368
+    lca/lca.yaml: sha256:4f26809d5422ee7677f42044f664d455cf40272a666b351f59aaf8e8353e3b98
+    process.yaml: sha256:d60ac15f0594ab84954fee4aa6ab5d7236989a66562547329179e21225416e9f
     process/flowsheet.yaml: sha256:7d8c6dac19666186205994c1b8e4887bcbc6cf77d146febe6e8cfa017bfd85e6
     process/materials.yaml: sha256:4d19b98a5accd038dbaa17e2023c9651a03adc162ec2ecd0f6af457559ced46a

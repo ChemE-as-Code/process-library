@@ -70,15 +70,18 @@ classification:
   cpc: '34110'
 modelling:
   principle: attributional
-  multifunctionality: 'unallocated multi-output dataset; default allocation mass: D-016: mass allocation
-    among the hydrocarbon products, the usual physical basis for steam cracker outputs that are all chemical
-    feedstocks. Preliminary: the allocation is the LCA practitioner''s decision; substitution and economic
-    allocation are to be compared once backgrounds and prices exist. The SHP steam export is an energy
-    output, kept as its own exchange (product:HPS) and not allocated. Consequence: the fuel that preheats
-    and superheats that steam (convection duty Q102, about 32 % of the fired duty) and its CO2 stay with
-    the hydrocarbon products, and the compressors are charged as grid power as well (D-015), so the CO2
-    and power per kg ethylene are gross. A scenario netting HPS against POWER or crediting it by substitution
-    is open (D-015).'
+  multifunctionality: 'unallocated multi-output dataset; default allocation exergy: D-020: exergy allocation
+    over the four hydrocarbon products and the exported SHP steam (product:HPS), the library''s rule for
+    exported steam (docs/system-model.md section 2, ADR 0056): the products leave in different thermodynamic
+    qualities, chemical energy and heat at 520 C, which energy content would weigh alike. About 82.6 %
+    to ethylene, 7.4 % to the propylene, crude C4 and pyrolysis gasoline together and 10.3 % to the steam.
+    Among the hydrocarbons alone exergy is within a few per cent of mass (their exergy per kg differs
+    by 15 % at most). Each product''s standard chemical exergy is computed from its stream composition:
+    the ideal-gas formation enthalpy and absolute entropy of each component (the chemicals package 1.5.2,
+    Hfg and S0g) with the element exergies of Szargut, Morris and Steward (1988), reference environment
+    model II, 298.15 K; gas-phase basis, mixing and condensation terms neglected (about 1 %). The fuel
+    that raises and superheats the steam and its CO2 now go with it in part; netting HPS against POWER
+    or crediting it by substitution stay open scenarios (D-015).'
 review:
 - type: none
 data_generator: ChemE-as-Code process library, agent-drafted concept design (unreviewed)
@@ -460,18 +463,15 @@ exchanges:
     source: stream table (S305)
 - key: product:HPS
   title: SHP steam raised in the TLEs and convection sections (11500 kPa(a), 520 C)
-  type: output
+  type: product
   amount: 337237.9
   unit: kWh
-  link:
-    source: TLE and convection-section steam Q102, Q103 (D-007)
-    missing: 'background to link: SHP steam exported to the site; under substitution it would avoid steam
-      from a natural-gas boiler (utility-steam-ng-boiler), in an integrated design it drives the compressor
-      turbines instead of the electric motors (D-015)'
+  properties:
+    exergy: 2246.737691
+    source: Carnot factor at 520 °C, T0 = 298.15 K
   streams:
   - Q102
   - Q103
-  source: TLE and convection-section steam Q102, Q103 (D-007)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -846,30 +846,46 @@ exchanges:
   balance_exclusion: 'estimated (emission_estimates furnace-combustion): an emission-factor estimate,
     outside the flowsheet''s mass balance'
 allocation:
+  method: exergy
   coproducts:
   - ETHYLENE
   - PROPYLENE
   - CRUDEC4
   - PYGAS
-  source: 'D-016: mass allocation among the hydrocarbon products, the usual physical basis for steam cracker
-    outputs that are all chemical feedstocks. Preliminary: the allocation is the LCA practitioner''s decision;
-    substitution and economic allocation are to be compared once backgrounds and prices exist. The SHP
-    steam export is an energy output, kept as its own exchange (product:HPS) and not allocated. Consequence:
-    the fuel that preheats and superheats that steam (convection duty Q102, about 32 % of the fired duty)
-    and its CO2 stay with the hydrocarbon products, and the compressors are charged as grid power as well
-    (D-015), so the CO2 and power per kg ethylene are gross. A scenario netting HPS against POWER or crediting
-    it by substitution is open (D-015).'
-  deviation: 'D-016: the WBCSD price-ratio test cannot be applied at concept stage because no co-product
-    prices are set; mass allocation is kept as the physical relationship among co-products that are all
-    hydrocarbon feedstocks, to be re-tested once prices exist.'
+  - HPS
+  properties:
+    ETHYLENE:
+      exergy: 48524.0
+      source: standard chemical exergy of the stream composition, kJ/kg (D-020)
+    PROPYLENE:
+      exergy: 47581.0
+      source: standard chemical exergy of the stream composition, kJ/kg (D-020)
+    CRUDEC4:
+      exergy: 46537.0
+      source: standard chemical exergy of the stream composition, kJ/kg (D-020)
+    PYGAS:
+      exergy: 42246.0
+      source: standard chemical exergy of the stream composition, kJ/kg (D-020) (pyrolysis gasoline taken
+        as benzene, as the flowsheet does)
+  source: 'D-020: exergy allocation over the four hydrocarbon products and the exported SHP steam (product:HPS),
+    the library''s rule for exported steam (docs/system-model.md section 2, ADR 0056): the products leave
+    in different thermodynamic qualities, chemical energy and heat at 520 C, which energy content would
+    weigh alike. About 82.6 % to ethylene, 7.4 % to the propylene, crude C4 and pyrolysis gasoline together
+    and 10.3 % to the steam. Among the hydrocarbons alone exergy is within a few per cent of mass (their
+    exergy per kg differs by 15 % at most). Each product''s standard chemical exergy is computed from
+    its stream composition: the ideal-gas formation enthalpy and absolute entropy of each component (the
+    chemicals package 1.5.2, Hfg and S0g) with the element exergies of Szargut, Morris and Steward (1988),
+    reference environment model II, 298.15 K; gas-phase basis, mixing and condensation terms neglected
+    (about 1 %). The fuel that raises and superheats the steam and its CO2 now go with it in part; netting
+    HPS against POWER or crediting it by substitution stay open scenarios (D-015).'
 provenance:
   generator: cheme assess lca
   plant: Ethylene and propylene by ethane steam cracking (1000 kt/a ethylene)
   case: design
   files:
     equipment/equipment-list.yaml: sha256:eddadbef07ff5902fd0f190620d7899f226dcdf83ad38daa68bc76f6d8bba13e
-    lca/lca.yaml: sha256:ba1d540e49793950a2f45e907418a972c957957dab3a44ef11f5c7c79f6d223b
-    process.yaml: sha256:dc045c733e5a2ebab3f39c4a2f515fec32471e1240d0cfa7123f7262d4add5e3
+    lca/lca.yaml: sha256:43f72d1f731b946905430f5e491f79446f129e5fde803f96c1d1049638b5b324
+    process.yaml: sha256:05331fa90137b34e947c2cecb0e43a77d700d3e96e97e4476ce52e1b6d8f80e5
     process/flowsheet.yaml: sha256:ef54581fa3857739cd8ce885f4e1831d2d0966dfe28d3077fba0a4bbe9135ed6
     process/materials.yaml: sha256:0e803b8e00ff06c369ed6f59b3951dd2d4ddc6cf0a0203da7d9d7c38be36a07a
     process/simulation.yaml: sha256:db30009fb7d0731784b5846672a8ae0a0ad7d212a972655aa224afa06bd48336

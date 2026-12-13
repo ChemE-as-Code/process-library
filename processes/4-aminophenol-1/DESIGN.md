@@ -334,7 +334,9 @@ process-library#578). Gaps: process water, power, cooling and chilled water, the
 liquor's recovery (D-008), the carbon and its incineration, the catalyst and the surfactant.
 Allocation: mass between the 4-aminophenol and the crude aniline (0.863 / 0.137), an agent proposal for the LCA
 practitioner (the conservative bound: all to the 4-aminophenol). The hydrogen vented is an
-emission to air (0.18 g/kg, a gap); vent and breathing losses of nitrobenzene and aniline are
+emission to air (0.18 g/kg; since 2026-12-13, library ADR 0056, written as `emission:H2` to air,
+unspecified, with the vent as `emission: true` and the components the vent template lists at
+0 kg as declared zeros; IPCC AR6 gives H2 no GWP100, so it carries none in the climate result); vent and breathing losses of nitrobenzene and aniline are
 declared exclusions. paracetamol-1 can now link its 4-aminophenol feed to this entry's product
 `product:PAPP` (its own mappings, its own PR).
 

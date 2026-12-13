@@ -369,7 +369,11 @@ acetic acid to acetic-acid-1, the LP steam as heat (`lca/mappings.yaml`); the wa
 injection, the electricity, the cooling water and the wastewater through the shared
 `lci/mappings.yaml`. Gaps, as the build reports them (21 of them): the medium powder, the
 sodium chloride, the phosphate, the Tris, the histidine, the sucrose, the polysorbate 80, the
-compressed air, the cell cake, the off-gas and every consumable with its disposal. The water for
+compressed air, the cell cake and every consumable with its disposal. The off-gas is no longer
+a gap (2026-12-13, library ADR 0056): it is written as released (`emission: true`), its carbon
+dioxide as a biogenic emission to air (2.10 kg per kg of antibody, from the medium's glucose), the
+nitrogen and the oxygen of the sparged air as free, and the components its template lists at 0 kg
+as declared zeros. The water for
 injection links as deionised water, which understates it: water for injection is distilled from
 purified water and carries that energy. No impact results (`lca/results.md`: every contribution
 is a gap).

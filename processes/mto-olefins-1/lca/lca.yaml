@@ -28,23 +28,28 @@ technology: "UOP/Hydro-type MTO: methanol vapour over SAPO-34 in a fluidised bed
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 system_model: cutoff
 allocation:
-  # method: mass (D-012) is the default and is left unset on purpose, as in ethylene-1: core does
-  # not write a default method into lca/dataset.yaml, and the strict library build would flag an
-  # explicit 'mass' as differing from the dataset's None.
-  coproducts: [ETHYLENE, PROPYLENE, C4, C5PLUS, FUELGAS]
+  method: exergy
+  coproducts: [ETHYLENE, PROPYLENE, C4, C5PLUS, FUELGAS, HPS]
+  properties:
+    ETHYLENE: {exergy: 48524, source: "standard chemical exergy of the stream composition, kJ/kg (D-012)"}
+    PROPYLENE: {exergy: 47575, source: "standard chemical exergy of the stream composition, kJ/kg (D-012)"}
+    C4: {exergy: 47280, source: "standard chemical exergy of the stream composition, kJ/kg (D-012)"}
+    C5PLUS: {exergy: 47200, source: "standard chemical exergy of the stream composition, kJ/kg (D-012)"}
+    FUELGAS: {exergy: 48911, source: "standard chemical exergy of the stream composition, kJ/kg (D-012)"}
   source: >-
-    D-012: mass allocation among the hydrocarbon products, as ethylene-1 does for the
-    steam-cracker outputs: all are hydrocarbons from the same methanol carbon, and ethylene and
-    propylene, 80 % of the product mass, have similar prices per kg. The tail gas is a fuel and
-    small (4.2 t/h of 96.4 t/h); it is allocated by mass with the rest. The exported HP steam
-    (product:HPS) is an energy output kept as its own exchange, outside the allocation and
-    without a burden: the methanol and electricity that raise it stay with the hydrocarbon
-    products, so the figures per kg are gross. Substitution and economic allocation are to be
-    compared once backgrounds and prices exist.
-  deviation: >-
-    D-012: the WBCSD price-ratio test cannot be applied at concept stage because no co-product
-    prices are sourced; mass allocation is kept as the physical relationship among co-products
-    that are all hydrocarbons, to be re-tested once prices exist.
+    D-012 (revised for library ADR 0056): exergy allocation over the hydrocarbon products, the tail
+    gas and the exported HP steam (product:HPS), the library's rule for exported steam
+    (docs/system-model.md section 2): the products leave in different thermodynamic qualities,
+    chemical energy and heat at 250 C, which energy content would weigh alike. About 34.7 % to
+    ethylene, 44.6 % to propylene, 19.8 % to the C4, C5+ and tail gas together and 0.9 % to the
+    steam. Among the hydrocarbons alone exergy is within 4 % of mass (their exergy per kg differs by
+    4 % at most). Substitution and economic allocation are to be compared once backgrounds and
+    prices exist.
+    Each product's standard chemical exergy is computed from its stream composition:
+    the ideal-gas formation enthalpy and absolute entropy of each component (the chemicals package
+    1.5.2, Hfg and S0g) with the element exergies of Szargut, Morris and Steward (1988), reference
+    environment model II, 298.15 K; gas-phase basis, mixing and condensation terms neglected (about
+    1 %); the steam's exergy per kWh is core's Carnot factor of its carrier.
 flows:
   # --- raw materials
   - key: feed:MEOH
@@ -69,10 +74,6 @@ flows:
   - key: product:CW
     missing: "not mapped yet (D-012); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
     source: "quench Q5, stripper condenser Q7, compressor coolers Q9, Q11, caustic tower liquor cooler Q26, column condensers Q17, Q19, Q21, refrigeration condensers Q23 (D-009, D-011)"
-  - key: product:HPS
-    missing: "not linked (D-012): an output is never linked to a supply (#596), so the export stays a gap until its credit or allocation is decided; exported HP steam 4000 kPa(a) raised in the catalyst coolers and the flue gas cooler; under substitution it would avoid steam from a natural-gas boiler (utility-steam-ng-boiler), in an integrated design it drives the compressors instead of the electric motors (D-007, D-011)"
-    source: "reactor and regenerator duties Q2, Q3 from core's conversion-step model (D-007)"
-  # --- emissions and wastes
   - key: product:FLUE
     emission: true
     source: "regenerator flue gas S10 to atmosphere (D-007)"

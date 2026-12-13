@@ -503,6 +503,11 @@ def load_mappings(path: Path) -> dict:
     substitution = data.setdefault("substitution", {})
     substitution.setdefault("technosphere", {})
     substitution.setdefault("proxies", {})
+    for pid, proxy in [*data["proxies"].items(), *substitution["proxies"].items()]:
+        # ADR 0056: a proxy may be its elementary flows alone (a combustion the dataset books as a consumable)
+        proxy.setdefault("inputs", [])
+        if proxy.get("emissions") and proxy.get("basis"):
+            raise BuildError(f"{path}: proxies.{pid}: an estimate proxy (basis, ADR 0039) stands for a product by other products and has no emissions of its own (ADR 0056)")
     for pid, proxy in data["proxies"].items():
         credits = [_input_label(item) for item in proxy["inputs"] if item["amount"] < 0]
         if credits:
@@ -1639,6 +1644,39 @@ class Linker:
             found.update({"amount factor": 1.0 / fraction, "atlas content": f"counts {target['content']['component']}: {label} holds {fraction:g} mass fraction of it (its stated composition), so {1.0 / fraction:.6g} kg of the product per kg (ADR 0043)"})
         return found
 
+    def released_unchanged(self, exchange: dict, override: dict, where: str) -> str:
+        """ADR 0056: an output released to the environment as the very substance the plant took in
+        (inerting nitrogen vented unchanged) is the pass-through ``override['pass_through']`` names:
+        not exported, with that entry's curated decision. Only an output, and only when its stated
+        composition, if any, is that component alone."""
+        component = override["pass_through"]
+        if component not in self.mappings["pass_through"]:
+            raise BuildError(f"{where}: its override names pass_through {component!r}, which is not an entry of lci/mappings.yaml pass_through (curate the decision there)")
+        if exchange["type"] != "output":
+            raise BuildError(f"{where}: a pass_through override on an exchange of type {exchange['type']}: it applies only to an output released unchanged (ADR 0056)")
+        fractions = (exchange.get("composition") or {}).get("fractions") or {}
+        others = sorted(c for c, f in fractions.items() if c != component and float(f) > 0)
+        if others:
+            raise BuildError(f"{where}: its override releases it unchanged as {component}, but its stated composition also has {', '.join(others)} (ADR 0056)")
+        decision = " ".join(self.mappings["pass_through"][component]["decision"].split())
+        why = " ".join(str(override.get("source", "")).split())
+        return f"{exchange['key']} (released unchanged as {component}, pass-through: {decision}" + (f" {why})" if why else ")")
+
+    def internal(self, dataset: Dataset, exchange: dict, override: dict, where: str) -> str:
+        """ADR 0056: a flow between two parts of the same plant (heat of its own boiler, a vent to
+        its own adsorber) whose burden the dataset already counts in other exchanges, named in
+        ``override['internal']['counted_by']``: not exported, so the burden is not counted twice."""
+        counted = list(override["internal"]["counted_by"])
+        keys = {e["key"] for e in dataset.data["exchanges"]}
+        if exchange["key"] in counted:
+            raise BuildError(f"{where}: its internal override names the exchange itself in counted_by (ADR 0056)")
+        missing = [k for k in counted if k not in keys]
+        if missing:
+            raise BuildError(f"{where}: its internal override is counted by {', '.join(missing)}, which dataset {dataset.data['id']} does not have (ADR 0056)")
+        if exchange["type"] not in ("input", "output"):
+            raise BuildError(f"{where}: an internal override on an exchange of type {exchange['type']}: it applies to a technosphere input or output only (ADR 0056)")
+        return f"{exchange['key']} (internal to the plant, its burden counted by {', '.join(counted)}: {' '.join(str(override.get('source', '')).split())})"
+
     def resolve(self, process: Process, dataset: Dataset, exchange: dict) -> tuple[str, dict | str]:
         """``("skip", why)``, ``("excluded", why)``, ``("technosphere", fields)`` or ``("biosphere", fields)``."""
         where = f"{dataset.path} {exchange['key']}"
@@ -1668,6 +1706,10 @@ class Linker:
         if exchange["type"] == "input" and not link and not override and str(exchange.get("source", "")).startswith(TAKEN):
             # ADR 0044: core counts an input taken from nature by its resource:* exchanges
             return "skip", f"{exchange['key']} (taken from nature: counted by its resource:* exchanges)"
+        if override.get("pass_through"):
+            return "skip", self.released_unchanged(exchange, override, where)
+        if override.get("internal"):
+            return "skip", self.internal(dataset, exchange, override, where)
 
         if override.get("use"):
             if not self.known(override["use"]):
@@ -2938,7 +2980,15 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
                 if target.get("_estimate"):
                     target["atlas proxy"] = target.pop("_estimate")
             exchanges.append({"amount": _number(item["amount"] * share * factor), "type": "technosphere", "atlas key": key, "comment": comment, **target})
-        inputs = "Inputs" + (" of the whole route, before allocation" if allocation else "") + ": " + "; ".join(f"{_input_label(i)} {i['amount']:g}: {i['source']}" for i in proxy["inputs"])
+        for item in proxy.get("emissions") or []:  # ADR 0056: elementary flows by their biosphere3 identity
+            flow = item["flow"]
+            exchanges.append({
+                "amount": _number(item["amount"]), "type": "biosphere", "name": flow["name"], "categories": "::".join(flow["categories"]), "unit": flow["unit"],
+                "atlas key": f"emission:{flow['name']}", "atlas flow uuid": flow["uuid"], "comment": " ".join(item["source"].split()),
+            })
+        inputs = "Inputs" + (" of the whole route, before allocation" if allocation else "") + ": " + ("; ".join(f"{_input_label(i)} {i['amount']:g}: {i['source']}" for i in proxy["inputs"]) or "none")
+        if proxy.get("emissions"):
+            inputs += "\nEmissions: " + "; ".join(f"{i['flow']['name']} ({'::'.join(i['flow']['categories'])}) {i['amount']:g} {i['flow']['unit']}: {' '.join(i['source'].split())}" for i in proxy["emissions"])
         if proxy.get("basis"):
             stated = {"stoichiometric": f"stoichiometric basis ({proxy.get('reaction', '')}, mass conserved)", "mass": "mass basis (mass conserved)", "non-mass": f"non-mass basis ({proxy.get('basis_reason', '')})"}[proxy["basis"]]
             kind = (
@@ -2947,6 +2997,8 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
             )
             if allocation:
                 kind += f" Its route has co-products (ADR 0050), {allocation['text']}; the inputs below are scaled by that share."
+        elif proxy.get("emissions"):
+            kind = "Atlas emission proxy (lci/mappings.yaml, ADR 0056): the elementary flows of a combustion or release that a dataset books as a technosphere exchange, per unit of it."
         else:
             kind = "Atlas screening proxy (lci/mappings.yaml): stands in where datasets count a flow in a unit the background has no activity for."
         comment = "\n".join([kind, f"{' '.join(proxy['source'].split())}", inputs, f"Atlas LCI {version}; library commit {commit or 'unknown'}."])
