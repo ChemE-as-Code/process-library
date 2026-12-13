@@ -289,3 +289,35 @@ def test_batch_1811_6_glass_carbonate_co2_is_the_stoichiometry_of_the_batch(gwp)
     assert acts["glass-container"]["emissions"][0]["amount"] < acts["glass-flat-float"]["emissions"][0]["amount"]  # more cullet, less lime
     # dolomitic lime: 2 CO2 per CaO.MgO
     assert acts["dolomitic-lime"]["emissions"][0]["amount"] == pytest.approx(2 * 44.0095 / (56.0774 + 40.3044), rel=1e-4)
+
+
+# --- #1811 batch 3: organic chemicals, monomers, rubbers, resins, surfactants, fermentation products ------
+
+
+def test_batch_1811_3_organic_chemicals_by_hand(gwp) -> None:
+    """Closed-chain activities of batch 3 against hand sums of their stated inputs (the steam heat is a proxy and the
+    Atlas feeds are dataset inputs, both left out of this test's chain, so equality holds for the inputs that remain),
+    and the process CO2 of the carbon balances against the stoichiometry of their source texts."""
+    acts = {i: a for (i, _), a in _load_open().items()}
+    mv, lorry = _score("electricity-mv", SITE), _score("lorry-freight", "GLO")
+    corn, glucose, soy = _score("corn-grain-farm-assumed", "GLO"), _score("glucose-corn-wet-milling", "GLO"), _score("soybean-oil-refined", "GLO")
+    assert _score("starch-maize-wet-milling", "GLO") == pytest.approx(corn / (0.60 * 0.95) + 0.25 * mv, rel=1e-6)
+    assert _score("high-fructose-corn-syrup-isomerisation", "GLO") == pytest.approx(glucose + 0.1 * mv, rel=1e-6)
+    assert _score("sorbitol-glucose-hydrogenation", "GLO") == pytest.approx(180.156 / 182.172 * glucose + 0.25 * mv, rel=1e-3)  # hydrogen is an Atlas entry
+    assert _score("lysine-hydrochloride-fermentation-glucose", "GLO") == pytest.approx(glucose / 0.45 + 2.0 * mv, rel=1e-6)  # ammonia, HCl: Atlas
+    assert _score("ethylene-glycol-recovered-distillation", "GLO") == pytest.approx(0.2 * lorry + 0.1 * mv, rel=1e-6)
+    assert _score("turpentine-sulfate-digester-relief", "GLO") == pytest.approx(0.03 * mv, rel=1e-6)
+    assert _score("soap-sodium-fatty-acid-saponification", "GLO") == pytest.approx(0.96946 * soy + 0.1 * mv, rel=1e-4)  # NaOH: Atlas
+    # process CO2 by carbon balance (fossil CO2 of the activity itself)
+    def co2(open_id: str) -> float:
+        return next(e["amount"] for e in acts[open_id]["emissions"] if e["flow"]["uuid"] == "349b29d1-3e58-4c66-98b9-9d1a076efd2e")
+    c_co2 = 44.009 / 12.011
+    assert co2("melamine-from-urea") == pytest.approx(3 * 44.009 / 126.123, rel=1e-3)  # 3 CO2 per melamine
+    assert co2("carbon-black-furnace-aromatic-oil") == pytest.approx((1 / 0.60 * 0.90 - 0.97) * c_co2, rel=1e-4)  # oil C minus black C
+    assert co2("dimethyl-carbonate-oxidative-carbonylation") == pytest.approx(0.31095 * (1 / 0.9 - 1) * 44.009 / 28.010, rel=1e-3)
+    assert co2("methyl-isobutyl-ketone-acetone") == pytest.approx(1.15973 * (1 / 0.9 - 1) * 36.033 / 58.080 * c_co2, rel=1e-3)
+    assert co2("dimethyl-terephthalate-witten-process") == pytest.approx(0.54673 * (1 / 0.92 - 1) * 96.088 / 106.17 * c_co2, rel=1e-3)
+    assert co2("benzaldehyde-toluene-chlorination-hydrolysis") == pytest.approx(0.86824 * (1 / 0.85 - 1) * 84.077 / 92.14 * c_co2, rel=1e-3)
+    # the synthetic-rubber recipes use the monomer shares of their texts and the yield
+    sbr = {i.get("dataset", {}).get("product", i.get("use")): i["amount"] for i in acts["styrene-butadiene-rubber-emulsion"]["inputs"]}
+    assert sbr["product:BDP"] == pytest.approx(0.765 / 0.97, rel=1e-3) and sbr["styrene-monomer"] == pytest.approx(0.235 / 0.97, rel=1e-3)

@@ -463,3 +463,53 @@ biogenic credit), `glass-cullet-recycled` (0.044 against 0.15: cut-off, treatmen
 92 % gas), and `glass-fibre-continuous` (1.23 against 2.5, 2.03x: melting only, no sizing or winding). The glass wool
 and roofing membrane results are lower bounds (binder, polyester carrier not counted). Sanitaryware at 21.9 GJ per
 tonne is the BREF sector average including rejects and is 1.3 times the ranking figure.
+
+### Batch 3: organic chemicals, monomers, rubbers, resins, surfactants and fermentation products (2026-12-13)
+
+Of the 84 products of batch 3, **78 are covered**: **75 by new open activities** (`lci/open/chemicals-organics-b3.yaml`,
+one per product, no aliases), **2 were Atlas products** (`fatty-acid-methyl-ester` is the `biodiesel` of `biodiesel-1`;
+`propane-dehydrogenation-propylene` is `propylene-pdh-1`) and **1 already had an entry** (`white-mineral-oil`, the
+proxy of `lube-base-oils-1`). Six entries of `lci/mappings.yaml` were added for the products that another activity of
+the file consumes (`melamine`, `isoprene`, `fatty-alcohols-c12-c18`, `sorbitol`, `carbon-black`,
+`styrene-butadiene-rubber`); nothing else of the vocabulary changed and no registry entry was added (the activities are
+standalone screening products, as those of batches 1 and 6). The open build now holds 530 activities.
+
+| group | activities | method |
+|---|---|---|
+| intermediates and solvents | cyclohexane, cyclohexanol, DME, ETBE, MIBK, n-butyl and isopropyl acetate, glycol ethers (EGBE, mixed), GBL, DMSO, benzaldehyde, DMC, ethylene and propylene carbonate, DPC, chloroform, CCl4, TCE, aromatic solvent naphtha, methacrylic acid, MDA, DMT | the main route's stoichiometry (atom-balanced in the generator) from Atlas products and entries; yield and the burnt loss as fossil CO2 by the carbon balance where a selectivity is assumed |
+| plasticisers, polyols, resins | DOTP, DEHP, polyether and polyester polyols, silicone oil, epoxy, PF, UF (65 % and UFC 85), MF, alkyd, acrylic and PVAc dispersions, hydrocarbon resin, melamine | route stoichiometry; ASSUMED recipes where the product is a mixture (stated in the row) |
+| rubbers and carbon black | emulsion SBR, NBR, butyl, EPDM, polyisoprene, polyisobutylene, chloroprene, isoprene (Prins), carbon black, tyre compound | monomer shares and yield ASSUMED; carbon black by the carbon balance of an ASSUMED oil yield (tail-gas CO2); natural rubber replaced by synthetic in the tyre compound |
+| oleochemicals and surfactants | fatty alcohols, lauric acid, soap, alcohol ethoxylate, SLES, LAS, crude glycerine | refined soybean oil as the proxy of the lauric and palm oils (land-use change excluded, as in `soybean-oil-refined`); ethoxylation and sulfation by stoichiometry |
+| fermentation and sugars | starch, HFCS, sorbitol, lysine, MSG, citric acid, threonine, tryptophan, gluconic acid, xanthan, vitamin C | glucose of `glucose-corn-wet-milling`; the yield per kg of glucose and the energy ASSUMED; fermentation CO2 and biomass are biogenic and not counted |
+| cellulose derivatives, pulping by-products | cellulose acetate, nitrocellulose, CMC, methyl cellulose, tall oil, turpentine, lignosulfonate, recovered glycol | the cellulose of `kraft-pulp-1` as a proxy for dissolving pulp; the by-products of pulping and the spent glycol at cut-off (collection and processing only) |
+
+All electricity and steam figures are ASSUMED (the BREF on large volume organic chemicals was not read in this pass) and
+each row states the unit operations it stands for; no co-product credit is taken (HCl, glycerol, salts, the second
+product of a shared plant), so chlorinations and alkoxylations are high for their products.
+
+Skipped, with the reason: `natural-rubber` (a plantation crop; no open per-kg figure read, belongs with batch 8's land-use
+decisions); `vitamin-e` (the isophytol and trimethylhydroquinone chains have no open source and no Atlas intermediate);
+`vanillin` (the guaiacol or lignin routes have no Atlas feed and no open source); `rosin-gum` (pine tapping, forestry);
+`isopentane`, `cyclopentane` (no C5 cut among the Atlas products: the NGL of `natural-gas-processing-1` holds ethane and
+propane only, the naphtha has no resolved C5 fraction).
+
+Results (IPCC AR6 GWP100 from the open build installed for DE; in brackets CN, where it differs by more than 30 %), kg
+CO2e per kg: solvents and intermediates 1.0 to 2.8 (cyclohexane 1.46, DME 1.04, ETBE 2.1, MIBK 2.4, EGBE 2.7, DMC 1.3,
+chloroform 1.27, TCE 1.7, MAA 2.8, MDA 2.7); melamine 5.5; plasticisers 1.7 (DOTP) and 1.9 (DEHP); silicone oil 5.2;
+resins 0.8 (UF 65 %) to 3.6 (MF); SBR 3.4, NBR 3.5, butyl 3.2, EPDM 2.7, polyisoprene 5.2, chloroprene 3.6, carbon black
+3.2, tyre compound 2.5; starch 0.56, HFCS 1.2, sorbitol 1.3 (1.9), lysine 4.2 (6.3), MSG 3.9 (6.0), citric acid 3.1 (4.5),
+tryptophan 10.7 (16.2), vitamin C 6.9 (10.6); fatty alcohols 1.25, lauric acid 1.09, soap 0.81, LAS 1.48, SLES 1.52,
+ethoxylate 1.95; cellulose acetate 2.7, CMC 1.7, methyl cellulose 2.7; tall oil 0.17, turpentine 0.07, lignosulfonate 0.57.
+There is no open benchmark for any of these products (the Plastics Europe and Cefic eco-profiles are not read as values),
+so the comparison is with the ranking's rounded intensities, written from memory (section 3). More than a factor 2 apart:
+`polyester-polyol` (12.3 against 3.5: the adipic acid of `adipic-acid-1`, 0.82 kg per kg, carries about 15 kg CO2e per kg
+in the Atlas dataset, an open question about that process), `isoprene` (4.0 against 1.7: the on-purpose Prins route, an
+upper bound for the cracker's by-product isoprene), `turpentine` (0.07 against 1.0) and `monoethylene-glycol-recycled`
+(0.23 against 1.0) and `tall-oil-crude` (0.17 against 0.3, within 2x): by-products at cut-off carry only their processing,
+`fatty-alcohols` (1.25 against 3.0), `lauric-acid` (1.09 against 2.5), `alkyd-resin` (1.10 against 3.0), `vitamin-c` (6.9
+against 15) and the oleochemical glycerine (0.49 against 1.0): refined soybean oil without land-use change as the oil,
+`diphenyl-carbonate` (1.64 against 4.0), `acrylic-polymer-dispersion` and `polyvinyl-acetate-emulsion` (1.2 and 1.0 against
+3.0 and 2.5: counted per kg of a 50 % dispersion, so 2.5 and 2.0 per kg of solids), `carboxymethylcellulose` (1.7 against
+3.5). The activities that consume `ethylene-oxide-1` (ethylene carbonate, ethoxylate, SLES) and `vinyl-acetate-1` come out
+lower at CN than at DE, which is not the site dependence of the other activities (cause not investigated here; both Atlas
+plants export steam); it is left to those processes.
