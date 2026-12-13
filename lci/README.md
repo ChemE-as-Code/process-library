@@ -426,6 +426,7 @@ refused); the default build does not change with anything below.
     `cited-facts`; energy-allocated against the by-products coke oven gas, tar and benzole);
   - `chemicals-tier0.yaml`: Tier-0 route estimates from library products (KOH, R134a, rock salt and
     brine, liquid CO2, ferric chloride, sodium sulfite, SO3, zeolite adsorbent), the library's own work;
+  - `chemicals-feeds-c1.yaml`: Tier-0 estimates of 39 single-use chemical feeds (#309, group C1: route stoichiometry from library products with ASSUMED energy; maize, glucose, molasses, crude oil, charcoal and fluorspar as documented placeholders; a generic organic-chemical average for trace reagents), the library's own work;
   - `metals-minerals.yaml`: platinum, rhodium, cobalt oxide and molybdenum trioxide (Nuss and
     Eckelman 2014, CC BY 4.0, climate change only), steel sections (iron-steel-1 plus hot rolling),
     stainless steel 18/8 (a stoichiometric estimate), crushed limestone (one quarry) and concrete
