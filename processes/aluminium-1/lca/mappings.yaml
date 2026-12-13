@@ -20,3 +20,17 @@ exchanges:
   "feed:POWER": {use: electricity-high-voltage, source: "the potline's transformer-rectifiers take power above 24 kV (D-008); the grid of the site country is a placeholder for a smelter's contracted supply (D-010)"}
   "feed:FUEL": {use: heat-natural-gas, source: "the gas-fired holding furnaces, counted as fired heat in kWh, as hda-1 counts its feed heater; the background heat activity carries the combustion emissions (D-009)"}
   "product:DROSS": {use: aluminium-recycling, source: "dross with about 50 % metallic aluminium to the secondary aluminium industry (SRC-1 4.2.3.4.2): cut-off at the point of recycling, no credit, as the shared aluminium-recycling decision (process-library#52) treats aluminium scrap (D-010)"}
+  # Wave 8A (ADR 0055, #309): the dataset states no particle size (and mostly no compartment); each dust key names
+  # the elementary-flow entry of lci/mappings.yaml biosphere that splits it by a cited AP-42 size distribution.
+  "emission:Al2O3":
+    biosphere: "dust.aluminium-prebake-potline"
+    source: "alumina dust of the potline to air: the uncaptured pot fumes through the roof (S19) and the stack after the dry scrubber and fabric filter (S15), 0.34 and 0.38 kg per t of tapped metal (D-007, D-010); the dataset states no compartment or particle size."
+  "emission:AlF3":
+    biosphere: "dust.aluminium-prebake-potline"
+    source: "particulate fluoride as AlF3 of the potline to air, roof S19 and stack S15 (D-007, D-010); counted as particulate matter by size, the fluoride is not counted apart (biosphere3's 'Fluoride' is to water and soil only)."
+  "emission:Na2O":
+    biosphere: "dust.aluminium-prebake-potline"
+    source: "the soda of the alumina dust at the stack S15 (D-007, D-010), part of the dust."
+  "emission:Na3AlF6":
+    biosphere: "dust.aluminium-prebake-potline"
+    source: "particulate fluoride as cryolite of the potline to air, roof S19 and stack S15 (D-007, D-010); as AlF3."

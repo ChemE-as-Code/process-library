@@ -306,6 +306,7 @@ EXCHANGE_COLUMNS = (
     "comment",
     "atlas key",
     "atlas flow uuid",
+    "atlas split",
     "atlas pedigree",
     "atlas carrier",
     "atlas location rule",
@@ -511,6 +512,9 @@ def load_mappings(path: Path) -> dict:
                 "credits belong in substitution.proxies, never in the cut-off build"
             )
     for fid, entry in data["biosphere"].items():
+        problem = _biosphere_entry_problem(entry)
+        if problem:
+            raise BuildError(f"{path}: biosphere.{fid}: {problem} (ADR 0055)")
         compartment, cas, _ = _biosphere_key(fid)
         if cas is None:
             continue
@@ -959,6 +963,65 @@ def _unestimated(exchange: dict) -> bool:
 #: A receiving compartment as core's ``Elementary`` states it, by the first biosphere3 category
 #: of its flows (ADR 0053).
 COMPARTMENT_CATEGORY = {"air": "air", "water": "water", "soil": "soil", "resource": "natural resource"}
+#: ADR 0055: a receiving sub-compartment as core's ``Elementary`` states it, by its biosphere3
+#: second category (as core's ``elementary.BIOSPHERE3_CATEGORIES``); ``unspecified`` has none
+SUBCOMPARTMENT_CATEGORY = {
+    ("air", "urban-close-to-ground"): "urban air close to ground",
+    ("air", "non-urban-high-stack"): "non-urban air or from high stacks",
+    ("air", "lower-stratosphere"): "lower stratosphere + upper troposphere",
+    ("water", "fresh-surface"): "surface water",
+    ("water", "ground"): "ground-",
+    ("water", "sea"): "ocean",
+    ("soil", "agricultural"): "agricultural",
+    ("soil", "industrial"): "industrial",
+}
+#: ADR 0055: how far the factors of a size split (``basis: size``) may sum from 1 kg per kg
+SPLIT_TOLERANCE = 1e-6
+#: ADR 0055: what a ``biosphere:`` entry that scales or splits an exchange says it counts
+ENTRY_BASIS = {
+    "size": "particle size split",
+    "reaction": "as the products it forms in air",
+    "element": "by the mass of the element or ion",
+}
+
+
+def _entry_flows(entry: dict) -> list[tuple[dict, float, dict]]:
+    """The flows of a ``biosphere:`` entry with their factor (kg of the flow per kg of the
+    exchange) and sub-compartment variants: ``flow`` first (``factor``, default 1), then each
+    item of ``with`` (ADR 0055)."""
+    first = (entry["flow"], float(entry.get("factor", 1.0)), dict(entry.get("subcompartments") or {}))
+    return [first] + [(item["flow"], float(item["factor"]), dict(item.get("subcompartments") or {})) for item in entry.get("with") or []]
+
+
+def _biosphere_entry_problem(entry: dict) -> str | None:
+    """What is wrong with a ``biosphere:`` entry's flows (ADR 0055), or None: every flow is to the
+    same compartment; an entry that scales (``factor``) or splits (``with``) states its ``basis``;
+    a size split sums to 1 kg per kg; an element basis names one flow at a factor below 1; a
+    flow with sub-compartment variants is the compartment's unspecified flow, and each variant is a
+    sub-compartment of that compartment."""
+    flows = _entry_flows(entry)
+    compartments = {flow["categories"][0] for flow, _, _ in flows}
+    if len(compartments) > 1:
+        return f"its flows are to {', '.join(sorted(compartments))}: an entry is to one compartment"
+    basis = entry.get("basis")
+    scales = len(flows) > 1 or flows[0][1] != 1.0
+    if scales and basis is None:
+        return "it scales or splits the exchange (factor, with) without a basis (size, reaction, element)"
+    if basis is not None and not scales:
+        return f"basis {basis} on one flow at factor 1: the entry neither scales nor splits"
+    if basis == "size" and abs(sum(f for _, f, _ in flows) - 1.0) > SPLIT_TOLERANCE:
+        return f"a size split whose factors sum to {sum(f for _, f, _ in flows):.6g}, not 1"
+    if basis == "element" and (len(flows) > 1 or flows[0][1] >= 1.0):
+        return "basis element counts one element or ion of the species: one flow, at a factor below 1"
+    category = next(iter(compartments))
+    compartment = next((c for c, cat in COMPARTMENT_CATEGORY.items() if cat == category), None)
+    for flow, _, subcompartments in flows:
+        if subcompartments and len(flow["categories"]) != 1:
+            return f"{flow['name']} ({'::'.join(flow['categories'])}) has sub-compartment variants but is not the unspecified flow"
+        wrong = sorted(s for s in subcompartments if (compartment, s) not in SUBCOMPARTMENT_CATEGORY)
+        if wrong:
+            return f"{flow['name']}: {', '.join(wrong)} is not a sub-compartment of {compartment}"
+    return None
 
 
 def _stated_compartment(exchange: dict) -> str | None:
@@ -1897,9 +1960,28 @@ class Linker:
                 f"{where}: lci/mappings.yaml biosphere.{key} is a flow to {entry['flow']['categories'][0]}, but the exchange states compartment {compartment} (link.elementary): "
                 "name an entry of that compartment (ADR 0053)"
             )
-        found = {"name": entry["flow"]["name"], "categories": list(entry["flow"]["categories"]), "unit": BW_UNITS[unit], "amount factor": 1.0}
-        if entry["flow"].get("uuid"):
-            found["atlas flow uuid"] = entry["flow"]["uuid"]
+        flows = _entry_flows(entry)
+        basis = entry.get("basis")
+        if basis and unit != "kg":
+            raise BuildError(f"{where}: lci/mappings.yaml biosphere.{key} scales or splits the exchange by mass (basis {basis}), but the exchange is in {unit} (ADR 0055)")
+        # ADR 0055: the flow of the sub-compartment the dataset states, where the entry lists it; else the entry's own
+        subcompartment = (link.get("elementary") or {}).get("subcompartment")
+        parts = []
+        for flow, factor, variants in flows:
+            part = {"name": flow["name"], "categories": list(flow["categories"]), "unit": BW_UNITS[unit], "amount factor": factor}
+            uuid = flow.get("uuid")
+            if compartment and subcompartment in variants:
+                part["categories"] = [flow["categories"][0], SUBCOMPARTMENT_CATEGORY[(compartment, subcompartment)]]
+                uuid = variants[subcompartment]
+            if uuid:
+                part["atlas flow uuid"] = uuid
+            if basis:
+                how = f"{ENTRY_BASIS[basis]}: {' '.join(entry['reaction'].split())}" if basis == "reaction" else ENTRY_BASIS[basis]
+                part["atlas split"] = f"{factor:.6g} kg per kg of {component} (biosphere.{key}, {how}; ADR 0055)"
+            parts.append(part)
+        found = parts[0]
+        if len(parts) > 1:
+            found["_more"] = parts[1:]  # build_activities exports one exchange per further flow
         return found
 
     def _own(self, row: dict) -> dict:
@@ -2771,6 +2853,8 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
                     if entry not in excluded_log:
                         excluded_log.append(entry)
                     continue
+                # ADR 0055: the further flows of an entry that splits the exchange, exported beside it below
+                more = target.pop("_more", [])
                 # a biosphere flow's list unit, or an override's content (ADR 0043): kg of the linked product per kg counted
                 unallocated = float(exchange["amount"]) * target.pop("amount factor", 1.0)
                 amount = _number(unallocated * per_unit)
@@ -2864,6 +2948,15 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
                 if exchange.get("title"):
                     entry["comment"] = exchange["title"]
                 exchanges.append(entry)
+                for part in more:
+                    # ADR 0055: one exchange per further flow of the split, with the same key, pedigree and spread
+                    part_unallocated = float(exchange["amount"]) * part.pop("amount factor")
+                    part_amount = _number(part_unallocated * per_unit)
+                    extra = {k: v for k, v in entry.items() if k not in ("uncertainty type", "loc", "scale", "negative", "atlas flow uuid")}
+                    extra.update(part)
+                    extra.update({"amount": part_amount, "_unallocated": _number(part_unallocated), "categories": "::".join(part["categories"])})
+                    extra.update(_uncertainty(scored, part_amount))
+                    exchanges.append(extra)
             comment = _comment(process, dataset, row, skipped, excluded, model, commit, version, unlinked, estimated)
             metadata = {
                 "code": row["code"],
@@ -3377,6 +3470,10 @@ def _market_activity(linker: Linker, market: mk.Market, row: dict, suppliers: li
         elif component in linker.mappings["biosphere"]:
             if row["unit"] != "kilogram":
                 report.error(where, f"loss {loss['kind']} released as {component}: the product is counted in {row['unit']}, a release needs kilogram")
+                failed = True
+                continue
+            if len(_entry_flows(linker.mappings["biosphere"][component])) > 1 or "basis" in linker.mappings["biosphere"][component]:
+                report.error(where, f"loss {loss['kind']} released as {component}, an entry that scales or splits a release (ADR 0055): a market's loss names an entry of one flow at 1 kg per kg")
                 failed = True
                 continue
             flow = linker.mappings["biosphere"][component]["flow"]

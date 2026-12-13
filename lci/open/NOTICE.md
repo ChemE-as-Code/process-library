@@ -113,3 +113,15 @@ kg) of: Poore J, Nemecek T (2018), Reducing food's environmental impacts through
 (https://ourworldindata.org/grapher/ghg-per-kg-poore, retrieved 2026-12-13). A cited single fact in our own form;
 no table or figure is copied. Used under the library's rule for single cited facts (CLAUDE.md, "Facts and numbers may be
 used, in our own form, with the source"); unlike Nuss and Eckelman, not a source the maintainer has decided on separately.
+
+## US EPA AP-42
+
+The particle size splits of `lci/mappings.yaml` `biosphere:` (the `dust.*` entries, block "Wave 8A",
+ADR 0055) and the PM2.5 overrides of ethylene-1, power-generation-1 and refinery-distillation-1 use single
+figures (cumulative mass percentages at 2.5, 6 and 10 um, collection efficiencies by size range, and the
+statement that particulate matter of gas firing is below 1 um) of US Environmental Protection Agency,
+AP-42, Compilation of Air Pollutant Emission Factors, 5th ed., Vol. I: sections 1.4, 3.1, 8.2, 8.3, 10.2,
+11.17, 12.1, 12.4 and 12.5, and Appendices B.1 and B.2 (https://gaftp.epa.gov/ap42/). A work of the US
+Government, in the public domain in the United States. Changes: the distributions are carried through the
+control device by Appendix B.2's method and normalised to the three biosphere3 size classes; each entry's
+`source` names the table and gives the arithmetic. No table is copied.

@@ -176,6 +176,9 @@ def _exchange(entry: dict, source: dict | None, db_name: str, codes: dict[tuple,
             "compartment": [c for c in str(entry.get("categories") or "").split("::") if c],
             "database": entry.get("database"),
         }
+        if entry.get("atlas split"):
+            # ADR 0055: one of the flows an entry splits the exchange into, or a species counted as another
+            out["flow"]["split"] = entry["atlas split"]
     elif entry.get("database") == db_name:
         out["atlas"] = {
             "code": entry.get("atlas code") or codes.get(_identity(entry)),
