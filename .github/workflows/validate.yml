@@ -19,7 +19,13 @@ concurrency:
 permissions:
   contents: read
 
-# core v1.17.0 0168cdd (the v1.17.0 release, 2026-12-11): the design basis states the share of a
+# core main b20bbcc (2026-12-13, after the v1.17.0 release; its version still reads 1.17.0, core
+# #533 and #534): exported steam's exergy for allocation at the mean temperature of raising it
+# (ADR 0105), DWSIM units from the flowsheet, feed/effluent exchangers, a reactor's whole
+# effluent on its one outlet and user-defined compounds (ADR 0106), compressor/pump shaft power
+# and adiabatic mixer temperatures in propagate, tiny real numbers kept in LCA records (#446);
+# LCA run manifests, datasets and scenario records rewritten (on linux/amd64).
+# Earlier: core v1.17.0 0168cdd (the v1.17.0 release, 2026-12-11): the design basis states the share of a
 # stream's flow a line carries (line_flow_shares, ADR 0101; lng-terminal-1 uses it), splitter
 # fractions as quantities (ADR 0100), LCA records rounded to 10 significant digits so they match
 # across platforms, the published AR6 SF6 values; LCA run manifests and scenario records rewritten
@@ -108,11 +114,11 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
-      # core v1.17.0, pinned by commit (tests/test_workflows.py), with the props extra: the
-      # consistency rules that screen a stream's phase and density (cheme.line-velocity and the
-      # line_flow_shares check, ADR 0098/0101) find nothing without it. Every plant's LCA files
-      # check current with and without it (linux/amd64, 2026-12-11).
-      - run: uv tool install "cheme-as-code[props] @ git+https://github.com/ChemE-as-Code/core.git@0168cddcb93e601394ea7411c400abf8fee0a146"
+      # core b20bbcc (1.17.0 and main to #534), pinned by commit (tests/test_workflows.py), with
+      # the props extra: the consistency rules that screen a stream's phase and density
+      # (cheme.line-velocity and the line_flow_shares check, ADR 0098/0101) find nothing without
+      # it. Every plant's LCA files check current with it (linux/amd64, 2026-12-13).
+      - run: uv tool install "cheme-as-code[props] @ git+https://github.com/ChemE-as-Code/core.git@b20bbccdba024e847b2f903ddc02fb7f1d056707"
       - if: matrix.part == 'all' || matrix.part == 'validate'
         run: cheme fmt --check
       - if: matrix.part == 'all' || matrix.part == 'validate'
@@ -186,8 +192,8 @@ jobs:
     # ADR 0046).
     timeout-minutes: 30
     env:
-      # core v1.17.0 (the same commit as every job)
-      CORE: "cheme-as-code[units] @ git+https://github.com/ChemE-as-Code/core.git@0168cddcb93e601394ea7411c400abf8fee0a146"
+      # core b20bbcc (the same commit as every job)
+      CORE: "cheme-as-code[units] @ git+https://github.com/ChemE-as-Code/core.git@b20bbccdba024e847b2f903ddc02fb7f1d056707"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         # Full history here only: the catalog records each process folder's last commit
@@ -241,8 +247,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
-      # core v1.17.0 (the same commit as every job, tests/test_workflows.py)
-      CORE: "cheme-as-code[units,props,png] @ git+https://github.com/ChemE-as-Code/core.git@0168cddcb93e601394ea7411c400abf8fee0a146"
+      # core b20bbcc (the same commit as every job, tests/test_workflows.py)
+      CORE: "cheme-as-code[units,props,png] @ git+https://github.com/ChemE-as-Code/core.git@b20bbccdba024e847b2f903ddc02fb7f1d056707"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -272,9 +278,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
-      # core v1.17.0 with the property extras the balance scripts import (thermo,
+      # core b20bbcc with the property extras the balance scripts import (thermo,
       # CoolProp, scipy through thermo, Cantera); the same commit as the validate job
-      - run: uv tool install --python 3.12 "cheme-as-code[props,units,cantera] @ git+https://github.com/ChemE-as-Code/core.git@0168cddcb93e601394ea7411c400abf8fee0a146"
+      - run: uv tool install --python 3.12 "cheme-as-code[props,units,cantera] @ git+https://github.com/ChemE-as-Code/core.git@b20bbccdba024e847b2f903ddc02fb7f1d056707"
       - name: balance scripts reproduce the flowsheet
         env:
           FULL: ${{ needs.discover.outputs.full }}
