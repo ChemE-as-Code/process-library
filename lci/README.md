@@ -403,11 +403,13 @@ refused); the default build does not change with anything below.
   - `fuels-waste.yaml`: natural gas supply per m3 (`GLO`, the fallback of every site; per-country
     supply is a later step), heat from a natural gas furnace, lubricating oil (a fuel-supply figure
     used as a proxy of production) and inert landfill (DESNZ 2026);
+  - `coke.yaml`: metallurgical coke per MJ (coking coal supply, DESNZ 2026, OGL v3.0, and oven
+    underfiring, energy-allocated against the by-products, ASSUMED);
   - `chemicals-tier0.yaml`: Tier-0 route estimates from library products (KOH, R134a, rock salt and
-    brine, liquid CO2, ferric chloride, sodium sulfite, SO3), the library's own work;
+    brine, liquid CO2, ferric chloride, sodium sulfite, SO3, zeolite adsorbent), the library's own work;
   - `metals-minerals.yaml`: steel sections (iron-steel-1 plus hot rolling), crushed limestone (one
     quarry, CC BY 4.0) and concrete per m3 (cement-clinker-1, a stated mix design).
-  Without an open target (gaps of the open variant): coke, stainless steel, adsorbent, platinum,
+  Without an open target (gaps of the open variant): stainless steel, platinum,
   rhodium, cobalt oxide and molybdenum trioxide (#1756, #1757, #970).
 - **Site location.** Several activities may share an id, one per location, when an entry with
   `location: site` names it (electricity, natural gas); they are coded `open:<id>:<location>`,

@@ -1,0 +1,68 @@
+# Open background activity for metallurgical coke per MJ (ADR 0052, open background tracker #1755;
+# the Atlas issue #970 is a coke oven process, which does not exist yet). A Tier-0 estimate written by
+# hand: coking coal and its supply chain, the oven's underfiring and an energy allocation. Source of
+# the supply chain: UK Government GHG Conversion Factors for Company Reporting 2026 (DESNZ and DEFRA),
+# Open Government Licence v3.0, flat file sheet "Factors by Category". Numbers are used as facts in
+# our own form; no table is copied. Every figure is climate change only.
+schema: cheme-as-code/lci-open-background/v1
+activities:
+- id: coke-oven-coke
+  name: "coke, metallurgical, from coking coal in a by-product coke oven, per MJ net calorific value (open Tier-0 estimate)"
+  reference_product: "coke"
+  unit: megajoule
+  location: GLO
+  emissions:
+  - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+    amount: 0.018944
+    source: >-
+      Supply chain of the coking coal, well-to-tank: DESNZ 2026 "WTT- fuels", Solid fuels, Coking coal,
+      tonnes: 497.73658 kg CO2e per tonne (id 11_102_1028_15_1), a CO2e figure that DESNZ does not split
+      by gas, carried as fossil CO2 (climate change only). Coal per kg coke 1 / 0.77 = 1.298701 kg (coke
+      yield 0.77 kg per kg coal, ASSUMED, within 0.75 to 0.78); 1.298701 x 0.49774 = 0.64641 kg CO2e per
+      kg coke; times the energy allocation share of coke 0.82643 (below) = 0.53422; divided by the coke's
+      net calorific value 28.2 MJ/kg = 0.018944 kg CO2e per MJ.
+  - flow: {uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e, name: "Carbon dioxide, fossil", categories: [air], unit: kilogram}
+    amount: 0.003253
+    source: >-
+      Oven underfiring: ASSUMED 2.5 MJ of coke oven gas burnt per kg coke to heat the oven (a plant
+      figure not read from a document here), at 44.4 kg CO2 per GJ (IPCC 2006 Guidelines, Vol 2 Chapter
+      1, Table 1.4, coke oven gas, the CO2 default): 2.5 x 0.0444 = 0.111 kg CO2 per kg coke; times the
+      allocation share 0.82643 = 0.091735; divided by 28.2 MJ/kg = 0.003253 kg per MJ. Charging, pushing,
+      quenching, the flare and the plant's electricity and water are not counted.
+  data_quality:
+    status: screening
+    sources:
+    - citation: "DESNZ and DEFRA, UK Government GHG Conversion Factors for Company Reporting 2026, flat file (revised, 2026-07-31), sheet Factors by Category, WTT- fuels, Solid fuels, Coking coal, tonnes, id 11_102_1028_15_1"
+      licence: OGL-UK-3.0
+      terms: "Contains public sector information licensed under the Open Government Licence v3.0 (DESNZ and DEFRA, UK Government GHG Conversion Factors 2026)."
+      url: "https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026"
+    - citation: "IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Volume 2 Energy, Chapter 1: Table 1.2 (net calorific values: coking coal and coke oven coke 28.2 GJ/t) and Table 1.4 (CO2 emission factor of coke oven gas, 44.4 kg/GJ)"
+      licence: cited-facts
+      terms: "IPCC report; only three single default values are used, each with its table cited; no table is copied."
+      url: "https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol2.html"
+    - citation: "Library estimate: coke yield, oven heating demand and the energy allocation are stated assumptions of this activity"
+      licence: own-work
+      terms: "Computed by this library from stated assumptions; published under the library's CC BY 4.0 (ADR 0052)."
+    reference_year: 2026
+    geography: "Great Britain for the coal supply chain (the UK average, used as a proxy for any country); a screening estimate elsewhere (GLO)"
+    notes: >-
+      Per kg of coke, on the net calorific value: coal in 1 / 0.77 = 1.29870 kg x 28.2 MJ/kg = 36.623 MJ
+      (ASSUMED yield 0.77, same net calorific value as the coke); coke out 28.2 MJ; oven underfiring
+      2.5 MJ (ASSUMED); the rest, 36.623 - 28.2 - 2.5 = 5.923 MJ, leaves as coke oven gas, tar and
+      benzole (and losses, not separated). The energy balance closes by construction. Co-products: the
+      burden of coal supply and oven heating is allocated by energy between the coke (28.2 MJ) and these
+      by-products (5.923 MJ): coke's share 28.2 / 34.123 = 0.82643 (ASSUMED; no co-product credit and
+      no mass allocation). The combustion of the coke itself is emitted by its user, as are the
+      by-products leaving the oven. Not counted: coal mine methane beyond what DESNZ's well-to-tank
+      carries, infrastructure, transport of coal beyond DESNZ's figure, plant electricity. The result
+      is climate change only. The oven's own CO2 is the least certain part: real batteries also emit
+      from charging, leaks and the flare, so it may be low. The IPCC net calorific value 28.2 MJ/kg
+      differs by 3 % from the 29.11 MJ/kg of the coke-kg unit proxy (lci/mappings.yaml), whose
+      conversion into MJ is kept.
+  source: >-
+    Metallurgical coke per MJ net calorific value from a by-product coke oven (Tier-0 estimate, ASSUMED
+    throughout where stated): the supply chain of 1.2987 kg coking coal per kg coke (DESNZ 2026,
+    well-to-tank, OGL v3.0) and the CO2 of the oven's underfiring on coke oven gas (IPCC 2006), both
+    shared with the by-product gas, tar and benzole by energy (coke's share 0.82643). The coal's
+    combustion carbon that stays in the coke or leaves in the by-products is emitted by their users.
+    Infrastructure is not counted.
