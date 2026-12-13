@@ -211,3 +211,36 @@ def test_no_activity_of_the_open_files_has_a_negative_or_absurd_climate_result(g
     for (open_id, location), _ in _load_open().items():
         score = _score(open_id, location)
         assert 0.0 <= score <= 35100.0 * 1.001, f"{open_id}:{location} {score}"
+
+
+# --- #1811 batch 1: standalone screening products (ADR 0063) -------------------------------------
+CH4_GWP, N2O_GWP = 29.8, 273.0
+
+
+def test_batch_1811_1_fuel_water_and_kiln_activities_by_hand(gwp) -> None:
+    """Single-figure supply chains (DESNZ 2026) and the kilns (IPCC 2006 Table 2.3 per MJ of fuel plus the fuel's chain)."""
+    for open_id, figure in (("gasoline-supply", 0.81594), ("wood-pellets-supply", 0.177), ("fuelwood-supply", 0.05214),
+                            ("biogas-supply", 0.10286), ("biomethane-supply", 0.77405), ("sustainable-aviation-fuel-supply", 0.67052),
+                            ("water-tap", 0.1913)):
+        assert _score(open_id, "GLO") == pytest.approx(figure, rel=1e-9), open_id
+    assert _score("bitumen-supply", "GLO") == pytest.approx(_score("fuel-oil-supply", "GLO"), rel=1e-9)
+    coal = 0.0946 + 1e-5 * CH4_GWP + 1.5e-6 * N2O_GWP + 0.0387597 * _score("hard-coal", "GLO")
+    assert _score("heat-coal-kiln", "GLO") == pytest.approx(coal, rel=1e-9)
+    gas = 0.0561 + 1e-6 * CH4_GWP + 1e-7 * N2O_GWP + 0.027689 * _score("natural-gas-supply", SITE)
+    assert _score("heat-natural-gas-kiln", "GLO") == pytest.approx(gas, rel=1e-9)
+    grid = _score("electricity-mv", SITE)
+    assert _score("water-desalinated-ro", "GLO") == pytest.approx(4.0 * grid, rel=1e-9)
+    assert _score("water-groundwater-pumped", "GLO") == pytest.approx(0.227006 * grid, rel=1e-9)
+    assert _score("heat-heat-pump", "GLO") == pytest.approx(0.106838 * _score("electricity-lv", SITE), rel=1e-9)
+
+
+def test_batch_1811_1_steam_per_kg_and_the_chp_pair(gwp) -> None:
+    """Steam per kg is the site steam market times the enthalpy above make-up water; the CHP's two
+    products by exergy add up to the whole plant (fuel chain and combustion) per kWh of electricity."""
+    market = _score("heat-from-steam", SITE)
+    assert _score("steam-low-pressure", "GLO") == pytest.approx(2.680309 * market, rel=1e-9)
+    assert _score("steam-high-pressure", "GLO") == pytest.approx(2.737246 * market, rel=1e-9)
+    plant = 10.285714e-6 * (56100 + 1 * CH4_GWP + 0.1 * N2O_GWP) + 0.284797 * _score("natural-gas-supply", SITE)
+    pair = _score("electricity-chp-gas", "GLO") + 4.628571 * _score("heat-district-chp", "GLO")
+    assert pair == pytest.approx(plant, rel=1e-4)
+    assert _score("electricity-chp-gas", "GLO") / plant == pytest.approx(0.812923, rel=1e-4)  # exergy share, ADR 0056

@@ -89,6 +89,19 @@ technosphere:
       Grid supply at high voltage (ecoinvent: above 24 kV), for a design that states a supply above
       24 kV (an exchanges override names it). The reference product is the crosswalk name of the
       registry grade electricity/high-voltage. The country is the site's.
+  electricity-low-voltage:
+    activity: {name: "market for electricity, low voltage", reference_product: "electricity, low voltage", unit: kilowatt hour, location: site}
+    open:
+      activity: electricity-lv
+      fallback: GLO
+      source: >-
+        The open profile (ADR 0052): grid electricity at low voltage of the site's country, the total
+        transmission and distribution loss (the same per kWh as medium voltage until a sourced split
+        exists), lci/open/electricity.yaml (#1811); a country without a version takes GLO (the world mix).
+    source: >-
+      Grid supply at low voltage (ecoinvent: below 1 kV), for a consumer on the distribution grid
+      (buildings, heat pumps, small users) and the open screening activities that state it (#1811).
+      The country is the site's.
   electricity-wind-onshore:
     activity: {name: "electricity production, wind, 1-3MW turbine, onshore", reference_product: "electricity, high voltage", unit: kilowatt hour, location: site}
     open:

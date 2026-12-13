@@ -1027,6 +1027,47 @@ def test_open_variant_links_every_input_inside_its_own_database(library: Path, t
     assert index["background"] == "open" and f"{GRID}:GLO" in index["open_activities"]
 
 
+STANDALONE = {
+    "id": "heat-standalone", "name": "heat, electric resistance, per kWh (fixture standalone open activity)", "reference_product": "heat, electric",
+    "unit": "kilowatt hour", "location": "GLO", "inputs": [{"use": "electricity", "amount": 1.02, "source": "fixture: synthetic heater"}],
+    "data_quality": {"status": "screening", "sources": [{"citation": "fixture, synthetic", "licence": "CC0-1.0"}], "reference_year": 2024, "geography": "fixture: world"},
+    "source": "fixture: a product no Atlas process consumes",
+}
+
+
+def test_a_standalone_open_activity_is_exported_and_one_with_a_gap_fails_the_build(library: Path, tmp_path: Path) -> None:
+    """ADR 0063: an activity of lci/open that no exchange reaches (a #1811 screening product) is in the
+    open database, its inputs linked as any other; with an input without an open target it cannot be
+    published (an error), unless an entry names it (then it is left out with an advisory)."""
+    _open_library(library)
+    _edit_yaml(library / "lci" / "open" / "fixture.yaml", lambda o: o["activities"].append(dict(STANDALONE)))
+    report = _build_open(library, tmp_path / "out")
+    assert report.errors == [] and report.open_gaps == 0
+    found = _activities(tmp_path / "out" / "lci" / f"{OPEN}.xlsx")
+    heat = found["open:heat-standalone"]
+    power = next(e for e in heat["exchanges"] if e["type"] == "technosphere")
+    assert (power["atlas code"], power["amount"]) == (f"{GRID}:DE", 1.02)
+    package = _json(tmp_path / "out" / "lci" / "datapackage.json")
+    assert "open:heat-standalone" in {a["code"] for a in package["background"]["open_activities"]}
+    # the default build does not export it
+    assert _build(library, tmp_path / "default").errors == []
+    assert "open:heat-standalone" not in _activities(tmp_path / "default" / "lci" / f"{DB}.xlsx")
+    # an input without an open target: an error for a standalone activity
+    _edit_yaml(library / "lci" / "mappings.yaml", lambda m: m["technosphere"].update(lorry={
+        "activity": {"name": "transport, freight, lorry", "reference_product": "transport, freight, lorry", "unit": "ton kilometer", "location": "RER"}, "source": "fixture"}))
+    _edit_yaml(library / "lci" / "open" / "fixture.yaml", lambda o: o["activities"][-1]["inputs"].append({"use": "lorry", "amount": 0.1, "source": "fixture: delivery"}))
+    report = _build_open(library, tmp_path / "gap")
+    assert any("heat-standalone: a standalone open activity has an input without an open target" in e and "lorry" in e for e in report.errors), report.errors
+    # named by an entry: left out with an advisory, the build does not fail
+    _edit_yaml(library / "lci" / "mappings.yaml", lambda m: m["technosphere"].update({"heat-electric": {
+        "activity": {"name": "heat, electric", "reference_product": "heat, electric", "unit": "kilowatt hour", "location": "GLO"},
+        "open": {"activity": "heat-standalone", "source": "fixture"}, "source": "fixture"}}))
+    report = _build_open(library, tmp_path / "named")
+    assert report.errors == [], report.errors
+    assert any("heat-standalone" in a and "not exported" in a for a in report.advisories), report.advisories
+    assert "open:heat-standalone" not in _activities(tmp_path / "named" / "lci" / f"{OPEN}.xlsx")
+
+
 def test_open_variant_links_an_entry_only_to_its_explicit_target(library: Path, tmp_path: Path, capsys) -> None:
     """An entry without `open:` is a gap with link open, even when an Atlas process makes the
     product: prefer_atlas's automatic pick (here market:hydrogen:GLO) is never the open link."""

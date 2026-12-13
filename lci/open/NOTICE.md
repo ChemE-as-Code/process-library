@@ -1,6 +1,6 @@
 # Third-party data in lci/open
 
-`lorry.yaml`, `fuels-waste.yaml`, `coke.yaml`, `freight-sea.yaml`, `steel-feeds.yaml`, `chemicals-feeds-c2.yaml` (supply chains of butane, propane, petroleum coke and wood chips; landfill of char; anaerobic digestion), the bauxite shipping of `metals-minerals.yaml` and the limestone diesel of `metals-minerals.yaml` use numbers from the UK Government GHG Conversion Factors for Company Reporting 2026
+`lorry.yaml`, `fuels-waste.yaml`, `coke.yaml`, `freight-sea.yaml`, `steel-feeds.yaml`, `chemicals-feeds-c2.yaml` (supply chains of butane, propane, petroleum coke and wood chips; landfill of char; anaerobic digestion), the bauxite shipping of `metals-minerals.yaml` the limestone diesel of `metals-minerals.yaml`, and `fuels-supply.yaml`, `water.yaml` (tap water), `heat.yaml` (the gas cubic metre and the district-heat loss) and the biogas upstream of `electricity.yaml` (#1811) use numbers from the UK Government GHG Conversion Factors for Company Reporting 2026
 (Department for Energy Security and Net Zero and Department for Environment, Food and Rural Affairs):
 https://www.gov.uk/government/publications/greenhouse-gas-reporting-conversion-factors-2026
 
@@ -57,6 +57,23 @@ The oil-fired generation efficiency of `electricity.yaml` uses one figure (petro
 kWh) of US Energy Information Administration, Electric Power Annual, Table 8.1
 (https://www.eia.gov/electricity/annual/html/epa_08_01.html), public domain. Changes: converted to an
 efficiency and to the net calorific basis.
+
+The gas-turbine and gas-engine efficiencies of `electricity.yaml` (#1811) use two figures (natural gas, 2024:
+gas turbine 10,999 and internal combustion 8,924 Btu per kWh) of US EIA, Electric Power Annual, Table 8.2
+(https://www.eia.gov/electricity/annual/html/epa_08_02.html), public domain. Changes as above.
+
+## Desalination (#1811)
+
+`water.yaml` uses one range of each of:
+
+- Schunke AJ, Hernandez Herrera GA, Padhye L, Berry T-A (2020), Energy Recovery in SWRO Desalination:
+  Current Status and New Possibilities. Frontiers in Sustainable Cities 2:9.
+  https://doi.org/10.3389/frsc.2020.00009, licensed under CC BY 4.0. Changes: the middle of the range of
+  seawater reverse osmosis (3.5 to 4.5 kWh per m3) is taken.
+- Thabit Q, Nassour A, Nelles M (2022), Water Desalination Using the Once-through Multi-Stage Flash Concept:
+  Design and Modeling. Materials 15(17): 6131. https://doi.org/10.3390/ma15176131, licensed under CC BY 4.0.
+  Changes: the middles of the thermal (80 to 120 kWh) and electrical (1.5 to 4 kWh) energy per m3 are taken,
+  the heat converted to MJ.
 
 ## Lian et al. 2025
 
