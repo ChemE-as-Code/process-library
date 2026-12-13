@@ -194,6 +194,12 @@ them); electricity and cooling water by their shared entries; the purge and the 
 `incineration-c60` and `thermal-oxidation-c60` (60 wt% carbon). The initiator and the mercaptan
 carry no composition, so the element balance of the dataset is not assessable for them (info only).
 
+**Amendment (2026-12-13).** acrylate-esters-1 joined the library in the same pull request, and its
+methyl case makes methyl acrylate (99.995 wt% with 15 ppm MEHQ) from acrylic-acid-1 and
+methanol-1 with the losses, heat and power of a real train. The methyl acrylate now links to that
+case's dataset (`lca/mappings.yaml`, kg for kg) instead of the stoichiometric estimate proxy, which
+was removed from `lci/mappings.yaml` as pmma-1 was its only user.
+
 ## D-012 DWSIM model of the monomer recovery (2026-12-13)
 
 **Decided.** `process/simulation.yaml`: DWSIM 9.0.5 with Peng-Robinson solves the vacuum booster

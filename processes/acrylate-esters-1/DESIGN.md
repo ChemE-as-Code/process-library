@@ -66,6 +66,10 @@ Reason: a concept model without trace components of the feeds; their effect on t
 than the proxies' uncertainty.
 Rejected: waiting for a library n-butanol process (the brief says not to).
 Assumptions: purities ASSUMED 100 %.
+Amendment (2026-12-13): oxo-butanols-1 joined the library in the same pull request, so feed:ALCB
+now links to its n-butanol (product:NBOL, 99.3 wt%, lca/mappings.yaml) instead of the shared
+n-butanol entry, as the other alcohols link to their library producers. The 0.3 wt% isobutanol
+and 0.4 wt% heavies of that product are neglected like the other feeds' traces.
 
 ## D-004 Reaction conditions and the bed (2026-12-13)
 Decision: one fixed-bed reactor R-101, isothermal at 353 K and 300 kPa(a), liquid phase. The
@@ -173,7 +177,7 @@ Assumptions: reflux ratios, top temperatures, the lumped power ASSUMED.
 Decision: a cradle-to-gate LCI per kg of ester (lca/lca.yaml, case `butyl`; the other cases by
 `--case`). Foreground: the case's feeds, the utilities and the two wastes of the flowsheet.
 Background by lca/mappings.yaml: the acid to acrylic-acid-1, methanol to methanol-1, ethanol to
-ethanol-1, 2-ethylhexanol to 2-ethylhexanol-1, n-butanol to the shared n-butanol entry, MEHQ to
+ethanol-1, 2-ethylhexanol to 2-ethylhexanol-1, n-butanol to oxo-butanols-1 (amended 2026-12-13, see D-003), MEHQ to
 the shared 4-methoxyphenol entry, steam as heat from steam, electricity by the library default,
 cooling water and wastewater by their shared entries, the heavy ends to incineration (c45 level).
 The ester is the only product (no co-product): mass allocation is trivial. Excluded: fugitive
@@ -229,4 +233,3 @@ Assumptions: the biggest case of each item governs.
 - Commercial ester specifications (water, acid, inhibitor) to compare with the model's purities.
 - An equilibrium or kinetic model of the resin bed, and the by-product selectivities per alcohol.
 - A sized vacuum system and the oxygen sparge; the fate of the vents.
-- A library n-butanol process (the shared entry stands in).

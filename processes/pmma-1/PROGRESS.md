@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-13 | lca/mappings.yaml, lca/lca.yaml, lca/ outputs, process.yaml, README.md, DESIGN.md D-011 | methyl acrylate (feed:SC) relinked from the estimate proxy to acrylate-esters-1's methyl case; the proxy removed from lci/mappings.yaml | acrylate-esters-1 merged in the same pull request makes it |
 | 2026-12-13 | DESIGN.md, README.md, process.yaml; library coverage.yaml, chemicals/chemicals.yaml, lci/mappings.yaml, benchmarks/polymers.yaml, tests/test_pmma_1.py, tests/test_registry.py | decisions D-001 to D-012 with the source register (SRC-1 to SRC-9) and limits L-1 to L-5; the public README and manifest; registry entries methyl-acrylate, polymethyl-methacrylate, di-tert-butyl-peroxide, n-dodecyl-mercaptan; the methyl-acrylate estimate proxy; PMMA KPIs as no_open_reference; coverage | concept deliverables (#1217) |
 | 2026-12-13 | lca/lca.yaml, lca/mappings.yaml, lca/ outputs | preliminary gate-to-gate LCI per kg of pellets: MMA to methyl-methacrylate-1, methyl acrylate to an estimate proxy, hot oil as heat from natural gas, initiator and mercaptan to the shared specialty additive, purge and vent to incineration and thermal oxidation | the LCI of the PFD |
 | 2026-12-13 | process/simulation.yaml, simulation-run.json | DWSIM (Peng-Robinson) model of the monomer recovery: booster, mixer, condenser, receiver, purge splitter; methyl acrylate mapped to ethyl acetate | monomer recovery simulated, polymer a lump outside it |

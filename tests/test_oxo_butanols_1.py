@@ -120,7 +120,7 @@ def test_registry_coverage_benchmarks_and_reference():
     chems = {c["slug"] for c in _load("chemicals/chemicals.yaml", KIT)["chemicals"]}
     assert {"isobutanol", "n-butanol", "propylene", "synthesis-gas"} <= chems
     cov = {e["id"]: e for e in _load("coverage.yaml", KIT)["entries"]}
-    for slug, rank in (("n-butanol", 174), ("isobutanol", 175)):
+    for slug, rank in (("n-butanol", 176), ("isobutanol", 177)):
         assert cov[slug]["rank"] == rank and cov[slug]["covered_by"][0]["process"] == "oxo-butanols-1"
     bench = _load("benchmarks/oxygenates.yaml", KIT)
     binding = next(d for d in bench["datasets"] if d["process"] == "oxo-butanols-1")

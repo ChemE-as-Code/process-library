@@ -188,7 +188,7 @@ def test_alcohol_feeds_are_mapped_to_library_producers():
     assert exchanges["feed:ALCM"]["dataset"]["path"] == "processes/methanol-1/lca/dataset.yaml"
     assert exchanges["feed:ALCE"]["dataset"]["path"] == "processes/ethanol-1/lca/dataset.yaml"
     assert exchanges["feed:ALCH"]["dataset"]["path"] == "processes/2-ethylhexanol-1/lca/dataset.yaml"
-    assert exchanges["feed:ALCB"]["use"] == "n-butanol"
+    assert exchanges["feed:ALCB"]["dataset"] == {"path": "processes/oxo-butanols-1/lca/dataset.yaml", "product": "product:NBOL"}
     for key in exchanges:
         assert key.split(":")[0] in {"feed", "product"}, key
 

@@ -1,4 +1,4 @@
-"""linear-alpha-olefins-1 (coverage rank 174): the folder's stated numbers against its own flowsheet.
+"""linear-alpha-olefins-1 (coverage rank 178): the folder's stated numbers against its own flowsheet.
 
 Fast and without core: the flowsheet's streams (DWSIM run; S1 from scripts/lao_balance.py) are
 read as YAML, and the statements of DESIGN.md, process.yaml and lca/ are checked against them:

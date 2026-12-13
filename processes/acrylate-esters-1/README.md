@@ -13,7 +13,7 @@ checked by [`cheme-as-code`](https://github.com/ChemE-as-Code/core).
 A continuous plant for the acrylate esters, one plant with one case per ester: n-butyl acrylate
 (the base case, 9.9 t/h, 79 kt/a), methyl acrylate, ethyl acrylate and 2-ethylhexyl acrylate.
 Glacial acrylic acid (`acrylic-acid-1`) and the case's alcohol (`methanol-1`, `ethanol-1`,
-`2-ethylhexanol-1`; n-butanol from the shared entry of `lci/mappings.yaml`) are esterified in a
+`2-ethylhexanol-1`; n-butanol of `oxo-butanols-1`) are esterified in a
 fixed bed of strongly acidic resin at 353 K with the acid in excess (US 4 464 229 A). A dehydration
 column takes the ester, water and alcohol overhead and returns the acid and the heavies to the bed;
 a decanter, an alcohol recovery column, a light-ends column and a rectifier give the ester at

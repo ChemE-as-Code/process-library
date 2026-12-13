@@ -39,7 +39,7 @@ Headline numbers and their caveats:
   171 K (R-101) and 109 K (R-102); the Trommsdorff effect and loss of cooling are design findings
   for basic engineering.
 - The LCI is gate to gate and preliminary: MMA is linked to methyl-methacrylate-1, methyl acrylate
-  to an estimate proxy, the initiator and mercaptan to a generic organic additive (D-011).
+  to acrylate-esters-1 (its methyl case), the initiator and mercaptan to a generic organic additive (D-011).
   Dimers, oligomers and impurity build-up in the recycle are not modelled (L-4).
 
 | path | what |
