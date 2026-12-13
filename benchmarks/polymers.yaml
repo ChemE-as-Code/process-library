@@ -219,6 +219,33 @@ kpis:
       rate). The stoichiometric need is 0.898 t per t of repeat units; polycarbonate-1's 0.881 t/t
       is lower because 1.8 wt% of its product is phenyl carbonate chain ends.
 
+  pmma-specific-monomer:
+    title: Monomer (methyl methacrylate and methyl acrylate) per kg of PMMA moulding compound
+    unit: kg/kg
+    no_open_reference: >-
+      No open source with a plant's monomer consumption per kg of PMMA moulding compound found
+      (searched 2026-12-13: the EU POL BREF has no PMMA chapter; Google Patents US 3,968,059 A,
+      US 5,637,662 A and US 9,938,225 B2 read, which give laboratory or pilot feeds and conversions
+      but no plant yield). The dataset's value follows from the flowsheet's purge (2 wt% of the
+      pellets, after US 3,968,059 A) and residual monomer (0.3 wt%); the stoichiometric floor is 1.0
+      kg/kg (pmma-1 DESIGN.md D-004, D-007).
+  pmma-specific-electricity:
+    title: Electricity per kg of PMMA moulding compound
+    unit: kWh/kg
+    no_open_reference: >-
+      No open source with a plant's electricity use per kg of PMMA moulding compound found
+      (searched 2026-12-13, as for pmma-specific-monomer). The dataset's value is the ASSUMED
+      reactor agitator, extruder, pelletising and auxiliary powers plus DWSIM's vacuum booster
+      (pmma-1 DESIGN.md D-009).
+  pmma-specific-hot-oil-heat:
+    title: Hot-oil heat per kg of PMMA moulding compound
+    unit: kWh/kg
+    no_open_reference: >-
+      No open source with a plant's heat use per kg of PMMA moulding compound found (searched
+      2026-12-13, as for pmma-specific-monomer). The dataset's value is the heating of the polymer
+      solution to the devolatilisation temperature and the evaporation of the monomer in the
+      extruder, from scripts/pmma_balance.py (pmma-1 DESIGN.md D-008).
+
   pa6-specific-caprolactam:
     title: Caprolactam per t of continuous polyamide 6
     unit: t/t
@@ -327,6 +354,13 @@ datasets:
         per: product:PELLETS
         reference: bref-pol-gpps-energy
         out_of_range_reason: "D-012 in processes/polystyrene-1/DESIGN.md: the dataset counts the process line's electricity (660 kW) and the heat the hot oil delivers to E-101 (1044 kW), 0.49 GJ/t, below the BREF's lowest total of 1.08 GJ/t. Not counted: the hot-oil heater's losses (in its background), the cooling-water and chilled-water pumps and fans (in the cooling-water utility's background), the reactors' heat at start-up, tank, silo and line tracing, HVAC, nitrogen and buildings, and the BREF does not say how it adds fuel and power; the concept's powers are ASSUMED (D-009)."
+  - process: pmma-1
+    dataset: pmma-moulding-compound-by-continuous-bulk-copolymerisation-60-kt-a-concept
+    conditions: {technology: "continuous bulk copolymerisation of methyl methacrylate with 5 wt% methyl acrylate in two stirred reactors, twin-screw extruder devolatilisation, monomer recovery with recycle and purge, strand pelletising", basis: "concept flowsheet (core propagate with an independent balance script, DWSIM for the monomer recovery)"}
+    kpis:
+      pmma-specific-monomer: {expression: (feed:SM + feed:SC) / product:PELLETS, per: product:PELLETS}
+      pmma-specific-electricity: {expression: feed:POWER / product:PELLETS, per: product:PELLETS}
+      pmma-specific-hot-oil-heat: {expression: feed:HOTOIL / product:PELLETS, per: product:PELLETS}
   - process: pvc-1
     dataset: polyvinyl-chloride-by-batch-suspension-polymerisation-of-vinyl-chloride-with-vcm-recovery-steam-stripping-centrifuge-and-fluid-bed-drying
     conditions: {technology: "suspension polymerisation in four 130 m3 batch autoclaves at 330 K to 90 % conversion, VCM recovery, continuous steam stripping, decanter centrifuge, fluid-bed dryer on LP steam", basis: "concept balance, the charge of US 6 825 288 B2, Example 1, ASSUMED rate, splits, cake moisture and dryer efficiency (DESIGN.md D-004 to D-009)"}

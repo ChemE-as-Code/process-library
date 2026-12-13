@@ -1,0 +1,60 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:161d49270234adadc35da97be68882c8bc5c5f842b663062224374b5483ed987
+# cheme-derived-from: process/flowsheet.yaml sha256:6b5e519eaf485d6e5713e0967e731185230ef75e63e5c3dbd9a6a01f1ec8101f
+# cheme-derived-from: process/materials.yaml sha256:f87d9960f580d1b33e2f4f17d2949ff1f7d6ccf692dcd8edac6118ec9e912029
+#
+# The header of process/simulation.yaml:
+# The DWSIM model of pmma-1 (`cheme process simulate`; schema `cheme schema process-simulation`).
+# Decision D-012 in DESIGN.md. Scope: the monomer recovery, from the extruder's two vapour
+# streams to the recycle and the purge: the vacuum booster K101, the mixer M201, the condenser
+# E103 (outlet temperature specified, condensation by Peng-Robinson VLE), the receiver V103 (an
+# isothermal flash, so that the vent is predicted, not specified) and the purge splitter X201.
+# The polymer (PMMA and PMA units, lumps without a DWSIM compound), the reactors, the preheater,
+# the extruder's vent flashes and the pelletiser are excluded (a copolymer melt with monomer needs
+# a polymer-solution model that no package here covers, D-012): their streams keep their
+# propagated flows, compositions and design temperatures, the vapour streams S7 and S9 enter the
+# simulation as feeds, and the duties Q1 to Q3 and Q5 stay with core's conversion model and
+# scripts/pmma_balance.py. Every spec repeats a design choice of DESIGN.md or is ASSUMED with
+# its reason. Peng-Robinson is a substitute and the result is a cross-check of the script and of
+# the flowsheet's assumed recoveries, not a validated model.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+simulator: dwsim
+
+property_method:
+  model: Peng-Robinson (PR)
+  package: Peng-Robinson (PR)
+  selection:
+    facts:
+      pressure: {value: 0.21, unit: "bar{a}"}
+      is_polar: false
+      is_electrolyte: false
+      has_pseudocomponents: false
+      interaction_parameters_available: false
+      liquid_liquid_expected: false
+      vapor_association_expected: false
+    substitution: 'The two esters form a near-ideal mixture at 21 kPa(a), where an equation of state with the default (zero) binary parameters is adequate for the condensation and the vapour recovery; Peng-Robinson is the package the DWSIM route runs. It is not benchmarked for methacrylates (core''s methods.yml qualifies N2, O2 and Ar only), so the run is a cross-check, not evidence for the property model (D-012).'
+
+cases:
+  - id: design
+    description: 'Design case: 7.5 t/h pellets of MMA with 5 wt% MA, monomer conversion 0.45 in R-101 and 0.364 in R-102 (0.65 over the train), devolatilisation at 523 / 543 K and 21 / 8 kPa(a), purge 2 wt% of the pellets (D-002 to D-008)'
+    default: true
+
+exclude: [M101, R101, R102, E101, V101, V102, P201, X301]
+
+specs:
+  K101:
+    outlet_pressure: {value: 21, unit: "kPa{a}", source: 'D-007: the first vent''s 21 kPa(a), where the condenser works'}
+    efficiency: {value: 0.55, unit: "1", source: 'D-009: isentropic efficiency of a hot-vapour vacuum booster (ASSUMED)'}
+    drive_efficiency: {value: 0.90, unit: "1", source: 'D-009: motor'}
+  E103:
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-008: condensate at 40 C on cooling water'}
+    pressure_drop: {value: 0, unit: kPa, source: 'D-008: the vacuum leaves no room for a pressure drop'}
+  V103:
+    unit: flash
+  X201:
+    split:
+      recycle: {value: 0.962528, unit: "1", source: 'cheme process propagate: spec purge (2 wt% of the pellets, D-007)'}
