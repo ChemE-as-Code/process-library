@@ -948,6 +948,36 @@ kpis:
           kind: other
           accessed: "2026-12-12"
 
+  acrylate-ester-specific-acrylic-acid:
+    title: Acrylic acid consumption per kg of n-butyl acrylate (esterification with n-butanol)
+    unit: kg/kg
+    description: >-
+      Glacial acrylic acid (72.063 kg/kmol) fed per kg of n-butyl acrylate (128.170 kg/kmol), the
+      stoichiometric minimum 0.5622 kg/kg divided by the overall yield of the acid to the ester.
+    references:
+      - id: hoechst-nippon-shokubai-ester-yields
+        range: [0.5749, 0.5821]
+        basis: unallocated
+        note: >-
+          From the overall yields of acrylic acid to ester that two patents report for their
+          continuous trains: 96.6 to 96.9 % (US 4 280 010 A, n-butyl acrylate, Example 3) and 97.5
+          to 97.8 % (US 4 464 229 A, resin bed, methyl and ethyl acrylate examples), the stoichiometric
+          0.5622 kg/kg divided by each yield (0.5749 at 97.8 %, 0.5821 at 96.6 %). Examples of the
+          patents, not plant data. NOT independent of acrylate-esters-1, which calibrates its
+          heavy by-product (the dimer) to these yields (DESIGN.md D-005), so the KPI tests the
+          mass balance of the whole train, not new data.
+        conditions: {technology: "esterification of acrylic acid with the alcohol over a sulfonic acid resin or sulfuric/sulfonic acid, water removed overhead, alcohol and acid recycled, heavy ends purged", region: US, year: 1981}
+        source:
+          citation: "Hoechst AG (1981) Process for the preparation of acrylic acid esters, US Patent 4,280,010 A; Nippon Shokubai Kagaku Kogyo (1984) Process for the production of acrylic esters, US Patent 4,464,229 A"
+          url: https://patents.google.com/patent/US4280010A/en
+          locator: "US 4 280 010 A, Example 3 (yield); US 4 464 229 A, Examples 1 and 2 (overall acid yield)"
+          kind: other
+          accessed: "2026-12-13"
+  acrylate-ester-specific-lp-steam:
+    title: Steam heat to the distillation train per kg of n-butyl acrylate
+    unit: kWh/kg
+    no_open_reference: "No open source with a plant's steam use per kg of acrylate ester found (searched 2026-12-13: Google Patents US 4 464 229 A, US 4 280 010 A, US 4 280 009 A and US 6 846 948 B2, which give column reflux ratios but no steam per kg; the EU LVOC BREF 2017 has no acrylate chapter; no IEA or open LCA report with a butyl acrylate steam figure found). The dataset's value is scripts/ester_balance.py's reboiler and preheater duties (DESIGN.md D-010)."
+
 datasets:
   - process: terephthalic-acid-1
     dataset: purified-terephthalic-acid-by-air-oxidation-of-p-xylene-in-acetic-acid-and-hydropurification-1000-kt-a
@@ -1102,6 +1132,15 @@ datasets:
         reference: mitsubishi-patents-aa-yield
       acrylic-acid-specific-lp-steam: {expression: feed:LPS / product:PRODUCT, per: product:PRODUCT}
       acrylic-acid-specific-hp-steam-export: {expression: product:STMX / product:PRODUCT, per: product:PRODUCT}
+  - process: acrylate-esters-1
+    dataset: acrylate-esters-by-resin-catalysed-esterification-one-plant-four-esters
+    conditions: {technology: "n-butyl acrylate (base case) from acrylic acid and n-butanol over a sulfonic acid resin bed at 353 K, dehydration column, decanter, alcohol recovery, light-ends column, rectifier and a thin-film evaporator on the heavy ends; continuous, 79 kt/a", basis: "concept balance with ASSUMED per-pass conversions and separator recoveries, the dimer calibrated to the patents' yields; duties from pure-component data (DESIGN.md D-004 to D-010)"}
+    kpis:
+      acrylate-ester-specific-acrylic-acid:
+        expression: feed:AAF / product:PRODUCT
+        per: product:PRODUCT
+        reference: hoechst-nippon-shokubai-ester-yields
+      acrylate-ester-specific-lp-steam: {expression: feed:LPS / product:PRODUCT, per: product:PRODUCT}
   - process: acrolein-1
     dataset: acrolein-by-propylene-partial-oxidation-60-kt-a-concept
     conditions: {technology: "single-stage propylene oxidation with air, steam and recycled off-gas in a salt-cooled multitubular reactor whose HP steam, let down, heats the recovery's reboilers, acid quench with the acid water burnt in the plant's incinerator, absorption in water, desorption and rectification to about 97 wt% acrolein; continuous, 60 kt/a", basis: "concept balance, US 5,821,390 A's conversion and selectivity, ASSUMED by-product split and recoveries after US 3,433,840 A and US 9,115,067 B1; gas section by DWSIM, recovery duties from pure-component data (DESIGN.md D-004 to D-012)"}

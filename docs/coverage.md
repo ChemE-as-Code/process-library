@@ -282,6 +282,10 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 171 | `n-butyraldehyde` | n-Butyraldehyde (propylene hydroformylation, isobutyraldehyde co-product) | oxygenates | n/a, to be sourced | n/a | aqueous-rh, lp-oxo | trimethylolpropane, 2-ethylhexanol | 2 | n-butyraldehyde-1 (T2) |
 | 172 | `hydrogen-cyanide` | Hydrogen cyanide (Andrussow process) | inorganic-chemicals | n/a, to be sourced | n/a | andrussow, bma, by-product | methionine, methyl-methacrylate, sodium-cyanide | 2 | hydrogen-cyanide-1 (T2) |
 | 173 | `low-temperature-refrigeration` | Low-temperature refrigeration (ice water and brine, ammonia) | utilities | n/a, to be sourced | low | ice-water-1c, brine-minus-15c, brine-minus-30c | - | 2 | utility-ice-water (T2), utility-brine-minus-15 (T2), utility-brine-minus-30 (T2) |
+| 174 | `n-butyl-acrylate` | n-Butyl acrylate (esterification of acrylic acid with n-butanol) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | acrylate-esters-1 (T2) |
+| 175 | `methyl-acrylate` | Methyl acrylate (esterification of acrylic acid with methanol) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | acrylate-esters-1 (T2) |
+| 176 | `ethyl-acrylate` | Ethyl acrylate (esterification of acrylic acid with ethanol) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | acrylate-esters-1 (T2) |
+| 177 | `2-ethylhexyl-acrylate` | 2-Ethylhexyl acrylate (esterification of acrylic acid with 2-ethylhexanol) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | acrylate-esters-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
