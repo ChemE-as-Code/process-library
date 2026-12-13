@@ -316,6 +316,13 @@ platinum group metal, a fluorinated reagent) can justify a higher priority, and 
 when it does. A gap is closed by the cheapest form that serves its consumers: a separate dataset
 of a stream an existing process already makes, a Tier-0 estimate, or a new process.
 
+**State on 2026-12-13.** The four P1 gaps are closed by new processes (methanethiol-1,
+acrolein-1, n-butyraldehyde-1, p-xylene-1). After the mapping waves for #309, nearly every other
+gap input links to a Tier-0 estimate or screening proxy in `lci/open/` ([Background
+data](background.md)), so the consumers' inventories are complete at screening level. A
+candidate issue that asks only for a Tier-0 estimate is closed by it; one that asks for a
+production route or process stays open, since a Tier-0 estimate does not replace a design.
+
 **Rules.** In the repository, a gap and its priority are justified by the library's own files
 (the consumers and their amounts) and by open sources, never by a licensed database.
 
