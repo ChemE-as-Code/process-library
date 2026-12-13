@@ -196,3 +196,14 @@ own form with the table named and no table copied, of:
   figures (see the section above for the reuse terms).
 - IPCC 2006 Guidelines, Vol 2 Tables 1.2 and 1.3 (net calorific value and carbon content of coke and coal) and Vol 3
   Ch 4 Tables 4.1 and 4.5 (benchmarks): recalled, not re-read, because the IPCC site refused the download.
+## EU BREF documents for cement, lime, glass and ceramics
+
+`cement-concrete.yaml`, `glass.yaml` and `building-products.yaml` (#1811 batch 6) use single figures and ranges
+(and their midpoints) from three Best Available Techniques Reference Documents of the Joint Research Centre: the
+Glass BREF (Scalet et al. 2013, doi:10.2791/70161: Table 4.43 and Section 3.2.3), the Ceramics BREF (Schorcht et
+al. 2007: Tables 1.2 and 1.3) and the Cement, Lime and Magnesium Oxide BREF (Schorcht et al. 2013,
+doi:10.2791/94724: Table 1.3, Table 2.23 and the electricity range of Section 1.4). The documents state that they
+are subject to free re-use under Commission Decision 2011/833/EU, except for third-party parts such as tables and
+data, with acknowledgement of the source and without distortion of the meaning. As with the Iron and Steel BREF
+above, each number is used as a single cited fact in our own form with its table cited next to it; no table is
+copied, and the choice of a midpoint, the splits of fuel and electricity and every ASSUMED value are our own.
