@@ -66,6 +66,12 @@ allow-list), `reference_year` and `geography`, and the build writes it into the 
   minimum. A standalone product with several locations but no consumer still needs its site entry, which
   adds an entry to `lci/mappings.yaml` that no dataset uses yet.
 
+## Amendment (batch 2, 2026-12-13)
+
+Passenger transport is a service per person-kilometre, so the open-activity schema
+(`schemas/lci-open-background.schema.json`) accepts the unit `person kilometer`, and the openLCA unit
+table of `scripts/export_formats.py` maps it. No other field changes.
+
 ## Evidence
 
 - Issue #1811 (tracker #1810), batch 1; #1791 (data quality); ADR 0052, 0058, 0059.

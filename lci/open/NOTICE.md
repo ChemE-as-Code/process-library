@@ -179,6 +179,23 @@ control device by Appendix B.2's method and normalised to the three biosphere3 s
 - DESNZ and DEFRA, UK Government GHG Conversion Factors 2026, well-to-tank of fuel oil (id 11_101_1013_15_1),
   Open Government Licence v3.0, as for the other DESNZ figures above.
 
+## Metals, ferro-alloys and steel (batch 5 of #1811)
+
+`metals-alloys.yaml`, `ferroalloys.yaml` and `steel-routes.yaml` (#1811) use single figures, each a cited fact in our
+own form with the table named and no table copied, of:
+
+- Nuss P, Eckelman MJ (2014), PLOS ONE 9(7): e101298, doi:10.1371/journal.pone.0101298, CC BY 4.0 (credited to the
+  authors, see the section above): further rows of Table S38 of the Supporting Information (gold, niobium, tantalum,
+  and the other elements of `metals-alloys.yaml`, ferronickel), carried as one flow of fossil CO2 per kilogram.
+- worldsteel (2023), Sustainability Indicators 2023 report, p. 3: CO2 emissions intensity and energy intensity by route
+  and the route shares of 2022, as single facts for the route shares and as benchmarks.
+- European Commission (2001), Reference Document on Best Available Techniques in the Ferrous Metals Processing
+  Industry, Part A Chapter 3 and Part B Chapter 3: midpoints of single ranges (Tables A.3-2, A.3-4, A.3-12, A.3-17,
+  A.3-21, B.3-1), reuse under Commission Decision 2011/833/EU with source acknowledged.
+- Remus R et al. (2013), Iron and Steel BREF, as read for iron-steel-1: sinter, blast furnace and arc furnace
+  figures (see the section above for the reuse terms).
+- IPCC 2006 Guidelines, Vol 2 Tables 1.2 and 1.3 (net calorific value and carbon content of coke and coal) and Vol 3
+  Ch 4 Tables 4.1 and 4.5 (benchmarks): recalled, not re-read, because the IPCC site refused the download.
 ## EU BREF documents for cement, lime, glass and ceramics
 
 `cement-concrete.yaml`, `glass.yaml` and `building-products.yaml` (#1811 batch 6) use single figures and ranges
@@ -190,3 +207,11 @@ are subject to free re-use under Commission Decision 2011/833/EU, except for thi
 data, with acknowledgement of the source and without distortion of the meaning. As with the Iron and Steel BREF
 above, each number is used as a single cited fact in our own form with its table cited next to it; no table is
 copied, and the choice of a midpoint, the splits of fuel and electricity and every ASSUMED value are our own.
+## US EPA GHG Emission Factors Hub and Europe's Rail JU (batch 2)
+
+`transport.yaml` and `waste-screening.yaml` use single factors from the US EPA, Emission Factors for Greenhouse Gas
+Inventories (GHG Emission Factors Hub, 15 January 2025: Table 8 rail and waterborne freight, Table 9 WARM waste factors),
+a work of the US Government (public domain), and two single figures (electric and diesel rail traction, Table 1) from
+Europe's Rail Joint Undertaking, Net-Zero Logistics: The Contribution of Rail Transport, Final Report (EY and Blue Arches,
+June 2025), which states no licence; they are used as cited facts in our own form, no table copied. The DESNZ 2026 figures
+are used under the Open Government Licence v3.0 as in the other open files.
