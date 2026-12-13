@@ -152,6 +152,29 @@ the open variant's own files (chosen).
   verified; then a second crosswalk and method of the same form); other impact categories; strict
   checks that a near match is reviewed by a person (the field is there; nobody has signed it).
 
+## Amendment (2026-12-14)
+
+Fugitive losses of fluorinated gases and nitrous oxide (follow-up of #1811 batch 4). The crosswalk and the method held
+no flow for HFC-23, HFC-32 or HFC-125, and the crosswalk no entry for SF6 (the method had its factor), so the open
+activities for R-32, R-125, R-410A, SF6 and nitrous oxide could not emit their own product gas: their results were lower
+bounds that left out the largest term of a fluorinated gas.
+
+- **Crosswalk**: entries for HFC-23 (`Methane, trifluoro-, HFC-23`, CAS 75-46-7), HFC-32 (`Methane, difluoro-, HFC-32`,
+  75-10-5), HFC-125 (`Ethane, pentafluoro-, HFC-125`, 354-33-6) and SF6 (`Sulfur hexafluoride`, 2551-62-4), each for the
+  biosphere3 compartments `air` and `air, non-urban air or from high stacks`, matched by CAS number to FEDEFL 1.4.0's
+  HFC-23, HFC-32, HFC-125 and Sulfur hexafluoride (`emission/air`, and `emission/air/troposphere/rural` as a near match
+  for the non-urban variant, as for every other species). Identities were read from bw2io's biosphere3 and the master
+  list of fedelemflowlist v1.4.0 (MIT).
+- **Method**: rows for HFC-23, HFC-32 and HFC-125 (GWP100 14600, 771, 3740; GWP20 12400, 2690, 6740) from Table 7.SM.7.
+  The IPCC site refuses automated downloads, so the table was not re-read; core's `ipcc2021` method has no row for these
+  three gases (it has SF6 and HFC-134a), so the test against core cannot cover them. The GWP100 values were checked against the
+  GHG Protocol's AR6 column; the GWP20 values against the IPCC-WG1 Chapter-7 author data file (a pre-publication file,
+  whose HFC-134a row equals the published one but whose SF6 row does not), so the GWP20 of the three gases is the less certain
+  figure. Each row says so.
+- **Activities**: the five batch-4 activities carry an ASSUMED loss of 0.5 % of production of their product gas (no source read; the
+  order of the IPCC 2006 Tier 1 default for fluorochemical production losses). HFC-23 by-product is not counted: no activity makes
+  HCFC-22. The numbers are in `docs/open-coverage.md`, section 8, batch 4.
+
 ## Evidence
 
 - Issue #1790 (tracker #1755).
