@@ -523,6 +523,68 @@ technosphere:
         The open profile (ADR 0052): the average bulk carrier of the UK Government GHG conversion factors
         2026 (OGL v3.0) per tonne-kilometre, GLO as a screening proxy (lci/open/freight-sea.yaml, #1797).
     source: Sea transport of dry bulk (ores, grain, coal); used by the open bauxite activity.
+  iron-ore:
+    activity: {name: "market for iron ore, crude ore, 46% Fe", reference_product: "iron ore, crude ore, 46% Fe", unit: kilogram, location: GLO}
+    open:
+      activity: iron-ore
+      source: >-
+        The open profile (ADR 0052): Tier-0 mining and beneficiation, ASSUMED diesel and electricity per kg, no transport (lci/open/steel-feeds.yaml, #1755, #309).
+    source: >-
+      Iron ore as received, fines or lump (iron-steel-1 feed:ORE, feed:LUMP; cement-clinker-1 feed:IRO). ASSUMED that the background name stands for the ore as received; TODO check the name and the Fe grade in a recorded check.
+    notes: "not checked: no ecoinvent licence"
+  iron-ore-pellets:
+    activity: {name: "market for iron ore, beneficiated, 65% Fe, pellets", reference_product: "iron ore, beneficiated, 65% Fe", unit: kilogram, location: GLO}
+    open:
+      activity: iron-ore-pellets
+      source: >-
+        The open profile (ADR 0052): Tier-0 pellets from the open iron ore with ASSUMED induration heat and electricity, no transport (lci/open/steel-feeds.yaml, #1755, #309).
+    source: >-
+      Indurated iron ore pellets (iron-steel-1 feed:PEL). TODO check the name in a recorded check.
+    notes: "not checked: no ecoinvent licence"
+  hard-coal:
+    activity: {name: "market for hard coal", reference_product: "hard coal", unit: kilogram, location: GLO}
+    open:
+      activity: hard-coal
+      source: >-
+        The open profile (ADR 0052): DESNZ 2026 well-to-tank of industrial coal per kg (OGL v3.0), CO2e carried as fossil CO2; the combustion is the user's (lci/open/steel-feeds.yaml, #1755, #309).
+    source: >-
+      Hard coal bought as a fuel or injection coal (iron-steel-1 feed:PCI, cement-clinker-1 feed:COAL, silicon-metal-1 feed:COAL); the supply chain only, the user emits the combustion.
+    notes: "not checked: no ecoinvent licence"
+  steel-scrap:
+    activity: {name: "market for scrap steel", reference_product: "scrap steel", unit: kilogram, location: Europe without Switzerland}
+    open:
+      activity: steel-scrap
+      source: >-
+        The open profile (ADR 0052): cut-off scrap, collection and processing only (ASSUMED shredding electricity and yard diesel), no burden of its earlier life (lci/open/steel-feeds.yaml, #1755, #309).
+    source: >-
+      Steel scrap charged to a converter (iron-steel-1 feed:SCRAP). Cut-off (docs/system-model.md section 3): the scrap enters without the burden of its earlier life.
+    notes: "not checked: no ecoinvent licence"
+  argon:
+    activity: {name: "market for argon, liquid", reference_product: "argon, liquid", unit: kilogram, location: RER}
+    open:
+      activity: argon
+      source: >-
+        The open profile (ADR 0052): Tier-0 argon from ASSUMED air separation electricity (lci/open/steel-feeds.yaml, #1755, #309). An `atlas:` target is not possible: no library process makes argon yet (markets/argon.yaml is planned).
+    source: >-
+      Argon for stirring and ladle treatment (iron-steel-1 feed:ARG), counted as liquid argon by mass.
+    notes: "not checked: no ecoinvent licence"
+  ferroalloys:
+    activity: {name: "market for ferromanganese, high-coal, 74.5% Mn", reference_product: "ferromanganese, high-coal, 74.5% Mn", unit: kilogram, location: GLO}
+    open:
+      activity: ferroalloys
+      source: >-
+        The open profile (ADR 0052): an ASSUMED mix of manganese, chromium and titanium alloys on the Nuss and Eckelman 2014 figures (lci/open/steel-feeds.yaml, #1755, #309).
+    source: >-
+      Ferroalloys of the ladle (iron-steel-1 feed:ALLOY, FeMn, FeSi, FeTi ...); the default name is ferromanganese, the main alloy, as a proxy for the mix. TODO check.
+    notes: "not checked: no ecoinvent licence"
+  clay:
+    activity: {name: "market for clay", reference_product: "clay", unit: kilogram, location: RoW}
+    open:
+      activity: clay
+      source: >-
+        The open profile (ADR 0052): Tier-0 clay as the open limestone quarry, ASSUMED proxy (lci/open/steel-feeds.yaml, #1755, #309).
+    source: >-
+      Clay as dug (btx-1 consumable, cement-clinker-1 feed:CLY and feed:SND as the slug is mapped there).
     notes: "not checked: no ecoinvent licence"
   coke:
     proxy: coke-kg
