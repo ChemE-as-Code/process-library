@@ -246,6 +246,49 @@ def test_batch_1811_1_steam_per_kg_and_the_chp_pair(gwp) -> None:
     assert _score("electricity-chp-gas", "GLO") / plant == pytest.approx(0.812923, rel=1e-4)  # exergy share, ADR 0056
 
 
+# --- #1811 batch 5: metals, ferro-alloys and steel ------------------------------------------------
+
+
+def test_batch_1811_5_single_factors_and_alloys_on_the_elements_by_hand(gwp) -> None:
+    """Nuss and Eckelman 2014 rows as single flows; alloys are the sum of their elements plus the melting electricity."""
+    for open_id, figure in (("gold", 12500.0), ("ruthenium", 2110.0), ("tantalum", 260.0), ("titanium-sponge", 45.1),
+                            ("manganese-metal-electrolytic", 2.6), ("copper-secondary", 1.8), ("lead-secondary", 0.7)):
+        assert _score(open_id, "GLO") == pytest.approx(figure, rel=1e-9), open_id
+    assert _score("ferronickel", "GLO") == pytest.approx(9.2 / 0.25, rel=1e-9)  # the 25 % Ni alloy row per kg of nickel
+    grid = _score("electricity-hv", SITE)
+    assert _score("brass", "GLO") == pytest.approx(0.63 * 2.8 + 0.37 * 3.1 + 0.35 * grid, rel=1e-9)
+    assert _score("vanadium-pentoxide", "GLO") == pytest.approx(0.5602 * 33.1, rel=1e-9)
+    assert _score("solder-tin-lead", "GLO") == pytest.approx(0.6 * 17.1 + 0.4 * 1.3 + 0.2 * grid, rel=1e-9)
+    assert _score("bronze", "GLO") == pytest.approx(0.88 * 2.8 + 0.12 * 17.1 + 0.35 * grid, rel=1e-9)
+
+
+def test_batch_1811_5_secondary_aluminium_and_chromite_by_hand(gwp) -> None:
+    """Secondary aluminium: diesel, shredding and furnace heat plus the plant's electricity; chromite: mine diesel and grid."""
+    mv = _score("electricity-mv", SITE)
+    expected = 0.005 * 0.752 + 0.2 * mv + 4.0 * _score("heat-natural-gas-furnace", "GLO")
+    assert _score("aluminium-secondary", "GLO") == pytest.approx(expected, rel=1e-6)
+    assert SKIPPED["aluminium-secondary:GLO"] == []
+    assert _score("chromite", "GLO") == pytest.approx(0.009493 + 0.03 * mv + 0.003 * 0.752, rel=1e-6)
+    # copper concentrate: 3.7 kWh and 0.463 kg diesel (its CO2 1.465 and its well-to-tank) per kg of copper
+    assert _score("copper-concentrate", "GLO") == pytest.approx(1.465 + 3.7 * mv + 0.463 * 0.752, rel=1e-6)
+
+
+def test_batch_1811_5_carbon_balance_of_the_furnace_activities(gwp) -> None:
+    """The direct CO2 of the ferro-alloy furnaces and of the iron making is the carbon balance of the row (coke 0.8234 kg C
+    per kg, electrode 0.98): a hand sum of the emission rows, independent of the inputs a dataset or proxy provides."""
+    acts = _load_open()
+    c2co2 = 44.009 / 12.011
+    def direct(open_id: str) -> float:
+        return sum(e["amount"] for e in acts[(open_id, "GLO")]["emissions"])
+    fesi = (0.75 * 24.022 / 28.086 / 0.85 + 0.075 * 0.98 - 0.002) * c2co2
+    assert direct("ferrosilicon") == pytest.approx(fesi, rel=2e-4)
+    femn = (0.52 * 0.8234 + 0.012 * 0.98 - 0.07) * c2co2
+    assert direct("ferromanganese-high-carbon") == pytest.approx(femn, rel=2e-4)
+    pig = (0.310 * 0.8234 + 0.170 * 0.6656 - 0.045) * c2co2
+    assert direct("pig-iron") == pytest.approx(pig, rel=2e-4)
+    sinter = 0.0453 * 0.8234 * c2co2 + 0.163 * 0.4397
+    assert direct("iron-ore-sinter") == pytest.approx(sinter, rel=2e-4)
+    assert 1.0 < direct("pig-iron") < 1.6 and 2.5 < direct("ferrosilicon") < 3.5  # IPCC Table 4.1 and 4.5 scale, recalled
 # --- #1811 batch 4: inorganic chemicals, gases, refrigerants and fertilisers ------------------------
 
 
@@ -312,3 +355,53 @@ def test_batch_1811_6_glass_carbonate_co2_is_the_stoichiometry_of_the_batch(gwp)
     assert acts["glass-container"]["emissions"][0]["amount"] < acts["glass-flat-float"]["emissions"][0]["amount"]  # more cullet, less lime
     # dolomitic lime: 2 CO2 per CaO.MgO
     assert acts["dolomitic-lime"]["emissions"][0]["amount"] == pytest.approx(2 * 44.0095 / (56.0774 + 40.3044), rel=1e-4)
+# --- #1811 batch 2: transport services and waste treatment -----------------------------------------
+def test_batch_1811_2_transport_and_waste_by_hand(gwp) -> None:
+    """Road: DESNZ direct gases plus the diesel chain; ships and aircraft: direct gases plus the DESNZ well-to-tank;
+    the electric ones are the site's grid times the energy per unit; waste: the EPA hub figures."""
+    diesel = _score("diesel-supply", "GLO")
+    assert _score("lorry-articulated-over-33t", "GLO") == pytest.approx(
+        0.07708 + 1e-5 / 28 * CH4_GWP + 0.00125 / 265 * N2O_GWP + 0.07708 / 3.16433 * diesel, rel=2e-5)
+    container = 0.01612 + 0.00365  # DESNZ total (CO2e) of the average container ship plus its well-to-tank, per tonne-km
+    assert _score("container-ship-freight", "GLO") == pytest.approx(container, rel=0.01)  # AR5 against AR6 weights of CH4, N2O
+    grid_hv, grid_lv = _score("electricity-hv", SITE), _score("electricity-lv", SITE)
+    assert _score("rail-freight-electric", "GLO") == pytest.approx(0.14 / 3.6 * grid_hv, rel=1e-5)
+    assert _score("passenger-car-electric", "GLO") == pytest.approx(0.20358 / 1.6 * grid_lv, rel=1e-5)
+    # landfill of mixed MSW: 0.58 t CO2e per short ton, AR4 methane carries all but 0.02 t of it
+    k = 1000 / 907.185
+    assert _score("msw-landfill", "GLO") == pytest.approx(0.02 * k + (0.58 - 0.02) * k / 25 * 27.0, rel=1e-5)
+    assert _score("msw-incineration", "GLO") == pytest.approx(0.43 * k, rel=1e-5)
+    assert _score("methane-venting", "GLO") == pytest.approx(CH4_GWP, rel=1e-5)
+
+
+
+# --- #1811 batch 3: organic chemicals, monomers, rubbers, resins, surfactants, fermentation products ------
+
+
+def test_batch_1811_3_organic_chemicals_by_hand(gwp) -> None:
+    """Closed-chain activities of batch 3 against hand sums of their stated inputs (the steam heat is a proxy and the
+    Atlas feeds are dataset inputs, both left out of this test's chain, so equality holds for the inputs that remain),
+    and the process CO2 of the carbon balances against the stoichiometry of their source texts."""
+    acts = {i: a for (i, _), a in _load_open().items()}
+    mv, lorry = _score("electricity-mv", SITE), _score("lorry-freight", "GLO")
+    corn, glucose, soy = _score("corn-grain-farm-assumed", "GLO"), _score("glucose-corn-wet-milling", "GLO"), _score("soybean-oil-refined", "GLO")
+    assert _score("starch-maize-wet-milling", "GLO") == pytest.approx(corn / (0.60 * 0.95) + 0.25 * mv, rel=1e-6)
+    assert _score("high-fructose-corn-syrup-isomerisation", "GLO") == pytest.approx(glucose + 0.1 * mv, rel=1e-6)
+    assert _score("sorbitol-glucose-hydrogenation", "GLO") == pytest.approx(180.156 / 182.172 * glucose + 0.25 * mv, rel=1e-3)  # hydrogen is an Atlas entry
+    assert _score("lysine-hydrochloride-fermentation-glucose", "GLO") == pytest.approx(glucose / 0.45 + 2.0 * mv, rel=1e-6)  # ammonia, HCl: Atlas
+    assert _score("ethylene-glycol-recovered-distillation", "GLO") == pytest.approx(0.2 * lorry + 0.1 * mv, rel=1e-6)
+    assert _score("turpentine-sulfate-digester-relief", "GLO") == pytest.approx(0.03 * mv, rel=1e-6)
+    assert _score("soap-sodium-fatty-acid-saponification", "GLO") == pytest.approx(0.96946 * soy + 0.1 * mv, rel=1e-4)  # NaOH: Atlas
+    # process CO2 by carbon balance (fossil CO2 of the activity itself)
+    def co2(open_id: str) -> float:
+        return next(e["amount"] for e in acts[open_id]["emissions"] if e["flow"]["uuid"] == "349b29d1-3e58-4c66-98b9-9d1a076efd2e")
+    c_co2 = 44.009 / 12.011
+    assert co2("melamine-from-urea") == pytest.approx(3 * 44.009 / 126.123, rel=1e-3)  # 3 CO2 per melamine
+    assert co2("carbon-black-furnace-aromatic-oil") == pytest.approx((1 / 0.60 * 0.90 - 0.97) * c_co2, rel=1e-4)  # oil C minus black C
+    assert co2("dimethyl-carbonate-oxidative-carbonylation") == pytest.approx(0.31095 * (1 / 0.9 - 1) * 44.009 / 28.010, rel=1e-3)
+    assert co2("methyl-isobutyl-ketone-acetone") == pytest.approx(1.15973 * (1 / 0.9 - 1) * 36.033 / 58.080 * c_co2, rel=1e-3)
+    assert co2("dimethyl-terephthalate-witten-process") == pytest.approx(0.54673 * (1 / 0.92 - 1) * 96.088 / 106.17 * c_co2, rel=1e-3)
+    assert co2("benzaldehyde-toluene-chlorination-hydrolysis") == pytest.approx(0.86824 * (1 / 0.85 - 1) * 84.077 / 92.14 * c_co2, rel=1e-3)
+    # the synthetic-rubber recipes use the monomer shares of their texts and the yield
+    sbr = {i.get("dataset", {}).get("product", i.get("use")): i["amount"] for i in acts["styrene-butadiene-rubber-emulsion"]["inputs"]}
+    assert sbr["product:BDP"] == pytest.approx(0.765 / 0.97, rel=1e-3) and sbr["styrene-monomer"] == pytest.approx(0.235 / 0.97, rel=1e-3)

@@ -48,15 +48,15 @@ crude steel and its two routes) is not additive.
 ## 2. Result
 
 <!-- coverage:counts:start -->
-951 candidates: **181 are Atlas products**, **263 have an open activity**,
-**507 are not covered** (all open activities are at `screening`, #1791). By category:
+951 candidates: **185 are Atlas products**, **466 have an open activity**,
+**300 are not covered** (all open activities are at `screening`, #1791). By category:
 
 | category | candidates | Atlas product | open activity | uncovered |
 |---|---:|---:|---:|---:|
 | building-materials | 53 | 0 | 21 | 32 |
 | cement-lime | 27 | 2 | 24 | 1 |
 | chemicals-inorganic | 108 | 35 | 67 | 6 |
-| chemicals-organic | 189 | 91 | 14 | 84 |
+| chemicals-organic | 189 | 93 | 90 | 6 |
 | crops-food | 102 | 0 | 4 | 98 |
 | electricity | 23 | 1 | 17 | 5 |
 | fertilisers | 23 | 2 | 14 | 7 |
@@ -64,13 +64,13 @@ crude steel and its two routes) is not additive.
 | fuels | 41 | 15 | 19 | 7 |
 | glass | 18 | 0 | 12 | 6 |
 | industrial-gases | 23 | 10 | 8 | 5 |
-| metals | 91 | 1 | 29 | 61 |
+| metals | 91 | 1 | 89 | 1 |
 | paper-pulp | 24 | 1 | 0 | 23 |
 | plastics | 64 | 12 | 1 | 51 |
 | steam-heat | 23 | 6 | 14 | 3 |
-| steel | 26 | 2 | 2 | 22 |
-| transport | 35 | 0 | 2 | 33 |
-| waste-treatment | 48 | 0 | 7 | 41 |
+| steel | 26 | 4 | 22 | 0 |
+| transport | 35 | 0 | 28 | 7 |
+| waste-treatment | 48 | 0 | 28 | 20 |
 | water | 20 | 3 | 8 | 9 |
 <!-- coverage:counts:end -->
 
@@ -85,40 +85,40 @@ the batches.
 | rank | id | category | volume | kg CO2e per unit | relevance, Mt CO2e/a | batch |
 |---:|---|---|---:|---:|---:|---:|
 | 7 | `cattle-beef` | crops-food | 70 Mt/a | 60 | 4,200 | 8 |
-| 18 | `pig-iron` | metals | 1330 Mt/a | 1.9 | 2,530 | 5 |
 | 20 | `milk-cow` | crops-food | 930 Mt/a | 2.4 | 2,230 | 8 |
 | 21 | `rice-paddy` | crops-food | 790 Mt/a | 2.7 | 2,130 | 8 |
 | 22 | `rice-milled` | crops-food | 530 Mt/a | 3.5 | 1,860 | 8 |
-| 24 | `steel-hot-rolled-coil` | steel | 800 Mt/a | 2.2 | 1,760 | 5 |
-| 25 | `passenger-car-average` | transport | 10000 Gpkm/a | 0.17 | 1,700 | 2 |
 | 33 | `wheat` | crops-food | 800 Mt/a | 1.5 | 1,200 | 8 |
 | 37 | `animal-feed-compound` | crops-food | 1300 Mt/a | 0.8 | 1,040 | 8 |
 | 41 | `vegetable-oil-blend` | crops-food | 220 Mt/a | 3.8 | 836 | 8 |
 | 42 | `pork` | crops-food | 115 Mt/a | 7.2 | 828 | 8 |
 | 47 | `flour-wheat` | crops-food | 700 Mt/a | 1.1 | 770 | 8 |
-| 48 | `steel-cold-rolled-coil` | steel | 300 Mt/a | 2.5 | 750 | 5 |
-| 49 | `waste-gas-venting-methane` | waste-treatment | 30 Mt/a | 25 | 750 | 2 |
-| 52 | `aluminium-semis-rolled` | metals | 40 Mt/a | 17 | 680 | 5 |
-| 54 | `freight-lorry-over-32t` | transport | 8000 Gtkm/a | 0.08 | 640 | 2 |
 | 59 | `poultry-chicken-meat` | crops-food | 100 Mt/a | 6.1 | 610 | 8 |
 | 61 | `waste-municipal-landfill-no-recovery` | waste-treatment | 400 Mt/a | 1.5 | 600 | 2 |
 | 64 | `electricity-transmission-loss-service` | electricity | 28000 TWh/a | 0.02 | 560 | 1 |
-| 65 | `waste-municipal-landfill` | waste-treatment | 800 Mt/a | 0.7 | 560 | 2 |
 | 67 | `fish-farmed-aquaculture` | crops-food | 100 Mt/a | 5 | 500 | 8 |
-| 68 | `steel-rebar` | steel | 400 Mt/a | 1.2 | 480 | 5 |
 | 69 | `cheese` | crops-food | 22 Mt/a | 21 | 462 | 8 |
-| 70 | `freight-lorry-16-32t` | transport | 3000 Gtkm/a | 0.15 | 450 | 2 |
 | 72 | `eggs` | crops-food | 93 Mt/a | 4.7 | 437 | 8 |
-| 74 | `aluminium-extrusion` | metals | 25 Mt/a | 16.5 | 412 | 5 |
-| 77 | `passenger-air-long-haul` | transport | 4000 Gpkm/a | 0.1 | 400 | 2 |
 | 78 | `sheep-goat-meat` | crops-food | 16 Mt/a | 25 | 400 | 8 |
-| 81 | `crude-steel-eaf` | steel | 540 Mt/a | 0.7 | 378 | 5 |
-| 82 | `steel-low-alloy` | steel | 150 Mt/a | 2.5 | 375 | 5 |
+| 84 | `cattle-beef-dairy-herd` | crops-food | 15 Mt/a | 25 | 375 | 8 |
+| 93 | `soybeans` | crops-food | 370 Mt/a | 0.9 | 333 | 8 |
+| 95 | `steel-structural-fabricated` | building-materials | 150 Mt/a | 2 | 300 | 6 |
+| 96 | `waste-manure-storage` | waste-treatment | 3000 Mt/a | 0.1 | 300 | 2 |
+| 100 | `polyester-fibre` | fibres-textiles | 62 Mt/a | 4.5 | 279 | 9 |
+| 101 | `fish-wild-capture` | crops-food | 92 Mt/a | 3 | 276 | 8 |
+| 103 | `tomatoes` | crops-food | 190 Mt/a | 1.4 | 266 | 8 |
+| 104 | `cassava` | crops-food | 330 Mt/a | 0.8 | 264 | 8 |
+| 105 | `palm-oil` | crops-food | 78 Mt/a | 3.3 | 257 | 8 |
+| 108 | `yoghurt-fresh-dairy` | crops-food | 100 Mt/a | 2.5 | 250 | 8 |
+| 110 | `shale-oil-tight-oil` | fuels | 400 Mt/a | 0.6 | 240 | 1 |
+| 113 | `plastic-injection-moulded-part` | plastics | 100 Mt/a | 2.4 | 240 | 7 |
+| 114 | `cotton-fabric` | fibres-textiles | 20 Mt/a | 12 | 240 | 9 |
+| 115 | `sugar-raw-cane` | crops-food | 120 Mt/a | 2 | 240 | 8 |
 <!-- coverage:top30:end -->
 
-Before batch 1 the top of the list was made of the energy carriers and the heat and steam of industry; with
-those covered (section 8), and after batch 6 the cement, concrete, glass and ceramics rows, it is pig iron and steel products, and the food commodities that
-dominate agriculture, with the T&D service of batch 1 (skipped: not a product) the one energy row left. Chemicals other than
+The tables above are generated from `lci/open/coverage/candidates.yaml` by `scripts/open_coverage_report.py`
+(a batch updates the ranking and runs it; CI checks that they are current). The batches written so far are in
+section 8. Chemicals other than
 the very large ones rank low by climate relevance; they rank high by the Atlas's own need (and these are
 largely covered already).
 
@@ -357,7 +357,9 @@ batches follow it. One worktree and branch per batch from `origin/main`, one PR 
    (`open-activity` or `atlas-product`), `covered_by` (a list: `["lci/open: <id>"]` or `["processes/<id>", ...]`) and
    `batch: null`, keeping the row on one line;
    correct a re-read volume or intensity that moves the product by more than a tier; leave skipped products
-   `uncovered` with their batch. Then update section 2's counts and add the batch to section 8 below: products
+   `uncovered` with their batch. Then run `scripts/open_coverage_report.py` (it rewrites section 2's counts and
+   top 30; `tests/test_open_coverage_report.py` checks them; after a merge conflict in those tables take either side
+   and run it again) and add the batch to section 8 below: products
    covered (new, Atlas, existing), skipped with reasons, results and outliers.
 
 ## 8. Batches written
@@ -415,6 +417,47 @@ reforming mix, not electrolytic), `water-desalinated-thermal` (28 against 10: st
 bound). The only open benchmarks are the AR5 medians, which the technology activities reproduce (coal and the fossil
 technologies above them by the IPCC 2006 combustion factors at the AR5 efficiency).
 
+### Batch 5: metals, ferro-alloys and steel (2026-12-13)
+
+Of the 83 products of batch 5, **75 are new open activities** (74 activities: `copper-secondary` also covers
+`copper-scrap-refined`), **2 are Atlas co-products** (`blast-furnace-slag-granulated` and `cast-steel-slag-product`,
+the slag co-products of `iron-steel-1`), **5 were already covered** (`zinc-galvanising-coating` is the open `zinc`;
+the four catalysts have the screening proxies of `lci/mappings.yaml`) and **1 is skipped**. Two helper activities that
+no ranking row names were added so that the steel routes close (`crude-steel-dri-eaf`, `crude-steel-world`): 76 new
+activities in all, in `metals-alloys.yaml`, `steel-routes.yaml` and `ferroalloys.yaml`. Per-country versions are not
+written: the arc furnace routes, ferro-alloys and aluminium forming take the grid and gas of the site (ADR 0059), so an
+install for a country gives that country's plant; the results below are installed for DE, CN, NO and IN.
+
+| group | activities | method and source |
+|---|---|---|
+| further elements | gold, molybdenum, niobium, ferroniobium, tantalum, cadmium, ruthenium, beryllium, neodymium, dysprosium, indium, gallium, selenium, mercury, germanium, tellurium, hafnium, rhenium, zirconium, titanium sponge, electrolytic manganese, arsenic trioxide, strontium carbonate, zircon sand, secondary lead and copper, ferronickel, nickel pig iron | one row of Table S38 of Nuss and Eckelman 2014 (CC BY 4.0), as fossil CO2; ferronickel per kg of Ni from the 25 % alloy row |
+| alloys, compounds, catalyst | ferrovanadium, ferromolybdenum, ferrotitanium, ferrotungsten, ferrosilicon magnesium, cobalt sulfate, vanadium pentoxide, brass, bronze, solder, copper-zinc oxide catalyst | the existing element activities by mass fraction (stoichiometry, ASSUMED grades) plus an ASSUMED melting electricity |
+| iron making | `iron-ore-sinter`, `pig-iron`, `direct-reduced-iron`, `hot-briquetted-iron` | energy of the Iron and Steel BREF 2013 as read for iron-steel-1 (sinter, coke 310 and coal 170 kg per t of hot metal) with our own carbon balance (IPCC coke and coal carbon, recalled); DRI 10.5 GJ of gas per t ASSUMED |
+| crude steel by route | `crude-steel-eaf`, `crude-steel-dri-eaf`, `crude-steel-world` | arc furnace 576 kWh per t (BREF Table 8.1 midpoint) at the site grid; BOF steel is the Atlas iron-steel-1; route shares 72 / 21 / 7 % of worldsteel 2023 |
+| rolled and finished steel | hot-rolled coil, plate, low-alloy, rebar, wire rod, drawn wire, mesh, fasteners, cold-rolled coil, galvanised sheet, tinplate, electrical steel, tubes, forgings, castings, vessel, cast iron, tool steel, ferritic stainless | reheating, rolling, annealing and coating line energy: midpoints of the Commission's 2001 ferrous metals processing document (Tables A.3-2, A.3-4, A.3-12, A.3-17, A.3-21, B.3-1); the rest ASSUMED |
+| ferro-alloys, chromite | `ferrosilicon`, `ferrochrome`, `chromite`, `silicomanganese`, `ferromanganese-high-carbon` | submerged-arc furnace: stoichiometric carbon with the carbon balance as CO2, ASSUMED electricity (ferrosilicon 8.55 kWh/kg from silicon-metal-1 x 0.75) at the site grid |
+| aluminium, copper | `aluminium-secondary`, `aluminium-semis-rolled`, `aluminium-extrusion`, `copper-wire-rod`, `copper-concentrate` | remelt and forming energies ASSUMED; ingot is the Atlas aluminium-1; cathode is the existing Nuss and Eckelman copper |
+
+Also corrected: `steel-sections` and `stainless-steel` took their reheating gas from the `natural-gas` entry, which
+counts the supply chain only, so the furnace's combustion CO2 (about 0.09 kg per kg) was missing; they now take
+`heat-natural-gas-furnace`.
+
+Results (kg CO2e per kg, IPCC AR6 GWP100, open build installed for DE, CN, NO, IN): pig iron 1.78 (Nuss and Eckelman
+pig iron 1.5), crude steel from scrap 0.38 / 0.52 / 0.17 / 0.64 (worldsteel 2022 scrap-EAF 0.68), from DRI 1.16 / 1.37 / 0.88 / 1.59
+(worldsteel 1.37), the iron-steel-1 BF-BOF steel gives 1.70 in the world mix (worldsteel 2.33), world mix 1.39 (1.91),
+hot-rolled coil 1.56, cold-rolled 1.74, galvanised 1.93, primary-ingot aluminium sheet 10.0 / 13.9 / 5.1 / 16.5,
+ferrosilicon 6.8 / 8.8 / 3.9 / 10.2, ferrochrome 3.3 / 4.2 / 2.0 / 4.8, silicomanganese 3.9, ferromanganese 3.6.
+
+Outliers (above a factor 2 against the ranking's figure; the ranking's figures were unverified, most come from Nuss and
+Eckelman as published): `rhenium` 450 (ranking 100), `tantalum` 260 (100), `zircon-sand` 0.7 (0.3), `strontium-carbonate` 3.2
+(1.5), `copper-secondary` 1.8 (0.5, for `copper-scrap-refined`), and lower than the ranking: `chromite` 0.02 (0.4),
+`arsenic-trioxide` 0.2 (3), `selenium` 3.6 (25), `beryllium` 122 (400), `cast-iron-foundry` 0.53 (1.7), `steel-casting` 0.64
+(1.9) (both at the DE grid; 0.7 and 0.9 at CN), `manganese-metal-electrolytic` 2.6 (7), `tellurium` 22 (50), `hafnium` 131 (300),
+`cobalt-sulfate` 3.2 (7), `stainless-steel-ferritic` 1.55 (3.5). Against worldsteel the scrap-EAF at the German or
+Norwegian grid is below 0.68 (the grid decides: India gives 0.64).
+
+Skipped, with the reason: `barium-metal` (Nuss and Eckelman give barite, 0.2, no metal row; the metal needs an
+aluminothermic or electrolytic step with no open source read).
 ### Batch 4: inorganic chemicals, industrial gases, refrigerants and fertilisers (2026-12-13)
 
 Of the 87 products of batch 4, **60 are new open activities** (61 activities: the R-125 that R-410A consumes is the
@@ -533,3 +576,119 @@ biogenic credit), `glass-cullet-recycled` (0.044 against 0.15: cut-off, treatmen
 92 % gas), and `glass-fibre-continuous` (1.23 against 2.5, 2.03x: melting only, no sizing or winding). The glass wool
 and roofing membrane results are lower bounds (binder, polyester carrier not counted). Sanitaryware at 21.9 GJ per
 tonne is the BREF sector average including rejects and is 1.3 times the ranking figure.
+### Batch 2: transport services and waste treatment (2026-12-13)
+
+Of the 74 products of batch 2, **43 are new open activities** (`lci/open/transport.yaml`, 26 activities;
+`lci/open/waste-screening.yaml`, 17), **4 are covered by an existing open activity** (`incineration-c90`,
+`inert-waste-landfill` for three) and **27 are skipped** (left `uncovered` with `batch: 2`). No product was an Atlas product:
+`waste-incineration-1` makes net electricity and heat from a burden-free waste (cut-off), not the treatment service.
+The open database has 450 activities (407 before). A new unit, `person kilometer`, was added to the open-activity
+schema and to the openLCA unit table for the passenger activities.
+
+| group | activities | method and source |
+|---|---|---|
+| road freight | `lorry-articulated-over-33t`, `lorry-rigid-over-17t`, `lorry-articulated-tanker-empty-return`, `lorry-refrigerated`, `van-freight-diesel` | DESNZ 2026 (OGL v3.0) direct CO2, CH4, N2O per tonne-km; diesel (with its well-to-tank) as an input at the CO2 of the fuel; tanker = the 50 % laden row (full out, empty back, ASSUMED) |
+| sea and air freight | `container-ship-freight`, crude, products, chemical, LNG tankers, `roro-ferry-freight`, `ropax-ferry-freight`, `reefer-ship-freight`, `air-freight-long-haul`, `air-freight-short-haul` | DESNZ 2026 fleet averages plus its well-to-tank (CO2e as fossil CO2); aircraft without radiative forcing |
+| rail, barge | `rail-freight-diesel`, `inland-barge-freight`, `rail-freight-electric` | US EPA GHG Emission Factors Hub 2025 Table 8 (public domain) with the diesel input; barge = the US waterborne average (ASSUMED proxy); electric rail 0.14 MJ per tonne-km (Europe's Rail JU 2025, single fact) on the site's high-voltage grid |
+| passenger | `passenger-car-average`, `passenger-car-electric`, `passenger-bus-local`, `passenger-rail-national`, `passenger-air-long-haul`, `-short-haul`, `passenger-ferry`, `passenger-motorcycle` | DESNZ 2026 per passenger-km; cars and motorcycles per vehicle-km at an ASSUMED occupancy of 1.6 and 1.1; the battery electric car is DESNZ's 0.204 kWh per km on the site's low-voltage grid |
+| landfill | `msw-landfill`, `food-waste-landfill`, `wood-waste-landfill`, `plastic-waste-landfill`, `textile-waste-landfill` | EPA hub Table 9 (WARM) split into transport and equipment (fossil CO2) and the methane of decomposition (AR4 GWP 25, non-fossil methane); textiles from DESNZ 2026 |
+| incineration, composting | `msw-incineration`, `plastic-waste-incineration`, `wood-waste-incineration`, `food-waste-incineration`, `tyre-waste-combustion`, `biowaste-composting` | EPA hub Table 9 combusted and composted factors; energy recovery follows the cut-off rule: no credit, recovered energy burden-free (the hub excludes the credit) |
+| recycling (burden only) | `plastic-waste-recycling-sorting`, `paper-waste-recycling-sorting`, `glass-cullet-sorting`, `construction-waste-recycling` | EPA hub Table 9 recycled factors (collection and sorting); no avoided-material credit |
+| venting, burning | `methane-venting`, `agricultural-residue-open-burning` | mass balance; IPCC 2006 Vol. 4 Table 2.5 factors (2.7 g CH4, 0.07 g N2O per kg dry matter), ASSUMED, entered from memory, not re-read |
+
+Electric rail and the battery electric car take the site's grid through the `electricity-high-voltage` and
+`electricity-low-voltage` entries (`location: site`), so one `GLO` activity reaches any country; no per-country copies were
+written. Vehicles, ships, rolling stock and infrastructure are not counted (stated in each activity).
+
+The IPCC 2006 and 2019 Refinement Vol. 5 chapters could not be read (the IPCC site returns HTTP 403 to automated
+access), so no first-order-decay landfill model with DOC, DOCf, MCF and oxidation, and no IPCC fossil carbon fractions,
+was built: the EPA hub's typical-practice factors stand in, and the activities say so. `ASSUMED`: occupancies, the tanker
+empty return, the barge proxy, the agricultural residue burning factors, `plastic-waste-landfill` as transport only.
+
+Skipped, with the reason: `waste-municipal-landfill-no-recovery` (the hub gives only typical practice, the IPCC chapter was
+not readable); `waste-manure-storage`, `waste-municipal-open-dump-burning` (IPCC Vol. 4 and 5 factors, not readable);
+`waste-nitrous-oxide-abatement`, `waste-co2-capture-storage` (avoided or negative burden, not a cut-off treatment);
+`freight-last-mile-van` (no load factor source), `freight-cryogenic-lorry`, `freight-pressurised-gas-trailer` (payload
+fractions not sourced), `freight-pipeline-gas`, `-oil`, `-products` (no open energy-per-tonne-km figure read),
+`freight-tank-wagon-chemicals` (no empty-return figure for rail); `waste-weee-treatment`,
+`waste-battery-lithium-ion-recycling`, `waste-battery-lead-acid-recycling`, `waste-plastic-recycling-chemical`,
+`waste-hazardous-solvent-recovery`, `waste-oil-used-regeneration`, `waste-hazardous-cement-kiln`,
+`waste-sewage-sludge-incineration`, `-agriculture`, `-anaerobic-digestion` (no open process-energy or emission figure read);
+`waste-metal-scrap-collection` (metals, batch 5), `waste-tailings-mining`, `waste-slag-treatment`,
+`waste-red-mud-disposal`, `waste-phosphogypsum-stack` (storage or utilisation, no open emission figure; the stack proxy
+of `lci/mappings.yaml` exists for phosphogypsum).
+
+Results (IPCC AR6 GWP100 from the open build, GLO; the electric ones for DE), kg CO2e per unit: articulated lorry over 33 t
+0.097, rigid over 17 t 0.21, tanker lorry 0.12, refrigerated lorry 0.15, van 0.79, container ship 0.020, crude tanker 0.0056,
+products tanker 0.011, chemical tanker 0.013, LNG 0.014, roro 0.063, RoPax ferry 0.46, reefer ship 0.016, air freight long
+0.67 and short 0.96, diesel rail 0.018, barge 0.066, electric rail 0.014 per tkm; car 0.13, battery car 0.048 (DE), bus
+0.13, rail 0.040, air long 0.12 and short 0.098, ferry 0.14, motorcycle 0.13 per pkm; landfill of MSW 0.69, food 0.81,
+wood 0.20, plastic 0.022, textiles 0.50; incineration of MSW 0.47, plastic 2.6, wood 0.055, food 0.055, tyres 2.4;
+composting 0.14; sorting for recycling: plastic 0.24, paper 0.077, glass 0.055, concrete 0.011; methane venting 29.8;
+agricultural residue burning 0.092 per kg.
+
+Benchmarks (US EPA hub Table 8 and 10, public domain, tank-to-wheel only, converted: 1 short ton-mile = 1.46 tonne-km): US
+trucks 0.127 per tonne-km (the DESNZ UK average HGV 0.104 plus its well-to-tank 0.024: agree), aircraft 0.74 (DESNZ air
+freight 0.53 plus 0.14), car 0.185 per vehicle-km (DESNZ 0.165 + 0.044), bus 0.041 per passenger-km. DESNZ household
+residual waste landfill 0.50 against 0.69 of the EPA MSW factor, food waste 0.70 against 0.81.
+
+Outliers above a factor 2 against the ranking's order-of-magnitude intensities (not a benchmark, section 3):
+`freight-ferry` (0.46 against 0.1: DESNZ puts the whole RoPax vessel's fuel on the freight), `freight-ro-ro-sea` (0.063
+against 0.03), `waste-tyres-treatment` (2.4 against 0.6: the hub's fossil carbon of burnt tyres; the ranking assumed a
+credit), `waste-agricultural-residue-burning` (0.092 against 0.4: the ranking counted CO2, biogenic here; ASSUMED
+factors), `waste-municipal-composting` (0.14 against 0.05), `waste-glass-recycling` (0.055 against 0.02),
+`waste-wood-landfill` (0.20 against 0.5), `waste-plastic-landfill` (0.022 against 0.05), `waste-paper-recycling` (a burden
+of 0.077 against a net credit of -0.2: cut-off has no credit). Against EPA/DESNZ: the DESNZ local bus 0.125 per
+passenger-km is 3 times the US EPA bus (UK occupancy), `inland-barge-freight` is an upper proxy, and the hub's landfill of
+inert materials (0.022 per kg) is 17 times DESNZ's 0.00127 used by `inert-waste-landfill`.
+
+
+### Batch 3: organic chemicals, monomers, rubbers, resins, surfactants and fermentation products (2026-12-13)
+
+Of the 84 products of batch 3, **78 are covered**: **75 by new open activities** (`lci/open/chemicals-organics-b3.yaml`,
+one per product, no aliases), **2 were Atlas products** (`fatty-acid-methyl-ester` is the `biodiesel` of `biodiesel-1`;
+`propane-dehydrogenation-propylene` is `propylene-pdh-1`) and **1 already had an entry** (`white-mineral-oil`, the
+proxy of `lube-base-oils-1`). Six entries of `lci/mappings.yaml` were added for the products that another activity of
+the file consumes (`melamine`, `isoprene`, `fatty-alcohols-c12-c18`, `sorbitol`, `carbon-black`,
+`styrene-butadiene-rubber`); nothing else of the vocabulary changed and no registry entry was added (the activities are
+standalone screening products, as those of batches 1 and 6). The open build now holds 530 activities.
+
+| group | activities | method |
+|---|---|---|
+| intermediates and solvents | cyclohexane, cyclohexanol, DME, ETBE, MIBK, n-butyl and isopropyl acetate, glycol ethers (EGBE, mixed), GBL, DMSO, benzaldehyde, DMC, ethylene and propylene carbonate, DPC, chloroform, CCl4, TCE, aromatic solvent naphtha, methacrylic acid, MDA, DMT | the main route's stoichiometry (atom-balanced in the generator) from Atlas products and entries; yield and the burnt loss as fossil CO2 by the carbon balance where a selectivity is assumed |
+| plasticisers, polyols, resins | DOTP, DEHP, polyether and polyester polyols, silicone oil, epoxy, PF, UF (65 % and UFC 85), MF, alkyd, acrylic and PVAc dispersions, hydrocarbon resin, melamine | route stoichiometry; ASSUMED recipes where the product is a mixture (stated in the row) |
+| rubbers and carbon black | emulsion SBR, NBR, butyl, EPDM, polyisoprene, polyisobutylene, chloroprene, isoprene (Prins), carbon black, tyre compound | monomer shares and yield ASSUMED; carbon black by the carbon balance of an ASSUMED oil yield (tail-gas CO2); natural rubber replaced by synthetic in the tyre compound |
+| oleochemicals and surfactants | fatty alcohols, lauric acid, soap, alcohol ethoxylate, SLES, LAS, crude glycerine | refined soybean oil as the proxy of the lauric and palm oils (land-use change excluded, as in `soybean-oil-refined`); ethoxylation and sulfation by stoichiometry |
+| fermentation and sugars | starch, HFCS, sorbitol, lysine, MSG, citric acid, threonine, tryptophan, gluconic acid, xanthan, vitamin C | glucose of `glucose-corn-wet-milling`; the yield per kg of glucose and the energy ASSUMED; fermentation CO2 and biomass are biogenic and not counted |
+| cellulose derivatives, pulping by-products | cellulose acetate, nitrocellulose, CMC, methyl cellulose, tall oil, turpentine, lignosulfonate, recovered glycol | the cellulose of `kraft-pulp-1` as a proxy for dissolving pulp; the by-products of pulping and the spent glycol at cut-off (collection and processing only) |
+
+All electricity and steam figures are ASSUMED (the BREF on large volume organic chemicals was not read in this pass) and
+each row states the unit operations it stands for; no co-product credit is taken (HCl, glycerol, salts, the second
+product of a shared plant), so chlorinations and alkoxylations are high for their products.
+
+Skipped, with the reason: `natural-rubber` (a plantation crop; no open per-kg figure read, belongs with batch 8's land-use
+decisions); `vitamin-e` (the isophytol and trimethylhydroquinone chains have no open source and no Atlas intermediate);
+`vanillin` (the guaiacol or lignin routes have no Atlas feed and no open source); `rosin-gum` (pine tapping, forestry);
+`isopentane`, `cyclopentane` (no C5 cut among the Atlas products: the NGL of `natural-gas-processing-1` holds ethane and
+propane only, the naphtha has no resolved C5 fraction).
+
+Results (IPCC AR6 GWP100 from the open build installed for DE; in brackets CN, where it differs by more than 30 %), kg
+CO2e per kg: solvents and intermediates 1.0 to 2.8 (cyclohexane 1.46, DME 1.04, ETBE 2.1, MIBK 2.4, EGBE 2.7, DMC 1.3,
+chloroform 1.27, TCE 1.7, MAA 2.8, MDA 2.7); melamine 5.5; plasticisers 1.7 (DOTP) and 1.9 (DEHP); silicone oil 5.2;
+resins 0.8 (UF 65 %) to 3.6 (MF); SBR 3.4, NBR 3.5, butyl 3.2, EPDM 2.7, polyisoprene 5.2, chloroprene 3.6, carbon black
+3.2, tyre compound 2.5; starch 0.56, HFCS 1.2, sorbitol 1.3 (1.9), lysine 4.2 (6.3), MSG 3.9 (6.0), citric acid 3.1 (4.5),
+tryptophan 10.7 (16.2), vitamin C 6.9 (10.6); fatty alcohols 1.25, lauric acid 1.09, soap 0.81, LAS 1.48, SLES 1.52,
+ethoxylate 1.95; cellulose acetate 2.7, CMC 1.7, methyl cellulose 2.7; tall oil 0.17, turpentine 0.07, lignosulfonate 0.57.
+There is no open benchmark for any of these products (the Plastics Europe and Cefic eco-profiles are not read as values),
+so the comparison is with the ranking's rounded intensities, written from memory (section 3). More than a factor 2 apart:
+`polyester-polyol` (12.3 against 3.5: the adipic acid of `adipic-acid-1`, 0.82 kg per kg, carries about 15 kg CO2e per kg
+in the Atlas dataset, an open question about that process), `isoprene` (4.0 against 1.7: the on-purpose Prins route, an
+upper bound for the cracker's by-product isoprene), `turpentine` (0.07 against 1.0) and `monoethylene-glycol-recycled`
+(0.23 against 1.0) and `tall-oil-crude` (0.17 against 0.3, within 2x): by-products at cut-off carry only their processing,
+`fatty-alcohols` (1.25 against 3.0), `lauric-acid` (1.09 against 2.5), `alkyd-resin` (1.10 against 3.0), `vitamin-c` (6.9
+against 15) and the oleochemical glycerine (0.49 against 1.0): refined soybean oil without land-use change as the oil,
+`diphenyl-carbonate` (1.64 against 4.0), `acrylic-polymer-dispersion` and `polyvinyl-acetate-emulsion` (1.2 and 1.0 against
+3.0 and 2.5: counted per kg of a 50 % dispersion, so 2.5 and 2.0 per kg of solids), `carboxymethylcellulose` (1.7 against
+3.5). The activities that consume `ethylene-oxide-1` (ethylene carbonate, ethoxylate, SLES) and `vinyl-acetate-1` come out
+lower at CN than at DE, which is not the site dependence of the other activities (cause not investigated here; both Atlas
+plants export steam); it is left to those processes.
