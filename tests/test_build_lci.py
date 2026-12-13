@@ -1237,6 +1237,8 @@ def _edit_yaml(path: Path, change) -> None:
         (lambda m, o: m["technosphere"]["nitrogen"]["open"].update(proxy="missing"), "unknown proxy 'missing'"),
         # the licence is on an allow-list (schema); every text is searched for a licensed database's name (ADR 0052)
         (lambda m, o: o["activities"][4]["data_quality"]["sources"].append({"citation": "a database", "licence": "CC BY-NC 4.0"}), "is not one of ['CC0-1.0'"),
+        # a share-alike source cannot be carried by the CC BY 4.0 database (ADR 0062)
+        (lambda m, o: o["activities"][4]["data_quality"]["sources"].append({"citation": "a share-alike table", "licence": "CC-BY-SA-4.0"}), "'CC-BY-SA-4.0' is not one of"),
         (lambda m, o: o["activities"][4]["data_quality"]["sources"].append({"citation": "ecoinvent 3.11, market for steel", "licence": "CC-BY-4.0"}), "names 'ecoinvent'"),
         (lambda m, o: o["activities"][4]["emissions"][0].update(source="scaled from the GaBi steel dataset"), "names 'gabi'"),
         (lambda m, o: o["activities"][4]["data_quality"].update(notes="values: all rights reserved"), "names 'all rights reserved'"),

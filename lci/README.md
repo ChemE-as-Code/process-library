@@ -420,7 +420,7 @@ refused); the default build does not change with anything below.
   `dataset`), `emissions` and `resources` (biosphere3 UUID with name, categories and unit), an
   amount and a `source` per row, a `source`, and `data_quality`: `status` `screening` or
   `sourced`, `sources` with their licence (an allow-list: `CC0-1.0`, `CC-BY-4.0`,
-  `CC-BY-SA-4.0`, `OGL-UK-3.0`, `MIT`, `public-domain`, `own-work`, `cited-facts` for single numbers from a work that is not
+  `OGL-UK-3.0`, `MIT`, `public-domain`, `own-work`, `cited-facts` for single numbers from a work that is not
   openly licensed, cited by table; the reuse terms in words in `terms`), `reference_year`, `geography`. Exported in this
   variant only, when an exchange reaches them, on the sheet `open background` with code
   `open:<id>` and in `datapackage.json` (`activities` of kind `open`, `background.open_activities`

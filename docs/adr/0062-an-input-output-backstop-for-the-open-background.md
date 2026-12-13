@@ -39,8 +39,8 @@ The licences of the candidate models were checked on 2026-12-13:
 | EXIOBASE 3.9 and later (3.10.1: Zenodo 18937492) | a custom licence derived from CC BY-SA-NC: non-commercial use by listed institutions only; derived results may be published, but not the original or derived coefficients | no |
 | BONSAI (bonsai.uno) | not confirmed: the only record found is a CC BY 4.0 mapping table, not the footprint data | not until confirmed |
 
-The open-background schema already allows `CC-BY-SA-4.0` as a source licence (ADR 0052), but no open
-activity uses it. Share-alike data inside a database published under CC BY 4.0 is the same
+The open-background schema allowed `CC-BY-SA-4.0` as a source licence (ADR 0052), but no open
+activity used it. Share-alike data inside a database published under CC BY 4.0 is the same
 conflict for any source, not only for input-output data.
 
 ## Decision
@@ -85,7 +85,13 @@ conflict for any source, not only for input-output data.
    - `index.json` has `input_output_exchanges`, and the build summary prints the count.
 
    An exchange linked to an estimate is linked, not a gap, so it is not in `gaps.json`.
-6. **No input-output data enters the library with this decision.** It adds the machinery and its
+6. **No share-alike source in the open background.** `CC-BY-SA-4.0` is removed from the source
+   licence allow-list of ADR 0052 (schema `lci-open-background.schema.json`), so any open
+   activity, an input-output estimate or not, is refused when one of its sources is share-alike.
+   Facts and single numbers read in a share-alike work stay usable as `cited-facts`, as everywhere
+   in the library, but never its values as a dataset. This was the maintainer's decision of
+   2026-12-13.
+7. **No input-output data enters the library with this decision.** It adds the machinery and its
    tests only, with a synthetic fixture. Real estimates follow in #1812 together with:
    - the crosswalk from products to USEEIO sectors;
    - open prices to convert per-dollar factors to per-kilogram ones (with their year and
@@ -106,8 +112,8 @@ conflict for any source, not only for input-output data.
 - Mass-to-money conversion is the weakest step. The price must be a product price at the model's
   price year, not a sector average. Its error is not quantified, which is one more reason the
   status is always `screening`.
-- `CC-BY-SA-4.0` stays on the source allow-list of ADR 0052 for now. Whether it should be removed
-  is a separate question for the maintainer. No open activity uses it.
+- A share-alike source can no longer be recorded as such, even for a small open activity. Its
+  facts can still be cited as `cited-facts`.
 
 ## Evidence
 

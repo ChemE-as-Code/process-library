@@ -6,6 +6,9 @@
   `dataset:` (decision 2). Found by a plausibility check: `naphtha` and `propylene` had silently
   taken the first producer by code (e-fuels-1's Fischer-Tropsch naphtha, ethylene-1's
   ethane-cracker propylene).
+- **Amended 2026-12-13 (ADR 0062):** `CC-BY-SA-4.0` is removed from the source licence allow-list
+  (decision 4). Values from a share-alike source would carry its share-alike condition into a
+  database published under CC BY 4.0. No open activity used it.
 - **Deciders:** the owner, as the library's maintainer (drafted by an agent session for #1755; the
   design choices 1 to 7 below were taken by the coordinating session and are recorded here)
 - **Scope:** the LCI pipeline: `scripts/build_lci.py` (`--background open`,
@@ -116,7 +119,7 @@ Options considered:
    block: `status` `screening` (a Tier-0 estimate, a single factor or a proxy) or `sourced`
    (built from cited data for this activity), the `sources` with their licence, the
    `reference_year` and the `geography`. A source's `licence` is one of an allow-list of open
-   licences (`CC0-1.0`, `CC-BY-4.0`, `CC-BY-SA-4.0`, `OGL-UK-3.0`, `MIT`, `public-domain` for a
+   licences (`CC0-1.0`, `CC-BY-4.0`, `OGL-UK-3.0`, `MIT`, `public-domain` for a
    work such as the US Government's, `own-work` for what the library computes from its own open
    data, `cited-facts` for single facts and numbers from a work that is not openly licensed,
    such as an emission factor of the IPCC guidelines, used in our own form with the table cited

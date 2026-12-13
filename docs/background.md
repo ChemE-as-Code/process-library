@@ -318,6 +318,7 @@ The rules of [ADR 0013](adr/0013-licences-and-no-third-party-content.md) and of 
 | public reports and papers | facts and numbers in our own form, with the citation (`cited-facts`) | IPCC guidelines and reports (single factors) |
 | peer-reviewed results under an open licence | used as published, with the citation, even when computed on a licensed database (maintainer decision of 2026-12-13) | Nuss and Eckelman (2014), CC BY 4.0 |
 | terms to check first | used only after the terms are checked and recorded | UNECE 2021 report, worldsteel and IAI data, UN Comtrade |
+| share-alike licences (CC BY-SA) | values not used, since the database is CC BY 4.0; facts and single numbers cited as `cited-facts` (ADR 0062) | EXIOBASE 3.8.2 |
 | terms unclear, not used | not used until the terms are settled (maintainer decision of 2026-12-13) | NETL natural gas reports, UNFCCC CRF tables, World Bank loss data (IEA-derived) |
 | licensed databases and their results | **never**, also not for calibration or as a "check value" in the repository | ecoinvent, commercial chemical LCI databases, IEA energy balances, EF secondary datasets (licensed for EF studies) |
 | discontinued or derived databases | not used | ELCD (discontinued); databases built partly on ecoinvent |
