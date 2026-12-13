@@ -1,6 +1,11 @@
 # 0052. The open background profile is a build variant whose every input links inside the database
 
 - **Status:** Proposed, 2026-12-12
+- **Amended 2026-12-13:** an `atlas:` target with no market of its chemical and grade and more
+  than one producing process is a gap naming those processes until the curator pins one with
+  `dataset:` (decision 2). Found by a plausibility check: `naphtha` and `propylene` had silently
+  taken the first producer by code (e-fuels-1's Fischer-Tropsch naphtha, ethylene-1's
+  ethane-cracker propylene).
 - **Deciders:** the owner, as the library's maintainer (drafted by an agent session for #1755; the
   design choices 1 to 7 below were taken by the coordinating session and are recorded here)
 - **Scope:** the LCI pipeline: `scripts/build_lci.py` (`--background open`,
@@ -77,8 +82,12 @@ Options considered:
 2. **`open:` per technosphere entry** (`schemas/lci-mappings.schema.json` `$defs/open_target`),
    beside `activity:` and with a `source`. Exactly one of:
    - `atlas: <chemical>[/<grade>]`: the Atlas market of that product at the entry's location
-     (`markets.choose`, else GLO, RER), else its first producer of that grade, the choice
-     `install(prefer_atlas=True)` makes for an input of it;
+     (`markets.choose`, else GLO, RER), else its producer of that grade, the choice
+     `install(prefer_atlas=True)` makes for an input of it. *Amended 2026-12-13:* when no market
+     is exported and more than one current process (not deprecated, not a design case) makes the
+     product, the target is a gap whose reason names those processes (`Linker.open_atlas_ambiguous`):
+     taking the first by code let a producer added later redirect every consumer without review.
+     The curator pins one plant with `dataset:` and says why in `source`;
    - `dataset: {path, product}` (with an optional `content`, ADR 0043): an explicit Atlas product;
    - `proxy: <id>`: an Atlas proxy of `proxies:` in the entry's unit (a screening, unit or
      estimate proxy; ADR 0039);

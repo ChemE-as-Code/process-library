@@ -1592,9 +1592,28 @@ class Linker:
         row = self.market_rows.get(market.code) if market else None
         if row is not None:
             return row
+        plants = self._open_atlas_plants(chemical, grade)
+        return plants[0] if plants else None
+
+    def _open_atlas_plants(self, chemical: str, grade: str) -> list[dict]:
         plants = [r for _, r in self.producers.get(chemical, []) if not grade or r.get("grade") == grade]
         plants.sort(key=lambda r: (r.get("deprecated", False), r.get("design_case") is not None, r["code"]))
-        return plants[0] if plants else None
+        return plants
+
+    def open_atlas_ambiguous(self, spec: str, entry: dict) -> list[str]:
+        """The processes an ``open: {atlas: ...}`` target could take when it resolves to a plant
+        (no market of the chemical and grade) and more than one current process makes it; empty
+        when the choice is unique. The first by code would be taken silently, so a second
+        producer added later (e-fuels-1's naphtha) would redirect every consumer: such a target
+        is a gap until the curator pins one plant with ``open: {dataset: ...}`` (ADR 0052)."""
+        chemical, _, grade = spec.partition("/")
+        location = entry["activity"]["location"]
+        market, _ = mk.choose(self.markets, chemical, grade or None, None if location == "site" else location)
+        if market is not None and self.market_rows.get(market.code) is not None:
+            return []
+        current = [r for r in self._open_atlas_plants(chemical, grade) if not r.get("deprecated", False) and r.get("design_case") is None]
+        processes = sorted({r["code"].split(":", 1)[0] for r in current})
+        return processes if len(processes) > 1 else []
 
     def open_chain(self, tid: str) -> tuple[str | None, frozenset[str]]:
         """Whether the technosphere entry *tid* resolves under the open profile, all the way: its
@@ -1635,6 +1654,11 @@ class Linker:
         target = entry["open"]
         if "atlas" in target and self.open_atlas_row(target["atlas"], entry) is None:
             return f"{tid}: no Atlas activity of {target['atlas']} in this build", frozenset([tid]), nothing
+        if "atlas" in target and (several := self.open_atlas_ambiguous(target["atlas"], entry)):
+            return (
+                f"{tid}: open target atlas: {target['atlas']} has no market and {len(several)} producing processes "
+                f"({', '.join(several)}); pin one with open: {{dataset: {{path, product}}}} (ADR 0052)"
+            ), frozenset([tid]), nothing
         if "dataset" in target and (target["dataset"]["path"], target["dataset"]["product"]) not in self.by_dataset:
             return f"{tid}: {target['dataset']['path']}#{target['dataset']['product']} is not in this build", frozenset([tid]), nothing
         if "proxy" in target:
