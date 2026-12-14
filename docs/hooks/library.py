@@ -210,7 +210,8 @@ def _publication(root: Path):
 def on_config(config):
     global _root, _blob
     _root = Path(config.config_file_path).parent
-    _blob = (config.repo_url or "").rstrip("/") + "/blob/main/"
+    # extra.repository_url, else repo_url (includes.py repository_url)
+    _blob = (((config.extra or {}).get("repository_url") or config.repo_url or "").rstrip("/")) + "/blob/main/"
     docs = Path(config.docs_dir)
     publication = _publication(_root)
     _pages.clear()
