@@ -1,7 +1,8 @@
 name: release (draft)
-# Drafts an Atlas LCI release: the tests, the public LCI database (cut-off) and its substitution
-# variant, the change report against the previous release, and the archive metadata
-# (.zenodo.json, CITATION.cff with version and date). The result is a workflow artifact for the
+# Drafts an Atlas LCI release: the tests, the public LCI database (cut-off), its substitution
+# variant and its open variant (own open background, ADR 0052; ADR 0067), the change report against
+# the previous release, the archive metadata (.zenodo.json, CITATION.cff with version and date),
+# the release notes and a SHA256SUMS of every file. The result is a workflow artifact for the
 # owner to check.
 #
 # It publishes NOTHING: no tag, no GitHub release, no Zenodo deposit, no DOI, no deploy. Whether
@@ -68,8 +69,17 @@ jobs:
           uv run --with "$CORE" scripts/build_lci.py --library . --out release --version "$VERSION" --public --strict "${previous[@]}"
       - name: LCI database (substitution variant, public)
         run: uv run --with "$CORE" scripts/build_lci.py --library . --out release/substitution --version "$VERSION" --public --system-model substitution
-      - name: archive metadata (draft)
+      # ADR 0067: the open variant (own open background, ADR 0052) is part of every release; strict, so
+      # an exchange without an open target stops the release as a mapping gap does in the cut-off build
+      - name: LCI database (open variant, public, strict)
+        run: uv run --with "$CORE" scripts/build_lci.py --library . --out release/open --version "$VERSION" --public --strict --background open
+      - name: archive metadata and release notes (draft)
         run: uv run scripts/release_metadata.py --version "$VERSION" --out release
+      # ADR 0067: one checksum file over the whole draft (each variant's lci/index.json also lists its
+      # own files with sha256); written last, so it covers the metadata and the notes too
+      - name: checksums
+        working-directory: release
+        run: find . -type f ! -name SHA256SUMS -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
           name: atlas-lci-release-draft-${{ inputs.version }}
