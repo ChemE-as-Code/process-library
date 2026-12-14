@@ -269,6 +269,22 @@ Two published chemical LCI databases show what users expect from the documentati
 | several data-quality schemes and a primary data share | pedigree per exchange in the export; TfS DQR, PEF-style indicators and PDS per dataset in `datapackage.json` |
 | per-dataset documentation of included and excluded stages | activity comments, `datapackage.json` and the openLCA process descriptions today; ILCD export planned (#51; needs EF 3.1 UUIDs) |
 
+**Where results differ by method, not by data.** When an Atlas result is put beside a result from
+cm.chemicals, some of the difference comes from choices the two methodologies make differently.
+These are read from the public methodology document (V2.03); they explain a difference, they are
+never a reason to change an Atlas value (no Atlas dataset is derived from or calibrated against a
+licensed result, [background.md](background.md)).
+
+| topic | cm.chemicals (V2.03) | Atlas cut-off database | effect on a comparison |
+|---|---|---|---|
+| fuels and steam a process exports | credited as the natural-gas heat they replace (system expansion), also in the attributional datasets; a result can turn negative | co-products, allocated by energy or exergy (section 2); credits only in the substitution variant | processes that export steam or fuel gas come out lower in cm.chemicals |
+| capital goods and infrastructure | excluded from every dataset | included where the design provides them (section 5) | Atlas results are somewhat higher where infrastructure is counted |
+| transport | imports only, by sea or road (the cheaper of the two); transport to the customer only in consumption mixes; transport within a country left out | freight as the markets and datasets state it ([markets.md](markets.md)) | small, but not zero for heavy, widely traded products |
+| electricity of a plant | medium voltage for every plant | medium voltage of the site's country by default, high voltage where the design states a supply above 24 kV (section 6) | small |
+| flows that are cut | the same mass rules; precious-metal catalysts never cut | the same mass rules, plus a never-cut list for high-impact flows such as N2O, SF6 and HFCs (section 4) | a cut flow with a high factor stays in the Atlas |
+| biogenic carbon | three climate methods: ISO 14067 (uptake -1, emission +1), the same with the TfS biogenic correction, and a PEF-style method (0/0, biogenic methane 27) | the open method counts biogenic CO2 as 0 and non-fossil methane as 27 ([background.md](background.md)) | compare with their PEF-style method; their ISO 14067 totals differ for bio-based products |
+| data quality rating | TfS DQR of the last process taken as the dataset's (stated as a simplification); no parameter uncertainty | pedigree and lognormal uncertainty per exchange; TfS DQR per dataset (section 6) | ratings are not comparable one to one |
+
 ## References
 
 - ISO 14044:2006, *Environmental management - Life cycle assessment - Requirements and
