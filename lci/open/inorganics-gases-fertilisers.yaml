@@ -10,8 +10,11 @@
 # could not be read in this session: the IPCC site refused automated access), as fossil CO2.
 #
 # Climate change only (screening, #1791): every other impact category is zero here, which is not a result for them.
-# Fugitive losses of the fluorinated gases and of nitrous oxide are NOT counted (no IPCC default read, and the open
-# flow list holds no HFC-32 or HFC-125 flow, nor an SF6 flow reachable from biosphere3: see the PR). Hand-written
+# Fugitive losses of the product gas are counted (amendment 2026-12-14 of ADR 0060): R-32, R-125, SF6 and nitrous oxide
+# at an ASSUMED 0.5 % of production each, R-410A at 0.5 % of the blend at blending and filling (no IPCC default was
+# read, IPCC 2006 Vol. 3 Ch. 3 not re-read: the rate is an order of magnitude, stated in each row). Losses in use, at
+# the plants of the inputs beyond their own activities, and HFC-23 by-product (no activity here makes HCFC-22) are not
+# counted. The flows are in the crosswalk and the AR6 method since that amendment. Hand-written
 # by a scratch generator, committed as the file to edit; every activity is exported by the open build whether or
 # not an Atlas process consumes it (ADR 0063).
 schema: cheme-as-code/lci-open-background/v1
@@ -37,6 +40,15 @@ activities:
     amount: 1.5
     source: 'ASSUMED 1.5 kWh of steam heat per kg for the reactor and the distillation train (HCl and HF recycle). No open
       source was found for this figure: an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 151212b4-079b-43a2-96d5-a6eef59166ac
+      name: 'Methane, difluoro-, HFC-32'
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.005
+    source: 'ASSUMED 0.5 % of production, the order of the IPCC 2006 Tier 1 default for fluorochemical production losses (guideline not re-read; no value read from it): 0.005 kg R-32 per kg R-32 produced, vented to air (the product gas, GWP100 771 in AR6: 0.005 x 771 = 3.855 kg CO2e per kg).'
   data_quality:
     status: screening
     sources:
@@ -49,11 +61,13 @@ activities:
     geography: global; generic fluorocarbon plant, a screening estimate
     notes: 'Mass balance per kg R-32: dichloromethane 1.63249 + HF 0.76912 = R-32 1 + HCl 1.40161. The HCl is not credited
       and not counted as an emission or waste (ASSUMED sold as acid), as in r134a-from-ethylene-chlorine-hf. Fugitive loss
-      of R-32 (a greenhouse gas, GWP100 771 in AR6) is NOT counted: IPCC 2006 Vol. 3 Ch. 3 could not be read, and the open
-      flow list holds no HFC-32 flow (gap, see the PR). A lower bound by that loss.'
+      of R-32 (a greenhouse gas, GWP100 771 in AR6) is counted at an ASSUMED 0.5 % of production (0.005 kg per kg; IPCC 2006
+      Vol. 3 Ch. 3 not re-read), which adds 0.005 x 771 = 3.855 kg CO2e per kg; the rate is an order of magnitude, not a
+      measured plant figure. HFC-23 by-product emission does not arise: the route makes no HCFC-22 (the library has no
+      HCFC-22 activity).'
   source: 'R-32 per kg by the liquid-phase fluorination of dichloromethane, per kg. Counted: dichloromethane and anhydrous
-    HF at stoichiometry, electricity and heat ASSUMED. Not counted: the catalyst, excess HF and its recycle, by-products,
-    the HCl co-product (no credit, no treatment), fugitive loss of the product, scrubbing and waste, packaging, infrastructure,
+    HF at stoichiometry, electricity and heat ASSUMED. Fugitive loss of the product: ASSUMED 0.5 % to air. Not counted: the catalyst, excess HF and its recycle, by-products,
+    the HCl co-product (no credit, no treatment), scrubbing and waste, packaging, infrastructure,
     transport.'
 - id: pentafluoroethane-from-tetrachloroethylene-hf
   name: refrigerant R-125, pentafluoroethane, from tetrachloroethylene and hydrogen fluoride (open Tier-0 estimate)
@@ -76,6 +90,15 @@ activities:
     amount: 2.5
     source: 'ASSUMED 2.5 kWh of steam heat per kg for vaporisation, reactor preheat and the distillation trains. No open source
       was found for this figure: an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 281e1011-f121-4d5b-ad4d-22d562b2c2cd
+      name: 'Ethane, pentafluoro-, HFC-125'
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.005
+    source: 'ASSUMED 0.5 % of production, the order of the IPCC 2006 Tier 1 default for fluorochemical production losses (guideline not re-read; no value read from it): 0.005 kg R-125 per kg R-125 produced, vented to air (the product gas, GWP100 3740 in AR6: 0.005 x 3740 = 18.7 kg CO2e per kg).'
   data_quality:
     status: screening
     sources:
@@ -87,11 +110,11 @@ activities:
     reference_year: 2026
     geography: global; generic fluorocarbon plant, a screening estimate
     notes: 'Mass balance per kg R-125: tetrachloroethylene 1.38162 + HF 0.83344 = R-125 1 + HCl 1.21506. HCl uncredited, as
-      for R-32. Fugitive loss of R-125 (GWP100 3170 in AR6) not counted: no IPCC default read and no HFC-125 flow in the open
-      flow list (gap, see the PR). Lower bound.'
+      for R-32. Fugitive loss of R-125 (GWP100 3740 in AR6) is counted at an ASSUMED 0.5 % of production (0.005 kg per kg; IPCC 2006
+      Vol. 3 Ch. 3 not re-read), which adds 0.005 x 3740 = 18.7 kg CO2e per kg; an order of magnitude, not a plant figure.'
   source: 'R-125 per kg by the catalytic fluorination of tetrachloroethylene, per kg. Counted: tetrachloroethylene and anhydrous
     HF at stoichiometry, electricity and heat ASSUMED. Not counted: catalyst, excess HF and recycle, by-products (R-115, R-124),
-    HCl co-product, fugitive loss, scrubbing, packaging, infrastructure, transport.'
+    HCl co-product, scrubbing, packaging, infrastructure, transport.'
 - id: refrigerant-r410a-blend-r32-r125
   name: refrigerant R-410A, a 50:50 mass blend of R-32 and R-125 (open Tier-0 estimate)
   reference_product: R-410A blend
@@ -109,6 +132,23 @@ activities:
     amount: 0.02
     source: 'ASSUMED 0.02 kWh per kg for liquid blending, transfer pumps and cylinder filling. No open source was found for
       this figure: an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 151212b4-079b-43a2-96d5-a6eef59166ac
+      name: 'Methane, difluoro-, HFC-32'
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.0025
+    source: 'ASSUMED 0.5 % of production, the order of the IPCC 2006 Tier 1 default for fluorochemical production losses (guideline not re-read; no value read from it), of the blend lost at blending and cylinder filling: 0.005 x 0.5 kg R-32 per kg blend = 0.0025 kg, vented to air (GWP100 771 in AR6: 0.0025 x 771 = 1.9275 kg CO2e). The R-32 input''s own production loss comes on top, through its activity.'
+  - flow:
+      uuid: 281e1011-f121-4d5b-ad4d-22d562b2c2cd
+      name: 'Ethane, pentafluoro-, HFC-125'
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.0025
+    source: 'ASSUMED 0.5 % of production, the order of the IPCC 2006 Tier 1 default for fluorochemical production losses (guideline not re-read; no value read from it), of the blend lost at blending and cylinder filling: 0.005 x 0.5 kg R-125 per kg blend = 0.0025 kg, vented to air (GWP100 3740 in AR6: 0.0025 x 3740 = 9.35 kg CO2e). The R-125 input''s own production loss comes on top, through its activity.'
   data_quality:
     status: screening
     sources:
@@ -120,10 +160,11 @@ activities:
     reference_year: 2026
     geography: global; generic blending plant, a screening estimate
     notes: Production only. The use-phase warming of the ranking row (GWP100 about 2100 per kg of blend if released) is a
-      leakage figure, not a product footprint; it needs a leakage rate and is not counted. Fugitive loss at the plant is not
-      counted either (no HFC-32/-125 flows in the open flow list; gap, see the PR).
-  source: 'R-410A per kg: the library''s R-32 and R-125 estimates at 50:50 by mass plus ASSUMED blending electricity. Not
-    counted: fugitive loss, packaging, cylinders, transport, infrastructure.'
+      leakage figure, not a product footprint; it needs a leakage rate and is not counted. Fugitive loss at the blending plant is counted at an ASSUMED 0.5 % of the blend
+      (0.0025 kg R-32 and 0.0025 kg R-125 per kg, adding 1.9275 + 9.35 = 11.2775 kg CO2e per kg; the loss at the production of
+      the components comes on top through their activities).
+  source: 'R-410A per kg: the library''s R-32 and R-125 estimates at 50:50 by mass plus ASSUMED blending electricity. Fugitive loss of the
+    blend at the plant: ASSUMED 0.5 % to air. Not counted: packaging, cylinders, transport, infrastructure.'
 - id: sulfur-hexafluoride-from-sulfur-and-fluorine
   name: sulfur hexafluoride from sulfur and fluorine made by the electrolysis of hydrogen fluoride (open Tier-0 estimate)
   reference_product: sulfur hexafluoride
@@ -147,6 +188,15 @@ activities:
     amount: 0.2
     source: 'ASSUMED 0.2 kWh of electricity per kg SF6 for the reactor, the purification (removal of S2F10 and lower fluorides),
       compression and cylinder filling. No open source was found for this figure: an order of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 35d1dff5-b535-4628-9826-4a8fce08a1f2
+      name: Sulfur hexafluoride
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.005
+    source: 'ASSUMED 0.5 % of production, the order of the IPCC 2006 Tier 1 default for fluorochemical production losses (guideline not re-read; no value read from it): 0.005 kg SF6 per kg SF6 produced, vented to air (GWP100 24300 in AR6: 0.005 x 24300 = 121.5 kg CO2e per kg).'
   data_quality:
     status: screening
     sources:
@@ -158,12 +208,12 @@ activities:
     reference_year: 2026
     geography: global; generic fluorochemical plant, a screening estimate
     notes: 'Mass balance per kg SF6: sulfur 0.21952 + F2 0.78048 = SF6 1. The hydrogen of the electrolysis (0.0414 kg per
-      kg SF6) is vented or sold uncredited. Fugitive loss of SF6 (AR6 GWP100 24300) is NOT counted: IPCC 2006 Vol. 3 Ch. 3
-      could not be read and the crosswalk of biosphere3 flows holds no SF6 flow (the method has the FEDEFL factor, but no
-      activity can emit it: gap, see the PR). The ranking''s intensity of 25000 kg CO2e per kg is the use-phase GWP, not the
-      production footprint. A lower bound by the loss.'
+      kg SF6) is vented or sold uncredited. Fugitive loss of SF6 (AR6 GWP100 24300) is counted at an ASSUMED 0.5 % of production (0.005 kg
+      per kg; IPCC 2006 Vol. 3 Ch. 3 not re-read), which adds 0.005 x 24300 = 121.5 kg CO2e per kg and dominates this activity
+      (the loss rate is an order of magnitude, so is the total). The ranking''s intensity of 25000 kg CO2e per kg is the use-phase
+      GWP, not the production footprint.'
   source: 'SF6 per kg by direct fluorination of sulfur with fluorine from HF electrolysis. Counted: sulfur, anhydrous HF and
-    the electrolysis electricity (ASSUMED cell data). Not counted: fugitive loss of SF6 and of the lower fluorides, the cell''s
+    the electrolysis electricity (ASSUMED cell data). Fugitive loss of SF6: ASSUMED 0.5 % to air. Not counted: the loss of the lower fluorides, the cell''s
     carbon anodes and infrastructure, the hydrogen, packaging, transport.'
 - id: dry-ice-from-liquid-carbon-dioxide
   name: dry ice, solid carbon dioxide, pelletised from liquid carbon dioxide (open Tier-0 estimate)
@@ -227,6 +277,15 @@ activities:
     source: 'ASSUMED 0.3 kWh of steam heat per kg to melt the ammonium nitrate and hold the reactor at about 250 degC (the
       decomposition itself is nearly thermoneutral to mildly exothermic). No open source was found for this figure: an order
       of magnitude only.'
+  emissions:
+  - flow:
+      uuid: 20185046-64bb-4c09-a8e7-e8a9e144ca98
+      name: Dinitrogen monoxide
+      categories:
+      - air
+      unit: kilogram
+    amount: 0.005
+    source: 'ASSUMED 0.5 % of production, the same order as the fluorinated gases above (the gas is vented at purges, filling and the scrubber; no source read for N2O, IPCC 2006 Vol. 3 Ch. 3 not re-read): 0.005 kg N2O per kg N2O produced, vented to air (GWP100 273 in AR6: 0.005 x 273 = 1.365 kg CO2e per kg). Its release in use is not counted.'
   data_quality:
     status: screening
     sources:
@@ -237,10 +296,9 @@ activities:
     reference_year: 2026
     geography: global; generic plant, a screening estimate
     notes: 'Mass balance per kg N2O: ammonium nitrate 1.81862 = N2O 1 + water 0.81862. The N2O is the product (a strong greenhouse
-      gas, GWP100 273 in AR6); its release in use and the process loss are NOT counted: no IPCC default read (IPCC 2006 Vol.
-      3 Ch. 3 unreadable), and the library''s N2O flow would need an ASSUMED loss rate. Lower bound by that loss.'
-  source: 'Nitrous oxide per kg: ammonium nitrate decomposed at stoichiometry, energy ASSUMED. Not counted: the loss of the
-    product to air, impurities (NO, N2) scrubbed, packaging, infrastructure, transport.'
+      gas, GWP100 273 in AR6); its release in use is NOT counted; the process loss is counted at an ASSUMED 0.5 % of production
+      (0.005 kg per kg, adding 0.005 x 273 = 1.365 kg CO2e per kg; no IPCC default read, IPCC 2006 Vol. 3 Ch. 3 not re-read).'
+  source: 'Nitrous oxide per kg: ammonium nitrate decomposed at stoichiometry, energy ASSUMED. Process loss of the product to air: ASSUMED 0.5 %. Not counted: impurities (NO, N2) scrubbed, packaging, infrastructure, transport.'
 - id: sodium-hypochlorite-chlorine-caustic-soda
   name: sodium hypochlorite, counted as NaOCl without water, from chlorine and caustic soda (open Tier-0 estimate)
   reference_product: sodium hypochlorite, as NaOCl

@@ -309,8 +309,25 @@ def test_batch_1811_4_mined_minerals_metal_salts_and_process_co2_by_hand(gwp) ->
     # CaCO3 + 2 HNO3 -> Ca(NO3)2 + CO2 + H2O: 44.01 / 164.09 per kg
     assert _score("calcium-nitrate-limestone-nitric-acid", "GLO") > 44.01 / 164.09
     # the refrigerant blend is its two components half and half plus the blending electricity (closed)
-    r410a = 0.5 * _score("difluoromethane-from-dichloromethane-hf", "GLO") + 0.5 * _score("pentafluoroethane-from-tetrachloroethylene-hf", "GLO") + 0.02 * grid
+    # the fugitive losses of the product gases (ASSUMED 0.5 % of production, AR6 GWP100 of Table 7.SM.7 and 7.15)
+    r32_loss = 0.005 * 771  # = 3.855 kg CO2e per kg R-32
+    r125_loss = 0.005 * 3740  # = 18.7 kg CO2e per kg R-125
+    r410a_loss = 0.0025 * 771 + 0.0025 * 3740  # = 1.9275 + 9.35 = 11.2775 kg CO2e per kg blend (0.5 % of the blend, half R-32, half R-125)
+    sf6_loss = 0.005 * 24300  # = 121.5 kg CO2e per kg SF6
+    n2o_loss = 0.005 * 273  # = 1.365 kg CO2e per kg N2O
+    r32 = _score("difluoromethane-from-dichloromethane-hf", "GLO")
+    r125 = _score("pentafluoroethane-from-tetrachloroethylene-hf", "GLO")
+    # the loss is the only emission of the two refrigerants (their other inputs are chains or dataset inputs left out here)
+    assert r32 > r32_loss and r125 > r125_loss
+    # the refrigerant blend is its two components half and half (each with its own production loss, inside its score) plus the
+    # blending electricity and its own blending loss (closed)
+    r410a = 0.5 * r32 + 0.5 * r125 + 0.02 * grid + r410a_loss
     assert _score("refrigerant-r410a-blend-r32-r125", "GLO") == pytest.approx(r410a, rel=1e-9)
+    # SF6: only the electricity is solved here (sulfur and HF are dataset inputs, steam none): (10.927 + 0.2) kWh = 11.127 kWh, plus the loss 121.5
+    assert _score("sulfur-hexafluoride-from-sulfur-and-fluorine", "GLO") == pytest.approx(11.127 * grid + sf6_loss, rel=1e-9)
+    # N2O: the Atlas ammonium nitrate (a dataset input) and the steam proxy are left out here: 0.3 kWh plus the loss 1.365
+    assert _score("nitrous-oxide-from-ammonium-nitrate-decomposition", "GLO") == pytest.approx(0.3 * grid + n2o_loss, rel=1e-9)
+
 
 # --- #1811 batch 6: cement, concrete, glass, ceramics and gypsum products -------------------------
 

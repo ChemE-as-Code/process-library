@@ -517,6 +517,334 @@ quantities). The R-134a, ammonia and propane rows keep the activities that exist
 (Fertilizers Europe's published carbon footprints of fertiliser products are not used as values; the Atlas plants they
 would benchmark are in the Atlas already).
 
+Fugitive losses of the product gases (amendment of ADR 0060, 2026-12-14): the crosswalk now holds HFC-23, HFC-32,
+HFC-125 and SF6 (biosphere3 to FEDEFL 1.4.0, by CAS number, for `air` and the non-urban variant) and the AR6 method holds
+HFC-23, HFC-32 and HFC-125 (GWP100 14600, 771, 3740; GWP20 12400, 2690, 6740: Table 7.SM.7, values not re-read from the
+table itself, see the method file), so R-32, R-125, R-410A, SF6 and nitrous oxide carry a fugitive loss of their own
+product gas to air, an ASSUMED 0.5 % of production (R-410A: 0.5 % of the blend at blending and filling, half R-32 and half
+R-125), the order of the IPCC 2006 Tier 1 default for fluorochemical production losses; the guideline could not be read and no
+value is taken from it, so the rate is an order of magnitude, not a plant figure. GWP100 of the open build (GLO, kg CO2e per
+kg) before and after: R-32 3.45 to 7.30 (+3.855), R-125 4.85 to 23.55 (+18.7), R-410A 4.16 to 26.71 (+22.555, its own blending
+loss 11.2775 plus half of each component's loss), SF6 5.13 to 126.63 (+121.5), nitrous oxide 2.81 to 4.17 (+1.365); the figures of
+the results list above are those before the loss. Still not counted: the release in use (the ranking's GWPs of 700 to 25000
+per kg are use-phase figures), the losses at the plants of the inputs beyond their own activities, and the HFC-23 by-product:
+no activity of the library makes HCFC-22 (checked: HCFC-22 appears in no open activity, only as a use of chloroform), so there
+is none to count. The R-134a activity of batch 0 (`r134a-from-ethylene-chlorine-hf`) is likewise a production lower bound
+without a fugitive loss.
+
+### Batch 6: Cement, concrete, lime, glass, ceramics and other building materials (82 products)
+
+Sum of the relevance column of the batch: 11,150 Mt CO2e per year (rows overlap, so it is not a share of any total). Highest ranked: `concrete-ready-mix`, `cement-portland`, `cement-blended-cem-ii`, `ceramic-tile`, `brick-clay-fired`, `concrete-precast-element`, `steel-structural-fabricated`, `mortar-cement`.
+
+- **Routes and sources.** Literature and Tier 0: process CO2 of calcination from stoichiometry (IPCC 2006 Vol. 3, CaCO3 to CaO 0.785 t CO2 per t) and kiln fuel from the BREF Cement, Lime and Magnesium Oxide and the GCCA figures; mix designs for concrete, mortar and blocks from the `concrete` entry (cement clinker, limestone, water); glass batch and furnace energy from the BREF Glass Manufacturing; ceramics from the BREF Ceramics.
+- **Tier 0 or literature.** Tier 0: cement by clinker factor and supplementary materials, concrete and mortar mix designs, plasterboard (gypsum calcination), bricks and tiles (clay, firing energy from the BREF), glass by batch stoichiometry (soda ash and limestone CO2) plus furnace fuel. Literature: insulation materials, paints and adhesives (composition-based Tier 0 from Atlas monomers where known).
+
+### Batch 7: Plastics, polymers and rubbers (51 products)
+
+Sum of the relevance column of the batch: 877 Mt CO2e per year (rows overlap, so it is not a share of any total). Highest ranked: `plastic-injection-moulded-part`, `polyethylene-terephthalate-fibre`, `polyethylene-film`, `plastic-extruded-profile`, `abs-resin`, `plastic-bag-lldpe`, `polystyrene-expandable`, `polyurethane-flexible-foam`.
+
+- **Routes and sources.** Tier 0 on top of Atlas monomers and intermediates (polymers are largely `monomer plus polymerisation energy`, as `chemicals-tier0.yaml` does for others); Polymers are built from our own monomer plants plus polymerisation energy; Plastics Europe eco-profiles (no open licence) serve at most as benchmarks to flag outliers, never as values; recycled-pellet entries need the collection, sorting and washing energy (JRC reports already cited in `coverage.yaml`).
+- **Tier 0 or literature.** Tier 0: addition and condensation polymers from their monomers, converted products (film, bottle, moulded part) as polymer plus conversion electricity (single published figures per kg), thermosets from resin plus hardener. Literature: engineering plastics, fluoropolymers and specialties where the route is complex; mechanical and chemical recycling.
+
+### Batch 8: Crops, livestock, food and feed (98 products)
+
+Sum of the relevance column of the batch: 24,127 Mt CO2e per year (rows overlap, so it is not a share of any total). Highest ranked: `cattle-beef`, `milk-cow`, `rice-paddy`, `rice-milled`, `wheat`, `animal-feed-compound`, `vegetable-oil-blend`, `pork`.
+
+- **Routes and sources.** Literature only (agriculture is its own tracker, #1815): Poore and Nemecek (2018) as published by Our World in Data for greenhouse gas emissions per kg of food at farm gate, FAOSTAT for volumes, IPCC 2019 Refinement Vol. 4 for N2O from fertiliser and manure (formula). Land-use change is not counted (#1816, #1804). Not Tier 0.
+- **Tier 0 or literature.** Tier 0 only for processed foods that are a stoichiometric or mass-balance step on a crop already covered (flour from wheat with an extraction rate, refined oil from crude oil, ethanol from sugar or maize, milk powder). Everything else from the cited single figures at screening level; per-country variants only for the five or six crops that dominate (rice, wheat, maize, soybean, palm oil, beef) and only after #1815 sets the geography.
+
+### Batch 9: Wood, paper, pulp, fibres and textiles (45 products)
+
+Sum of the relevance column of the batch: 2,559 Mt CO2e per year (rows overlap, so it is not a share of any total). Highest ranked: `polyester-fibre`, `cotton-fabric`, `polyester-fabric`, `corrugated-board-box`, `paperboard-containerboard`, `paper-printing-writing`, `cotton-lint`, `pulp-recycled-recovered-paper`.
+
+- **Routes and sources.** Literature: BREF Production of Pulp, Paper and Board, FAO forestry volumes, and published carbon footprints of pulp and paper (CEPI and NCASI figures stated as single numbers); textile fibres from published fibre-level footprints (cotton, polyester from the PET entry, viscose).
+- **Tier 0 or literature.** Tier 0: converted products on top of pulp and board (corrugated board, boxes), polyester and nylon fibre from the Atlas PET, PA6 and PA66 products plus spinning energy. Literature: pulp mills (kraft recovery boiler, bio-energy self-supply, outside the cut-off boundary choices), cotton and wool (agriculture, #1815).
+
+Batches 3 and 4 largely reuse existing Atlas products as feeds, so one reviewer who knows the Tier-0 pattern
+can check them quickly. Batch 8 is the one most exposed to the open decisions on land-use change (#1804, #1816). The ids of each batch are the
+rows of the data file with `batch: N`.
+
+## 5. Sources
+
+Single figures with source and year, our own compilation (CLAUDE.md, [section 7 of the background page](background.md)).
+No table is copied. Counts are the rows citing the key for volume and for intensity.
+
+| key | source | volume | intensity |
+|---|---|---:|---:|
+| `eia-intl-2023` | U.S. Energy Information Administration, International Energy Data (world production of crude oil, natural gas, coal, refined products, 2023), US government work, public domain. | 14 | 0 |
+| `usgs-mcs-2025` | U.S. Geological Survey (2025), Mineral Commodity Summaries 2025, world production tables by commodity (US government work, public domain). | 126 | 0 |
+| `faostat-2022` | FAO, FAOSTAT crops and livestock products, world production 2022 (single national and world figures used as facts). | 104 | 0 |
+| `faostat-forestry-2022` | FAO, FAOSTAT forestry production and trade, world production of roundwood, sawnwood, panels, pulp, paper and paperboard 2022. | 32 | 0 |
+| `fao-fishstat-2022` | FAO (2024), The State of World Fisheries and Aquaculture 2024, world capture and aquaculture production 2022. | 2 | 0 |
+| `fao-aquastat-2022` | FAO, AQUASTAT, global water withdrawal by sector. | 14 | 0 |
+| `ida-2023` | International Desalination Association, desalination yearbook (global installed capacity, order of magnitude). | 2 | 0 |
+| `iea-bio-2024` | IEA (2024), Renewables 2024, IEA, Paris, | 4 | 0 |
+| `iea-ghr-2024` | IEA (2024), Global Hydrogen Review 2024, IEA, Paris, | 2 | 1 |
+| `iea-weo-2023` | IEA (2023), World Energy Outlook 2023, IEA, Paris, | 23 | 0 |
+| `iea-methane-2024` | IEA (2024), Global Methane Tracker 2024, IEA, Paris, | 1 | 0 |
+| `iea-petchem-2018` | IEA (2018), The Future of Petrochemicals, IEA, Paris, | 4 | 0 |
+| `iea-ammonia-2021` | IEA (2021), Ammonia Technology Roadmap, IEA, Paris, | 0 | 1 |
+| `ember-2024` | Ember (2024), Global Electricity Review 2024, generation by source 2023 and emission intensity (CC BY 4.0; already used in lci/open/electricity.yaml). | 16 | 10 |
+| `wna-2024` | World Nuclear Association, World Nuclear Performance Report and uranium production figures (single figures as facts). | 1 | 0 |
+| `ifa-2023` | International Fertilizer Association, public production and consumption statistics (single figures as facts); FAOSTAT inputs as a cross-check. | 19 | 0 |
+| `worldsteel-2024` | worldsteel (2024), World Steel in Figures 2024 and the sustainability indicators (CO2 intensity of crude steel about 1.9 t CO2 per t, 2022; single figures as facts). | 27 | 23 |
+| `iai-2023` | International Aluminium Institute, primary aluminium production and greenhouse gas statistics (single figures as facts). | 1 | 2 |
+| `gcca-2023` | Global Cement and Concrete Association (2023), GCCA Getting the Numbers Right data and Industry Net Zero Roadmap, net CO2 per tonne of cement about 0.6 t. | 0 | 25 |
+| `plasticseurope-2023` | Plastics Europe (2023), Plastics - the fast Facts 2023, world plastics production about 400 Mt in 2022. | 60 | 0 |
+| `plasticseurope-eco` | Plastics Europe, Eco-profiles of polymers (rounded cradle-to-gate GWP per kg). These are GaBi-computed results without an open licence: used ONLY to order the candidates, as rounded orders of magnitude (maintainer decision 2026-12-13); a batch-7 dataset builds the polymer from our own monomer plants plus polymerisation energy and uses the eco-profile at most as a benchmark to flag outliers. | 0 | 57 |
+| `spasojevic-2018` | Spasojevic M. et al. (2018), J. Electrochem. Soc. 165, E8-E19, doi:10.1149/2.0291802jes (world sodium chlorate production 3.6 Mt, 2015). | 1 | 0 |
+| `unctad-rmt-2023` | UNCTAD (2023), Review of Maritime Transport 2023, seaborne trade and tonne-miles. | 6 | 0 |
+| `itf-outlook-2023` | International Transport Forum (2023), ITF Transport Outlook 2023, freight and passenger activity (order of magnitude). | 29 | 0 |
+| `unep-gwmo-2024` | UNEP (2024), Global Waste Management Outlook 2024, municipal solid waste generation about 2.1 Gt (2023) and its treatment shares. | 23 | 0 |
+| `unep-fwi-2024` | UNEP (2024), Food Waste Index Report 2024, food waste about 1.05 Gt (2022). | 1 | 0 |
+| `un-gewm-2024` | UNITAR and ITU (2024), The Global E-waste Monitor 2024, 62 Mt of e-waste generated in 2022. | 1 | 0 |
+| `gccsi-2024` | Global CCS Institute (2024), Global Status of CCS 2024, operating capture and storage capacity. | 1 | 0 |
+| `world-bank-ggfr-2024` | World Bank, Global Gas Flaring Volumes, World Bank Data Catalog, | 1 | 0 |
+| `ipcc-2006` | IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Vol. 2 Energy (default emission factors of fuels) and Vol. 3 Industrial Processes. | 0 | 12 |
+| `ipcc-2006-v5` | IPCC (2006), Guidelines for National Greenhouse Gas Inventories, Vol. 5 Waste (landfill, incineration, composting, wastewater). | 0 | 46 |
+| `ipcc-ar5-annex3` | Schlomer S. et al. (2014), Annex III Technology-specific cost and performance parameters, in IPCC AR5 WGIII, life cycle emissions of electricity generation (medians; already used in lci/open/electricity-renewable.yaml). | 0 | 17 |
+| `ipcc-ar6` | Forster P. et al. (2021), IPCC AR6 WGI Chapter 7 Supplementary Material, Table 7.SM.7, GWP100 of greenhouse gases. | 0 | 6 |
+| `ne2014` | Nuss P., Eckelman M.J. (2014), Life cycle assessment of metals: a scientific synthesis, PLOS ONE 9(7): e101298, doi:10.1371/journal.pone.0101298 (CC BY 4.0; global cradle-to-gate GWP of metals, Supporting Information Table S38). Figures here are rounded orders of magnitude. | 0 | 70 |
+| `poore-nemecek-2018` | Poore J., Nemecek T. (2018), Reducing food's environmental impacts through producers and consumers, Science 360:987-992, doi:10.1126/science.aaq0216, with the figures as published by Our World in Data (CC BY 4.0), greenhouse gas emissions per kg of food product at the farm gate or retail. Rounded; land-use change included in the source, not here. | 0 | 98 |
+| `tier0-assumed` | ASSUMED: the library's Tier-0 method (stoichiometry plus an energy and feedstock estimate of the main route, as in lci/open/chemicals-tier0.yaml), order of magnitude only; no external value copied. | 0 | 291 |
+| `est-assumed` | ASSUMED: order of magnitude from published industry and encyclopaedic figures (association pages, review articles, handbooks), no single source recorded yet; re-sourced when the product's batch is written. | 436 | 292 |
+
+Full citations with links are in the `sources:` block of the data file.
+
+### Licence notes and open decisions
+
+- **Licences decided (maintainer, 2026-12-13).**
+  - IEA: a figure is kept only where the specific report carries CC BY 4.0 on its page (Global Hydrogen Review 2024,
+    Ammonia Technology Roadmap, The Future of Petrochemicals, World Energy Outlook 2023 report body, Renewables 2024, Global
+    Methane Tracker 2024; checked 2026-12-13, the source entries say "License: CC BY 4.0" in IEA's citation format). Nothing is
+    taken from IEA datasets, data annexes (WEO Annex A is CC BY NC SA 4.0) or the Oil Market Report: the IEA's other terms
+    limit the data points that may be redistributed. Refinery output, oil, gas and coal production come from the public-domain
+    US EIA International Energy Data (`eia-intl-2023`). The Energy Institute Statistical Review is not used.
+  - World Bank gas flaring: one single fact (about 167 billion m3 flared, 2025) cited to the World Bank Data Catalog dataset
+    (CC BY 4.0), not to the 2024 tracker report (CC BY-NC 3.0 IGO).
+  - FAOSTAT, UNEP, ITF, UNCTAD, USGS, worldsteel, IAI, GCCA, IFA: only single numbers as facts with the citation, never a
+    table; their terms were not re-read, and each figure is re-read from its source in its batch.
+- **Food intensities** come from Poore and Nemecek (2018) as published by Our World in Data (CC BY 4.0); the
+  underlying study's supplementary data are not used.
+- **Plastics Europe eco-profiles** (`plasticseurope-eco`, 58 rows): GaBi-computed results without an open licence. Used only
+  to order the candidates, as rounded orders of magnitude; no dataset takes a value from them. Batch 7 builds each polymer
+  from our own monomer plants plus polymerisation energy; an eco-profile serves at most as a benchmark to flag an outlier.
+  The Fast Facts volumes (`plasticseurope-2023`) are unchanged.
+- **IPCC AR5 and AR6** tables: single values, already used by `lci/open/electricity-renewable.yaml`.
+- The ranking was not checked against any licensed product list, and the `tier0-assumed` and `est-assumed` figures
+  are not calibrated to any licensed result (rule of #1755).
+
+## 6. Using and updating the data file
+
+`lci/open/coverage/candidates.yaml` is a documentation data file: no schema, test or build reads it, and it sits in a
+subfolder so that the `lci/open/*.yaml` glob of the build is not affected. When a batch lands, change the `status` and
+`covered_by` of its products and re-read their volume and intensity from the source; counts in section 2 follow from the
+file. The ranking is repeated when a large batch lands or a tracker child (#1815 to #1825) adds products.
+
+## 7. Writing a batch
+
+The pattern settled by batch 1 ([ADR 0063](adr/0063-every-open-activity-is-published-in-the-open-variant.md)); later
+batches follow it. One worktree and branch per batch from `origin/main`, one PR "Open screening batch N: <scope> (#1811)".
+
+1. **Re-read and decide per product.** For each row of `candidates.yaml` with `batch: N`: is it already an Atlas
+   product (a `processes/*` main or co-product: utilities count, e.g. `utility-instrument-air`) or an existing open
+   activity (`lci/open/*.yaml`, a proxy of `lci/mappings.yaml`)? Then it is covered: record it, write nothing new.
+   Else find one open source per group (licence rules of section 5 and the brief: CC BY papers, IPCC single factors,
+   DESNZ (OGL v3.0), US EIA/EPA/USGS (public domain), Ember (CC BY 4.0); never licensed databases, NETL, UNFCCC CRF,
+   World Bank losses, Energy Institute, IEA datasets). Re-read every figure from its source; a figure that cannot be
+   re-read is `ASSUMED` with the reason. A product without a defensible source is skipped, with the reason.
+2. **Files.** Put activities into a topic file of `lci/open/` (schema `cheme-as-code/lci-open-background/v1`):
+   extend a file whose header covers the topic, else add one (`heat.yaml`, `fuels-supply.yaml`, `water.yaml`). A
+   family computed by one formula over many locations is generated by a script from a committed factors file
+   (`scripts/open_electricity.py` with `lci/open/sources/electricity-factors.yaml`; regenerate, never hand-edit;
+   `--check` runs in the tests). Third-party attributions go into `lci/open/NOTICE.md`.
+3. **Fields of an activity.** `id` (the product, `-supply` for a fuel's supply chain, as `diesel-supply`), our own
+   `name` and `reference_product` (never a licensed database's name), `unit`, `location` (`GLO` unless per country),
+   `inputs` (`use: <technosphere entry>` with `amount` and a `source` that shows the arithmetic), `emissions`
+   (biosphere3 UUIDs: fossil CO2 `349b29d1-...`, fossil CH4 `0795345f-...`, N2O `20185046-...`; a CO2e figure of a
+   source is carried as fossil CO2 and says so), a `source` saying what the activity models and leaves out, and the
+   data-quality mark of #1791 in its minimum form: `data_quality.status: screening`, `reference_year`, `geography`
+   in words, `sources` (citation, `licence` from the schema's allow-list, `terms`, `url`), `notes`. Estimates say
+   `ASSUMED` in the row's `source`. Climate first: the dominant CO2, CH4 and N2O and the main inputs.
+4. **Linking.** An input is always a technosphere entry: grid `electricity` (medium voltage), `electricity-high-voltage`,
+   `electricity-low-voltage`, `natural-gas-m3`, `heat-from-steam`, `hard-coal`, `fuel-oil`, `diesel`, `hydrogen`,
+   `water`, ... Those that follow the site (grid, gas, steam) are relinked at install to the study's country (ADR
+   0059). Never copy another activity's numbers: take it as an input (`bitumen-supply` takes 1 kg of `fuel-oil`). A
+   new product that a later batch will consume gets a technosphere entry with `open: {activity: <id>}`; a product
+   with per-country versions needs an entry with `location: site`, `open: {activity, fallback: GLO}` (ADR 0063
+   decision 3). Per-country versions only where the grid or fuel mix dominates (#1750, #1752); everything else is
+   one `GLO` activity that reaches the country through its site inputs.
+5. **Verify** (core pin from `.github/workflows/validate.yml`): the default and the `--background open` build with
+   `--strict` (only the 2 known mapping gaps; the open build reports 0 exchanges without an open target and the
+   new count of open activities: every activity of `lci/open` is exported, ADR 0063); a climate result per new
+   activity (IPCC AR6 GWP100) from the open build installed for one or two sites, compared with an open benchmark
+   where one exists, outliers above a factor 2 listed in the PR; hand-checked cases in
+   `tests/test_open_background_climate.py` (one test per batch, `test_batch_1811_N_...`); the full suite and
+   `mkdocs build --strict`.
+6. **Update the ranking.** In `lci/open/coverage/candidates.yaml` set, per covered product, `status`
+   (`open-activity` or `atlas-product`), `covered_by` (a list: `["lci/open: <id>"]` or `["processes/<id>", ...]`) and
+   `batch: null`, keeping the row on one line;
+   correct a re-read volume or intensity that moves the product by more than a tier; leave skipped products
+   `uncovered` with their batch. Then run `scripts/open_coverage_report.py` (it rewrites section 2's counts and
+   top 30; `tests/test_open_coverage_report.py` checks them; after a merge conflict in those tables take either side
+   and run it again) and add the batch to section 8 below: products
+   covered (new, Atlas, existing), skipped with reasons, results and outliers.
+
+## 8. Batches written
+
+### Batch 1: energy carriers, utilities and water (2026-12-13)
+
+Of the 72 products of batch 1, **36 are new open activities**, **12 were already Atlas products** (the ranking had
+missed the utility processes), and **24 are skipped** (left `uncovered` with `batch: 1` in `candidates.yaml`). 90 activities were added to the open database (407 in all, with `lube-oil` and `steam-boiler-electric`, which an entry names but no dataset used, now exported too):
+the low-voltage grid of all 40 locations, the medium- and high-voltage grid of 8 more of the largest producers
+(Viet Nam, South Africa, Egypt, Norway, Argentina, Pakistan, the Philippines, Kazakhstan; Iraq left out, its EIA loss
+share is 51 %), and the activities below.
+
+| group | activities (`lci/open`) | method and source |
+|---|---|---|
+| electricity by technology | `electricity-coal`, `-gas-open-cycle`, `-oil`, `-nuclear`, `-hydro`, `-solar-pv-utility`, `-solar-pv-rooftop`, `-solar-csp`, `-wind-offshore`, `-geothermal`, `-biomass`, `-biogas` (`electricity.yaml`, generated) | the factors of the grid mixes per kWh generated: IPCC AR5 WGIII Annex III medians; fossil: IPCC 2006 Table 2.2 combustion at the AR5 or US EIA (Table 8.1, 8.2) efficiency plus the AR5 upstream; biogas upstream DESNZ 2026 |
+| grid electricity | `electricity-lv` per location (entry `electricity-low-voltage`), `electricity-mv`/`-hv` for 8 more countries | Ember 2024 shares (CC BY 4.0) x the technology factors, US EIA International Energy Data losses; low voltage carries the total loss like medium voltage |
+| heat and steam | `steam-low-pressure`, `steam-high-pressure`, `heat-natural-gas-kiln`, `heat-coal-kiln`, `heat-district-boiler`, `heat-district-chp`, `electricity-chp-gas`, `heat-heat-pump`, `heat-hydrogen-furnace` (`heat.yaml`) | steam per kg: the site steam market times the IAPWS-95 enthalpy; kilns per MJ of fuel: IPCC 2006 Table 2.3 plus the fuel chain; CHP: exergy allocation (ADR 0056) of an ASSUMED 35/45 % plant; heat pump: SPF 2.6 (Commission Decision 2013/114/EU) |
+| fuels | `gasoline-supply`, `bitumen-supply`, `lignite-supply`, `fuelwood-supply`, `wood-pellets-supply`, `biogas-supply`, `biomethane-supply`, `sustainable-aviation-fuel-supply` (`fuels-supply.yaml`) | DESNZ 2026 well-to-tank (OGL v3.0); bitumen as residual fuel oil (ASSUMED); lignite Tier 0 (surface-mining methane ASSUMED, the IPCC chapter not readable) |
+| water | `water-tap`, `water-groundwater-pumped`, `water-surface-pumped`, `water-desalinated-ro`, `water-desalinated-thermal` (`water.yaml`) | DESNZ 2026 water supply; pumping rho g H / eta (ASSUMED head); RO 4.0 kWh/m3 (Schunke et al. 2020, CC BY); MSF/MED 360 MJ + 2.75 kWh/m3 (Thabit et al. 2022, CC BY) |
+
+Atlas products: `electricity-gas` (power-generation-1), `steam-medium-pressure` and `heat-natural-gas-boiler`
+(utility-steam-ng-boiler), `compressed-air-service` (utility-instrument-air), `cooling-water-service`
+(utility-cooling-tower), `chilled-water-service` (utility-chiller), `refrigeration-cold-minus30`
+(utility-brine-minus-30), `water-demineralised`, `water-hydrogen-electrolysis-feed` and `water-boiler-feed`
+(demineralised-water-1), `hydrogen-electrolytic` (hydrogen-pem-electrolysis-1, on wind power), `fischer-tropsch-fuel`
+(e-fuels-1). The product `electricity-grid-world-lv` is `electricity-lv` at `GLO`; `water-seawater-cooling` is
+`water-surface-pumped`.
+
+Skipped, with the reason: `electricity-hydro-run-of-river` (AR5 has one hydropower median, no open run-of-river
+figure read); `electricity-waste-incineration` (burden-free under the cut-off; with the incineration of batch 2);
+`electricity-ev-charging` (no open charging-loss figure read); `electricity-transmission-loss-service` (not a product:
+the losses are in the voltage levels); `electricity-battery-storage` (no open battery inventory read);
+`heat-industrial-waste` (no burden of its source under the cut-off; network burden unsourced); `heat-solar-thermal`,
+`heat-geothermal` (no open life-cycle figure read); `shale-oil-tight-oil`, `synthetic-crude-oil-sands` (no open
+per-kg upstream figure read); `blast-furnace-gas`, `coke-oven-gas` (co-products: their allocation belongs to coke
+and iron making, batch 5); `coal-briquettes` (no source for briquetting); `uranium-nuclear-fuel` (no open figure read;
+the fuel cycle is inside `electricity-nuclear`); `peat-fuel` (the extraction-site emissions need the IPCC Wetlands
+Supplement per hectare, not read); `water-steam-condensate-return`, `water-supply-network-loss` (not products);
+`water-industrial-process-treated`, `water-cooling-makeup`, `water-reclaimed-reuse`, `water-ultrapure-semiconductor`,
+`water-ice` (no open treatment-energy source read; `water-surface-pumped` and `water-tap` bound them);
+`water-irrigation-drip` (on-farm, #1815); `water-bottled-pet` (packaging, batch 7).
+
+Results (IPCC AR6 GWP100 from the open build installed for DE; in brackets for CN where the site matters), kg CO2e
+per unit: coal 0.94 per kWh (AR5 life cycle median 0.82), gas open cycle 0.78, oil 0.96, biomass 0.23, biogas 0.044,
+gas CHP electricity 0.55 (0.56) and heat 0.027 per MJ; low-voltage grid GLO 0.50, DE 0.38, CN 0.60; LP steam 0.20
+(0.31) and HP steam 0.21 (0.32) per kg; kilns 0.066 (gas) and 0.11 (coal) per MJ of fuel; district heat from a boiler
+0.079 per MJ; heat pump 0.040 (0.064) per MJ; hydrogen furnace 0.092 per MJ; gasoline 0.82, bitumen 0.71, lignite 0.028,
+fuelwood 0.052, pellets 0.18, biogas 0.10, biomethane 0.77, renewable jet fuel 0.67 per kg; tap water 0.19, groundwater
+0.085 (0.14), surface water 0.017, RO 1.5 (2.4), thermal desalination 28 (44) per m3. Against the ranking's
+order-of-magnitude intensities (not a benchmark: written from memory, section 3) more than a factor 2 apart:
+`electricity-biogas` (0.044 against 0.2) and `biogas-supply` (0.10 against 0.3: DESNZ's digestion chain, leakage as
+DESNZ counts it), `lignite-supply` (0.028 against 0.12: no transport, ASSUMED methane), `sustainable-aviation-fuel`
+(0.67 against 2.0: waste-based UK fuel), `heat-hydrogen-furnace` (0.092 against 0.002: the open hydrogen is the
+reforming mix, not electrolytic), `water-desalinated-thermal` (28 against 10: steam at full boiler burden, an upper
+bound). The only open benchmarks are the AR5 medians, which the technology activities reproduce (coal and the fossil
+technologies above them by the IPCC 2006 combustion factors at the AR5 efficiency).
+
+### Batch 5: metals, ferro-alloys and steel (2026-12-13)
+
+Of the 83 products of batch 5, **75 are new open activities** (74 activities: `copper-secondary` also covers
+`copper-scrap-refined`), **2 are Atlas co-products** (`blast-furnace-slag-granulated` and `cast-steel-slag-product`,
+the slag co-products of `iron-steel-1`), **5 were already covered** (`zinc-galvanising-coating` is the open `zinc`;
+the four catalysts have the screening proxies of `lci/mappings.yaml`) and **1 is skipped**. Two helper activities that
+no ranking row names were added so that the steel routes close (`crude-steel-dri-eaf`, `crude-steel-world`): 76 new
+activities in all, in `metals-alloys.yaml`, `steel-routes.yaml` and `ferroalloys.yaml`. Per-country versions are not
+written: the arc furnace routes, ferro-alloys and aluminium forming take the grid and gas of the site (ADR 0059), so an
+install for a country gives that country's plant; the results below are installed for DE, CN, NO and IN.
+
+| group | activities | method and source |
+|---|---|---|
+| further elements | gold, molybdenum, niobium, ferroniobium, tantalum, cadmium, ruthenium, beryllium, neodymium, dysprosium, indium, gallium, selenium, mercury, germanium, tellurium, hafnium, rhenium, zirconium, titanium sponge, electrolytic manganese, arsenic trioxide, strontium carbonate, zircon sand, secondary lead and copper, ferronickel, nickel pig iron | one row of Table S38 of Nuss and Eckelman 2014 (CC BY 4.0), as fossil CO2; ferronickel per kg of Ni from the 25 % alloy row |
+| alloys, compounds, catalyst | ferrovanadium, ferromolybdenum, ferrotitanium, ferrotungsten, ferrosilicon magnesium, cobalt sulfate, vanadium pentoxide, brass, bronze, solder, copper-zinc oxide catalyst | the existing element activities by mass fraction (stoichiometry, ASSUMED grades) plus an ASSUMED melting electricity |
+| iron making | `iron-ore-sinter`, `pig-iron`, `direct-reduced-iron`, `hot-briquetted-iron` | energy of the Iron and Steel BREF 2013 as read for iron-steel-1 (sinter, coke 310 and coal 170 kg per t of hot metal) with our own carbon balance (IPCC coke and coal carbon, recalled); DRI 10.5 GJ of gas per t ASSUMED |
+| crude steel by route | `crude-steel-eaf`, `crude-steel-dri-eaf`, `crude-steel-world` | arc furnace 576 kWh per t (BREF Table 8.1 midpoint) at the site grid; BOF steel is the Atlas iron-steel-1; route shares 72 / 21 / 7 % of worldsteel 2023 |
+| rolled and finished steel | hot-rolled coil, plate, low-alloy, rebar, wire rod, drawn wire, mesh, fasteners, cold-rolled coil, galvanised sheet, tinplate, electrical steel, tubes, forgings, castings, vessel, cast iron, tool steel, ferritic stainless | reheating, rolling, annealing and coating line energy: midpoints of the Commission's 2001 ferrous metals processing document (Tables A.3-2, A.3-4, A.3-12, A.3-17, A.3-21, B.3-1); the rest ASSUMED |
+| ferro-alloys, chromite | `ferrosilicon`, `ferrochrome`, `chromite`, `silicomanganese`, `ferromanganese-high-carbon` | submerged-arc furnace: stoichiometric carbon with the carbon balance as CO2, ASSUMED electricity (ferrosilicon 8.55 kWh/kg from silicon-metal-1 x 0.75) at the site grid |
+| aluminium, copper | `aluminium-secondary`, `aluminium-semis-rolled`, `aluminium-extrusion`, `copper-wire-rod`, `copper-concentrate` | remelt and forming energies ASSUMED; ingot is the Atlas aluminium-1; cathode is the existing Nuss and Eckelman copper |
+
+Also corrected: `steel-sections` and `stainless-steel` took their reheating gas from the `natural-gas` entry, which
+counts the supply chain only, so the furnace's combustion CO2 (about 0.09 kg per kg) was missing; they now take
+`heat-natural-gas-furnace`.
+
+Results (kg CO2e per kg, IPCC AR6 GWP100, open build installed for DE, CN, NO, IN): pig iron 1.78 (Nuss and Eckelman
+pig iron 1.5), crude steel from scrap 0.38 / 0.52 / 0.17 / 0.64 (worldsteel 2022 scrap-EAF 0.68), from DRI 1.16 / 1.37 / 0.88 / 1.59
+(worldsteel 1.37), the iron-steel-1 BF-BOF steel gives 1.70 in the world mix (worldsteel 2.33), world mix 1.39 (1.91),
+hot-rolled coil 1.56, cold-rolled 1.74, galvanised 1.93, primary-ingot aluminium sheet 10.0 / 13.9 / 5.1 / 16.5,
+ferrosilicon 6.8 / 8.8 / 3.9 / 10.2, ferrochrome 3.3 / 4.2 / 2.0 / 4.8, silicomanganese 3.9, ferromanganese 3.6.
+
+Outliers (above a factor 2 against the ranking's figure; the ranking's figures were unverified, most come from Nuss and
+Eckelman as published): `rhenium` 450 (ranking 100), `tantalum` 260 (100), `zircon-sand` 0.7 (0.3), `strontium-carbonate` 3.2
+(1.5), `copper-secondary` 1.8 (0.5, for `copper-scrap-refined`), and lower than the ranking: `chromite` 0.02 (0.4),
+`arsenic-trioxide` 0.2 (3), `selenium` 3.6 (25), `beryllium` 122 (400), `cast-iron-foundry` 0.53 (1.7), `steel-casting` 0.64
+(1.9) (both at the DE grid; 0.7 and 0.9 at CN), `manganese-metal-electrolytic` 2.6 (7), `tellurium` 22 (50), `hafnium` 131 (300),
+`cobalt-sulfate` 3.2 (7), `stainless-steel-ferritic` 1.55 (3.5). Against worldsteel the scrap-EAF at the German or
+Norwegian grid is below 0.68 (the grid decides: India gives 0.64).
+
+Skipped, with the reason: `barium-metal` (Nuss and Eckelman give barite, 0.2, no metal row; the metal needs an
+aluminothermic or electrolytic step with no open source read).
+### Batch 4: inorganic chemicals, industrial gases, refrigerants and fertilisers (2026-12-13)
+
+Of the 87 products of batch 4, **60 are new open activities** (61 activities: the R-125 that R-410A consumes is the
+one without a row), **4 were already Atlas products** (hydrochloric acid, aqua ammonia, ammonia as a refrigerant,
+fluorosilicic acid), **5 were already open** (R-134a and propane as a refrigerant by existing activities; sodium
+hydrosulfite, chlorine dioxide and chromium chemicals by the screening proxies `sodium-dithionite`,
+`chlorine-dioxide-solution-1` and `sodium-dichromate` of `lci/mappings.yaml`) and **18 are skipped** (left
+`uncovered` with `batch: 4`). The activities are in `lci/open/inorganics-gases-fertilisers.yaml`; seven of them (R-32, R-125,
+sodium silicate, magnesia, copperas, calcium carbide, borax) have a technosphere entry because another estimate
+consumes them. The open database has 468 activities (407 before the batch, 61 added). Every energy figure comes from
+the EU BREFs LVIC-AAF and LVIC-S (2007) and the cement, lime and magnesium oxide BREF (2013), each cited with its table, or is
+`ASSUMED` with its basis; process CO2 is the stoichiometry of the reaction (IPCC 2006 Vol. 3 Ch. 3 could not be read:
+the IPCC site refused automated access, so no default of that chapter is used). Per-country versions: none, no product of the batch is
+dominated by its grid alone (the electrolytic products, such as persulfate and fluorine for SF6, reach the country through the
+site electricity of their inputs).
+
+| group | activities | method and source |
+|---|---|---|
+| refrigerants and gases | R-32, R-125, R-410A, SF6, dry ice, nitrous oxide | R-32 and R-125 by fluorination of dichloromethane and tetrachloroethylene at stoichiometry, energy ASSUMED as for the existing R-134a; R-410A 50:50 by mass; SF6 from sulfur and F2 by HF electrolysis (Faraday, ASSUMED 9.5 V, 95 %); dry ice from liquid CO2 with an ASSUMED 15 % loss; N2O by the decomposition of the Atlas ammonium nitrate |
+| alkalis, acids and salts | hypochlorite, bicarbonate, silicate, aluminate, polyaluminium chloride, 40 % HF, potassium carbonate, STPP, percarbonate, perborate, borax, persulfate, P2S5, sulfamic acid, natural soda ash | stoichiometry with the Atlas chlorine, caustic soda, soda ash, acids and the open entries; STPP, percarbonate, perborate and silicate raw material and energy from LVIC-S Tables 6.6 to 6.8, 7.83, 7.85, 7.55; trona soda ash 6.1 to 7.7 GJ/t (LVIC-S Table 2.1) |
+| magnesium, zinc, copper, lead, iron | MgO, Mg(OH)2, MgCl2, MgSO4, ZnO, ZnSO4, CuSO4, PbO, copperas, iron oxide pigment | magnesia 6 to 12 GJ/t and the carbonate CO2 (CLM BREF); ZnO and PbO on the metals of Nuss and Eckelman with the energy of LVIC-S Tables 7.95 and 7.43; copperas 0.1 to 0.6 GJ/t and the pigment 28 GJ/t (LVIC-S Tables 7.18, 7.34) |
+| fertilisers | UAN-30, MAP, SSP, TSP, ASN, UAP, UAS, coated urea, APP 10-34-0, KNO3, Ca(NO3)2, NH4HCO3, K2SO4, langbeinite, DCD | UAN from the BREF's raw material table (LVIC-AAF Table 8.12); MAP, SSP, TSP energy from LVIC-AAF Tables 7.3, 10.3, 10.4; blends of Atlas urea, ammonium nitrate and sulfate and the DAP estimate by mass with an ASSUMED mixing energy |
+| other inorganic | calcium carbide, TiCl4, synthetic graphite, precipitated silica, Li2CO3 and LiOH | carbide: lime, coke, electrodes and 3000 to 3300 kWh/t (LVIC-S 7.2.3.4) with the carbon balance; precipitated silica 15 to 24 GJ/t, water glass and acid (LVIC-S Tables 5.10, 5.11); Li on the lithium of Nuss and Eckelman (7.1 kg CO2e per kg Li); TiCl4 and graphite ASSUMED energy |
+| mined minerals | ground limestone, agricultural lime, anhydrite, barite, talc, diatomite, kaolin, bentonite, natural graphite | the library's crushed limestone (a quarry's electricity and diesel) as the mining proxy at an ASSUMED ore ratio plus ASSUMED milling and drying energy (the dolomite precedent); USGS Mineral Commodity Summaries as context only |
+
+Skipped, with the reason: the four pesticide rows (herbicide, insecticide, fungicide, glyphosate: organic fine chemicals
+of many routes, no open energy figure read); `manure-cattle-slurry-as-fertiliser`, `compost`, `digestate` (agricultural
+residues and field emissions, belong to the agriculture batch #1815, no product route); `rare-earth-oxides` (a mixture;
+the oxides of Nuss and Eckelman are per element, none mapped to a market of mixed oxides); `manganese-dioxide` (electrolytic
+or chemical grade, no open energy figure read); `uranium-hexafluoride` (the conversion and enrichment chain, no open
+figure read); `helium`, `neon`, `krypton`, `xenon` (co-products of natural gas and of air separation: no allocation
+without an economic key, no open figure read); `heavy-water-deuterium-oxide`, `ozone` (no open energy figure read),
+`refrigerant-r1234yf` (a four-step route from a chlorinated propene, no open figure read) and `sodium-borohydride`.
+
+Results (IPCC AR6 GWP100 from the open build installed for DE; in brackets for CN where the grid matters), kg CO2e per
+kg: R-32 3.0 (4.4), R-125 4.7 (7.0), R-410A 3.9 (5.7), SF6 5.0 (7.7), dry ice 0.64, N2O 2.8, hypochlorite 1.1 (1.8),
+bicarbonate 0.62, silicate 0.87, aluminate 0.83 (1.2), PAC 0.64 (1.0), 40 % HF 0.37, K2CO3 0.89, MgO 1.8,
+Mg(OH)2 1.3, MgCl2 1.4 (1.9), MgSO4 0.81, ZnO 2.7, ZnSO4 1.5, CuSO4 1.3, PbO 1.4, copperas 0.026, iron oxide pigment 2.2,
+Li2CO3 1.3, LiOH 2.1, UAN-30 1.0, MAP 0.93, SSP 0.12, TSP 0.46, ASN 1.1, UAP 1.3, UAS 1.1, coated urea 1.2, APP 0.64, KNO3 1.3,
+Ca(NO3)2 1.4, NH4HCO3 0.45, K2SO4 0.62, langbeinite 0.13, calcium carbide 3.2, DCD 7.2, TiCl4 1.5 (2.0), synthetic graphite
+3.2 (4.4), precipitated silica 2.7, STPP 1.4, percarbonate 1.1 (1.4), borax 0.31, perborate 0.67, persulfate 0.94 (1.2), P2S5
+2.9 (3.8), sulfamic acid 0.81, natural soda ash 0.67, ground limestone 0.035, agricultural lime 0.012, anhydrite 0.016, barite
+0.053, talc 0.078, diatomite 0.44, kaolin 0.44, bentonite 0.27, natural graphite 0.28.
+Against the ranking's order-of-magnitude intensities (not a benchmark: written from memory, section 3) more than a factor 2
+apart: low in the open estimate: `single-superphosphate` (0.12 against 0.5) and `triple-superphosphate` (0.46 against 1.3: the
+Atlas acids and the BREF's modest granulation energy), `lithium-carbonate` (1.3 against 8: the ranking's figure reads as per
+kg of lithium; Nuss and Eckelman give 7.1 per kg Li, 1.3 per kg Li2CO3), `titanium-tetrachloride` (1.5 against 4.0),
+`synthetic-graphite` (3.2 against 8: ASSUMED 5 kWh/kg), `ammonium-persulfate` (0.94 against 3.0), `copper-sulfate` (1.3 against
+3.0: the metal of the ranking is primary), `sulfamic-acid` (0.81 against 2.0), `ammonium-polyphosphate` (0.64 against 1.8),
+`borax` (0.31 against 0.8), `perborate` (0.67 against 1.5), `barite` (0.053 against 0.2), `natural-graphite` (0.28 against 0.8),
+`copperas` (0.026 against 0.2: cut-off, only the crystalliser energy), `hydrofluoric-acid-solution` (0.37 against 2.0: a 40 %
+solution, 0.92 per kg HF); high: `precipitated-silica` (2.7 against 0.5: the BREF's 15 to 24 GJ/t drying energy),
+`magnesium-chloride` (1.4 against 0.5: the magnesia route, brines are far cheaper), `sodium-hypochlorite` (1.1 per kg of
+NaOCl against 0.4: 0.15 per kg of a 15 % bleach), `kaolin` (0.44 against 0.2), `refrigerants` (R-32 3.0, R-125 4.7, R-410A
+3.9 and SF6 5.0 are production footprints against the ranking's use-phase GWPs of 700 to 25000: the two are different
+quantities). The R-134a, ammonia and propane rows keep the activities that exist. Open benchmarks: none exists for these products
+(Fertilizers Europe's published carbon footprints of fertiliser products are not used as values; the Atlas plants they
+would benchmark are in the Atlas already).
+
 Gaps recorded, not invented: the open flow list and the AR6 method hold no flow for HFC-23 (the by-product of
 HCFC-22 production), HFC-32 and HFC-125, and the crosswalk from biosphere3 holds none for SF6 (the method has the FEDEFL
 factor of 24300, but no activity can emit it), so the fugitive losses of the fluorinated gases and the N2O of the medical

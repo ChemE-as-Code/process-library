@@ -2,7 +2,8 @@
 # profile (ADR 0060, #1790). Written by the library: each factor is a single published number of the
 # IPCC report, cited with its table and row (cited facts, CLAUDE.md "Sources and licences"); no table is
 # copied, and only the species the Atlas emits (plus SF6 and NF3, the other gases of national inventories)
-# have a row.
+# have a row. HFC-23, HFC-32 and HFC-125 (amendment of 2026-12-14, ADR 0060) are the fugitive losses of the
+# refrigerant activities; core's ipcc2021 method has no row for them, so their rows say how they were checked.
 #
 # The open build writes this method into the open variant's workbook and multifunctional file (sheet
 # `method`, beside `elementary flows`), and install() creates it as a Brightway method for the open
@@ -99,6 +100,24 @@ factors:
     gwp100: 2.43
     gwp20: 8.74
     source: Table 7.SM.7, row Methyl bromide (CH3Br), GWP-20 8.74, GWP-100 2.43 (p. 7SM-20).
+  - flowable: HFC-23
+    cas: 75-46-7
+    flow: {uuid: b7bab095-d0bf-3d7b-9c8e-c247d71a8f85, context: emission/air, unit: kg}
+    gwp100: 14600
+    gwp20: 12400
+    source: 'Table 7.SM.7, row HFC-23 (CHF3), GWP-20 12400, GWP-100 14600 (values as given in Table 7.SM.7, not re-read from the table itself: core''s packaged ipcc2021 method has no row for this gas, so GWP-100 is cross-checked against the GHG Protocol''s AR6 column (v2.0, 2024-08) and GWP-20 against the IPCC-WG1 Chapter-7 author data file metrics_supplement_cleaned.csv (github.com/IPCC-WG1/Chapter-7), a pre-publication data file: its HFC-134a row equals the published one core holds, its SF6 row does not, so the GWP-20 of these three gases is the less certain figure).'
+  - flowable: HFC-32
+    cas: 75-10-5
+    flow: {uuid: 747fa9a4-559b-37a4-ac9b-5ca630274739, context: emission/air, unit: kg}
+    gwp100: 771
+    gwp20: 2690
+    source: 'Table 7.SM.7, row HFC-32 (CH2F2), GWP-20 2690, GWP-100 771 (values as given in Table 7.SM.7, not re-read from the table itself: core''s packaged ipcc2021 method has no row for this gas, so GWP-100 is cross-checked against the GHG Protocol''s AR6 column (v2.0, 2024-08) and GWP-20 against the IPCC-WG1 Chapter-7 author data file metrics_supplement_cleaned.csv (github.com/IPCC-WG1/Chapter-7), a pre-publication data file: its HFC-134a row equals the published one core holds, its SF6 row does not, so the GWP-20 of these three gases is the less certain figure).'
+  - flowable: HFC-125
+    cas: 354-33-6
+    flow: {uuid: 44be3f68-dee3-3228-adb4-04b003485c5f, context: emission/air, unit: kg}
+    gwp100: 3740
+    gwp20: 6740
+    source: 'Table 7.SM.7, row HFC-125 (CHF2CF3), GWP-20 6740, GWP-100 3740 (values as given in Table 7.SM.7, not re-read from the table itself: core''s packaged ipcc2021 method has no row for this gas, so GWP-100 is cross-checked against the GHG Protocol''s AR6 column (v2.0, 2024-08) and GWP-20 against the IPCC-WG1 Chapter-7 author data file metrics_supplement_cleaned.csv (github.com/IPCC-WG1/Chapter-7), a pre-publication data file: its HFC-134a row equals the published one core holds, its SF6 row does not, so the GWP-20 of these three gases is the less certain figure).'
   - flowable: HFC-134a
     cas: 811-97-2
     flow: {uuid: 4fd60c2c-8625-3b10-8618-e3eacc121bbb, context: emission/air, unit: kg}
