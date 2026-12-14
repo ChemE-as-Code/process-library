@@ -736,6 +736,30 @@ too (F.C.). The control philosophy body and D-021 no longer say that no sequence
 Reason: concept-stage design, each protection either drawn or deferred explicitly with its open
 input, for the HAZOP to confirm.
 
+## D-023 Aspen Plus cross-check of the DWSIM model (2026-12-14)
+Decision: the design case is solved a second time in Aspen Plus V14 as a cross-check (core ADR
+0110), not as the plant's simulator. Every stream value stays the DWSIM run's (D-013, D-014).
+- Model: `process/aspen/methanol-1.inp`, drafted by `cheme process aspen-input` from the same
+  translated model DWSIM gets (core ADR 0109), and `process/aspen/methanol-1.bkp`, written from
+  it by Aspen's batch engine (`aspen methanol-1.inp /mmbackup`), with the user name removed
+  from its header. Property method PENG-ROB with the binary parameters of Aspen's EOS-LIT
+  databank. C-201 and C-202 are `DSTWU` with design specs on their key recoveries. Drafted, not
+  reviewed by an engineer: it is a check on the DWSIM model, and the record names it as such.
+- `process/simulation.aspen-plus.yaml` maps the feed S1 into the model and reads back every
+  value the design case does not author. `cheme process crosscheck aspen-plus --record` writes
+  `process/simulation-run.aspen-plus.json` and `.md` (150 values).
+- Result: the loop converged. Shaft powers and the duties of E-101, R-101, E-103 and C-202 agree
+  within 1 % of DWSIM. C-201's reboiler is −5 % and its condenser −11 %, and the LP flash gas
+  S14 carries 18 % more flow with 0.45 instead of 0.32 CH4 (H2 0.11 instead of 0.24), and C-201's
+  off-gas S16 24 % less. The HP flash liquid S13 holds 60 % more CH4 in Aspen (0.0078
+  against 0.0048) and half the H2 (0.0016 against 0.0033): the CH4 and H2 interaction parameters with methanol differ between the
+  two PR implementations, and the small dissolved amount decides S14 and C-201's light ends.
+  C-201 also runs with Aspen's "minimum reflux less than 0, reset to 0.1" (the light ends are
+  stripped at any reflux; its L/D of 20.76 is the given one), recorded as a warning.
+- Reading: the loop and its duties are robust to the simulator; the dissolved light gases in
+  the crude methanol, and with them the fuel-gas streams S14 and S16 and C-201's duties, depend
+  on the CH4–methanol and H2–methanol parameters. Before sizing C-201 or the fuel-gas system on
+  them, fit those parameters to solubility data (open input I-16).
 ## 3. Reaction and model evidence
 
 | item | basis in this case | source and status | consistency check |
@@ -833,3 +857,7 @@ ASSUMED (I-01, I-02). After the DWSIM run (D-014) the predictive checks pass exc
   reads at or below it (rounds 6 and 7). Also PSV-115's blowdown (not recorded, ASSUMED open with
   the valve data): a lift leaves the suction side below the about 25.0 barg front end only if the
   blowdown exceeds about 10.7 % of the 28 barg set (D-022 item 1, final review).
+- I-16 Solubility of CH4 and H2 in crude methanol: the PR interaction parameters of CH4 and H2
+  with methanol (and water), fitted to solubility data at the V-101 and V-102 conditions. DWSIM's
+  and Aspen's PR parameters give S13 0.0048 and 0.0078 CH4, and the LP flash gas S14 0.32 and
+  0.45 CH4 (D-023); C-201's duties and the fuel-gas streams S14 and S16 follow from it.
