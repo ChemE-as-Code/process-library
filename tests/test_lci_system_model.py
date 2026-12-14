@@ -392,3 +392,27 @@ def test_release_metadata_is_drafted_not_published(tmp_path: Path) -> None:
     workflow = (KIT / ".github" / "workflows" / "release.yml").read_text()
     assert re.search(r"^on:\n  workflow_dispatch:\n", workflow, re.MULTILINE)  # started by hand only
     assert "contents: read" in workflow and "DEPLOY_ENABLED" not in workflow
+
+
+def test_a_release_draft_has_the_open_variant_its_notes_and_checksums(tmp_path: Path) -> None:
+    """ADR 0067: the release draft builds the open variant (public, strict) next to the cut-off and
+    substitution builds, its notes name every variant's folder and link the user guide, and one
+    SHA256SUMS covers every file, written after everything else."""
+    import release_metadata
+
+    workflow = yaml.safe_load((KIT / ".github" / "workflows" / "release.yml").read_text())
+    runs = [step.get("run", "") for step in workflow["jobs"]["draft"]["steps"]]
+    builds = [run for run in runs if "scripts/build_lci.py --library . " in run]
+    open_build = [run for run in builds if "--background open" in run]
+    assert len(open_build) == 1 and all(f in open_build[0] for f in ("--public", "--strict", "--out release/open"))
+    assert all("--public" in run for run in builds)  # only published processes leave the runner
+    sums = [i for i, run in enumerate(runs) if "sha256sum" in run]
+    assert sums == [max(i for i, run in enumerate(runs) if run)]  # the last step that runs anything
+    assert release_metadata.main(["--version", "0.2.0", "--out", str(tmp_path), "--date", "2026-11-01"]) == 0
+    notes = (tmp_path / "archive" / "RELEASE_NOTES.md").read_text(encoding="utf-8")
+    assert "0.2.0" in notes and "2026-11-01" in notes and "SHA256SUMS" in notes
+    assert all(folder in notes for folder in ("`lci/`", "`substitution/lci/`", "`open/lci/`"))
+    assert release_metadata.GUIDE.endswith("/using-the-lci-database/") and release_metadata.GUIDE in notes
+    assert (KIT / "docs" / "using-the-lci-database.md").is_file()
+    site = re.search(r"^site_url: (\S+)$", (KIT / "mkdocs.yml").read_text(), re.MULTILINE).group(1)
+    assert release_metadata.GUIDE == site.rstrip("/") + "/using-the-lci-database/"

@@ -73,12 +73,16 @@ token) drafts a release:
 1. runs the tests, including the Brightway round trip;
 2. builds the previous release from its own commit with its own builder (input `previous_ref`,
    `previous_version`);
-3. builds the database (cut-off, `--public --strict`, `--previous`) and the substitution variant
-   (`--public --system-model substitution`). Only processes with `publication.status: public` are
-   in it;
-4. drafts the archive metadata (`scripts/release_metadata.py`): `.zenodo.json` and
-   `CITATION.cff` with the version and date, in `release/archive/`;
-5. uploads everything as a workflow artifact (30 days). Its visibility follows the
+3. builds the database (cut-off, `--public --strict`, `--previous`), the substitution variant
+   (`--public --system-model substitution`, in `release/substitution/`) and the open variant
+   (`--public --strict --background open`, in `release/open/`; ADR 0067). Only processes with
+   `publication.status: public` are in it;
+4. drafts the archive metadata and the release notes (`scripts/release_metadata.py`):
+   `.zenodo.json` and `CITATION.cff` with the version and date, and `RELEASE_NOTES.md` (the
+   variants, their folders, a link to [Using the LCI database](using-the-lci-database.md)), in
+   `release/archive/`;
+5. writes `release/SHA256SUMS` over every file of the draft;
+6. uploads everything as a workflow artifact (30 days). Its visibility follows the
    repository's: any signed-in GitHub user can download it. The artifact holds the `--public` build
    only.
 
@@ -88,7 +92,8 @@ reads or sets `DEPLOY_ENABLED`.
 When the owner decides to release:
 
 - [ ] check the artifact: the change report, `datapackage.json` (no allocation findings, no
-      unintended exclusions), the variant's caveat, the drafted metadata;
+      unintended exclusions), the variants' caveats, the drafted metadata and release notes
+      (add the changes), `SHA256SUMS`;
 - [ ] tag the commit `lci-v<version>`;
 - [ ] deposit the artifact on Zenodo by hand (or enable the Zenodo GitHub integration, which
       deposits on a published GitHub release and reads `.zenodo.json`; enabling it is itself a
