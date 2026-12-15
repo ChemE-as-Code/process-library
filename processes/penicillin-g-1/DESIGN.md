@@ -419,6 +419,30 @@ steamed with the vessel between batches either way. Whether the ammonia and the 
 their own sub-surface dip pipes instead — they are dosed into a live culture, and surface dosing
 of ammonia raises the local pH where it lands — is a detail-stage question the HAZOP should ask.
 
+**D-048 P-09 draws the plant's batch-to-continuous boundary, and it is one control loop wide.**
+The other half of D-044's split carries the two sterile exhaust filters, the harvest tank V-203
+with its pumps, and the two dosing pairs. Three things about it were decided while drawing it.
+
+- **The harvest tank is the boundary, and FIC-9006 is the boundary condition.** Nine fermenters
+  deliver 254.6 t in about ten hours, every 30.2 h (`process/recipe.yaml`); everything downstream
+  of V-203 runs at the year-average 8429.82 kg/h of stream S11. V-203 is what turns the one into
+  the other, so the only controller on the sheet is the let-down, and LI-9005 is the measurement
+  that shows when the set point is wrong. A reviewer who reads one thing on this sheet should
+  read those two together.
+- **The let-down has no pump.** The drum filters on P-03 run under vacuum and V-203 sits above
+  them. That makes the elevation a load-bearing layout decision rather than a drawing one, which
+  is why note 4 points at OI-14 instead of adding a pump that the hydraulics may not need.
+- **The dosing pumps are reciprocating, and their stroke is the fed-batch profile.** The valves
+  on P-08 are blocks, not control valves, except AV-8109 and AV-8110 (D-027). Writing that down
+  changed the equipment list too: `PositiveDisplacementPump` is not a DEXPI class, so the six
+  dosing pumps are now `ReciprocatingPump` — the same defect D-046 found, in the four entries
+  D-046 did not reach because nothing had drawn them yet.
+
+The four crossings left on the sheet are accepted by rule for one reason: both the clean steam
+and the filtered off-gas leave the top of a filter housing, and both their headers run above it,
+so one must cross the other whichever order the bands are in. Putting the steam header below the
+outlet header moves the crossings onto the outlet risers and does not remove them.
+
 ---
 
 ## 5. Limits — what this design does **not** establish
@@ -616,3 +640,25 @@ with the source recorded.
   then name the line it becomes, and whether the number should instead be carried across. It is
   a drafting standard, not a design question, so it is settled once for every sheet and not
   sheet by sheet.
+- **OI-17 (before the basic-stage sign-off): relieve the off-gas path and V-203.** P-09 draws no
+  relief device. D-026 names the blinded exhaust filter as the fermenters' governing relief case,
+  and the sheet shows why — two housings, each 100 %, with a manual changeover — but it does not
+  show what opens if both block, or what protects V-203 against the 25.5 t/h a harvest pump can
+  deliver into it on a closed let-down. Nor is there a vacuum case on V-203, which is emptied by
+  gravity into a vacuum filter. The three belong in one relief study with OI-13's, and the answer
+  will add devices to this sheet, not only to a datasheet.
+- **OI-18 (before the basic-stage sign-off): refresh the sheet frames to eleven sheets.** The
+  title block's `TotalNumberOfSheets` is baked into each frame when the frame is created, and the
+  frames were created at three different times: P-01 says 8, P-02, P-07 and P-08 say 10 and P-09
+  says 11. Eleven is right (nine P&IDs, the BFD and the PFD) and the count is now final. It
+  closes with one commit that recreates every empty frame and one that rebuilds the generated
+  sheets from it, and it should be done after P-03 to P-06 are drawn so the frames are recreated
+  once rather than twice.
+- **OI-19 (before the basic-stage sign-off): print the valve tags.** No sheet drawn so far shows
+  a valve tag. The tags are in the model — `cheme show HV-9006` finds it, `cheme validate`
+  reconciles it and the 3D model carries it — but the drawing does not print them, because the
+  authoring API's `valve()` builder attaches no label and nothing asked for one. A P&ID whose
+  valves cannot be named is not an operating document: an operator cannot be told to shut
+  HV-9006. The builder `label(sheet, id, "TagName", at=...)` prints one, so this is drafting
+  work, not a tool limit; it is listed here rather than fixed in P-09 alone because one sheet
+  with valve tags among five without is worse than five without.

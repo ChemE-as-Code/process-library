@@ -136,3 +136,33 @@ instruments:
      service: "R-201A broth level, indication",
      note: 'Nine off. 170 m3 at the start of the fed-batch and 242.5 m3 at harvest
        (process/flowsheet.yaml); the charge itself is weighed on P-01 (WIC-1006, D-022).'}
+
+  # ======== P-09: off-gas, dosing and harvest ========
+  # One real loop on this sheet, FIC-9006: it is the let-down that turns nine batch fermenters
+  # into a continuous recovery train. Everything else indicates.
+  - {id: pdi_9001, tag: PDI-9001, sheet: P-09, SensingLocation: eq_f201a,
+     service: "F-201A differential pressure across the filter element",
+     note: 'A rising dP is a blinding filter, and a blinding filter is the fermenters'' relief
+       case (D-026): this is the measurement the whole station exists for. Drawn with one
+       connection to the housing; the upstream and downstream taps of the real transmitter are
+       a detail-stage matter.'}
+  - {id: pdi_9002, tag: PDI-9002, sheet: P-09, SensingLocation: eq_f201b,
+     service: "F-201B differential pressure across the filter element",
+     note: 'See PDI-9001.'}
+  - {id: pi_9003, tag: PI-9003, sheet: P-09, SensingLocation: l_1000vt9093,
+     service: "Filtered off-gas header pressure, indication",
+     note: 'The back pressure the nine fermenters breathe against; with PIC-8102 on P-08 it says
+       how much of the head space pressure the filters are taking.'}
+  - {id: ti_9004, tag: TI-9004, sheet: P-09, SensingLocation: l_1000vt9092,
+     service: "Fermenter off-gas header temperature, indication",
+     note: 'Also the check that the housings are warm enough not to condense broth vapour onto
+       the element between steamings.'}
+  - {id: li_9005, tag: LI-9005, sheet: P-09, SensingLocation: eq_v203,
+     service: "V-203 broth level, indication",
+     note: 'The buffer between a 30.2 h harvest interval and a steady 8430 kg/h let-down: 300 m3
+       holds one harvest of 254.6 t with room to spare (process/recipe.yaml).'}
+  - {id: fic_9006, tag: FIC-9006, sheet: P-09, SensingLocation: l_100hb9014,
+     service: "Broth let-down to the drum filters on P-03, on FV-9014 (fails closed)",
+     note: 'The sheet''s one controller and the plant''s batch-to-continuous boundary. Its set
+       point is the year-average 8429.82 kg/h of S11; the level LI-9005 is what a reviewer
+       should read with it, because a wrong set point shows there first.'}

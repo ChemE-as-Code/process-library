@@ -548,3 +548,121 @@ lines:
      to: l_100sm8106,
      note: 'Nine off; drawn once as the typical (D-047). Ammonia inside the sterile boundary:
        the toxic envelope and the relief of T-104 on P-01 are an open item (OI-9).'}
+
+  # ======== P-09: the off-gas headers and the two sterile exhaust filters ========
+  - {id: l_1000vt9092, LineNumber: 1000-VT-9092, FluidCode: VT,
+     NominalDiameterRepresentation: DN 1000, sheet: P-09,
+     service: "Fermenter off-gas header, the inlet side of the filters F-201A/B",
+     from: {boundary: battery_limit, description: From P-08},
+     to: {boundary: drain, description: "Blind flange at the dead end"},
+     note: 'The continuation of 1000-VT-8096. It keeps its own number on this sheet because the
+       seed train exhaust 200-VT-9001 joins it here (OI-16).'}
+  - {id: l_200vt9001, LineNumber: 200-VT-9001, FluidCode: VT,
+     NominalDiameterRepresentation: DN 200, sheet: P-09,
+     service: "Seed train exhaust from V-211/212/213 on P-07, into the fermenter off-gas header",
+     from: {boundary: battery_limit, description: From P-07}, to: l_1000vt9092,
+     note: 'The worst case is about 1900 normal m3/h, 3 % of the 66 480 the fermenters make, so
+       the filters are not resized for it (D-041).'}
+  - {id: l_1000vt9093, LineNumber: 1000-VT-9093, FluidCode: VT,
+     NominalDiameterRepresentation: DN 1000, sheet: P-09,
+     service: "Filtered off-gas header from F-201A/B to the stack",
+     from: {boundary: drain, description: "Blind flange at the dead end"},
+     to: {boundary: atmosphere, description: "To the off-gas stack"}}
+  - {id: l_80ss9091, LineNumber: 80-SS-9091, FluidCode: SS,
+     NominalDiameterRepresentation: DN 80, sheet: P-09,
+     service: "Clean steam header for sterilising and keeping the filter housings warm",
+     from: {boundary: battery_limit, description: From P-02},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_50cd9094, LineNumber: 50-CD-9094, FluidCode: CD,
+     NominalDiameterRepresentation: DN 50, sheet: P-09,
+     service: "Filter condensate header",
+     from: {boundary: drain, description: "Blind flange at the dead end"},
+     to: {boundary: drain, description: "To the effluent system"}}
+  - {id: l_1000vt9002, LineNumber: 1000-VT-9002, FluidCode: VT,
+     NominalDiameterRepresentation: DN 1000, sheet: P-09,
+     service: F-201A off-gas inlet on HV-9002, from: l_1000vt9092, to: eq_f201a}
+  - {id: l_1000vt9004, LineNumber: 1000-VT-9004, FluidCode: VT,
+     NominalDiameterRepresentation: DN 1000, sheet: P-09,
+     service: F-201A filtered off-gas outlet on HV-9004, from: eq_f201a, to: l_1000vt9093}
+  - {id: l_80ss9006, LineNumber: 80-SS-9006, FluidCode: SS,
+     NominalDiameterRepresentation: DN 80, sheet: P-09,
+     service: F-201A clean steam on HV-9006, from: l_80ss9091, to: eq_f201a}
+  - {id: l_50cd9008, LineNumber: 50-CD-9008, FluidCode: CD,
+     NominalDiameterRepresentation: DN 50, sheet: P-09,
+     service: F-201A condensate on the steam trap ST-9008, from: eq_f201a, to: l_50cd9094}
+  - {id: l_1000vt9003, LineNumber: 1000-VT-9003, FluidCode: VT,
+     NominalDiameterRepresentation: DN 1000, sheet: P-09,
+     service: F-201B off-gas inlet on HV-9003, from: l_1000vt9092, to: eq_f201b}
+  - {id: l_1000vt9005, LineNumber: 1000-VT-9005, FluidCode: VT,
+     NominalDiameterRepresentation: DN 1000, sheet: P-09,
+     service: F-201B filtered off-gas outlet on HV-9005, from: eq_f201b, to: l_1000vt9093}
+  - {id: l_80ss9007, LineNumber: 80-SS-9007, FluidCode: SS,
+     NominalDiameterRepresentation: DN 80, sheet: P-09,
+     service: F-201B clean steam on HV-9007, from: l_80ss9091, to: eq_f201b}
+  - {id: l_50cd9009, LineNumber: 50-CD-9009, FluidCode: CD,
+     NominalDiameterRepresentation: DN 50, sheet: P-09,
+     service: F-201B condensate on the steam trap ST-9009, from: eq_f201b, to: l_50cd9094}
+
+  # ======== P-09: the harvest, from the fermenters through V-203 to P-03 ========
+  - {id: l_150hb9010, LineNumber: 150-HB-9010, FluidCode: HB,
+     NominalDiameterRepresentation: DN 150, sheet: P-09,
+     service: "Harvest suction header from the fermenters, to P-201B",
+     from: {boundary: battery_limit, description: From P-08}, to: eq_p201b,
+     note: 'The continuation of 150-HB-8099 (OI-16). 254.6 t of broth in 10 h, about
+       25.5 t/h, against the 8.43 t/h the rest of the plant runs at: V-203 is what turns the
+       one into the other.'}
+  - {id: l_150hb9011, LineNumber: 150-HB-9011, FluidCode: HB,
+     NominalDiameterRepresentation: DN 150, sheet: P-09,
+     service: "Harvest suction branch to P-201A", from: l_150hb9010, to: eq_p201a}
+  - {id: l_150hb9012, LineNumber: 150-HB-9012, FluidCode: HB,
+     NominalDiameterRepresentation: DN 150, sheet: P-09,
+     service: "P-201A harvest discharge to the broth tank V-203", from: eq_p201a, to: eq_v203}
+  - {id: l_150hb9013, LineNumber: 150-HB-9013, FluidCode: HB,
+     NominalDiameterRepresentation: DN 150, sheet: P-09,
+     service: "P-201B harvest discharge", from: eq_p201b, to: l_150hb9012}
+  - {id: l_100hb9014, LineNumber: 100-HB-9014, FluidCode: HB,
+     NominalDiameterRepresentation: DN 100, sheet: P-09,
+     service: "Broth let-down from V-203 to the drum filters on P-03, on FIC-9006/FV-9014",
+     from: eq_v203, to: {boundary: battery_limit, description: To P-03},
+     note: 'Gravity assisted: there is no pump between V-203 and P-03, and the drum filters run
+       under vacuum. The elevation that makes that work is a layout decision, not a drawing one
+       (OI-14).'}
+  - {id: l_80vt9015, LineNumber: 80-VT-9015, FluidCode: VT,
+     NominalDiameterRepresentation: DN 80, sheet: P-09,
+     service: "V-203 vent", from: eq_v203, to: {boundary: atmosphere, description: Vent},
+     note: 'Through a sterile filter, not drawn: the broth in V-203 is no longer sterile-critical
+       but is still viable, so the vent filter is a containment and belongs in the detail stage.'}
+
+  # ======== P-09: the two dosing pairs that feed the headers on P-08 ========
+  - {id: l_50ol9016, LineNumber: 50-OL-9016, FluidCode: OL,
+     NominalDiameterRepresentation: DN 50, sheet: P-09,
+     service: "Soybean oil suction from the storage tank T-102 on P-01, to P-202A",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_p202a}
+  - {id: l_50ol9017, LineNumber: 50-OL-9017, FluidCode: OL,
+     NominalDiameterRepresentation: DN 50, sheet: P-09,
+     service: "Soybean oil suction branch to P-202B", from: l_50ol9016, to: eq_p202b}
+  - {id: l_50ol9018, LineNumber: 50-OL-9018, FluidCode: OL,
+     NominalDiameterRepresentation: DN 50, sheet: P-09,
+     service: "P-202A soybean oil discharge to the oil header on P-08", from: eq_p202a,
+     to: {boundary: battery_limit, description: To P-08},
+     note: 'Becomes 50-OL-8092 on P-08 (OI-16). The fed-batch oil profile is this pump''s
+       stroke, not a control valve.'}
+  - {id: l_50ol9019, LineNumber: 50-OL-9019, FluidCode: OL,
+     NominalDiameterRepresentation: DN 50, sheet: P-09,
+     service: "P-202B soybean oil discharge", from: eq_p202b, to: l_50ol9018}
+  - {id: l_25pa9020, LineNumber: 25-PA-9020, FluidCode: PA,
+     NominalDiameterRepresentation: DN 25, sheet: P-09,
+     service: "Phenylacetic acid suction from the storage tank T-103 on P-01, to P-203A",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_p203a}
+  - {id: l_25pa9021, LineNumber: 25-PA-9021, FluidCode: PA,
+     NominalDiameterRepresentation: DN 25, sheet: P-09,
+     service: "Phenylacetic acid suction branch to P-203B", from: l_25pa9020, to: eq_p203b}
+  - {id: l_25pa9022, LineNumber: 25-PA-9022, FluidCode: PA,
+     NominalDiameterRepresentation: DN 25, sheet: P-09,
+     service: "P-203A precursor discharge to the precursor header on P-08", from: eq_p203a,
+     to: {boundary: battery_limit, description: To P-08},
+     note: 'Becomes 25-PA-8091 on P-08 (OI-16). AIC-8105 on P-08 trims AV-8109 against the
+       residual precursor; this pump sets the base rate (D-027).'}
+  - {id: l_25pa9023, LineNumber: 25-PA-9023, FluidCode: PA,
+     NominalDiameterRepresentation: DN 25, sheet: P-09,
+     service: "P-203B precursor discharge", from: eq_p203b, to: l_25pa9022}

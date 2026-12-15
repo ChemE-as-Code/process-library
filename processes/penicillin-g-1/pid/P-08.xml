@@ -129,7 +129,7 @@
               <String></String>
             </Data>
             <Data property="TotalNumberOfSheets">
-              <Integer>11</Integer>
+              <Integer>10</Integer>
             </Data>
             <Data property="UnitIdentificationCode">
               <String></String>
@@ -10027,6 +10027,20 @@
             </Data>
           </Object>
           <Object id="Inst_AI8107" type="Plant/Instrumentation.ProcessInstrumentationFunction">
+            <Components property="ProcessSignalGeneratingFunctions">
+              <Object id="Inst_AI8107_Sensor" type="Plant/Instrumentation.ProcessSignalGeneratingFunction">
+                <References objects="#Line_350VT8101_S1" property="SensingLocation"/>
+                <Data property="ProcessSignalGeneratingFunctionNumber">
+                  <String>AT8107</String>
+                </Data>
+              </Object>
+            </Components>
+            <Components property="SignalConveyingFunctions">
+              <Object id="Inst_AI8107_MeasuringLine" type="Plant/Instrumentation.MeasuringLineFunction">
+                <References objects="#Inst_AI8107_Sensor" property="Source"/>
+                <References objects="#Inst_AI8107" property="Target"/>
+              </Object>
+            </Components>
             <Data property="Location">
               <DataReference data="Plant/Enumerations.LocationClassification.CentralLocation"/>
             </Data>
@@ -39286,6 +39300,42 @@
                   </Object>
                 </Components>
               </Object>
+              <Object id="Inst_AI8107_MeasuringLine_Drawing" type="Core/Diagram.RepresentationGroup">
+                <Components property="Groups">
+                  <Object id="Inst_AI8107_MeasuringLine_Line" type="Core/Diagram.Static">
+                    <Components property="Elements">
+                      <Object id="Inst_AI8107_MeasuringLine_Shape" type="Core/Diagram.ConnectorLine">
+                        <References objects="#Inst_AI8107_SensePosition" property="Source"/>
+                        <References objects="#Inst_AI8107_BubblePosition" property="Target"/>
+                        <Data property="Stroke">
+                          <AggregatedDataValue type="Core/Diagram.Stroke">
+                            <Data property="Color">
+                              <AggregatedDataValue type="Core/Diagram.Color">
+                                <Data property="B">
+                                  <Integer>0</Integer>
+                                </Data>
+                                <Data property="G">
+                                  <Integer>128</Integer>
+                                </Data>
+                                <Data property="R">
+                                  <Integer>0</Integer>
+                                </Data>
+                              </AggregatedDataValue>
+                            </Data>
+                            <Data property="DashStyle">
+                              <DataReference data="Core/Diagram.DashStyle.Solid"/>
+                            </Data>
+                            <Data property="Width">
+                              <Double>0.25</Double>
+                            </Data>
+                          </AggregatedDataValue>
+                        </Data>
+                      </Object>
+                    </Components>
+                  </Object>
+                </Components>
+                <References objects="#Inst_AI8107_MeasuringLine" property="Represents"/>
+              </Object>
               <Object id="Inst_AI8107_Label" type="Plant/Diagram.ProcessInstrumentationFunctionLabel">
                 <Components property="Elements">
                   <Object id="Inst_AI8107_Letters" type="Core/Diagram.Text">
@@ -39408,6 +39458,32 @@
                     </Data>
                   </Object>
                 </Components>
+              </Object>
+            </Components>
+            <Components property="NodePositions">
+              <Object id="Inst_AI8107_SensePosition" type="Plant/Diagram.InstrumentationNodePosition">
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>78.0</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>84.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
+              </Object>
+              <Object id="Inst_AI8107_BubblePosition" type="Plant/Diagram.InstrumentationNodePosition">
+                <Data property="Position">
+                  <AggregatedDataValue type="Core/Diagram.Point">
+                    <Data property="X">
+                      <Double>97.25</Double>
+                    </Data>
+                    <Data property="Y">
+                      <Double>84.0</Double>
+                    </Data>
+                  </AggregatedDataValue>
+                </Data>
               </Object>
             </Components>
             <References objects="#Inst_AI8107" property="Represents"/>

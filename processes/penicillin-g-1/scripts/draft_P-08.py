@@ -170,10 +170,11 @@ for number, dn, fluid, y, t, from_text, blind_x in [
         blind_flange(f"BF_{fluid}_{number.rsplit('-', 1)[-1]}", at=(blind_x, y), dn=dn)])
 
 # ---------------------------------------------------------------- the five services, per vessel
+vt_lines = {}
 for n, (train, x) in enumerate(zip(TRAINS, XS), start=1):
     tag = f"{800 + n * 10}"
     v = vessels[train]
-    line(sheet, f"{DN_VT}-VT-{tag}1", dn=DN_VT, fluid="VT", labels=False,
+    vt_lines[train] = line(sheet, f"{DN_VT}-VT-{tag}1", dn=DN_VT, fluid="VT", labels=False,
          route=[v["N1"], valve(f"PV{tag}1", "GlobeValve", at=(x, 96), tag=f"PV-{tag}1"),
                 t_vt[train].branch])
     line(sheet, f"{DN_CHR}-CHR-{tag}2", dn=DN_CHR, fluid="CHR", labels=False,
@@ -227,7 +228,9 @@ instrument(sheet, "AIC-8104", at=(112, 172), sensing=a["A2"], sensing_points=[(1
 instrument(sheet, "AIC-8105", at=(36, 142), sensing=a["A3"], sensing_points=[(36, 138.58)],
            signal_to="AV8109", fail_action="FC")
 instrument(sheet, "LSH-8106", at=(58, 106), sensing=a["L2"], sensing_points=[(58, 117.845)])
-instrument(sheet, "AI-8107", at=(104, 84), sensing_at=(78, 84))
+# The line as well as the point: `sensing_at` alone places the bubble and draws no measuring
+# line, and nothing reports the missing connection.
+instrument(sheet, "AI-8107", at=(104, 84), sensing=vt_lines["A"], sensing_at=(78, 84))
 instrument(sheet, "LI-8108", at=(22, 118), sensing=a["L1"], sensing_points=[(22, 124.28)])
 
 # ---------------------------------------------------------------- notes
