@@ -270,11 +270,11 @@ steps:
   # fed-batch fermentation (D-003, D-005 to D-007)
   - id: R201
     block: FERM
-    title: Production fermenters (fed-batch, ten in parallel on a staggered cycle)
+    title: Production fermenters (fed-batch, nine in parallel on a staggered cycle)
     class: ReactingChemicals
     reactions: [FGROW, FPEN, FMAIN, FOIL, FPAAOX]
     energy_port: qc
-    links: [{target: equipment, ref: R-201A}, {target: equipment, ref: R-201B}, {target: equipment, ref: R-201C}, {target: equipment, ref: R-201D}, {target: equipment, ref: R-201E}, {target: equipment, ref: R-201F}, {target: equipment, ref: R-201G}, {target: equipment, ref: R-201H}, {target: equipment, ref: R-201J}, {target: equipment, ref: R-201K}]
+    links: [{target: equipment, ref: R-201A}, {target: equipment, ref: R-201B}, {target: equipment, ref: R-201C}, {target: equipment, ref: R-201D}, {target: equipment, ref: R-201E}, {target: equipment, ref: R-201F}, {target: equipment, ref: R-201G}, {target: equipment, ref: R-201H}, {target: equipment, ref: R-201J}]
     fermenter:
       organism: "Penicillium chrysogenum, high-yield industrial strain"
       mode: fed-batch
@@ -526,7 +526,7 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "design basis: received warm, to keep the syrup pumpable"}
         pressure: {value: 300, provenance: assumed, source: design basis}
         composition: {basis: mass_fraction, values: {GLC: 0.50, H2O: 0.50}, provenance: assumed, source: "D-005: a dextrose syrup of 50 wt%, ASSUMED. SRC-1's model carries its sugar feed at 600 g/L (Parameter_list.m, c_s), which is a model parameter, not a measured feed concentration (limit L-7)"}
-        flow: {value: 2890.13, provenance: calculated, source: 'cheme process propagate: spec rate (S27 PENGK t/a 2000)', fingerprint: 2b7d715c42cdf7e1}
+        flow: {value: 2890.13, provenance: calculated, source: 'cheme process propagate: spec rate (S27 PENGK t/a 2000)', fingerprint: 124593179a81b226}
   - id: S2
     title: Medium water
     from: PW.med
@@ -537,7 +537,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "design basis: process water at ambient, heated in the continuous steriliser E-101"}
         pressure: {value: 300, provenance: assumed, source: design basis}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: D-005}
-        flow: {value: 4494.65, provenance: calculated, source: 'cheme process propagate: spec titre (S11 PENG mass fraction 0.030476)', fingerprint: 2b7d715c42cdf7e1}
+        flow: {value: 4494.65, provenance: calculated, source: 'cheme process propagate: spec titre (S11 PENG mass fraction 0.030476)', fingerprint: 124593179a81b226}
   - id: S3
     title: Complex nitrogen source (corn steep liquor, 40 wt% solids)
     from: NUTF.out
@@ -548,7 +548,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: design basis}
         pressure: {value: 300, provenance: assumed, source: design basis}
         composition: {basis: mass_fraction, values: {NUT: 0.40, H2O: 0.60}, provenance: assumed, source: "D-005: ASSUMED 40 wt% solids. No open source gives the complex nitrogen source's consumption for penicillin G (limit L-12); 0.6 kg of solids per kg of penicillin is ASSUMED, of the order of the 1.30 kg/kg of oilseed flour that SRC-10 uses for penicillin V"}
-        flow: {value: 154.333, provenance: calculated, source: 'cheme process propagate: spec rate (0.0534 x S1)', fingerprint: 2b7d715c42cdf7e1}
+        flow: {value: 154.333, provenance: calculated, source: 'cheme process propagate: spec rate (0.0534 x S1)', fingerprint: 124593179a81b226}
   - id: S4
     title: Ammonium sulfate
     from: AMSF.out
@@ -559,7 +559,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: design basis}
         pressure: {value: 300, provenance: assumed, source: design basis}
         composition: {basis: mass_fraction, values: {AMS: 1.0}, provenance: assumed, source: "D-007: dosed as the solid salt, ASSUMED; SRC-1's records log ammonium sulfate shots of 150 and 250 kg in two of ten batches"}
-        flow: {value: 101.733, provenance: calculated, source: 'cheme process propagate: spec rate (0.0352 x S1)', fingerprint: 2b7d715c42cdf7e1}
+        flow: {value: 101.733, provenance: calculated, source: 'cheme process propagate: spec rate (0.0352 x S1)', fingerprint: 124593179a81b226}
   - id: S5
     title: Sterile medium to the fermenters
     from: M101.out
@@ -581,7 +581,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: design basis}
         pressure: {value: 300, provenance: assumed, source: design basis}
         composition: {basis: mass_fraction, values: {OIL: 1.0}, provenance: given, source: "D-005: SRC-1 feeds neat soybean oil, 3.5 to 7.0 m3 per batch (fctrl_indpensim.m and the batch records)"}
-        flow: {value: 515.021, provenance: calculated, source: 'cheme process propagate: spec rate (0.1782 x S1)', fingerprint: 2b7d715c42cdf7e1}
+        flow: {value: 515.021, provenance: calculated, source: 'cheme process propagate: spec rate (0.1782 x S1)', fingerprint: 124593179a81b226}
   - id: S7
     title: Phenylacetic acid solution 50 wt% (the side-chain precursor)
     from: PAAF.out
@@ -592,7 +592,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: design basis}
         pressure: {value: 300, provenance: assumed, source: design basis}
         composition: {basis: mass_fraction, values: {PAA: 0.50, H2O: 0.50}, provenance: assumed, source: "D-007: ASSUMED 50 wt%; SRC-1 fits its feed at 480 to 555 g/L. Industrially the precursor is dosed as a neutralised solution (SRC-5 neutralises it with potassium hydroxide 1:1.2), which this concept does not carry (limit L-5)"}
-        flow: {value: 246.817, provenance: calculated, source: 'cheme process propagate: spec rate (0.0854 x S1)', fingerprint: 2b7d715c42cdf7e1}
+        flow: {value: 246.817, provenance: calculated, source: 'cheme process propagate: spec rate (0.0854 x S1)', fingerprint: 124593179a81b226}
   - id: S8
     title: Ammonia (nitrogen source and pH control)
     from: NH3F.out
@@ -603,7 +603,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: design basis}
         pressure: {value: 600, provenance: assumed, source: "design basis: liquid ammonia from a pressurised drum, ASSUMED"}
         composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-006: ASSUMED anhydrous ammonia, dosed on pH and on the residual nitrogen that SRC-2 Table 1 holds above 300 mg/L. The industrial acid and base are not published (limit L-13)"}
-        flow: {value: 49.9992, provenance: calculated, source: 'cheme process propagate: spec rate (0.0173 x S1)', fingerprint: 2b7d715c42cdf7e1}
+        flow: {value: 49.9992, provenance: calculated, source: 'cheme process propagate: spec rate (0.0173 x S1)', fingerprint: 124593179a81b226}
   - id: S9
     title: Atmospheric air to the compressors
     from: AIRF.out
@@ -614,7 +614,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "design basis: the site's design ambient temperature at the filtered suction"}
         pressure: {value: 101.325, provenance: assumed, source: "D-008: the standard atmosphere at the suction filter, ASSUMED (the site's elevation is not fixed, limit L-19)"}
         composition: {basis: mole_fraction, values: {N2: 0.7805, O2: 0.2095, H2O: 0.0100}, provenance: assumed, source: "D-008: dry air at the U.S. Standard Atmosphere 1976 composition with an ASSUMED 1 mol% of humidity, argon counted with the nitrogen"}
-        flow: {value: 85270, provenance: assumed, source: "D-008: SRC-1's records average about 0.6 vvm (58 to 64 m3/min against 65 to 100 m3 of broth; the records do not state the air's reference state, limit L-9). At 0.6 normal m3 per m3 of broth per minute, 242.5 m3 at harvest and the 7.615 of the ten fermenters that are fermenting at any time on the 230 h in 302 h cycle: 0.6 x 242.5 x 60 x 7.615 = 66 480 normal m3/h, 2966 kmol/h at 22.414 m3/kmol, 85 270 kg/h at the molar mass 28.749 of the composition above. That supplies 621 kmol/h of oxygen against the 72 kmol/h the reactions take, an oxygen utilisation of 11.6 %"}
+        flow: {value: 85270, provenance: assumed, source: "D-008: SRC-1's records average about 0.6 vvm (58 to 64 m3/min against 65 to 100 m3 of broth; the records do not state the air's reference state, limit L-9). At 0.6 normal m3 per m3 of broth per minute, 242.5 m3 at harvest and the 7.6159 of the nine fermenters that are fermenting at any time on the 230 h in 271.8 h cycle (process/recipe.yaml): 0.6 x 242.5 x 60 x 7.6159 = 66 480 normal m3/h, 2966 kmol/h at 22.414 m3/kmol, 85 270 kg/h at the molar mass 28.749 of the composition above. That supplies 621 kmol/h of oxygen against the 72 kmol/h the reactions take, an oxygen utilisation of 11.6 %"}
   - id: S9B
     title: Compressed air to the aftercooler
     from: K201.out
@@ -660,7 +660,7 @@ streams:
         flow: {value: 93722.7, provenance: calculated, source: 'cheme process propagate: reactor R201 from S5 S6 S7 S8 S9A', fingerprint: 140fc0d3324fe24f}
         composition: {basis: mole_fraction, values: {GLC: 4.74525e-05, OIL: 0.0, PAA: 6.4114e-07, NH3: 1.51999e-06, AMS: 4.84606e-07, H2O: 0.130077, PENG: 0.000227255, PENGK: 0.0, X: 0.00433433, NUT: 0.000182728, H2SO4: 0.0, CO2: 0.0179271, O2: 0.162436, N2: 0.684765}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S5 S6 S7 S8 S9A', fingerprint: 68abbd24289948f7}
   - id: S11
-    title: Harvested broth (year average of the ten fermenters)
+    title: Harvested broth (year average of the nine fermenters)
     from: V201.broth
     to: S301.broth
     template: process
@@ -844,8 +844,8 @@ streams:
       design:
         temperature: {value: 277.15, provenance: assumed, source: "D-011: chilled with the extraction feed"}
         pressure: {value: 300, provenance: assumed, source: design basis}
-        flow: {value: 1102.67, provenance: calculated, source: 'cheme process propagate: recycle C701 from S26 (tear, broyden)', fingerprint: 9ef88cd238a98bf4}
-        composition: {basis: mole_fraction, values: {BUAC: 0.977393, MEOH: 0.0155295, H2O: 0.00345195, PENG: 0.0, PENGK: 0.0, KOAC: 0.0, HOAC: 0.0036258, PAA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C701 from S26 (tear, broyden)', fingerprint: 9ef88cd238a98bf4}
+        flow: {value: 1102.67, provenance: calculated, source: 'cheme process propagate: recycle C701 from S26 (tear, broyden)', fingerprint: ca173340598a5f8d}
+        composition: {basis: mole_fraction, values: {BUAC: 0.977393, MEOH: 0.0155295, H2O: 0.00345195, PENG: 0.0, PENGK: 0.0, KOAC: 0.0, HOAC: 0.0036258, PAA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C701 from S26 (tear, broyden)', fingerprint: ca173340598a5f8d}
   - id: S29
     title: Solvent column purge (acetic acid, water and heavies)
     from: C701.purge
@@ -866,8 +866,8 @@ streams:
       design:
         temperature: {value: 298.15, provenance: assumed, source: design basis}
         pressure: {value: 300, provenance: assumed, source: design basis}
-        flow: {value: 240.97, provenance: calculated, source: 'cheme process propagate: recycle C701 from S26 (tear, broyden)', fingerprint: 9ef88cd238a98bf4}
-        composition: {basis: mole_fraction, values: {BUAC: 0.0131579, MEOH: 0.97318, H2O: 0.0136624, PENG: 0.0, PENGK: 0.0, KOAC: 0.0, HOAC: 0.0, PAA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C701 from S26 (tear, broyden)', fingerprint: 9ef88cd238a98bf4}
+        flow: {value: 240.97, provenance: calculated, source: 'cheme process propagate: recycle C701 from S26 (tear, broyden)', fingerprint: ca173340598a5f8d}
+        composition: {basis: mole_fraction, values: {BUAC: 0.0131579, MEOH: 0.97318, H2O: 0.0136624, PENG: 0.0, PENGK: 0.0, KOAC: 0.0, HOAC: 0.0, PAA: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C701 from S26 (tear, broyden)', fingerprint: ca173340598a5f8d}
   # Energy streams. The fermenter's cooling duty Q2 is the one the design turns on, and it is
   # left for the energy balance to calculate: the reactions carry the metabolic heat on their own
   # oxygen at 460 kJ/mol (D-009), so propagate adds that to the agitation power Q10 and writes
@@ -954,7 +954,7 @@ streams:
     kind: energy
     state:
       design:
-        duty: {value: 4104, provenance: assumed, source: "D-009: ASSUMED. `cheme process fermenter` reports 1.2394e+05 kWh of agitation electricity per batch from the gassed 2.0 kW/m3 and the 0.9 drive efficiency; at one harvest every 30.2 h (ten fermenters on the 230 h in 302 h cycle, D-003) that is 1.2394e+05 / 30.2 = 4104 kW on average across the train. The shaft power behind it, 3694 kW, is the part that enters the broth and so the cooling duty Q2; the 410 kW of motor loss is rejected to the fermenter hall's air (limit L-7)"}
+        duty: {value: 4104, provenance: assumed, source: "D-009: ASSUMED. `cheme process fermenter` reports 1.2394e+05 kWh of agitation electricity per batch from the gassed 2.0 kW/m3 and the 0.9 drive efficiency; at one harvest every 30.2 h (nine fermenters on the 230 h in 271.8 h cycle, D-003) that is 1.2394e+05 / 30.2 = 4104 kW on average across the train. The shaft power behind it, 3694 kW, is the part that enters the broth and so the cooling duty Q2; the 410 kW of motor loss is rejected to the fermenter hall's air (limit L-7)"}
   - id: Q11
     title: Filtration power (the drum filters and the vacuum system)
     from: POWER.sep
@@ -986,8 +986,8 @@ streams:
     kind: energy
     # Left to the compressor model (85 270 kg/h from 101.325 to 350 kPa(a) at the 0.75 isentropic
     # efficiency of K201). The cross-check: `cheme process fermenter` reports 1.2029e+05 kWh of
-    # compressor electricity per batch on the same basis, and at one harvest every 30.2 h (ten
-    # fermenters on the 230 h in 302 h cycle, D-003) that is 3983 kW on average across the train.
+    # compressor electricity per batch on the same basis, and at one harvest every 30.2 h (nine
+    # fermenters on the 230 h in 271.8 h cycle, D-003) that is 3983 kW on average across the train.
     state:
       design: {duty: {value: 4045.54, provenance: calculated, source: 'cheme process propagate: compressor duty K201 from S9', fingerprint: 0553af4b6c190ef8}}
   - id: Q15

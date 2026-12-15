@@ -4,6 +4,8 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-15 | process/recipe.yaml, process/solutions.yaml, process/flowsheet.yaml | Batch recipe with the three-stage seed train and the cleaning solutions; the fermenter count cut from ten to nine | writing the turnaround out showed the sterilisation in place is 3.5 h, not the 18 assumed, so 34 h of the 72 h turnaround was slack and one 337 m3 fermenter was bought for nothing |
+| 2026-12-15 | process/design-basis.yaml | Capacity, every feed and product with its quantity per kg of product, the four utilities and the route's assumptions | the concept's design basis, which the stage gates and every later document refer back to |
 | 2026-12-15 | process/flowsheet.yaml | Air compressors K201 and aftercooler E202 drawn as their own steps, with S9B and the duties Q14 and Q15 | their 4 MW is half the plant's power and their heat is rejected outside the broth, so it must not sit in the fermenter's chilled-water duty |
 | 2026-12-15 | process/flowsheet.yaml, process/reactions.yaml, process/materials.yaml | Metabolic heat put on each aerobic reaction's own oxygen at 460 kJ/mol, ideal-gas data fitted for the five gases, and Q2 and Q5 left to the energy balance | the fermenter's cooling duty now comes out of the flowsheet itself (13 456 kW), with `cheme process fermenter` as an independent check instead of the only source |
 | 2026-12-15 | process/flowsheet.yaml | Filter-dryer carry-over tightened to 0.05 % of the butyl acetate and 0.1 % of the methanol | the product held 8500 ppm of butyl acetate, above the 5000 ppm ICH Q3C class 3 limit; now 2240 ppm |
