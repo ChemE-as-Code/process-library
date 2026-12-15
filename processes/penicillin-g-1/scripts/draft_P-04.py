@@ -13,7 +13,8 @@ The sheet reads as two bands through the middle and a train along the bottom:
 
   the aqueous runs left to right at one level -- feed into X-501A, the spent aqueous on into
   X-501B, raffinate out to biological treatment -- and the solvent runs right to left twelve
-  millimetres below it, from the make-up and recovery on the right, through X-501B into X-501A,
+  millimetres below it, from the make-up and the recovery on P-10 on the right, through X-501B
+  into X-501A,
   and out of X-501A as the loaded extract. Countercurrent is the reason the two bands point
   opposite ways, and drawing them as two straight lines is the point: a reviewer can see which
   phase is which without following a single bend;
@@ -73,7 +74,7 @@ EXCHANGER = "SHELL_AND_TUBE_HEAT_EXCHANGER_SHAPE"
 LEFT, RIGHT = 14, 406
 Y_FS = 30                   # extraction feed suction header, from P-03
 Y_FD = 66                   # extraction feed discharge header
-Y_SS = 72                   # solvent suction header (recovered from P-05 plus T-501 make-up)
+Y_SS = 72                   # solvent suction header (recovered from P-10 plus T-501 make-up)
 Y_SD = 104                  # solvent discharge header
 Y_AQ = 114                  # the aqueous band, left to right
 Y_SV = 126                  # the solvent band, right to left
@@ -179,7 +180,7 @@ extract = line(sheet, "50-EX-4008", dn=50, fluid="EX", label_at=(112, 132),
 t_t501 = tee("T501_T", at=(350, Y_SS), branch="up", branch_dn=25)
 t_ss_b = tee("SS_B", at=(335, Y_SS), branch="down", branch_dn=50)
 line(sheet, "50-SV-4009", dn=50, fluid="SV", label_at=(320, 66), route=[
-    offpage("in", at=(RIGHT, Y_SS), note="From P-05", note_at=(386, Y_SS - 4)),
+    offpage("in", at=(RIGHT, Y_SS), note="From P-10", note_at=(386, Y_SS - 4)),
     t_t501, t_ss_b, (300, Y_SS),
     valve("HV4009", "GlobeValve", at=(300, 78), tag="HV-4009"), p502a["N1"]])
 line(sheet, "50-SV-4010", dn=50, fluid="SV", labels=False, route=[

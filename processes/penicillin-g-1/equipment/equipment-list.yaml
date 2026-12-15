@@ -922,7 +922,7 @@ equipment:
     note: 'The spare of the pair; see P-504A.'
     dimensions: {provenance: assumed, length: {value: 2.0, unit: m}, width: {value: 1.0, unit: m}, height: {value: 1.4, unit: m}, dry weight: {value: 1.2, unit: t}, orientation: horizontal}
 
-  # ======== Area 600 and 700: crystallisation, drying and solvent recovery (P-05) ========
+  # ======== Area 600: crystallisation, drying and packing (P-05) ========
   - id: eq_t601
     TagName: T-601
     type: Tank
@@ -998,11 +998,75 @@ equipment:
     MaterialOfConstructionCode: SS316L
     note: 'The spare of the pair; see P-601A.'
     dimensions: {provenance: assumed, length: {value: 1.4, unit: m}, width: {value: 0.6, unit: m}, height: {value: 0.8, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: horizontal}
+  # The six items below came out of drawing P-05 (D-053). Two are the agitators of R-601 and
+  # S-601, missing from revision A in the same way M-101 and the area 200 agitators were (D-045):
+  # both vessels are called agitated and neither had one. The other four are the transfer pumps
+  # the two tanks on this sheet need: a tank cannot push its contents into a crystalliser, and
+  # T-601's duty is to reach P-04 on the next sheet but one.
+  - id: eq_m601
+    TagName: M-601
+    type: Agitator
+    EquipmentDescription: Crystalliser agitator, draft tube
+    sheet: P-05
+    MaterialOfConstructionCode: SS316L
+    note: 'On R-601. A draft-tube agitator, which is what the vessel''s note calls for: it sets
+      the circulation the crystal size distribution depends on, and it is the one lever this
+      plant has on habit besides temperature (limit L-15, limit L-17). ASSUMED 0.5 kW/m3 on
+      12 m3 gives 6 kW at the shaft; the impeller, the speed and the seal are not chosen.'
+    dimensions: {provenance: assumed, height: {value: 7.0, unit: m}, dry weight: {value: 1.2, unit: t}, orientation: vertical}
+  - id: eq_m602
+    TagName: M-602
+    type: Agitator
+    EquipmentDescription: Filter-dryer agitator
+    sheet: P-05
+    MaterialOfConstructionCode: SS316L
+    note: 'On S-601. The agitated filter-dryer''s own stirrer: it smooths the cake for the wash
+      and turns it for the drying, and raises and lowers to discharge. ASSUMED 4 kW. It is part
+      of the machine and comes with it, but it is a motor and a HAZOP cause of its own (a stalled
+      stirrer in a drying cake), so it is listed.'
+    dimensions: {provenance: assumed, height: {value: 5.0, unit: m}, dry weight: {value: 1.0, unit: t}, orientation: vertical}
+  - id: eq_p602a
+    TagName: P-602A
+    type: CentrifugalPump
+    EquipmentDescription: Methanol transfer pump
+    sheet: P-05
+    MaterialOfConstructionCode: SS316L
+    note: 'One running, one spare. Takes the make-up from T-602 and the recovered methanol
+      returning from P-10 to the crystalliser and the cake wash, about 0.6 m3/h. In the hazardous
+      area of the methanol tank: canned or magnetic drive, as P-502A/B are (D-029).'
+    dimensions: {provenance: assumed, length: {value: 1.2, unit: m}, width: {value: 0.5, unit: m}, height: {value: 0.7, unit: m}, dry weight: {value: 0.2, unit: t}, orientation: horizontal}
+  - id: eq_p602b
+    TagName: P-602B
+    type: CentrifugalPump
+    EquipmentDescription: Methanol transfer pump (spare)
+    sheet: P-05
+    MaterialOfConstructionCode: SS316L
+    note: 'The spare of the pair; see P-602A.'
+    dimensions: {provenance: assumed, length: {value: 1.2, unit: m}, width: {value: 0.5, unit: m}, height: {value: 0.7, unit: m}, dry weight: {value: 0.2, unit: t}, orientation: horizontal}
+  - id: eq_p603a
+    TagName: P-603A
+    type: ReciprocatingPump
+    EquipmentDescription: Potassium acetate dosing pump
+    sheet: P-05
+    MaterialOfConstructionCode: SS316L
+    note: 'One running, one spare. About 0.17 m3/h of 40 wt% solution from T-601 to the extract
+      on P-04. A dosing pump, because the ratio to the penicillin in the extract is what the
+      metathesis is controlled on; the ratio itself is ASSUMED at 1.1 mol-equivalents (T-601).'
+    dimensions: {provenance: assumed, length: {value: 0.9, unit: m}, width: {value: 0.4, unit: m}, height: {value: 0.6, unit: m}, dry weight: {value: 0.1, unit: t}, orientation: horizontal}
+  - id: eq_p603b
+    TagName: P-603B
+    type: ReciprocatingPump
+    EquipmentDescription: Potassium acetate dosing pump (spare)
+    sheet: P-05
+    MaterialOfConstructionCode: SS316L
+    note: 'The spare of the pair; see P-603A.'
+    dimensions: {provenance: assumed, length: {value: 0.9, unit: m}, width: {value: 0.4, unit: m}, height: {value: 0.6, unit: m}, dry weight: {value: 0.1, unit: t}, orientation: horizontal}
+  # ======== Area 700: solvent recovery (P-10, split from P-05 by D-052) ========
   - id: eq_c701
     TagName: C-701
     type: ProcessColumn
     EquipmentDescription: n-Butyl acetate recovery column
-    sheet: P-05
+    sheet: P-10
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
     UpperLimitDesignTemperature: {value: 180, unit: Cel}
     MaterialOfConstructionCode: SS316L
@@ -1012,7 +1076,7 @@ equipment:
     TagName: C-702
     type: ProcessColumn
     EquipmentDescription: Methanol recovery column
-    sheet: P-05
+    sheet: P-10
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
     UpperLimitDesignTemperature: {value: 180, unit: Cel}
     MaterialOfConstructionCode: SS316L
@@ -1022,7 +1086,7 @@ equipment:
     TagName: E-701
     type: TubularHeatExchanger
     EquipmentDescription: n-Butyl acetate column reboiler (LP steam)
-    sheet: P-05
+    sheet: P-10
     UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
     UpperLimitDesignTemperature: {value: 180, unit: Cel}
     MaterialOfConstructionCode: SS316L
@@ -1032,7 +1096,7 @@ equipment:
     TagName: E-702
     type: TubularHeatExchanger
     EquipmentDescription: Methanol column reboiler (LP steam)
-    sheet: P-05
+    sheet: P-10
     UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
     UpperLimitDesignTemperature: {value: 180, unit: Cel}
     MaterialOfConstructionCode: SS316L
@@ -1042,7 +1106,7 @@ equipment:
     TagName: E-703
     type: TubularHeatExchanger
     EquipmentDescription: n-Butyl acetate column condenser (cooling water)
-    sheet: P-05
+    sheet: P-10
     UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
     UpperLimitDesignTemperature: {value: 180, unit: Cel}
     MaterialOfConstructionCode: SS316L
@@ -1052,7 +1116,7 @@ equipment:
     TagName: E-704
     type: TubularHeatExchanger
     EquipmentDescription: Methanol column condenser (cooling water)
-    sheet: P-05
+    sheet: P-10
     UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
     UpperLimitDesignTemperature: {value: 180, unit: Cel}
     MaterialOfConstructionCode: SS316L
@@ -1062,7 +1126,7 @@ equipment:
     TagName: V-701
     type: PressureVessel
     EquipmentDescription: n-Butyl acetate column reflux drum
-    sheet: P-05
+    sheet: P-10
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
     UpperLimitDesignTemperature: {value: 180, unit: Cel}
     MaterialOfConstructionCode: SS316L
@@ -1072,7 +1136,7 @@ equipment:
     TagName: V-702
     type: PressureVessel
     EquipmentDescription: Methanol column reflux drum
-    sheet: P-05
+    sheet: P-10
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
     UpperLimitDesignTemperature: {value: 180, unit: Cel}
     MaterialOfConstructionCode: SS316L
@@ -1082,7 +1146,7 @@ equipment:
     TagName: P-701A
     type: CentrifugalPump
     EquipmentDescription: n-Butyl acetate column reflux and bottoms pump
-    sheet: P-05
+    sheet: P-10
     MaterialOfConstructionCode: SS316L
     note: 'One running, one spare. In a flammable area; canned or magnetic drive.'
     dimensions: {provenance: assumed, length: {value: 1.4, unit: m}, width: {value: 0.6, unit: m}, height: {value: 0.8, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: horizontal}
@@ -1090,7 +1154,7 @@ equipment:
     TagName: P-701B
     type: CentrifugalPump
     EquipmentDescription: n-Butyl acetate column reflux and bottoms pump (spare)
-    sheet: P-05
+    sheet: P-10
     MaterialOfConstructionCode: SS316L
     note: 'The spare of the pair; see P-701A.'
     dimensions: {provenance: assumed, length: {value: 1.4, unit: m}, width: {value: 0.6, unit: m}, height: {value: 0.8, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: horizontal}
@@ -1098,7 +1162,7 @@ equipment:
     TagName: P-702A
     type: CentrifugalPump
     EquipmentDescription: Methanol column reflux and bottoms pump
-    sheet: P-05
+    sheet: P-10
     MaterialOfConstructionCode: SS316L
     note: 'One running, one spare. In a flammable area; canned or magnetic drive.'
     dimensions: {provenance: assumed, length: {value: 1.4, unit: m}, width: {value: 0.6, unit: m}, height: {value: 0.8, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: horizontal}
@@ -1106,7 +1170,7 @@ equipment:
     TagName: P-702B
     type: CentrifugalPump
     EquipmentDescription: Methanol column reflux and bottoms pump (spare)
-    sheet: P-05
+    sheet: P-10
     MaterialOfConstructionCode: SS316L
     note: 'The spare of the pair; see P-702A.'
     dimensions: {provenance: assumed, length: {value: 1.4, unit: m}, width: {value: 0.6, unit: m}, height: {value: 0.8, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: horizontal}
@@ -1114,7 +1178,7 @@ equipment:
     TagName: T-701
     type: Tank
     EquipmentDescription: Recovered solvent surge tank
-    sheet: P-05
+    sheet: P-10
     UpperLimitDesignPressure: {value: 0.05, unit: "bar{g}"}
     UpperLimitDesignTemperature: {value: 60, unit: Cel}
     MaterialOfConstructionCode: SS316L

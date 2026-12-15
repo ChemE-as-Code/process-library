@@ -542,6 +542,18 @@ vacuum sets P-504A/B. Six things were settled while drawing it.
   as it is specified, and whether it works is an elevation question the layout must answer
   (OI-22).
 
+**D-052 Areas 600 and 700 are two sheets, P-05 and P-10.** They were one, "Crystallisation and
+recovery", with 21 items on it — one more than P-01, which filled an A3, and P-01 carries no
+distillation. They are also two different plants: area 600 is the batch product train, where the
+metathesis, the filtration, the wash and the vacuum drying all happen in two vessels and the
+product leaves as a solid; area 700 is two continuous columns with their reboilers, condensers,
+reflux drums and pumps, which is a sheet's worth of equipment on its own and shares nothing with
+the product train but the mother liquor that feeds it. Splitting them is D-038 and D-044 applied
+a third time, and it is the last split: the plant is ten P&IDs, and with the BFD and the PFD
+twelve sheets, which is the number OI-18's frame refresh must now write. The two sheets meet at
+three battery-limit lines — the mother liquor out of S-601, the recovered methanol back to
+R-601, and the recovered butyl acetate, which goes to P-04 and not back to P-05 at all.
+
 ---
 
 ## 5. Limits — what this design does **not** establish
@@ -749,10 +761,10 @@ with the source recorded.
 - **OI-18 (before the basic-stage sign-off): refresh the sheet frames to eleven sheets.** The
   title block's `TotalNumberOfSheets` is baked into each frame when the frame is created, and the
   frames were created at three different times: P-01 says 8, P-02, P-07 and P-08 say 10 and P-09
-  says 11. Eleven is right (nine P&IDs, the BFD and the PFD) and the count is now final. It
-  closes with one commit that recreates every empty frame and one that rebuilds the generated
-  sheets from it, and it should be done after P-03 to P-06 are drawn so the frames are recreated
-  once rather than twice.
+  says 11. Twelve is right since D-052 split area 700 onto P-10 (ten P&IDs, the BFD and the PFD)
+  and the count is now final. It closes with one commit that recreates every empty frame and one
+  that rebuilds the generated sheets from it, and it should be done after P-05, P-06 and P-10 are
+  drawn so the frames are recreated once rather than twice.
 - **OI-19: print the valve tags. Closed by D-049.**
 - **OI-20 (before the basic-stage sign-off): the cake conveyor C-301 is on no sheet.** The shape
   catalogue that `cheme` ships carries no conveyor symbol, and ISO 10628-2 numbers may not be
