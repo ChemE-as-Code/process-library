@@ -473,3 +473,9 @@ Open:
   re-close the furnace and steam balances;
 - a sourced check of the CO2 solubility at V-201;
 - `cheme process props` covers none of the water-bearing streams.
+
+## D-017 Aspen Plus cross-check of the DWSIM model (2026-12-15)
+Decision: the design case is solved a second time in Aspen Plus V14 as a cross-check (core ADR 0110, ADR 0112), not as the plant's simulator. Every stream value stays the DWSIM run's.
+- Model: `process/aspen/hydrogen-1.inp`, drafted by `cheme process aspen-input` from the same translated model DWSIM gets (core ADR 0109, ADR 0112), and `process/aspen/hydrogen-1.bkp`, written from it by Aspen's batch engine (`aspen hydrogen-1.inp /mmbackup`), with the user name removed from its header. Property method PENG-ROB with Aspen's own binary parameters (EOS-LIT). The pre-reformer and reformer as `REQUIL`, the PSA as `SEP`; tear S2. Drafted, not reviewed by an engineer: it is a check on the DWSIM model, and the record names it as such.
+- `process/simulation.aspen-plus.yaml` writes the feeds, leaves out the steps DWSIM leaves out (the same `exclude:`, whose outlets are boundary feeds with the plant's values), and reads back every value the design case does not author. `cheme process crosscheck aspen-plus --record` writes `process/simulation-run.aspen-plus.json` and `.md` (191 values).
+- Result: converged, and close to DWSIM throughout: temperatures within 2.4 K (S7), flows within 0.4 %, duties within 0.8 %, compositions within 0.0021. No value beyond the listing thresholds (5 %, 5 K, 0.01).
