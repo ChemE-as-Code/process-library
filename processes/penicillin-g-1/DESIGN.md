@@ -197,6 +197,61 @@ viable organism at the fermenter vents is a hazard of a different kind and is tr
 sterile air path and its filters; a fermenter under sterilisation and under vacuum on cool-down;
 the acid system; the solvent loop and its columns; the filter-dryer and the packing room.
 
+**D-032 The plot.** 300 m by 220 m, laid out anticlockwise round a central crossroads: raw
+materials and medium preparation in the south-west, process air and the seed train in the
+north-west, the nine fermenters in the north-east, and the downstream train in the south-east.
+Two things drive that order. Sterile medium, sterile air and inoculum all have to reach the
+fermenters without a long run of sterile pipe, so the three areas that make them sit next to the
+fermentation area rather than across the plot from it; and the flammable inventory — the butyl
+acetate, methanol and recovered solvent tanks — is put in the corner farthest from the ammonia
+bullet, the compressor house and the substation, which are the three places with either an
+ignition source or a toxic inventory of their own. The fermenters stand in two rows at 12 m
+centres, the rows 30 m apart with the rack between them; the north row is offset by 6 m so no two
+vessels face each other across the rack. 12 m centres on a 5.9 m shell leaves 6.1 m between
+shells: enough to walk round a skirt and to get a lift line past, and deliberately **not** a
+toppling separation — nothing 19 m tall on this plot stands 19 m from its neighbour, which is
+normal for a vessel farm and is recorded here rather than left to be read off the coordinates.
+The racks stop short of every road instead of running through it, so the spine is three racks and
+not one; each gap is crossed by a pipe bridge whose steel this concept does not model (OI below).
+Every dimension and every separation distance is ASSUMED: there is no site, no survey and no wind
+rose, and the separations are screening rules of thumb, not consequence modelling.
+
+**D-033 Steel, lifting and laydown.** Only two frames carry equipment. ST-201 is a tower between
+the fermenter rows whose top deck at 20 m holds the two exhaust filters, a metre above the vessel
+top heads so the common exhaust header never has a low point to collect condensate; changing and
+steam-sterilising a filter is regular work at 20 m, so the deck gets a stair at each end rather
+than a ladder. ST-701 straddles both recovery columns and their exchangers; its first level at
+6.5 m carries the reflux drums, which is where their elevation gives the reflux pumps on grade a
+flooded suction — a layout choice, not a calculated one, and `cheme datasheets fill` has to
+confirm it against a real pump curve. Every level of ST-701 gets a stair at each end, because a
+single way down from 13 or 19.5 m over a flammable inventory is the wrong place to save steel.
+Access platforms for the fermenter manways, the column manholes and the high valves are left for
+`cheme layout build` to propose, so that what is proposed and what has been reviewed stay apart.
+Each area gets one crane pad — a lane kept clear of equipment, 25 m working radius — and one
+laydown at least as large as the biggest footprint it will take. The 25 m radius is ASSUMED:
+no crane chart has been read, no ground bearing pressure checked and no lift planned. A pad here
+says the space was kept, not that the lift works.
+
+**D-034 Area classification.** `layout/zones.yaml` is not an area classification; it records
+where one will be needed and what releases it has to answer. Every zone is graded on the argument
+that the plant has no continuous flammable release in normal operation, which is a judgement read
+off the flowsheet rather than a measurement. Tank breathers and the batch vents of the
+crystalliser, filter-dryer and evaporator are primary releases and zone 1; pump seals on
+flammable liquid are secondary and zone 2; the solvent bund is drawn zone 2 by hand to 3 m,
+because cheme's release-radius table has a row for a breather outlet and none for the bund
+around it. Two substitutions are deliberate and flagged in the file: the reflux drums' relief
+outlets are sized as if they were tank breathers, the nearest row the table has for a
+flammable-liquid relief; and the ammonia bullet's zone answers only flammability, not toxicity.
+
+**D-035 The fermenter exhaust stack.** Declaring the two exhaust filter outlets as release
+sources put a 5 m oxygen-deficient sphere at 21.8 m — which swallowed the ST-201 deck at 20 m and
+both of its stair heads. A man changing a filter would have been standing in 4.4 t/h of
+carbon-dioxide-rich discharge. The answer is not to move the filters but to carry their common
+outlet up a stack: 7.5 m of riser above the deck puts the discharge at 27.5 m and leaves 2.5 m
+between the bottom of the zone and the grating. The stack is a line, not an equipment item, so
+until the P&IDs and the line list exist the zone box in `layout/zones.yaml` is the only place the
+design records it, and the box carries the argument rather than a bare coordinate.
+
 ---
 
 ## 5. Limits — what this design does **not** establish
@@ -320,3 +375,22 @@ with the source recorded.
   with large margin, which suggests a bigger vessel and fewer of them may be cheaper; the capital
   estimate should be run against at least one alternative.
 - **OI-5:** look at an intercooled air compressor (L-19) and at the aftercooler's 3950 kW.
+- **OI-6 (before the basic-stage sign-off): give every atmospheric vent and relief outlet a
+  riser.** `cheme layout build` reports nine outlets — the three solvent tank breathers, the
+  crystalliser, filter-dryer and evaporator vents, the two reflux drum reliefs and the ammonia
+  bullet's relief — whose hazardous zone reaches the walking level beside or below them. Each
+  needs 1 to 3 m more rise than the item's own top gives it. The fix belongs in
+  `piping/routing.yaml` as a `vents` rule once the lines exist, which is why it is open rather
+  than done: there is no line to put the rule on until the P&IDs are drawn. D-035 is the same
+  problem solved for the one outlet that could not wait.
+- **OI-7: model the pipe bridges.** The racks stop either side of each road (D-032) and nothing
+  spans the gaps. Four crossings need a bridge; their steel is not in `layout/structures.yaml`
+  and so not in the take-off.
+- **OI-8: plan the lift of C-702.** The methanol column's top at 18.8 m is below the ST-701 L3
+  platform at 19.5 m, so it cannot be drawn out sideways; it comes out vertically through
+  removable grating and handrail, which is ordinary practice and which the layout model cannot
+  express. `cheme layout lifting` reports it as an unaccepted finding until the lifting plan
+  says so in writing.
+- **OI-9: classify the ammonia bullet's toxic envelope.** `HZ-120` answers flammability only.
+  The 30 m separation to the control room in `layout/site-plan.yaml` is a rule of thumb standing
+  in for a dispersion assessment that has not been done.

@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-15 | layout/site-plan.yaml, layout/equipment-placement.yaml, layout/structures.yaml, layout/zones.yaml, DESIGN.md | The plot plan, all 96 items placed, two steel frames, the hazardous, crane and laydown zones; decisions D-032 to D-035 and open items OI-6 to OI-9 | the last concept gate: all seven now pass. Placing the fermenter exhaust filters showed their 5 m oxygen-deficient zone swallowing the deck they are changed on, which is where the exhaust stack of D-035 comes from |
 | 2026-12-15 | DESIGN.md, checks/checks.yaml | Decisions D-001 to D-031, limits L-1 to L-19, the source register and five open items; the assumptions-marked gate given a portable command | the design's reasons in one place. The register is incomplete after a context loss: OI-1 records that, and that SRC-6 is cited for two unrelated claims |
 | 2026-12-15 | equipment/equipment-list.yaml, plant.yaml, process/BFD.xml, process/PFD.xml | 96 tagged items on five P&ID sheets; the sheets and the generated diagrams declared | every flowsheet link now resolves and the P&IDs have something to be drawn from |
 | 2026-12-15 | process/flowsheet.yaml | Steam duty Q1 corrected from 760 to 286 kW | its note had the 72 % regenerative recovery and the remainder the wrong way round; LP steam falls from 2285 to 1811 kW |

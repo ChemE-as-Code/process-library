@@ -1,0 +1,356 @@
+# Zones (schema: cheme schema zones). DESIGN.md D-029 and D-034; every zone here is ASSUMED.
+# The hazardous zones are declared by release source, so that cheme sizes each radius from its
+# own table rather than from a radius typed in by hand. Nothing in this file is the result of a
+# dispersion calculation; the area classification of a real plant is a document of its own and
+# this is a placeholder that says where one will be needed (D-034).
+zones:
+
+  # ======== Hazardous areas: flammable liquids ========
+  # n-Butyl acetate flashes at about 295 K and methanol at about 284 K, so both are handled
+  # above their flash points in a European summer and both tanks breathe flammable vapour.
+  # A fixed-roof tank breathes out every time it is filled or the day warms it, so the breather
+  # outlet is a primary release and a zone 1; the bund around it is a zone 2, because a spill
+  # inside the bund evaporates into it. cheme's release-radius table has a row for the first and
+  # none for the second, so the zone 1 comes from the source and the zone 2 is drawn by hand
+  # over the bund with its reason, which is the split the warning on an unsized source asks for.
+  - id: HZ-510
+    title: Solvent tank breather outlets
+    kind: hazardous
+    zone: 1
+    basis: D-034
+    sources:
+      - {item: T-501, substance: n-butyl acetate, release_grade: primary, source_kind: vent, substance_class: flammable_liquid}
+      - {item: T-602, substance: methanol, release_grade: primary, source_kind: vent, substance_class: flammable_liquid}
+      - {item: T-701, substance: recovered solvent, release_grade: primary, source_kind: vent, substance_class: flammable_liquid}
+
+  - id: HZ-511
+    title: Solvent tank farm bund
+    kind: hazardous
+    zone: 2
+    basis: D-034
+    shape: box
+    box: [268, 70, 0, 288, 104, 3]
+    notes: >-
+      ASSUMED. The whole bunded area to 3 m, on the argument that a spill of either solvent
+      inside the bund evaporates into it and the bund walls hold the vapour. 3 m is a judgement,
+      not a dispersion result, and the real extent depends on the bund's ventilation.
+
+  - id: HZ-500
+    title: Extraction and solvent circulation pump seals
+    kind: hazardous
+    zone: 2
+    basis: D-034
+    sources:
+      - {item: P-501A, substance: n-butyl acetate, release_grade: secondary, source_kind: pump_seal, substance_class: flammable_liquid}
+      - {item: P-501B, substance: n-butyl acetate, release_grade: secondary, source_kind: pump_seal, substance_class: flammable_liquid}
+      - {item: P-502A, substance: n-butyl acetate, release_grade: secondary, source_kind: pump_seal, substance_class: flammable_liquid}
+      - {item: P-502B, substance: n-butyl acetate, release_grade: secondary, source_kind: pump_seal, substance_class: flammable_liquid}
+
+  - id: HZ-601
+    title: Crystalliser, filter-dryer and evaporator vents
+    kind: hazardous
+    zone: 1
+    basis: D-034
+    sources:
+      - {item: R-601, substance: methanol, release_grade: primary, source_kind: vent, substance_class: flammable_liquid}
+      - {item: S-601, substance: methanol, release_grade: primary, source_kind: vent, substance_class: flammable_liquid}
+      - {item: V-601, substance: n-butyl acetate, release_grade: primary, source_kind: vent, substance_class: flammable_liquid}
+    notes: >-
+      ASSUMED. The crystalliser and the filter-dryer are the two items that see both solvents at
+      once, the filter-dryer under vacuum, and they are the reason the drying step is nitrogen
+      inerted rather than air swept (D-029). Their vents are graded primary because every batch
+      breaks vacuum and every batch is inert-blanketed, so each one breathes out once a cycle.
+
+  - id: HZ-600
+    title: Crystal slurry pump seals
+    kind: hazardous
+    zone: 2
+    basis: D-034
+    sources:
+      - {item: P-601A, substance: methanol, release_grade: secondary, source_kind: pump_seal, substance_class: flammable_liquid}
+      - {item: P-601B, substance: methanol, release_grade: secondary, source_kind: pump_seal, substance_class: flammable_liquid}
+
+  - id: HZ-701
+    title: Recovery column reflux drum relief outlets
+    kind: hazardous
+    zone: 1
+    basis: D-034
+    sources:
+      - {item: V-701, substance: n-butyl acetate, release_grade: primary, source_kind: vent, substance_class: flammable_liquid}
+      - {item: V-702, substance: methanol, release_grade: primary, source_kind: vent, substance_class: flammable_liquid}
+    notes: >-
+      ASSUMED, and a deliberate substitution: these are relief outlets, not breathers, and
+      cheme's release-radius table has no row for a flammable-liquid relief outlet. The
+      zone 1 at 1.5 m of a tank breather is used instead, which is the nearest row and is
+      conservative for a device that only lifts on an upset. A relief outlet on a drum holding
+      a flammable liquid 6.5 m above grade needs its own assessment, and this is a placeholder
+      for it, not an answer (open item in DESIGN.md).
+
+  - id: HZ-700
+    title: Solvent recovery pump seals
+    kind: hazardous
+    zone: 2
+    basis: D-034
+    sources:
+      - {item: P-701A, substance: n-butyl acetate, release_grade: secondary, source_kind: pump_seal, substance_class: flammable_liquid}
+      - {item: P-701B, substance: n-butyl acetate, release_grade: secondary, source_kind: pump_seal, substance_class: flammable_liquid}
+      - {item: P-702A, substance: methanol, release_grade: secondary, source_kind: pump_seal, substance_class: flammable_liquid}
+      - {item: P-702B, substance: methanol, release_grade: secondary, source_kind: pump_seal, substance_class: flammable_liquid}
+
+  # ======== Hazardous area: ammonia ========
+  # Ammonia is flammable (about 15 to 28 vol% in air) as well as toxic. The zone below answers
+  # only the flammability; the toxic envelope is a separate study and is not drawn here.
+  - id: HZ-120
+    title: Ammonia bullet relief and transfer connection
+    kind: hazardous
+    zone: 1
+    basis: D-034
+    sources:
+      - {item: T-104, substance: ammonia, release_grade: secondary, source_kind: psv_outlet, substance_class: flammable_gas}
+    notes: >-
+      ASSUMED, and incomplete: a 2.4 m by 5.5 m bullet of anhydrous ammonia needs a toxic
+      dispersion assessment for its relief outlet and its road tanker connection before anyone
+      can say how far the exclusion reaches. The 30 m separation to the control room in
+      layout/site-plan.yaml is a rule of thumb standing in for that assessment (OI in DESIGN.md).
+
+  # ======== Oxygen-deficient: fermenter exhaust ========
+  # The fermenter exhaust is air stripped of most of its oxygen and loaded with carbon dioxide:
+  # 4.4 t/h of CO2 at the plant's design rate. It discharges 20 m up, on a deck people stand on.
+  - id: OD-201
+    title: Fermenter exhaust stack discharge
+    kind: oxygen_deficient
+    basis: D-034
+    shape: box
+    box: [238, 160, 22.5, 252, 170, 32.5]
+    notes: >-
+      ASSUMED, and the reason the exhaust stack exists. Declaring the two filter outlets as
+      release sources put a 5 m oxygen-deficient sphere at 21.8 m, which swallowed the ST-201
+      deck at 20 m and both of its stair heads: a man changing a filter would have been standing
+      in the discharge. The answer is not to move the filters but to carry their common outlet
+      up a stack, and the zone is drawn around the top of that stack instead: 7.5 m of riser
+      above the deck puts the discharge at 27.5 m and leaves 2.5 m between the bottom of the
+      zone and the grating. The stack is a line, not an equipment item, so it will appear in
+      piping/line-list.yaml as the common exhaust riser with a vents rule in piping/routing.yaml;
+      until then this box is the only place the design records it, which is why the box carries
+      the argument rather than a bare coordinate.
+
+  # ======== Crane pads and lifting lanes ========
+  # One pad per area, each a lane kept clear of equipment with a 25 m working radius: enough for
+  # a mobile crane to reach the heaviest item of its area (the 57 t fermenters, the 26 t
+  # compressors, the 28 t harvest tank, the 24 t sterile medium tank, the 22 t aftercooler).
+  # The 25 m radius is ASSUMED: nobody has looked at a crane chart, nobody has checked the
+  # ground bearing pressure, and no lift has been planned. The basic-stage lifting study does
+  # all three, and until it has, a pad here says only that the space was kept, not that the lift
+  # works (D-033).
+  - id: CP-110
+    title: Tank farm and ammonia crane pad
+    kind: crane_pad
+    basis: D-033
+    shape: box
+    box: [20, 48, 0, 138, 52, 0.3]
+    reach_m: 25
+    notes: ASSUMED. The strip between the two storage areas and road R-8; reaches every tank and the ammonia bullet.
+
+  - id: CP-100
+    title: Medium preparation and CIP crane pad
+    kind: crane_pad
+    basis: D-033
+    shape: box
+    box: [20, 102, 0, 138, 106, 0.3]
+    reach_m: 25
+    notes: ASSUMED. The strip between A-100 and the central road; reaches V-101, V-102, the steriliser train and the CIP skid.
+
+  - id: CP-220
+    title: Compressor crane pad and rotor withdrawal lane
+    kind: crane_pad
+    basis: D-033
+    shape: box
+    box: [44, 164, 0, 56, 196, 0.3]
+    reach_m: 25
+    notes: >-
+      ASSUMED. 12 m east of the three air compressors, the length of a machine, so a rotor can be
+      drawn out of any of the three without moving the other two; the same lane is where the
+      crane stands to lift a casing or the 22 t aftercooler.
+
+  - id: CP-210
+    title: Seed train crane pad
+    kind: crane_pad
+    basis: D-033
+    shape: box
+    box: [120, 152, 0, 128, 204, 0.3]
+    reach_m: 25
+    notes: ASSUMED. The east lane of A-210, clear of V-213B by 6.6 m; reaches all three seed stages.
+
+  - id: CP-201
+    title: Fermenter row 1 erection crane pad
+    kind: crane_pad
+    basis: D-033
+    shape: box
+    box: [164, 130, 0, 250, 138, 0.3]
+    reach_m: 25
+    notes: >-
+      ASSUMED. The lane south of row 1, 7 m clear of the vessel shells, stopping short of the
+      harvest tank. The crane tracks along it to reach each of the five vessels in turn; whether
+      a crawler carrying 57 t can track on it at all is the lifting study's question, not this
+      concept's answer.
+
+  - id: CP-202
+    title: Fermenter row 2 erection crane pad
+    kind: crane_pad
+    basis: D-033
+    shape: box
+    box: [164, 188, 0, 288, 194, 0.3]
+    reach_m: 25
+    notes: ASSUMED. The lane north of row 2, 5 m clear of the vessel shells; it also serves the ST-201 tower.
+
+  - id: CP-300
+    title: Filtration and acidification crane pad
+    kind: crane_pad
+    basis: D-033
+    shape: box
+    box: [164, 48, 0, 216, 52, 0.3]
+    reach_m: 25
+    notes: ASSUMED. Reaches both 14 t drum filters, the filtrate receiver and the acid tank.
+
+  - id: CP-500
+    title: Extraction crane pad
+    kind: crane_pad
+    basis: D-033
+    shape: box
+    box: [228, 48, 0, 288, 52, 0.3]
+    reach_m: 25
+    notes: ASSUMED. Reaches both centrifugal contactors, which are the items most likely to come out for overhaul.
+
+  - id: CP-600
+    title: Crystallisation and evaporation crane pad
+    kind: crane_pad
+    basis: D-033
+    shape: box
+    box: [164, 82, 0, 216, 86, 0.3]
+    reach_m: 25
+    notes: >-
+      ASSUMED. The lane between the evaporation row and the crystallisation row; it reaches both,
+      and it is the only straight run through A-600 that no equipment stands in.
+
+  - id: CP-701
+    title: Solvent recovery column crane pad
+    kind: crane_pad
+    basis: D-033
+    shape: box
+    box: [228, 70, 0, 233, 104, 0.3]
+    reach_m: 25
+    notes: ASSUMED. The west lane of A-700, where the crane stands to erect and pull the two columns.
+
+  - id: KC-701
+    title: Solvent recovery column lifting envelope
+    kind: keep_clear
+    basis: D-033
+    shape: box
+    box: [228, 70, 0, 233, 104, 30]
+    notes: >-
+      ASSUMED. The same lane as CP-701, kept clear all the way to 30 m rather than only at grade,
+      so that C-701 (22 m, 11 t) and C-702 (18 m, 7 t) can be stood up and pulled out past the
+      frame ST-701 without fouling a pipe bridge or a platform above them.
+
+  # ======== Laydown ========
+  # A laydown has to take the footprint of the largest thing its area will put down, so each is
+  # at least 12 m square: the biggest footprints on the plot are T-101A and V-102 at 6.5 m, the
+  # compressors at 7.0 by 3.0 m and the aftercooler at 8.0 by 2.2 m.
+  - id: LD-110
+    title: Tank farm laydown
+    kind: laydown
+    basis: D-033
+    shape: box
+    box: [20, 38, 0, 32, 48, 6]
+    notes: ASSUMED. The north-west corner of A-110, clear of T-101A, for a tank roof or a shell course.
+
+  - id: LD-120
+    title: Ammonia area laydown
+    kind: laydown
+    basis: D-033
+    shape: box
+    box: [100, 36, 0, 116, 48, 6]
+    notes: ASSUMED. North of the bullet, inside its own bunded area, so a dropped load stays in the bund.
+
+  - id: LD-100
+    title: Medium and CIP laydown
+    kind: laydown
+    basis: D-033
+    shape: box
+    box: [116, 90, 0, 136, 102, 6]
+    notes: ASSUMED. The north-east corner of A-100, for the plate packs of E-101 and E-102 and for a tank head.
+
+  - id: LD-220
+    title: Compressor area laydown
+    kind: laydown
+    basis: D-033
+    shape: box
+    box: [58, 152, 0, 82, 168, 6]
+    notes: ASSUMED. South of the aftercooler, big enough for a 7 m compressor casing or the 8 m aftercooler bundle.
+
+  - id: LD-210
+    title: Seed train laydown
+    kind: laydown
+    basis: D-033
+    shape: box
+    box: [92, 152, 0, 110, 168, 6]
+    notes: ASSUMED. South of the third seed stage.
+
+  - id: LD-201
+    title: Fermentation area laydown
+    kind: laydown
+    basis: D-033
+    shape: box
+    box: [160, 198, 0, 288, 206, 6]
+    notes: >-
+      ASSUMED. The north strip of A-200, for filter housings, agitator parts and scaffold. The
+      6 m clear height is what a hired crane needs to swing a load over it, not a stacking limit.
+
+  - id: LD-200
+    title: Fermentation row 1 laydown
+    kind: laydown
+    basis: D-033
+    shape: box
+    box: [164, 118, 0, 288, 128, 6]
+    notes: ASSUMED. The south strip of A-200, behind the row 1 crane pad; also the laydown for the harvest tank.
+
+  - id: LD-300
+    title: Filtration area laydown
+    kind: laydown
+    basis: D-033
+    shape: box
+    box: [160, 16, 0, 170, 48, 6]
+    notes: >-
+      ASSUMED. The west strip of A-300, the only run through the area that no equipment stands in,
+      for a drum filter cloth change and the drum itself.
+
+  - id: LD-500
+    title: Extraction laydown
+    kind: laydown
+    basis: D-033
+    shape: box
+    box: [262, 16, 0, 288, 48, 6]
+    notes: ASSUMED. The east end of A-500.
+
+  - id: LD-600
+    title: Crystallisation laydown
+    kind: laydown
+    basis: D-033
+    shape: box
+    box: [200, 70, 0, 216, 82, 6]
+    notes: ASSUMED. The south-east corner of A-600, clear of the evaporation row.
+
+  - id: LD-700
+    title: Solvent recovery laydown
+    kind: laydown
+    basis: D-033
+    shape: box
+    box: [234, 78, 0, 260, 84, 6]
+    notes: ASSUMED. The strip between the reflux pumps and the south face of the frame ST-701.
+notes: >-
+  ASSUMED throughout (D-034). This file records where an area classification will be needed and
+  what releases it has to answer; it is not an area classification. Every zone is graded
+  secondary and called zone 2 on the argument that the plant has no continuous flammable release
+  in normal operation, which is a judgement made from the flowsheet, not a measured one. The
+  toxic envelope of the ammonia bullet and the split between zone 1 at a tank vent outlet and
+  zone 2 around it are both open items in DESIGN.md.
