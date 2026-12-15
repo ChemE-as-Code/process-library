@@ -9,7 +9,7 @@ fermenter to come free; a fermentation cannot wait for one to be grown (D-003).
 
 Every vessel on this sheet does the same five things, which is why it is drawn as one row of six
 rather than two rows of three. Each takes sterile medium from P-01 and sterile air from P-02,
-breathes out through the common exhaust header to the filters on P-08, holds temperature on
+breathes out through the common exhaust header to the filters on P-09, holds temperature on
 chilled water in its jacket, and hands its contents to the next stage. Drawing it as one row puts
 every service on a straight riser or drop at the vessel it serves, with the three headers that
 feed the vessel tops above the row and the two that feed its bottom below it, so that a reader
@@ -106,8 +106,17 @@ def seed(stage, train, x):
 
 
 vessels = {}
+agitators = {}
 for stage, train, x in COLUMNS:
     vessels[(stage, train)] = seed(stage, train, x)
+    # Each seed vessel is agitated: the agitator is its own tagged item, as M-101 is on P-01,
+    # because it is a motor on the electrical list and a HAZOP cause of its own.
+    stem, scale = STAGES[stage][0], STAGES[stage][1]
+    # The tag goes inside the vessel, just above the impeller: every band outside the symbol is
+    # taken by a riser or a transfer, and a tag 30 mm from its agitator reads as the vessel's.
+    equipment(sheet, "Agitator", f"M-{stem[2:]}{train}", shape="AGITATOR_SHAPE",
+              at=(x, Y_ROW + HH * scale * 0.25), scale=0.55 * scale,
+              label_at=(x, Y_ROW - HH * scale * 0.55))
 
 
 # ---------------------------------------------------------------- headers
@@ -141,7 +150,7 @@ for stage, train, x in COLUMNS:
     t_chs[key] = tee(f"CHS_{stage}{train}", at=(x + w * 0.3, Y_CHS), branch="up", branch_dn=dn_j)
 
 order = [(s, t) for s, t, _ in COLUMNS]
-header("200-VT-7091", 200, "VT", Y_EXH, [t_exh[k] for k in order], "To P-08", out_right=True)
+header("200-VT-7091", 200, "VT", Y_EXH, [t_exh[k] for k in order], "To P-09", out_right=True)
 header("100-SM-7092", 100, "SM", Y_SM, [t_sm[k] for k in order], "From P-01")
 header("150-CHR-7093", 150, "CHR", Y_CHR, [t_chr[k] for k in order], "To utilities",
        out_left=True)
@@ -246,7 +255,7 @@ note(sheet, "3. The seed stages hold temperature and nothing else: pH is correct
 note(sheet, "4. Sample points at each vessel and on each transfer line are not drawn. A seed "
             "is released to the next stage on its own sample, which is a laboratory decision, "
             "not an instrument.", at=(16, 266))
-note(sheet, "5. The exhaust header runs to the sterile filters F-201A/B on P-08: the seed "
+note(sheet, "5. The exhaust header runs to the sterile filters F-201A/B on P-09: the seed "
             "stages add about 3 % to the exhaust those filters already take (D-041).",
      at=(16, 272))
 note(sheet, "6. The vessels are drawn to scale with each other, a hundredfold from V-211 to "

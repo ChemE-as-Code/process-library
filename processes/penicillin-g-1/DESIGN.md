@@ -310,8 +310,8 @@ trains are not normally aerated at the same stage (D-003), but a late transfer c
 third-stage vessels, so the worst case taken is both V-213 plus one second stage: about
 1 900 normal m³/h, roughly 3 % of the 66 480 normal m³/h the production fermenters take. A 3 %
 addition does not justify a second pair of 0.2 µm exhaust filters with their own steam, drain and
-differential-pressure instruments; the seed exhaust header `200-VT-7091` therefore runs to F-201A/B
-on P-08. The consequence is recorded rather than hidden: F-201A/B are sized for the fermenters'
+differential-pressure instruments; the seed exhaust header `200-VT-7091` therefore runs to F-201A/B,
+which D-044 puts on P-09. The consequence is recorded rather than hidden: F-201A/B are sized for the fermenters'
 exhaust *and* this margin, and the filter datasheet must carry it. ASSUMED: that the seed vessels
 run at the production aeration rate — the records do not give a separate seed aeration rate (L-9).
 
@@ -332,10 +332,11 @@ should keep. P-07 is accepted by four globs instead. The reason is arithmetic, n
 vessels in one row, each with five services, three headers above and two below, cannot be drawn on
 one A3 without parallel risers crossing the headers they pass. Every arrangement was costed — two
 rows of three roughly trebles the crossings, because the lower row's risers must pass the upper
-row's vessels as well as the headers — and the one drawn is the cheapest of them at 87 findings
-(50 crossings, 23 lines through labels, 3 label overlaps, 11 labels far from their owner). All 87
-are the same four facts repeated six times, and 87 individual reasons would say the same sentence
-87 times while hiding any new finding among them. The globs are scoped to P-07 alone and each names
+row's vessels as well as the headers — and the one drawn is the cheapest of them at 91 findings
+(50 crossings, 23 lines through labels, 7 label overlaps, 11 labels far from their owner; four of
+the overlaps are the agitator tags, which sit inside their own vessel because nothing outside the
+two smallest symbols is free). All 91 are the same few facts repeated six times, and 91 individual
+reasons would say the same sentence 91 times while hiding any new finding among them. The globs are scoped to P-07 alone and each names
 what it covers, so a finding of another kind on this sheet still appears. The risk accepted is that
 a genuinely wrong crossing on P-07 would not be flagged; the mitigation is that the sheet is
 generated from a script whose geometry is explicit, and that the design review reads the rendered
@@ -364,6 +365,59 @@ to show about them is their own suction, relief and sterile barrier, and that is
 each; which fermenter a dose goes to is a header and a control valve on P-08. The consequence of
 the split is one more pair of off-page connectors per service, which is cheap, and it is recorded
 here so that the HAZOP nodes are drawn around the systems rather than around the sheets.
+
+**D-045 Sixteen agitators were missing from the equipment list.** Drawing P-01 had already found
+two (D-037: V-101 and V-103 were called agitated and had no agitator). Drawing the seed train and
+the fermenters found the rest: M-211A/B, M-212A/B and M-213A/B on the six seed vessels, M-201A to
+M-201J on the nine production fermenters, and M-203 on the harvest tank. They matter beyond
+tidiness. Nine times 485 kW is about half the plant's motor load, so the electrical design cannot
+start without them; a fermenter that loses agitation loses oxygen transfer and then the batch,
+which is a HAZOP cause the study needs as an item; and the impeller choice is not free, because a
+mycelial broth is shear sensitive (D-025) — the same argument that sizes the harvest pumps. Power
+is ASSUMED at 2 kW/m³ gassed on the broth volume for the fermenters, the figure R-201A's cooling
+duty was already calculated from, and 0.2 kW/m³ for the harvest tank, which only keeps mycelium in
+suspension. No impeller type, speed or seal is chosen; that belongs to the detail stage. The plant
+now has 112 tagged items.
+
+**D-046 The equipment list names DEXPI classes, not convenient words.** Revision A of the list typed
+the fermenters and the crystalliser `Reactor`, the exchangers `ShellAndTubeHeatExchanger` and the
+air compressors `Compressor`. DEXPI 2.0.1 has none of the first two and uses the third only as an
+abstract parent, so every one of those items was reported as `equipment-type-mismatch` the moment
+it was drawn. The list now says `PressureVessel` (15 items: six seed fermenters, nine production
+fermenters and the crystalliser R-601 — each is a vessel with a design pressure, which is what the
+code case will be written against), `TubularHeatExchanger` (7) and `CentrifugalCompressor` (3).
+Nothing about the equipment changed; the words did. Where a DEXPI class is genuinely missing, as it
+is for a fermenter, the description and the note carry what the class cannot.
+
+**D-047 P-08 draws one fermenter in full and eight as typical.** Nine identical vessels on a
+staggered cycle pose the question every bank of parallel trains poses: draw them all, or draw one
+and say the rest are the same. The sheet does both, split by what the drawing has to establish.
+
+- **Drawn for every vessel:** the five services that run continuously and therefore size the
+  headers — sterile air in, off-gas out, chilled water in and out, harvest out. All nine breathe
+  and are cooled at once and only one is harvested at a time, and that asymmetry is the whole
+  argument for a DN 1000 off-gas header and a DN 150 harvest header. It cannot be read off one
+  vessel.
+- **Drawn for R-201A only:** the charge manifold (medium, seed, oil, precursor, ammonia) and the
+  eight loops. Each of these serves one vessel at a time or is replicated unchanged; nine copies
+  would add about eighty lines and seventy instrument bubbles to an A3 and say nothing the first
+  set does not. R-201B to R-201J carry note 2: *typical of R-201A*.
+
+What this costs is counted, not hidden. The line list carries the five manifold lines once and
+the instrument list the eight loops once, each with "nine off" in its note, so the drawing and the
+lists agree and `cheme validate` stays meaningful. But every tool that counts rather than reads —
+the take-off, the estimate, the instrument index, the motor and cable schedules — will see one
+ninth of the real quantity. OI-15 records that, and it must be closed before the basic-stage
+estimate is believed. The alternative, listing all forty-five lines and seventy-two instruments
+while drawing five and eight, would have traded a silent under-count for a hundred and twelve
+`not-on-pid` warnings accepted by glob, which hides a real one just as effectively.
+
+Also drawn on P-08: the charge manifold brings medium, seed and the three doses into one nozzle
+through one sterile barrier, rather than five nozzles with five barriers. A fermenter top with
+five sterile breaks is five times the risk of losing a batch to contamination, and the barrier is
+steamed with the vessel between batches either way. Whether the ammonia and the precursor need
+their own sub-surface dip pipes instead — they are dosed into a live culture, and surface dosing
+of ammonia raises the local pH where it lands — is a detail-stage question the HAZOP should ask.
 
 ---
 
@@ -538,3 +592,27 @@ with the source recorded.
   that is a drawing error and none is specific to one line: the plant has no `piping/routing.yaml`
   yet, so every route is the router's first guess. It closes with OI-6, OI-10 and OI-12, once
   enough sheets exist for the rack tiers and battery limits to be written once.
+  With P-07 and P-08 drawn the model holds 280 segments and routes 94. The 186 it cannot route
+  are nearly all of one kind, and the kind matters: a header that runs from a battery limit to a
+  blind flange, teeing off to its vessels on the way, has equipment at neither end, and the
+  router reports "no other end to start from". Every branch hanging off such a header is
+  unroutable with it. Header-fed sheets therefore cannot be routed at all until the routing
+  intent exists — which rack each service runs on, at which tier, and where it enters the area.
+  That is not a defect in the sheets; it is the one file this plant has not written yet.
+- **OI-15 (before the basic-stage estimate): multiply the typical items by nine.** P-08 draws
+  R-201A's charge manifold, its dosing and its eight loops once, typical of all nine fermenters
+  (D-047). The line list carries those five lines once and the instrument list those eight loops
+  once, each with the multiplier in its note. Everything that counts rather than reads — the
+  material take-off, the instrument index, the motor and cable schedules, the estimate — must
+  apply the multiplier, and nothing does it automatically: `cheme assess mto` counts what the
+  3D model holds, and the model is built from the sheets. Either the eight copies are drawn
+  before the estimate, or the estimate carries an explicit correction with this item quoted. The
+  same question will come back on P-09 for the nine harvest connections to V-203.
+- **OI-16: the off-page convention when a line changes number.** `cheme validate` reports
+  `offpage-mismatch` on every connector whose text names a sheet that does not carry that line
+  number — eight of them now: P-01's medium, oil, precursor and ammonia, P-07's two seed outlets
+  and P-08's two. In each case the line really does change number at the boundary, because it
+  merges into a header on the other sheet. The convention to settle is whether the text should
+  then name the line it becomes, and whether the number should instead be carried across. It is
+  a drafting standard, not a design question, so it is settled once for every sheet and not
+  sheet by sheet.

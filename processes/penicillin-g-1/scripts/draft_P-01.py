@@ -267,12 +267,14 @@ line(sheet, "100-SM-1025", id="Line_P102A_d", dn=100, fluid="SM", labels=False, 
     vd.branch])
 
 # ---------------------------------------------------------------- feeds that only pass through
+# The oil and the precursor go to their dosing pumps on P-09 and reach the fermenters from
+# there; the ammonia needs no pump and goes straight to the seed train and the fermenters.
 line(sheet, "50-OL-1030", dn=50, fluid="OL", route=[
     t102["N9"], valve("HV1030", "BallValve", at=(104, 118), tag="HV-1030"), (104, 226),
-    offpage("out", at=(RIGHT, 226), note="To P-08", note_at=(392, 222))])
+    offpage("out", at=(RIGHT, 226), note="To P-09", note_at=(392, 222))])
 line(sheet, "25-PA-1031", dn=25, fluid="PA", route=[
     t103["N9"], valve("HV1031", "BallValve", at=(132, 116), tag="HV-1031"), (132, 234),
-    offpage("out", at=(RIGHT, 234), note="To P-08", note_at=(392, 230))])
+    offpage("out", at=(RIGHT, 234), note="To P-09", note_at=(392, 230))])
 line(sheet, "50-NH-1032", dn=50, fluid="NH", route=[
     t104["N9"], (73, 210), valve("HV1032", "BallValve", at=(86, 210), tag="HV-1032"),
     valve("NR1032", "CheckValve", at=(100, 210), tag="NRV-1032"),

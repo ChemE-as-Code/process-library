@@ -256,7 +256,7 @@ equipment:
     dimensions: {provenance: assumed, length: {value: 3.5, unit: m}, width: {value: 2.5, unit: m}, height: {value: 3.0, unit: m}, dry weight: {value: 1.5, unit: t}, orientation: vertical}
   - id: eq_k201a
     TagName: K-201A
-    type: Compressor
+    type: CentrifugalCompressor
     EquipmentDescription: Process air compressor (oil-free, 50 %)
     sheet: P-02
     UpperLimitDesignPressure: {value: 4.0, unit: "bar{g}"}
@@ -266,7 +266,7 @@ equipment:
     dimensions: {provenance: assumed, length: {value: 7.0, unit: m}, width: {value: 3.0, unit: m}, height: {value: 3.5, unit: m}, dry weight: {value: 26, unit: t}, orientation: horizontal}
   - id: eq_k201b
     TagName: K-201B
-    type: Compressor
+    type: CentrifugalCompressor
     EquipmentDescription: Process air compressor (oil-free, 50 %)
     sheet: P-02
     UpperLimitDesignPressure: {value: 4.0, unit: "bar{g}"}
@@ -276,7 +276,7 @@ equipment:
     dimensions: {provenance: assumed, length: {value: 7.0, unit: m}, width: {value: 3.0, unit: m}, height: {value: 3.5, unit: m}, dry weight: {value: 26, unit: t}, orientation: horizontal}
   - id: eq_k201c
     TagName: K-201C
-    type: Compressor
+    type: CentrifugalCompressor
     EquipmentDescription: Process air compressor (oil-free, 50 %, spare)
     sheet: P-02
     UpperLimitDesignPressure: {value: 4.0, unit: "bar{g}"}
@@ -286,7 +286,7 @@ equipment:
     dimensions: {provenance: assumed, length: {value: 7.0, unit: m}, width: {value: 3.0, unit: m}, height: {value: 3.5, unit: m}, dry weight: {value: 26, unit: t}, orientation: horizontal}
   - id: eq_e202
     TagName: E-202
-    type: ShellAndTubeHeatExchanger
+    type: TubularHeatExchanger
     EquipmentDescription: Air aftercooler (cooling water)
     sheet: P-02
     UpperLimitDesignPressure: {value: 4.0, unit: "bar{g}"}
@@ -324,9 +324,65 @@ equipment:
     MaterialOfConstructionCode: SS316L
     note: 'The second of the pair; see F-202A.'
     dimensions: {provenance: assumed, outside diameter: {value: 1.2, unit: m}, height: {value: 3.0, unit: m}, dry weight: {value: 1.5, unit: t}, support type: legs, orientation: vertical}
+  # The sixteen agitators M-201A to M-203 were missing from revision A of this list, in the same
+  # way M-101 and M-103 were (see above): every fermenter and the harvest tank is called agitated
+  # and none had an agitator. They are motor-driven, they are the plant's largest motor load
+  # (9 x 485 kW is about half of it), and HAZOP needs loss of agitation as a cause -- in a
+  # fermenter it means oxygen starvation and a lost batch within the hour. Power is ASSUMED at
+  # 2 kW/m3 gassed on the broth volume for the fermenters (the figure in R-201A's note) and
+  # 0.2 kW/m3 for the harvest tank, which only keeps mycelium in suspension.
+  - id: eq_m211a
+    TagName: M-211A
+    type: Agitator
+    EquipmentDescription: First seed fermenter agitator
+    sheet: P-07
+    MaterialOfConstructionCode: SS316L
+    note: 'Top-entry, on V-211A. ASSUMED 2 kW/m3 gassed on 0.2 m3 of culture gives 0.4 kW;
+      neither the impeller type nor the speed has been chosen (limit L-16).'
+    dimensions: {provenance: assumed, height: {value: 2.0, unit: m}, dry weight: {value: 0.1, unit: t}, orientation: vertical}
+  - id: eq_m211b
+    TagName: M-211B
+    type: Agitator
+    EquipmentDescription: First seed fermenter agitator
+    sheet: P-07
+    MaterialOfConstructionCode: SS316L
+    note: 'The second of the pair; see M-211A.'
+    dimensions: {provenance: assumed, height: {value: 2.0, unit: m}, dry weight: {value: 0.1, unit: t}, orientation: vertical}
+  - id: eq_m212a
+    TagName: M-212A
+    type: Agitator
+    EquipmentDescription: Second seed fermenter agitator
+    sheet: P-07
+    MaterialOfConstructionCode: SS316L
+    note: 'Top-entry, on V-212A. ASSUMED 2 kW/m3 gassed on 2 m3 of culture gives 4 kW.'
+    dimensions: {provenance: assumed, height: {value: 3.4, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: vertical}
+  - id: eq_m212b
+    TagName: M-212B
+    type: Agitator
+    EquipmentDescription: Second seed fermenter agitator
+    sheet: P-07
+    MaterialOfConstructionCode: SS316L
+    note: 'The second of the pair; see M-212A.'
+    dimensions: {provenance: assumed, height: {value: 3.4, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: vertical}
+  - id: eq_m213a
+    TagName: M-213A
+    type: Agitator
+    EquipmentDescription: Third seed fermenter agitator
+    sheet: P-07
+    MaterialOfConstructionCode: SS316L
+    note: 'Top-entry, on V-213A. ASSUMED 2 kW/m3 gassed on 20 m3 of culture gives 40 kW.'
+    dimensions: {provenance: assumed, height: {value: 6.5, unit: m}, dry weight: {value: 1.4, unit: t}, orientation: vertical}
+  - id: eq_m213b
+    TagName: M-213B
+    type: Agitator
+    EquipmentDescription: Third seed fermenter agitator
+    sheet: P-07
+    MaterialOfConstructionCode: SS316L
+    note: 'The second of the pair; see M-213A.'
+    dimensions: {provenance: assumed, height: {value: 6.5, unit: m}, dry weight: {value: 1.4, unit: t}, orientation: vertical}
   - id: eq_v211a
     TagName: V-211A
-    type: Reactor
+    type: PressureVessel
     EquipmentDescription: First seed fermenter, 0.25 m3
     sheet: P-07
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
@@ -336,7 +392,7 @@ equipment:
     dimensions: {provenance: assumed, outside diameter: {value: 0.8, unit: m}, height: {value: 2.4, unit: m}, dry weight: {value: 0.6, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
   - id: eq_v211b
     TagName: V-211B
-    type: Reactor
+    type: PressureVessel
     EquipmentDescription: First seed fermenter, 0.25 m3
     sheet: P-07
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
@@ -346,7 +402,7 @@ equipment:
     dimensions: {provenance: assumed, outside diameter: {value: 0.8, unit: m}, height: {value: 2.4, unit: m}, dry weight: {value: 0.6, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
   - id: eq_v212a
     TagName: V-212A
-    type: Reactor
+    type: PressureVessel
     EquipmentDescription: Second seed fermenter, 2.5 m3
     sheet: P-07
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
@@ -356,7 +412,7 @@ equipment:
     dimensions: {provenance: assumed, outside diameter: {value: 1.4, unit: m}, height: {value: 4.0, unit: m}, dry weight: {value: 1.8, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
   - id: eq_v212b
     TagName: V-212B
-    type: Reactor
+    type: PressureVessel
     EquipmentDescription: Second seed fermenter, 2.5 m3
     sheet: P-07
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
@@ -366,7 +422,7 @@ equipment:
     dimensions: {provenance: assumed, outside diameter: {value: 1.4, unit: m}, height: {value: 4.0, unit: m}, dry weight: {value: 1.8, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
   - id: eq_v213a
     TagName: V-213A
-    type: Reactor
+    type: PressureVessel
     EquipmentDescription: Third seed fermenter, 25 m3
     sheet: P-07
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
@@ -376,7 +432,7 @@ equipment:
     dimensions: {provenance: assumed, outside diameter: {value: 2.8, unit: m}, height: {value: 7.5, unit: m}, dry weight: {value: 9, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
   - id: eq_v213b
     TagName: V-213B
-    type: Reactor
+    type: PressureVessel
     EquipmentDescription: Third seed fermenter, 25 m3
     sheet: P-07
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
@@ -384,9 +440,85 @@ equipment:
     MaterialOfConstructionCode: SS316L
     note: 'The second of the pair; see V-213A.'
     dimensions: {provenance: assumed, outside diameter: {value: 2.8, unit: m}, height: {value: 7.5, unit: m}, dry weight: {value: 9, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
+  - id: eq_m201a
+    TagName: M-201A
+    type: Agitator
+    EquipmentDescription: Production fermenter agitator, 485 kW
+    sheet: P-08
+    MaterialOfConstructionCode: SS316L
+    note: 'Top-entry, on R-201A. 2 kW/m3 gassed on 242.5 m3 of broth gives 485 kW at the shaft,
+      the figure R-201A''s cooling duty is calculated from. Nine of these are about half the
+      plant''s motor load. The impeller train (ASSUMED three Rushton or hydrofoil stages on a
+      14 m shaft), the speed and the seal are not chosen; a mycelial broth is shear sensitive
+      (D-025), so the choice is a real one and belongs to the detail stage.'
+    dimensions: {provenance: assumed, height: {value: 16.0, unit: m}, dry weight: {value: 12, unit: t}, orientation: vertical}
+  - id: eq_m201b
+    TagName: M-201B
+    type: Agitator
+    EquipmentDescription: Production fermenter agitator, 485 kW
+    sheet: P-08
+    MaterialOfConstructionCode: SS316L
+    note: 'The second of nine; see M-201A.'
+    dimensions: {provenance: assumed, height: {value: 16.0, unit: m}, dry weight: {value: 12, unit: t}, orientation: vertical}
+  - id: eq_m201c
+    TagName: M-201C
+    type: Agitator
+    EquipmentDescription: Production fermenter agitator, 485 kW
+    sheet: P-08
+    MaterialOfConstructionCode: SS316L
+    note: 'The third of nine; see M-201A.'
+    dimensions: {provenance: assumed, height: {value: 16.0, unit: m}, dry weight: {value: 12, unit: t}, orientation: vertical}
+  - id: eq_m201d
+    TagName: M-201D
+    type: Agitator
+    EquipmentDescription: Production fermenter agitator, 485 kW
+    sheet: P-08
+    MaterialOfConstructionCode: SS316L
+    note: 'The fourth of nine; see M-201A.'
+    dimensions: {provenance: assumed, height: {value: 16.0, unit: m}, dry weight: {value: 12, unit: t}, orientation: vertical}
+  - id: eq_m201e
+    TagName: M-201E
+    type: Agitator
+    EquipmentDescription: Production fermenter agitator, 485 kW
+    sheet: P-08
+    MaterialOfConstructionCode: SS316L
+    note: 'The fifth of nine; see M-201A.'
+    dimensions: {provenance: assumed, height: {value: 16.0, unit: m}, dry weight: {value: 12, unit: t}, orientation: vertical}
+  - id: eq_m201f
+    TagName: M-201F
+    type: Agitator
+    EquipmentDescription: Production fermenter agitator, 485 kW
+    sheet: P-08
+    MaterialOfConstructionCode: SS316L
+    note: 'The sixth of nine; see M-201A.'
+    dimensions: {provenance: assumed, height: {value: 16.0, unit: m}, dry weight: {value: 12, unit: t}, orientation: vertical}
+  - id: eq_m201g
+    TagName: M-201G
+    type: Agitator
+    EquipmentDescription: Production fermenter agitator, 485 kW
+    sheet: P-08
+    MaterialOfConstructionCode: SS316L
+    note: 'The seventh of nine; see M-201A.'
+    dimensions: {provenance: assumed, height: {value: 16.0, unit: m}, dry weight: {value: 12, unit: t}, orientation: vertical}
+  - id: eq_m201h
+    TagName: M-201H
+    type: Agitator
+    EquipmentDescription: Production fermenter agitator, 485 kW
+    sheet: P-08
+    MaterialOfConstructionCode: SS316L
+    note: 'The eighth of nine; see M-201A.'
+    dimensions: {provenance: assumed, height: {value: 16.0, unit: m}, dry weight: {value: 12, unit: t}, orientation: vertical}
+  - id: eq_m201j
+    TagName: M-201J
+    type: Agitator
+    EquipmentDescription: Production fermenter agitator, 485 kW
+    sheet: P-08
+    MaterialOfConstructionCode: SS316L
+    note: 'The ninth of nine; see M-201A. The letter I is skipped, as the tagging convention asks.'
+    dimensions: {provenance: assumed, height: {value: 16.0, unit: m}, dry weight: {value: 12, unit: t}, orientation: vertical}
   - id: eq_r201a
     TagName: R-201A
-    type: Reactor
+    type: PressureVessel
     EquipmentDescription: Production fermenter, 337 m3 (fed-batch)
     sheet: P-08
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
@@ -396,7 +528,7 @@ equipment:
     dimensions: {provenance: assumed, outside diameter: {value: 5.9, unit: m}, height: {value: 19.0, unit: m}, dry weight: {value: 57, unit: t}, lift weight: {value: 57, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
   - id: eq_r201b
     TagName: R-201B
-    type: Reactor
+    type: PressureVessel
     EquipmentDescription: Production fermenter, 337 m3 (fed-batch)
     sheet: P-08
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
@@ -406,7 +538,7 @@ equipment:
     dimensions: {provenance: assumed, outside diameter: {value: 5.9, unit: m}, height: {value: 19.0, unit: m}, dry weight: {value: 57, unit: t}, lift weight: {value: 57, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
   - id: eq_r201c
     TagName: R-201C
-    type: Reactor
+    type: PressureVessel
     EquipmentDescription: Production fermenter, 337 m3 (fed-batch)
     sheet: P-08
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
@@ -416,7 +548,7 @@ equipment:
     dimensions: {provenance: assumed, outside diameter: {value: 5.9, unit: m}, height: {value: 19.0, unit: m}, dry weight: {value: 57, unit: t}, lift weight: {value: 57, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
   - id: eq_r201d
     TagName: R-201D
-    type: Reactor
+    type: PressureVessel
     EquipmentDescription: Production fermenter, 337 m3 (fed-batch)
     sheet: P-08
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
@@ -426,7 +558,7 @@ equipment:
     dimensions: {provenance: assumed, outside diameter: {value: 5.9, unit: m}, height: {value: 19.0, unit: m}, dry weight: {value: 57, unit: t}, lift weight: {value: 57, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
   - id: eq_r201e
     TagName: R-201E
-    type: Reactor
+    type: PressureVessel
     EquipmentDescription: Production fermenter, 337 m3 (fed-batch)
     sheet: P-08
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
@@ -436,7 +568,7 @@ equipment:
     dimensions: {provenance: assumed, outside diameter: {value: 5.9, unit: m}, height: {value: 19.0, unit: m}, dry weight: {value: 57, unit: t}, lift weight: {value: 57, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
   - id: eq_r201f
     TagName: R-201F
-    type: Reactor
+    type: PressureVessel
     EquipmentDescription: Production fermenter, 337 m3 (fed-batch)
     sheet: P-08
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
@@ -446,7 +578,7 @@ equipment:
     dimensions: {provenance: assumed, outside diameter: {value: 5.9, unit: m}, height: {value: 19.0, unit: m}, dry weight: {value: 57, unit: t}, lift weight: {value: 57, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
   - id: eq_r201g
     TagName: R-201G
-    type: Reactor
+    type: PressureVessel
     EquipmentDescription: Production fermenter, 337 m3 (fed-batch)
     sheet: P-08
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
@@ -456,7 +588,7 @@ equipment:
     dimensions: {provenance: assumed, outside diameter: {value: 5.9, unit: m}, height: {value: 19.0, unit: m}, dry weight: {value: 57, unit: t}, lift weight: {value: 57, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
   - id: eq_r201h
     TagName: R-201H
-    type: Reactor
+    type: PressureVessel
     EquipmentDescription: Production fermenter, 337 m3 (fed-batch)
     sheet: P-08
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
@@ -466,7 +598,7 @@ equipment:
     dimensions: {provenance: assumed, outside diameter: {value: 5.9, unit: m}, height: {value: 19.0, unit: m}, dry weight: {value: 57, unit: t}, lift weight: {value: 57, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
   - id: eq_r201j
     TagName: R-201J
-    type: Reactor
+    type: PressureVessel
     EquipmentDescription: Production fermenter, 337 m3 (fed-batch)
     sheet: P-08
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
@@ -494,6 +626,16 @@ equipment:
     MaterialOfConstructionCode: SS316L
     note: 'The second of the pair; see F-201A.'
     dimensions: {provenance: assumed, outside diameter: {value: 1.6, unit: m}, height: {value: 3.5, unit: m}, dry weight: {value: 2.5, unit: t}, support type: legs, orientation: vertical}
+  - id: eq_m203
+    TagName: M-203
+    type: Agitator
+    EquipmentDescription: Harvest broth tank agitator
+    sheet: P-09
+    MaterialOfConstructionCode: SS316L
+    note: 'Top-entry, on V-203. ASSUMED 0.2 kW/m3 on 300 m3 gives 60 kW: this one only keeps the
+      mycelium in suspension, and must do it gently -- broken hyphae blind the drum filters
+      downstream (D-025).'
+    dimensions: {provenance: assumed, height: {value: 11.0, unit: m}, dry weight: {value: 4, unit: t}, orientation: vertical}
   - id: eq_v203
     TagName: V-203
     type: Tank
@@ -736,7 +878,7 @@ equipment:
     dimensions: {provenance: assumed, length: {value: 1.4, unit: m}, width: {value: 0.6, unit: m}, height: {value: 0.8, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: horizontal}
   - id: eq_e601
     TagName: E-601
-    type: ShellAndTubeHeatExchanger
+    type: TubularHeatExchanger
     EquipmentDescription: Vacuum evaporator (falling film, extract concentration)
     sheet: P-04
     UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
@@ -756,7 +898,7 @@ equipment:
     dimensions: {provenance: assumed, outside diameter: {value: 1.6, unit: m}, height: {value: 4.0, unit: m}, dry weight: {value: 2.5, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
   - id: eq_e602
     TagName: E-602
-    type: ShellAndTubeHeatExchanger
+    type: TubularHeatExchanger
     EquipmentDescription: Evaporator vacuum condenser
     sheet: P-04
     UpperLimitDesignTemperature: {value: 100, unit: Cel}
@@ -803,7 +945,7 @@ equipment:
     dimensions: {provenance: assumed, outside diameter: {value: 2.6, unit: m}, height: {value: 5.0, unit: m}, dry weight: {value: 3, unit: t}, head type: cone_roof, support type: legs, orientation: vertical}
   - id: eq_r601
     TagName: R-601
-    type: Reactor
+    type: PressureVessel
     EquipmentDescription: Crystalliser (potassium salt metathesis, cooled to 291 K)
     sheet: P-05
     UpperLimitDesignPressure: {value: 3.5, unit: "bar{g}"}
@@ -878,7 +1020,7 @@ equipment:
     dimensions: {provenance: assumed, outside diameter: {value: 0.7, unit: m}, height: {value: 18.0, unit: m}, dry weight: {value: 7, unit: t}, lift weight: {value: 7, unit: t}, head type: ellipsoidal_2_1, support type: skirt, orientation: vertical}
   - id: eq_e701
     TagName: E-701
-    type: ShellAndTubeHeatExchanger
+    type: TubularHeatExchanger
     EquipmentDescription: n-Butyl acetate column reboiler (LP steam)
     sheet: P-05
     UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
@@ -888,7 +1030,7 @@ equipment:
     dimensions: {provenance: assumed, length: {value: 4.0, unit: m}, outside diameter: {value: 0.9, unit: m}, dry weight: {value: 3, unit: t}, support type: saddles, orientation: horizontal}
   - id: eq_e702
     TagName: E-702
-    type: ShellAndTubeHeatExchanger
+    type: TubularHeatExchanger
     EquipmentDescription: Methanol column reboiler (LP steam)
     sheet: P-05
     UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
@@ -898,7 +1040,7 @@ equipment:
     dimensions: {provenance: assumed, length: {value: 3.0, unit: m}, outside diameter: {value: 0.7, unit: m}, dry weight: {value: 2, unit: t}, support type: saddles, orientation: horizontal}
   - id: eq_e703
     TagName: E-703
-    type: ShellAndTubeHeatExchanger
+    type: TubularHeatExchanger
     EquipmentDescription: n-Butyl acetate column condenser (cooling water)
     sheet: P-05
     UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
@@ -908,7 +1050,7 @@ equipment:
     dimensions: {provenance: assumed, length: {value: 4.0, unit: m}, outside diameter: {value: 0.9, unit: m}, dry weight: {value: 3, unit: t}, support type: saddles, orientation: horizontal}
   - id: eq_e704
     TagName: E-704
-    type: ShellAndTubeHeatExchanger
+    type: TubularHeatExchanger
     EquipmentDescription: Methanol column condenser (cooling water)
     sheet: P-05
     UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}

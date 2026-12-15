@@ -101,24 +101,24 @@ lines:
   - {id: l_100sm1023, LineNumber: 100-SM-1023, FluidCode: SM, NominalDiameterRepresentation: DN 100,
      sheet: P-01, service: Suction branch to P-102A, from: l_100sm1022, to: eq_p102a}
   - {id: l_100sm1024, LineNumber: 100-SM-1024, FluidCode: SM, NominalDiameterRepresentation: DN 100,
-     sheet: P-01, service: Sterile medium to the fermenters, from: eq_p102b,
-     to: {boundary: battery_limit, description: To P-02}}
+     sheet: P-01, service: Sterile medium to the seed train and the fermenters, from: eq_p102b,
+     to: {boundary: battery_limit, description: To P-07 and P-08}}
   - {id: l_100sm1025, LineNumber: 100-SM-1025, FluidCode: SM, NominalDiameterRepresentation: DN 100,
      sheet: P-01, service: P-102A discharge to the common header,
      from: eq_p102a, to: l_100sm1024}
 
   # ======== P-01: feeds that only pass through ========
   - {id: l_50ol1030, LineNumber: 50-OL-1030, FluidCode: OL, NominalDiameterRepresentation: DN 50,
-     sheet: P-01, service: Soybean oil to the fermenter feed, from: eq_t102,
-     to: {boundary: battery_limit, description: To P-02},
+     sheet: P-01, service: Soybean oil to the dosing pumps, from: eq_t102,
+     to: {boundary: battery_limit, description: To P-09},
      note: 'The oil is fed to the fermenters, not into the medium: it is the carbon feed of the
        fed-batch phase and is sterilised with the fermenter, not in E-101/X-101.'}
   - {id: l_25pa1031, LineNumber: 25-PA-1031, FluidCode: PA, NominalDiameterRepresentation: DN 25,
-     sheet: P-01, service: Phenylacetic acid precursor to the fermenter feed, from: eq_t103,
-     to: {boundary: battery_limit, description: To P-02}}
+     sheet: P-01, service: Phenylacetic acid precursor to the dosing pumps, from: eq_t103,
+     to: {boundary: battery_limit, description: To P-09}}
   - {id: l_50nh1032, LineNumber: 50-NH-1032, FluidCode: NH, NominalDiameterRepresentation: DN 50,
      sheet: P-01, service: Anhydrous ammonia to the fermenter pH control, from: eq_t104,
-     to: {boundary: battery_limit, description: To P-02},
+     to: {boundary: battery_limit, description: To P-07 and P-08},
      note: 'Liquid ammonia under its own vapour pressure. Relief and the toxic envelope round
        T-104 are an open item (OI-9).'}
 
@@ -237,9 +237,9 @@ lines:
   # A header's dead end is a blind flange past its last consumer, recorded here as a drain
   # boundary because the shared format has no blind-flange boundary kind.
   - {id: l_200vt7091, LineNumber: 200-VT-7091, FluidCode: VT, NominalDiameterRepresentation: DN 200,
-     sheet: P-07, service: "Seed vessel exhaust header to the sterile filters on P-08",
+     sheet: P-07, service: "Seed vessel exhaust header to the sterile filters on P-09",
      from: {boundary: drain, description: "Blind flange at the dead end"},
-     to: {boundary: battery_limit, description: To P-08}}
+     to: {boundary: battery_limit, description: To P-09}}
   - {id: l_100sm7092, LineNumber: 100-SM-7092, FluidCode: SM, NominalDiameterRepresentation: DN 100,
      sheet: P-07, service: "Sterile medium header from the hold tank V-102 on P-01",
      from: {boundary: battery_limit, description: From P-01},
@@ -358,3 +358,193 @@ lines:
   - {id: l_150sb7097, LineNumber: 150-SB-7097, FluidCode: SB, NominalDiameterRepresentation: DN 150,
      sheet: P-07, service: "V-213B inoculum to the production fermenters", from: eq_v213b,
      to: {boundary: battery_limit, description: To P-08}}
+
+  # ======== P-08: fermenter headers ========
+  # HB is harvest broth, NH anhydrous ammonia, OL soybean oil, PA the phenylacetic acid
+  # precursor. The five continuous services (VT, CHR, SA, CHS, HB) are sized for nine vessels
+  # breathing and cooling at once and one harvesting at a time; the five batch services are
+  # sized for one vessel charging at a time, except OL, PA and NH, which dose seven or eight at
+  # once and are therefore larger than the branch they feed. A dead end is a blind flange,
+  # recorded as a drain boundary because the shared format has no blind-flange kind.
+  - {id: l_50nh8090, LineNumber: 50-NH-8090, FluidCode: NH, NominalDiameterRepresentation: DN 50,
+     sheet: P-08, service: "Anhydrous ammonia header for pH control, from T-104 on P-01",
+     from: {boundary: battery_limit, description: From P-01},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_25pa8091, LineNumber: 25-PA-8091, FluidCode: PA, NominalDiameterRepresentation: DN 25,
+     sheet: P-08, service: "Phenylacetic acid precursor header, from P-203A/B on P-09",
+     from: {boundary: battery_limit, description: From P-09},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_50ol8092, LineNumber: 50-OL-8092, FluidCode: OL, NominalDiameterRepresentation: DN 50,
+     sheet: P-08, service: "Soybean oil header for the fed-batch feed, from P-202A/B on P-09",
+     from: {boundary: battery_limit, description: From P-09},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_150sb8093, LineNumber: 150-SB-8093, FluidCode: SB, NominalDiameterRepresentation: DN 150,
+     sheet: P-08, service: "Seed header from the third seed stage V-213A/B on P-07",
+     from: {boundary: battery_limit, description: From P-07},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_100sm8094, LineNumber: 100-SM-8094, FluidCode: SM, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: "Sterile medium charge header from the hold tank V-102 on P-01",
+     from: {boundary: battery_limit, description: From P-01},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_600chr8095, LineNumber: 600-CHR-8095, FluidCode: CHR, NominalDiameterRepresentation: DN 600,
+     sheet: P-08, service: "Chilled water return header from the fermenter jackets and coils",
+     from: {boundary: drain, description: "Blind flange at the dead end"},
+     to: {boundary: utility_header, description: "Chilled water return, utilities"}}
+  - {id: l_1000vt8096, LineNumber: 1000-VT-8096, FluidCode: VT, NominalDiameterRepresentation: DN 1000,
+     sheet: P-08, service: "Fermenter off-gas header to the sterile filters F-201A/B on P-09",
+     from: {boundary: drain, description: "Blind flange at the dead end"},
+     to: {boundary: battery_limit, description: To P-09},
+     note: 'The largest pipe on the plant: 66 480 normal m3/h leaving nine vessels at an ASSUMED
+       1.5 bar(a) head space and 300 K is about 13.7 m3/s, DN 1000 at 20 m/s.'}
+  - {id: l_600sa8097, LineNumber: 600-SA-8097, FluidCode: SA, NominalDiameterRepresentation: DN 600,
+     sheet: P-08, service: "Sterile air header from the air plant on P-02",
+     from: {boundary: battery_limit, description: From P-02},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_600chs8098, LineNumber: 600-CHS-8098, FluidCode: CHS, NominalDiameterRepresentation: DN 600,
+     sheet: P-08, service: "Chilled water supply header to the fermenter jackets and coils",
+     from: {boundary: utility_header, description: "Chilled water supply, utilities"},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_150hb8099, LineNumber: 150-HB-8099, FluidCode: HB, NominalDiameterRepresentation: DN 150,
+     sheet: P-08, service: "Harvest header to the broth tank V-203 on P-09",
+     from: {boundary: drain, description: "Blind flange at the dead end"},
+     to: {boundary: battery_limit, description: To P-09}}
+
+  # ======== P-08: the five continuous services of each fermenter ========
+  # Five lines per vessel, nine times over. They are drawn for every vessel because they run at
+  # once and so size the headers above (D-047).
+  - {id: l_350vt8101, LineNumber: 350-VT-8101, FluidCode: VT, NominalDiameterRepresentation: DN 350,
+     sheet: P-08, service: R-201A off-gas on PV-8101, from: eq_r201a, to: l_1000vt8096}
+  - {id: l_250chr8102, LineNumber: 250-CHR-8102, FluidCode: CHR, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201A chilled water return, from: eq_r201a, to: l_600chr8095}
+  - {id: l_200sa8103, LineNumber: 200-SA-8103, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-08, service: R-201A sterile air to the sparger on FV-8103, from: l_600sa8097,
+     to: eq_r201a}
+  - {id: l_250chs8104, LineNumber: 250-CHS-8104, FluidCode: CHS, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201A chilled water supply on TV-8104, from: l_600chs8098,
+     to: eq_r201a}
+  - {id: l_100hb8105, LineNumber: 100-HB-8105, FluidCode: HB, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201A harvest on HV-8105, from: eq_r201a, to: l_150hb8099}
+  - {id: l_350vt8201, LineNumber: 350-VT-8201, FluidCode: VT, NominalDiameterRepresentation: DN 350,
+     sheet: P-08, service: R-201B off-gas on PV-8201, from: eq_r201b, to: l_1000vt8096}
+  - {id: l_250chr8202, LineNumber: 250-CHR-8202, FluidCode: CHR, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201B chilled water return, from: eq_r201b, to: l_600chr8095}
+  - {id: l_200sa8203, LineNumber: 200-SA-8203, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-08, service: R-201B sterile air to the sparger on FV-8203, from: l_600sa8097,
+     to: eq_r201b}
+  - {id: l_250chs8204, LineNumber: 250-CHS-8204, FluidCode: CHS, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201B chilled water supply on TV-8204, from: l_600chs8098,
+     to: eq_r201b}
+  - {id: l_100hb8205, LineNumber: 100-HB-8205, FluidCode: HB, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201B harvest on HV-8205, from: eq_r201b, to: l_150hb8099}
+  - {id: l_350vt8301, LineNumber: 350-VT-8301, FluidCode: VT, NominalDiameterRepresentation: DN 350,
+     sheet: P-08, service: R-201C off-gas on PV-8301, from: eq_r201c, to: l_1000vt8096}
+  - {id: l_250chr8302, LineNumber: 250-CHR-8302, FluidCode: CHR, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201C chilled water return, from: eq_r201c, to: l_600chr8095}
+  - {id: l_200sa8303, LineNumber: 200-SA-8303, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-08, service: R-201C sterile air to the sparger on FV-8303, from: l_600sa8097,
+     to: eq_r201c}
+  - {id: l_250chs8304, LineNumber: 250-CHS-8304, FluidCode: CHS, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201C chilled water supply on TV-8304, from: l_600chs8098,
+     to: eq_r201c}
+  - {id: l_100hb8305, LineNumber: 100-HB-8305, FluidCode: HB, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201C harvest on HV-8305, from: eq_r201c, to: l_150hb8099}
+  - {id: l_350vt8401, LineNumber: 350-VT-8401, FluidCode: VT, NominalDiameterRepresentation: DN 350,
+     sheet: P-08, service: R-201D off-gas on PV-8401, from: eq_r201d, to: l_1000vt8096}
+  - {id: l_250chr8402, LineNumber: 250-CHR-8402, FluidCode: CHR, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201D chilled water return, from: eq_r201d, to: l_600chr8095}
+  - {id: l_200sa8403, LineNumber: 200-SA-8403, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-08, service: R-201D sterile air to the sparger on FV-8403, from: l_600sa8097,
+     to: eq_r201d}
+  - {id: l_250chs8404, LineNumber: 250-CHS-8404, FluidCode: CHS, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201D chilled water supply on TV-8404, from: l_600chs8098,
+     to: eq_r201d}
+  - {id: l_100hb8405, LineNumber: 100-HB-8405, FluidCode: HB, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201D harvest on HV-8405, from: eq_r201d, to: l_150hb8099}
+  - {id: l_350vt8501, LineNumber: 350-VT-8501, FluidCode: VT, NominalDiameterRepresentation: DN 350,
+     sheet: P-08, service: R-201E off-gas on PV-8501, from: eq_r201e, to: l_1000vt8096}
+  - {id: l_250chr8502, LineNumber: 250-CHR-8502, FluidCode: CHR, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201E chilled water return, from: eq_r201e, to: l_600chr8095}
+  - {id: l_200sa8503, LineNumber: 200-SA-8503, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-08, service: R-201E sterile air to the sparger on FV-8503, from: l_600sa8097,
+     to: eq_r201e}
+  - {id: l_250chs8504, LineNumber: 250-CHS-8504, FluidCode: CHS, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201E chilled water supply on TV-8504, from: l_600chs8098,
+     to: eq_r201e}
+  - {id: l_100hb8505, LineNumber: 100-HB-8505, FluidCode: HB, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201E harvest on HV-8505, from: eq_r201e, to: l_150hb8099}
+  - {id: l_350vt8601, LineNumber: 350-VT-8601, FluidCode: VT, NominalDiameterRepresentation: DN 350,
+     sheet: P-08, service: R-201F off-gas on PV-8601, from: eq_r201f, to: l_1000vt8096}
+  - {id: l_250chr8602, LineNumber: 250-CHR-8602, FluidCode: CHR, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201F chilled water return, from: eq_r201f, to: l_600chr8095}
+  - {id: l_200sa8603, LineNumber: 200-SA-8603, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-08, service: R-201F sterile air to the sparger on FV-8603, from: l_600sa8097,
+     to: eq_r201f}
+  - {id: l_250chs8604, LineNumber: 250-CHS-8604, FluidCode: CHS, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201F chilled water supply on TV-8604, from: l_600chs8098,
+     to: eq_r201f}
+  - {id: l_100hb8605, LineNumber: 100-HB-8605, FluidCode: HB, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201F harvest on HV-8605, from: eq_r201f, to: l_150hb8099}
+  - {id: l_350vt8701, LineNumber: 350-VT-8701, FluidCode: VT, NominalDiameterRepresentation: DN 350,
+     sheet: P-08, service: R-201G off-gas on PV-8701, from: eq_r201g, to: l_1000vt8096}
+  - {id: l_250chr8702, LineNumber: 250-CHR-8702, FluidCode: CHR, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201G chilled water return, from: eq_r201g, to: l_600chr8095}
+  - {id: l_200sa8703, LineNumber: 200-SA-8703, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-08, service: R-201G sterile air to the sparger on FV-8703, from: l_600sa8097,
+     to: eq_r201g}
+  - {id: l_250chs8704, LineNumber: 250-CHS-8704, FluidCode: CHS, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201G chilled water supply on TV-8704, from: l_600chs8098,
+     to: eq_r201g}
+  - {id: l_100hb8705, LineNumber: 100-HB-8705, FluidCode: HB, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201G harvest on HV-8705, from: eq_r201g, to: l_150hb8099}
+  - {id: l_350vt8801, LineNumber: 350-VT-8801, FluidCode: VT, NominalDiameterRepresentation: DN 350,
+     sheet: P-08, service: R-201H off-gas on PV-8801, from: eq_r201h, to: l_1000vt8096}
+  - {id: l_250chr8802, LineNumber: 250-CHR-8802, FluidCode: CHR, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201H chilled water return, from: eq_r201h, to: l_600chr8095}
+  - {id: l_200sa8803, LineNumber: 200-SA-8803, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-08, service: R-201H sterile air to the sparger on FV-8803, from: l_600sa8097,
+     to: eq_r201h}
+  - {id: l_250chs8804, LineNumber: 250-CHS-8804, FluidCode: CHS, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201H chilled water supply on TV-8804, from: l_600chs8098,
+     to: eq_r201h}
+  - {id: l_100hb8805, LineNumber: 100-HB-8805, FluidCode: HB, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201H harvest on HV-8805, from: eq_r201h, to: l_150hb8099}
+  - {id: l_350vt8901, LineNumber: 350-VT-8901, FluidCode: VT, NominalDiameterRepresentation: DN 350,
+     sheet: P-08, service: R-201J off-gas on PV-8901, from: eq_r201j, to: l_1000vt8096}
+  - {id: l_250chr8902, LineNumber: 250-CHR-8902, FluidCode: CHR, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201J chilled water return, from: eq_r201j, to: l_600chr8095}
+  - {id: l_200sa8903, LineNumber: 200-SA-8903, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-08, service: R-201J sterile air to the sparger on FV-8903, from: l_600sa8097,
+     to: eq_r201j}
+  - {id: l_250chs8904, LineNumber: 250-CHS-8904, FluidCode: CHS, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201J chilled water supply on TV-8904, from: l_600chs8098,
+     to: eq_r201j}
+  - {id: l_100hb8905, LineNumber: 100-HB-8905, FluidCode: HB, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201J harvest on HV-8905, from: eq_r201j, to: l_150hb8099}
+
+  # ======== P-08: R-201A's charge manifold, typical of all nine (D-047) ========
+  # Drawn once. Each of these five lines exists nine times on the plant, once per fermenter; the
+  # take-off and the motor list must multiply them before the detail stage (OI-15).
+  - {id: l_100sm8106, LineNumber: 100-SM-8106, FluidCode: SM, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201A sterile medium charge on HV-8106, from: l_100sm8094,
+     to: eq_r201a,
+     note: 'Nine off, one per fermenter; drawn once as the typical (D-047). The three doses
+       below join this line between its block valve and the vessel, so that the vessel has one
+       charge nozzle and one sterile barrier to steam between batches.'}
+  - {id: l_150sb8107, LineNumber: 150-SB-8107, FluidCode: SB, NominalDiameterRepresentation: DN 150,
+     sheet: P-08, service: R-201A inoculum from the seed header on HV-8107, from: l_150sb8093,
+     to: eq_r201a, note: 'Nine off; drawn once as the typical (D-047).'}
+  - {id: l_50ol8108, LineNumber: 50-OL-8108, FluidCode: OL, NominalDiameterRepresentation: DN 50,
+     sheet: P-08, service: R-201A soybean oil to the charge manifold on HV-8108,
+     from: l_50ol8092, to: l_100sm8106,
+     note: 'Nine off; drawn once as the typical (D-047). The rate follows the fed-batch profile
+       and is set by the stroke of P-202A/B on P-09, not by this valve.'}
+  - {id: l_25pa8109, LineNumber: 25-PA-8109, FluidCode: PA, NominalDiameterRepresentation: DN 25,
+     sheet: P-08, service: R-201A precursor to the charge manifold on AV-8109,
+     from: l_25pa8091, to: l_100sm8106,
+     note: 'Nine off; drawn once as the typical (D-047). AV-8109 is the final element of the
+       residual-precursor loop AIC-8105, the one loop the titre depends on (D-027).'}
+  - {id: l_50nh8110, LineNumber: 50-NH-8110, FluidCode: NH, NominalDiameterRepresentation: DN 50,
+     sheet: P-08, service: R-201A ammonia to the charge manifold on AV-8110, from: l_50nh8090,
+     to: l_100sm8106,
+     note: 'Nine off; drawn once as the typical (D-047). Ammonia inside the sterile boundary:
+       the toxic envelope and the relief of T-104 on P-01 are an open item (OI-9).'}
