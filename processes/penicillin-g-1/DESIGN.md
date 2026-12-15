@@ -1,11 +1,322 @@
-# Design decisions
+# Design decisions, limits and sources
 
-One entry per decision: what was decided, why, what was rejected, and what it assumes.
+Benzylpenicillin potassium by aerobic fed-batch fermentation, 2000 t/a of non-sterile bulk
+crystalline salt. Concept stage, carried to basic engineering with a HAZOP.
 
-<!--
-## D-001 <title> (<YYYY-MM-DD>)
-Decision:
-Reason:
-Rejected:
-Assumptions:
--->
+This file records **why** the design is what it is. It does not repeat the numbers: those live in
+`process/*.yaml`, `equipment/`, `piping/`, `control/` and `layout/`, each with its own
+`provenance:` and `source:`. Where a decision and a file disagree, the file is the design and this
+note is out of date; say so in `PROGRESS.md` and fix one of them.
+
+A value is **ASSUMED** when no source was found for it. Every such value says so where it lives.
+Nothing here is client data, licensor data or a vendor quotation: there is no client.
+
+---
+
+## 1. What this plant is, and what it is not
+
+**D-001 Route.** Aerobic fed-batch fermentation of *Penicillium chrysogenum* on glucose, soybean
+oil and a phenylacetic acid side-chain precursor; mycelium filtered off; the filtrate acidified to
+pH 2.5 and extracted into n-butyl acetate; the extract concentrated under vacuum and the potassium
+salt crystallised by metathesis with potassium acetate in methanol; filtered and vacuum dried;
+solvent and methanol recovered by distillation and recirculated. This is the classical industrial
+route and the one the open sources describe. No enzymatic or solvent-free variant is considered.
+
+**D-002 Product and capacity.** 2000 t/a of benzylpenicillin potassium, non-sterile bulk
+crystalline, at 8064 h/a (336 days, ASSUMED). The user set the product and the capacity.
+*Not in scope:* sterile grades, sterile crystallisation, aseptic filling, the clean-room
+classification and the qualification a sterile product needs; conversion to 6-APA or to
+semi-synthetic penicillins; formulation. The plant ends at a dry bulk solid going to packing.
+
+**D-020 Tagging.** Area 100 medium, 200 air and fermentation, 300 filtration, 400 acidification,
+500 extraction, 600 crystallisation and drying, 700 solvent recovery. Letters run A, B, C … J,
+skipping I. Five P&ID sheets, one per block of the flowsheet, with the air supply and the seed
+train on the fermentation sheet because they serve nothing else.
+
+**D-021 Materials of construction.** Broth-contact and product-contact metal is 316L: the broth
+carries chloride, it is at pH 2.5 after acidification, and the product is an API. Non-contact
+storage is 304. Air upstream of the sterile filters is carbon steel, downstream of them 316L.
+93 wt% sulfuric acid is carbon steel, which is right at that strength and wrong when diluted
+(D-030). No corrosion study was done; these are the usual choices for the service.
+
+---
+
+## 2. The fermentation
+
+**D-003 Scale and the number of fermenters.** Nine production fermenters of about 337 m3, each
+holding 242.5 m3 of broth at harvest, on a 271.8 h cycle. The arithmetic that fixes this is in
+`process/recipe.yaml` and is worth repeating, because only one of its terms is free:
+
+- the plant must make 267.0 batches a year to reach 2000 t/a at 7760 kg of penicillin a batch, so
+  **a batch must be harvested every 30.2 h** whatever the vessel count;
+- the fermentation is 230 h, which the records give;
+- therefore the vessel count is (230 h + turnaround) / 30.2 h, and **every 30.2 h of turnaround
+  costs one 337 m3 fermenter**.
+
+The turnaround is 41.8 h: fill 7, inoculate 1, harvest 10, clean 16, sterilise 3.5, hold 4.3.
+An earlier draft assumed 72 h and so ten vessels; it did not survive being written out as
+operations, because the sterilisation in place, once core computes it from the vessel's metal and
+its jacket instead of being guessed at, is 3.5 h and not the 18 h assumed, and 34 h of the
+turnaround had nothing in it. The whole turnaround is ASSUMED (L-16).
+
+**The scale-up is the weakest load-bearing assumption in the design.** The industrial records are
+of a 100 m3 vessel; 242.5 m3 is ASSUMED. It was not taken on faith: `cheme process fermenter`
+checks it against the oxygen transfer and the heat removal, and it passes both with margin
+(required kLa 112 1/h against a declared 350; peak duty 1846 kW against a cooling UA·dT of
+5460 kW). That the vessel is feasible does not make it the right size; a larger or smaller vessel
+would change the count and the capital.
+
+**D-004 Lumps.** The mycelium X is the average microbial lump CH1.8O0.5N0.2 per C-mol with an
+ASSUMED 5 % ash: no elemental analysis of *P. chrysogenum* was found, and the industrial records do
+not measure biomass at all (L-2). NUT is the complex nitrogen source's solids, a spectator with an
+ASSUMED protein-like formula that exists only so the component balances can be evaluated (L-14).
+OIL is soybean oil carried as triolein (L-3).
+
+**D-005 Feed rates and the medium.** Calibrated to reproduce the records' consumption per kg of
+penicillin: 5.63 kg of glucose (records 4.2 to 7.2) and 2.00 kg of oil (records 1.6 to 2.4). The
+syrup strength, the nitrogen source and its strength, the broth density of 1050 kg/m3 and the
+2 % of the glucose left unconsumed are all ASSUMED (L-6, L-12, L-14).
+
+**D-006 Reaction model.** Four net conversions of the glucose plus the precursor's oxidation, not
+kinetics: core carries no growth or product-formation kinetics and none was taken from a source
+(L-4). The conversions are set from the records' feed ratios and the simulator's own yield
+parameters, and they reproduce its maintenance coefficient to about 4 %. `cheme process fermenter`
+solves the same batch from the yields instead of the conversions, and the two agree to 3.5 % on
+growth and product but differ by 18 % on maintenance, because that command carries glucose as the
+only substrate while the flowsheet also burns the oil. The arithmetic is in
+`process/reactions.yaml`. The 18 % is the slack in the assumption that every mole of the oil goes
+to maintenance and none of its carbon to cells or product (L-3), and it is the largest single
+uncertainty in the fermentation balance. The design takes the higher substrate demand of the two.
+
+**D-007 The precursor, and a published number that cannot be right.** One mole of phenylacetic
+acid per mole of penicillin is the stoichiometric minimum, 0.4072 kg per kg. **Both open per-kg
+figures for the precursor lie below that minimum** (about 0.30 for penicillin G, 0.36 for
+penicillin V), so neither can hold as stated for a 1:1 incorporation; they must be on a different
+basis, or on a salt, or wrong. Rather than copy a number that does not balance, the design takes
+an ASSUMED 85 % incorporation, 0.479 kg per kg, with the remaining 15 % oxidised by the mould
+(L-5). The sulfur of the beta-lactam ring comes from the medium's ammonium sulfate.
+
+**D-008 Air and sterility.** 0.6 vvm, the records' average, compressed to 350 kPa(a), cooled and
+filtered through 0.2 micrometre sterile filters. The compressors K-201 are three at 50 % and the
+sterile filters two at 100 %: a fermentation cannot be restarted, so losing the air for more than
+a few minutes loses every batch in progress, and the spares are bought for the batches, not for
+the machines. The compression is modelled as one adiabatic stage, which overstates the power an
+intercooled machine would need by roughly 8 % (L-19). The exhaust filters F-201 are containment as
+much as sterility: the plant must not vent viable spores, and a wetted hydrophobic filter blocks
+and can over-pressure the vessels, which is a HAZOP node.
+
+**D-009 Heat.** No formation enthalpy of benzylpenicillin or of the biomass lump is published, so
+the usual route to a heat of reaction is closed (L-7). Instead **every aerobic reaction carries the
+metabolic heat on its own oxygen at 460 kJ/mol** (SRC-11). The flowsheet's energy balance then
+gives the fermenters' duty directly, 13 456 kW, and `cheme process fermenter` is an independent
+check of the same quantity rather than its only source. Two sanity checks that the correlation is
+the right magnitude: it reproduces the standard heat of combustion of glucose to 2 % and the
+calorific value of a vegetable oil to 5 %. The fermenter check gives 10 845 kW from the batch's own
+oxygen uptake, which excludes the oil's; the design takes the higher.
+
+The agitation power enters the broth and the cooling duty; the air compression does not, because
+the aftercooler rejects it to cooling water before the air reaches the vessel. That is why the
+compressors are drawn as their own step K201 with their own aftercooler E202, and not left inside
+the fermenter's power as an earlier draft had them.
+
+---
+
+## 3. Recovery
+
+**D-010 Mycelium filtration.** Two rotary vacuum drum filters with wash at 50 % each, both
+running. Recoveries ASSUMED. The cake carries 0.5 % of the penicillin away, the largest single
+loss of the recovery train after the extraction (L-10). The cake holds live mould and must be
+inactivated before it leaves the site; that treatment is outside the battery limit.
+
+**D-011 Acidification and extraction.** The filtrate is acidified to pH 2.5, because the free acid
+partitions into butyl acetate and the salt does not, and chilled to 277 K, because benzylpenicillin
+hydrolyses in acid. **The residence time between the acid and the extract is the design variable
+that governs the loss**, which is why the mixer is in-line, the chiller is immediately after it and
+the contactors are centrifugal rather than a column: the contact time is seconds, not minutes.
+The extraction recovery is ASSUMED (L-1: no benchmarked property package of core covers this
+partition, so no distribution coefficient and no stage count are calculated).
+
+**D-012 Crystallisation and drying.** Metathesis with potassium acetate in methanol, cooled to
+291 K, then filtered, washed and vacuum dried at 318 K in one agitated filter-dryer, so the product
+is never exposed. 318 K is below the range the patent dries at, because the salt is heat labile.
+The carry-over of solvent into the cake was **not** taken from a source: it was set by what the
+product must meet. At 0.05 % of the slurry's butyl acetate and 0.1 % of its methanol the dried cake
+holds about 2240 ppm and 960 ppm, against the 5000 and 3000 ppm that ICH Q3C allows a class 3 and a
+class 2 solvent by default, and the volatiles sum to 0.35 wt%, inside the pharmacopoeial loss on
+drying. An earlier draft carried 0.2 % of each and so 8500 ppm of butyl acetate, which would have
+failed. The crystal habit and size distribution are not designed (L-15, L-17) and they decide
+whether the filter-dryer works at all.
+
+**D-013 Solvent recovery.** Two columns return butyl acetate to the contactors and methanol to the
+crystalliser, both at ASSUMED recoveries, with a purge that bleeds the metathesis's acetic acid out
+of the loop: it is the only way out for it. Neither column is sized. Butyl acetate, methanol and
+water are an azeotropic system no benchmarked package covers (L-1, L-11), so the stage counts are
+ASSUMED and the duties are hand estimates.
+
+**D-014 Cleaning.** 2 wt% caustic then 1 wt% nitric acid, a tenth of each vessel's working volume,
+three rinses. Entirely ASSUMED (L-16): the regime a real plant validates comes from its soil and
+its own cleaning study. Over 267 batches a year the plant uses about 143 t of sodium hydroxide and
+70 t of nitric acid, which the LCA wants.
+
+**D-016 Sterilisation.** Continuous for the medium, with an ASSUMED 72 % regenerative recovery;
+in place for the vessels at 394 K for 30 minutes, the usual moist-heat condition. **Neither the
+holding time of the continuous steriliser nor the Del factor of any vessel is computed** (L-16).
+The sterilisation of a fermenter is the one operation whose failure loses a batch outright, and
+this design does not yet demonstrate it; sizing it is an open item.
+
+---
+
+## 4. Utilities, layout and safety
+
+**D-019 Utilities.** LP steam at 450 kPa(a), 1811 kW. Chilled water 280/286 K, 13 784 kW, almost
+all of it the fermenters: the service is chilled water and not cooling water because the records'
+model takes its fermenter coolant in at 285 K. Cooling water 298/308 K, 5200 kW. Electricity
+8600 kW, of which the air compressors and the fermenter agitators are 95 %. No heat integration
+(L-11): the plant has 1811 kW of heating against 19 000 kW of cooling, so there is little to
+integrate, but the air aftercooler's 3950 kW at 465 K is the one stream worth a second look.
+
+**D-022 Storage.** Seven days of each bought-in feed. The phenylacetic acid tank is vented to a
+carbon bed: the acid has a strong and persistent odour and it is the usual neighbour complaint
+against a penicillin plant. The ammonia bullet is the single largest acute hazard on the site.
+
+**D-023 Exchangers.** All areas are screening values at ASSUMED overall coefficients. The air
+aftercooler E-202 comes out at about 1300 m2 as a shell and tube, which is large enough that a
+finned or plate-fin design should be looked at.
+
+**D-029 Hazardous areas.** Butyl acetate and methanol make the solvent yard and the recovery train
+a hazardous area; their tanks, bunds and vents set it. The air intake filter must be sited away
+from both of them and from the fermenter vents.
+
+**D-030 The hazards this plant has.** Ammonia under pressure; 93 wt% sulfuric acid, with carbon
+steel that is only right while the acid is strong; methanol, toxic by every route; butyl acetate,
+flammable; caustic and acid that must not meet; and benzylpenicillin dust, a potent sensitiser,
+which is why the packing room is segregated and held under negative pressure. The containment of
+viable organism at the fermenter vents is a hazard of a different kind and is treated as one.
+
+**D-031 What the HAZOP must cover.** The nodes the design points at: the ammonia bullet; the
+sterile air path and its filters; a fermenter under sterilisation and under vacuum on cool-down;
+the acid system; the solvent loop and its columns; the filter-dryer and the packing room.
+
+---
+
+## 5. Limits — what this design does **not** establish
+
+These are the things a reader must not take from this study. Each is referenced from the file that
+depends on it.
+
+- **L-1** No benchmarked property package of core covers a mycelial broth, an aqueous beta-lactam
+  solution or its partition into butyl acetate. Every separation runs on a specified component
+  recovery, not on thermodynamics. No distribution coefficient, no stage count, no flash.
+- **L-2** No elemental analysis of *P. chrysogenum*; the biomass is an average microbial lump, and
+  the industrial records do not measure biomass at all.
+- **L-3** The split of the soybean oil's carbon between energy, cells and product is not published.
+  All of it is assumed burnt for maintenance, which is an 18 % effect on the substrate demand.
+- **L-4** No kinetics. The fed-batch run is four net conversions, calibrated, not predicted.
+- **L-5** The precursor's incorporation efficiency at industrial scale is not published; 85 % is
+  ASSUMED, chosen so the consumption clears the stoichiometric minimum the open figures do not.
+- **L-6** The broth density of 1050 kg/m3 is ASSUMED and the titre specification rests on it.
+- **L-7** No formation enthalpy of the product or the biomass. Heats of reaction come from the
+  oxygen correlation. The crystalliser's heat of crystallisation is left out, so its duty is
+  understated rather than overstated.
+- **L-8** The kLa, the agitation power per volume, the cooling UA and the vessel geometry are all
+  ASSUMED, scaled from a 54 m3 correlation to a 242.5 m3 vessel. No measured industrial kLa.
+- **L-9** The records do not state the air's reference state, so 0.6 vvm is read as normal m3.
+- **L-10** Filtration and extraction losses are ASSUMED. The hydrolysis loss between acidification
+  and extraction is not modelled at all, only designed against.
+- **L-11** No heat integration, and no column sizing.
+- **L-12** The glucose syrup's strength is not published.
+- **L-13** The industrial acid and base are not published; so are their rates.
+- **L-14** No elemental analysis of the nitrogen source, and the records do not say which one is
+  fed. NUT's formula is a placeholder that closes the balance.
+- **L-15** The product is a mass balance, not a specification. Assay by the pharmacopoeial method,
+  related substances, degradation products, endotoxin, particle size and crystal habit are not
+  modelled.
+- **L-16** Everything about the batch operations is ASSUMED: the turnaround and its split, the seed
+  train's stages, volumes and times, the cleaning regime, the sterile hold tank's size, **and the
+  sterilisation hold time and Del factor, which are not computed at all**.
+- **L-17** The crystalliser's and the dryer's times are not sized, and the crystal size
+  distribution that governs both is not designed.
+- **L-18** The aerosol the exhaust filter catches is not carried in the balance.
+- **L-19** The air compression is one adiabatic stage; an intercooled machine would need about 8 %
+  less power. The site's elevation is not fixed, so the suction pressure is ASSUMED.
+
+---
+
+## 6. Sources
+
+**The source register is incomplete, and that is an open item (OI-1 below).** This entry was built
+across a long session; part of the bibliographic record was lost before it was written down here,
+and it has not been fully reconstructed. What follows separates what is verified from what is not.
+**No citation below should be reproduced elsewhere until it has been checked against the source.**
+
+### Verified
+
+- **SRC-1** — Goldrick, S. *et al.* (2015), *J. Biotechnol.* **193**, 70–82,
+  doi:10.1016/j.jbiotec.2014.10.029, and Goldrick *et al.* (2019), *Comput. Chem. Eng.* **130**,
+  106471: the IndPenSim industrial penicillin fed-batch simulator and its released batch data
+  (BSD licence; the code's `Parameter_list.m` carries the yield parameters Y_sx = 1.85,
+  Y_sP = 0.9 and m_s = 0.029 used in D-006). Its paper states that predictions were compared with
+  records of ten 100 m3 batches. **It is a simulator calibrated to industrial data, not a plant
+  data set**, and every parameter taken from it is a model constant.
+- **SRC-10** — Harding, K. G., PhD thesis, University of Cape Town, 2008 (open access): a life
+  cycle study of penicillin **V** with a design basis in its chapter 3 tables. Used for the final
+  biomass, the agitation power per volume and the filtration and drying recoveries. **It is
+  penicillin V, not G, and its figures are model assumptions from literature, not plant data.**
+- **SRC-11** — Cooney, C. L.; Wang, D. I. C.; Mateles, R. I. (1969), "Measurement of heat evolution
+  and correlation with oxygen consumption during microbial growth", *Biotechnol. Bioeng.* **11**(3),
+  269–281, doi:10.1002/bit.260110302. The 460 kJ per mol of O2 that carries every heat of reaction
+  in this design. Independently corroborated: Luong and Volesky report 0.461 MJ/mol O2 for several
+  aerobic fermentations.
+- **SRC-7** — WO 2007/063107: the potassium donor, its mol-equivalents and the crystallisation
+  yield band. **SRC-8** — US 3,502,655: potassium acetate in methanol, the classic salt route.
+  Patent numbers are self-identifying; the readings taken from them are in `process/flowsheet.yaml`.
+
+### Cited but not re-verified
+
+These labels appear in the YAML and carry real claims, but their full citations were not recovered
+and must be restored before anyone relies on them:
+
+- **SRC-2** — a table of the industrial control windows: dissolved oxygen above 10 % of saturation,
+  residual nitrogen above 300 mg/L, the precursor held in a narrow band. Probably the IndPenSim
+  description (SRC-1), but not confirmed.
+- **SRC-5** — the average microbial lump CH1.8O0.5N0.2 (Roels 1983; Doran, *Bioprocess Engineering
+  Principles*, §4.6.1; also core's own `chemistry/data/biomass-and-media.yaml`).
+- **SRC-6** — **cited for two unrelated claims, which cannot both be right**: (a) a kLa correlation
+  from a CFD study of a 54 m3 industrial penicillin fermenter, and (b) a measurement of
+  benzylpenicillin stability at pH 2.5 (95.8 % remaining after 60 min at 277 K against 71.4 % at
+  285 K). One of these is mis-numbered. The likely home of (a) is the TU Delft work on a 54 m3
+  *P. chrysogenum* fermentation (Haringa *et al.*, 2016, and the later CFD–CRD papers); (b) is
+  unidentified. **Both numbers are load-bearing** — (a) underpins the oxygen-transfer check and
+  (b) the choice to chill the extraction — so both must be re-sourced.
+- **SRC-12** — an extraction recovery of 98 % for filtered broth in two countercurrent contactors
+  at a 4:1 broth-to-solvent ratio; recorded at the time as a **vendor source, indicative only**.
+- **SRC-13** — names sulfuric or phosphoric acid for the acidification.
+- **SRC-14, SRC-15** — pharmacopoeial monographs for benzylpenicillin potassium: the loss on drying
+  of at most 1.0 to 1.5 wt%. The specific pharmacopoeias and editions were not recorded.
+
+SRC-3, SRC-4 and SRC-9 were numbers given to sources the design does not in the end rest on; the
+numbering has gaps rather than being renumbered, so that the citations already written stay valid.
+
+### Sources deliberately not used
+
+Ullmann's and other paywalled encyclopaedias were not used as value sources. Nothing in this
+library may copy third-party tables, figures or text; facts and numbers are used in our own words
+with the source recorded.
+
+---
+
+## 7. Open items
+
+- **OI-1 (before the basic-stage sign-off): rebuild the source register.** Re-verify every SRC
+  label above, resolve the SRC-6 collision, and either confirm or replace the two load-bearing
+  numbers it covers. Until this closes, the design's traceability is incomplete, and that is a
+  defect in the deliverable whatever the engineering says.
+- **OI-2 (before the basic-stage sign-off): size the sterilisation.** The continuous steriliser's
+  holding time and the vessels' Del factors are not computed (L-16). This is the one operation
+  whose failure loses a batch outright.
+- **OI-3:** set the crystal size distribution and with it the crystalliser's and the dryer's
+  residence times (L-17); the filter-dryer's feasibility rests on them.
+- **OI-4:** test the fermenter size. 242.5 m3 passes the oxygen-transfer and heat-removal checks
+  with large margin, which suggests a bigger vessel and fewer of them may be cheaper; the capital
+  estimate should be run against at least one alternative.
+- **OI-5:** look at an intercooled air compressor (L-19) and at the aftercooler's 3950 kW.

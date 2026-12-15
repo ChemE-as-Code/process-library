@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-15 | DESIGN.md, checks/checks.yaml | Decisions D-001 to D-031, limits L-1 to L-19, the source register and five open items; the assumptions-marked gate given a portable command | the design's reasons in one place. The register is incomplete after a context loss: OI-1 records that, and that SRC-6 is cited for two unrelated claims |
 | 2026-12-15 | equipment/equipment-list.yaml, plant.yaml, process/BFD.xml, process/PFD.xml | 96 tagged items on five P&ID sheets; the sheets and the generated diagrams declared | every flowsheet link now resolves and the P&IDs have something to be drawn from |
 | 2026-12-15 | process/flowsheet.yaml | Steam duty Q1 corrected from 760 to 286 kW | its note had the 72 % regenerative recovery and the remainder the wrong way round; LP steam falls from 2285 to 1811 kW |
 | 2026-12-15 | process/recipe.yaml, process/solutions.yaml, process/flowsheet.yaml | Batch recipe with the three-stage seed train and the cleaning solutions; the fermenter count cut from ten to nine | writing the turnaround out showed the sterilisation in place is 3.5 h, not the 18 assumed, so 34 h of the 72 h turnaround was slack and one 337 m3 fermenter was bought for nothing |
