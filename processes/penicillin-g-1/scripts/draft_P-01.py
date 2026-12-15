@@ -33,13 +33,13 @@ from pathlib import Path
 from chemeascode.domains.piping.authoring import (
     Nozzle,
     Sheet,
-    equipment,
     instrument,
     note,
     offpage,
     tee,
     valve,
 )
+from chemeascode.domains.piping.authoring import equipment as _equipment
 from chemeascode.domains.piping.authoring import line as _line
 
 STANDARD = "Iso6708"        # the plant's nominal diameter standard (D-039)
@@ -49,6 +49,12 @@ def line(sheet, number, **kw):
     """Every line on this plant carries its DN to ISO 6708, not the builder's default (D-039)."""
     kw.setdefault("standard", STANDARD)
     return _line(sheet, number, **kw)
+
+
+def equipment(sheet, cls, tag, **kw):
+    """The nozzles' DN to the same standard as the lines they carry (D-039)."""
+    kw.setdefault("standard", STANDARD)
+    return _equipment(sheet, cls, tag, **kw)
 
 
 target = Path(sys.argv[1] if len(sys.argv) > 1 else "pid/P-01.xml")

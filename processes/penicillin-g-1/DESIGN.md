@@ -461,3 +461,18 @@ with the source recorded.
 - **OI-9: classify the ammonia bullet's toxic envelope.** `HZ-120` answers flammability only.
   The 30 m separation to the control room in `layout/site-plan.yaml` is a rule of thumb standing
   in for a dispersion assessment that has not been done.
+- **OI-13 (before the basic-stage sign-off): settle what the compressor packages carry, and
+  size the relief.** P-02 draws K-201A/B/C as package boundaries: the stages, intercoolers, lube
+  and seal systems and the anti-surge control are inside them and are not on the sheet. That is
+  a legitimate convention, but it is also where a plant loses an interface — the anti-surge
+  valve's recycle has to go somewhere, and if it goes to atmosphere it is a second blow-off this
+  sheet does not show. The relief is the other half of the same question: PSV-2028 is drawn on
+  the common discharge on a blocked-outlet case, and whether V-202 and the two filter housings
+  need their own devices has not been established. Both close with the vendor's package scope
+  and a relief study, and neither can be answered from the flowsheet.
+- **OI-14: the air plant's routes.** With P-02 drawn, the layout model routes 92 of 92 segments
+  and reports 33 pipe clashes, 18 free spans and a blocked lifting lane at E-202, where the three
+  DN 500 discharge branches and the two vent risers cross the lane from crane pad CP-220. None of
+  that is a drawing error and none is specific to one line: the plant has no `piping/routing.yaml`
+  yet, so every route is the router's first guess. It closes with OI-6, OI-10 and OI-12, once
+  enough sheets exist for the rack tiers and battery limits to be written once.

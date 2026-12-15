@@ -148,3 +148,85 @@ lines:
      to: {boundary: atmosphere, description: Vent to atmosphere through a sterile filter},
      note: 'The sterile boundary ends at this filter; it is named in note 5 and is not yet a
        tagged item.'}
+
+  # ======== P-02: utility headers across the sheet ========
+  # AR is air as it comes from the atmosphere and the compressors; SA is the air downstream of
+  # the sterile filters. The two never share a code, because what separates them is the only
+  # boundary on this sheet that matters.
+  - {id: l_300cws2091, LineNumber: 300-CWS-2091, FluidCode: CWS, NominalDiameterRepresentation: DN 300,
+     sheet: P-02, service: "Cooling water supply header, 298 K from the utilities",
+     from: {boundary: utility_header, description: "Cooling water supply, utilities"},
+     to: {boundary: battery_limit, description: To P-04}}
+  - {id: l_300cwr2092, LineNumber: 300-CWR-2092, FluidCode: CWR, NominalDiameterRepresentation: DN 300,
+     sheet: P-02, service: "Cooling water return header, 308 K to the utilities",
+     from: {boundary: battery_limit, description: From P-04},
+     to: {boundary: utility_header, description: "Cooling water return, utilities"}}
+  - {id: l_80ss2093, LineNumber: 80-SS-2093, FluidCode: SS, NominalDiameterRepresentation: DN 80,
+     sheet: P-02, service: "Clean steam header for sterilisation in place",
+     from: {boundary: utility_header, description: "Clean steam, utilities"},
+     to: {boundary: battery_limit, description: To P-07 and P-08}}
+
+  # ======== P-02: air intake and compression ========
+  - {id: l_1200ar2001, LineNumber: 1200-AR-2001, FluidCode: AR, NominalDiameterRepresentation: DN 1200,
+     sheet: P-02, service: "Atmospheric air to the intake filter",
+     from: {boundary: atmosphere, description: Atmospheric air}, to: eq_f200,
+     note: 'DN 1200 at an ASSUMED 20 m/s on the 20 m3/s the flowsheet gives at the suction.'}
+  - {id: l_1200ar2002, LineNumber: 1200-AR-2002, FluidCode: AR, NominalDiameterRepresentation: DN 1200,
+     sheet: P-02, service: "Filtered air suction header to the three compressors",
+     from: eq_f200, to: {boundary: drain, description: "Blind flange past the last machine"},
+     note: 'The header ends in a blind flange rather than in K-201C, so that every branch is
+       the DN 800 of the nozzle it feeds and no reducer is hidden in the header.'}
+  - {id: l_800ar2003, LineNumber: 800-AR-2003, FluidCode: AR, NominalDiameterRepresentation: DN 800,
+     sheet: P-02, service: K-201A suction on HV-2021, from: l_1200ar2002, to: eq_k201a}
+  - {id: l_800ar2004, LineNumber: 800-AR-2004, FluidCode: AR, NominalDiameterRepresentation: DN 800,
+     sheet: P-02, service: K-201B suction on HV-2022, from: l_1200ar2002, to: eq_k201b}
+  - {id: l_800ar2005, LineNumber: 800-AR-2005, FluidCode: AR, NominalDiameterRepresentation: DN 800,
+     sheet: P-02, service: K-201C suction on HV-2023, from: l_1200ar2002, to: eq_k201c}
+  - {id: l_700ar2006, LineNumber: 700-AR-2006, FluidCode: AR, NominalDiameterRepresentation: DN 700,
+     sheet: P-02, service: "Compressed air discharge header to the aftercooler",
+     from: {boundary: drain, description: "Blind flange before the first machine"}, to: eq_e202,
+     note: 'DN 700 at an ASSUMED 25 m/s on the 9.1 m3/s at the compressors calculated 465 K and
+       350 kPa(a).'}
+  - {id: l_500ar2007, LineNumber: 500-AR-2007, FluidCode: AR, NominalDiameterRepresentation: DN 500,
+     sheet: P-02, service: K-201A discharge through NRV-2024, from: eq_k201a, to: l_700ar2006}
+  - {id: l_500ar2008, LineNumber: 500-AR-2008, FluidCode: AR, NominalDiameterRepresentation: DN 500,
+     sheet: P-02, service: K-201B discharge through NRV-2025, from: eq_k201b, to: l_700ar2006}
+  - {id: l_500ar2009, LineNumber: 500-AR-2009, FluidCode: AR, NominalDiameterRepresentation: DN 500,
+     sheet: P-02, service: K-201C discharge through NRV-2026, from: eq_k201c, to: l_700ar2006}
+  - {id: l_400ar2010, LineNumber: 400-AR-2010, FluidCode: AR, NominalDiameterRepresentation: DN 400,
+     sheet: P-02, service: "Start-up and venting blow-off through SIL-2027", from: l_700ar2006,
+     to: {boundary: atmosphere, description: Blow-off to atmosphere through a silencer},
+     note: 'A hand valve, not surge protection: the anti-surge control is inside each package
+       (note 1, OI-13).'}
+  - {id: l_200ar2011, LineNumber: 200-AR-2011, FluidCode: AR, NominalDiameterRepresentation: DN 200,
+     sheet: P-02, service: PSV-2028 relief from the discharge header, from: l_700ar2006,
+     to: {boundary: atmosphere, description: Relief to atmosphere}}
+
+  # ======== P-02: cooling, separation and the sterile filters ========
+  - {id: l_250cws2012, LineNumber: 250-CWS-2012, FluidCode: CWS, NominalDiameterRepresentation: DN 250,
+     sheet: P-02, service: Cooling water to E-202 on TV-2004, from: l_300cws2091, to: eq_e202}
+  - {id: l_250cwr2013, LineNumber: 250-CWR-2013, FluidCode: CWR, NominalDiameterRepresentation: DN 250,
+     sheet: P-02, service: Cooling water return from E-202, from: eq_e202, to: l_300cwr2092}
+  - {id: l_600ar2014, LineNumber: 600-AR-2014, FluidCode: AR, NominalDiameterRepresentation: DN 600,
+     sheet: P-02, service: "Cooled air to the receiver", from: eq_e202, to: eq_v202,
+     note: 'DN 600 at an ASSUMED 25 m/s on the 6.1 m3/s at 303 K and 340 kPa(a).'}
+  - {id: l_600ar2015, LineNumber: 600-AR-2015, FluidCode: AR, NominalDiameterRepresentation: DN 600,
+     sheet: P-02, service: "Dry air from V-202 to the sterile filter inlet header",
+     from: eq_v202, to: eq_f202b}
+  - {id: l_600ar2016, LineNumber: 600-AR-2016, FluidCode: AR, NominalDiameterRepresentation: DN 600,
+     sheet: P-02, service: F-202A inlet on HV-2029, from: l_600ar2015, to: eq_f202a}
+  - {id: l_80ss2017, LineNumber: 80-SS-2017, FluidCode: SS, NominalDiameterRepresentation: DN 80,
+     sheet: P-02, service: "Clean steam to F-202A for sterilisation in place",
+     from: l_80ss2093, to: l_600ar2016}
+  - {id: l_80ss2018, LineNumber: 80-SS-2018, FluidCode: SS, NominalDiameterRepresentation: DN 80,
+     sheet: P-02, service: "Clean steam to F-202B for sterilisation in place",
+     from: l_80ss2093, to: l_600ar2015}
+  - {id: l_600sa2019, LineNumber: 600-SA-2019, FluidCode: SA, NominalDiameterRepresentation: DN 600,
+     sheet: P-02, service: "Sterile air header to the seed train and the fermenters",
+     from: eq_f202b, to: {boundary: battery_limit, description: To P-07 and P-08}}
+  - {id: l_600sa2020, LineNumber: 600-SA-2020, FluidCode: SA, NominalDiameterRepresentation: DN 600,
+     sheet: P-02, service: F-202A outlet to the sterile air header, from: eq_f202a,
+     to: l_600sa2019}
+  - {id: l_50cd2021, LineNumber: 50-CD-2021, FluidCode: CD, NominalDiameterRepresentation: DN 50,
+     sheet: P-02, service: V-202 condensate through ST-2034, from: eq_v202,
+     to: {boundary: drain, description: Condensate to drain}}
