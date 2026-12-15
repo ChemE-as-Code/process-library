@@ -303,6 +303,44 @@ line gets tied into a chilled water header during construction. The chilled wate
 CHS and CHR (four lines on P-01), and CWS and CWR are reserved for cooling water. Nothing moved;
 only the codes and the four line numbers changed.
 
+**D-041 The seed train's exhaust goes to the fermenters' sterile filters, not to new ones.** Each
+seed vessel is aerated at the same 0.6 vvm as the production fermenters (D-008), so the six seed
+vessels together ask for at most 0.6 × (25 + 2.5 + 0.25) × 60 ≈ 1 000 normal m³/h per train. Both
+trains are not normally aerated at the same stage (D-003), but a late transfer can overlap two
+third-stage vessels, so the worst case taken is both V-213 plus one second stage: about
+1 900 normal m³/h, roughly 3 % of the 66 480 normal m³/h the production fermenters take. A 3 %
+addition does not justify a second pair of 0.2 µm exhaust filters with their own steam, drain and
+differential-pressure instruments; the seed exhaust header `200-VT-7091` therefore runs to F-201A/B
+on P-08. The consequence is recorded rather than hidden: F-201A/B are sized for the fermenters'
+exhaust *and* this margin, and the filter datasheet must carry it. ASSUMED: that the seed vessels
+run at the production aeration rate — the records do not give a separate seed aeration rate (L-9).
+
+**D-042 The seed stages control temperature and nothing else.** A production fermenter on P-08
+carries temperature, pH, dissolved oxygen, pressure, level, foam and off-gas control. The seed
+stages carry one loop each: broth temperature on the chilled-water jacket valve (TIC-7107 and its
+five siblings), which fails open so that a lost signal cools rather than cooks a seed. pH is
+corrected by hand between stages, from the laboratory sample that releases the seed anyway, and
+dissolved oxygen is held by an air rate set for the stage and not controlled. The reason is that a
+seed stage is short, is inoculated from a known starting point and is released on a sample, not on
+a trend: the controllers would not change a decision anyone makes. This is a decision about the
+basic design, not a limitation of the drawing, and it is what note 3 on P-07 says. If the HAZOP
+finds that an uncontrolled seed can poison a production fermenter, this is the decision to reopen.
+
+**D-043 P-07's drawing findings are accepted by rule, not item by item.** P-01 and P-02 have their
+drawing findings accepted one at a time, each with its own reason, which is the practice this plant
+should keep. P-07 is accepted by four globs instead. The reason is arithmetic, not fatigue: six
+vessels in one row, each with five services, three headers above and two below, cannot be drawn on
+one A3 without parallel risers crossing the headers they pass. Every arrangement was costed — two
+rows of three roughly trebles the crossings, because the lower row's risers must pass the upper
+row's vessels as well as the headers — and the one drawn is the cheapest of them at 87 findings
+(50 crossings, 23 lines through labels, 3 label overlaps, 11 labels far from their owner). All 87
+are the same four facts repeated six times, and 87 individual reasons would say the same sentence
+87 times while hiding any new finding among them. The globs are scoped to P-07 alone and each names
+what it covers, so a finding of another kind on this sheet still appears. The risk accepted is that
+a genuinely wrong crossing on P-07 would not be flagged; the mitigation is that the sheet is
+generated from a script whose geometry is explicit, and that the design review reads the rendered
+sheet.
+
 ---
 
 ## 5. Limits — what this design does **not** establish

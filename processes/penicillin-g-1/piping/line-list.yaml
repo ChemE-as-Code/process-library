@@ -230,3 +230,131 @@ lines:
   - {id: l_50cd2021, LineNumber: 50-CD-2021, FluidCode: CD, NominalDiameterRepresentation: DN 50,
      sheet: P-02, service: V-202 condensate through ST-2034, from: eq_v202,
      to: {boundary: drain, description: Condensate to drain}}
+
+  # ======== P-07: seed train headers ========
+  # SB is seed broth: the inoculum passed from one stage to the next. It is kept apart from SM
+  # (sterile medium) because the two meet only inside a vessel, never in a header.
+  # A header's dead end is a blind flange past its last consumer, recorded here as a drain
+  # boundary because the shared format has no blind-flange boundary kind.
+  - {id: l_200vt7091, LineNumber: 200-VT-7091, FluidCode: VT, NominalDiameterRepresentation: DN 200,
+     sheet: P-07, service: "Seed vessel exhaust header to the sterile filters on P-08",
+     from: {boundary: drain, description: "Blind flange at the dead end"},
+     to: {boundary: battery_limit, description: To P-08}}
+  - {id: l_100sm7092, LineNumber: 100-SM-7092, FluidCode: SM, NominalDiameterRepresentation: DN 100,
+     sheet: P-07, service: "Sterile medium header from the hold tank V-102 on P-01",
+     from: {boundary: battery_limit, description: From P-01},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_150chr7093, LineNumber: 150-CHR-7093, FluidCode: CHR, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: "Chilled water return header from the seed vessel jackets",
+     from: {boundary: drain, description: "Blind flange at the dead end"},
+     to: {boundary: utility_header, description: "Chilled water return, utilities"}}
+  - {id: l_200sa7094, LineNumber: 200-SA-7094, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-07, service: "Sterile air header from the air plant on P-02",
+     from: {boundary: battery_limit, description: From P-02},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_150chs7095, LineNumber: 150-CHS-7095, FluidCode: CHS, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: "Chilled water supply header to the seed vessel jackets",
+     from: {boundary: utility_header, description: "Chilled water supply, utilities"},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+
+  # ======== P-07: first seed stage, V-211A and V-211B (0.25 m3) ========
+  - {id: l_25vt7101, LineNumber: 25-VT-7101, FluidCode: VT, NominalDiameterRepresentation: DN 25,
+     sheet: P-07, service: V-211A exhaust, from: eq_v211a, to: l_200vt7091}
+  - {id: l_50sm7102, LineNumber: 50-SM-7102, FluidCode: SM, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-211A sterile medium charge on HV-7102, from: l_100sm7092,
+     to: eq_v211a}
+  - {id: l_25sa7103, LineNumber: 25-SA-7103, FluidCode: SA, NominalDiameterRepresentation: DN 25,
+     sheet: P-07, service: V-211A sterile air to the sparger on HV-7103, from: l_200sa7094,
+     to: eq_v211a}
+  - {id: l_50chs7104, LineNumber: 50-CHS-7104, FluidCode: CHS, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-211A jacket chilled water on TV-7104, from: l_150chs7095,
+     to: eq_v211a}
+  - {id: l_50chr7105, LineNumber: 50-CHR-7105, FluidCode: CHR, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-211A jacket return, from: eq_v211a, to: l_150chr7093}
+  - {id: l_25vt7201, LineNumber: 25-VT-7201, FluidCode: VT, NominalDiameterRepresentation: DN 25,
+     sheet: P-07, service: V-211B exhaust, from: eq_v211b, to: l_200vt7091}
+  - {id: l_50sm7202, LineNumber: 50-SM-7202, FluidCode: SM, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-211B sterile medium charge on HV-7202, from: l_100sm7092,
+     to: eq_v211b}
+  - {id: l_25sa7203, LineNumber: 25-SA-7203, FluidCode: SA, NominalDiameterRepresentation: DN 25,
+     sheet: P-07, service: V-211B sterile air to the sparger on HV-7203, from: l_200sa7094,
+     to: eq_v211b}
+  - {id: l_50chs7204, LineNumber: 50-CHS-7204, FluidCode: CHS, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-211B jacket chilled water on TV-7204, from: l_150chs7095,
+     to: eq_v211b}
+  - {id: l_50chr7205, LineNumber: 50-CHR-7205, FluidCode: CHR, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-211B jacket return, from: eq_v211b, to: l_150chr7093}
+
+  # ======== P-07: second seed stage, V-212A and V-212B (2.5 m3) ========
+  - {id: l_50vt7301, LineNumber: 50-VT-7301, FluidCode: VT, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-212A exhaust, from: eq_v212a, to: l_200vt7091}
+  - {id: l_80sm7302, LineNumber: 80-SM-7302, FluidCode: SM, NominalDiameterRepresentation: DN 80,
+     sheet: P-07, service: "V-212A charge on HV-7302; the inoculum from V-211A joins it below
+       the block valve", from: l_100sm7092, to: eq_v212a}
+  - {id: l_50sa7303, LineNumber: 50-SA-7303, FluidCode: SA, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-212A sterile air to the sparger on HV-7303, from: l_200sa7094,
+     to: eq_v212a}
+  - {id: l_80chs7304, LineNumber: 80-CHS-7304, FluidCode: CHS, NominalDiameterRepresentation: DN 80,
+     sheet: P-07, service: V-212A jacket chilled water on TV-7304, from: l_150chs7095,
+     to: eq_v212a}
+  - {id: l_80chr7305, LineNumber: 80-CHR-7305, FluidCode: CHR, NominalDiameterRepresentation: DN 80,
+     sheet: P-07, service: V-212A jacket return, from: eq_v212a, to: l_150chr7093}
+  - {id: l_50vt7401, LineNumber: 50-VT-7401, FluidCode: VT, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-212B exhaust, from: eq_v212b, to: l_200vt7091}
+  - {id: l_80sm7402, LineNumber: 80-SM-7402, FluidCode: SM, NominalDiameterRepresentation: DN 80,
+     sheet: P-07, service: "V-212B charge on HV-7402; the inoculum from V-211B joins it below
+       the block valve", from: l_100sm7092, to: eq_v212b}
+  - {id: l_50sa7403, LineNumber: 50-SA-7403, FluidCode: SA, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-212B sterile air to the sparger on HV-7403, from: l_200sa7094,
+     to: eq_v212b}
+  - {id: l_80chs7404, LineNumber: 80-CHS-7404, FluidCode: CHS, NominalDiameterRepresentation: DN 80,
+     sheet: P-07, service: V-212B jacket chilled water on TV-7404, from: l_150chs7095,
+     to: eq_v212b}
+  - {id: l_80chr7405, LineNumber: 80-CHR-7405, FluidCode: CHR, NominalDiameterRepresentation: DN 80,
+     sheet: P-07, service: V-212B jacket return, from: eq_v212b, to: l_150chr7093}
+
+  # ======== P-07: third seed stage, V-213A and V-213B (25 m3) ========
+  - {id: l_100vt7501, LineNumber: 100-VT-7501, FluidCode: VT, NominalDiameterRepresentation: DN 100,
+     sheet: P-07, service: V-213A exhaust, from: eq_v213a, to: l_200vt7091}
+  - {id: l_150sm7502, LineNumber: 150-SM-7502, FluidCode: SM, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: "V-213A charge on HV-7502; the inoculum from V-212A joins it below
+       the block valve", from: l_100sm7092, to: eq_v213a}
+  - {id: l_100sa7503, LineNumber: 100-SA-7503, FluidCode: SA, NominalDiameterRepresentation: DN 100,
+     sheet: P-07, service: V-213A sterile air to the sparger on HV-7503, from: l_200sa7094,
+     to: eq_v213a}
+  - {id: l_150chs7504, LineNumber: 150-CHS-7504, FluidCode: CHS, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: V-213A jacket chilled water on TV-7504, from: l_150chs7095,
+     to: eq_v213a}
+  - {id: l_150chr7505, LineNumber: 150-CHR-7505, FluidCode: CHR, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: V-213A jacket return, from: eq_v213a, to: l_150chr7093}
+  - {id: l_100vt7601, LineNumber: 100-VT-7601, FluidCode: VT, NominalDiameterRepresentation: DN 100,
+     sheet: P-07, service: V-213B exhaust, from: eq_v213b, to: l_200vt7091}
+  - {id: l_150sm7602, LineNumber: 150-SM-7602, FluidCode: SM, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: "V-213B charge on HV-7602; the inoculum from V-212B joins it below
+       the block valve", from: l_100sm7092, to: eq_v213b}
+  - {id: l_100sa7603, LineNumber: 100-SA-7603, FluidCode: SA, NominalDiameterRepresentation: DN 100,
+     sheet: P-07, service: V-213B sterile air to the sparger on HV-7603, from: l_200sa7094,
+     to: eq_v213b}
+  - {id: l_150chs7604, LineNumber: 150-CHS-7604, FluidCode: CHS, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: V-213B jacket chilled water on TV-7604, from: l_150chs7095,
+     to: eq_v213b}
+  - {id: l_150chr7605, LineNumber: 150-CHR-7605, FluidCode: CHR, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: V-213B jacket return, from: eq_v213b, to: l_150chr7093}
+
+  # ======== P-07: the escalation itself ========
+  - {id: l_50sb7706, LineNumber: 50-SB-7706, FluidCode: SB, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-211A inoculum to V-212A on HV-7706, from: eq_v211a, to: l_80sm7302}
+  - {id: l_50sb7806, LineNumber: 50-SB-7806, FluidCode: SB, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-211B inoculum to V-212B on HV-7806, from: eq_v211b, to: l_80sm7402}
+  - {id: l_80sb7906, LineNumber: 80-SB-7906, FluidCode: SB, NominalDiameterRepresentation: DN 80,
+     sheet: P-07, service: V-212A inoculum to V-213A on HV-7906, from: eq_v212a,
+     to: l_150sm7502}
+  - {id: l_80sb8006, LineNumber: 80-SB-8006, FluidCode: SB, NominalDiameterRepresentation: DN 80,
+     sheet: P-07, service: V-212B inoculum to V-213B on HV-8006, from: eq_v212b,
+     to: l_150sm7602}
+  - {id: l_150sb7096, LineNumber: 150-SB-7096, FluidCode: SB, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: "V-213A inoculum to the production fermenters", from: eq_v213a,
+     to: {boundary: battery_limit, description: To P-08}}
+  - {id: l_150sb7097, LineNumber: 150-SB-7097, FluidCode: SB, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: "V-213B inoculum to the production fermenters", from: eq_v213b,
+     to: {boundary: battery_limit, description: To P-08}}
