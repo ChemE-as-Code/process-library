@@ -35,12 +35,21 @@ from chemeascode.domains.piping.authoring import (
     Sheet,
     equipment,
     instrument,
-    line,
     note,
     offpage,
     tee,
     valve,
 )
+from chemeascode.domains.piping.authoring import line as _line
+
+STANDARD = "Iso6708"        # the plant's nominal diameter standard (D-039)
+
+
+def line(sheet, number, **kw):
+    """Every line on this plant carries its DN to ISO 6708, not the builder's default (D-039)."""
+    kw.setdefault("standard", STANDARD)
+    return _line(sheet, number, **kw)
+
 
 target = Path(sys.argv[1] if len(sys.argv) > 1 else "pid/P-01.xml")
 if not target.exists():

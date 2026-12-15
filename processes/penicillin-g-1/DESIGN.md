@@ -285,6 +285,15 @@ would give nine nearly identical drawings to keep in step with each other, which
 gets lost. The numbering runs P-06 before P-07 and P-08 because that is the order the sheets were
 decided, not the order of the process; the area each belongs to is 200 regardless.
 
+**D-039 Nominal diameters are to ISO 6708.** P-01 was drawn with the drafting tool's default,
+DIN 2448, which was adequate because nothing on it is larger than DN 200. The process air plant
+is: 66 480 normal m³/h at atmospheric suction is about 20 m³/s, which at 20 m/s is a DN 1200
+intake and a DN 600 sterile air header. DEXPI's `NominalDiameterStandard` enumeration carries
+DIN 2448 only up to DN 200, so a sheet drawn in it would silently lose the standard on every
+large line. ISO 6708 runs from DN 15 to DN 1600, covers every size on this plant, and is the
+general standard rather than one tube series. Every sheet, P-01 included, now names it. The
+diameters themselves are unchanged.
+
 ---
 
 ## 5. Limits — what this design does **not** establish
