@@ -19,11 +19,32 @@
 # final biomass of 45 kg/m3 and the 230 h batch, to within about 4 % (the arithmetic is in
 # DESIGN.md D-006); it is a calibration of the net reactions to the records, not a kinetic result.
 #
-# Heats of reaction are ASSUMED 0 here, with the reason (D-009): no formation enthalpy of
-# benzylpenicillin or of the biomass lump was found in an open source, and the fermenter's heat
-# release is taken instead from its oxygen uptake at 460 kJ per mol of O2 (Cooney, Wang and
-# Mateles 1969, SRC-11) in the `fermenter:` block, which is where the cooling duty is sized.
-# Putting a heat on these reactions as well would count the same heat twice.
+# Reconciliation against `cheme process fermenter`, which solves the same batch from the yields
+# and m_s above instead of from these conversions, and carries glucose as the only substrate:
+#   - growth and product: the check gives 26 231 kg of glucose per batch, these reactions give
+#     27 146 kg (extents FGROW 14.6532 and FPEN 0.768324 kmol/h over the 30.2 h between harvests).
+#     3.5 % apart, which is the rounding of the four conversions.
+#   - maintenance: the check gives 49 030 kg of glucose per batch, from m_s times the integral of
+#     the biomass over the 230 h. Here maintenance is whatever the growth and the product leave,
+#     and it is met by two substrates: 15 621 kg of glucose (FMAIN) and 15 553 kg of oil (FOIL),
+#     and the oil is worth 42 195 kg of glucose on an oxygen basis (17.566 kmol of triolein at 80
+#     kmol of O2 each is 1405 kmol of O2, which 234.2 kmol = 42 195 kg of glucose would also
+#     demand at 6 kmol each). The two routes therefore differ by 18 %: 57 816 against 49 030 kg.
+# That 18 % is the slack in D-006's assumption that every mole of the oil is burnt for maintenance
+# and none of its carbon reaches the cells or the product (limit L-3). The published split of the
+# oil's carbon would close it; it is the largest single uncertainty in the fermentation balance,
+# and it makes this design's substrate demand the conservative (higher) of the two.
+# The feed ratios that follow are inside the records either way: 5.625 kg of glucose and 2.004 kg
+# of oil per kg of penicillin, against SRC-1's 4.2 to 7.2 and 1.6 to 2.4.
+#
+# Heats of reaction. No formation enthalpy of benzylpenicillin or of the biomass lump was found
+# in an open source, so the usual route (formation enthalpies at 298.15 K) is not open here.
+# Instead every aerobic reaction carries the metabolic heat on its own oxygen: 460 kJ per mol of
+# O2 consumed (Cooney, Wang and Mateles 1969, SRC-11), the correlation this skill's and core's
+# fermenter check also use. So each heat below is -460 kJ/mol times that reaction's oxygen
+# coefficient, which makes the flowsheet's energy balance give the cooling duty directly, and
+# `cheme process fermenter` is then an independent check of the same number rather than a second
+# source of it (D-009).
 schema: cheme/reactions/v1
 kind: reactions
 reactions:
@@ -33,7 +54,7 @@ reactions:
     stoichiometry: {GLC: -0.2529, NH3: -0.2, O2: -0.4674, X: 1, CO2: 0.5174, H2O: 0.9174}
     phase: liquid
     conversion: {key: GLC, value: 0.462, provenance: assumed, source: "D-006: the share of the glucose that reaches the ASSUMED final biomass of 45 kg/m3 at SRC-1's Y_sx = 1.85 kg/kg (21.6 t of the 46.75 t fed per batch). The biomass itself is not measured in SRC-1's records (limit L-2); 45 kg/m3 is Harding's input for penicillin V (SRC-10, Table 3.2) and sits inside the 27.5 to 55 kg/m3 of SRC-6's industrial CFD study"}
-    heat_of_reaction: {value: 0, provenance: assumed, source: "D-009: ASSUMED 0; the metabolic heat is taken from the oxygen uptake in the fermenter block (SRC-11), not from these reactions"}
+    heat_of_reaction: {value: -215004, provenance: assumed, source: "D-009: ASSUMED -460 kJ per mol of O2 (SRC-11, Cooney, Wang and Mateles 1969: 460 +/- 30 kJ/mol over several aerobic cultures), times this reaction's 0.4674 mol of O2: -0.4674 x 460 = -215.0 kJ/mol of extent"}
     catalyst: "Penicillium chrysogenum, high-yield industrial strain (SRC-1, SRC-2: a 100 m3 production fermenter at 298 K and pH 6.5)"
     sources: ["SRC-1 Parameter_list.m (Y_sx = 1.85 g/g)", "SRC-5 (the average microbial lump CH1.8O0.5N0.2)"]
     # The stoichiometry implies 0.607 kg of O2 per kg of dry cells against SRC-1's model
@@ -45,7 +66,7 @@ reactions:
     stoichiometry: {GLC: -1.67046, AMS: -1, PAA: -1, O2: -0.52276, PENG: 1, CO2: 2.02276, H2O: 9.02276}
     phase: liquid
     conversion: {key: GLC, value: 0.160, provenance: assumed, source: "D-006: the share of the glucose that reaches the titre of 32 kg/m3 at SRC-1's Y_sP = 0.9 kg glucose per kg of penicillin (7.49 t of the 46.75 t fed per batch)"}
-    heat_of_reaction: {value: 0, provenance: assumed, source: "D-009: ASSUMED 0, as FGROW; no formation enthalpy of benzylpenicillin was found in an open source"}
+    heat_of_reaction: {value: -240470, provenance: assumed, source: "D-009: ASSUMED -460 kJ per mol of O2 (SRC-11), times this reaction's 0.52276 mol of O2: -0.52276 x 460 = -240.5 kJ/mol of extent. The correlation is a heat per mol of oxygen respired and says nothing about the product's own formation enthalpy, which no open source gives (limit L-7)"}
     catalyst: "Penicillium chrysogenum; the phenylacetyl group of the precursor is incorporated into the beta-lactam nucleus"
     sources: ["SRC-1 Parameter_list.m (Y_sP = 0.9 g/g)", "SRC-2 Table 1 (the precursor's control window in the broth)"]
     # Ammonium sulfate carries both nitrogen atoms and the sulfur of the ring; the medium's
@@ -60,7 +81,7 @@ reactions:
     stoichiometry: {GLC: -1, O2: -6, CO2: 6, H2O: 6}
     phase: liquid
     conversion: {key: GLC, value: 0.358, provenance: assumed, source: "D-006: the glucose left after growth and product formation, oxidised for maintenance (16.7 t of the 46.75 t fed per batch); the remaining 2 % of the glucose is ASSUMED to leave unconsumed in the broth"}
-    heat_of_reaction: {value: 0, provenance: assumed, source: "D-009: ASSUMED 0; the heat is taken from the oxygen uptake in the fermenter block (SRC-11)"}
+    heat_of_reaction: {value: -2760000, provenance: assumed, source: "D-009: ASSUMED -460 kJ per mol of O2 (SRC-11), times 6 mol of O2: -2760 kJ/mol of glucose. Complete oxidation of glucose releases -2803 kJ/mol (the standard heat of combustion of D-glucose), so the correlation reproduces the true heat of this reaction to within 2 %, which is the check that it is the right magnitude"}
     catalyst: Penicillium chrysogenum
     sources: ["SRC-1 Parameter_list.m (m_s = 0.029 g/(g h))"]
   - id: FOIL
@@ -69,7 +90,7 @@ reactions:
     stoichiometry: {OIL: -1, O2: -80, CO2: 57, H2O: 52}
     phase: liquid
     conversion: {key: OIL, value: 1.0, provenance: assumed, source: "D-006: all of the oil ASSUMED oxidised for maintenance, none of its carbon taken into biomass or product. SRC-1 feeds 3.5 to 7.0 m3 of neat oil per batch as a carbon source and antifoam; the split of its carbon between energy, cells and product is not published (limit L-3)"}
-    heat_of_reaction: {value: 0, provenance: assumed, source: "D-009: ASSUMED 0; the heat is taken from the oxygen uptake in the fermenter block (SRC-11)"}
+    heat_of_reaction: {value: -36800000, provenance: assumed, source: "D-009: ASSUMED -460 kJ per mol of O2 (SRC-11), times 80 mol of O2: -36 800 kJ/mol of triolein, i.e. -41.6 MJ per kg of oil, which is the expected calorific value of a vegetable oil (about 39 to 40 MJ/kg) to within 5 %"}
     catalyst: Penicillium chrysogenum
     sources: ["SRC-1 fctrl_indpensim.m and the batch records (the oil feed profile)"]
   - id: FPAAOX
@@ -78,7 +99,7 @@ reactions:
     stoichiometry: {PAA: -1, O2: -9, CO2: 8, H2O: 4}
     phase: liquid
     conversion: {key: PAA, value: 0.15, provenance: assumed, source: "D-007: ASSUMED 85 % of the precursor incorporated and 15 % oxidised by the mould, giving 0.479 kg of precursor per kg of penicillin. No open source gives the incorporation efficiency at industrial scale (limit L-5); the figure is chosen so that the consumption lies above the stoichiometric minimum of 0.4072 kg/kg, which the published per-kg figures do not"}
-    heat_of_reaction: {value: 0, provenance: assumed, source: "D-009: ASSUMED 0; the heat is taken from the oxygen uptake in the fermenter block (SRC-11)"}
+    heat_of_reaction: {value: -4140000, provenance: assumed, source: "D-009: ASSUMED -460 kJ per mol of O2 (SRC-11), times 9 mol of O2: -4140 kJ/mol of phenylacetic acid"}
     catalyst: Penicillium chrysogenum
     sources: ["D-007"]
   - id: KSALT
@@ -87,6 +108,6 @@ reactions:
     stoichiometry: {PENG: -1, KOAC: -1, PENGK: 1, HOAC: 1}
     phase: liquid
     conversion: {key: PENG, value: 0.95, provenance: assumed, source: "D-012: ASSUMED; SRC-7 (WO2007/063107) adds 0.4 to 3 mol-equivalents of potassium per mole of penicillin, about 1.0 preferred, and states a yield of 90 to 98 % for the crystallisation as a whole. 95 % is taken for the salt formed and crystallised together, inside that band"}
-    heat_of_reaction: {value: 0, provenance: assumed, source: "D-009: ASSUMED 0; no formation enthalpy of either salt was found, and the crystalliser's duty is a hand estimate (D-009)"}
+    heat_of_reaction: {value: 0, provenance: assumed, source: "D-009: ASSUMED 0. This reaction respires no oxygen, so the metabolic correlation does not apply to it, and no formation enthalpy of either salt was found in an open source. A metathesis between two dissolved salts carries little heat next to the crystalliser's sensible cooling, and leaving it at 0 understates that duty rather than overstating it (limit L-7)"}
     catalyst: none
     sources: ["SRC-7 WO2007/063107 (the potassium donor, the equivalents and the crystallisation yield)", "SRC-8 US3502655 (potassium acetate in methanol, the classic route)"]
