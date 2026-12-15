@@ -341,6 +341,30 @@ a genuinely wrong crossing on P-07 would not be flagged; the mitigation is that 
 generated from a script whose geometry is explicit, and that the design review reads the rendered
 sheet.
 
+**D-044 Fermentation is drawn on two sheets, P-08 and P-09.** D-038 split area 200 three ways and
+gave fermentation one sheet, "Fermenters and harvest", with 18 items on it. Counting its lines
+before drawing it settled the question: six service headers, four connections to each of nine
+fermenters, R-201A's own instrumented services, and the exhaust filters, the harvest tank and six
+pumps with their suctions, discharges and dosing lines come to about seventy lines. P-01, the
+densest sheet drawn, carries 37 on 20 items; P-07 carries 41 and is already accepted by rule
+(D-043). Seventy would not be read. The split is by function, not by item count, and both halves
+come out at nine items each:
+
+- **P-08 Production fermenters** — R-201A to R-201J, the sterile air, off-gas, chilled water
+  supply and return, dosing and harvest headers, and the fermenters' own connections. R-201A is
+  drawn fully instrumented and R-201B to R-201J carry the note *typical of R-201A*: they are
+  identical vessels on a staggered cycle, and nine copies of ten instrument bubbles would say
+  nothing the first one does not.
+- **P-09 Off-gas, dosing and harvest** — F-201A/B on the off-gas header, the harvest tank V-203
+  with its agitator, the harvest pumps P-201A/B to the filters on P-03, and the dosing pumps
+  P-202A/B (oil) and P-203A/B (precursor) feeding the dosing headers back to P-08.
+
+The dosing pumps sit on P-09 rather than beside the vessels they dose because what the sheets have
+to show about them is their own suction, relief and sterile barrier, and that is one drawing of
+each; which fermenter a dose goes to is a header and a control valve on P-08. The consequence of
+the split is one more pair of off-page connectors per service, which is cheap, and it is recorded
+here so that the HAZOP nodes are drawn around the systems rather than around the sheets.
+
 ---
 
 ## 5. Limits — what this design does **not** establish
