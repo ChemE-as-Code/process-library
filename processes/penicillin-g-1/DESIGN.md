@@ -554,6 +554,45 @@ twelve sheets, which is the number OI-18's frame refresh must now write. The two
 three battery-limit lines — the mother liquor out of S-601, the recovered methanol back to
 R-601, and the recovered butyl acetate, which goes to P-04 and not back to P-05 at all.
 
+**D-053 P-05 is drawn as four machines in a row with the two tanks in the corners.** The
+crystallisation sheet has one thing to say and the layout says it: the extract comes in at the
+top left, drops into R-601, and from there the product runs left to right through S-601 and V-603
+and off the bottom edge, while everything that is not product — the mother liquor, the condensed
+solvent, the vapour — leaves to the right, to P-10. The decisions behind the drawing:
+
+- **The potassium acetate is made here and used two sheets away.** T-601 and P-603A/B stand on
+  P-05 because the crystallisation is the reason they exist, but 25-KA-5021 goes to the extract
+  line on P-04, which is where `process/flowsheet.yaml` puts the metathesis (step E601). Nothing
+  T-601 makes enters a vessel on P-05. That is the one thing about this sheet that will mislead a
+  reader who skims it, so it is note 1 on the drawing as well as here.
+- **Two crossings, both from the filter-dryer's position.** S-601 sits above the slurry pumps and
+  below the vacuum set, and all four of its faces are taken: the slurry, the wash and the vapour
+  on top, the steam, the filtrate and the thermowell on the right, the jacket condensate on the
+  left, the product underneath. The dryer's vapour riser therefore crosses the steam that heats
+  its own jacket, and its condensate drain crosses the slurry it is drying — once at the riser
+  and once at the pumps' discharge header. Bringing the steam from another edge puts it across
+  the chilled water or the mother liquor instead, and no side of the dryer is free for the
+  condensate. Both are accepted in `checks/checks.yaml` with that reason.
+- **The vapour band runs at y = 112, above the dryer and below the methanol header.** It was at
+  122 first, which left the dryer's temperature controller no room: the bubble has to stand above
+  its valve for the signal to reach the actuator from the side it comes from, and between the
+  vapour at 122 and the steam at 142 there was nowhere to stand. Moving the band ten millimetres
+  up removed a crossing and a line through the valve at once. The general rule, worth the sheet
+  it cost: place the controller before the band, not after it.
+- **The crystalliser's temperature controller fails open, alone on this plant.** TIC-5091 holds
+  291 K with chilled water, and a lost signal that leaves the cooling on is the safe way to be
+  wrong: the batch may grow the wrong crystals, but it does not warm up. Every other loop on the
+  plant fails closed because every other loop adds heat or adds a reagent.
+- **The agitators are drawn inside their vessels.** M-601 in R-601 and M-602 in S-601, tags
+  inside the symbol, as P-08 draws the fermenters' (D-045). Every band outside both vessels is
+  taken by a line.
+- **D-601 is one symbol for a package.** The condenser, the receiver and the vacuum pump of the
+  filter-dryer's solvent recovery set are drawn as a single liquid-ring symbol, as P-03 draws
+  P-301A/B, because the equipment list buys them as one item and DEXPI has no class for a
+  package (D-046, D-050).
+- **Nothing on the sheet is inerted and nothing holds the drying vacuum.** Both are gaps, not
+  choices: OI-25 and OI-26.
+
 ---
 
 ## 5. Limits — what this design does **not** establish
@@ -799,3 +838,26 @@ with the source recorded.
   steam-heated items on P-01 and P-02. A trap, its isolation and its bypass are P&ID items, not
   datasheet items. It closes with one drafting decision applied to every steam user at once,
   since the plant has no trap on any sheet.
+- **OI-25 (before the basic-stage sign-off): the plant has no inert gas system, and the sheet
+  that needs one most is P-05.** R-601 is charged with methanol and agitated, S-601 dries a
+  methanol- and butyl-acetate-wetted cake under vacuum and is then broken back to atmosphere,
+  V-603 holds the dry powder, and T-602 breathes through its vent. Every one of those is a
+  flammable atmosphere inside a vessel at some point in the batch, and nitrogen — blanketing,
+  breaking the vacuum, purging before opening — is the normal answer. Nothing in the design
+  basis, the utility summary, the LCA or the estimate knows about a nitrogen supply, so drawing
+  one on P-05 alone would have invented a utility the rest of the plant does not have; note 6 on
+  the sheet says so instead. It closes with a decision on inerting for the whole plant, which
+  adds a nitrogen header to P-01, a consumption to the utility summary and a cost, and it is a
+  HAZOP input, not an output: the study must be told the vessels are air-filled as drawn.
+- **OI-26 (before the basic-stage sign-off): nothing controls the drying vacuum.** PI-5006 reads
+  it and D-601 pulls whatever it pulls. The pressure over the cake sets the temperature the
+  product really sees at a given jacket duty, so the drying condition is held by two loops of
+  which only one — TIC-5093 — exists. P-04's evaporator has PIC-4019 for exactly this reason;
+  the filter-dryer should have its equivalent. It closes by adding a pressure controller and its
+  valve to the vacuum set, or by a written argument that the set's own capacity control suffices.
+- **OI-27 (before the detail-stage sign-off): LP steam on a jacket drying at 318 K.** 50-LS-5093
+  brings 393 K steam to S-601 and TV-5093 throttles it down to a jacket that must not take the
+  product past 318 K. The valve does all the work, the jacket wall runs far hotter than the cake
+  wherever the control lags, and the salt is heat labile. A tempered-water or hot-water skid is
+  the usual answer for a product this sensitive. It closes with a heating-medium decision for
+  S-601, which is a datasheet and a utility change, not a drafting one.

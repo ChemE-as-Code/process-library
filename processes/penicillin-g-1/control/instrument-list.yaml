@@ -227,3 +227,38 @@ instruments:
      service: "Evaporator outlet temperature, on TV-4091 (fails closed)",
      note: 'The product-critical loop of this sheet: 320 K is the limit the heat-labile free acid
        sets (D-012, D-024, limit L-1). Fails closed, so a lost signal takes the steam away.'}
+
+  # ======== P-05: crystallisation and drying ========
+  - {id: tic_5091, tag: TIC-5091, sheet: P-05, SensingLocation: l_80sl5010,
+     service: "Crystalliser temperature, on TV-5091 (fails open)",
+     note: 'Read on the slurry leaving R-601, which is the vessel''s temperature where it can be
+       read without a thermowell in the crystal bed. 291 K ASSUMED inside the 283 to 298 K of
+       SRC-7 (D-012). Fails OPEN, the opposite of the rest of the plant: cooling is what the
+       crystals need, and a lost signal that leaves the chilled water on is the safe way to be
+       wrong here. It is also the only lever on crystal size this sheet has (limit L-15).'}
+  - {id: li_5002, tag: LI-5002, sheet: P-05, SensingLocation: eq_r601,
+     service: "R-601 level, indication",
+     note: 'A batch vessel filled by three streams in sequence. Indication only: the charge is
+       sequenced, not levelled (control/sequences.yaml is not written yet, OI-16).'}
+  - {id: li_5003, tag: LI-5003, sheet: P-05, SensingLocation: eq_t602,
+     service: "T-602 methanol level, indication",
+     note: '20 m3, about 70 days of the 12 kg/h make-up. Read at the tanker connection, as
+       LI-4014 is: the fill is manual through HV-5008 and this is what the operator watches.'}
+  - {id: li_5004, tag: LI-5004, sheet: P-05, SensingLocation: eq_t601,
+     service: "T-601 potassium acetate level, indication",
+     note: '30 m3, about 7 days of the 183 kg/h solution. Indication only.'}
+  - {id: fic_5005, tag: FIC-5005, sheet: P-05, SensingLocation: l_50me5005,
+     service: "Methanol charge to R-601, on FV-5005 (fails closed)",
+     note: 'The antisolvent ratio, which is what the crystal yield depends on and is ASSUMED
+       (D-012). Fails closed: methanol into a vessel nobody is watching is the hazard the
+       methanol inventory brings to this sheet (D-029, D-030).'}
+  - {id: pi_5006, tag: PI-5006, sheet: P-05, SensingLocation: l_100vg5014,
+     service: "Drying vacuum, indication",
+     note: 'Indication only, and that is a gap: the drying pressure sets the temperature the
+       cake really sees, and nothing on this sheet controls it (OI-26). The vacuum set D-601
+       runs flat out instead.'}
+  - {id: tic_5093, tag: TIC-5093, sheet: P-05, SensingLocation: eq_s601,
+     service: "Filter-dryer product temperature, on TV-5093 (fails closed)",
+     note: 'The product-critical loop of this sheet: 318 K is as warm as the salt may be dried,
+       below the 313 to 323 K of SRC-8, because it is heat labile (D-012). Fails closed, so a
+       lost signal takes the steam away and the batch only dries more slowly.'}

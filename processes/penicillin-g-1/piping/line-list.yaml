@@ -839,9 +839,9 @@ lines:
   # ======== P-04: the solvent supply, make-up and storage ========
   - {id: l_50sv4009, LineNumber: 50-SV-4009, FluidCode: SV,
      NominalDiameterRepresentation: DN 50, sheet: P-04,
-     service: "Recovered solvent from P-05 to the solvent suction header",
-     from: {boundary: battery_limit, description: From P-05}, to: eq_p502a,
-     note: 'About 1103 kg/h recovered on P-05, stream S25.'}
+     service: "Recovered solvent from P-10 to the solvent suction header",
+     from: {boundary: battery_limit, description: From P-10}, to: eq_p502a,
+     note: 'About 1103 kg/h recovered in C-701 on P-10, stream S25.'}
   - {id: l_50sv4010, LineNumber: 50-SV-4010, FluidCode: SV,
      NominalDiameterRepresentation: DN 50, sheet: P-04,
      service: "Solvent suction branch to P-502B",
@@ -944,3 +944,156 @@ lines:
      NominalDiameterRepresentation: DN 80, sheet: P-04,
      service: "Chilled water return from E-602, 286 K",
      from: eq_e602, to: {boundary: battery_limit, description: To P-01}}
+
+  # ======== P-05: the potassium acetate, made up here and dosed on P-04 ========
+  # The one thing about this sheet a reader has to be told: T-601 stands on P-05 because that is
+  # where the crystallisation is, but nothing it makes enters a vessel on P-05. It all goes to
+  # the extract line on P-04, which is where process/flowsheet.yaml puts the metathesis.
+  - {id: l_50ka5023, LineNumber: 50-KA-5023, FluidCode: KA,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Road tanker fill to T-601",
+     from: {boundary: battery_limit, description: From tanker}, to: eq_t601}
+  - {id: l_50vt5024, LineNumber: 50-VT-5024, FluidCode: VT,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "T-601 vent", from: eq_t601,
+     to: {boundary: atmosphere, description: Vent}}
+  - {id: l_25ka5019, LineNumber: 25-KA-5019, FluidCode: KA,
+     NominalDiameterRepresentation: DN 25, sheet: P-05,
+     service: "Potassium acetate solution from T-601 to the dosing pumps",
+     from: eq_t601, to: eq_p603b}
+  - {id: l_25ka5020, LineNumber: 25-KA-5020, FluidCode: KA,
+     NominalDiameterRepresentation: DN 25, sheet: P-05,
+     service: "Suction branch to P-603A", from: l_25ka5019, to: eq_p603a}
+  - {id: l_25ka5021, LineNumber: 25-KA-5021, FluidCode: KA,
+     NominalDiameterRepresentation: DN 25, sheet: P-05,
+     service: "Potassium acetate solution to the extract on P-04",
+     from: eq_p603b, to: {boundary: battery_limit, description: To P-04},
+     note: 'About 183 kg/h, ASSUMED 1.1 mol-equivalents on the penicillin (T-601). This is
+       25-KA-4023 on P-04.'}
+  - {id: l_25ka5022, LineNumber: 25-KA-5022, FluidCode: KA,
+     NominalDiameterRepresentation: DN 25, sheet: P-05,
+     service: "Discharge branch from P-603A", from: eq_p603a, to: l_25ka5021}
+
+  # ======== P-05: the methanol, fresh and recovered ========
+  - {id: l_50me5008, LineNumber: 50-ME-5008, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Road tanker fill to T-602",
+     from: {boundary: battery_limit, description: From tanker}, to: eq_t602}
+  - {id: l_50vt5009, LineNumber: 50-VT-5009, FluidCode: VT,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "T-602 vent", from: eq_t602,
+     to: {boundary: atmosphere, description: Vent},
+     note: 'Methanol flashes at 284 K: this vent and the tank''s bund set the hazardous area of
+       the methanol yard (D-029, D-030). No vapour recovery and no inert blanket is drawn
+       (OI-23, OI-25).'}
+  - {id: l_50me5002, LineNumber: 50-ME-5002, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Recovered methanol from P-10 into the suction header of P-602A/B",
+     from: {boundary: battery_limit, description: From P-10}, to: eq_p602a,
+     note: 'The recycle carries the make-up: about 12 kg/h of the roughly 660 kg/h the
+       crystalliser takes is fresh (S24), the rest comes back from C-702 on P-10.'}
+  - {id: l_50me5003, LineNumber: 50-ME-5003, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Suction branch to P-602B", from: l_50me5002, to: eq_p602b}
+  - {id: l_25me5004, LineNumber: 25-ME-5004, FluidCode: ME,
+     NominalDiameterRepresentation: DN 25, sheet: P-05,
+     service: "Methanol make-up from T-602 into the suction header",
+     from: eq_t602, to: l_50me5002}
+  - {id: l_50me5005, LineNumber: 50-ME-5005, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Methanol to the crystalliser on FIC-5005",
+     from: eq_p602b, to: eq_r601,
+     note: 'The antisolvent charge. The ratio to the extract is what the crystal yield depends
+       on and it is ASSUMED (D-012); FIC-5005 meters it.'}
+  - {id: l_50me5006, LineNumber: 50-ME-5006, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Discharge branch from P-602A", from: eq_p602a, to: l_50me5005}
+  - {id: l_25me5007, LineNumber: 25-ME-5007, FluidCode: ME,
+     NominalDiameterRepresentation: DN 25, sheet: P-05,
+     service: "Methanol cake wash to S-601", from: l_50me5005, to: eq_s601,
+     note: 'The wash is what takes the mother liquor off the crystals. Its volume is ASSUMED
+       inside the filter-dryer''s recovery (process/flowsheet.yaml, S601), not sized here.'}
+
+  # ======== P-05: the crystalliser and the filter-dryer ========
+  - {id: l_50ex5001, LineNumber: 50-EX-5001, FluidCode: EX,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Concentrated extract from V-601 on P-04 into the crystalliser",
+     from: {boundary: battery_limit, description: From P-04}, to: eq_r601,
+     note: 'This is 50-EX-4017 on P-04. It arrives carrying the potassium acetate already
+       (D-012); the metathesis has started before the vessel.'}
+  - {id: l_80sl5010, LineNumber: 80-SL-5010, FluidCode: SL,
+     NominalDiameterRepresentation: DN 80, sheet: P-05,
+     service: "Crystal slurry from R-601 to the slurry pumps",
+     from: eq_r601, to: eq_p601b,
+     note: 'DN 80 on 1.7 m3/h is deliberately slow: the crystals have to survive the line
+       (equipment list, P-601A).'}
+  - {id: l_80sl5011, LineNumber: 80-SL-5011, FluidCode: SL,
+     NominalDiameterRepresentation: DN 80, sheet: P-05,
+     service: "Suction branch to P-601A", from: l_80sl5010, to: eq_p601a}
+  - {id: l_80sl5012, LineNumber: 80-SL-5012, FluidCode: SL,
+     NominalDiameterRepresentation: DN 80, sheet: P-05,
+     service: "Crystal slurry to the filter-dryer", from: eq_p601a, to: eq_s601}
+  - {id: l_80sl5013, LineNumber: 80-SL-5013, FluidCode: SL,
+     NominalDiameterRepresentation: DN 80, sheet: P-05,
+     service: "Discharge branch from P-601B", from: eq_p601b, to: l_80sl5012}
+  - {id: l_100vg5014, LineNumber: 100-VG-5014, FluidCode: VG,
+     NominalDiameterRepresentation: DN 100, sheet: P-05,
+     service: "Solvent vapour from S-601 to the vacuum set",
+     from: eq_s601, to: eq_d601,
+     note: 'The drying vapour: methanol and butyl acetate off the cake at 318 K. The vacuum
+       itself is not set on this sheet; PI-5006 only reads it (OI-26).'}
+  - {id: l_50ml5015, LineNumber: 50-ML-5015, FluidCode: ML,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Filtrate from S-601 to the receiver in D-601",
+     from: eq_s601, to: eq_d601}
+  - {id: l_50ml5016, LineNumber: 50-ML-5016, FluidCode: ML,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Mother liquor and condensed solvent to the recovery on P-10",
+     from: eq_d601, to: {boundary: battery_limit, description: To P-10},
+     note: '1427 kg/h (S26) plus whatever the dryer condenses. It carries about 0.4 % of the
+       penicillin away unrecovered, which is the last loss of the train (D-025).'}
+  - {id: l_100ps5017, LineNumber: 100-PS-5017, FluidCode: PS,
+     NominalDiameterRepresentation: DN 100, sheet: P-05,
+     service: "Dried benzylpenicillin potassium from S-601 to the receiver",
+     from: eq_s601, to: eq_v603,
+     note: '249 kg/h of dried salt (S27). A closed transfer: the dust is a potent sensitiser
+       (D-030).'}
+  - {id: l_100ps5018, LineNumber: 100-PS-5018, FluidCode: PS,
+     NominalDiameterRepresentation: DN 100, sheet: P-05,
+     service: "Product from V-603 to drum or big-bag packing",
+     from: eq_v603, to: {boundary: battery_limit, description: To packing},
+     note: 'The packing station itself is not drawn: it is a room under local extraction and
+       negative pressure, and belongs to the layout and the HAZOP, not to a P&ID (D-030).'}
+
+  # ======== P-05: the utilities of the crystallisation and the drying ========
+  - {id: l_80chs5091, LineNumber: 80-CHS-5091, FluidCode: CHS,
+     NominalDiameterRepresentation: DN 80, sheet: P-05,
+     service: "Chilled water supply to the R-601 jacket, 280 K",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_r601,
+     note: 'A branch of 150-CHS-1093. Duty Q5, 118 kW, on TIC-5091: 291 K is the
+       crystallisation temperature and the only lever on crystal size this sheet has.'}
+  - {id: l_80chr5092, LineNumber: 80-CHR-5092, FluidCode: CHR,
+     NominalDiameterRepresentation: DN 80, sheet: P-05,
+     service: "Chilled water return from the R-601 jacket, 286 K",
+     from: eq_r601, to: {boundary: battery_limit, description: To P-01}}
+  - {id: l_50ls5093, LineNumber: 50-LS-5093, FluidCode: LS,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "LP steam to the S-601 jacket on TIC-5093",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_s601,
+     note: 'Duty Q6, 95 kW. LP steam at 393 K on a jacket drying at 318 K is a crude match and
+       the valve does all the work; a tempered water skid is the alternative (OI-27).'}
+  - {id: l_50cd5094, LineNumber: 50-CD-5094, FluidCode: CD,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "S-601 jacket condensate back to the condensate system",
+     from: eq_s601, to: {boundary: battery_limit, description: To P-01},
+     note: 'Clean condensate: it never meets the product side. No trap is drawn (OI-24).'}
+  - {id: l_50chs5095, LineNumber: 50-CHS-5095, FluidCode: CHS,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Chilled water supply to the D-601 condenser, 280 K",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_d601,
+     note: 'Chilled water, not cooling water: at the drying vacuum the solvent condenses well
+       below ambient, and what it does not condense goes out with the vacuum pump (OI-25).'}
+  - {id: l_50chr5096, LineNumber: 50-CHR-5096, FluidCode: CHR,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Chilled water return from the D-601 condenser, 286 K",
+     from: eq_d601, to: {boundary: battery_limit, description: To P-01}}
