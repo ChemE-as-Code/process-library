@@ -6026,3 +6026,10 @@ allowance.
 
 Rejected: two duties on one pump type (the supplier would quote two pumps, and the spare-mismatch
 rule exists to stop that); different tags for non-identical pumps (they are a duty / standby pair).
+
+## D-119 Aspen Plus cross-check of the DWSIM model (2026-12-15)
+Decision: the design case is solved a second time in Aspen Plus V14 as a cross-check (core ADR 0110, ADR 0112), not as the plant's simulator. Every stream value stays the DWSIM run's.
+- Model: `process/aspen/asu-1.inp`, drafted by `cheme process aspen-input` from the same translated model DWSIM gets (core ADR 0109, ADR 0112), and `process/aspen/asu-1.bkp`, written from it by Aspen's batch engine (`aspen asu-1.inp /mmbackup`), with the user name removed from its header. Property method PENG-ROB with Aspen's own binary parameters (EOS-LIT). The main exchanger and the subcooler as `MHEATX` (no zone analysis), the columns as `RADFRAC`, the air compressors with coolers as `MCOMPR`. The cold box needs no tear in Aspen: each exchanger side with an outlet temperature is solved on its own, so the mapping carries `acyclic: true`. Drafted, not reviewed by an engineer: it is a check on the DWSIM model, and the record names it as such.
+- `process/simulation.aspen-plus.yaml` writes the feeds, leaves out the steps DWSIM leaves out (the same `exclude:`, whose outlets are boundary feeds with the plant's values), and reads back every value the design case does not author. `cheme process crosscheck aspen-plus --record` writes `process/simulation-run.aspen-plus.json` and `.md` (164 values).
+- Result: converged, and close to DWSIM throughout: temperatures within 0.75 K, flows within 3.3 %, duties within 1.1 %, compositions within 0.009 (S15 O2). One listed difference: the MAC cooler condensate S1C is at 181 kPa(a) in DWSIM and 329 kPa(a) in Aspen. `MCOMPR` gathers the coolers' liquid into one outlet at a pressure of its own; the drain's pressure is no design value (the drains are let down to the condensate header).
+- Open: an approach (zone) analysis of E-3101 and E-3102 in Aspen, which the draft does not set up.
