@@ -1097,3 +1097,83 @@ lines:
      NominalDiameterRepresentation: DN 50, sheet: P-05,
      service: "Chilled water return from the D-601 condenser, 286 K",
      from: eq_d601, to: {boundary: battery_limit, description: To P-01}}
+
+  # ======== P-06: the two cleaning solutions and their loops ========
+  # The caustic and the acid never share a line, a tank, a vent or a bund. The only place on the
+  # plant where they can meet is inside X-102 (D-030, a HAZOP node).
+  - {id: l_100cs6001, LineNumber: 100-CS-6001, FluidCode: CS,
+     NominalDiameterRepresentation: DN 100, sheet: P-06,
+     service: "2 wt% caustic from T-105 to the clean-in-place skid",
+     from: eq_t105, to: eq_x102,
+     note: '24.25 m3 per production batch at an ASSUMED 353 K (process/recipe.yaml, T-105).'}
+  - {id: l_100cs6002, LineNumber: 100-CS-6002, FluidCode: CS,
+     NominalDiameterRepresentation: DN 100, sheet: P-06,
+     service: "Spent caustic and make-up water from the skid back to T-105",
+     from: eq_x102, to: eq_t105,
+     note: 'Carries the return and the fill: T-105 has no water line of its own, and the skid''s
+       water valve makes the charge up through this line. The dilution to 2 wt% is ASSUMED to be
+       done that way and is not sized (D-055).'}
+  - {id: l_100ca6003, LineNumber: 100-CA-6003, FluidCode: CA,
+     NominalDiameterRepresentation: DN 100, sheet: P-06,
+     service: "1 wt% nitric acid from T-106 to the clean-in-place skid",
+     from: eq_t106, to: eq_x102}
+  - {id: l_100ca6004, LineNumber: 100-CA-6004, FluidCode: CA,
+     NominalDiameterRepresentation: DN 100, sheet: P-06,
+     service: "Spent acid and make-up water from the skid back to T-106",
+     from: eq_x102, to: eq_t106,
+     note: 'As 100-CS-6002, for the acid.'}
+  - {id: l_150ci6005, LineNumber: 150-CI-6005, FluidCode: CI,
+     NominalDiameterRepresentation: DN 150, sheet: P-06,
+     service: "Cleaning solution supply header to the process sheets",
+     from: eq_x102, to: {boundary: battery_limit, description: To CIP users},
+     note: 'Serves P-01, P-03, P-07, P-08 and P-09. Which vessel is on the loop at a given
+       moment is a sequence, not a drawing (control/sequences.yaml, OI-16).'}
+  - {id: l_150cr6006, LineNumber: 150-CR-6006, FluidCode: CR,
+     NominalDiameterRepresentation: DN 150, sheet: P-06,
+     service: "Cleaning solution return header from the process sheets",
+     from: {boundary: battery_limit, description: From CIP users}, to: eq_x102,
+     note: 'AI-6006 on this line is how the sequence knows whether it is returning caustic, acid
+       or rinse water.'}
+  - {id: l_100pw6007, LineNumber: 100-PW-6007, FluidCode: PW,
+     NominalDiameterRepresentation: DN 100, sheet: P-06,
+     service: "Process water to the skid, for rinsing and make-up",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_x102,
+     note: '72.75 m3 of rinse per production batch (process/recipe.yaml, X-102).'}
+  - {id: l_100ef6008, LineNumber: 100-EF-6008, FluidCode: EF,
+     NominalDiameterRepresentation: DN 100, sheet: P-06,
+     service: "Rinses and dumped charges to effluent",
+     from: eq_x102, to: {boundary: battery_limit, description: To effluent},
+     note: 'The spent solution returns to its tank and is reused until it is dumped; only the
+       rinses and the dumps go this way. How often a charge is dumped is not decided here and is
+       a load on the effluent plant (D-028).'}
+  - {id: l_50cs6009, LineNumber: 50-CS-6009, FluidCode: CS,
+     NominalDiameterRepresentation: DN 50, sheet: P-06,
+     service: "Road tanker fill of caustic concentrate to T-105",
+     from: {boundary: battery_limit, description: From tanker}, to: eq_t105,
+     note: '143 t of sodium hydroxide a year (X-102). Delivered as concentrate and diluted in
+       the tank; the strength delivered is not fixed here.'}
+  - {id: l_50ca6010, LineNumber: 50-CA-6010, FluidCode: CA,
+     NominalDiameterRepresentation: DN 50, sheet: P-06,
+     service: "Road tanker fill of nitric acid concentrate to T-106",
+     from: {boundary: battery_limit, description: From tanker}, to: eq_t106,
+     note: '70 t of nitric acid a year (X-102); see 50-CS-6009.'}
+  - {id: l_50vt6011, LineNumber: 50-VT-6011, FluidCode: VT,
+     NominalDiameterRepresentation: DN 50, sheet: P-06,
+     service: "T-105 vent", from: eq_t105,
+     to: {boundary: atmosphere, description: Vent},
+     note: 'Separate from T-106''s, and it stays separate (D-030).'}
+  - {id: l_50vt6012, LineNumber: 50-VT-6012, FluidCode: VT,
+     NominalDiameterRepresentation: DN 50, sheet: P-06,
+     service: "T-106 vent", from: eq_t106,
+     to: {boundary: atmosphere, description: Vent}}
+  - {id: l_50ls6091, LineNumber: 50-LS-6091, FluidCode: LS,
+     NominalDiameterRepresentation: DN 50, sheet: P-06,
+     service: "LP steam to the skid heater on TIC-6091",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_x102,
+     note: '353 K is what makes 2 wt% caustic clean anything, and holding it is this set''s one
+       control loop.'}
+  - {id: l_50cd6092, LineNumber: 50-CD-6092, FluidCode: CD,
+     NominalDiameterRepresentation: DN 50, sheet: P-06,
+     service: "Skid heater condensate back to the condensate system",
+     from: eq_x102, to: {boundary: battery_limit, description: To P-01},
+     note: 'No trap is drawn (OI-24).'}

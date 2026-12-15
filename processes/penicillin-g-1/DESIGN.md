@@ -593,6 +593,53 @@ solvent, the vapour — leaves to the right, to P-10. The decisions behind the d
 - **Nothing on the sheet is inerted and nothing holds the drying vacuum.** Both are gaps, not
   choices: OI-25 and OI-26.
 
+**D-054 P-06 is drawn as two tanks, one skid and two headers, and it crosses nowhere.** The
+clean-in-place sheet is the simplest on the plant and it is drawn to stay that way: T-105 (caustic)
+top left, T-106 (acid) bottom left, X-102 in the middle, the supply and the return headers off the
+right edge to the five sheets they serve, and the utilities — water, steam, condensate, effluent —
+on the edges around them. Three things make it the first sheet of this entry with no crossings at
+all:
+
+- **One face of the skid per service.** X-102 is drawn at scale 3.2, a 48 mm circle, which is the
+  largest symbol on any sheet of this plant. That is not decoration: it buys ten nozzles on four
+  faces, so the caustic pair, the acid pair, the two headers and the four utilities each arrive on
+  the face they come from and nothing has to cross the symbol to reach a free nozzle. S-601 on P-05
+  is the same drawing problem solved the other way — a small symbol with every face taken, and two
+  crossings as the price (D-053).
+- **The lower tank's supply runs along the bottom.** T-106 is below the skid, so its supply and its
+  return would cross if both took the direct diagonal. The supply goes down to y = 240, across, and
+  up the riser at x = 250 into the skid's underside; the return comes back on its own band at
+  y = 202 and drops at x = 234. The two never meet.
+- **The caustic and the acid share nothing.** Separate tanks, separate fills, separate vents,
+  separate supply and return lines; the only place on the plant where they can meet is inside the
+  skid, which is what makes it a HAZOP node (D-030). AI-6006 on the return header is the only
+  instrument that would see it happen.
+
+**D-055 The cleaning solutions are two strengths, one temperature and one bought package.** What
+the sheet asserts about the cleaning itself, all of it ASSUMED and none of it sized:
+
+- **2 wt% caustic and 1 wt% nitric acid at 353 K.** The strengths are the usual industrial ones for
+  a caustic-then-acid regime and the temperature is what makes dilute caustic clean; they are
+  consistent with the annual chemical consumption already in the equipment list for X-102 (143 t of
+  sodium hydroxide and 70 t of nitric acid a year) but they are not derived from it, and no cleaning
+  trial, no soil loading and no contact time stands behind any of them (L-16). TIC-6091 is the one
+  control loop on the sheet because the temperature is the one of the three a drawing can hold.
+- **Both tanks are made up through their return lines.** Neither T-105 nor T-106 has a water line of
+  its own. The skid's water valve charges them back down 100-CS-6002 and 100-CA-6004, which is why
+  those two lines carry a return and a fill and why both tanks have an indicating level and no level
+  control: the operator watches LI-6001 or LI-6002 while the skid makes the charge up. This saves
+  two lines and a connection into each tank; it also means a tank cannot be filled while its loop is
+  running, which the sequence must respect (OI-16).
+- **X-102 is one symbol for a package, as D-601 and P-301A/B are.** The tanks, pumps, heater,
+  strainer and the valve manifold of a clean-in-place set are bought as a skid, the equipment list
+  buys it as one item, and DEXPI has no class for a package (D-046, D-050). The two tanks are drawn
+  separately only because they are the plant's chemical inventory and the HAZOP needs them as
+  nodes; everything inside the circle is the vendor's.
+- **The spent solutions are reused and the rinses are not.** Each loop returns its solution to its
+  own tank and uses it again; only the rinse water and a dumped charge go to effluent on
+  100-EF-6008. How often a charge is dumped is not decided here, which leaves the effluent load from
+  this sheet open (D-028).
+
 ---
 
 ## 5. Limits — what this design does **not** establish

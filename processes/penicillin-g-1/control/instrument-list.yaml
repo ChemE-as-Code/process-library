@@ -262,3 +262,28 @@ instruments:
      note: 'The product-critical loop of this sheet: 318 K is as warm as the salt may be dried,
        below the 313 to 323 K of SRC-8, because it is heat labile (D-012). Fails closed, so a
        lost signal takes the steam away and the batch only dries more slowly.'}
+
+  # ======== P-06: clean-in-place ========
+  - {id: li_6001, tag: LI-6001, sheet: P-06, SensingLocation: eq_t105,
+     service: "T-105 caustic level, indication",
+     note: 'Indication only. The charge is made up by the skid through the return line, watched
+       by the operator against this (D-055).'}
+  - {id: li_6002, tag: LI-6002, sheet: P-06, SensingLocation: eq_t106,
+     service: "T-106 acid level, indication",
+     note: 'As LI-6001, for the acid.'}
+  - {id: tic_6091, tag: TIC-6091, sheet: P-06, SensingLocation: l_100ci6005,
+     service: "Cleaning solution supply temperature, on TV-6091 (fails closed)",
+     note: 'The one control loop of this sheet. 353 K ASSUMED on the supply header, which is what
+       makes 2 wt% caustic clean (D-055). Fails closed like the rest of the plant: a lost signal
+       takes the steam away and the wash only cleans less well, which the sequence and AI-6006
+       can catch, whereas hot caustic nobody is watching cannot be caught.'}
+  - {id: fi_6005, tag: FI-6005, sheet: P-06, SensingLocation: l_150ci6005,
+     service: "Cleaning solution supply flow, indication",
+     note: 'Indication only: the flow a wash needs is a property of the vessel being washed, and
+       which vessel that is belongs to the sequence, not to this sheet (OI-16).'}
+  - {id: ai_6006, tag: AI-6006, sheet: P-06, SensingLocation: l_150cr6006,
+     service: "Return conductivity, indication",
+     note: 'How the sequence tells caustic, acid and rinse water apart on the return, and
+       therefore when a rinse is finished. Indication here; the sequence that reads it is not
+       written yet (OI-16). It is also the only thing that would see acid and caustic meeting
+       (D-030).'}
