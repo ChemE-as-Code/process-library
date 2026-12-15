@@ -6026,3 +6026,27 @@ allowance.
 
 Rejected: two duties on one pump type (the supplier would quote two pumps, and the spare-mismatch
 rule exists to stop that); different tags for non-identical pumps (they are a duty / standby pair).
+
+## D-119 Car park and truck fill bay declared in the site plan (2026-12-14)
+The site plan had no place for the cars of the operating and maintenance staff, and the LOX / LIN
+truck fill bay existed only as the keep-clear zone Z-TRUCK (layout/zones.yaml). cheme-as-code
+core (ADR 0108, core #541 and #543) adds the area kinds `parking` and `loading`.
+
+Decision:
+- (1) **Car park CP1** [13, 83, 43, 99] (30 x 16 m), north of the central road R2 opposite the
+  control building B2 and reached from R2 and the west road R4: two rows of 2.5 x 5 m bays
+  across a 6 m aisle, 22 bays (ASSUMED: shift staff, day maintenance and visitors of a plant of
+  this size). It lies about 55 m north-east of the MAC intake F-1101, downwind of it for the
+  prevailing south-westerly wind (D-025), so vehicle exhaust does not reach the intake (D-010
+  (5)), and over 130 m from the vent area V1 and its oxygen-enriched zone.
+- (2) **Truck fill bay TL1** [118, 133, 160, 140] is the Z-TRUCK pad as an area of kind
+  `loading`: one 4.5 m tanker lane along the north road R3, concrete (no asphalt within 5 m of the
+  LOX coupling, EIGA practice, as Z-TRUCK states). It lies within the storage area A5 it serves,
+  which core allows for a loading area. Z-TRUCK stays as the keep-clear volume.
+- Neither changes a spacing criterion, separation or measured distance of D-030.
+
+Reason: the plot plan shows where vehicles stand. The tanker's lane is now part of the site plan,
+not only of the zones, and the 3D viewer draws cars and a tanker there.
+
+Rejected: a car park on the free ground north-west of A5 near the vent rack PR3 (closer to the
+oxygen vents); parking along the roads (blocks fire access, D-025).
