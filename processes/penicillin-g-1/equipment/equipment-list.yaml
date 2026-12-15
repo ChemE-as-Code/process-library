@@ -85,6 +85,28 @@ equipment:
     MaterialOfConstructionCode: SS316L
     note: '8 m3: a day of the 102 kg/h ammonium sulfate S4 is 2.44 t, made up to 6.1 m3 as a 40 wt% solution. Charged from a bag-tip station with dust extraction.'
     dimensions: {provenance: assumed, outside diameter: {value: 2.0, unit: m}, height: {value: 4.2, unit: m}, dry weight: {value: 2.5, unit: t}, head type: ellipsoidal_2_1, support type: legs, orientation: vertical}
+  # M-101 and M-103 were missing from revision A of this list, which called V-101 and V-103
+  # "agitated" without listing an agitator. Drawing P-01 needed both as tagged items: they are
+  # motor-driven, they are on the motor list for the electrical design, and HAZOP needs them as
+  # a cause (loss of agitation during make-up leaves an unmixed medium).
+  - id: eq_m101
+    TagName: M-101
+    type: Agitator
+    EquipmentDescription: Medium make-up tank agitator
+    sheet: P-01
+    MaterialOfConstructionCode: SS316L
+    note: 'Top-entry, on V-101. ASSUMED 0.2 kW/m3 on 120 m3 gives 24 kW; neither the impeller
+      type nor the speed has been chosen.'
+    dimensions: {provenance: assumed, height: {value: 7.0, unit: m}, dry weight: {value: 1.2, unit: t}, orientation: vertical}
+  - id: eq_m103
+    TagName: M-103
+    type: Agitator
+    EquipmentDescription: Ammonium sulfate dissolving tank agitator
+    sheet: P-01
+    MaterialOfConstructionCode: SS316L
+    note: 'Top-entry, on V-103. ASSUMED 0.3 kW/m3 on 8 m3 gives 2.4 kW: dissolving a solid needs
+      more than blending.'
+    dimensions: {provenance: assumed, height: {value: 3.6, unit: m}, dry weight: {value: 0.3, unit: t}, orientation: vertical}
   - id: eq_v101
     TagName: V-101
     type: Tank
@@ -151,6 +173,26 @@ equipment:
     MaterialOfConstructionCode: SS316L
     note: 'The spare of the pair; see P-101A.'
     dimensions: {provenance: assumed, length: {value: 1.6, unit: m}, width: {value: 0.7, unit: m}, height: {value: 0.9, unit: m}, dry weight: {value: 0.4, unit: t}, orientation: horizontal}
+  # P-103A/B were missing from revision A of this list and were found by drawing P-01: nothing
+  # moved the glucose syrup or the ammonium sulfate solution into the make-up tank. Neither can
+  # go by gravity (both tanks stand on a 0.3 m plinth and V-101 is 8 m tall), and P-101A/B take
+  # suction from V-101, not from storage. One pair on a common suction manifold serves both.
+  - id: eq_p103a
+    TagName: P-103A
+    type: CentrifugalPump
+    EquipmentDescription: Medium raw material transfer pump (syrup and ammonium sulfate solution)
+    sheet: P-01
+    MaterialOfConstructionCode: SS316L
+    note: 'One running, one spare. Common suction manifold from T-101A, T-101B and V-103, discharge to V-101; about 15 m3/h on a batch charge. The syrup leg is heat traced, since a 50 wt% syrup crystallises when cold (D-022).'
+    dimensions: {provenance: assumed, length: {value: 1.6, unit: m}, width: {value: 0.7, unit: m}, height: {value: 0.9, unit: m}, dry weight: {value: 0.4, unit: t}, orientation: horizontal}
+  - id: eq_p103b
+    TagName: P-103B
+    type: CentrifugalPump
+    EquipmentDescription: Medium raw material transfer pump (spare)
+    sheet: P-01
+    MaterialOfConstructionCode: SS316L
+    note: 'The spare of the pair; see P-103A.'
+    dimensions: {provenance: assumed, length: {value: 1.6, unit: m}, width: {value: 0.7, unit: m}, height: {value: 0.9, unit: m}, dry weight: {value: 0.4, unit: t}, orientation: horizontal}
   - id: eq_p102a
     TagName: P-102A
     type: CentrifugalPump
@@ -171,7 +213,7 @@ equipment:
     TagName: X-102
     type: ProcessEquipment
     EquipmentDescription: Clean-in-place skid (caustic, acid and rinse, with its heater)
-    sheet: P-01
+    sheet: P-06
     UpperLimitDesignPressure: {value: 6, unit: "bar{g}"}
     UpperLimitDesignTemperature: {value: 100, unit: Cel}
     MaterialOfConstructionCode: SS316L
@@ -181,7 +223,7 @@ equipment:
     TagName: T-105
     type: Tank
     EquipmentDescription: Cleaning caustic tank (2 wt% sodium hydroxide)
-    sheet: P-01
+    sheet: P-06
     UpperLimitDesignPressure: {value: 0.05, unit: "bar{g}"}
     UpperLimitDesignTemperature: {value: 90, unit: Cel}
     MaterialOfConstructionCode: SS316L
@@ -191,7 +233,7 @@ equipment:
     TagName: T-106
     type: Tank
     EquipmentDescription: Cleaning acid tank (1 wt% nitric acid)
-    sheet: P-01
+    sheet: P-06
     UpperLimitDesignPressure: {value: 0.05, unit: "bar{g}"}
     UpperLimitDesignTemperature: {value: 60, unit: Cel}
     MaterialOfConstructionCode: SS316L

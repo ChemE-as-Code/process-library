@@ -1,4 +1,150 @@
 # Line list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
 # Schema: `cheme schema lines`; the fields: skill lists-sync.
+#
+# The P&ID is the source and this list follows it. Design pressures and temperatures, piping
+# classes, insulation and tracing are left out until the pipe classes exist
+# (piping/pipe-specs.yaml) and `cheme datasheets fill` has been run: an entry here with a
+# guessed class would read as a decision that has not been taken.
 schema: pac/line-list/0.2
-lines: []
+lines:
+  # ======== P-01: utility headers across the sheet ========
+  - {id: l_150cws1093, LineNumber: 150-CWS-1093, FluidCode: CWS, NominalDiameterRepresentation: DN 150,
+     sheet: P-01, service: "Chilled water supply header, 280 K from the utilities",
+     from: {boundary: utility_header, description: "Chilled water supply, utilities"},
+     to: {boundary: battery_limit, description: To P-03 and P-05}}
+  - {id: l_150cwr1094, LineNumber: 150-CWR-1094, FluidCode: CWR, NominalDiameterRepresentation: DN 150,
+     sheet: P-01, service: "Chilled water return header, 286 K to the utilities",
+     from: {boundary: battery_limit, description: From P-03 and P-05},
+     to: {boundary: utility_header, description: "Chilled water return, utilities"}}
+  - {id: l_50ss1091, LineNumber: 50-SS-1091, FluidCode: SS, NominalDiameterRepresentation: DN 50,
+     sheet: P-01, service: "Sterilising steam header, 450 kPa(a)",
+     from: {boundary: utility_header, description: "Sterilising steam, utilities"},
+     to: {boundary: battery_limit, description: To P-02}}
+  - {id: l_80pw1092, LineNumber: 80-PW-1092, FluidCode: PW, NominalDiameterRepresentation: DN 80,
+     sheet: P-01, service: Process water header,
+     from: {boundary: utility_header, description: "Process water, utilities"},
+     to: {boundary: battery_limit, description: To P-02 and P-06}}
+
+  # ======== P-01: raw materials to the medium make-up tank ========
+  # One suction manifold serves P-103A/B from three sources; only one is lined up at a time.
+  - {id: l_100gs1001, LineNumber: 100-GS-1001, FluidCode: GS, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: T-101A glucose syrup to the raw material suction manifold,
+     from: eq_t101a, to: eq_p103a, HeatTracingType: steam,
+     note: 'Heat traced: 55-65 wt% glucose syrup is too viscous to pump cold (D-022).'}
+  - {id: l_100gs1002, LineNumber: 100-GS-1002, FluidCode: GS, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: T-101B glucose syrup to the suction manifold,
+     from: eq_t101b, to: l_100gs1001, HeatTracingType: steam}
+  - {id: l_80as1003, LineNumber: 80-AS-1003, FluidCode: AS, NominalDiameterRepresentation: DN 80,
+     sheet: P-01, service: V-103 ammonium sulfate solution to the suction manifold,
+     from: eq_v103, to: l_100gs1001}
+  - {id: l_100gs1004, LineNumber: 100-GS-1004, FluidCode: GS, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: Suction manifold to P-103B, from: l_100gs1001, to: eq_p103b,
+     HeatTracingType: steam}
+  - {id: l_100gs1005, LineNumber: 100-GS-1005, FluidCode: GS, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: P-103B discharge to V-101 through the charge valve FV-1005,
+     from: eq_p103b, to: eq_v101, HeatTracingType: steam}
+  - {id: l_100gs1006, LineNumber: 100-GS-1006, FluidCode: GS, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: P-103A discharge to the common riser,
+     from: eq_p103a, to: l_100gs1005, HeatTracingType: steam}
+  - {id: l_50pw1007, LineNumber: 50-PW-1007, FluidCode: PW, NominalDiameterRepresentation: DN 50,
+     sheet: P-01, service: Process water make-up to V-101 on LV-1007,
+     from: l_80pw1092, to: eq_v101}
+  - {id: l_50pw1008, LineNumber: 50-PW-1008, FluidCode: PW, NominalDiameterRepresentation: DN 50,
+     sheet: P-01, service: Process water to V-103 for dissolving the ammonium sulfate,
+     from: l_80pw1092, to: eq_v103}
+
+  # ======== P-01: the steriliser train ========
+  - {id: l_200md1010, LineNumber: 200-MD-1010, FluidCode: MD, NominalDiameterRepresentation: DN 200,
+     sheet: P-01, service: V-101 to P-101B suction, from: eq_v101, to: eq_p101b}
+  - {id: l_200md1011, LineNumber: 200-MD-1011, FluidCode: MD, NominalDiameterRepresentation: DN 200,
+     sheet: P-01, service: Suction branch to P-101A, from: l_200md1010, to: eq_p101a}
+  - {id: l_150md1012, LineNumber: 150-MD-1012, FluidCode: MD, NominalDiameterRepresentation: DN 150,
+     sheet: P-01, service: "P-101B discharge to the regenerator E-101 cold side, on FV-1012",
+     from: eq_p101b, to: eq_e101,
+     note: 'FIC-1012 on this line sets the holding time in X-101: the flow and the tube volume
+       together are the sterilisation basis.'}
+  - {id: l_150md1013, LineNumber: 150-MD-1013, FluidCode: MD, NominalDiameterRepresentation: DN 150,
+     sheet: P-01, service: P-101A discharge to the common riser,
+     from: eq_p101a, to: l_150md1012}
+  - {id: l_150md1014, LineNumber: 150-MD-1014, FluidCode: MD, NominalDiameterRepresentation: DN 150,
+     sheet: P-01, service: Preheated medium from E-101 to the steam injector X-101,
+     from: eq_e101, to: eq_x101}
+  - {id: l_50ss1015, LineNumber: 50-SS-1015, FluidCode: SS, NominalDiameterRepresentation: DN 50,
+     sheet: P-01, service: Sterilising steam injected into X-101 on TV-1015,
+     from: l_50ss1091, to: eq_x101,
+     note: 'TV-1015 fails closed: on a loss of signal the medium cannot pass the holding tube
+       at temperature, and TALL-1021 diverts it (C&E I-01).'}
+  - {id: l_150sm1016, LineNumber: 150-SM-1016, FluidCode: SM, NominalDiameterRepresentation: DN 150,
+     sheet: P-01, service: Sterile medium from the holding tube back through E-101,
+     from: eq_x101, to: eq_e101,
+     note: 'First line of the sterile boundary: every connection from here on is steam
+       blocked (D-021).'}
+  - {id: l_150sm1017, LineNumber: 150-SM-1017, FluidCode: SM, NominalDiameterRepresentation: DN 150,
+     sheet: P-01, service: Sterile medium from E-101 to the cooler E-102,
+     from: eq_e101, to: eq_e102}
+  - {id: l_150sm1018, LineNumber: 150-SM-1018, FluidCode: SM, NominalDiameterRepresentation: DN 150,
+     sheet: P-01, service: Cooled sterile medium from E-102 to V-102,
+     from: eq_e102, to: eq_v102}
+  - {id: l_100sm1019, LineNumber: 100-SM-1019, FluidCode: SM, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: Divert to drain on TALL-1021, from: l_150sm1018,
+     to: {boundary: drain, description: Divert to drain}}
+  - {id: l_100cws1020, LineNumber: 100-CWS-1020, FluidCode: CWS, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: Chilled water to E-102 on TV-1020,
+     from: l_150cws1093, to: eq_e102}
+  - {id: l_100cwr1021, LineNumber: 100-CWR-1021, FluidCode: CWR, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: Chilled water return from E-102,
+     from: eq_e102, to: l_150cwr1094}
+
+  # ======== P-01: sterile medium to the fermenters ========
+  - {id: l_100sm1022, LineNumber: 100-SM-1022, FluidCode: SM, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: V-102 to P-102B suction, from: eq_v102, to: eq_p102b}
+  - {id: l_100sm1023, LineNumber: 100-SM-1023, FluidCode: SM, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: Suction branch to P-102A, from: l_100sm1022, to: eq_p102a}
+  - {id: l_100sm1024, LineNumber: 100-SM-1024, FluidCode: SM, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: Sterile medium to the fermenters, from: eq_p102b,
+     to: {boundary: battery_limit, description: To P-02}}
+  - {id: l_100sm1025, LineNumber: 100-SM-1025, FluidCode: SM, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: P-102A discharge to the common header,
+     from: eq_p102a, to: l_100sm1024}
+
+  # ======== P-01: feeds that only pass through ========
+  - {id: l_50ol1030, LineNumber: 50-OL-1030, FluidCode: OL, NominalDiameterRepresentation: DN 50,
+     sheet: P-01, service: Soybean oil to the fermenter feed, from: eq_t102,
+     to: {boundary: battery_limit, description: To P-02},
+     note: 'The oil is fed to the fermenters, not into the medium: it is the carbon feed of the
+       fed-batch phase and is sterilised with the fermenter, not in E-101/X-101.'}
+  - {id: l_25pa1031, LineNumber: 25-PA-1031, FluidCode: PA, NominalDiameterRepresentation: DN 25,
+     sheet: P-01, service: Phenylacetic acid precursor to the fermenter feed, from: eq_t103,
+     to: {boundary: battery_limit, description: To P-02}}
+  - {id: l_50nh1032, LineNumber: 50-NH-1032, FluidCode: NH, NominalDiameterRepresentation: DN 50,
+     sheet: P-01, service: Anhydrous ammonia to the fermenter pH control, from: eq_t104,
+     to: {boundary: battery_limit, description: To P-02},
+     note: 'Liquid ammonia under its own vapour pressure. Relief and the toxic envelope round
+       T-104 are an open item (OI-9).'}
+
+  # ======== P-01: tank vents ========
+  # Each is an open end on the drawing; the carbon bed on T-103 and the sterile filter on V-102
+  # are stated in the sheet notes and are not drawn as items yet.
+  - {id: l_80vt1060, LineNumber: 80-VT-1060, FluidCode: VT, NominalDiameterRepresentation: DN 80,
+     sheet: P-01, service: T-101A vent, from: eq_t101a,
+     to: {boundary: atmosphere, description: Vent to atmosphere}}
+  - {id: l_80vt1061, LineNumber: 80-VT-1061, FluidCode: VT, NominalDiameterRepresentation: DN 80,
+     sheet: P-01, service: T-101B vent, from: eq_t101b,
+     to: {boundary: atmosphere, description: Vent to atmosphere}}
+  - {id: l_80vt1062, LineNumber: 80-VT-1062, FluidCode: VT, NominalDiameterRepresentation: DN 80,
+     sheet: P-01, service: T-102 vent, from: eq_t102,
+     to: {boundary: atmosphere, description: Vent to atmosphere}}
+  - {id: l_80vt1063, LineNumber: 80-VT-1063, FluidCode: VT, NominalDiameterRepresentation: DN 80,
+     sheet: P-01, service: T-103 vent through a carbon bed, from: eq_t103,
+     to: {boundary: atmosphere, description: Vent to atmosphere through a carbon bed}}
+  - {id: l_80vt1064, LineNumber: 80-VT-1064, FluidCode: VT, NominalDiameterRepresentation: DN 80,
+     sheet: P-01, service: V-103 vent, from: eq_v103,
+     to: {boundary: atmosphere, description: Vent to atmosphere}}
+  - {id: l_100vt1065, LineNumber: 100-VT-1065, FluidCode: VT, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: V-101 vent, from: eq_v101,
+     to: {boundary: atmosphere, description: Vent to atmosphere}}
+  - {id: l_100vt1066, LineNumber: 100-VT-1066, FluidCode: VT, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: V-102 vent through a sterile filter, from: eq_v102,
+     to: {boundary: atmosphere, description: Vent to atmosphere through a sterile filter},
+     note: 'The sterile boundary ends at this filter; it is named in note 5 and is not yet a
+       tagged item.'}

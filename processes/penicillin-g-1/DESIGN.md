@@ -252,6 +252,24 @@ between the bottom of the zone and the grating. The stack is a line, not an equi
 until the P&IDs and the line list exist the zone box in `layout/zones.yaml` is the only place the
 design records it, and the box carries the argument rather than a bare coordinate.
 
+**D-036 Clean-in-place gets its own sheet, P-06.** Revision A of the sheet plan put the CIP set
+(X-102 with its caustic and acid tanks T-105 and T-106) on P-01, because the CIP tanks stand in
+the medium preparation area. Drawing P-01 showed that this was a mistake twice over. The skid
+serves every one of the five process sheets, so it belongs to none of them; and on P-01 its ten
+items and eleven lines ran the full height of the frame through the raw material storage row,
+crossing the lines they were drawn beside. Moving it to its own sheet took P-01 from 181 drawing
+findings to 46 — the same level as the library's reference sheet — without changing a single
+process decision. The plot plan is unchanged: the CIP set stays where it is in area A-100.
+
+**D-037 What drawing P-01 added to the equipment list.** Three items were missing from revision A
+of `equipment/equipment-list.yaml`, and each was found by having to draw a connection that had
+nowhere to start. **P-103A/B**, the medium raw material transfer pumps: nothing moved the glucose
+syrup or the ammonium sulfate solution into V-101, and neither can go by gravity, because both
+storage tanks stand on a 0.3 m plinth and V-101 is 8 m tall. **M-101 and M-103**, the agitators of
+V-101 and V-103: the list called both vessels "agitated" without listing the agitator, which left
+two motors off the motor list, two items off the lifting study, and no cause for the HAZOP
+deviation "no agitation during make-up". All five are ASSUMED sizes.
+
 ---
 
 ## 5. Limits — what this design does **not** establish
@@ -391,6 +409,22 @@ with the source recorded.
   removable grating and handrail, which is ordinary practice and which the layout model cannot
   express. `cheme layout lifting` reports it as an unaccepted finding until the lifting plan
   says so in writing.
+- **OI-10 (before the basic-stage sign-off): give the P-01 valves and transmitters their
+  access.** With P-01's lines in the model, `cheme layout build` reports nine valves and four
+  transmitters out of reach: HV-1011, HV-1015, HV-1032, LV-1007, TV-1015, TV-1019 and TV-1020 are
+  between 2.1 m and 6.6 m above the floor below them, and HV-1022, HV-1030 and the T-104 and
+  V-101 transmitters have no standing space in front of them. Each wants a platform, a step, a
+  chainwheel or an extension spindle, or the route moved; the answer belongs in
+  `piping/routing.yaml` `operators:` and in the placement's `access:` platforms, and it has to be
+  decided for the other sheets at the same time rather than piecemeal.
+- **OI-11: clear the V-101 lifting lane.** With M-101 placed on V-101's top head, the lane from
+  crane pad CP-100 to V-101 is blocked by the agitator the crane would be lifting past. This is
+  the ordinary case of a drive that comes off before the vessel does, and the lifting plan has to
+  say so (as OI-8 does for C-702).
+- **OI-12: route 50-PW-1007 and 50-PW-1008 clear of V-101's and V-103's access.** The water
+  make-up lines as routed pass 0.73 m over V-101's roof platform and 0.17 m from V-103's ladder
+  rails. Both are routing findings, not placement findings, and both close with the same
+  `piping/routing.yaml` work as OI-6 and OI-10.
 - **OI-9: classify the ammonia bullet's toxic envelope.** `HZ-120` answers flammability only.
   The 30 m separation to the control room in `layout/site-plan.yaml` is a rule of thumb standing
   in for a dispersion assessment that has not been done.

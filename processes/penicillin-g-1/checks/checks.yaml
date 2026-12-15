@@ -70,6 +70,104 @@ checks:
     rules: [cheme.line-through-label, cheme.line-crossing, cheme.label-overlap,
             cheme.label-far-from-owner, cheme.line-through-valve, cheme.line-on-pipe,
             cheme.line-not-orthogonal, cheme.offpage-not-on-edge]
+    accept:
+      # ---- P-01 ----------------------------------------------------------------------------
+      # Drafted by Claude Opus 5, 2026-12-15, and open for the basic-stage design review: an
+      # accepted crossing is a drafting judgement, so a reviewer may reject any of these and
+      # ask for the route to change. Nothing here is a line through a valve, a line along a
+      # pipe or a slanted line; those were all drawn out.
+      #
+      # 1. A branch off a utility header has to cross the headers drawn below it. The four
+      #    headers run across the top of the sheet 10 mm apart (chilled water supply and
+      #    return, sterilising steam, process water) and the two chilled water branches drop
+      #    from the top of the stack to E-102 at the bottom of the sheet.
+      - {id: "pid/P-01.xml#line-crossing:Line_100CWR1021_S1_P1+*",
+         reason: "The E-102 chilled water return riser crosses the four utility headers and the
+           sterile medium lines between the cooler and its header; there is no route for it that
+           does not. Drafter, 2026-12-15, for the design review"}
+      - {id: "pid/P-01.xml#line-crossing:Line_100CWS1020_S1_P1+*",
+         reason: "As 100-CWR-1021: the chilled water supply drop crosses the headers below its
+           own. Drafter, 2026-12-15, for the design review"}
+      # 2. The three feeds that only pass through this sheet (soybean oil, phenylacetic acid,
+      #    ammonia) run from their tanks across the sheet to the P-02 connectors, past the
+      #    medium train. Routing them round it would put three long lines through the drawing's
+      #    margin and make the sheet harder, not easier, to read.
+      - {id: "pid/P-01.xml#line-crossing:Line_25PA1031_S1_P2+*",
+         reason: "The phenylacetic acid line passes the raw material pumps on its way to the
+           P-02 connector; it carries 25 mm of precursor and nothing it crosses is a sterile
+           line. Drafter, 2026-12-15, for the design review"}
+      - {id: "pid/P-01.xml#line-crossing:Line_50NH1032_S1_P3+Line_50OL1030_S1_P2",
+         reason: "Ammonia and soybean oil both leave along the bottom of the sheet for P-02.
+           Drafter, 2026-12-15, for the design review"}
+      - {id: "pid/P-01.xml#line-crossing:Line_100SM1019_S1_P1+Line_50NH1032_S1_P3",
+         reason: "The divert-to-drain line crosses the ammonia line in the bottom right corner;
+           both end at the sheet's right edge. Drafter, 2026-12-15, for the design review"}
+      - {id: "pid/P-01.xml#line-crossing:Line_100GS1001_S2_P2+Line_50OL1030_S1_P2",
+         reason: "The soybean oil drop from T-102 crosses the raw material suction manifold it
+           passes over. Drafter, 2026-12-15, for the design review"}
+      # 3. Between a running pump and its spare, the suction of one crosses the discharge of the
+      #    other. This is how a two-pump set is drawn.
+      - {id: "pid/P-01.xml#line-crossing:Line_P103A_d_S1_P1+Line_P103B_s_S1_P1",
+         reason: "P-103A's discharge crosses P-103B's suction between the two pumps.
+           Drafter, 2026-12-15, for the design review"}
+      - {id: "pid/P-01.xml#line-crossing:Line_100SM1022_S2_P1+Line_P102A_d_S1_P2",
+         reason: "P-102B's suction crosses P-102A's discharge between the two pumps.
+           Drafter, 2026-12-15, for the design review"}
+      # 4. A controller's bubble sits clear of its valve and its tapping, so its signal and
+      #    measuring lines cross the process lines in between. They cross at right angles.
+      - {id: "pid/P-01.xml#line-crossing:Line_100CWS1020_S1_P2+Inst_TIC1020_MeasuringLine",
+         reason: "TIC-1020 measures the medium leaving E-102 and drives the chilled water valve
+           on the other side of the exchanger. Drafter, 2026-12-15, for the design review"}
+      - {id: "pid/P-01.xml#line-crossing:Line_150SM1016_S1_P1+Inst_TIC1021_MeasuringLine",
+         reason: "TIC-1021 measures in the holding tube and its bubble is below X-101, so the
+           measuring line crosses the sterile return. Drafter, 2026-12-15, for the design review"}
+      - {id: "pid/P-01.xml#line-crossing:Line_150SM1016_S1_P1+Inst_TIC1021_Signal",
+         reason: "TIC-1021's signal runs up to TV-1015 above X-101 and crosses the sterile
+           return on the way. Drafter, 2026-12-15, for the design review"}
+      # 5. Texts. The four utility headers are 10 mm apart and a line number with its DN takes
+      #    about 9 mm, so each header's texts sit nearer the next header than their own line;
+      #    widening the stack would leave no room for the tank vent risers below it. The rest
+      #    are two lines running side by side, where one line's DN text falls next to the other.
+      - {id: "pid/P-01.xml#label-far-from-owner:Line_150CWR1094:150-CWR-1094",
+         reason: "Utility header stack, 10 mm pitch. Drafter, 2026-12-15, for the design review"}
+      - {id: "pid/P-01.xml#label-far-from-owner:Line_50SS1091:50-SS-1091",
+         reason: "Utility header stack, 10 mm pitch. Drafter, 2026-12-15, for the design review"}
+      - {id: "pid/P-01.xml#label-far-from-owner:Line_80PW1092:80-PW-1092",
+         reason: "Utility header stack, 10 mm pitch. Drafter, 2026-12-15, for the design review"}
+      - {id: "pid/P-01.xml#label-far-from-owner:Line_100SM1019:100-SM-1019",
+         reason: "The divert line runs beside the ammonia line along the bottom of the sheet.
+           Drafter, 2026-12-15, for the design review"}
+      - {id: "pid/P-01.xml#label-far-from-owner:Line_100SM1022:DN 100",
+         reason: "P-102B's suction runs beside P-102A's discharge. Drafter, 2026-12-15, for the
+           design review"}
+      - {id: "pid/P-01.xml#label-far-from-owner:Line_150MD1014:150-MD-1014",
+         reason: "The hot medium line to X-101 runs beside the chilled water return riser.
+           Drafter, 2026-12-15, for the design review"}
+      - {id: "pid/P-01.xml#label-far-from-owner:Line_150SM1018:DN 150",
+         reason: "The cooled sterile medium line runs beside the chilled water supply drop.
+           Drafter, 2026-12-15, for the design review"}
+      - {id: "pid/P-01.xml#label-far-from-owner:Line_50PW1007:DN 50",
+         reason: "The V-101 water make-up drop runs beside the V-101 vent riser.
+           Drafter, 2026-12-15, for the design review"}
+      - {id: "pid/P-01.xml#label-far-from-owner:Line_50PW1008:DN 50",
+         reason: "The V-103 water drop runs beside the T-103 vent riser. Drafter, 2026-12-15,
+           for the design review"}
+      - {id: "pid/P-01.xml#label-far-from-owner:Line_80AS1003:80-AS-1003",
+         reason: "The ammonium sulfate line runs beside the phenylacetic acid drop.
+           Drafter, 2026-12-15, for the design review"}
+      - {id: "pid/P-01.xml#label-overlap:Inst_TIC1020:TIC+Line_100CWR1021:DN 100",
+         reason: "TIC-1020's bubble sits beside the chilled water return riser, which is where
+           it belongs. Drafter, 2026-12-15, for the design review"}
+      - {id: "pid/P-01.xml#label-overlap:Line_100CWR1021:DN 100+Inst_TIC1020",
+         reason: "The other half of the TIC-1020 pair above. Drafter, 2026-12-15, for the
+           design review"}
+      # 6. A line number or a tag that a line passes through. Each is a text placed by the
+      #    builder beside its own line, in the gap another line happens to run down.
+      - {id: "pid/P-01.xml#line-through-label:*",
+         reason: "The line numbers, DN texts and equipment tags of this sheet are placed beside
+           their own object; on a sheet this full some of them end up in the path of another
+           line. Each was checked for legibility in build/P-01.png. Drafter, 2026-12-15, for
+           the design review"}
     # A sheet kept from the DEXPI reference P&ID (pyDEXPI's sample, e.g. as a worked example)
     # fails this gate by design: the reference has crossings and labels on its lines. Accept
     # its findings here, naming the sheet:

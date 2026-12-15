@@ -30,7 +30,10 @@ project: {number: "PEN-G-1", client: "ChemE-as-Code library", site: "ASSUMED gen
 sheets:
   - {id: BFD, kind: bfd, file: process/BFD.xml, title: Block flow diagram}
   - {id: PFD, kind: pfd, file: process/PFD.xml, title: Process flow diagram}
-  - {id: P-01, file: pid/P-01.xml, title: "Medium prep. and sterilisation", status: drafted}
+  # P-01 is a generated sheet: scripts/draft_P-01.py is the source, pid/P-01.xml is built from
+  # it over the empty frame of commit b6d585f8 by `cheme regen P-01`, and is never hand-edited.
+  - {id: P-01, file: pid/P-01.xml, title: "Medium prep. and sterilisation", status: drafted,
+     generator: {script: scripts/draft_P-01.py, frame: b6d585f8}}
   - {id: P-02, file: pid/P-02.xml, title: "Process air, seed train and production fermenters", status: planned}
   - {id: P-03, file: pid/P-03.xml, title: "Mycelium filtration and acidification", status: planned}
   - {id: P-04, file: pid/P-04.xml, title: "Extraction and vacuum evaporation", status: planned}

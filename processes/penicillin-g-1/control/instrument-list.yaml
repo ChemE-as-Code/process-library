@@ -1,4 +1,57 @@
 # Instrument list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
 # Schema: `cheme schema instruments`; the fields: skill lists-sync.
+#
+# Every entry is drawn on a P&ID: the sheet is the source and this list follows it (skill
+# lists-sync). Set points are left out until `cheme datasheets fill` and the control narrative
+# have been written; the ones the drawing already carries are in its notes. Every signal on this
+# plant is electronic, so signal_type is not repeated on each entry.
+#
+# SensingLocation names the equipment or line each instrument measures on, by its list id.
+# cheme-as-code does not read the field (it takes the sensing location from the P&ID), so it
+# reports it as shared-list-unread; the field is kept because it is the only machine-readable
+# link from this list to the equipment and line lists for the tools that do read it, and the
+# finding is accepted in checks/checks.yaml.
 schema: pac/instrument-list/0.1
-instruments: []
+instruments:
+  # ======== P-01 medium preparation and sterilisation ========
+  - {id: li_1001, tag: LI-1001, sheet: P-01, service: T-101A glucose syrup level,
+     SensingLocation: eq_t101a}
+  - {id: li_1002, tag: LI-1002, sheet: P-01, service: T-101B glucose syrup level,
+     SensingLocation: eq_t101b}
+  - {id: li_1003, tag: LI-1003, sheet: P-01, service: T-102 soybean oil level,
+     SensingLocation: eq_t102}
+  - {id: li_1004, tag: LI-1004, sheet: P-01, service: T-103 phenylacetic acid solution level,
+     SensingLocation: eq_t103}
+  - {id: li_1005, tag: LI-1005, sheet: P-01, service: V-103 ammonium sulfate solution level,
+     SensingLocation: eq_v103}
+  - {id: wic_1006, tag: WIC-1006, sheet: P-01, SensingLocation: eq_v101,
+     service: "V-101 medium make-up by weight, drives FV-1005",
+     note: 'The batch is charged by weight, not by level: the recipe is a mass recipe and the
+       syrup density moves with temperature (D-022). Load cells on the V-101 skirt.'}
+  - {id: lic_1007, tag: LIC-1007, sheet: P-01, SensingLocation: eq_v101,
+     service: "V-101 level, makes up the batch with process water on LV-1007"}
+  - {id: fic_1012, tag: FIC-1012, sheet: P-01, SensingLocation: l_150md1012,
+     service: Steriliser feed rate on FV-1012,
+     note: 'The steriliser is a continuous unit fed from a batch tank: the holding time in the
+       tube is set by this flow and the tube volume, so it is the first thing the sterilisation
+       argument rests on.'}
+  - {id: pi_1013, tag: PI-1013, sheet: P-01, service: P-101A/B discharge pressure,
+     SensingLocation: l_150md1012}
+  - {id: tic_1020, tag: TIC-1020, sheet: P-01, SensingLocation: l_150sm1018,
+     service: "Sterile medium temperature out of E-102, on TV-1020 chilled water"}
+  - {id: tic_1021, tag: TIC-1021, sheet: P-01, SensingLocation: eq_x101,
+     service: "Holding tube temperature, on TV-1015 injected steam",
+     note: 'The sterilisation itself. TALL-1021 on the same element closes HV-1022 and opens
+       TV-1019 to drain (C&E I-01); TV-1015 fails closed.'}
+  - {id: lic_1018, tag: LIC-1018, sheet: P-01, service: V-102 sterile hold tank level,
+     SensingLocation: eq_v102}
+  - {id: pi_1019, tag: PI-1019, sheet: P-01, service: V-102 head space pressure,
+     SensingLocation: eq_v102}
+  - {id: pi_1024, tag: PI-1024, sheet: P-01, service: P-102A/B discharge pressure,
+     SensingLocation: l_100sm1024}
+  - {id: pi_1052, tag: PI-1052, sheet: P-01, service: T-104 ammonia bullet pressure,
+     SensingLocation: eq_t104,
+     note: 'The bullet holds liquid ammonia under its own vapour pressure; its relief and toxic
+       envelope are an open item (OI-9).'}
+  - {id: li_1053, tag: LI-1053, sheet: P-01, service: T-104 ammonia bullet level,
+     SensingLocation: eq_t104}
