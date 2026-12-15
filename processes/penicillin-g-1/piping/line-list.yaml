@@ -841,7 +841,8 @@ lines:
      NominalDiameterRepresentation: DN 50, sheet: P-04,
      service: "Recovered solvent from P-10 to the solvent suction header",
      from: {boundary: battery_limit, description: From P-10}, to: eq_p502a,
-     note: 'About 1103 kg/h recovered in C-701 on P-10, stream S25.'}
+     note: 'About 1103 kg/h recovered overhead in C-701 on P-10, stream S28, through the surge
+       tank T-701, which has no pump of its own: this header is P-502A/B''s suction (OI-28).'}
   - {id: l_50sv4010, LineNumber: 50-SV-4010, FluidCode: SV,
      NominalDiameterRepresentation: DN 50, sheet: P-04,
      service: "Solvent suction branch to P-502B",
@@ -1097,6 +1098,160 @@ lines:
      NominalDiameterRepresentation: DN 50, sheet: P-05,
      service: "Chilled water return from the D-601 condenser, 286 K",
      from: eq_d601, to: {boundary: battery_limit, description: To P-01}}
+
+  # ======== P-10: the solvent recovery columns ========
+  # Five digits, not four: every leading digit 1 to 9 belongs to a sheet already, and P-07 is up
+  # to 7906. P-10's lines are 100xx, utilities 100 9x (D-056).
+  # The methanol column C-702 runs FIRST and C-701 second, the opposite way round to their tags
+  # (D-056): methanol is the lightest thing in the mother liquor.
+  - {id: l_50ml10001, LineNumber: 50-ML-10001, FluidCode: ML,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "Mother liquor from P-05 to the methanol column",
+     from: {boundary: battery_limit, description: From P-05}, to: eq_c702,
+     note: '1427 kg/h (S26): 41 mol% methanol, 53 mol% butyl acetate, 3.8 mol% acetic acid and
+       the last 0.4 % of the penicillin (D-025).'}
+  - {id: l_150me10002, LineNumber: 150-ME-10002, FluidCode: ME,
+     NominalDiameterRepresentation: DN 150, sheet: P-10,
+     service: "C-702 overhead vapour to the condenser",
+     from: eq_c702, to: eq_e704,
+     note: 'About 720 kg/h of methanol vapour at an ASSUMED reflux ratio of 2; DN from an
+       ASSUMED 15 m/s (D-013, limit L-11).'}
+  - {id: l_50me10003, LineNumber: 50-ME-10003, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "E-704 condensate to the reflux drum", from: eq_e704, to: eq_v702}
+  - {id: l_50me10004, LineNumber: 50-ME-10004, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "V-702 to the P-702A suction", from: eq_v702, to: eq_p702a}
+  - {id: l_50me10005, LineNumber: 50-ME-10005, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "Suction branch to P-702B", from: l_50me10004, to: eq_p702b}
+  - {id: l_50me10006, LineNumber: 50-ME-10006, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "P-702B discharge, reflux to C-702 on LV-10003",
+     from: eq_p702b, to: eq_c702,
+     note: 'The drum level sets the reflux and not the distillate: at a reflux ratio of 2 the
+       reflux is the larger and steadier of the two (ASSUMED, D-013).'}
+  - {id: l_50me10007, LineNumber: 50-ME-10007, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "Discharge branch from P-702A", from: eq_p702a, to: l_50me10006}
+  - {id: l_50me10008, LineNumber: 50-ME-10008, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "Recovered methanol to the crystalliser on P-05, on FV-10005",
+     from: l_50me10006, to: {boundary: battery_limit, description: To P-05},
+     note: '241 kg/h (S30), 97 mol% methanol. It carries the antisolvent ratio FIC-5005 on P-05
+       controls, which is why it is the one product flow metered here.'}
+  - {id: l_100ml10009, LineNumber: 100-ML-10009, FluidCode: ML,
+     NominalDiameterRepresentation: DN 100, sheet: P-10,
+     service: "C-702 bottoms to the thermosiphon reboiler",
+     from: eq_c702, to: eq_e702,
+     note: 'TIC-10092 reads the bottoms temperature on this line: the column has no thermowell
+       of its own and this is the vessel''s own liquid.'}
+  - {id: l_150ml10010, LineNumber: 150-ML-10010, FluidCode: ML,
+     NominalDiameterRepresentation: DN 150, sheet: P-10,
+     service: "E-702 riser back to C-702", from: eq_e702, to: eq_c702,
+     note: 'Two-phase; the DN is ASSUMED and no thermosiphon circulation is calculated.'}
+  - {id: l_50ml10011, LineNumber: 50-ML-10011, FluidCode: ML,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "C-702 bottoms to the butyl acetate column, on LV-10001",
+     from: eq_c702, to: eq_c701,
+     note: 'The mother liquor less its methanol: butyl acetate, water, acetic acid and the
+       heavies. It is the one line that crosses this sheet, and both of its crossings are
+       accepted in checks/checks.yaml (D-056).'}
+  - {id: l_150sv10012, LineNumber: 150-SV-10012, FluidCode: SV,
+     NominalDiameterRepresentation: DN 150, sheet: P-10,
+     service: "C-701 overhead vapour to the condenser", from: eq_c701, to: eq_e703,
+     note: 'About 3300 kg/h of butyl acetate vapour at the ASSUMED reflux ratio of 2.'}
+  - {id: l_50sv10013, LineNumber: 50-SV-10013, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "E-703 condensate to the reflux drum", from: eq_e703, to: eq_v701,
+     note: 'Butyl acetate and water come over as a heteroazeotrope and a real design would
+       decant them in V-701. No water draw is drawn and the flowsheet carries none (limit
+       L-11).'}
+  - {id: l_50sv10014, LineNumber: 50-SV-10014, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "V-701 to the P-701A suction", from: eq_v701, to: eq_p701a}
+  - {id: l_50sv10015, LineNumber: 50-SV-10015, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "Suction branch to P-701B", from: l_50sv10014, to: eq_p701b}
+  - {id: l_50sv10016, LineNumber: 50-SV-10016, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "P-701B discharge, reflux to C-701 on LV-10004",
+     from: eq_p701b, to: eq_c701}
+  - {id: l_50sv10017, LineNumber: 50-SV-10017, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "Discharge branch from P-701A", from: eq_p701a, to: l_50sv10016}
+  - {id: l_50sv10018, LineNumber: 50-SV-10018, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "Recovered butyl acetate to the surge tank",
+     from: l_50sv10016, to: eq_t701,
+     note: '1103 kg/h (S28), 98 mol% butyl acetate.'}
+  - {id: l_50sv10019, LineNumber: 50-SV-10019, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "T-701 to the contactor solvent header on P-04",
+     from: eq_t701, to: {boundary: battery_limit, description: To P-04},
+     note: 'There is no pump on this sheet: P-502A/B on P-04 take their suction from T-701, two
+       sheets and about 80 m away (OI-28).'}
+  - {id: l_50vt10020, LineNumber: 50-VT-10020, FluidCode: VT,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "T-701 vent", from: eq_t701,
+     to: {boundary: atmosphere, description: Vent},
+     note: 'To atmosphere, as the other solvent tanks on this plant do; no vapour recovery and
+       no inert blanket (OI-23, OI-25, D-029).'}
+  - {id: l_150pu10021, LineNumber: 150-PU-10021, FluidCode: PU,
+     NominalDiameterRepresentation: DN 150, sheet: P-10,
+     service: "C-701 bottoms to the thermosiphon reboiler",
+     from: eq_c701, to: eq_e701,
+     note: 'TIC-10091 reads the bottoms temperature here, as TIC-10092 does on C-702.'}
+  - {id: l_200pu10022, LineNumber: 200-PU-10022, FluidCode: PU,
+     NominalDiameterRepresentation: DN 200, sheet: P-10,
+     service: "E-701 riser back to C-701", from: eq_e701, to: eq_c701}
+  - {id: l_25pu10023, LineNumber: 25-PU-10023, FluidCode: PU,
+     NominalDiameterRepresentation: DN 25, sheet: P-10,
+     service: "Heavies purge to effluent, on LV-10002",
+     from: eq_c701, to: {boundary: battery_limit, description: To effluent},
+     note: '83 kg/h (S29): 51 mol% acetic acid, 5.5 mol% potassium acetate, water, methanol and
+       2.7 mol% penicillin. It is the only way out of the solvent loop for the acetic acid the
+       metathesis makes, and the last penicillin on the plant leaves with it (D-028).'}
+
+  # ---- P-10 utilities. The two reboilers take about 1250 kW between them (Q7), the largest
+  # steam duty on the plant, and the condensers reject the same (Q8, D-013).
+  - {id: l_80ls10091, LineNumber: 80-LS-10091, FluidCode: LS,
+     NominalDiameterRepresentation: DN 80, sheet: P-10,
+     service: "LP steam to the E-702 reboiler, on TV-10092",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_e702}
+  - {id: l_25cd10092, LineNumber: 25-CD-10092, FluidCode: CD,
+     NominalDiameterRepresentation: DN 25, sheet: P-10,
+     service: "E-702 condensate to the condensate system",
+     from: eq_e702, to: {boundary: battery_limit, description: To P-01},
+     note: 'No trap is drawn (OI-24).'}
+  - {id: l_150ls10093, LineNumber: 150-LS-10093, FluidCode: LS,
+     NominalDiameterRepresentation: DN 150, sheet: P-10,
+     service: "LP steam to the E-701 reboiler, on TV-10091",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_e701,
+     note: 'The largest single steam line on the plant: about 1700 kg/h at an ASSUMED split of
+       Q7 between the two reboilers.'}
+  - {id: l_50cd10094, LineNumber: 50-CD-10094, FluidCode: CD,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "E-701 condensate to the condensate system",
+     from: eq_e701, to: {boundary: battery_limit, description: To P-01}}
+  - {id: l_80cws10095, LineNumber: 80-CWS-10095, FluidCode: CWS,
+     NominalDiameterRepresentation: DN 80, sheet: P-10,
+     service: "Cooling water to the E-704 condenser, 298 K",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_e704}
+  - {id: l_80cwr10096, LineNumber: 80-CWR-10096, FluidCode: CWR,
+     NominalDiameterRepresentation: DN 80, sheet: P-10,
+     service: "Cooling water return from E-704, 308 K",
+     from: eq_e704, to: {boundary: battery_limit, description: To P-01}}
+  - {id: l_150cws10097, LineNumber: 150-CWS-10097, FluidCode: CWS,
+     NominalDiameterRepresentation: DN 150, sheet: P-10,
+     service: "Cooling water to the E-703 condenser, 298 K",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_e703,
+     note: 'About 86 t/h on an ASSUMED 10 K rise; the cooling water, not the chilled water
+       (D-040).'}
+  - {id: l_150cwr10098, LineNumber: 150-CWR-10098, FluidCode: CWR,
+     NominalDiameterRepresentation: DN 150, sheet: P-10,
+     service: "Cooling water return from E-703, 308 K",
+     from: eq_e703, to: {boundary: battery_limit, description: To P-01}}
 
   # ======== P-06: the two cleaning solutions and their loops ========
   # The caustic and the acid never share a line, a tank, a vent or a bund. The only place on the

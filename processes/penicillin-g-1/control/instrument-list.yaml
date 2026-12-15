@@ -263,6 +263,54 @@ instruments:
        below the 313 to 323 K of SRC-8, because it is heat labile (D-012). Fails closed, so a
        lost signal takes the steam away and the batch only dries more slowly.'}
 
+  # ======== P-10: solvent recovery ========
+  # Two columns, one temperature loop each and no composition measurement anywhere: there is no
+  # analyser on this sheet and none is proposed, because nothing here is calculated from
+  # thermodynamics in the first place (limit L-1, D-056).
+  - {id: tic_10091, tag: TIC-10091, sheet: P-10, SensingLocation: l_150pu10021,
+     service: "C-701 bottoms temperature, on TV-10091 (fails closed)",
+     note: 'Read on the line down to E-701, which is the column''s own liquid and leaves the
+       crowded bottom head alone. The set point is ASSUMED: no stage count and no temperature
+       profile is calculated (limit L-1, limit L-11). Fails closed, like every loop on the
+       plant but TIC-5091.'}
+  - {id: tic_10092, tag: TIC-10092, sheet: P-10, SensingLocation: l_100ml10009,
+     service: "C-702 bottoms temperature, on TV-10092 (fails closed)",
+     note: 'As TIC-10091, for the methanol column.'}
+  - {id: lic_10001, tag: LIC-10001, sheet: P-10, SensingLocation: eq_c702,
+     service: "C-702 bottoms level, on LV-10001 (fails closed)",
+     note: 'The bottoms level sets the draw to C-701. Fails closed: a lost signal holds the
+       column''s inventory where it is rather than pushing it into the next column.'}
+  - {id: lic_10002, tag: LIC-10002, sheet: P-10, SensingLocation: eq_c701,
+     service: "C-701 bottoms level, on LV-10002 (fails closed)",
+     note: 'The same loop on the second column, and here the draw is the purge itself: this is
+       the valve that decides how much acetic acid stays in the loop (D-028).'}
+  - {id: lic_10003, tag: LIC-10003, sheet: P-10, SensingLocation: eq_v702,
+     service: "V-702 reflux drum level, on LV-10003 (fails closed)",
+     note: 'The drum level sets the REFLUX, not the distillate: at the ASSUMED reflux ratio of
+       2 the reflux is the larger and steadier flow (D-013). The distillate is then the one
+       that is metered, on FIC-10005.'}
+  - {id: lic_10004, tag: LIC-10004, sheet: P-10, SensingLocation: eq_v701,
+     service: "V-701 reflux drum level, on LV-10004 (fails closed)",
+     note: 'As LIC-10003. The butyl acetate distillate is not metered: it runs into T-701,
+       which is the surge the loop is built around.'}
+  - {id: fic_10005, tag: FIC-10005, sheet: P-10, SensingLocation: l_50me10008,
+     service: "Recovered methanol to P-05, on FV-10005 (fails closed)",
+     note: 'The one product flow worth controlling here: it is the antisolvent the crystalliser
+       on P-05 meters against (FIC-5005), and 95 % of the methanol in the plant passes through
+       it. Fails closed, as every methanol valve on this plant does (D-029, D-030).'}
+  - {id: li_10006, tag: LI-10006, sheet: P-10, SensingLocation: eq_t701,
+     service: "T-701 recovered solvent level, indication",
+     note: '15 m3, about 12 h of the circulation. Indication only, and it is the operator''s
+       only warning that the columns and the contactors have drifted apart (OI-28).'}
+  - {id: pi_10007, tag: PI-10007, sheet: P-10, SensingLocation: l_150sv10012,
+     service: "C-701 overhead pressure, indication",
+     note: 'Indication only. Both columns are drawn running at atmospheric pressure with no
+       pressure control; C-701 and its drum are rated for full vacuum so the bottoms can be
+       kept cool if the acetic acid proves too hot to hold, which is not drawn (OI-29).'}
+  - {id: pi_10008, tag: PI-10008, sheet: P-10, SensingLocation: l_150me10002,
+     service: "C-702 overhead pressure, indication",
+     note: 'As PI-10007.'}
+
   # ======== P-06: clean-in-place ========
   - {id: li_6001, tag: LI-6001, sheet: P-06, SensingLocation: eq_t105,
      service: "T-105 caustic level, indication",

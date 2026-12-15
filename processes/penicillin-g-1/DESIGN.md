@@ -640,6 +640,49 @@ the sheet asserts about the cleaning itself, all of it ASSUMED and none of it si
   100-EF-6008. How often a charge is dumped is not decided here, which leaves the effluent load from
   this sheet open (D-028).
 
+**D-056 The methanol column runs first, although its tag reads second.** The two recovery columns
+were listed as C-701 "n-butyl acetate recovery" and C-702 "methanol recovery" before either was
+drawn, and the equipment list said C-701 took the mother liquor. Drawing the sheet showed that
+cannot be: methanol boils at 338 K, below the butyl acetate (399 K), below water and below acetic
+acid, so it is what leaves a column first whatever the tag on the shell says. The order on P-10 is
+therefore the mother liquor into **C-702**, methanol overhead back to the crystalliser, its bottoms
+into **C-701**, butyl acetate overhead back to the contactors, and the heavies out of C-701's
+bottom as the purge. The flowsheet's own purge composition is the evidence: S29 is 51 mol% acetic
+acid, 5.5 mol% potassium acetate and 2.7 mol% penicillin — a heavies bottom, which can only be the
+*last* column's, not a methanol column's. The two equipment-list notes that said otherwise were
+corrected with this commit; the tags were not, because renumbering an item on five other files to
+make a drawing read left to right is the wrong trade.
+
+The rest of the sheet:
+
+- **Five-digit line numbers.** Every sheet takes its numbers from its own leading digit — P-05 is
+  5xxx, P-07 reaches 7906 — and P-10 has no digit left. Its lines are 100xx and its utilities
+  100 9x. It is the only sheet on the plant with five-digit numbers, and the alternative, squeezing
+  it into a digit another sheet already uses, would be worse.
+- **One line crosses, twice, and it is the only one.** 50-ML-10011 carries C-702's bottoms across
+  the sheet to C-701's feed nozzle. It crosses the methanol product dropping to the bottom edge,
+  and the riser of C-701's own reboiler. Both are accepted in `checks/checks.yaml` with the
+  geometry that forces them. One crossing of the pair was removed by moving C-701's feed nozzle
+  *below* its riser return — the two columns' feed nozzles are at different heights for that
+  reason alone, which is the kind of thing only drawing the sheet finds.
+- **Neither column has a thermowell.** Both bottoms temperatures are read on the line down to the
+  reboiler. It is the vessel's own liquid, it is where a thermosiphon's temperature actually means
+  something, and it leaves the bottom head — already carrying the reboiler's draw, the bottoms
+  product and the level — alone.
+- **The drum level sets the reflux, not the distillate.** At the ASSUMED reflux ratio of 2 the
+  reflux is the larger and steadier of the two flows, so it is the one the level rides on; the
+  methanol distillate is then metered on FIC-10005, which is what P-05's antisolvent ratio depends
+  on. The butyl acetate distillate is metered nowhere: it runs into T-701, which is the surge the
+  whole loop is built around.
+- **Nothing on this sheet is calculated.** 20 and 18 theoretical stages, the reflux ratio, the
+  recoveries, every temperature, every diameter and every DN are ASSUMED (D-013, limits L-1 and
+  L-11). The sheet is drawn so a reviewer can see what the two columns do, not what they cost.
+- **V-701 is drawn as a plain reflux drum**, although butyl acetate and water come over as a
+  heteroazeotrope and a real design would decant the aqueous layer there. The flowsheet carries no
+  water draw either, so drawing a decanter would have invented a stream (limit L-11).
+- **Two gaps, both written down rather than drawn away:** T-701 has no transfer pump (OI-28) and
+  neither column has pressure control (OI-29).
+
 ---
 
 ## 5. Limits — what this design does **not** establish
@@ -908,3 +951,17 @@ with the source recorded.
   wherever the control lags, and the salt is heat labile. A tempered-water or hot-water skid is
   the usual answer for a product this sensitive. It closes with a heating-medium decision for
   S-601, which is a datasheet and a utility change, not a drafting one.
+- **OI-28 (before the basic-stage sign-off): T-701 has no transfer pump.** 1103 kg/h of recovered
+  butyl acetate leaves the surge tank on P-10 and arrives on P-04 as part of P-502A/B's suction
+  header, about 80 m and two sheets away, on nothing but T-701's static head. A suction line that
+  long, carrying a solvent that flashes at 399 K but sits in a tank that may be warm, is how a
+  pump loses its NPSH. It closes with either a transfer pump on P-10 — a new equipment item, a new
+  datasheet and a line on this sheet — or a layout and an NPSH calculation that show the head is
+  there. It is the same question OI-22 asks of V-601 and should be answered with it.
+- **OI-29 (before the basic-stage sign-off): neither recovery column has pressure control.** P-10
+  draws C-701 and C-702 running at atmospheric pressure with PI-10007 and PI-10008 indicating only.
+  The equipment list rates C-701, V-701 and their lines for full vacuum because its bottoms carry
+  acetic acid and the penicillin residues, and keeping them cool may need the column run under
+  vacuum — but no vacuum source, no pressure controller and no hot-vapour bypass is drawn, so as
+  the sheet stands the option is a rating and not a design. It closes with the column pressures
+  fixed in the design basis and the control added, or with the full-vacuum rating withdrawn.
