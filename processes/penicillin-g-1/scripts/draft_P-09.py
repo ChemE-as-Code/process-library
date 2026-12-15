@@ -31,6 +31,7 @@ from chemeascode.domains.piping.authoring import (
     Sheet,
     blind_flange,
     instrument,
+    label,
     note,
     offpage,
     tee,
@@ -217,13 +218,24 @@ instrument(sheet, "PDI-9001", at=(185, 60), sensing=f201a["P1"], sensing_points=
 instrument(sheet, "PDI-9002", at=(255, 60), sensing=f201b["P1"], sensing_points=[(255, 82)])
 # An instrument on a line needs the line as well as the point: `sensing_at` on its own places
 # the bubble and draws no measuring line at all, and nothing reports the missing connection.
-# Left of the steam drop, not on it: a bubble at (130, 52) sits on HV-9006's symbol, which the
-# drawing checks do not catch because both are symbols.
-instrument(sheet, "PI-9003", at=(122, 56), sensing=vt_out, sensing_at=(122, Y_VTO))
+# PI-9003 taps the header downstream of both filters, where it reads what actually leaves, and
+# where neither the bubble nor the measuring line is in the way of the filters' valve tags.
+instrument(sheet, "PI-9003", at=(270, 52), sensing=vt_out, sensing_at=(270, Y_VTO))
 instrument(sheet, "TI-9004", at=(100, 158), sensing=vt_in, sensing_at=(100, Y_VTI))
 instrument(sheet, "LI-9005", at=(285, 192), sensing=v203["L1"])
 instrument(sheet, "FIC-9006", at=(320, 212), sensing=hb_out, sensing_at=(290, 228),
            sensing_points=[(290, 212)], signal_to="FV9014", fail_action="FC")
+
+# ---------------------------------------------------------------- valve tags
+# `valve()` attaches no label of its own, so a tag has to be asked for (OI-19). Each sits on the
+# free side of its own drop, clear of the header above and below it.
+for valve_id, at in [("HV9006", (125, 44)), ("HV9004", (168, 48)),
+                     ("HV9007", (195, 44)), ("HV9005", (238, 48)),
+                     ("HV9002", (168, 114)), ("HV9003", (238, 114)),
+                     ("ST9008", (157, 152)), ("ST9009", (227, 152)),
+                     ("FV9014", (320, 236))]:
+    # A valve's tag is its PipingComponentNumber; TagName belongs to equipment.
+    label(sheet, valve_id, "PipingComponentNumber", at=at)
 
 # ---------------------------------------------------------------- notes
 note(sheet, "1. F-201A/B are 100 % each: one is steamed and integrity tested while the other "

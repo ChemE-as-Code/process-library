@@ -443,6 +443,33 @@ and the filtered off-gas leave the top of a filter housing, and both their heade
 so one must cross the other whichever order the bands are in. Putting the steam header below the
 outlet header moves the crossings onto the outlet risers and does not remove them.
 
+**D-049 Every drawn sheet prints its valve tags.** P-01, P-02, P-07, P-08 and P-09 were all drawn
+without one visible valve tag. The tags were in the model from the start — `cheme show HV-9006`
+finds the valve, `cheme validate` reconciles it against the lists and the 3D model carries it —
+but nothing printed them, because the authoring API's `valve()` builder attaches no label and no
+script asked for one. That is not a cosmetic gap: a P&ID whose valves cannot be named is not an
+operating document, because an operator cannot be told to shut HV-9006 from it. All five sheets
+print them now, 114 tags in total, added in one change rather than sheet by sheet: one sheet with
+valve tags among four without is worse than five without, because it teaches a reader that an
+untagged valve has no tag.
+
+- **The attribute is `PipingComponentNumber`, not `TagName`.** `TagName` belongs to equipment;
+  asking for it on a `GlobeValve` fails `cheme validate` with `label-stale`. The one safety valve
+  drawn so far, PSV-2028, is a `SpringLoadedGlobeSafetyValve` and carries `PositionNumber`
+  instead. The builder is `label(sheet, id, attribute, at=...)`, and it must be called *after*
+  the `line()` that creates the valve, or the object does not exist yet.
+- **Each sheet keeps one tag position per valve class per column**, so a reader finds the tag in
+  the same place on every drop and the typical sheets stay typical: the loops that draw P-07's
+  six vessels and P-08's nine trains place their tags from the same offsets as their valves.
+- **The drawing stayed as clean as it was.** P-02, P-07 and P-08 come back at their exact previous
+  finding counts (8, 91, 57). P-01 gains three `line-through-label`, all of them a tag crossed by
+  the line its own valve sits on, which its existing `line-through-label:*` accept already covers;
+  the accept's reason now names the valve tags and the two legibility cases checked in crops
+  (NRV-1003A, NRV-1022B).
+- **Two valves moved rather than their tags.** HV-8107 and HV-8108 on P-08 sit on short drops with
+  no clear band beside them; both were moved along their own lines instead of hanging their tags
+  somewhere a reader would mis-attribute them.
+
 ---
 
 ## 5. Limits — what this design does **not** establish
@@ -654,11 +681,4 @@ with the source recorded.
   closes with one commit that recreates every empty frame and one that rebuilds the generated
   sheets from it, and it should be done after P-03 to P-06 are drawn so the frames are recreated
   once rather than twice.
-- **OI-19 (before the basic-stage sign-off): print the valve tags.** No sheet drawn so far shows
-  a valve tag. The tags are in the model — `cheme show HV-9006` finds it, `cheme validate`
-  reconciles it and the 3D model carries it — but the drawing does not print them, because the
-  authoring API's `valve()` builder attaches no label and nothing asked for one. A P&ID whose
-  valves cannot be named is not an operating document: an operator cannot be told to shut
-  HV-9006. The builder `label(sheet, id, "TagName", at=...)` prints one, so this is drafting
-  work, not a tool limit; it is listed here rather than fixed in P-09 alone because one sheet
-  with valve tags among five without is worse than five without.
+- **OI-19: print the valve tags. Closed by D-049.**

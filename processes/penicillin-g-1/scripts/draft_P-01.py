@@ -34,6 +34,7 @@ from chemeascode.domains.piping.authoring import (
     Nozzle,
     Sheet,
     instrument,
+    label,
     note,
     offpage,
     tee,
@@ -321,6 +322,29 @@ instrument(sheet, "LIC-1018", at=(398, 124), sensing=v102["L1"], sensing_points=
 instrument(sheet, "PI-1024", at=(400, 196), sensing=sm_out, sensing_at=(400, 152))
 instrument(sheet, "PI-1052", at=(40, 182), sensing=t104["P1"], sensing_points=[(40, 195)])
 instrument(sheet, "LI-1053", at=(84, 182), sensing=t104["L1"], sensing_points=[(84, 195)])
+
+# ---------------------------------------------------------------- valve tags
+# `valve()` attaches no label of its own, so a tag has to be asked for (OI-19). A valve's tag is
+# its PipingComponentNumber; TagName belongs to equipment. The default place is above the valve
+# for one on a horizontal line and to its right for one on a vertical; where that lands on a
+# line number, a bubble or a symbol, the tag goes to the other side, and the spared pumps'
+# check valves keep one place between them.
+for valve_id, at in [
+        ("HV1001", (52, Y_MAN - 6)), ("HV1003", (96, Y_MAN - 6)),
+        ("HV1002", (60, 138)), ("HV1004", (143, 118)),
+        ("NR1003B", (166, 176)), ("FV1005", (188, 124)), ("NR1003A", (112, 150)),
+        ("LV1007", (236, 68)), ("HV1008", (134, 78)),
+        ("HV1010", (218, 130)), ("HV1011", (230, 190)),
+        ("NR1011B", (264, 174)), ("FV1012", (252, 120)), ("NR1011A", (214, 150)),
+        ("HV1015", (282, 54)), ("TV1015", (310, 58)),
+        ("TV1019", (340, 212)), ("TV1020", (312, 118)),
+        ("HV1022", (384, 132)), ("HV1023", (356, 186)),
+        ("NR1022B", (398, 178)), ("NR1022A", (358, 152)),
+        ("HV1030", (90, 116)), ("HV1031", (144, 122)),
+        # The ammonia line runs the width of the sheet at y = 210 and the oil drop crosses it
+        # at x = 104, so both tags go above the line, between the two.
+        ("HV1032", (88, 196)), ("NR1032", (95, 202))]:
+    label(sheet, valve_id, "PipingComponentNumber", at=at)
 
 # ---------------------------------------------------------------- notes
 note(sheet, "1. Sterile boundary: from the hot side of E-101 onwards every connection is a "

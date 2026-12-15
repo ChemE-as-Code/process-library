@@ -37,6 +37,7 @@ from chemeascode.domains.piping.authoring import (
     Sheet,
     blind_flange,
     instrument,
+    label,
     note,
     offpage,
     tee,
@@ -173,7 +174,9 @@ t_dc = tee("DISCH_K201C", at=(180, Y_DISCH), branch="up", branch_dn=500)
 t_bo = tee("BLOWOFF", at=(88, Y_DISCH), branch="up", branch_dn=400)
 t_psv = tee("PSV_2028", at=(218, Y_DISCH), branch="up", branch_dn=200)
 
-disch = line(sheet, "700-AR-2006", dn=700, fluid="AR", route=[
+# The header's own number goes below it: the band above is where the check valves' tags sit,
+# and three identical trains want their tags in one place.
+disch = line(sheet, "700-AR-2006", dn=700, fluid="AR", label_at=(175, 158), route=[
     blind_flange("DISCH_END", at=(56, Y_DISCH), dn=700),
     t_da, t_bo, t_db, t_dc, t_psv, e202["N1"]])
 line(sheet, "500-AR-2007", dn=500, fluid="AR", route=[
@@ -254,6 +257,25 @@ instrument(sheet, "PDI-2006", at=(340, 130), sensing=f202a["D1"])
 instrument(sheet, "PDI-2007", at=(394, 130), sensing=f202b["D1"])
 instrument(sheet, "FI-2008", at=(380, 206), sensing=sa_out, sensing_at=(380, Y_SA))
 instrument(sheet, "PI-2009", at=(398, 206), sensing=sa_out, sensing_at=(398, Y_SA))
+
+# ---------------------------------------------------------------- valve tags
+# `valve()` attaches no label of its own, so a tag has to be asked for (OI-19). The default
+# place is 12 mm to the right of the valve and 4 mm above it; where that lands on a line
+# number, a bubble or the frame, the tag goes to the other side.
+for valve_id, at in [("HV2021", (82, 80)), ("HV2022", (137, 80)), ("HV2023", (192, 80)),
+                     # The three check valves below their own symbol, not beside it: the
+                     # blow-off header to HV-2027 runs through the band to the right of them.
+                     ("NR2024", (58, 141)), ("NR2025", (113, 141)), ("NR2026", (168, 141)),
+                     ("HV2027", (100, 140)), ("SIL2027", (100, 124)),
+                     ("TV2004", (252, 56)),
+                     ("HV2029", (332, 92)), ("HV2030", (382, 92)),
+                     ("HV2031", (308, 56)), ("HV2032", (378, 56)),
+                     # Left of the drain, clear of LSH-2005's bubble and measuring line.
+                     ("HV2033", (278, 182)), ("ST2034", (312, Y_DRAIN - 8))]:
+    # A valve's tag is its PipingComponentNumber; TagName belongs to equipment.
+    label(sheet, valve_id, "PipingComponentNumber", at=at)
+# A safety valve carries its tag in PositionNumber, not PipingComponentNumber.
+label(sheet, "PSV2028", "PositionNumber", at=(230, 132))
 
 # ---------------------------------------------------------------- notes
 note(sheet, "1. K-201A/B/C are packaged machines. Their stages, intercoolers, lube and seal "

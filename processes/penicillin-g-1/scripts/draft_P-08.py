@@ -31,6 +31,7 @@ from chemeascode.domains.piping.authoring import (
     Sheet,
     blind_flange,
     instrument,
+    label,
     note,
     offpage,
     tee,
@@ -190,6 +191,19 @@ for n, (train, x) in enumerate(zip(TRAINS, XS), start=1):
     line(sheet, f"{DN_HB}-HB-{tag}5", dn=DN_HB, fluid="HB", labels=False,
          route=[v["N9"], valve(f"HV{tag}5", "BallValve", at=(x, 164), tag=f"HV-{tag}5"),
                 t_hb[train].branch])
+    # `valve()` attaches no label of its own, so every valve is given its tag here (OI-19); a
+    # valve's tag is its PipingComponentNumber, TagName belongs to equipment. Each column keeps
+    # the same four places. R-201A is the exception: its top carries four risers instead of
+    # two, so its off-gas valve's tag goes right of the chilled water return riser.
+    label(sheet, f"PV{tag}1", "PipingComponentNumber",
+          at=(93, 90) if train == "A" else (x - 11, 94))
+    label(sheet, f"HV{tag}5", "PipingComponentNumber",
+          at=(93, 160) if train == "A" else (x + 17, 160))
+    label(sheet, f"FV{tag}3", "PipingComponentNumber", at=(x - 18, 178))
+    # R-201A's jacket valve tag goes left of TIC-8101's measuring line, which runs down the
+    # band the other eight use.
+    label(sheet, f"TV{tag}4", "PipingComponentNumber",
+          at=(93, 192) if train == "A" else (x + 18, 192))
 
 # ---------------------------------------------------------------- R-201A's charge manifold
 a = vessels["A"]
@@ -202,9 +216,12 @@ line(sheet, "100-SM-8106", dn=100, fluid="SM", labels=False, route=[
     t_sm.branch, valve("HV8106", "BallValve", at=(X_CHG, 56), tag="HV-8106"),
     t_dose_ol, t_dose_pa, t_dose_nh, a["N2"]])
 line(sheet, "150-SB-8107", dn=150, fluid="SB", labels=False, route=[
-    t_sb.branch, valve("HV8107", "BallValve", at=(X_SEED, 108), tag="HV-8107"), a["N6"]])
+    # The seed block sits high on its drop, above the three dosing tees: level with the vessel
+    # top it has LSH-8106's bubble on one side and the off-gas riser on the other, and its tag
+    # would have nowhere legible to go (OI-19).
+    t_sb.branch, valve("HV8107", "BallValve", at=(X_SEED, 68), tag="HV-8107"), a["N6"]])
 line(sheet, "50-OL-8108", dn=50, fluid="OL", labels=False, route=[
-    t_ol.branch, (X_OL, 72), valve("HV8108", "BallValve", at=(52, 72), tag="HV-8108"),
+    t_ol.branch, (X_OL, 72), valve("HV8108", "BallValve", at=(44, 72), tag="HV-8108"),
     t_dose_ol.branch])
 line(sheet, "25-PA-8109", dn=25, fluid="PA", labels=False, route=[
     t_pa.branch, (X_PA, 84), valve("AV8109", "GlobeValve", at=(36, 84), tag="AV-8109"),
@@ -212,6 +229,12 @@ line(sheet, "25-PA-8109", dn=25, fluid="PA", labels=False, route=[
 line(sheet, "50-NH-8110", dn=50, fluid="NH", labels=False, route=[
     t_nh.branch, (X_NH, 96), valve("AV8110", "GlobeValve", at=(44, 96), tag="AV-8110"),
     t_dose_nh.branch])
+# The manifold's own five tags. This corner is the tightest on the plant -- five valves inside
+# 45 by 50 mm, cut by three dosing drops, three dosing runs and two headers -- so each tag sits
+# in the band between two of them, and no tag is nearer another valve than its own.
+for valve_id, at in [("HV8106", (54, 54)), ("HV8107", (60, 68)), ("HV8108", (56, 80)),
+                     ("AV8109", (40, 79)), ("AV8110", (56, 92))]:
+    label(sheet, valve_id, "PipingComponentNumber", at=at)
 
 # ---------------------------------------------------------------- R-201A's instruments
 # Eight loops on one fermenter, typical of all nine (D-047). Temperature, pressure and dissolved
@@ -223,7 +246,9 @@ instrument(sheet, "PIC-8102", at=(104, 96), sensing=a["P1"], sensing_points=[(10
            signal_to="PV8101", fail_action="FO")
 instrument(sheet, "AIC-8103", at=(44, 112), sensing=a["A1"], sensing_points=[(44, 131.43)],
            signal_to="AV8110", fail_action="FC")
-instrument(sheet, "AIC-8104", at=(112, 172), sensing=a["A2"], sensing_points=[(112, 138.58)],
+# Close under the vessel row rather than down by the air header: a bubble at (112, 172) puts a
+# 34 mm measuring line through the band the air and harvest valve tags of R-201B stand in.
+instrument(sheet, "AIC-8104", at=(112, 152), sensing=a["A2"], sensing_points=[(112, 138.58)],
            signal_to="FV8103", fail_action="FO")
 instrument(sheet, "AIC-8105", at=(36, 142), sensing=a["A3"], sensing_points=[(36, 138.58)],
            signal_to="AV8109", fail_action="FC")

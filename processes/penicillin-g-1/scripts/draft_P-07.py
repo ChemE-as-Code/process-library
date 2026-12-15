@@ -35,6 +35,7 @@ from chemeascode.domains.piping.authoring import (
     Sheet,
     blind_flange,
     instrument,
+    label,
     note,
     offpage,
     tee,
@@ -179,12 +180,18 @@ for stage, train, x in COLUMNS:
     tag = f"{700 + n * 10}"
     line(sheet, f"{dn_a}-VT-{tag}1", dn=dn_a, fluid="VT", labels=False,
          route=[v["N1"], t_exh[key].branch])
+    # `valve()` attaches no label of its own, so every valve on this sheet is given its tag
+    # here (OI-19). A valve's tag is its PipingComponentNumber; TagName belongs to equipment.
+    # Each column keeps the same three places: the medium block's tag left of its drop above
+    # the vessel, the air block's left of its riser and the jacket valve's right of its own,
+    # both in the band between the vessel bottoms and the sterile air header.
     medium = [t_sm[key].branch,
               valve(f"HV{tag}2", "BallValve", at=(x - w * 0.6, 80), tag=f"HV-{tag}2")]
     if key in t_inoc:
         medium.append(t_inoc[key])
     line(sheet, f"{dn_m}-SM-{tag}2", dn=dn_m, fluid="SM", labels=False,
          route=[*medium, v["N2"]])
+    label(sheet, f"HV{tag}2", "PipingComponentNumber", at=(x - w * 0.6 - 13, 76))
     line(sheet, f"{dn_a}-SA-{tag}3", dn=dn_a, fluid="SA", labels=False,
          route=[t_sa[key].branch,
                 valve(f"HV{tag}3", "BallValve", at=(x - w * 0.5, 188), tag=f"HV-{tag}3"),
@@ -193,6 +200,8 @@ for stage, train, x in COLUMNS:
          route=[t_chs[key].branch,
                 valve(f"TV{tag}4", "GlobeValve", at=(x + w * 0.3, 190), tag=f"TV-{tag}4"),
                 v["N5"]])
+    label(sheet, f"HV{tag}3", "PipingComponentNumber", at=(x - w * 0.5 - 13, 184))
+    label(sheet, f"TV{tag}4", "PipingComponentNumber", at=(x + w * 0.3 + 13, 184))
     line(sheet, f"{dn_j}-CHR-{tag}5", dn=dn_j, fluid="CHR", labels=False,
          route=[v["N4"], t_chr[key].branch])
 
@@ -200,11 +209,14 @@ for stage, train, x in COLUMNS:
 # Each transfer leaves a vessel low on its right, drops into the band between the row and the
 # bottom headers, runs across and climbs into the next stage on its left. The bands are kept
 # apart so that two transfers never share a leg.
-TRANSFERS = [((0, "A"), (1, "A"), 100, 170, 160),
-             ((0, "B"), (1, "B"), 148, 156, 220),
-             ((1, "A"), (2, "A"), 212, 176, 286),
-             ((1, "B"), (2, "B"), 272, 162, 346)]
-for (src, dst, x_down, y_band, x_up) in TRANSFERS:
+# The last field is where the transfer valve's tag goes (OI-19). Three of them sit left of the
+# riser, level with the vessel they feed; HV-8006's band there is 9 mm wide, between V-213A and
+# TIC-7507's measuring line, so its tag goes to the right of its riser instead.
+TRANSFERS = [((0, "A"), (1, "A"), 100, 170, 160, (151, 119.8)),
+             ((0, "B"), (1, "B"), 148, 156, 220, (211, 119.8)),
+             ((1, "A"), (2, "A"), 212, 176, 286, (277, 115.6)),
+             ((1, "B"), (2, "B"), 272, 162, 346, (353, 116))]
+for (src, dst, x_down, y_band, x_up, lab) in TRANSFERS:
     s_stage, s_train = src
     d_stage, d_train = dst
     stem, scale, _, _, _, dn_t = STAGES[s_stage]
@@ -217,6 +229,7 @@ for (src, dst, x_down, y_band, x_up) in TRANSFERS:
         src_v["N9"], (x_down, Y_ROW + HH * scale * 0.5), (x_down, y_band), (x_up, y_band),
         valve(f"HV{tag}6", "BallValve", at=(x_up, Y_ROW - d_h + 20), tag=f"HV-{tag}6"),
         (x_up, 90), t_inoc[dst].branch])
+    label(sheet, f"HV{tag}6", "PipingComponentNumber", at=lab)
 
 # The two third-stage vessels hand their seed to the production fermenters on P-08.
 y_out_a = Y_ROW + HH * STAGES[2][1] * 0.5
