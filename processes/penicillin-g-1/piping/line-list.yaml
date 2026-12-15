@@ -790,3 +790,157 @@ lines:
      NominalDiameterRepresentation: DN 100, sheet: P-03,
      service: "Chilled water return from E-401, 286 K",
      from: eq_e401, to: {boundary: battery_limit, description: To P-01}}
+
+  # ======== P-04: the acidified filtrate through the two contactors ========
+  # The aqueous runs left to right through X-501A and X-501B and leaves as raffinate; the
+  # solvent runs the other way. Countercurrent is why the two bands point in opposite
+  # directions on the sheet (D-051).
+  - {id: l_80af4001, LineNumber: 80-AF-4001, FluidCode: AF,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "Acidified filtrate from P-03 to the extraction feed suction header",
+     from: {boundary: battery_limit, description: From P-03}, to: eq_p501b,
+     note: '8929 kg/h at 277 K, stream S16. One suction header serves both pumps.'}
+  - {id: l_80af4002, LineNumber: 80-AF-4002, FluidCode: AF,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "Extraction feed suction branch to P-501A",
+     from: l_80af4001, to: eq_p501a}
+  - {id: l_80af4003, LineNumber: 80-AF-4003, FluidCode: AF,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "P-501A discharge through FV-4003 to X-501A",
+     from: eq_p501a, to: eq_x501a,
+     note: 'FIC-4003 sets the aqueous side of the 4:1 broth to solvent ratio with FIC-4012
+       (D-011). The residence time between the acidification on P-03 and this nozzle is a
+       yield variable (D-024, L-10).'}
+  - {id: l_80af4004, LineNumber: 80-AF-4004, FluidCode: AF,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "P-501B discharge to the extraction feed discharge header",
+     from: eq_p501b, to: l_80af4003}
+  - {id: l_80ra4005, LineNumber: 80-RA-4005, FluidCode: RA,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "Partly extracted aqueous from X-501A to X-501B",
+     from: eq_x501a, to: eq_x501b}
+  - {id: l_80ra4006, LineNumber: 80-RA-4006, FluidCode: RA,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "Raffinate from X-501B to biological treatment",
+     from: eq_x501b, to: {boundary: battery_limit, description: To effluent},
+     note: 'Carries the 5 % of the penicillin that is not extracted and about 0.5 % of the
+       solvent. The solvent load is a load the effluent plant must be told about (D-028).'}
+  - {id: l_50sv4007, LineNumber: 50-SV-4007, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "Partly loaded solvent from X-501B to X-501A",
+     from: eq_x501b, to: eq_x501a}
+  - {id: l_50ex4008, LineNumber: 50-EX-4008, FluidCode: EX,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "Loaded extract from X-501A to the evaporator E-601",
+     from: eq_x501a, to: eq_e601,
+     note: 'About 1143 kg/h carrying 95 % of the penicillin, ASSUMED within the sourced
+       evidence (D-011). 25-KA-4023 joins it before the evaporator.'}
+
+  # ======== P-04: the solvent supply, make-up and storage ========
+  - {id: l_50sv4009, LineNumber: 50-SV-4009, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "Recovered solvent from P-05 to the solvent suction header",
+     from: {boundary: battery_limit, description: From P-05}, to: eq_p502a,
+     note: 'About 1103 kg/h recovered on P-05, stream S25.'}
+  - {id: l_50sv4010, LineNumber: 50-SV-4010, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "Solvent suction branch to P-502B",
+     from: l_50sv4009, to: eq_p502b}
+  - {id: l_25sv4011, LineNumber: 25-SV-4011, FluidCode: SV,
+     NominalDiameterRepresentation: DN 25, sheet: P-04,
+     service: "n-Butyl acetate make-up from T-501 to the solvent suction header",
+     from: eq_t501, to: l_50sv4009,
+     note: 'About 40 kg/h, stream S18: the solvent lost to the raffinate and the condensate.'}
+  - {id: l_50sv4012, LineNumber: 50-SV-4012, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "P-502B discharge through FV-4012 to X-501B",
+     from: eq_p502b, to: eq_x501b,
+     note: 'FIC-4012 sets the solvent side of the 4:1 ratio (D-011). This line crosses the
+       raffinate band on the sheet because the solvent enters the contactor below the
+       aqueous: an accepted crossing (D-051).'}
+  - {id: l_50sv4013, LineNumber: 50-SV-4013, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "P-502A discharge to the solvent discharge header",
+     from: eq_p502a, to: l_50sv4012}
+  - {id: l_50sv4014, LineNumber: 50-SV-4014, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "Road tanker fill to T-501",
+     from: {boundary: battery_limit, description: From tanker}, to: eq_t501}
+  - {id: l_50vt4015, LineNumber: 50-VT-4015, FluidCode: VT,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "T-501 vent", from: eq_t501,
+     to: {boundary: atmosphere, description: Vent},
+     note: 'Butyl acetate flashes at about 300 K: this vent sets the hazardous area of the
+       solvent yard (D-029, layout/zones.yaml). No vapour recovery is drawn (OI-23).'}
+
+  # ======== P-04: the vacuum evaporation of the extract ========
+  - {id: l_80ex4016, LineNumber: 80-EX-4016, FluidCode: EX,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "Two-phase extract from E-601 to the separator V-601",
+     from: eq_e601, to: eq_v601,
+     note: 'TIC-4091 reads the temperature here and trims the steam: 320 K is as warm as the
+       product may go (D-012, D-024).'}
+  - {id: l_50ex4017, LineNumber: 50-EX-4017, FluidCode: EX,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "Concentrated extract from V-601 to the crystallisation on P-05",
+     from: eq_v601, to: {boundary: battery_limit, description: To P-05},
+     note: 'Let down from 20 kPa(a) through LV-4017 with no pump; whether that works is an
+       elevation question the layout must answer (OI-22).'}
+  - {id: l_100vp4018, LineNumber: 100-VP-4018, FluidCode: VP,
+     NominalDiameterRepresentation: DN 100, sheet: P-04,
+     service: "Water and solvent vapour from V-601 to the condenser E-602",
+     from: eq_v601, to: eq_e602,
+     note: '234 kg/h at 20 kPa(a).'}
+  - {id: l_80vg4019, LineNumber: 80-VG-4019, FluidCode: VG,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "Non-condensables from E-602 through PV-4019 to the vacuum set P-504B",
+     from: eq_e602, to: eq_p504b,
+     note: 'PIC-4019 holds 20 kPa(a) on the whole train; the vacuum is a product
+       specification, not a convenience (D-012).'}
+  - {id: l_80vg4020, LineNumber: 80-VG-4020, FluidCode: VG,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "Vacuum suction branch to P-504A",
+     from: l_80vg4019, to: eq_p504a}
+  - {id: l_50cd4021, LineNumber: 50-CD-4021, FluidCode: CD,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "Condensate from E-602 to biological treatment",
+     from: eq_e602, to: {boundary: battery_limit, description: To effluent},
+     note: 'Water with the solvent it carries; part of the load of D-028.'}
+  - {id: l_80vg4022, LineNumber: 80-VG-4022, FluidCode: VG,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "P-504A discharge to the vent header",
+     from: eq_p504a, to: {boundary: battery_limit, description: To vent},
+     note: 'Carries the seal liquid vapour of the vacuum set: a small solvent emission point
+       (D-028).'}
+  - {id: l_25ka4023, LineNumber: 25-KA-4023, FluidCode: KA,
+     NominalDiameterRepresentation: DN 25, sheet: P-04,
+     service: "Potassium acetate solution from T-601 on P-05 into the extract",
+     from: {boundary: battery_limit, description: From P-05}, to: l_50ex4008,
+     note: '183 kg/h of 40 wt% solution, stream S21: the potassium donor of the metathesis,
+       added before the evaporator where process/flowsheet.yaml puts it (step E601).'}
+  - {id: l_80vg4024, LineNumber: 80-VG-4024, FluidCode: VG,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "P-504B discharge to the vent header",
+     from: eq_p504b, to: l_80vg4022}
+
+  # ======== P-04: the utilities of the evaporation ========
+  - {id: l_50ls4091, LineNumber: 50-LS-4091, FluidCode: LS,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "LP steam to E-601 through TV-4091",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_e601,
+     note: 'Duty Q4, 180 kW. TIC-4091 trims it on the evaporator outlet temperature.'}
+  - {id: l_50cd4092, LineNumber: 50-CD-4092, FluidCode: CD,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "E-601 steam condensate back to the condensate system",
+     from: eq_e601, to: {boundary: battery_limit, description: To P-01},
+     note: 'Clean condensate: it never meets the product side. No trap is drawn (OI-24).'}
+  - {id: l_80chs4093, LineNumber: 80-CHS-4093, FluidCode: CHS,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "Chilled water supply to E-602, 280 K",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_e602,
+     note: 'A branch of 150-CHS-1093. Condensing at 20 kPa(a) needs chilled water, not
+       cooling water.'}
+  - {id: l_80chr4094, LineNumber: 80-CHR-4094, FluidCode: CHR,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "Chilled water return from E-602, 286 K",
+     from: eq_e602, to: {boundary: battery_limit, description: To P-01}}

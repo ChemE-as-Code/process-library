@@ -285,6 +285,27 @@ checks:
            stand below the process line and the injection point is the top of M-401. Routing
            the acid under the mixer instead would put AIC-3003's bubble and its signal on the
            wrong side of the same line. See D-050. Drafter, 2026-12-15, for the design review"}
+      # P-04 extraction and evaporation. Three findings, two of them the same cause: the sheet
+      # draws the extraction countercurrent, with the aqueous band above the solvent band, so
+      # what feeds the solvent side from the header above has to cross the aqueous. The third
+      # is the steam-side controller reaching the evaporator outlet. build/P-04.png was read
+      # through: nothing crosses a valve or a symbol, no label is on a line, no line runs along
+      # a pipe and none is slanted (D-051).
+      - {id: "pid/P-04.xml#line-crossing:Line_50SV4012_S2_P1+Line_80RA4006_S1_P1",
+         reason: "The solvent drop to X-501B crosses the raffinate band. The contactors take
+           the aqueous at the upper level and the solvent at the lower one, and the solvent
+           comes from a header above both: countercurrent is what makes the crossing, and
+           reversing the two bands only moves it to the feed. See D-051. Drafter, 2026-12-15,
+           for the design review"}
+      - {id: "pid/P-04.xml#line-crossing:Line_80RA4006_S1_P1+Inst_FIC4012_Signal",
+         reason: "FIC-4012's signal crosses the raffinate band for the same reason as the line
+           it controls: its valve is on the solvent side, below the aqueous. See D-051.
+           Drafter, 2026-12-15, for the design review"}
+      - {id: "pid/P-04.xml#line-crossing:Line_50EX4008_S2_P1+Inst_TIC4091_MeasuringLine",
+         reason: "TIC-4091 reads the evaporator outlet and trims the steam. The extract enters
+           E-601 on the right and the steam on the left, so the measuring line crosses the
+           extract inlet whichever side the controller stands on. See D-051. Drafter,
+           2026-12-15, for the design review"}
       - {id: "pid/P-02.xml#line-through-label:Inst_FI2008_MeasuringLine+Line_600SA2019:*",
          reason: "FI-2008 taps the sterile air header where the builder puts the header's own
            number; moving either leaves the number further from its line than the frame's

@@ -504,6 +504,44 @@ P-04. Five things were settled while drawing it.
 The one thing P-03 does not draw is the cake conveyor C-301, because no conveyor symbol exists to
 draw it with (OI-20).
 
+**D-051 P-04 is drawn as two countercurrent bands and a train, and the crossings follow from
+that.** The sheet carries the two centrifugal contactors X-501A/B with their feed and solvent
+pumps, the solvent make-up tank T-501, and the vacuum evaporation E-601 / V-601 / E-602 with its
+vacuum sets P-504A/B. Six things were settled while drawing it.
+
+- **The aqueous runs left to right and the solvent right to left, as two straight lines.** Each
+  contactor takes the aqueous at an upper pair of nozzles and the solvent at a lower pair, so
+  both phases cross the sheet without a bend between the machines and a reviewer can see which
+  phase is which without following a route. Countercurrent is the reason the bands point
+  opposite ways, and it is also the reason for two of the three accepted crossings: whatever
+  feeds the solvent side comes from a header drawn above the aqueous band and must cross it.
+  50-SV-4012 and FIC-4012's signal both do. Reversing the two bands moves the crossing onto the
+  feed; it does not remove it.
+- **The third crossing is the steam-side controller reaching the product.** TIC-4091 reads the
+  evaporator outlet 80-EX-4016 and trims TV-4091 on the steam. The extract enters E-601 at the
+  top right and the steam at the left, so the measuring line crosses the extract inlet from
+  whichever side the controller stands. Three crossings in all, each written into
+  `checks/checks.yaml` with its reason.
+- **320 K at 20 kPa(a) is a product specification, not a convenience.** PIC-4019 holds the
+  vacuum on the whole train and TIC-4091 holds the outlet temperature; both fail closed. The
+  evaporator exists because the free acid is heat labile (D-012, D-024), so the vacuum set is
+  process equipment, not a utility, and it is drawn on the process sheet with its spare.
+- **No distribution coefficient is calculated anywhere on this sheet.** No benchmarked property
+  package covers the partition of benzylpenicillin into n-butyl acetate, so the 95 % recovery
+  over two stages is specified and marked ASSUMED, not predicted (limit L-1). The 4:1 broth to
+  solvent ratio is the one design variable, and FIC-4003 and FIC-4012 are the two halves of it.
+- **The notes band limits what the bottom edge of a sheet can carry.** The drawing area reaches
+  down to the title block, so the notes are drawn inside it, and an off-page connector placed on
+  the bottom edge lands in the first note. P-04 needs four bottom and side connectors, so its
+  notes are set at a 5 mm pitch starting at y = 252 rather than the 6 mm pitch starting at
+  y = 248 that the earlier sheets use, which leaves the strip the connectors need. An incoming
+  connector sits about 7 mm higher than an outgoing one at the same anchor, which is why the
+  chilled water supply and return are not drawn at the same height. This is a drafting rule the
+  other sheets will need when they are reworked, not a design decision.
+- **The concentrate leaves V-601 under vacuum through a level valve and no pump.** That is drawn
+  as it is specified, and whether it works is an elevation question the layout must answer
+  (OI-22).
+
 ---
 
 ## 5. Limits — what this design does **not** establish
@@ -730,3 +768,22 @@ with the source recorded.
   is a deadhead by design, and the same is true of the four dosing pumps on P-09. A dosing pump
   needs a relief back to its suction or its tank; none is drawn on either sheet. This is OI-17's
   question asked of a second system, and the two should be answered in one relief study.
+- **OI-22 (before the basic-stage sign-off): V-601 lets down to P-05 with no pump.** The
+  separator runs at 20 kPa(a) and the concentrated extract leaves it through LV-4017 straight to
+  the crystallisation on P-05. For that to work V-601 must stand high enough above the
+  crystalliser that the static head beats the pressure difference and the line's own loss, with
+  margin for the control valve. Nothing on P-04 says it does, and `layout/equipment-placement.yaml`
+  places V-601 at grade. It closes either with an elevation in the layout that is checked against
+  the head, or with a transfer pump added to the sheet and the equipment list.
+- **OI-23 (before the basic-stage sign-off): T-501's vent is drawn open to atmosphere.** The
+  butyl acetate storage tank breathes to atmosphere through 50-VT-4015, and D-029 and
+  `layout/zones.yaml` treat that outlet as the source of the solvent yard's hazardous zone. A
+  solvent tank filled from road tankers would normally have vapour balancing to the tanker and,
+  depending on the site's permit, a vent condenser or carbon bed; none is drawn, and the loss is
+  not in the emissions of D-028. It closes with an emissions and permit decision, which also
+  sizes the zone.
+- **OI-24 (before the basic-stage sign-off): no steam traps are drawn.** E-601's condensate
+  leaves on 50-CD-4092 to the condensate system with no trap, and the same is true of the other
+  steam-heated items on P-01 and P-02. A trap, its isolation and its bypass are P&ID items, not
+  datasheet items. It closes with one drafting decision applied to every steam user at once,
+  since the plant has no trap on any sheet.
