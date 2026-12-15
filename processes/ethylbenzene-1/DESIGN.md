@@ -289,6 +289,13 @@ behind it. The electricity is not comparable until the pumps and the vacuum syst
 and the cooling-water circulation is counted. The yields are close to stoichiometry in both
 the BREF and the design, so they check the balance, not the chemistry.
 
+### D-016 Aspen Plus cross-check of the DWSIM model (2026-12-15)
+Decision: the design case is solved a second time in Aspen Plus V14 as a cross-check (core ADR 0110, ADR 0112), not as the plant's simulator. Every stream value stays the DWSIM run's.
+- Model: `process/aspen/ethylbenzene-1.inp`, drafted by `cheme process aspen-input` from the same translated model DWSIM gets (core ADR 0109, ADR 0112), and `process/aspen/ethylbenzene-1.bkp`, written from it by Aspen's batch engine (`aspen ethylbenzene-1.inp /mmbackup`), with the user name removed from its header. Property method PENG-ROB with Aspen's own binary parameters (EOS-LIT). The columns are `DSTWU` with design specs on their key recoveries, the reactors `RSTOIC` followed by an adiabatic flash for their vapour outlets; tears S19 and S12. Drafted, not reviewed by an engineer: it is a check on the DWSIM model, and the record names it as such.
+- `process/simulation.aspen-plus.yaml` writes the feeds and reads back every value the design case does not author. `cheme process crosscheck aspen-plus --record` writes `process/simulation-run.aspen-plus.json` and `.md` (156 values).
+- Result: converged. Flows agree within 0.05 % and compositions within 0.0007. The vapour outlets S9 and S17 carry no flow, so only their flow is read back. The benzene feed trains are 12-16 K colder in Aspen (S3, S4, S10, S13, S14, S18), and E-102 needs 14.8 % more heat; C-203's reboiler is 9.3 % and its condenser 5.8 % above DWSIM.
+- Reading: the difference starts at mixer M-101, whose inlets agree (the recycle S2 at 411.1 K in DWSIM, 411.5 K in Aspen) while its outlet S3 is 403.3 K in DWSIM and 387.5 K in Aspen. Not traced yet: the mixer's outlet pressure (Aspen's `MIXER` takes the lowest inlet pressure) and the liquid enthalpies are the candidates. Open: trace M-101 in both models before E-101 and E-102 are sized.
+
 ## LCI summary (lca/inventory.csv, per kg ethylbenzene)
 
 | exchange | amount | unit | provenance (flowsheet) | background to link later |
