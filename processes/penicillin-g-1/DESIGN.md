@@ -270,6 +270,21 @@ V-101 and V-103: the list called both vessels "agitated" without listing the agi
 two motors off the motor list, two items off the lifting study, and no cause for the HAZOP
 deviation "no agitation during make-up". All five are ASSUMED sizes.
 
+**D-038 Area 200 is drawn on three sheets, not one.** Revision A of the sheet plan gave the whole
+fermentation area one sheet, P-02. Drawing P-01 established what an A3 frame holds: 20 items and
+37 lines filled it, and the result needed every one of the layout tricks above to stay readable.
+Area 200 has 32 items — the air plant, six seed fermenters, nine production fermenters and the
+harvest set — and each production fermenter carries its own air, oil and precursor feeds, its
+exhaust filter and seven control loops. On one sheet nothing of that would be legible. It is split
+by what an operator does with it: **P-02** the process air plant (F-200, K-201A/B/C, E-202, V-202,
+F-202A/B), which runs continuously and serves all nine fermenters; **P-07** the seed train
+(V-211/212/213 A and B), which is a batch escalation an operator follows vessel by vessel; **P-08**
+the production fermenters and harvest (R-201A–J, F-201A/B, V-203 and the pumps), where R-201A is
+drawn in full and B to J are declared typical of it. The alternative — one fermenter per sheet —
+would give nine nearly identical drawings to keep in step with each other, which is how a revision
+gets lost. The numbering runs P-06 before P-07 and P-08 because that is the order the sheets were
+decided, not the order of the process; the area each belongs to is 200 regardless.
+
 ---
 
 ## 5. Limits — what this design does **not** establish

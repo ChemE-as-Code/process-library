@@ -156,8 +156,8 @@ t_pw_v101 = tee("PW_V101", at=(224, Y_PW), branch="down", branch_dn=50)
 
 header("150-CWS-1093", 150, "CWS", Y_CWS, [t_cws], "Utilities", "To P-03/05")
 header("150-CWR-1094", 150, "CWR", Y_CWR, [t_cwr], "Utilities", "From P-03/05", reverse=True)
-header("50-SS-1091", 50, "SS", Y_SS, [t_ss_x101], "Utilities", "To P-02")
-header("80-PW-1092", 80, "PW", Y_PW, [t_pw_v103, t_pw_v101], "Utilities", "To P-02/06")
+header("50-SS-1091", 50, "SS", Y_SS, [t_ss_x101], "Utilities", "Area 200")
+header("80-PW-1092", 80, "PW", Y_PW, [t_pw_v103, t_pw_v101], "Utilities", "Area 200")
 
 # ---------------------------------------------------------------- raw material transfer
 # One suction manifold: only one source is lined up at a time (note 4).
@@ -235,7 +235,7 @@ line(sheet, "100-CWS-1020", dn=100, fluid="CWS", route=[
 line(sheet, "100-CWR-1021", dn=100, fluid="CWR", route=[
     e102["N4"], (276, 156), t_cwr.branch])
 
-# ---------------------------------------------------------------- sterile medium to P-02
+# ------------------------------------------------- sterile medium to the fermenters (P-07/P-08)
 vs = tee("P102_S", at=(372, 146), branch="left", branch_dn=100)
 line(sheet, "100-SM-1022", dn=100, fluid="SM", route=[
     v102["N9"], valve("HV1022", "BallValve", at=(372, 134), tag="HV-1022"), vs,
@@ -246,7 +246,7 @@ line(sheet, "100-SM-1023", id="Line_P102A_s", dn=100, fluid="SM", labels=False, 
 vd = tee("P102_D", at=(386, 160), branch="left", branch_dn=100)
 sm_out = line(sheet, "100-SM-1024", dn=100, fluid="SM", route=[
     p102b["N2"], valve("NR1022B", "CheckValve", at=(386, 172), tag="NRV-1022B"), vd, (386, 152),
-    offpage("out", at=(RIGHT, 152), note="To P-02", note_at=(392, 148))])
+    offpage("out", at=(RIGHT, 152), note="To 07/08", note_at=(392, 148))])
 line(sheet, "100-SM-1025", id="Line_P102A_d", dn=100, fluid="SM", labels=False, route=[
     p102a["N2"], (356, 160), valve("NR1022A", "CheckValve", at=(368, 160), tag="NRV-1022A"),
     vd.branch])
@@ -254,14 +254,14 @@ line(sheet, "100-SM-1025", id="Line_P102A_d", dn=100, fluid="SM", labels=False, 
 # ---------------------------------------------------------------- feeds that only pass through
 line(sheet, "50-OL-1030", dn=50, fluid="OL", route=[
     t102["N9"], valve("HV1030", "BallValve", at=(104, 118), tag="HV-1030"), (104, 226),
-    offpage("out", at=(RIGHT, 226), note="To P-02", note_at=(392, 222))])
+    offpage("out", at=(RIGHT, 226), note="To P-08", note_at=(392, 222))])
 line(sheet, "25-PA-1031", dn=25, fluid="PA", route=[
     t103["N9"], valve("HV1031", "BallValve", at=(132, 116), tag="HV-1031"), (132, 234),
-    offpage("out", at=(RIGHT, 234), note="To P-02", note_at=(392, 230))])
+    offpage("out", at=(RIGHT, 234), note="To P-08", note_at=(392, 230))])
 line(sheet, "50-NH-1032", dn=50, fluid="NH", route=[
     t104["N9"], (73, 210), valve("HV1032", "BallValve", at=(86, 210), tag="HV-1032"),
     valve("NR1032", "CheckValve", at=(100, 210), tag="NRV-1032"),
-    offpage("out", at=(RIGHT, 210), note="To P-02", note_at=(392, 206))])
+    offpage("out", at=(RIGHT, 210), note="To 07/08", note_at=(392, 206))])
 
 # ---------------------------------------------------------------- vents
 # Every tank vent is an open end at its own riser: the carbon bed on T-103 and the sterile filter
@@ -320,8 +320,8 @@ note(sheet, "5. T-103 vents through a carbon bed: the acid's odour is the usual 
             "(D-022). V-102 vents through a sterile filter. Neither is drawn.", at=(16, 272))
 note(sheet, "6. Clean-in-place supply and return to V-101, V-102 and the steriliser are on "
             "P-06; T-104 is drawn here because the ammonia is stored in this area, and all of "
-            "it leaves for pH control on P-02. Its relief and toxic envelope are open (OI-9).",
-     at=(16, 278))
+            "it leaves for pH control on P-07 and P-08. Its relief and toxic envelope are open "
+            "(OI-9).", at=(16, 278))
 note(sheet, "7. Every size, set point and DN on this sheet is ASSUMED; `cheme datasheets fill` "
             "has not been run (DESIGN.md).", at=(16, 284))
 
