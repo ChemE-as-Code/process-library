@@ -294,6 +294,15 @@ large line. ISO 6708 runs from DN 15 to DN 1600, covers every size on this plant
 general standard rather than one tube series. Every sheet, P-01 included, now names it. The
 diameters themselves are unchanged.
 
+**D-040 Chilled water and cooling water get different fluid codes.** P-01 was drawn with CWS and
+CWR on its 280/286 K chilled water. The plant also has a 298/308 K cooling water system — the
+solvent columns' condensers and the air aftercooler E-202 — and on the sheets drawn after P-01
+that system would have taken the same two codes. Two utility systems at different temperatures,
+on different pumps, with different design pressures, sharing a line code is how a cooling water
+line gets tied into a chilled water header during construction. The chilled water system is now
+CHS and CHR (four lines on P-01), and CWS and CWR are reserved for cooling water. Nothing moved;
+only the codes and the four line numbers changed.
+
 ---
 
 ## 5. Limits — what this design does **not** establish

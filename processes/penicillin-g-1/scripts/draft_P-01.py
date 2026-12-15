@@ -62,7 +62,7 @@ PUMP = "CENTRIFUGAL_PUMP_SHAPE"
 PLATE = "PLATE_TYPE_HEAT_EXCHANGER_SHAPE"
 
 LEFT, RIGHT = 14, 406
-Y_CWS, Y_CWR, Y_SS, Y_PW = 16, 26, 36, 46        # utility headers across the top
+Y_CHS, Y_CHR, Y_SS, Y_PW = 16, 26, 36, 46        # utility headers across the top
 Y_TANK = 100                                     # centre line of the storage row
 Y_LEVEL = 126                                    # the row of level bubbles under the tanks
 Y_VENT = 66                                      # where the tank vents discharge
@@ -157,14 +157,14 @@ def header(number, dn, fluid, y, tees, left_note, right_note=None, reverse=False
     line(sheet, number, dn=dn, fluid=fluid, route=[ends[0], *ordered, ends[1]])
 
 
-t_cws = tee("CWS_E102", at=(324, Y_CWS), branch="down", branch_dn=100)
-t_cwr = tee("CWR_E102", at=(276, Y_CWR), branch="down", branch_dn=100)
+t_chs = tee("CHS_E102", at=(324, Y_CHS), branch="down", branch_dn=100)
+t_chr = tee("CHR_E102", at=(276, Y_CHR), branch="down", branch_dn=100)
 t_ss_x101 = tee("SS_X101", at=(296, Y_SS), branch="down", branch_dn=50)
 t_pw_v103 = tee("PW_V103", at=(148, Y_PW), branch="down", branch_dn=50)
 t_pw_v101 = tee("PW_V101", at=(224, Y_PW), branch="down", branch_dn=50)
 
-header("150-CWS-1093", 150, "CWS", Y_CWS, [t_cws], "Utilities", "To P-03/05")
-header("150-CWR-1094", 150, "CWR", Y_CWR, [t_cwr], "Utilities", "From P-03/05", reverse=True)
+header("150-CHS-1093", 150, "CHS", Y_CHS, [t_chs], "Utilities", "To P-03/05")
+header("150-CHR-1094", 150, "CHR", Y_CHR, [t_chr], "Utilities", "From P-03/05", reverse=True)
 header("50-SS-1091", 50, "SS", Y_SS, [t_ss_x101], "Utilities", "Area 200")
 header("80-PW-1092", 80, "PW", Y_PW, [t_pw_v103, t_pw_v101], "Utilities", "Area 200")
 
@@ -238,11 +238,11 @@ line(sheet, "100-SM-1019", dn=100, fluid="SM", route=[
     div.branch, (314, 218), valve("TV1019", "GlobeValve", at=(340, 218), tag="TV-1019"),
     offpage("out", at=(RIGHT, 218), note="To drain", note_at=(392, 214))])
 
-line(sheet, "100-CWS-1020", dn=100, fluid="CWS", route=[
-    t_cws.branch, valve("TV1020", "GlobeValve", at=(324, 120), tag="TV-1020"), (324, 144),
+line(sheet, "100-CHS-1020", dn=100, fluid="CHS", route=[
+    t_chs.branch, valve("TV1020", "GlobeValve", at=(324, 120), tag="TV-1020"), (324, 144),
     e102["N3"]])
-line(sheet, "100-CWR-1021", dn=100, fluid="CWR", route=[
-    e102["N4"], (276, 156), t_cwr.branch])
+line(sheet, "100-CHR-1021", dn=100, fluid="CHR", route=[
+    e102["N4"], (276, 156), t_chr.branch])
 
 # ------------------------------------------------- sterile medium to the fermenters (P-07/P-08)
 vs = tee("P102_S", at=(372, 146), branch="left", branch_dn=100)
