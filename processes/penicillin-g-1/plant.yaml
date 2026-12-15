@@ -3,7 +3,14 @@ schema: cheme/plant/v1
 name: "Benzylpenicillin potassium by fed-batch fermentation"
 # The oldest cheme-as-code this repository works with; an older one stops with an upgrade hint.
 requires: cheme-as-code>=1.17
-description: ""
+description: >-
+  A 2000 t/a plant making benzylpenicillin potassium as a non-sterile bulk crystalline solid.
+  Nine fed-batch fermenters of about 337 m3 run Penicillium chrysogenum for 230 h on glucose,
+  soybean oil and a phenylacetic acid precursor; the mycelium is filtered off, the filtrate is
+  acidified to pH 2.5 and extracted into n-butyl acetate, and the potassium salt is crystallised
+  from the extract by metathesis with potassium acetate in methanol, filtered and vacuum dried.
+  Solvent and methanol are recovered by distillation and recirculated. Concept stage, taken to
+  basic engineering with a HAZOP; every figure is from open sources or marked ASSUMED (DESIGN.md).
 units: SI
 stage: concept
 stages:
@@ -15,12 +22,19 @@ stages:
 # docs/framework/issues.md; `cheme issues` lists them, the gates of kind issues use them.
 # issues: {repository: your-org/your-plant, label: "process:your-plant",
 #          forms: {action: 1-action-item.yml, hold: 2-engineering-hold.yml}}
-# Title-block data for `cheme sheet new` (optional):
-# project: {number: "24-017", client: "", site: "", revision: A}
+project: {number: "PEN-G-1", client: "ChemE-as-Code process library (open)", site: "ASSUMED generic site", revision: A}
 # P&ID sheets, DEXPI 2.0.1 XML. Empty: every pid/*.xml. A sheet not drawn yet is
 # `status: planned` (no file needed); `cheme sheet new P-01` starts it.
-sheets: []
-#  - {id: P-01, file: pid/P-01.xml, title: Feed and reaction, status: planned}
+# The five sheets follow the five blocks of process/flowsheet.yaml, with the air supply and the
+# seed train on the fermentation sheet because they serve nothing else.
+sheets:
+  - {id: BFD, kind: bfd, file: process/BFD.xml, title: Block flow diagram}
+  - {id: PFD, kind: pfd, file: process/PFD.xml, title: Process flow diagram}
+  - {id: P-01, file: pid/P-01.xml, title: "Medium preparation and continuous sterilisation", status: planned}
+  - {id: P-02, file: pid/P-02.xml, title: "Process air, seed train and production fermenters", status: planned}
+  - {id: P-03, file: pid/P-03.xml, title: "Mycelium filtration and acidification", status: planned}
+  - {id: P-04, file: pid/P-04.xml, title: "Extraction and vacuum evaporation", status: planned}
+  - {id: P-05, file: pid/P-05.xml, title: "Crystallisation, drying and solvent recovery", status: planned}
 # The block and process flow diagrams are generated from process/flowsheet.yaml by
 # `cheme process build` (skill `process-design`); declare them by kind:
 #  - {id: BFD, kind: bfd, file: process/BFD.xml, title: Block flow diagram}
