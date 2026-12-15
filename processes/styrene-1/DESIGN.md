@@ -301,6 +301,12 @@ pilot and inside the range, mainly through C-302 (D-012). The EB, toluene, benze
 figures are inside the ranges by construction (D-005), not an independent check. There is no
 licensor brochure among styrene-1's sources (the accepted brochure of #317 belongs to cumene-1).
 
+### D-015 Aspen Plus cross-check of the DWSIM model (2026-12-15)
+Decision: the design case is solved a second time in Aspen Plus V14 as a cross-check (core ADR 0110, ADR 0112), not as the plant's simulator. Every stream value stays the DWSIM run's.
+- Model: `process/aspen/styrene-1.inp`, drafted by `cheme process aspen-input` from the same translated model DWSIM gets (core ADR 0109, ADR 0112), and `process/aspen/styrene-1.bkp`, written from it by Aspen's batch engine (`aspen styrene-1.inp /mmbackup`), with the user name removed from its header. Property method PENG-ROB with Aspen's own binary parameters (EOS-LIT). The columns are `DSTWU` with design specs on their key recoveries and one `RADFRAC`, the reactors `RSTOIC`; tears S12 and S32. Drafted, not reviewed by an engineer: it is a check on the DWSIM model, and the record names it as such.
+- `process/simulation.aspen-plus.yaml` writes the feeds, leaves out the steps DWSIM leaves out (the same `exclude:`, whose outlets are boundary feeds with the plant's values), and reads back every value the design case does not author. `cheme process crosscheck aspen-plus --record` writes `process/simulation-run.aspen-plus.json` and `.md` (493 values).
+- Result: converged, and close to DWSIM: flows and pressures agree, duties within 1.0 %, compositions within 0.0004. One listed difference: the flue gas S39 leaves the firebox at 2288 K in Aspen and 2303 K in DWSIM (0.7 %), from the ideal-gas heat capacities of the combustion products at that temperature.
+
 ## Open inputs
 
 | id | what | why it matters |

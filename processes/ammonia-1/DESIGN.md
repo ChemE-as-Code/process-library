@@ -2207,6 +2207,13 @@ overrule); a second, independent level transmitter for the LIC-1405 high alarm (
 for the team, not asked by A20); leaving the I-107 bypass step as it was (it let LIC-1903 open
 LV-1903 before a level was made, the S42 cause).
 
+## D-057 Aspen Plus cross-check of the DWSIM model (2026-12-15)
+Decision: the design case is solved a second time in Aspen Plus V14 as a cross-check (core ADR 0110, ADR 0112), not as the plant's simulator. Every stream value stays the DWSIM run's.
+- Model: `process/aspen/ammonia-1.inp`, drafted by `cheme process aspen-input` from the same translated model DWSIM gets (core ADR 0109, ADR 0112), and `process/aspen/ammonia-1.bkp`, written from it by Aspen's batch engine (`aspen ammonia-1.inp /mmbackup`), with the user name removed from its header. Property method PENG-ROB with Aspen's own binary parameters (EOS-LIT). Reaction steps as `REQUIL` and `RSTOIC`, compressors with coolers as `MCOMPR`; tears S44, S48 and S88. Drafted, not reviewed by an engineer: it is a check on the DWSIM model, and the record names it as such.
+- `process/simulation.aspen-plus.yaml` writes the feeds, leaves out the steps DWSIM leaves out (the same `exclude:`, whose outlets are boundary feeds with the plant's values), and reads back every value the design case does not author. `cheme process crosscheck aspen-plus --record` writes `process/simulation-run.aspen-plus.json` and `.md` (1006 values).
+- Result: converged. The front end agrees closely: temperatures within 2.9 K, the reformer, shift and boiler duties within 1 %, the make-up gas composition within 0.001. The differences sit where liquid ammonia meets dissolved gas: the loop gas carries 0.011-0.015 more N2; the let-down gas S53 has 16 % less flow with 0.081 less H2; the product flash gas S88 and the K-702 stages carry 7 % more (power +6.9 %, intercooler +7.1 %, vent chiller +6.0 %); the recovered ammonia S96/S58 is 11 % less. E-503 (water cooler, +18 %), E-502 (waste heat boiler, -5.1 %) and E-504 (chiller, -6.0 %) follow from the loop composition. V-701's product chilling duty is 17.8 kW in DWSIM and -146 kW in Aspen: a small difference of large enthalpies, not a design value.
+- Reading: the solubility of H2, N2, CH4 and Ar in liquid ammonia at 253-266 K depends on the binary parameters, which differ between DWSIM's PR set and Aspen's EOS-LIT. The DWSIM values stand; before the purge recovery, the let-down drum and the refrigeration compressor are sized, compare the gas solubilities in liquid ammonia with measured data and fit the parameters to them.
+
 ## 3. Results of this stage (design case)
 
 Basic stage, S5c (the D-040 feed, re-simulated; lca/inventory.csv regenerated): per kg of NH3
