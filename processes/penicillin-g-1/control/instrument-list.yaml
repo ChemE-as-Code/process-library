@@ -166,3 +166,31 @@ instruments:
      note: 'The sheet''s one controller and the plant''s batch-to-continuous boundary. Its set
        point is the year-average 8429.82 kg/h of S11; the level LI-9005 is what a reviewer
        should read with it, because a wrong set point shows there first.'}
+
+  # ======== P-03: filtration and acidification ========
+  - {id: lic_3001, tag: LIC-3001, sheet: P-03, SensingLocation: eq_v301,
+     service: "V-301 filtrate receiver level, on LV-3015 (fails closed)",
+     note: 'The receiver takes the filtrate as the two filters make it and LV-3015 lets it out
+       at the same rate. Fails closed: losing the level breaks the vacuum and runs P-302A/B dry,
+       and the filtrate is better held than spilled.'}
+  - {id: pi_3002, tag: PI-3002, sheet: P-03, SensingLocation: l_200vg3009,
+     service: "Drum filter vacuum, indication",
+     note: 'The filters'' duty in one reading: a falling vacuum is a blinded precoat or a leaking
+       drum seal, and both show as wet cake and lost penicillin before they show anywhere else.'}
+  - {id: aic_3003, tag: AIC-3003, sheet: P-03, SensingLocation: l_80af3023,
+     service: "Acidified filtrate pH, on AV-3019 (fails closed)",
+     note: 'The set point is pH 2.5 ASSUMED (D-030): below it the benzylpenicillin is the free
+       acid that partitions into butyl acetate on P-04, above it the extraction does not work,
+       and far below it the hydrolysis that D-024 is about runs faster. Fails closed, because
+       too much acid is the worse error.'}
+  - {id: ti_3004, tag: TI-3004, sheet: P-03, SensingLocation: l_80af3024,
+     service: "Extraction feed temperature leaving E-401, indication",
+     note: '277 K ASSUMED. It is a yield measurement, not a comfort one: the cold is what slows
+       the hydrolysis between here and the contactors (D-024, L-10).'}
+  - {id: fi_3005, tag: FI-3005, sheet: P-03, SensingLocation: l_80ft3015,
+     service: "Filtrate flow to the acidification, indication",
+     note: '8887 kg/h. Read with LIC-3001: the flow is what the filters make, not what anything
+       on this sheet sets.'}
+  - {id: li_3006, tag: LI-3006, sheet: P-03, SensingLocation: eq_t301,
+     service: "T-301 sulfuric acid level, indication",
+     note: '10 m3, about seven days of the 42 kg/h the dosing takes.'}

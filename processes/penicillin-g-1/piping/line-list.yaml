@@ -23,7 +23,7 @@ lines:
   - {id: l_80pw1092, LineNumber: 80-PW-1092, FluidCode: PW, NominalDiameterRepresentation: DN 80,
      sheet: P-01, service: Process water header,
      from: {boundary: utility_header, description: "Process water, utilities"},
-     to: {boundary: battery_limit, description: To P-02 and P-06}}
+     to: {boundary: battery_limit, description: "To P-02, P-03 and P-06"}}
 
   # ======== P-01: raw materials to the medium make-up tank ========
   # One suction manifold serves P-103A/B from three sources; only one is lined up at a time.
@@ -666,3 +666,127 @@ lines:
   - {id: l_25pa9023, LineNumber: 25-PA-9023, FluidCode: PA,
      NominalDiameterRepresentation: DN 25, sheet: P-09,
      service: "P-203B precursor discharge", from: eq_p203b, to: l_25pa9022}
+
+  # ======== P-03: the broth and wash to the two drum filters, and the cake out ========
+  - {id: l_80pw3091, LineNumber: 80-PW-3091, FluidCode: PW,
+     NominalDiameterRepresentation: DN 80, sheet: P-03,
+     service: "Wash water header to the drum filters",
+     from: {boundary: battery_limit, description: From P-01},
+     to: {boundary: drain, description: "Blind flange at the dead end"},
+     note: 'The continuation of 80-PW-1092 (OI-16). 1686 kg/h, 20 % of the broth, ASSUMED
+       (D-010): the wash is what keeps the penicillin lost to the cake down to 3 %.'}
+  - {id: l_100hb3001, LineNumber: 100-HB-3001, FluidCode: HB,
+     NominalDiameterRepresentation: DN 100, sheet: P-03,
+     service: "Broth header from V-203 on P-09, to S-301B",
+     from: {boundary: battery_limit, description: From P-09}, to: eq_s301b,
+     note: 'The continuation of 100-HB-9014 (OI-16). 8430 kg/h steady: this is where the plant
+       stops being batch (D-048).'}
+  - {id: l_100hb3002, LineNumber: 100-HB-3002, FluidCode: HB,
+     NominalDiameterRepresentation: DN 100, sheet: P-03,
+     service: "Broth branch to S-301A", from: l_100hb3001, to: eq_s301a}
+  - {id: l_50pw3003, LineNumber: 50-PW-3003, FluidCode: PW,
+     NominalDiameterRepresentation: DN 50, sheet: P-03,
+     service: "Wash water branch to S-301A", from: l_80pw3091, to: eq_s301a}
+  - {id: l_50pw3004, LineNumber: 50-PW-3004, FluidCode: PW,
+     NominalDiameterRepresentation: DN 50, sheet: P-03,
+     service: "Wash water branch to S-301B", from: l_80pw3091, to: eq_s301b}
+  - {id: l_300mc3005, LineNumber: 300-MC-3005, FluidCode: MC,
+     NominalDiameterRepresentation: DN 300, sheet: P-03,
+     service: "Mycelium cake chute from S-301B to the conveyor C-301",
+     from: eq_s301b, to: {boundary: battery_limit, description: "To C-301 and the cake skip"},
+     note: 'A chute, not a pipe: 1229 kg/h of wet cake at an ASSUMED 60 wt% moisture. C-301 is
+       listed but not drawn (OI-20), and the cake must be inactivated off this sheet (L-10).'}
+  - {id: l_300mc3006, LineNumber: 300-MC-3006, FluidCode: MC,
+     NominalDiameterRepresentation: DN 300, sheet: P-03,
+     service: "Mycelium cake chute from S-301A", from: eq_s301a, to: l_300mc3005}
+  - {id: l_150ft3007, LineNumber: 150-FT-3007, FluidCode: FT,
+     NominalDiameterRepresentation: DN 150, sheet: P-03,
+     service: "Filtrate header from S-301A to the receiver V-301",
+     from: eq_s301a, to: eq_v301,
+     note: 'Filtrate and the air drawn through the cake together: the header runs under the
+       filters vacuum and V-301 separates the two.'}
+  - {id: l_150ft3008, LineNumber: 150-FT-3008, FluidCode: FT,
+     NominalDiameterRepresentation: DN 150, sheet: P-03,
+     service: "Filtrate branch from S-301B", from: eq_s301b, to: l_150ft3007}
+
+  # ======== P-03: the receiver's vacuum ========
+  - {id: l_200vg3009, LineNumber: 200-VG-3009, FluidCode: VG,
+     NominalDiameterRepresentation: DN 200, sheet: P-03,
+     service: "Vacuum suction header from V-301 to P-301B", from: eq_v301, to: eq_p301b,
+     note: 'One liquid-ring set per filter; both run. The vacuum is the filters duty, and
+       PI-3002 on this header is what says whether they have it.'}
+  - {id: l_200vg3010, LineNumber: 200-VG-3010, FluidCode: VG,
+     NominalDiameterRepresentation: DN 200, sheet: P-03,
+     service: "Vacuum suction branch to P-301A", from: l_200vg3009, to: eq_p301a}
+  - {id: l_200vg3011, LineNumber: 200-VG-3011, FluidCode: VG,
+     NominalDiameterRepresentation: DN 200, sheet: P-03,
+     service: "P-301A vacuum discharge, to the seal water separator and the vent",
+     from: eq_p301a, to: {boundary: drain, description: "To the effluent system"},
+     note: 'The seal water carries the broths load to the effluent plant, which the effluent
+       plant must be told about; the separator itself is outside the battery limit.'}
+  - {id: l_200vg3012, LineNumber: 200-VG-3012, FluidCode: VG,
+     NominalDiameterRepresentation: DN 200, sheet: P-03,
+     service: "P-301B vacuum discharge", from: eq_p301b, to: l_200vg3011}
+
+  # ======== P-03: the filtrate, acidified and chilled, to the extraction ========
+  - {id: l_80ft3013, LineNumber: 80-FT-3013, FluidCode: FT,
+     NominalDiameterRepresentation: DN 80, sheet: P-03,
+     service: "Filtrate suction header from V-301 to P-302A", from: eq_v301, to: eq_p302a,
+     note: 'The suction is under vacuum, so the elevation of V-301 over the pumps is what makes
+       them work at all (OI-14).'}
+  - {id: l_80ft3014, LineNumber: 80-FT-3014, FluidCode: FT,
+     NominalDiameterRepresentation: DN 80, sheet: P-03,
+     service: "Filtrate suction branch to P-302B", from: l_80ft3013, to: eq_p302b}
+  - {id: l_80ft3015, LineNumber: 80-FT-3015, FluidCode: FT,
+     NominalDiameterRepresentation: DN 80, sheet: P-03,
+     service: "P-302A filtrate discharge to the acidification mixer M-401, on LIC-3001/LV-3015",
+     from: eq_p302a, to: eq_m401,
+     note: '8887 kg/h of filtrate. LV-3015 holds the level in V-301, which is what makes the
+       let-down continuous.'}
+  - {id: l_80ft3016, LineNumber: 80-FT-3016, FluidCode: FT,
+     NominalDiameterRepresentation: DN 80, sheet: P-03,
+     service: "P-302B filtrate discharge", from: eq_p302b, to: l_80ft3015}
+  - {id: l_25su3017, LineNumber: 25-SU-3017, FluidCode: SU,
+     NominalDiameterRepresentation: DN 25, sheet: P-03,
+     service: "Sulfuric acid suction header from T-301 to P-303B", from: eq_t301, to: eq_p303b,
+     note: '93 wt% acid in carbon steel, which is right for 93 wt% and wrong for dilute (D-030).'}
+  - {id: l_25su3018, LineNumber: 25-SU-3018, FluidCode: SU,
+     NominalDiameterRepresentation: DN 25, sheet: P-03,
+     service: "Sulfuric acid suction branch to P-303A", from: l_25su3017, to: eq_p303a}
+  - {id: l_25su3019, LineNumber: 25-SU-3019, FluidCode: SU,
+     NominalDiameterRepresentation: DN 25, sheet: P-03,
+     service: "P-303A acid discharge to the injection point on M-401, on AIC-3003/AV-3019",
+     from: eq_p303a, to: eq_m401,
+     note: '42 kg/h to reach pH 2.5. The dilution happens at the injection point, so the spec
+       break from carbon steel to SS316L is at M-401 (D-030, a HAZOP node).'}
+  - {id: l_25su3020, LineNumber: 25-SU-3020, FluidCode: SU,
+     NominalDiameterRepresentation: DN 25, sheet: P-03,
+     service: "P-303B acid discharge", from: eq_p303b, to: l_25su3019}
+  - {id: l_50su3021, LineNumber: 50-SU-3021, FluidCode: SU,
+     NominalDiameterRepresentation: DN 50, sheet: P-03,
+     service: "T-301 road tanker fill",
+     from: {boundary: road_tanker, description: "Sulfuric acid 93 wt% delivery"}, to: eq_t301,
+     note: 'The fill point stands in the bund. Filling the wrong tank from a road tanker is a
+       HAZOP node, not a drawing detail (D-030).'}
+  - {id: l_50vt3022, LineNumber: 50-VT-3022, FluidCode: VT,
+     NominalDiameterRepresentation: DN 50, sheet: P-03,
+     service: "T-301 vent", from: eq_t301, to: {boundary: atmosphere, description: Vent}}
+  - {id: l_80af3023, LineNumber: 80-AF-3023, FluidCode: AF,
+     NominalDiameterRepresentation: DN 80, sheet: P-03,
+     service: "Acidified filtrate from M-401 to the chiller E-401", from: eq_m401, to: eq_e401,
+     note: 'From here on the penicillin is a free acid and is hydrolysing: the residence time of
+       this line and the next is a yield variable, not a hydraulic one (D-024, L-10).'}
+  - {id: l_80af3024, LineNumber: 80-AF-3024, FluidCode: AF,
+     NominalDiameterRepresentation: DN 80, sheet: P-03,
+     service: "Acidified filtrate at 277 K from E-401 to the extraction on P-04",
+     from: eq_e401, to: {boundary: battery_limit, description: To P-04},
+     note: '8929 kg/h, stream S16.'}
+  - {id: l_100chs3092, LineNumber: 100-CHS-3092, FluidCode: CHS,
+     NominalDiameterRepresentation: DN 100, sheet: P-03,
+     service: "Chilled water supply to E-401, 280 K",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_e401,
+     note: 'The branch of 150-CHS-1093 that serves this sheet. Duty Q3, 210 kW.'}
+  - {id: l_100chr3093, LineNumber: 100-CHR-3093, FluidCode: CHR,
+     NominalDiameterRepresentation: DN 100, sheet: P-03,
+     service: "Chilled water return from E-401, 286 K",
+     from: eq_e401, to: {boundary: battery_limit, description: To P-01}}

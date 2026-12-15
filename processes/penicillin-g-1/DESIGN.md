@@ -470,6 +470,40 @@ untagged valve has no tag.
   no clear band beside them; both were moved along their own lines instead of hanging their tags
   somewhere a reader would mis-attribute them.
 
+**D-050 P-03 draws the recovery train's first and largest loss, and it is a filter.** The sheet
+carries the two drum filters S-301A/B with their receiver and vacuum, the acidification to pH 2.5
+and the chilling to 277 K: everything between the harvest tank on P-09 and the contactors on
+P-04. Five things were settled while drawing it.
+
+- **The cake leaves sideways and the filtrate leaves downwards, so one of the four runs must
+  cross.** The conveyor is to the left of the pair and the receiver is below and to the right of
+  it, and that is the right way round: cake goes to grade and filtrate goes to a vessel under
+  vacuum. S-301B's chute therefore crosses S-301A's filtrate drop. Reversing the two bands moves
+  the crossing, it does not remove it.
+- **The wash crosses the broth for the same reason.** Both enter the top of each filter and both
+  headers run above it, which is D-048's argument about P-09's filters applied to these. Two
+  crossings, one per filter.
+- **The acid rises over the filtrate it is dosed into.** T-301 and the dosing pumps stand below
+  the process line, because an acid tank belongs at grade in a bund, and the injection point is
+  the top of M-401. The alternative — injecting from below — puts AIC-3003's bubble and its
+  signal on the far side of the same line and costs the same crossing plus a congested corner.
+  One crossing, and it is the only line on the sheet that crosses the stream it serves.
+- **The pH loop is a control valve, not a pump stroke.** AIC-3003 trims AV-3019; the pumps run at
+  a fixed stroke. That is the honest drawing of what the tool can express — `signal_to` reaches a
+  valve or another instrument, never a motor — and it is also what the plant already does on P-08
+  (AV-8109, AV-8110, D-027). It has a consequence the drawing does not yet answer: a
+  positive-displacement pump against a fail-closed valve is a deadhead, and nothing on this sheet
+  relieves it (OI-21).
+- **`VacuumPump` and `Hopper` are not DEXPI classes.** Drawing P-301A/B found the third instance
+  of D-046's defect. A liquid-ring vacuum pump is a rotary machine that compresses gas, so the
+  four vacuum sets (P-301A/B here, P-504A/B on P-04) are `RotaryCompressor`, and the packing
+  hopper V-603 on P-05 is a `Silo`; M-401 is a `StaticMixer`, not the vaguer `Mixer`. The
+  equipment descriptions still say what each machine is. Every remaining `type:` in the list has
+  now been checked against `cheme fragment equipment --class`.
+
+The one thing P-03 does not draw is the cake conveyor C-301, because no conveyor symbol exists to
+draw it with (OI-20).
+
 ---
 
 ## 5. Limits — what this design does **not** establish
@@ -682,3 +716,17 @@ with the source recorded.
   sheets from it, and it should be done after P-03 to P-06 are drawn so the frames are recreated
   once rather than twice.
 - **OI-19: print the valve tags. Closed by D-049.**
+- **OI-20 (before the basic-stage sign-off): the cake conveyor C-301 is on no sheet.** The shape
+  catalogue that `cheme` ships carries no conveyor symbol, and ISO 10628-2 numbers may not be
+  invented or borrowed from a symbol of another name, so P-03 draws the cake leaving through an
+  off-page connector that names C-301 and leaves the machine itself undrawn. The consequence is
+  real and not only cosmetic: the one piece of solids handling on the plant has no drawn
+  isolation, no drive, and nothing a HAZOP node can be hung on, and `cheme status` will keep
+  reporting one listed item not drawn for P-03. It closes either by adding a conveyor shape to
+  the catalogue upstream, with its ISO number checked, or by a drafting decision to show solids
+  handling some other way — not by drawing a conveyor as a vessel.
+- **OI-21 (before the basic-stage sign-off): the acid dosing pumps have no relief.** P-303A/B are
+  positive-displacement pumps dosing into a line whose control valve AV-3019 fails closed, which
+  is a deadhead by design, and the same is true of the four dosing pumps on P-09. A dosing pump
+  needs a relief back to its suction or its tank; none is drawn on either sheet. This is OI-17's
+  question asked of a second system, and the two should be answered in one relief study.
