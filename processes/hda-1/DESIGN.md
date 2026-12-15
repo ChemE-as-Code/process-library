@@ -1812,6 +1812,13 @@ with that action. I-106 reset text (review 2026-11-04-basic-control-lists#18): r
 control/cause-effect.yaml and SEQ-SD-PLANT step S4 (TZ-128 below the trip point and a quench
 pump running or the pumps-stopped leg in its start-up bypass).
 
+### D-028 Aspen Plus cross-check of the DWSIM model (2026-12-15)
+Decision: the design case is solved a second time in Aspen Plus V14 as a cross-check (core ADR 0110, ADR 0112), not as the plant's simulator. Every stream value stays the DWSIM run's.
+- Model: `process/aspen/hda-1.inp`, drafted by `cheme process aspen-input` from the same translated model DWSIM gets (core ADR 0109, ADR 0112), and `process/aspen/hda-1.bkp`, written from it by Aspen's batch engine (`aspen hda-1.inp /mmbackup`), with the user name removed from its header. Property method PENG-ROB with Aspen's own binary parameters (EOS-LIT). C-201 and C-202 are `DSTWU`, C-203 is `RADFRAC` (10 stages, reflux ratio and bottoms flow); the hydrodealkylation is `RSTOIC` and the biphenyl equilibrium `REQUIL` at its inlet temperature; tears S9, S31, S28 and S23. Drafted, not reviewed by an engineer: it is a check on the DWSIM model, and the record names it as such.
+- `process/simulation.aspen-plus.yaml` writes the feeds and reads back every value the design case does not author. `cheme process crosscheck aspen-plus --record` writes `process/simulation-run.aspen-plus.json` and `.md` (219 values).
+- Result: converged, with one tolerated block error: C-201's Underwood minimum reflux is negative and Aspen resets it to 0.1 (a stabiliser whose light key is methane). Reactor, quench and separator agree. The listed differences are in the columns: C-203's reboiler +23 % and condenser +19 %, the biphenyl bottoms S24 36.5 K hotter with 0.048 more biphenyl, the toluene recycle S23 5.4 % larger with 0.025 less toluene; the stabiliser off-gas S19 10.6 % larger with 0.084 more CH4.
+- Reading: C-203 is specified by reflux ratio and bottoms flow in both, so its duty and purities follow from the column model and the VLE of toluene and biphenyl; the stabiliser's split from a shortcut column at a key the Underwood method cannot handle. The DWSIM values stand. Open: specify C-203 by product purities and compare again before its reboiler is sized.
+
 ## LCI summary (lca/inventory.csv, per kg benzene)
 
 Regenerated in S3a (D-024) from the inventory with the purge hydrogen PSA (`cheme assess lca --write`,
