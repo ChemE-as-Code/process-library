@@ -18,10 +18,14 @@ zones:
     kind: hazardous
     zone: 1
     basis: D-034
+    # The release point is the breather outlet, not the tank shell, so each source is the vent
+    # line and not the item: with the lines routed, the outlet is where 50-VT-4015, 50-VT-5009
+    # and 50-VT-10020 end, which the `vents` rule of piping/routing.yaml raises until this zone
+    # clears the grade and T-501's spiral stair (D-057, OI-6).
     sources:
-      - {item: T-501, substance: n-butyl acetate, release_grade: primary, source_kind: vent, substance_class: flammable_liquid}
-      - {item: T-602, substance: methanol, release_grade: primary, source_kind: vent, substance_class: flammable_liquid}
-      - {item: T-701, substance: recovered solvent, release_grade: primary, source_kind: vent, substance_class: flammable_liquid}
+      - {item: 50-VT-4015, substance: n-butyl acetate, release_grade: primary, source_kind: vent, substance_class: flammable_liquid}
+      - {item: 50-VT-5009, substance: methanol, release_grade: primary, source_kind: vent, substance_class: flammable_liquid}
+      - {item: 50-VT-10020, substance: recovered solvent, release_grade: primary, source_kind: vent, substance_class: flammable_liquid}
 
   - id: HZ-511
     title: Solvent tank farm bund
@@ -172,12 +176,24 @@ zones:
       drawn out of any of the three without moving the other two; the same lane is where the
       crane stands to lift a casing or the 22 t aftercooler.
 
-  - id: CP-210
-    title: Seed train crane pad
+  # The seed train's crane lane is in two parts because the seed pipe-way PR-6 crosses it at
+  # y 185 to 189 (D-057): a crane does not stand under a rack, for the same reason it does not
+  # stand in a carriageway. The south pad lifts the two third-stage vessels and the pumps, the
+  # north pad the two first and two second-stage vessels; both are within the 25 m reach of
+  # everything they have to pick.
+  - id: CP-210A
+    title: Seed train crane pad, south of the pipe-way
     kind: crane_pad
     basis: D-033
     shape: box
-    box: [120, 152, 0, 128, 204, 0.3]
+    box: [120, 152, 0, 128, 183, 0.3]
+    reach_m: 25
+  - id: CP-210B
+    title: Seed train crane pad, north of the pipe-way
+    kind: crane_pad
+    basis: D-033
+    shape: box
+    box: [120, 191, 0, 128, 204, 0.3]
     reach_m: 25
     notes: ASSUMED. The east lane of A-210, clear of V-213B by 6.6 m; reaches all three seed stages.
 

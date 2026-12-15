@@ -683,6 +683,54 @@ The rest of the sheet:
 - **Two gaps, both written down rather than drawn away:** T-701 has no transfer pump (OI-28) and
   neither column has pressure control (OI-29).
 
+**D-057 The routing intent: where every line runs in three dimensions.** With all ten sheets drawn
+the model held 486 pipe segments and routed 273 of them. The 213 it would not route were not a
+drawing fault: they were the header-fed sheets, P-03, P-07, P-08 and P-09, where a header runs
+from a battery limit to a blind flange, teeing off to its vessels on the way, and so has equipment
+at neither end. `piping/routing.yaml` answers that, and three things in it are design decisions
+rather than defaults.
+
+- **Which service runs on which tier.** Without a rule the router hangs everything of DN 300 and
+  above on the lowest tier and everything else on the top one, which puts the DN 1000 off-gas
+  header and the DN 25 precursor line on the same steel. The general rule here is process and
+  large gas lines at 6 m, water services at 8 m, steam, condensate, water and small dosing lines
+  at 10 m on the three-level racks. PR-2, which carries the whole fermenter farm — ten headers and
+  thirty-six branches, more pipe than any other rack on the plot — gets its own allocation by
+  service: off-gas and harvest low, chilled water in the middle, sterile air and the five charge
+  headers on top, where they have to be to drop into a charge manifold at a vessel's top head. The
+  three tiers then fill to 53, 52 and 44 % of the rack's 8 m width, which is a rack that works.
+- **A sixth rack, PR-6, through the seed train.** The six seed vessels sit 32 to 44 m from both
+  PR-5 and the spine, further than a branch may be carried (`rack_reach`, 30 m), and their five
+  headers have to pass every vessel anyway. PR-6 runs between the V-213 row and the V-212 row and
+  starts just east of the sterile air filters F-202A/B, so the sterile air enters it without a
+  detour over the spine. It crosses the seed train's crane lane, so that lane is now two pads,
+  CP-210A and CP-210B, either side of it: a crane does not stand under a rack, for the same reason
+  it does not stand in a carriageway.
+- **The fermenter off-gas header does not run on the rack.** Routed on PR-2 it fell 17 m from each
+  vessel's top nozzle to the tier and rose 14 m again at the exhaust tower — the low point that
+  D-033 put the filter deck at 20 m to avoid. A sterile exhaust that pools condensate blinds the
+  filter, and a blinded filter is the fermenters' governing relief case (D-026), so the header
+  runs level at 20.6 m, a little above the vessel nozzles at 19.9 m, from its blind flange west of
+  R-201A to the foot of the deck. Every branch now rises into it and the header falls nowhere. Its
+  supports are not modelled, which is the same gap as the pipe bridges (OI-7).
+
+Two more things the file records rather than decides. Every utility header starts at the end of the
+rack on which its sheet's piping arrives, because the plant imports LP steam, chilled water,
+cooling water, process water and air across the battery limit and has no utility station on the
+plot to start from; and the dead-end stub of each header — the one segment between its last tee and
+its blind flange — is pinned, because the router reads a blind flange as an open end and an open
+end gives the battery limit at the other end of the same header nothing to start from (OI-30). Only
+those twenty stubs are pinned; every run between them is generated, so what was reviewed and what
+was proposed stay apart. With the file in place the model routes **486 of 486 segments**, and the
+`vents` rule OI-6 asked for could finally be written, because it needs lines to act on.
+
+What this does not establish: the clashes. 88 pipe-to-pipe, 28 pipe-to-equipment and 42
+pipe-to-steel clashes, 105 headroom findings and 88 free spans remain, and they are accepted in
+`checks/checks.yaml` as a first routing pass rather than resolved. Each is a deterministic
+router's first guess at 0.1 m spacing with no stress, no support design and no pipe-way
+discipline; resolving them is detail engineering and needs a model of the supports, which this
+study does not have (OI-31).
+
 ---
 
 ## 5. Limits — what this design does **not** establish
@@ -863,6 +911,8 @@ with the source recorded.
   unroutable with it. Header-fed sheets therefore cannot be routed at all until the routing
   intent exists — which rack each service runs on, at which tier, and where it enters the area.
   That is not a defect in the sheets; it is the one file this plant has not written yet.
+  **Superseded by D-057 and OI-31**: `piping/routing.yaml` now exists, every segment routes, and
+  the clashes it left are carried as one item for the whole plant instead of one per area.
 - **OI-15 (before the basic-stage estimate): multiply the typical items by nine.** P-08 draws
   R-201A's charge manifold, its dosing and its eight loops once, typical of all nine fermenters
   (D-047). The line list carries those five lines once and the instrument list those eight loops
@@ -965,3 +1015,27 @@ with the source recorded.
   vacuum — but no vacuum source, no pressure controller and no hot-vapour bypass is drawn, so as
   the sheet stands the option is a rating and not a design. It closes with the column pressures
   fixed in the design basis and the control added, or with the full-vacuum rating withdrawn.
+- **OI-30: the router cannot place a header's blind flange, and twenty stubs are pinned because of
+  it.** A distribution header on this plant ends at a blind flange just past its last branch, which
+  is how a header that may be extended is drawn. `cheme layout build` reads a blind flange as an
+  open end, and its battery-limit rules place an end only relative to an end already placed, so a
+  header with a battery limit at one end and a blind flange at the other is unroutable: "no other
+  end to start from" (it was 115 lines and every branch hanging off them). The workaround in
+  `piping/routing.yaml` is to pin the one segment between the last tee and the blind flange, which
+  fixes where the header stops and lets the router generate the rest; twenty of the plant's pipes
+  are pinned for no other reason, and three of them are reported as vent outlets discharging onto
+  the ST-201 filter deck, which is the same artefact seen from the other side. It closes in the
+  tool, not here: either a `battery_limits` rule with an explicit `point` should place an end
+  without needing the other one, or a blind-flange end should take the line list's own end text.
+  Until then the pins have to be checked whenever a header's tees change, because a pinned route is
+  not regenerated.
+- **OI-31 (before the detail-stage sign-off): resolve the 3D clashes, spans and supports.** With
+  every line routed the model reports 88 pipe-to-pipe, 28 pipe-to-equipment and 42 pipe-to-steel
+  clashes, 105 headroom findings, 88 free spans over the unsupported length and 201 missing
+  supports. They are accepted in `checks/checks.yaml` with that reason and not resolved. Three
+  things have to exist before they can be: a support and sleeper model (there is none, which is
+  why 201 runs have no support and why the off-gas header hangs at 20.6 m on nothing), a pipe-way
+  discipline inside each area (the router spaces pipes 0.1 m apart and otherwise takes the
+  shortest path it can find), and the stress and flexibility work that decides where a line may
+  actually be held. It replaces OI-14, which asked the same question of the air plant alone before
+  the routing intent existed, and it is the largest single piece of work left on the layout.
