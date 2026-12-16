@@ -1,0 +1,335 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Anhydrous ammonia storage and ship-loading terminal (DESIGN.md D-001): ambient-temperature
+# liquid ammonia from a synthesis loop is flashed to the atmospheric cold tank, the flash and
+# boil-off vapour is recompressed (two stages) and condensed, the condensate returns to the
+# flash vessel, the inerts are bled to a water wash, and the cold liquid is pumped to a ship.
+# Where the values come from: the article gives no mass balance. Every flow, temperature and
+# duty is ASSUMED: the throughput (D-002), the boil-off rate (D-004), the inert content (D-005)
+# and the loop (D-006: a steady-state balance on the CoolProp ammonia reference equation of
+# state, run outside this folder). Only the tank pressure range, the two-stage compression and
+# the 50 mL/kg product inerts come from the article.
+schema: cheme/process/v1
+kind: flowsheet
+title: Anhydrous ammonia storage and ship-loading terminal (350 kt/a throughput, concept)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+cases:
+  - {id: design, description: "Design case: 43 750 kg/h refrigerated ammonia loaded, tank inventory steady (D-002)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}
+feeds:
+  - {id: FEED, title: "Liquid ammonia from the synthesis loop (ambient temperature, boundary feed)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: WATER, title: "Wash water", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: k, direction: out, kind: energy}, {id: p, direction: out, kind: energy}]
+products:
+  - {id: SHIP, title: "Refrigerated ammonia to the ship loading line (battery limit)", category: product, ports: [{id: in, direction: in}]}
+  - {id: AQ, title: "Aqueous ammonia, 25 wt% (by-product of the inert wash)", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: "Washed inert vent gas to the vent header", category: off_gas, ports: [{id: in, direction: in}]}
+  - id: AIRC
+    title: Cooling air (air-cooled condenser and intercooler)
+    category: utility
+    utility:
+      kind: air_cooling
+      supply_temperature: {value: 303.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 323.15, provenance: assumed, source: "design basis, D-008"}
+      min_approach: {value: 5, provenance: assumed, source: "D-008"}
+    ports: [{id: e, direction: in, kind: energy}, {id: ic, direction: in, kind: energy}]
+  - id: CWR
+    title: Cooling water return (wash cooler)
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+      min_approach: {value: 5, provenance: assumed, source: "D-008"}
+    ports: [{id: in, direction: in, kind: energy}]
+blocks:
+  - id: FLS
+    title: Receiving and flash
+    class: SeparatingByFlash
+    ports: [{id: feed, direction: in}, {id: rec, direction: in}, {id: vap, direction: out}, {id: liq, direction: out}]
+  - id: STO
+    title: Atmospheric refrigerated storage tank
+    class: StoringInTank
+    ports: [{id: liq_in, direction: in}, {id: boil, direction: out}, {id: liq_out, direction: out}]
+  - id: REF
+    title: Boil-off recompression and condensation (refrigeration unit)
+    class: Compressing
+    ports:
+      - {id: vap_f, direction: in}
+      - {id: vap_b, direction: in}
+      - {id: rec, direction: out}
+      - {id: vent, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: air_ic, direction: out, kind: energy}
+      - {id: air, direction: out, kind: energy}
+  - id: LOAD
+    title: Ship-loading pump
+    class: Pumping
+    ports: [{id: in, direction: in}, {id: out, direction: out}, {id: power, direction: in, kind: energy}]
+  - id: WSH
+    title: Inert vent water wash
+    class: Absorbing
+    ports:
+      - {id: gas, direction: in}
+      - {id: water, direction: in}
+      - {id: aq, direction: out}
+      - {id: vent, direction: out}
+      - {id: cw, direction: out, kind: energy}
+steps:
+  - id: LV1
+    block: FLS
+    title: Letdown valve of the loop liquid (to tank pressure)
+    class: SteeringFlow
+    ports: [{id: in, direction: in, delegates: feed}, {id: out, direction: out}]
+  - id: LV2
+    block: FLS
+    title: Letdown valve of the condensate return (to tank pressure)
+    class: SteeringFlow
+    ports: [{id: in, direction: in, delegates: rec}, {id: out, direction: out}]
+  - id: FL
+    block: FLS
+    title: Flash vessel (letdown liquids at tank pressure, adiabatic)
+    class: SeparatingByFlash
+    ports: [{id: feed, direction: in}, {id: rec, direction: in}, {id: vap, direction: out, delegates: vap}, {id: liq, direction: out, delegates: liq}]
+  - id: TK
+    block: STO
+    title: Atmospheric cold tank
+    class: StoringInTank
+    ports: [{id: liq_in, direction: in, delegates: liq_in}, {id: boil, direction: out, delegates: boil}, {id: liq_out, direction: out, delegates: liq_out}]
+  - id: MIX
+    block: REF
+    title: Compressor suction header
+    class: Mixing
+    ports: [{id: vap_f, direction: in, delegates: vap_f}, {id: vap_b, direction: in, delegates: vap_b}, {id: out, direction: out}]
+  - id: K
+    block: REF
+    title: Two-stage reciprocating compressor with intercooler
+    class: Compressing
+    ports: [{id: in, direction: in}, {id: out, direction: out}, {id: power, direction: in, kind: energy, delegates: power}, {id: heat, direction: out, kind: energy, delegates: air_ic}]
+  - id: E
+    block: REF
+    title: Air-cooled condenser
+    class: Cooling
+    ports: [{id: in, direction: in}, {id: liq, direction: out, delegates: rec}, {id: vent, direction: out}, {id: heat, direction: out, kind: energy, delegates: air}]
+  - id: LV3
+    block: REF
+    title: Vent letdown valve (condenser pressure to wash pressure)
+    class: SteeringFlow
+    ports: [{id: in, direction: in}, {id: out, direction: out, delegates: vent}]
+  - id: PUMP
+    block: LOAD
+    title: Loading pump
+    class: Pumping
+    ports: [{id: in, direction: in, delegates: in}, {id: out, direction: out, delegates: out}, {id: power, direction: in, kind: energy, delegates: power}]
+  - id: ABS
+    block: WSH
+    title: Water wash column
+    class: Absorbing
+    ports: [{id: gas, direction: in, delegates: gas}, {id: water, direction: in, delegates: water}, {id: aq, direction: out, delegates: aq}, {id: vent, direction: out, delegates: vent}, {id: cw, direction: out, kind: energy, delegates: cw}]
+streams:
+  - id: S1
+    title: "Ambient liquid ammonia from the synthesis loop, with dissolved inerts"
+    from: FEED.out
+    to: LV1.in
+    template: nh3_inerts
+    state:
+      design:
+        flow: {value: 43823.22, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        temperature: {value: 303.15, provenance: assumed, source: "D-003/D-008 (ASSUMED condition)"}
+        pressure: {value: 1800, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {NH3: 0.999825024, H2: 5.385e-06, N2: 0.000112475, CH4: 2.1473e-05, AR: 3.5643e-05}, provenance: assumed, source: "D-005, D-006"}
+  - id: S2
+    title: "Flash vapour from the flash vessel"
+    from: FL.vap
+    to: MIX.vap_f
+    template: nh3_inerts
+    state:
+      design:
+        flow: {value: 11973.46, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        temperature: {value: 241.48, provenance: assumed, source: "D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        pressure: {value: 110, provenance: given, source: "Ullmann's Encyclopedia of Industrial Chemistry, Ammonia, 1. Introduction, DOI 10.1002/14356007.a02_143.pub3, Sec. 4.1.2, p. 118 and Table 9, p. 117 (low-temperature storage 1.1-1.2 bar); 110 kPa(a) chosen, D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {NH3: 0.999519437, H2: 1.4783e-05, N2: 0.000308933, CH4: 5.8964e-05, AR: 9.7883e-05}, provenance: assumed, source: "D-005, D-006"}
+  - id: S3
+    title: "Flashed liquid ammonia to the cold tank"
+    from: FL.liq
+    to: TK.liq_in
+    template: nh3_inerts
+    state:
+      design:
+        flow: {value: 44167.0, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        temperature: {value: 241.48, provenance: assumed, source: "D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        pressure: {value: 110, provenance: given, source: "Ullmann's Encyclopedia of Industrial Chemistry, Ammonia, 1. Introduction, DOI 10.1002/14356007.a02_143.pub3, Sec. 4.1.2, p. 118 and Table 9, p. 117 (low-temperature storage 1.1-1.2 bar); 110 kPa(a) chosen, D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {NH3: 0.999956664, H2: 1.336e-06, N2: 2.7849e-05, CH4: 5.321e-06, AR: 8.83e-06}, provenance: assumed, source: "D-005, D-006"}
+  - id: S4
+    title: "Tank boil-off (heat ingress)"
+    from: TK.boil
+    to: MIX.vap_b
+    template: ammonia
+    state:
+      design:
+        flow: {value: 417.0, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        temperature: {value: 241.48, provenance: assumed, source: "D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        pressure: {value: 110, provenance: given, source: "Ullmann's Encyclopedia of Industrial Chemistry, Ammonia, 1. Introduction, DOI 10.1002/14356007.a02_143.pub3, Sec. 4.1.2, p. 118 and Table 9, p. 117 (low-temperature storage 1.1-1.2 bar); 110 kPa(a) chosen, D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-005, D-006"}
+  - id: S5
+    title: "Refrigerated ammonia from the tank to the loading pump"
+    from: TK.liq_out
+    to: PUMP.in
+    template: nh3_inerts
+    state:
+      design:
+        flow: {value: 43750.0, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        temperature: {value: 241.48, provenance: assumed, source: "D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        pressure: {value: 110, provenance: given, source: "Ullmann's Encyclopedia of Industrial Chemistry, Ammonia, 1. Introduction, DOI 10.1002/14356007.a02_143.pub3, Sec. 4.1.2, p. 118 and Table 9, p. 117 (low-temperature storage 1.1-1.2 bar); 110 kPa(a) chosen, D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {NH3: 0.999956252, H2: 1.349e-06, N2: 2.8114e-05, CH4: 5.371e-06, AR: 8.914e-06}, provenance: assumed, source: "D-005, D-006"}
+  - id: S6
+    title: "Combined vapour to the refrigeration compressor"
+    from: MIX.out
+    to: K.in
+    template: nh3_inerts
+    state:
+      design:
+        flow: {value: 12390.46, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        temperature: {value: 241.48, provenance: assumed, source: "D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        pressure: {value: 110, provenance: given, source: "Ullmann's Encyclopedia of Industrial Chemistry, Ammonia, 1. Introduction, DOI 10.1002/14356007.a02_143.pub3, Sec. 4.1.2, p. 118 and Table 9, p. 117 (low-temperature storage 1.1-1.2 bar); 110 kPa(a) chosen, D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {NH3: 0.999535611, H2: 1.4285e-05, N2: 0.000298536, CH4: 5.6979e-05, AR: 9.4589e-05}, provenance: assumed, source: "D-005, D-006"}
+  - id: S7
+    title: "Compressed vapour to the condenser"
+    from: K.out
+    to: E.in
+    template: nh3_inerts
+    state:
+      design:
+        flow: {value: 12390.46, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        temperature: {value: 447.21, provenance: assumed, source: "D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        pressure: {value: 1450, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {NH3: 0.999535611, H2: 1.4285e-05, N2: 0.000298536, CH4: 5.6979e-05, AR: 9.4589e-05}, provenance: assumed, source: "D-005, D-006"}
+  - id: S8
+    title: "Condensate returned to the flash vessel"
+    from: E.liq
+    to: LV2.in
+    template: ammonia
+    state:
+      design:
+        flow: {value: 12317.25, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        temperature: {value: 308.15, provenance: assumed, source: "D-003/D-008 (ASSUMED condition)"}
+        pressure: {value: 1450, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-005, D-006"}
+  - id: S9
+    title: "Inert vent gas (ammonia saturated) after letdown, to the water wash"
+    from: LV3.out
+    to: ABS.gas
+    template: nh3_inerts
+    state:
+      design:
+        flow: {value: 73.21, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        temperature: {value: 272.08, provenance: assumed, source: "D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        pressure: {value: 120, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {NH3: 0.921408475, H2: 0.00241757, N2: 0.050523124, CH4: 0.009642964, AR: 0.016007867}, provenance: assumed, source: "D-005, D-006"}
+  - id: S10
+    title: "Wash water"
+    from: WATER.out
+    to: ABS.water
+    template: water
+    state:
+      design:
+        flow: {value: 202.17, basis: mass, provenance: assumed, source: "D-009 (3 kg water per kg ammonia absorbed, 25 wt% product)"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-003/D-008 (ASSUMED condition)"}
+        pressure: {value: 120, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-005, D-006"}
+  - id: S11
+    title: "Aqueous ammonia (25 wt%) by-product"
+    from: ABS.aq
+    to: AQ.in
+    template: aq_ammonia
+    state:
+      design:
+        flow: {value: 269.56, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-003/D-008 (ASSUMED condition)"}
+        pressure: {value: 110, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {NH3: 0.25, H2O: 0.75}, provenance: assumed, source: "D-005, D-006"}
+  - id: S12
+    title: "Washed inert vent gas"
+    from: ABS.vent
+    to: VENT.in
+    template: nh3_inerts
+    state:
+      design:
+        flow: {value: 5.82, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-003/D-008 (ASSUMED condition)"}
+        pressure: {value: 110, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {NH3: 0.012019231, H2: 0.030391484, N2: 0.635130494, CH4: 0.121222527, AR: 0.201236264}, provenance: assumed, source: "D-005, D-006"}
+  - id: S13
+    title: "Refrigerated ammonia to the ship (loading)"
+    from: PUMP.out
+    to: SHIP.in
+    template: nh3_inerts
+    state:
+      design:
+        flow: {value: 43750.0, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        temperature: {value: 241.48, provenance: assumed, source: "D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        pressure: {value: 500, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {NH3: 0.999956252, H2: 1.349e-06, N2: 2.8114e-05, CH4: 5.371e-06, AR: 8.914e-06}, provenance: assumed, source: "D-005, D-006"}
+  - id: S14
+    title: "Loop liquid after letdown to tank pressure"
+    from: LV1.out
+    to: FL.feed
+    template: nh3_inerts
+    state:
+      design:
+        flow: {value: 43823.22, basis: mass, provenance: assumed, source: "D-006/D-012: valve outlet at the tank state of the hand estimate (isenthalpic letdown, CoolProp 8.1.0 outside the folder); flow and composition of the inlet"}
+        temperature: {value: 241.48, provenance: assumed, source: "D-006/D-012: valve outlet at the tank state of the hand estimate (isenthalpic letdown, CoolProp 8.1.0 outside the folder); flow and composition of the inlet"}
+        pressure: {value: 110, provenance: given, source: "Ullmann's Encyclopedia of Industrial Chemistry, Ammonia, 1. Introduction, DOI 10.1002/14356007.a02_143.pub3, Sec. 4.1.2, p. 118 and Table 9, p. 117 (low-temperature storage 1.1-1.2 bar); 110 kPa(a) chosen, D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {NH3: 0.999825024, H2: 5.385e-06, N2: 0.000112475, CH4: 2.1473e-05, AR: 3.5643e-05}, provenance: assumed, source: "D-005, D-006"}
+  - id: S15
+    title: "Condensate return after letdown to tank pressure"
+    from: LV2.out
+    to: FL.rec
+    template: ammonia
+    state:
+      design:
+        flow: {value: 12317.25, basis: mass, provenance: assumed, source: "D-006/D-012: valve outlet at the tank state of the hand estimate (isenthalpic letdown, CoolProp 8.1.0 outside the folder); flow and composition of the inlet"}
+        temperature: {value: 241.48, provenance: assumed, source: "D-006/D-012: valve outlet at the tank state of the hand estimate (isenthalpic letdown, CoolProp 8.1.0 outside the folder); flow and composition of the inlet"}
+        pressure: {value: 110, provenance: given, source: "Ullmann's Encyclopedia of Industrial Chemistry, Ammonia, 1. Introduction, DOI 10.1002/14356007.a02_143.pub3, Sec. 4.1.2, p. 118 and Table 9, p. 117 (low-temperature storage 1.1-1.2 bar); 110 kPa(a) chosen, D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-005, D-006"}
+  - id: S16
+    title: "Inert vent gas (ammonia saturated) from the condenser"
+    from: E.vent
+    to: LV3.in
+    template: nh3_inerts
+    state:
+      design:
+        flow: {value: 73.21, basis: mass, provenance: assumed, source: "D-006: condenser vent, composition of S9 (hand estimate)"}
+        temperature: {value: 308.15, provenance: assumed, source: "D-006: condenser vent, composition of S9 (hand estimate)"}
+        pressure: {value: 1450, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        composition: {basis: mass_fraction, values: {NH3: 0.921408475, H2: 0.00241757, N2: 0.050523124, CH4: 0.009642964, AR: 0.016007867}, provenance: assumed, source: "D-005, D-006"}
+  - {id: Q1, title: "Compressor shaft power (electric drive; the diesel standby unit is not drawn)", kind: energy, from: POWER.k, to: K.power, state: {design: {duty: {value: 1799.22, provenance: assumed, source: "D-006: two stages, isentropic efficiency 0.75 each, intercooling to 313.15 K (ASSUMED)"}}}}
+  - {id: Q2, title: "Loading pump power", kind: energy, from: POWER.p, to: PUMP.power, state: {design: {duty: {value: 9.96, provenance: assumed, source: "D-006: delivery 500 kPa(a), efficiency 0.7 (ASSUMED)"}}}}
+  - {id: Q3, title: "Intercooler duty to air", kind: energy, from: K.heat, to: AIRC.ic, state: {design: {duty: {value: 299.95, provenance: assumed, source: "D-006: enthalpy of the CoolProp ammonia EOS (ASSUMED)"}}}}
+  - {id: Q4, title: "Condenser duty to air", kind: energy, from: E.heat, to: AIRC.e, state: {design: {duty: {value: 5107.56, provenance: assumed, source: "D-006: enthalpy of the CoolProp ammonia EOS (ASSUMED)"}}}}
+  - {id: Q5, title: "Wash cooler duty (heat of absorption)", kind: energy, from: ABS.cw, to: CWR.in, state: {design: {duty: {value: 37.37, provenance: assumed, source: "D-009: 34 kJ/mol ammonia absorbed (ASSUMED within the 30.7-36.5 kJ/mol the dossier reads from Table 8)"}}}}
