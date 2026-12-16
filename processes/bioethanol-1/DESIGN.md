@@ -329,6 +329,126 @@ The screening result (lca/results.md) counts only what the open profile characte
 fossil CO2 of the dryer (0.103 kg CO2-eq per kg after allocation); the steam, the power, the
 chemicals and the corn are gaps there, so it is far below a cradle-to-gate footprint.
 
+## D-013 DWSIM cross-check: scope, and what it is not (2026-12-16)
+
+Decision: `process/simulation.yaml` runs a DWSIM model of **one unit only, the rectifier and
+stripper C402**, as a cross-check (core ADR 0110, 0113). It is run with `cheme process simulate
+--check` and never `--fill`: it fills no plant value and no sourced number was changed. Everything
+upstream of the rectifier is **not simulated and not checked**: milling, cooking, saccharification,
+fermentation, the CO2 scrubber, the stillage, evaporator and dryer section, and the beer column
+(D-016). The molecular sieve is out (D-017). The `steam` KPI (1.70 kWh per kg of ethanol,
+27 681 kg/h of steam) includes cooking (Q1, Q1B) and the evaporator, which are NOT checked, wherever
+it appears.
+
+Two additions to `process/flowsheet.yaml`, both new values and no change to a sourced one: the
+temperature and pressure of S16 and S18 (`assumed`, D-015). The source states neither, and DWSIM
+needs a feed state. The beer column's step C401 also has two energy streams (Q2 steam, Q6 power)
+and is excluded, so the flowsheet was not restructured. An independent estimate that shares no
+code with DWSIM is `scripts/separation_train_check.py` (`cheme run scripts/separation_train_check.py`);
+the flowsheet does not cite it (ADR 0027 does not apply).
+
+Maintenance: DWSIM is not this plant's primary simulator (the values come from `cheme process
+propagate`); there is no Aspen model. ADR 0113's default stands for a plant with no simulator, and
+this file only checks.
+
+## D-014 Property model and the azeotrope (2026-12-16)
+
+Decision: NRTL with an ideal-gas vapour (`property_package: NRTL`; the route's benchmarked range
+claims ethanol and water). The entry itself recorded no model (`property_method` is a placeholder,
+L-1). Interaction parameters are DWSIM's own; none is copied into this repository, and the independent
+script reads thermo's ChemSep set at run time.
+
+Azeotrope check, at 101.325 kPa: DWSIM's NRTL puts it at about 0.875 mol fraction of ethanol
+(bracketed by flashes at the boiling point: the vapour is richer in ethanol at 0.86, 0.8632 against
+0.8589, and poorer by 0.88, within 0.001; the value is read from that bracket, not a fit); thermo's
+ChemSep NRTL gives 0.876 (94.7 wt%, 351.33 K); the reference is about 0.894 (95.6 wt%). **Both models
+put the azeotrope about 0.02 mol fraction low.** Judgement: the run reproduces the azeotrope
+qualitatively and misses it by 0.02 mol fraction. That is usable for the rectifier, whose product
+(0.80 mol, 91 wt%) lies below it, but a lower azeotrope puts the product closer to the pinch, so
+the reflux and reboiler duty it gives are on the high side of the truth; and it is useless for the
+step beyond the azeotrope, which is not simulated (D-017). This is a property-data difference
+(I-002), not a finding about the published design.
+
+## D-015 The rectifier run and its tuning variables (2026-12-16)
+
+Decision: `distillation_column` C402, total condenser, two feeds (S16 vapour, S18 liquid), bottoms
+fixed at the flowsheet's S20 flow (10 794.5 kg/h). The source gives no stage count, feed stage,
+pressure or reflux, so these are ASSUMED and are the tuning variables: **20 stages (condenser
+included), feeds S18 on stage 6 and S16 on stage 14, reflux ratio 3.5, condenser 200 kPa(a), reboiler
+220 kPa(a)**. S16 enters as vapour at 388 K and 210 kPa (1 K above its dew point, 387.2 K, from
+thermo NRTL) and S18 as a liquid at 313.15 K and 210 kPa (flowsheet additions, ASSUMED).
+
+Tuning history (every attempt): 40 stages, feeds 30 and 28, reflux 3.5, bottoms specified as
+0.0003 mole fraction ethanol: **did not converge** ("Solver reached the maximum number of iterations
+without converging"); 20 stages, feeds 14 and 6, reflux 3.5, bottoms by flow: converged, reboiler
+6 465 kW, condenser 15 083 kW, top x(ETOH) 0.8029 against 0.8018, bottoms ethanol 2e-6 against 3e-4
+(more than the split needs); 16 stages, feeds 11 and 5, reflux 3.15: converged, reboiler 5 353 kW, but the
+bottoms hold 0.0014 mole fraction ethanol (the flowsheet's 0.0003): the split is not met. The same 20 stages and reflux 3.5 with the bottoms given as 0.0003 mole fraction of ethanol:
+**did not converge** (the same message). So a flow spec was used for the bottoms. The product purities and the bottoms loss of the 20-stage run **follow from the tuning
+variables and are NOT a check**. 3.5 is SRC-2's reflux for a different, more dilute rectifier (p. 46)
+and is used as a starting value only. DWSIM gave no minimum reflux for a rigorous column.
+
+## D-016 The beer column is not in the committed model (2026-12-16)
+
+Decision: C401 is `exclude`d. The reasons are not the column model: (1) its feed S15 carries 7 wt% of
+lumped solids (STARCH, NFS, NFD, 1.1 mol%), which have no DWSIM compound; the route cannot drop a component
+above 100 ppm; (2) the step has two energy streams, Q2 steam and Q6 power. The rigorous column
+(`distillation_column`, `condenser: none`, feed on stage 1) represents a beer column, which a
+shortcut column does not.
+
+Not reproducible from this entry, not published as a check: a scratch copy with the solids replaced
+by water by mass, the feed at 363 K (ASSUMED) and 205 kPa, 12 stages, condenser none, bottoms 2.2e-4
+mole fraction ethanol, converged: **reboiler 12 600 kW**, overhead 18 546 kg/h at 0.268 mol fraction
+(the flowsheet's S16: 19 794 kg/h at 0.245). The same products by enthalpy balance alone (the
+script, thermo NRTL, no column model): 11 850 kW with the feed at 363 K, 9 317 kW with the feed at
+its bubble point (386.8 K), 18 410 kW with the feed at 305 K (205 kPa). The two agree within 6 %
+(different overhead). The feed temperature, pressure and the stage count are not in the source.
+
+## D-017 Dehydration is excluded (2026-12-16)
+
+Decision: the vapour-phase molecular sieve D401 and its regenerate are `exclude`d: DWSIM has no
+adsorption unit, and a specified split would test nothing. The ethanol-water azeotrope is therefore
+the hard limit of the simulated train: it can reach about 0.80 mol (91 wt%), and the 99.55 wt% product
+is not simulated. The regenerate S18 (flowsheet value) is a feed of the model. E402 (product cooler)
+is excluded with it.
+
+## D-018 Differences and their ADR 0113 classification (2026-12-16)
+
+Critical units: C-401 and C-402 (their steam is the plant's steam demand and the LCI's heat). The
+plant is **not final** while these are open.
+
+| # | quantity | published or first value | other value(s) | class | open question |
+|---|---|---|---|---|---|
+| 1 | column steam against Q2 (C-401 and C-402) | Q2 11 502 kW (ASSUMED 75 % of 15 336 kW, shared with the evaporator and the sieve superheater, D-009) | beer column alone: 9 317 kW (feed at bubble point) to 11 850 kW (363 K) by enthalpy balance, 12 600 kW DWSIM (derived feed, D-016); rectifier reboiler 6 465 kW DWSIM at reflux 3.5, 3 389 kW at the independent minimum reflux; sum 12.7 to 19.1 MW | model choice (the entry's hand balance has no energy model of the columns, and models no heat integration, L-1, L-4) | I-001 |
+| 2 | rectifier reboiler at reflux 3.5 | 7 224 kW (enthalpy balance, thermo) | 6 465 kW (DWSIM), -10 % | property data (enthalpies and heats of vaporisation of two NRTL implementations) | I-002 |
+| 3 | rectifier condenser at reflux 3.5 | 15 998 kW (thermo) | 15 083 kW (DWSIM), -6 %; Q10 itself has no published value | property data | I-002 |
+| 4 | azeotrope at 101.325 kPa | 0.894 mol (reference) | 0.875 (DWSIM), 0.876 (thermo) | property data | I-002 |
+| 5 | stages for the split at reflux 3.5 | 12 to 13 theoretical (independent McCabe-Thiele, 1.3 to 1.5 times the minimum) | 20 (DWSIM, tuning variable); 16 fails | model choice (feed placement, constant molar overflow; not explained) | I-003 |
+| 6 | steam KPI of cooking and evaporation | Q1, Q1B 3 834 kW, evaporator part of Q2 | not simulated | not checked (no unit in the route) | I-004 |
+
+No differences of the convention class were found. Equipment is sized against the more demanding
+value, both named in design-basis.yaml and in the equipment-list notes of C-401 and C-402; no sourced
+value was replaced.
+
+## D-019 Minimum reflux and the assumed reflux (2026-12-16)
+
+The entry assumes **no reflux** for either column (D-007), so no assumed reflux is below a minimum.
+For the rectifier the independent estimate (`scripts/separation_train_check.py`, constant molar
+overflow, two feeds, S16 as saturated vapour, S18 at 313 K, 210 kPa) gives a minimum reflux of
+**2.42** (molar L/D). DWSIM's own minimum was not obtained (a rigorous column does not report one):
+its 16-stage run at 3.15 did not meet the split, its 20-stage run at 3.5 did. SRC-2's 3.5 is for a
+different column and is above 2.42. The independent minimum shows the column duty is not small: at
+that reflux the reboiler is already 3.4 MW. A beer column has no reflux here.
+
+## D-020 Independent checks of DWSIM (2026-12-16)
+
+DWSIM's result was not taken as fact. The azeotrope was measured from its flashes (D-014) and
+agrees with an independent model within 0.001. The rectifier duty at reflux 3.5 was reproduced by an
+enthalpy balance to 10 % (reboiler) and 6 % (condenser), the residual being the two enthalpy
+models. The stage count was not reproduced (D-018 row 5) and is unexplained: possibly the feed
+stages, which were guessed. What this does NOT establish: that any published number is right; the
+beer column in DWSIM (scratch only); anything about cooking, evaporation, the sieve, solids, or the
+actual column hardware.
 ## Method and dependency table
 
 | step | status | basis |
@@ -381,5 +501,16 @@ chemicals and the corn are gaps there, so it is far below a cradle-to-gate footp
   a second entry.
 - A rigorous ethanol-water distillation (reflux, stages, the beer column's pressure) and the
   heat integration of SRC-1 (evaporator heated by the rectifier).
+- I-001 (D-018 row 1, critical, open): reconcile Q2 with the columns: the beer column's feed
+  temperature and the heat recovery of SRC-1 (stillage against the beer), and the evaporator's and
+  sieve superheater's share. Until then the columns' steam is not final; size against 19 065 kW.
+- I-002 (rows 2 to 4, open): ethanol-water interaction parameters fitted to measured VLE and
+  enthalpy data, so the azeotrope is 0.894 and the heats agree; then rerun.
+- I-003 (row 5, open): a rectifier design with stages and feed stages from a source, or from a
+  tray-by-tray optimisation; the committed 20 stages are a tuning variable.
+- I-004 (row 6, open): cooking and evaporation duties have no simulation; a hand check of SRC-1's
+  steam split is needed.
+- I-005: a solids-free feed to the beer column in the flowsheet (a liquor stream beside the solids)
+  so a rigorous beer column can run from the committed files, with one energy stream per column.
 - The corn's background (maize grain production), a process-water entry and biosphere identities
   for ethanol and acetic acid to air in the shared LCI vocabulary.

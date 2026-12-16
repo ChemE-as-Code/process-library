@@ -37,7 +37,7 @@ Headline numbers and their caveats:
   1.70 kWh of steam (150 psig), 0.074 kg of natural gas (1.03 kWh LHV), 0.23 kWh of power and
   1.55 kWh to cooling water. Steam, gas and cooling water are the rates the source's appendix
   states, power its p. 24 figure with its area shares, split between the users by ASSUMED shares
-  (D-009).
+  (D-009). The steam figure includes cooking and evaporation, which no simulation checks; a DWSIM cross-check covers only the rectifier, and the columns' steam looks too small against an enthalpy balance (D-018, open).
 - The separations are specified recoveries chosen for the source's stated compositions (45 and
   91 wt% ethanol, 35 wt% wet cake, 55 wt% syrup), not rigorous ethanol-water VLE: core has no
   property package for corn mash or ethanol-water (D-007, L-1).
