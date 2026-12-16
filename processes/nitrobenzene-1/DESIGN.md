@@ -295,6 +295,88 @@ dataset (their lca/mappings.yaml); paracetamol-1's 4-aminophenol is linked to 4-
 which closes its nitrobenzene through that producer. Their own `lca.yaml` texts are left as
 they are (rewriting their datasets is their own change).
 
+## D-012 DWSIM as primary simulator for the organic side (2026-12-16)
+
+Decided: `cheme process simulate` (DWSIM 9.0.5, Peng-Robinson) models the benzene-stripping
+block DIS: the feed/bottoms exchanger E-104, the vacuum column C-101 (Fenske-Underwood-Gilliland
+shortcut, total condenser, 35/40 kPa(a), keys benzene and nitrobenzene with the end specs of
+D-008 as mole fractions: 160 ppm benzene in the bottoms, 1.16 mol% nitrobenzene in the overhead),
+the decanter V-103 (a specified split, DWSIM's flash is VLE only) and the product cooler E-105
+(core's ADR 0110/0113: DWSIM is the primary simulator). The package follows from the selection
+recorded in `process/simulation.yaml` (polar, a second liquid expected, no fitted interaction
+parameters, below 10 bar): the recommended activity-coefficient model with a liquid-liquid flash
+is not run by the route, so Peng-Robinson is the recorded substitute, to be confirmed by the
+reviewer. Known weak spots (ADR 0113): no liquid-liquid equilibrium (the benzene/water and
+nitrobenzene/water splits of the overhead and the water in the washed crude are stated, not
+predicted), no fitted binary parameters, 1,3-dinitrobenzene (a solid at room temperature) enters
+as a liquid compound, the shortcut method gives stages and reflux minima only.
+
+Excluded and kept on `cheme process propagate` and scripts/balance.py: the whole nitration loop
+NIT (mixed acid tee, nitrator, separator, acid heater, flash, pump, vapour condenser) and the
+washes WASH (acid, alkaline and neutral wash with H2SO4, HNO3 and NaOH in water). Sulfuric acid,
+nitric acid and caustic with water are an electrolyte, which the DWSIM route refuses
+(`cheme.process-sim-electrolyte`, L-2). The washed crude S24 enters the simulation as a boundary
+stream with propagate's values.
+
+Result: the model converges (feed/bottoms exchanger torn at S26, energy closure within
+tolerance, the stated V-103 split imbalance is shown as such). Every flowsheet value is already
+`assumed` or calculated by propagate and is protected, so `--fill` wrote no stream value; the run
+is recorded in `process/simulation-run.json` and the differences show as `sim-deviation`
+warnings. The comparison is DWSIM against the hand balance of scripts/balance.py (D-008, D-009),
+not against a second simulator; each difference is classified by source as core's ADR 0113
+requires. Nothing is propagated into balance.py, the flowsheet or the LCI: that is the owner's
+decision, for which this entry gives the values.
+
+Critical units (sized or costed from the value, equipment/equipment-list.yaml cites the duties):
+**C-101** (reboiler and condenser duties), **E-104** (duty, hence area) and **E-105** (duty).
+E-102, E-103 and the nitration units are outside the DWSIM model. The plant is therefore not
+final: the C-101 reboiler and E-104 differences below are open.
+
+| unit, quantity | script | DWSIM | difference | source | state |
+|---|---|---|---|---|---|
+| C-101 reboiler | 900 kW (Q6) | 1094 kW | +22 % | property data (below) | open, critical |
+| E-104 duty | 1533 kW (Q4) | 1808 kW | +18 % | property data (below) | open, critical |
+| E-105 duty | 372 kW (Q7) | 391 kW | +5 % | property data, same cause | open, critical, small |
+| C-101 condenser | 472 kW (Q5) | 486 kW | +3 % | agrees (same reflux, same top flow) | none |
+| feed S26 leaving E-104 | 411.9 K | 419.6 K | +7.7 K | property data (E-104 chain) | open |
+| bottoms S28 | 447.7 K | 450.8 K | +3 K | property data (PR bubble point at 40 kPa(a) with the traces) | small |
+
+Isolation of the reboiler (scratch run, not committed): the column was run with E-104's cold
+outlet fixed at the script's 411.9 K, so that the feed to C-101 is the script's. The reboiler then
+rises to 1229 kW (+37 %), the exchanger duty is 1673 kW (+9 %) and the condenser is unchanged at
+486 kW. So the reboiler difference is **not inherited** from E-104's hotter feed (a hotter feed
+lowers the reboiler: 1229 to 1094 kW); the two differences share a cause and partly mask each other.
+The condenser, with the same reflux and top flow, agrees to 3 %, so the column model (shortcut
+against the script's balance) is not the cause. The remaining candidate is the liquid enthalpy:
+the script holds each liquid heat capacity constant at its 298 K handbook value (nitrobenzene
+185.8 J/(mol K), SRC-8), while the packaged temperature-dependent correlation gives 168 at 298 K
+and about 215 at 430 K (thermo, queried 2026-12-16, a single value each), 16 % above the script's
+over the crude's 310 to 450 K range; DWSIM's Peng-Robinson liquid enthalpy is of the same kind
+(the package's departure on the ideal-gas heat capacity). The heat that takes the crude from the
+feed to the bottoms temperature, and the exchanger's, scale with that. This is a property-data
+difference. The script's constant value is the weaker side, but DWSIM's value is not validated
+either: no measured enthalpy of the mixture was found. ADR 0113: the more demanding result
+(DWSIM's, 1094 kW reboiler, 1808 kW exchanger) is the margin for sizing C-101's reboiler and
+E-104 until the difference is settled with measured or published liquid heat capacities of
+nitrobenzene and benzene (an open input); the equipment list still shows the script's values.
+A partial vaporisation of the feed at 200 kPa(a), which DWSIM allows and the script
+does not, was not separated out and may add to it.
+
+Not a simulator difference: the overhead (S27, S29, S30) is at its predicted bubble point of
+317 K at 35 kPa(a), while the flowsheet assumes 313 K. The assumption was wrong, not the
+simulation: a total condenser cannot deliver a liquid colder than the mixture's bubble point
+without subcooling. The flowsheet's 313 K stays (it is protected and the condenser duty Q5 is
+unchanged in effect, the 4 K being a subcooling of about 3 kW); the amendment to 317 K, or an
+explicit subcooler, is the owner's.
+
+The pressures downstream of the column (S29 to S32) are the column's: the pumps that lift them
+to 250 to 650 kPa(a) are not drawn as steps; their power is P3 (see below).
+
+The flowsheet change for this run: the electricity P3 (vacuum pump, wash, reflux, product and
+effluent pumps, 150 kW, ASSUMED, unchanged) was attached to C-101 as a second reboiler-type
+energy stream, which the simulation refuses; it now enters the effluent mixer M-201 (block WASH),
+where the wash pumps are. The value, the LCA exchange and the total power are unchanged.
+
 ## Method and dependency table
 
 | value | from | changes when |
@@ -314,8 +396,8 @@ they are (rewriting their datasets is their own change).
 
 ## Core limits hit (each a candidate core issue)
 
-- **L-1** No continuous column model: C-101 is a component split, its duties from the script on
-  an ASSUMED reflux (as vinyl-acetate-1's L-1).
+- **L-1** No continuous column model in propagate: C-101 is a component split, its duties from the script on
+  an ASSUMED reflux (as vinyl-acetate-1's L-1); D-012 cross-checks it with DWSIM's shortcut column.
 - **L-2** No property package for the sulfuric acid, nitric acid and water electrolyte with the
   aromatics: no heats of mixing and dilution, no vapour pressure of water over the acid, no
   liquid-liquid split of the acid and the crude. The script takes the heat of desorption and

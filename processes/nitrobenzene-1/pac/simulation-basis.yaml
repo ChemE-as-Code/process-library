@@ -1,25 +1,73 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:5f55425b285a5b55bdb0bf14f0cc38a6b109f9da567abbd083c5ec3b2baf517b
-# cheme-derived-from: process/flowsheet.yaml sha256:7f4b027de12433b4d44e5deb9e7381165fca9a2d918185b2b3e1897166a8c59e
+# cheme-derived-from: process/simulation.yaml sha256:d8b23a662195c075d3b1b54a20404e32b612dede15332ce4bcae828c11bcaae3
+# cheme-derived-from: process/flowsheet.yaml sha256:3cd772f66df0d15762ccf9f73bc426a6f2c50cdc23d7bddc91f366a76981ca5e
 # cheme-derived-from: process/materials.yaml sha256:febe8e6a46101fcd175d00d3d01f494b5a3ce1cd1f209c72cb6d5853acd59e48
 #
 # The header of process/simulation.yaml:
-# Simulation specs. Schema: `cheme schema process-simulation`.
-# Not run (DESIGN.md L-2): no property package is qualified by core for the sulfuric acid, nitric
-# acid and water electrolyte with benzene and nitrobenzene, so `cheme process simulate` is not
-# used at this stage. The file records what is decided already: the pipe nitrator R-101 is
-# adiabatic (D-001, D-005), so it exchanges no heat with a utility; its outlet temperature comes
-# from the energy balance of scripts/balance.py (D-009).
+# The DWSIM model of nitrobenzene-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-012 in DESIGN.md. Scope: the organic side of the plant, the
+# benzene-stripping block DIS (feed/bottoms exchanger E-104, the vacuum column C-101, the
+# overhead decanter V-103, the product cooler E-105). The nitration loop (NIT: mixed acid,
+# nitrator, separator, acid flash) and the washes (WASH: acid, caustic and water phases) are
+# electrolyte steps that DWSIM's route refuses (cheme.process-sim-electrolyte; L-2): they stay
+# on `cheme process propagate` and the scripts/balance.py energy balance, and enter the
+# simulation as the boundary stream S24 (washed crude).
 schema: pac/simulation-basis/0.2
 profiles: [pac-process/0.3]
 provenance: assumed
+simulator: dwsim
+
+property_method:
+  model: Peng-Robinson (PR)
+  package: Peng-Robinson (PR)
+  selection:
+    facts:
+      pressure: {value: 2.0, unit: "bar{a}"}
+      is_polar: true
+      is_electrolyte: false
+      has_pseudocomponents: false
+      interaction_parameters_available: false
+      liquid_liquid_expected: true
+      vapor_association_expected: false
+    substitution: 'The selection (Carlson tree) for a polar mixture below 10 bar with a second liquid and no interaction parameters recommends an activity-coefficient model (NRTL/UNIQUAC with data, or UNIFAC) with a liquid-liquid flash; core''s DWSIM route runs only VLE flashes and no binary parameters are fitted here, so Peng-Robinson is the executable substitute (as methanethiol-1 and cumene-1 do), to be confirmed by the reviewer (D-012). Known weak spots: the benzene/water heteroazeotrope and the water content of the nitrobenzene (no LLE in the flash: the decanter V-103 is a specified split), the dinitrobenzene''s vapour pressure (1,3-DNB, a heavy solid at room temperature, enters as a liquid compound).'
 
 cases:
   - id: design
     description: 'Design case: 270 kt/a nitrobenzene (33.75 t/h in 8000 h), the nitrobenzene that aniline-1 (33.22 t/h) and 4-aminophenol-1 (0.18 t/h) take (D-002)'
     default: true
 
+exclude: [NIT, WASH]
+
 specs:
+  # R-101 (excluded above) stays adiabatic: it has no utility (D-001, D-005, D-009)
   R101: {}
+  # ---- DIS (D-008)
+  E104B:
+    min_approach: {value: 30, unit: K, source: 'D-009: the exchanger''s cold-end approach, 30 K'}
+    outlet_temperature: {value: 339.41, unit: K, source: 'D-009: the bottoms leave 30 K above the column feed S24, the exchanger''s cold-end approach'}
+    pressure_drop: {value: 0, unit: kPa, source: 'D-008: the pressure steps of S28 -> S31 are the pump''s, not modelled'}
+  E104A:
+    pressure_drop: {value: 50, unit: kPa, source: 'D-008: S24 250 kPa(a) to S26 200 kPa(a)'}
+  C101:
+    unit: shortcut_column
+    # light_key_in_bottoms (not carried): D-008: mole fraction of benzene in the bottoms, 100 ppm by mass left (US 8 729 309 B2); the 99.75 % overhead of the split follows
+    # heavy_key_in_distillate (not carried): D-008: mole fraction of nitrobenzene in the overhead = the split of 0.1 % of the nitrobenzene (2.4 wt% in the recycle benzene, below 4 wt%)
+    reflux_ratio: {value: 1.0, unit: "1"}  # ASSUMED, D-008: reflux 1; must exceed the Underwood minimum of the run
+    condenser: total
+    condenser_pressure: {value: 35, unit: "kPa{a}", source: 'D-008: inside US 9 227 909 B2''s 220-480 mbar top pressure'}
+    reboiler_pressure: {value: 40, unit: "kPa{a}", source: 'D-008: bottoms at 40 kPa(a)'}
+  V103:
+    unit: component_separator
+    recoveries:
+      benzene: {value: 1.0, unit: "1"}
+      nitrobenzene: {value: 1.0, unit: "1"}
+      dnb: {value: 1.0, unit: "1"}
+      water: {value: 0.0, unit: "1"}
+    recovery_outlet: org
+    basis_source: 'D-008 (ASSUMED): the recoveries of process/flowsheet.yaml''s V103; benzene and nitrobenzene form the organic phase, the water the aqueous one; DWSIM''s flash here is VLE only, so the liquid-liquid split is specified, not predicted (D-012)'
+    operating_basis: '313.15 K, 35 kPa(a), the overhead condensate of C-101'
+  E105:
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-008: to storage; aniline-1 takes it at 313 K'}
+    pressure_drop: {value: 0, unit: kPa, source: 'D-008: neglected'}
