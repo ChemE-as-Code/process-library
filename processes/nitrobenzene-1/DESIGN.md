@@ -322,20 +322,55 @@ Result: the model converges (feed/bottoms exchanger torn at S26, energy closure 
 tolerance, the stated V-103 split imbalance is shown as such). Every flowsheet value is already
 `assumed` or calculated by propagate and is protected, so `--fill` wrote no stream value; the run
 is recorded in `process/simulation-run.json` and the differences show as `sim-deviation`
-warnings, which are the cross-check, not corrections. Differences against the script's hand
-balance (D-008, D-009), all left unchanged:
-- reboiler 1094 kW against Q6 900 kW (+22 %, 0.006 kWh/kg of product more): the simulated feed
-  leaves E-104 at 419.6 K, not the 411.9 K of the script, and the bottoms at 450.8 K, not
-  447.7 K; the cause was not isolated (candidates: the script's ideal-mixing liquid enthalpies
-  against Peng-Robinson's, and the partial vaporisation of the feed at 200 kPa(a), which the
-  script treats as liquid). Condenser 486 against Q5 472 kW, E-104 1808 against Q4 1533 kW,
-  E-105 391 against Q7 372 kW. Not propagated into the LCI: a reviewer decision.
-- the decanted overhead is at its bubble point 317.0 K (the flowsheet assumes 313 K, subcooled
-  after the condenser); the minimum reflux ratio is 0.09 and the minimum number of stages 3.6
-  (5.3 stages at reflux 1), so the assumed reflux 1 is well above the minimum and may be
-  conservative.
-- pressures downstream of the column (S29 to S32) are the column's: the pumps that lift them to
-  250 to 650 kPa(a) are not drawn as steps; their power is P3 (see below).
+warnings. The comparison is DWSIM against the hand balance of scripts/balance.py (D-008, D-009),
+not against a second simulator; each difference is classified by source as core's ADR 0113
+requires. Nothing is propagated into balance.py, the flowsheet or the LCI: that is the owner's
+decision, for which this entry gives the values.
+
+Critical units (sized or costed from the value, equipment/equipment-list.yaml cites the duties):
+**C-101** (reboiler and condenser duties), **E-104** (duty, hence area) and **E-105** (duty).
+E-102, E-103 and the nitration units are outside the DWSIM model. The plant is therefore not
+final: the C-101 reboiler and E-104 differences below are open.
+
+| unit, quantity | script | DWSIM | difference | source | state |
+|---|---|---|---|---|---|
+| C-101 reboiler | 900 kW (Q6) | 1094 kW | +22 % | property data (below) | open, critical |
+| E-104 duty | 1533 kW (Q4) | 1808 kW | +18 % | property data (below) | open, critical |
+| E-105 duty | 372 kW (Q7) | 391 kW | +5 % | property data, same cause | open, critical, small |
+| C-101 condenser | 472 kW (Q5) | 486 kW | +3 % | agrees (same reflux, same top flow) | none |
+| feed S26 leaving E-104 | 411.9 K | 419.6 K | +7.7 K | property data (E-104 chain) | open |
+| bottoms S28 | 447.7 K | 450.8 K | +3 K | property data (PR bubble point at 40 kPa(a) with the traces) | small |
+
+Isolation of the reboiler (scratch run, not committed): the column was run with E-104's cold
+outlet fixed at the script's 411.9 K, so that the feed to C-101 is the script's. The reboiler then
+rises to 1229 kW (+37 %), the exchanger duty is 1673 kW (+9 %) and the condenser is unchanged at
+486 kW. So the reboiler difference is **not inherited** from E-104's hotter feed (a hotter feed
+lowers the reboiler: 1229 to 1094 kW); the two differences share a cause and partly mask each other.
+The condenser, with the same reflux and top flow, agrees to 3 %, so the column model (shortcut
+against the script's balance) is not the cause. The remaining candidate is the liquid enthalpy:
+the script holds each liquid heat capacity constant at its 298 K handbook value (nitrobenzene
+185.8 J/(mol K), SRC-8), while the packaged temperature-dependent correlation gives 168 at 298 K
+and about 215 at 430 K (thermo, queried 2026-12-16, a single value each), 16 % above the script's
+over the crude's 310 to 450 K range; DWSIM's Peng-Robinson liquid enthalpy is of the same kind
+(the package's departure on the ideal-gas heat capacity). The heat that takes the crude from the
+feed to the bottoms temperature, and the exchanger's, scale with that. This is a property-data
+difference. The script's constant value is the weaker side, but DWSIM's value is not validated
+either: no measured enthalpy of the mixture was found. ADR 0113: the more demanding result
+(DWSIM's, 1094 kW reboiler, 1808 kW exchanger) is the margin for sizing C-101's reboiler and
+E-104 until the difference is settled with measured or published liquid heat capacities of
+nitrobenzene and benzene (an open input); the equipment list still shows the script's values.
+A partial vaporisation of the feed at 200 kPa(a), which DWSIM allows and the script
+does not, was not separated out and may add to it.
+
+Not a simulator difference: the overhead (S27, S29, S30) is at its predicted bubble point of
+317 K at 35 kPa(a), while the flowsheet assumes 313 K. The assumption was wrong, not the
+simulation: a total condenser cannot deliver a liquid colder than the mixture's bubble point
+without subcooling. The flowsheet's 313 K stays (it is protected and the condenser duty Q5 is
+unchanged in effect, the 4 K being a subcooling of about 3 kW); the amendment to 317 K, or an
+explicit subcooler, is the owner's.
+
+The pressures downstream of the column (S29 to S32) are the column's: the pumps that lift them
+to 250 to 650 kPa(a) are not drawn as steps; their power is P3 (see below).
 
 The flowsheet change for this run: the electricity P3 (vacuum pump, wash, reflux, product and
 effluent pumps, 150 kW, ASSUMED, unchanged) was attached to C-101 as a second reboiler-type
