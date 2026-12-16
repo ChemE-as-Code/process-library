@@ -312,14 +312,19 @@ reproducibility without a licence (ADR 0113); there is no Aspen cross-check of t
   The Fenske minimum stages of the DWSIM runs imply geometric-mean relative volatilities of about
   2.5 (NRTL) and 1.6 (UNIQUAC) against 4.5-6.1 from the vapour pressures. The evidence therefore
   favours the low value; the reflux of 1.2 (D-008) is conservative (1.7 times the NRTL minimum,
-  about 5 times the vapour-pressure estimate), not infeasible. Why DWSIM's NRTL is above the
-  ideal estimate (0.69 against 0.2-0.3) is not the parameters (zero in both) and, checked
-  2026-12-16, not the pure-component vapour pressures: the condenser state of C-601 (99.9 wt% MEG,
-  404.9 K, 10 kPa) and its bottoms state (95 wt% DEG, 457.3 K, 15 kPa) are bubble points, and
-  Raoult's law with the `chemicals` correlations gives 9.6 kPa and 14.7 kPa at those states, within
-  4 % of the specified pressures. So the factor of two in relative volatility lies in how the
-  shortcut evaluates volatility or stages (a residual, not chased further; it would apply to every
-  DWSIM shortcut column, and it errs towards more reflux). The earlier UNIQUAC figures (C-601 42.6 MW at reflux 2.44, plant steam 75.0 MW)
+  about 5 times the vapour-pressure estimate), not infeasible. What was established about DWSIM's NRTL
+  minimum of 0.69 against the 0.2-0.3 estimate (2026-12-16): the parameters are zero in both, so
+  the model is ideal; C-601's condenser state (99.9 wt% MEG, 404.9 K, 10 kPa) and bottoms state
+  (95 wt% DEG, 457.3 K, 15 kPa) are bubble points that Raoult's law with the `chemicals`
+  correlations reproduces to 9.6 and 14.7 kPa (within 4 % of the specified pressures); the
+  keys DWSIM used are those of simulation.yaml (heavy key in distillate 0.00035, light key in
+  bottoms 0.0035, as the product streams show; lumping TEG with DEG changes nothing); and DWSIM's
+  reported minimum stages (14.9, Fenske) and minimum reflux (0.69, Underwood) both correspond to
+  an average MEG/DEG relative volatility of about 2.5, against 4.5-6.1 from the vapour
+  pressures. The two outputs agree with each other, so the volatility DWSIM used is about 2.5.
+  **The cause is not isolated** (it could be DWSIM's vapour pressures at the intermediate
+  temperatures, the temperature at which the shortcut evaluates volatility, or something else);
+  no simulator defect is claimed. The earlier UNIQUAC figures (C-601 42.6 MW at reflux 2.44, plant steam 75.0 MW)
   are withdrawn as an exposure; they are only the result of an unparameterised model. C-602
   did not converge under UNIQUAC. The published column duties rest on the ASSUMED refluxes, not on
   the package: C-601's 26.7 MW is (1 + 1.2) times its distillate; the property data point to a
