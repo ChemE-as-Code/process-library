@@ -1,0 +1,101 @@
+# Process Atlas manifest of bromomethane-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: bromomethane-1
+title: Bromomethane (methyl bromide) from methanol and hydrobromic acid in a reactive still (4 kt/a, concept)
+summary: >-
+  Methanol and 48 wt-% hydrobromic acid reacted in a reactive still at 121 C, the overhead
+  condensed and stripped of dissolved product, the gas dried in sulfuric acid, compressed and
+  condensed to liquid bromomethane (0.5 t/h, concept, balance script; only the compressor and
+  condenser simulated).
+description: |
+  Liquid methanol and 48 wt-% hydrobromic acid (from hydrogen-bromide-1) are fed continuously
+  to a heated reactive still whose pot holds about 45 wt-% HBr at 121 C, close to the HBr/water
+  azeotrope, with a packed rectifying section and water reflux (EP 0 446 537 A1, Example 13:
+  118 to 121 C, 44 to 46 wt-% HBr, 99 to 99.9 % bromomethane in the distillate). The
+  bromomethane leaves overhead with the reaction water and the water of the feed acid, about
+  6.9 kmol water per kmol product. A water-cooled partial condenser (40 C) separates the
+  aqueous condensate, which carries the HBr and methanol slip and, at the solubility of the
+  Ullmann article (1.75 g per 100 g solution), about 2 % of the product as dissolved
+  bromomethane. A reboiled stripper returns 99.9 % of that bromomethane to the still. The wet
+  gas is dried and freed of dimethyl ether in circulating sulfuric acid (98 wt-% make-up,
+  90 wt-% spent; US 3,682,805 names sulfuric acid scrubbing for methyl ether), compressed from
+  95 to 400 kPa(a) and condensed against cooling water at 40 C to liquid bromomethane.
+
+  All values are concept estimates from an independent balance script (scripts/balance.py).
+  The conversion, the dimethyl ether and methanol losses, the reflux ratio, the stripper and
+  dryer specifications and all utilities are ASSUMED, because the open patent gives acid
+  strengths, temperatures and distillate qualities but no overall yield or heat balance. Only
+  the compressor and the product condenser are simulated (DWSIM, Peng-Robinson): aqueous
+  hydrobromic acid and sulfuric acid are electrolytes, the overhead condensation is a
+  three-phase (gas, water, bromomethane hydrate) equilibrium, and neither is available in the
+  DWSIM route of this toolchain (DESIGN.md D-006). No ozone-
+  depleting-substance emission from the plant is estimated; the vent, storage and fugitive
+  paths are listed as exclusions (D-011).
+families: [chlorinated-organics]
+keywords: [bromomethane, methyl bromide, MeBr, hydrobromic acid, methanol, reactive distillation, dimethyl ether, sulfuric acid drying, ozone-depleting substance, Montreal Protocol, methylating agent]
+facets:
+  feedstock_basis: [fossil, mineral]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, condensation, stripping, absorption, compression]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest; see validation.notes.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass and element balances (cheme validate, cheme process streams) on
+    a balance script; only K-301 and E-301 are solved in DWSIM (Peng-Robinson, converged), the
+    rest is not solved by cheme (no conversion reactor, no energy balance in core for the
+    aqueous acids). The reactive still is a specified split
+    (98.5 mol-% of the methanol to bromomethane, 0.5 % to dimethyl ether, 1.0 % lost as methanol),
+    the aqueous distillate quality (0.2 wt-% HBr, 0.3 wt-% methanol), the reflux ratio, the
+    stripper and dryer specifications and the compressor efficiency are ASSUMED; the heat of
+    solution of HBr in 48 wt-% acid is ASSUMED (-72.0 kJ/mol, as hydrogen-bromide-1). Known
+    limits: no electrolyte or hydrate equilibrium, no trace HBr or methanol carry-over into
+    the gas, no wash tower, no inert purge on the product condenser, the reflux loop not drawn,
+    the compressor and product condenser the only units a standard package handles, simulated 1.8 % below and 0.8 % above the script's power and duty (DESIGN.md D-006).
+    Preliminary gate-to-gate LCI per kg bromomethane; the methanol and hydrobromic acid link
+    to methanol-1 and hydrogen-bromide-1 in the Atlas, the rest are gaps. Built from open
+    patents and an Ullmann article; not reviewed.
+chemistry:
+  inputs:
+    - {chemical: methanol, role: feedstock, inventory_key: "feed:MEOH", note: "Methanol, 0.343 kg/kg (stoichiometric 0.337) (methanol-1)"}
+    - {chemical: hydrogen-bromide, role: feedstock, inventory_key: "feed:HBRAC", note: "Hydrobromic acid 48 wt-%, 1.780 kg/kg (0.854 kg HBr; stoichiometric 0.852) (hydrogen-bromide-1)"}
+    - {chemical: sulfuric-acid, role: feedstock, inventory_key: "feed:H2SO4F", note: "Sulfuric acid 98 wt-% make-up for the drying circuit, 0.183 kg/kg"}
+  outputs:
+    - {chemical: bromomethane, role: main-product, inventory_key: "product:MEBR", note: "Liquid bromomethane 99.99 wt-% (0.012 wt-% dimethyl ether), 390 kPa(a), 40 C, to pressure storage"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:EFF", note: "Stripped aqueous effluent, 1.106 kg/kg, 0.2 wt-% HBr and 0.3 wt-% methanol, to neutralisation and treatment (ASSUMED)"}
+    - {chemical: sulfuric-acid, role: waste, inventory_key: "product:SPENT", note: "Spent sulfuric acid 90 wt-% with absorbed dimethyl ether, 0.199 kg/kg, to regeneration or neutralisation (ASSUMED)"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.027 kWh/kg: compressor 8.3 kW (isentropic efficiency 0.75 ASSUMED) and 5 kW of pumps, instruments and analysers (ASSUMED)"}
+    # Steam without inventory_key: the inventory counts it as heat delivered (kWh), the registry
+    # slug by mass (kg); lca/mappings.yaml links feed:LPS to steam-heat.
+    - {chemical: steam, role: utility, note: "LP steam 450 kPa(a), 1.67 kWh/kg, still and stripper reboiler (feed:LPS); heat delivered"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.60 kWh/kg removed, 25/35 C (ASSUMED): dephlegmator, overhead condenser, acid cooler, product condenser"}
+basis:
+  capacity: "4 kt/a bromomethane (0.5 t/h), ASSUMED: no open plant size found; sized for the bromomethane the two library consumers buy (methylmagnesium-bromide-1, methyltriphenylphosphonium-bromide-1) with margin"
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+  - {title: "Bromine Compounds. Ullmann's Encyclopedia of Industrial Chemistry, Wiley-VCH, Sec. 1.4.6 Bromomethane, p. 11-12 (commercial route from methanol and hydrogen bromide, bromomethane properties and water solubility, uses, Montreal Protocol schedule), ASSUMED values cite it per number", doi: 10.1002/14356007.a04_405}
+  - {title: "EP 0 446 537 A1 (Bromine Compounds Ltd., 1991): Process for preparing lower alkyl-halides (continuous reactive distillation of alcohol and aqueous HBr at 118-123 C and 42-46 wt-% HBr, water reflux, Example 13 methanol to bromomethane 99-99.9 %)", url: "https://data.epo.org/publication-server/rest/v1.2/patents/EP0446537NWA1/document.html"}
+  - {title: "US 3,682,805 A (Dow Chemical, 1972): Process for making methyl bromide (crude methyl bromide impurities: methyl ether, methyl formate, methylal; water scrubbing, calcium chloride drying, sulfuric acid scrubbing of methyl ether)", url: "https://patents.google.com/patent/US3682805"}
+  - {title: "US 2,717,911 A: Process for the production of alkyl bromides, especially methyl bromide (the bromine, methanol and sulfur route, not used here: route alternative)", url: "https://patents.google.com/patent/US2717911"}
+  - {title: "US 6,489,525 B1 (route alternative: methyl chloride and sodium bromide to methyl bromide, 30 to 36 % conversion in 60 min, not used)", url: "https://patents.google.com/patent/US6489525"}
+  - {title: "Alekar et al. (2000), Catalysis by heteropoly acids: a convenient route for the production of methyl chloride and methyl bromide, Indian Journal of Chemical Technology (the continuous catalytic variant named in Ullmann; abstract only read, route alternative not used)"}
+  - {title: "Caleb Bell and contributors: chemicals 1.5.2 and thermo 0.6.1, Python packages (MIT licence): formation enthalpies, ideal-gas heat capacities, vapour pressures, vaporisation enthalpies", url: "https://github.com/CalebBell/thermo"}
+  - {title: "IAPWS R7-97(2012): Revised Release on the IAPWS Industrial Formulation 1997 (water saturation pressure and the LP steam level)", url: "http://www.iapws.org/relguide/IF97-Rev.html"}
+  - {title: "ChemE-as-Code/process-library#1586: Bromomethane (methyl bromide): source the production route and process boundary", url: "https://github.com/ChemE-as-Code/process-library/issues/1586"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/bromomethane-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

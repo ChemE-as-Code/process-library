@@ -372,6 +372,14 @@ kpis:
     title: LP steam heat imported per kg of EDC (heavy-ends column reboiler)
     unit: kWh/kg
     no_open_reference: "No open source with the steam use of a merchant EDC plant's purification per kg of EDC found (searched 2026-12-13 as for edc-specific-ethylene). The BREF's Table 11.13 gives steam 0.3 to 1.7 GJ/t of VCM for the balanced complex, whose direct-chlorination heat serves its columns, a different basis."
+  bromomethane-specific-methanol:
+    title: Methanol consumption per kg of bromomethane
+    unit: kg/kg
+    no_open_reference: "No open source independent of the dataset with a plant's methanol use per kg of bromomethane found (searched 2026-12-16: EP 0 446 537 A1 read, which gives acid strengths, temperatures and distillate qualities for laboratory and pilot runs but no overall methanol yield; US 3,682,805 and US 2,717,911 read, other routes; Ullmann's Bromine Compounds Sec. 1.4.6 names the route and gives no consumption). The stoichiometric floor is 0.3375 kg methanol per kg."
+  bromomethane-specific-hbr-acid:
+    title: Hydrobromic acid (48 wt-%) consumption per kg of bromomethane
+    unit: kg/kg
+    no_open_reference: "No open source independent of the dataset with a plant's hydrogen bromide use per kg of bromomethane found (searched 2026-12-16 as for bromomethane-specific-methanol). The stoichiometric floor is 0.852 kg HBr per kg, 1.776 kg of 48 wt-% acid."
 
 datasets:
   - process: vcm-1
@@ -485,3 +493,9 @@ datasets:
       ech-specific-allyl-chloride: {expression: feed:ALCF / product:ECHP, per: product:ECHP}
       ech-specific-chlorine: {expression: feed:CL2 / product:ECHP, per: product:ECHP}
       ech-specific-lime: {expression: feed:CAO / product:ECHP, per: product:ECHP}
+  - process: bromomethane-1
+    dataset: bromomethane-from-methanol-and-hydrobromic-acid-4-kt-a
+    conditions: {technology: "methanol and 48 wt-% hydrobromic acid in a reactive still (about 45 wt-% HBr, 121 C), condensate stripping, sulfuric acid drying, compression and condensation", basis: "concept balance script with ASSUMED yield, distillate quality and column specifications (DESIGN.md D-004 to D-009)"}
+    kpis:
+      bromomethane-specific-methanol: {expression: feed:MEOH / product:MEBR, per: product:MEBR}
+      bromomethane-specific-hbr-acid: {expression: feed:HBRAC / product:MEBR, per: product:MEBR}

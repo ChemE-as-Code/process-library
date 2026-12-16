@@ -1,0 +1,292 @@
+{
+  "schema": "cheme/simulation-run/v1",
+  "kind": "simulation-run",
+  "cases": {
+    "design": {
+      "case": "design",
+      "run_at": "2026-12-16T17:29:22Z",
+      "tool": "cheme-as-code 1.17.0",
+      "simulator": {
+        "name": "dwsim",
+        "version": "9.0.5.0",
+        "method": "Peng-Robinson (PR)"
+      },
+      "property_package": "Peng-Robinson (PR)",
+      "model_fingerprint": "6c556544efb775da",
+      "inputs": {
+        "commit": "5775b4c9a38064bc20d9b3438d7b682fd09dcca1",
+        "dirty": [
+          "process/flowsheet.yaml",
+          "process/materials.yaml",
+          "process/reactions.yaml",
+          "process/simulation.yaml"
+        ],
+        "fingerprints": {
+          "process/flowsheet.yaml": "sha256:193f666e021627f15a7d2156c574ab7607af281676f3a4a8ff4bd8648db13688",
+          "process/materials.yaml": "sha256:0ea0d802d35677a2f9e1d36c046ebda457679e0fabf923e796bfdbe40e1903ea",
+          "process/reactions.yaml": "sha256:2c2ff46c17efc4d2c97310d431790493fb210bfdff9c7ea453ee72226196e004",
+          "process/simulation.yaml": "sha256:bbb92a4bf4e1b198aa6231281c7c06ccd0b4e1f87e8e20e565f86c2ff037a92f"
+        }
+      },
+      "converged": true,
+      "status": "converged",
+      "iterations": 1,
+      "messages": [],
+      "units": [
+        {
+          "id": "K301",
+          "unit": "compressor",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": 8.196066801096672
+          },
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "E301",
+          "unit": "cooler",
+          "status": "simulated",
+          "basis": "predictive",
+          "converged": true,
+          "results": {
+            "duty_kW": -42.25780031577958
+          },
+          "messages": [],
+          "warnings": [],
+          "coupling": "native"
+        },
+        {
+          "id": "C101",
+          "status": "excluded",
+          "reason": "exclude: in process/simulation.yaml"
+        },
+        {
+          "id": "C201",
+          "status": "excluded",
+          "reason": "exclude: in process/simulation.yaml"
+        },
+        {
+          "id": "E101",
+          "status": "excluded",
+          "reason": "exclude: in process/simulation.yaml"
+        },
+        {
+          "id": "R101",
+          "status": "excluded",
+          "reason": "exclude: in process/simulation.yaml"
+        },
+        {
+          "id": "U101",
+          "status": "excluded",
+          "reason": "exclude: in process/simulation.yaml"
+        }
+      ],
+      "streams": [
+        {
+          "id": "S11",
+          "values": {
+            "temperature": {
+              "value": 433.015,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 400.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 500.0,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "MEBR": 0.999746,
+                "DME": 0.000253657
+              }
+            }
+          },
+          "filled": [],
+          "kept": {
+            "temperature": "assumed",
+            "pressure": "assumed",
+            "flow": "assumed",
+            "composition": "assumed"
+          }
+        },
+        {
+          "id": "S12",
+          "values": {
+            "temperature": {
+              "value": 313.15,
+              "unit": "K"
+            },
+            "pressure": {
+              "value": 390.0,
+              "unit": "kPa(a)"
+            },
+            "flow": {
+              "value": 500.0,
+              "unit": "kg/h"
+            },
+            "composition": {
+              "basis": "mole_fraction",
+              "values": {
+                "MEBR": 0.999746,
+                "DME": 0.000253657
+              }
+            }
+          },
+          "filled": [],
+          "kept": {
+            "temperature": "assumed",
+            "pressure": "assumed",
+            "flow": "assumed",
+            "composition": "assumed"
+          }
+        },
+        {
+          "id": "Q5",
+          "values": {
+            "duty": {
+              "value": 8.19607,
+              "unit": "kW"
+            }
+          },
+          "filled": [],
+          "kept": {
+            "duty": "assumed"
+          }
+        },
+        {
+          "id": "Q6",
+          "values": {
+            "duty": {
+              "value": 42.2578,
+              "unit": "kW"
+            }
+          },
+          "filled": [],
+          "kept": {
+            "duty": "assumed"
+          }
+        }
+      ],
+      "findings": [
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 310,
+          "level": "warning",
+          "rule": "cheme.process-sim-deviation",
+          "message": "stream Q5 (design): duty simulated 8.19607 kW, assumed 8.344 kW",
+          "ids": [
+            "Q5"
+          ],
+          "hint": "review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it",
+          "id": "process/flowsheet.yaml#process-sim-deviation:Q5"
+        }
+      ],
+      "energy": {
+        "reference": {
+          "source": "simulator (DWSIM mass enthalpy, kJ/kg, its own reference state)",
+          "formation_enthalpy_included": false,
+          "comparable_with": "values of the same run only",
+          "formation_basis": "reacting units, and the plant with a reactor: plus sum n_i dHf_i (ideal gas, 298.15 K, DWSIM's database) of the reacting components whose flow changes (energy.formation)"
+        },
+        "tolerance": {
+          "abs_kW": 0.1,
+          "rel_duty": 0.01,
+          "rel_enthalpy": 0.0001
+        },
+        "closure": {
+          "units": [
+            {
+              "id": "K301",
+              "unit": "compressor",
+              "heat_in_kW": -0.0,
+              "work_in_kW": 8.196066801096672,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": 0.8121855214463556,
+              "enthalpy_out_kW": 9.008264579326966,
+              "residual_kW": 1.2256783938013882e-05,
+              "tolerance_kW": 0.1828614944688994
+            },
+            {
+              "id": "E301",
+              "unit": "cooler",
+              "heat_in_kW": -42.25780031577958,
+              "work_in_kW": 0.0,
+              "basis": "simulator",
+              "status": "ok",
+              "enthalpy_in_kW": 9.008264579326966,
+              "enthalpy_out_kW": -33.249535736452614,
+              "residual_kW": 7.105427357601002e-15,
+              "tolerance_kW": 0.5259029567314412
+            }
+          ],
+          "plant": {
+            "feeds": [
+              "S9"
+            ],
+            "products": [
+              "S12"
+            ],
+            "heat_in_kW": -42.25780031577958,
+            "work_in_kW": 8.196066801096672,
+            "basis": "simulator",
+            "reasons": [],
+            "status": "ok",
+            "enthalpy_in_kW": 0.8121855214463556,
+            "enthalpy_out_kW": -33.249535736452614,
+            "residual_kW": 1.225678394511931e-05,
+            "tolerance_kW": 0.6078636247424077
+          }
+        },
+        "formation": null,
+        "exchangers": [],
+        "utility_levels": [
+          {
+            "id": "E301",
+            "role": "energy",
+            "terminal": "CW",
+            "utility": "cooling_water",
+            "supply_K": 298.15,
+            "return_K": 308.15,
+            "min_approach_K": 5.0,
+            "approach_K": 15.0,
+            "status": "ok"
+          }
+        ],
+        "utilities": {
+          "totals_kW": {
+            "hot_utility": 0.0,
+            "cold_utility": 42.25780031577958,
+            "power_in": 8.196066801096672,
+            "power_out": 0.0,
+            "recovered": 0.0
+          },
+          "duties": [
+            {
+              "id": "K301",
+              "role": "power",
+              "class": "power_in",
+              "kW": 8.196066801096672,
+              "terminal": "POWER"
+            },
+            {
+              "id": "E301",
+              "role": "heat",
+              "class": "cold_utility",
+              "kW": 42.25780031577958,
+              "terminal": "CW"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
