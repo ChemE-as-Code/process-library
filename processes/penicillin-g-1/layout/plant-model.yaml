@@ -11,7 +11,7 @@ provenance:
     layout/equipment-placement.yaml: sha256:ff36c53ae0da3dbefe9f5b7e211679e0e8d7cee85d931b74bc4fe6144825bec7
     layout/site-plan.yaml: sha256:dfd8825c1369bfecacfa3c6581f7b551e75f09c55106fff75200be36a32ac881
     layout/structures.yaml: sha256:174b6e4ab6b96e507a275b9751db9ae11b523a815b5ec028ec42a9f00d458236
-    layout/zones.yaml: sha256:871b056f696d325faf0099f66830a7031967e64182b120ddba9ebc5993db679e
+    layout/zones.yaml: sha256:904b20fe4c865e958f817c1b07e6ac77543b01524768e6852ff5990ba58efeb0
     pid/P-01.xml: sha256:91e6e90b6ff955be1f6f51f6b165cd1a1898c154f84e9cc5a2e9700ec56373de
     pid/P-02.xml: sha256:3d6322bf6028ff2164a29a7dd82355d4a08afa992e1a19352610dd115c6f2ae7
     pid/P-03.xml: sha256:d9fbb99cb8a3aa863cb376257c827d533dbc2deca387997deef4ad2984782ea7
@@ -23,8 +23,8 @@ provenance:
     pid/P-09.xml: sha256:a1e1a3abac2c52b6ed66bb94e1d6e3d6fff85edf9115b80603e4957372f764aa
     pid/P-10.xml: sha256:45e3bd8bcddfb393740cc15b351af064cd9ad92457a72b7680827237d1fb26e6
     piping/line-list.yaml: sha256:8af2e4eff5989e4c8f02c11831c7620f12780cab3d7d1f1d62fdedea2d8b3c87
-    piping/routing.yaml: sha256:a4fb0202d8b9ff76e7360fa641ff8fc1be03b09e5ee17a3ac64b9c048457a421
-  output_sha256: 0992e661b04483a32e59b877b49df604899af1d45309521add8981bdf65ecae1
+    piping/routing.yaml: sha256:ea14c55d6d1c0e59c959b2ad81db4785bd745c8ee8a5d6c80c26af3166919c09
+  output_sha256: 467ff546e32c11099a43cba8db3230314dda6cb5de3a5ddba213eed0b346dac0
 units: m
 site:
   id: site
@@ -58820,13 +58820,13 @@ pipes:
   od: 1.016
   insulation_mm: 0.0
   fluid: VT
-  points: [[247.0, 165.0, 23.9], [247.0, 165.0, 25.932], [247.0, 170.5, 25.932], [247.0, 170.5, 21.0], [243.0, 170.5, 21.0]]
-  length: 16.464
+  points: [[247.0, 165.0, 23.9], [247.0, 165.0, 30.932], [247.0, 167.0, 30.932], [247.0, 167.0, 31.0], [245.0, 167.0, 31.0]]
+  length: 11.1
   method: astar
   ends:
   - {kind: nozzle, ref: F-201B/N2}
   - {kind: junction, ref: 'pid/P-09.xml:VTO_B'}
-  reason: 'local: above the pipe-way'
+  reason: 'local: short run'
 - id: P-09/Line_1000VT9092_S1
   refs: {sheet: pid/P-09.xml, lines: [1000-VT-9092], segments: [Line_1000VT9092_S1]}
   source: generated
@@ -58924,8 +58924,8 @@ pipes:
   od: 1.016
   insulation_mm: 0.0
   fluid: VT
-  points: [[243.0, 168.5, 21.0], [243.0, 170.5, 21.0]]
-  length: 2.0
+  points: [[243.0, 168.5, 21.0], [245.0, 168.5, 21.0], [245.0, 168.5, 31.0], [245.0, 167.0, 31.0]]
+  length: 13.5
   method: astar
   ends:
   - {kind: junction, ref: 'pid/P-09.xml:VTO_A'}
@@ -58941,8 +58941,8 @@ pipes:
   od: 1.016
   insulation_mm: 0.0
   fluid: VT
-  points: [[243.0, 170.5, 21.0], [243.0, 171.0, 21.0], [243.0, 171.0, 27.5], [245.0, 171.0, 27.5], [245.0, 172.0, 27.5]]
-  length: 10.0
+  points: [[245.0, 167.0, 31.0], [245.0, 165.0, 31.0]]
+  length: 2.0
   method: astar
   ends:
   - {kind: junction, ref: 'pid/P-09.xml:VTO_B'}
@@ -204880,7 +204880,7 @@ zones:
   title: Fermenter exhaust stack discharge
   kind: oxygen_deficient
   volumes:
-  - {shape: box, source: declared, box: [238.0, 160.0, 22.5, 252.0, 170.0, 32.5]}
+  - {shape: box, source: declared, box: [240.0, 160.0, 26.0, 250.0, 170.0, 36.0]}
   basis: D-034
 - id: CP-110
   refs: {file: layout/zones.yaml}
@@ -241821,13 +241821,13 @@ routing:
     via: 1
   reasons:
     'intent: elevation': 1
-    'local: above the pipe-way': 34
+    'local: above the pipe-way': 33
     'local: no rack in reach': 54
     'local: pipe-way': 58
     'local: pump run at grade': 34
     'local: rack detour too long': 5
     'local: rack run too short': 21
-    'local: short run': 15
+    'local: short run': 16
     open end: 17
     pinned: 20
     'rack: across areas': 1

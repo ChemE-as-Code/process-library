@@ -125,15 +125,23 @@ zones:
     kind: oxygen_deficient
     basis: D-034
     shape: box
-    box: [238, 160, 22.5, 252, 170, 32.5]
+    box: [240, 160, 26, 250, 170, 36]
     notes: >-
       ASSUMED, and the reason the exhaust stack exists. Declaring the two filter outlets as
       release sources put a 5 m oxygen-deficient sphere at 21.8 m, which swallowed the ST-201
       deck at 20 m and both of its stair heads: a man changing a filter would have been standing
       in the discharge. The answer is not to move the filters but to carry their common outlet
-      up a stack, and the zone is drawn around the top of that stack instead: 7.5 m of riser
-      above the deck puts the discharge at 27.5 m and leaves 2.5 m between the bottom of the
-      zone and the grating. The stack is a line, not an equipment item, so it will appear in
+      up a stack, and the zone is drawn around the top of that stack instead.
+      The riser was first drawn 7.5 m above the deck, which put the discharge at 27.5 m and the
+      bottom of the zone at 22.5 m. That cleared the grating but not the filters' own access
+      platforms: once the model generated them, their ladder heads stood at 21.6 and 23.5 m and
+      a man on the upper one had his head inside the zone (four cheme.layout-egress-zone
+      findings, 2026-12-16). The riser is therefore 11 m above the deck: the discharge is at
+      31 m, the zone runs 26 to 36 m, and it clears the highest ladder head by 2.5 m - the same
+      margin, measured this time against the platforms rather than the deck. The stack stands
+      between the two filters at [245, 165], so the zone is drawn about that point and no longer
+      beside it. An 11 m riser off a 20 m deck needs its own bracing, which the steel does not
+      have yet (OI-31). The stack is a line, not an equipment item, so it will appear in
       piping/line-list.yaml as the common exhaust riser with a vents rule in piping/routing.yaml;
       until then this box is the only place the design records it, which is why the box carries
       the argument rather than a bare coordinate.
