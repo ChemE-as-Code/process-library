@@ -15,7 +15,7 @@ equipment:
     TagName: E-101
     type: HeatExchanger
     EquipmentDescription: 'Reactor feed superheater, the cold side of the feed/effluent exchanger'
-    note: 'The mixed feed from 405 to 423 K (1.24 MW, Q3) against the reactor effluent (D-008); the oxygen is mixed upstream of it in a mixing nozzle with flame-arresting design and oxygen-cleaned piping (D-009).'
+    note: 'The mixed feed from 405 to 423 K (1.24 MW, Q3) against the reactor effluent (D-008); the oxygen is mixed upstream of it in a mixing nozzle with flame-arresting design and oxygen-cleaned piping (D-009). DWSIM cross-check (D-012, Peng-Robinson, acetic acid''s association not represented): 1298.5 kW against the 1240.2 kW above (+4.7 %, real-gas enthalpy against the script''s ideal gas; within the 5 % listing threshold). Rate it on the more demanding 1298.5 kW.'
   - id: eq_r101
     TagName: R-101
     type: TubularReactor
@@ -25,7 +25,7 @@ equipment:
     TagName: E-102
     type: HeatExchanger
     EquipmentDescription: 'Reactor effluent cooler: hot side of the feed/effluent exchanger and a trim cooler on cooling water'
-    note: 'Effluent from 438 to 398 K: 1.24 MW to the feed (Q3) and 1.55 MW to cooling water (Q4), D-008.'
+    note: 'Effluent from 438 to 398 K: 1.24 MW to the feed (Q3) and 1.55 MW to cooling water (Q4), D-008. DWSIM cross-check (D-012, Peng-Robinson): the feed/effluent duty is 1298.5 kW against 1240.2 kW (+4.7 %); the trim cooler Q4 is not simulated (the DWSIM exchanger has one duty), so DWSIM''s hot outlet is 420.4 K, not the 398 K of S11 (a convention, not a difference of physics).'
   - id: eq_c101
     TagName: C-101
     type: Column
@@ -50,7 +50,7 @@ equipment:
     TagName: K-101
     type: Compressor
     EquipmentDescription: Cycle-gas compressor
-    note: '105.9 t/h from 870 to 1050 kPa(a), suction 323 K (the treated slip and the bypass mixed), 704 kW shaft-and-drive power (P1, isentropic efficiency 0.75, drive 0.95, ASSUMED), discharge 339 K; the inerts purge X101 (0.3 % of the scrubbed gas) upstream of it, to the thermal oxidiser (D-006).'
+    note: '105.9 t/h from 870 to 1050 kPa(a), suction 323 K (the treated slip and the bypass mixed), 704 kW shaft-and-drive power (P1, isentropic efficiency 0.75, drive 0.95, ASSUMED), discharge 339 K; the inerts purge X101 (0.3 % of the scrubbed gas) upstream of it, to the thermal oxidiser (D-006). DWSIM cross-check (D-012, Peng-Robinson, default interaction parameters, acetic acid''s association not represented): 669.5 kW electric (636.0 kW shaft), -4.9 % of the 704.2 kW above; the real-gas effect, within the 5 % listing threshold. Sized on the more demanding 704.2 kW.'
   - id: eq_c201
     TagName: C-201
     type: Column
@@ -65,9 +65,9 @@ equipment:
     TagName: C-202
     type: Column
     EquipmentDescription: Dewatering column with the pure VAM side draw from the stripping section
-    note: 'As US 8 410 307 B2 claims (SRC-2): water and low boilers overhead, the product as a side draw at its bubble point (361 K at 165 kPa(a)), the bottoms (0.5 % of the feed, drier than the draw, with the acid) back to C-201; condenser 4.43 MW (Q12, reflux 20 over the 349 kg/h top product, ASSUMED), reboiler 5.14 MW on R-101''s steam (Q11); product 99.99 wt% VAM with 90 ppm(wt) water (calculated from the ASSUMED splits), D-007.'
+    note: 'As US 8 410 307 B2 claims (SRC-2): water and low boilers overhead, the product as a side draw at its bubble point (361 K at 165 kPa(a)), the bottoms (0.5 % of the feed, drier than the draw, with the acid) back to C-201; condenser 4.43 MW (Q12, reflux 20 over the 349 kg/h top product, ASSUMED), reboiler 5.14 MW on R-101''s steam (Q11); product 99.99 wt% VAM with 90 ppm(wt) water (calculated from the ASSUMED splits), D-007. NOT CROSS-CHECKED (D-012, I-01): DWSIM cannot represent the side draw and the heteroazeotrope decanter. A scratch shortcut run gave a minimum reflux of 41.0 against the assumed 20, not validated (the package is out of range here: relative volatility of water to VAM 1.9 in DWSIM''s NRTL against 0.38 in thermo''s UNIFAC); a bound on the design''s own basis with a decanted overhead gives a condenser of 0.61-0.69 MW against 4.43 MW. Condenser and reboiler stay at the published 4.43 and 5.14 MW; the duty is open and the plant is not final.'
   - id: eq_e201
     TagName: E-201
     type: HeatExchanger
     EquipmentDescription: Product cooler on cooling water
-    note: 'The side draw from 361 to 303 K, 0.81 MW (Q13); to inhibited storage under nitrogen (D-009).'
+    note: 'The side draw from 361 to 303 K, 0.81 MW (Q13); to inhibited storage under nitrogen (D-009). DWSIM cross-check (D-012, Peng-Robinson): 3525 kW with S32 at its bubble point as stated (165 kPa(a), 361.3 K), where DWSIM flashes it into the vapour and the duty includes condensation; 826.9 kW (+2.5 %) with the draw clearly liquid. A convention of the stated state, not a difference of duty: sized on 806.9 kW, with 826.9 kW as the cross-check value.'

@@ -278,6 +278,116 @@ Inputs not in the inventory, each declared in lca/lca.yaml:
   inhibitor** of the product (ASSUMED order of 20 ppm by weight, not modelled): cut off with
   their amounts (`cutoff:`), each far below 1 % of the input mass.
 
+## D-011 DWSIM cross-check: scope, property package and exclusions (2026-12-16)
+
+Decision: the plant is cross-checked in DWSIM 9.0.5 (`process/simulation.yaml`, `cheme process
+simulate --check`; core ADR 0110, ADR 0113). **The plant has no primary simulator**: every stream
+value and duty stays that of `cheme process propagate` and `scripts/balance.py` (D-008), as ASSUMED
+or calculated there. The run is never filled (`--fill` is not run, no `process/simulation-run.json`
+is committed); no sourced value of the flowsheet, the design basis or the equipment list was
+changed because DWSIM disagrees (D-012). Rerunning it needs DWSIM (the `cheme-dwsim:9.0.5` image),
+no licence.
+
+Simulated (7 units of the 21 steps): the three gas mixers M101, M102, M103 (adiabatic), the
+feed/effluent exchanger E102+E101 (one DWSIM heat exchanger, cold outlet S9 = 423.15 K), the
+cycle-gas compressor K101 (efficiency 0.75, drive 0.95: the script's D-008 values), the liquid
+mixers M202 and M203 and the product cooler E201. **This is a small part of the plant**: by duty
+it covers K-101 (0.7 MW), E-101/E-102 (1.2 MW) and E-201 (0.8 MW), 2.75 MW of the 67 MW that the flowsheet's
+energy streams Q1 to Q13 and P1 to P3 add up to (D-008), and none of the columns, the reactor or the saturator.
+
+| excluded | reason |
+|---|---|
+| T-101 saturator (Q2 12.8 MW) | a mixer of three material inlets with a steam duty: DWSIM's mixer has no duty, its heater one inlet |
+| R-101 reactor (23.7 MW) | four energy streams (Q1, Q2, Q7, Q11, the steam raised for four users); DWSIM's conversion reactor takes one. The flowsheet is not changed to fit it |
+| C-101, C-201 | the decanter: two liquid product phases (organic, aqueous) drawn from the condenser, and C-101 a gas as well. DWSIM has no liquid-liquid split and the route does not simulate a side draw from the condenser stage. (A rigorous column takes several feeds and side draws; that is not the reason.) |
+| C-202 | a liquid side draw. The rigorous column with the draw did not converge in DWSIM 9.0.5 (five specification sets: 20, 30 or 40 stages, reflux ratio 20 or the distillate flow, the bottoms and side-draw flows fixed, the last two mass-closed to 0.001 kg/h; "could not converge to a valid solution" / "maximum iterations"). No verdict on the column follows from that |
+| C-102, C-104 | as flowsheet steps they carry a specified split, which predicts nothing to check. Tried as rigorous absorbers (`distillation_column`, no condenser, no reboiler, two feed stages, 3 or 6 stages, PR and NRTL): none converged ("Solver reached the maximum number of iterations without converging"; NRTL on C-102: "A convergence error was found while trying to solve the column"). No verdict on the scrubbers follows; the stage counts were assumed, not designed. Not committed |
+| A-101 | hot potassium carbonate: an electrolyte system, refused by DWSIM |
+| X101, X102, X201, M201 | splitters (no calculation); M201 would flash its four inlets at C-201's pressure, against S25 stated as a liquid |
+
+Property package: Peng-Robinson with DWSIM's default interaction parameters (none set here).
+**The thermodynamic-model selection recommends UNIFAC with Hayden-O'Connell vapour for these
+facts, which the DWSIM route does not run**; PR is a recorded substitution (`method_selection.
+substitution` in the file), chosen autonomously by the author of this check and not reviewed by an
+engineer. It does not represent acetic acid's association in the vapour, the VAM-water
+heteroazeotrope or any liquid-liquid split; with it, **every number of D-012 is a PR number**. No
+component was replaced by a surrogate and no user-defined component was registered: all eight are
+DWSIM database compounds found by CAS number, vinyl acetate included. Nothing was tuned: the specs
+are the flowsheet's own pressures, temperatures and the script's efficiencies, each named in the
+file with its source.
+
+## D-012 What the DWSIM run found, difference by difference (2026-12-16)
+
+`cheme process simulate --check` converged (energy closure of the plant 0.005 kW, tolerance 44 kW)
+and listed seven deviations. Classification by source (core ADR 0113), for the units that are
+sized or costed from the value ("critical"): K-101, E-101, E-102, E-201. All values are PR
+(D-011), and acetic acid's association and default PR interaction parameters of DWSIM are
+untested here.
+
+| value | design | DWSIM | difference | source | critical, open? |
+|---|---|---|---|---|---|
+| P1 K-101 electric power, kW | 704.2 (shaft 669.0) | 669.5 (shaft 636.0) | -4.9 % | **model choice**: PR real gas against the script's ideal gas with the suction cp as isentropic exponent. Checked with thermo 0.6.1 outside DWSIM: PR isentrope shaft 635.9 kW (DWSIM reproduces it), ideal-gas isentrope with the real cp(T) 662.2 kW; so the real-gas effect is -4.0 % and the script's constant-cp exponent +1.0 % | K-101, within the 5 % listing threshold: no open question. K-101 stays at the more demanding 704.2 kW; the PR value is named in the equipment list |
+| Q3 E-101/E-102 feed/effluent duty, kW | 1240.2 | 1298.5 | +4.7 % | **model choice**: the same real-gas effect, the other sign. thermo: ideal-gas dH of S8 to S9 1249.1 kW (the script, -0.7 %), PR 1289.7 kW (DWSIM +0.7 %) | E-101/E-102, within threshold: no open question. Size on the larger 1298.5 kW when rated; the listed 1240.2 stays |
+| Q13 E-201 product cooler, kW | 806.9 | 3525.1 | +337 % | **convention**: the flowsheet states S32 at its bubble point (361.3 K at 165 kPa(a), D-007); DWSIM's PR flash puts the stream, stated within 0.4 kPa of the pure-VAM vapour pressure it computes (thermo's PR gives 164.65 kPa at 361.3 K), in the vapour, and the duty then includes condensation. With S32 at 220 kPa(a), clearly liquid, in a scratch copy: 826.9 kW (+2.5 %) | E-201, convention: recorded once, nothing more. Stays at 806.9 kW; the clearly-liquid DWSIM value 826.9 kW is named in the equipment list |
+| S11 temperature, K | 398.15 | 420.36 | +22.2 K | **convention**: E-102 is the hot side of the feed/effluent exchanger and a trim cooler to cooling water (Q4); DWSIM's heat exchanger has one duty, so S11 is the exchanger's hot outlet, S10 cooled by Q3 only. Q4 is not simulated | not a difference of physics |
+| S29 pressure, kPa(a) | 300 | 150 | | **convention**: DWSIM's mixer takes the lowest inlet pressure; the flowsheet's V-201 delivers at a pumped 300 kPa(a) with no pump step | none |
+| S33 pressure, kPa(a) | 300 | 165 | | **convention**: as S29 (no pump step in the flowsheet between E-201's inlet and S33) | none |
+| temperatures of the gas and liquid mixers S2, S3, S8, S24, S29, S34 | 339.20, 335.57, 405.01, 323.13, 310.41, 312.35 | 339.13, 334.50, 404.92, 323.04, 310.55, 311.64 | -1.1 to +0.1 K | agree: the script's adiabatic mixing agrees with PR within 1.1 K | none |
+
+The E-201 probe is not reproducible from the committed files (it changes S32's pressure in a copy of
+`process/flowsheet.yaml`); to reproduce, edit the copy, run `cheme process simulate --check` in it,
+and discard it.
+
+**C-202's reflux (trap-5 check, not a DWSIM result of the committed file).** The design assumes a
+reflux ratio of 20 on C-202's top product (Q12 4.43 MW, Q11 5.14 MW, D-008). DWSIM cannot be asked
+for C-202's minimum reflux in the plant's topology (D-011), so a scratch copy of the flowsheet with
+C-202's draw and bottoms lumped into one outlet and an NRTL package was run as a shortcut column
+(light key water, heavy key VAM; water 0.043 mol% in the lumped bottoms, VAM 3.4 mol% in the top,
+as the design's streams S32 and S30 state them). **DWSIM reports a minimum reflux of 41.0, above
+the design's 20: "Defined Reflux Ratio (20) lower than calculated minimum".** This is *not*
+accepted as a finding, because it was checked and the package is not applicable here:
+- a single DWSIM flash of the crude VAM S29 (94.6 mol% VAM, 5.4 mol% water) at 350 K and 160 kPa
+  gives a water/VAM relative volatility of 1.9; thermo's Dortmund UNIFAC (the package D-005 and D-006
+  used) gives 0.38 at the same composition, a nearly ideal mixture in which water is the *heavier*
+  component. Neither shows the water volatility of a liquid saturated with water, which is what
+  the heteroazeotrope separation relies on, and the two disagree on the order of the keys;
+- thermo 0.6.1's packaged ChemSep NRTL table has no parameters for water-VAM, VAM-acetic acid or
+  water-acetic acid; DWSIM's table is not inspected here (its flash differs from the ideal
+  mixture, so it holds some parameters);
+- the column needs a liquid-liquid split (the decanter) that neither model has, and S30 as stated
+  (3.4 mol% VAM, about 14 wt%) is probably two liquid phases, not the single liquid the flowsheet
+  says (no solubility value was read here).
+So the honest result is: **the minimum reflux of C-202 cannot be established with the tools used.**
+DWSIM's 41 may be an artefact of a VLE-only model, and the design's 20 is not shown to be above
+or below the truth. Separately, an arithmetic bound on the design's own basis (not a simulation):
+if C-202's overhead is decanted and the VAM-rich layer is refluxed, the vapour at the
+heteroazeotrope limit carries 0.33-0.39 mol water per mol VAM (the figure D-005 derives from
+thermo's UNIFAC and vapour pressures); the 16.6 kmol/h of water of the top product S30 then need
+42-50 kmol/h VAM, and with the script's heats of vaporization (VAM 34.8, water 44.0 kJ/mol, D-008)
+the condenser duty is 0.61-0.69 MW, against 4.43 MW. The 4.43 MW rests on a reflux with the top
+product's composition (96.6 mol% water). If the reboiler followed the condenser one for one, Q11
+would fall by about 3.8 MW and the imported steam Q9 (6.18 MW) with it, because R-101's steam would
+cover more of C-201's reboiler. These two indications point in opposite directions (DWSIM: more
+reflux, the bound: less) and neither is validated: see I-01.
+
+C-101, C-201 and the reactor, saturator and scrubbers were not checked at all (D-011): no
+minimum reflux, boil-up, duty or split of them was compared with anything.
+
+## D-013 What the cross-check does not establish (2026-12-16)
+
+- It does not check R-101's 23.7 MW, T-101's 12.8 MW, any column duty (C-101 15.3 MW, C-201 10.4 MW
+  condenser and 10.2 MW reboiler, C-202 4.4 and 5.1 MW), the scrubbers' splits or A-101: together
+  about 96 % of the plant's heat and power flows. Agreement of K-101, E-101/E-102 and the mixers says
+  nothing about them.
+- It checks the hand balance's ideal-gas arithmetic against a cubic equation of state for gases at
+  10 bar. Where both agree (the mixers, within 1.1 K), they are two ideal-ish treatments of mostly
+  ethylene gas; PR does not know that acetic acid dimerises, so the agreement does not extend to
+  the acid-rich streams (S6, S8, S9: 12.3-12.9 mol% acid).
+- Nothing in the run tests the VAM-water-acetic acid separation, which is where the plant's
+  heating and cooling demand lies (L-1, L-2).
+- The plant is **not final**: I-01 (a critical unit, C-202, whose duties cannot be checked) is open
+  and no column was checked (I-02 to I-06). This entry stays `maturity: concept`, unreviewed.
+
 ## Method and dependency table
 
 | value | from | changes when |
@@ -323,3 +433,36 @@ Inputs not in the inventory, each declared in lca/lca.yaml:
 - The flammability limit of the reactor feed at 1000 kPa(a) and 423 K.
 - An ethylene recovery on the purge and a VAM stripper on the effluent (D-006, D-007).
 - By-products (ethyl acetate, acetaldehyde, heavies) and their removal columns.
+
+## Open items from the DWSIM cross-check (2026-12-16, D-011 to D-013)
+
+Until I-01 is settled and I-02 to I-06 are checked, **the plant is not final** (ADR 0113).
+
+- **I-01 C-202's reflux and duties (critical unit, open).** Design: reflux 20, condenser 4.43 MW
+  (Q12), reboiler 5.14 MW (Q11). DWSIM's shortcut minimum reflux, in a scratch topology: 41.0, not
+  validated (D-012). The design's own decanter bound: 0.61-0.69 MW condenser. Source of the
+  difference: **property data** (the VAM-water VLE differs between DWSIM's NRTL and thermo's
+  UNIFAC, relative volatility 1.9 against 0.38) and **model choice** (VLE only, no decanter).
+  Settle: fit a VAM-water-acetic acid model with the liquid-liquid split to measured data, then
+  a column model with a decanter. Until then C-202's condenser and reboiler stay at the published
+  4.43 and 5.14 MW; the more demanding DWSIM value is **not** adopted for sizing because the
+  package is out of range for the separation (D-012), a departure from ADR 0113's rule recorded
+  here as a judgement. Both values are named in the equipment list.
+- **I-02 VAM-water-acetic acid VLE and LLE data.** No parameters of this system are packaged in
+  thermo's ChemSep table, DWSIM's are not inspected, and UNIFAC and DWSIM's NRTL disagree. Needed
+  by I-01, I-04. Settle: measured VLE and LLE data from the literature, read and cited.
+- **I-03 R-101's duty (23.7 MW) is not cross-checked**: DWSIM's reactor has one energy stream and
+  the flowsheet draws four. Settle: draw the steam as one stream with a splitter in a later
+  revision of the flowsheet, then compare with DWSIM's formation enthalpies
+  (`sim-formation-data`).
+- **I-04 T-101's duty Q2 (12.8 MW) and the acid's vaporisation convention are not cross-checked**:
+  DWSIM's mixer takes no duty. D-008's monomer convention (acid heat of vaporization 52.1 kJ/mol
+  at 298 K) differs from the real, associated acid (23.4 kJ/mol); PR has no association either.
+- **I-05 C-101's and C-201's duties (Q5 15.3 MW, Q10 10.4 MW and the reboiler 10.2 MW) are not
+  cross-checked**: decanters (no liquid-liquid split in DWSIM). Their assumed boil-up (2 mol per
+  mol of the decanted overhead) has no minimum to compare with.
+- **I-06 The splits of C-102, C-104 and A-101** are specified, not predicted (D-005, D-006); A-101
+  is an electrolyte system DWSIM refuses.
+- **I-07 PR's treatment of acetic acid.** Every DWSIM number here is PR with default interaction
+  parameters and no association; the real-gas differences of K-101 and E-101/E-102 (D-012) include
+  the acid's contribution to S8 (12.3 mol%) in a way not separated from the ethylene's.
