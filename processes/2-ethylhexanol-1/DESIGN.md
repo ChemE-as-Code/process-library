@@ -116,7 +116,8 @@ C-102 runs at 50-80 kPa(a) with 100 theoretical plates (SRC-1). The relative vol
 isobutanal to n-butanal at 338 K is 1.43 (thermo's vapour pressures, SRC-6); Underwood's
 minimum reflux for the propagated feed (5.1 mol% isobutanal of the aldehydes) and SRC-1's
 overhead is 45.5; 100 plates are 2.7 times Fenske's minimum (about 37), so a reflux of
-1.1 times the minimum, 50, is taken (ASSUMED, Gilliland's correlation puts such a column near
+1.1 times the minimum, 50, is taken (ASSUMED; the 1.1 holds only at the head's volatility, over the
+column's span it is 1.03, D-013; Gilliland's correlation puts such a column near
 the minimum). Only the organic phase of the overhead is refluxed: the water is condensed once
 and decanted (S16). The reboiler this gives, 5.2 MW, is covered by R-101's heat (D-009). The
 column runs under vacuum: a liquid-ring pump (P-102) takes the vent to 150 kPa(a).
@@ -137,7 +138,7 @@ propylene KPI per kg of butanals is not bound here: this plant exports no n-buta
 same oxo basis is bound to US 7 935 850 B2's balance in n-butyraldehyde-1 (its D-009, an
 `explained` deviation: 0.591 kg/kg against 0.642-0.683, which the purge does not close).
 
-Amendment (2026-12-16, DWSIM cross-check, D-013): the reflux of 50 above is questioned. DWSIM's shortcut column (NRTL, the package of D-011) gives a minimum reflux of 63.6 for this column's purities and feed, so 50 is below the minimum and the 5.2 MW reboiler and 5.3 MW condenser of D-009 are not achievable under that package; the design value stays in the flowsheet until the question is settled (ADR 0113).
+Amendment (2026-12-16, D-013): the reflux of 50 above is questioned, first on the plant's own data. By thermo's vapour pressures the volatility falls from 1.43 at the head to 1.376 at the bottom, and Underwood's minimum is 48.4 at the column's mean volatility and 52.0 at the bottom volatility, so 50 is 1.03 times the minimum, not 1.1, and below it at the bottom. DWSIM's shortcut column (NRTL, the package of D-011, from n-butyraldehyde-1's run, for a dried, degassed feed) corroborates it with a minimum reflux of 63.6. The 5.2 MW reboiler and 5.3 MW condenser of D-009 are not achievable at 50; the design value stays in the flowsheet until the question is settled (ADR 0113).
 
 ## D-005 Aldol condensation (2026-11-19)
 
@@ -240,6 +241,10 @@ losses and the pumps' work leave as heat (the streams do not carry them).
 | P1, P2, P3 | 20.1, 250.2, 150.0 | K-101, K-301 (isentropic 0.75, drive 0.95), the pumps (ASSUMED allowance) |
 | P6 | 2.7 | the crude pump P-101, 4950 to 5100 kPa(a) (efficiency 0.60, ASSUMED; the crude's density as n-butanal's, SRC-6) |
 | P4, P5 | 0.4, 45.0 | C-102's vent compressor K-102: the vent from its head (100 kPa(a), D-004 amendment) to 150 kPa(a) at isentropic efficiency 0.75; the liquid-ring vacuum pumps of C-401 to C-403, 15 kW per column for the air leaking in and the vapour it carries (ASSUMED). Until 2026-12-12 P4 was a vacuum pump from 50 kPa(a), 17.1 kW |
+
+(C-102's 5.2 MW reboiler and 5.3 MW condenser rest on a reflux of 50 that is below the minimum at
+the column's bottom volatility, D-013: not a feasible point; E-302, E-401 and the columns' liquid
+heat capacity are open or settled differently from the balance's, D-012.)
 
 R-101's heat, 8.7 MW at 393 K, exceeds C-102's reboiler (5.2 MW, bottoms 368 K): the reboiler
 takes no steam, and the surplus goes to cooling water. Raising steam from it, as SRC-2 names,
@@ -349,9 +354,21 @@ given, assumed or calculated by propagate and are never overwritten), so the flo
 D-004 to D-009 have it. The run converged (`process/simulation-run.json`); the plant's energy
 closure is 2e-4 kW.
 
+**Read every DWSIM number below with its surrogates: DWSIM holds no 2-ethylhexanol.** The duties
+in `process/simulation-run.json` (a generated file that names the components EH, EPA and BUBU and
+never says what they stand for) are DWSIM's **1-octanol** for EH, **octanal** for EPA (2-ethylhexenal)
+and **n-hexyl acetate** for BUBU. "DWSIM's duty for E-401" means a duty of 1-octanol.
+
+Where the file sits: core ADR 0110 wants a cross-check in `process/simulation.<label>.yaml` with a
+`cheme/simulation-crosscheck/v1` record made by `cheme process crosscheck`. Core 1.17.0 has no
+`crosscheck` subcommand, so the plant's own slot (`process/simulation.yaml` and
+`process/simulation-run.json`) was used instead, and `--fill` was never run (only `--check`).
+
 - **Property package.** The Carlson selection (the facts are in `method_selection.facts`): polar
   (aldehydes, alcohols, water), no electrolyte in the simulated part, about 5 bar(a) at most (M301's
-  liquid feed S25), no pseudo-components, no sourced binary parameters, no liquid-liquid split in
+  liquid feed S25), one pseudo-component (BUBU, which stands for the heavies, 1.5 mol% of S44; the fact `has_pseudocomponents` was `false`, inherited
+  from n-butyraldehyde-1, and is `true` since the review of 2026-12-16; the sister entry has the same
+  error and is not edited here), no sourced binary parameters, no liquid-liquid split in
   the simulated part (the crude holds 1.2 wt% water in 2-ethylhexanol; the plant's decanters are in
   the excluded part), no vapour association. That recommends the UNIFAC family, which the DWSIM route
   does not run; NRTL with DWSIM's own parameters (Raoult's law for a pair it holds none for) is the
@@ -367,122 +384,260 @@ closure is 2e-4 kW.
   in for 2-ethylhexanol (its isomer, same molar mass, boiling point 468 K against 459 K), octanal for
   2-ethylhexenal (molar mass 128.2 against 126.2: the hydrogen fraction of S26 and S27 reads 0.9011
   against the specified 0.90 for that reason alone) and n-hexyl acetate for butyl butyrate (its
-  isomer, as in n-butyraldehyde-1). Their heat capacities and heats of vaporization are the
-  surrogates', not the compounds'.
+  isomer, as in n-butyraldehyde-1; octanal's normal boiling point is 447.15 K, chemicals 1.5.2 CAS
+  124-13-0, against 448.15 K). Their heat capacities and heats of vaporization are the surrogates',
+  not the compounds'. The substitution is a reasonable property proxy, not a defect of the
+  cross-check: measured liquid heat capacities of the isomers differ by 7 % (D-012), and the
+  classification of the differences as property data stands. It must be stated wherever a DWSIM
+  duty is quoted, and it is: D-012's table, E-302 and E-401 in the equipment list, the design basis.
 - **Simulated** (the propagated streams are the feeds): M301, E301 (Q8), E302 (Q9), K301 (P2), M302, M402 and
   E401 (Q14). The specs repeat the design's temperatures, pressure drops and efficiencies, each with its
   source.
-- **Excluded, with the reason.** The oxo section (M101, R101, R102, V101, P101, C101, X101, K101): an
+- **Excluded, with the reason.** The oxo reactor section (M101, R101, R102, V101, X101, C101): an
   aqueous rhodium catalyst phase with dissolved synthesis gas at 5 MPa, outside any activity-coefficient
-  package (L-2). C-102: a step with four outlets (vent, isobutanal, decanted water, n-butanal) where the
+  package (L-2). K-101 and P-101 have their own reason: K-101's inlet S10 is a dry gas (C3H6, C3H8,
+  CO, H2, N2) and P-101 pumps a crude, so the aqueous catalyst phase does not apply to them; their
+  streams are at 4950 to 5100 kPa(a), ten times the declared `pressure_value: 5 bar(a)`, where NRTL
+  with CO and H2 (no Henry constants, no equation of state for the gas) is out of range. K-101's power
+  P1 = 20.1 kW is a sized ASSUMED value exactly like K-301's 250 kW, which the model checks (+0.2 %);
+  K-101 is therefore a critical unit whose power is **not cross-checked** (D-012). C-102: a step with four outlets (vent, isobutanal, decanted water, n-butanal) where the
   route's shortcut column takes two, with a decanter on the overhead (no liquid-liquid split on this
   route); splitting the step would change the flowsheet, which a cross-check does not do, so the column's
-  minimum reflux comes from n-butyraldehyde-1's run of the same column (D-013). The aldol section (M201,
+  minimum reflux is checked on the plant's own volatilities, with n-butyraldehyde-1's DWSIM run of
+  the same column as corroboration (D-013). The aldol section (M201,
   R201, E201, V201, X201): the caustic is an electrolyte, which the route refuses, and V-201 is a
   decanter. R-301 and R-302: R-301 has two energy streams (Q3 to R-302 and the exported LP steam Q4) and
   R-302 takes Q3, and the route refuses a second energy stream; V-301, V-302 and X-301 are splits specified
   by the design, so repeating them checks nothing. C-401 (three outlets and a decanter), C-402 (a second
   energy stream, the vacuum pump P5, beside the reboiler), C-403 and the collectors M501 and M502. C-403
-  can run but gives nonsense: butyl butyrate (and its surrogate) boils below 2-ethylhexanol (438 K and 445 K
-  against 459 K) while the design's heavies cut is a bottoms product (L-4); with the surrogate as the heavy
-  key a trial (not kept) returned a minimum reflux of -1.6 and minus eight minimum stages. A model that runs
+  can run but gives nonsense: butyl butyrate (normal boiling point 438.1 K, chemicals 1.5.2; its surrogate
+  445 K) boils below 2-ethylhexanol (459.35 K) while the design's heavies cut is a bottoms product (L-4),
+  so the designated heavy key is lighter than the light key whichever molecule is used; with the
+  surrogate as the heavy key a trial (not kept) returned a minimum reflux of -1.6 and minus eight
+  minimum stages (recorded in D-012, because C-403 is a critical unit, Q15 and Q16). A model that runs
   and is wrong is excluded.
 - **A first run with Peng-Robinson was not kept.** It entered 2-ethylhexanol and 2-ethylhexenal as DWSIM
   user-defined compounds from thermo 0.6.1's constants (core ADR 0106; the route allows user-defined
-  compounds only with a cubic equation of state). Its E-401 duty (2454 kW against 1183 kW) was mostly a
-  condensation: the cubic equation's vapour pressure of 2-ethylhexanol put the C-402 distillate (409 K at
-  20 kPa(a)), a saturated liquid in the design, in the two-phase region (cooling it from 405 K, a
-  subcooled liquid by thermo's vapour pressure, still cost 2420 kW). That is a wrong model that runs, so
-  the NRTL model with database surrogates replaced it. For the record its E-302 duty was 3945 kW.
+  compounds only with a cubic equation of state). Its E-401 duty was 2454 kW against the balance's 1183
+  kW: the discarded run gave the HIGHER E-401 duty, so discarding it was not the convenient choice
+  (it would have sized E-401 above the balance). **The cause is not the vapour pressure.** The
+  record first said the excess "was mostly a condensation" of the C-402 distillate (409 K at 20 kPa(a)),
+  which the cubic equation's vapour pressure of 2-ethylhexanol put in the two-phase region; but cooling
+  the distillate from 405 K as a subcooled liquid still cost 2420 kW, so that condensation explains
+  34 kW, 2.7 % of the 1271 kW excess, and 97 % is unexplained by it. The cause is almost certainly
+  the cubic equation's **liquid enthalpy** of a user-defined compound (an ideal-gas heat capacity
+  polynomial, here an estimate, plus the equation's departure function, with no volume translation and
+  no fit to the liquid's measured heat capacity); a cubic equation of state is the wrong model for
+  polar liquid alcohols' liquid-phase enthalpy. This was inferred from the arithmetic above, not isolated
+  by a further run: correcting the vapour pressure alone would give about 2420 kW again. Was ADR 0106
+  section 4's first route considered, a user-defined compound taking `molar_mass`, `critical`,
+  `normal_boiling_point`, `ideal_gas` and `vapour_pressure` from `materials.yaml` with their sources
+  before thermo's fallback? materials.yaml records none of them for 2-ethylhexanol (no
+  `vapour_pressure`, no `ideal_gas`), the plant had thermo's Wagner-McGarry vapour pressure in hand
+  (D-012 item 3 quotes it) and **did not try sourced constants**; it went to surrogates instead. The
+  discard still stands: sourced constants would fix the vapour pressure and the ideal-gas polynomial,
+  not the cubic equation's liquid-phase departure, which is where the excess lies; and an activity
+  model with measured liquid heat capacities is the better route, which is what the
+  settlement in D-012 needs. That is a judgement, not a run: the sourced-constant route stays an option
+  for a later cross-check. For the record the PR run's E-302 duty was 3945 kW.
 
 ## D-012 What the cross-check found: differences and open questions (2026-12-16, ADR 0113)
 
 DWSIM against `scripts/balance.py` (the flowsheet's values), `cheme process simulate --check`. Listing
-threshold: 1 K, 1 % in pressure, 0.001 in a mole fraction, 0.5 % in a flow (the route's defaults, ADR 0110
-lists 5 % and 5 K in a record); a value below it is not listed. Source of each difference as ADR 0113 sorts
-them; a unit is critical when its equipment is sized or costed from the value (the equipment list gives
-E-301, E-302, E-401 and K-301 their duty or power).
+threshold (the route's defaults; ADR 0110 lists 5 % and 5 K in a record): 1 K in a temperature, 1 % in a
+pressure, 0.001 in a mole fraction, 0.5 % in a flow, **and 1 % relative in a duty** (hard-coded in core's
+`simulation/run.py`; the only threshold that governs the two open property-data differences below); a value
+below it is not listed. Source of each difference as ADR 0113 sorts them; a unit is critical when its
+equipment is sized or costed from the value (the equipment list gives E-301, E-302, E-401, K-301, K-101 and
+the columns C-102, C-401 to C-403 their duty or power).
 
-| value | balance | DWSIM | difference | source | critical |
+**Every DWSIM figure below is a figure of the SURROGATE in the second column of the table, not of the
+compound the row names: DWSIM holds no 2-ethylhexanol (D-011).**
+
+| value | balance | DWSIM (computed with) | difference | source | critical |
 |---|---|---|---|---|---|
-| Q8, E-301 vaporiser | 3252.4 kW | 3259.2 kW | +0.2 % | below the threshold | - |
-| P2, K-301 compressor | 250.2 kW | 250.6 kW | +0.2 % | below the threshold | - |
-| Q9, E-302 condenser | 4449.0 kW | 4151.5 kW | -297 kW, -6.7 % | property data | yes |
-| Q14, E-401 product cooler | 1182.7 kW | 985.6 kW | -197 kW, -16.7 % | property data | yes |
-| S26 temperature (M301) | 341.2 K | 331.9 K | -9.4 K | model choice | no |
-| S44 temperature (M402) | 439.6 K | 427.7 K | -11.9 K | model choice | no |
+| Q8, E-301 vaporiser | 3252.4 kW | 3259.2 kW (octanal for 2-ethylhexenal) | +0.2 % | below the threshold | - |
+| P2, K-301 compressor | 250.2 kW | 250.6 kW (the cycle gas) | +0.2 % | below the threshold | - |
+| Q9, E-302 condenser | 4449.0 kW | 4151.5 kW (**1-octanol** for 2-ethylhexanol, octanal, n-hexyl acetate) | -297 kW, -6.7 % | property data | yes |
+| Q14, E-401 product cooler | 1182.7 kW | 985.6 kW (**1-octanol** for 2-ethylhexanol) | -197 kW, -16.7 % | property data | yes |
+| S26 temperature (M301) | 341.2 K | 331.9 K | -9.4 K | model choice | no (but see item 2) |
+| S44 temperature (M402) | 439.6 K | 427.7 K | -11.9 K | error of state, item 3 | no |
 | S36, S44, S46 pressures | 2300, 40, 300 kPa(a) | 2400, 30, 20 kPa(a) | | convention | no |
 | S26, S27 x(H2) | 0.900 | 0.9011 | +0.0011 | convention | no |
+| C-403 minimum reflux, minimum stages | not in the balance | -1.6, -8 (n-hexyl acetate as the heavy key; trial, not kept) | impossible values | model choice (model refused) | yes (Q15, Q16 sized) |
+| P1, K-101 compressor | 20.1 kW | not simulated (5 MPa, outside NRTL) | not cross-checked | - | yes |
 
-1. **Q14 and Q9 (property data; E-401 and E-302 are critical): OPEN QUESTIONS.** The balance cools
-   liquid 2-ethylhexanol at a constant 385 kJ/(kmol K) (D-009, thermo's Zabransky fit at 350 K). DWSIM's
-   effective value over 313 to 409 K is 321 kJ/(kmol K) (985.6 kW for 115.2 kmol/h and 96 K), which is what
-   thermo's estimation correlation (Rowlinson-Poling, 988 kW over the same range) gives for the same cooling,
-   while thermo's evaluated fit integrates to 1243 kW (a constant 385 gives 1183 kW). The averages over the range
-   differ by 17 % (DWSIM against the balance's constant) and 21 % (DWSIM against thermo's evaluated fit,
-   405 kJ/(kmol K) averaged); E-302's 297 kW has the same
-   cause for the most part (of the order of 200 kW for the condensate's cooling by a hand estimate, the rest not
-   separated: the vapour phase and water's partition into the condensate). The heat of vaporization, which
-   the 298 K basis of D-009 takes from the formation enthalpies (67.5 kJ/mol, CRC, as packaged), is
-   supported by thermo's data-based methods (68.5 kJ/mol; its estimation methods give 48 to 58) and is not
-   the cause. **Decision: the equipment is sized against the more demanding result, the balance's, with both
-   values named: E-302 for 4.45 MW (DWSIM 4.15 MW), E-401 for 1.18 MW (DWSIM 0.99 MW). The flowsheet keeps
-   the balance's values (ADR 0110: a cross-check fills no plant value).** The plant is not final while
-   these stand; they are settled by measured heat capacities of liquid 2-ethylhexanol over 313 to 409 K
-   (the Zabransky fit's range is not checked here) put into DWSIM's compound, not by choosing a package.
-   The same data decide the heat capacities behind the columns' duties (C-401 to C-403), which this
-   cross-check does not reach: they are open in the same way (D-007, D-009).
+1. **Q14 and Q9 (property data; E-401 and E-302 are critical): settled against thermo's evaluated heat
+   capacity of 2-ethylhexanol; E-401 is sized for 1.24 MW and E-302 for 4.52 MW.** The cause is **DWSIM's
+   liquid-heat-capacity correlation for 1-octanol, the surrogate, against thermo's measured fit for
+   2-ethylhexanol** (the earlier record attributed the 321 kJ/(kmol K) to 2-ethylhexanol in DWSIM, which
+   holds none: that was wrong). The balance cools liquid 2-ethylhexanol at a constant 385 kJ/(kmol K)
+   (D-009, thermo's Zabransky fit at 350 K).
+   **Basis of every figure below (one set, carried through all files):** thermo 0.6.1 with chemicals
+   1.5.2 (core's environment, SRC-6); `Chemical(...).HeatCapacityLiquid` integrated by quadrature over
+   313.15 to 409.15 K (96 K, the S45 to S46 cooling) at 115.21 kmol/h (the flow that gives the balance's
+   Q14 = 1182.7 kW at 385); the earlier record's 1243 kW and 405 kJ/(kmol K) are withdrawn, as they
+   could not be reproduced from any range or flow (the review and a recomputation give the figures here).
+   Decomposition of the E-401 gap by hand integration:
+
+   | heat capacity used | mean, kJ/(kmol K) | duty, kW |
+   |---|---|---|
+   | 2-ethylhexanol, thermo ZABRANSKY_SPLINE_C (CAS 104-76-7), extrapolated above 353.1 K | 402.5 | 1236.6 |
+   | 1-octanol, thermo ZABRANSKY_SPLINE_C (CAS 111-87-5), within its range to 550.6 K | 375.3 | 1153.1 |
+   | the balance's constant (Cp at 350 K) | 385 | 1182.8 (flowsheet Q14 1182.7) |
+   | DWSIM, 1-octanol, effective over the range | 321 | 985.6 |
+
+   Against the measured 2-ethylhexanol, DWSIM is 251 kW low: **83.5 kW is the surrogate** (1-octanol's
+   measured fit is 7 % below 2-ethylhexanol's, the isomers of one molar mass) and **167.5 kW is DWSIM's
+   own correlation** for 1-octanol (it sits 15 % below even thermo's measured 1-octanol, and at the value of
+   thermo's estimation correlation, Rowlinson-Poling, 988 kW for 2-ethylhexanol). The balance's constant
+   is itself 53.8 kW below the measured 2-ethylhexanol, which leaves the 197 kW the table shows.
+   **What the balance's 385 misses:** it is the heat capacity at 350 K, but the heat capacity rises with
+   temperature (334.7 at 313 K, 389.6 at 353.1 K), so the mean over a cooling from 409 K is higher.
+   **The fit's range:** both Zabransky forms of thermo for 2-ethylhexanol are valid from 153.3 to
+   353.1 K only (the previous record said the range was not checked). Over 313.15 to 353.1 K the mean is
+   361.3 kJ/(kmol K) with either form; above 353.1 K thermo extrapolates, and the extrapolations bracket
+   the duty: the spline (linear above its end) 1236.6 kW, the quasi-polynomial form 1209.0 kW,
+   1-octanol's valid fit scaled to 2-ethylhexanol at 350 K (ratio 1.0505) 1211.3 kW, and a floor of the
+   constant 353.1 K value (a heat capacity that stops rising, which the data's trend does not support)
+   1160.7 kW. **The measured fit therefore settles the difference against both DWSIM (its effective
+   mean, 321, is below the measured fit's lowest value in the range, 334.7 at 313 K) and the balance's constant** (385 sits below
+   three of the four brackets); the best estimate is about 1.21 MW and the extrapolated spline's 1.24 MW is the
+   largest.
+   **Decision (ADR 0113, a property-data difference is settled with published data): E-401 is sized for
+   the largest data-based duty, 1237 kW ("1.24 MW", 4.6 % above the balance's 1.18 MW)**; 1.18 MW is not
+   accepted, because it lies below three of the four data-based figures and above only the floor. A
+   measured heat capacity of 2-ethylhexanol above 353 K (none read here) would fix the extrapolation; with
+   the best estimate the duty would be 1.21 MW (2.4 % above 1.18). The flowsheet keeps the balance's
+   values (ADR 0110: a cross-check fills no plant value), and so the 1.24 MW is an equipment sizing and not
+   a flowsheet value.
+   **E-302 (4.52 MW): the same liquid heat capacity is not the cause.** The earlier record said E-302's
+   297 kW "has the same cause for the most part"; that is withdrawn. In the balance's 298 K enthalpy basis
+   (D-009) the condensate is the vapour cooled with the ideal-gas heat capacity to 298 K, condensed at
+   298 K and the liquid warmed 15 K, so the liquid heat capacity acts on 2-ethylhexanol over 298.15 to
+   313.15 K only: replacing 385 by 321 or 402.5 moves Q9 by +30 or -8 kW (4479 or 4441 kW against 4449).
+   The data-based check of the 2-ethylhexanol term of S28 (114.24 kmol/h, 433.15 K vapour to 313.15 K
+   liquid; ideal gas, one component, a hand estimate) is: heat of vaporization at 298 K 68.51 kJ/mol (CRC, as
+   Gharagheizi's 68.50), ideal-gas heat capacity mean over 298.15 to 433.15 K 237.7 (Joback) or 243.5
+   (Lastovka-Shaw) kJ/(kmol K) (estimates, no measured value exists), liquid heat capacity 325.7 over
+   298.15 to 313.15 K (Zabransky, in range). The term is 95.7 to 96.5 MJ/kmol against the balance's 94.4, so
+   Q9 is **+43 to +68 kW (+1 to 1.5 %) above the balance: 4.49 to 4.52 MW; E-302 is sized for 4.52 MW**.
+   The 297 kW gap to DWSIM is not the surrogate either: by the same hand estimate with thermo's data for
+   1-octanol (72.3 kJ/mol DIPPR, 235.9 TRCIG, 315.9 Zabransky) the surrogate's term would be 99.4 MJ/kmol,
+   160 kW ABOVE the balance's, so DWSIM's own correlations for 1-octanol (heat of vaporization and
+   ideal-gas heat capacity) give a lower condensation enthalpy than thermo's data for the same molecule.
+   The split inside DWSIM was not isolated (it would need a run with DWSIM's per-property output), and
+   water and the lighter organics of S28 were not re-evaluated. The classification stays **property data**
+   (DWSIM's compound database against thermo's evaluated data), now with E-302's cause named as
+   DWSIM's 1-octanol enthalpy of condensation, not the liquid heat capacity.
+   The heat of vaporization at 298 K the balance uses (67.5 kJ/mol, CRC, as packaged) is within 1.5 % of
+   thermo's data-based 68.5 (its estimation methods give 48 to 58).
+   **The heat capacity behind C-401 to C-403 (and C-402) is open in the same way, not settled here:** in
+   the balance the condensers' latent heat is the vapour less the liquid enthalpy at the head
+   temperature (so it carries the constant 385 against the ideal-gas mean) and the reboilers take the
+   liquid enthalpies of S44, S45 and S47 on it. DWSIM could not simulate these columns (D-011); the
+   settled range (+2 to +5 % on the heat capacity above) says how far the liquid-enthalpy part moves, and
+   the latent term needs the balance's heat capacities made temperature-dependent (a change of
+   `scripts/balance.py` and the flowsheet, outside a cross-check). The equipment list marks C-401, C-402
+   and C-403 OPEN for that reason.
 2. **S26 temperature (model choice; not critical).** The balance mixes M301 as liquid organics and
    gaseous hydrogen with no phase equilibrium. DWSIM evaporates water and 2-ethylhexenal into the
-   hydrogen, and the mix leaves 1.3 K below the coolest inlet (333.1 K) and 9.4 K below the balance's. No
-   equipment is sized from S26: M301 is a mixing point and E-301's duty, the sized value, agrees to 0.2 %
-   (the equipment list's "341 to 423 K" is the balance's inlet). The balance stays.
-3. **S44 (model choice; not critical, and a plain error of state in the published balance).** S44 is listed
-   as a liquid at 439.6 K and 40 kPa(a). At 40 kPa(a) 2-ethylhexanol boils at about 428 K (thermo's
-   Wagner-McGarry vapour pressure: 60 kPa at 440 K), so the feed of C-402, made by mixing S42 (440 K, at its
-   bubble point at 60 kPa(a)) with the after-run, is partly vaporised at about 428 K, which is what DWSIM
-   gives at its 30 kPa outlet. C-402's duty comes from the enthalpy of the feed and an adiabatic flash
-   conserves it, so Q12 and Q13 are not changed by the state; the stream table is. Not corrected here (a
-   cross-check fills no plant value); it is a review item for C-402's feed nozzle and for the next stage.
+   hydrogen, and the mix leaves 1.3 K below the coolest inlet (333.1 K) and 9.4 K below the balance's.
+   **The cross-check confirms E-301's duty (+0.2 %), not its area**: the equipment list quotes "341 to 423 K"
+   as E-301's terminal temperatures, and an inlet temperature is an LMTD and area input even when the
+   duty agrees, so S26's 9.4 K is a difference E-301's surface depends on, and an area-relevant item for
+   the next stage; no value changes here (M301 itself is a mixing point). The balance stays.
+3. **S44, S45 and S43 (an error of state of the published balance; not critical for a duty; OPEN).** The
+   three streams are listed as liquids above their own bubble points by thermo's vapour pressures
+   (Wagner-McGarry for 2-ethylhexanol, thermo 0.6.1; the mixtures by Raoult's law with butyl butyrate; a
+   cross-check of the flowsheet by thermo, not by DWSIM, except for S44):
+
+   | stream | listed | thermo's bubble point | listed above it by |
+   |---|---|---|---|
+   | S44, C-402's feed | 439.57 K, 40 kPa(a), liquid | 427.3 K (pure 2-ethylhexanol; 426.9 K as mixed) | 12.6 K |
+   | S43, C-403's after-run | 420.15 K, 30 kPa(a), liquid; source "bubble point at 30 kPa(a)" | 419.05 K (pure; 418.3 K as mixed) | 1.1 to 1.8 K |
+   | S45, C-402's distillate | 409.15 K, 20 kPa(a), liquid; source "bubble point at the top, 20 kPa(a)" | 408.08 K | 1.07 K |
+
+   S44 is a plain error: at 40 kPa(a) 2-ethylhexanol boils at 427.3 K (60.4 kPa at 440 K), so the feed of
+   C-402, made by mixing S42 (440 K, at its bubble point at 60 kPa(a)) with the after-run, is partly
+   vaporised at about 427 K, which is what DWSIM gives at its 30 kPa outlet. S45 and S43 are the same kind,
+   by about 1 K: stated at a bubble point, they are by thermo that much above it, so they are not
+   saturated liquids by thermo either (which also undercuts D-011's former dismissal of the discarded run, in
+   which the distillate "a saturated liquid in the design" was not saturated by thermo's vapour pressure).
+   C-402's duties come from the enthalpy of the feed and an adiabatic flash conserves it, so Q12 and Q13
+   are not changed by S44's state; E-401's duty changes by about 14 kW (S45's cooling starts 1.07 K
+   lower), 1.1 %, inside the settled bracket of item 1. Not corrected (ADR 0110: a cross-check fills no
+   plant value); each is a review item for the streams' states, C-402's feed nozzle and the next stage.
 4. **Pressures and the hydrogen fraction (convention).** A DWSIM mixer's outlet takes the lowest inlet
    pressure and a cooler with no pump has none to lift; the design's S36 (2300), S44 (40) and S46 (300
    kPa(a), the product pump's) include lifts and drops the steps do not model. The hydrogen fraction differs
    by the surrogate's molar mass (D-011). Recorded once, nothing more.
+5. **C-403 (model choice; critical: Q15 and Q16 are sized; the model was refused).** The designated heavy
+   key, butyl butyrate (normal boiling point 438.1 K, chemicals 1.5.2), boils below the light key,
+   2-ethylhexanol (459.35 K), whichever molecule is used (the surrogate n-hexyl acetate, 445 K, also
+   does): the shortcut column with it as heavy key returned a minimum reflux of **-1.6** and **minus eight**
+   minimum stages (a trial, not kept), impossible values. "A model that runs and is wrong" is the
+   reason it is excluded, and the numbers belong here because C-403 is critical. The column's duties
+   (98.3 and 120.0 kW) are the balance's alone and carry D-012 item 1's heat capacity (open).
+6. **K-101 (critical; not cross-checked).** K-101's power, P1 = 20.1 kW, is a sized ASSUMED value (D-009) like
+   K-301's 250 kW, which DWSIM reproduces to 0.2 %. K-101's inlet S10 is a dry gas at 4950 kPa(a), ten times the pressure the method selection declares, where NRTL with CO and H2 is out
+   of range, so the model was not run on it (D-011). P-101 is excluded for the same reason.
 
-## D-013 C-102's reflux is below DWSIM's minimum (2026-12-16, ADR 0113)
+## D-013 C-102's reflux has no margin on the plant's own data and is below DWSIM's minimum (2026-12-16, ADR 0113)
 
-**The design assumes a reflux of 50 for C-102; DWSIM's shortcut column (Fenske-Underwood-Gilliland, NRTL)
-gives a minimum reflux of 63.6 for the same purities, pressures and feed. A reflux below the minimum cannot
-be run with any number of plates: under that package the design is infeasible and the published
-duties (reboiler 5.21 MW, condenser 5.31 MW, Q1, Q17, Q5) are unachievable. The reflux assumption is
-questioned.**
+**The design assumes a reflux of 50 for C-102 as 1.1 times Underwood's minimum. On the plant's own
+thermo vapour pressures, with no DWSIM at all, the minimum is 48 to 52 over the column's temperature span,
+so 50 is 1.03 times the minimum over the mean volatility and BELOW the minimum at the column's bottom
+volatility. DWSIM's shortcut column (NRTL) corroborates this with a minimum reflux of 63.6 for the same
+purities and pressures (for a dried, degassed feed, see below). A reflux at or below the minimum cannot be
+run with any number of plates: the design's 50 is not a feasible point, and the published duties (reboiler
+5.21 MW, condenser 5.31 MW, Q1, Q17, Q5) are not achievable at it. The reflux assumption is questioned
+and the plant is not final.**
 
-- The 63.6 is n-butyraldehyde-1's run (its D-008 and `process/simulation-run.json`: minimum reflux 63.6127,
-  minimum stages 36.5, 83.9 stages at reflux 70) of the same column: head 100 kPa(a), bottom 170 kPa(a),
-  overhead 99.9 wt% isobutanal, bottoms 0.2 wt% isobutanal. This plant's feed to it (S13 without the water and
-  the dissolved gases) is n-butanal 0.9441, isobutanal 0.05075, butyl butyrate 0.00518 by mole, the same as
-  n-butyraldehyde-1's S17 to five digits; a run of that entry's model with this plant's composition (a scratch
-  copy, not committed, because C-102 is excluded here, D-011) gave 63.6124. The feed flow does not enter a
-  minimum reflux.
-- The plant's own 45.5 (scripts/balance.py: Underwood at a constant relative volatility of 1.43, thermo's
-  vapour pressures at the 338 K head) and 50 (1.1 times it) hold only at the head's volatility. By the same
-  thermo vapour pressures the volatility falls to 1.41 at 350 K, 1.39 at 360 K and 1.38 at the 366 K
-  bottom, and Underwood at 1.40 gives about 49 and at 1.37 about 53: the design's 50 has no margin even by
-  its own data. DWSIM's data correspond to an effective volatility of about 1.31. The difference between the
-  two data sets (the vapour pressures of the two butanals) is **property data**; the reflux assumption itself
-  is a **model choice** (a constant volatility over a 28 K temperature span).
+- **The plant's own data lead.** The balance's 45.5 (scripts/balance.py: binary Underwood at a constant
+  relative volatility of 1.43, thermo's vapour pressures at the 338 K head, x_F = 0.051, x_D = 0.999) holds
+  only at the head's volatility, and D-004's "1.1 times it, 50" with it. By the same thermo vapour
+  pressures (recomputed 2026-12-16) the volatility of isobutanal to n-butanal falls to 1.4341 at 338 K,
+  1.4085 at 350 K, 1.3881 at 360 K and 1.3763 at the 366 K bottom. Binary Underwood on the plant's own
+  x_F and x_D then gives R_min = 45.55 at 1.43, 49.0 at 1.40, **52.0 at 1.376** (the bottom volatility),
+  52.9 at 1.37, and **48.4 at the geometric-mean volatility of the column, 1.4046**. Reflux 50 is therefore
+  **1.03 times** the minimum over the mean volatility (D-004's 1.1 holds only at the head's 1.43, where
+  it is 1.10), and **at the column's own bottom volatility the minimum, 52.0, exceeds 50 outright**.
+  The finding stands on the plant's own data.
+- **Corroboration by DWSIM (n-butyraldehyde-1's run).** The 63.6 is the committed result of that
+  owner-accepted model (`processes/n-butyraldehyde-1/process/simulation-run.json`: minimum reflux 63.6127,
+  minimum stages 36.4815, 83.891 stages at reflux 70, the same column with head 100 kPa(a), bottom
+  170 kPa(a), overhead 99.9 wt% isobutanal, bottoms 0.2 wt% isobutanal and the same key specifications). This
+  plant's feed to the column, S13 without the water and the dissolved gases and renormalised, is n-butanal
+  0.944056, isobutanal 0.050747, butyl butyrate 0.0051777 by mole against the sister's 0.944074,
+  0.0507478, 0.00517773: equal to four significant figures. A run of the sister's model on this plant's
+  composition (an uncommitted scratch copy, because C-102 is excluded here, D-011) moved the minimum only
+  in the 6th digit. The feed flow does not enter a minimum reflux. DWSIM's data correspond to an effective
+  volatility of about 1.31; the difference between the two data sets (the vapour pressures of the two
+  butanals) is **property data**, and the reflux assumption itself, a constant volatility over a 28 K
+  span, is a **model choice**.
+- **The feed is not the same duty.** In n-butyraldehyde-1 the water and the dissolved gases leave AHEAD of
+  the column; here C-102 itself does the degassing and the decanting, and its real feed S13 carries
+  3.9 mol% water and 0.33 mol% propylene and propane. The 63.6 is for a dried, degassed feed, so "the same
+  column" does not mean the same duty: the water and the gases change the vapour load and the overhead
+  decanter's duty, which no minimum reflux of a binary-like split shows. The 63.6 corroborates the
+  sign of the finding (50 is too low), not the size of C-102's duty.
 - C-102 is a critical unit (reboiler and condenser sized, 100 plates). **OPEN QUESTION: C-102 is to be sized
-  against the more demanding result, a reflux of 70 (1.1 times DWSIM's 63.6, the factor of D-004), with both
-  numbers named: the design's 50 and DWSIM's minimum 63.6.** By hand scaling of the boil-up with (R + 1),
-  70 raises C-102's condenser from 5.3 to about 7.4 MW and its reboiler from 5.2 to about 7.3 MW (not a run).
-  R-101's heat (8.7 MW) still covers the reboiler, with the trim cooler's share down from 3.5 to about 1.4
-  MW. The flowsheet, scripts/balance.py and the duties of D-009 keep reflux 50 until the question is
-  settled (ADR 0110: a cross-check fills no plant value); they must not be read as the design's feasible
-  point. It is settled by measured vapour-liquid equilibrium of isobutanal and n-butanal over 338 to 366 K
-  (none read here) fitted into the model, or by a rigorous 100-stage column on such data. The plant is not
-  final while it stands.
+  against the more demanding result.** On the own-data leg alone, 1.1 times the minimum (D-004's factor)
+  is a reflux of 53 (at 48.4) to 57 (at 52.0, the bottom volatility), a condenser of about 6.0 MW and a
+  reboiler of about 5.9 MW at 57 by hand scaling; on DWSIM's 63.6 it is 70 (1.1 times), a condenser of
+  about 7.4 MW and a reboiler of about 7.3 MW (hand scaling of the boil-up with (R + 1), not a run). The
+  more demanding, 70, is the sizing figure under ADR 0113, with the numbers named: the design's 50, the
+  own-data minimum 48 to 52 (reflux 53 to 57 at 1.1) and DWSIM's 63.6 (reflux 70). R-101's heat (8.7 MW)
+  still covers the reboiler, with the trim cooler's share down from 3.5 to about 1.4 MW at 70. The
+  flowsheet, scripts/balance.py and the duties of D-009 keep reflux 50 until the question is settled (ADR
+  0110: a cross-check fills no plant value); **they must not be read as the design's feasible point**.
+  It is settled by measured vapour-liquid equilibrium of isobutanal and n-butanal over 338 to 366 K (none
+  read here) fitted into the model, or by a rigorous 100-stage column on such data. The plant is not final
+  while it stands.
 - C-401, C-402 and C-403 assume refluxes of 3, 1 and 1 (D-007, ASSUMED); none could be compared with a
-  minimum under this package (D-011), so their feasibility is unchecked, not confirmed.
+  minimum under this package (D-011), so their feasibility is unchecked, not confirmed. Their duties also
+  rest on the liquid heat capacity of D-012 item 1, which is open for them.
 
 ## Core features used and limits
 
@@ -508,5 +663,5 @@ contract of library ADR 0027, `process build`, `assess lca`.
   from Underwood's minimum at a constant volatility and a factor, not from a rigorous 100-plate
   column. The DWSIM cross-check (D-011 to D-013) could not simulate any of the four columns on
   this route (four outlets, decanters, a second energy stream, the heavies' pseudo-component);
-  the one minimum reflux it gives for C-102, from n-butyraldehyde-1's run, is above the
-  assumed reflux (D-013).
+  the plant's own volatilities put C-102's minimum reflux at 48 to 52, against the assumed 50, and
+  the one DWSIM minimum, from n-butyraldehyde-1's run for a dried, degassed feed, is 63.6 (D-013).

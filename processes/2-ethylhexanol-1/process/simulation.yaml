@@ -4,13 +4,31 @@
 # 0110, ADR 0113): it fills no plant value (every value of the flowsheet is given, assumed or
 # calculated by propagate already) and changes no design value.
 #
+# Where this file sits: core ADR 0110 wants a cross-check in `process/simulation.<label>.yaml`
+# with a `cheme/simulation-crosscheck/v1` record from `cheme process crosscheck`; core 1.17.0
+# has no `crosscheck` subcommand, so the plant's own slot (this file, and the generated
+# `process/simulation-run.json`) was used instead, and `--fill` was never run (only `--check`).
+#
+# READ THE DUTY LABELS WITH THE SURROGATES (`components:` below): the generated
+# `process/simulation-run.json` names the components EH, EPA and BUBU and never says what DWSIM
+# computed them with. EH is DWSIM's 1-OCTANOL (not 2-ethylhexanol, which DWSIM does not hold),
+# EPA its OCTANAL (not 2-ethylhexenal) and BUBU its N-HEXYL ACETATE (not butyl butyrate): every
+# DWSIM duty in that file (E301, E302, K301's gas, E401) carries those compounds' heat capacities
+# and heats of vaporization (D-011, D-012).
+#
 # Scope (what DWSIM simulates, from the propagated streams as feeds): the hydrogenation's feed
 # mixer M301, its vaporiser E301, its product condenser E302 and cycle-gas compressor K301, the
 # second stage's hydrogen mixer M302, the after-run mixer M402 and the product cooler E401.
 # Excluded, each with its reason (D-011):
-# - the whole oxo section (M101, R101, R102, V101, P101, C101, X101, K101): an aqueous Rh
-#   catalyst phase with dissolved synthesis gas at 5 MPa; no activity-coefficient package
-#   covers gas solubility at that pressure (L-2);
+# - the oxo section (M101, R101, R102, V101, X101, C101): an aqueous Rh catalyst phase with dissolved
+#   synthesis gas at 5 MPa; no activity-coefficient package covers gas solubility at that
+#   pressure (L-2). K101 and P101 are NOT excluded for that reason: K101's inlet S10 is a dry
+#   gas (C3H6, C3H8, CO, H2, N2) and P101 pumps the crude, a liquid. They are excluded because
+#   their streams are at 4950 to 5100 kPa(a), ten times the declared `pressure_value: 5
+#   bar(a)` of the method selection, where NRTL with CO and H2 (a package without Henry
+#   constants or an equation of state for the gas) is out of its range; K101's power P1 =
+#   20.1 kW is a sized ASSUMED value like K301's 250 kW, which the model does check (+0.2 %),
+#   so K-101 is a critical unit whose power is NOT cross-checked (D-012);
 # - C102: a step with four outlets (vent, isobutanal, decanted water, n-butanal) where the DWSIM
 #   route's shortcut column takes two, and a decanter on the overhead (no LLE on this route);
 # - the aldol section (M201, R201, E201, V201, X201): the aqueous caustic is an electrolyte
@@ -36,7 +54,7 @@ method_selection:
     pressure_unit: bar(a)
     is_polar: true                    # aldehydes, alcohols and water
     is_electrolyte: false             # no ions in the simulated part; the aldol caustic (NaOH) is in the excluded section
-    has_pseudocomponents: false       # pure compounds with CAS numbers (materials.yaml); BUBU stands for the heavies (L-4)
+    has_pseudocomponents: true        # BUBU (n-butyl butyrate, here the surrogate n-hexyl acetate) STANDS FOR the heavies with splits and temperatures that are not its own (L-4): a pseudo-component. It is a cross-check fact, set to true after the review of 2026-12-16 (it was false, inherited from n-butyraldehyde-1, whose BUBU is the same lump and has the same error)
     interaction_parameters_available: false  # no binary parameter is recorded or sourced here, and which pairs DWSIM's NRTL set covers was not checked (water/2-ethylhexanol and water/2-ethylhexenal are the pairs that matter); so the conservative answer
     liquid_liquid_expected: false     # in the simulated part the crude holds 8 mol% (1.2 wt%) water in 2-ethylhexanol, below the water's solubility in it (not looked up here, so assumed); the plant's decanters (C-102, V-201, C-401) are in the excluded part
     vapor_association_expected: false # no carboxylic acids or HF
@@ -55,15 +73,17 @@ method_selection:
     the balance); 2-ethylhexanol and 2-ethylhexenal are not in DWSIM's database and enter by
     surrogate (below), so the duties carry the surrogates' heat capacities and heats of
     vaporization. A first run with Peng-Robinson and user-defined 2-ethylhexanol and
-    2-ethylhexenal (constants of thermo 0.6.1) was not kept: its liquid enthalpy and vapour
-    pressure for the alcohol placed the C-402 distillate (409 K, 20 kPa(a), a saturated liquid
-    in the design) in the two-phase region, so E-401 included a condensation (D-011). Proposed
-    by the agent; not reviewed.
+    2-ethylhexenal (constants of thermo 0.6.1, none recorded in materials.yaml) was not kept:
+    its E-401 duty was 2454 kW against the balance's 1183 kW and the cause is the cubic
+    equation's liquid enthalpy for a user-defined polar alcohol (a cooling of the
+    distillate from 405 K as a subcooled liquid still gave 2420 kW; the condensation of the
+    distillate placed in the two-phase region by the equation's vapour pressure explains only
+    about 34 kW), not the vapour pressure (D-011). Proposed by the agent; not reviewed.
 # DWSIM has no 2-ethylhexanol, 2-ethyl-2-hexenal or n-butyl butyrate. Surrogates, property
 # proxies only (their flows and compositions are propagate's): 1-octanol for 2-ethylhexanol
 # (its isomer, C8H18O, molar mass 130.23 as 2-ethylhexanol's, normal boiling point 468 K against
 # 459.35 K); octanal for 2-ethyl-2-hexenal (C8H16O against C8H14O, molar mass 128.21 against
-# 126.20, normal boiling point 444.7 K against 448.15 K; the mole fractions the run reports differ
+# 126.20, normal boiling point 447.15 K (chemicals 1.5.2, CAS 124-13-0) against 448.15 K; the mole fractions the run reports differ
 # from propagate's in the third decimal for that reason); n-hexyl acetate for butyl butyrate
 # (its isomer, as in n-butyraldehyde-1; it stands for the heavies, 1.3 mol% of the crude, L-4).
 components:
