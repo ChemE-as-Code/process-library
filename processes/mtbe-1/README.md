@@ -50,7 +50,7 @@ Headline numbers and their caveats:
 | `pid/` | P&ID sheets (DEXPI 2.0.1 XML); none yet |
 | `process/design-basis.yaml` | capacity, feeds, products, utilities, site |
 | `process/materials.yaml`, `process/flowsheet.yaml`, `process/reactions.yaml` | components (with their ideal-gas data), blocks, steps, streams, design specifications, tears and the reaction: the source of the generated BFD and PFD (`process/*.xml`, `cheme process build`) |
-| `process/simulation.yaml` | the reactive zone declared adiabatic (its heat stays in the column) |
+| `process/simulation.yaml`, `process/simulation-run.json` | DWSIM (Peng-Robinson) for the feed heaters and product coolers as a cross-check of the duties; the columns, wash and reactive zone are not simulated (D-011) |
 | `equipment/equipment-list.yaml`, `piping/line-list.yaml`, `control/instrument-list.yaml` | lists |
 | `lca/` | the preliminary gate-to-gate LCI (`lca/lca.yaml`, `lca/mappings.yaml`; the rest written by `cheme assess lca --write`) |
 | `checks/checks.yaml` | engineering-step gates |

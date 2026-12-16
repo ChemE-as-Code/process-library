@@ -1,0 +1,1334 @@
+# Line list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema lines`; the fields: skill lists-sync.
+#
+# The P&ID is the source and this list follows it. Design pressures and temperatures, piping
+# classes, insulation and tracing are left out until the pipe classes exist
+# (piping/pipe-specs.yaml) and `cheme datasheets fill` has been run: an entry here with a
+# guessed class would read as a decision that has not been taken.
+schema: pac/line-list/0.2
+lines:
+  # ======== P-01: utility headers across the sheet ========
+  - {id: l_150chs1093, LineNumber: 150-CHS-1093, FluidCode: CHS, NominalDiameterRepresentation: DN 150,
+     sheet: P-01, service: "Chilled water supply header, 280 K from the utilities",
+     from: {boundary: utility_header, description: "Chilled water supply, utilities"},
+     to: {boundary: battery_limit, description: To P-03 and P-05}}
+  - {id: l_150chr1094, LineNumber: 150-CHR-1094, FluidCode: CHR, NominalDiameterRepresentation: DN 150,
+     sheet: P-01, service: "Chilled water return header, 286 K to the utilities",
+     from: {boundary: battery_limit, description: From P-03 and P-05},
+     to: {boundary: utility_header, description: "Chilled water return, utilities"}}
+  - {id: l_50ss1091, LineNumber: 50-SS-1091, FluidCode: SS, NominalDiameterRepresentation: DN 50,
+     sheet: P-01, service: "Sterilising steam header, 450 kPa(a)",
+     from: {boundary: utility_header, description: "Sterilising steam, utilities"},
+     to: {boundary: battery_limit, description: To P-02}}
+  - {id: l_80pw1092, LineNumber: 80-PW-1092, FluidCode: PW, NominalDiameterRepresentation: DN 80,
+     sheet: P-01, service: Process water header,
+     from: {boundary: utility_header, description: "Process water, utilities"},
+     to: {boundary: battery_limit, description: "To P-02, P-03 and P-06"}}
+
+  # ======== P-01: raw materials to the medium make-up tank ========
+  # One suction manifold serves P-103A/B from three sources; only one is lined up at a time.
+  - {id: l_100gs1001, LineNumber: 100-GS-1001, FluidCode: GS, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: T-101A glucose syrup to the raw material suction manifold,
+     from: eq_t101a, to: eq_p103a, HeatTracingType: steam,
+     note: 'Heat traced: 55-65 wt% glucose syrup is too viscous to pump cold (D-022).'}
+  - {id: l_100gs1002, LineNumber: 100-GS-1002, FluidCode: GS, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: T-101B glucose syrup to the suction manifold,
+     from: eq_t101b, to: l_100gs1001, HeatTracingType: steam}
+  - {id: l_80as1003, LineNumber: 80-AS-1003, FluidCode: AS, NominalDiameterRepresentation: DN 80,
+     sheet: P-01, service: V-103 ammonium sulfate solution to the suction manifold,
+     from: eq_v103, to: l_100gs1001}
+  - {id: l_100gs1004, LineNumber: 100-GS-1004, FluidCode: GS, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: Suction manifold to P-103B, from: l_100gs1001, to: eq_p103b,
+     HeatTracingType: steam}
+  - {id: l_100gs1005, LineNumber: 100-GS-1005, FluidCode: GS, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: P-103B discharge to V-101 through the charge valve FV-1005,
+     from: eq_p103b, to: eq_v101, HeatTracingType: steam}
+  - {id: l_100gs1006, LineNumber: 100-GS-1006, FluidCode: GS, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: P-103A discharge to the common riser,
+     from: eq_p103a, to: l_100gs1005, HeatTracingType: steam}
+  - {id: l_50pw1007, LineNumber: 50-PW-1007, FluidCode: PW, NominalDiameterRepresentation: DN 50,
+     sheet: P-01, service: Process water make-up to V-101 on LV-1007,
+     from: l_80pw1092, to: eq_v101}
+  - {id: l_50pw1008, LineNumber: 50-PW-1008, FluidCode: PW, NominalDiameterRepresentation: DN 50,
+     sheet: P-01, service: Process water to V-103 for dissolving the ammonium sulfate,
+     from: l_80pw1092, to: eq_v103}
+
+  # ======== P-01: the steriliser train ========
+  - {id: l_200md1010, LineNumber: 200-MD-1010, FluidCode: MD, NominalDiameterRepresentation: DN 200,
+     sheet: P-01, service: V-101 to P-101B suction, from: eq_v101, to: eq_p101b}
+  - {id: l_200md1011, LineNumber: 200-MD-1011, FluidCode: MD, NominalDiameterRepresentation: DN 200,
+     sheet: P-01, service: Suction branch to P-101A, from: l_200md1010, to: eq_p101a}
+  - {id: l_150md1012, LineNumber: 150-MD-1012, FluidCode: MD, NominalDiameterRepresentation: DN 150,
+     sheet: P-01, service: "P-101B discharge to the regenerator E-101 cold side, on FV-1012",
+     from: eq_p101b, to: eq_e101,
+     note: 'FIC-1012 on this line sets the holding time in X-101: the flow and the tube volume
+       together are the sterilisation basis.'}
+  - {id: l_150md1013, LineNumber: 150-MD-1013, FluidCode: MD, NominalDiameterRepresentation: DN 150,
+     sheet: P-01, service: P-101A discharge to the common riser,
+     from: eq_p101a, to: l_150md1012}
+  - {id: l_150md1014, LineNumber: 150-MD-1014, FluidCode: MD, NominalDiameterRepresentation: DN 150,
+     sheet: P-01, service: Preheated medium from E-101 to the steam injector X-101,
+     from: eq_e101, to: eq_x101}
+  - {id: l_50ss1015, LineNumber: 50-SS-1015, FluidCode: SS, NominalDiameterRepresentation: DN 50,
+     sheet: P-01, service: Sterilising steam injected into X-101 on TV-1015,
+     from: l_50ss1091, to: eq_x101,
+     note: 'TV-1015 fails closed: on a loss of signal the medium cannot pass the holding tube
+       at temperature, and TALL-1021 diverts it (C&E I-01).'}
+  - {id: l_150sm1016, LineNumber: 150-SM-1016, FluidCode: SM, NominalDiameterRepresentation: DN 150,
+     sheet: P-01, service: Sterile medium from the holding tube back through E-101,
+     from: eq_x101, to: eq_e101,
+     note: 'First line of the sterile boundary: every connection from here on is steam
+       blocked (D-021).'}
+  - {id: l_150sm1017, LineNumber: 150-SM-1017, FluidCode: SM, NominalDiameterRepresentation: DN 150,
+     sheet: P-01, service: Sterile medium from E-101 to the cooler E-102,
+     from: eq_e101, to: eq_e102}
+  - {id: l_150sm1018, LineNumber: 150-SM-1018, FluidCode: SM, NominalDiameterRepresentation: DN 150,
+     sheet: P-01, service: Cooled sterile medium from E-102 to V-102,
+     from: eq_e102, to: eq_v102}
+  - {id: l_100sm1019, LineNumber: 100-SM-1019, FluidCode: SM, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: Divert to drain on TALL-1021, from: l_150sm1018,
+     to: {boundary: drain, description: Divert to drain}}
+  - {id: l_100chs1020, LineNumber: 100-CHS-1020, FluidCode: CHS, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: Chilled water to E-102 on TV-1020,
+     from: l_150chs1093, to: eq_e102}
+  - {id: l_100chr1021, LineNumber: 100-CHR-1021, FluidCode: CHR, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: Chilled water return from E-102,
+     from: eq_e102, to: l_150chr1094}
+
+  # ======== P-01: sterile medium to the fermenters ========
+  - {id: l_100sm1022, LineNumber: 100-SM-1022, FluidCode: SM, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: V-102 to P-102B suction, from: eq_v102, to: eq_p102b}
+  - {id: l_100sm1023, LineNumber: 100-SM-1023, FluidCode: SM, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: Suction branch to P-102A, from: l_100sm1022, to: eq_p102a}
+  - {id: l_100sm1024, LineNumber: 100-SM-1024, FluidCode: SM, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: Sterile medium to the seed train and the fermenters, from: eq_p102b,
+     to: {boundary: battery_limit, description: To P-07 and P-08}}
+  - {id: l_100sm1025, LineNumber: 100-SM-1025, FluidCode: SM, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: P-102A discharge to the common header,
+     from: eq_p102a, to: l_100sm1024}
+
+  # ======== P-01: feeds that only pass through ========
+  - {id: l_50ol1030, LineNumber: 50-OL-1030, FluidCode: OL, NominalDiameterRepresentation: DN 50,
+     sheet: P-01, service: Soybean oil to the dosing pumps, from: eq_t102,
+     to: {boundary: battery_limit, description: To P-09},
+     note: 'The oil is fed to the fermenters, not into the medium: it is the carbon feed of the
+       fed-batch phase and is sterilised with the fermenter, not in E-101/X-101.'}
+  - {id: l_25pa1031, LineNumber: 25-PA-1031, FluidCode: PA, NominalDiameterRepresentation: DN 25,
+     sheet: P-01, service: Phenylacetic acid precursor to the dosing pumps, from: eq_t103,
+     to: {boundary: battery_limit, description: To P-09}}
+  - {id: l_50nh1032, LineNumber: 50-NH-1032, FluidCode: NH, NominalDiameterRepresentation: DN 50,
+     sheet: P-01, service: Anhydrous ammonia to the fermenter pH control, from: eq_t104,
+     to: {boundary: battery_limit, description: To P-07 and P-08},
+     note: 'Liquid ammonia under its own vapour pressure. Relief and the toxic envelope round
+       T-104 are an open item (OI-9).'}
+
+  # ======== P-01: tank vents ========
+  # Each is an open end on the drawing; the carbon bed on T-103 and the sterile filter on V-102
+  # are stated in the sheet notes and are not drawn as items yet.
+  - {id: l_80vt1060, LineNumber: 80-VT-1060, FluidCode: VT, NominalDiameterRepresentation: DN 80,
+     sheet: P-01, service: T-101A vent, from: eq_t101a,
+     to: {boundary: atmosphere, description: Vent to atmosphere}}
+  - {id: l_80vt1061, LineNumber: 80-VT-1061, FluidCode: VT, NominalDiameterRepresentation: DN 80,
+     sheet: P-01, service: T-101B vent, from: eq_t101b,
+     to: {boundary: atmosphere, description: Vent to atmosphere}}
+  - {id: l_80vt1062, LineNumber: 80-VT-1062, FluidCode: VT, NominalDiameterRepresentation: DN 80,
+     sheet: P-01, service: T-102 vent, from: eq_t102,
+     to: {boundary: atmosphere, description: Vent to atmosphere}}
+  - {id: l_80vt1063, LineNumber: 80-VT-1063, FluidCode: VT, NominalDiameterRepresentation: DN 80,
+     sheet: P-01, service: T-103 vent through a carbon bed, from: eq_t103,
+     to: {boundary: atmosphere, description: Vent to atmosphere through a carbon bed}}
+  - {id: l_80vt1064, LineNumber: 80-VT-1064, FluidCode: VT, NominalDiameterRepresentation: DN 80,
+     sheet: P-01, service: V-103 vent, from: eq_v103,
+     to: {boundary: atmosphere, description: Vent to atmosphere}}
+  - {id: l_100vt1065, LineNumber: 100-VT-1065, FluidCode: VT, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: V-101 vent, from: eq_v101,
+     to: {boundary: atmosphere, description: Vent to atmosphere}}
+  - {id: l_100vt1066, LineNumber: 100-VT-1066, FluidCode: VT, NominalDiameterRepresentation: DN 100,
+     sheet: P-01, service: V-102 vent through a sterile filter, from: eq_v102,
+     to: {boundary: atmosphere, description: Vent to atmosphere through a sterile filter},
+     note: 'The sterile boundary ends at this filter; it is named in note 5 and is not yet a
+       tagged item.'}
+
+  # ======== P-02: utility headers across the sheet ========
+  # AR is air as it comes from the atmosphere and the compressors; SA is the air downstream of
+  # the sterile filters. The two never share a code, because what separates them is the only
+  # boundary on this sheet that matters.
+  - {id: l_300cws2091, LineNumber: 300-CWS-2091, FluidCode: CWS, NominalDiameterRepresentation: DN 300,
+     sheet: P-02, service: "Cooling water supply header, 298 K from the utilities",
+     from: {boundary: utility_header, description: "Cooling water supply, utilities"},
+     to: {boundary: battery_limit, description: To P-04}}
+  - {id: l_300cwr2092, LineNumber: 300-CWR-2092, FluidCode: CWR, NominalDiameterRepresentation: DN 300,
+     sheet: P-02, service: "Cooling water return header, 308 K to the utilities",
+     from: {boundary: battery_limit, description: From P-04},
+     to: {boundary: utility_header, description: "Cooling water return, utilities"}}
+  - {id: l_80ss2093, LineNumber: 80-SS-2093, FluidCode: SS, NominalDiameterRepresentation: DN 80,
+     sheet: P-02, service: "Clean steam header for sterilisation in place",
+     from: {boundary: utility_header, description: "Clean steam, utilities"},
+     to: {boundary: battery_limit, description: To P-07 and P-08}}
+
+  # ======== P-02: air intake and compression ========
+  - {id: l_1200ar2001, LineNumber: 1200-AR-2001, FluidCode: AR, NominalDiameterRepresentation: DN 1200,
+     sheet: P-02, service: "Atmospheric air to the intake filter",
+     from: {boundary: atmosphere, description: Atmospheric air}, to: eq_f200,
+     note: 'DN 1200 at an ASSUMED 20 m/s on the 20 m3/s the flowsheet gives at the suction.'}
+  - {id: l_1200ar2002, LineNumber: 1200-AR-2002, FluidCode: AR, NominalDiameterRepresentation: DN 1200,
+     sheet: P-02, service: "Filtered air suction header to the three compressors",
+     from: eq_f200, to: {boundary: drain, description: "Blind flange past the last machine"},
+     note: 'The header ends in a blind flange rather than in K-201C, so that every branch is
+       the DN 800 of the nozzle it feeds and no reducer is hidden in the header.'}
+  - {id: l_800ar2003, LineNumber: 800-AR-2003, FluidCode: AR, NominalDiameterRepresentation: DN 800,
+     sheet: P-02, service: K-201A suction on HV-2021, from: l_1200ar2002, to: eq_k201a}
+  - {id: l_800ar2004, LineNumber: 800-AR-2004, FluidCode: AR, NominalDiameterRepresentation: DN 800,
+     sheet: P-02, service: K-201B suction on HV-2022, from: l_1200ar2002, to: eq_k201b}
+  - {id: l_800ar2005, LineNumber: 800-AR-2005, FluidCode: AR, NominalDiameterRepresentation: DN 800,
+     sheet: P-02, service: K-201C suction on HV-2023, from: l_1200ar2002, to: eq_k201c}
+  - {id: l_700ar2006, LineNumber: 700-AR-2006, FluidCode: AR, NominalDiameterRepresentation: DN 700,
+     sheet: P-02, service: "Compressed air discharge header to the aftercooler",
+     from: {boundary: drain, description: "Blind flange before the first machine"}, to: eq_e202,
+     note: 'DN 700 at an ASSUMED 25 m/s on the 9.1 m3/s at the compressors calculated 465 K and
+       350 kPa(a).'}
+  - {id: l_500ar2007, LineNumber: 500-AR-2007, FluidCode: AR, NominalDiameterRepresentation: DN 500,
+     sheet: P-02, service: K-201A discharge through NRV-2024, from: eq_k201a, to: l_700ar2006}
+  - {id: l_500ar2008, LineNumber: 500-AR-2008, FluidCode: AR, NominalDiameterRepresentation: DN 500,
+     sheet: P-02, service: K-201B discharge through NRV-2025, from: eq_k201b, to: l_700ar2006}
+  - {id: l_500ar2009, LineNumber: 500-AR-2009, FluidCode: AR, NominalDiameterRepresentation: DN 500,
+     sheet: P-02, service: K-201C discharge through NRV-2026, from: eq_k201c, to: l_700ar2006}
+  - {id: l_400ar2010, LineNumber: 400-AR-2010, FluidCode: AR, NominalDiameterRepresentation: DN 400,
+     sheet: P-02, service: "Start-up and venting blow-off through SIL-2027", from: l_700ar2006,
+     to: {boundary: atmosphere, description: Blow-off to atmosphere through a silencer},
+     note: 'A hand valve, not surge protection: the anti-surge control is inside each package
+       (note 1, OI-13).'}
+  - {id: l_200ar2011, LineNumber: 200-AR-2011, FluidCode: AR, NominalDiameterRepresentation: DN 200,
+     sheet: P-02, service: PSV-2028 relief from the discharge header, from: l_700ar2006,
+     to: {boundary: atmosphere, description: Relief to atmosphere}}
+
+  # ======== P-02: cooling, separation and the sterile filters ========
+  - {id: l_250cws2012, LineNumber: 250-CWS-2012, FluidCode: CWS, NominalDiameterRepresentation: DN 250,
+     sheet: P-02, service: Cooling water to E-202 on TV-2004, from: l_300cws2091, to: eq_e202}
+  - {id: l_250cwr2013, LineNumber: 250-CWR-2013, FluidCode: CWR, NominalDiameterRepresentation: DN 250,
+     sheet: P-02, service: Cooling water return from E-202, from: eq_e202, to: l_300cwr2092}
+  - {id: l_600ar2014, LineNumber: 600-AR-2014, FluidCode: AR, NominalDiameterRepresentation: DN 600,
+     sheet: P-02, service: "Cooled air to the receiver", from: eq_e202, to: eq_v202,
+     note: 'DN 600 at an ASSUMED 25 m/s on the 6.1 m3/s at 303 K and 340 kPa(a).'}
+  - {id: l_600ar2015, LineNumber: 600-AR-2015, FluidCode: AR, NominalDiameterRepresentation: DN 600,
+     sheet: P-02, service: "Dry air from V-202 to the sterile filter inlet header",
+     from: eq_v202, to: eq_f202b}
+  - {id: l_600ar2016, LineNumber: 600-AR-2016, FluidCode: AR, NominalDiameterRepresentation: DN 600,
+     sheet: P-02, service: F-202A inlet on HV-2029, from: l_600ar2015, to: eq_f202a}
+  - {id: l_80ss2017, LineNumber: 80-SS-2017, FluidCode: SS, NominalDiameterRepresentation: DN 80,
+     sheet: P-02, service: "Clean steam to F-202A for sterilisation in place",
+     from: l_80ss2093, to: l_600ar2016}
+  - {id: l_80ss2018, LineNumber: 80-SS-2018, FluidCode: SS, NominalDiameterRepresentation: DN 80,
+     sheet: P-02, service: "Clean steam to F-202B for sterilisation in place",
+     from: l_80ss2093, to: l_600ar2015}
+  - {id: l_600sa2019, LineNumber: 600-SA-2019, FluidCode: SA, NominalDiameterRepresentation: DN 600,
+     sheet: P-02, service: "Sterile air header to the seed train and the fermenters",
+     from: eq_f202b, to: {boundary: battery_limit, description: To P-07 and P-08}}
+  - {id: l_600sa2020, LineNumber: 600-SA-2020, FluidCode: SA, NominalDiameterRepresentation: DN 600,
+     sheet: P-02, service: F-202A outlet to the sterile air header, from: eq_f202a,
+     to: l_600sa2019}
+  - {id: l_50cd2021, LineNumber: 50-CD-2021, FluidCode: CD, NominalDiameterRepresentation: DN 50,
+     sheet: P-02, service: V-202 condensate through ST-2034, from: eq_v202,
+     to: {boundary: drain, description: Condensate to drain}}
+
+  # ======== P-07: seed train headers ========
+  # SB is seed broth: the inoculum passed from one stage to the next. It is kept apart from SM
+  # (sterile medium) because the two meet only inside a vessel, never in a header.
+  # A header's dead end is a blind flange past its last consumer, recorded here as a drain
+  # boundary because the shared format has no blind-flange boundary kind.
+  - {id: l_200vt7091, LineNumber: 200-VT-7091, FluidCode: VT, NominalDiameterRepresentation: DN 200,
+     sheet: P-07, service: "Seed vessel exhaust header to the sterile filters on P-09",
+     from: {boundary: drain, description: "Blind flange at the dead end"},
+     to: {boundary: battery_limit, description: To P-09}}
+  - {id: l_100sm7092, LineNumber: 100-SM-7092, FluidCode: SM, NominalDiameterRepresentation: DN 100,
+     sheet: P-07, service: "Sterile medium header from the hold tank V-102 on P-01",
+     from: {boundary: battery_limit, description: From P-01},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_150chr7093, LineNumber: 150-CHR-7093, FluidCode: CHR, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: "Chilled water return header from the seed vessel jackets",
+     from: {boundary: drain, description: "Blind flange at the dead end"},
+     to: {boundary: utility_header, description: "Chilled water return, utilities"}}
+  - {id: l_200sa7094, LineNumber: 200-SA-7094, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-07, service: "Sterile air header from the air plant on P-02",
+     from: {boundary: battery_limit, description: From P-02},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_150chs7095, LineNumber: 150-CHS-7095, FluidCode: CHS, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: "Chilled water supply header to the seed vessel jackets",
+     from: {boundary: utility_header, description: "Chilled water supply, utilities"},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+
+  # ======== P-07: first seed stage, V-211A and V-211B (0.25 m3) ========
+  - {id: l_25vt7101, LineNumber: 25-VT-7101, FluidCode: VT, NominalDiameterRepresentation: DN 25,
+     sheet: P-07, service: V-211A exhaust, from: eq_v211a, to: l_200vt7091}
+  - {id: l_50sm7102, LineNumber: 50-SM-7102, FluidCode: SM, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-211A sterile medium charge on HV-7102, from: l_100sm7092,
+     to: eq_v211a}
+  - {id: l_25sa7103, LineNumber: 25-SA-7103, FluidCode: SA, NominalDiameterRepresentation: DN 25,
+     sheet: P-07, service: V-211A sterile air to the sparger on HV-7103, from: l_200sa7094,
+     to: eq_v211a}
+  - {id: l_50chs7104, LineNumber: 50-CHS-7104, FluidCode: CHS, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-211A jacket chilled water on TV-7104, from: l_150chs7095,
+     to: eq_v211a}
+  - {id: l_50chr7105, LineNumber: 50-CHR-7105, FluidCode: CHR, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-211A jacket return, from: eq_v211a, to: l_150chr7093}
+  - {id: l_25vt7201, LineNumber: 25-VT-7201, FluidCode: VT, NominalDiameterRepresentation: DN 25,
+     sheet: P-07, service: V-211B exhaust, from: eq_v211b, to: l_200vt7091}
+  - {id: l_50sm7202, LineNumber: 50-SM-7202, FluidCode: SM, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-211B sterile medium charge on HV-7202, from: l_100sm7092,
+     to: eq_v211b}
+  - {id: l_25sa7203, LineNumber: 25-SA-7203, FluidCode: SA, NominalDiameterRepresentation: DN 25,
+     sheet: P-07, service: V-211B sterile air to the sparger on HV-7203, from: l_200sa7094,
+     to: eq_v211b}
+  - {id: l_50chs7204, LineNumber: 50-CHS-7204, FluidCode: CHS, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-211B jacket chilled water on TV-7204, from: l_150chs7095,
+     to: eq_v211b}
+  - {id: l_50chr7205, LineNumber: 50-CHR-7205, FluidCode: CHR, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-211B jacket return, from: eq_v211b, to: l_150chr7093}
+
+  # ======== P-07: second seed stage, V-212A and V-212B (2.5 m3) ========
+  - {id: l_50vt7301, LineNumber: 50-VT-7301, FluidCode: VT, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-212A exhaust, from: eq_v212a, to: l_200vt7091}
+  - {id: l_80sm7302, LineNumber: 80-SM-7302, FluidCode: SM, NominalDiameterRepresentation: DN 80,
+     sheet: P-07, service: "V-212A charge on HV-7302; the inoculum from V-211A joins it below
+       the block valve", from: l_100sm7092, to: eq_v212a}
+  - {id: l_50sa7303, LineNumber: 50-SA-7303, FluidCode: SA, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-212A sterile air to the sparger on HV-7303, from: l_200sa7094,
+     to: eq_v212a}
+  - {id: l_80chs7304, LineNumber: 80-CHS-7304, FluidCode: CHS, NominalDiameterRepresentation: DN 80,
+     sheet: P-07, service: V-212A jacket chilled water on TV-7304, from: l_150chs7095,
+     to: eq_v212a}
+  - {id: l_80chr7305, LineNumber: 80-CHR-7305, FluidCode: CHR, NominalDiameterRepresentation: DN 80,
+     sheet: P-07, service: V-212A jacket return, from: eq_v212a, to: l_150chr7093}
+  - {id: l_50vt7401, LineNumber: 50-VT-7401, FluidCode: VT, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-212B exhaust, from: eq_v212b, to: l_200vt7091}
+  - {id: l_80sm7402, LineNumber: 80-SM-7402, FluidCode: SM, NominalDiameterRepresentation: DN 80,
+     sheet: P-07, service: "V-212B charge on HV-7402; the inoculum from V-211B joins it below
+       the block valve", from: l_100sm7092, to: eq_v212b}
+  - {id: l_50sa7403, LineNumber: 50-SA-7403, FluidCode: SA, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-212B sterile air to the sparger on HV-7403, from: l_200sa7094,
+     to: eq_v212b}
+  - {id: l_80chs7404, LineNumber: 80-CHS-7404, FluidCode: CHS, NominalDiameterRepresentation: DN 80,
+     sheet: P-07, service: V-212B jacket chilled water on TV-7404, from: l_150chs7095,
+     to: eq_v212b}
+  - {id: l_80chr7405, LineNumber: 80-CHR-7405, FluidCode: CHR, NominalDiameterRepresentation: DN 80,
+     sheet: P-07, service: V-212B jacket return, from: eq_v212b, to: l_150chr7093}
+
+  # ======== P-07: third seed stage, V-213A and V-213B (25 m3) ========
+  - {id: l_100vt7501, LineNumber: 100-VT-7501, FluidCode: VT, NominalDiameterRepresentation: DN 100,
+     sheet: P-07, service: V-213A exhaust, from: eq_v213a, to: l_200vt7091}
+  - {id: l_150sm7502, LineNumber: 150-SM-7502, FluidCode: SM, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: "V-213A charge on HV-7502; the inoculum from V-212A joins it below
+       the block valve", from: l_100sm7092, to: eq_v213a}
+  - {id: l_100sa7503, LineNumber: 100-SA-7503, FluidCode: SA, NominalDiameterRepresentation: DN 100,
+     sheet: P-07, service: V-213A sterile air to the sparger on HV-7503, from: l_200sa7094,
+     to: eq_v213a}
+  - {id: l_150chs7504, LineNumber: 150-CHS-7504, FluidCode: CHS, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: V-213A jacket chilled water on TV-7504, from: l_150chs7095,
+     to: eq_v213a}
+  - {id: l_150chr7505, LineNumber: 150-CHR-7505, FluidCode: CHR, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: V-213A jacket return, from: eq_v213a, to: l_150chr7093}
+  - {id: l_100vt7601, LineNumber: 100-VT-7601, FluidCode: VT, NominalDiameterRepresentation: DN 100,
+     sheet: P-07, service: V-213B exhaust, from: eq_v213b, to: l_200vt7091}
+  - {id: l_150sm7602, LineNumber: 150-SM-7602, FluidCode: SM, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: "V-213B charge on HV-7602; the inoculum from V-212B joins it below
+       the block valve", from: l_100sm7092, to: eq_v213b}
+  - {id: l_100sa7603, LineNumber: 100-SA-7603, FluidCode: SA, NominalDiameterRepresentation: DN 100,
+     sheet: P-07, service: V-213B sterile air to the sparger on HV-7603, from: l_200sa7094,
+     to: eq_v213b}
+  - {id: l_150chs7604, LineNumber: 150-CHS-7604, FluidCode: CHS, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: V-213B jacket chilled water on TV-7604, from: l_150chs7095,
+     to: eq_v213b}
+  - {id: l_150chr7605, LineNumber: 150-CHR-7605, FluidCode: CHR, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: V-213B jacket return, from: eq_v213b, to: l_150chr7093}
+
+  # ======== P-07: the escalation itself ========
+  - {id: l_50sb7706, LineNumber: 50-SB-7706, FluidCode: SB, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-211A inoculum to V-212A on HV-7706, from: eq_v211a, to: l_80sm7302}
+  - {id: l_50sb7806, LineNumber: 50-SB-7806, FluidCode: SB, NominalDiameterRepresentation: DN 50,
+     sheet: P-07, service: V-211B inoculum to V-212B on HV-7806, from: eq_v211b, to: l_80sm7402}
+  - {id: l_80sb7906, LineNumber: 80-SB-7906, FluidCode: SB, NominalDiameterRepresentation: DN 80,
+     sheet: P-07, service: V-212A inoculum to V-213A on HV-7906, from: eq_v212a,
+     to: l_150sm7502}
+  - {id: l_80sb8006, LineNumber: 80-SB-8006, FluidCode: SB, NominalDiameterRepresentation: DN 80,
+     sheet: P-07, service: V-212B inoculum to V-213B on HV-8006, from: eq_v212b,
+     to: l_150sm7602}
+  - {id: l_150sb7096, LineNumber: 150-SB-7096, FluidCode: SB, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: "V-213A inoculum to the production fermenters", from: eq_v213a,
+     to: {boundary: battery_limit, description: To P-08}}
+  - {id: l_150sb7097, LineNumber: 150-SB-7097, FluidCode: SB, NominalDiameterRepresentation: DN 150,
+     sheet: P-07, service: "V-213B inoculum to the production fermenters", from: eq_v213b,
+     to: {boundary: battery_limit, description: To P-08}}
+
+  # ======== P-08: fermenter headers ========
+  # HB is harvest broth, NH anhydrous ammonia, OL soybean oil, PA the phenylacetic acid
+  # precursor. The five continuous services (VT, CHR, SA, CHS, HB) are sized for nine vessels
+  # breathing and cooling at once and one harvesting at a time; the five batch services are
+  # sized for one vessel charging at a time, except OL, PA and NH, which dose seven or eight at
+  # once and are therefore larger than the branch they feed. A dead end is a blind flange,
+  # recorded as a drain boundary because the shared format has no blind-flange kind.
+  - {id: l_50nh8090, LineNumber: 50-NH-8090, FluidCode: NH, NominalDiameterRepresentation: DN 50,
+     sheet: P-08, service: "Anhydrous ammonia header for pH control, from T-104 on P-01",
+     from: {boundary: battery_limit, description: From P-01},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_25pa8091, LineNumber: 25-PA-8091, FluidCode: PA, NominalDiameterRepresentation: DN 25,
+     sheet: P-08, service: "Phenylacetic acid precursor header, from P-203A/B on P-09",
+     from: {boundary: battery_limit, description: From P-09},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_50ol8092, LineNumber: 50-OL-8092, FluidCode: OL, NominalDiameterRepresentation: DN 50,
+     sheet: P-08, service: "Soybean oil header for the fed-batch feed, from P-202A/B on P-09",
+     from: {boundary: battery_limit, description: From P-09},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_150sb8093, LineNumber: 150-SB-8093, FluidCode: SB, NominalDiameterRepresentation: DN 150,
+     sheet: P-08, service: "Seed header from the third seed stage V-213A/B on P-07",
+     from: {boundary: battery_limit, description: From P-07},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_100sm8094, LineNumber: 100-SM-8094, FluidCode: SM, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: "Sterile medium charge header from the hold tank V-102 on P-01",
+     from: {boundary: battery_limit, description: From P-01},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_600chr8095, LineNumber: 600-CHR-8095, FluidCode: CHR, NominalDiameterRepresentation: DN 600,
+     sheet: P-08, service: "Chilled water return header from the fermenter jackets and coils",
+     from: {boundary: drain, description: "Blind flange at the dead end"},
+     to: {boundary: utility_header, description: "Chilled water return, utilities"}}
+  - {id: l_1000vt8096, LineNumber: 1000-VT-8096, FluidCode: VT, NominalDiameterRepresentation: DN 1000,
+     sheet: P-08, service: "Fermenter off-gas header to the sterile filters F-201A/B on P-09",
+     from: {boundary: drain, description: "Blind flange at the dead end"},
+     to: {boundary: battery_limit, description: To P-09},
+     note: 'The largest pipe on the plant: 66 480 normal m3/h leaving nine vessels at an ASSUMED
+       1.5 bar(a) head space and 300 K is about 13.7 m3/s, DN 1000 at 20 m/s.'}
+  - {id: l_600sa8097, LineNumber: 600-SA-8097, FluidCode: SA, NominalDiameterRepresentation: DN 600,
+     sheet: P-08, service: "Sterile air header from the air plant on P-02",
+     from: {boundary: battery_limit, description: From P-02},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_600chs8098, LineNumber: 600-CHS-8098, FluidCode: CHS, NominalDiameterRepresentation: DN 600,
+     sheet: P-08, service: "Chilled water supply header to the fermenter jackets and coils",
+     from: {boundary: utility_header, description: "Chilled water supply, utilities"},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_150hb8099, LineNumber: 150-HB-8099, FluidCode: HB, NominalDiameterRepresentation: DN 150,
+     sheet: P-08, service: "Harvest header to the broth tank V-203 on P-09",
+     from: {boundary: drain, description: "Blind flange at the dead end"},
+     to: {boundary: battery_limit, description: To P-09}}
+
+  # ======== P-08: the five continuous services of each fermenter ========
+  # Five lines per vessel, nine times over. They are drawn for every vessel because they run at
+  # once and so size the headers above (D-047).
+  - {id: l_350vt8101, LineNumber: 350-VT-8101, FluidCode: VT, NominalDiameterRepresentation: DN 350,
+     sheet: P-08, service: R-201A off-gas on PV-8101, from: eq_r201a, to: l_1000vt8096}
+  - {id: l_250chr8102, LineNumber: 250-CHR-8102, FluidCode: CHR, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201A chilled water return, from: eq_r201a, to: l_600chr8095}
+  - {id: l_200sa8103, LineNumber: 200-SA-8103, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-08, service: R-201A sterile air to the sparger on FV-8103, from: l_600sa8097,
+     to: eq_r201a}
+  - {id: l_250chs8104, LineNumber: 250-CHS-8104, FluidCode: CHS, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201A chilled water supply on TV-8104, from: l_600chs8098,
+     to: eq_r201a}
+  - {id: l_100hb8105, LineNumber: 100-HB-8105, FluidCode: HB, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201A harvest on HV-8105, from: eq_r201a, to: l_150hb8099}
+  - {id: l_350vt8201, LineNumber: 350-VT-8201, FluidCode: VT, NominalDiameterRepresentation: DN 350,
+     sheet: P-08, service: R-201B off-gas on PV-8201, from: eq_r201b, to: l_1000vt8096}
+  - {id: l_250chr8202, LineNumber: 250-CHR-8202, FluidCode: CHR, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201B chilled water return, from: eq_r201b, to: l_600chr8095}
+  - {id: l_200sa8203, LineNumber: 200-SA-8203, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-08, service: R-201B sterile air to the sparger on FV-8203, from: l_600sa8097,
+     to: eq_r201b}
+  - {id: l_250chs8204, LineNumber: 250-CHS-8204, FluidCode: CHS, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201B chilled water supply on TV-8204, from: l_600chs8098,
+     to: eq_r201b}
+  - {id: l_100hb8205, LineNumber: 100-HB-8205, FluidCode: HB, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201B harvest on HV-8205, from: eq_r201b, to: l_150hb8099}
+  - {id: l_350vt8301, LineNumber: 350-VT-8301, FluidCode: VT, NominalDiameterRepresentation: DN 350,
+     sheet: P-08, service: R-201C off-gas on PV-8301, from: eq_r201c, to: l_1000vt8096}
+  - {id: l_250chr8302, LineNumber: 250-CHR-8302, FluidCode: CHR, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201C chilled water return, from: eq_r201c, to: l_600chr8095}
+  - {id: l_200sa8303, LineNumber: 200-SA-8303, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-08, service: R-201C sterile air to the sparger on FV-8303, from: l_600sa8097,
+     to: eq_r201c}
+  - {id: l_250chs8304, LineNumber: 250-CHS-8304, FluidCode: CHS, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201C chilled water supply on TV-8304, from: l_600chs8098,
+     to: eq_r201c}
+  - {id: l_100hb8305, LineNumber: 100-HB-8305, FluidCode: HB, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201C harvest on HV-8305, from: eq_r201c, to: l_150hb8099}
+  - {id: l_350vt8401, LineNumber: 350-VT-8401, FluidCode: VT, NominalDiameterRepresentation: DN 350,
+     sheet: P-08, service: R-201D off-gas on PV-8401, from: eq_r201d, to: l_1000vt8096}
+  - {id: l_250chr8402, LineNumber: 250-CHR-8402, FluidCode: CHR, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201D chilled water return, from: eq_r201d, to: l_600chr8095}
+  - {id: l_200sa8403, LineNumber: 200-SA-8403, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-08, service: R-201D sterile air to the sparger on FV-8403, from: l_600sa8097,
+     to: eq_r201d}
+  - {id: l_250chs8404, LineNumber: 250-CHS-8404, FluidCode: CHS, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201D chilled water supply on TV-8404, from: l_600chs8098,
+     to: eq_r201d}
+  - {id: l_100hb8405, LineNumber: 100-HB-8405, FluidCode: HB, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201D harvest on HV-8405, from: eq_r201d, to: l_150hb8099}
+  - {id: l_350vt8501, LineNumber: 350-VT-8501, FluidCode: VT, NominalDiameterRepresentation: DN 350,
+     sheet: P-08, service: R-201E off-gas on PV-8501, from: eq_r201e, to: l_1000vt8096}
+  - {id: l_250chr8502, LineNumber: 250-CHR-8502, FluidCode: CHR, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201E chilled water return, from: eq_r201e, to: l_600chr8095}
+  - {id: l_200sa8503, LineNumber: 200-SA-8503, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-08, service: R-201E sterile air to the sparger on FV-8503, from: l_600sa8097,
+     to: eq_r201e}
+  - {id: l_250chs8504, LineNumber: 250-CHS-8504, FluidCode: CHS, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201E chilled water supply on TV-8504, from: l_600chs8098,
+     to: eq_r201e}
+  - {id: l_100hb8505, LineNumber: 100-HB-8505, FluidCode: HB, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201E harvest on HV-8505, from: eq_r201e, to: l_150hb8099}
+  - {id: l_350vt8601, LineNumber: 350-VT-8601, FluidCode: VT, NominalDiameterRepresentation: DN 350,
+     sheet: P-08, service: R-201F off-gas on PV-8601, from: eq_r201f, to: l_1000vt8096}
+  - {id: l_250chr8602, LineNumber: 250-CHR-8602, FluidCode: CHR, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201F chilled water return, from: eq_r201f, to: l_600chr8095}
+  - {id: l_200sa8603, LineNumber: 200-SA-8603, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-08, service: R-201F sterile air to the sparger on FV-8603, from: l_600sa8097,
+     to: eq_r201f}
+  - {id: l_250chs8604, LineNumber: 250-CHS-8604, FluidCode: CHS, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201F chilled water supply on TV-8604, from: l_600chs8098,
+     to: eq_r201f}
+  - {id: l_100hb8605, LineNumber: 100-HB-8605, FluidCode: HB, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201F harvest on HV-8605, from: eq_r201f, to: l_150hb8099}
+  - {id: l_350vt8701, LineNumber: 350-VT-8701, FluidCode: VT, NominalDiameterRepresentation: DN 350,
+     sheet: P-08, service: R-201G off-gas on PV-8701, from: eq_r201g, to: l_1000vt8096}
+  - {id: l_250chr8702, LineNumber: 250-CHR-8702, FluidCode: CHR, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201G chilled water return, from: eq_r201g, to: l_600chr8095}
+  - {id: l_200sa8703, LineNumber: 200-SA-8703, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-08, service: R-201G sterile air to the sparger on FV-8703, from: l_600sa8097,
+     to: eq_r201g}
+  - {id: l_250chs8704, LineNumber: 250-CHS-8704, FluidCode: CHS, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201G chilled water supply on TV-8704, from: l_600chs8098,
+     to: eq_r201g}
+  - {id: l_100hb8705, LineNumber: 100-HB-8705, FluidCode: HB, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201G harvest on HV-8705, from: eq_r201g, to: l_150hb8099}
+  - {id: l_350vt8801, LineNumber: 350-VT-8801, FluidCode: VT, NominalDiameterRepresentation: DN 350,
+     sheet: P-08, service: R-201H off-gas on PV-8801, from: eq_r201h, to: l_1000vt8096}
+  - {id: l_250chr8802, LineNumber: 250-CHR-8802, FluidCode: CHR, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201H chilled water return, from: eq_r201h, to: l_600chr8095}
+  - {id: l_200sa8803, LineNumber: 200-SA-8803, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-08, service: R-201H sterile air to the sparger on FV-8803, from: l_600sa8097,
+     to: eq_r201h}
+  - {id: l_250chs8804, LineNumber: 250-CHS-8804, FluidCode: CHS, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201H chilled water supply on TV-8804, from: l_600chs8098,
+     to: eq_r201h}
+  - {id: l_100hb8805, LineNumber: 100-HB-8805, FluidCode: HB, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201H harvest on HV-8805, from: eq_r201h, to: l_150hb8099}
+  - {id: l_350vt8901, LineNumber: 350-VT-8901, FluidCode: VT, NominalDiameterRepresentation: DN 350,
+     sheet: P-08, service: R-201J off-gas on PV-8901, from: eq_r201j, to: l_1000vt8096}
+  - {id: l_250chr8902, LineNumber: 250-CHR-8902, FluidCode: CHR, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201J chilled water return, from: eq_r201j, to: l_600chr8095}
+  - {id: l_200sa8903, LineNumber: 200-SA-8903, FluidCode: SA, NominalDiameterRepresentation: DN 200,
+     sheet: P-08, service: R-201J sterile air to the sparger on FV-8903, from: l_600sa8097,
+     to: eq_r201j}
+  - {id: l_250chs8904, LineNumber: 250-CHS-8904, FluidCode: CHS, NominalDiameterRepresentation: DN 250,
+     sheet: P-08, service: R-201J chilled water supply on TV-8904, from: l_600chs8098,
+     to: eq_r201j}
+  - {id: l_100hb8905, LineNumber: 100-HB-8905, FluidCode: HB, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201J harvest on HV-8905, from: eq_r201j, to: l_150hb8099}
+
+  # ======== P-08: R-201A's charge manifold, typical of all nine (D-047) ========
+  # Drawn once. Each of these five lines exists nine times on the plant, once per fermenter; the
+  # take-off and the motor list must multiply them before the detail stage (OI-15).
+  - {id: l_100sm8106, LineNumber: 100-SM-8106, FluidCode: SM, NominalDiameterRepresentation: DN 100,
+     sheet: P-08, service: R-201A sterile medium charge on HV-8106, from: l_100sm8094,
+     to: eq_r201a,
+     note: 'Nine off, one per fermenter; drawn once as the typical (D-047). The three doses
+       below join this line between its block valve and the vessel, so that the vessel has one
+       charge nozzle and one sterile barrier to steam between batches.'}
+  - {id: l_150sb8107, LineNumber: 150-SB-8107, FluidCode: SB, NominalDiameterRepresentation: DN 150,
+     sheet: P-08, service: R-201A inoculum from the seed header on HV-8107, from: l_150sb8093,
+     to: eq_r201a, note: 'Nine off; drawn once as the typical (D-047).'}
+  - {id: l_50ol8108, LineNumber: 50-OL-8108, FluidCode: OL, NominalDiameterRepresentation: DN 50,
+     sheet: P-08, service: R-201A soybean oil to the charge manifold on HV-8108,
+     from: l_50ol8092, to: l_100sm8106,
+     note: 'Nine off; drawn once as the typical (D-047). The rate follows the fed-batch profile
+       and is set by the stroke of P-202A/B on P-09, not by this valve.'}
+  - {id: l_25pa8109, LineNumber: 25-PA-8109, FluidCode: PA, NominalDiameterRepresentation: DN 25,
+     sheet: P-08, service: R-201A precursor to the charge manifold on AV-8109,
+     from: l_25pa8091, to: l_100sm8106,
+     note: 'Nine off; drawn once as the typical (D-047). AV-8109 is the final element of the
+       residual-precursor loop AIC-8105, the one loop the titre depends on (D-027).'}
+  - {id: l_50nh8110, LineNumber: 50-NH-8110, FluidCode: NH, NominalDiameterRepresentation: DN 50,
+     sheet: P-08, service: R-201A ammonia to the charge manifold on AV-8110, from: l_50nh8090,
+     to: l_100sm8106,
+     note: 'Nine off; drawn once as the typical (D-047). Ammonia inside the sterile boundary:
+       the toxic envelope and the relief of T-104 on P-01 are an open item (OI-9).'}
+
+  # ======== P-09: the off-gas headers and the two sterile exhaust filters ========
+  - {id: l_1000vt9092, LineNumber: 1000-VT-9092, FluidCode: VT,
+     NominalDiameterRepresentation: DN 1000, sheet: P-09,
+     service: "Fermenter off-gas header, the inlet side of the filters F-201A/B",
+     from: {boundary: battery_limit, description: From P-08},
+     to: {boundary: drain, description: "Blind flange at the dead end"},
+     note: 'The continuation of 1000-VT-8096. It keeps its own number on this sheet because the
+       seed train exhaust 200-VT-9001 joins it here (OI-16).'}
+  - {id: l_200vt9001, LineNumber: 200-VT-9001, FluidCode: VT,
+     NominalDiameterRepresentation: DN 200, sheet: P-09,
+     service: "Seed train exhaust from V-211/212/213 on P-07, into the fermenter off-gas header",
+     from: {boundary: battery_limit, description: From P-07}, to: l_1000vt9092,
+     note: 'The worst case is about 1900 normal m3/h, 3 % of the 66 480 the fermenters make, so
+       the filters are not resized for it (D-041).'}
+  - {id: l_1000vt9093, LineNumber: 1000-VT-9093, FluidCode: VT,
+     NominalDiameterRepresentation: DN 1000, sheet: P-09,
+     service: "Filtered off-gas header from F-201A/B to the stack",
+     from: {boundary: drain, description: "Blind flange at the dead end"},
+     to: {boundary: atmosphere, description: "To the off-gas stack"}}
+  - {id: l_80ss9091, LineNumber: 80-SS-9091, FluidCode: SS,
+     NominalDiameterRepresentation: DN 80, sheet: P-09,
+     service: "Clean steam header for sterilising and keeping the filter housings warm",
+     from: {boundary: battery_limit, description: From P-02},
+     to: {boundary: drain, description: "Blind flange at the dead end"}}
+  - {id: l_50cd9094, LineNumber: 50-CD-9094, FluidCode: CD,
+     NominalDiameterRepresentation: DN 50, sheet: P-09,
+     service: "Filter condensate header",
+     from: {boundary: drain, description: "Blind flange at the dead end"},
+     to: {boundary: drain, description: "To the effluent system"}}
+  - {id: l_1000vt9002, LineNumber: 1000-VT-9002, FluidCode: VT,
+     NominalDiameterRepresentation: DN 1000, sheet: P-09,
+     service: F-201A off-gas inlet on HV-9002, from: l_1000vt9092, to: eq_f201a}
+  - {id: l_1000vt9004, LineNumber: 1000-VT-9004, FluidCode: VT,
+     NominalDiameterRepresentation: DN 1000, sheet: P-09,
+     service: F-201A filtered off-gas outlet on HV-9004, from: eq_f201a, to: l_1000vt9093}
+  - {id: l_80ss9006, LineNumber: 80-SS-9006, FluidCode: SS,
+     NominalDiameterRepresentation: DN 80, sheet: P-09,
+     service: F-201A clean steam on HV-9006, from: l_80ss9091, to: eq_f201a}
+  - {id: l_50cd9008, LineNumber: 50-CD-9008, FluidCode: CD,
+     NominalDiameterRepresentation: DN 50, sheet: P-09,
+     service: F-201A condensate on the steam trap ST-9008, from: eq_f201a, to: l_50cd9094}
+  - {id: l_1000vt9003, LineNumber: 1000-VT-9003, FluidCode: VT,
+     NominalDiameterRepresentation: DN 1000, sheet: P-09,
+     service: F-201B off-gas inlet on HV-9003, from: l_1000vt9092, to: eq_f201b}
+  - {id: l_1000vt9005, LineNumber: 1000-VT-9005, FluidCode: VT,
+     NominalDiameterRepresentation: DN 1000, sheet: P-09,
+     service: F-201B filtered off-gas outlet on HV-9005, from: eq_f201b, to: l_1000vt9093}
+  - {id: l_80ss9007, LineNumber: 80-SS-9007, FluidCode: SS,
+     NominalDiameterRepresentation: DN 80, sheet: P-09,
+     service: F-201B clean steam on HV-9007, from: l_80ss9091, to: eq_f201b}
+  - {id: l_50cd9009, LineNumber: 50-CD-9009, FluidCode: CD,
+     NominalDiameterRepresentation: DN 50, sheet: P-09,
+     service: F-201B condensate on the steam trap ST-9009, from: eq_f201b, to: l_50cd9094}
+
+  # ======== P-09: the harvest, from the fermenters through V-203 to P-03 ========
+  - {id: l_150hb9010, LineNumber: 150-HB-9010, FluidCode: HB,
+     NominalDiameterRepresentation: DN 150, sheet: P-09,
+     service: "Harvest suction header from the fermenters, to P-201B",
+     from: {boundary: battery_limit, description: From P-08}, to: eq_p201b,
+     note: 'The continuation of 150-HB-8099 (OI-16). 254.6 t of broth in 10 h, about
+       25.5 t/h, against the 8.43 t/h the rest of the plant runs at: V-203 is what turns the
+       one into the other.'}
+  - {id: l_150hb9011, LineNumber: 150-HB-9011, FluidCode: HB,
+     NominalDiameterRepresentation: DN 150, sheet: P-09,
+     service: "Harvest suction branch to P-201A", from: l_150hb9010, to: eq_p201a}
+  - {id: l_150hb9012, LineNumber: 150-HB-9012, FluidCode: HB,
+     NominalDiameterRepresentation: DN 150, sheet: P-09,
+     service: "P-201A harvest discharge to the broth tank V-203", from: eq_p201a, to: eq_v203}
+  - {id: l_150hb9013, LineNumber: 150-HB-9013, FluidCode: HB,
+     NominalDiameterRepresentation: DN 150, sheet: P-09,
+     service: "P-201B harvest discharge", from: eq_p201b, to: l_150hb9012}
+  - {id: l_100hb9014, LineNumber: 100-HB-9014, FluidCode: HB,
+     NominalDiameterRepresentation: DN 100, sheet: P-09,
+     service: "Broth let-down from V-203 to the drum filters on P-03, on FIC-9006/FV-9014",
+     from: eq_v203, to: {boundary: battery_limit, description: To P-03},
+     note: 'Gravity assisted: there is no pump between V-203 and P-03, and the drum filters run
+       under vacuum. The elevation that makes that work is a layout decision, not a drawing one
+       (OI-14).'}
+  - {id: l_80vt9015, LineNumber: 80-VT-9015, FluidCode: VT,
+     NominalDiameterRepresentation: DN 80, sheet: P-09,
+     service: "V-203 vent", from: eq_v203, to: {boundary: atmosphere, description: Vent},
+     note: 'Through a sterile filter, not drawn: the broth in V-203 is no longer sterile-critical
+       but is still viable, so the vent filter is a containment and belongs in the detail stage.'}
+
+  # ======== P-09: the two dosing pairs that feed the headers on P-08 ========
+  - {id: l_50ol9016, LineNumber: 50-OL-9016, FluidCode: OL,
+     NominalDiameterRepresentation: DN 50, sheet: P-09,
+     service: "Soybean oil suction from the storage tank T-102 on P-01, to P-202A",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_p202a}
+  - {id: l_50ol9017, LineNumber: 50-OL-9017, FluidCode: OL,
+     NominalDiameterRepresentation: DN 50, sheet: P-09,
+     service: "Soybean oil suction branch to P-202B", from: l_50ol9016, to: eq_p202b}
+  - {id: l_50ol9018, LineNumber: 50-OL-9018, FluidCode: OL,
+     NominalDiameterRepresentation: DN 50, sheet: P-09,
+     service: "P-202A soybean oil discharge to the oil header on P-08", from: eq_p202a,
+     to: {boundary: battery_limit, description: To P-08},
+     note: 'Becomes 50-OL-8092 on P-08 (OI-16). The fed-batch oil profile is this pump''s
+       stroke, not a control valve.'}
+  - {id: l_50ol9019, LineNumber: 50-OL-9019, FluidCode: OL,
+     NominalDiameterRepresentation: DN 50, sheet: P-09,
+     service: "P-202B soybean oil discharge", from: eq_p202b, to: l_50ol9018}
+  - {id: l_25pa9020, LineNumber: 25-PA-9020, FluidCode: PA,
+     NominalDiameterRepresentation: DN 25, sheet: P-09,
+     service: "Phenylacetic acid suction from the storage tank T-103 on P-01, to P-203A",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_p203a}
+  - {id: l_25pa9021, LineNumber: 25-PA-9021, FluidCode: PA,
+     NominalDiameterRepresentation: DN 25, sheet: P-09,
+     service: "Phenylacetic acid suction branch to P-203B", from: l_25pa9020, to: eq_p203b}
+  - {id: l_25pa9022, LineNumber: 25-PA-9022, FluidCode: PA,
+     NominalDiameterRepresentation: DN 25, sheet: P-09,
+     service: "P-203A precursor discharge to the precursor header on P-08", from: eq_p203a,
+     to: {boundary: battery_limit, description: To P-08},
+     note: 'Becomes 25-PA-8091 on P-08 (OI-16). AIC-8105 on P-08 trims AV-8109 against the
+       residual precursor; this pump sets the base rate (D-027).'}
+  - {id: l_25pa9023, LineNumber: 25-PA-9023, FluidCode: PA,
+     NominalDiameterRepresentation: DN 25, sheet: P-09,
+     service: "P-203B precursor discharge", from: eq_p203b, to: l_25pa9022}
+
+  # ======== P-03: the broth and wash to the two drum filters, and the cake out ========
+  - {id: l_80pw3091, LineNumber: 80-PW-3091, FluidCode: PW,
+     NominalDiameterRepresentation: DN 80, sheet: P-03,
+     service: "Wash water header to the drum filters",
+     from: {boundary: battery_limit, description: From P-01},
+     to: {boundary: drain, description: "Blind flange at the dead end"},
+     note: 'The continuation of 80-PW-1092 (OI-16). 1686 kg/h, 20 % of the broth, ASSUMED
+       (D-010): the wash is what keeps the penicillin lost to the cake down to 3 %.'}
+  - {id: l_100hb3001, LineNumber: 100-HB-3001, FluidCode: HB,
+     NominalDiameterRepresentation: DN 100, sheet: P-03,
+     service: "Broth header from V-203 on P-09, to S-301B",
+     from: {boundary: battery_limit, description: From P-09}, to: eq_s301b,
+     note: 'The continuation of 100-HB-9014 (OI-16). 8430 kg/h steady: this is where the plant
+       stops being batch (D-048).'}
+  - {id: l_100hb3002, LineNumber: 100-HB-3002, FluidCode: HB,
+     NominalDiameterRepresentation: DN 100, sheet: P-03,
+     service: "Broth branch to S-301A", from: l_100hb3001, to: eq_s301a}
+  - {id: l_50pw3003, LineNumber: 50-PW-3003, FluidCode: PW,
+     NominalDiameterRepresentation: DN 50, sheet: P-03,
+     service: "Wash water branch to S-301A", from: l_80pw3091, to: eq_s301a}
+  - {id: l_50pw3004, LineNumber: 50-PW-3004, FluidCode: PW,
+     NominalDiameterRepresentation: DN 50, sheet: P-03,
+     service: "Wash water branch to S-301B", from: l_80pw3091, to: eq_s301b}
+  - {id: l_300mc3005, LineNumber: 300-MC-3005, FluidCode: MC,
+     NominalDiameterRepresentation: DN 300, sheet: P-03,
+     service: "Mycelium cake chute from S-301B to the conveyor C-301",
+     from: eq_s301b, to: {boundary: battery_limit, description: "To C-301 and the cake skip"},
+     note: 'A chute, not a pipe: 1229 kg/h of wet cake at an ASSUMED 60 wt% moisture. C-301 is
+       listed but not drawn (OI-20), and the cake must be inactivated off this sheet (L-10).'}
+  - {id: l_300mc3006, LineNumber: 300-MC-3006, FluidCode: MC,
+     NominalDiameterRepresentation: DN 300, sheet: P-03,
+     service: "Mycelium cake chute from S-301A", from: eq_s301a, to: l_300mc3005}
+  - {id: l_150ft3007, LineNumber: 150-FT-3007, FluidCode: FT,
+     NominalDiameterRepresentation: DN 150, sheet: P-03,
+     service: "Filtrate header from S-301A to the receiver V-301",
+     from: eq_s301a, to: eq_v301,
+     note: 'Filtrate and the air drawn through the cake together: the header runs under the
+       filters vacuum and V-301 separates the two.'}
+  - {id: l_150ft3008, LineNumber: 150-FT-3008, FluidCode: FT,
+     NominalDiameterRepresentation: DN 150, sheet: P-03,
+     service: "Filtrate branch from S-301B", from: eq_s301b, to: l_150ft3007}
+
+  # ======== P-03: the receiver's vacuum ========
+  - {id: l_200vg3009, LineNumber: 200-VG-3009, FluidCode: VG,
+     NominalDiameterRepresentation: DN 200, sheet: P-03,
+     service: "Vacuum suction header from V-301 to P-301B", from: eq_v301, to: eq_p301b,
+     note: 'One liquid-ring set per filter; both run. The vacuum is the filters duty, and
+       PI-3002 on this header is what says whether they have it.'}
+  - {id: l_200vg3010, LineNumber: 200-VG-3010, FluidCode: VG,
+     NominalDiameterRepresentation: DN 200, sheet: P-03,
+     service: "Vacuum suction branch to P-301A", from: l_200vg3009, to: eq_p301a}
+  - {id: l_200vg3011, LineNumber: 200-VG-3011, FluidCode: VG,
+     NominalDiameterRepresentation: DN 200, sheet: P-03,
+     service: "P-301A vacuum discharge, to the seal water separator and the vent",
+     from: eq_p301a, to: {boundary: drain, description: "To the effluent system"},
+     note: 'The seal water carries the broths load to the effluent plant, which the effluent
+       plant must be told about; the separator itself is outside the battery limit.'}
+  - {id: l_200vg3012, LineNumber: 200-VG-3012, FluidCode: VG,
+     NominalDiameterRepresentation: DN 200, sheet: P-03,
+     service: "P-301B vacuum discharge", from: eq_p301b, to: l_200vg3011}
+
+  # ======== P-03: the filtrate, acidified and chilled, to the extraction ========
+  - {id: l_80ft3013, LineNumber: 80-FT-3013, FluidCode: FT,
+     NominalDiameterRepresentation: DN 80, sheet: P-03,
+     service: "Filtrate suction header from V-301 to P-302A", from: eq_v301, to: eq_p302a,
+     note: 'The suction is under vacuum, so the elevation of V-301 over the pumps is what makes
+       them work at all (OI-14).'}
+  - {id: l_80ft3014, LineNumber: 80-FT-3014, FluidCode: FT,
+     NominalDiameterRepresentation: DN 80, sheet: P-03,
+     service: "Filtrate suction branch to P-302B", from: l_80ft3013, to: eq_p302b}
+  - {id: l_80ft3015, LineNumber: 80-FT-3015, FluidCode: FT,
+     NominalDiameterRepresentation: DN 80, sheet: P-03,
+     service: "P-302A filtrate discharge to the acidification mixer M-401, on LIC-3001/LV-3015",
+     from: eq_p302a, to: eq_m401,
+     note: '8887 kg/h of filtrate. LV-3015 holds the level in V-301, which is what makes the
+       let-down continuous.'}
+  - {id: l_80ft3016, LineNumber: 80-FT-3016, FluidCode: FT,
+     NominalDiameterRepresentation: DN 80, sheet: P-03,
+     service: "P-302B filtrate discharge", from: eq_p302b, to: l_80ft3015}
+  - {id: l_25su3017, LineNumber: 25-SU-3017, FluidCode: SU,
+     NominalDiameterRepresentation: DN 25, sheet: P-03,
+     service: "Sulfuric acid suction header from T-301 to P-303B", from: eq_t301, to: eq_p303b,
+     note: '93 wt% acid in carbon steel, which is right for 93 wt% and wrong for dilute (D-030).'}
+  - {id: l_25su3018, LineNumber: 25-SU-3018, FluidCode: SU,
+     NominalDiameterRepresentation: DN 25, sheet: P-03,
+     service: "Sulfuric acid suction branch to P-303A", from: l_25su3017, to: eq_p303a}
+  - {id: l_25su3019, LineNumber: 25-SU-3019, FluidCode: SU,
+     NominalDiameterRepresentation: DN 25, sheet: P-03,
+     service: "P-303A acid discharge to the injection point on M-401, on AIC-3003/AV-3019",
+     from: eq_p303a, to: eq_m401,
+     note: '42 kg/h to reach pH 2.5. The dilution happens at the injection point, so the spec
+       break from carbon steel to SS316L is at M-401 (D-030, a HAZOP node).'}
+  - {id: l_25su3020, LineNumber: 25-SU-3020, FluidCode: SU,
+     NominalDiameterRepresentation: DN 25, sheet: P-03,
+     service: "P-303B acid discharge", from: eq_p303b, to: l_25su3019}
+  - {id: l_50su3021, LineNumber: 50-SU-3021, FluidCode: SU,
+     NominalDiameterRepresentation: DN 50, sheet: P-03,
+     service: "T-301 road tanker fill",
+     from: {boundary: road_tanker, description: "Sulfuric acid 93 wt% delivery"}, to: eq_t301,
+     note: 'The fill point stands in the bund. Filling the wrong tank from a road tanker is a
+       HAZOP node, not a drawing detail (D-030).'}
+  - {id: l_50vt3022, LineNumber: 50-VT-3022, FluidCode: VT,
+     NominalDiameterRepresentation: DN 50, sheet: P-03,
+     service: "T-301 vent", from: eq_t301, to: {boundary: atmosphere, description: Vent}}
+  - {id: l_80af3023, LineNumber: 80-AF-3023, FluidCode: AF,
+     NominalDiameterRepresentation: DN 80, sheet: P-03,
+     service: "Acidified filtrate from M-401 to the chiller E-401", from: eq_m401, to: eq_e401,
+     note: 'From here on the penicillin is a free acid and is hydrolysing: the residence time of
+       this line and the next is a yield variable, not a hydraulic one (D-024, L-10).'}
+  - {id: l_80af3024, LineNumber: 80-AF-3024, FluidCode: AF,
+     NominalDiameterRepresentation: DN 80, sheet: P-03,
+     service: "Acidified filtrate at 277 K from E-401 to the extraction on P-04",
+     from: eq_e401, to: {boundary: battery_limit, description: To P-04},
+     note: '8929 kg/h, stream S16.'}
+  - {id: l_100chs3092, LineNumber: 100-CHS-3092, FluidCode: CHS,
+     NominalDiameterRepresentation: DN 100, sheet: P-03,
+     service: "Chilled water supply to E-401, 280 K",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_e401,
+     note: 'The branch of 150-CHS-1093 that serves this sheet. Duty Q3, 210 kW.'}
+  - {id: l_100chr3093, LineNumber: 100-CHR-3093, FluidCode: CHR,
+     NominalDiameterRepresentation: DN 100, sheet: P-03,
+     service: "Chilled water return from E-401, 286 K",
+     from: eq_e401, to: {boundary: battery_limit, description: To P-01}}
+
+  # ======== P-04: the acidified filtrate through the two contactors ========
+  # The aqueous runs left to right through X-501A and X-501B and leaves as raffinate; the
+  # solvent runs the other way. Countercurrent is why the two bands point in opposite
+  # directions on the sheet (D-051).
+  - {id: l_80af4001, LineNumber: 80-AF-4001, FluidCode: AF,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "Acidified filtrate from P-03 to the extraction feed suction header",
+     from: {boundary: battery_limit, description: From P-03}, to: eq_p501b,
+     note: '8929 kg/h at 277 K, stream S16. One suction header serves both pumps.'}
+  - {id: l_80af4002, LineNumber: 80-AF-4002, FluidCode: AF,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "Extraction feed suction branch to P-501A",
+     from: l_80af4001, to: eq_p501a}
+  - {id: l_80af4003, LineNumber: 80-AF-4003, FluidCode: AF,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "P-501A discharge through FV-4003 to X-501A",
+     from: eq_p501a, to: eq_x501a,
+     note: 'FIC-4003 sets the aqueous side of the 4:1 broth to solvent ratio with FIC-4012
+       (D-011). The residence time between the acidification on P-03 and this nozzle is a
+       yield variable (D-024, L-10).'}
+  - {id: l_80af4004, LineNumber: 80-AF-4004, FluidCode: AF,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "P-501B discharge to the extraction feed discharge header",
+     from: eq_p501b, to: l_80af4003}
+  - {id: l_80ra4005, LineNumber: 80-RA-4005, FluidCode: RA,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "Partly extracted aqueous from X-501A to X-501B",
+     from: eq_x501a, to: eq_x501b}
+  - {id: l_80ra4006, LineNumber: 80-RA-4006, FluidCode: RA,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "Raffinate from X-501B to biological treatment",
+     from: eq_x501b, to: {boundary: battery_limit, description: To effluent},
+     note: 'Carries the 5 % of the penicillin that is not extracted and about 0.5 % of the
+       solvent. The solvent load is a load the effluent plant must be told about (D-028).'}
+  - {id: l_50sv4007, LineNumber: 50-SV-4007, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "Partly loaded solvent from X-501B to X-501A",
+     from: eq_x501b, to: eq_x501a}
+  - {id: l_50ex4008, LineNumber: 50-EX-4008, FluidCode: EX,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "Loaded extract from X-501A to the evaporator E-601",
+     from: eq_x501a, to: eq_e601,
+     note: 'About 1143 kg/h carrying 95 % of the penicillin, ASSUMED within the sourced
+       evidence (D-011). 25-KA-4023 joins it before the evaporator.'}
+
+  # ======== P-04: the solvent supply, make-up and storage ========
+  - {id: l_50sv4009, LineNumber: 50-SV-4009, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "Recovered solvent from P-10 to the solvent suction header",
+     from: {boundary: battery_limit, description: From P-10}, to: eq_p502a,
+     note: 'About 1103 kg/h recovered overhead in C-701 on P-10, stream S28, through the surge
+       tank T-701, which has no pump of its own: this header is P-502A/B''s suction (OI-28).'}
+  - {id: l_50sv4010, LineNumber: 50-SV-4010, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "Solvent suction branch to P-502B",
+     from: l_50sv4009, to: eq_p502b}
+  - {id: l_25sv4011, LineNumber: 25-SV-4011, FluidCode: SV,
+     NominalDiameterRepresentation: DN 25, sheet: P-04,
+     service: "n-Butyl acetate make-up from T-501 to the solvent suction header",
+     from: eq_t501, to: l_50sv4009,
+     note: 'About 40 kg/h, stream S18: the solvent lost to the raffinate and the condensate.'}
+  - {id: l_50sv4012, LineNumber: 50-SV-4012, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "P-502B discharge through FV-4012 to X-501B",
+     from: eq_p502b, to: eq_x501b,
+     note: 'FIC-4012 sets the solvent side of the 4:1 ratio (D-011). This line crosses the
+       raffinate band on the sheet because the solvent enters the contactor below the
+       aqueous: an accepted crossing (D-051).'}
+  - {id: l_50sv4013, LineNumber: 50-SV-4013, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "P-502A discharge to the solvent discharge header",
+     from: eq_p502a, to: l_50sv4012}
+  - {id: l_50sv4014, LineNumber: 50-SV-4014, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "Road tanker fill to T-501",
+     from: {boundary: battery_limit, description: From tanker}, to: eq_t501}
+  - {id: l_50vt4015, LineNumber: 50-VT-4015, FluidCode: VT,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "T-501 vent", from: eq_t501,
+     to: {boundary: atmosphere, description: Vent},
+     note: 'Butyl acetate flashes at about 300 K: this vent sets the hazardous area of the
+       solvent yard (D-029, layout/zones.yaml). No vapour recovery is drawn (OI-23).'}
+
+  # ======== P-04: the vacuum evaporation of the extract ========
+  - {id: l_80ex4016, LineNumber: 80-EX-4016, FluidCode: EX,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "Two-phase extract from E-601 to the separator V-601",
+     from: eq_e601, to: eq_v601,
+     note: 'TIC-4091 reads the temperature here and trims the steam: 320 K is as warm as the
+       product may go (D-012, D-024).'}
+  - {id: l_50ex4017, LineNumber: 50-EX-4017, FluidCode: EX,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "Concentrated extract from V-601 to the crystallisation on P-05",
+     from: eq_v601, to: {boundary: battery_limit, description: To P-05},
+     note: 'Let down from 20 kPa(a) through LV-4017 with no pump; whether that works is an
+       elevation question the layout must answer (OI-22).'}
+  - {id: l_100vp4018, LineNumber: 100-VP-4018, FluidCode: VP,
+     NominalDiameterRepresentation: DN 100, sheet: P-04,
+     service: "Water and solvent vapour from V-601 to the condenser E-602",
+     from: eq_v601, to: eq_e602,
+     note: '234 kg/h at 20 kPa(a).'}
+  - {id: l_80vg4019, LineNumber: 80-VG-4019, FluidCode: VG,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "Non-condensables from E-602 through PV-4019 to the vacuum set P-504B",
+     from: eq_e602, to: eq_p504b,
+     note: 'PIC-4019 holds 20 kPa(a) on the whole train; the vacuum is a product
+       specification, not a convenience (D-012).'}
+  - {id: l_80vg4020, LineNumber: 80-VG-4020, FluidCode: VG,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "Vacuum suction branch to P-504A",
+     from: l_80vg4019, to: eq_p504a}
+  - {id: l_50cd4021, LineNumber: 50-CD-4021, FluidCode: CD,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "Condensate from E-602 to biological treatment",
+     from: eq_e602, to: {boundary: battery_limit, description: To effluent},
+     note: 'Water with the solvent it carries; part of the load of D-028.'}
+  - {id: l_80vg4022, LineNumber: 80-VG-4022, FluidCode: VG,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "P-504A discharge to the vent header",
+     from: eq_p504a, to: {boundary: battery_limit, description: To vent},
+     note: 'Carries the seal liquid vapour of the vacuum set: a small solvent emission point
+       (D-028).'}
+  - {id: l_25ka4023, LineNumber: 25-KA-4023, FluidCode: KA,
+     NominalDiameterRepresentation: DN 25, sheet: P-04,
+     service: "Potassium acetate solution from T-601 on P-05 into the extract",
+     from: {boundary: battery_limit, description: From P-05}, to: l_50ex4008,
+     note: '183 kg/h of 40 wt% solution, stream S21: the potassium donor of the metathesis,
+       added before the evaporator where process/flowsheet.yaml puts it (step E601).'}
+  - {id: l_80vg4024, LineNumber: 80-VG-4024, FluidCode: VG,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "P-504B discharge to the vent header",
+     from: eq_p504b, to: l_80vg4022}
+
+  # ======== P-04: the utilities of the evaporation ========
+  - {id: l_50ls4091, LineNumber: 50-LS-4091, FluidCode: LS,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "LP steam to E-601 through TV-4091",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_e601,
+     note: 'Duty Q4, 180 kW. TIC-4091 trims it on the evaporator outlet temperature.'}
+  - {id: l_50cd4092, LineNumber: 50-CD-4092, FluidCode: CD,
+     NominalDiameterRepresentation: DN 50, sheet: P-04,
+     service: "E-601 steam condensate back to the condensate system",
+     from: eq_e601, to: {boundary: battery_limit, description: To P-01},
+     note: 'Clean condensate: it never meets the product side. No trap is drawn (OI-24).'}
+  - {id: l_80chs4093, LineNumber: 80-CHS-4093, FluidCode: CHS,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "Chilled water supply to E-602, 280 K",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_e602,
+     note: 'A branch of 150-CHS-1093. Condensing at 20 kPa(a) needs chilled water, not
+       cooling water.'}
+  - {id: l_80chr4094, LineNumber: 80-CHR-4094, FluidCode: CHR,
+     NominalDiameterRepresentation: DN 80, sheet: P-04,
+     service: "Chilled water return from E-602, 286 K",
+     from: eq_e602, to: {boundary: battery_limit, description: To P-01}}
+
+  # ======== P-05: the potassium acetate, made up here and dosed on P-04 ========
+  # The one thing about this sheet a reader has to be told: T-601 stands on P-05 because that is
+  # where the crystallisation is, but nothing it makes enters a vessel on P-05. It all goes to
+  # the extract line on P-04, which is where process/flowsheet.yaml puts the metathesis.
+  - {id: l_50ka5023, LineNumber: 50-KA-5023, FluidCode: KA,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Road tanker fill to T-601",
+     from: {boundary: battery_limit, description: From tanker}, to: eq_t601}
+  - {id: l_50vt5024, LineNumber: 50-VT-5024, FluidCode: VT,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "T-601 vent", from: eq_t601,
+     to: {boundary: atmosphere, description: Vent}}
+  - {id: l_25ka5019, LineNumber: 25-KA-5019, FluidCode: KA,
+     NominalDiameterRepresentation: DN 25, sheet: P-05,
+     service: "Potassium acetate solution from T-601 to the dosing pumps",
+     from: eq_t601, to: eq_p603b}
+  - {id: l_25ka5020, LineNumber: 25-KA-5020, FluidCode: KA,
+     NominalDiameterRepresentation: DN 25, sheet: P-05,
+     service: "Suction branch to P-603A", from: l_25ka5019, to: eq_p603a}
+  - {id: l_25ka5021, LineNumber: 25-KA-5021, FluidCode: KA,
+     NominalDiameterRepresentation: DN 25, sheet: P-05,
+     service: "Potassium acetate solution to the extract on P-04",
+     from: eq_p603b, to: {boundary: battery_limit, description: To P-04},
+     note: 'About 183 kg/h, ASSUMED 1.1 mol-equivalents on the penicillin (T-601). This is
+       25-KA-4023 on P-04.'}
+  - {id: l_25ka5022, LineNumber: 25-KA-5022, FluidCode: KA,
+     NominalDiameterRepresentation: DN 25, sheet: P-05,
+     service: "Discharge branch from P-603A", from: eq_p603a, to: l_25ka5021}
+
+  # ======== P-05: the methanol, fresh and recovered ========
+  - {id: l_50me5008, LineNumber: 50-ME-5008, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Road tanker fill to T-602",
+     from: {boundary: battery_limit, description: From tanker}, to: eq_t602}
+  - {id: l_50vt5009, LineNumber: 50-VT-5009, FluidCode: VT,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "T-602 vent", from: eq_t602,
+     to: {boundary: atmosphere, description: Vent},
+     note: 'Methanol flashes at 284 K: this vent and the tank''s bund set the hazardous area of
+       the methanol yard (D-029, D-030). No vapour recovery and no inert blanket is drawn
+       (OI-23, OI-25).'}
+  - {id: l_50me5002, LineNumber: 50-ME-5002, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Recovered methanol from P-10 into the suction header of P-602A/B",
+     from: {boundary: battery_limit, description: From P-10}, to: eq_p602a,
+     note: 'The recycle carries the make-up: about 12 kg/h of the roughly 660 kg/h the
+       crystalliser takes is fresh (S24), the rest comes back from C-702 on P-10.'}
+  - {id: l_50me5003, LineNumber: 50-ME-5003, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Suction branch to P-602B", from: l_50me5002, to: eq_p602b}
+  - {id: l_25me5004, LineNumber: 25-ME-5004, FluidCode: ME,
+     NominalDiameterRepresentation: DN 25, sheet: P-05,
+     service: "Methanol make-up from T-602 into the suction header",
+     from: eq_t602, to: l_50me5002}
+  - {id: l_50me5005, LineNumber: 50-ME-5005, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Methanol to the crystalliser on FIC-5005",
+     from: eq_p602b, to: eq_r601,
+     note: 'The antisolvent charge. The ratio to the extract is what the crystal yield depends
+       on and it is ASSUMED (D-012); FIC-5005 meters it.'}
+  - {id: l_50me5006, LineNumber: 50-ME-5006, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Discharge branch from P-602A", from: eq_p602a, to: l_50me5005}
+  - {id: l_25me5007, LineNumber: 25-ME-5007, FluidCode: ME,
+     NominalDiameterRepresentation: DN 25, sheet: P-05,
+     service: "Methanol cake wash to S-601", from: l_50me5005, to: eq_s601,
+     note: 'The wash is what takes the mother liquor off the crystals. Its volume is ASSUMED
+       inside the filter-dryer''s recovery (process/flowsheet.yaml, S601), not sized here.'}
+
+  # ======== P-05: the crystalliser and the filter-dryer ========
+  - {id: l_50ex5001, LineNumber: 50-EX-5001, FluidCode: EX,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Concentrated extract from V-601 on P-04 into the crystalliser",
+     from: {boundary: battery_limit, description: From P-04}, to: eq_r601,
+     note: 'This is 50-EX-4017 on P-04. It arrives carrying the potassium acetate already
+       (D-012); the metathesis has started before the vessel.'}
+  - {id: l_80sl5010, LineNumber: 80-SL-5010, FluidCode: SL,
+     NominalDiameterRepresentation: DN 80, sheet: P-05,
+     service: "Crystal slurry from R-601 to the slurry pumps",
+     from: eq_r601, to: eq_p601b,
+     note: 'DN 80 on 1.7 m3/h is deliberately slow: the crystals have to survive the line
+       (equipment list, P-601A).'}
+  - {id: l_80sl5011, LineNumber: 80-SL-5011, FluidCode: SL,
+     NominalDiameterRepresentation: DN 80, sheet: P-05,
+     service: "Suction branch to P-601A", from: l_80sl5010, to: eq_p601a}
+  - {id: l_80sl5012, LineNumber: 80-SL-5012, FluidCode: SL,
+     NominalDiameterRepresentation: DN 80, sheet: P-05,
+     service: "Crystal slurry to the filter-dryer", from: eq_p601a, to: eq_s601}
+  - {id: l_80sl5013, LineNumber: 80-SL-5013, FluidCode: SL,
+     NominalDiameterRepresentation: DN 80, sheet: P-05,
+     service: "Discharge branch from P-601B", from: eq_p601b, to: l_80sl5012}
+  - {id: l_100vg5014, LineNumber: 100-VG-5014, FluidCode: VG,
+     NominalDiameterRepresentation: DN 100, sheet: P-05,
+     service: "Solvent vapour from S-601 to the vacuum set",
+     from: eq_s601, to: eq_d601,
+     note: 'The drying vapour: methanol and butyl acetate off the cake at 318 K. The vacuum
+       itself is not set on this sheet; PI-5006 only reads it (OI-26).'}
+  - {id: l_50ml5015, LineNumber: 50-ML-5015, FluidCode: ML,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Filtrate from S-601 to the receiver in D-601",
+     from: eq_s601, to: eq_d601}
+  - {id: l_50ml5016, LineNumber: 50-ML-5016, FluidCode: ML,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Mother liquor and condensed solvent to the recovery on P-10",
+     from: eq_d601, to: {boundary: battery_limit, description: To P-10},
+     note: '1427 kg/h (S26) plus whatever the dryer condenses. It carries about 0.4 % of the
+       penicillin away unrecovered, which is the last loss of the train (D-025).'}
+  - {id: l_100ps5017, LineNumber: 100-PS-5017, FluidCode: PS,
+     NominalDiameterRepresentation: DN 100, sheet: P-05,
+     service: "Dried benzylpenicillin potassium from S-601 to the receiver",
+     from: eq_s601, to: eq_v603,
+     note: '249 kg/h of dried salt (S27). A closed transfer: the dust is a potent sensitiser
+       (D-030).'}
+  - {id: l_100ps5018, LineNumber: 100-PS-5018, FluidCode: PS,
+     NominalDiameterRepresentation: DN 100, sheet: P-05,
+     service: "Product from V-603 to drum or big-bag packing",
+     from: eq_v603, to: {boundary: battery_limit, description: To packing},
+     note: 'The packing station itself is not drawn: it is a room under local extraction and
+       negative pressure, and belongs to the layout and the HAZOP, not to a P&ID (D-030).'}
+
+  # ======== P-05: the utilities of the crystallisation and the drying ========
+  - {id: l_80chs5091, LineNumber: 80-CHS-5091, FluidCode: CHS,
+     NominalDiameterRepresentation: DN 80, sheet: P-05,
+     service: "Chilled water supply to the R-601 jacket, 280 K",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_r601,
+     note: 'A branch of 150-CHS-1093. Duty Q5, 118 kW, on TIC-5091: 291 K is the
+       crystallisation temperature and the only lever on crystal size this sheet has.'}
+  - {id: l_80chr5092, LineNumber: 80-CHR-5092, FluidCode: CHR,
+     NominalDiameterRepresentation: DN 80, sheet: P-05,
+     service: "Chilled water return from the R-601 jacket, 286 K",
+     from: eq_r601, to: {boundary: battery_limit, description: To P-01}}
+  - {id: l_50ls5093, LineNumber: 50-LS-5093, FluidCode: LS,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "LP steam to the S-601 jacket on TIC-5093",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_s601,
+     note: 'Duty Q6, 95 kW. LP steam at 393 K on a jacket drying at 318 K is a crude match and
+       the valve does all the work; a tempered water skid is the alternative (OI-27).'}
+  - {id: l_50cd5094, LineNumber: 50-CD-5094, FluidCode: CD,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "S-601 jacket condensate back to the condensate system",
+     from: eq_s601, to: {boundary: battery_limit, description: To P-01},
+     note: 'Clean condensate: it never meets the product side. No trap is drawn (OI-24).'}
+  - {id: l_50chs5095, LineNumber: 50-CHS-5095, FluidCode: CHS,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Chilled water supply to the D-601 condenser, 280 K",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_d601,
+     note: 'Chilled water, not cooling water: at the drying vacuum the solvent condenses well
+       below ambient, and what it does not condense goes out with the vacuum pump (OI-25).'}
+  - {id: l_50chr5096, LineNumber: 50-CHR-5096, FluidCode: CHR,
+     NominalDiameterRepresentation: DN 50, sheet: P-05,
+     service: "Chilled water return from the D-601 condenser, 286 K",
+     from: eq_d601, to: {boundary: battery_limit, description: To P-01}}
+
+  # ======== P-10: the solvent recovery columns ========
+  # Five digits, not four: every leading digit 1 to 9 belongs to a sheet already, and P-07 is up
+  # to 7906. P-10's lines are 100xx, utilities 100 9x (D-056).
+  # The methanol column C-702 runs FIRST and C-701 second, the opposite way round to their tags
+  # (D-056): methanol is the lightest thing in the mother liquor.
+  - {id: l_50ml10001, LineNumber: 50-ML-10001, FluidCode: ML,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "Mother liquor from P-05 to the methanol column",
+     from: {boundary: battery_limit, description: From P-05}, to: eq_c702,
+     note: '1427 kg/h (S26): 41 mol% methanol, 53 mol% butyl acetate, 3.8 mol% acetic acid and
+       the last 0.4 % of the penicillin (D-025).'}
+  - {id: l_150me10002, LineNumber: 150-ME-10002, FluidCode: ME,
+     NominalDiameterRepresentation: DN 150, sheet: P-10,
+     service: "C-702 overhead vapour to the condenser",
+     from: eq_c702, to: eq_e704,
+     note: 'About 720 kg/h of methanol vapour at an ASSUMED reflux ratio of 2; DN from an
+       ASSUMED 15 m/s (D-013, limit L-11).'}
+  - {id: l_50me10003, LineNumber: 50-ME-10003, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "E-704 condensate to the reflux drum", from: eq_e704, to: eq_v702}
+  - {id: l_50me10004, LineNumber: 50-ME-10004, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "V-702 to the P-702A suction", from: eq_v702, to: eq_p702a}
+  - {id: l_50me10005, LineNumber: 50-ME-10005, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "Suction branch to P-702B", from: l_50me10004, to: eq_p702b}
+  - {id: l_50me10006, LineNumber: 50-ME-10006, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "P-702B discharge, reflux to C-702 on LV-10003",
+     from: eq_p702b, to: eq_c702,
+     note: 'The drum level sets the reflux and not the distillate: at a reflux ratio of 2 the
+       reflux is the larger and steadier of the two (ASSUMED, D-013).'}
+  - {id: l_50me10007, LineNumber: 50-ME-10007, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "Discharge branch from P-702A", from: eq_p702a, to: l_50me10006}
+  - {id: l_50me10008, LineNumber: 50-ME-10008, FluidCode: ME,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "Recovered methanol to the crystalliser on P-05, on FV-10005",
+     from: l_50me10006, to: {boundary: battery_limit, description: To P-05},
+     note: '241 kg/h (S30), 97 mol% methanol. It carries the antisolvent ratio FIC-5005 on P-05
+       controls, which is why it is the one product flow metered here.'}
+  - {id: l_100ml10009, LineNumber: 100-ML-10009, FluidCode: ML,
+     NominalDiameterRepresentation: DN 100, sheet: P-10,
+     service: "C-702 bottoms to the thermosiphon reboiler",
+     from: eq_c702, to: eq_e702,
+     note: 'TIC-10092 reads the bottoms temperature on this line: the column has no thermowell
+       of its own and this is the vessel''s own liquid.'}
+  - {id: l_150ml10010, LineNumber: 150-ML-10010, FluidCode: ML,
+     NominalDiameterRepresentation: DN 150, sheet: P-10,
+     service: "E-702 riser back to C-702", from: eq_e702, to: eq_c702,
+     note: 'Two-phase; the DN is ASSUMED and no thermosiphon circulation is calculated.'}
+  - {id: l_50ml10011, LineNumber: 50-ML-10011, FluidCode: ML,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "C-702 bottoms to the butyl acetate column, on LV-10001",
+     from: eq_c702, to: eq_c701,
+     note: 'The mother liquor less its methanol: butyl acetate, water, acetic acid and the
+       heavies. It is the one line that crosses this sheet, and both of its crossings are
+       accepted in checks/checks.yaml (D-056).'}
+  - {id: l_150sv10012, LineNumber: 150-SV-10012, FluidCode: SV,
+     NominalDiameterRepresentation: DN 150, sheet: P-10,
+     service: "C-701 overhead vapour to the condenser", from: eq_c701, to: eq_e703,
+     note: 'About 3300 kg/h of butyl acetate vapour at the ASSUMED reflux ratio of 2.'}
+  - {id: l_50sv10013, LineNumber: 50-SV-10013, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "E-703 condensate to the reflux drum", from: eq_e703, to: eq_v701,
+     note: 'Butyl acetate and water come over as a heteroazeotrope and a real design would
+       decant them in V-701. No water draw is drawn and the flowsheet carries none (limit
+       L-11).'}
+  - {id: l_50sv10014, LineNumber: 50-SV-10014, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "V-701 to the P-701A suction", from: eq_v701, to: eq_p701a}
+  - {id: l_50sv10015, LineNumber: 50-SV-10015, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "Suction branch to P-701B", from: l_50sv10014, to: eq_p701b}
+  - {id: l_50sv10016, LineNumber: 50-SV-10016, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "P-701B discharge, reflux to C-701 on LV-10004",
+     from: eq_p701b, to: eq_c701}
+  - {id: l_50sv10017, LineNumber: 50-SV-10017, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "Discharge branch from P-701A", from: eq_p701a, to: l_50sv10016}
+  - {id: l_50sv10018, LineNumber: 50-SV-10018, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "Recovered butyl acetate to the surge tank",
+     from: l_50sv10016, to: eq_t701,
+     note: '1103 kg/h (S28), 98 mol% butyl acetate.'}
+  - {id: l_50sv10019, LineNumber: 50-SV-10019, FluidCode: SV,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "T-701 to the contactor solvent header on P-04",
+     from: eq_t701, to: {boundary: battery_limit, description: To P-04},
+     note: 'There is no pump on this sheet: P-502A/B on P-04 take their suction from T-701, two
+       sheets and about 80 m away (OI-28).'}
+  - {id: l_50vt10020, LineNumber: 50-VT-10020, FluidCode: VT,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "T-701 vent", from: eq_t701,
+     to: {boundary: atmosphere, description: Vent},
+     note: 'To atmosphere, as the other solvent tanks on this plant do; no vapour recovery and
+       no inert blanket (OI-23, OI-25, D-029).'}
+  - {id: l_150pu10021, LineNumber: 150-PU-10021, FluidCode: PU,
+     NominalDiameterRepresentation: DN 150, sheet: P-10,
+     service: "C-701 bottoms to the thermosiphon reboiler",
+     from: eq_c701, to: eq_e701,
+     note: 'TIC-10091 reads the bottoms temperature here, as TIC-10092 does on C-702.'}
+  - {id: l_200pu10022, LineNumber: 200-PU-10022, FluidCode: PU,
+     NominalDiameterRepresentation: DN 200, sheet: P-10,
+     service: "E-701 riser back to C-701", from: eq_e701, to: eq_c701}
+  - {id: l_25pu10023, LineNumber: 25-PU-10023, FluidCode: PU,
+     NominalDiameterRepresentation: DN 25, sheet: P-10,
+     service: "Heavies purge to effluent, on LV-10002",
+     from: eq_c701, to: {boundary: battery_limit, description: To effluent},
+     note: '83 kg/h (S29): 51 mol% acetic acid, 5.5 mol% potassium acetate, water, methanol and
+       2.7 mol% penicillin. It is the only way out of the solvent loop for the acetic acid the
+       metathesis makes, and the last penicillin on the plant leaves with it (D-028).'}
+
+  # ---- P-10 utilities. The two reboilers take about 1250 kW between them (Q7), the largest
+  # steam duty on the plant, and the condensers reject the same (Q8, D-013).
+  - {id: l_80ls10091, LineNumber: 80-LS-10091, FluidCode: LS,
+     NominalDiameterRepresentation: DN 80, sheet: P-10,
+     service: "LP steam to the E-702 reboiler, on TV-10092",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_e702}
+  - {id: l_25cd10092, LineNumber: 25-CD-10092, FluidCode: CD,
+     NominalDiameterRepresentation: DN 25, sheet: P-10,
+     service: "E-702 condensate to the condensate system",
+     from: eq_e702, to: {boundary: battery_limit, description: To P-01},
+     note: 'No trap is drawn (OI-24).'}
+  - {id: l_150ls10093, LineNumber: 150-LS-10093, FluidCode: LS,
+     NominalDiameterRepresentation: DN 150, sheet: P-10,
+     service: "LP steam to the E-701 reboiler, on TV-10091",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_e701,
+     note: 'The largest single steam line on the plant: about 1700 kg/h at an ASSUMED split of
+       Q7 between the two reboilers.'}
+  - {id: l_50cd10094, LineNumber: 50-CD-10094, FluidCode: CD,
+     NominalDiameterRepresentation: DN 50, sheet: P-10,
+     service: "E-701 condensate to the condensate system",
+     from: eq_e701, to: {boundary: battery_limit, description: To P-01}}
+  - {id: l_80cws10095, LineNumber: 80-CWS-10095, FluidCode: CWS,
+     NominalDiameterRepresentation: DN 80, sheet: P-10,
+     service: "Cooling water to the E-704 condenser, 298 K",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_e704}
+  - {id: l_80cwr10096, LineNumber: 80-CWR-10096, FluidCode: CWR,
+     NominalDiameterRepresentation: DN 80, sheet: P-10,
+     service: "Cooling water return from E-704, 308 K",
+     from: eq_e704, to: {boundary: battery_limit, description: To P-01}}
+  - {id: l_150cws10097, LineNumber: 150-CWS-10097, FluidCode: CWS,
+     NominalDiameterRepresentation: DN 150, sheet: P-10,
+     service: "Cooling water to the E-703 condenser, 298 K",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_e703,
+     note: 'About 86 t/h on an ASSUMED 10 K rise; the cooling water, not the chilled water
+       (D-040).'}
+  - {id: l_150cwr10098, LineNumber: 150-CWR-10098, FluidCode: CWR,
+     NominalDiameterRepresentation: DN 150, sheet: P-10,
+     service: "Cooling water return from E-703, 308 K",
+     from: eq_e703, to: {boundary: battery_limit, description: To P-01}}
+
+  # ======== P-06: the two cleaning solutions and their loops ========
+  # The caustic and the acid never share a line, a tank, a vent or a bund. The only place on the
+  # plant where they can meet is inside X-102 (D-030, a HAZOP node).
+  - {id: l_100cs6001, LineNumber: 100-CS-6001, FluidCode: CS,
+     NominalDiameterRepresentation: DN 100, sheet: P-06,
+     service: "2 wt% caustic from T-105 to the clean-in-place skid",
+     from: eq_t105, to: eq_x102,
+     note: '24.25 m3 per production batch at an ASSUMED 353 K (process/recipe.yaml, T-105).'}
+  - {id: l_100cs6002, LineNumber: 100-CS-6002, FluidCode: CS,
+     NominalDiameterRepresentation: DN 100, sheet: P-06,
+     service: "Spent caustic and make-up water from the skid back to T-105",
+     from: eq_x102, to: eq_t105,
+     note: 'Carries the return and the fill: T-105 has no water line of its own, and the skid''s
+       water valve makes the charge up through this line. The dilution to 2 wt% is ASSUMED to be
+       done that way and is not sized (D-055).'}
+  - {id: l_100ca6003, LineNumber: 100-CA-6003, FluidCode: CA,
+     NominalDiameterRepresentation: DN 100, sheet: P-06,
+     service: "1 wt% nitric acid from T-106 to the clean-in-place skid",
+     from: eq_t106, to: eq_x102}
+  - {id: l_100ca6004, LineNumber: 100-CA-6004, FluidCode: CA,
+     NominalDiameterRepresentation: DN 100, sheet: P-06,
+     service: "Spent acid and make-up water from the skid back to T-106",
+     from: eq_x102, to: eq_t106,
+     note: 'As 100-CS-6002, for the acid.'}
+  - {id: l_150ci6005, LineNumber: 150-CI-6005, FluidCode: CI,
+     NominalDiameterRepresentation: DN 150, sheet: P-06,
+     service: "Cleaning solution supply header to the process sheets",
+     from: eq_x102, to: {boundary: battery_limit, description: To CIP users},
+     note: 'Serves P-01, P-03, P-07, P-08 and P-09. Which vessel is on the loop at a given
+       moment is a sequence, not a drawing (control/sequences.yaml, OI-16).'}
+  - {id: l_150cr6006, LineNumber: 150-CR-6006, FluidCode: CR,
+     NominalDiameterRepresentation: DN 150, sheet: P-06,
+     service: "Cleaning solution return header from the process sheets",
+     from: {boundary: battery_limit, description: From CIP users}, to: eq_x102,
+     note: 'AI-6006 on this line is how the sequence knows whether it is returning caustic, acid
+       or rinse water.'}
+  - {id: l_100pw6007, LineNumber: 100-PW-6007, FluidCode: PW,
+     NominalDiameterRepresentation: DN 100, sheet: P-06,
+     service: "Process water to the skid, for rinsing and make-up",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_x102,
+     note: '72.75 m3 of rinse per production batch (process/recipe.yaml, X-102).'}
+  - {id: l_100ef6008, LineNumber: 100-EF-6008, FluidCode: EF,
+     NominalDiameterRepresentation: DN 100, sheet: P-06,
+     service: "Rinses and dumped charges to effluent",
+     from: eq_x102, to: {boundary: battery_limit, description: To effluent},
+     note: 'The spent solution returns to its tank and is reused until it is dumped; only the
+       rinses and the dumps go this way. How often a charge is dumped is not decided here and is
+       a load on the effluent plant (D-028).'}
+  - {id: l_50cs6009, LineNumber: 50-CS-6009, FluidCode: CS,
+     NominalDiameterRepresentation: DN 50, sheet: P-06,
+     service: "Road tanker fill of caustic concentrate to T-105",
+     from: {boundary: battery_limit, description: From tanker}, to: eq_t105,
+     note: '143 t of sodium hydroxide a year (X-102). Delivered as concentrate and diluted in
+       the tank; the strength delivered is not fixed here.'}
+  - {id: l_50ca6010, LineNumber: 50-CA-6010, FluidCode: CA,
+     NominalDiameterRepresentation: DN 50, sheet: P-06,
+     service: "Road tanker fill of nitric acid concentrate to T-106",
+     from: {boundary: battery_limit, description: From tanker}, to: eq_t106,
+     note: '70 t of nitric acid a year (X-102); see 50-CS-6009.'}
+  - {id: l_50vt6011, LineNumber: 50-VT-6011, FluidCode: VT,
+     NominalDiameterRepresentation: DN 50, sheet: P-06,
+     service: "T-105 vent", from: eq_t105,
+     to: {boundary: atmosphere, description: Vent},
+     note: 'Separate from T-106''s, and it stays separate (D-030).'}
+  - {id: l_50vt6012, LineNumber: 50-VT-6012, FluidCode: VT,
+     NominalDiameterRepresentation: DN 50, sheet: P-06,
+     service: "T-106 vent", from: eq_t106,
+     to: {boundary: atmosphere, description: Vent}}
+  - {id: l_50ls6091, LineNumber: 50-LS-6091, FluidCode: LS,
+     NominalDiameterRepresentation: DN 50, sheet: P-06,
+     service: "LP steam to the skid heater on TIC-6091",
+     from: {boundary: battery_limit, description: From P-01}, to: eq_x102,
+     note: '353 K is what makes 2 wt% caustic clean anything, and holding it is this set''s one
+       control loop.'}
+  - {id: l_50cd6092, LineNumber: 50-CD-6092, FluidCode: CD,
+     NominalDiameterRepresentation: DN 50, sheet: P-06,
+     service: "Skid heater condensate back to the condensate system",
+     from: eq_x102, to: {boundary: battery_limit, description: To P-01},
+     note: 'No trap is drawn (OI-24).'}

@@ -1,0 +1,31 @@
+# The plant's made-up solutions (schema cheme/solutions/v1, DESIGN.md D-014). Only the two
+# cleaning solutions are carried: they are what the recipe's clean-in-place operations draw per
+# batch, and `cheme process recipe` totals them into the plant's chemical consumption.
+#
+# Every value here is ASSUMED (limit L-16). Caustic followed by acid is the ordinary cleaning pair
+# for a fermenter, and 2 wt% sodium hydroxide at 353 K with 1 wt% nitric acid is in the usual band,
+# but no source for this plant's cleaning regime was found, and neither SRC-1 nor SRC-2 publishes
+# one. The regime a real plant validates is set by its soil and its own cleaning study, not by a
+# concept design. Nothing downstream of the fermenters depends on these numbers: they feed the
+# chemical consumption and the effluent load, not the product's mass balance.
+#
+# The medium itself is not a solution of this file. It is made up in M101 from the streams S1 to S4
+# of process/flowsheet.yaml and sterilised there, so its composition is already in the balance.
+schema: cheme/solutions/v1
+kind: solutions
+title: Cleaning solutions of the fermentation train
+solutions:
+  - id: cip-caustic
+    title: Cleaning caustic, 2 wt% sodium hydroxide
+    role: cleaning
+    solvent: H2O
+    density: {value: 1020, provenance: assumed, source: "D-014: ASSUMED, about the density of a 2 wt% caustic at ambient temperature"}
+    components:
+      - {material: NAOH, wt_percent: 2.0, provenance: assumed, source: "D-014: ASSUMED. 1 to 3 wt% is the usual caustic strength for cleaning a fermenter; circulated at an ASSUMED 353 K"}
+  - id: cip-acid
+    title: Cleaning acid, 1 wt% nitric acid
+    role: cleaning
+    solvent: H2O
+    density: {value: 1005, provenance: assumed, source: "D-014: ASSUMED, about the density of a 1 wt% nitric acid at ambient temperature"}
+    components:
+      - {material: HNO3, wt_percent: 1.0, provenance: assumed, source: "D-014: ASSUMED. The acid stage after the caustic, to take off the salts the caustic leaves; nitric rather than phosphoric because it adds no phosphate to the effluent"}

@@ -254,7 +254,6 @@ steps:
       - {id: top, direction: out}
       - {id: bot, direction: out}
       - {id: stm, direction: in, kind: energy, delegates: stm1}
-      - {id: pw, direction: in, kind: energy, delegates: pw}
       - {id: cw, direction: out, kind: energy, delegates: cw1}
   - id: E301
     block: PUR
@@ -315,6 +314,16 @@ steps:
       - {id: in, direction: in}
       - {id: out, direction: out, delegates: tpg}
       - {id: cw, direction: out, kind: energy, delegates: cw6}
+  # The plant's vacuum systems (liquid-ring or dry pumps, D-008): power only, no material stream
+  # in the flowsheet. One step hosts all five - EV-201's last effect and the four columns - the
+  # way scripts/balance.py assembles the duty (5 x 25 kW, ASSUMED). It is a bookkeeping host for
+  # the evaporator's share, which does not sit in this block; the value is unchanged.
+  - id: VAC301
+    block: PUR
+    title: Vacuum systems, evaporator last effect and the glycol columns (power)
+    class: Compressing
+    ports:
+      - {id: pw, direction: in, kind: energy, delegates: pw}
 
 streams:
   - id: S1
@@ -328,7 +337,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {PO: 1.0}, provenance: assumed, source: "D-003: propylene-oxide-1's 99.99 wt% product taken as pure (its 50 ppm(wt) methanol and 100 ppm(wt) water left out)"}
-        flow: {value: 8542.89, provenance: calculated, source: 'cheme process propagate: spec rate (S16 t/a 80000)', fingerprint: fbb48b42f2a768d1}
+        flow: {value: 8542.89, provenance: calculated, source: 'cheme process propagate: spec rate (S16 t/a 80000)', fingerprint: 28dc908e772bb27a}
   - id: S2
     title: Demineralised make-up water
     from: DMW.out
@@ -340,7 +349,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-003: demineralised water"}
-        flow: {value: 2696.9, provenance: calculated, source: 'cheme process propagate: spec water-ratio (S4 H2O per S4 PO (mole) 15)', fingerprint: fbb48b42f2a768d1}
+        flow: {value: 2696.9, provenance: calculated, source: 'cheme process propagate: spec water-ratio (S4 H2O per S4 PO (mole) 15)', fingerprint: 28dc908e772bb27a}
   - id: S3
     title: Recycle water to the reactor
     from: X201.rec
@@ -597,5 +606,5 @@ streams:
   - {id: Q13, title: "C-303 overhead condenser", kind: energy, from: C303.cw, to: CW.c303, state: {design: {duty: {value: 13.1, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 1.0, ASSUMED, condensed at its bubble point (D-006)"}}}}
   - {id: Q14, title: "TPG product cooler E-303", kind: energy, from: E303.cw, to: CW.e303, state: {design: {duty: {value: 2.9, provenance: assumed, source: "scripts/balance.py: S20 cooled to S22"}}}}
   - {id: P1, title: "Pumps: reactor feed to 3.3 MPa(a), recycle water, refluxes, products, residue and bleed", kind: energy, from: POWER.pumps, to: P101.pw, state: {design: {duty: {value: 76.0, provenance: assumed, source: "scripts/balance.py: V dP / efficiency 0.65, ASSUMED (D-008)"}}}}
-  - {id: P2, title: "Vacuum systems of EV-201's last effect and C-201, C-301, C-302, C-303", kind: energy, from: POWER.vacuum, to: C301.pw, state: {design: {duty: {value: 125.0, provenance: assumed, source: "scripts/balance.py: 25 kW per vacuum system, ASSUMED (no source read; D-008)"}}}}
+  - {id: P2, title: "Vacuum systems of EV-201's last effect and C-201, C-301, C-302, C-303", kind: energy, from: POWER.vacuum, to: VAC301.pw, state: {design: {duty: {value: 125.0, provenance: assumed, source: "scripts/balance.py: 25 kW per vacuum system, ASSUMED (no source read; D-008)"}}}}
 layout: {bfd: {}, pfd: {}}
