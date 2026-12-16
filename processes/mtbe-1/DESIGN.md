@@ -275,14 +275,31 @@ flowsheet's values: the Peng-Robinson figures are a cross-check, labelled as suc
 | Q5 E-101, MTBE 423.8 to 313.15 K | 4686.8 | 4492.0 | -4.2 % |
 | Q6 E-102, distillate 348.8 to 313.15 K | 1809.3 | 1851.5 | +2.3 % |
 
-Reading: the large duties agree within 5 % although the two methods are independent (thermo's
-liquid heat capacities and pure-component heats of vaporization against PR enthalpies). The
-36 % of Q2 is a small duty (0.4 MW); the likely cause is PR's liquid heat capacity of polar
-methanol (a known weakness of a cubic equation of state; not isolated by a run here), of which
-the script's thermo HeatCapacityLiquid is the better figure, so Q2 is not changed. DWSIM's mixer also gives 299.08 K for S6 against the script's 300.43 K
-(adiabatic mixing of the methanol recycle without a heat of mixing; S6 stays the script's, a
-`sim-deviation` of 1.3 K). The sum of the heaters' and coolers' duties is therefore consistent
-with D-008 to within the property package's accuracy; nothing of the plant's duties moved.
+Classification of the four differences (ADR 0113; "critical" = sized or costed from the value;
+no unit here is sized, the equipment list gives duties only, so none is critical at this stage).
+Both values are in the table above.
+- **Q1, +2.0 %: property data.** Liquid heat capacity and heat of vaporization of the C4 near
+  their critical region (350 K, 1100 kPa(a)): PR against thermo's correlations. Not isolated by
+  a run; within the property package's accuracy.
+- **Q2, +36 %: property data.** Isolated: E-103 alone in DWSIM (S6 at the script's 300.43 K,
+  1300 kPa(a)) gives 461.1 kW again, so the mixer is not the cause; with no pressure drop it
+  gives 462.3 kW, so the 200 kPa step is not the cause; the phase is liquid in and out, so no
+  phase change is assumed by one side. DWSIM's value implies a mean liquid heat capacity of about
+  114 J/(mol K) for methanol between 300 and 320 K, while thermo's HeatCapacityLiquid
+  integrated over the same range gives 337.7 kW (87 J/(mol K)), the script's figure. PR's
+  liquid heat capacity of polar methanol is the known weakness; the script's is the working
+  reference and Q2 is unchanged. Q2 is not critical: E-103 is not sized, and Q2 is 0.12 MW of
+  the 15.3 MW of LP steam booked in the LCI (0.8 %).
+- **Q5, -4.2 %: property data.** MTBE's liquid heat capacity from 424 to 313 K (PR against
+  thermo's Zabransky spline); not isolated.
+- **Q6, +2.3 %: property data.** The distillate (mostly 1-butene with 1.8 wt% methanol) cooled
+  from 348.8 K; PR against thermo; not isolated.
+No difference is a model choice (both sides run the same specified states) or a convention. A
+property-data difference is settled with measured liquid heat capacities of methanol and MTBE;
+none is at hand, so the script's values stay and the DWSIM value is the margin: should an
+exchanger be sized from these duties, size it against the larger of the two (ADR 0113), which
+for E-104 and E-103 is DWSIM's and for E-101 and E-102 the script's, and name both in the
+design basis. The duties agree within the package's accuracy; nothing moved.
 
 Known weak spots (ADR 0113): PR with default or zero kij does not represent the methanol/C4
 and methanol/MTBE azeotropes (activity coefficients of methanol up to about 12 in the C4), is
