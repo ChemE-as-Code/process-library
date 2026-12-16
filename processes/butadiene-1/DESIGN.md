@@ -36,6 +36,7 @@ in this work.
 | SRC-13 | Commission Regulation (EU) 2018/588 (REACH Annex XVII, entry 71, NMP), https://eur-lex.europa.eu/eli/reg/2018/588/oj; ECHA guidance on entry 71 | NMP restricted at 0.3 % or more unless the conditions (exposure below the RAC's DNELs) are met; ECHA: NMP is toxic for reproduction, category 1B, and irritates the respiratory system, skin and eyes | read in search summaries (2026-12-03); the DNEL values were not read | D-009 |
 | SRC-14 | processes/ethylene-1, mtbe-1, tert-butanol-1 (this library) | ethylene-1's crude C4 (an ethane cracker's cut) and its mass allocation (its D-016); mtbe-1 and tert-butanol-1 link this entry's raffinate-1 by mass | library, internal | D-010, D-011 |
 | SRC-15 | Mantingh, J., Kiss, A.A. (2021) Enhanced process for energy efficient extraction of 1,3-butadiene from a crude C4 cut. Sep. Purif. Technol. 267:118656, doi 10.1016/j.seppur.2021.118656 (CC BY) | an open simulation study of the NMP process | not read: the publisher's and the repository's pages refused automated access; named for the next stage | open input |
+| SRC-16 | thermo 0.6.1 (C. Bell, MIT): original UNIFAC group data and interaction parameters, PR equation of state and flasher; DWSIM 9.0.5 | activity coefficients of the C4 hydrocarbons in NMP and aqueous NMP (an estimate; the NMP subgroup is in the original set, the Dortmund set gives unusable values), Peng-Robinson enthalpies of the hydrocarbon streams (scripts/hand_checks.py) | open-source packages queried 2026-12-16; computed at run time, no value transcribed (library ADR 0037) | D-014 |
 
 ## D-001 Route, solvent and boundary (2026-12-03)
 
@@ -373,6 +374,110 @@ the review of PR #625, as pet-1 does):
 A new KPI, the recovery (product per butadiene fed, 0.961), against BASF's above 98 % and
 SRC-6's 97 %, explained by the propyne loss (D-007).
 
+## D-014 Hand checks of the published numbers, and a partial DWSIM cross-check (2026-12-16)
+
+**Decided.** Two additions, neither changes a value of the design: `scripts/hand_checks.py` (run with
+`cheme run scripts/hand_checks.py`: Underwood minimum reflux, the volatility consistency of the
+specified splits, energy balances on a second enthalpy basis, reachability of the impurity
+specifications, and the extractive section's demands on the solvent), and a DWSIM model of part of the
+flowsheet, `process/simulation.yaml`. The balance script and DWSIM's Peng-Robinson both start from the
+same pure-component data, so the DWSIM run alone says little about feasibility; the hand checks
+use the entry's own streams and open data only and are where the findings are (the order of this
+record follows that). Property data: `thermo` 0.6.1 and `chemicals` 1.5.2 (SRC-9), queried at run
+time, no value transcribed; vapour pressures on four bases (thermo's correlation, which scripts/
+balance.py uses; Peng-Robinson's own from Tc, Pc and the acentric factor, which is what DWSIM's
+package computes; Lee-Kesler corresponding states; thermo's Antoine fit where it has one, else the
+default). Activity coefficients of the C4 hydrocarbons in NMP: thermo's original UNIFAC, an
+ESTIMATE, ASSUMED (SRC-16; its Dortmund set returns coefficients of 10 to 400 for NMP and is not
+used).
+
+**Scope of the DWSIM model, stated where a reader of the Atlas catalog's "Process simulation" row
+will not see it otherwise.** Six of 17 steps are simulated (35 %): E101 with its heat source E106 (DWSIM
+joins the two steps into one exchanger), E104, E107, K101 and C202. Of the 16 energy streams (64.6 MW,
+of which QX1 to QX3 18.1, 3.5 and 3.6 MW are heat recovery counted once) 35.0 MW (54 %) have a simulated
+end; of the 39.3 MW exchanged with utilities (steam 18.6, cooling water 19.4, power 1.3 MW) 9.7 MW
+(25 %), and none of the 18.6 MW of steam. **The model fills no value**: `cheme process simulate --fill`
+has not been run and must not be run against this file; the flowsheet's diff against main is
+fingerprints only; no run record (`process/simulation-run.json`) is committed. The file is the plant's
+primary simulation slot, not ADR 0110's labelled cross-check (`process/simulation.<label>.yaml`), and
+`cheme process crosscheck` does not exist in the pinned core: this entry does not claim ADR 0110
+compliance. Excluded, with the reason (the messages are DWSIM's or cheme's, verbatim):
+- C-101 and C-102 (the extractive columns): rigorous stage-by-stage columns were tried and do not
+  converge. C-101 (with a condenser at reflux 0.25, 30 stages; as an absorber with 8 stages): "Solver
+  reached the maximum number of iterations without converging."; (a distillate-flow specification;
+  an absorber with 20 stages): "A convergence error was found while trying to solve the column.
+  Possible reasons are: unfeasible specs, initial estimates far from solution and/or very non-ideal
+  (wide-boiling or azeotropic) mixtures being fed to the column." C-102 (three feeds, 20 stages, reflux
+  0.25): "Failed to fulfill mass balance for 1,3-butadiene: Relative Error = 0.9969281313303363
+  [Tolerance = 0.001]". Peng-Robinson with kij = 0 has no solvent selectivity; UNIFAC puts the
+  coefficients of the C4 hydrocarbons in NMP at 1.5 (butadiene) to 4.8 (n-butane) against 1 in
+  PR. This does not say DWSIM cannot run an extractive column: it says this package, without fitted
+  NMP interaction parameters, does not carry this one. C-102 would also be refused with E-104 kept:
+  QX1 joins the two ("energy stream ... connects two units").
+- C-103 (degasser): "C103 (distillation_column) has more than one reboiler energy stream (Q3, Q4)"
+  and "(Q3, P2)" (LP steam, MP steam and pump power); C-201 (propyne column): "has more than one
+  reboiler energy stream (Q8, P3)", and its partial condenser with a vapour product only is refused
+  ("outlets must name each connected outlet port once as vapor and distillate and bottoms"). The
+  flowsheet's energy streams are left as they are.
+- E-105: "energy stream QX2 connects two units (E105, C202)": C-202 is kept, E-105 is not.
+- M-103 and C-104 (side-draw mixer and water wash, the wash run as a VLE flash at 313.15 K and
+  160 kPa(a)): M-103 warned "enthalpy out minus in (16.71 kW) differs from heat plus work in (0 kW)
+  ... (tolerance 0.102 kW)", and C-104's flash gave 32.6 kg/h of washed gas against propagate's
+  212.4 kg/h (S14) and 275.8 kg/h of liquid with 62 mol % water against 96.0 kg/h with 99 mol % (S15);
+  the cause was not traced and the pair is left out rather than shipped. DWSIM's flash is VLE
+  only, so the water-hydrocarbon split is not predicted in any case.
+- X-102, M-102, X-101 (a splitter, a mixer, a splitter: none carries a duty): they repeat the
+  flowsheet's split fractions and predict nothing; M-102 takes the lowest inlet pressure, so the
+  implicit pumps would show as pressure deviations. M-201 (TBC dosing): TBC has no ideal-gas data.
+Property package: Peng-Robinson with kij = 0 as a recorded substitution (a polar mixture without
+known interaction parameters wants an activity-coefficient model, which this route does not run);
+the C4 hydrocarbon units are non-polar, the lean-solvent exchangers carry liquid NMP and water only,
+where the heat capacity is the weak point (E-104 and E-107 below). It applies to every unit in the
+model and is repeated in the equipment note of each.
+
+**Findings of the hand checks** (basis named; vapour-pressure bases thermo / PR / Lee-Kesler /
+Antoine; the design values are not changed, ADR 0113):
+
+| check | published | computed | result |
+|---|---|---|---|
+| C-202 minimum reflux, Underwood with the flowsheet's own distribution, cis-2-butene the controlling component | R = 1.9 (D-007, D-008) | 2.10 / 2.08 / 2.06 / 2.11 on a saturated-liquid feed; 2.14 / 2.12 / 2.11 / 2.15 with the feed as the 14 % flash it is at 420 kPa(a) (q = 0.864) | **does not survive**: 1.9 is 8 to 12 % below the minimum; no number of stages gives the split |
+| C-202 the same with vinylacetylene (the heavy key of the acetylenes): binary pinch BD / VA and the multi-root Underwood | R = 1.9 | 3.08 / 3.95 / 3.78 / 3.09 | 1.9 is 38 to 52 % below it; the basis matters because vinylacetylene's vapour pressure at 312 K spans 292 to 338 kPa over thermo's own methods (it is more volatile than cis-2-butene on PR and Lee-Kesler, less on thermo's correlation) |
+| C-202 implied stages (Fenske, N = ln S / ln alpha) of each split | 98 % of the vinylacetylene and of the ethylacetylene to the bottoms, 70 % of the cis-2-butene | cis-2-butene fixes N = 28 (alpha 1.28 to 1.29); vinylacetylene then needs alpha(BD/VA) = 1.43; the four bases give 1.25 to 1.32 | **does not survive**: at the same column 23 to 47 % of the vinylacetylene goes overhead, 20 to 41 ppm(wt) in the product against the 3 ppm claimed and the 5 ppm for all C4 acetylenes of SRC-3; only the least volatile of thermo's vapour pressures (292 kPa, alpha 1.44) reaches 1.43 |
+| C-201 minimum reflux, propyne against butadiene (distillate 3.1 % of the butadiene) | L/D = 21.35 (1 kg of reflux per kg of feed, SRC-3) | 18.4 / 18.0 / 18.1 / 17.7 saturated; 16.8 / 16.3 / 16.5 / 16.0 at q = 1.09 | survives: 16 to 33 % above the minimum (alpha(propyne/BD) = 1.98 to 2.02); end-to-end binary pinch 17.7 to 18.4 |
+| C-201 implied stages | propyne 99.95 % overhead, butadiene 3.07 % | N = 15.7 to 16.1 (alpha 1.99 to 2.02) | survives; the C4 hydrocarbons lighter than butadiene (isobutene, 1-butene, isobutane) are put 100 % in the bottoms while 3 % of the butadiene goes overhead, against the volatility order: 0.022 kmol/h, about 100 ppm(wt) of the product (54 ppm isobutene); conservative for the purity |
+| C-201 and C-202 energy: condenser and reboiler against the enthalpy change of their own streams, Peng-Robinson enthalpies of the saturated streams | C-201: Q9 1403.7, Q8 1605.8 kW (difference 202.1); C-202: Q10 3724.0, QX2 3548.3 kW (difference -175.7) | stream enthalpy change 197.6 and -175.9 kW; condensers from (R+1) D lambda 1445 and 3751 kW; reboilers then 1643 and 3575 kW | survives: residuals +4.5 and +0.2 kW, condensers 0.971 and 0.993, reboilers 0.977 and 0.992 of the Peng-Robinson value |
+| E-101 vaporiser | QX3 3619.3 kW | 3588.2 kW (Peng-Robinson, 303.15 K liquid to the dew point at 500 kPa(a)); DWSIM 3599.3 kW | survives (+0.9 %, +0.6 %); Peng-Robinson dew point 318.30 K against 318.34 K |
+| Condensers of C-101 and C-102 against D lambda | Q1 2396.3, Q2 1672.8 kW | 1947.2 and 1351.1 kW | survive: 1.231 and 1.238 times D lambda, the design 1 + 0.25 |
+| Degasser steam against the water its gas can carry | Q3 + Q4 16 976 kW; the 3964 kW above the solvent heat-up and desorption (13 012 kW) boils 6.4 t/h of water | at 378 K and 170 kPa(a) the gas carries at most 4.7 t/h of water (UNIFAC activity coefficient of water 1.02, an ESTIMATE): 2929 kW | soft: the SRC-5 scaling is 6 % above that (16.0 MW) |
+| Solvent capacity at the main washer | S6 loaded to x(BD) = 0.045 | equilibrium with the feed's butadiene partial pressure (200 kPa, 318 K): x(BD) at most 0.20 (UNIFAC) | survives: the circulation is 5.3 times the capacity minimum; the 11:1 is set by the butene split, not by capacity |
+| Main washer, separation factors the solvent must deliver | e.g. 99.989 % of the 1-butene overhead against 99.54 % of the butadiene below: S = 2.0 x 10^6 | N_min (Fenske, UNIFAC alpha): 8 to 35 stages (n-butane 8 to 15, trans-2-butene 22 to 35, cis-2-butene 15 to 27 with and without the 8.3 wt% water) | not contradicted; ideal alpha of trans- and cis-2-butene and n-butane against butadiene is 0.84, 0.78, 0.87 (BD is the more volatile), so the solvent has to lift them by 1.2, 1.3 and 1.15 times: UNIFAC gives 1.8 to 2.3 for the 2-butenes (NMP, with 8.3 wt% water; it cannot tell cis from trans) and 3.1 to 4.7 for n-butane. The entry states no selectivity (L-2). Measured activity coefficients at infinite dilution were not read |
+| Acetylene partial pressures | S11 20 kPa, S13 14 kPa, S14 27 kPa | 19.7, 13.9, 27.2 kPa; 11.3, 8.2, 17.0 mol % | survive (arithmetic) |
+| Water in C-201's overhead | decanter not modelled (D-007) | S25 holds 2.28 mol % water = 15.9 kPa against 11.7 kPa saturation at 322 K: 1.37 times | soft: part of the water is a liquid in the condenser; the stream is a two-phase one |
+
+**ADR 0113: what DWSIM adds, both numbers, nothing overwritten.**
+
+| quantity | design (scripts/balance.py or propagate) | DWSIM (PR) | note |
+|---|---|---|---|
+| C-202 reflux for the bottoms specification | 1.9, bottoms 25.1 mol % butadiene | at 1.9 and 45 stages (SRC-3's column 170): bottoms 39.6 mol % butadiene, distillate x(BD) 0.9979 against 0.9991; 70 stages 35.1 %; reflux 2.3 35.8 %, 3.0 31.3 %, 4.0 27.0 % (45 stages) and 19.0 % (70 stages) | model and design difference, not property data: the reflux; the one that gives 25.1 % is about 4.4 at 45 stages and about 3.2 at 70 (interpolated), 1.1 to 2.1 times the minima of the hand checks |
+| C-202 condenser Q10 | 3724.0 kW | 3762.3 kW at 1.9; 4281 at 2.3; 5189 at 3.0; 6487 at 4.0 | +1.0 % at the design reflux; at R = 4 (27 % butadiene in the bottoms) +74 % |
+| C-202 reboiler QX2 | 3548.3 kW | 2366.8 kW at 1.9; 2886 / 3794 / 5091 at 2.3 / 3.0 / 4.0 | the 1.9 value is not comparable: C-202's feed S26 is labelled 332.61 K at 720 kPa(a) (the Raoult bubble point), on Peng-Robinson 58 mol % vapour (bubble 332.58 K, dew 332.65 K); a saturated-liquid Peng-Robinson balance gives 3575 kW (+0.8 %) |
+| E-104 / QX1 (the rectifier reboiler's heat) | 18 120.4 kW | 16 810.3 kW | -7.2 %: the heat capacity of liquid NMP with water, Peng-Robinson against thermo's correlation (property data, not separated); the C-102 balance that sets QX1 is not simulated |
+| E-107 / Q7 | 4879.8 kW | 4088.6 kW | -16.2 %: DWSIM's lean solvent leaves E-106 at 329.26 K, not 330.63 K (7 % less temperature drop to cool), and carries about 10 % less heat per kelvin |
+| K-101 / P1 | 1129.9 kW (SRC-5's specific power) | 1007.8 kW (isentropic efficiency 0.76) | -10.8 %; scripts/balance.py's own ideal-gas check gives 1017 kW; discharge 367.8 K against 368.9 K |
+
+What the C-202 reflux would cost: at 1.1 times the cis-2-butene minimum (R about 2.3) the condenser rises
+by 15 % (4.28 MW) and the reboiler by 22 % on DWSIM's own basis (2.89 against 2.37 MW at 1.9); at R = 4
+the condenser is 6.5 MW (+2.8 MW of cooling water, +7 % of the plant's 39 MW with utilities) and the
+reboiler 5.1 MW, +1.5 MW on the published 3.55 MW; the reboiler is heated by the lean solvent (E-105), so
+that extra heat comes out of the trim cooler E-107 (Q7) and no steam is added: cooling water net +1.2 MW. The design is left as it is; the entry's steam, power
+and cooling-water figures in the LCI stand, with C-202's condenser as a lower bound of the cooling
+water. The classification and the sizing rule are in process/design-basis.yaml.
+
+**What was not done.** No `--fill`. The propyne column and the degasser are not simulated. Measured
+vapour-liquid data of butadiene, the C4 olefins and vinylacetylene in NMP were not read (SRC-15 is
+still unread). The Underwood and Fenske results assume constant relative volatility and ideal
+mixtures of the C4 hydrocarbons, no activity coefficients among themselves.
+
 ## Method and dependency table
 
 | value | from | changes when |
@@ -381,6 +486,7 @@ SRC-6's 97 %, explained by the propyne loss (D-007).
 | C102's butadiene share (0.226), C103's side-draw share, C201's and C202's butadiene shares | chosen by hand for the recycle ratio, the off-gas compositions and 25 wt% in the bottoms (L-3) | the feed, the solvent ratio |
 | QX1 to QX3, Q1 to Q10, P1 to P3, the temperatures of S2 to S7, S10, S17 to S19, S25 to S30 | scripts/balance.py | any stream (rerun the script after propagate, then propagate again) |
 | LCA outputs | cheme assess lca --write | the flowsheet or lca.yaml |
+| the hand checks (D-014), the DWSIM comparison | cheme run scripts/hand_checks.py; cheme process simulate --check (never --fill) | any stream, the refluxes, process/simulation.yaml; nothing in the flowsheet is read back from them |
 
 ## Core features used (core 1.13.0)
 
@@ -409,6 +515,12 @@ SRC-6's 97 %, explained by the propyne loss (D-007).
 
 ## Open inputs
 
+- C-202's reflux: 1.9 is below the minimum for cis-2-butene (2.06 to 2.15) and for vinylacetylene (3.1 to 3.9); the
+  vinylacetylene's vapour pressure and activity coefficient in butadiene (a measured value) and a feed
+  of C-202 that holds its actual composition decide how far (D-014, ADR 0113). Not changed here.
+- The propyne column, the degasser and the extractive columns in a simulator: need fitted NMP-hydrocarbon
+  interaction parameters or an activity-coefficient package, and C-103's and C-201's energy streams
+  merged to one reboiler stream (D-014).
 - An open design of the NMP process with its solvent ratio and duties (SRC-15 not read); the
   heating medium of SRC-5's rectifier reboiler; the regeneration's NMP loss.
 - The refluxes of C-201 and C-202 (D-008: probably low against SRC-4's dividing-wall column).
