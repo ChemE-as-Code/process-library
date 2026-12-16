@@ -186,7 +186,7 @@ Decision: duties are a lumped estimate in scripts/eg_balance.py, all ASSUMED (ga
   **54.9 MW = 3.95 GJ/t MEG (1.10 kWh/kg)**, 2.4 times the first estimate (22.5 MW,
   1.62 GJ/t).
 - Evaporator economy 3.2 (four effects) with the hydration heat (23.4 MW) credited; reflux
-  ratios 0.3 (drying), 1.2 (MEG), 2.0 (DEG, TEG); latent heats MEG 52, DEG 57, TEG 61 kJ/mol. Power 6.76 MW = 0.135 kWh/kg MEG: recycle
+  ratios 0.3 (drying), 1.2 (MEG: QUESTIONED, below the UNIQUAC minimum of 1.88, see D-013), 2.0 (DEG, TEG); latent heats MEG 52, DEG 57, TEG 61 kJ/mol. Power 6.76 MW = 0.135 kWh/kg MEG: recycle
 compressor 4.36 MW (1950 -> 2200 kPa(a), isentropic 0.75), lean absorbent pump 1.0 MW, glycol
 feed pump 0.4 MW, auxiliaries 20 kWh/t MEG. Cooling water 170.9 MW = 3.42 kWh/kg MEG (the last
 evaporator effect and the lean absorbent cooler dominate; the last-effect vapour is not used as
@@ -298,21 +298,39 @@ reproducibility without a licence (ADR 0113); there is no Aspen cross-check of t
   assumed available -> activity-coefficient model with ideal vapour. Not checked: which binary
   pairs (water, MEG, DEG, TEG, TTEG) DWSIM's NRTL set fills (a missing pair is ideal); core's
   NRTL benchmark covers ethanol-water only (`sim-method-unbenchmarked`).
-- **Package sensitivity, read before using any stage count**: the column results are strongly
-  package-dependent. With UNIQUAC (DWSIM's set) the MEG column's minimum reflux ratio was 1.88
-  against 0.69 for NRTL; the assumed reflux of 1.2 is then infeasible, and the DEG column did
-  not converge at reflux 4 to 6. The stages (26.5, 31.4, 11.2) and duties are one package's
-  answer, not design data. Shortcut keys fix the splits; only duties, temperatures and stages
-  are results.
+- **Package sensitivity, read before using any stage count or reflux**: the column results are
+  strongly package-dependent. With UNIQUAC (DWSIM's set) the MEG column's minimum reflux ratio is
+  1.88 against 0.69 for NRTL. The assumed reflux of 1.2 (D-008, now questioned) is therefore
+  *unachievable* under UNIQUAC, not merely cheaper, and the NRTL reboiler duty of C-601 (26.7 MW)
+  cannot be reached in that case. Run at 1.3 x 1.88 = 2.44 (UNIQUAC, same keys and pressures):
+  C-601 reboiler **42.6 MW**, condenser 43.5 MW, 61 stages (NRTL at 1.2: 26.7 / 27.6 MW, 26.5
+  stages); C-501 reboiler 10.6 MW (NRTL 9.0 MW, reflux 0.3, 10.9 stages). C-602 did not converge
+  under UNIQUAC at reflux 2.44 or 4 to 6, so it has no UNIQUAC value (NRTL 2.0 MW kept). **Plant
+  MP steam import with these values: 75.0 MW (5.4 GJ/t MEG) instead of the published 57.5 MW**
+  (4.56 evaporator top-up + 15.23 E-401 hand + 10.56 + 42.60 + 1.98 + 0.06). The published
+  inventory (lca/) keeps the NRTL value at reflux 1.2; per ADR 0113 equipment is to be sized
+  against the more demanding result (process/design-basis.yaml), and the owner decides whether the
+  inventory moves. Stage counts and reflux feasibility are **not design data**; the NRTL duties
+  are the plant's current calculated, unreviewed values (they are what lca/ publishes), exposed
+  to the factor of 1.3 above.
 - **Product states**: the columns deliver MEG at 404.9 K, 10 kPa(a) and DEG at 418.6 K, 3 kPa(a).
   The earlier hand streams (313 K, 300 kPa) had no cooler or pump behind them and 3.7 MW of
   cooling was unbooked. E-601, P-601, E-602, P-602 are now steps (streams S40-S43, energy Q25-Q28);
   S32 and S34 are the pump outlets, 313.2 K, 300 kPa(a), calculated.
-- **Q12 (auxiliary power)** moved from C601 to C603: Q12 is the lumped power of carbonate and
-  column pumps, vacuum pumps and fans (D-008), i.e. of the whole block PUR, not a duty of the MEG
-  column; DWSIM allows one energy stream per unit duty at C601, and C603 is excluded from the
-  simulation, so it hosts the lumped stream. C603 is a bookkeeping host, not the physical
-  location; the block-level balance and the LCI are unaffected.
+- **Q12 (auxiliary power)**, 1000 kW, is the lumped power of carbonate and column pumps, vacuum
+  pumps and fans (D-008). It had been on C601; DWSIM allows one energy stream per column duty, so
+  it now has its own step P600 (class Pumping, block PUR, power port only, excluded from the DWSIM
+  run). Value unchanged; no flow passes through P600, so it is a bookkeeping step for a lumped
+  load, not an equipment item.
+- **R401 energy mode**: `R401: {mode: adiabatic}` stays in process/simulation.yaml although R401
+  is excluded from the run, because core's balance and `cheme assess lca --check` read it
+  (without it: `cheme.boundary-utility-unassigned [R401]` and an incomplete-boundary banner).
+- **The simulated product compositions are not a product specification.** The column keys fix
+  the split, and C601's `heavy_key_in_distillate` 0.00035 is the 0.06 wt% DEG of the D-002 grade;
+  the published S32 fractions (H2O 0.0004, MEG 0.9990, DEG 0.0006) therefore restate the assumed
+  grade and are not evidence that the design achieves it. Values below about 1e-6 mole fraction
+  in any simulated stream (TEG 5.7e-20, TTEG 5.4e-34, H2O 1.9e-26 in S32 and the like) are
+  numerical floor values of the splits, not trace analyses, and carry no information.
 - **Results against the hand balance, classified (ADR 0113)** (hand -> DWSIM; "critical" =
   sized or costed from the value):
 
@@ -321,7 +339,7 @@ reproducibility without a licence (ADR 0113); there is no Aspen cross-check of t
 | C-501 reboiler | 7.60 MW | 8.96 MW | model choice (constant latent heat and assumed reflux against shortcut with NRTL enthalpies) | yes (C-501) | open, DWSIM kept as the demanding value |
 | C-601 reboiler / condenser | 25.57 / 25.57 MW | 26.71 / 27.55 MW | model choice | yes (C-601, largest steam user) | open |
 | C-602 reboiler / condenser | 1.86 / 1.86 MW | 1.98 / 2.09 MW | model choice | no (2 % of the steam) | recorded |
-| C-601 minimum reflux, NRTL / UNIQUAC | n/a | 0.69 / 1.88 | property data (binary parameters) | yes (stages and duty of C-601) | **open**: needs measured water-MEG-DEG VLE; at UNIQUAC's value the assumed reflux 1.2 is infeasible, so C-601 must be sized against the more demanding result |
+| C-601 minimum reflux, NRTL / UNIQUAC | n/a | 0.69 / 1.88 | property data (binary parameters) | yes (stages and duty of C-601) | **open**: needs measured water-MEG-DEG VLE; at UNIQUAC's minimum the assumed reflux 1.2 is infeasible; C-601 reboiler 26.7 MW (NRTL, R 1.2) vs 42.6 MW (UNIQUAC, R 2.44); size against the more demanding result |
 | bottoms temperatures S29 / S33 / S35 | 433.2 / 443.2 / 463.2 K | 428.5 / 457.3 / 460.5 K | property data (vapour pressures, activity coefficients) | no | recorded |
 | product coolers E-601 / E-602 | 0 (not booked) | 3.44 / 0.29 MW | missing unit, not physics | yes (E-601 3.4 MW) | closed by the new steps |
 | MEG product flow | 50 000 kg/h | 49 999 kg/h | convention (keys fix the split) | no | closed |

@@ -29,9 +29,15 @@ method_selection:
 #   that one flash cannot represent (D-013);
 # - the recycle water collection and bleed M501, SP501: the recycle S23 enters at pump pressure,
 #   the loop is open in the model (D-013);
+# - P600, the lumped auxiliary power step (no material stream, D-013);
 # - the TEG column C603: its shortcut leaves the 15 kg/h residue 0.5 % off a mole sum of 1 (D-013).
-exclude: [M101, E100, R101, E101, C201, C202, C203, M102, K101, SP101, SP102, C301, M103, M401, E401, R401, EV501, M501, SP501, C603]
+exclude: [M101, E100, R101, E101, C201, C202, C203, M102, K101, SP101, SP102, C301, M103, M401, E401, R401, EV501, M501, SP501, C603, P600]
 specs:
+  # Excluded step whose energy mode core's balance still reads (as vcm-1 X501/R202): the adiabatic pipe
+  # reactor, whose hydration heat warms the effluent (423 -> ~478 K) and is used by the evaporators
+  # (credited in Q3, D-008). Without it `cheme assess lca --check` reports the boundary as incomplete
+  # (cheme.boundary-utility-unassigned). DWSIM does not run R401 (D-013).
+  R401: {mode: adiabatic}
   C501:
     unit: shortcut_column
     light_key: H2O

@@ -1,8 +1,8 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:05f4a87ff2f196ac860ff4f08b33b21718f4e4f1797ab1e84f3a43dec226b759
-# cheme-derived-from: process/flowsheet.yaml sha256:e2fa46f4ce82debe00242c517dd648a064a48a76608fb94a80a8ad86e5974c04
+# cheme-derived-from: process/simulation.yaml sha256:efe7f183131c481c8458fadf615ff1c20499e0d72ea0a4e1e08eeead8446b763
+# cheme-derived-from: process/flowsheet.yaml sha256:831b1f0dc943ebf24947840099936f48c096c0d280b35cb91aee08e682499bd6
 # cheme-derived-from: process/materials.yaml sha256:ca5b5c4de6e125e2e4bdd8dc733d1b8d0e609421c8390f40abbdb76303551b42
 #
 # The header of process/simulation.yaml:
@@ -34,9 +34,13 @@ cases:
     description: 'Design case: 50 t/h MEG (1200 t/d, 400 kt/a at 8000 h/a), fresh-catalyst selectivity 85 % (D-002, D-004)'
     default: true
 
-exclude: [M101, E100, R101, E101, C201, C202, C203, M102, K101, SP101, SP102, C301, M103, M401, E401, R401, EV501, M501, SP501, C603]
+exclude: [M101, E100, R101, E101, C201, C202, C203, M102, K101, SP101, SP102, C301, M103, M401, E401, R401, EV501, M501, SP501, C603, P600]
 
 specs:
+  # Excluded step whose energy mode core's balance still reads (as vcm-1 X501/R202): the adiabatic pipe
+  # reactor, whose hydration heat warms the effluent (423 -> ~478 K) and is used by the evaporators
+  # (credited in Q3, D-008). Without it `cheme assess lca --check` reports the boundary as incomplete
+  # (cheme.boundary-utility-unassigned). DWSIM does not run R401 (D-013).
   C501:
     unit: shortcut_column
     # light_key_in_bottoms (not carried): D-005: 0.037 wt% water in the crude glycols S29, as mole fraction
