@@ -116,9 +116,11 @@ bromomethane gas, is a clean single-organic system.
 Property package: `method_selection.facts` (pressure 4 bar(a), not polar, no electrolyte, no
 pseudocomponents, no interaction parameters needed, no liquid-liquid, no association) recommends
 a cubic equation of state; Peng-Robinson runs, so no substitution is needed. The facts mark the gas
-non-polar although bromomethane has a dipole of about 1.8 D: with a polar flag the Carlson tree
-recommends activity-coefficient models, which mean nothing for a single component and cannot run
-here. A reviewer may argue the flag the other way.
+not polar although bromomethane is polar (dipole moment 1.81 D, SRC-5 Sec. 1.4.6, p. 11). The
+flag is a TOOL INPUT, not a statement about the compound: the Carlson tree's polar branch leads
+to activity-coefficient models, meaningless for a single-component gas and unavailable in this
+route, so the flag is set to make the tree end at a cubic equation of state. A reviewer may
+argue it the other way.
 Primary simulator: DWSIM fills the plant's values where it runs (it filled none: every value
 already comes from the script). The choice is one of reproducibility without a licence, not a
 claim that DWSIM is more accurate (ADR 0113).
@@ -137,7 +139,10 @@ ideal gas, same 95 to 400 kPa(a), 0.75 efficiency):
 Reading: the script's power is the more demanding of the two and the DWSIM duty of the condenser
 is the more demanding, so K-301 is sized on 8.344 kW and E-301 on 42.26 kW (ADR 0113). Nothing
 from the simulation is written into the script, the flowsheet or the LCI: that is the owner's
-decision. The vapour-pressure difference is the one that matters: on the correlation the 400 kPa(a)
+decision. The vapour-pressure difference is the one that matters. Under ADR 0113's more-demanding-result
+rule the condenser pressure and K-301's discharge are sized against Peng-Robinson's bubble
+pressure (380.6 kPa(a)), not the correlation's 345.6: 390/400 kPa(a) is a minimum, and the liquid
+is only 2.5 % subcooled if PR is right: on the correlation the 400 kPa(a)
 condenser pressure (390 kPa(a)) has a 13 % margin over the bubble pressure, on Peng-Robinson
 2.5 %. The 400 kPa(a) discharge stands because the data (SRC-5, thermo) support it. It is a property-data difference to be
 settled with measured vapour pressures (I-08), and the plant is not called final until it is.
@@ -189,7 +194,10 @@ Decision: LP steam 450 kPa(a), 421.1 K (SRC-9), as hydrogen-bromide-1; cooling w
 for K-301 and a 5 kW allowance for pumps, instruments and analysers (ASSUMED). Per kg of product:
 steam 2.84 kg (1.67 kWh), cooling water 1.60 kWh, power 0.027 kWh. The steam is dominated by
 boiling off the water of the feed acid and of the reaction (6.9 kmol per kmol of product) and its
-reflux; the condensers return the same heat to cooling water. No heat integration (I-06).
+reflux; the condensers return the same heat to cooling water. No heat integration (I-06). 2.84 kg of steam per kg of product is high because the still boils off
+6.9 kmol of water per kmol of product plus the reflux; it is this route's figure at 48 wt-% acid,
+not a floor. The anhydrous-HBr variant (SRC-1 Example 18, distillate 17 % of the volume) is the
+obvious saving and is not modelled.
 
 ## D-011 Preliminary LCI (2026-12-16)
 Decision: per kg of liquid bromomethane (functional unit product:MEBR), every foreground exchange
@@ -220,12 +228,13 @@ methanol to bromomethane. The plant's 1152.9 kg/h in and out and its Br and C cl
 check, `cheme process streams`: every block and step closes).
 
 ## D-014 Library entries (2026-12-16)
-`coverage.yaml` rank 190 (`bromomethane`, family chlorinated-organics, the halogenated organics as
-carbon-tetrabromide-1 and benzyl-bromide-1; rank 190 taken above the ranks 187 to 189 claimed by
-other unmerged branches, renumber at merge). `chemicals/chemicals.yaml` already held bromomethane,
-methanol, hydrogen bromide, dimethyl ether and sulfuric acid: no registry change. No benchmark
-added: no open independent consumption figure was found (the patent gives no consumptions), so a
-KPI would be a self-reference.
+`coverage.yaml` rank 187 (`bromomethane`, family chlorinated-organics, the halogenated organics as
+carbon-tetrabromide-1 and benzyl-bromide-1; 187 is the next contiguous rank on this branch;
+other unmerged branches claim 187 to 189 too, so it renumbers to the first free rank at merge). `chemicals/chemicals.yaml` already held bromomethane,
+methanol, hydrogen bromide, dimethyl ether and sulfuric acid: no registry change. Two KPIs
+(methanol and 48 wt-% acid per kg) are added to `benchmarks/chlorinated-organics.yaml` as
+`no_open_reference`: no open independent consumption figure was found (the patent gives no
+consumptions), so only the stoichiometric floors are stated.
 
 ## ASSUMED values (summary)
 1. Capacity 4 kt/a, 8000 h/a (D-002). 2. Feed purities and states (D-003). 3. Pot 121 C, head 97 C,
