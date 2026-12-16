@@ -145,6 +145,108 @@ Assumptions: the simulated duties are an unqualified estimate (the package's met
 benchmarks DWSIM PR for N2, O2 and Ar only); energy closes within DWSIM's tolerance (the specified
 splits state -1.4 and -2.0 kW).
 
+## D-013 Check of the C-301 reflux and of a recovery cap: the reflux is short of the rigorous minimum (2026-12-16)
+
+**Decided.** Record only. No value of the flowsheet, the simulation or the equipment list is changed,
+`cheme process simulate --fill` was not run against the entry, and nothing is resized. Cause for the
+check: a library-wide screen with ideal-solution (Raoult) volatilities flagged C-301, design reflux
+5.6, as having a minimum of 24.5 (constant volatility 7.5, saturated-liquid feed). All figures below
+are ASSUMED estimates made for this record, with `thermo` 0.6.1 and `chemicals` 1.5.2 (MIT licence;
+vapour pressures, Peng-Robinson enthalpies and K-values queried at run time, no coefficient copied)
+and DWSIM 9.0.5 (the entry's own package) run on a scratch copy of the entry.
+
+**1. The recovery cap does not apply (a mixed-basis comparison).** The feed S20 is 43 315 kg/h at
+0.559 mol% butadiene, that is 2.817 kmol/h or 152.4 kg/h (0.352 wt%). The distillate S3 is
+172.98 kg/h at 90.0 mol% butadiene, that is 3.019 kmol/h, of which 2.717 kmol/h butadiene. The
+"0.4 %" is the distillate's mass fraction of the feed and the "0.56 %" a mole fraction. On one basis
+D/F is 0.60 mol% against z = 0.56 mol% (0.399 wt% against 0.352 wt%), so even a pure butadiene
+distillate could carry 107 % (mole) or 114 % (mass) of the butadiene fed. The entry claims 96.4 %
+(C301 recovery in process/flowsheet.yaml, from 0.02 mol% butadiene left in the bottoms); the
+bottoms carry 0.10 kmol/h. The claim is inside the cap. The recycle's mass balance is also
+insensitive to the column: the distillate S3 and the bottoms S4 both return to M101, so butadiene
+that C-301 fails to concentrate still goes back to the reactor feed. What a shortfall would defeat
+is the purpose given in D-009 (a butadiene-rich cut and a solvent loop held dry of butadiene) and
+the sizes of the column, the reboiler (1.06 MW) and the preheater E-202 (1.74 MW) that follow
+from it.
+
+**2. Which package, and whether core#566 applies.** Peng-Robinson, a cubic equation of state
+(process/simulation.yaml, D-012). The silent NRTL parameter estimation of core#566 concerns
+activity-coefficient models and does not apply to this column. What I could not see is whether
+DWSIM's Peng-Robinson holds a stored interaction parameter for the pair or uses zero (the worker's
+stdout is not kept in the run record). I used zero and tested plus and minus 0.01 (below).
+
+**3. The screen's 24.5 is an artefact of its feed state; the minimum is not 24.5.** The feed
+S20 is a liquid at 373.15 K, 500 kPa(a). Its bubble point at the column pressure of 450 kPa(a) is
+397.5 K (Peng-Robinson), so it is 24 K subcooled and q is about 1.225 (enthalpy basis, Peng-Robinson;
+1.276 at 500 kPa(a), the pressure of the stream as DWSIM's shortcut sees it). The feed is 170 times
+the distillate, so this heat condenses far more vapour in the column than the distillate amounts to
+and moves the pinch strongly. With the screen's ideal volatilities, my own McCabe-Thiele pinch at
+q = 1 gives 31 (volatility taken at the pinch temperature, about 6, not 7.5; the screen's 24.5 and
+a breakeven volatility of 29.2 are reproduced at 7.5), and at q = 1.225 gives 2.9, where 5.6 would be
+ample. Breakeven constant volatility for a minimum of 5.6 at q = 1.225 is 5.5. So Raoult's law with
+the true feed state does not flag the column. The sensitivity to q is steep (minimum 16 at q = 1.1,
+4.2 at q = 1.2, 1.6 at q = 1.276, Raoult), and the entry has no enthalpy basis for q.
+
+**4. Where DWSIM's 4.31 comes from.** It reproduces as Underwood's constant-volatility method with
+volatility 5.08 and q = 1.276 (4.28). The volatility 5.08 is what the shortcut's minimum stage
+count of 6.59 implies for the specified splits by Fenske's equation, which is Peng-Robinson near the
+feed temperature of 373 K (my Peng-Robinson value there: 5.5). The pinch is not there. At the
+column pressure the pinch lies at about 397 K and 2 mol% butadiene, where Peng-Robinson gives a
+volatility of 4.4 (against 8.8 at the top, 318 K and 90 mol% butadiene), because the butadiene is
+at 0.93 of its critical temperature at the column bottom and the mixture departs from Raoult's law
+there. A constant volatility of 5.1 describes neither end.
+
+**5. Peng-Robinson pinch and DWSIM's own rigorous column.** My pinch with Peng-Robinson K-values
+at 450 kPa(a), q = 1.225: minimum reflux 13.3 (10.6 and 16.4 for interaction parameters of +0.01
+and -0.01). Then the entry's own package, rigorous: a scratch copy of process/simulation.yaml with
+C-301 as a stage-by-stage `distillation_column` (condenser 450, reboiler 470 kPa(a), same feed,
+distillate fixed at 172.98 kg/h, bottoms 43 142.1 kg/h), stages and feed stage ASSUMED, run with
+`--fill` in the scratch copy only. Specification: 90 mol% butadiene in the distillate, 0.02 mol%
+in the bottoms.
+
+| stages | feed stage | reflux | butadiene in distillate (mol%) | in bottoms (mol%) |
+|---|---|---|---|---|
+| 13 | 7 | 5.6 (design) | 36.7 | 0.39 |
+| 30 | 25 | 5.6 | 35.3 | 0.40 |
+| 40 | 10 | 5.6 | 42.2 | 0.36 |
+| 60 | 50 | 5.6 | 41.7 | 0.36 |
+| 40 | 4 | 12 | 55.3 | 0.28 |
+| 40 | 10 | 14 | 80.7 | 0.10 |
+| 80 | 20 | 14 | 81.4 | 0.094 |
+| 80 | 20 | 16 | 87.9 | 0.039 |
+| 40 | 10 | 18 | 89.3 | 0.027 |
+| 80 | 20 | 18 | 91.8 | 0.0035 |
+| 40 | 10 | 20 | 90.9 | 0.012 |
+| 40 | 10 | 25 | 91.9 | 0.0019 |
+
+At the design reflux of 5.6 the column delivers a bottoms about 18 to 20 times over its
+specification and a distillate of about 35 to 42 mol% butadiene, and more stages (up to 60) do not
+help. The specification is met at a reflux of about 17 (80 stages) to 19 (40 stages), 3.0 to 3.4
+times the design reflux; the minimum is between 12 and 14, which agrees with the pinch of step 5.
+Duties at those refluxes: condenser about 0.35 to 0.4 MW (design 0.12), reboiler about 1.2 to 1.3
+MW (design 1.06). Reflux 25 in a 40-stage column with the feed on stage 4 failed with "PR EOS:
+Unable to calculate compressility factor at given conditions."; feed stage 10 solved.
+
+**Verdict for C-301 (butadiene over hexane): infeasible as specified under the entry's own
+package, though not for the reason the screen gives.** Of the three explanations: not a flaw of
+the ideal-solution assumption alone (the Raoult minimum with the real feed state is 2.9, which would
+pass); not a silently estimated interaction parameter (none is estimated for a cubic equation of
+state; zero is assumed); the design reflux was set at 1.3 times a shortcut minimum that carries a
+constant volatility from the feed temperature and is unflagged in the output of `cheme process
+simulate`, which is the same family of risk as core#566 but a different mechanism. The column's
+real minimum depends on one open input: whether the butadiene volatility in hexane at about
+397 K and 450 kPa(a) is the Peng-Robinson 4.4 or the Raoult 6. Judgement, not data: Raoult's law
+ignores that butadiene is near its critical point at that temperature, so I expect the value to
+lie nearer Peng-Robinson. What would settle it is a measured isothermal vapour-liquid equilibrium of
+butadiene with n-hexane at 370 to 400 K (or the infinite-dilution K of butadiene in hexane at
+about 400 K), or a cheaper run: the same rigorous column with a second package whose butadiene-hexane
+parameters are fitted. Not done here. Consequences if confirmed, not applied: reflux, stage count
+and the duties of C-301 (equipment-list note, D-009 and D-010 figures) would change; the butadiene
+recycle would still close (step 1).
+Assumptions: all estimates ASSUMED; the McCabe-Thiele pinch assumes constant molar overflow (the
+heats of vaporisation differ by a fifth between the components), so the rigorous run is the figure
+to rely on; the stage and feed-stage choices of the scratch runs are mine.
+
 ## Limitations
 
 - L-1 No kinetics, molar mass distribution, cis content, Mooney viscosity or branching: the
