@@ -1,0 +1,396 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Ethyl acetate by esterification of acetic acid with ethanol, 100 kt/a (DESIGN.md D-001 to D-004).
+# Where the values come from:
+# - the two fresh feeds and the reactor feed S3 are design choices (D-002, D-003, D-009),
+#   ASSUMED; S3 is closed against the feed drum M101 (fresh feeds plus the recycle S16) by hand,
+#   outside DWSIM (D-009);
+# - every other stream and duty is calculated by `cheme process simulate --fill` (DWSIM, NRTL,
+#   D-006): an unqualified model of a heteroazeotropic system, a concept balance and not
+#   validated data.
+schema: cheme/process/v1
+kind: flowsheet
+title: Ethyl acetate by esterification of acetic acid with ethanol, 100 kt/a
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference: {state: ideal_gas, temperature: 298.15}
+cases:
+  - {id: design, description: "Design case: 12.5 t/h ethyl acetate at 99.9 wt%, 8000 h/a (D-002)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: HACF, title: "Glacial acetic acid (acetic-acid-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ETOHF, title: "Anhydrous ethanol (bioethanol-1 or ethanol-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: p1, direction: out, kind: energy}, {id: p2, direction: out, kind: energy}, {id: p3, direction: out, kind: energy}]
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-010"}
+      supply_temperature: {value: 420.8, provenance: assumed, source: "saturation at 450 kPa(a), D-010"}
+      min_approach: {value: 10, provenance: assumed, source: D-010}
+    ports: [{id: q1, direction: out, kind: energy}, {id: q2, direction: out, kind: energy}, {id: q3, direction: out, kind: energy}, {id: q4, direction: out, kind: energy}]
+products:
+  - {id: EACP, title: "Ethyl acetate product (storage)", category: product, ports: [{id: in, direction: in}]}
+  - {id: WW, title: "Process water to wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-010"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-010"}
+      min_approach: {value: 5, provenance: assumed, source: D-010}
+    ports: [{id: q5, direction: in, kind: energy}, {id: q6, direction: in, kind: energy}, {id: q7, direction: in, kind: energy}, {id: q8, direction: in, kind: energy}]
+
+blocks:
+  - id: RXN
+    title: Feed preparation and reaction zone
+    class: ReactingChemicals
+    ports:
+      - {id: s1, direction: in}
+      - {id: s2, direction: in}
+      - {id: s7, direction: out}
+      - {id: s16, direction: in}
+      - {id: p1, direction: in, kind: energy}
+      - {id: q1, direction: in, kind: energy}
+  - id: AZE
+    title: Azeotropic dehydration, condensation and decanter
+    class: SeparatingByThermalProcess
+    ports:
+      - {id: s7, direction: in}
+      - {id: s9, direction: out}
+      - {id: s13, direction: out}
+      - {id: s19, direction: in}
+      - {id: p2, direction: in, kind: energy}
+      - {id: q2, direction: in, kind: energy}
+      - {id: q5, direction: out, kind: energy}
+  - id: PUR
+    title: Ethyl acetate finishing
+    class: Distilling
+    ports:
+      - {id: s9, direction: in}
+      - {id: s16, direction: out}
+      - {id: s18, direction: out}
+      - {id: q3, direction: in, kind: energy}
+      - {id: q6, direction: out, kind: energy}
+      - {id: q8, direction: out, kind: energy}
+  - id: WAT
+    title: Aqueous phase stripping
+    class: Distilling
+    ports:
+      - {id: s13, direction: in}
+      - {id: s19, direction: out}
+      - {id: s20, direction: out}
+      - {id: p3, direction: in, kind: energy}
+      - {id: q4, direction: in, kind: energy}
+      - {id: q7, direction: out, kind: energy}
+
+steps:
+  - id: M101
+    block: RXN
+    title: Reactor feed drum (fresh acid, fresh ethanol, recycle of C-102)
+    class: Mixing
+    ports:
+      - {id: fresh_ac, direction: in, delegates: s1}
+      - {id: fresh_et, direction: in, delegates: s2}
+      - {id: rec, direction: in, delegates: s16}
+      - {id: out, direction: out}
+  - id: P101
+    block: RXN
+    title: Reactor feed pump
+    class: Pumping
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: p1}
+  - id: E101
+    block: RXN
+    title: Reactor feed heater
+    class: ExchangingThermalEnergy
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy, delegates: q1}
+  - id: R101
+    block: RXN
+    title: Esterification reaction zone (sulfonic acid resin bed)
+    class: ReactingChemicals
+    reactions: [ES]
+    reactor: conversion
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: V101
+    block: RXN
+    title: Effluent let-down valve
+    class: SteeringFlow
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: s7}
+  - id: C101
+    block: AZE
+    title: Azeotropic dehydration column (organic reflux; crude ester at the bottom)
+    class: Distilling
+    ports:
+      - {id: feed, direction: in, delegates: s7}
+      - {id: reflux, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: s9}
+      - {id: reb, direction: in, kind: energy, delegates: q2}
+  - id: M102
+    block: AZE
+    title: Overhead and stripper distillate junction
+    class: Mixing
+    ports:
+      - {id: c101, direction: in}
+      - {id: c103, direction: in, delegates: s19}
+      - {id: out, direction: out}
+  - id: E102
+    block: AZE
+    title: Overhead condenser and cooler (to the decanter temperature)
+    class: RemovingThermalEnergy
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: q5}
+  - id: D101
+    block: AZE
+    title: Decanter (organic and aqueous phase)
+    class: SeparatingMechanically
+    ports:
+      - {id: in, direction: in}
+      - {id: org, direction: out}
+      - {id: aq, direction: out, delegates: s13}
+  - id: P102
+    block: AZE
+    title: Organic reflux pump
+    class: Pumping
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: p2}
+  - id: C102
+    block: PUR
+    title: Ethyl acetate finishing column
+    class: Distilling
+    ports:
+      - {id: feed, direction: in, delegates: s9}
+      - {id: top, direction: out, delegates: s16}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: q3}
+      - {id: cond, direction: out, kind: energy, delegates: q6}
+  - id: E103
+    block: PUR
+    title: Ethyl acetate product cooler
+    class: RemovingThermalEnergy
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: s18}
+      - {id: cw, direction: out, kind: energy, delegates: q8}
+  - id: P103
+    block: WAT
+    title: Aqueous phase pump
+    class: Pumping
+    ports:
+      - {id: in, direction: in, delegates: s13}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: p3}
+  - id: C103
+    block: WAT
+    title: Aqueous phase stripper
+    class: Distilling
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out, delegates: s19}
+      - {id: bot, direction: out, delegates: s20}
+      - {id: reb, direction: in, kind: energy, delegates: q4}
+      - {id: cond, direction: out, kind: energy, delegates: q7}
+
+streams:
+  - id: S1
+    title: Fresh acetic acid
+    from: HACF.out
+    to: M101.fresh_ac
+    template: acid
+    state:
+      design:
+        pressure: {value: 200, provenance: assumed, source: "D-003: battery-limit delivery pressure"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: ambient storage"}
+        flow: {value: 8560.0, basis: mass, provenance: assumed, source: "D-002: 142.3 kmol/h acetic acid, set for 12.5 t/h of product (D-009)"}
+        composition: {basis: mole_fraction, values: {HAC: 0.995018, H2O: 0.004982}, provenance: assumed, source: "D-003: glacial grade, 99.85 wt% acetic acid, 0.15 wt% water"}
+  - id: S2
+    title: Fresh ethanol
+    from: ETOHF.out
+    to: M101.fresh_et
+    template: ethanol
+    state:
+      design:
+        pressure: {value: 200, provenance: assumed, source: "D-003: battery-limit delivery pressure"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: ambient storage"}
+        flow: {value: 6600.0, basis: mass, provenance: assumed, source: "D-002: 142.6 kmol/h ethanol, 0.2 % above the acid on a molar basis so that the acid is the limiting reactant (D-009)"}
+        composition: {basis: mole_fraction, values: {ETOH: 0.987311, H2O: 0.012689}, provenance: assumed, source: "D-003: anhydrous fuel-grade ethanol, 99.5 wt% ethanol, 0.5 wt% water"}
+  - id: S3
+    title: Reactor feed
+    from: M101.out
+    to: P101.in
+    template: process
+    state:
+      design:
+        pressure: {value: 150, provenance: assumed, source: "D-009: feed drum"}
+        temperature: {value: 305.0, provenance: assumed, source: "D-009: fresh feeds at 298 K with the warm recycle"}
+        flow: {value: 15589.6, basis: mass, provenance: assumed, source: "D-009: S1 + S2 + the finishing-column overhead S16 of the trial run, closed by hand against M101"}
+        composition: {basis: mole_fraction, values: {HAC: 0.48261, ETOH: 0.49351, EAC: 0.01017, H2O: 0.0137}, provenance: assumed, source: "D-009: S1 + S2 + the finishing-column overhead S16 of the trial run"}
+  - id: S4
+    title: Reactor feed, pumped
+    from: P101.out
+    to: E101.in
+    template: process
+  - id: S5
+    title: Reactor feed, heated
+    from: E101.out
+    to: R101.in
+    template: process
+  - id: S6
+    title: Reactor effluent
+    from: R101.out
+    to: V101.in
+    template: process
+  - id: S7
+    title: Effluent to the column
+    from: V101.out
+    to: C101.feed
+    template: process
+  - id: S8
+    title: Column overhead vapour
+    from: C101.top
+    to: M102.c101
+    template: process
+  - id: S9
+    title: Column bottoms (crude ethyl acetate)
+    from: C101.bot
+    to: C102.feed
+    template: process
+  - id: S10
+    title: Condenser feed
+    from: M102.out
+    to: E102.in
+    template: process
+  - id: S11
+    title: Decanter feed
+    from: E102.out
+    to: D101.in
+    template: process
+  - id: S12
+    title: Organic phase
+    from: D101.org
+    to: P102.in
+    template: process
+  - id: S13
+    title: Aqueous phase
+    from: D101.aq
+    to: P103.in
+    template: process
+  - id: S14
+    title: Organic reflux
+    from: P102.out
+    to: C101.reflux
+    template: process
+  - id: S15
+    title: Aqueous phase to the stripper
+    from: P103.out
+    to: C103.feed
+    template: process
+  - id: S16
+    title: Finishing column overhead (recycle to the reactor feed)
+    from: C102.top
+    to: M101.rec
+    template: process
+  - id: S17
+    title: Ethyl acetate, crude bottoms
+    from: C102.bot
+    to: E103.in
+    template: process
+  - id: S18
+    title: Ethyl acetate product
+    from: E103.out
+    to: EACP.in
+    template: process
+  - id: S19
+    title: Stripper overhead (recycle to the condenser)
+    from: C103.top
+    to: M102.c103
+    template: process
+  - id: S20
+    title: Process water
+    from: C103.bot
+    to: WW.in
+    template: process
+  - id: P1
+    title: P-101 power
+    kind: energy
+    from: POWER.p1
+    to: P101.power
+  - id: P2
+    title: P-102 power
+    kind: energy
+    from: POWER.p2
+    to: P102.power
+  - id: P3
+    title: P-103 power
+    kind: energy
+    from: POWER.p3
+    to: P103.power
+  - id: Q1
+    title: E-101 heat
+    kind: energy
+    from: LPS.q1
+    to: E101.heat
+  - id: Q2
+    title: C-101 reboiler
+    kind: energy
+    from: LPS.q2
+    to: C101.reb
+  - id: Q3
+    title: C-102 reboiler
+    kind: energy
+    from: LPS.q3
+    to: C102.reb
+  - id: Q4
+    title: C-103 reboiler
+    kind: energy
+    from: LPS.q4
+    to: C103.reb
+  - id: Q5
+    title: E-102 condenser
+    kind: energy
+    from: E102.cw
+    to: CW.q5
+  - id: Q6
+    title: C-102 condenser
+    kind: energy
+    from: C102.cond
+    to: CW.q6
+  - id: Q7
+    title: C-103 condenser
+    kind: energy
+    from: C103.cond
+    to: CW.q7
+  - id: Q8
+    title: E-103 cooler
+    kind: energy
+    from: E103.cw
+    to: CW.q8
+
+layout: {bfd: {}, pfd: {}}

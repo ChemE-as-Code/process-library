@@ -1,0 +1,112 @@
+# The DWSIM model of ethyl-acetate-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decisions D-006 to D-009 in DESIGN.md. Every spec repeats a design choice
+# of DESIGN.md (source given) or is ASSUMED with its reason. NRTL is not qualified by core for
+# this mixture (core's simulation benchmarks cover N2/O2/Ar and ethanol-water only): the results
+# are a concept balance, not a validated model.
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: NRTL
+method_selection:
+  facts:
+    pressure_value: 4                 # the highest pressure of the flowsheet: the reactor feed after P-101, 400 kPa(a) (D-004)
+    pressure_unit: bar(a)
+    is_polar: true                    # ethanol, acetic acid, ethyl acetate and water are polar
+    is_electrolyte: false             # no salts or ions in the model; the resin's acid sites are not represented
+    has_pseudocomponents: false       # four pure compounds with CAS numbers (process/materials.yaml)
+    interaction_parameters_available: true  # Lai et al. (2007) Table 1 give all six binary pairs; whether DWSIM's own NRTL set holds the same pairs is checked in D-006
+    liquid_liquid_expected: true      # ethyl acetate and water form a heteroazeotrope; the decanter of C-101 splits two liquids
+    vapor_association_expected: true  # acetic acid dimerises in the vapour; DWSIM's NRTL takes the vapour as ideal
+    polymerization_degree: dimer      # acetic acid, the dimer
+  substitution: >-
+    NRTL with an ideal vapour for NRTL-HOC (or UNIQUAC-HOC): the selection (Carlson tree) for a
+    polar mixture at about 4 bar(a) with known interaction parameters, a liquid-liquid split and
+    a vapour-associating acid recommends an activity-coefficient model with the Hayden-O'Connell
+    vapour fugacity, which the DWSIM route does not run; methods.yml names NRTL as the executable
+    one. Known weak spots: the vapour of acetic acid (its dimerisation raises the apparent
+    volatility of the acid near atmospheric pressure, so the acid-water separation and the acid
+    in the overhead are off) and the missing liquid-liquid flash (DWSIM's flash here is VLE only:
+    the decanter D-101 is a specified component split, D-007). Proposed in D-006 and to be
+    confirmed by the reviewer.
+# Recycles: the reflux of the organic phase to the top of C-101 (S14) and the distillate of the
+# aqueous phase stripper C-103 back to the condenser feed (S19), torn there, the reflux where
+# the column has a liquid feed, the distillate where the stripper's loop closes (D-009).
+# First guesses from the hand estimate of D-009 (guesses, never stream values). The feed drum
+# M101 is closed outside DWSIM (D-009): S3 is the assumed drum outflow, S16 the finishing
+# column's overhead that DWSIM computes, which M101's balance checks against S3 - S1 - S2.
+exclude: [M101]
+tear_streams: [S14, S19]
+guesses:
+  S14:
+    temperature: {value: 313.15, provenance: assumed, source: "D-007: decanter temperature"}
+    pressure: {value: 135, provenance: assumed, source: "D-008"}
+    flow: {value: 51000.0, basis: mass, provenance: assumed, source: "D-009: hand estimate of the organic reflux, about 800 kmol/h"}
+    composition: {basis: mole_fraction, values: {ETOH: 0.097, EAC: 0.617, H2O: 0.286, HAC: 0.0}, provenance: assumed, source: "D-009: organic phase of the NRTL liquid-liquid calculation at 313 K"}
+  S19:
+    temperature: {value: 345.0, provenance: assumed, source: "D-009: hand estimate"}
+    pressure: {value: 105, provenance: assumed, source: "D-008"}
+    flow: {value: 430.0, basis: mass, provenance: assumed, source: "D-009: hand estimate, about 10 kmol/h"}
+    composition: {basis: mole_fraction, values: {ETOH: 0.40, EAC: 0.20, H2O: 0.40, HAC: 0.0}, provenance: assumed, source: "D-009: hand estimate"}
+specs:
+  # ---- RXN (D-004)
+  P101:
+    outlet_pressure: {value: 400, provenance: assumed, source: "D-004: keeps the reactor feed liquid at 90 C"}
+    efficiency: {value: 0.65, provenance: assumed, source: "D-010: pump efficiency"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010: motor"}
+  E101:
+    outlet_temperature: {value: 363.15, provenance: assumed, source: "D-004: 90 C, the temperature of the kinetic data (Lai et al. 2007, Table 3: 363 K)"}
+    pressure_drop: {value: 20, unit: kPa, provenance: assumed, source: "D-004"}
+  R101:
+    mode: adiabatic
+    pressure_drop: {value: 30, unit: kPa, provenance: assumed, source: "D-004: resin bed"}
+  V101:
+    outlet_pressure: {value: 130, provenance: assumed, source: "D-008: above the column feed stage pressure"}
+  # ---- AZE (D-005, D-007, D-008)
+  C101:
+    stages: 30                        # ASSUMED, D-008: condenser-free column, stage 1 takes the reflux
+    feed_stages: {feed: 22, reflux: 1}
+    condenser: none
+    reboiler_spec: {mole_fraction: {H2O: 0.001}}   # D-005: dry ester at the bottom
+    condenser_pressure: {value: 110, provenance: assumed, source: "D-008: top stage pressure"}
+    reboiler_pressure: {value: 125, provenance: assumed, source: "D-008"}
+    outlets: {top: vapor, bot: bottoms}
+  E102:
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-007: decanter at 40 C (Lai et al. 2007, Table 4)"}
+    pressure_drop: {value: 5, unit: kPa, provenance: assumed, source: "D-008"}
+  D101:
+    unit: component_separator
+    recoveries: {EAC: 0.996, ETOH: 0.957, H2O: 0.705, HAC: 0.10}
+    recovery_outlet: org
+    basis_source: "D-007: scripts/decanter_lle.py, NRTL of Lai et al. (2007) Table 1 at 313.15 K for the composition of the first trial run"
+    operating_basis: "40 C, ternary ethanol / ethyl acetate / water feed of about 9 / 55 / 36 mol%; acid assigned mostly to the aqueous phase"
+  P102:
+    outlet_pressure: {value: 135, provenance: assumed, source: "D-008: above the top stage of C-101"}
+    efficiency: {value: 0.65, provenance: assumed, source: "D-010: pump efficiency"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010: motor"}
+  # ---- PUR (D-005, D-008)
+  C102:
+    stages: 25                        # ASSUMED, D-008
+    feed_stage: 13
+    condenser: total
+    condenser_spec: {reflux_ratio: 5.0}   # ASSUMED, D-008
+    reboiler_spec: {mole_fraction: {EAC: 0.998}}   # D-005: 99.9 wt% ethyl acetate, 0.1 wt% ethanol
+    condenser_pressure: {value: 105, provenance: assumed, source: "D-008"}
+    reboiler_pressure: {value: 120, provenance: assumed, source: "D-008"}
+    outlets: {top: distillate, bot: bottoms}
+  E103:
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-005: product to storage at 40 C"}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-008: neglected"}
+  # ---- WAT (D-007, D-008)
+  P103:
+    outlet_pressure: {value: 140, provenance: assumed, source: "D-008: above the feed stage pressure of C-103"}
+    efficiency: {value: 0.65, provenance: assumed, source: "D-010: pump efficiency"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010: motor"}
+  C103:
+    stages: 15                        # ASSUMED, D-008
+    feed_stage: 5
+    condenser: total
+    condenser_spec: {reflux_ratio: 2.0}   # ASSUMED, D-008
+    reboiler_spec: {mole_fraction: {H2O: 0.999}}   # D-007: about 0.1 mol% organics in the process water (ASSUMED)
+    condenser_pressure: {value: 105, provenance: assumed, source: "D-008"}
+    reboiler_pressure: {value: 120, provenance: assumed, source: "D-008"}
+    outlets: {top: distillate, bot: bottoms}

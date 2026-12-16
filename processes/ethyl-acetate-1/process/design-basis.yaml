@@ -1,0 +1,44 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Ethyl acetate by esterification of acetic acid with ethanol, library issue
+# ChemE-as-Code/process-library#1476. Values marked ASSUMED are engineering choices of this
+# concept study, not client or licensor data; every decision is in DESIGN.md. Built from open
+# sources only (open papers, patents, PubChem, the chemicals and thermo packages).
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: Ethyl acetate, liquid, solvent grade, to storage
+  product: {value: 100000, unit: t/a, provenance: assumed}            # ASSUMED (D-002): a single world-scale train
+  product_kg_per_h: 12500             # = 100 000 t/a / 8000 h/a, the target
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}     # ASSUMED (D-002)
+  turndown: {value: 60, unit: "%", provenance: assumed}               # ASSUMED, not checked
+feeds:
+  - name: Glacial acetic acid
+    composition: "99.85 wt% acetic acid, 0.15 wt% water, ASSUMED glacial grade"
+    origin: "acetic-acid-1 of this library (D-003)"
+    conditions: {pressure: {value: 200, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    rate: "142.3 kmol/h acetic acid for 12.5 t/h of product (D-009)"
+  - name: Anhydrous ethanol
+    composition: "99.5 wt% ethanol, 0.5 wt% water, ASSUMED fuel-grade anhydrous (bioethanol-1 delivers 99.55 wt%)"
+    origin: "bioethanol-1 or ethanol-1 of this library (D-003)"
+    conditions: {pressure: {value: 200, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    rate: "0.2 % above the acid on a molar basis, so that the acid is the limiting reactant and leaves the process only through the reaction (D-009)"
+products:
+  - name: Ethyl acetate
+    purity: "at least 99.9 wt% ethyl acetate, ASSUMED (D-005); the commercial grades of the open literature range from 99.0 to 99.9 wt%"
+    delivery: {pressure: {value: 130, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}, battery_limit: "liquid to storage (outside the boundary)"}
+  - name: Process water
+    use: "stripper bottoms to biological wastewater treatment outside the boundary (D-007); about 0.1 mol% organics, ASSUMED"
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-010)}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: the reactor feed heater and the three column reboilers, note: ASSUMED level (D-010)}
+  - {name: Electric power, use: three pumps, note: ASSUMED electric drives (D-010)}
+site:
+  location: ASSUMED generic site, not chosen
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "Esterification over a sulfonic acid resin at about 90 C: the acid is used up in the reaction zone of a reactive column (Type II, Lai et al. 2007); the conversion of the acid is 99.95 % (D-004)."
+  - "Reactive distillation is represented by a conversion step ahead of a non-reactive rigorous column, since DWSIM has no reactive column (D-004, L-1)."
+  - "Decanter at 40 C: its split is a specified component split from a liquid-liquid calculation with the NRTL parameters of Lai et al. 2007 (D-007, scripts/decanter_lle.py)."
+  - "Rigorous (stage-by-stage) columns with stage counts, feed stages and reflux ASSUMED (D-008)."
+  - "Property package NRTL with DWSIM's own parameters, vapour phase ideal (acetic acid dimerisation not represented) (D-006)."
