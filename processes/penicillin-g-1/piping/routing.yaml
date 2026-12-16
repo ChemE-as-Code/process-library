@@ -97,6 +97,23 @@ rules:
     # The seed train exhaust joins the off-gas header at the foot of the tower.
     - {id: BL-209-SEED, lines: [200-VT-9001], point: [236, 170, 6.5]}
 
+    # ---- P-02, the clean steam header of the sterile air filters (A-220, x 76, y 186 .. 192) ----
+    # 80-SS-2093 runs from the clean steam utility past the two sterile air filters F-202A/B and
+    # on to P-07 and P-08. Only its far end is a battery limit, so without this entry it was the
+    # only anchor the router had, and the rack convention above put the whole header on PR-2, the
+    # fermentation rack, 85 m east and 25 m south of the filters it serves. The two SIP branches
+    # 80-SS-2017/2018 then had to cross the plot back to A-220: 173 m for the first, and for the
+    # second a 267 m run over the top of the plant at 35.8 m, because no walkable path was left.
+    # The header leaves A-220 where the sterile air does, at the west end of PR-6, so that it
+    # runs on the rack that passes its users: 50 m on PR-6 tier 8 instead of 126 m on PR-2, and
+    # the two branches 45 m and 57 m back along the same rack instead of across the plot. The
+    # router spaces the two tees along the header's run, so they stand 33 m and 45 m east of the
+    # filters rather than above them; pinning the two segments either side of each tee would put
+    # them at the filters and shorten both branches to a local drop. Left generated: the run is
+    # walkable and on steel, and where a tee stands on a header is for the piping designer to
+    # pin, not for the router's spacing to decide (2026-12-16, D-057).
+    - {id: BL-202-SS, lines: [80-SS-2093], rack: PR-6, rack_end: start}
+
     # ---- P-07, the six seed vessels on PR-6 (y 187, x 88 .. 138) ----
     # The sterile air arrives from the filters F-202A/B at the west end of PR-6; the medium, the
     # chilled water and the exhaust use its east end, where it meets the spine rack PR-1C.
