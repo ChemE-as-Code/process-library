@@ -7,10 +7,17 @@ dependencies:
 
 writes OUT_DIR/streams.yaml (the stream entries of process/flowsheet.yaml), OUT_DIR/summary.txt
 (per-kg figures for the LCI check) and prints the summary. OUT_DIR defaults to build/.
+
+Balance-output contract (library ADR 0027, scripts/check_balance_scripts.py): run as
+`cheme run scripts/eg_balance.py` with the environment variable BALANCE_OUTPUT naming a file, the
+script writes the stream flows, temperatures, pressures, compositions (mass fractions, as in the
+flowsheet) and the energy-stream duties of case "design" there as JSON, and writes no other file
+(unless OUT_DIR is given). The flowsheet values that cite this script are compared with it.
 The flowsheet copies these values with provenance `assumed` (source: this script); cheme checks
 the balances (cheme validate, cheme process streams) and the reactors (cheme process propagate
 --check).
 """
+import json
 import os
 import sys
 
@@ -476,18 +483,48 @@ def sensitivity():
     return rows
 
 
+# energy stream of process/flowsheet.yaml -> key of energy()
+ENERGY_STREAMS = {
+    "Q1": "R101_to_C202", "Q2": "R101_to_C301", "Q3": "R101_to_EV501", "Q4": "MPS_EV501",
+    "Q5": "MPS_C601", "Q6": "C501_steam", "Q7": "C602_steam", "Q8": "C603_steam",
+    "Q9": "K101_power", "Q10": "lean_pump_power", "Q11": "hyd_pump_power", "Q12": "aux_power",
+    "Q13": "E101", "Q14": "C201_cw", "Q15": "C202_cw", "Q16": "K101_cw", "Q17": "C301_cw",
+    "Q18": "EV501_cw", "Q19": "C501_cw", "Q20": "C601_cw", "Q21": "C602_cw", "Q22": "C603_cw",
+    "Q23": "E401_steam", "Q24": "E101_interchanger",
+}
+
+
+def balance_output(streams, q):
+    """The values of the flowsheet in its own units (kg/h, K, kPa(a), mass fractions, kW)."""
+    out = {}
+    for sid, _title, _frm, _to, _tpl, kmol, T, P in streams:
+        m = mass(kmol)
+        tot = total(m)
+        fr = {c: v / tot for c, v in m.items() if v / tot >= 5e-7}
+        rounded = {c: round(v, 6) for c, v in fr.items()}
+        big = max(rounded, key=rounded.get)
+        rounded[big] = round(1.0 - sum(v for c, v in rounded.items() if c != big), 6)
+        out[sid] = {"flow": round(tot, 1), "temperature": T, "pressure": P, "composition": rounded}
+    for qid, key in ENERGY_STREAMS.items():
+        out[qid] = {"duty": round(q[key], 1)}
+    return out
+
+
 def main():
-    out_dir = sys.argv[1] if len(sys.argv) > 1 else "build"
-    os.makedirs(out_dir, exist_ok=True)
+    target = os.environ.get("BALANCE_OUTPUT")
+    out_dir = sys.argv[1] if len(sys.argv) > 1 else ("" if target else "build")
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
     feeds, loop, gly = run()
     q = energy(feeds, loop, gly)
     # the flowsheet's energy streams: R-101 steam to C-202, C-301 and EV-501 only (Q1-Q3)
     assert q["MPS_C202"] == q["MPS_C301"] == 0 and q["R101_to_C601"] == 0 < q["R101_to_EV501"], \
         "steam allocation no longer matches energy streams Q1-Q5 of process/flowsheet.yaml"
     streams = stream_list(feeds, loop, gly)
-    with open(os.path.join(out_dir, "streams.yaml"), "w") as f:
-        for s in streams:
-            f.write(fmt_stream(*s))
+    if out_dir:
+        with open(os.path.join(out_dir, "streams.yaml"), "w") as f:
+            for s in streams:
+                f.write(fmt_stream(*s))
     meg = MEG_PRODUCT_KG_H
     kg = lambda s: total(mass(s))
     lines = []
@@ -526,9 +563,15 @@ def main():
     for r in sensitivity():
         P("  k %.1f  S_EO %.2f  ->  C2H4 %.4f  MEG %.2f wt%%  share %.2f %%  heavies %.3f  steam %.2f" % r)
     txt = "\n".join(lines)
-    with open(os.path.join(out_dir, "summary.txt"), "w") as f:
-        f.write(txt + "\n")
+    if out_dir:
+        with open(os.path.join(out_dir, "summary.txt"), "w") as f:
+            f.write(txt + "\n")
     print(txt)
+    if target:
+        doc = {"contract": "balance-output/1", "script": "scripts/eg_balance.py",
+               "cases": {"design": balance_output(streams, q)}}
+        with open(target, "w", encoding="utf-8") as f:
+            json.dump(doc, f, indent=1)
 
 
 if __name__ == "__main__":
