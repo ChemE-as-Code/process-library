@@ -238,27 +238,7 @@ ASSUMED) is the boundary of the simulated part; S17 itself is still the hand spl
 scripts/balance.py (D-008), so the neutralised organic is not connected to the CONC/CLV
 calculation. To keep column keys single the phenol column's vacuum power Q03 now sits on a
 power-only step VP404 (no material stream) instead of on C404.
-Product conditions: a specified split returns its inlet temperature and pressure, which
-would have published the phenol at 416 K and 30 kPa(a) and the acetone at 341 K and 150 kPa(a).
-The design basis asks for 333.15 K / 300 kPa(a) (phenol) and 313.15 K / 300 kPa(a) (acetone), and
-a real plant needs a cooler and a pump between a column at 30 kPa and storage at 300 kPa. The
-flowsheet therefore has a product cooler and pump behind each column (E405/P405, E406/P406,
-new steps in FRAC, S31-S34 new streams, outlet specs `given` from the design basis; cooler
-first so the pump sees a liquid). The products are S20 at 313.2 K / 300 kPa(a) and S24 at
-333.3 K / 300 kPa(a); the 0.1 K above the target is the pump's heat. The phenol cooler's duty
-(4.7 MW) is not counted: its inlet is the column's bubble-point stream and mostly vapour in the
-package, so the duty is largely the condensing heat that Q16 (the column condenser, D-011)
-already holds; counting it would double count, so E405 has no energy stream. The acetone cooler
-(0.27 MW, sensible heat of a liquid) is counted as Q20; the pump powers (1.3 and 2.8 kW) are
-inside the BREF power total (Q01-Q03).
-Product purity: no open phenol or acetone specification was read for this study (the 99.7 wt%
-acetone is the ASSUMED target of D-009; S1 gives no product specification). Phenol purity
-is therefore a result of the ASSUMED trace specs, not a sales specification. AMS in the crude
-phenol is set to 10 ppm mole (ASSUMED: the balance has none, and the specification would be
-chosen with a customer; tighter costs reflux and stages). Result: phenol product 99.999 mol%
-phenol, AMS 10 ppm mole; cumene/AMS cut with 100 ppm mole phenol (ASSUMED: phenol returned
-with the recycle would poison the oxidation, limit not sourced). Acetone product: 99.0 mol%
-acetone, 0.96 mol% water, which is 99.70 wt% acetone, 0.30 wt% water.
+Product conditions and purity: see D-018.
 Differences against the earlier balance (the nine streams S18-S25 and Q05, Q07, Q13, Q15 were
 `assumed` values of scripts/balance.py and are now calculated): acetone product 15 717 kg/h
 (99.7 wt%, was 15 718; water 0.30 wt%), phenol 24 999.7 kg/h (was 25 000, the capacity; it is
@@ -269,8 +249,8 @@ split. New in the result: the product phenol carries 10 ppm mole AMS and the cum
 Duties: C401 reboiler 8.5 MW, condenser 3.5 MW (balance allocation 8.0 MW); C403 reboiler
 4.9 MW, condenser 6.3 MW (5.0 MW). MP steam over the four columns is 25.65 MW (1.93 t/t
 phenol) against 25.2 MW from the BREF Table 8.5 data of D-011 (+1.7 %); cooling water return
-59.9 MW against 62.8 MW. The LCI per kg acetone: MP steam 0.630 against 0.620 kWh, cooling
-water 1.470 against 1.543 kWh.
+60.9 MW against 62.8 MW. The LCI per kg acetone: MP steam 0.630 against 0.620 kWh, cooling
+water 1.496 against 1.543 kWh.
 Why the new LCI values are not just different: C401 and C403 duties now come from a column
 calculation on the feed S17 (heat and material balance of the shortcut model, with ASSUMED
 pressures and reflux ratios), where the old values were shares of one plant's BREF total
@@ -309,6 +289,41 @@ sizes), E201 (not simulated), R101 (not simulated).
 Not claimed: any column design (stage counts of the shortcut are minimum-stage estimates with
 Peng-Robinson), the oxidation/concentration/cleavage energy balances (Q09, Q11, Q12 stay the
 D-011 estimates), the liquid-liquid decanter behaviour.
+
+## D-018 Product coolers and pumps; what the product purity means (2026-12-16)
+Decision 1, coolers and pumps. A specified split (component separator) returns its inlet
+temperature and pressure, which would have published the phenol at 416 K and 30 kPa(a) and the
+acetone at 341 K and 150 kPa(a). The design basis (process/design-basis.yaml) delivers acetone
+at 313.15 K and 300 kPa(a) and phenol at 333.15 K and 300 kPa(a), and the columns run at 150
+and 30 kPa(a) (C402, C404 condenser pressures, D-017): a column at 30 kPa discharging to storage
+at 300 kPa needs a pump, and a hot product needs a cooler, so the design basis supports both.
+The flowsheet has a cooler and a pump behind each column (E406/P406 acetone, E405/P405
+phenol; streams S31-S34), outlet specs `given` from the design basis, cooler first so the pump
+sees a liquid. Products: S20 313.2 K / 300 kPa(a), S24 333.3 K / 300 kPa(a); the 0.1 K above the
+target is pump heat. Pump powers (1.3 and 2.8 kW) are inside the BREF power total (Q01-Q03).
+Decision 2, the phenol cooler duty (4.7 MW, DWSIM). The column outlet S33 is the
+bubble-point stream of C403's bottoms (416 K, 30 kPa(a)) and is a vapour in the package, so
+the duty is latent plus sensible heat. Latent: 526.5 kJ/kg (`chemicals`, phenol at 416 K) x
+25 000 kg/h = 3 657 kW; this is condensing the product, which the column condenser does. The
+remaining 1 063 kW is sensible heat, 416 K to 333.15 K (mean 1.84 kJ/kg K, as the package
+has it). The condenser Q16 was equal to the reboiler (6 228 kW, D-011), so it already held the
+product's condensing heat. The flowsheet now books the whole 4 720 kW in Q19 (calculated) and
+reduces Q16 to 2 571 kW (6 228 - 3 657, assumed: reflux only). Net effect on cooling water:
++1.06 MW (4 720 + 2 571 - 6 228). Assumes S33 is all vapour; if part were liquid the latent share
+would be smaller and the sensible share (and the net addition) larger, so +1.06 MW is a lower
+bound.
+Decision 3, purity. The simulated product compositions are NOT predictions of a separation and
+must not be read as a product specification or as evidence that the design meets one. C402 and
+C404 are specified splits and C401/C403 are shortcut columns with ASSUMED trace specs (D-017).
+In S24 the only impurity of size is the 10 ppm mole AMS from the C403 trace spec; the other
+components (cumene 3e-12, methanol, acetone, water 1e-45 to 1e-53 mole fraction) are numerical
+floor values of the splits, not trace analyses. Values below about 1e-6 mole fraction
+in any simulated stream of this plant are numerical noise (1 ppm is below what the
+unfitted Peng-Robinson model and the ASSUMED splits resolve) and carry no information. A real
+phenol product is sold against a specification of roughly 99.9 to 99.99 wt% with measurable
+cumene, AMS, water and carbonyl impurities (mesityl oxide, hydroxyacetone, 2-methylbenzofuran
+are named in D-009 as not modelled); that specification was not read for this study (D-009: S1 gives none), and
+this entry does not demonstrate it. No split was tightened or loosened to move the figures.
 
 ## Results (generated values are in the files)
 
