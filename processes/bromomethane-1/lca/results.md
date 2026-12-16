@@ -72,6 +72,7 @@ It does not check:
 - construction (infrastructure, equipment) not included
 - end of life of the plant not included
 - transport of supplies not included
+- cut off by the study's criteria: emission-excluded:effluent-bromomethane (the 0.01 kg/h (18 mg/kg) of bromomethane left in the stripped effluent S7 (calculated, D-007) goes to wastewater treatment as a technosphere flow; dissolved bromomethane strips to air from an aerated treatment plant, so some of it is an air emission of an ozone-depleting substance that is NOT estimated here and NOT claimed zero (DESIGN.md I-04))
 - cut off by the study's criteria: emission-excluded:inert-vent (no vent in the design case: all dry gas condenses and no inert enters (D-009); a real product condenser vents air in-leakage and nitrogen blanket gas carrying bromomethane, not estimated (DESIGN.md I-04); an ozone-depleting-substance loss, NOT claimed zero)
 - cut off by the study's criteria: emission-excluded:storage-tanks (the methanol, acid and product storages are outside the battery limit (D-001): their breathing losses belong to the storage, not to this boundary; bromomethane storage is under pressure)
 - cut off by the study's criteria: emission-excluded:fugitive-leaks (fugitive bromomethane, methanol and HBr from flanges, seals and valves are not estimated, not claimed negligible: an equipment-leak estimate needs P&ID component counts, which do not exist at the concept stage (DESIGN.md I-04))

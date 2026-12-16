@@ -7,6 +7,11 @@
 > procurement or safety decisions and comes with no warranty. Check the design maturity and
 > review status in `process.yaml` before relying on any number.
 
+> **Hazard.** Bromomethane (methyl bromide) is an ozone-depleting substance (Montreal Protocol) and an
+> acutely toxic gas. This is a concept design of its manufacture as a chemical intermediate; it
+> says nothing about fumigant use. Its emission paths (inert vent, storage, loading, fugitives) are
+> not estimated here and are not claimed zero (`DESIGN.md` D-011, D-012).
+
 Bromomethane at 0.5 t/h (4 kt/a), concept stage: methanol and 48 wt-% hydrobromic acid
 (hydrogen-bromide-1) reacted in a continuous reactive still, the water-rich overhead partly
 condensed, the condensate steam-stripped of dissolved bromomethane, the gas dried and freed of

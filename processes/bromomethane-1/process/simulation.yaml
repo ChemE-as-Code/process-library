@@ -15,24 +15,28 @@ method_selection:
   facts:
     pressure_value: 4                 # the highest pressure of the simulated part: K-301 discharge S11, 400 kPa(a)
     pressure_unit: bar(a)
-    is_polar: false                   # TOOL INPUT, not a claim about the molecule: bromomethane is polar (dipole 1.81 D, Ullmann Bromine Compounds, DOI 10.1002/14356007.a04_405, Sec. 1.4.6, p. 11). The tree's polar branch leads to activity-coefficient models, meaningless for a 99.97 mol-% single component and unavailable here, so the flag is set to make the tree end at a cubic EOS
+    is_polar: true                    # bromomethane, dipole moment 1.81 D (Ullmann Bromine Compounds, DOI 10.1002/14356007.a04_405, Sec. 1.4.6, p. 11)
     is_electrolyte: false             # the electrolyte units are excluded; the simulated stream has no water, HBr or H2SO4
     has_pseudocomponents: false       # two pure compounds with CAS numbers (process/materials.yaml)
     interaction_parameters_available: false  # not needed: the dimethyl ether is 0.03 mol-% of the stream
     liquid_liquid_expected: false     # no water in the simulated part
     vapor_association_expected: false # no carboxylic acids or HF
   substitution: >-
-    None needed: the recorded selection recommends a cubic equation of state and DWSIM's
-    Peng-Robinson runs here. Known weak spot (D-006): Peng-Robinson with the PSRK critical data
-    gives a bromomethane vapour pressure 5 % above the correlation at 293 K (199.4 against
-    184.1 kPa; Ullmann Sec. 1.4.6: 189.3 kPa) and 10 % above at 313 K (380.6 against 345.4 kPa),
-    so the product condenser's margin over the bubble pressure is 2.5 % in this model against 13 %
-    on the correlation.
+    The polar branch of the selection recommends UNIFAC with a Redlich-Kwong vapour (UNIFAC-RK),
+    Lyngby-modified UNIFAC and Dortmund-modified UNIFAC; none is executable on this route. The
+    simulated stream is a 99.97 mol-% single-component gas, for which the activity coefficients
+    are unity, so a cubic equation of state is equivalent: Peng-Robinson is the executable
+    substitute. Known weak spot (D-006, core ADR 0113): Peng-Robinson with the PSRK critical data
+    gives a bromomethane vapour pressure 8.3 % above the correlation at 293 K (199.4 against
+    184.1 kPa; the article's value is 189.3 kPa, 5.3 % below PR) and 10 % above at 313 K (the
+    product's bubble pressure 380.6 against 345.6 kPa), so the product condenser's margin over the
+    bubble pressure is 2.5 % in this model against 13 % on the correlation. 390 and 400 kPa(a) are
+    minimums (DESIGN.md D-009, I-08).
 # Upstream units: electrolyte or aqueous stages the DWSIM route does not model (D-006).
 exclude: [R101, E101, C101, C201, U101]
 specs:
   K301:
-    outlet_pressure: {value: 400, provenance: assumed, source: "D-009: 15 % above the bubble pressure of the product at 313 K on the correlated vapour pressure (345.6 kPa)"}
+    outlet_pressure: {value: 400, provenance: assumed, source: "D-009: a MINIMUM: 5.1 % (19.4 kPa) above the bubble pressure of the product at 313 K on Peng-Robinson (380.6 kPa), 16 % above it on the correlation (345.6 kPa); I-08"}
     efficiency: {value: 0.75, provenance: assumed, source: "D-009: isentropic efficiency"}
   E301:
     outlet_temperature: {value: 313.15, provenance: assumed, source: "D-009: 40 C against cooling water 25/35 C"}

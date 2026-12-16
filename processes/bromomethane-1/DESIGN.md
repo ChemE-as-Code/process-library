@@ -24,7 +24,7 @@ value, a calculation or ASSUMED.
 | SRC-2 | Dow Chemical, US 3,682,805 (1972), https://patents.google.com/patent/US3682805 | description, Examples | full text (Google Patents, OCR partly garbled) | crude bromomethane carries methyl ether, methyl formate, methylal and methanol; water scrubber, calcium chloride drier or sulfuric acid scrubbing for the ether (route is a different one: photochemical bromine and methanol, not used) |
 | SRC-3 | US 2,717,911 (alkyl bromides from bromine, methanol and sulfur), https://patents.google.com/patent/US2717911 | description | full text | route alternative, rejected (D-001) |
 | SRC-4 | US 6,489,525 B1 (methyl chloride and sodium bromide), https://patents.google.com/patent/US6489525 | background, Examples 1 and 2 | full text | route alternative, rejected (D-001); background says methyl bromide is made from methanol, hydrobromic acid and sulfuric acid |
-| SRC-5 | Bromine Compounds. Ullmann's Encyclopedia of Industrial Chemistry, Wiley-VCH, DOI 10.1002/14356007.a04_405, Sec. 1.4.6 Bromomethane, p. 11-12 | the section | read in full (local text-and-data-mining copy, used under the owner's decision of 2026-12-16; nothing copied) | the commercial route (hydrogen bromide with methanol; HBr may be generated in situ from bromine and a reducing agent; a newer continuous process with aqueous HBr over a silica-supported heteropolyacid; co-production with other brominations in methanol); boiling point 3.56 C and vapour pressure 189.3 kPa at 20 C (p. 11); solubility 1.75 g per 100 g solution at 20 C and normal pressure (p. 11); crystalline hydrate below 4 C (p. 11); consumption as an intermediate about 1 000 t in 1996, a small share of the world total (p. 11); Montreal Protocol schedule, non-agricultural use unrestricted if the compound is destroyed (Table 4, p. 12) |
+| SRC-5 | Bromine Compounds. Ullmann's Encyclopedia of Industrial Chemistry, Wiley-VCH, DOI 10.1002/14356007.a04_405, Sec. 1.4.6 Bromomethane, p. 11-12 | the section | read in full (local text-and-data-mining copy, used under the owner's decision of 2026-12-16; nothing copied) | the commercial route (hydrogen bromide with methanol; HBr may be generated in situ from bromine and a reducing agent; a newer continuous process with aqueous HBr over a silica-supported heteropolyacid; co-production with other brominations in methanol); boiling point 3.56 C and vapour pressure 189.3 kPa at 20 C (p. 11); solubility 1.75 g per 100 g solution at 20 C and normal pressure (p. 11); crystalline hydrate below 4 C (p. 11); consumption as an intermediate about 1 000 t in 1996, a small share of the world total (p. 11); Montreal Protocol schedule, non-agricultural use unrestricted if the compound is destroyed (Table 4, p. 12); dipole moment of the gas 1.81 D (property list, p. 11). The article's toxicology (Sec. 1.6) and exposure-limit table (p. 18) were NOT read for this entry |
 | SRC-6 | Alekar et al. (2000), Indian Journal of Chemical Technology, Catalysis by heteropoly acids: a convenient route for the production of methyl chloride and methyl bromide | abstract only | abstract (the publisher page was unreachable) | the catalytic gas-phase variant SRC-5 names; no number used (D-001) |
 | SRC-7 | `chemicals` 1.5.2 and `thermo` 0.6.1 (Caleb Bell and contributors), through `cheme chemistry thermo` and their Python API | formation enthalpies and entropies (ATcT, CRC), ideal-gas heat capacities (TRC fits, Poling), critical constants, vapour pressures, vaporisation enthalpies, liquid heat capacities | run 2026-12-16 | materials.yaml, scripts/balance.py |
 | SRC-8 | hydrogen-bromide-1 (this library): S12 (48 wt-% acid, 313.15 K, 300 kPa(a)), D-009 (heat of solution of HBr, ASSUMED -72.0 kJ/mol, 48 wt-% acid cp 2.10 kJ/(kg K), ASSUMED) | its DESIGN.md and flowsheet | read | feed state and the acid's enthalpy |
@@ -113,17 +113,17 @@ shortcut column); (c) the reactive still is a liquid-phase reaction in a boiling
 which no reactor with a boiling acid is available. No component was removed, no concentration
 diluted and no recovery changed to avoid the refusal. The part that remains, a 99.97 mol-%
 bromomethane gas, is a clean single-organic system.
-Property package: `method_selection.facts` (pressure 4 bar(a), not polar, no electrolyte, no
-pseudocomponents, no interaction parameters needed, no liquid-liquid, no association) recommends
-a cubic equation of state; Peng-Robinson runs, so no substitution is needed. The facts mark the gas
-not polar although bromomethane is polar (dipole moment 1.81 D, SRC-5 Sec. 1.4.6, p. 11). The
-flag is a TOOL INPUT, not a statement about the compound: the Carlson tree's polar branch leads
-to activity-coefficient models, meaningless for a single-component gas and unavailable in this
-route, so the flag is set to make the tree end at a cubic equation of state. A reviewer may
-argue it the other way.
+Property package: `method_selection.facts` (pressure 4 bar(a), polar, no electrolyte, no
+pseudocomponents, no interaction parameters needed, no liquid-liquid, no association; the dipole
+moment of bromomethane is 1.81 D, SRC-5 p. 11) recommends, through the polar branch of the Carlson
+tree, UNIFAC with a Redlich-Kwong vapour (UNIFAC-RK), Lyngby-modified UNIFAC and Dortmund-modified
+UNIFAC. None of the three is executable on this route, so `simulation.yaml` records a
+`substitution:` to Peng-Robinson: for a 99.97 mol-% single-component gas the activity
+coefficients are unity and a cubic equation of state is equivalent. The model that runs is
+Peng-Robinson; no fact is set to anything but its value for the system.
 Primary simulator: DWSIM fills the plant's values where it runs (it filled none: every value
 already comes from the script). The choice is one of reproducibility without a licence, not a
-claim that DWSIM is more accurate (ADR 0113).
+claim that DWSIM is more accurate (core ADR 0113).
 
 Cross-check of the script against DWSIM, with the cause isolated by a small run (thermo 0.6.1,
 the same ideal-gas heat capacities, once with the Peng-Robinson equation of state and once as an
@@ -134,18 +134,22 @@ ideal gas, same 95 to 400 kPa(a), 0.75 efficiency):
 | Q5 K-301 shaft power | 8.344 kW | 8.196 kW | -1.8 % | 8.196 kW | 8.344 kW | yes (compressor is sized and costed from it) | model choice: the script treats the gas as ideal, DWSIM's Peng-Robinson adds the real-gas enthalpy and entropy departure; the thermo runs reproduce each side to 3 digits, so the heat-capacity data are the same |
 | S11 outlet temperature | 432.0 K | 433.0 K | +1.0 K | 433.0 K | 432.1 K | yes (machine and cooler design temperature) | model choice, same cause |
 | Q6 E-301 duty | 41.93 kW | 42.26 kW | +0.8 % | 42.26 kW | not run (script uses the liquid's vaporisation enthalpy at 298 K and a constant liquid heat capacity) | yes (condenser area) | model choice: real-gas gas enthalpy at 432 K and 390 kPa and the liquid's departure, against the script's ideal gas and constant-property liquid; DWSIM and thermo-PR agree to 0.002 kW |
-| bubble pressure of the product at 313.15 K | 345.6 kPa (correlation, ideal solution) | 380.6 kPa (Peng-Robinson, thermo run; DWSIM condenses at 390 kPa(a)) | +10 % | | | yes (sets the compressor discharge pressure) | property data: PR with PSRK critical data overshoots bromomethane's vapour pressure; at 293.15 K it gives 199.4 kPa against 184.1 (correlation) and 189.3 kPa (SRC-5, p. 11), 5 % high |
+| bubble pressure of the product at 313.15 K | 345.6 kPa (correlation, ideal solution) | 380.6 kPa (Peng-Robinson, thermo run; DWSIM condenses at 390 kPa(a)) | +10 % | | | yes (sets the compressor discharge pressure) | property data: PR with PSRK critical data overshoots bromomethane's vapour pressure; at 293.15 K it gives 199.4 kPa against 184.1 (correlation, 8.3 % high) and 189.3 kPa (SRC-5, p. 11, 5.3 % high) |
 
-Reading: the script's power is the more demanding of the two and the DWSIM duty of the condenser
-is the more demanding, so K-301 is sized on 8.344 kW and E-301 on 42.26 kW (ADR 0113). Nothing
-from the simulation is written into the script, the flowsheet or the LCI: that is the owner's
-decision. The vapour-pressure difference is the one that matters. Under ADR 0113's more-demanding-result
-rule the condenser pressure and K-301's discharge are sized against Peng-Robinson's bubble
-pressure (380.6 kPa(a)), not the correlation's 345.6: 390/400 kPa(a) is a minimum, and the liquid
-is only 2.5 % subcooled if PR is right: on the correlation the 400 kPa(a)
-condenser pressure (390 kPa(a)) has a 13 % margin over the bubble pressure, on Peng-Robinson
-2.5 %. The 400 kPa(a) discharge stands because the data (SRC-5, thermo) support it. It is a property-data difference to be
-settled with measured vapour pressures (I-08), and the plant is not called final until it is.
+Reading (core ADR 0113): where two results differ, the unit is sized on the more demanding one and
+both values are named. K-301 is sized on the script's 8.344 kW (DWSIM 8.196 kW) and its outlet
+temperature on DWSIM's 433.0 K (script 432.0 K); E-301 is sized on DWSIM's 42.26 kW (script
+41.93 kW). The power, duty and temperature differences are model-choice differences, open until
+the real-gas departure is put into `scripts/balance.py` (I-11); the sizing values above are
+written into the equipment list, the design basis and the flowsheet. Nothing from the simulation
+is written into the script, the flowsheet's cited values or the LCI: that is the owner's decision.
+The vapour-pressure difference is the one that matters. The bubble pressure of the product at
+313.15 K is 345.6 kPa on the correlation and 380.6 kPa on Peng-Robinson. The governing figure is
+Peng-Robinson's: E-301's 390 kPa(a) and K-301's 400 kPa(a) are MINIMUMS, with a margin over the
+bubble pressure of 9.4 kPa (2.5 %) and 19.4 kPa (5.1 %) on PR and 44.4 kPa (13 %) and 54.4 kPa
+(16 %) on the correlation. The data (SRC-5, thermo) support the correlation, but the pressures
+are not lowered on that basis. It is a property-data difference to be settled with measured vapour
+pressures (I-08). The plant is not called final while I-08 or I-11 is open.
 Not a simulator difference: the head temperature of R-101 (97 C) is an ASSUMED value that no
 package here can check; if a model later predicts another, the assumption was wrong.
 
@@ -179,13 +183,18 @@ latent heat of the absorbed water only; the heat of dilution is not estimated.
 ## D-009 Compression and condensation (2026-12-16)
 Decision: K-301 compresses the dry gas from 95 to 400 kPa(a) (isentropic efficiency 0.75
 ASSUMED), E-301 condenses it at 40 C and 390 kPa(a) against cooling water 25/35 C. All of it
-condenses: the dry gas holds no non-condensable, so the bubble pressure of the ideal liquid
-(345.6 kPa(a) at 313.15 K from the thermo vapour pressures) is below the condenser pressure. The
-design case therefore has no vent.
-Reason: bromomethane boils at 3.56 C (SRC-5, p. 11), so storing it as a gas is not practical; at
-40 C it needs about 346 kPa(a) and 400 kPa(a) is a 15 % margin. Refrigerated condensation at
-atmospheric pressure was rejected: it needs a chilled brine below -5 C and the compressor is
-only 8 kW.
+condenses: the dry gas holds no non-condensable, so the product's bubble pressure at 313.15 K is
+below the condenser pressure. The design case therefore has no vent.
+Two values for that bubble pressure exist (core ADR 0113): 345.6 kPa(a) from the thermo vapour
+pressures (an ideal solution of bromomethane and dimethyl ether) and 380.6 kPa(a) from
+Peng-Robinson, the model DWSIM runs (D-006; the article gives 189.3 kPa at 20 C, where PR is 5 %
+high and the correlation 3 % low). The rule is the more demanding result: the Peng-Robinson value
+governs, and 390 kPa(a) at E-301 and 400 kPa(a) at K-301 are MINIMUM pressures (margins 9.4 and
+19.4 kPa on PR, 44.4 and 54.4 kPa on the correlation). Every item that carries these pressures
+(K-301, E-301, S11, S12, the design basis) names both values and points to I-08.
+Reason: bromomethane boils at 3.56 C (SRC-5, p. 11), so storing it as a gas is not practical.
+Refrigerated condensation at atmospheric pressure was rejected: it needs a chilled brine below
+-5 C and the compressor is only 8 kW.
 Limit: a real condenser vents inerts (air in-leakage, nitrogen blanket); none is modelled, so no
 vent loss is quantified (D-012).
 
@@ -193,11 +202,13 @@ vent loss is quantified (D-012).
 Decision: LP steam 450 kPa(a), 421.1 K (SRC-9), as hydrogen-bromide-1; cooling water 25/35 C; power
 for K-301 and a 5 kW allowance for pumps, instruments and analysers (ASSUMED). Per kg of product:
 steam 2.84 kg (1.67 kWh), cooling water 1.60 kWh, power 0.027 kWh. The steam is dominated by
-boiling off the water of the feed acid and of the reaction (6.9 kmol per kmol of product) and its
-reflux; the condensers return the same heat to cooling water. No heat integration (I-06). 2.84 kg of steam per kg of product is high because the still boils off
-6.9 kmol of water per kmol of product plus the reflux; it is this route's figure at 48 wt-% acid,
-not a floor. The anhydrous-HBr variant (SRC-1 Example 18, distillate 17 % of the volume) is the
-obvious saving and is not modelled.
+boiling off the water of the feed acid and of the reaction (5.88 kmol per kmol of product, net of
+the stripper return) and its reflux; the gross boil-up at the still head, including the stripper
+return, is 6.07 kmol of water per kmol of product (scripts/balance.py, S3). The condensers return
+the same heat to cooling water. No heat integration (I-06). 2.84 kg of steam per kg of product is
+high because of that water and the reflux; it is this route's figure at 48 wt-% acid, not a floor.
+The anhydrous-HBr variant (SRC-1 Example 18, distillate 17 % of the volume) is the obvious saving
+and is not modelled.
 
 ## D-011 Preliminary LCI (2026-12-16)
 Decision: per kg of liquid bromomethane (functional unit product:MEBR), every foreground exchange
@@ -212,9 +223,10 @@ Cut-off consumables: none claimed; the spent sulfuric acid and the aqueous efflu
 exchanges (product:SPENT, product:EFF).
 
 ## D-012 Hazards and limits (2026-12-16)
-Bromomethane is an ozone-depleting, acutely toxic gas (SRC-5 reports a toxicology section and an
-exposure-limit table, p. 18 and Sec. 1.6, and the Montreal Protocol schedule, Table 4, p. 12). GHS
-classes were not compiled for this entry (no PubChem query run); the equipment and lines are to be
+Bromomethane is an ozone-depleting substance (the Montreal Protocol schedule, SRC-5 Table 4, p. 12)
+and an acutely toxic gas (the article's toxicology section, Sec. 1.6, and exposure-limit table,
+p. 18, were not read for this entry; the hazard is common knowledge for the compound and is to be
+sourced). GHS classes were not compiled (no PubChem query run); the equipment and lines are to be
 closed, leak-tested and vented to destruction. Hot 45 wt-% hydrobromic acid at 121 C attacks most
 metals: glass-lined, tantalum, graphite or fluoropolymer-lined equipment. Methanol is flammable
 and toxic; concentrated sulfuric acid and hydrogen bromide are corrosive. No HAZOP, P&ID, relief
@@ -243,7 +255,7 @@ methanol 0.3 wt-% (D-005). 5. Reflux ratio 1.0, not drawn (D-007). 6. Dissolved 
 20 C solubility (D-007). 7. Stripper 3 wt-% boil-up and 99.9 % stripped (D-007). 8. Dryer: 98 to
 90 wt-%, water and 90 % of the ether absorbed, no bromomethane lost (D-008). 9. Compressor
 efficiency 0.75, discharge 400 kPa(a), condenser 40 C and 10 kPa drop (D-009). 10. Heat of solution
-of HBr -72.0 kJ/mol and acid cp 2.10 kJ/(kg K), as hydrogen-bromide-1 (D-006). 11. Utility levels
+of HBr -72.0 kJ/mol and acid cp 2.10 kJ/(kg K), as hydrogen-bromide-1 D-009 (SRC-8). 11. Utility levels
 and the 5 kW allowance (D-010). 12. Stream temperatures and pressures between units (flowsheet).
 
 ## Open items
@@ -262,3 +274,6 @@ and the 5 kW allowance (D-010). 12. Stream temperatures and pressures between un
   compressor discharge pressure is fixed (D-006).
 - I-09 Fate of the spent sulfuric acid and of the absorbed dimethyl ether (D-008).
 - I-10 Draw the reflux loop and the stripper return explicitly (D-007).
+- I-11 Ideal-gas against real-gas basis of the compressor power, outlet temperature and condenser
+  duty (script 8.344 kW, 432.0 K, 41.93 kW; DWSIM 8.196 kW, 433.0 K, 42.26 kW; D-006). Settle by
+  putting the Peng-Robinson departure functions into `scripts/balance.py`, then size on the result.

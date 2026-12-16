@@ -45,6 +45,10 @@ flows:
     source: "stream S10 (D-008)"
 
 emission_exclusions:
+  - id: effluent-bromomethane
+    method: effluent
+    reason: "the 0.01 kg/h (18 mg/kg) of bromomethane left in the stripped effluent S7 (calculated, D-007) goes to wastewater treatment as a technosphere flow; dissolved bromomethane strips to air from an aerated treatment plant, so some of it is an air emission of an ozone-depleting substance that is NOT estimated here and NOT claimed zero (DESIGN.md I-04)"
+    source: "D-007, I-04"
   - id: inert-vent
     method: non-routine
     reason: "no vent in the design case: all dry gas condenses and no inert enters (D-009); a real product condenser vents air in-leakage and nitrogen blanket gas carrying bromomethane, not estimated (DESIGN.md I-04); an ozone-depleting-substance loss, NOT claimed zero"
@@ -72,7 +76,7 @@ dataset:
   geography: {description: "One concept design for a generic, not chosen site; no regional background"}
   system_model: cutoff
   technology_level: current
-  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  classification: {isic: "2011", cpc: "34110"}   # ISIC Rev.4 2011 Manufacture of basic chemicals; CPC 2.1 34110 hydrocarbons and their halogenated derivatives, as allyl-chloride-1 (to verify against UNSD)
   modelling: {principle: attributional}
   review: unreviewed
   data_generator: "ChemE-as-Code process library, bromomethane-1 concept design (agent-generated from open sources and one encyclopedia article, unreviewed)"

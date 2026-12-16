@@ -4,7 +4,7 @@
   "cases": {
     "design": {
       "case": "design",
-      "run_at": "2026-12-16T17:29:22Z",
+      "run_at": "2026-12-16T18:27:02Z",
       "tool": "cheme-as-code 1.17.0",
       "simulator": {
         "name": "dwsim",
@@ -14,18 +14,17 @@
       "property_package": "Peng-Robinson (PR)",
       "model_fingerprint": "6c556544efb775da",
       "inputs": {
-        "commit": "5775b4c9a38064bc20d9b3438d7b682fd09dcca1",
+        "commit": "2d74167faf286cbaa04e55325139a68396c7ff08",
         "dirty": [
           "process/flowsheet.yaml",
           "process/materials.yaml",
-          "process/reactions.yaml",
           "process/simulation.yaml"
         ],
         "fingerprints": {
-          "process/flowsheet.yaml": "sha256:193f666e021627f15a7d2156c574ab7607af281676f3a4a8ff4bd8648db13688",
-          "process/materials.yaml": "sha256:0ea0d802d35677a2f9e1d36c046ebda457679e0fabf923e796bfdbe40e1903ea",
+          "process/flowsheet.yaml": "sha256:fc460f4c34977107ed715f696981539d040b2e057e1b34f9a2627da00cb3ce8a",
+          "process/materials.yaml": "sha256:6675f56946407926973c58f59a7c17fcf265aff9c012ea6e3e9c2b6b68037e8b",
           "process/reactions.yaml": "sha256:2c2ff46c17efc4d2c97310d431790493fb210bfdff9c7ea453ee72226196e004",
-          "process/simulation.yaml": "sha256:bbb92a4bf4e1b198aa6231281c7c06ccd0b4e1f87e8e20e565f86c2ff037a92f"
+          "process/simulation.yaml": "sha256:8dccf01ed458d79761a9c3c6035fd7acf1f1d41bd043a51bd0367742d68089d6"
         }
       },
       "converged": true,
@@ -177,8 +176,20 @@
       ],
       "findings": [
         {
+          "file": "process/simulation.yaml",
+          "line": 24,
+          "level": "info",
+          "rule": "cheme.process-sim-method-substituted",
+          "message": "property package 'Peng-Robinson (PR)' is neither recommended nor the table's substitute for a recommended model; accepted: The polar branch of the selection recommends UNIFAC with a Redlich-Kwong vapour (UNIFAC-RK), Lyngby-modified UNIFAC and Dortmund-modified UNIFAC; none is executable on this route. The simulated stream is a 99.97 mol-% single-component gas, for which the activity coefficients are unity, so a cubic equation of state is equivalent: Peng-Robinson is the executable substitute. Known weak spot (D-006, core ADR 0113): Peng-Robinson with the PSRK critical data gives a bromomethane vapour pressure 8.3 % above the correlation at 293 K (199.4 against 184.1 kPa; the article's value is 189.3 kPa, 5.3 % below PR) and 10 % above at 313 K (the product's bubble pressure 380.6 against 345.6 kPa), so the product condenser's margin over the bubble pressure is 2.5 % in this model against 13 % on the correlation. 390 and 400 kPa(a) are minimums (DESIGN.md D-009, I-08).",
+          "ids": [
+            "Peng-Robinson (PR)"
+          ],
+          "hint": "the substitution stays visible; review it with the property method",
+          "id": "process/simulation.yaml#process-sim-method-substituted:Peng-Robinson (PR)"
+        },
+        {
           "file": "process/flowsheet.yaml",
-          "line": 310,
+          "line": 311,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
           "message": "stream Q5 (design): duty simulated 8.19607 kW, assumed 8.344 kW",

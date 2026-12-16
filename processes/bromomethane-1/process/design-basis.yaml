@@ -28,7 +28,8 @@ products:
   - name: Liquid bromomethane
     terminal: MEBR
     purity: "99.99 wt-% bromomethane, 0.012 wt-% dimethyl ether dissolved (calculated, scripts/balance.py); water-free by the acid drying; the 98-99.9 % bromomethane of the examples of EP 0 446 537 A1 is without a drying stage"
-    delivery: {pressure: {value: 390, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}, battery_limit: pressure storage (bromomethane boils at 3.4 C, vapour pressure 184 kPa at 20 C, thermo; Ullmann 189.3 kPa)}
+    delivery: {pressure: {value: 390, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}, battery_limit: pressure storage (bromomethane boils at 3.4 C, thermo; Ullmann's Encyclopedia of Industrial Chemistry, Bromine Compounds, DOI 10.1002/14356007.a04_405, Sec. 1.4.6, p. 11: 3.56 C and a vapour pressure of 189.3 kPa at 20 C, against 184.1 kPa from thermo and 199.4 kPa from Peng-Robinson)}
+    note: "390 kPa(a) and the 400 kPa(a) compressor discharge are MINIMUMS: the product's bubble pressure at 313.15 K is 345.6 kPa(a) on the correlation and 380.6 kPa(a) on Peng-Robinson, which governs (core ADR 0113; DESIGN.md D-006, D-009, open item I-08)."
   - name: Aqueous effluent
     terminal: EFF
     items: "water with 0.2 wt-% HBr and 0.3 wt-% methanol, 18 mg/kg bromomethane (calculated), 376 K; to neutralisation and wastewater treatment outside the boundary (ASSUMED, D-005)"
@@ -46,5 +47,6 @@ site:
 assumptions:
   - "D-001 boundary: methanol, 48 wt-% hydrobromic acid and sulfuric acid at the fence to liquid bromomethane in pressure storage, the aqueous effluent and the spent acid; no acid generation, no storage or loading, no utility generation"
   - "D-005 the reactive still converts 98.5 mol-% of the methanol to bromomethane (0.5 % to dimethyl ether, 1.0 % lost as methanol in the aqueous distillate); the liquid-phase reaction is a specified split, no kinetics"
-  - "D-006 the balance is a specified-split model (scripts/balance.py); the acid enthalpy rests on an ASSUMED heat of solution; DWSIM simulates only the compressor K-301 and product condenser E-301, every aqueous or electrolyte unit is excluded"
+  - "D-006 the balance is a specified-split model (scripts/balance.py); the acid enthalpy rests on an ASSUMED heat of solution (hydrogen-bromide-1 D-009); DWSIM simulates only the compressor K-301 and product condenser E-301, every aqueous or electrolyte unit is excluded"
+  - "D-006 differences between the script and DWSIM (core ADR 0113), open as I-11: K-301 power 8.344 kW (script, sizing value) against 8.196 kW; outlet temperature 432.0 K against 433.0 K (DWSIM, sizing value); E-301 duty 41.93 kW against 42.26 kW (DWSIM, sizing value). Cause: ideal gas against Peng-Robinson real gas. Property-data difference of the bubble pressure: 345.6 against 380.6 kPa (I-08)"
   - "Construction, transport and end of life are outside the preliminary LCI (D-011)"
