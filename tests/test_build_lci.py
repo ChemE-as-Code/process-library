@@ -331,6 +331,25 @@ def test_a_second_atlas_producer_is_reported_not_chosen_silently(library: Path, 
     assert "fixture-ammonia" in warning and "fixture-electrolysis-b:" in warning
 
 
+def test_a_product_marked_not_a_producer_is_not_a_default_link(library: Path, tmp_path: Path) -> None:
+    # ADR 0068: a process that re-delivers the product (a terminal) declares atlas: false on it
+    source = library / "processes" / "fixture-electrolysis"
+    twin = library / "processes" / "fixture-electrolysis-b"
+    shutil.copytree(source, twin)
+    for rel in ("process.yaml", "lca/dataset.yaml"):
+        path = twin / rel
+        path.write_text(path.read_text().replace("id: fixture-electrolysis", "id: fixture-electrolysis-b"))
+    manifest = twin / "process.yaml"
+    manifest.write_text(manifest.read_text().replace("Fixture: water electrolysis", "Fixture: water electrolysis B", 1))
+    (twin / "lca" / "mappings.yaml").write_text(
+        "schema: cheme-as-code/lci-process-mappings/v1\nexchanges:\n"
+        '  "product:H2": {atlas: false, source: "test: the process re-delivers hydrogen it did not make"}\n'
+    )
+    report = _build(library, tmp_path / "out")
+    assert report.errors == [], report.errors
+    assert not [w for w in report.warnings if "several Atlas producers" in w]
+
+
 # --- cut-off criteria (docs/system-model.md section 4) -------------------------------
 # The fixture electrolysis has 750.6 kg of operation inputs in kg (feed and resource water) per
 # its basis, so 1 % is about 7.5 kg. The cut flows below are test data, not real inventories.
