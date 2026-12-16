@@ -300,7 +300,7 @@ at 300 kPa needs a pump, and a hot product needs a cooler, so the design basis s
 The flowsheet has a cooler and a pump behind each column (E406/P406 acetone, E405/P405
 phenol; streams S31-S34), outlet specs `given` from the design basis, cooler first so the pump
 sees a liquid. Products: S20 313.2 K / 300 kPa(a), S24 333.3 K / 300 kPa(a); the 0.1 K above the
-target is pump heat. Pump powers (1.3 and 2.8 kW) are inside the BREF power total (Q01-Q03).
+target is pump heat. Pump powers (Q22 1.3 kW, Q21 2.8 kW, calculated) are booked on the POWER terminal; they also lie inside the BREF power total (Q01-Q03), so the 4 kW is a negligible double count.
 Decision 2, the phenol cooler duty (4.7 MW, DWSIM). The column outlet S33 is the
 bubble-point stream of C403's bottoms (416 K, 30 kPa(a)) and is a vapour in the package, so
 the duty is latent plus sensible heat. Latent: 526.5 kJ/kg (`chemicals`, phenol at 416 K) x
