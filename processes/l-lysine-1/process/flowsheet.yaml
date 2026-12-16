@@ -1,0 +1,330 @@
+# Flowsheet of l-lysine-1: fed-batch fermentation of glucose with C. glutamicum (year-average
+# continuous equivalent), off-gas separation, acidification with sulfuric acid to the sulfate,
+# evaporation and spray granulation to a feed-grade product (DESIGN.md D-001). Schema
+# cheme/process/v1 (`cheme schema process-flowsheet`).
+# Where the values come from: the article gives titer, yield, productivity and the typical
+# lysine content of the granulate; everything else is ASSUMED (DESIGN.md). Feeds are sized by
+# design specifications (`specs:`), the reactor outlet by the selectivity of R1, separators by
+# `recovery` or the dryer model; `cheme process propagate --fill` writes the rest.
+schema: cheme/process/v1
+kind: flowsheet
+title: L-Lysine feed-grade granulate by fermentation (50 kt/a lysine, concept)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference: {state: ideal_gas, temperature: 298.15}
+cases:
+  - {id: design, description: "Design case: 6250 kg/h lysine in the granulate, strain of the article (120 g/L, 55 % yield)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}
+
+feeds:
+  - {id: SUG, title: "Glucose syrup 60 wt% (boundary feed; starch hydrolysate or sugar)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NH3, title: "Ammonia (nitrogen source and pH control)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Sterile air", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: WAT, title: "Process water (medium make-up, to the titer)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AMS, title: "Medium salts (lumped as ammonium sulfate)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ACID, title: "Sulfuric acid 100 % (to lysine sulfate)", category: raw_material, ports: [{id: out, direction: out}]}
+products:
+  - {id: PROD, title: "Feed-grade lysine sulfate granulate (55 wt% lysine)", category: product, ports: [{id: in, direction: in}]}
+  - {id: OFFGAS, title: "Fermenter off-gas (N2, O2, CO2; dry basis)", category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: EVAP, title: "Evaporator vapour (water; condensate to treatment)", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: DRYV, title: "Spray dryer exhaust water", category: off_gas, ports: [{id: in, direction: in}]}
+
+blocks:
+  - id: FER
+    title: Fermentation (medium make-up, fed-batch fermenters, off-gas separation)
+    class: ReactingChemicals
+    ports:
+      - {id: sug, direction: in}
+      - {id: nh3, direction: in}
+      - {id: air, direction: in}
+      - {id: wat, direction: in}
+      - {id: ams, direction: in}
+      - {id: offgas, direction: out}
+      - {id: broth, direction: out}
+  - id: DSP
+    title: Recovery (acidification, evaporation, spray granulation)
+    class: SeparatingByThermalProcess
+    ports:
+      - {id: broth, direction: in}
+      - {id: acid, direction: in}
+      - {id: evap, direction: out}
+      - {id: dryv, direction: out}
+      - {id: product, direction: out}
+
+steps:
+  - id: M1
+    block: FER
+    title: Fermenter feed (syrup, ammonia, water, salts, air)
+    class: Mixing
+    ports:
+      - {id: sug, direction: in, delegates: sug}
+      - {id: nh3, direction: in, delegates: nh3}
+      - {id: air, direction: in, delegates: air}
+      - {id: wat, direction: in, delegates: wat}
+      - {id: ams, direction: in, delegates: ams}
+      - {id: out, direction: out}
+  - id: R1
+    block: FER
+    title: Fermenters (C. glutamicum, aerobic fed-batch, stirred tanks)
+    class: ReactingChemicals
+    reactions: [LYSF, BIOF]
+    reactor: conversion
+    selectivity:
+      key: GLC
+      conversion: 1.0
+      products: {LYS: 0.6777878104, BIO: 0.2888487585}
+      provenance: assumed
+      source: "D-003, D-004: lysine 0.55 g/g glucose (article Sec. 3.2.12, p. 24, strain of 2011; unit of the % taken as g/g, ASSUMED); cell mass from the carbon left over; no residual sugar (ASSUMED)"
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: V1
+    block: FER
+    title: Gas-liquid separation (off-gas / broth)
+    class: SeparatingByPhaseSeparation
+    recovery:
+      outlets:
+        gas: {N2: 1.0, O2: 1.0, CO2: 1.0}
+      provenance: assumed
+      source: "D-008: all N2, O2 and CO2 leave with the off-gas, no dissolved CO2, water vapour in the off-gas neglected"
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: offgas}
+      - {id: liq, direction: out, delegates: broth}
+  - id: M2
+    block: DSP
+    title: Acid dosing to the broth
+    class: Mixing
+    ports:
+      - {id: broth, direction: in, delegates: broth}
+      - {id: acid, direction: in, delegates: acid}
+      - {id: out, direction: out}
+  - id: R2
+    block: DSP
+    title: Lysine sulfate formation
+    class: ReactingChemicals
+    reactions: [NEUT, AMSF]
+    reactor: conversion
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: E2
+    block: DSP
+    title: Evaporator (broth to 50 wt% water)
+    class: SeparatingByThermalProcess
+    dryer:
+      volatiles: [H2O]
+      residual_moisture: {value: 0.5, basis: mass_fraction, provenance: assumed, source: "D-007: concentrate at about 50 wt% solids before spray drying"}
+      temperature: 340
+      outlets: {product: product, vapour: vapour}
+    ports:
+      - {id: in, direction: in}
+      - {id: vapour, direction: out, delegates: evap}
+      - {id: product, direction: out}
+  - id: D2
+    block: DSP
+    title: Spray dryer and granulator
+    class: SeparatingByThermalProcess
+    dryer:
+      volatiles: [H2O]
+      residual_moisture: {value: 0.03, basis: mass_fraction, provenance: assumed, source: "D-007: 3 wt% moisture of the granulate, ASSUMED"}
+      temperature: 360
+      outlets: {product: product, vapour: vapour}
+    ports:
+      - {id: in, direction: in}
+      - {id: vapour, direction: out, delegates: dryv}
+      - {id: product, direction: out, delegates: product}
+
+streams:
+  - id: S1
+    title: Glucose syrup
+    from: SUG.out
+    to: M1.sug
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-002: boundary feed"}
+        temperature: {value: 323.15, provenance: assumed, source: "D-002"}
+        composition: {basis: mass_fraction, values: {GLC: 0.6, H2O: 0.4}, provenance: assumed, source: "D-002: 60 wt% glucose syrup for the fed-batch feed"}
+        flow: {value: 18939.8, provenance: calculated, source: 'cheme process propagate: spec rate (S16 t/a 90909)', fingerprint: 4f80c1dc64317453}
+  - id: S2
+    title: Ammonia
+    from: NH3.out
+    to: M1.nh3
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-002"}
+        temperature: {value: 303.15, provenance: assumed, source: "D-002"}
+        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-002: pure ammonia"}
+        flow: {value: 1533.51, provenance: calculated, source: 'cheme process propagate: spec nitrogen (S2 NH3 per S1 GLC (mole) 1.42748)', fingerprint: 4f80c1dc64317453}
+  - id: S3
+    title: Sterile air
+    from: AIR.out
+    to: M1.air
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-008"}
+        temperature: {value: 303.15, provenance: assumed, source: "D-008"}
+        composition: {basis: mole_fraction, values: {N2: 0.790524, O2: 0.209476}, provenance: given, source: "dry air, U.S. Standard Atmosphere 1976 (0.209476 O2)"}
+        flow: {value: 49317.4, provenance: calculated, source: 'cheme process propagate: spec air (S8 O2 mole fraction 0.17)', fingerprint: 4f80c1dc64317453}
+  - id: S4
+    title: Process water
+    from: WAT.out
+    to: M1.wat
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-002"}
+        temperature: {value: 303.15, provenance: assumed, source: "D-002"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-002"}
+        flow: {value: 34690.2, provenance: calculated, source: 'cheme process propagate: spec titer (S9 LYS mass fraction 0.11429)', fingerprint: 4f80c1dc64317453}
+  - id: S5
+    title: Medium salts
+    from: AMS.out
+    to: M1.ams
+    template: process
+    state:
+      design:
+        pressure: {value: 101.3, provenance: assumed, source: "D-006"}
+        temperature: {value: 303.15, provenance: assumed, source: "D-006"}
+        composition: {basis: mass_fraction, values: {AMS: 1.0}, provenance: assumed, source: "D-006"}
+        flow: {value: 2166.14, provenance: calculated, source: 'cheme process propagate: spec salts (S16 LYSS mass fraction 0.7345)', fingerprint: 4f80c1dc64317453}
+  - id: S6
+    title: Fermenter feed
+    from: M1.out
+    to: R1.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {GLC: 0.014929, H2O: 0.555278, NH3: 0.0213108, O2: 0.0847545, N2: 0.319848, CO2: 0.0, LYS: 0.0, BIO: 0.0, H2SO4: 0.0, LYSS: 0.0, AMS: 0.00387993}, provenance: calculated, source: 'cheme process propagate: mixer M1 from S1 S2 S3 S4 S5', fingerprint: 8e0a38284620a811}
+        flow: {value: 106647.0, provenance: calculated, source: 'cheme process propagate: mixer M1 from S1 S2 S3 S4 S5', fingerprint: 60e1407f8a922fae}
+  - id: S7
+    title: Fermenter outlet (gas and broth)
+    from: R1.out
+    to: V1.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {GLC: 0.0, H2O: 0.5813, NH3: 0.000203784, O2: 0.0681375, N2: 0.308958, CO2: 0.0237137, LYS: 0.00977417, BIO: 0.0041654, H2SO4: 0.0, LYSS: 0.0, AMS: 0.00374782}, provenance: calculated, source: 'cheme process propagate: reactor R1 from S6', fingerprint: bc46c50c0ae72c72}
+        flow: {value: 106647.0, provenance: calculated, source: 'cheme process propagate: reactor R1 from S6', fingerprint: fb9992d43d653e5a}
+  - id: S8
+    title: Off-gas
+    from: V1.gas
+    to: OFFGAS.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {GLC: 0.0, H2O: 0.0, NH3: 0.0, O2: 0.17, N2: 0.770836, CO2: 0.0591646, LYS: 0.0, BIO: 0.0, H2SO4: 0.0, LYSS: 0.0, AMS: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V1 from S7', fingerprint: 32d3c1e1941fa830}
+        flow: {value: 51960.4, provenance: calculated, source: 'cheme process propagate: separator V1 from S7', fingerprint: 32d3c1e1941fa830}
+  - id: S9
+    title: Broth
+    from: V1.liq
+    to: M2.broth
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {GLC: 0.0, H2O: 0.970141, NH3: 0.000340098, O2: 0.0, N2: 0.0, CO2: 0.0, LYS: 0.0163123, BIO: 0.0069517, H2SO4: 0.0, LYSS: 0.0, AMS: 0.0062548}, provenance: calculated, source: 'cheme process propagate: separator V1 from S7', fingerprint: 32d3c1e1941fa830}
+        flow: {value: 54686.6, provenance: calculated, source: 'cheme process propagate: separator V1 from S7', fingerprint: 32d3c1e1941fa830}
+  - id: S10
+    title: Sulfuric acid
+    from: ACID.out
+    to: M2.acid
+    template: process
+    state:
+      design:
+        pressure: {value: 300, provenance: assumed, source: "D-005"}
+        temperature: {value: 303.15, provenance: assumed, source: "D-005"}
+        composition: {basis: mass_fraction, values: {H2SO4: 1.0}, provenance: assumed, source: "D-005: taken as 100 % H2SO4"}
+        flow: {value: 2142.58, provenance: calculated, source: 'cheme process propagate: spec acid (S10 H2SO4 per S9 LYS (mole) 0.511)', fingerprint: 4f80c1dc64317453}
+  - id: S11
+    title: Acidified broth
+    from: M2.out
+    to: R2.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {GLC: 0.0, H2O: 0.962121, NH3: 0.000337287, O2: 0.0, N2: 0.0, CO2: 0.0, LYS: 0.0161775, BIO: 0.00689423, H2SO4: 0.00826665, LYSS: 0.0, AMS: 0.00620309}, provenance: calculated, source: 'cheme process propagate: mixer M2 from S9 S10', fingerprint: 031da06b6529f789}
+        flow: {value: 56829.2, provenance: calculated, source: 'cheme process propagate: mixer M2 from S9 S10', fingerprint: b174ab08f9e4d604}
+  - id: S12
+    title: Broth with lysine sulfate
+    from: R2.out
+    to: E2.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {GLC: 0.0, H2O: 0.978277, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, LYS: 0.0, BIO: 0.00701, H2SO4: 9.41194e-06, LYSS: 0.00822458, AMS: 0.00647873}, provenance: calculated, source: 'cheme process propagate: reactor R2 from S11', fingerprint: 3606e7918630b46f}
+        flow: {value: 56829.2, provenance: calculated, source: 'cheme process propagate: reactor R2 from S11', fingerprint: 2ebd3dca5b42c44d}
+  - id: S13
+    title: Evaporator vapour
+    from: E2.vapour
+    to: EVAP.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: dryer E2 from S12', fingerprint: 2beacc33e63181f1}
+        flow: {value: 34783.7, provenance: calculated, source: 'cheme process propagate: dryer E2 from S12', fingerprint: 2beacc33e63181f1}
+  - id: S14
+    title: Concentrate
+    from: E2.product
+    to: D2.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {GLC: 0.0, H2O: 0.915519, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, LYS: 0.0, BIO: 0.0272622, H2SO4: 3.66034e-05, LYSS: 0.0319857, AMS: 0.025196}, provenance: calculated, source: 'cheme process propagate: dryer E2 from S12', fingerprint: 2beacc33e63181f1}
+        flow: {value: 22045.5, provenance: calculated, source: 'cheme process propagate: dryer E2 from S12', fingerprint: 2beacc33e63181f1}
+  - id: S15
+    title: Dryer exhaust water
+    from: D2.vapour
+    to: DRYV.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: dryer D2 from S14', fingerprint: 594230979309d422}
+        flow: {value: 10681.8, provenance: calculated, source: 'cheme process propagate: dryer D2 from S14', fingerprint: 594230979309d422}
+  - id: S16
+    title: Feed-grade lysine sulfate granulate
+    from: D2.product
+    to: PROD.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {GLC: 0.0, H2O: 0.25103, NH3: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, LYS: 0.0, BIO: 0.241696, H2SO4: 0.000324511, LYSS: 0.283572, AMS: 0.223378}, provenance: calculated, source: 'cheme process propagate: dryer D2 from S14', fingerprint: 594230979309d422}
+        flow: {value: 11363.7, provenance: calculated, source: 'cheme process propagate: dryer D2 from S14', fingerprint: 594230979309d422}
+
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 18940}
+    target: {stream: S16, quantity: annual, hours: 8000, value: 90909, unit: t}
+    provenance: assumed
+    source: "D-002: 6250 kg/h lysine = 50 kt/a at 55 wt% lysine in the granulate = 90.9 kt/a granulate, 8000 h/a"
+  - id: titer
+    vary: {stream: S4, initial: 34600}
+    target: {stream: S9, component: LYS, quantity: fraction, basis: mass, value: 0.11429}
+    provenance: given
+    source: "Ullmann's Encyclopedia of Industrial Chemistry, Amino Acids, 1. Production, DOI 10.1002/14356007.a02_057.pub3, Sec. 3.2.12, p. 24: titer 120 g/L; at a broth density of 1050 kg/m3 (ASSUMED, D-003) 0.1143 kg lysine per kg broth"
+  - id: nitrogen
+    vary: {stream: S2, initial: 1535}
+    target: {stream: S2, component: NH3, quantity: ratio, per: {stream: S1, component: GLC}, basis: mole, value: 1.427479}
+    provenance: specified
+    source: "D-003: ammonia consumed by LYSF and BIOF at the selectivities of R1 (1.5 x 0.9037 + 0.6 x 0.0963 = 1.41335 kmol per kmol glucose) plus 1 % excess for pH control (ASSUMED), 1.427479"
+  - id: air
+    vary: {stream: S3, initial: 49300}
+    target: {stream: S8, component: O2, quantity: fraction, basis: mole, value: 0.17}
+    provenance: assumed
+    source: "D-008: 17 mol% O2 in the dry off-gas (about 20 % of the air oxygen used)"
+  - id: salts
+    vary: {stream: S5, initial: 2200}
+    target: {stream: S16, component: LYSS, quantity: fraction, basis: mass, value: 0.7345}
+    provenance: specified
+    source: "D-006: 55 wt% lysine (Ullmann's Encyclopedia of Industrial Chemistry, Amino Acids, 1. Production, DOI 10.1002/14356007.a02_057.pub3, Sec. 3.2.12, p. 24) = 0.55 x 390.452 / 292.38 = 0.7345 kg lysine sulfate per kg granulate"
+  - id: acid
+    vary: {stream: S10, initial: 2150}
+    target: {stream: S10, component: H2SO4, quantity: ratio, per: {stream: S9, component: LYS}, basis: mole, value: 0.511}
+    provenance: specified
+    source: "D-005: 0.5 mol H2SO4 per mol lysine (lysine sulfate 2:1) plus 0.0104 for the 1 % excess ammonia (ammonium sulfate) and 0.1 % excess acid, ASSUMED"

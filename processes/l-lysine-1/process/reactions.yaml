@@ -1,0 +1,43 @@
+# Reactions of l-lysine-1 (DESIGN.md D-003, D-004, D-005). Schema cheme/reactions/v1.
+# Conversion models, not kinetics. The two fermentation reactions are written per kmol of glucose;
+# their extents follow from the step's selectivity (kmol of product per kmol glucose converted):
+# lysine from the article's strain yield, cell mass from the carbon left over. Heats of reaction
+# are not given (no formation enthalpy for the cell mass lump; the fermenter's heat is estimated
+# from the oxygen uptake, D-009).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: LYSF
+    title: Lysine formation from glucose and ammonia (net, aerobic)
+    equation: C6H12O6 + 1.5 NH3 + 0.75 O2 -> 0.75 C6H14N2O2 + 1.5 CO2 + 3 H2O
+    stoichiometry: {GLC: -1, NH3: -1.5, O2: -0.75, LYS: 0.75, CO2: 1.5, H2O: 3}
+    phase: liquid
+    catalyst: "Corynebacterium glutamicum lysine producer (fed-batch, stirred tank)"
+    sources:
+      - "Stoichiometry is ours (balanced from the dossier's 4 C6H12O6 + 6 NH3 + 3 O2 -> 3 Lys + 6 CO2 + 12 H2O, 0.75 mol carbon yield); the article gives no equation. ASSUMED."
+      - "Ullmann's Encyclopedia of Industrial Chemistry, Amino Acids, 1. Production, DOI 10.1002/14356007.a02_057.pub3, Sec. 3.2.12, p. 24: lysine from sugar and ammonia with the TCA intermediate oxaloacetate via aspartate"
+  - id: BIOF
+    title: Cell mass growth on glucose and ammonia (net, aerobic)
+    equation: C6H12O6 + 0.6 NH3 + 2.85 O2 -> 3 CH1.8O0.5N0.2 + 3 CO2 + 4.2 H2O
+    stoichiometry: {GLC: -1, NH3: -0.6, O2: -2.85, BIO: 3, CO2: 3, H2O: 4.2}
+    phase: liquid
+    catalyst: "Corynebacterium glutamicum"
+    sources:
+      - "Ours: half of the glucose carbon to cell mass of formula CH1.8O0.5N0.2 (Roels 1983), the rest to CO2; the extent follows from the lysine yield (D-004). ASSUMED."
+  - id: NEUT
+    title: Lysine sulfate formation (acidification of the broth to the sulfate)
+    equation: 2 C6H14N2O2 + H2SO4 -> C12H30N4O8S
+    stoichiometry: {LYS: -2, H2SO4: -1, LYSS: 1}
+    phase: liquid
+    conversion: {key: LYS, value: 1.0, provenance: assumed, source: "D-005: all lysine taken as the 2:1 sulfate; the article names a feed-grade product that contains lysine sulfate, not its stoichiometry"}
+    catalyst: none
+    sources:
+      - "Ullmann's Encyclopedia of Industrial Chemistry, Amino Acids, 1. Production, DOI 10.1002/14356007.a02_057.pub3, Sec. 3.2.12, p. 24: feed-grade product containing lysine sulfate"
+  - id: AMSF
+    title: Ammonium sulfate formation from the excess ammonia
+    equation: 2 NH3 + H2SO4 -> (NH4)2SO4
+    stoichiometry: {NH3: -2, H2SO4: -1, AMS: 1}
+    phase: liquid
+    conversion: {key: NH3, value: 1.0, provenance: assumed, source: "D-005: the 1 % ammonia excess of the fermentation is neutralised by the acid"}
+    catalyst: none
+    sources: ["D-005 (ours)"]
