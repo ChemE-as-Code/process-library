@@ -98,7 +98,7 @@ def test_library_markets_load_without_problems() -> None:
         "market:polyvinyl-chloride:RER",
         "market:propylene:CN", "market:propylene:RER", "market:propylene:US", "market:sodium-carbonate:BW", "market:sodium-carbonate:CN",
         "market:sodium-carbonate:DE", "market:sodium-carbonate:GLO", "market:sodium-carbonate:KE", "market:sodium-carbonate:US",
-        "market:sulfuric-acid:CL", "market:sulfuric-acid:CN", "market:sulfuric-acid:JP", "market:sulfuric-acid:RER", "market:sulfuric-acid:US",
+        "market:sodium-methoxide:GLO", "market:sulfuric-acid:CL", "market:sulfuric-acid:CN", "market:sulfuric-acid:JP", "market:sulfuric-acid:RER", "market:sulfuric-acid:US",
         "market:titanium-dioxide:CN", "market:titanium-dioxide:GLO", "market:titanium-dioxide:IN", "market:titanium-dioxide:JP",
         "market:titanium-dioxide:US", "market:toluene:US", "market:water/demineralised:GLO", "market:wood-pulp:BR", "market:wood-pulp:CA", "market:wood-pulp:CL",
         "market:wood-pulp:CN", "market:wood-pulp:DE", "market:wood-pulp:FI", "market:wood-pulp:GLO", "market:wood-pulp:ID", "market:wood-pulp:IN",
