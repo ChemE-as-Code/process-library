@@ -55,17 +55,18 @@ in these files should be reproduced before it has been checked against its sourc
 |---|---|
 | P&IDs | ten A3 sheets, all generated from `scripts/draft_P-*.py`: medium preparation and sterilisation, process air, seed train, production fermenters, off-gas and harvest, filtration and acidification, extraction and evaporation, crystallisation and drying, solvent recovery, clean-in-place |
 | Lists | 122 equipment items, 320 lines, 80 instruments, 32 control loops (`control/loops.yaml`), 122 draft datasheets |
-| Layout | site plan, steel structures, zones and placements; the model routes every line (12 094 m of pipe) and takes off 664 t of steel, 1966 m² of grating and 472 m³ of concrete (`estimate/mto.md`) |
+| Layout | site plan, steel structures, zones and placements; the model routes every line (11 678 m of pipe) and takes off 664 t of steel, 1966 m² of grating and 472 m³ of concrete (`estimate/mto.md`) |
+| Dynamics | a model of the fed-batch fermentation in time (`process/workers/`, D-059), and the same model as an FMI 2.0 FMU: five states, published kinetics except one rate fitted to this design's titre. It reproduces the design's biomass to 0.2 % and says its titre needs a strain 2.85 times as productive as the published laboratory one |
 | Safety | HAZOP H-01: 22 nodes, 91 scenarios, 45 candidate safeguards, 67 actions — all proposed, none rated |
 | Reviews | `reviews/2026-12-16-design.md`, `-layout.md`, `-hazop.md`: 34 findings, 30 of them open, three critical. All three are `reviewer_kind: self` and so carry no gate; the basic stage is not signed off |
 | Not here | the cause-and-effect matrix and the operating sequences (deliberately left for the team), a capital estimate (`estimate/rates.yaml` holds example rates only) and an LCA |
 
 ## Files
 
-`process.yaml` the Atlas manifest; `DESIGN.md` the decisions D-001 to D-058, the limits L-1 to
+`process.yaml` the Atlas manifest; `DESIGN.md` the decisions D-001 to D-059, the limits L-1 to
 L-19, the sources and the open items OI-1 onwards; `PROGRESS.md` what was done when;
-`process/` design basis, materials, reactions, recipe, flowsheet, narrative and the generated BFD
-and PFD; `pid/` the ten P&IDs; `equipment/`, `piping/`, `control/` the lists; `layout/` the 3D
+`process/` design basis, materials, reactions, recipe, flowsheet, narrative, the generated BFD
+and PFD, and `workers/` the dynamic model; `pid/` the ten P&IDs; `equipment/`, `piping/`, `control/` the lists; `layout/` the 3D
 model and its inputs; `estimate/` the take-off; `safety/` the HAZOP and the risk matrix;
 `reviews/` the review records; `checks/` the gates; `scripts/` the sheet generators.
 
@@ -74,6 +75,7 @@ cheme validate                       # sheets, lists and the cross-checks
 cheme process propagate --check      # the balances
 cheme process streams --md           # the stream table
 cheme process fermenter              # oxygen uptake, kLa, air, power and heat of one batch
+cheme run process/workers/penicillin_fermenter.py   # the same batch in time, against the design
 cheme process recipe                 # the batch cycle against the capacity
 cheme layout build --check           # the 3D model, clashes, headroom and access
 cheme safety hazop report H-01       # the study as a report

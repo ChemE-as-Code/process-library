@@ -119,6 +119,68 @@ the aftercooler rejects it to cooling water before the air reaches the vessel. T
 compressors are drawn as their own step K201 with their own aftercooler E202, and not left inside
 the fermenter's power as an earlier draft had them.
 
+**D-059 A dynamic model of the batch, in Python and as an FMU.** The four net conversions of
+D-005 give the right quantities per batch and no time in them (L-4), so the oxygen uptake, the
+metabolic heat and the chilled-water duty are averages over 230 h. The chiller, the air plant and
+the fermenter coil are sized by the peak, which no file of this design contained.
+`process/workers/penicillin_fermenter.py` integrates the batch: five states (biomass, carbon
+source in glucose equivalents, penicillin, dissolved oxygen, volume), the structure Bajpai and
+Reuss published in 1980 (SRC-16) — Contois growth, substrate-inhibited production, the
+Herbert–Pirt substrate split, first-order hydrolysis of the penicillin formed — written here from
+that structure, not copied. `process/workers/fermenter_fmu.py` is the same model as an FMI 2.0
+co-simulation slave, built by `scripts/build_fmu.py`; the FMU itself is a build artefact and is
+not committed (it carries a platform binary nobody can review, and PythonFMU builds `win64` and
+`linux64` only, so the one built on this machine does not run on it).
+
+**Where the numbers come from, and the one that is fitted.** Seven parameters are published
+values of the same model (SRC-17: μ_x 0.11 1/h, the Contois constant 0.006 kg/kg, K_p, K_i, the
+hydrolysis constant 0.01 1/h, Y_x/s 0.47 kg/kg and the maintenance coefficient 0.029 kg/(kg·h)).
+Five are ASSUMED here with their reason in the file (the oxygen half-saturation, Y_p/s, Y_p/o,
+kLa, the feed policy). **One is calibrated to this design: μ_p = 0.01442 1/h**, the value that
+ends the batch at the design's 32 kg/m³.
+
+**What it says about the design.** Run twice, which is the whole point of having it:
+
+| | published μ_p (0.00506) | fitted μ_p (0.01442) | design (D-005, `cheme process fermenter`) |
+|---|---|---|---|
+| titre | 13.4 kg/m³, 3253 kg | **32.0 kg/m³, 7760 kg** | 32 kg/m³, 7760 kg |
+| dry cells at harvest | **42.8 kg/m³, 10 380 kg** | 35.0 kg/m³, 8479 kg | 45 kg/m³, 10 402 kg |
+| carbon source fed | 75 260 kg | 75 260 kg | 75 260 kg |
+| oxygen taken up | 63 460 kg | 63 264 kg | 54 097 kg |
+| oxygen uptake rate, peak / mean | 49.3 / 42.4 | 49.2 / 42.3 mol/(m³·h) | 43.9 / 33.8 |
+| metabolic heat per batch | 912 GJ | 909 GJ | 778 GJ |
+
+With the **published** parameters and this design's own carbon, the model reproduces the design's
+biomass to 0.2 % — 10 380 kg against 10 402 — and reaches 42 % of its titre. Nothing was fitted to
+get that; the growth side of the design and the published model agree. The titre does not: the
+design's 32 kg/m³ needs a specific productivity **2.85 times** the published laboratory one, which
+is the single number this whole model exists to expose. Whether the industrial strains behind
+SRC-1 and SRC-2 are that productive is not published, and it is the first thing a trial would
+measure. Fitting μ_p to the titre then buys the penicillin with biomass, 22 % of it, because the
+carbon is fixed: the same 75 260 kg makes the design's cells or its penicillin, not both, at
+published yields.
+
+The oxygen is 17 % above the design's in both runs, and so is the metabolic heat, because both
+follow the maintenance term — whose published coefficient the
+design's own substrate split independently supports (0.034 against 0.029 kg/(kg·h)). That
+agreement is what the 17 % costs; one of the two oxygen figures is wrong and the model says the
+design's is the low one.
+
+**The peak-to-mean ratio, 1.16, is the number the steady model could not give**, and it is the
+reassuring one: a vessel's oxygen demand is nearly flat once the biomass is grown, so sizing the
+chiller and the air plant on a batch average is not the error it might have been — for one
+vessel. Nine vessels staggered at 30.2 h is a different question (OI-33). Dissolved oxygen stays
+above 72 % of saturation throughout at the declared kLa of 350 1/h, consistent with the 112 1/h
+the fermenter check requires.
+
+**What it is not.** No morphology, no pH or temperature dynamics, no viscosity effect on kLa, no
+contamination or strain degeneration, no oil hydrolysis: the oil's carbon enters as a glucose
+equivalent in the same feed, which is why the effective feed is 1038 kg/m³ and not the 615 kg/m³
+of a 50 wt% syrup. Nothing here is measured on this plant, no value in `process/flowsheet.yaml`
+comes from it, and `cheme maturity` is unchanged by it: it is a representation of the design's own
+quantities in time, which is worth exactly as much as the structure and the eight sourced numbers
+behind it. It does not close L-4.
+
 ---
 
 ## 3. Recovery
@@ -836,6 +898,22 @@ and it has not been fully reconstructed. What follows separates what is verified
 - **SRC-7** — WO 2007/063107: the potassium donor, its mol-equivalents and the crystallisation
   yield band. **SRC-8** — US 3,502,655: potassium acetate in methanol, the classic salt route.
   Patent numbers are self-identifying; the readings taken from them are in `process/flowsheet.yaml`.
+- **SRC-16** — Bajpai, R. K.; Reuss, M. (1980), "A mechanistic model for penicillin production",
+  *J. Chem. Technol. Biotechnol.* **30**, 332, doi:10.1002/jctb.503300140. The **structure** of the
+  dynamic model of D-059 — Contois growth limited by the carbon source and by oxygen,
+  substrate-inhibited penicillin formation, the Herbert–Pirt split of the substrate over growth,
+  product and maintenance, first-order hydrolysis — and nothing else: the equations in
+  `process/workers/penicillin_fermenter.py` are written here from that structure. The paper itself
+  was not read for this design (its abstract and several reproductions of it were); the end page is
+  not recorded.
+- **SRC-17** — Rodrigues, J. A. D.; Zaiat, M.; Maciel Filho, R. (1999), "State estimation and
+  parameter identification in a fed-batch penicillin production process", *Braz. J. Chem. Eng.*
+  **16**(1), doi:10.1590/S0104-66321999000100005 (open access). The **parameter values** of D-059
+  taken from its Table 1 and nomenclature. Two cautions, both recorded at the parameter in the
+  model file: its inhibition constant is printed with the unit g²/L², which cannot be right in the
+  denominator it appears in, and its product yield of 1.20 g/g is not a mass yield of penicillin
+  on glucose (the paper carries penicillin in International Units), so D-059 does not use it. Its
+  equations are images in the HTML version and were not read; only the tabulated values were.
 
 ### Cited but not re-verified
 
@@ -1091,3 +1169,21 @@ with the source recorded.
   decision a YAML file cites, because the rule looks for a `## D-xxx` heading and this document
   writes its decisions as bold run-in headings. Either the document adopts the tool's heading or
   the rule learns this form; today no decision citation in any list file resolves.
+- **OI-33 (before the basic-stage sign-off): run the nine fermenters together, not one of them.**
+  D-059 models one vessel and finds its oxygen demand nearly flat (peak over mean 1.16), which is
+  why a batch average sizes it. The plant is nine vessels inoculated 30.2 h apart
+  (`process/recipe.yaml`), and the chiller, the air compressors and the clean-steam header see
+  their sum: nine flat profiles out of phase stay flat only if each really is flat and the
+  turnarounds — the sterilisation-in-place steam peak, the harvest, the CIP — do not fall
+  together. The design's utility sizes (13 456 kW of chilled water, 4046 kW of air compression)
+  are averages over that sum, and nothing has checked the envelope. The FMU of D-059 exists for
+  this: nine instances and the utility systems in one co-simulation (core#553 keeps the tooling
+  side of the same question). Until it is run, every utility size in this design is a mean, and
+  the fermenter's own 1.16 says nothing about the plant's.
+- **OI-34: the dynamic model cannot fill a stream.** `process/simulation.yaml` can only name a
+  simulator core registers a backend for (dwsim, idaes, qsdsan, aspen-plus), so the model of D-059
+  runs beside the flowsheet and not into it: its results are not `calculated` values, they carry no
+  provenance in `process/flowsheet.yaml`, and `cheme maturity` neither sees nor credits them.
+  core#552 asks for an adapter that accepts a project-defined dynamic model of this kind through
+  the `worker:` configuration that already exists. Until then the model is read by people, which is
+  also why its disagreements with D-005 are written out in D-059 rather than left in a run record.

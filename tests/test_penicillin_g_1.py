@@ -148,6 +148,42 @@ def test_the_hazop_is_proposed_throughout_and_unrated():
     assert not [e for e in entries if "band" in e], "an agent never writes a risk band"
 
 
+def test_the_dynamic_model_says_what_the_entry_says_it_says():
+    """D-059's three claims, run rather than quoted: the fitted rate reaches the design's titre,
+    the published rate reproduces the design's biomass and 42 % of its titre, and one vessel's
+    oxygen demand is nearly flat. The module is standard library only, so this stays fast and
+    needs no core; 230 h at a 0.002 h step is about 2 s per run."""
+    import importlib.util
+    import sys
+
+    spec = importlib.util.spec_from_file_location(
+        "penicillin_fermenter", PROCESS / "process" / "workers" / "penicillin_fermenter.py"
+    )
+    assert spec and spec.loader
+    model = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = model  # dataclasses resolve their field types through sys.modules
+    spec.loader.exec_module(model)
+
+    fitted = model.summary(model.simulate(model.Batch()))
+    assert fitted["penicillin_kg_m3"] == pytest.approx(32.0, abs=0.05)
+    assert fitted["penicillin_kg"] == pytest.approx(7760, rel=0.002)  # the design's batch
+    assert fitted["substrate_fed_kg"] == pytest.approx(75260, rel=0.002)
+    # Nearly flat: the number that justifies sizing one vessel's services on a batch average
+    assert fitted["our_peak_over_mean"] == pytest.approx(1.16, abs=0.02)
+    assert fitted["dissolved_oxygen_min_percent"] > 70.0
+
+    published = model.Batch(
+        kinetics=model.Kinetics(**{**model.Kinetics().__dict__, "mu_p": 0.00506})
+    )
+    plain = model.summary(model.simulate(published))
+    # The growth side agrees with the published model to better than 1 %; the titre does not.
+    assert plain["biomass_kg"] == pytest.approx(10402, rel=0.01)
+    assert plain["penicillin_kg_m3"] / 32.0 == pytest.approx(0.42, abs=0.02)
+    assert model.Kinetics().mu_p / 0.00506 == pytest.approx(2.85, abs=0.02)
+    readme = _text("README.md")
+    assert "2.85 times as productive" in readme
+
+
 def test_the_stage_is_not_signed_off_and_the_reviews_are_the_author_s_own():
     assert not (PROCESS / "checks" / "status.json").exists(), "no stage is signed off"
     records = sorted((PROCESS / "reviews").glob("*-*.md"))
