@@ -186,7 +186,7 @@ Decision: duties are a lumped estimate in scripts/eg_balance.py, all ASSUMED (ga
   **54.9 MW = 3.95 GJ/t MEG (1.10 kWh/kg)**, 2.4 times the first estimate (22.5 MW,
   1.62 GJ/t).
 - Evaporator economy 3.2 (four effects) with the hydration heat (23.4 MW) credited; reflux
-  ratios 0.3 (drying), 1.2 (MEG: QUESTIONED, below the UNIQUAC minimum of 1.88, see D-013), 2.0 (DEG, TEG); latent heats MEG 52, DEG 57, TEG 61 kJ/mol. Power 6.76 MW = 0.135 kWh/kg MEG: recycle
+  ratios 0.3 (drying), 1.2 (MEG: ASSUMED; 1.7 times the DWSIM NRTL minimum and about 5 times a vapour-pressure estimate of the minimum, see D-013), 2.0 (DEG, TEG); latent heats MEG 52, DEG 57, TEG 61 kJ/mol. Power 6.76 MW = 0.135 kWh/kg MEG: recycle
 compressor 4.36 MW (1950 -> 2200 kPa(a), isentropic 0.75), lean absorbent pump 1.0 MW, glycol
 feed pump 0.4 MW, auxiliaries 20 kWh/t MEG. Cooling water 170.9 MW = 3.42 kWh/kg MEG (the last
 evaporator effect and the lean absorbent cooler dominate; the last-effect vapour is not used as
@@ -295,24 +295,33 @@ reproducibility without a licence (ADR 0113); there is no Aspen cross-check of t
   balance there is no such residue).
 - **Why NRTL** (thermodynamic-model-selection): polar non-electrolyte, no association, no
   liquid-liquid split, vapour-liquid units at 0.1-0.25 bar(a) with interaction parameters
-  assumed available -> activity-coefficient model with ideal vapour. Not checked: which binary
-  pairs (water, MEG, DEG, TEG, TTEG) DWSIM's NRTL set fills (a missing pair is ideal); core's
-  NRTL benchmark covers ethanol-water only (`sim-method-unbenchmarked`).
-- **Package sensitivity, read before using any stage count or reflux**: the column results are
-  strongly package-dependent. With UNIQUAC (DWSIM's set) the MEG column's minimum reflux ratio is
-  1.88 against 0.69 for NRTL. The assumed reflux of 1.2 (D-008, now questioned) is therefore
-  *unachievable* under UNIQUAC, not merely cheaper, and the NRTL reboiler duty of C-601 (26.7 MW)
-  cannot be reached in that case. Run at 1.3 x 1.88 = 2.44 (UNIQUAC, same keys and pressures):
-  C-601 reboiler **42.6 MW**, condenser 43.5 MW, 61 stages (NRTL at 1.2: 26.7 / 27.6 MW, 26.5
-  stages); C-501 reboiler 10.6 MW (NRTL 9.0 MW, reflux 0.3, 10.9 stages). C-602 did not converge
-  under UNIQUAC at reflux 2.44 or 4 to 6, so it has no UNIQUAC value (NRTL 2.0 MW kept). **Plant
-  MP steam import with these values: 75.0 MW (5.4 GJ/t MEG) instead of the published 57.5 MW**
-  (4.56 evaporator top-up + 15.23 E-401 hand + 10.56 + 42.60 + 1.98 + 0.06). The published
-  inventory (lca/) keeps the NRTL value at reflux 1.2; per ADR 0113 equipment is to be sized
-  against the more demanding result (process/design-basis.yaml), and the owner decides whether the
-  inventory moves. Stage counts and reflux feasibility are **not design data**; the NRTL duties
-  are the plant's current calculated, unreviewed values (they are what lca/ publishes), exposed
-  to the factor of 1.3 above.
+  assumed available -> activity-coefficient model with ideal vapour. Binary parameters (checked
+  2026-12-16 in the ChemSep tables of thermo 0.6.1, the database DWSIM's own sets derive from;
+  DWSIM's embedded copy was not opened): for both NRTL and UNIQUAC only water/DEG is sourced;
+  **water/MEG, water/TEG, MEG/DEG, MEG/TEG and DEG/TEG are missing, so zero is used** (for NRTL
+  zero means an ideal solution; for UNIQUAC it leaves the size/shape term only). Core's NRTL
+  benchmark covers ethanol-water only (`sim-method-unbenchmarked`).
+- **Package sensitivity and the UNIQUAC run, read before using any stage count or reflux**: the
+  minimum reflux of C-601 is 0.69 in DWSIM with NRTL and 1.88 with UNIQUAC. Tested 2026-12-16,
+  the 1.88 is **not a second opinion**: the governing MEG/DEG pair has no fitted parameter in
+  either model (see above), a homologous, near-ideal pair, so the two answers differ by how
+  DWSIM treats a missing pair, not by two fits of data. Against vapour pressures (thermo/chemicals
+  correlations; MEG gives 9.6 kPa at 405 K, matching the 10 kPa condenser state): the ratio
+  MEG/DEG is 6.1 at 405 K, 5.2 at 430 K and 4.5 at 457 K. An Underwood estimate with these
+  ratios, Raoult's law and a saturated liquid feed gives a minimum reflux of **0.20-0.29**.
+  The Fenske minimum stages of the DWSIM runs imply geometric-mean relative volatilities of about
+  2.5 (NRTL) and 1.6 (UNIQUAC) against 4.5-6.1 from the vapour pressures. The evidence therefore
+  favours the low value; the reflux of 1.2 (D-008) is conservative (1.7 times the NRTL minimum,
+  about 5 times the vapour-pressure estimate), not infeasible. Why DWSIM's NRTL is above the
+  ideal estimate (0.69 against 0.2-0.3) was not found (not the parameters, which are zero in
+  both; possibly DWSIM's pure-component vapour pressures or the shortcut's evaluation
+  temperature). The earlier UNIQUAC figures (C-601 42.6 MW at reflux 2.44, plant steam 75.0 MW)
+  are withdrawn as an exposure; they are only the result of an unparameterised model. C-602
+  did not converge under UNIQUAC. The published column duties rest on the ASSUMED refluxes, not on
+  the package: C-601's 26.7 MW is (1 + 1.2) times its distillate; the property data point to a
+  lower requirement, not a higher one. Stage counts (26.5, 31.4, 11.2) are Gilliland estimates
+  at the assumed refluxes and are not design data; the duties are the plant's current
+  calculated, unreviewed values (what lca/ publishes).
 - **Product states**: the columns deliver MEG at 404.9 K, 10 kPa(a) and DEG at 418.6 K, 3 kPa(a).
   The earlier hand streams (313 K, 300 kPa) had no cooler or pump behind them and 3.7 MW of
   cooling was unbooked. E-601, P-601, E-602, P-602 are now steps (streams S40-S43, energy Q25-Q28);
@@ -339,7 +348,7 @@ reproducibility without a licence (ADR 0113); there is no Aspen cross-check of t
 | C-501 reboiler | 7.60 MW | 8.96 MW | model choice (constant latent heat and assumed reflux against shortcut with NRTL enthalpies) | yes (C-501) | open, DWSIM kept as the demanding value |
 | C-601 reboiler / condenser | 25.57 / 25.57 MW | 26.71 / 27.55 MW | model choice | yes (C-601, largest steam user) | open |
 | C-602 reboiler / condenser | 1.86 / 1.86 MW | 1.98 / 2.09 MW | model choice | no (2 % of the steam) | recorded |
-| C-601 minimum reflux, NRTL / UNIQUAC | n/a | 0.69 / 1.88 | property data (binary parameters) | yes (stages and duty of C-601) | **open**: needs measured water-MEG-DEG VLE; at UNIQUAC's minimum the assumed reflux 1.2 is infeasible; C-601 reboiler 26.7 MW (NRTL, R 1.2) vs 42.6 MW (UNIQUAC, R 2.44); size against the more demanding result |
+| C-601 minimum reflux, NRTL / UNIQUAC | n/a | 0.69 / 1.88 (vapour-pressure estimate 0.20-0.29) | property data (missing MEG/DEG pair in both models; UNIQUAC not a second opinion) | yes (stages and duty of C-601) | **open, not an upward exposure**: the vapour-pressure check favours the low value, so reflux 1.2 and the duty 26.7 MW are conservative; a measured MEG/DEG VLE would fix it |
 | bottoms temperatures S29 / S33 / S35 | 433.2 / 443.2 / 463.2 K | 428.5 / 457.3 / 460.5 K | property data (vapour pressures, activity coefficients) | no | recorded |
 | product coolers E-601 / E-602 | 0 (not booked) | 3.44 / 0.29 MW | missing unit, not physics | yes (E-601 3.4 MW) | closed by the new steps |
 | MEG product flow | 50 000 kg/h | 49 999 kg/h | convention (keys fix the split) | no | closed |
@@ -349,7 +358,7 @@ reproducibility without a licence (ADR 0113); there is no Aspen cross-check of t
   property-data difference above only through the column duties; E-401, the evaporator and the
   TEG column are the hand estimate. The plant cannot be called final while the two open
   critical-unit differences stand.
-- **Known weak spots**: shortcut columns leave small mole sums off 1 (up to 2.5e-4; warnings
+- **Known weak spots**: shortcut columns leave small mole sums off 1 (up to 2.7e-4 (S35, DEG column bottoms); warnings
   `pydexpi_composition_fractions` in BFD/PFD); core does not verify NRTL's enthalpy reference
   (reactor energy closure unsupported, moot while R401 is excluded); stage counts are Gilliland
   estimates; column reflux ratios are D-008's assumptions.
