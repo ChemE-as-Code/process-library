@@ -481,7 +481,6 @@ steps:
       - {id: top, direction: out, delegates: hcl}
       - {id: bot, direction: out}
       - {id: rx, direction: in, kind: energy, delegates: stm1}
-      - {id: pw, direction: in, kind: energy, delegates: pw1}
       - {id: cw, direction: out, kind: energy, delegates: cw2}
   - id: C402
     block: PYR
@@ -498,8 +497,19 @@ steps:
       - {id: top, direction: out, delegates: vcm}
       - {id: bot, direction: out, delegates: rec}
       - {id: stm, direction: in, kind: energy, delegates: stm3}
-      - {id: pw, direction: in, kind: energy, delegates: pw2}
       - {id: cw, direction: out, kind: energy, delegates: cw3}
+  - id: RF401
+    block: PYR
+    title: Refrigeration compressor of the HCl column's condenser (241 K)
+    class: Compressing
+    ports:
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: PM401
+    block: PYR
+    title: EDC feed, reflux and transfer pumps of the cracking section
+    class: Pumping
+    ports:
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
   # ---------------------------------------------------------------- incineration and effluent (D-010)
   - id: M501
     block: VNT
@@ -572,7 +582,7 @@ streams:
         pressure: {value: 400, provenance: assumed, source: "D-003: let down from the pipeline"}
         phase: {value: vapor, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {C2H4: 0.9995, C2H6: 0.0005}, provenance: assumed, source: "D-003: ethylene-1's product, C2H4 >= 99.95 mol%, ethane the impurity"}
-        flow: {value: 8881.02, provenance: calculated, source: 'cheme process propagate: spec rate (0.394598 x S2)', fingerprint: 7a9e3868a68a31e2}
+        flow: {value: 8881.02, provenance: calculated, source: 'cheme process propagate: spec rate (0.394598 x S2)', fingerprint: 5388d20decddc445}
   - id: S2
     title: Chlorine
     from: CL2.out
@@ -584,7 +594,7 @@ streams:
         pressure: {value: 400, provenance: assumed, source: "D-003: chlor-alkali-1's product S42"}
         phase: {value: vapor, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {CL2: 0.9918815, O2: 0.0081185}, provenance: assumed, source: "D-003: chlor-alkali-1's dry chlorine product (S42), 0.81 wt% oxygen"}
-        flow: {value: 22506.5, provenance: calculated, source: 'cheme process propagate: spec rate (S40 VCM t/a 300000)', fingerprint: 7a9e3868a68a31e2}
+        flow: {value: 22506.5, provenance: calculated, source: 'cheme process propagate: spec rate (S40 VCM t/a 300000)', fingerprint: 5388d20decddc445}
   - id: S11
     title: Ethylene to oxychlorination
     from: ETH.oc
@@ -596,7 +606,7 @@ streams:
         pressure: {value: 800, provenance: assumed, source: "D-003: let down from the pipeline"}
         phase: {value: vapor, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {C2H4: 0.9995, C2H6: 0.0005}, provenance: assumed, source: "D-003: ethylene-1's product"}
-        flow: {value: 8624.65, provenance: calculated, source: 'cheme process propagate: spec oxy-ethylene (S14 C2H4 per S14 HCL (mole) 2.863)', fingerprint: 7a9e3868a68a31e2}
+        flow: {value: 8624.65, provenance: calculated, source: 'cheme process propagate: spec oxy-ethylene (S14 C2H4 per S14 HCL (mole) 2.863)', fingerprint: 5388d20decddc445}
   - id: S12
     title: Oxygen
     from: OXY.out
@@ -608,7 +618,7 @@ streams:
         pressure: {value: 800, provenance: assumed, source: "D-003: let down from asu-1's 31 bar(a)"}
         phase: {value: vapor, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {O2: 0.997115, AR: 0.002885}, provenance: assumed, source: "D-003: asu-1's GOX product, 99.71 mol% O2, the rest counted as argon"}
-        flow: {value: 4898.52, provenance: calculated, source: 'cheme process propagate: spec oxy-oxygen (S14 O2 mole fraction 0.0573)', fingerprint: 7a9e3868a68a31e2}
+        flow: {value: 4898.52, provenance: calculated, source: 'cheme process propagate: spec oxy-oxygen (S14 O2 mole fraction 0.0573)', fingerprint: 5388d20decddc445}
   - id: S23
     title: Caustic soda to the water neutraliser
     from: NAOH.r202
@@ -620,7 +630,7 @@ streams:
         pressure: {value: 400, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {NAOH: 0.5, H2O: 0.5}, provenance: assumed, source: "D-003: chlor-alkali-1's 50 wt% caustic soda"}
-        flow: {value: 511.917, provenance: calculated, source: 'cheme process propagate: spec caustic-oxy (S23 NAOH per S20 HCL (mole) 1.05)', fingerprint: 7a9e3868a68a31e2}
+        flow: {value: 511.917, provenance: calculated, source: 'cheme process propagate: spec caustic-oxy (S23 NAOH per S20 HCL (mole) 1.05)', fingerprint: 5388d20decddc445}
   - id: S44
     title: Natural gas to the cracking furnace
     from: NG.f401
@@ -644,7 +654,7 @@ streams:
         pressure: {value: 101.325, provenance: assumed, source: "D-008"}
         phase: {value: vapor, provenance: assumed, source: "D-008"}
         composition: {basis: mole_fraction, values: {N2: 0.78084, O2: 0.209476, AR: 0.00934, CO2: 0.000344}, provenance: given, source: "dry air (U.S. Standard Atmosphere 1976, as chemicals/chemicals.yaml), CO2 rounded to the rest"}
-        flow: {value: 53202.3, provenance: calculated, source: 'cheme process propagate: spec furnace-air (S46 O2 mole fraction 0.025)', fingerprint: 7a9e3868a68a31e2}
+        flow: {value: 53202.3, provenance: calculated, source: 'cheme process propagate: spec furnace-air (S46 O2 mole fraction 0.025)', fingerprint: 5388d20decddc445}
   - id: S51
     title: Natural gas, support fuel of the incinerator
     from: NG.x501
@@ -668,7 +678,7 @@ streams:
         pressure: {value: 101.325, provenance: assumed, source: "D-010"}
         phase: {value: vapor, provenance: assumed, source: "D-010"}
         composition: {basis: mole_fraction, values: {N2: 0.78084, O2: 0.209476, AR: 0.00934, CO2: 0.000344}, provenance: given, source: "dry air (U.S. Standard Atmosphere 1976, as chemicals/chemicals.yaml), CO2 rounded to the rest"}
-        flow: {value: 15146.7, provenance: calculated, source: 'cheme process propagate: spec incinerator-air (S53 O2 mole fraction 0.06)', fingerprint: 7a9e3868a68a31e2}
+        flow: {value: 15146.7, provenance: calculated, source: 'cheme process propagate: spec incinerator-air (S53 O2 mole fraction 0.06)', fingerprint: 5388d20decddc445}
   - id: S55
     title: Caustic soda to the flue-gas scrubber
     from: NAOH.r501
@@ -680,7 +690,7 @@ streams:
         pressure: {value: 400, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {NAOH: 0.5, H2O: 0.5}, provenance: assumed, source: "D-003: chlor-alkali-1's 50 wt% caustic soda"}
-        flow: {value: 1923.57, provenance: calculated, source: 'cheme process propagate: spec caustic-flue (S55 NAOH per S53 HCL (mole) 1.05)', fingerprint: 7a9e3868a68a31e2}
+        flow: {value: 1923.57, provenance: calculated, source: 'cheme process propagate: spec caustic-flue (S55 NAOH per S53 HCL (mole) 1.05)', fingerprint: 5388d20decddc445}
   # ---------------------------------------------------------------- direct chlorination
   - id: S3
     title: Direct chlorination product vapour
@@ -729,8 +739,8 @@ streams:
         temperature: {value: 246.5, provenance: assumed, source: "D-007: HCl at its saturation at 1200 kPa(a) (246.5 K, thermo 0.6.1)"}
         pressure: {value: 1200, provenance: assumed, source: "D-007"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
-        flow: {value: 22225.6, provenance: calculated, source: 'cheme process propagate: recycle C401 from S38 (tear, broyden)', fingerprint: 78bcc926c4213737}
-        composition: {basis: mole_fraction, values: {C2H4: 0.0, C2H6: 0.0, CL2: 0.0, HCL: 0.999902, O2: 0.0, AR: 0.0, N2: 0.0, CO2: 0.0, H2O: 0.0, CH4: 0.0, EDC: 0.0, VCM: 9.84987e-05, TCE: 0.0, ETCL: 0.0, CHLR: 0.0, CLP: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C401 from S38 (tear, broyden)', fingerprint: 78bcc926c4213737}
+        flow: {value: 22225.6, provenance: calculated, source: 'cheme process propagate: recycle C401 from S38 (tear, broyden)', fingerprint: 8ee607e35872751b}
+        composition: {basis: mole_fraction, values: {C2H4: 0.0, C2H6: 0.0, CL2: 0.0, HCL: 0.999902, O2: 0.0, AR: 0.0, N2: 0.0, CO2: 0.0, H2O: 0.0, CH4: 0.0, EDC: 0.0, VCM: 9.84987e-05, TCE: 0.0, ETCL: 0.0, CHLR: 0.0, CLP: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C401 from S38 (tear, broyden)', fingerprint: 8ee607e35872751b}
   - id: S13
     title: Compressed recycle gas
     from: K201.out
@@ -741,8 +751,8 @@ streams:
         temperature: {value: 313.88, provenance: assumed, source: "scripts/balance.py: K-201's discharge, isentropic efficiency 0.75 (D-008)"}
         pressure: {value: 800, provenance: assumed, source: "D-005"}
         phase: {value: vapor, provenance: assumed, source: "D-005"}
-        flow: {value: 54833.8, provenance: calculated, source: 'cheme process propagate: recycle K201 from S22 (tear, broyden)', fingerprint: 78bcc926c4213737}
-        composition: {basis: mole_fraction, values: {C2H4: 0.8, C2H6: 0.0220623, CL2: 0.0, HCL: 0.0, O2: 0.00653586, AR: 0.131373, N2: 0.0, CO2: 0.036409, H2O: 5.05289e-05, CH4: 0.0, EDC: 0.00338967, VCM: 0.0, TCE: 0.0, ETCL: 0.000179407, CHLR: 0.0, CLP: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K201 from S22 (tear, broyden)', fingerprint: 78bcc926c4213737}
+        flow: {value: 54833.8, provenance: calculated, source: 'cheme process propagate: recycle K201 from S22 (tear, broyden)', fingerprint: 8ee607e35872751b}
+        composition: {basis: mole_fraction, values: {C2H4: 0.8, C2H6: 0.0220623, CL2: 0.0, HCL: 0.0, O2: 0.00653586, AR: 0.131373, N2: 0.0, CO2: 0.036409, H2O: 5.05289e-05, CH4: 0.0, EDC: 0.00338967, VCM: 0.0, TCE: 0.0, ETCL: 0.000179407, CHLR: 0.0, CLP: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle K201 from S22 (tear, broyden)', fingerprint: 8ee607e35872751b}
   - id: S14
     title: Mixed oxychlorination feed
     from: M201.out
@@ -1031,8 +1041,8 @@ streams:
         temperature: {value: 423.15, provenance: assumed, source: "D-007: bottoms at 650 kPa(a)"}
         pressure: {value: 650, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 49402.6, provenance: calculated, source: 'cheme process propagate: recycle C402 from S39 (tear, broyden)', fingerprint: 78bcc926c4213737}
-        composition: {basis: mole_fraction, values: {C2H4: 0.0, C2H6: 0.0, CL2: 0.0, HCL: 0.0, O2: 0.0, AR: 0.0, N2: 0.0, CO2: 0.0, H2O: 8.88542e-06, CH4: 0.0, EDC: 0.992999, VCM: 0.00060071, TCE: 2.15379e-06, ETCL: 1.52357e-05, CHLR: 0.0, CLP: 0.00637433, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C402 from S39 (tear, broyden)', fingerprint: 78bcc926c4213737}
+        flow: {value: 49402.6, provenance: calculated, source: 'cheme process propagate: recycle C402 from S39 (tear, broyden)', fingerprint: 8ee607e35872751b}
+        composition: {basis: mole_fraction, values: {C2H4: 0.0, C2H6: 0.0, CL2: 0.0, HCL: 0.0, O2: 0.0, AR: 0.0, N2: 0.0, CO2: 0.0, H2O: 8.88542e-06, CH4: 0.0, EDC: 0.992999, VCM: 0.00060071, TCE: 2.15379e-06, ETCL: 1.52357e-05, CHLR: 0.0, CLP: 0.00637433, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C402 from S39 (tear, broyden)', fingerprint: 8ee607e35872751b}
   - id: S46
     title: Cracking furnace flue gas
     from: H401.out
@@ -1141,6 +1151,6 @@ streams:
   - {id: Q19, title: "Incinerator flue-gas quench and scrubber cooling", kind: energy, from: R501.cw, to: CW.r501, state: {design: {duty: {value: 5811.8, provenance: assumed, source: "scripts/balance.py: S53 and S55 to S56"}}}}
   - {id: P1, title: "Recycle-gas compressor K-201", kind: energy, from: POWER.k201, to: K201.pw, state: {design: {duty: {value: 1245.7, provenance: assumed, source: "scripts/balance.py"}}}}
   - {id: P2, title: "Refrigeration of the oxychlorination condensers (253 K)", kind: energy, from: POWER.v201, to: V201.pw, state: {design: {duty: {value: 1403.7, provenance: assumed, source: "scripts/balance.py"}}}}
-  - {id: P3, title: "Refrigeration of the HCl column's condenser (241 K)", kind: energy, from: POWER.c401, to: C401.pw, state: {design: {duty: {value: 1242.9, provenance: assumed, source: "scripts/balance.py"}}}}
-  - {id: P4, title: "Pumps (EDC feed to the cracker, reflux and transfer pumps)", kind: energy, from: POWER.pumps, to: C402.pw, state: {design: {duty: {value: 257.8, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: P3, title: "Refrigeration of the HCl column's condenser (241 K)", kind: energy, from: POWER.c401, to: RF401.pw, state: {design: {duty: {value: 1242.9, provenance: assumed, source: "scripts/balance.py"}}}}
+  - {id: P4, title: "Pumps (EDC feed to the cracker, reflux and transfer pumps)", kind: energy, from: POWER.pumps, to: PM401.pw, state: {design: {duty: {value: 257.8, provenance: assumed, source: "scripts/balance.py"}}}}
 layout: {bfd: {}, pfd: {}}

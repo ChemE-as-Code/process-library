@@ -1,10 +1,86 @@
-# Simulation specs. Schema: `cheme schema process-simulation`.
-# The flowsheet is NOT simulated: no benchmarked property package covers EO-water-glycol
-# liquids or the methane-ethylene-oxygen loop gas with EO (DESIGN.md D-007). This
-# file only records which reactor steps exchange no heat with a utility (D-008):
+# The DWSIM model of ethylene-glycol-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-013 in DESIGN.md. Scope: the drying, MEG and DEG columns with
+# their product coolers and pumps. The EO reaction loop with
+# its methane-ethylene-oxygen gas stays excluded and keeps the hand balance (D-007, D-013).
 schema: cheme/simulation/v1
 kind: simulation
+simulator: dwsim
+property_package: NRTL
+method_selection:
+  facts:
+    pressure_value: 2          # the highest pressure of the simulated units: the feed of the drying column S27 at 200 kPa(a)
+    pressure_unit: bar(a)
+    is_polar: true             # water, glycols and ethylene oxide are polar (hydroxyl and ether groups)
+    is_electrolyte: false      # no salts or ions in the glycol section
+    has_pseudocomponents: false  # pure compounds with CAS numbers (TTEG stands for the heavy glycols)
+    interaction_parameters_available: true   # uncertain: which of the pairs of H2O, EO, MEG, DEG, TEG, TTEG DWSIM's NRTL set covers is checked in D-013 against literature volatility, not from a table here
+    liquid_liquid_expected: false  # water and the glycols are miscible in all proportions; EO is miscible with water
+    vapor_association_expected: false  # no carboxylic acids or HF
+  substitution: >-
+    None needed for the simulated units: the drying, MEG and DEG columns and the product coolers
+    and pumps run at 0.1-3 bar(a), where the tree recommends NRTL with an ideal-gas vapour. The
+    units at 29-30 bar(a) (glycol feed heater and reactor) and the EO loop gas are excluded, so
+    that the tree's answer for them (a polar EOS) is not needed here (D-013).
+# Outside the model (their streams keep the hand-balance values of scripts/eg_balance.py, assumed):
+# - the glycol reactor feed mixer M401, heater E401 and reactor R401: DWSIM's heater duty implies a
+#   mean heat capacity of 4.9 kJ/(kg K), above the 4.1-4.3 expected, and was not settled (D-013);
+# - the whole EO section: reaction, absorption, stripping, recycle gas, CO2 removal (D-007, D-013);
+# - the four-effect evaporator EV501: three energy streams and a multi-effect vapour/liquid split
+#   that one flash cannot represent (D-013);
+# - the recycle water collection and bleed M501, SP501: the recycle S23 enters at pump pressure,
+#   the loop is open in the model (D-013);
+# - P600, the lumped auxiliary power step (no material stream, D-013);
+# - the TEG column C603: its shortcut leaves the 15 kg/h residue 0.5 % off a mole sum of 1 (D-013).
+exclude: [M101, E100, R101, E101, C201, C202, C203, M102, K101, SP101, SP102, C301, M103, M401, E401, R401, EV501, M501, SP501, C603, P600]
 specs:
-  # adiabatic pipe reactor: the hydration heat warms the effluent (423 -> ~478 K) and is used
-  # by the evaporators (credited in Q3, D-008)
+  # Excluded step whose energy mode core's balance still reads (as vcm-1 X501/R202): the adiabatic pipe
+  # reactor, whose hydration heat warms the effluent (423 -> ~478 K) and is used by the evaporators
+  # (credited in Q3, D-008). Without it `cheme assess lca --check` reports the boundary as incomplete
+  # (cheme.boundary-utility-unassigned). DWSIM does not run R401 (D-013).
   R401: {mode: adiabatic}
+  C501:
+    unit: shortcut_column
+    light_key: H2O
+    heavy_key: MEG
+    light_key_in_bottoms: 0.0013     # D-005: 0.037 wt% water in the crude glycols S29, as mole fraction
+    heavy_key_in_distillate: 0.00001 # ASSUMED, D-013: the overhead water S28 is MEG-free in the hand balance; 1e-5 keeps the recycle water collection (M501, hand balance) closed
+    reflux_ratio: 0.3                # ASSUMED, D-008 (the hand balance value; the shortcut minimum is 0.08, D-013)
+    condenser: total
+    condenser_pressure: {value: 20, provenance: assumed, source: "D-005: overhead S28 at 20 kPa(a)"}
+    reboiler_pressure: {value: 25, provenance: assumed, source: "D-005: bottoms S29 at 25 kPa(a)"}
+    outlets: {ovh: distillate, btm: bottoms}
+  C601:
+    unit: shortcut_column
+    light_key: MEG
+    heavy_key: DEG
+    light_key_in_bottoms: 0.0035     # D-005: 0.2 wt% MEG in the bottoms S33, as mole fraction
+    heavy_key_in_distillate: 0.00035 # D-002: 0.06 wt% DEG in the MEG product, as mole fraction
+    reflux_ratio: 1.2                # ASSUMED, D-008
+    condenser: total
+    condenser_pressure: {value: 10, provenance: assumed, source: "ASSUMED, D-013: vacuum column, bottoms S33 at 15 kPa(a)"}
+    reboiler_pressure: {value: 15, provenance: assumed, source: "D-005: bottoms S33 at 15 kPa(a)"}
+    outlets: {top: distillate, btm: bottoms}
+  C602:
+    unit: shortcut_column
+    light_key: DEG
+    heavy_key: TEG
+    light_key_in_bottoms: 0.0153     # D-005: 1.1 wt% DEG in the bottoms S35, as mole fraction
+    heavy_key_in_distillate: 0.0014  # D-005: DEG product 0.2 wt% TEG, as mole fraction
+    reflux_ratio: 2.0                # ASSUMED, D-008
+    condenser: total
+    condenser_pressure: {value: 3, provenance: assumed, source: "ASSUMED, D-013: vacuum column, bottoms S35 at 5 kPa(a)"}
+    reboiler_pressure: {value: 5, provenance: assumed, source: "D-005: bottoms S35 at 5 kPa(a)"}
+    outlets: {top: distillate, btm: bottoms}
+  # Product coolers and pumps (D-013): the vacuum columns deliver their products at condenser state.
+  E601:
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-004: product to storage at 313 K, as the earlier hand balance"}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "neglected"}
+  P601:
+    outlet_pressure: {value: 300, provenance: assumed, source: "D-004: storage feed pressure of the earlier hand balance"}
+    efficiency: {value: 0.7, provenance: assumed, source: "D-008: pump efficiency"}
+  E602:
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-004: product to storage at 313 K"}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "neglected"}
+  P602:
+    outlet_pressure: {value: 300, provenance: assumed, source: "D-004: storage feed pressure of the earlier hand balance"}
+    efficiency: {value: 0.7, provenance: assumed, source: "D-008: pump efficiency"}

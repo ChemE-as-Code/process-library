@@ -331,6 +331,102 @@ treatment. Open input: open prices of MPG, DPG and TPG.
 - `pg-specific-electricity`: 20.1 kWh/t, `no_open_reference` (SRC-4's 0.01 MMBtu/ton is a
   simulation's, about 3 kWh/t, and not a measured value).
 
+## D-013 DWSIM as primary simulator for the drying and glycol columns (2026-12-16)
+
+DWSIM is the primary simulator (core ADR 0110, 0113): the part of
+the flowsheet that DWSIM can represent now runs in it (`cheme process simulate`,
+process/simulation.yaml, run record process/simulation-run.json, DWSIM 9.0.5). The earlier
+statement of D-008 and L-2, that no benchmarked package covers the water-glycol liquids, still
+holds in this sense: **NRTL is not benchmarked here** (core's NRTL benchmark is ethanol and water
+only), so the run is a concept cross-check of the hand balance, not a validated model.
+
+- **Package: NRTL** with DWSIM's own interaction parameters and an ideal vapour, recorded with
+  `method_selection` facts (polar, no electrolyte, no pseudocomponents, parameters not checked,
+  no second liquid, no association, 33 bar(a) at the reactor feed). The selection recommends the
+  UNIFAC family, which the DWSIM route does not run; NRTL is the recorded substitution (as
+  oxo-butanols-1 and n-butyraldehyde-1). The ideal vapour is acceptable at the 3 to 40 kPa(a) of
+  the columns; the 3 MPa reactor is liquid only. PR was rejected: a cubic equation of state with
+  kij = 0 does not describe water with glycols.
+- **Simulated:** drying column C-201, MPG column C-301, DPG column C-302 (Fenske-Underwood-
+  Gilliland shortcut columns with the key splits and refluxes of D-005 and D-006, converged) and
+  the product coolers E-301, E-302. Feeds are the flowsheet's S9 (concentrate) values.
+- **Excluded (kept on `cheme process propagate` and scripts/balance.py):** the hydration section
+  M-101, P-101, E-101 and R-101 (DWSIM takes a conversion per reaction, not the flowsheet's
+  `selectivity:`, and the NRTL enthalpy reference is not verified for reactors, ADR 0113: the
+  adiabatic outlet of 490.6 K stays D-007's), the four-effect evaporator EV-201 (no multi-effect
+  model; a component separator would leave the 3 MPa, 490 K effluent unflashed), the water
+  collection M-201 and the bleed X-201 (so no tear: the recycle water S3 is not a loop inside the
+  simulated part), and C-303 with E-303 (TPG lumps tripropylene glycol and the heavier glycols, so
+  its cut is inside the lump and no property package represents it).
+- **Surrogate for TPG (kept, with a limit on its use).** DWSIM has no tripropylene glycol (CAS
+  24800-44-0). The lump TPG (tripropylene glycol and heavier glycols, D-004) stands in with
+  tetraethylene glycol (194.2 against 192.3 kg/kmol, normal boiling point 601 K against 535 K).
+  Dropping TPG from the simulated components was rejected: every glycol stream carries it
+  (0.2 mol% in S11, 3.8 mol% in S15, 97.5 mol% in S18) and the flowsheet's compositions and
+  properties are not changed to suit a model. Triethylene glycol (150.2 kg/kmol) was tried first
+  and rejected: DWSIM's shortcut column sent about 90 % of it overhead with the MPG. **The
+  surrogate's properties are not the lump's, so the simulated temperature of S18 (489 K against
+  the assumed 444 K) and every value that depends on TPG's volatility (S18's bubble point,
+  C-302's bottoms temperature) is an artefact of the surrogate and is not a result; do not read
+  it.** The duties it touches stay usable: heating S18's 57 kg/h by 45 K is about 2 kW of
+  C-302's 287 kW reboiler (calculated, 2.2 kJ/(kg K) assumed). Streams S14 to S17 (TPG at most
+  0.04 mol%) are not affected by the surrogate in a way that changes a number reported here.
+- **Differences against the hand balance (ADR 0113).** Specs are identical, so flows and
+  compositions agree (`--fill` wrote no stream value: all were already given, assumed or
+  calculated). The duties and temperatures differ. Unit "critical" means sized or costed from the
+  value; the duties of the three columns' reboilers and condensers and of E-301 are judged
+  critical (the exchangers and steam levels are sized from them), none is sized yet (no
+  datasheet beyond the README, no duty in the equipment list). Isolation by run and by identity:
+  the distillate flow and reflux ratio are the same in both models, so a condenser duty is
+  (R+1) x D x latent heat and a gap there is a latent-heat gap alone.
+
+  | unit | DWSIM | hand (script) | difference | class | basis |
+  |---|---|---|---|---|---|
+  | C-301 condenser Q7 | 4976 kW | 4395 kW | +13.2 % | property data | latent heat of the MPG distillate 68.1 against thermo's 60.1 kJ/mol at 396 K (identity, 131.6 kmol/h x 2) |
+  | C-301 reboiler Q6 | 4767 kW | 4207 kW | +13.3 % | property data | same gap; the reboiler less the condenser is 209 against 187 kW (feed and bottoms enthalpy, heats of mixing in NRTL, none in the script), 22 kW |
+  | C-201 reboiler Q4 / condenser Q5 | 2674 / 2047 kW | 2433 / 1918 kW | +9.9 / +6.7 % | property data | water-rich distillate: latent heat 45.4 against 42.5 kJ/mol; the rest is the sensible heat and mixing enthalpy of the feed |
+  | C-302 reboiler Q9 / condenser Q10 | 287 / 311 kW | 237 / 262 kW | +21 / +19 % | property data | DPG latent heat 75.1 against 63.2 kJ/mol (thermo's value for DPG rests on estimates) |
+  | E-301 Q8, E-302 Q11 | 792, 73 kW | 642, 53 kW | +23, +38 % | property data | liquid heat capacity and the condensing enthalpy of the distillate (same latent-heat gap) |
+
+  Run isolating C-301: with UNIQUAC in place of NRTL (same DWSIM pure-component data) the duties
+  are 4971 kW (condenser) and 4767 kW (reboiler), unchanged to 0.1 %, so the activity model and
+  its excess enthalpy are not the cause; the gap is DWSIM's pure-component latent heat against
+  thermo's. No **model-choice** difference exists in the duties: shortcut column against hand
+  split carries no duty difference here (D and R are specified in both); the shortcut's own
+  results (minimum reflux 0.59 for C-301 against the assumed 1.0, minimum stages 12.2, about 23
+  stages; C-201 minimum reflux 0.049 against 0.5; C-302 0.022) have no hand counterpart and are
+  new information, not differences. No **convention** difference. Which latent heat is right is
+  **open**: thermo's 60.1 kJ/mol is consistent with its own vapour-pressure correlation (a mean
+  slope of about 56 kJ/mol between 10 and 101 kPa), DWSIM's 68.1 is not checked against measured
+  data here, and no second simulator or measurement is available. Per ADR 0113 the reboilers and
+  condensers are to be sized against the more demanding result (DWSIM's, 13 to 21 % higher); the
+  design basis names the difference and both values. The script's duties stay in the flowsheet
+  (propagate and the LCA read them); at DWSIM's reboilers the steam is about 4.8 GJ/t against
+  4.47 (+0.85 MW), so the LCA's steam figure is the lower bound until the latent heats are
+  settled with measured data.
+- **Temperatures: the assumed values were off.** The flowsheet's distillate and bottoms
+  temperatures are ASSUMED values taken from the script's modified-UNIFAC bubble points; the
+  simulation predicts others: S14 396.3 K against 394.8, S17 411.5 against 405.9, S11 420.5
+  against 418.6 (1.5 to 6 K). The assumptions are therefore not confirmed by the simulation and
+  are left in place only because `simulate` never overwrites an assumed value. For S14 (99.7 mol%
+  MPG at 10 kPa) thermo's pure-MPG vapour pressure gives 397.6 K, so the script's value is 2.8 K
+  low (its water term, 0.25 mol% with a large activity coefficient) and DWSIM's 1.3 K low; which
+  of the two is nearer is not settled (property data, open, not critical: no equipment is sized
+  from a column temperature except the condenser and reboiler utility levels, which have 29 K of
+  margin, D-006).
+- **Known weak spots:** NRTL parameters of water with DPG and TPG (not checked against measured
+  VLE); the shortcut columns' mole fractions sum to 1 within 1e-3 only (warnings
+  `process-composition-sum`); the product pressures (S16, S19: 10 and 3 kPa(a) simulated, 300
+  assumed) because the product pumps are not drawn, their power is in P1; no ideal-gas
+  formation data of DPG and TPG, so no equilibrium or reaction-heat check against DWSIM
+  (`sim-formation-data`) is made.
+- **Flowsheet change:** the vacuum-system power P2 ended at C-301's `pw` port, a second energy
+  stream into a column reboiler that the translation refuses. It now ends at the block port
+  PUR.pw (info `process-refine-pending`); the value (125 kW) is unchanged.
+- Not a validated model: `validation.status` stays unreviewed. The next step is a rigorous
+  evaporator model (three-effect flash train) and a user-defined or UNIFAC-based water-glycol
+  check once core supports it.
+
 ## Method and dependency table
 
 | value | from | changes when |
@@ -338,6 +434,7 @@ treatment. Open input: open prices of MPG, DPG and TPG.
 | S1, S2 and every flow and composition but the feeds' | propagate: two specs, R101's selectivity, the separators, the splitter, tear S3 | reactions.yaml, R101's selectivity, the splits, the targets |
 | R101's selectivities | scripts/balance.py's model (printed as a cross-check) at the water ratio and r = 1.76 | the water ratio (update them together, D-004) |
 | Q1 to Q14, P1, P2, the temperatures of S3 to S5, S7 to S15, S17, S18, S20, S21 | scripts/balance.py | any stream (rerun the script after propagate, write its values, then propagate again) |
+| simulation-run.json | cheme process simulate --fill (C-201, C-301, C-302, E-301, E-302 on NRTL) | process/simulation.yaml, the flowsheet's S9 values |
 | LCA outputs | cheme assess lca --write | the flowsheet or lca.yaml |
 
 ## Core features used (core 1.13.0)
@@ -355,8 +452,9 @@ treatment. Open input: open prices of MPG, DPG and TPG.
   component splits, their duties from the script; core#400 asks for the condenser and reboiler
   duties of such splits and of evaporators (commented with this case: a multi-effect evaporator
   on a steam economy).
-- **L-2** No property package covers water and the glycols: the bubble points, latent and
-  sensible heats stay outside core in the script, on modified UNIFAC.
+- **L-2** No benchmarked property package covers water and the glycols: the bubble points, latent and
+  sensible heats stay in the script on modified UNIFAC; D-013 runs the columns in DWSIM on an
+  unbenchmarked NRTL as a cross-check only.
 - **L-3** The adiabatic outlet temperature of the conversion step R101 and of the mixers M101
   and M201 are not derived by propagate (core#399, open; commented with this case).
 - **L-4** reactor-hazards gives no MTT without heats of vaporization at the reactor's pressure
