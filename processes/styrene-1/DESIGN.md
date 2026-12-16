@@ -307,6 +307,11 @@ Decision: the design case is solved a second time in Aspen Plus V14 as a cross-c
 - `process/simulation.aspen-plus.yaml` writes the feeds, leaves out the steps DWSIM leaves out (the same `exclude:`, whose outlets are boundary feeds with the plant's values), and reads back every value the design case does not author. `cheme process crosscheck aspen-plus --record` writes `process/simulation-run.aspen-plus.json` and `.md` (493 values).
 - Result: converged, and close to DWSIM: flows and pressures agree, duties within 1.0 %, compositions within 0.0004. One listed difference: the flue gas S39 leaves the firebox at 2288 K in Aspen and 2303 K in DWSIM (0.7 %), from the ideal-gas heat capacities of the combustion products at that temperature.
 
+### D-016 Classification of the Aspen cross-check differences (2026-12-16)
+Decision: the one difference of the cross-check (D-015) is classified by its source (core ADR 0113). The share rule for small fractions lists nothing more here.
+- Primary simulator: DWSIM 9.0.5 fills the plant's values. It reruns without a licence, in CI and for any reader, and the plant's specs and decisions were written for it. This is a choice of reproducibility, not a claim that DWSIM is the more accurate of the two (ADR 0113).
+- Flue gas S39 leaving the firebox at 2302.8 K in DWSIM and 2287.6 K in Aspen (-15 K, 0.7 %). **Property data**: the ideal-gas heat capacities of the combustion products at 2300 K, beyond the range most correlations are fitted to. Not critical: the furnace duty agrees within 1 %, and the radiant section is not sized from the adiabatic temperature. DWSIM's value stands.
+
 ## Open inputs
 
 | id | what | why it matters |
