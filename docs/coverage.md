@@ -296,6 +296,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 185 | `ethylene-dichloride` | 1,2-Dichloroethane (ethylene dichloride, EDC), merchant plant | chlorinated-organics | n/a, to be sourced | low | - | vcm | 2 | ethylene-dichloride-1 (T2) |
 | 186 | `lubricant-base-oils` | Lubricant base oils (API Group II) | refining | n/a, to be sourced | medium | - | - | 2 | lube-base-oils-1 (T2) |
 | 187 | `penicillin-g` | Penicillin G (benzylpenicillin potassium by submerged fed-batch fermentation) | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | penicillin-g-1 (T2) |
+| 188 | `sodium-methoxide` | Sodium methoxide (30 wt% solution in methanol) | inorganic-chemicals | n/a, to be sourced | low | - | biodiesel, dimethylformamide, formic-acid, thiamine | 2 | sodium-methoxide-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
