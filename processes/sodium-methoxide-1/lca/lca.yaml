@@ -3,7 +3,7 @@
 # dataset.yaml, manifest.json); never edit those by hand.
 #
 # A gate-to-gate foreground inventory (DESIGN.md D-010): every exchange comes from the flowsheet
-# (process/flowsheet.yaml, design case; the methanol loop and the rectifier from the DWSIM run of
+# (process/flowsheet.yaml, case lci = the design case with the balance script's duties, D-009; the methanol loop and the rectifier from the DWSIM run of
 # process/simulation-run.json, the reaction column and the product cooler from scripts/balance.py).
 # Core's own study links no background: every feed, utility and treatment is `missing:` with the
 # activity it should connect to. The Atlas build links what the library holds through
@@ -20,7 +20,7 @@ goal: >-
   methanol/water part from a DWSIM run, no heat integration (D-004 to D-009).
 functional_unit: {product: NAOMEP, amount: 1, unit: kg, source: "1 kg of 30 wt% sodium methoxide solution in methanol at the plant gate, stream S9 (D-002)"}
 boundary: gate-to-gate   # the foreground only; the Atlas build links the backgrounds it can (D-010)
-case: design
+case: lci
 location: GLO   # generic site, country not chosen
 year: 2026
 technology: "Caustic soda (50 wt%) and methanol in a reaction column with the water stripped overhead by methanol vapour (about 1 atm), methanol/water rectifier (30 stages, reflux 1.3) with the dry methanol recycled, LP steam heating, cooling-water condensing; no heat integration"
@@ -31,7 +31,7 @@ flows:
   - {key: feed:MEOHF, missing: "no background in core's study; the Atlas build links methanol-1's product:MEOH (lca/mappings.yaml); connect to: methanol, Grade AA, per kg", source: "stream S2, fresh methanol (D-003)"}
   # ---- utilities
   - {key: feed:POWER, missing: "no background in core's study; the Atlas build links it as medium-voltage electricity through the shared lci/mappings.yaml; connect to: electricity, medium voltage, grid mix of the (undecided) site country, per kWh", source: "energy stream P1 (P-101), D-008"}
-  # Known bias: the steam inventory (Q1, Q2) is DWSIM's duty, about 8 % above the value from the tabulated methanol data (5.69 against 6.15 kWh/kg, DESIGN.md D-009).
+  # The steam (Q1, Q2) and cooling water (Q3, Q5) come from the `lci` case: the script's duties on the tabulated methanol data, not DWSIM's (5.68 against 6.15 kWh/kg steam, DESIGN.md D-009).
   - {key: feed:LPS, missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, LP 450 kPa(a), natural-gas-fired site boiler, per kWh of condensing heat", source: "energy streams Q1 (E-101) and Q2 (C-201 reboiler), D-008"}
   - {key: product:CW, missing: "no background in core's study; the Atlas build links it to the cooling-water utility per kWh removed through the shared lci/mappings.yaml; connect to: heat rejected to a recirculating cooling-water system (processes/utility-cooling-tower), per kWh", source: "energy streams Q3 (C-201 condenser), Q5 (E-201) and Q4 (E-102), D-008"}
   # ---- wastes and residues

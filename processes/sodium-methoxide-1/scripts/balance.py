@@ -320,6 +320,11 @@ def main() -> None:
         "S8": {"flow": PRODUCT, "temperature": T_PRODUCT_BOT, "pressure": P_RBOT, "composition": prod_comp},
         "S9": {"flow": PRODUCT, "temperature": T_PRODUCT, "pressure": 120.0, "composition": prod_comp},
         "Q4": {"duty": rs["q_e102"]},
+        # duties on the tabulated methanol data (D-009), for the LCI case; DWSIM's are higher
+        "Q1": {"duty": rs["q_all"]},
+        "Q2": {"duty": col["q_reb"]},
+        "Q3": {"duty": col["q_cond"]},
+        "Q5": {"duty": rs["q_e201"]},
     }
 
     print("Sodium methoxide plant, design case (D-004 to D-009)")
@@ -345,7 +350,8 @@ def main() -> None:
 
     out = os.environ.get("BALANCE_OUTPUT")
     if out:
-        cases = {"design": {k: v for k, v in q.items() if k in ("S1", "S2", "S7", "S8", "S9", "Q4")}}
+        cases = {"design": {k: v for k, v in q.items() if k in ("S1", "S2", "S7", "S8", "S9", "Q4")},
+                 "lci": {k: v for k, v in q.items() if k in ("S1", "S2", "S7", "S8", "S9", "Q4", "Q1", "Q2", "Q3", "Q5")}}
         # composition keys of the flowsheet are mass fractions
         Path(out).write_text(json.dumps({"contract": "balance-output/1", "script": "scripts/balance.py", "cases": cases}, indent=1), encoding="utf-8")
 

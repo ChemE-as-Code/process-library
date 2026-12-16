@@ -6,7 +6,7 @@ kind: lci_dataset
 id: sodium-methoxide-30-wt-in-methanol-from-caustic-soda-and-methanol-50-kt-a-of-solution
 title: Sodium methoxide, 30 wt% in methanol, from caustic soda and methanol (50 kt/a of solution)
 description: Unallocated foreground LCI of Sodium methoxide, 30 wt% in methanol, from caustic soda and
-  methanol (50 kt/a of solution), case design, derived from the flowsheet by cheme assess lca.
+  methanol (50 kt/a of solution), case lci, derived from the flowsheet by cheme assess lca.
 scope: foreground
 basis: 1 h of operation
 location: GLO
@@ -111,8 +111,6 @@ exchanges:
   type: input
   amount: 1.40635
   unit: kWh
-  provenance: calculated
-  origin: simulated
   link:
     source: energy stream P1 (P-101), D-008
     missing: 'no background in core''s study; the Atlas build links it as medium-voltage electricity through
@@ -122,8 +120,8 @@ exchanges:
   - P1
   source: energy stream P1 (P-101), D-008
   pedigree:
-    scores: [3, 4, 1, 3, 3]
-    rule: cheme default pedigree v1 (simulated, design maturity concept)
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
   carrier:
     kind: electricity
@@ -131,10 +129,8 @@ exchanges:
 - key: feed:LPS
   title: LP steam 450 kPa(a)
   type: input
-  amount: 38439.5
+  amount: 35526.295
   unit: kWh
-  provenance: calculated
-  origin: simulated
   link:
     source: energy streams Q1 (E-101) and Q2 (C-201 reboiler), D-008
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
@@ -144,8 +140,8 @@ exchanges:
   - Q2
   source: energy streams Q1 (E-101) and Q2 (C-201 reboiler), D-008
   pedigree:
-    scores: [3, 4, 1, 3, 3]
-    rule: cheme default pedigree v1 (simulated, design maturity concept)
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
   carrier:
     kind: steam
@@ -187,8 +183,6 @@ exchanges:
   type: output
   amount: 2036.11
   unit: kg
-  provenance: calculated
-  origin: simulated
   link:
     source: stream S10 (D-005)
     missing: 'no background in core''s study; the Atlas build links it to the wastewater treatment utility
@@ -198,8 +192,8 @@ exchanges:
   - S10
   source: stream S10 (D-005)
   pedigree:
-    scores: [3, 4, 1, 3, 3]
-    rule: cheme default pedigree v1 (simulated, design maturity concept)
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
   treatment:
     kind: waste
@@ -215,7 +209,7 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 37261.148
+  amount: 35010.908
   unit: kWh
   link:
     source: energy streams Q3 (C-201 condenser), Q5 (E-201) and Q4 (E-102), D-008
@@ -239,11 +233,11 @@ allocation: {}
 provenance:
   generator: cheme assess lca
   plant: Sodium methoxide, 30 wt% in methanol, from caustic soda and methanol (50 kt/a of solution)
-  case: design
+  case: lci
   files:
     equipment/equipment-list.yaml: sha256:47b4e71c3da4630e26835b37c72952e8e20689f0d51674d9d9e260eeab48b417
-    lca/lca.yaml: sha256:b9a7c2c43e665243141690adb540edfb4eb9b36ddbbf1b88c109e9584b116221
-    process.yaml: sha256:6e7c62fb67fd033c1635d9572851f57f93edfad3a578325606c29ce1b00a553e
-    process/flowsheet.yaml: sha256:8105e0ecfe2b1b4cee485f7717ece7aaa036748aee9f995d67feeaddd355bbfe
+    lca/lca.yaml: sha256:8cf94f536951fdee031bf65be047321036f607222781e5b8e62ea2b80df08ba9
+    process.yaml: sha256:71b77e747309544a31df8571f4e75da36954fb571d83d034425ca89f1ab2e1c4
+    process/flowsheet.yaml: sha256:6ff63f6f28e52852e8933b3115ae1fb8dad17f6eacb0365aae5c66a9348a709a
     process/materials.yaml: sha256:5409468cf52cd7ae838a51d8c63dd5ea359478ba416b0f9aedbaee7da3265dc9
     process/simulation.yaml: sha256:d9bf814fcdeba089111d6e2b82469d9b5da95b4d2e5119e3ceeadbfed18ce994

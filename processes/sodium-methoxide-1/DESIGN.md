@@ -130,8 +130,9 @@ Assumes: the recorded split of R-101 is attainable; nothing here predicts that 3
   solution (ASSUMED order of magnitude only: the dissolution of solid NaOH is taken as about 45 kJ/mol,
   about 0.4 MW here, with no source read); no open value was read. E-101's duty is therefore
   uncertain by an amount not bounded here (I-01).
-- Total heat: 38.4 MW of steam (6.15 kWh per kg of product) and 37.3 MW of cooling water
-  (5.96 kWh/kg), no heat integration: the condenser of C-201 (65 C) cannot heat anything at the
+- Total heat, on the tabulated methanol data (the script's duties, the published inventory): 35.5 MW of steam
+  (5.68 kWh per kg of product) and 35.0 MW of cooling water (5.60 kWh/kg); DWSIM's duties, kept for
+  sizing, are 38.4 MW and 37.1 MW (6.15 and 5.96 kWh/kg); no heat integration: the condenser of C-201 (65 C) cannot heat anything at the
   same pressure; pressure staging (SRC-1) is not modelled (I-02).
 
 ## D-009 Simulation: DWSIM, NRTL, and the difference from the balance script (2026-12-16)
@@ -203,11 +204,18 @@ hydrogen-bonded alcohols. The heat of vaporization at 344 K is 34.88 kJ/mol (VDI
 COOLPROP 34.875, DIPPR_PERRY_8E 34.72), 35.22 kJ/mol at the normal boiling point (CRC_HVAP_TB);
 DWSIM's 36.8 kJ/mol sits in the band of the estimation methods (MORGAN_KOBAYASHI 36.3, PITZER 36.3,
 SIVARAMAN_MAGEE_KOBAYASHI 36.7), about 5.5 % above the data. The script's duties are therefore
-the better values. The filled duties in the flowsheet stay DWSIM's, kept as the sizing margin
-(the more demanding of the two, the ADR 0113 rule for sizing); they are not the best estimate. The
-LCI reads the flowsheet, so its steam (6.15 kWh/kg) carries this property bias: on the script's
-duties it is 18.32 + 17.21 = 35.53 MW, 5.69 kWh/kg, about 8 % lower. The bias is recorded in
-lca/lca.yaml and process.yaml rather than corrected, because the LCI takes the simulated values.
+the better values. DWSIM's higher duties are retained as the SIZING basis of E-101 (18.47 MW against 17.21 MW), the
+C-201 reboiler (19.97 against 18.32 MW) and condenser (36.84 against 34.68 MW), in the `design`
+case of the flowsheet; sizing against the more demanding of the two is ADR 0113's margin rule, where
+an extra margin is conservative and cheap. The published LCI is the opposite case: a figure other
+studies take as a background, where a high number is not conservative but wrong, and, the
+property question being settled (above), there is no two-sided uncertainty left to be
+conservative about. The inventory is therefore built from the `lci` case of the flowsheet
+(lca/lca.yaml `case: lci`): the design case with the duties Q1, Q2, Q3 and Q5 of scripts/balance.py
+(CI-checked, cases.lci), the other values being the design case's. Steam is 18.32 + 17.21 = 35.53
+MW, 5.68 kWh/kg, against 6.15 kWh/kg on DWSIM's duties (8 % lower); cooling water 5.60 against 5.96 kWh/kg.
+No other inventory exchange changed. The pump power P1 stays DWSIM's (1.41 kW against the script's
+1.29 kW shaft power, under the threshold).
 
 **Reflux against the minimum.** The design reflux 1.3 (SRC-1) is 1.79 times the minimum of
 DWSIM's Underwood model (0.7256) and 1.81 times that of the script's McCabe-Thiele pinch
@@ -227,8 +235,8 @@ Filled values are `calculated`; `validation.status` stays `unreviewed`.
 
 ## D-010 Preliminary LCI (2026-12-16)
 Decision: `lca/lca.yaml` is a gate-to-gate foreground inventory per kg of 30 wt% solution
-(`cheme assess lca --write`): caustic soda 0.445 kg, methanol 0.881 kg, steam 6.15 kWh,
-power 0.000225 kWh, cooling water 5.96 kWh removed, waste water 0.326 kg. In the Atlas the
+(`cheme assess lca --write`): caustic soda 0.445 kg, methanol 0.881 kg, steam 5.68 kWh,
+power 0.000225 kWh, cooling water 5.60 kWh removed, waste water 0.326 kg. In the Atlas the
 caustic soda links chlor-alkali-1 (product:NAOH, 50 wt% per kg of solution), the methanol methanol-1,
 the steam the shared steam-heat entry. No allocation (one product). The burdens that the
 inventory leaves out (fugitive methanol, the inert-gas vent, storage losses) are listed as
@@ -246,7 +254,7 @@ turns the product back into caustic soda). Classification codes were not looked 
 Closed mass balance per block and step (`cheme process streams`), and the element balance of
 the reaction (extent 34.7156 kmol/h). Per kg of product: caustic soda 50 wt% 0.445 kg, methanol
 0.881 kg (stoichiometric floor 0.178 kg consumed + 0.700 kg in the product), waste water 0.326 kg
-(the stoichiometric 0.322 plus the 1 wt% methanol), steam 6.15 kWh, cooling water 5.96 kWh.
+(the stoichiometric 0.322 plus the 1 wt% methanol), steam 5.68 kWh, cooling water 5.60 kWh.
 `scripts/balance.py` is checked by CI (ADR 0027): 21 flowsheet values cite it by path.
 
 ## D-013 Family and benchmarks (2026-12-16)
@@ -284,12 +292,12 @@ solution).
 - I-01: the heat of reaction and of mixing of caustic soda with methanol (not bounded here; the
   dissolution of NaOH alone is of the order of 0.4 MW of E-101's 18 MW); find an open value.
 - I-02: heat integration and the higher-pressure reaction column of SRC-1 (3 to 10 bar), where
-  the overhead condenser could heat the rectifier's reboiler: not modelled; the 6.15 kWh/kg of steam is an
+  the overhead condenser could heat the rectifier's reboiler: not modelled; the 5.68 kWh/kg of steam is an
   upper bound for a plant with such integration.
 - I-03: the inert-gas blanket and its vent, and moisture control (D-011).
 - I-04: waste water with 1 wt% methanol and alkali traces; a plant would strip it further.
 - I-05: carbonate and the real water of the feeds.
 - I-06: R-101 is a split taken from one example; no model predicts the product's 60 ppm water.
-- I-07: settled (D-009): thermo's tabulated methanol data are the better values; DWSIM's run 5.5 % high on the heat of vaporization. Open only: propagate the tabulated properties into the published LCI.
+- I-07: settled (D-009): thermo's tabulated methanol data are the better values; DWSIM's run 5.5 % high on the heat of vaporization. The published LCI uses the script's (tabulated-data) duties.
 - I-09: the overhead top pressure (101.325 kPa(a) from SRC-2) against SRC-1's 75 C and 3.93 wt% water, consistent at about 138 kPa(a) (D-006).
 - I-08: the sodium-metal route and the powder product are not covered.
