@@ -32,7 +32,7 @@ guesses:
   S10:
     temperature: {value: 423.15, provenance: assumed, source: "D-004"}
     pressure: {value: 5000, provenance: assumed, source: "D-004"}
-    flow: {value: 1550.5, basis: mass, provenance: assumed, source: "D-005: feed 1262.3 + 288.2 kg/h"}
+    flow: {value: 1550.5, basis: mass, provenance: assumed, source: "first guess from an earlier trial balance (feed 1262.3 + 288.2 kg/h, in no decision); the converged S10 is 1488.0 kg/h (D-007)"}
     composition: {basis: mole_fraction, values: {TOL: 0.5750, C3H6: 0.002336, IBB: 0.3290, NBB: 0.0361, MP1: 0.0428}, provenance: assumed, source: "D-005: hand balance of the conversions of reactions.yaml"}
 specs:
   # ---- RXN (D-004, D-007, D-009)
@@ -67,7 +67,7 @@ specs:
     outlets: {vap: vapor, out: liquid}
   E103:
     unit: cooler
-    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-007: 40 C ahead of the flash"}
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-007: 40 C ahead of the let-down valve VL-101 (no flash)"}
     pressure_drop: {value: 100, unit: kPa, provenance: assumed, source: "D-004: 100 kPa"}
   VL101:
     unit: valve
@@ -90,9 +90,9 @@ specs:
     heavy_key: IBB
     light_key_in_bottoms: 0.0005      # ASSUMED, D-008: toluene in the isobutylbenzene
     heavy_key_in_distillate: 0.002    # ASSUMED, D-008: isobutylbenzene in the recycle toluene
-    reflux_ratio: 0.61                # D-008: 1.3 x the DWSIM minimum 0.468
+    reflux_ratio: 0.61                # D-008: 1.25 x the DWSIM minimum 0.486
     condenser: total
-    condenser_pressure: {value: 40, provenance: assumed, source: "D-008: vacuum, so that the bottoms (isobutylbenzene, about 138 C) stay below MP steam"}
+    condenser_pressure: {value: 40, provenance: assumed, source: "D-008: vacuum, so that the bottoms (isobutylbenzene, 424 K = 151 C) stay below MP steam"}
     reboiler_pressure: {value: 55, provenance: assumed, source: D-008}
     outlets: {top: distillate, bot: bottoms}
   C203:

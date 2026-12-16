@@ -32,22 +32,20 @@ products:
   - name: n-Butylbenzene-rich heavy ends
     use: "by-product of the isomer split (C-203 bottoms), to fuel or incineration outside the boundary (D-008)"
   - name: Hexene light ends
-    use: "propylene dimers with a little toluene (C-201 distillate), to fuel outside the boundary (D-008)"
-  - name: Off-gas
-    use: "unconverted propylene and dissolved light ends from the flash, to the site's fuel gas or flare, a loss (D-007)"
+    use: "propylene dimers with a little toluene and the 0.07 kmol/h of unconverted propylene that stays dissolved (C-201 distillate), to fuel outside the boundary (D-007, D-008)"
 utilities:
   - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-010), the level of processes/utility-cooling-tower"}
   - {name: MP steam, pressure: {value: 1000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 453.0, unit: K, provenance: assumed}, use: "feed trim heater and the three column reboilers", note: "ASSUMED level (D-010)"}
-  - {name: Electric power, use: "the two feed pumps", note: "ASSUMED electric drives (D-010)"}
+  - {name: Electric power, use: "the three pumps (two feed pumps P-101, P-102 and the recycle pump P-103)", note: "ASSUMED electric drives (D-010)"}
 site:
   location: ASSUMED generic site, not chosen; toluene from an aromatics complex and propylene from a refinery or PDH unit
   design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
   atmospheric_pressure_kPa: 101.325   # ASSUMED
 assumptions:
   - "Alkylation: liquid phase in a stirred slurry reactor over Na/K2CO3 at 150 C and 5000 kPa(a) (US 4,952,546 A: 100-200 C, preferably 140-160 C, 10-100 bar, preferably 40-70 bar), toluene/propylene 2 mol/mol (D-004)."
-  - "Per-pass propylene conversion 95 %; of the converted propylene 73 % isobutylbenzene, 8 % n-butylbenzene, 19 % dimers (D-005)."
+  - "Per-pass propylene conversion 99 %; of the converted propylene 73 % isobutylbenzene, 8 % n-butylbenzene, 19 % dimers (D-005)."
   - "Catalyst 7.5 kg isobutylbenzene per kg, used once, not regenerated; spent catalyst quenched and filtered outside the flowsheet (D-006)."
-  - "Toluene loop: fresh toluene set by hand; the reactor feed is pure toluene (the recycle traces are neglected) (D-007)."
-  - "Unconverted propylene (5 %) leaves as off-gas and is not recycled (D-007)."
+  - "Toluene loop: fresh toluene set by hand; the reactor feed carries the recycle traces of isobutylbenzene (0.12 mol%) and 4-methyl-1-pentene (0.10 mol%) (stream S3, D-007)."
+  - "No off-gas flash: the unconverted propylene (1 %, 0.07 kmol/h) stays dissolved and leaves with the hexene light ends (D-007)."
   - "Shortcut (Fenske-Underwood-Gilliland) columns; key recoveries and reflux ratios ASSUMED (D-008)."
   - "Property package Peng-Robinson without interaction parameters (D-011)."

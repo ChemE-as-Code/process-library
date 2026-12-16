@@ -87,8 +87,9 @@ design intent of a batch run to the end of the propylene feed (SRC-1: 19 h, pres
 43 to 26 bar) and of an olefin-deficient feed (SRC-2); it also keeps the unconverted propylene
 at a trace (D-007).
 Result: 4.75 kmol/h isobutylbenzene, 0.52 kmol/h n-butylbenzene, 0.62 kmol/h dimer; the plant's
-molar yield on propylene is 72 %, on toluene 91 % (the loss to the dimers and the by-product
-streams not counted).
+molar yield on propylene is 72 %, on toluene 90 % (isobutylbenzene per toluene converted
+90.1 %, per fresh toluene fed 89.8 %; the loss to the dimers and the by-product streams not
+counted).
 Assumptions: all splits; the 0.99 conversion; no 2-methylindane, no heavy alkylates
 (SRC-2's 1.1 and 1.5 mol% are not carried); no catalyst deactivation inside the pass. Heats of
 reaction from the ideal-gas formation enthalpies (-92.7 MJ/kmol for the main reaction).
@@ -139,19 +140,22 @@ Decision: three shortcut columns (Fenske-Underwood-Gilliland, DWSIM), all reboil
   5 wt% propylene, 0.6 wt% toluene), reflux 0.5 (the floor; the DWSIM minimum is 0.24);
 - C-202 toluene, 40/55 kPa(a) (vacuum so that the isobutylbenzene bottoms, 424 K, stay below
   MP steam): 0.05 mol% toluene in the bottoms, 0.2 mol% isobutylbenzene in the recycle toluene,
-  reflux 0.61 (1.3 x the minimum 0.47); the distillate (99.6 mol% toluene) is pumped to the drum;
+  reflux 0.61 (1.25 x the DWSIM minimum 0.486); the distillate (99.6 mol% toluene) is pumped to the drum;
 - C-203 isomer, 30/40 kPa(a): 2 mol% isobutylbenzene in the n-butylbenzene bottoms (70 kg/h,
   98 wt% n-butylbenzene), 0.2 mol% n-butylbenzene in the product, reflux 4.5 (1.3 x the minimum
   3.47), about 70 theoretical stages by the shortcut estimate.
 Reason: the boiling points of toluene (384 K), isobutylbenzene (445.9 K) and n-butylbenzene
 (456.5 K) set the order; the two isomers differ by 10.6 K, so the isomer column is the
 expensive one (0.3 MW reboiler, 60 % of the plant's steam); SRC-2 separates by fractional
-distillation. The reflux ratios are 1.3 times the minimum found by DWSIM, except C-201.
+distillation. The reflux ratios are 1.25 (C-202) to 1.3 (C-203) times the minimum found by DWSIM, except C-201.
 Rejected: crystallisation or adsorption for the isomers (no data); a toluene purge (the traces
 of the recycle are small).
 Assumptions: every key specification and reflux ratio (ASSUMED); no azeotropes; the vacuum levels.
 Known weak spots: the shortcut column does not close the outlet mole fractions to 1e-6 (sums
-within 1e-4, warnings `cheme.process-composition-sum` and the BFD/PFD export's fraction check).
+within 1e-4: `cheme process simulate` warns `cheme.process-composition-sum` and `cheme validate`
+warns `pydexpi_composition_fractions` on the BFD/PFD export; all 12 validate warnings are
+composition-fraction warnings (8 in the PFD, 4 repeated in the BFD, over 8 distinct streams:
+S2 and S15-S21)).
 
 ## D-009 Heat integration (2026-12-16)
 Decision: one process/process exchanger E-101 (feed against effluent, 79 kW) and no other
@@ -197,10 +201,10 @@ The estimate's 0.686 kg toluene and 0.314 kg propylene per kg are exactly the st
 requirement (92.138 / 134.218 = 0.6865 and 42.08 / 134.218 = 0.3135): it is a yield-free
 proxy that assumes 100 % selectivity and no by-products (its own note says so), plus 0.2 kWh
 electricity and 0.8 kWh steam heat per kg, and no catalyst. This design needs 0.762 kg toluene
-and 0.434 kg propylene per kg, that is a toluene utilisation of 90.1 % (0.6865 / 0.762) and a
+and 0.434 kg propylene per kg, that is a toluene utilisation of about 90 % (0.6865 / 0.762, on the product-stream mass; 90.1 % per toluene converted and 89.8 % per fresh toluene by mole, as in D-005) and a
 propylene utilisation of 72.3 % (0.3135 / 0.434), which is what the 73/8/19 selectivity split of
-D-005 gives. The by-product sinks, in mol/h of propylene units per 6.574 kmol/h fed: isobutylbenzene
-in the product 4.750 (72.2 %); n-butylbenzene-rich heavy ends 0.522 (7.9 %, of which 0.011 is
+D-005 gives. The by-product sinks, in mol/h of propylene units per 6.574 kmol/h fed: the product stream
+4.750 (72.2 %: isobutylbenzene 4.740 and n-butylbenzene 0.010); n-butylbenzene-rich heavy ends 0.522 (7.9 %, of which 0.011 is
 isobutylbenzene lost in C-203); the hexene light ends 1.302 (19.8 %: the dimers and 0.07 kmol/h
 of unconverted propylene). The same sinks take the toluene: 0.522 kmol/h (9.9 %) to the heavy
 ends, 0.003 kmol/h to the hexene stream. The rise over the proxy is therefore the
@@ -252,6 +256,15 @@ equipment list records the service. Not a safety assessment.
 - I-02 The selectivities are per propylene by assumption; the patents do not state the basis.
   The per-pass 99 % propylene conversion, the 19 % dimer share and the catalyst activity
   (a batch figure) are the largest uncertainties, together with the catalyst loss.
+  Adverse datapoint: the SRC-2 run behind the 61.8 mol% isobutylbenzene on toluene also
+  states, in the same sentence of its text, a yield of 39.1 mol% on the propylene charged. The
+  patent charged propylene in excess (about 12.6-13.3 mol against 8.3 mol toluene, from its table,
+  OCR partly garbled), which explains the low propylene basis (0.618 x 8.3 / 12.6-13.3 is
+  0.39-0.41), so it is not like for like with the olefin-deficient design (toluene/propylene
+  2 mol/mol, 73 % of the converted propylene). The sentence was read from the patent text; the
+  mapping of the run to a column of its garbled table is unresolved, and the 39.1 % is not used
+  in the model. It is the lowest propylene-basis figure found and needs a clean copy of the
+  patent table to settle.
 - I-03 Drying and purification of toluene and propylene, and the oxygen, water and CO2 limits of
   the metal catalyst are outside the boundary.
 - I-04 Fugitive emissions, start-up releases and the nitrogen blanket are not estimated.
