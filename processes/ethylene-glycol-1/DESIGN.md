@@ -186,7 +186,7 @@ Decision: duties are a lumped estimate in scripts/eg_balance.py, all ASSUMED (ga
   **54.9 MW = 3.95 GJ/t MEG (1.10 kWh/kg)**, 2.4 times the first estimate (22.5 MW,
   1.62 GJ/t).
 - Evaporator economy 3.2 (four effects) with the hydration heat (23.4 MW) credited; reflux
-  ratios 0.3 (drying), 1.2 (MEG), 2.0 (DEG, TEG); latent heats MEG 52, DEG 57, TEG 61 kJ/mol. Power 6.76 MW = 0.135 kWh/kg MEG: recycle
+  ratios 0.3 (drying), 1.2 (MEG: QUESTIONED, below the UNIQUAC minimum of 1.88, see D-013), 2.0 (DEG, TEG); latent heats MEG 52, DEG 57, TEG 61 kJ/mol. Power 6.76 MW = 0.135 kWh/kg MEG: recycle
 compressor 4.36 MW (1950 -> 2200 kPa(a), isentropic 0.75), lean absorbent pump 1.0 MW, glycol
 feed pump 0.4 MW, auxiliaries 20 kWh/t MEG. Cooling water 170.9 MW = 3.42 kWh/kg MEG (the last
 evaporator effect and the lean absorbent cooler dominate; the last-effect vapour is not used as
@@ -197,6 +197,12 @@ the EO section is a net steam producer, the EG section a net consumer, the balan
 selectivity. Expected accuracy is poor (+/-50 %); the steam import is the difference of two
 large numbers and the most uncertain LCI exchange (see the selectivity sensitivity in D-005:
 2.6-4.1 GJ/t MEG).
+
+Update 2026-12-16 (D-013): the column reboiler duties are now DWSIM values (drying 9.0, MEG 26.7,
+DEG 2.0 MW; the feed heater E-401, the evaporator and the TEG column stay as above). The MP steam
+import is **57.5 MW = 4.14 GJ/t MEG (1.150 kWh/kg MEG)**, cooling water 177.9 MW (3.56 kWh/kg
+MEG, with the new product coolers of 3.7 MW), power 6.77 MW. Figures quoted above (54.9 MW,
+3.95 GJ/t, 170.9 MW) are the earlier hand estimate; lca/ carries the new ones.
 
 ## D-009 Lists (2026-10-28)
 Decision: the equipment list carries the 17 PFD items (E-401 added after review 2026-10-28 #2)
@@ -236,6 +242,11 @@ Atlas build (scripts/build_lci.py --strict): no error for this process, 6 gaps r
 (ethylene, oxygen, methane, heavies, purge, C2H4 emission); lca/mappings.yaml only re-units the
 steam exchange (`use: steam-heat`, as soda-ash-1).
 
+Update 2026-12-16 (D-013): the inventory per kg MEG (unallocated) is now MP steam 1.150 kWh
+(was 1.098), cooling water 3.56 kWh (was 3.42), power 0.135 kWh; the allocated climate figure
+changes only in the sixth digit (direct emissions are unchanged). Every other figure above is as
+written.
+
 ## D-011 Open library items (2026-10-28)
 Missing in chemicals/chemicals.yaml (for the consolidated PR): ethylene, ethylene-oxide,
 ethylene-glycol (MEG, with a fibre-grade grade), diethylene-glycol, triethylene-glycol, and
@@ -258,3 +269,87 @@ Decision (review 2026-10-28-pfd-lci-review #6, #8):
   named in the consolidated PR.
 Reason: both are scope facts, not design defects; recording them keeps the gates and the claim
 honest.
+
+## D-013 DWSIM as primary simulator for the purification columns (2026-12-16)
+Decision: the three first columns of the glycol section are simulated with DWSIM 9.0.5 through
+`cheme process simulate` (ADR 0110, 0113), property package **NRTL with an ideal-gas vapour**
+(selection recorded in process/simulation.yaml `method_selection`). It replaces D-007's "no
+simulation" for these units only; the rest of D-007 stands. Primary simulator: DWSIM, for
+reproducibility without a licence (ADR 0113); there is no Aspen cross-check of this plant.
+- **Simulated**: drying column C501, MEG column C601, DEG column C602 (Fenske-Underwood-Gilliland
+  shortcuts, keys from D-002 and D-005, reflux ratios as in D-008), and the new product coolers
+  and pumps E-601/P-601 (MEG) and E-602/P-602 (DEG). Converged, no tears; plant energy closure ok.
+- **Excluded, on the hand balance (assumed)**: the EO section (loop gas has no benchmarked
+  package); the glycol feed mixer, heater and reactor M401, E401, R401; the four-effect
+  evaporator EV501; the water collection and bleed M501, SP501; the TEG column C603.
+  Reasons. R401/E401/M401: a first run gave a feed heater duty of 21.9 MW against the hand 15.2 MW,
+  an implied mean heat capacity of 4.9 kJ/(kg K) against the 4.1-4.3 expected, probably DWSIM's
+  liquid enthalpy of EO far above its boiling point; it was not isolated against another source,
+  so these units and their steam are not published from DWSIM (R401 also stays a selectivity
+  reactor, so the chemistry declaration is unchanged). EV501: three energy streams (DWSIM
+  allows one per unit) and a four-effect vapour loss that one flash cannot show (a flash at 30 kPa
+  and 360 K gave 5 wt% MEG in the condensate against the hand 0.1 wt%). M501/SP501: the recycle
+  is pumped inside the lumped P-401, so the loop would not close in DWSIM. C603: the shortcut
+  leaves its 15 kg/h residue 0.5 % off a mole sum of 1 (cheme limit 0.1 %). The balance tolerance
+  stays 1 kg/h (a 2 kg/h trial for the TTEG rounding was reverted; with R401 on the hand
+  balance there is no such residue).
+- **Why NRTL** (thermodynamic-model-selection): polar non-electrolyte, no association, no
+  liquid-liquid split, vapour-liquid units at 0.1-0.25 bar(a) with interaction parameters
+  assumed available -> activity-coefficient model with ideal vapour. Not checked: which binary
+  pairs (water, MEG, DEG, TEG, TTEG) DWSIM's NRTL set fills (a missing pair is ideal); core's
+  NRTL benchmark covers ethanol-water only (`sim-method-unbenchmarked`).
+- **Package sensitivity, read before using any stage count or reflux**: the column results are
+  strongly package-dependent. With UNIQUAC (DWSIM's set) the MEG column's minimum reflux ratio is
+  1.88 against 0.69 for NRTL. The assumed reflux of 1.2 (D-008, now questioned) is therefore
+  *unachievable* under UNIQUAC, not merely cheaper, and the NRTL reboiler duty of C-601 (26.7 MW)
+  cannot be reached in that case. Run at 1.3 x 1.88 = 2.44 (UNIQUAC, same keys and pressures):
+  C-601 reboiler **42.6 MW**, condenser 43.5 MW, 61 stages (NRTL at 1.2: 26.7 / 27.6 MW, 26.5
+  stages); C-501 reboiler 10.6 MW (NRTL 9.0 MW, reflux 0.3, 10.9 stages). C-602 did not converge
+  under UNIQUAC at reflux 2.44 or 4 to 6, so it has no UNIQUAC value (NRTL 2.0 MW kept). **Plant
+  MP steam import with these values: 75.0 MW (5.4 GJ/t MEG) instead of the published 57.5 MW**
+  (4.56 evaporator top-up + 15.23 E-401 hand + 10.56 + 42.60 + 1.98 + 0.06). The published
+  inventory (lca/) keeps the NRTL value at reflux 1.2; per ADR 0113 equipment is to be sized
+  against the more demanding result (process/design-basis.yaml), and the owner decides whether the
+  inventory moves. Stage counts and reflux feasibility are **not design data**; the NRTL duties
+  are the plant's current calculated, unreviewed values (they are what lca/ publishes), exposed
+  to the factor of 1.3 above.
+- **Product states**: the columns deliver MEG at 404.9 K, 10 kPa(a) and DEG at 418.6 K, 3 kPa(a).
+  The earlier hand streams (313 K, 300 kPa) had no cooler or pump behind them and 3.7 MW of
+  cooling was unbooked. E-601, P-601, E-602, P-602 are now steps (streams S40-S43, energy Q25-Q28);
+  S32 and S34 are the pump outlets, 313.2 K, 300 kPa(a), calculated.
+- **Q12 (auxiliary power)**, 1000 kW, is the lumped power of carbonate and column pumps, vacuum
+  pumps and fans (D-008). It had been on C601; DWSIM allows one energy stream per column duty, so
+  it now has its own step P600 (class Pumping, block PUR, power port only, excluded from the DWSIM
+  run). Value unchanged; no flow passes through P600, so it is a bookkeeping step for a lumped
+  load, not an equipment item.
+- **R401 energy mode**: `R401: {mode: adiabatic}` stays in process/simulation.yaml although R401
+  is excluded from the run, because core's balance and `cheme assess lca --check` read it
+  (without it: `cheme.boundary-utility-unassigned [R401]` and an incomplete-boundary banner).
+- **The simulated product compositions are not a product specification.** The column keys fix
+  the split, and C601's `heavy_key_in_distillate` 0.00035 is the 0.06 wt% DEG of the D-002 grade;
+  the published S32 fractions (H2O 0.0004, MEG 0.9990, DEG 0.0006) therefore restate the assumed
+  grade and are not evidence that the design achieves it. Values below about 1e-6 mole fraction
+  in any simulated stream (TEG 5.7e-20, TTEG 5.4e-34, H2O 1.9e-26 in S32 and the like) are
+  numerical floor values of the splits, not trace analyses, and carry no information.
+- **Results against the hand balance, classified (ADR 0113)** (hand -> DWSIM; "critical" =
+  sized or costed from the value):
+
+| quantity | hand | DWSIM | source class | critical unit | status |
+|---|---|---|---|---|---|
+| C-501 reboiler | 7.60 MW | 8.96 MW | model choice (constant latent heat and assumed reflux against shortcut with NRTL enthalpies) | yes (C-501) | open, DWSIM kept as the demanding value |
+| C-601 reboiler / condenser | 25.57 / 25.57 MW | 26.71 / 27.55 MW | model choice | yes (C-601, largest steam user) | open |
+| C-602 reboiler / condenser | 1.86 / 1.86 MW | 1.98 / 2.09 MW | model choice | no (2 % of the steam) | recorded |
+| C-601 minimum reflux, NRTL / UNIQUAC | n/a | 0.69 / 1.88 | property data (binary parameters) | yes (stages and duty of C-601) | **open**: needs measured water-MEG-DEG VLE; at UNIQUAC's minimum the assumed reflux 1.2 is infeasible; C-601 reboiler 26.7 MW (NRTL, R 1.2) vs 42.6 MW (UNIQUAC, R 2.44); size against the more demanding result |
+| bottoms temperatures S29 / S33 / S35 | 433.2 / 443.2 / 463.2 K | 428.5 / 457.3 / 460.5 K | property data (vapour pressures, activity coefficients) | no | recorded |
+| product coolers E-601 / E-602 | 0 (not booked) | 3.44 / 0.29 MW | missing unit, not physics | yes (E-601 3.4 MW) | closed by the new steps |
+| MEG product flow | 50 000 kg/h | 49 999 kg/h | convention (keys fix the split) | no | closed |
+| E-401 duty | 15.2 MW | 21.9 MW (not published) | property data (liquid enthalpy of EO-water) | yes (E-401, 15-22 MW of steam) | **open**; hand value kept |
+
+  MP steam import 54.9 -> 57.5 MW (3.95 -> 4.14 GJ/t MEG). That value contains the one open
+  property-data difference above only through the column duties; E-401, the evaporator and the
+  TEG column are the hand estimate. The plant cannot be called final while the two open
+  critical-unit differences stand.
+- **Known weak spots**: shortcut columns leave small mole sums off 1 (up to 2.5e-4; warnings
+  `pydexpi_composition_fractions` in BFD/PFD); core does not verify NRTL's enthalpy reference
+  (reactor energy closure unsupported, moot while R401 is excluded); stage counts are Gilliland
+  estimates; column reflux ratios are D-008's assumptions.
