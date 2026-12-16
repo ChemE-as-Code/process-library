@@ -1,0 +1,63 @@
+# Goal and scope of the aluminium-chloride-anhydrous-1 preliminary LCI. Schema: `cheme schema lca`.
+# Outputs: `cheme assess lca --write` (lca/inventory.csv, results.csv, results.md, gaps.csv,
+# dataset.yaml, manifest.json); never edit those by hand.
+#
+# A gate-to-gate foreground inventory (DESIGN.md D-008): every exchange comes from the balanced
+# flowsheet (process/flowsheet.yaml, design case, all flows ASSUMED). No background is linked: every
+# feed, utility and waste is `missing:` with the activity it should connect to later, so the
+# inventory carries them as gaps (never 0) and no impact result is claimed (process.yaml
+# lca.source none). No values from licensed databases are used.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of anhydrous aluminium chloride by chlorination of
+  molten aluminium at the concept stage (issue #1431): the foreground exchanges per kg of product at
+  the plant gate with their provenance, ready to be linked to background datasets later. Not an
+  impact assessment: no background is linked. Flows rest on an assumed capacity and an assumed
+  chlorine conversion (D-002, D-003, D-005).
+functional_unit: {product: AC, amount: 1, unit: kg}
+boundary: cradle-to-gate
+case: design
+location: GLO   # generic site, country not chosen
+year: 2026
+technology: "chlorination of molten aluminium at 670-850 C in a water-cooled ceramic-lined reactor, desublimation in air-cooled chambers, dry milling, caustic scrubbing of the off-gas chlorine; 20 kt/a, concept design"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+flows:
+  - {key: feed:AL, missing: "no background chosen yet: aluminium, primary, ingot or lumps, market for (aluminium-1 of this library makes it), per kg", source: "stream S1 (D-003)"}
+  - {key: feed:CL2, missing: "no background chosen yet: chlorine, gaseous, market for (chlor-alkali-1 of this library makes it), per kg", source: "stream S2 (D-003, D-005)"}
+  - {key: feed:NAOH, missing: "no background chosen yet: sodium hydroxide, 20 wt% solution, market for (chlor-alkali-1), per kg of solution", source: "scrubber caustic S9 (D-003)"}
+  - {key: product:CW, missing: "no background chosen yet: cooling water from a recirculating cooling tower, per kWh of heat rejected; processes/utility-cooling-tower of this library", source: "reactor wall cooling Q1 (D-004)"}
+  - {key: product:WW, treatment: {kind: waste, route: "wastewater treatment of the scrubber liquor (sodium hypochlorite and chloride, residual caustic)"}, missing: "no background chosen yet: treatment of industrial wastewater with oxidant and salt load, per kg", source: "scrubber liquor S11 (D-003)"}
+  - {key: product:AIRC, free: true, source: "heat rejected to ambient air in the condenser chambers, Q2: a sink without burden; the fan power is excluded (air-cooling)"}
+
+emission_exclusions:
+  - id: air-cooling
+    method: effluent
+    reason: "the condenser chambers are cooled by ambient air (Q2); fan power is not in the flowsheet and not claimed negligible (not estimated at the concept stage, D-006)"
+    source: "D-004, D-006"
+  - id: dust-and-hydrogen-chloride
+    method: non-routine
+    reason: "dust from milling and sieving and hydrogen chloride from moisture ingress are not estimated, not claimed negligible: no sourced emission factor (D-006)"
+    source: "D-006"
+  - id: aluminium-oxide-skim
+    method: effluent
+    reason: "oxide skim and iron chloride impurity of the aluminium bath are not modelled (pure aluminium assumed, D-003)"
+    source: "D-003, D-006"
+
+cutoff:
+  - {id: mill-conveying-power, title: "Dry mill, sieve and conveying power", unit: kWh, per_year: 100000, reason: "grinding and conveying under dry air, about 12 kW x 8000 h/a (ASSUMED order of magnitude, no mill designed); not in the flowsheet", source: "D-006"}
+
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage (no take-off)"
+
+dataset:
+  version: 0.1.0
+  geography: {description: "One concept design for a generic, not chosen site; no regional background"}
+  system_model: cutoff
+  technology_level: current
+  classification: {isic: "2011"}
+  modelling: {principle: attributional}
+  review: unreviewed
+  data_generator: "ChemE-as-Code process library, aluminium-chloride-anhydrous-1 concept entry (agent-generated, unreviewed)"

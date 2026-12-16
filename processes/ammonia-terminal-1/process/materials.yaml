@@ -1,0 +1,24 @@
+# Components and templates of the ammonia terminal. Schema cheme/process/v1 (`cheme schema
+# process-materials`). molar_mass in kg/kmol, normal_boiling_point in K at 101.325 kPa. Molar
+# masses and boiling points are standard physical constants of the pure substances (the same
+# values the CoolProp 8.0.0 reference equations of state use; the ideal-gas and critical data
+# blocks of the model process are left out because `cheme chemistry thermo` needs the props
+# extra, which the first run did not have: DESIGN.md open item I-05). H2, N2, CH4 and Ar are the
+# dissolved non-condensable gases the article names (Ullmann's Encyclopedia of Industrial Chemistry, Ammonia, 1. Introduction, DOI 10.1002/14356007.a02_143.pub3, Sec. 5, Table 10 footnote, p. 121).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: NH3, name: Ammonia, formula: NH3, cas: 7664-41-7, molar_mass: 17.031, normal_boiling_point: 239.83}
+  - {id: H2, name: Hydrogen, formula: H2, cas: 1333-74-0, molar_mass: 2.016, normal_boiling_point: 20.28}
+  - {id: N2, name: Nitrogen, formula: N2, cas: 7727-37-9, molar_mass: 28.013, normal_boiling_point: 77.36}
+  - {id: CH4, name: Methane, formula: CH4, cas: 74-82-8, molar_mass: 16.043, normal_boiling_point: 111.66}
+  - {id: AR, name: Argon, formula: Ar, cas: 7440-37-1, molar_mass: 39.948, normal_boiling_point: 87.30}
+  - {id: H2O, name: Water, formula: H2O, cas: 7732-18-5, molar_mass: 18.015, normal_boiling_point: 373.12}
+templates:
+  - {id: ammonia, title: "Pure ammonia (boil-off, condensate)", components: [NH3]}
+  - {id: nh3_inerts, title: "Ammonia with dissolved or entrained non-condensable gases (H2, N2, CH4, Ar)", components: [NH3, H2, N2, CH4, AR]}
+  - {id: water, title: "Wash water", components: [H2O]}
+  - {id: aq_ammonia, title: "Aqueous ammonia", components: [NH3, H2O]}
+property_method:
+  adapter: thermo
+  status: placeholder

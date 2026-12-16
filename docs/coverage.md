@@ -142,7 +142,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 31 | `fcc` | Fluid catalytic cracking | refining | n/a, to be sourced | high | - | propylene-pdh | 2 | fcc-1 (T2) |
 | 32 | `bioethanol` | Bioethanol | bioethanol | n/a, to be sourced | medium | corn-dry-mill, sugarcane, lignocellulosic | bio-ethylene, carbon-capture | 1 | bioethanol-1 (T2) |
 | 33 | `adipic-acid` | Adipic acid | oxygenates | n/a, to be sourced | high | - | polyamide-66, 1-6-hexanediol | 2 | adipic-acid-1 (T2) |
-| 34 | `acetic-acid` | Acetic acid (methanol carbonylation) | oxygenates | n/a, to be sourced | low | - | terephthalic-acid | 1 | acetic-acid-1 (T2) |
+| 34 | `acetic-acid` | Acetic acid | oxygenates | n/a, to be sourced | low | - | terephthalic-acid | 1 | acetic-acid-1 (T2), acetic-acid-oxidation-1 (T2) |
 | 35 | `formaldehyde` | Formaldehyde | oxygenates | n/a, to be sourced | low | silver, metal-oxide | mdi-tdi | 1 | formaldehyde-1 (T2) |
 | 36 | `propylene-oxide` | Propylene oxide | oxygenates | n/a, to be sourced | medium | chlorohydrin, hppo, po-sm | propylene-glycol | 2 | propylene-oxide-1 (T2) |
 | 37 | `butadiene` | Butadiene (C4 extraction) | olefins | n/a, to be sourced | low | - | methyl-tert-butyl-ether, tert-butanol | 2 | butadiene-1 (T2) |
@@ -296,7 +296,10 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 185 | `ethylene-dichloride` | 1,2-Dichloroethane (ethylene dichloride, EDC), merchant plant | chlorinated-organics | n/a, to be sourced | low | - | vcm | 2 | ethylene-dichloride-1 (T2) |
 | 186 | `lubricant-base-oils` | Lubricant base oils (API Group II) | refining | n/a, to be sourced | medium | - | - | 2 | lube-base-oils-1 (T2) |
 | 187 | `penicillin-g` | Penicillin G (benzylpenicillin potassium by submerged fed-batch fermentation) | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | penicillin-g-1 (T2) |
-| 188 | `bromomethane` | Bromomethane (methyl bromide) | chlorinated-organics | n/a, to be sourced | n/a | - | - | 2 | bromomethane-1 (T2) |
+| 188 | `triethylaluminium` | Triethylaluminium (two-step hydroalumination) | inorganic-chemicals | n/a, to be sourced | n/a | - | - | 2 | triethylaluminium-1 (T2) |
+| 189 | `l-lysine` | L-Lysine (fermentation, feed-grade granulate) | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | l-lysine-1 (T2) |
+| 190 | `activated-alumina` | Activated alumina balls (flash dehydration of Bayer hydroxide) | aluminium | n/a, to be sourced | n/a | - | - | 2 | activated-alumina-1 (T2) |
+| 191 | `bromomethane` | Bromomethane (methyl bromide) | chlorinated-organics | n/a, to be sourced | n/a | - | - | 2 | bromomethane-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);

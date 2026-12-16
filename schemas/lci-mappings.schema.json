@@ -166,7 +166,7 @@
           "$ref": "#/$defs/content",
           "description": "ADR 0043: the exchange counts one component of the linked product, which is a mixture (a consumer counts pure CaO, the producer sells quicklime with 93.6 wt% CaO): the component as the product's composition names it and its mass fraction there. The build checks the fraction against the product's stated composition (within 0.0001; a component it does not state, or a product without a composition, is refused), checks that the exchange's own stated composition, if any, is that component alone, and links 1/fraction kg of the product per kg the exchange counts. Only with `dataset`, on an input in kilogram."
         },
-        "atlas": {"type": "boolean", "description": "false: the exchange is never linked inside the Atlas (prefer_atlas), only to its background mapping, e.g. while the process has not decided which Atlas utility serves it."},
+        "atlas": {"type": "boolean", "description": "false: the exchange is never linked inside the Atlas (prefer_atlas), only to its background mapping, e.g. while the process has not decided which Atlas utility serves it. On a product exchange (ADR 0068): the product is never an automatic Atlas producer of its chemical (not a plant, not a market supplier by default), because the process re-delivers a product it did not make, as a storage or ship-loading terminal does; only a pin (link.dataset) links it."},
         "regional": {
           "type": "object",
           "additionalProperties": false,
