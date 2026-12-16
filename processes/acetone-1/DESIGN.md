@@ -224,7 +224,7 @@ vapour pressure, not evidence about the plant; (3) cumene/AMS/phenol azeotropes 
 hydrocarbon liquid-liquid splits are not represented (VLE only).
 Scope: C401 (crude acetone, keys water/cumene, reflux 0.5 as a practical floor above the
 Underwood minimum of 0.06) and C403 (cumene/AMS cut, keys AMS/phenol at 100 ppm mole each,
-reflux 6.3 = 1.3 times the minimum of 4.81, 59 stages) are shortcut columns at ASSUMED
+reflux 6.3 = 1.3 times the minimum of 4.82, 67 stages) are shortcut columns at ASSUMED
 pressures (150/180 kPa(a); 20/30 kPa(a)). C402 and C404 are specified splits in DWSIM
 (component separators with the recoveries of the earlier balance, `basis: specified`), so
 their duties Q06, Q08, Q14 and Q16 stay the BREF-anchored shares of D-011. Excluded from the
@@ -238,22 +238,74 @@ ASSUMED) is the boundary of the simulated part; S17 itself is still the hand spl
 scripts/balance.py (D-008), so the neutralised organic is not connected to the CONC/CLV
 calculation. To keep column keys single the phenol column's vacuum power Q03 now sits on a
 power-only step VP404 (no material stream) instead of on C404.
+Product conditions: a specified split returns its inlet temperature and pressure, which
+would have published the phenol at 416 K and 30 kPa(a) and the acetone at 341 K and 150 kPa(a).
+The design basis asks for 333.15 K / 300 kPa(a) (phenol) and 313.15 K / 300 kPa(a) (acetone), and
+a real plant needs a cooler and a pump between a column at 30 kPa and storage at 300 kPa. The
+flowsheet therefore has a product cooler and pump behind each column (E405/P405, E406/P406,
+new steps in FRAC, S31-S34 new streams, outlet specs `given` from the design basis; cooler
+first so the pump sees a liquid). The products are S20 at 313.2 K / 300 kPa(a) and S24 at
+333.3 K / 300 kPa(a); the 0.1 K above the target is the pump's heat. The phenol cooler's duty
+(4.7 MW) is not counted: its inlet is the column's bubble-point stream and mostly vapour in the
+package, so the duty is largely the condensing heat that Q16 (the column condenser, D-011)
+already holds; counting it would double count, so E405 has no energy stream. The acetone cooler
+(0.27 MW, sensible heat of a liquid) is counted as Q20; the pump powers (1.3 and 2.8 kW) are
+inside the BREF power total (Q01-Q03).
+Product purity: no open phenol or acetone specification was read for this study (the 99.7 wt%
+acetone is the ASSUMED target of D-009; S1 gives no product specification). Phenol purity
+is therefore a result of the ASSUMED trace specs, not a sales specification. AMS in the crude
+phenol is set to 10 ppm mole (ASSUMED: the balance has none, and the specification would be
+chosen with a customer; tighter costs reflux and stages). Result: phenol product 99.999 mol%
+phenol, AMS 10 ppm mole; cumene/AMS cut with 100 ppm mole phenol (ASSUMED: phenol returned
+with the recycle would poison the oxidation, limit not sourced). Acetone product: 99.0 mol%
+acetone, 0.96 mol% water, which is 99.70 wt% acetone, 0.30 wt% water.
 Differences against the earlier balance (the nine streams S18-S25 and Q05, Q07, Q13, Q15 were
 `assumed` values of scripts/balance.py and are now calculated): acetone product 15 717 kg/h
-(99.7 wt%, was 15 718; water 0.30 wt%), phenol 25 003 kg/h (was 25 000, the capacity; it is
+(99.7 wt%, was 15 718; water 0.30 wt%), phenol 24 999.7 kg/h (was 25 000, the capacity; it is
 now a result), tar 1 166 kg/h (same), cumene/AMS cut S22 9 149 kg/h (was 9 155), effluent product:WW 1 606 kg/h (was 1 603, D-016). The
 differences are small because the keys and the C402/C404 recoveries restate the earlier
-split. New in the result: the product phenol carries 0.010 mol% AMS and the cumene/AMS cut
-0.01 mol% phenol (the 100 ppm trace specs); S20 is acetone at 340.9 K, S24 phenol at the
-inlet temperature of its component separator (416 K), not the 333.15 K of the design basis.
+split. New in the result: the product phenol carries 10 ppm mole AMS and the cumene/AMS cut
+100 ppm mole phenol (the trace specs above).
 Duties: C401 reboiler 8.5 MW, condenser 3.5 MW (balance allocation 8.0 MW); C403 reboiler
-4.9 MW, condenser 6.3 MW (5.0 MW). MP steam over the four columns is 25.6 MW (1.93 t/t
+4.9 MW, condenser 6.3 MW (5.0 MW). MP steam over the four columns is 25.65 MW (1.93 t/t
 phenol) against 25.2 MW from the BREF Table 8.5 data of D-011 (+1.7 %); cooling water return
-59.6 MW against 62.8 MW. The LCI per kg acetone changes in the third digit (MP steam 0.630 against 0.620 kWh,
-cooling water 1.463 against 1.543 kWh); the reflux ratios are ASSUMED, so the agreement with
-the BREF figure shows only that the allocation is plausible, not that the design is
-validated. DWSIM reports the energy balance of the simulated part closed; the specified
+59.9 MW against 62.8 MW. The LCI per kg acetone: MP steam 0.630 against 0.620 kWh, cooling
+water 1.470 against 1.543 kWh.
+Why the new LCI values are not just different: C401 and C403 duties now come from a column
+calculation on the feed S17 (heat and material balance of the shortcut model, with ASSUMED
+pressures and reflux ratios), where the old values were shares of one plant's BREF total
+allocated by hand, and the cooling water now follows the calculated condenser duties instead of
+being set equal to the reboilers. That is better grounded in the sense of traceable to a
+calculation, not in the sense of more accurate: C402 and C404 (about half of the steam) keep the
+BREF-anchored shares, and the calculation rests on Peng-Robinson (below). The 1.7 % agreement
+of the MP steam total with BREF is a plausibility check on the allocation, not a validation:
+the reflux ratios are ASSUMED, a different but equally defensible reflux (for example 0.8
+instead of 0.5 for C401) moves the total by several percent, and one BREF data set (the
+other has 6.32 t/t) is the only reference. DWSIM reports the energy balance of the simulated part closed; the specified
 splits carry a stated residual of 1.2 MW (C402 -2.4 MW, C404 +3.6 MW).
+Differences, by source (ADR 0113; there is no second simulator for this plant, so the
+comparison is simulation against the earlier hand balance and against the BREF data):
+- Model choice, C401 (critical: sets the steam and the column size): reboiler 8.5 MW calculated
+  (shortcut, reflux 0.5 ASSUMED) against 8.0 MW hand allocation (+6 %). Settled by a rigorous
+  column with a sourced reflux; open.
+- Model choice, C403 (critical): reboiler 4.9 MW at 67 stages (shortcut, 1.3 times Rmin) against
+  5.0 MW hand allocation; the stage count has no earlier value. Open; a rigorous column is the
+  next step.
+- Property data, C402 (critical, open): shortcut gives a negative minimum reflux ratio, the
+  rigorous trial leaves water in the distillate; no usable value, duty kept at the hand 6.0 MW.
+  Needs fitted acetone/water/methanol binary parameters (NRTL or UNIQUAC with data) or a
+  package that DWSIM can run with acetophenone.
+- Property data, C404 (critical, open): 41 MW reboiler, Rmin 7.8, 127 stages calculated against
+  6.2 MW hand allocation (factor 6.6); acetophenone vapour pressure is a Landolt-Bornstein
+  Antoine fit by `chemicals` and its heat capacity a Joback estimate, kij are 0. Duty kept at
+  the hand value; the plant is therefore not final while this is open.
+- Model choice, S17 (not critical for the simulated units): the neutralised organic is the
+  hand split of D-008, not connected to the CONC/CLV calculation.
+- Convention: the component separator's outlet state (the inlet T/P) is not a physical
+  result; replaced by the cooler and pump above, recorded once. The 0.1 K excess over 333.15 K
+  is the pump heat.
+Critical units judged for this plant: C401, C402, C403, C404 (steam and CW duties, column
+sizes), E201 (not simulated), R101 (not simulated).
 Not claimed: any column design (stage counts of the shortcut are minimum-stage estimates with
 Peng-Robinson), the oxidation/concentration/cleavage energy balances (Q09, Q11, Q12 stay the
 D-011 estimates), the liquid-liquid decanter behaviour.

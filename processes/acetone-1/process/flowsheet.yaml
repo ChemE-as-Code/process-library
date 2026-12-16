@@ -87,6 +87,7 @@ products:
       - {id: c402, direction: in, kind: energy}
       - {id: c403, direction: in, kind: energy}
       - {id: c404, direction: in, kind: energy}
+      - {id: e406, direction: in, kind: energy}
       - {id: r501, direction: in, kind: energy}
 
 blocks:
@@ -144,6 +145,7 @@ blocks:
       - {id: cw2, direction: out, kind: energy}
       - {id: cw3, direction: out, kind: energy}
       - {id: cw4, direction: out, kind: energy}
+      - {id: cw6, direction: out, kind: energy}
   - id: HYD
     title: AMS hydrogenation
     class: ReactingChemicals
@@ -273,7 +275,7 @@ steps:
     links: [{target: equipment, ref: C-402}]
     ports:
       - {id: in, direction: in}
-      - {id: top, direction: out, delegates: acetone}
+      - {id: top, direction: out}
       - {id: bot, direction: out, delegates: water}
       - {id: steam, direction: in, kind: energy, delegates: steam2}
       - {id: cw, direction: out, kind: energy, delegates: cw2}
@@ -295,7 +297,7 @@ steps:
     links: [{target: equipment, ref: C-404}]
     ports:
       - {id: in, direction: in}
-      - {id: top, direction: out, delegates: phenol}
+      - {id: top, direction: out}
       - {id: bot, direction: out, delegates: tar}
       - {id: steam, direction: in, kind: energy, delegates: steam4}
       - {id: cw, direction: out, kind: energy, delegates: cw4}
@@ -307,6 +309,37 @@ steps:
     class: Compressing
     ports:
       - {id: power, direction: in, kind: energy, delegates: power}
+  # Product pumps and coolers (D-017): the columns run at 150 and 30 kPa(a) and deliver hot; the
+  # design basis asks for acetone at 313.15 K, 300 kPa(a) and phenol at 333.15 K, 300 kPa(a).
+  - id: P406
+    block: FRAC
+    title: Acetone product pump
+    class: Pumping
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: acetone}
+  - id: E406
+    block: FRAC
+    title: Acetone product cooler
+    class: Cooling
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw6}
+  - id: P405
+    block: FRAC
+    title: Phenol product pump
+    class: Pumping
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: phenol}
+  - id: E405
+    block: FRAC
+    title: Phenol product cooler
+    class: Cooling
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
   - id: R501
     block: HYD
     title: AMS hydrogenation reactor (Pd, fixed bed)
@@ -517,10 +550,10 @@ streams:
     template: process
     state:
       design:
-        temperature: {value: 340.93, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        pressure: {value: 150.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        flow: {value: 16025.3, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        composition: {basis: mole_fraction, values: {CUM: 0.0001, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 6.09286e-14, MEOH: 0.010008, PHEN: 1.70143e-13, ACET: 0.939946, AMS: 1.51758e-07, H2O: 0.0499242, CUMPH: 9.74855e-42, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
+        temperature: {value: 340.93, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        pressure: {value: 150.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        flow: {value: 16025.3, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        composition: {basis: mole_fraction, values: {CUM: 0.0001, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 6.09286e-14, MEOH: 0.010008, PHEN: 1.70143e-13, ACET: 0.939946, AMS: 1.51758e-07, H2O: 0.0499242, CUMPH: 9.74855e-42, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
   - id: S19
     title: Crude acetone column bottoms
     from: C401.bot
@@ -528,21 +561,21 @@ streams:
     template: process
     state:
       design:
-        temperature: {value: 463.47, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        pressure: {value: 180.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        flow: {value: 35317.8, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        composition: {basis: mole_fraction, values: {CUM: 0.187772, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 0.00823007, MEOH: 6.57766e-11, PHEN: 0.762765, ACET: 3.92672e-10, AMS: 0.0308628, H2O: 0.0001, CUMPH: 0.010288, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
+        temperature: {value: 463.47, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        pressure: {value: 180.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        flow: {value: 35317.8, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        composition: {basis: mole_fraction, values: {CUM: 0.187772, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 0.00823007, MEOH: 6.57766e-11, PHEN: 0.762765, ACET: 3.92672e-10, AMS: 0.0308628, H2O: 0.0001, CUMPH: 0.010288, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
   - id: S20
     title: Acetone product
-    from: C402.top
+    from: P406.out
     to: ACETONE.in
     template: process
     state:
       design:
-        temperature: {value: 340.93, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        pressure: {value: 150.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        flow: {value: 15717.1, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        composition: {basis: mole_fraction, values: {CUM: 0.0, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 0.0, MEOH: 0.0, PHEN: 0.0, ACET: 0.990414, AMS: 0.0, H2O: 0.00958551, CUMPH: 0.0, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
+        temperature: {value: 313.231, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        pressure: {value: 300.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        flow: {value: 15717.1, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        composition: {basis: mole_fraction, values: {CUM: 0.0, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 0.0, MEOH: 0.0, PHEN: 0.0, ACET: 0.990414, AMS: 0.0, H2O: 0.00958551, CUMPH: 0.0, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
   - id: S21
     title: Acetone column bottoms (water, methanol)
     from: C402.bot
@@ -550,10 +583,10 @@ streams:
     template: process
     state:
       design:
-        temperature: {value: 340.93, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        pressure: {value: 150.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        flow: {value: 308.18, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        composition: {basis: mole_fraction, values: {CUM: 0.00195974, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 1.19404e-12, MEOH: 0.19613, PHEN: 3.33435e-12, ACET: 0.00178679, AMS: 2.97407e-06, H2O: 0.800121, CUMPH: 1.91046e-40, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
+        temperature: {value: 340.93, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        pressure: {value: 150.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        flow: {value: 308.18, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        composition: {basis: mole_fraction, values: {CUM: 0.00195974, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 1.19404e-12, MEOH: 0.19613, PHEN: 3.33435e-12, ACET: 0.00178679, AMS: 2.97407e-06, H2O: 0.800121, CUMPH: 1.91046e-40, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
   - id: S22
     title: Cumene/AMS cut to hydrogenation
     from: C403.top
@@ -561,10 +594,10 @@ streams:
     template: process
     state:
       design:
-        temperature: {value: 372.426, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        pressure: {value: 20.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        flow: {value: 9149.43, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        composition: {basis: mole_fraction, values: {CUM: 0.858667, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 1.05792e-13, MEOH: 3.00791e-10, PHEN: 0.0001, ACET: 1.79566e-09, AMS: 0.140776, H2O: 0.000457292, CUMPH: 4.80106e-68, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
+        temperature: {value: 372.429, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        pressure: {value: 20.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        flow: {value: 9152.92, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        composition: {basis: mole_fraction, values: {CUM: 0.858446, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 1.10079e-14, MEOH: 3.00714e-10, PHEN: 0.0001, ACET: 1.7952e-09, AMS: 0.141061, H2O: 0.000457175, CUMPH: 1.16127e-76, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
   - id: S23
     title: Crude phenol
     from: C403.bot
@@ -572,21 +605,21 @@ streams:
     template: process
     state:
       design:
-        temperature: {value: 415.917, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        pressure: {value: 30.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        flow: {value: 26168.4, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        composition: {basis: mole_fraction, values: {CUM: 2.22549e-10, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 0.0105335, MEOH: 2.69439e-47, PHEN: 0.976222, ACET: 6.07617e-45, AMS: 0.0001, H2O: 1.37306e-39, CUMPH: 0.0131675, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
+        temperature: {value: 415.925, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        pressure: {value: 30.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        flow: {value: 26165.5, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        composition: {basis: mole_fraction, values: {CUM: 2.77784e-12, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 0.0105343, MEOH: 4.74317e-53, PHEN: 0.976292, ACET: 1.7799e-50, AMS: 1.0e-05, H2O: 3.95526e-45, CUMPH: 0.0131684, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
   - id: S24
     title: Phenol product
-    from: C404.top
+    from: P405.out
     to: PHENOL.in
     template: process
     state:
       design:
-        temperature: {value: 415.917, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        pressure: {value: 30.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        flow: {value: 25002.6, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        composition: {basis: mole_fraction, values: {CUM: 2.28477e-10, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 0.0, MEOH: 2.76616e-47, PHEN: 0.999897, ACET: 6.23802e-45, AMS: 0.000102664, H2O: 1.40963e-39, CUMPH: 0.0, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
+        temperature: {value: 333.266, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        pressure: {value: 300.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        flow: {value: 24999.7, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        composition: {basis: mole_fraction, values: {CUM: 2.85189e-12, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 0.0, MEOH: 4.86961e-53, PHEN: 0.99999, ACET: 1.82735e-50, AMS: 1.02666e-05, H2O: 4.0607e-45, CUMPH: 0.0, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
   - id: S25
     title: Tar (heavies and acetophenone) to fuel
     from: C404.bot
@@ -594,10 +627,54 @@ streams:
     template: process
     state:
       design:
-        temperature: {value: 415.917, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        pressure: {value: 30.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        flow: {value: 1165.77, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
-        composition: {basis: mole_fraction, values: {CUM: 0.0, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 0.405623, MEOH: 0.0, PHEN: 0.0873266, ACET: 0.0, AMS: 0.0, H2O: 0.0, CUMPH: 0.50705, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
+        temperature: {value: 415.925, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        pressure: {value: 30.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        flow: {value: 1165.77, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        composition: {basis: mole_fraction, values: {CUM: 0.0, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 0.405623, MEOH: 0.0, PHEN: 0.0873266, ACET: 0.0, AMS: 0.0, H2O: 0.0, CUMPH: 0.50705, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+  - id: S31
+    title: Acetone from the finishing column
+    from: C402.top
+    to: E406.in
+    template: process
+    state:
+      design:
+        temperature: {value: 340.93, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        pressure: {value: 150.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        flow: {value: 15717.1, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        composition: {basis: mole_fraction, values: {CUM: 0.0, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 0.0, MEOH: 0.0, PHEN: 0.0, ACET: 0.990414, AMS: 0.0, H2O: 0.00958551, CUMPH: 0.0, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+  - id: S32
+    title: Cooled acetone
+    from: E406.out
+    to: P406.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        pressure: {value: 150.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        flow: {value: 15717.1, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        composition: {basis: mole_fraction, values: {CUM: 0.0, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 0.0, MEOH: 0.0, PHEN: 0.0, ACET: 0.990414, AMS: 0.0, H2O: 0.00958551, CUMPH: 0.0, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+  - id: S33
+    title: Phenol from the phenol column
+    from: C404.top
+    to: E405.in
+    template: process
+    state:
+      design:
+        temperature: {value: 415.925, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        pressure: {value: 30.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        flow: {value: 24999.7, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        composition: {basis: mole_fraction, values: {CUM: 2.85189e-12, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 0.0, MEOH: 4.86961e-53, PHEN: 0.99999, ACET: 1.82735e-50, AMS: 1.02666e-05, H2O: 4.0607e-45, CUMPH: 0.0, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+  - id: S34
+    title: Cooled phenol
+    from: E405.out
+    to: P405.in
+    template: process
+    state:
+      design:
+        temperature: {value: 333.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        pressure: {value: 30.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        flow: {value: 24999.7, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
+        composition: {basis: mole_fraction, values: {CUM: 2.85189e-12, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 0.0, MEOH: 4.86961e-53, PHEN: 0.99999, ACET: 1.82735e-50, AMS: 1.02666e-05, H2O: 4.0607e-45, CUMPH: 0.0, H2: 0.0, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
   - id: S26
     title: Hydrogen
     from: H2F.out
@@ -616,8 +693,8 @@ streams:
     template: process
     state:
       design:
-        composition: {basis: mole_fraction, values: {CUM: 0.984703, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 1.04232e-13, MEOH: 2.96355e-10, PHEN: 9.85252e-05, ACET: 1.76918e-09, AMS: 0.0, H2O: 0.000450548, CUMPH: 4.73025e-68, H2: 0.014748, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R501 from S22 S26', fingerprint: 5e8ce169fed947fd}
-        flow: {value: 9173.4, provenance: calculated, source: 'cheme process propagate: reactor R501 from S22 S26', fingerprint: 4b9ee4ed4d80ba4a}
+        composition: {basis: mole_fraction, values: {CUM: 0.985029, O2: 0.0, N2: 0.0, CHP: 0.0, DMBA: 0.0, ACP: 1.08485e-14, MEOH: 2.96358e-10, PHEN: 9.85515e-05, ACET: 1.7692e-09, AMS: 0.0, H2O: 0.000450553, CUMPH: 1.14445e-76, H2: 0.0144216, H2SO4: 0.0, NAOH: 0.0, NA2SO4: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R501 from S22 S26', fingerprint: 1600014f68533ebf}
+        flow: {value: 9176.89, provenance: calculated, source: 'cheme process propagate: reactor R501 from S22 S26', fingerprint: ac725600272f3089}
   - id: S28
     title: Hydrogenation flash vent
     from: V501.gas
@@ -649,7 +726,7 @@ streams:
     to: C401.steam
     state:
       design:
-        duty: {value: 8514.66, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
+        duty: {value: 8514.66, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
   - {id: Q06, title: MP steam to acetone finishing column, kind: energy, from: MPS.c402, to: C402.steam, state: {design: {duty: {value: 6000, provenance: assumed, source: "D-011: share of 1.9 t/t of 18 bar steam"}}}}
   - id: Q07
     title: MP steam to cumene/AMS column
@@ -658,7 +735,7 @@ streams:
     to: C403.steam
     state:
       design:
-        duty: {value: 4904.67, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
+        duty: {value: 4909.74, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
   - {id: Q08, title: MP steam to phenol column, kind: energy, from: MPS.c404, to: C404.steam, state: {design: {duty: {value: 6228, provenance: assumed, source: "D-011: share of 1.9 t/t of 18 bar steam"}}}}
   - {id: Q09, title: Oxidiser cooling, kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 8897, provenance: assumed, source: "D-011: oxidation heat (OX_CHP, gas basis) plus compression heat"}}}}
   - {id: Q10, title: Spent-air condensers, kind: energy, from: A101.cw, to: CW.a101, state: {design: {duty: {value: 1260, provenance: assumed, source: "D-011: hand estimate, spent air S08 39.0 t/h cooled 383 to 308 K at cp 1.03 kJ/kg K (837 kW), recovered cumene S09 3.39 t/h vapour cooled at 1.6 kJ/kg K (113 kW) and condensed at about 330 kJ/kg (311 kW); cp and latent heat ASSUMED round values"}}}}
@@ -671,7 +748,7 @@ streams:
     to: CW.c401
     state:
       design:
-        duty: {value: 3500.22, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
+        duty: {value: 3500.22, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
   - {id: Q14, title: Acetone finishing column condenser, kind: energy, from: C402.cw, to: CW.c402, state: {design: {duty: {value: 6000, provenance: assumed, source: "D-011: equal to the reboiler"}}}}
   - id: Q15
     title: Cumene/AMS column condenser
@@ -680,8 +757,16 @@ streams:
     to: CW.c403
     state:
       design:
-        duty: {value: 6257.31, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 6f4c703500aa23b1, origin: simulated}
+        duty: {value: 6259.88, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
   - {id: Q16, title: Phenol column condenser, kind: energy, from: C404.cw, to: CW.c404, state: {design: {duty: {value: 6228, provenance: assumed, source: "D-011: equal to the reboiler"}}}}
   - {id: Q17, title: Hydrogenation reactor cooling, kind: energy, from: R501.cw, to: CW.r501, state: {design: {duty: {value: 342, provenance: assumed, source: "D-011: AMS_HYD heat of reaction (gas basis)"}}}}
   - {id: Q18, title: Neutraliser cooling, kind: energy, from: R302.cw, to: CW.r302, state: {design: {duty: {value: 32, provenance: assumed, source: "D-011: about 57 kJ per mol water formed (strong acid and base)"}}}}
+  - id: Q20
+    title: Acetone product cooler
+    kind: energy
+    from: E406.cw
+    to: CW.e406
+    state:
+      design:
+        duty: {value: 266.554, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, Peng-Robinson (PR)', fingerprint: 680d8ae52d120db2, origin: simulated}
 layout: {bfd: {}, pfd: {}}
