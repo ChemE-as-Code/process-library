@@ -18,12 +18,26 @@ restated in our own words; no table, figure or passage is copied.
 Differences of the patent from this concept, kept visible: the patent matures at 353-393 K and
 names boehmite (with bayerite) as the rehydration product, this concept cures at 330 K and
 writes the product as Al(OH)3 (gibbsite and bayerite share the formula; boehmite AlO(OH) is not
-carried, so its water balance is approximate); the patent activates up to 773 K, in line with the
+carried, so its water balance is approximate); the patent states a rehydration rate of the
+alumina of at least 30 % after maturing (its examples show 19-28 % of bayerite plus boehmite in
+the matured spheres), this concept assumes an extent of 0.60 (D-004); the patent activates up to 773 K, in line with the
 725 K of D-007. The patent's loss on ignition (2-6 %) contains the 6 wt% chosen in D-004 (at its upper end).
 
 Not used: Table 11 (scrambled in the text copy: its columns are not reliably assigned), the
-powder activation range printed as 575-1473 K in the article (rechecked 2026-12-16; the earlier
-dossier read 1825 K; either upper limit is far above the 675-775 K of ball reactivation), the dossier's `derived` kinetic or phase facts.
+powder heating range of 575-1825 K (the article prints it so, rechecked against the passage
+2026-12-16; the 575-1473 K printed next to it is the temperature range of the loss-on-ignition
+determination, not of the heating; the upper heating limit is far above the 675-775 K of ball
+reactivation and is not used), kinetic or phase facts that the article states only as derived or uncertain.
+
+## Key sensitivity: the cure extent decides the largest duty
+The rehydration extent of the cure (0.60, ASSUMED, D-004) is the most consequential assumption of
+this entry. US 5,210,063 states a rehydration rate of at least 30 %. At the same loss on ignition
+of 6 wt% the hydroxide feed is unchanged (3594 kg/h), but the activator steam is 696 kg/h at an
+extent of 0.60 and 398 kg/h at 0.30, and the dryer's free water 312 against 611 kg/h. The
+activator's reaction heat falls from about 0.67 to 0.38 MW, so the 1100 kW fired duty of the
+rotary activator (ACT), the entry's largest and the one that sizes it, is plausibly up to about
+0.3 MW too high. Read that duty as an upper value with a band of roughly 0.8 to 1.1 MW, not as a
+result; the unit is sizing-critical and should be re-derived once the cure extent is measured.
 
 ## D-001 Route and boundary
 Decision: base case is the rapid (flash) dehydration route to ball-shaped activated alumina:
@@ -45,7 +59,7 @@ A smaller plant than a 50 kt/a commodity default was chosen because it is a spec
 adsorbent; the value is chosen, not sourced.
 
 ## D-003 Feed (ASSUMED, partly sourced)
-Decision: dried Bayer aluminium hydroxide with 0.07 wt% Na2O on the feed (the article's soda
+Decision: dried Bayer aluminium hydroxide with 0.07 wt% Na2O on the feed (an upper limit of the article for some grades, used as the value; the soda
 limit for some grades; the typical Bayer hydroxide of 99.5 percent purity has other impurities that
 are not carried), the rest Al(OH)3, at 298.15 K. The hydroxide is a boundary feed; alumina-1 of
 this library makes it as the precipitated, washed hydrate before its calciner. The soda is an inert
@@ -63,6 +77,20 @@ share one component (same formula); amorphous rho, chi and gamma are one compone
 heats of reaction (186 MJ per kmol extent, about 62 MJ per kmol of water driven off) are textbook
 order-of-magnitude values, ASSUMED, not from the article or from a property package.
 
+Why 330 K and 0.60 are kept, and what they decide. The cure temperature of 330 K is a placeholder
+with no source: the patent's 353-393 K is the better-supported value. The mass balance does not
+depend on it (the cure is a conversion at a set extent); only the sensible heat does, about 0.04
+MW for 3.5 t/h of wet balls raised by 40 K, and the cure carries no duty here, so the duty list
+(D-008) is short by that order. The extent 0.60 is twice the patent's lower bound of 30 % and
+is not supported by its examples; it is kept because it is the draft's balance that closes and the
+article gives no number. It is the main assumption behind the activator duty: with the same loss
+on ignition of 6 wt% the hydroxide feed does not change (3594 kg/h), but an extent of 0.30 needs an
+activator conversion of 0.726 instead of 0.8227, the activator steam falls from 696 to 398 kg/h
+(its reaction heat from about 0.67 to 0.38 MW at 62 MJ per kmol of water) and the dryer removes
+611 instead of 312 kg/h of free water. The 1100 kW of the activator (D-008) is therefore likely
+too high by up to about 0.3 MW if the patent's lower rate applies; a measured cure extent would
+settle it (I-02).
+
 ## D-005 Forming (ASSUMED)
 Decision: 0.35 kg of water per kg of powder to the pan agglomerator. It exceeds the 0.23 kg of
 water the cure consumes (597 kg/h), so about 0.12 kg per kg of powder (312 kg/h) stays as free water that
@@ -73,8 +101,9 @@ the dryer removes. The article gives no water ratio; the agglomerator is modelle
 Mass, component and element balances close on every block and step. The outlets of the flash
 calciner, cure and activator (conversion reactors) and of the agglomerator are calculated by
 cheme process propagate; the feed rate (3594 kg/h) follows from the product rate through the
-assumed conversions, solved outside the folder with a short stoichiometric script (not in the
-folder, by contract; the values are in the flowsheet as ASSUMED). Overall: 4503.9 kg/h in
+assumed conversions by `scripts/alumina_balance.py` (run with `cheme run`; it follows the
+balance-output contract of ADR 0027, so `scripts/check_balance_scripts.py` re-runs it and
+compares it with the flowsheet streams that cite it, as ASSUMED values). Overall: 4503.9 kg/h in
 (hydroxide 3594.3, water 909.6), out 2500 product, 995.4 steam of the flash calciner, 312.3 dryer
 vapour, 696.1 activator steam.
 
@@ -129,12 +158,13 @@ residence time (I-02), and a heat-balance of the flash calciner gas (I-03).
 14. Utility levels of the cooling air (D-008).
 
 ## Open items needing sources beyond the article
+- I-00 No LCI (`lca.source: none`, deliberately): the duties are assumed (see the key sensitivity above) and the fired-heat fuel has no registry slug, so a footprint would look like a result and be none. An LCI needs a measured or sourced energy balance, a fuel entry, and Atlas links for the hydroxide (alumina-1 before calcination), electricity and cooling air.
 - I-01 Axens and BASF literature or patents for throughput, yields, energy and the ball-forming
-  and cure conditions (dossier modelling gap).
+  and cure conditions (a modelling gap of the route).
 - I-02 The extents of dehydration and rehydration from phase data (rho-alumina and bayerite
   contents), instead of the assumed conversions.
 - I-03 Hot-gas flow, fuel and flue gas of the flash calciner, and heat recovery.
-- I-04 The article's Table 11 and the powder activation range (printed as 575-1473 K) need the
+- I-04 The article's Table 11 and the powder heating range (575-1825 K in our copy) need the
   printed original.
 - I-05 materials.yaml has no ideal-gas or critical data (the `props` extra of `cheme` was not
   installed; `cheme chemistry thermo` could not run), so energy balances are not evaluable.

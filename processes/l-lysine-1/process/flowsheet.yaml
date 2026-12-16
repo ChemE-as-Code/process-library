@@ -17,7 +17,7 @@ units:
   enthalpy: kJ/kmol
   enthalpy_reference: {state: ideal_gas, temperature: 298.15}
 cases:
-  - {id: design, description: "Design case: 6250 kg/h lysine in the granulate, strain of the article (120 g/L, 55 % yield)", default: true}
+  - {id: design, description: "Design case: 6250 kg/h lysine in the granulate, strain of the article (120 g/L, 0.55 g/g; laboratory fed-batch result, D-003)", default: true}
 tolerance: {abs: 1.0, rel: 0.005}
 
 feeds:
@@ -78,7 +78,7 @@ steps:
       conversion: 1.0
       products: {LYS: 0.6777878104, BIO: 0.2888487585}
       provenance: assumed
-      source: "D-003, D-004: lysine 0.55 g/g glucose (article Sec. 3.2.12, p. 24, strain of 2011; unit of the % taken as g/g, ASSUMED); cell mass from the carbon left over; no residual sugar (ASSUMED)"
+      source: "D-003, D-004: lysine 0.55 g/g glucose (Ullmann Amino Acids, 1. Production, DOI 10.1002/14356007.a02_057.pub3, Sec. 3.2.12, p. 24; unit g/g from Becker et al. 2011; a laboratory fed-batch value taken as the design basis, so ASSUMED for a plant); cell mass from the carbon left over; no residual sugar (ASSUMED)"
     ports:
       - {id: in, direction: in}
       - {id: out, direction: out}
@@ -150,7 +150,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-002: boundary feed"}
         temperature: {value: 323.15, provenance: assumed, source: "D-002"}
         composition: {basis: mass_fraction, values: {GLC: 0.6, H2O: 0.4}, provenance: assumed, source: "D-002: 60 wt% glucose syrup for the fed-batch feed"}
-        flow: {value: 18939.8, provenance: calculated, source: 'cheme process propagate: spec rate (S16 t/a 90909)', fingerprint: 4f80c1dc64317453}
+        flow: {value: 18939.8, provenance: calculated, source: 'cheme process propagate: spec rate (S16 t/a 90909)', fingerprint: ac5819485dc9c321}
   - id: S2
     title: Ammonia
     from: NH3.out
@@ -161,7 +161,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-002"}
         temperature: {value: 303.15, provenance: assumed, source: "D-002"}
         composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-002: pure ammonia"}
-        flow: {value: 1533.51, provenance: calculated, source: 'cheme process propagate: spec nitrogen (S2 NH3 per S1 GLC (mole) 1.42748)', fingerprint: 4f80c1dc64317453}
+        flow: {value: 1533.51, provenance: calculated, source: 'cheme process propagate: spec nitrogen (S2 NH3 per S1 GLC (mole) 1.42748)', fingerprint: ac5819485dc9c321}
   - id: S3
     title: Sterile air
     from: AIR.out
@@ -172,7 +172,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-008"}
         temperature: {value: 303.15, provenance: assumed, source: "D-008"}
         composition: {basis: mole_fraction, values: {N2: 0.790524, O2: 0.209476}, provenance: given, source: "dry air, U.S. Standard Atmosphere 1976 (0.209476 O2)"}
-        flow: {value: 49317.4, provenance: calculated, source: 'cheme process propagate: spec air (S8 O2 mole fraction 0.17)', fingerprint: 4f80c1dc64317453}
+        flow: {value: 49317.4, provenance: calculated, source: 'cheme process propagate: spec air (S8 O2 mole fraction 0.17)', fingerprint: ac5819485dc9c321}
   - id: S4
     title: Process water
     from: WAT.out
@@ -183,7 +183,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-002"}
         temperature: {value: 303.15, provenance: assumed, source: "D-002"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-002"}
-        flow: {value: 34690.2, provenance: calculated, source: 'cheme process propagate: spec titer (S9 LYS mass fraction 0.11429)', fingerprint: 4f80c1dc64317453}
+        flow: {value: 34690.2, provenance: calculated, source: 'cheme process propagate: spec titer (S9 LYS mass fraction 0.11429)', fingerprint: ac5819485dc9c321}
   - id: S5
     title: Medium salts
     from: AMS.out
@@ -194,7 +194,7 @@ streams:
         pressure: {value: 101.3, provenance: assumed, source: "D-006"}
         temperature: {value: 303.15, provenance: assumed, source: "D-006"}
         composition: {basis: mass_fraction, values: {AMS: 1.0}, provenance: assumed, source: "D-006"}
-        flow: {value: 2166.14, provenance: calculated, source: 'cheme process propagate: spec salts (S16 LYSS mass fraction 0.7345)', fingerprint: 4f80c1dc64317453}
+        flow: {value: 2166.14, provenance: calculated, source: 'cheme process propagate: spec salts (S16 LYSS mass fraction 0.7345)', fingerprint: ac5819485dc9c321}
   - id: S6
     title: Fermenter feed
     from: M1.out
@@ -241,7 +241,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-005"}
         temperature: {value: 303.15, provenance: assumed, source: "D-005"}
         composition: {basis: mass_fraction, values: {H2SO4: 1.0}, provenance: assumed, source: "D-005: taken as 100 % H2SO4"}
-        flow: {value: 2142.58, provenance: calculated, source: 'cheme process propagate: spec acid (S10 H2SO4 per S9 LYS (mole) 0.511)', fingerprint: 4f80c1dc64317453}
+        flow: {value: 2142.58, provenance: calculated, source: 'cheme process propagate: spec acid (S10 H2SO4 per S9 LYS (mole) 0.511)', fingerprint: ac5819485dc9c321}
   - id: S11
     title: Acidified broth
     from: M2.out
@@ -317,7 +317,7 @@ specs:
     vary: {stream: S3, initial: 49300}
     target: {stream: S8, component: O2, quantity: fraction, basis: mole, value: 0.17}
     provenance: assumed
-    source: "D-008: 17 mol% O2 in the dry off-gas (about 20 % of the air oxygen used)"
+    source: "D-008: 17 mol% O2 in the dry off-gas (about 17 % of the air oxygen fed is consumed, 83 % leaves)"
   - id: salts
     vary: {stream: S5, initial: 2200}
     target: {stream: S16, component: LYSS, quantity: fraction, basis: mass, value: 0.7345}
