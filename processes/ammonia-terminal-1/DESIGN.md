@@ -61,8 +61,8 @@ the saturation ammonia of the 1450 kPa and 308 K gas (about 0.93 mole fraction a
 at the saturation pressure from the equation of state), which is why the vent carries 67 kg/h
 of ammonia. A vent condenser or a lower condensing temperature would cut it (I-04).
 
-## D-006 Vapour loop balance (first estimate, superseded by D-011)
-The numbers of this entry are the hand estimate on the CoolProp equation of state made for the first draft of the entry; since 2026-12-16 the flowsheet values come from the DWSIM run (D-011) and differ by about 10 percent in the recycle and the compressor power. Decision: the loop is solved as steady state. Condensate (liquid at 308.15 K from the
+## D-006 Vapour loop balance (ASSUMED, calculated outside the folder)
+Decision: the loop is solved as steady state. Condensate (liquid at 308.15 K from the
 condenser) is returned to the flash vessel, so the vessel flashes the fresh feed and the
 recycle together to the tank pressure; flash vapour plus boil-off go to the compressor; the
 condenser returns liquid plus the vent. The unknown recycle (12 317 kg/h) follows from the
@@ -74,7 +74,8 @@ and 5.1 MW condenser duty. Energy per tonne loaded: about 41 kWh/t of compressio
 80 kWh/t is for a terminal that also receives and delivers pressurised ammonia at ambient
 temperature (more pumping, standby and auxiliary drives), so it is a ceiling for this case,
 not a contradiction; the two are not reconciled (I-02). The calculation script is not in the
-folder; the numbers are kept here only for the comparison of D-011.
+folder (helper scripts stay outside by contract); the numbers are given as ASSUMED with
+this decision as the source. A DWSIM run was tried and not used (D-011).
 
 ## D-007 Pressures and phases (partly given)
 The tank pressure of 110 kPa(a) lies in the 1.1-1.2 bar the article's Table 9 gives for
@@ -82,7 +83,8 @@ low-temperature storage; it is given as sourced on the tank-side streams. The ta
 (241.48 K, saturation at 110 kPa) is calculated on the equation of state; the article quotes
 -33 C at atmospheric pressure, 239.8 K. The condenser vent is let down to 120 kPa(a) for the
 wash (the article bleeds inerts through a pressure-reducing valve into a water wash); its
-temperature after the valve is a result of the DWSIM run (D-011: 287.9 K; the first estimate was 272 K for pure ammonia vapour).
+temperature after the valve (272 K) is the same-enthalpy result on the equation of state for
+pure ammonia vapour, ASSUMED.
 
 ## D-008 Utilities (ASSUMED)
 Electric compressor and loading pump drives (the article's standby is mostly diesel, not
@@ -107,7 +109,7 @@ copy) are not used (I-05).
 ## Mass balance
 Mass, component and element balances close on every block and step (cheme process streams, cheme
 validate). Overall: 44 025.4 kg/h in (loop liquid 43 823.2 plus wash water 202.2), out 43 750.0
-product, 269.6 aqueous ammonia and 5.8 vent. Energy balances are from the DWSIM run (D-011).
+product, 269.6 aqueous ammonia and 5.8 vent. Energy balances are the hand estimate of D-006 (not simulated, D-011).
 
 ## ASSUMED values (short list, with reasons)
 1. Throughput 350 kt/a and 8000 h/a: no throughput in the article (D-002).
@@ -120,7 +122,7 @@ product, 269.6 aqueous ammonia and 5.8 vent. Energy balances are from the DWSIM 
 8. Two stages, 0.75 efficiency each, intercooling to 313.15 K (D-006).
 9. Recycle of the condensate to the flash vessel: topology choice (D-006).
 10. Ideal-gas saturation for the vent composition (D-005).
-11. Vent let down to 120 kPa (D-007); its temperature is a DWSIM result.
+11. Vent let down to 120 kPa at 272 K (D-007).
 12. Wash: 99.9 percent absorbed, 25 wt%, 34 kJ/mol, outlets at 313.15 K, water at 298.15 K (D-009).
 13. Loading pump: 500 kPa(a) delivery, efficiency 0.7 (D-006).
 14. Utility levels and drives (D-008).
@@ -143,48 +145,48 @@ product, 269.6 aqueous ammonia and 5.8 vent. Energy balances are from the DWSIM 
   the aqueous by-product; the library files outside this folder (coverage.yaml, the issue-form
   process dropdowns, deployments, markets) are not changed by this entry.
 
-## D-011 DWSIM as primary simulator for the refrigeration loop (2026-12-16)
-Decision: the loop is solved by DWSIM 9.0.5 (`cheme process simulate`, case design) with
-Peng-Robinson (PR). Scope: letdown valves LV1/LV2 (loop liquid and condensate to 110 kPa(a)),
-the adiabatic flash FL, the suction mixer MIX, the two-stage compressor K (equal pressure
-ratio, gas cooled to 313.15 K after each stage), the condenser E (outlet 308.15 K), the vent
-letdown LV3 and the loading pump. One recycle (the condensate S8) is torn and converged. Not
-simulated: the tank TK (heat ingress and level are not a DWSIM unit; its outlets S4, S5 are boundary
-streams, S5 is the product rate of D-002 with the composition of the flashed liquid S3) and the
-water wash ABS (ammonia in water; stays on the by-rule balance of D-009, recomputed from the
-simulated vent S9). To make the flash adiabatic the draft's flowsheet got three letdown valves
-(LV1, LV2, LV3, class SteeringFlow): a DWSIM flash with a pressure spec runs at the inlet
-temperature, one without takes the lowest inlet pressure. The feed rate S1 was iterated so
-that the tank closes at the product rate (S1 = S5 + vent).
-Why PR: the mixture is essentially pure ammonia (inerts at ppm), so the vapour pressure and
-enthalpy of ammonia decide. The tank temperature at 110 kPa(a) comes out 241.64 K against
-241.48 K of the CoolProp reference equation of the first estimate (and 239.8 K at 101.3 kPa
-from NIST), i.e. 0.15 K. The selection (Carlson, polar, 18 bar) does not recommend PR; the
-substitution is recorded in `process/simulation.yaml`, to be confirmed by the reviewer. No
-interaction parameters were checked for the inert pairs.
-Difference to the first hand estimate (D-006): flash vapour 13 119 kg/h (was 11 973), recycle
-13 424 (12 317), vent 112 (73), compressor shaft 1985 kW (1799; 45 kWh/t loaded), air duty
-5973 kW of which the condenser 4378 (5408 of which 5108), aqueous ammonia 417 kg/h (270; wash
-water 313 kg/h), loading pump 10 kW (10). The compressor is more than 10 percent above the hand
-value; the article's 80 kWh/t is for a terminal that also handles pressurised ammonia and stays
-a ceiling (I-02).
-Known weak spots:
-1. FL reports a heat input of 318 kW with no duty spec (the worker flashes at the mixed inlet
-   conditions). It is about 6 percent of the vapour flow (about 0.8 t/h at 1370 kJ/kg) and probably
-   explains most of the +9 percent recycle against the hand estimate; the cause (enthalpy reference
-   of the two inlet streams in the DWSIM vessel) was not isolated. Treat the loop flows as
-   an upper estimate until it is.
-2. The inert gases go almost entirely to the vapour in PR (1 ppm by mass in the tank liquid; the
-   article gives about 50 mL/kg for the atmospheric storage): no fitted interaction parameters
-   and no Henry-law data. The vent and the wash are therefore not predictive for the inerts.
-3. The condenser (1450 kPa(a), saturation about 310.7 K, outlet 308.15 K) and the last compressor
-   stage cooled to 313.15 K sit within the 5 K approach of the cooling-air return (323.15 K): the
-   run warns `process-sim-utility-level`. A condensing pressure of about 1700 kPa(a) or a water
-   condenser would fit 30 C ambient air; not changed here (I-07).
-4. The two-stage machine cools the discharge of the last stage to 313.15 K before the condenser;
-   the hand estimate sent the 447 K gas straight to the condenser. The air duty of the
-   compressor (Q3) therefore includes the aftercooler.
-5. The tank liquid S5 is set 1 K below the bubble point (240.5 K, ASSUMED): at 241.48 K DWSIM treats
-   the pump inlet as two-phase and returns zero pump power.
-Open item I-07: raise the condensing pressure or change the condenser medium (weak spot 3), and
-isolate the FL heat input (weak spot 1) in a core issue if it is a worker bug.
+## D-011 DWSIM tried and not used; the plant values stay the hand estimate (2026-12-16)
+Decision: no `process/simulation.yaml` and no filled DWSIM values. The loop was run in DWSIM 9.0.5
+(Peng-Robinson, letdown valves, flash, two-stage compressor, condenser, one tear, converged) and
+the result was rejected for two reasons, both reproduced in isolation:
+1. The flash vessel adds energy. With no duty spec and no energy stream attached to it (the
+   flowsheet and the translation give the step none; only a pressure from the valves upstream),
+   the vessel reports 318 kW of heat input, also when it is run alone with the same two inlets
+   (317.7 kW). Fed pure ammonia instead of the inerts mixture the same vessel reports -4500 kW,
+   so the figure depends on the inlet composition and is not a physical heat flow. An independent
+   Peng-Robinson check outside DWSIM (python `thermo`, same inlets, zero interaction parameters)
+   gives an adiabatic vapour of about 12.4 t/h, DWSIM 13.1 t/h; the difference is about 0.7 t/h, i.e.
+   about 260 kW of latent heat. So the DWSIM vapour, recycle (13.4 against 12.3 t/h), compressor
+   power (1985 against 1799 kW) and vent (112 against 73 kg/h) were inflated; the cause (an
+   enthalpy inconsistency of the DWSIM vessel's inlet mixing or PH flash) is not found and is not
+   proven a core translation fault. Evidence kept: scratch runs of 2026-12-16, not in the folder.
+2. Near saturation Peng-Robinson and the reference equation differ by 0.15 K (241.64 K against
+   241.48 K at 110 kPa(a)). A boundary stream at the hand-estimate temperature is then a liquid
+   in DWSIM: the loading pump (inlet at the tank bubble point) returned 0 kW and the
+   compressor, fed the hand suction vapour, compressed a liquid (1047 kW, plant energy
+   closure off by 7.4 MW). A model that needs a 1 K subcooling of the tank to run is not used: the
+   tank liquid stays at its bubble point (241.48 K) and no static head is modelled.
+So the filled values of the first run (compressor 1985 kW, recycle 13 424 kg/h) were dropped and
+the entry carries the hand estimate of D-006 as ASSUMED. Remaining DWSIM use would need a
+property package matched to the reference equation (CoolProp is listed in the skill but was not
+tried for the inerts mixture) and a core check of the vessel; open item I-07.
+The tank, wash and pump are not simulated in any case (no tank unit; ammonia-water wash;
+pump power 10 kW from D-006).
+
+## D-012 Letdown valves LV1 to LV3 added to the flowsheet (2026-12-16)
+Decision: the flowsheet has three letdown valves (class SteeringFlow): LV1 on the loop liquid
+(1800 to 110 kPa(a)), LV2 on the condensate return (1450 to 110 kPa(a)) and LV3 on the condenser
+vent (1450 to 120 kPa(a), the pressure-reducing valve the article names for the inert bleed).
+Why: a flash vessel receives its feed at its own pressure; without the valves the flash drew
+streams at 1800 and 1450 kPa straight into a 110 kPa vessel, which no real terminal does and
+which a simulator cannot treat as adiabatic. The valves are isenthalpic and move no mass; their
+outlet streams S14, S15, S16 carry the flow and composition of their inlet and the tank state of
+D-006 (241.48 K, 110 kPa(a) given) as ASSUMED values. Rejected: leaving the vessel to throttle
+internally (hides the letdown from the PFD and the equipment list).
+
+Open item I-07: the hand estimate itself condenses at 1450 kPa(a) (saturation about 310.7 K, outlet
+308.15 K) against cooling air that returns at 323.15 K, inside the 5 K least approach of the
+utility terminal; about 1700 kPa(a) or a water condenser would fit 30 C ambient air. Not changed
+here. Also open: a DWSIM or other run needs a package that matches the reference equation near
+saturation and a core check of the flash vessel's energy (D-011). Inert gases dissolved in the
+product are the article's 50 mL/kg (an assumption of D-005, not predicted).

@@ -8,7 +8,7 @@ summary: >-
   Ambient-temperature liquid ammonia from a synthesis loop is flashed to an atmospheric cold
   tank at about -33 C, the flash and boil-off vapour is recompressed in two stages and
   condensed, inerts are bled to a water wash, and refrigerated ammonia is pumped to a ship.
-  Concept stage with an assumed throughput and boil-off, loop solved in DWSIM.
+  Concept stage with an assumed throughput and boil-off, loop balanced by hand.
 description: |
   Liquid ammonia leaves the synthesis loop at ambient temperature carrying dissolved hydrogen,
   nitrogen, methane and argon. It is flashed to the pressure of the atmospheric refrigerated
@@ -20,8 +20,8 @@ description: |
   calls customary.
 
   The article gives no flows: the throughput, boil-off rate and inert content are assumed concept
-  values, and the vapour loop (letdown, flash, two-stage compressor, condenser) is solved in DWSIM
-  with Peng-Robinson. Other storage types (pressure spheres, semi-refrigerated spheres, aqueous
+  values, and the vapour loop is a hand estimate on the ammonia reference equation of state (a DWSIM
+  run was tried and not used, DESIGN.md D-011). Other storage types (pressure spheres, semi-refrigerated spheres, aqueous
   ammonia) are noted in DESIGN.md only.
 families: [ammonia]
 keywords: [ammonia, storage, refrigerated tank, terminal, ship loading, boil-off, flash, refrigeration compressor, water wash]
@@ -37,14 +37,10 @@ validation:
     Concept from one Ullmann article (Ammonia, 1. Introduction) that gives no stream data: mass,
     component and element balances close on every block and step by construction (cheme
     validate, cheme process streams), but every flow, temperature, pressure other than the tank
-    range, and duty is ASSUMED (see DESIGN.md). The refrigeration loop (letdown valves, flash,
-    compressor, condenser, loading pump) is solved by DWSIM 9.0.5 with Peng-Robinson (D-011): the
-    recycle converged, the tank temperature is 241.6 K against 241.5 K of the ammonia reference
-    equation, the compressor takes 1985 kW (45 kWh/t loaded). The flash vessel reports a heat input
-    of 318 kW that has no source in the model, about 6 percent of the vapour; the tank is not a
-    DWSIM unit and the water wash stays on the by-rule balance. The inert content of the liquid
-    (1 ppm by mass) is far below the article's 50 mL/kg (no interaction parameters). Not
-    reviewed. No LCI dataset.
+    range, and duty is ASSUMED (see DESIGN.md); the vapour loop is a hand estimate on the ammonia
+    reference equation of state (D-006). A DWSIM run was tried and not used: its flash vessel adds
+    318 kW that is not physical and the property package puts the tank 0.15 K from the reference
+    saturation (D-011). Not reviewed. No LCI dataset.
 chemistry:
   inputs:
     - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3", note: "feed:NH3: liquid ammonia from the synthesis loop, ambient temperature (boundary feed; e.g. from ammonia-1)"}
@@ -62,7 +58,7 @@ basis:
 references:
   - {title: "Ammonia, 1. Introduction. Ullmann's Encyclopedia of Industrial Chemistry, Sec. 4.1-4.2 (storage and transport), Sec. 5 (quality), pp. 116-122, Tables 9-10, Fig. 5", doi: 10.1002/14356007.a02_143.pub3}
   - {title: "ChemE-as-Code/process-library#1412 (candidate issue: anhydrous ammonia storage and terminal, source the process boundary)", url: "https://github.com/ChemE-as-Code/process-library/issues/1412"}
-  - {title: "Bell, I.H. et al. CoolProp 8.1.0 (ammonia reference equation of state after Tillner-Roth and Baehr 1993), used for the first hand estimate of the vapour loop (D-006) and as the check of the tank temperature in D-011"}
+  - {title: "Bell, I.H. et al. CoolProp 8.1.0 (ammonia reference equation of state after Tillner-Roth and Baehr 1993), used for the hand estimate of the vapour loop (D-006)"}
   - {title: "NIST Chemistry WebBook, ammonia (CAS 7664-41-7): normal boiling point 239.8 K", url: "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7664417"}
 lca:
   source: none
