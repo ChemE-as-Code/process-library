@@ -1,0 +1,53 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Isobutylbenzene (IBB) from toluene and propylene by side-chain alkylation, library issue
+# ChemE-as-Code/process-library#1736. Values marked ASSUMED are engineering choices of this
+# concept study, not client or licensor data; every decision is in DESIGN.md. Built from open
+# sources only (patents, PubChem, the chemicals and thermo packages).
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: Isobutylbenzene, liquid, to the ibuprofen plant (ibuprofen-1) or to storage
+  product: {value: 5000, unit: t/a, provenance: assumed}            # ASSUMED (D-002): about 1.5 times the 3.4 kt/a that ibuprofen-1 (3500 t/a, 0.967 kg/kg) takes
+  product_kg_per_h: 625               # = 5000 t/a / 8000 h/a, the target; the solved flowsheet delivers 637.7 kg/h (stream S20)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}     # ASSUMED (D-002)
+  turndown: {value: 60, unit: "%", provenance: assumed}               # ASSUMED, not checked
+feeds:
+  - name: Toluene
+    composition: "taken as pure toluene, dry (water poisons the alkali-metal catalyst; the drying step is outside the boundary)"
+    origin: "btx-1 of this library (toluene, 99.88 wt%) (D-003)"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    rate: "the toluene the alkylation consumes plus its losses; set by hand to close the toluene loop (D-007)"
+  - name: Propylene
+    composition: "taken as pure, polymer-grade (liquid, 1500 kPa(a)); the propane of the real grade and the water and oxygen limits are not modelled"
+    origin: "propylene-pdh-1 of this library (D-003)"
+    conditions: {pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    rate: "set so that the plant delivers about 625 kg/h of isobutylbenzene (D-002)"
+  - name: Alkali-metal catalyst
+    composition: "metallic sodium (about 5 wt%) on potassium carbonate with a Dy2O3 promoter (US 4,952,546 A); a solid consumed once, outside the flowsheet"
+    rate: "0.133 kg per kg of isobutylbenzene, ASSUMED from 7.5 kg of isobutylbenzene per kg of catalyst (US 4,952,546 A Table 1, run 2) (D-006)"
+products:
+  - name: Isobutylbenzene
+    purity: "at least 99 wt% isobutylbenzene, ASSUMED (D-002); the model gives the actual value, the n-butylbenzene isomer being the main impurity"
+    delivery: {pressure: {value: 300, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}, battery_limit: "liquid to storage or to ibuprofen-1 (outside the boundary)"}
+  - name: n-Butylbenzene-rich heavy ends
+    use: "by-product of the isomer split (C-203 bottoms), to fuel or incineration outside the boundary (D-008)"
+  - name: Hexene light ends
+    use: "propylene dimers with a little toluene (C-201 distillate), to fuel outside the boundary (D-008)"
+  - name: Off-gas
+    use: "unconverted propylene and dissolved light ends from the flash, to the site's fuel gas or flare, a loss (D-007)"
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-010), the level of processes/utility-cooling-tower"}
+  - {name: MP steam, pressure: {value: 1000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 453.0, unit: K, provenance: assumed}, use: "feed trim heater and the three column reboilers", note: "ASSUMED level (D-010)"}
+  - {name: Electric power, use: "the two feed pumps", note: "ASSUMED electric drives (D-010)"}
+site:
+  location: ASSUMED generic site, not chosen; toluene from an aromatics complex and propylene from a refinery or PDH unit
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "Alkylation: liquid phase in a stirred slurry reactor over Na/K2CO3 at 150 C and 5000 kPa(a) (US 4,952,546 A: 100-200 C, preferably 140-160 C, 10-100 bar, preferably 40-70 bar), toluene/propylene 2 mol/mol (D-004)."
+  - "Per-pass propylene conversion 95 %; of the converted propylene 73 % isobutylbenzene, 8 % n-butylbenzene, 19 % dimers (D-005)."
+  - "Catalyst 7.5 kg isobutylbenzene per kg, used once, not regenerated; spent catalyst quenched and filtered outside the flowsheet (D-006)."
+  - "Toluene loop: fresh toluene set by hand; the reactor feed is pure toluene (the recycle traces are neglected) (D-007)."
+  - "Unconverted propylene (5 %) leaves as off-gas and is not recycled (D-007)."
+  - "Shortcut (Fenske-Underwood-Gilliland) columns; key recoveries and reflux ratios ASSUMED (D-008)."
+  - "Property package Peng-Robinson without interaction parameters (D-011)."

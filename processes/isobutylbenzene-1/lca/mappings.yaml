@@ -1,0 +1,18 @@
+# isobutylbenzene-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives a
+# library `dataset`, the exchange's `chemical` slug or `atlas: false`.
+#
+# The toluene and the propylene link through their registry slugs (process.yaml `chemistry:`) and
+# the shared entries toluene (btx-1) and propylene. The MP steam is counted as heat delivered
+# (steam-heat), as methanethiol-1 does for its LP steam. The power and cooling water link the
+# shared entries by their registry slugs. The two organic by-product streams are burnt with heat
+# recovery: the cut-off exclusion energy-recovery (ADR 0054). The spent catalyst goes to
+# hazardous-waste deposit; the catalyst itself (sodium on potassium carbonate) is a reported gap
+# (DESIGN.md D-006, D-012).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:MPS": {use: steam-heat, source: "MP steam 1000 kPa(a) to the trim heater E-102 and the reboilers of C-201 to C-203, counted as heat delivered (kWh, condensate returned) (D-010)"}
+  "product:HEXP": {use: energy-recovery, source: "hexene light ends burnt in the site's boiler or fuel system with heat recovery: cut-off at the point of energy recovery, no credit (ADR 0054)"}
+  "product:NBBP": {use: energy-recovery, source: "n-butylbenzene-rich heavy ends burnt in the site's boiler or fuel system with heat recovery: cut-off at the point of energy recovery, no credit (ADR 0054)"}
+  "disposal:consumable.alkylation-catalyst": {use: hazardous-waste-landfill, source: "the spent, quenched catalyst cake to hazardous-waste deposit (D-006)"}
