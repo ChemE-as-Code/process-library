@@ -122,3 +122,4 @@ the vent must go to a closed system.
   carrier is mapped to the closest registry entry `kerosene`.
 - I-05 The article's other routes and products (TMA, alkylaluminium chlorides, MAO) need other
   sources (patents, Albemarle and Tosoh literature).
+- I-06 No LCI (`lca.source: none`, deliberately): the article and patents give no energy data (heating medium at 132 C, compressor duty, cooling), so an inventory would be only the mass flows of aluminium, hydrogen, ethylene and carrier with every background a gap. An LCI needs a sourced energy balance first, then Atlas links for hydrogen, ethylene and aluminium.

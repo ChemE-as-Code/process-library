@@ -29,6 +29,16 @@ powder heating range of 575-1825 K (the article prints it so, rechecked against 
 determination, not of the heating; the upper heating limit is far above the 675-775 K of ball
 reactivation and is not used), kinetic or phase facts that the article states only as derived or uncertain.
 
+## Key sensitivity: the cure extent decides the largest duty
+The rehydration extent of the cure (0.60, ASSUMED, D-004) is the most consequential assumption of
+this entry. US 5,210,063 states a rehydration rate of at least 30 %. At the same loss on ignition
+of 6 wt% the hydroxide feed is unchanged (3594 kg/h), but the activator steam is 696 kg/h at an
+extent of 0.60 and 398 kg/h at 0.30, and the dryer's free water 312 against 611 kg/h. The
+activator's reaction heat falls from about 0.67 to 0.38 MW, so the 1100 kW fired duty of the
+rotary activator (ACT), the entry's largest and the one that sizes it, is plausibly up to about
+0.3 MW too high. Read that duty as an upper value with a band of roughly 0.8 to 1.1 MW, not as a
+result; the unit is sizing-critical and should be re-derived once the cure extent is measured.
+
 ## D-001 Route and boundary
 Decision: base case is the rapid (flash) dehydration route to ball-shaped activated alumina:
 flash calciner and cyclone, powder cooler, mill, pan agglomerator, cure (rehydration), dryer,
@@ -148,6 +158,7 @@ residence time (I-02), and a heat-balance of the flash calciner gas (I-03).
 14. Utility levels of the cooling air (D-008).
 
 ## Open items needing sources beyond the article
+- I-00 No LCI (`lca.source: none`, deliberately): the duties are assumed (see the key sensitivity above) and the fired-heat fuel has no registry slug, so a footprint would look like a result and be none. An LCI needs a measured or sourced energy balance, a fuel entry, and Atlas links for the hydroxide (alumina-1 before calcination), electricity and cooling air.
 - I-01 Axens and BASF literature or patents for throughput, yields, energy and the ball-forming
   and cure conditions (a modelling gap of the route).
 - I-02 The extents of dehydration and rehydration from phase data (rho-alumina and bayerite

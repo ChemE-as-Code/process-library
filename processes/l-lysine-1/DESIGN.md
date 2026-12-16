@@ -118,3 +118,4 @@ feed temperatures and pressures; dryer temperatures. 17 groups.
 - Fermenter design: oxygen transfer, cooling, cycle time, seed train (`cheme process fermenter`).
 - Registry: `l-lysine` was added with this entry (PubChem CID 5962) and is the listed main
   product; a lysine sulfate or hydrochloride grade entry does not exist.
+- No LCI (`lca.source: none`, deliberately): energy and utilities are not quantified (D-009) and the strain figures are a laboratory result (D-003), so a footprint would look like a result and be none. An LCI needs the evaporator, dryer, aeration and cooling energy, and Atlas links for glucose, ammonia, sulfuric acid and electricity (the registry slugs exist).
