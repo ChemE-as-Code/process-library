@@ -1,0 +1,55 @@
+# Reactions of isobutylbenzene-1 (DESIGN.md D-004, D-005). Schema cheme/reactions/v1.
+# Heats of reaction from the ideal-gas formation enthalpies of process/materials.yaml at 298.15 K
+# (chemicals 1.5.2). No rate law: R-101 is a conversion reactor.
+#
+# R-101 (toluene + propylene over metallic sodium on potassium carbonate, liquid phase, 150 C):
+# ALK, NBB and DIM are each keyed on propylene, so their conversions are the fractions of the
+# reactor-inlet propylene that end in isobutylbenzene, n-butylbenzene and the propylene dimer;
+# they add up to the per-pass propylene conversion 0.99 (ASSUMED, D-005). The split of the
+# converted propylene (73 % isobutylbenzene, 8 % n-butylbenzene, 19 % dimers) follows the
+# selectivities of US 4,952,546 A (IBB 70-76 %, n-butylbenzene 7-9 %, 4-methyl-1-pentene 4-7 %);
+# the dimer share is raised to 19 % to close the balance, the hexenes of US 3,291,847 A being
+# 10.8 wt% of the isobutylbenzene. DWSIM's conversion reactor takes one conversion per reaction on
+# the inlet; reactions on one key add up on its inlet flow.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: ALK
+    title: Side-chain alkylation of toluene with propylene to isobutylbenzene
+    equation: C6H5CH3 + C3H6 -> C6H5CH2CH(CH3)2
+    stoichiometry: {TOL: -1.0, C3H6: -1.0, IBB: 1.0}
+    phase: liquid
+    reversible: false
+    conversion: {key: C3H6, value: 0.7227, provenance: assumed, source: "D-005: 0.99 propylene conversion per pass x 0.73 of the converted propylene to isobutylbenzene (US 4,952,546 A, Table 1: 70-76 % selectivity; basis of the selectivity not stated, taken per propylene)"}
+    heat_of_reaction:
+      value: -92680.0
+      provenance: calculated
+      source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (-21900 - 50410 - 20370 kJ/kmol)"
+    catalyst: metallic sodium (about 5 wt%) on potassium carbonate, with a CeO2 or Dy2O3 promoter (US 4,952,546 A)
+    sources: ["US 4,952,546 A (1990), Table 1", "US 3,291,847 A (1966): potassium or sodium-potassium on soda ash, 177 C, about 3.2 MPa", "US 2,995,610 A (1961): sodium or potassium on carbon, 140-300 C"]
+  - id: NBB
+    title: n-Butylbenzene by-product
+    equation: C6H5CH3 + C3H6 -> C6H5CH2CH2CH2CH3
+    stoichiometry: {TOL: -1.0, C3H6: -1.0, NBB: 1.0}
+    phase: liquid
+    reversible: false
+    conversion: {key: C3H6, value: 0.0792, provenance: assumed, source: "D-005: 0.99 x 0.08 of the converted propylene (US 4,952,546 A, Table 1: 7-9 % n-butylbenzene)"}
+    heat_of_reaction:
+      value: -82580.0
+      provenance: calculated
+      source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (-11800 - 50410 - 20370 kJ/kmol)"
+    catalyst: as ALK
+    sources: ["US 4,952,546 A, Table 1"]
+  - id: DIM
+    title: Propylene dimers (lumped as 4-methyl-1-pentene)
+    equation: 2 C3H6 -> C6H12
+    stoichiometry: {C3H6: -2.0, MP1: 1.0}
+    phase: liquid
+    reversible: false
+    conversion: {key: C3H6, value: 0.1881, provenance: assumed, source: "D-005: 0.99 x 0.19 of the converted propylene (4-methyl-1-pentene 4-7 % in US 4,952,546 A, raised to a total of 19 % for the other hexenes: US 3,291,847 A reports hexenes at 10.8 wt% of the isobutylbenzene); the dimers are lumped as 4-methyl-1-pentene"}
+    heat_of_reaction:
+      value: -92040.0
+      provenance: calculated
+      source: "ideal-gas formation enthalpies of process/materials.yaml at 298.15 K (-51300 - 2 x 20370 kJ/kmol)"
+    catalyst: as ALK
+    sources: ["US 4,952,546 A", "US 3,291,847 A"]

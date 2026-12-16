@@ -91,7 +91,7 @@ def test_library_markets_load_without_problems() -> None:
         "market:crude-steel:TW", "market:crude-steel:UA", "market:crude-steel:US", "market:ethanol:AR", "market:ethanol:BR", "market:ethanol:IN",
         "market:ethanol:RER", "market:ethanol:TH", "market:ethanol:US", "market:ethyl-acetate:CN", "market:ethyl-acetate:GLO", "market:ethylene:CN",
         "market:hydrogen:CN", "market:hydrogen:GLO", "market:hydrogen:RAF", "market:hydrogen:RER",
-        "market:hydrogen:US", "market:methanol:CN", "market:methanol:EG", "market:methanol:GLO", "market:methanol:RER", "market:methanol:ZA",
+        "market:hydrogen:US", "market:isobutylbenzene:GLO", "market:methanol:CN", "market:methanol:EG", "market:methanol:GLO", "market:methanol:RER", "market:methanol:ZA",
         "market:n-butanol:GLO",
         "market:nitrogen/gan-8barg-10ppm:RER", LIN_MARKET, "market:oxygen/gox-30barg-99.5:RER", "market:oxygen/lox:RER",
         "market:polyvinyl-chloride:CN", "market:polyvinyl-chloride:GLO", "market:polyvinyl-chloride:IN", "market:polyvinyl-chloride:RAS",
@@ -100,7 +100,7 @@ def test_library_markets_load_without_problems() -> None:
         "market:sodium-carbonate:DE", "market:sodium-carbonate:GLO", "market:sodium-carbonate:KE", "market:sodium-carbonate:US",
         "market:sulfuric-acid:CL", "market:sulfuric-acid:CN", "market:sulfuric-acid:JP", "market:sulfuric-acid:RER", "market:sulfuric-acid:US",
         "market:titanium-dioxide:CN", "market:titanium-dioxide:GLO", "market:titanium-dioxide:IN", "market:titanium-dioxide:JP",
-        "market:titanium-dioxide:US", "market:water/demineralised:GLO", "market:wood-pulp:BR", "market:wood-pulp:CA", "market:wood-pulp:CL",
+        "market:titanium-dioxide:US", "market:toluene:US", "market:water/demineralised:GLO", "market:wood-pulp:BR", "market:wood-pulp:CA", "market:wood-pulp:CL",
         "market:wood-pulp:CN", "market:wood-pulp:DE", "market:wood-pulp:FI", "market:wood-pulp:GLO", "market:wood-pulp:ID", "market:wood-pulp:IN",
         "market:wood-pulp:JP", "market:wood-pulp:RER", "market:wood-pulp:RU", "market:wood-pulp:SE", "market:wood-pulp:US", "market:wood-pulp:UY",
     ]
