@@ -540,7 +540,8 @@ unchanged.
 ## D-014 What the cross-check found wrong in the published design (2026-12-16)
 
 Decision: record, do not repair. The published values stay (ADR 0110); D-013's rows and
-I-1 to I-3 carry the open questions.
+I-1 to I-3, I-5 and I-8 carry the open questions (the same set this decision closes on; I-4 is
+recorded but no longer sizes anything).
 
 1. **The stripper C-201 (step C102) cannot deliver the overhead the flowsheet specifies with a
    reboiler alone and no reflux. The defect is in the split, not in the duty.** The design takes
