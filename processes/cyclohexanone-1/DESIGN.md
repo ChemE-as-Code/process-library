@@ -242,6 +242,140 @@ Linked downstream: caprolactam-1's cyclohexanone feed (feed:CHNF) now links to t
 product:PROD (its lca/mappings.yaml, lca.yaml, process.yaml, README.md and D-012 updated in the
 same change). adipic-acid-1 links its feed:KAF to product:PROD (#600, see D-001's update).
 
+## D-012 DWSIM cross-check of the balance: method, scope, exclusions (2026-12-16)
+Decision: a DWSIM 9.0.5 model (`process/simulation.yaml`, `cheme process simulate`) checks the
+balance of D-003 to D-009; it fills no plant value (core ADR 0110, 0113: every stream already
+carries a value and simulate never overwrites a given, assumed or propagate-calculated one;
+`simulated values written for 0 stream(s)`). Route: the entry models the gas-phase hydrogenation
+of phenol with cyclohexanol dehydrogenation (D-001), not cyclohexane oxidation (O-7).
+- Property package, Carlson tree recorded under `method_selection.facts`: polar, no
+  electrolyte, no pseudocomponent, 5 bar(a) in the loop (the hydrogen feed at 28.5 bar is a
+  pure-gas battery-limit feed let down into it), liquid-liquid split expected (water with the
+  organics), no vapour association, binary parameters not known (none read for the four main
+  liquids, O-1). That recommends UNIFAC-LL, which the route does not run; with the parameters
+  assumed known it recommends NRTL or UNIQUAC, which the route runs. NRTL was tried first and
+  refused: the heavy by-product CHCH is not in DWSIM's database and a user-defined compound is
+  registered for the cubic equations of state only. CHCH was not deleted or swapped for a
+  look-alike, so the model uses Peng-Robinson with CHCH registered from its constants, recorded
+  as `substitution:`. Binaries relied on: none fitted; DWSIM's default kij of Peng-Robinson for
+  every pair (their source in DWSIM was not inspected). CHCH: critical constants and acentric
+  factor as packaged by chemicals 1.5.2 (SRC-8) for CAS 90-42-6, an estimate; ASSUMED; the
+  Antoine fit we recorded for it is not used by the Peng-Robinson route (changing it changed no
+  result). `process/materials.yaml` carries these constants and `simulator_compound:
+  user-defined`; no existing value of the entry was changed.
+- Excluded, with the reason: C-201 (the aqueous/organic decanter; DWSIM's flash is VLE only
+  and the water would not separate); C-202 (three energy streams, Q1 and Q6 to the reboiler and
+  P3 power; a DWSIM column takes one reboiler-type stream); V-101 (two material inlets, a heater
+  takes one); R-101 (two energy streams Q1 and Q2). So the loop is open at the reactor (S10 is
+  propagate's) and C-203 is fed the design's S20. Units simulated: E-102, D-101, X-101,
+  K-101, M-101, M-102, M-201, C-203, C-204, E-301, R-301, E-302, D-301, K-301. Not checked at
+  all: the phenol evaporator duty Q2 (2.87 MW), R-101, the lights column. Splitting V-101 into
+  a mixer and a heater and C-202's duty into one stream would make them checkable (a flowsheet
+  change, not done here).
+- Tuning and disclosures: (1) C-204 does not solve at the design's reflux ratio 1 (D-013); the
+  model runs it at 2.17 = 1.3 x DWSIM's minimum 1.669, a feasible value ASSUMED here, so C-204's
+  duties in the run are not a test of the design's. (2) The key specs of C-203 and C-204 are
+  the mole fractions of the design's own product streams; the design's CHCH in C-204's distillate
+  is 0 and a key spec must exceed 0, so 1e-6 is used (DWSIM's minimum reflux 1.669, 1.659 and
+  1.567 for 1e-6, 1e-4 and 1e-3; 1e-2 does not solve). No stage count was tuned: a shortcut
+  column has none to set. The purge fraction of X-101 is the design's S14/S12 (0.0058152).
+- Convention differences, recorded once and not physical: the flowsheet's pumps and let-down
+  valves are implicit, so DWSIM carries the lowest inlet pressure forward. Streams after C-203
+  run at 10 to 20 kPa(a) instead of 160 to 330, S03 and S04 at 10 kPa instead of 500 and 450, S08
+  at 400 instead of 390 and S16 at 160 instead of 330 kPa(a) (S25 `given` 170 kPa). The
+  conversions of R-301 are specified, so its duty is hardly touched (Q13 127.2 against 129.4 kW,
+  -1.7 %).
+- Differences the cross-check lists that are small and not critical: E-301 duty Q12 300.1 against
+  305.9 kW (-1.9 %), R-301 Q13 -1.7 %, E-302 Q14 325.7 against 329.4 kW (-1.1 %), K-101 power
+  86.1 against 85.6 kW (shaft 81.8 kW), K-301 7.8 against 7.9 kW, S07's temperature 433.9 against
+  436.3 K, S04's 334.2 against 336.3 K: model choice (PR enthalpies against constant heat
+  capacities and the 298 K heats of vaporization of scripts/balance.py).
+- Nothing changes a product's purity or composition (the product column is excluded and
+  S19 stays propagate's), so `lca/dataset.yaml`'s composition and the LCI fractions are untouched;
+  no `lci/` file refers to this entry.
+
+## D-013 The columns' minimum reflux and the open questions on C-202 to C-204 (2026-12-16)
+Decision: the reflux ratios of D-009 are QUESTIONED for C-202 and C-204 and the plant is NOT
+final while they stand (core ADR 0113). Critical units (sized or costed from the value, equipment
+list): C-202 (3.46 MW reboiler), C-203 (0.76 MW), C-204 (0.31 MW HP steam), E-301, R-301.
+- C-204, design reflux 1 against DWSIM's minimum 1.669: INFEASIBLE under this package; DWSIM
+  does not solve the column at 1. At 1.3 x the minimum (2.17) its reboiler is 450.3 kW against
+  the design's 306.6 kW (Q10, +46.9 %) and its condenser 458.1 against 327.7 kW (Q11, +39.8 %),
+  with 54 theoretical stages (27.4 at total reflux). Source: MODEL CHOICE (a shortcut column
+  with DWSIM's effective volatility) with a PROPERTY DATA part (CHCH's constants are
+  estimates). Equipment is sized against the more demanding result, 450 kW (HP steam) and 458
+  kW, with both values named; the design's 306.6/327.7 kW stay the flowsheet's (ADR 0110).
+  CAUTION, the finding is not settled: an independent Underwood calculation we ran with the
+  same constants (pure-component Peng-Robinson vapour pressures of thermo 0.6.1/chemicals 1.5.2,
+  relative volatility of phenol to CHCH 7.8 at 400 K, the design's own split, saturated liquid
+  feed) gives a minimum reflux of 0.13, so the design's 1 would be feasible; DWSIM's own
+  minimum stages imply an effective volatility of only 1.6. The two disagree by a factor 13 and
+  the cause (DWSIM's treatment of the user-defined CHCH, or its default kij) was not traced.
+  C-204 is a 0.1 % by-product cut, so the open question is cheap to close: a measured or
+  fitted VLE of phenol with the high boilers, or the Aspen result (ADR 0113 puts it first).
+- C-202, design reflux 2 (D-009: 1.6 x a minimum of about 1.25 from a relative volatility of
+  about 1.9): a PROBE, not part of the committed model. On a copy of this folder with the
+  streams Q1 and P3 deleted (and C-202's `rx` and `power` ports), C-202 added as a shortcut
+  column (light key CHN, heavy key CHOL, x(CHN) in the bottoms 0.090509, x(CHOL) in the
+  distillate 0.000499708 from S19/S20, 10 and 20 kPa(a), total condenser), DWSIM reports a
+  minimum reflux of 8.83 and 79.3 minimum stages; the design's 2 is INFEASIBLE under the
+  package, and at 11.5 the reboiler is 16.4 MW and the condenser 16.5 MW against the design's
+  3.46 MW (Q1 + Q6) and 4.29 MW (Q7 with P3): +375 %. DWSIM's minimum stages imply an effective
+  CHN/CHOL volatility of 1.12; the vapour pressures of the same compounds (Peng-Robinson with
+  thermo's critical constants) give 1.74 to 1.94 at 370 to 390 K and an independent Underwood
+  minimum reflux of 1.2 to 1.5 for the design's split, as D-009's own 1.25. Source: PROPERTY DATA
+  (the package's effective CHN/CHOL volatility; the cause, DWSIM's compound constants or its
+  default kij, was not traced). Critical: C-202 is the largest duty of the plant and fixes the
+  product purity. OPEN QUESTION. Sized against the more demanding of the two results with both
+  named: DWSIM 8.83 / 16.4 MW, correlation-based 1.2-1.5 / the design's 3.46 MW. The equipment
+  list names both; the flowsheet keeps the design's value. Closing it needs measured VLE of
+  cyclohexanone with cyclohexanol at 10 kPa(a) (O-1) or the Aspen result.
+- C-203, design reflux 3 against DWSIM's minimum 1.13: feasible (2.7 x the minimum). Its
+  condenser and reboiler (Q9, Q8) are 738.8 and 710.4 kW against 787.3 and 757.5 kW (-6.2 %
+  each): MODEL CHOICE (enthalpies and the 40 % cyclohexanone cut, D-014). Critical but not open:
+  the design's value is the more demanding and stays the sizing basis. The independent Underwood
+  minimum is 0.9 to 1.05, within 20 % of DWSIM's.
+- C-201 and the reflux of 2 on the aqueous distillate (Q4, Q5) are not checked.
+
+## D-014 The cyclohexanone cut of C-203, the dehydrogenation feed and the phenol recycle (2026-12-16)
+Decision: the design's 40 % cyclohexanone overhead of C-203, "held in the bottoms by phenol's
+maximum-boiling azeotrope" (D-006, ASSUMED, no VLE data read), is NOT reproduced by DWSIM: the
+package has no parameter for that azeotrope and cyclohexanone is the lighter of the two, so
+essentially all of it goes overhead (the shortcut column holds the CHOL and PHEN key specs and
+the lighter cyclohexanone follows). Differences (DWSIM against design): S22 x(CHN) 0.0014
+against 0.116; S21 (the cut to R-301) 1516.8 against 1370.6 kg/h (+10.7 %) with x(CHOL) 0.833
+against 0.917; S28 1496.3 against 1351.7 kg/h (+10.7 %); S03 (the phenol recycle) 975.3 against
+1121.3 kg/h (-13.0 %), x(CHN) 0.0015 against 0.119; S04 11892 against 12038 kg/h (-1.2 %).
+Source: PROPERTY DATA (the missing phenol-cyclohexanone VLE, O-1/L-2). Critical: S21 sizes
+E-301, R-301 and E-302 and K-301. OPEN QUESTION: until a measured or fitted VLE settles it,
+those units are sized against the more demanding result, 1517 kg/h of cut (DWSIM) rather than
+1371 (design), and the plant is not final. The flowsheet keeps the design's streams. If the
+design's azeotrope share is wrong the cyclohexanone circulates through the dehydrogenation
+instead of the phenol recycle, 10.7 % more mass through R-301 and a smaller recycle to R-101
+(whose feed phenol is then 0.9497 against 0.9392 mole fraction in S04).
+Also in this decision, the bottoms of C-204: S23 at 404.9 K (DWSIM, bubble point of the residue
+at 15 kPa(a)) against the design's 450 K (ASSUMED, D-006): -45 K, PROPERTY DATA (CHCH's boiling
+point is an estimate; chemicals packages 537.15 K for CAS 90-42-6 where this entry's Joback
+estimate is 581.1 K, a 44 K inconsistency in the property data, O-5). Critical: that 450 K is the
+reason C-204's reboiler takes HP steam. OPEN QUESTION; sized against the more demanding, 450 K,
+so HP steam stays. S03's temperature 382.5 against 373.2 K is a convention (the design cools the
+condensate to stay above phenol's melting point).
+
+## D-015 The loop gas separator D-101 and the recycle gas (2026-12-16)
+Decision: the Raoult flash of scripts/flash_splits.py (activity coefficients 1) puts 6.7 % of the
+water in the loop gas; DWSIM (Peng-Robinson with its default kij) puts much more: the loop gas
+S12 holds x(H2O) 0.00743 against 0.00102 (7.3x), the gas flow is 2120.5 against 2044.2 kg/h
+(+3.7 %), the recycle S06 2108.1 against 2032.3 kg/h (+3.7 %), the mixed hydrogen S08 2602.2
+against 2524.8 kg/h (+3.1 %), the crude S13 12442.7 against 12518.9 kg/h (-0.6 %) with x(H2O)
+0.0254 against 0.0457. E-102's duty Q3 is 2687.4 against 2823.3 kW (-4.8 %, the design's is
+the more demanding, so E-102 stays sized at 2823 kW). Source: MODEL CHOICE (an equation of state
+with a water/organic kij against Raoult's law at gamma 1) with a PROPERTY DATA part: water in
+organic liquids has activity coefficients well above 1, so DWSIM's direction is plausible, but
+its kij were not checked against data. Critical: D-101, K-101 (power 86.1 against 85.6 kW, +0.5
+%), E-102. Not open on the sizing (the design is the more demanding for E-102, and the K-101 power
+differs by 0.5 %); the water in the recycle gas is 0.7 mol% not 0.1 mol%, no effect on the
+reactor modelled. The flowsheet keeps the design's split.
+
 ## Method and dependency table
 
 | step | status | basis |
@@ -252,7 +386,7 @@ same change). adipic-acid-1 links its feed:KAF to product:PROD (#600, see D-001'
 | hydrogen, phenol and cyclohexanol recycles | done in cheme (tears S06, S03, S21) | core ADR 0060 |
 | phenol feed, fresh hydrogen, purge split | done in cheme (design specifications SP-RATE, SP-H2, SP-N2) | core ADR 0070 |
 | other duties, power, mixer and compressor temperatures | balance script scripts/balance.py; reflux ratios, efficiencies and power ASSUMED | D-009 |
-| VLE of the columns (azeotrope), stages | not done (no open parameters read) | L-2 |
+| VLE of the columns (azeotrope), stages | not done (no open parameters read); cross-checked by DWSIM Peng-Robinson shortcut columns (C-203, C-204) with open questions, C-201, C-202, V-101, R-101 excluded | L-2, D-012 to D-015 |
 | LCI inventory | done; phenol and hydrogen linked, purge and residue gaps | D-011 |
 
 ## Core features used (core 1.13.0)
