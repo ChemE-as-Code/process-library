@@ -191,11 +191,22 @@ reactions.yaml, the simulation on DWSIM's).
 Result: converged (feed/effluent recycle, 0 failed units); plant energy closure 0.001 kW, reactor
 closure 8e-6 kW; the mass balance 762.8 kg/h in and out (feeds 486.2 and 276.6; products 637.7,
 70.0 and 55.1); the M101 balance within tolerance.
-Differences vs the earlier hand figure: the library's Tier-0 estimate for isobutylbenzene
-(lci/open/chemicals-feeds-c1.yaml: 0.686 kg toluene and 0.314 kg propylene per kg, 100 %
-selectivity, 0.2 kWh electricity and 0.8 kWh steam heat, no catalyst) is replaced by this
-design: 0.762 and 0.434 kg per kg (the by-products), 0.0067 kWh and 0.785 kWh, plus the
-catalyst the estimate does not count.
+Comparison with the library's Tier-0 estimate (lci/open/chemicals-feeds-c1.yaml, entry
+isobutylbenzene-toluene-propylene-alkylation, shared entry `isobutylbenzene` of lci/mappings.yaml).
+The estimate's 0.686 kg toluene and 0.314 kg propylene per kg are exactly the stoichiometric
+requirement (92.138 / 134.218 = 0.6865 and 42.08 / 134.218 = 0.3135): it is a yield-free
+proxy that assumes 100 % selectivity and no by-products (its own note says so), plus 0.2 kWh
+electricity and 0.8 kWh steam heat per kg, and no catalyst. This design needs 0.762 kg toluene
+and 0.434 kg propylene per kg, that is a toluene utilisation of 90.1 % (0.6865 / 0.762) and a
+propylene utilisation of 72.3 % (0.3135 / 0.434), which is what the 73/8/19 selectivity split of
+D-005 gives. The by-product sinks, in mol/h of propylene units per 6.574 kmol/h fed: isobutylbenzene
+in the product 4.750 (72.2 %); n-butylbenzene-rich heavy ends 0.522 (7.9 %, of which 0.011 is
+isobutylbenzene lost in C-203); the hexene light ends 1.302 (19.8 %: the dimers and 0.07 kmol/h
+of unconverted propylene). The same sinks take the toluene: 0.522 kmol/h (9.9 %) to the heavy
+ends, 0.003 kmol/h to the hexene stream. The rise over the proxy is therefore the
+by-product formation, not an unexplained disagreement; the energy figures differ too (steam
+0.785 against 0.8 kWh/kg, close; power 0.0067 against 0.2 kWh/kg because this flowsheet has
+pumps only and no compressor) and the catalyst (0.133 kg/kg) is new.
 
 ## D-012 LCI (2026-12-16)
 Decision: `cheme assess lca --write` per kg of isobutylbenzene (functional unit S20), gate to
@@ -228,9 +239,16 @@ needs relief and a dry, oxygen-free feed. No HAZOP or relief study at the concep
 equipment list records the service. Not a safety assessment.
 
 ## Open items for the reviewer
-- I-01 Relink ibuprofen-1's `feed:IBBF` (or the shared `isobutylbenzene` entry in lci/mappings.yaml,
-  currently the Tier-0 estimate) to this process; add the process to coverage.yaml and
-  benchmarks/aromatics.yaml (library-level files not edited here).
+- I-01 Recommendation, to be decided and merged on its own (a decision record and a PR, as it
+  changes the published footprint of ibuprofen-1; not done here): link ibuprofen-1's
+  `feed:IBBF` in processes/ibuprofen-1/lca/mappings.yaml to
+  `{dataset: {path: processes/isobutylbenzene-1/lca/dataset.yaml, product: "product:IBBP"}}`
+  (or replace the shared `isobutylbenzene` entry of lci/mappings.yaml by it). Expected direction:
+  ibuprofen-1's footprint rises, because the real route consumes 11 % more toluene and 38 % more
+  propylene per kg than the yield-free proxy (D-011) and adds the catalyst, partly offset by the
+  lower electricity (0.0067 against 0.2 kWh/kg); the net sign has to be read from the rebuilt
+  LCI. coverage.yaml and benchmarks/aromatics.yaml were extended here (rank 187; two KPIs
+  recorded as no_open_reference).
 - I-02 The selectivities are per propylene by assumption; the patents do not state the basis.
   The per-pass 99 % propylene conversion, the 19 % dimer share and the catalyst activity
   (a batch figure) are the largest uncertainties, together with the catalyst loss.
