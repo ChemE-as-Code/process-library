@@ -7,7 +7,7 @@ The numbers live in `process/*.yaml`; the stream table is generated: `cheme proc
 
 Run record of this stage (2026-10-28): library branch `case/methylamines-1` from `11d50ef`;
 cheme-as-code 0.8.0 (pyDEXPI 2.1.0), Python 3.15.0; thermo 0.6.1, chemicals 1.5.2 and scipy in
-cheme's interpreter; DWSIM not used. The core issues named in #171 (property/phase and
+cheme's interpreter; DWSIM not used in this stage (a cross-check was added on 2026-12-16, D-015 to D-018). The core issues named in #171 (property/phase and
 reaction-energy qualification, electrolytes) could not be read from this session
 (`gh` cannot resolve them): their state is not checked here, and the gated steps below are
 stated against what cheme 0.8.0 reports (`cheme maturity`, `cheme process methods`).
@@ -53,6 +53,9 @@ session; no text, table or figure is copied. Reuse: facts and numbers only, with
 | SR-7 | US 2,206,584 A | background, first column, about printed lines 15-35 (OCR): NH3 and TMA form a constant-boiling mixture, so distilling off NH3 takes TMA with it; acceptable because that NH3 is returned to the reactor; no composition, pressure or temperature of the mixture given | description read 2026-10-28 (OCR text, legible in this passage; after review #5) | TMA recycle with NH3 (D-007) |
 | SR-8 | CN 1229328 C | summary: NH3, TMA (with water injection, high reflux), dewatering and MMA/DMA columns | search summary only | high reflux in C-102 (D-008) |
 | SR-9 | chemicals 1.5.2 / thermo 0.6.1 (ATcT formation enthalpies, CRC entropies, Poling heat capacities, vapour pressures, heats of vaporisation) | `cheme chemistry thermo`, `thermo.Chemical` | used in this session | materials.yaml, equilibrium, duties |
+| SR-10 | US 2,091,630 A, Process of separating a mixture of trimethylamine and ammonia | Example 1 (22 % TMA / 78 % NH3 `approximately the composition of a constant boiling mixture`, basis and pressure not stated); background (TMA forms constant-boiling mixtures with ammonia and with monomethylamine) | summary read 2026-12-16 (Google Patents text) | NH3-TMA azeotrope composition (D-016) |
+| SR-11 | US 2,999,053 A (Krams, 1961), Recovery of trimethylamine by extractive distillation | description and Example 1: NH3-TMA azeotrope within 1 degC of ammonia at 200-300 psig, composition not given; no azeotrope with MMA, DMA, water or methanol stated; water-extractive column 255 psig, 60 plates, about 1.45 lb water per lb crude, open steam about 1 lb per lb crude | summary read 2026-12-16 (Google Patents text) | extractive column comparison (D-016, D-017) |
+| SR-12 | DWSIM 9.0.5 property databases (Peng-Robinson kij, NRTL, UNIQUAC entries), run in cheme-as-code 1.17.0 | interaction-parameter output of the run | used 2026-12-16 | cross-check (D-015, D-016) |
 
 Not found in open sources in this session (open inputs): the NH3-TMA azeotrope composition
 at column pressure, converter space velocity and catalyst life, column stage counts and reflux
@@ -133,7 +136,7 @@ recycles and duties enter the flowsheet as `assumed`; cheme calculates the conve
 mixer, the condenser and the splitters.
 Reason: cheme 0.8.0 does not solve columns and has no qualified property package for this polar,
 associating, azeotropic system (`cheme process props --coverage`: none applies); DWSIM is not run
-(no benchmarked package, D-011 gated step).
+(no benchmarked package, D-011 gated step). Since 2026-12-16 DWSIM is run as a cross-check only (D-015 to D-018); the balance remains the source of every value.
 Enthalpy model: ideal gas (Poling cp) minus the heat of vaporisation of each component
 (thermo 0.6.1), no mixing or solution enthalpy (amine-water mixing is strongly exothermic: not
 counted); bubble points by Raoult's law. Duties +/-30 % at best. Energy cross-check (restated after
@@ -250,11 +253,162 @@ Results: every exchange is a gap, so there is no total; the `0` that `cheme asse
 puts in the total row of lca/results.csv and in the allocation table of lca/results.md means
 "no total", not a zero footprint (review #6; reported to core as a tool issue).
 
+## D-015 DWSIM cross-check of the balance: scope, package, exclusions (2026-12-16)
+Decision: process/simulation.yaml now runs DWSIM 9.0.5 (`cheme process simulate`) as a CROSS-CHECK
+of scripts/mass_balance.py (ADR 0113, ADR 0110). It fills no plant value: every flowsheet value
+stays the balance's; `cheme process simulate --check` lists the differences and
+process/simulation-run.json records the run. DWSIM is not the plant's primary simulator and no
+value of the plant is calculated by it; the balance script stays the source (D-006).
+Package: Peng-Robinson. Carlson selection (cheme `select_thermo_model`): polar, no electrolytes,
+no pseudocomponents, highest pressure 24 bar(a), no usable interaction parameters -> PSRK or
+PR-MHV2/RKS-MHV2; with fitted parameters -> Schwartzentruber-Renon or Wong-Sandler. None runs on
+this route; methods.yml names Peng-Robinson as the executable substitute (recorded as
+`substitution:` in process/simulation.yaml). The separation columns run at 1.5-6 bar(a), where an
+activity model (NRTL, UNIQUAC) would be the usual choice; that was run as a sensitivity (D-016,
+D-018) but not adopted: DWSIM's NRTL and UNIQUAC parameters for these pairs are its own database
+and estimates (the ammonia pairs hold a placeholder of 1e-10, i.e. ideal), cheme cannot replace
+them, and C-104 did not converge with NRTL. Binaries relied on, with where DWSIM takes them:
+Peng-Robinson kij from DWSIM's database for 2 of 15 pairs (methanol-water -0.0778, ammonia-water
+-0.2533, read from the run's interaction-parameter output); the other 13 (every amine pair, every
+ammonia-amine pair, methanol-amine, water-amine) have none and are treated as 0.
+Simulated: P-101, E-101, E-102 (cold outlet at the balance's 624.79 K), E-103, C-101, C-103, C-104,
+C-105 (Fenske-Underwood-Gilliland shortcut columns) and the splitters SPM and SPW.
+Excluded, with the reason:
+- M-101: methanol S1 is at 300 kPa(a) while the ammonia and the recycles are at 1500-1900; the
+  flowsheet's methanol pump is implicit (D-006) and DWSIM's mixer takes the lowest inlet pressure,
+  at which the ammonia would flash. S3 stays a boundary stream, so the NH3/TMA recycle is not
+  closed: C-101's distillate is compared with the S10 inside the balance's S3.
+- R-101: DWSIM's equilibrium reactor did not solve (negative mole fractions); the equilibrium is
+  the ideal-gas one the script reproduces to six digits (D-005). S7 is a boundary stream, so the
+  converter's adiabatic energy balance is NOT cross-checked (open).
+- C-102 (TMA extractive distillation): two inlets, which the shortcut column does not take, and a
+  shortcut is not a model of an extractive column. Probed instead as relative volatilities with
+  water present (D-016). Its duties (Q6, Q7) and S12/S22 are not simulated.
+Key specifications (ASSUMED): the shortcut needs a finite impurity in each product where the
+balance has an exact zero, so each key is set at 1e-4 to 1e-3 mole fraction (see the comments in
+process/simulation.yaml); no recovery of the balance was moved, no component deleted. C-101's keys
+are NH3 and MMA, because MMA is the more volatile amine and the balance has none in S10 (with
+TMA as heavy key the distillate carries 26.6 t/h and MMA, a different split). Reflux: the design
+ratios (D-008) where they are above the package's minimum (C-101 1.0, C-103 1.0, C-104 4.0); C-105
+at 20.5 = 1.3 x the minimum (D-017), because 1.5 does not run.
+Not validated for this mixture (core's benchmarks cover N2/O2/Ar and ethanol-water only): a
+concept-level cross-check. ADR 0113 numbers are not final plant values (D-018).
+
+## D-016 The azeotropes: no package reproduces them (2026-12-16)
+Probe (scratch script, not committed): bubble points of binary liquids in DWSIM through cheme's own
+worker, 19 compositions per pair, at 500, 1000 and 1900 kPa(a) (ammonia-TMA) and 600 kPa(a) (amine
+pairs); an azeotrope is a sign change of y - x. Packages: Peng-Robinson, SRK, NRTL, UNIQUAC (DWSIM
+9.0.5 databases).
+- Ammonia-trimethylamine: NO azeotrope in any of the four packages at any of the three pressures;
+  the vapour is always richer in ammonia (relative volatility NH3/TMA about 2 at 19 bar in
+  Peng-Robinson, ratio of K values at 10 mol% TMA). Literature: US 2,091,630 A (SR-10, process of
+  separating a mixture of trimethylamine and ammonia), Example 1, takes "22 % trimethylamine and
+  78 % ammonia" as approximately the composition of a constant-boiling mixture (percentage basis
+  and pressure not stated; on a weight basis 7.5 mol% TMA, on a mole basis 22 mol%); US 2,999,053
+  A (Krams, 1961, recovery of trimethylamine by extractive distillation), description: the
+  ammonia-trimethylamine azeotrope boils within 1 degC of ammonia at 200-300 psig (1.5-2.2 MPa(a)),
+  composition not given (SR-10, SR-11); US 7,309,403 B2 and US 2,206,584 A (SR-6, SR-7) confirm that it exists
+  and is recycled. The design assumes 5.5 mol% TMA at 1900 kPa(a) (D-007, O-2), unsourced. So the
+  packages MISS the azeotrope, and the existing 5.5 mol% is neither confirmed nor excluded by the
+  literature read (7.5 mol% if 22 % is a weight percentage). Classified PROPERTY DATA (no
+  parameters for the pair: ammonia-TMA has no kij, and the NRTL/UNIQUAC entries are the 1e-10
+  placeholder) together with MODEL CHOICE (a shortcut column cannot hold an azeotrope).
+- Trimethylamine-water: no azeotrope in any package. Peng-Robinson and SRK (kij 0) give a flat
+  vapour composition (TMA about 0.965 mole fraction in the vapour from 50 mol% TMA liquid at 500
+  kPa(a)), the signature of an unphysical two-liquid plateau; NRTL and UNIQUAC give smooth curves
+  from DWSIM's estimated parameters. No source read states a TMA-water azeotrope (US 2,999,053 A
+  states none; none in the passages of SR-6 and SR-7 read): the premise of one is
+  UNVERIFIED here and the system is expected to be partially miscible (not checked).
+- The extractive effect (relative volatility at 500 kPa(a), equimolar MMA/DMA/TMA dry basis, water
+  added): Peng-Robinson TMA/DMA 1.03 dry and 0.81 at 90 mol% water, MMA/TMA 1.63 and 1.40: water
+  does NOT act as an extractive agent in Peng-Robinson (and with kij 0 it can't). NRTL and UNIQUAC
+  give TMA/DMA 1.21 rising to 1.66-1.73 and MMA/TMA falling from about 1.5 to 0.03-0.62: the
+  qualitative extractive effect of US 7,309,403 B2 (TMA overhead, MMA and DMA with the water), from
+  DWSIM's estimated parameters (several at the +-2000 clamp, so not data). So a shortcut Peng-Robinson
+  C-102 would be wrong in kind, which is why it is excluded (D-015).
+- TMA-DMA: all four packages predict a crossover (azeotrope-like) at 600 kPa(a) near 330-332 K, at
+  x(TMA) 0.12 (PR, SRK) to 0.47-0.52 (NRTL, UNIQUAC): the pure boiling points are only about 2 K
+  apart in the packages (1-2 K). No literature value read; not relied on.
+Consequence for the balance: the shortcut C-101 puts TMA into the bottoms (S10 TMA 1.5e-7
+against the balance's 0.0555), the converter recycle of TMA then is not made by the column the
+balance models. See D-018.
+
+## D-017 Reflux ratios: C-105 infeasible, C-102 and C-105 duties do not follow from the stated ratio (2026-12-16)
+Minimum reflux reported by DWSIM's Underwood step (Peng-Robinson, key specifications of
+process/simulation.yaml) against the design ratio of D-008:
+| column | design R | minimum R (PR) | minimum R (NRTL) | stages (Gilliland, at the run's R) |
+|---|---|---|---|---|
+| C-101 | 1.0 | 0.889 | 0.061 | 39.1 at 1.0 (min 14.9) |
+| C-103 | 1.0 | 0.329 | 0.556 | 2.7 (min 1.4) |
+| C-104 | 4.0 | 3.83 | not run | 124.5 at 4.0 (min 44.4) |
+| C-105 | 1.5 | 15.77 | 11.97 | 13.1 at 20.5 (min 7.0) |
+C-105: the design reflux 1.5 is BELOW the minimum under both packages: INFEASIBLE, a major finding.
+The 100 ppm methanol bottoms and a distillate of 3.9 kmol/h against a 1300 kmol/h feed need a
+large reflux per unit distillate. The simulation therefore runs C-105 at 20.5 (1.3 x 15.77, ASSUMED
+factor), not at the design value; the design value was not adopted as feasible.
+Existing entry, an inconsistency: the script computes each condenser duty from the column's
+energy balance after flooring the reboiler at the minimum boil-up (C-102, C-105), so the reflux
+ratio stated in D-008 and in scripts/mass_balance.py COLUMNS is NOT the one behind Q7 and Q13.
+Recomputed from the published condenser duty, the heat of vaporisation of the top stream and the
+distillate flow: C-101 1.00, C-103 1.00, C-104 4.00 (they match), C-102 15.6 (stated 3.0) and C-105
+72.4 (stated 1.5). The published C-105 and C-102 duties are therefore not the duties of the
+stated ratios; the stated ratios are wrong labels, not design values. C-104 is feasible only by 4.5 %
+over its minimum and needs about 125 stages by Gilliland: a design with no margin.
+C-102: not simulated (D-015); its stated R = 3 and 1569 kW reboiler (a floor, not a calculated
+duty) are unverified. For comparison, US 2,999,053 A (Example 1) runs its water-extractive column
+at 255 psig with 60 plates, extraction water about 1.45 lb per lb crude in two inlets (250 and
+1200 lb/h on about 1000 lb/h crude) and open steam about 1 lb per lb crude: a far larger energy
+and stage input than the 0.1 kmol/kmol bottoms boil-up assumed here; a different feed (30-70 %
+TMA, 10-25 % NH3), so not a like-for-like benchmark.
+Status: the reflux assumptions of C-102 and C-105 are QUESTIONED (process/design-basis.yaml); the
+flowsheet keeps the design values and duties (ADR 0110). C-105's duty is critical (D-018).
+
+## D-018 Differences beyond the listing threshold, ADR 0113 (2026-12-16)
+Threshold: 5 % relative, 5 K, 0.01 in a mole fraction. Sign = DWSIM minus balance. DWSIM: Peng-Robinson,
+process/simulation.yaml, run recorded in process/simulation-run.json. `critical` = sized or costed from
+the value (the equipment list and the LCI steam figures read the duties).
+| quantity | balance | DWSIM | diff | source class | critical |
+|---|---|---|---|---|---|
+| S10 TMA mole fraction (C-101 distillate) | 0.0555 | 1.5e-7 | -0.0555 | PROPERTY DATA (no NH3-TMA parameters, azeotrope missed, D-016) and MODEL CHOICE (shortcut) | yes: C-101, the recycle and S11 |
+| S10 flow | 17,275 kg/h | 14,375 | -16.8 % | same | yes |
+| S11 TMA mole fraction (C-102 feed) | 0.0431 | 0.113 | +0.070 | same | yes: C-102 load |
+| S11 flow | 17,209 kg/h | 20,109 | +16.8 % | same | yes |
+| S11 temperature | 405.1 K | 385.9 | -19.2 K | PROPERTY DATA | no (not sized) |
+| Q4 C-101 reboiler | 11,282 kW | 13,869 | +22.9 % | MODEL CHOICE: a different split (TMA in bottoms) at R = 1.0 | yes |
+| Q5 C-101 condenser | 8,976 kW | 8,860 | -1.3 % | within threshold | - |
+| Q8 C-103 reboiler | 4,192 kW | 1,963 | -53.2 % | MODEL CHOICE: enthalpy model (balance: ideal gas minus heat of vaporisation, no mixing; DWSIM: equation of state with kij 0), feed state | yes |
+| Q12 C-105 reboiler | 1,428 kW | 2,573 | +80.2 % | MODEL CHOICE: the balance's floor of 0.1 kmol/kmol bottoms against a feasible reflux (D-017) | yes |
+| Q13 C-105 condenser | 2,771 kW | 1,783 | -35.7 % | MODEL CHOICE (reflux 72 implied by the balance, 20.5 run) | yes |
+| S20 methanol recycle flow | 125.8 kg/h | 287.2 | +128 % | PROPERTY DATA (MMA-water kij 0; MMA 0.58 and DMA 0.014 of the stream) | no |
+| S20 methanol mole fraction | 1.0 | 0.405 | -0.595 | same | no |
+| S20 temperature | 347.9 K | 287.2 | -60.7 K | same (MMA in the distillate) | no |
+| S19 temperature | 434.9 K | 382.5 | -52.4 K | PROPERTY DATA (Peng-Robinson with MMA and water, no kij: bubble points are unreliable) | no |
+| S18 DMA mole fraction (product) | 1.000 | 0.961 | -0.039 | MODEL CHOICE and PROPERTY DATA (3.6 mol% water carried by C-103's overhead, impurity set by the ASSUMED keys) | product purity, not a plant value |
+| S14 MMA mole fraction | 0.620 | 0.603 | -0.017 | MODEL CHOICE (non-key distribution) | no |
+| Q1 P-101 power | 26 kW | 23.4 | -10.0 % | CONVENTION: the script lumps the feed and recycle pumps from each stream's own pressure (methanol from 300 kPa); the cross-check lifts S3 from 1500 to 2400 | no |
+Within the threshold and agreeing: Q2 E-101 +1.6 %, Q3 E-103 +3.7 %, Q9 -2.3 %, Q10 -4.0 %, Q11 -3.7 %, S8 -4.0 K, S16/S17 flows -3.3 %, S18 +4.5 K.
+NRTL sensitivity (scratch run, C-104 and SPM excluded because C-104 did not converge): C-101
+distillate TMA within 0.01 of the balance's but with 4.2 mol% DMA overhead, reboiler 11,248 kW
+(-0.3 %), condenser 9,776 kW (+8.9 %); C-103 reboiler 2,747 kW (-34.5 %), C-105 minimum reflux 11.97 and
+reboiler 3,248 kW (+127 %). The packages disagree with each other by as much as with the balance:
+the duties of the separation train are not settled by this cross-check.
+Open questions (critical units; the plant is NOT final while they stand): C-101 reboiler (13,869 or
+11,282 kW), C-103 reboiler (4,192 or 1,963 kW), C-105 reboiler (2,573 or 1,428 kW) and its reflux,
+C-102 (not simulated; stated reflux and boil-up unverified), the TMA recycle composition.
+Sizing rule (ADR 0113): equipment is sized against the more demanding value: C-101 reboiler 13,869 kW,
+C-103 reboiler 4,192 kW (the balance's), C-105 reboiler 2,573 kW. The flowsheet and the equipment-list
+notes keep the balance's numbers (ADR 0110: a cross-check fills no plant value); the larger values are
+margins named here and in process/design-basis.yaml. Settling: fit or source binary data (ammonia-TMA
+azeotrope, amine-water) and replace the shortcut columns, C-102 first, by rigorous columns (the route
+here has none for an extractive column with two feeds: a limit of the route, not a result).
+Product composition: the cross-check changes no product value; the LCI `content:` fractions of
+lci/open were checked against lca/dataset.yaml (unchanged).
 ## 4. Open inputs
 
 - O-1 Equilibrium data: sourced equilibrium distributions over 350-450 C and N/C 1-4 (Ullmann,
   Corbin et al. full text) to fit or confirm the model (D-005).
-- O-2 NH3-TMA (and TMA-MMA, TMA-DMA) azeotrope compositions at column pressure (D-007).
+- O-2 NH3-TMA (and TMA-MMA, TMA-DMA) azeotrope compositions at column pressure (D-007); the only literature value read is approximate and unpressured (SR-10, D-016).
+- O-9 Binary data for a rigorous model: NH3-TMA, amine-water (VLE and the TMA-water liquid-liquid region), to replace the shortcut columns and settle D-018.
 - O-3 Column stages, reflux ratios, extraction water ratio, pump list (D-008, D-010).
 - O-4 Catalyst: space velocity, volume, life, regeneration (D-004, LCI cut-off).
 - O-5 By-products: DME, higher amines, decomposition gases and the vent they need (D-005).
@@ -270,7 +424,7 @@ puts in the total row of lca/results.csv and in the allocation table of lca/resu
 | ideal-gas equilibrium reactor | supported (`reactor: equilibrium`) | R-101, agrees with the script |
 | vapour-liquid equilibrium / columns of NH3-amines-methanol-water | no benchmarked package (polar / activity-coefficient benchmark) | sharp splits, ASSUMED |
 | stream enthalpies, energy closure of blocks | not qualified for this system | script estimate (D-006); `balanced.energy-closure` MISS |
-| DWSIM predictive simulation | needs a supported package (e.g. NRTL with sourced pairs) | not run; `predictive` level fails |
+| DWSIM predictive simulation | needs a supported package (e.g. NRTL with sourced pairs) | run as a cross-check with Peng-Robinson (D-015); shortcut columns only, C-102 and R-101 excluded; `predictive` level still fails |
 | aqueous speciation (amines are weak bases) | electrolyte support limited to NaCl | not needed at this stage (no pH-dependent step modelled) |
 
 ## 6. Recommended next stage
