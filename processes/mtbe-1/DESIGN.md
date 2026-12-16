@@ -229,7 +229,7 @@ with an ASSUMED 2-year life (3.2 t/a, 3.0 ppm of the input mass of 133 567 kg/h;
 product mass): no open source read here gives
 its life. Fugitive and storage losses are declared exclusions (no P&ID yet).
 
-## D-011 DWSIM as the primary simulator, for the exchangers only (2026-12-16)
+## D-011 DWSIM cross-check of the exchanger duties (2026-12-16)
 
 Decided: `process/simulation.yaml` runs the flowsheet's feed mixers and heaters (M100, E104,
 M101, E103) and the two product coolers (E101, E102) in DWSIM 9.0.5 (`cheme process simulate`),
@@ -249,9 +249,9 @@ Left out of the DWSIM model, with their values from `cheme process propagate` an
   stays declared for `cheme process reactors` (D-008).
 - **C101 and C202**, the columns: not a stage-by-stage column, because the package represents
   none of the methanol azeotropes (with kij of 0 the methanol/C4 volatility is wrong in the
-  direction that matters for the distillate's methanol), and because the pumps' power streams
-  P1 and P2 sit on the columns, which DWSIM's column units refuse ("more than one reboiler
-  energy stream"). A specified-split unit was tried and rejected: it returns the inlet's
+  direction that matters for the distillate's methanol). (The pumps' power streams P1 and P2 also
+  sit on the columns, which DWSIM's column units refuse; moving them onto pump steps would fix
+  that, but would not fix the azeotropes, so the exclusion rests on the property argument.) A specified-split unit was tried and rejected: it returns the inlet's
   temperature and pressure, which contradicts the column's given 348.8 and 423.8 K.
 - **C201**, the water wash: a liquid-liquid extraction with two inlets; DWSIM's flash here is
   VLE only (L-3).
@@ -275,31 +275,33 @@ flowsheet's values: the Peng-Robinson figures are a cross-check, labelled as suc
 | Q5 E-101, MTBE 423.8 to 313.15 K | 4686.8 | 4492.0 | -4.2 % |
 | Q6 E-102, distillate 348.8 to 313.15 K | 1809.3 | 1851.5 | +2.3 % |
 
-Classification of the four differences (ADR 0113; "critical" = sized or costed from the value;
-no unit here is sized, the equipment list gives duties only, so none is critical at this stage).
-Both values are in the table above.
+Classification of the four differences (ADR 0113). Critical units: the equipment list cites the
+duties Q1, Q2, Q5 and Q6 for E-104, E-103, E-101 and E-102 (nothing is sized yet), so, as
+nitrobenzene-1 does, they are read conservatively as critical. Both values are in the table above.
 - **Q1, +2.0 %: property data.** Liquid heat capacity and heat of vaporization of the C4 near
   their critical region (350 K, 1100 kPa(a)): PR against thermo's correlations. Not isolated by
-  a run; within the property package's accuracy.
-- **Q2, +36 %: property data.** Isolated: E-103 alone in DWSIM (S6 at the script's 300.43 K,
-  1300 kPa(a)) gives 461.1 kW again, so the mixer is not the cause; with no pressure drop it
-  gives 462.3 kW, so the 200 kPa step is not the cause; the phase is liquid in and out, so no
-  phase change is assumed by one side. DWSIM's value implies a mean liquid heat capacity of about
-  114 J/(mol K) for methanol between 300 and 320 K, while thermo's HeatCapacityLiquid
-  integrated over the same range gives 337.7 kW (87 J/(mol K)), the script's figure. PR's
-  liquid heat capacity of polar methanol is the known weakness; the script's is the working
-  reference and Q2 is unchanged. Q2 is not critical: E-103 is not sized, and Q2 is 0.12 MW of
-  the 15.3 MW of LP steam booked in the LCI (0.8 %).
+  a run.
+- **Q2, +36 %: property data.** Isolated with a scratch run, not committed (E-103 alone in
+  DWSIM, S6 at the script's 300.43 K and 1300 kPa(a)): it gives 461.1 kW again, so the mixer is
+  not the cause; with no pressure drop 462.3 kW, so the 200 kPa step is not the cause; the
+  stream is liquid in and out, so no phase is assumed by one side. DWSIM's value implies a mean
+  liquid heat capacity of about 114 J/(mol K) for methanol between 300 and 320 K, while thermo's
+  HeatCapacityLiquid (a fit of measured data) integrated over the same range gives 337.9 kW
+  (83.8 J/(mol K)), the script's figure. PR's liquid heat capacity of polar methanol is the known
+  weakness; the difference is therefore arguably already settled in the script's favour, whose
+  value stays. Q2 is 0.12 MW of the 15.3 MW of LP steam booked in the LCI (0.8 %).
 - **Q5, -4.2 %: property data.** MTBE's liquid heat capacity from 424 to 313 K (PR against
   thermo's Zabransky spline); not isolated.
 - **Q6, +2.3 %: property data.** The distillate (mostly 1-butene with 1.8 wt% methanol) cooled
   from 348.8 K; PR against thermo; not isolated.
-No difference is a model choice (both sides run the same specified states) or a convention. A
-property-data difference is settled with measured liquid heat capacities of methanol and MTBE;
-none is at hand, so the script's values stay and the DWSIM value is the margin: should an
-exchanger be sized from these duties, size it against the larger of the two (ADR 0113), which
-for E-104 and E-103 is DWSIM's and for E-101 and E-102 the script's, and name both in the
-design basis. The duties agree within the package's accuracy; nothing moved.
+No difference is a model choice (both sides run the same specified states) or a convention. For
+the open ones (Q1, Q5, Q6, not isolated) ADR 0113 applies: the plant is not called final while
+they stand, and an exchanger sized from these duties is sized against the larger of the two
+values (Q1 13216.9, Q2 461.1, Q5 4686.8, Q6 1851.5 kW) with both named in the design basis.
+Contrast with nitrobenzene-1: its cross-check differs by +22 % in the other direction because
+its script holds a constant 298 K heat capacity, while this script integrates a data-fitted
+heat capacity over each stream's range, so the two plants reach opposite conclusions for a
+good reason. The duties agree within the package's accuracy; nothing moved.
 
 Known weak spots (ADR 0113): PR with default or zero kij does not represent the methanol/C4
 and methanol/MTBE azeotropes (activity coefficients of methanol up to about 12 in the C4), is
