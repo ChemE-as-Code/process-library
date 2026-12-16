@@ -151,9 +151,10 @@ the compression and Q10 are compared, and the bias above sits inside them.
 Rejected: S1's second data set (6.32 t/t steam, 326 kWh/t), which is a less integrated plant;
 the spread is the main uncertainty of the utility inventory.
 Gated: an enthalpy balance by cheme needs a property package for the polar
-cumene/CHP/phenol/acetone/water system (no package covers it, D-012).
+cumene/CHP/phenol/acetone/water system (no package covers it, D-012; the fractionation is
+simulated with Peng-Robinson as a substitute since D-017, with the weak spots stated there).
 
-## D-012 Property method: none qualified (2026-10-28)
+## D-012 Property method: none qualified (2026-10-28; fractionation simulated with Peng-Robinson since D-017)
 `property_method` stays a placeholder. The benchmarked packages (air-pr-chemsep,
 syngas-pr-vapor) do not cover these components; a polar activity-coefficient benchmark is
 open work under core's property-package qualification (issue #132 comment). No `props --fill`, no `simulate`: temperatures
@@ -201,6 +202,62 @@ I-05 adds these streams or a sourced allowance replaces them (I-11). (Audit 2026
 water-use reading of 8.3.5 replaces this entry's earlier "15 to 60 times more", which compared
 unlike quantities.)
 
+## D-017 DWSIM as the primary simulator for the fractionation (2026-12-16)
+Decision: `cheme process simulate` (DWSIM 9.0.5, ADR 0110/0113) runs the fractionation block FRAC
+from its feed S17 on; its stream values and the reboiler/condenser duties of C401 and C403 are
+`calculated`, `validation.status` stays `unreviewed`. Files: process/simulation.yaml,
+process/simulation-run.json.
+Package: Peng-Robinson (a recorded substitution, `method_selection.substitution`). The
+selection for this mixture (polar, water with hydrocarbons so a second liquid is possible, no
+sourced binary parameters) points to an activity-coefficient model. NRTL is refused by cheme
+for this component set: acetophenone and 2-phenyl-2-propanol are not in DWSIM's compound
+database and run only as user-defined compounds (constants from `chemicals`, Joback heat
+capacity for acetophenone: estimated, not data), which core allows with cubic equations of
+state only. Cumene hydroperoxide, 4-cumylphenol and alpha-methylstyrene are in the database.
+Known weak spots (ADR 0113: Peng-Robinson is not qualified for this system): (1) acetone/water/
+methanol: the shortcut column gave a negative minimum reflux ratio and negative stages, and
+a rigorous trial column left the water in the distillate, so the package does not describe
+this system; (2) phenol/acetophenone: the shortcut gives a minimum reflux ratio of 7.8 and 127
+stages at 1.3 times that for 0.05 mol% acetophenone in the phenol, and a reboiler duty of 41 MW
+against 6.2 MW in the BREF allocation; a result of the package and the estimated acetophenone
+vapour pressure, not evidence about the plant; (3) cumene/AMS/phenol azeotropes and water-
+hydrocarbon liquid-liquid splits are not represented (VLE only).
+Scope: C401 (crude acetone, keys water/cumene, reflux 0.5 as a practical floor above the
+Underwood minimum of 0.06) and C403 (cumene/AMS cut, keys AMS/phenol at 100 ppm mole each,
+reflux 6.3 = 1.3 times the minimum of 4.81, 59 stages) are shortcut columns at ASSUMED
+pressures (150/180 kPa(a); 20/30 kPa(a)). C402 and C404 are specified splits in DWSIM
+(component separators with the recoveries of the earlier balance, `basis: specified`), so
+their duties Q06, Q08, Q14 and Q16 stay the BREF-anchored shares of D-011. Excluded from the
+simulation and kept on `cheme process propagate` or the hand split: oxidation OXI (air, bubble
+columns, spent air; cumene recycle drum at vacuum and pressure levels need pumps the flowsheet
+does not have), CONC (vacuum flash of a thermally labile peroxide), the cleavage and
+neutralisation CLV (sulfuric acid, caustic and sodium sulfate: electrolytes, refused by the
+route), HYD (conversion and flash with a hydrogen feed at 2000 kPa(a); nothing to
+simulate) and VP404 (power only). The feed S17 and its T/P (333.15 K, 250 kPa(a), both
+ASSUMED) is the boundary of the simulated part; S17 itself is still the hand split of
+scripts/balance.py (D-008), so the neutralised organic is not connected to the CONC/CLV
+calculation. To keep column keys single the phenol column's vacuum power Q03 now sits on a
+power-only step VP404 (no material stream) instead of on C404.
+Differences against the earlier balance (the nine streams S18-S25 and Q05, Q07, Q13, Q15 were
+`assumed` values of scripts/balance.py and are now calculated): acetone product 15 717 kg/h
+(99.7 wt%, was 15 718; water 0.30 wt%), phenol 25 003 kg/h (was 25 000, the capacity; it is
+now a result), tar 1 166 kg/h (same), cumene/AMS cut S22 9 149 kg/h (was 9 155), effluent product:WW 1 606 kg/h (was 1 603, D-016). The
+differences are small because the keys and the C402/C404 recoveries restate the earlier
+split. New in the result: the product phenol carries 0.010 mol% AMS and the cumene/AMS cut
+0.01 mol% phenol (the 100 ppm trace specs); S20 is acetone at 340.9 K, S24 phenol at the
+inlet temperature of its component separator (416 K), not the 333.15 K of the design basis.
+Duties: C401 reboiler 8.5 MW, condenser 3.5 MW (balance allocation 8.0 MW); C403 reboiler
+4.9 MW, condenser 6.3 MW (5.0 MW). MP steam over the four columns is 25.6 MW (1.93 t/t
+phenol) against 25.2 MW from the BREF Table 8.5 data of D-011 (+1.7 %); cooling water return
+59.6 MW against 62.8 MW. The LCI per kg acetone changes in the third digit (MP steam 0.630 against 0.620 kWh,
+cooling water 1.463 against 1.543 kWh); the reflux ratios are ASSUMED, so the agreement with
+the BREF figure shows only that the allocation is plausible, not that the design is
+validated. DWSIM reports the energy balance of the simulated part closed; the specified
+splits carry a stated residual of 1.2 MW (C402 -2.4 MW, C404 +3.6 MW).
+Not claimed: any column design (stage counts of the shortcut are minimum-stage estimates with
+Peng-Robinson), the oxidation/concentration/cleavage energy balances (Q09, Q11, Q12 stay the
+D-011 estimates), the liquid-liquid decanter behaviour.
+
 ## Results (generated values are in the files)
 
 - Balances: `cheme process streams`: every block and step closes within 1 kg/h; the oxidiser,
@@ -218,8 +275,10 @@ unlike quantities.)
 
 - I-01 Selectivities and conversion (D-004, D-005) are assumed: find an open source with
   measured CHP selectivity versus conversion and DMBA/AMS yields in cleavage.
-- I-02 Property package for the polar system, then simulate the concentration
-  and the four columns; replace D-011's literature utilities with calculated duties.
+- I-02 Property package for the polar system (D-017: Peng-Robinson fails for acetone/water/
+  methanol and phenol/acetophenone; NRTL needs acetophenone and DMBA in the database or core to
+  run user-defined compounds with it), then simulate the concentration, C402 and C404 rigorously;
+  replace the remaining literature utilities with calculated duties.
 - I-03 Heat integration (oxidation heat to the pre-flash, S1 8.2.2.2) not modelled.
 - I-04 Vacuum/fractionation vents, RTO, methane in the off-gas, fugitive emissions.
 - I-05 Phenol recovery unit, acetone recycle to cleavage, cumene washing, aldehyde treatment.

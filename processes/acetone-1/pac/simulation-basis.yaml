@@ -1,0 +1,92 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:78fc6b3004685206058c86d35d3c1dd4762acd8a9b254d4916750d2893df1ab8
+# cheme-derived-from: process/flowsheet.yaml sha256:954536c0caa14f982f8a33482a158c5cbb61f63dabe2c64e7876448f68b4823a
+# cheme-derived-from: process/materials.yaml sha256:457013ba09c06fe3675295babed0abc88eb4207be622b639c0206ec8f7cc1741
+#
+# The header of process/simulation.yaml:
+# The DWSIM model of acetone-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-017 in DESIGN.md. Every spec repeats a design choice of
+# DESIGN.md (source given) or is ASSUMED with its reason. Peng-Robinson is not qualified by
+# core for this polar mixture (core's benchmarks cover N2/O2/Ar and ethanol-water only): the
+# results are a concept cross-check of scripts/balance.py, not a validated model.
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+simulator: dwsim
+
+property_method:
+  model: Peng-Robinson (PR)
+  package: Peng-Robinson (PR)
+  selection:
+    facts:
+      pressure: {value: 2.5, unit: "bar{a}"}
+      is_polar: true
+      is_electrolyte: false
+      has_pseudocomponents: false
+      interaction_parameters_available: false
+      liquid_liquid_expected: true
+      vapor_association_expected: false
+    substitution: 'The selection for a polar mixture with a possible second liquid and no interaction parameters recommends an activity-coefficient model or a cubic equation of state with Huron-Vidal mixing rules, none of which the DWSIM route runs with sourced binary data for this mixture; NRTL would need binary parameters for CHP, cumylphenol, AMS, DMBA and acetophenone that no open source in this study gives, and DWSIM would treat a missing pair as ideal without warning. Peng-Robinson is the executable substitute named by methods.yml for PR-MHV2. NRTL, which the facts would recommend, is refused here: acetophenone is not in DWSIM''s database and runs only as a user-defined compound, which core allows with cubic equations of state only. Known weak spots: phenol/water and acetone/water liquid-liquid and azeotropic behaviour, the cumene/AMS/phenol azeotropes, methanol (D-017). To be confirmed by the reviewer.'
+
+cases:
+  - id: design
+    description: 'Design case: 200 kt/a phenol, 8000 h/a (D-002)'
+    default: true
+
+exclude: [OXI, CONC, CLV, HYD, VP404]
+
+specs:
+  # ---- FRAC (D-009, D-017). Keys and end specs restate the specified splits of
+  # scripts/balance.py as mole fractions; pressures and the reflux ratios are ASSUMED (D-017).
+  C401:
+    unit: shortcut_column
+    # light_key (not carried): acetone and methanol (lighter) go over with the water, as in the balance (S18); cumene is the heavy key, AMS, phenol, acetophenone and cumylphenol (heavier) go to the bottoms
+    # light_key_in_bottoms (not carried): D-009: no water in the bottoms of the balance (ASSUMED trace, 100 ppm mole)
+    # heavy_key_in_distillate (not carried): D-009: no cumene in the crude acetone of the balance (ASSUMED trace, 100 ppm mole)
+    reflux_ratio: {value: 0.5, unit: "1"}  # ASSUMED: practical floor, the Underwood minimum is about 0.05 (run of D-017)
+    condenser: total
+    condenser_pressure: {value: 150, unit: "kPa{a}", source: 'D-017: acetone condenses on cooling water (about 340 K at 150 kPa(a))'}
+    reboiler_pressure: {value: 180, unit: "kPa{a}", source: 'D-017: 30 kPa across the column'}
+  C402:
+    # Acetone finishing: a specified split. DWSIM's shortcut column gives a negative minimum
+    # reflux ratio and negative stages for acetone/water/methanol under Peng-Robinson, and its
+    # rigorous column leaves the water in the distillate: the package does not describe this
+    # system (D-017). The recoveries are those of D-009 (99.7 wt% acetone, methanol and 70 % of
+    # the water to the bottoms); the duties Q06 and Q14 stay the BREF-anchored shares (D-011).
+    unit: component_separator
+    recovery_outlet: top
+    recoveries:
+      acetone: {value: 0.999903, unit: "1"}
+      water: {value: 0.1822, unit: "1"}
+      methanol: {value: 0.0, unit: "1"}
+    basis_source: 'D-009 (ASSUMED): the component splits of scripts/balance.py for C402 (S20 99.7 wt% acetone, S21 0.5 wt% acetone, all methanol to the bottoms); every component not listed (cumene, AMS and traces) goes to the bottoms'
+    operating_basis: 'acetone finishing column at 150 kPa(a) condenser pressure (D-017), feed S18'
+  C403:
+    unit: shortcut_column
+    # light_key_in_bottoms (not carried): D-009: no AMS in the crude phenol of the balance (ASSUMED trace, 100 ppm mole)
+    # heavy_key_in_distillate (not carried): D-009: no phenol in the cumene/AMS cut of the balance (ASSUMED trace, 100 ppm mole)
+    reflux_ratio: {value: 6.3, unit: "1"}  # ASSUMED, D-017: 1.3 x the Underwood minimum (4.81) of the trial run
+    condenser: total
+    condenser_pressure: {value: 20, unit: "kPa{a}", source: 'D-017: vacuum, keeps the phenol bottoms below about 440 K'}
+    reboiler_pressure: {value: 30, unit: "kPa{a}", source: 'D-017: 10 kPa across the column'}
+  C404:
+    # Phenol column: a specified split. Phenol/acetophenone is the hardest cut of the plant:
+    # at 100 % phenol and 0.05 mol% acetophenone in the product the shortcut gives a minimum
+    # reflux ratio of 7.8 and 127 stages at 1.3 times that, with a reboiler duty of 41 MW
+    # against 6.2 MW in the BREF-anchored allocation (D-017). Not a design: the split of D-009
+    # stands, the duties Q08 and Q16 stay as they were (D-011).
+    unit: component_separator
+    recovery_outlet: top
+    recoveries:
+      phenol: {value: 0.997677, unit: "1"}
+      cumene: {value: 1.0, unit: "1"}
+      alpha_methylstyrene: {value: 1.0, unit: "1"}
+      methanol: {value: 1.0, unit: "1"}
+      acetone: {value: 1.0, unit: "1"}
+      water: {value: 1.0, unit: "1"}
+      acetophenone: {value: 0.0, unit: "1"}
+      cumph: {value: 0.0, unit: "1"}
+    basis_source: 'D-009 (ASSUMED): the component splits of scripts/balance.py for C404 (phenol product 25 000 kg/h, tar with 5 wt% phenol and all acetophenone and cumylphenol); volatile traces (cumene, AMS, acetone, methanol, water) go over with the phenol'
+    operating_basis: 'phenol column under vacuum, 10 kPa(a) condenser pressure (D-017), feed S23'
