@@ -308,6 +308,12 @@ Decision: each difference D-015 lists is classified by its source (core ADR 0113
 - C-204 reboiler (-7.4 %), heavy ends S27 (11 K colder) and 0.0054 TIPB in the DIPB recycle S13 against 0.0010. **Property data**, critical (C-204, its HP steam level). The heavy end differs as a component: DWSIM's TIPB is a declared compound with estimated properties (Joback, D-005), Aspen's is its databank isomer C15H24-D1. Settle: the measured vapour pressure of triisopropylbenzene and the heavy-end composition (I-09). Sizing on DWSIM's values, the more demanding: reboiler 526 kW, heavy ends at 487 K.
 - R-101's conversion fractions, which Aspen reduced because they were applied in parallel. **Model choice**, not critical: no value of R-101 differs beyond the threshold. Settle in a reviewed Aspen model with the reactions in series.
 
+### D-017 C-202 settled by a data reference; the newly listed fractions (2026-12-16)
+Decision: C-202's difference (D-016) is settled by data in DWSIM's favour. Core's cross-check now also lists a fraction of at least 0.001 that differs by more than 25 % of the plant's value (ADR 0113), which lists 6 more values here; each is classified.
+- C-202 condenser: the distillate S2 (0.9495 benzene, 0.05 propane at 150 kPa(a)) condensed from its dew point to its bubble point at a reflux ratio of 0.5. An ideal-solution reference from measured-data correlations (thermo and chemicals: benzene's heat of vaporisation from its Helmholtz fit, 31.97 kJ/mol at 332 K, matching VDI and DIPPR within 0.1 %; propane's from its Helmholtz fit) gives 21.05 MW. At the simulators' bubble point of 321 K instead of the ideal 332 K it is about 4 % more, near 21.9 MW. DWSIM's 21.37 MW is within 1.5-2.5 % of that, Aspen's 19.35 MW is 8-12 % below. **Property data** (Aspen's enthalpies of this distillate), settled: DWSIM's values stand, and they were already the sizing values (reboiler 19342 kW, condenser 21370 kW).
+- TIPB in the DIPB recycle S13 and S14 (+470 %), the C-202 bottoms S23 (+36 %) and the C-204 feed S26 (+36 %). **Property data**: the heavy-end component of D-016's second item, which they belong to.
+- Cumene in the LPG product S20 (0.0024 in DWSIM, none in Aspen). **Model choice**: how the two shortcut methods distribute a non-key component in C-201. Not critical: 0.24 % of a fuel product.
+
 ## Open inputs
 
 | id | what | why it matters | status |
