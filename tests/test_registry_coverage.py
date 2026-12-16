@@ -109,6 +109,7 @@ NO_REGISTRY_IDENTITY = {
     "ethanol-1/consumable:hydration-catalyst": CATALYST,
     "ethanol-1/consumable:molecular-sieve": SORBENT,
     "ethylbenzene-1/product:flux_oil": FUEL_RESIDUE,
+    "ethyl-acetate-1/consumable:esterification-resin": "a sulfonic-acid ion-exchange resin (a crosslinked polystyrene sulfonate) serving as the solid acid catalyst of the reaction zone, not one substance",
     "ethylene-glycol-1/consumable:eo-catalyst": CATALYST,
     "ethylene-oxide-1/consumable:eo-catalyst": CATALYST,
     "ibuprofen-1/consumable:palladium-chloride": CATALYST,
