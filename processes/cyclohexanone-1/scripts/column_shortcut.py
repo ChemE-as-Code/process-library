@@ -16,15 +16,18 @@ The vapour pressure is the load-bearing choice, so it is reported on BOTH bases,
 - "measured": thermo's own vapour-pressure correlations (Wagner, Antoine, IAPWS; for CHCH the
   Ambrose-Walton estimate, the only one there is, so that component is not measured).
 
-Run: cheme run scripts/column_shortcut.py (prints; the balance-output JSON of the library's ADR
-0027 is written with no cases when BALANCE_OUTPUT names a file, because the flowsheet cites no value
-of this script).
+Run: cheme run scripts/column_shortcut.py. It only prints.
+
+It writes no balance-output JSON (library ADR 0027) and the flowsheet cites no value of it,
+because it gives the flowsheet nothing: it is a printed cross-check of the design's reflux
+ratios, not a source of plant values. Do not add one. A script that honours the balance-output
+environment variable is collected by tests/test_conversion_step_duties.py as a migrated balance
+script, which then requires the flowsheet to cite it -- and citing a script that supplies no
+value would be a false citation.
 """
 
 from __future__ import annotations
 
-import json
-import os
 from pathlib import Path
 
 import yaml
@@ -111,12 +114,6 @@ def main() -> None:
             print("    R_min " + ", ".join(f"{k} {v:.3f}" for k, v in line.items()) +
                   f"; design R / R_min end-to-end {s['reflux'] / line['end-to-end']:.2f}, "
                   f"R_min / design R at the bottoms {line['bottoms'] / s['reflux']:.2f}")
-    target = os.environ.get("BALANCE_OUTPUT")
-    if target:
-        doc = {"contract": "balance-output/1", "script": f"scripts/{Path(__file__).name}",
-               "cases": {}}
-        Path(target).write_text(json.dumps(doc, indent=1), encoding="utf-8")
-
 
 if __name__ == "__main__":
     main()
