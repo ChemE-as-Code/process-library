@@ -169,6 +169,13 @@ the first column C-201 (its ammonia load). No Aspen Plus cross-check exists, so 
 settled; per ADR 0113 equipment sized from them needs the more demanding of two results once a second
 result exists, and the plant is not final.
 
+## D-015 Reaction heat against the project's formation enthalpies (2026-12-16)
+`cheme process simulate --check` compares DWSIM's reaction heat with the project's formation enthalpies:
+for R-101 the difference is -2.856 kW against a data tolerance of 13.9 kW (aniline 400 kJ/kmol and ammonia
+340 kJ/kmol between chemicals and DWSIM), so the 1413 kW stands. Cyclohexylamine and dicyclohexylamine
+formation data come from chemicals/thermo through the user-defined compounds. Within tolerance, so it is
+stated as a limitation, not a correction (contrast fatty-amines-1 D-016, where a missing value was 0).
+
 ## ASSUMED values (count 17)
 Capacity (2500 kg/h) and 8000 h/a; feed purities and conditions; per-pass conversion 0.98;
 selectivity 0.965; hydrogen ratio 6; loop pressure drops; separator temperature; NH3 gas split
@@ -190,6 +197,8 @@ purity values were re-read in the article text.
   azeotrope at 44.2 wt% amine stated in the article matters).
 - O-05 Energy balance: no duty, no enthalpies, no property method (no package of cheme covers
   these amines); `cheme process energy` reports "not evaluable".
-- O-06 Registry entries for cyclohexylamine, dicyclohexylamine are missing in
+- O-07 Reaction phase and kinetics of the aniline hydrogenation (D-012): the real conversion for a
+  trickle-bed or slurry reactor needs a rate law, hydrogen solubility and gas-liquid mass transfer data.
+- O-06 (closed 2026-12-16) Registry entries for cyclohexylamine, dicyclohexylamine are missing in
   `chemicals/chemicals.yaml`; `process.yaml` chemistry.outputs holds only a purge-gas placeholder (the products are missing there).
   The coordinator must add the entries before this draft is built into the catalog.

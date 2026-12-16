@@ -37,7 +37,11 @@ validation:
     DWSIM simulation (Peng-Robinson; dodecylamine and didodecylamine are user-defined compounds
     with estimated vapour pressures); the nitrile section is calculated by cheme conversion and
     split models with ASSUMED splits and has no duties. Conversions, selectivity, key splits,
-    reflux, pressures, temperatures and capacity are ASSUMED; DWSIM values are not validated. Not
+    reflux, pressures, temperatures and capacity are ASSUMED; DWSIM values are not validated. A hot-oil
+    circuit (603/583 K, ASSUMED, D-010) heats the nitrile reactor, the nitrile preheater and both column
+    reboilers (788 kW hot utility in the simulated part, among them the 743 kW amine column reboiler);
+    it is not a chemistry.utilities entry because the registry has no heat-transfer-fluid entry and no
+    fired heater is modelled, so its heat source is an open point (O-05). Not
     reviewed.
 chemistry:
   inputs:
@@ -51,7 +55,7 @@ chemistry:
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Reaction water with dissolved ammonia from the nitrile separator, 0.21 kg/kg product (stripping outside the boundary)"}
   utilities:
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "Pumps and compressors"}
-    - {chemical: steam, role: utility, note: "MP steam (hydrogenation feed preheater)"}
+    - {chemical: steam, role: utility, note: "MP steam (hydrogenation feed preheater, 45 kW)"}
     - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "25/35 C (ASSUMED)"}
 basis:
   capacity: "30 kt/a dodecylamine (ASSUMED)"
@@ -60,6 +64,8 @@ basis:
 references:
   - {title: "Ullmann's Encyclopedia of Industrial Chemistry, Amines, Aliphatic, Sec. 7 Fatty Amines, 7.2 Production (pp. 34-37), Sec. 7.1 (Table 3, p. 32), Sec. 7.5 (p. 40)", doi: 10.1002/14356007.a02_001.pub3}
   - {title: "ChemE-as-Code/process-library#1436 (candidate issue: Fatty amines, source the production route and process boundary)", url: "https://github.com/ChemE-as-Code/process-library/issues/1436"}
+lca:
+  source: none
 maintainers:
   - {name: Artur Schweidtmann}
 repository:

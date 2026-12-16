@@ -4,7 +4,7 @@
 # every decision is in DESIGN.md.
 schema: cheme/design_basis/v1
 capacity:
-  basis: Cyclohexylamine, 99.9 wt% in the model (the article gives above 99.5 %), to storage
+  basis: Cyclohexylamine, 99.81 wt% in the model (ammonia 0.19 wt%, DWSIM; the article gives above 99.5 %), to storage
   product_t_per_a: 20000            # ASSUMED (D-002): about one fifth of the 100 kt/a world market the article names
   product_kg_per_h: 2500            # = 20 000 t/a / 8000 h/a
   operating_hours_per_year: 8000    # ASSUMED (D-002)
@@ -20,12 +20,14 @@ feeds:
     conditions: {pressure_kPa_a: 3000, temperature_K: 303.15}
 products:
   - name: Cyclohexylamine
-    purity: "99.9 wt% in the model (ammonia 0.1 wt%, aniline traces); the article states a commercial purity above 99.5 % with ammonia and water as contaminants (Sec. 5, p. 21); no water enters this process"
+    purity: "99.81 wt% in the model (ammonia 0.19 wt%, aniline traces; DWSIM, D-011); the article states a commercial purity above 99.5 % with ammonia and water as contaminants (Sec. 5, p. 21); no water enters this process"
     delivery: {pressure_kPa_a: 110, temperature_K: 313.15, battery_limit: storage (iron tanks, nitrogen blanket, as the article advises)}
   - name: Dicyclohexylamine (by-product)
     use: sold or burned outside the boundary (D-008)
   - name: Purge gas (hydrogen and ammonia)
-    use: fuel gas or ammonia recovery outside the boundary (D-006)
+    use: fuel gas or ammonia recovery outside the boundary (D-006); 15.8 kg/h with 0.5 mol% ammonia (DWSIM, D-014)
+  - name: Flash gas FG of the let-down drum V-102 (hydrogen 83 mol%, ammonia 15 mol%, amine vapour)
+    use: ammonia recovery, fuel gas or flare outside the boundary (D-013); 5.7 kg/h (DWSIM)
 utilities:
   - {name: HP steam, pressure_kPa_a: 4000, saturation_K: 523.5, use: reactor feed preheater, note: ASSUMED level (D-010)}
   - {name: MP steam, pressure_kPa_a: 1500, saturation_K: 471.4, use: distillation reboilers, note: ASSUMED level (D-010)}
@@ -36,6 +38,7 @@ site:
 assumptions:
   - "Reactor at 6 MPa and 230 C over a Raney-cobalt catalyst treated with CaO and Na2CO3: the article's example, with a cyclohexylamine yield above 96 % (D-004). Pressure read as absolute (the article does not say)."
   - "Per-pass aniline conversion 0.98 and selectivity 0.965 mol cyclohexylamine per mol aniline converted are ASSUMED; the overall yield of 0.965 is set to meet the article's >96 % (D-004)."
-  - "Hydrogen to aniline 6 mol/mol at the reactor inlet (2 x stoichiometric), purge of 10 % of the separator gas, 95 % of the ammonia formed in the gas (D-005, D-006): all ASSUMED."
-  - "Column splits ASSUMED (D-007): cyclohexylamine column overhead takes 99.9 % of the amine, all ammonia and 0.1 % of the aniline; the aniline column recycles 99.5 % of the aniline."
-  - "All temperatures other than the reactor's, all column pressures and every duty are ASSUMED or left open; no VLE of these mixtures is in the article (O-02, O-05)."
+  - "Hydrogen to aniline 6 mol/mol at the reactor inlet (2 x stoichiometric) and a purge of 10 % of the separator gas are ASSUMED (D-005, D-006). The earlier assumption that 95 % of the ammonia formed leaves in the gas was wrong and is replaced by the DWSIM separator result, 0.5 mol% ammonia in the loop gas (D-014)."
+  - "Cyclohexylamine column C-201: shortcut column at 110 kPa(a) with ASSUMED key specs and reflux 0.40 = 1.3 x the minimum 0.31. Aniline column C-202: rigorous, 16 stages, reflux ratio 0.5, bottoms 83 kg/h, 8 kPa(a) condenser and 12 kPa(a) reboiler (a 120 kPa(a) column needs 538 K, above the MP steam level); the earlier sharp 99.5 % aniline split no longer applies (D-007, D-011)."
+  - "Duties (DWSIM, screening level, resting on fitted and estimated vapour pressures; D-011): reaction heat 1413 kW, preheater 571 kW, effluent cooler 551 kW, reboilers 558 + 6 kW, condensers 406 + 11 kW, power 83 kW. The simulated reaction heat agrees with the project's formation enthalpies within -2.9 kW (tolerance 13.9 kW, D-015)."
+  - "Temperatures other than the reactor's, the column key specs and the utility levels are ASSUMED; no VLE of these mixtures is in the article (O-02)."

@@ -46,8 +46,12 @@ formic acid + CO2 + water (lumped over-oxidation), 3 % to methyl acetate (lumped
 as 3 CH3CHO + 1/2 O2 -> 2 CH3COOCH3) and 1.5 % to ethylidene diacetate (heavy ends; crotonic and
 succinic acid lumped into it). The article names these by-products and the peracid mechanism but
 gives no amounts and no kinetics; the 92 % is a value inside "generally above 90 %".
-Unconverted aldehyde is recycled (the aldehyde column), so the overall yield equals the
-selectivity of 0.92.
+Unconverted aldehyde is recycled (the aldehyde column). 0.92 is the REACTOR selectivity, not the overall
+yield: the finishing column (D-007) discards about 2.5 % of the acid in the heavy ends and the aqueous
+overhead (64 kg/h acetic acid in the overhead, 2.2 kmol/h in the heavy ends) and never recovers it, so
+the model's overall molar yield is 89.7 % (104.08 kmol/h acid in the product from 116.06 kmol/h fresh
+aldehyde), just below the article's 'above 90 %'. It is not retuned: the splits are all assumed, and a
+higher acid recovery in D-007 would close the gap.
 
 ## D-005 Air rate and conditions (2026-12-10)
 Decision: air is solved by a design specification (`oxygen`): 5 mol % oxygen in the scrubbed
@@ -71,8 +75,8 @@ Decision: three columns with specified splits (`recovery:`), all ASSUMED:
 aldehyde column 99.5 % of the aldehyde and 2 % of the methyl acetate overhead (recycle);
 methyl acetate column 99 % of the methyl acetate overhead; finishing column: water overhead
 (99.8 % of the water, 96.5 % of the formic acid, 1 % of the acetic acid), acid side draw (97.5 %
-of the acetic acid, 3 % of the formic acid), heavies bottoms. Result: product 99.7 wt% acetic acid
-with about 0.1 wt% formic acid (the article states purity above 99 %). No stages, reflux or
+of the acetic acid, 3 % of the formic acid), heavies bottoms. Result: product 99.89 wt% acetic acid
+with 0.09 wt% formic acid (the article states purity above 99 %). No stages, reflux or
 entrainer chosen: the article shows the columns as figure items only.
 
 ## D-008 Energy and utilities (2026-12-10)
@@ -127,7 +131,12 @@ A DWSIM model is the next step once column designs and VLE data from patents are
   (Hoechst and Celanese references); VLE/LLE of acid, water, aldehyde, methyl acetate and the
   entrainer.
 - I-03 Heat of reaction and duties (property data for liquid-phase formation enthalpies).
-- I-04 Chemicals registry lacks methyl acetate and ethylidene diacetate (and a catalyst entry).
+- I-04 (closed 2026-12-16) Methyl acetate and ethylidene diacetate are in the chemicals registry
+  (commit 1e0c3a51); all five material products are declared in `process.yaml` chemistry.outputs (a
+  catalyst entry is still absent).
+- I-07 No lca/lca.yaml (`lca: source: none`): `cheme assess lca --check` reports no scope. The vent CO2
+  (179 kg/h), the heavy ends and the 64 kg/h of acid in the aqueous overhead are the first LCI flows
+  to assign.
 - I-05 The product specification of the article (Table 6) is garbled in the text extraction; the
   purity above 99 % is taken from the text of Sec. 4.3.
 - I-06 An open (patent or paper) source for the aldehyde-route yield, conditions and by-products

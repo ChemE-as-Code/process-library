@@ -110,8 +110,8 @@ concentration in the reactor and the 5 % secondary amine selectivity of D-007 is
 supported (the ammonia make-up or the loop temperature would have to rise); the purge is 8 kg/h (hand
 balance 43), the flash gas 31 kg/h; primary amine product 3757 kg/h (target 3750) with 0.2 wt% ammonia;
 secondary amine 189 kg/h with 0.5 wt% primary amine. Duties of the simulated part: hydrogenation heat
-1522 kW (to cooling water as placeholder, D-009), preheater 45 kW, effluent cooler 249 kW, column
-reboiler 782 kW (hot oil; bottoms at 545 K), condenser 1175 kW, power 18 kW. The nitrile section has no
+1095 kW (to cooling water as placeholder, D-009; D-016 corrects an earlier 1522 kW), preheater 45 kW, effluent cooler 249 kW, column
+reboiler 743 kW (hot oil; bottoms at 545 K), condenser 407 kW, power 18 kW; hot utility 788 kW, cold 1752 kW. The nitrile section has no
 duties (not simulated; O-05 stays open for it).
 Screening-level only: every column result (key splits, reflux, stages, duties, temperatures) rests on
 estimated or refitted pure-component vapour pressures of the user-defined compounds (dodecylamine, didodecylamine; the latter also with an estimated normal boiling point) and on
@@ -119,7 +119,7 @@ Peng-Robinson without interaction parameters. It is a screening balance, not des
 separation here may be sized from it.
 Known weak spots: no kij, ammonia and hydrogen solubility in the amines, the estimated vapour pressures,
 the chain-length mixture (C12 only), the sharp key specs, the amine column's overhead temperature
-(76 C at 5 kPa(a) is lowered by the ammonia in it), and the not simulated nitrile section.
+(425 K at 5 kPa(a), consistent with the fitted dodecylamine vapour pressure; an earlier run published a nonsensical 76 K, see D-016), and the not simulated nitrile section.
 
 ## D-012 Reaction phase of the conversion reactors (2026-12-16)
 Decision: PRIM and SEC are declared `phase: mixed` (the conversion applies to the nitrile in the whole
@@ -148,10 +148,11 @@ each needs an assigned fate (ammonia recovery, fuel-gas credit or flare), not om
 A rigorous column was tried and did not converge in DWSIM; a shortcut column (Fenske-Underwood-Gilliland)
 stands in its place. That is a model-choice limitation: ADR 0113 prefers the rigorous model for a
 critical unit, and its stages, reflux and duties are therefore less reliable than a rigorous result.
-Reflux ratio 0.1 is 1.3 x the shortcut minimum 0.076. The minimum is low because the model gives a large
+Reflux ratio 0.115 is 1.3 x the shortcut minimum 0.088 of the corrected run (D-016; the minimum was 0.076
+and the reflux 0.1 before it). The minimum is low because the model gives a large
 relative volatility of dodecylamine to didodecylamine (about 40 at 500 K from the fitted vapour
 pressures, 0.57 against 0.014 bar), and the didodecylamine value is an estimate. The reflux is ASSUMED
-(1.3 x a minimum that rests on that estimate); if the real volatility is lower, the reflux and the 17.8
+(1.3 x a minimum that rests on that estimate); if the real volatility is lower, the reflux and the 17.5
 stages rise. Key specs ASSUMED: 1 mol% primary amine in the bottoms and 0.01 mol% secondary amine in the
 distillate; tighter and looser first specs gave bottoms composition sums of 1.0006 and 0.997 (the flowsheet accepts
 0.001), and the chosen 1 mol% gives 1.00006; the sum error is a shortcut-column effect, warned by core.
@@ -167,6 +168,25 @@ the ammonia concentration at the reactor is raised or the selectivity is taken f
 parameters). Critical units: the high-pressure separator V-201, the hydrogenation reactor R-201
 (selectivity), the recycle compressor K-202 and the purge. No Aspen Plus cross-check exists, so these
 values are an open question, not settled; the plant is not final.
+
+## D-016 Nitrile formation enthalpy declared; the hydrogenation heat was 28 % too high (2026-12-16)
+DWSIM's own database has no formation enthalpy for dodecanenitrile and used 0 for it, so the first
+published hydrogenation heat (1522 kW) differed by 429.5 kW from the project's formation enthalpies
+(`cheme process simulate --check`, tolerance 15.2 kW). The simulator's missing-data zero had been
+published as a duty. Correction: RCN now carries `ideal_gas` (dHf_298 -72600 kJ/kmol, TRC, CAS 2437-25-4;
+S_298 YAWS; cp_R fitted to TRCIG) in `process/materials.yaml` and is a user-defined compound
+(`simulator_compound: user-defined`, ADR 0106), because DWSIM applies a declared formation enthalpy only
+to user-defined compounds; its vapour pressure comes from chemicals/thermo, and the compound occurs only as
+a trace in the simulated part (the nitrile section stays on propagate). Re-run: the hydrogenation heat is 1095 kW
+(the check now reports a 0.05 kW difference against a 10.9 kW tolerance), so the earlier value was too HIGH
+by 427 kW (39 %), not too low. The cold utility falls from 2946 to 1752 kW (reaction heat 1095 + effluent
+cooler 249 + condenser 407). The same re-run changed the amine column: reboiler 782 to 743 kW,
+condenser 1175 to 407 kW, overhead temperature 76 K (not credible at 5 kPa(a)) to 425 K, minimum reflux 0.076 to
+0.088, so reflux 0.1 became 0.115 to keep the 1.3 x minimum basis and the stages 17.8 to 17.5. I did not
+isolate why the column changed with the declaration; the new overhead temperature agrees with the fitted
+dodecylamine vapour pressure. The remaining formation-data difference (ammonia, 0.05 kW) is within
+tolerance. Even now the hydrogenation heat rests on one TRC value for dHf of the nitrile and on DWSIM's
+amine data; it is not validated.
 
 ## ASSUMED values (count 19)
 Capacity and hours; feed purities and states; acid conversion 0.99; nitrile conversion 1.0; primary
@@ -189,6 +209,9 @@ the stated ranges and the capacity were re-read in the article text.
 - O-04 Chain-length distributions (article Table 3) as pseudo-components for coco, tallow and soya cuts.
 - O-05 Energy balance: no duty, no enthalpies, no property method (no cheme package covers these
   components); `cheme process energy` reports "not evaluable".
-- O-06 Registry entries for lauric acid, lauronitrile, dodecylamine and didodecylamine are missing in
+- O-07 Reaction phase and kinetics of the nitrile hydrogenation (D-012): the real conversion needs a rate
+  law, hydrogen solubility and gas-liquid mass transfer for the real reactor type; the ammonia effect on
+  the secondary amine selectivity (D-015) needs data.
+- O-06 (closed 2026-12-16) Registry entries for lauric acid, lauronitrile, dodecylamine and didodecylamine are missing in
   `chemicals/chemicals.yaml`; `process.yaml` lists only ammonia, hydrogen and the wastewater. The
   coordinator must add them before this draft is built into the catalog.
