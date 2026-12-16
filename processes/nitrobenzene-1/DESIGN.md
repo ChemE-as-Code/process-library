@@ -347,15 +347,22 @@ recorded run, `process/simulation-run.json`.)
 **E-104 and the liquid cp.** The script (SRC-8) holds nitrobenzene's liquid heat capacity at the
 handbook's constant 185.8 J/(mol K) (the `chemicals` CRCSTD value, the only method of the packaged
 `HeatCapacityLiquid` for this compound at the reference temperature, returned at every T). The
-exchanger's implied mean cp is 185.82 J/(mol K) in the script and 213.2 in DWSIM (+14.7 %),
-against 212.1 from the packaged Rowlinson-Bondi estimator over the same range (an estimator
-needing critical data and acentric factor, 188.7 at 298.15 K against the measured 185.8; the
-Rowlinson-Poling estimator gives 190.4 at 298.15 K). DWSIM's 1810 kW is within about 0.5 % of a
-temperature-dependent estimate, so for E-104 the constant-cp side is the weaker one (values from
-the independent review of this entry; the estimator means over 310 to 450 K of the crude are
-Dadgostar-Shaw 199.3, Rowlinson-Bondi 208.4 J/(mol K), +7 % and +12 % over the script, so the
-size of the effect depends on the estimator). The Dadgostar-Shaw group-contribution estimator
-gives 168 J/(mol K) at 298 K, 9 % below the handbook value: it is not evidence for either side.
+exchanger's hot side (S34 at 451.1 K to S31 at 339.4 K, 33 760 kg/h, 99.97 mol% nitrobenzene,
+so pure nitrobenzene is used for the estimator; this side is liquid throughout, which the cold
+side may not be: its benzene-bearing crude at 419.7 K and 200 kPa(a) is probably partly
+vaporised in DWSIM, so its sensible-heat cp cannot be read from the duty) carries 1810 kW in
+DWSIM. That is an implied mean cp of 212.7 J/(mol K) (274.2 kmol/h, 111.7 K); the script's
+constant 185.8 over its own range reproduces its Q4 (1532.6 against 1532.9 kW). The packaged
+Rowlinson-Bondi estimator (critical data and acentric factor, 188.7 at 298.15 K against the
+measured 185.8; Rowlinson-Poling 190.4) averages 212.2 over the hot side's range (1805 kW, 0.3 %
+from DWSIM's duty); Rowlinson-Poling 214.0, Dadgostar-Shaw 204.7. Recomputed here with
+`thermo` 0.6.1 (queried 2026-12-16, mean of 200 equally spaced temperatures); it agrees with the
+independent review's 213.2 and 212.1 within 0.3 %. So for E-104 the constant-cp side is the
+weaker one: DWSIM's duty is within about 0.3 % of a temperature-dependent estimate. Over the
+crude's 310 to 450 K the estimator means are Dadgostar-Shaw 199.3 and Rowlinson-Bondi 208.4
+(+7 % and +12 % over the script), so the size of the effect depends on the estimator. The
+Dadgostar-Shaw group-contribution estimator gives 168 J/(mol K) at 298 K, 9 % below the
+handbook value: it is not evidence for either side.
 Both liquid enthalpies are estimates; no measured enthalpy of the mixture at 400 to 450 K was
 found, so none of the numbers is validated.
 
@@ -405,7 +412,10 @@ which the simulation refuses. It is now split, ASSUMED, with no source for the s
 places the lump: P3 100 kW (wash and effluent pumps) to the effluent mixer M-201 in block WASH, and
 P4 50 kW (column vacuum system, reflux and product pumps) to the new pump step P-102 in block DIS,
 on the column bottoms (S28 to S34). The total (150 kW), the LCA exchange and the plant's power are
-unchanged. M-201 is a mixer: the wash pumps are not drawn as steps, so P3 hangs on it only to
+unchanged. The 100/50 split is an assumed division of a previously assumed 150 kW lump: it adds no
+information. DWSIM computes only 3.8 kW for the bottoms pump against the 50 kW assigned to P4, a
+13-fold gap, so most of what P4 stands for is not that pump (the column's vacuum system, the
+reflux pump); a later reviewer should size the vacuum system separately. M-201 is a mixer: the wash pumps are not drawn as steps, so P3 hangs on it only to
 place the power in WASH.
 
 ## Method and dependency table
