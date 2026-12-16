@@ -1,12 +1,72 @@
-# Simulation settings. Schema: `cheme schema process-simulation`.
-# Not run: no property package of the DWSIM route is qualified for the chlorinated hydrocarbons
-# with HCl, water and salt (DESIGN.md L-2).
-# This file only records the energy mode of two steps (D-008, D-010): the incinerator X501 is
-# adiabatic (its heat leaves with the 1373 K flue gas, which the quench and scrubber R501 cools on
-# cooling water, Q19); the neutraliser R202 is adiabatic (its heat stays in the water, which the
-# stripper C202 heats, Q6).
+# The DWSIM model of vcm-1 (`cheme process simulate`; schema `cheme schema process-simulation`).
+# Decision D-015 in DESIGN.md. Scope: the cracking section only, EDC evaporation and cracking
+# (E401, R401), the cracked-gas cooler (E402) and the HCl and VCM columns (C401, C402): a
+# water-free mixture of HCl, vinyl chloride, EDC and traces of chlorinated organics. Everything
+# upstream (direct chlorination, oxychlorination with its water quench and caustic neutraliser,
+# EDC purification with its water decanter) and the furnace firebox and the incineration/scrubbing
+# section carry water with HCl or caustic, an electrolyte system the DWSIM route does not run
+# (DESIGN.md L-2, D-015); their streams keep the values of `cheme process propagate` and
+# scripts/balance.py. The two recycles (HCl to oxychlorination S10, EDC to purification S43) close
+# through excluded units, so DWSIM sees them as products; the simulated columns are checked against
+# the flowsheet's specified splits (sim-deviation) instead of by a converged loop.
+# Every spec repeats a design choice of DESIGN.md (source given) or is ASSUMED with its reason.
 schema: cheme/simulation/v1
 kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 29                # the highest pressure of the simulated part: the EDC to the cracker, 2900 kPa(a) (D-005)
+    pressure_unit: bar(a)
+    is_polar: false                   # HCl, vinyl chloride, 1,2-dichloroethane: weakly polar chlorinated hydrocarbons, no water in the simulated part (traces only)
+    is_electrolyte: false             # no ions in the simulated part (the water traces of the feed are 4 ppm mol)
+    has_pseudocomponents: false       # pure compounds with CAS numbers; chloroprene and 1,1,2-trichloroethane are model compounds (D-004)
+    interaction_parameters_available: false  # not checked which pairs DWSIM's PR set covers (HCl with vinyl chloride and EDC); uncertain, so the conservative answer
+    liquid_liquid_expected: false     # the chlorinated hydrocarbons and HCl are miscible at these conditions
+    vapor_association_expected: false # no carboxylic acids or HF
+# the water-bearing and electrolyte parts, and the firebox (its duties Q9 and Q10 are propagate's,
+# the coil is specified by its outlet temperature)
+exclude: [DCH, OCH, EDP, VNT, H401, RF401, PM401]
 specs:
+  # ---- cracking (D-004, D-005)
+  E401:
+    unit: heater
+    outlet_temperature: {value: 533.15, provenance: assumed, source: "D-005: the EDC superheated to 533 K in the convection section, above its saturation at 2800 kPa(a)"}
+    pressure_drop: {value: 100, unit: kPa, provenance: assumed, source: "D-005: 2900 kPa(a) pump discharge, 2800 kPa(a) at the coil inlet"}
+  R401:
+    mode: outlet_temperature
+    outlet_temperature: {value: 773.15, provenance: assumed, source: "D-005: about 500 C, LVOC BREF 11.2.2.4"}
+    pressure_drop: {value: 500, unit: kPa, provenance: assumed, source: "D-005: 2800 kPa(a) in, 2300 kPa(a) out"}
+  E402:
+    unit: cooler
+    outlet_temperature: {value: 323.15, provenance: assumed, source: "D-007: the cracked gas quenched and cooled to 323 K, mostly condensed"}
+    pressure_drop: {value: 1000, unit: kPa, provenance: assumed, source: "D-007: 2300 kPa(a) in, 1300 kPa(a) at the HCl column"}
+  # ---- HCl and VCM columns (D-007)
+  C401:
+    unit: shortcut_column
+    light_key: HCL
+    heavy_key: VCM
+    light_key_in_bottoms: 0.000006    # D-007: HCl in the bottoms, the 10 ppm of the feed's HCl left in them (6 ppm mol of the bottoms in propagate's result)
+    heavy_key_in_distillate: 0.000011 # D-007: VCM in the overhead (0.01 % of the feed's VCM, 98 ppm mol of the overhead in propagate's result); the value at which DWSIM's outlet fractions close to 1 (the shortcut does not re-close them; found by scanning 1e-5 to 1e-4)
+    reflux_ratio: 1.0                 # D-007 (ASSUMED reflux ratio 1.0); the run prints the minimum
+    condenser: total
+    condenser_pressure: {value: 1200, provenance: assumed, source: "D-007: HCl column at 1200 kPa(a), saturation 246.5 K"}
+    reboiler_pressure: {value: 1250, provenance: assumed, source: "D-007: 50 kPa over the column"}
+    outlets: {top: distillate, bot: bottoms}
+  C402:
+    unit: shortcut_column
+    light_key: VCM
+    heavy_key: EDC
+    light_key_in_bottoms: 0.0006      # D-007: VCM left in the recycled EDC, 0.05 % of the feed's VCM (601 ppm mol of the bottoms in propagate's result)
+    heavy_key_in_distillate: 0.000008 # D-007: EDC in the product (8 ppm mol in propagate's result; the product is 99.997 wt% VCM)
+    reflux_ratio: 0.4                 # D-007 (ASSUMED reflux ratio 0.4); the run prints the minimum
+    condenser: total
+    condenser_pressure: {value: 600, provenance: assumed, source: "D-007: VCM column at 600 kPa(a), saturation 313 K on cooling water"}
+    reboiler_pressure: {value: 650, provenance: assumed, source: "D-007: 50 kPa over the column"}
+    outlets: {top: distillate, bot: bottoms}
+  # ---- excluded steps whose energy mode core's balance reads (D-008, D-010): the incinerator X501 is
+  # adiabatic (its heat leaves with the 1373 K flue gas, which the quench and scrubber R501 cools on
+  # cooling water, Q19); the neutraliser R202 is adiabatic (its heat stays in the water, which the
+  # stripper C202 heats, Q6)
   X501: {mode: adiabatic}
   R202: {mode: adiabatic}

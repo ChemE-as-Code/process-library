@@ -332,6 +332,83 @@ for kg, the same 99.99+ wt% grade); pvc-1's own LCA is unchanged (`cheme assess 
 current) because the link acts in the Atlas build; its DESIGN.md SRC-10 and D-011 and PROGRESS.md
 say so. No proxy for vinyl chloride exists in lci/mappings.yaml.
 
+## D-015 DWSIM as primary simulator for the cracking section (2026-12-16)
+
+**Decided.** The cracking section is simulated in DWSIM 9.0.5 (core ADR 0110, 0113): the EDC
+evaporator and superheater E401, the cracking coil R401 (conversion reactor, 55 % of the EDC per
+pass, 99 % of it to VCM, outlet 773 K), the cracked-gas cooler E402 and the HCl column C401 and
+VCM column C402 as shortcut columns (`process/simulation.yaml`). Property package Peng-Robinson
+(PR), chosen with the thermodynamic-model-selection skill: the facts are a water-free mixture
+of HCl, vinyl chloride and EDC (weakly polar, no ions, no pseudocomponents, no liquid-liquid
+split) at up to 29 bar(a), which the selection answers with a cubic equation of state.
+`interaction_parameters_available` is recorded as false (not checked which pairs DWSIM's PR set
+covers), the conservative answer. Converged: yes (`cheme process simulate --check`, then `--fill`;
+`process/simulation-run.json`).
+
+**Scope and excluded units.** Excluded: direct chlorination DCH (kept on propagate: its vapour and
+vent split), the whole oxychlorination block OCH (HCl quench into water, caustic neutraliser R202,
+stripper C202: HCl with water and sodium hydroxide, an electrolyte system the DWSIM route refuses,
+L-2), EDC purification EDP (the light-ends column carries the process water), the incineration and
+scrubbing block VNT (HCl with water and caustic), the furnace firebox H401 (its duties Q9 and Q10
+stay propagate's and the coil is specified by its outlet temperature), and the two machine
+steps RF401 and PM401. The two recycles, the HCl to oxychlorination (S10) and the unconverted EDC
+(S43), close through excluded units, so DWSIM does not iterate them: the columns' specs are the
+flowsheet's splits and DWSIM's result is compared with propagate's, which holds the loop
+(`sim-deviation`).
+
+**Flowsheet changes this needed.** (1) The power streams P3 (refrigeration of the HCl condenser)
+and P4 (pumps) ended at the columns C401 and C402 as a second reboiler stream, which DWSIM's
+translation refuses; they now end at two new machine steps RF401 (Compressing) and PM401 (Pumping)
+in block PYR, which carry no material streams and are excluded from the simulation. The values of
+P3 and P4 are unchanged. (2) The light-ends column C301's water recovery to its decanter is 1.0
+instead of 0.999 (D-007 said 0.1 % stays with the dry EDC): the 4 ppm mol of water this left in
+the cracker feed put HCl and water into one DWSIM flowsheet, which the route refuses as an
+electrolyte system. The water is now fully decanted; the residual ppm-level dissolved water of a
+real drying column is below this model's resolution and its effect on the cracker (corrosion,
+not the balance) is not modelled. The effect on the balance is 0.08 kg/h of water; no other
+flow changed beyond the printed digits, and the LCA inventory is unchanged.
+
+**Specs.** Every temperature, pressure and pressure drop repeats D-005 and D-007. The columns'
+keys repeat the specified splits of C401 and C402 (HCl and VCM; VCM and EDC) as mole fractions in
+the products, reflux ratios 1.0 and 0.4 as in D-007 (ASSUMED). The VCM in C401's overhead is set
+to 1.1e-5, not the 9.8e-5 of propagate's result: DWSIM's shortcut does not re-close its outlet,
+and the value at which the fractions sum to 1 within 1e-6 was found by scanning (the result
+then reproduces propagate's overhead, 99.990 mol% HCl).
+
+**Results against the hand balance.** The flows, compositions and the product follow propagate's
+(the specified splits): VCM 37.50 t/h at 99.997 wt%, HCl recycle 22.23 t/h, EDC recycle
+49.40 t/h. DWSIM adds what the hand balance only assumed: the column stages. C401 needs a minimum
+reflux ratio of 0.63 (the assumed 1.0 is 1.6 times it) and about 23 theoretical stages, C402 a
+minimum of 0.26 (assumed 0.4, 1.6 times) and about 21 stages. Where it differs from the earlier
+balance (all warnings `sim-deviation`, simulate never overwrites the assumed or propagated
+values):
+
+| quantity | hand balance | DWSIM | note |
+|---|---|---|---|
+| C401 condenser duty (Q17 heat rejected) | 3480 kW incl. refrigeration power | 4658 kW | the script's condenser duty looks low for a reflux ratio of 1.0 on 610 kmol/h of HCl overhead; cause not traced |
+| C401 reboiler (Q8) | 3418 kW | 4039 kW | follows the condenser |
+| C402 reboiler (Q5) | 4689 kW | 6534 kW | +39 %; cause not traced (the script rests on an assumed overhead vapour basis, D-007) |
+| C402 condenser (Q18) | 4564 kW | 4326 kW | -5 % |
+| cracking coil (Q9) | 18648 kW | 20611 kW | +10.5 %: about 1.0 MW is DWSIM's formation enthalpies (`sim-formation-data`, D-005), the rest is probably the real-gas enthalpy of EDC and the cracked gas at 2.3 to 2.8 MPa, which the ideal-gas script leaves out (not separated) |
+| EDC evaporator and superheater (Q10) | 15242 kW | 14214 kW | -6.7 %; probably the script's constant liquid heat capacity against PR's enthalpy |
+| cracked-gas cooler (Q16) | 22679 kW | 22248 kW | -1.9 % |
+| bottoms temperatures S39, S43 | 368.2 K, 423.2 K | 375.3 K, 428.8 K | the assumed values were 'bottoms at pressure' guesses |
+
+The hand balance's reboiler and condenser duties of the two columns are therefore low (by 18 to
+39 %) at the assumed reflux ratios; they were not changed here (they are assumed values with
+provenance, and scripts/balance.py is the library's cited balance). Moving them to DWSIM's
+duties would raise C402's steam from R-201 beyond what its reactor raises (D-008): left to a
+reviewer, see open issues below.
+
+**Known weak spots (ADR 0113).** PR with kij = 0 for HCl with vinyl chloride and EDC (not fitted,
+the pair data are not in an open source read); HCl at 246 K and 1.2 MPa in the column's condenser is a weak regime of a cubic EOS for a polar
+light gas, so C401's duties and stages are screening values. Shortcut columns
+(Fenske-Underwood-Gilliland) give no rigorous profile, no azeotropes and no feed-stage
+optimisation; the cracker is a conversion reactor, not kinetics (D-004). DWSIM's reaction
+heat rests on ChemSep formation enthalpies (EDC -129.79, HCl -92.31 kJ/mol), not the ATcT values
+of process/materials.yaml (-130.09, -92.173): the check `sim-formation-data` warns by 1.0 MW and
+that is recorded here, not edited away. Status stays unreviewed.
+
 ## Method and dependency table
 
 | quantity | method | depends on |
@@ -342,6 +419,7 @@ say so. No proxy for vinyl chloride exists in lci/mappings.yaml.
 | S10, S13, S43 | tears (core ADR 0060) | the loops |
 | R101, R201, R401, X501, H401, R202, R501 outlets | conversion steps | D-004, D-005, D-010 |
 | Q2, Q9, Q20 | conversion duties (core ADR 0059) | ideal-gas data (SRC-6), the other energy streams of R201 and R101 |
+| E401, R401, E402, C401, C402 (cracking section) | DWSIM 9.0.5, Peng-Robinson, shortcut columns; compared with propagate, nothing overwritten | D-015 |
 | Q1, Q3 to Q8, Q10 to Q19, P1 to P4, S44, T of S13, S14, S30, S60 | scripts/balance.py (library ADR 0027) | SRC-6, the ASSUMED refluxes, COPs, efficiencies (D-007, D-008) |
 
 ## Core features used (core 1.13.0)
