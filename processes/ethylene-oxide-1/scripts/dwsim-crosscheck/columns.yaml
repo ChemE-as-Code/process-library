@@ -1,5 +1,7 @@
-# DWSIM cross-check of the EO stripper C102, the EO purification column C104 and the product
-# chiller E104 (DESIGN.md D-012; core ADR 0110 and 0113). It fills no plant value and is run on a
+# DWSIM cross-check of the EO stripper C102 (equipment C-201), the EO purification column C104
+# (equipment C-202) and the product chiller E104 (equipment E-204). NB the flowsheet's step ids and
+# the equipment tags overlap but differ: equipment C-102 is the carbonate CO2 removal (step A101).
+# (DESIGN.md D-012; core ADR 0110 and 0113). It fills no plant value and is run on a
 # temporary copy by scripts/dwsim-crosscheck/run.py, never by `cheme process simulate` on the
 # plant itself.
 #
@@ -19,7 +21,7 @@
 #
 # TUNING VARIABLES (ASSUMED), and what follows from them is NOT a check:
 # - C102 reflux_ratio 5.0: the real stripper has no reflux; a shortcut column cannot run below
-#   its minimum (4.77 as DWSIM reports it) so it is set 5 % above. The duties are those of a
+#   its minimum (4.77 as DWSIM reports it) so it is set 4.8 % above. The duties are those of a
 #   rectifying column at that reflux, not of the drawn stripper. The minimum itself is the
 #   result; checked independently by an Underwood estimate in DESIGN.md D-012.
 # - C102 heavy_key_in_distillate and light_key_in_bottoms are the flowsheet's S26 and S27
