@@ -1,11 +1,22 @@
-# DWSIM cross-check of the rectifier C402 of bioethanol-1 (DESIGN.md D-013 to D-020; ADR 0110, 0113).
-# It fills no plant value: run `cheme process simulate --check` (never --fill). Every value of
-# process/flowsheet.yaml stays with its source; a difference is recorded in DESIGN.md.
+# DWSIM model of the rectifier C402 of bioethanol-1 (DESIGN.md D-013 to D-020; ADR 0113).
+#
+# WHAT THIS FILE IS (D-013): it is the plant's own simulation selection (plain
+# process/simulation.yaml), NOT the labelled cross-check of ADR 0110 (process/simulation.<label>.yaml
+# with a generated run record). Core 1.17.0, the pinned version, has no `cheme process crosscheck`,
+# and does not consume a labelled file, so the plain name is the only form available. Consequences:
+# - NEVER run `cheme process simulate --fill` against it: that slot would write the simulated
+#   values into process/flowsheet.yaml. Only `--check` is used. Every value of the flowsheet stays
+#   with its source; a difference is recorded in DESIGN.md.
+# - there is no process/simulation-run.json, so the duties quoted in DESIGN.md, design-basis.yaml and
+#   the equipment list (6465.24 and 15083.1 kW) are hand-copied from `--check`, not fingerprinted.
+# - `cheme maturity` reads this file and now reports C-402 as equilibrium-stage, predictive; its
+#   stage count, feed stages and reflux are ASSUMED tuning variables (D-015), so that line claims
+#   more than the entry supports.
 #
 # SIMULATED: the rectifier and stripper C402 (rigorous column, two feeds, ethanol-water).
 # NOT SIMULATED, and nothing upstream of the rectifier is: milling, cooking, saccharification,
-# fermentation, the CO2 scrubber, the beer column C401 (its feed S15 carries 7 wt% lumped solids
-# that DWSIM has no compound for, and its step has two energy streams; D-016), the molecular
+# fermentation, the CO2 scrubber, the beer column C401 (its feed S15 carries 7 wt% lumped solids,
+# which the simulation has no solid phase for: cheme.process-sim-solid; D-016), the molecular
 # sieve D401 (no adsorption unit; the ethanol-water azeotrope is the limit of this train, D-017),
 # the stillage, evaporator and dryer section, and the 'steam' KPI of cooking and evaporation.
 schema: cheme/simulation/v1
@@ -29,8 +40,16 @@ specs:
     # TUNING VARIABLES (ASSUMED, DESIGN.md D-015): the stage count, the feed stages, the reflux ratio
     # and the pressures are not in the source. The stage count and reflux were raised until the
     # run met the flowsheet's product splits; any purity that follows from them is NOT a check.
+    # 20 stages is four more than DWSIM needs at reflux 3.5 (16 meets the split, 15 just misses);
+    # 20 is kept because its stream temperatures agree with the thermo check (bottom 396.43 K,
+    # pure-water saturation at 220 kPa) and the 16-stage solution's do not (D-015). The bottoms
+    # are fixed by flow, so nothing stops the extra stages from over-refining them (2e-6, D-018).
     stages: 20
     feed_stages: {feed: 14, regen: 6}
+    # total: the distillate is a saturated LIQUID at 370 K, so the condenser duty includes the
+    # product's own condensation (D*lambda). The flowsheet's S19 is a vapour to the sieve, so the
+    # arrangement the entry describes condenses only the reflux. `condenser: partial` cannot be
+    # run here: it needs three outlet ports (vapour, distillate, bottoms) and C402 has two (D-015).
     condenser: total
     condenser_pressure: {value: 200, provenance: assumed, source: "DESIGN.md D-015: ASSUMED; the source states no column pressure"}
     reboiler_pressure: {value: 220, provenance: assumed, source: "DESIGN.md D-015: ASSUMED, 20 kPa column drop"}
