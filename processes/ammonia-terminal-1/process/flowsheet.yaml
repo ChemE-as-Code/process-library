@@ -8,7 +8,7 @@
 # Where the values come from: the article gives no mass balance. Every flow, temperature and
 # duty is ASSUMED: the throughput (D-002), the boil-off rate (D-004), the inert content (D-005)
 # and the loop (D-006: a steady-state balance on the CoolProp ammonia reference equation of
-# state, run outside this folder). Only the tank pressure range, the two-stage compression and
+# state, scripts/ammonia_terminal_balance.py, re-run by CI). Only the tank pressure range, the two-stage compression and
 # the 50 mL/kg product inerts come from the article.
 schema: cheme/process/v1
 kind: flowsheet
@@ -143,11 +143,11 @@ streams:
     template: nh3_inerts
     state:
       design:
-        flow: {value: 43823.22, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        flow: {value: 43823.22, basis: mass, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
         temperature: {value: 303.15, provenance: assumed, source: "D-003/D-008 (ASSUMED condition)"}
         pressure: {value: 1800, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {NH3: 0.999825024, H2: 5.385e-06, N2: 0.000112475, CH4: 2.1473e-05, AR: 3.5643e-05}, provenance: assumed, source: "D-005, D-006"}
+        composition: {basis: mass_fraction, values: {NH3: 0.999825024, H2: 5.385e-06, N2: 0.000112475, CH4: 2.1473e-05, AR: 3.5643e-05}, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
   - id: S2
     title: "Flash vapour from the flash vessel"
     from: FL.vap
@@ -155,11 +155,11 @@ streams:
     template: nh3_inerts
     state:
       design:
-        flow: {value: 11973.46, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
-        temperature: {value: 241.48, provenance: assumed, source: "D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        flow: {value: 11973.46, basis: mass, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
+        temperature: {value: 241.48, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
         pressure: {value: 110, provenance: given, source: "Ullmann's Encyclopedia of Industrial Chemistry, Ammonia, 1. Introduction, DOI 10.1002/14356007.a02_143.pub3, Sec. 4.1.2, p. 118 and Table 9, p. 117 (low-temperature storage 1.1-1.2 bar); 110 kPa(a) chosen, D-007"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {NH3: 0.999519437, H2: 1.4783e-05, N2: 0.000308933, CH4: 5.8964e-05, AR: 9.7883e-05}, provenance: assumed, source: "D-005, D-006"}
+        composition: {basis: mass_fraction, values: {NH3: 0.999519437, H2: 1.4783e-05, N2: 0.000308933, CH4: 5.8964e-05, AR: 9.7883e-05}, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
   - id: S3
     title: "Flashed liquid ammonia to the cold tank"
     from: FL.liq
@@ -167,11 +167,11 @@ streams:
     template: nh3_inerts
     state:
       design:
-        flow: {value: 44167.0, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
-        temperature: {value: 241.48, provenance: assumed, source: "D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        flow: {value: 44167.0, basis: mass, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
+        temperature: {value: 241.48, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
         pressure: {value: 110, provenance: given, source: "Ullmann's Encyclopedia of Industrial Chemistry, Ammonia, 1. Introduction, DOI 10.1002/14356007.a02_143.pub3, Sec. 4.1.2, p. 118 and Table 9, p. 117 (low-temperature storage 1.1-1.2 bar); 110 kPa(a) chosen, D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {NH3: 0.999956664, H2: 1.336e-06, N2: 2.7849e-05, CH4: 5.321e-06, AR: 8.83e-06}, provenance: assumed, source: "D-005, D-006"}
+        composition: {basis: mass_fraction, values: {NH3: 0.999956664, H2: 1.336e-06, N2: 2.7849e-05, CH4: 5.321e-06, AR: 8.83e-06}, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
   - id: S4
     title: "Tank boil-off (heat ingress)"
     from: TK.boil
@@ -179,11 +179,11 @@ streams:
     template: ammonia
     state:
       design:
-        flow: {value: 417.0, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
-        temperature: {value: 241.48, provenance: assumed, source: "D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        flow: {value: 417.0, basis: mass, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
+        temperature: {value: 241.48, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
         pressure: {value: 110, provenance: given, source: "Ullmann's Encyclopedia of Industrial Chemistry, Ammonia, 1. Introduction, DOI 10.1002/14356007.a02_143.pub3, Sec. 4.1.2, p. 118 and Table 9, p. 117 (low-temperature storage 1.1-1.2 bar); 110 kPa(a) chosen, D-007"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-005, D-006"}
+        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
   - id: S5
     title: "Refrigerated ammonia from the tank to the loading pump"
     from: TK.liq_out
@@ -191,11 +191,11 @@ streams:
     template: nh3_inerts
     state:
       design:
-        flow: {value: 43750.0, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
-        temperature: {value: 241.48, provenance: assumed, source: "D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        flow: {value: 43750.0, basis: mass, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
+        temperature: {value: 241.48, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
         pressure: {value: 110, provenance: given, source: "Ullmann's Encyclopedia of Industrial Chemistry, Ammonia, 1. Introduction, DOI 10.1002/14356007.a02_143.pub3, Sec. 4.1.2, p. 118 and Table 9, p. 117 (low-temperature storage 1.1-1.2 bar); 110 kPa(a) chosen, D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {NH3: 0.999956252, H2: 1.349e-06, N2: 2.8114e-05, CH4: 5.371e-06, AR: 8.914e-06}, provenance: assumed, source: "D-005, D-006"}
+        composition: {basis: mass_fraction, values: {NH3: 0.999956252, H2: 1.349e-06, N2: 2.8114e-05, CH4: 5.371e-06, AR: 8.914e-06}, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
   - id: S6
     title: "Combined vapour to the refrigeration compressor"
     from: MIX.out
@@ -203,11 +203,11 @@ streams:
     template: nh3_inerts
     state:
       design:
-        flow: {value: 12390.46, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
-        temperature: {value: 241.48, provenance: assumed, source: "D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        flow: {value: 12390.46, basis: mass, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
+        temperature: {value: 241.48, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
         pressure: {value: 110, provenance: given, source: "Ullmann's Encyclopedia of Industrial Chemistry, Ammonia, 1. Introduction, DOI 10.1002/14356007.a02_143.pub3, Sec. 4.1.2, p. 118 and Table 9, p. 117 (low-temperature storage 1.1-1.2 bar); 110 kPa(a) chosen, D-007"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {NH3: 0.999535611, H2: 1.4285e-05, N2: 0.000298536, CH4: 5.6979e-05, AR: 9.4589e-05}, provenance: assumed, source: "D-005, D-006"}
+        composition: {basis: mass_fraction, values: {NH3: 0.999535611, H2: 1.4285e-05, N2: 0.000298536, CH4: 5.6979e-05, AR: 9.4589e-05}, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
   - id: S7
     title: "Compressed vapour to the condenser"
     from: K.out
@@ -215,11 +215,11 @@ streams:
     template: nh3_inerts
     state:
       design:
-        flow: {value: 12390.46, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
-        temperature: {value: 447.21, provenance: assumed, source: "D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        flow: {value: 12390.46, basis: mass, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
+        temperature: {value: 447.21, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
         pressure: {value: 1450, provenance: assumed, source: "D-007"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {NH3: 0.999535611, H2: 1.4285e-05, N2: 0.000298536, CH4: 5.6979e-05, AR: 9.4589e-05}, provenance: assumed, source: "D-005, D-006"}
+        composition: {basis: mass_fraction, values: {NH3: 0.999535611, H2: 1.4285e-05, N2: 0.000298536, CH4: 5.6979e-05, AR: 9.4589e-05}, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
   - id: S8
     title: "Condensate returned to the flash vessel"
     from: E.liq
@@ -227,11 +227,11 @@ streams:
     template: ammonia
     state:
       design:
-        flow: {value: 12317.25, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        flow: {value: 12317.25, basis: mass, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
         temperature: {value: 308.15, provenance: assumed, source: "D-003/D-008 (ASSUMED condition)"}
         pressure: {value: 1450, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-005, D-006"}
+        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
   - id: S9
     title: "Inert vent gas (ammonia saturated) after letdown, to the water wash"
     from: LV3.out
@@ -239,11 +239,11 @@ streams:
     template: nh3_inerts
     state:
       design:
-        flow: {value: 73.21, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
-        temperature: {value: 272.08, provenance: assumed, source: "D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        flow: {value: 73.21, basis: mass, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
+        temperature: {value: 272.08, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
         pressure: {value: 120, provenance: assumed, source: "D-007"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {NH3: 0.921408475, H2: 0.00241757, N2: 0.050523124, CH4: 0.009642964, AR: 0.016007867}, provenance: assumed, source: "D-005, D-006"}
+        composition: {basis: mass_fraction, values: {NH3: 0.921408475, H2: 0.00241757, N2: 0.050523124, CH4: 0.009642964, AR: 0.016007867}, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
   - id: S10
     title: "Wash water"
     from: WATER.out
@@ -251,11 +251,11 @@ streams:
     template: water
     state:
       design:
-        flow: {value: 202.17, basis: mass, provenance: assumed, source: "D-009 (3 kg water per kg ammonia absorbed, 25 wt% product)"}
+        flow: {value: 202.17, basis: mass, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
         temperature: {value: 298.15, provenance: assumed, source: "D-003/D-008 (ASSUMED condition)"}
         pressure: {value: 120, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-005, D-006"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
   - id: S11
     title: "Aqueous ammonia (25 wt%) by-product"
     from: ABS.aq
@@ -263,11 +263,11 @@ streams:
     template: aq_ammonia
     state:
       design:
-        flow: {value: 269.56, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        flow: {value: 269.56, basis: mass, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
         temperature: {value: 313.15, provenance: assumed, source: "D-003/D-008 (ASSUMED condition)"}
         pressure: {value: 110, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {NH3: 0.25, H2O: 0.75}, provenance: assumed, source: "D-005, D-006"}
+        composition: {basis: mass_fraction, values: {NH3: 0.25, H2O: 0.75}, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
   - id: S12
     title: "Washed inert vent gas"
     from: ABS.vent
@@ -275,11 +275,11 @@ streams:
     template: nh3_inerts
     state:
       design:
-        flow: {value: 5.82, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        flow: {value: 5.82, basis: mass, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
         temperature: {value: 313.15, provenance: assumed, source: "D-003/D-008 (ASSUMED condition)"}
         pressure: {value: 110, provenance: assumed, source: "D-007"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {NH3: 0.012019231, H2: 0.030391484, N2: 0.635130494, CH4: 0.121222527, AR: 0.201236264}, provenance: assumed, source: "D-005, D-006"}
+        composition: {basis: mass_fraction, values: {NH3: 0.0115865514, H2: 0.0304811086, N2: 0.635317928, CH4: 0.121281851, AR: 0.201332561}, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
   - id: S13
     title: "Refrigerated ammonia to the ship (loading)"
     from: PUMP.out
@@ -287,11 +287,11 @@ streams:
     template: nh3_inerts
     state:
       design:
-        flow: {value: 43750.0, basis: mass, provenance: assumed, source: "D-002, D-004, D-005, D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
-        temperature: {value: 241.48, provenance: assumed, source: "D-006 (loop balance on the CoolProp 8.1.0 ammonia reference EOS, run outside the folder)"}
+        flow: {value: 43750.0, basis: mass, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
+        temperature: {value: 241.48, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
         pressure: {value: 500, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {NH3: 0.999956252, H2: 1.349e-06, N2: 2.8114e-05, CH4: 5.371e-06, AR: 8.914e-06}, provenance: assumed, source: "D-005, D-006"}
+        composition: {basis: mass_fraction, values: {NH3: 0.999956252, H2: 1.349e-06, N2: 2.8114e-05, CH4: 5.371e-06, AR: 8.914e-06}, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
   - id: S14
     title: "Loop liquid after letdown to tank pressure"
     from: LV1.out
@@ -299,11 +299,11 @@ streams:
     template: nh3_inerts
     state:
       design:
-        flow: {value: 43823.22, basis: mass, provenance: assumed, source: "D-006/D-012: valve outlet at the tank state of the hand estimate (isenthalpic letdown, CoolProp 8.1.0 outside the folder); flow and composition of the inlet"}
-        temperature: {value: 241.48, provenance: assumed, source: "D-006/D-012: valve outlet at the tank state of the hand estimate (isenthalpic letdown, CoolProp 8.1.0 outside the folder); flow and composition of the inlet"}
+        flow: {value: 43823.22, basis: mass, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
+        temperature: {value: 241.48, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
         pressure: {value: 110, provenance: given, source: "Ullmann's Encyclopedia of Industrial Chemistry, Ammonia, 1. Introduction, DOI 10.1002/14356007.a02_143.pub3, Sec. 4.1.2, p. 118 and Table 9, p. 117 (low-temperature storage 1.1-1.2 bar); 110 kPa(a) chosen, D-007"}
-        phase: {value: liquid, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {NH3: 0.999825024, H2: 5.385e-06, N2: 0.000112475, CH4: 2.1473e-05, AR: 3.5643e-05}, provenance: assumed, source: "D-005, D-006"}
+        phase: {value: two-phase, vapor_fraction: 0.209, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: isenthalpic letdown to 110 kPa(a), vapour fraction by mass on the CoolProp ammonia equation (D-012)"}
+        composition: {basis: mass_fraction, values: {NH3: 0.999825024, H2: 5.385e-06, N2: 0.000112475, CH4: 2.1473e-05, AR: 3.5643e-05}, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
   - id: S15
     title: "Condensate return after letdown to tank pressure"
     from: LV2.out
@@ -311,11 +311,11 @@ streams:
     template: ammonia
     state:
       design:
-        flow: {value: 12317.25, basis: mass, provenance: assumed, source: "D-006/D-012: valve outlet at the tank state of the hand estimate (isenthalpic letdown, CoolProp 8.1.0 outside the folder); flow and composition of the inlet"}
-        temperature: {value: 241.48, provenance: assumed, source: "D-006/D-012: valve outlet at the tank state of the hand estimate (isenthalpic letdown, CoolProp 8.1.0 outside the folder); flow and composition of the inlet"}
+        flow: {value: 12317.25, basis: mass, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
+        temperature: {value: 241.48, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
         pressure: {value: 110, provenance: given, source: "Ullmann's Encyclopedia of Industrial Chemistry, Ammonia, 1. Introduction, DOI 10.1002/14356007.a02_143.pub3, Sec. 4.1.2, p. 118 and Table 9, p. 117 (low-temperature storage 1.1-1.2 bar); 110 kPa(a) chosen, D-007"}
-        phase: {value: liquid, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "D-005, D-006"}
+        phase: {value: two-phase, vapor_fraction: 0.227, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: isenthalpic letdown to 110 kPa(a), vapour fraction by mass on the CoolProp ammonia equation (D-012)"}
+        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
   - id: S16
     title: "Inert vent gas (ammonia saturated) from the condenser"
     from: E.vent
@@ -323,13 +323,13 @@ streams:
     template: nh3_inerts
     state:
       design:
-        flow: {value: 73.21, basis: mass, provenance: assumed, source: "D-006: condenser vent, composition of S9 (hand estimate)"}
+        flow: {value: 73.21, basis: mass, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
         temperature: {value: 308.15, provenance: assumed, source: "D-006: condenser vent, composition of S9 (hand estimate)"}
         pressure: {value: 1450, provenance: assumed, source: "D-007"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {NH3: 0.921408475, H2: 0.00241757, N2: 0.050523124, CH4: 0.009642964, AR: 0.016007867}, provenance: assumed, source: "D-005, D-006"}
-  - {id: Q1, title: "Compressor shaft power (electric drive; the diesel standby unit is not drawn)", kind: energy, from: POWER.k, to: K.power, state: {design: {duty: {value: 1799.22, provenance: assumed, source: "D-006: two stages, isentropic efficiency 0.75 each, intercooling to 313.15 K (ASSUMED)"}}}}
-  - {id: Q2, title: "Loading pump power", kind: energy, from: POWER.p, to: PUMP.power, state: {design: {duty: {value: 9.96, provenance: assumed, source: "D-006: delivery 500 kPa(a), efficiency 0.7 (ASSUMED)"}}}}
-  - {id: Q3, title: "Intercooler duty to air", kind: energy, from: K.heat, to: AIRC.ic, state: {design: {duty: {value: 299.95, provenance: assumed, source: "D-006: enthalpy of the CoolProp ammonia EOS (ASSUMED)"}}}}
-  - {id: Q4, title: "Condenser duty to air", kind: energy, from: E.heat, to: AIRC.e, state: {design: {duty: {value: 5107.56, provenance: assumed, source: "D-006: enthalpy of the CoolProp ammonia EOS (ASSUMED)"}}}}
-  - {id: Q5, title: "Wash cooler duty (heat of absorption)", kind: energy, from: ABS.cw, to: CWR.in, state: {design: {duty: {value: 37.37, provenance: assumed, source: "D-009: 34 kJ/mol ammonia absorbed (ASSUMED within the 30.7-36.5 kJ/mol the dossier reads from Table 8)"}}}}
+        composition: {basis: mass_fraction, values: {NH3: 0.921408475, H2: 0.00241757, N2: 0.050523124, CH4: 0.009642964, AR: 0.016007867}, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: loop balance on the CoolProp ammonia reference equation, D-006 (inputs ASSUMED)"}
+  - {id: Q1, title: "Compressor shaft power (electric drive; the diesel standby unit is not drawn)", kind: energy, from: POWER.k, to: K.power, state: {design: {duty: {value: 1799.22, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: D-006 (inputs ASSUMED)"}}}}
+  - {id: Q2, title: "Loading pump power", kind: energy, from: POWER.p, to: PUMP.power, state: {design: {duty: {value: 9.96, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: D-006 (inputs ASSUMED)"}}}}
+  - {id: Q3, title: "Intercooler duty to air", kind: energy, from: K.heat, to: AIRC.ic, state: {design: {duty: {value: 299.95, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: D-006 (inputs ASSUMED)"}}}}
+  - {id: Q4, title: "Condenser duty to air", kind: energy, from: E.heat, to: AIRC.e, state: {design: {duty: {value: 5107.56, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: D-006 (inputs ASSUMED)"}}}}
+  - {id: Q5, title: "Wash cooler duty (heat of absorption)", kind: energy, from: ABS.cw, to: CWR.in, state: {design: {duty: {value: 37.37, provenance: assumed, source: "scripts/ammonia_terminal_balance.py: D-006 (inputs ASSUMED)"}}}}

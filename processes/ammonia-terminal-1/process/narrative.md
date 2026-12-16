@@ -33,7 +33,7 @@ unresolved: []
 ## FLASH Receiving and flash
 
 **Purpose.** Bring ambient-temperature liquid ammonia from the synthesis loop down to the
-pressure of the cold tank so that it can be stored at about -33 C.
+pressure of the cold tank so that it can be stored at about -32 C (241.5 K at 110 kPa(a)).
 **Boundaries.** From the loop battery limit (stream S1) to the flash vapour (S2) and the cold
 liquid (S3). The condensate of the refrigeration unit (S8) re-enters the flash vessel.
 **Normal operation.** A part of the liquid flashes and cools the rest; the vapour goes to the

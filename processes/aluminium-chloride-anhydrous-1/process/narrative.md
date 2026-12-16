@@ -1,14 +1,18 @@
 ---
 # Process narrative. Schema of this front matter: `cheme schema narrative`.
 schema: cheme/narrative/v1
-sections: []
+sections:
+  - {id: CHL, title: Chlorination of molten aluminium, blocks: [CHL], cases: [design], modes: [normal]}
+  - {id: CND, title: Desublimation, blocks: [CND], cases: [design], modes: [normal]}
+  - {id: FIN, title: Milling and sieving, blocks: [FIN], cases: [design], modes: [normal]}
+  - {id: SCR, title: Off-gas scrubbing, blocks: [SCR], cases: [design], modes: [normal]}
 unresolved: []
 ---
 
 # Process narrative
 
 > PROPOSED. This narrative describes the intended operation of a concept
-> draft. It is not approved for implementation and has no review record.
+> design. It is not approved for implementation and has no review record.
 
 Values are in the operating case of `process/flowsheet.yaml`; assumptions are in `DESIGN.md`.
 
@@ -26,10 +30,10 @@ chambers where it deposits as solid; the solid is withdrawn from the chamber wal
 
 ## FIN Milling and sieving
 
-The solid is ground with the strict exclusion of moisture and classified by sieving. The product
+The solid is milled in dry surroundings and graded on sieves. The product
 is handled under dry air or nitrogen; contact with water evolves hydrogen chloride violently.
 
 ## SCR Off-gas scrubbing
 
-Chlorine in the off-gas is removed by conventional absorption in caustic soda solution; the
-liquor leaves to treatment.
+Chlorine that passes the chambers is taken up in a caustic soda solution; the spent liquor goes to
+treatment.

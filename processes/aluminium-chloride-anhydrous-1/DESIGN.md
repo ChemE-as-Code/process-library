@@ -9,12 +9,11 @@ The numbers live in `process/*.yaml`; this file keeps the reasons.
 
 Facts are restated in our own words; no table, figure or text is copied.
 
-| SRC-2 | NIST Chemistry WebBook, aluminium chloride, CAS 7446-70-0 (NIST-JANAF, Chase 1998) | condensed-phase thermochemistry | page read 2026-12-16 | open check of the heat of formation: -705.63 kJ/mol, the same value as Ullmann Sec. 4.1.1 |
-| SRC-3 | PubChem CID 24012 | identity | read | registry entry aluminium-chloride |
-
 | id | source | locator | read | used for |
 |---|---|---|---|---|
 | SRC-1 | Ullmann's Encyclopedia of Industrial Chemistry, "Aluminum Compounds, Inorganic", DOI 10.1002/14356007.a01_527.pub2 | Sec. 4.1.1 (properties), p. 578; Sec. 4.1.2 (production), p. 579; Sec. 4.1.3 (specifications), p. 579-580; Sec. 4.1.4; Table 5, p. 581 | full text read (TDM copy) | route, 670-850 C, water-cooled ceramic-lined reactor, lump aluminium, air-cooled condensing chambers, dry milling, caustic scrubbing of chlorine, heat of formation, sublimation heat, assay and iron limit, US market size |
+| SRC-2 | NIST Chemistry WebBook, aluminium chloride, CAS 7446-70-0 (NIST-JANAF, Chase 1998) | condensed-phase thermochemistry | page read 2026-12-16 | open check of the heat of formation: -705.63 kJ/mol, the same value as Ullmann Sec. 4.1.1 |
+| SRC-3 | PubChem CID 24012 | identity | read | registry entry aluminium-chloride |
 
 ## D-001 Route and boundary
 Decision: chlorination of molten aluminium (2 Al + 3 Cl2 -> Al2Cl6). Why: the article states that
@@ -53,14 +52,24 @@ value), water on the reactor walls, air cooling of the condenser chambers. ASSUM
 temperatures, condenser outlet and solid temperature 50 C (the article gives none), cooling
 water 25/35 C, ambient air 30 to 50 C. Duties: the total heat removed follows the heat of formation of
 AlCl3 (-705.63 kJ/mol, Sec. 4.1.1; consistent with the -1411 kJ/mol of 2 Al + 3 Cl2 -> Al2Cl6(s),
-Sec. 4.1.2: -1411 / 2 = -705.5) times the AlCl3 rate, 3675 kW, with feeds and solid product both
-taken at about 25 C. The split into reactor water cooling (3374 kW) and condenser air cooling
-(301 kW, only the sublimation heat of the dimer of 115.73 kJ/mol, halved per AlCl3) is ASSUMED:
-the article gives none and the sensible heat of the 760 C vapour is left in the reactor duty.
+Sec. 4.1.2: -1411 / 2 = -705.5; NIST-JANAF gives the same -705.63) times the AlCl3 rate. The solid
+product leaves at 50 C, which takes 2.3 kJ/mol (Cp of the solid 91.1 J/mol/K, NIST-JANAF) from the
+heat to remove: 3663 kW in total (the first version of this entry had 3675 kW with the solid at 25 C).
+The split is ASSUMED, the article gives none, and was redone on 2026-12-16 with the vapour sensible
+heat in the right place: the reactor removes the heat of formation of the monomer gas (-584.59 kJ/mol,
+NIST-JANAF) less the 58.8 kJ/mol that heats the vapour to 760 C (Cp 80 J/mol/K, ASSUMED: the
+NIST fit starts at 1500 K and gives 82), 525.8 kJ/mol: Q1 = 2738 kW to cooling water. The chambers take
+the rest, Q2 = 925 kW to air: the sensible heat of the vapour 306 kW plus the deposition from the
+monomer gas, 121 kJ/mol or 630 kW (the difference of the two heats of formation; it includes the
+re-association to the dimer). The first version had Q1 3374 kW and Q2 301 kW (sensible heat of the
+vapour left in the reactor, only the dimer sublimation heat in the chambers), which put about 640 kW on
+the wrong utility. If the vapour left the reactor as the dimer, about 330 kW (the re-association) would
+move from Q2 to Q1 (Q1 near 3070, Q2 near 590 kW, an independent review gets similar figures): the
+split rests on the monomer basis, consistent with the article's full dissociation above 800 C.
 The dossier flagged the assignment of the property numbers of Sec. 4.1.1 to their labels as
 derived from column order; it was checked here by the cross-consistency of the heat of formation
-with the -1411 kJ/mol of Sec. 4.1.2, and the sublimation heat is only used for the ASSUMED split
-(a wrong assignment moves at most 300 kW between the two cooling duties, not the total).
+with the -1411 kJ/mol of Sec. 4.1.2 and with NIST-JANAF. The sublimation heat of the dimer is no
+longer used.
 
 ## D-005 Reactor and scrubber models
 Decision: the reactor is a conversion reactor with chlorine conversion 0.995 per pass (ASSUMED:
@@ -93,6 +102,9 @@ conversion.
   the split of the heat between reactor and condenser (energy balance on the dimer-monomer
   equilibrium).
 - I-04 Product quality (assay 98-99 %, iron) and handling under dry air or nitrogen.
+- I-06 Not registered: the entry is not in `coverage.yaml` and not in REFERENCE.md's process table
+  (coverage ranks are assigned centrally); a coverage entry for anhydrous aluminium chloride, a
+  Friedel-Crafts catalyst used by the ethylbenzene and cumene entries, is worth adding.
 - I-05 The alumina route needs its ratios and conversions from elsewhere (patent literature,
   other Ullmann articles on Friedel-Crafts catalysts) before it could be built.
 
@@ -104,3 +116,12 @@ in a reactive electrolyte liquid. no DWSIM property package in the image is know
 solid-vapour AlCl3 equilibrium or the dimerisation, and the hypochlorite scrubber is an
 electrolyte case (not tried), so a run would mostly restate our assumptions. Rejected: a Peng-Robinson run with AlCl3 as a gas
 (it would show no desublimation). The heat duties (Q1, Q2) are hand-set from the heat of formation.
+
+## D-008 Preliminary gate-to-gate LCI, all backgrounds open (2026-12-16)
+Decision: `lca/lca.yaml` states the scope (per kg of product, cradle-to-gate, design case) and
+`cheme assess lca --write` writes the inventory from the flowsheet: aluminium, chlorine, caustic
+solution, cooling water and scrubber liquor as exchanges, the cooling air as a free sink. Every
+background is a gap (`missing:` with the activity it should connect to: aluminium-1, chlor-alkali-1,
+the cooling-tower and wastewater entries); no impact result is claimed and `lca.source` stays `none`.
+Omissions are declared in `emission_exclusions` and `cutoff` (air-cooler and mill power, dust and
+hydrogen chloride, oxide skim). The flows themselves rest on the ASSUMED capacity and conversion.
