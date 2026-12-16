@@ -12,7 +12,7 @@ figure or passage is copied.
 | id | source | locator | used for |
 |---|---|---|---|
 | SRC-1 | Ullmann's Encyclopedia of Industrial Chemistry, "Ammonia, 1. Introduction", DOI 10.1002/14356007.a02_143.pub3 | Sec. 4.1.1-4.1.2 pp. 117-119, Table 9 p. 117, Fig. 5; Sec. 4.2 pp. 120-121; Sec. 5 p. 121, Table 10 and footnote | storage types and their pressure, temperature and size ranges; atmospheric tank design pressure 1.1-1.5 bar; about 20 days of storage customary; ambient ammonia flashed to -33 C with the flash vapour recompressed; two-stage reciprocating compressors, standby unit mostly diesel; inerts about 50 mL/kg in atmospheric storage; inert bleed to a water wash; commercial grade at least 99.5 wt%; 25 wt% aqueous ammonia limit; about 80 kWh per t for a terminal that also receives and delivers pressurised ammonia |
-| SRC-2 | CoolProp 8.1.0 (Bell et al.), ammonia reference equation of state | run outside the folder | saturation temperature of the tank, enthalpies, compressor and condenser duties of D-006 |
+| SRC-2 | CoolProp 8.1.0 (Bell et al.), ammonia reference equation of state | `scripts/ammonia_terminal_balance.py` (CoolProp 8.0.0 to 8.1.0) | saturation temperature of the tank, enthalpies, compressor and condenser duties of D-006 |
 
 Not used: the article's physical-property tables (its Table 1 is scrambled in the text copy, so
 the dossier marked them derived); no property value of the article is relied on.
@@ -61,7 +61,7 @@ the saturation ammonia of the 1450 kPa and 308 K gas (about 0.93 mole fraction a
 at the saturation pressure from the equation of state), which is why the vent carries 67 kg/h
 of ammonia. A vent condenser or a lower condensing temperature would cut it (I-04).
 
-## D-006 Vapour loop balance (ASSUMED, calculated outside the folder)
+## D-006 Vapour loop balance (ASSUMED, `scripts/ammonia_terminal_balance.py`)
 Decision: the loop is solved as steady state. Condensate (liquid at 308.15 K from the
 condenser) is returned to the flash vessel, so the vessel flashes the fresh feed and the
 recycle together to the tank pressure; flash vapour plus boil-off go to the compressor; the
@@ -73,9 +73,11 @@ efficiency 0.75 each (ASSUMED), condensing at 1450 kPa(a) (saturation 310.7 K, o
 and 5.1 MW condenser duty. Energy per tonne loaded: about 41 kWh/t of compression. The article's
 80 kWh/t is for a terminal that also receives and delivers pressurised ammonia at ambient
 temperature (more pumping, standby and auxiliary drives), so it is a ceiling for this case,
-not a contradiction; the two are not reconciled (I-02). The calculation script is not in the
-folder (helper scripts stay outside by contract); the numbers are given as ASSUMED with
-this decision as the source. A DWSIM run was tried and not used (D-011).
+not a contradiction; the two are not reconciled (I-02). The calculation is `scripts/ammonia_terminal_balance.py` (run with `cheme run`; CI re-runs it
+and compares 47 flowsheet values, ADR 0027); its inputs are ASSUMED. The first hand run gave a
+recycle 5 kg/h (0.04 percent) higher than the script; the flowsheet keeps the hand values, which
+agree within the checker tolerance, except the ammonia fraction of the washed vent S12, now the
+script's (0.01159, was 0.01202). A DWSIM run was tried and not used (D-011).
 
 ## D-007 Pressures and phases (partly given)
 The tank pressure of 110 kPa(a) lies in the 1.1-1.2 bar the article's Table 9 gives for
