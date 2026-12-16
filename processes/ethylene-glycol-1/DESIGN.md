@@ -298,34 +298,41 @@ reproducibility without a licence (ADR 0113); there is no Aspen cross-check of t
   assumed available -> activity-coefficient model with ideal vapour. Binary parameters (checked
   2026-12-16 in the ChemSep tables of thermo 0.6.1, the database DWSIM's own sets derive from;
   DWSIM's embedded copy was not opened): for both NRTL and UNIQUAC only water/DEG is sourced;
-  **water/MEG, water/TEG, MEG/DEG, MEG/TEG and DEG/TEG are missing, so zero is used** (for NRTL
-  zero means an ideal solution; for UNIQUAC it leaves the size/shape term only). Core's NRTL
+  **water/MEG, water/TEG, MEG/DEG, MEG/TEG and DEG/TEG are missing from those tables.** DWSIM
+  does not then use zero: it prints `Estimated NRTL IP set for ...` and **estimates a parameter
+  set** (A12/A21 in cal/mol, alpha 0.2): water/MEG -1100.9/1540.2, water/TEG -2000/-2000 (both
+  at what looks like a clamp), MEG/DEG 429.1/347.6, DEG/TEG 2.45/843.7 (found 2026-12-16 by
+  running DWSIM's property package directly in the image; MEG/TEG and the TTEG pairs print no
+  estimate line). The estimation method was not read. Core's NRTL
   benchmark covers ethanol-water only (`sim-method-unbenchmarked`).
 - **Package sensitivity and the UNIQUAC run, read before using any stage count or reflux**: the
   minimum reflux of C-601 is 0.69 in DWSIM with NRTL and 1.88 with UNIQUAC. Tested 2026-12-16,
   the 1.88 is **not a second opinion**: the governing MEG/DEG pair has no fitted parameter in
-  either model (see above), a homologous, near-ideal pair, so the two answers differ by how
-  DWSIM treats a missing pair, not by two fits of data. Against vapour pressures (thermo/chemicals
-  correlations; MEG gives 9.6 kPa at 405 K, matching the 10 kPa condenser state): the ratio
+  either model, so the two answers differ by how DWSIM estimates a missing pair (the UNIQUAC
+  estimate was not printed or inspected), not by two fits of data. Against vapour pressures
+  (`chemicals`; MEG gives 9.6 kPa at 405 K, matching the 10 kPa condenser state) the ratio
   MEG/DEG is 6.1 at 405 K, 5.2 at 430 K and 4.5 at 457 K. An Underwood estimate with these
   ratios, Raoult's law and a saturated liquid feed gives a minimum reflux of **0.20-0.29**.
-  The Fenske minimum stages of the DWSIM runs imply geometric-mean relative volatilities of about
-  2.5 (NRTL) and 1.6 (UNIQUAC) against 4.5-6.1 from the vapour pressures. The evidence therefore
-  favours the low value; the reflux of 1.2 (D-008) is conservative (1.7 times the NRTL minimum,
-  about 5 times the vapour-pressure estimate), not infeasible. What was established about DWSIM's NRTL
-  minimum of 0.69 against the 0.2-0.3 estimate (2026-12-16): the parameters are zero in both, so
-  the model is ideal; C-601's condenser state (99.9 wt% MEG, 404.9 K, 10 kPa) and bottoms state
-  (95 wt% DEG, 457.3 K, 15 kPa) are bubble points that Raoult's law with the `chemicals`
-  correlations reproduces to 9.6 and 14.7 kPa (within 4 % of the specified pressures); the
-  keys DWSIM used are those of simulation.yaml (heavy key in distillate 0.00035, light key in
-  bottoms 0.0035, as the product streams show; lumping TEG with DEG changes nothing); and DWSIM's
-  reported minimum stages (14.9, Fenske) and minimum reflux (0.69, Underwood) both correspond to
-  an average MEG/DEG relative volatility of about 2.5, against 4.5-6.1 from the vapour
-  pressures. The two outputs agree with each other, so the volatility DWSIM used is about 2.5.
-  **The cause is not isolated** (it could be DWSIM's vapour pressures at the intermediate
-  temperatures, the temperature at which the shortcut evaluates volatility, or something else);
-  no simulator defect is claimed. The earlier UNIQUAC figures (C-601 42.6 MW at reflux 2.44, plant steam 75.0 MW)
-  are withdrawn as an exposure; they are only the result of an unparameterised model. C-602
+  **Resolved 2026-12-16 (pure-component query of DWSIM, pythonnet in the image,
+  `AUX_PVAPi` of the NRTL package):** DWSIM's saturation pressures agree with `chemicals`: MEG
+  9.69, 18.04, 31.89, 67.75 kPa at 405.15, 420.15, 435.15, 457.15 K against 9.55-9.78, 17.6-18.1,
+  31.0-31.9, 66.3-67.6 kPa from the six correlations of `chemicals` (spread about 2 %); DEG
+  1.476, 3.080, 6.039, 14.66 kPa against the only `chemicals` method (Landolt) 1.583, 3.258,
+  6.277, 14.84 kPa (DWSIM 7, 5, 4 and 1 % lower). The pure-component curves are therefore not
+  the cause, and neither is the shortcut: DWSIM's keys match simulation.yaml and its Fenske
+  and Underwood outputs agree (relative volatility about 2.5). The cause is the **estimated
+  MEG/DEG NRTL set**: with 429.1/347.6 cal/mol and alpha 0.2 the infinite-dilution activity
+  coefficients of DEG in MEG and MEG in DEG are about 2.5 (405 K) to 2.3 (457 K), which cuts
+  the vapour-pressure ratio of 5 to the observed 2.5. Two homologous glycols are expected near
+  ideal, so this positive deviation is an artefact of the estimation, not data. Consequences:
+  DWSIM's minimum reflux (0.69), minimum stages and the stage counts of the MEG column are too
+  pessimistic; the 0.20-0.29 estimate (itself ideal-solution, unmeasured) is the better
+  indication; the water/MEG and water/TEG sets (drying column; clamped at -2000/-2000) and the
+  DEG/TEG set (C-602) are estimates of unknown quality too, and no MEG/DEG or glycol-water VLE
+  was fitted. DWSIM estimating missing NRTL pairs and printing it only to the worker's output is a
+  property of the package that applies to every process using it with pairs missing from the
+  ChemSep data (not tested outside this plant). The earlier UNIQUAC figures (C-601 42.6 MW at reflux 2.44, plant steam 75.0 MW)
+  are withdrawn as an exposure; they are only the result of an estimated model. C-602
   did not converge under UNIQUAC. The published column duties rest on the ASSUMED refluxes, not on
   the package: C-601's 26.7 MW is (1 + 1.2) times its distillate; the property data point to a
   lower requirement, not a higher one. Stage counts (26.5, 31.4, 11.2) are Gilliland estimates
