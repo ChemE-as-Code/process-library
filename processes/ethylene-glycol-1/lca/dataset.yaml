@@ -57,7 +57,7 @@ valid_until: 2031
 system_model: cutoff
 technology_level: current
 production_volume:
-  amount: 400000000.0
+  amount: 399994400.0
   unit: kg/a
   source: product:MEG per hour x operation.hours_per_year (8000 h/a)
 modelling:
@@ -166,7 +166,7 @@ exchanges:
 - key: feed:MPS
   title: MP steam 2800 kPa(a) import
   type: input
-  amount: 54894.5
+  amount: 64183.25
   unit: kWh
   link:
     source: 'Q4-Q8 and Q23: MP steam import to the first evaporator effect (top-up), the glycol reactor
@@ -220,56 +220,68 @@ exchanges:
 - key: product:MEG
   title: Monoethylene glycol to storage
   type: product
-  amount: 50000.0
+  amount: 49999.3
   unit: kg
+  provenance: calculated
+  origin: simulated
   streams:
   - S32
   pedigree:
-    scores: [4, 4, 1, 3, 3]
-    rule: cheme default pedigree v1 (assumed, design maturity concept)
+    scores: [3, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (simulated, design maturity concept)
   basic_uncertainty: 1.05
   state:
-    pressure: 3.0
-    temperature: 40.0
-    purity: 0.999
-    basis: mass
+    pressure: 0.1
+    temperature: 131.739
+    purity: 0.998285
+    basis: mole
     component: MEG
   composition:
     fractions:
-      H2O: 0.0004
-      MEG: 0.999
-      DEG: 0.0006
+      H2O: 0.000396605
+      MEG: 0.999004555
+      DEG: 0.00059884
+      TEG: 0.0
+      TTEG: 0.0
     formulas:
       H2O: H2O
       MEG: C2H6O2
       DEG: C4H10O3
+      TEG: C6H14O4
+      TTEG: C8H18O5
     source: stream table (S32)
 - key: product:DEG
   title: Diethylene glycol to storage
   type: product
-  amount: 4167.9
+  amount: 4168.03
   unit: kg
+  provenance: calculated
+  origin: simulated
   streams:
   - S34
   pedigree:
-    scores: [4, 4, 1, 3, 3]
-    rule: cheme default pedigree v1 (assumed, design maturity concept)
+    scores: [3, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (simulated, design maturity concept)
   basic_uncertainty: 1.05
   state:
-    pressure: 3.0
-    temperature: 40.0
-    purity: 0.995907
-    basis: mass
+    pressure: 0.03
+    temperature: 145.462
+    purity: 0.995001
+    basis: mole
     component: DEG
   composition:
     fractions:
-      MEG: 0.002093
-      DEG: 0.995907
-      TEG: 0.002
+      H2O: 0.0
+      MEG: 0.002115693
+      DEG: 0.99590134
+      TEG: 0.001982967
+      TTEG: 0.0
     formulas:
+      H2O: H2O
       MEG: C2H6O2
       DEG: C4H10O3
       TEG: C6H14O4
+      TTEG: C8H18O5
     source: stream table (S34)
 - key: product:TEG
   title: Triethylene glycol to storage
@@ -420,7 +432,7 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 170879.7
+  amount: 174148.6
   unit: kWh
   link:
     source: Q13-Q22 (D-008)
@@ -615,6 +627,6 @@ provenance:
     equipment/equipment-list.yaml: sha256:bdefeeeb08901e0adde28585913a409811f21ec620840ff403f82594496db209
     lca/lca.yaml: sha256:cc5cd3f296e21f25ff1f50709e3b32233c3423d90a207e61a674f4ac2a95ed17
     process.yaml: sha256:52d517ce70fd845d7ad81e094e2de35c9394e9ff95017e6d6800fd41beefd1f3
-    process/flowsheet.yaml: sha256:acbdd13631bdf910cbe20a91053289b624ea000f3dae8002d529e6d2f006716b
+    process/flowsheet.yaml: sha256:68e8aeaf6ef6c172e6e62e8d721275541d18cc906e69d195641acf46f401b72a
     process/materials.yaml: sha256:6a40eb7f65a7dc643a26d9bd8bb663d2e7b2a3fdc99d5abc109bb58c60f12f3c
-    process/simulation.yaml: sha256:a0e9dba07876122254ae6d7fced24b2fda1f737757eae0b588720b901c68452d
+    process/simulation.yaml: sha256:86d9b71c49cea38942b509d07b1ee6ed04a95dff6f3a47776f63b2c8b3c1304f

@@ -258,3 +258,73 @@ Decision (review 2026-10-28-pfd-lci-review #6, #8):
   named in the consolidated PR.
 Reason: both are scope facts, not design defects; recording them keeps the gates and the claim
 honest.
+
+## D-013 DWSIM as primary simulator for the glycol section (2026-12-16)
+Decision: the glycol section is simulated with DWSIM 9.0.5 through `cheme process simulate`
+(ADR 0110, 0113), property package **NRTL with an ideal-gas vapour**, recorded with its
+selection in process/simulation.yaml `method_selection`. This replaces the "no simulation"
+decision of D-007 for the units below; the rest of D-007 (EO loop gas, gated steps) stands.
+- **Simulated**: M401 (feed mixing), E401 (feed heater, outlet 423.15 K), R401 (adiabatic
+  hydration, one EO conversion per reaction), C501 (drying column), C601 (MEG column), C602 (DEG
+  column), all three columns as Fenske-Underwood-Gilliland shortcuts with the product keys of
+  D-002 and D-005 (reflux ratios the hand balance's own, D-008). Converged, no tears needed.
+- **Excluded, kept on the hand balance (assumed values of scripts/eg_balance.py)**: the whole EO
+  section (R101, E100, E101, C201, C202, C203, M101-M103, K101, SP101, SP102, C301); the
+  four-effect evaporator EV501; the water collection and bleed M501 and SP501; the TEG column
+  C603. Reasons: (a) the loop gas (CH4-C2H4-O2-Ar-CO2 with EO at 20 bar) needs an equation of
+  state with qualified binaries, which core has not benchmarked; (b) EV501 carries three energy
+  streams (R-101 steam, MP top-up, last-effect condenser) and DWSIM allows one per unit; a
+  single flash is no stand-in: at 30 kPa(a) and 360 K it gave 21 wt% water in the concentrate
+  and 5 wt% MEG in the condensate (hand balance 15 wt% and 0.1 wt%), because the vapour loss of a
+  four-effect train is set by the early, glycol-lean effects, so the flash scratch run was
+  discarded; (c) M501/SP501: the mixer takes the lowest inlet pressure and the recycle S23 is
+  pumped to 3000 kPa(a) inside the lumped P-401 (Q11) that the flowsheet draws as part of M401,
+  so the water loop is **open** in the model, S23 stays an assumed feed; (d) C603: the shortcut
+  leaves its 14.6 kg/h residue 0.5 % off a mole sum of 1 (cheme limit 0.1 %), and closing it
+  by moving the TEG-in-bottoms key from 0.69 to 0.95 changed the residue from 15 to 90 kg/h.
+- **Why NRTL** (thermodynamic-model-selection): polar non-electrolyte, no association, no
+  liquid-liquid split, vapour-liquid units at 0.2-2 bar(a) with interaction parameters assumed
+  available -> activity-coefficient model with ideal vapour; the executable one is NRTL (UNIQUAC
+  also runs). The tree asked at the reactor's 30 bar(a) would name a polar EOS; the reactor and
+  feed heater are single-phase liquid (substitution recorded in simulation.yaml). Not
+  checked in this run: which of the binary pairs (water, EO, MEG, DEG, TEG, TTEG) DWSIM's NRTL
+  database fills; missing pairs are ideal. Package sensitivity seen: with UNIQUAC the MEG
+  column's minimum reflux was 1.88 against 0.69 for NRTL, and the DEG column then did not
+  converge at reflux 4 to 6; the NRTL numbers are therefore one package's answer, not a
+  benchmarked one (core's NRTL benchmark covers ethanol-water only; `sim-method-unbenchmarked`).
+- **Reaction heat and energy closure**: DWSIM takes its own formation data; core does not verify
+  its NRTL enthalpy reference, so the energy closure and the formation-data comparison are
+  `unsupported` (cheme maturity). Plausibility: the adiabatic rise of 56 K at 99.8 kg/s and about
+  4.3 kJ/(kg K) is 24 MW, i.e. -98 kJ per mol EO against the -95 kJ/mol assumed in D-007.
+- **Changes in the model inputs** (own flowsheet, not a library file): R401 `selectivity:` block
+  replaced by one EO conversion per reaction in process/reactions.yaml (HYD1-HYD4 0.952599,
+  0.0458836, 0.0014824, 0.000035; the extents of the consecutive-reaction model of D-005, sum
+  1), because DWSIM takes a conversion per reaction; the auxiliary power Q12 moved from C601 to
+  the excluded C603 (one energy stream per duty at C601); flowsheet `tolerance.abs` 1.0 -> 2.0
+  kg/h, because the written 6-digit mole fractions of 360 t/h leave 1.4 kg/h of rounding
+  residue in the 6 kg/h TTEG of the block balance (the product split is unchanged); drying
+  column key MEG-in-distillate 1e-5 (hand balance 0, which the keys cannot express). Simulated
+  stream and duty values (S39, S24, S25, S28, S29, S32-S35, Q5-Q7, Q19-Q21, Q23) replaced the
+  assumed values and are `calculated` (validation stays `unreviewed`).
+- **Results against the hand balance** (hand -> DWSIM): mixed feed S39 384.4 -> 378.8 K; feed
+  heater E401 15.2 -> **21.9 MW** (implied mean heat capacity 4.9 kJ/(kg K), above the 4.1-4.3
+  expected for the water-EO liquid: unverified, a candidate error of DWSIM's liquid enthalpy of
+  EO far above its boiling point); reactor outlet 478.2 -> 479.5 K; drying column reboiler 7.6
+  -> 9.0 MW (11.2 stages, minimum reflux 0.083, minimum stages 5.4); MEG column reboiler 25.6 ->
+  26.7 MW and condenser 25.6 -> 27.6 MW (26.5 stages, minimum reflux 0.69, so the assumed 1.2 is
+  1.7 times the minimum); DEG column reboiler 1.86 -> 1.98 MW (31.4 stages, minimum reflux 1.21);
+  MEG product 50 000 -> 49 999 kg/h at the specified grade (the splits follow the keys, they are
+  not predicted). Bottoms temperatures: S29 428.5 K (hand 433.2), S33 457.3 K (443.2), S35
+  460.5 K (463.2). MP steam import **54.9 -> 64.2 MW, 3.95 -> 4.62 GJ/t MEG** (1.098 -> 1.284
+  kWh/kg MEG unallocated; cooling water 170.9 -> 174.1 MW); D-008 and D-010 quote the earlier
+  figures. The evaporator, TEG column and EO-section duties are still the hand estimates.
+- **Known weak spots**: (1) the product streams S32, S34 are the columns' condenser states
+  (404.9 K at 10 kPa(a); 418.6 K at 3 kPa(a)), the earlier "313 K, 300 kPa" were after a product
+  cooler and pump that the flowsheet does not draw: those duties (about 3 MW sensible heat for
+  MEG alone) are in neither balance, to be added when the equipment list is revisited; (2)
+  shortcut columns leave small composition sums off 1 (up to 2.5e-4, warnings
+  `pydexpi_composition_fractions` in BFD/PFD); (3) shortcut keys fix the splits, so the product
+  qualities are inputs, only duty, temperatures and stages are results; (4) EO above its normal
+  boiling point is held liquid at 30 bar in the feed heater; no vapour-liquid check of EO at
+  423 K was made against data; (5) column reflux ratios are D-008's assumptions, the stage
+  counts are Gilliland estimates.
