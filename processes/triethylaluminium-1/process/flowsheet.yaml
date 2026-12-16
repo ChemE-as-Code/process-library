@@ -1,0 +1,411 @@
+# The flowsheet of triethylaluminium-1: continuous two-step hydroalumination (Ullmann's
+# Encyclopedia, Aluminum Compounds, Organic, DOI 10.1002/14356007.a01_543, Sec. 2.3.1, Fig. 1:
+# hydriding reactor a, flash drum b, ethylation reactor c, flash drum d). Generated sheets:
+# `cheme process build`; never edit process/*.xml. The article's example fixes the slurry: 1.5 m3/h
+# of 7 wt% aluminium powder and 45 wt% recycled TEA in paraffin, 132 C, hydrogen partial pressure
+# 10 MPa, 83 wt% diethylaluminium hydride in the reactor effluent. The slurry density, the
+# reading of the 83 wt%, the aluminium recovery, the excess hydrogen and ethylene and all
+# pressures other than 10 MPa are ASSUMED (DESIGN.md). The plant size follows from the example.
+schema: cheme/process/v1
+kind: flowsheet
+title: Triethylaluminium by two-step hydroalumination (example plant of the article, concept)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: the article's example slurry of 1.5 m3/h (D-002)", default: true}
+tolerance: {abs: 0.5, rel: 0.005}
+tears:
+  - stream: S12
+    initial: {flow: 550, unit: kg/h, basis: mass_fraction, composition: {TEA: 0.5, PAR: 0.5}}
+  - stream: S15
+    initial: {flow: 35, unit: kg/h, basis: mass_fraction, composition: {AL: 1.0}}
+convergence: {method: wegstein, max_iterations: 200, tolerance: {abs: 0.001, rel: 1.0e-6}}
+specs:
+  - id: slurry-al
+    vary: {stream: S1, initial: 50}
+    target: {stream: S4, component: AL, quantity: fraction, basis: mass, value: 0.07}
+    provenance: given
+    source: "Ullmann Aluminum Compounds, Organic, Sec. 2.3.1, p. 591: slurry of 7 wt% aluminium powder"
+  - id: slurry-tea
+    vary: {node: X201, port: recycle, initial: 0.7}
+    target: {stream: S4, component: TEA, quantity: fraction, basis: mass, value: 0.45}
+    provenance: given
+    source: "Ullmann Aluminum Compounds, Organic, Sec. 2.3.1, p. 591: 45 wt% recycled triethylaluminium in the slurry"
+  - id: slurry-rate
+    vary: {stream: S3, initial: 150}
+    target: {stream: S4, quantity: flow, value: 1230, unit: kg/h}
+    provenance: assumed
+    source: "Article: 1.5 m3/h of slurry; ASSUMED slurry density 0.82 kg/L gives 1230 kg/h (DESIGN.md D-002)"
+  - id: h2-excess
+    vary: {stream: S2, initial: 7.5}
+    target: {stream: S8, component: H2, quantity: ratio, per: {stream: S2, component: H2}, basis: mole, value: 0.2}
+    provenance: assumed
+    source: "ASSUMED: 20 mol % of the hydrogen fed is flashed off in drum b (excess hydrogen, DESIGN.md D-005)"
+  - id: c2h4-excess
+    vary: {stream: S9, initial: 170}
+    target: {stream: S11, component: C2H4, quantity: ratio, per: {stream: S9, component: C2H4}, basis: mole, value: 0.05}
+    provenance: assumed
+    source: "ASSUMED: 5 mol % of the ethylene fed is flashed off in drum d (the article adds the amount just reacting with Al-H plus an unquantified excess, DESIGN.md D-005)"
+
+feeds:
+  - {id: AL, title: "Aluminium powder (with 0.1 wt% Zr, air-blown)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: H2, title: Hydrogen, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: C2H4, title: Ethylene, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PAR, title: "Paraffin carrier make-up (bp 177-260 C)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: k101, direction: out, kind: energy}]
+  - id: STEAM
+    title: Heating for the hydriding reactor (level not chosen)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "ASSUMED; the article gives no utilities (DESIGN.md D-006)"}
+      supply_temperature: {value: 420.8, provenance: assumed, source: "saturation at 450 kPa(a); too cool for 405 K reactor service in practice, level to be fixed (D-006)"}
+      min_approach: {value: 10, provenance: assumed, source: "ASSUMED"}
+    ports: [{id: r101, direction: out, kind: energy}]
+products:
+  - {id: TEA, title: Triethylaluminium in paraffin solution, category: product, ports: [{id: in, direction: in}]}
+  - {id: OFFGAS, title: Flashed hydrogen and ethylene, category: off_gas, ports: [{id: h2, direction: in}, {id: c2h4, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "ASSUMED 25/35 C cooling water (DESIGN.md D-006)"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "ASSUMED"}
+      min_approach: {value: 5, provenance: assumed, source: "ASSUMED"}
+    ports: [{id: v101, direction: in, kind: energy}, {id: r201, direction: in, kind: energy}]
+
+blocks:
+  - id: HYD
+    title: Hydriding reactor and flash drum
+    class: ReactingChemicals
+    ports:
+      - {id: al, direction: in}
+      - {id: h2, direction: in}
+      - {id: par, direction: in}
+      - {id: rec, direction: in}
+      - {id: alrec, direction: in}
+      - {id: effluent, direction: out}
+      - {id: offgas, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: steam, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: ETH
+    title: Ethylation reactor, flash drum, aluminium filter and recycle split
+    class: ReactingChemicals
+    ports:
+      - {id: feed, direction: in}
+      - {id: c2h4, direction: in}
+      - {id: offgas, direction: out}
+      - {id: product, direction: out}
+      - {id: rec, direction: out}
+      - {id: alrec, direction: out}
+      - {id: cw, direction: out, kind: energy}
+
+steps:
+  - id: M101
+    block: HYD
+    title: Slurry make-up (fresh and recovered aluminium, recycled TEA solution, paraffin)
+    class: Mixing
+    ports:
+      - {id: al, direction: in, delegates: al}
+      - {id: alrec, direction: in, delegates: alrec}
+      - {id: rec, direction: in, delegates: rec}
+      - {id: par, direction: in, delegates: par}
+      - {id: out, direction: out}
+  - id: K101
+    block: HYD
+    title: Hydrogen compressor
+    class: Compressing
+    ports:
+      - {id: in, direction: in, delegates: h2}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: M102
+    block: HYD
+    title: Hydriding reactor feed (slurry and hydrogen)
+    class: Mixing
+    ports:
+      - {id: slurry, direction: in}
+      - {id: h2, direction: in}
+      - {id: out, direction: out}
+  - id: R101
+    block: HYD
+    title: Hydriding reactor (a), 132 C, hydrogen partial pressure 10 MPa
+    class: ReactingChemicals
+    reactions: [HYDRID]
+    reactor: conversion
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy, delegates: steam}
+  - id: V101
+    block: HYD
+    title: Flash drum (b), excess hydrogen off at 3 MPa
+    class: Separating
+    recovery:
+      outlets: {gas: {H2: 1.0}}
+      provenance: assumed
+      source: "ASSUMED: all free hydrogen leaves in the flash; dissolved hydrogen and ethylene neglected (DESIGN.md D-005)"
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: offgas}
+      - {id: liq, direction: out, delegates: effluent}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: M201
+    block: ETH
+    title: Ethylation feed (hydride solution and ethylene)
+    class: Mixing
+    ports:
+      - {id: feed, direction: in, delegates: feed}
+      - {id: c2h4, direction: in, delegates: c2h4}
+      - {id: out, direction: out}
+  - id: R201
+    block: ETH
+    title: Ethylation reactor (c), about 85 C
+    class: ReactingChemicals
+    reactions: [ETHYL]
+    reactor: conversion
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: V201
+    block: ETH
+    title: Flash drum (d), excess ethylene off
+    class: Separating
+    recovery:
+      outlets: {gas: {C2H4: 1.0}}
+      provenance: assumed
+      source: "ASSUMED: all free ethylene leaves in the flash (DESIGN.md D-005)"
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: offgas}
+      - {id: liq, direction: out}
+  - id: F201
+    block: ETH
+    title: Aluminium filter (unreacted powder returned to the slurry)
+    class: Separating
+    recovery:
+      outlets: {solids: {AL: 1.0}}
+      provenance: assumed
+      source: "ASSUMED: all unreacted aluminium is removed by a filter and returned; the article does not say how the excess powder is handled (DESIGN.md D-004)"
+    ports:
+      - {id: in, direction: in}
+      - {id: solids, direction: out, delegates: alrec}
+      - {id: liq, direction: out}
+  - id: X201
+    block: ETH
+    title: Product split (recycle to reactor a, remainder product)
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in}
+      - {id: recycle, direction: out, delegates: rec}
+      - {id: product, direction: out, delegates: product}
+
+streams:
+  - id: S1
+    title: Fresh aluminium powder
+    from: AL.out
+    to: M101.al
+    template: process
+    state:
+      design:
+        pressure: {value: 101.3, provenance: assumed, source: "ASSUMED ambient, inert atmosphere"}
+        temperature: {value: 298.15, provenance: assumed, source: "ASSUMED"}
+        composition: {basis: mass_fraction, values: {AL: 1.0}, provenance: assumed, source: "ASSUMED; the 0.1 wt% Zr of the powder is not carried (D-003)"}
+        flow: {value: 53.1045, provenance: calculated, source: 'cheme process propagate: spec slurry-al (S4 AL mass fraction 0.07)', fingerprint: 82425e05e2a930b6}
+  - id: S2
+    title: Hydrogen feed
+    from: H2.out
+    to: K101.in
+    template: process
+    state:
+      design:
+        pressure: {value: 3000, provenance: assumed, source: "ASSUMED battery-limit pressure"}
+        temperature: {value: 298.15, provenance: assumed, source: "ASSUMED"}
+        composition: {basis: mass_fraction, values: {H2: 1.0}, provenance: assumed, source: "ASSUMED pure hydrogen"}
+        flow: {value: 7.43957, provenance: calculated, source: 'cheme process propagate: spec h2-excess (S8 H2 per S2 H2 (mole) 0.2)', fingerprint: 82425e05e2a930b6}
+  - id: S3
+    title: Paraffin make-up
+    from: PAR.out
+    to: M101.par
+    template: process
+    state:
+      design:
+        pressure: {value: 101.3, provenance: assumed, source: "ASSUMED"}
+        temperature: {value: 298.15, provenance: assumed, source: "ASSUMED"}
+        composition: {basis: mass_fraction, values: {PAR: 1.0}, provenance: assumed, source: "ASSUMED"}
+        flow: {value: 170.47, provenance: calculated, source: 'cheme process propagate: spec slurry-rate (S4 flow kg/h 1230)', fingerprint: 82425e05e2a930b6}
+  - id: S4
+    title: Slurry to the hydriding reactor
+    from: M101.out
+    to: M102.slurry
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {AL: 0.28386, H2: 0.0, C2H4: 0.0, TEA: 0.43128, DEAH: 0.0, PAR: 0.28486}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S3 S15 S12', fingerprint: a53e253c88ad7575}
+        flow: {value: 1230.0, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S3 S15 S12', fingerprint: b0988f89784426ac}
+  - id: S5
+    title: Compressed hydrogen
+    from: K101.out
+    to: M102.h2
+    template: process
+    state:
+      design:
+        pressure: {value: 10500, provenance: assumed, source: "ASSUMED: 10 MPa hydrogen partial pressure of the article plus margin"}
+        composition: {basis: mass_fraction, values: {H2: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S2', fingerprint: b982392c5e15efe0}
+        flow: {value: 7.43957, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S2', fingerprint: b982392c5e15efe0}
+  - id: S6
+    title: Hydriding reactor feed
+    from: M102.out
+    to: R101.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {AL: 0.213706, H2: 0.247142, C2H4: 0.0, TEA: 0.324693, DEAH: 0.0, PAR: 0.214459}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S4 S5', fingerprint: f73ae57a64a76af2}
+        flow: {value: 1237.44, provenance: calculated, source: 'cheme process propagate: mixer M102 from S4 S5', fingerprint: 253449b751987cd1}
+  - id: S7
+    title: Hydriding reactor effluent
+    from: R101.out
+    to: V101.in
+    template: process
+    state:
+      design:
+        pressure: {value: 10500, provenance: assumed, source: "ASSUMED, as the hydrogen"}
+        temperature: {value: 405.15, provenance: given, source: "Ullmann Aluminum Compounds, Organic, DOI 10.1002/14356007.a01_543, Sec. 2.3.1, p. 591: 132 C"}
+        flow: {value: 1237.44, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 5d61c7fa7a991ed3}
+        composition: {basis: mole_fraction, values: {AL: 0.102079, H2: 0.0616093, C2H4: 0.0, TEA: 0.0761259, DEAH: 0.492876, PAR: 0.26731}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 231ee64ede26a22e}
+  - id: S8
+    title: Excess hydrogen
+    from: V101.gas
+    to: OFFGAS.h2
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {AL: 0.0, H2: 1.0, C2H4: 0.0, TEA: 0.0, DEAH: 0.0, PAR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: 3e36b7caaee0f04a}
+        flow: {value: 1.48793, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: 3e36b7caaee0f04a}
+  - id: S10
+    title: Hydride solution
+    from: V101.liq
+    to: M201.feed
+    template: process
+    state:
+      design:
+        pressure: {value: 3000, provenance: given, source: "Ullmann Aluminum Compounds, Organic, Sec. 2.3.1, p. 591: pressure lowered to 3 MPa in the flash"}
+        flow: {value: 1235.95, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: 3e36b7caaee0f04a}
+        composition: {basis: mole_fraction, values: {AL: 0.108781, H2: 0.0, C2H4: 0.0, TEA: 0.0811239, DEAH: 0.525235, PAR: 0.28486}, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: 3e36b7caaee0f04a}
+  - id: S9
+    title: Ethylene feed
+    from: C2H4.out
+    to: M201.c2h4
+    template: process
+    state:
+      design:
+        pressure: {value: 3000, provenance: assumed, source: "ASSUMED, level of the flash drum"}
+        temperature: {value: 298.15, provenance: assumed, source: "ASSUMED"}
+        composition: {basis: mass_fraction, values: {C2H4: 1.0}, provenance: assumed, source: "ASSUMED pure ethylene"}
+        flow: {value: 174.357, provenance: calculated, source: 'cheme process propagate: spec c2h4-excess (S11 C2H4 per S9 C2H4 (mole) 0.05)', fingerprint: 82425e05e2a930b6}
+  - id: S13
+    title: Ethylation reactor feed
+    from: M201.out
+    to: R201.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {AL: 0.0700511, H2: 0.0, C2H4: 0.356036, TEA: 0.0522409, DEAH: 0.338232, PAR: 0.18344}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S10 S9', fingerprint: dffca2f40880726d}
+        flow: {value: 1410.31, provenance: calculated, source: 'cheme process propagate: mixer M201 from S10 S9', fingerprint: 7a8bae36bb6270ea}
+  - id: S14
+    title: Ethylation reactor effluent
+    from: R201.out
+    to: V201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 358.15, provenance: given, source: "Ullmann Aluminum Compounds, Organic, Sec. 2.3.1, p. 591: about 85 C or somewhat higher"}
+        flow: {value: 1410.31, provenance: calculated, source: 'cheme process propagate: reactor R201 from S13', fingerprint: 9b17477786cfa712}
+        composition: {basis: mole_fraction, values: {AL: 0.105854, H2: 0.0, C2H4: 0.0269037, TEA: 0.590045, DEAH: 0.0, PAR: 0.277197}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S13', fingerprint: 4242126b9052c782}
+  - id: S11
+    title: Excess ethylene
+    from: V201.gas
+    to: OFFGAS.c2h4
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {AL: 0.0, H2: 0.0, C2H4: 1.0, TEA: 0.0, DEAH: 0.0, PAR: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S14', fingerprint: 192ed0c0b16ed231}
+        flow: {value: 8.71888, provenance: calculated, source: 'cheme process propagate: separator V201 from S14', fingerprint: 192ed0c0b16ed231}
+  - id: S16
+    title: TEA solution (aluminium-laden)
+    from: V201.liq
+    to: F201.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {AL: 0.108781, H2: 0.0, C2H4: 0.0, TEA: 0.606358, DEAH: 0.0, PAR: 0.284861}, provenance: calculated, source: 'cheme process propagate: separator V201 from S14', fingerprint: 192ed0c0b16ed231}
+        flow: {value: 1401.59, provenance: calculated, source: 'cheme process propagate: separator V201 from S14', fingerprint: 192ed0c0b16ed231}
+  - id: S15
+    title: Recovered aluminium powder
+    from: F201.solids
+    to: M101.alrec
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {AL: 1.0, H2: 0.0, C2H4: 0.0, TEA: 0.0, DEAH: 0.0, PAR: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle F201 from S16 (tear, broyden)', fingerprint: 534c6695f6e69782}
+        flow: {value: 32.9955, provenance: calculated, source: 'cheme process propagate: recycle F201 from S16 (tear, broyden)', fingerprint: 534c6695f6e69782}
+  - id: S17
+    title: TEA solution (filtered)
+    from: F201.liq
+    to: X201.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {AL: 0.0, H2: 0.0, C2H4: 0.0, TEA: 0.680369, DEAH: 0.0, PAR: 0.319631}, provenance: calculated, source: 'cheme process propagate: separator F201 from S16', fingerprint: d136df6d03675c96}
+        flow: {value: 1368.59, provenance: calculated, source: 'cheme process propagate: separator F201 from S16', fingerprint: d136df6d03675c96}
+  - id: S12
+    title: Recycled TEA solution
+    from: X201.recycle
+    to: M101.rec
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {AL: 0.0, H2: 0.0, C2H4: 0.0, TEA: 0.68037, DEAH: 0.0, PAR: 0.31963}, provenance: calculated, source: 'cheme process propagate: recycle X201 from S17 (tear, broyden)', fingerprint: 534c6695f6e69782}
+        flow: {value: 973.43, provenance: calculated, source: 'cheme process propagate: recycle X201 from S17 (tear, broyden)', fingerprint: 534c6695f6e69782}
+  - id: S18
+    title: TEA product solution
+    from: X201.product
+    to: TEA.in
+    template: process
+    state:
+      design:
+        composition: {basis: mole_fraction, values: {AL: 0.0, H2: 0.0, C2H4: 0.0, TEA: 0.680369, DEAH: 0.0, PAR: 0.319631}, provenance: calculated, source: 'cheme process propagate: splitter X201 from S17', fingerprint: 6a035ae0a677699a}
+        flow: {value: 395.164, provenance: calculated, source: 'cheme process propagate: splitter X201 from S17 S12', fingerprint: 16084292476b0ad3}
+  - id: Q1
+    title: K-101 hydrogen compressor power
+    kind: energy
+    from: POWER.k101
+    to: K101.power
+  - id: Q2
+    title: R-101 heating
+    kind: energy
+    from: STEAM.r101
+    to: R101.heat
+  - id: Q3
+    title: V-101 cooling before the flash
+    kind: energy
+    from: V101.cw
+    to: CW.v101
+  - id: Q4
+    title: R-201 cooling
+    kind: energy
+    from: R201.cw
+    to: CW.r201
+layout: {bfd: {}, pfd: {}}

@@ -1,0 +1,24 @@
+# Reactions of the two-step TEA process (DESIGN.md D-004). Conversion model only: no rate law and
+# no heats (the article gives none). Side reactions (ethylene hydrogenation to ethane, chain growth
+# to butyl groups) are named in the article as to be minimised, without amounts: not modelled.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: HYDRID
+    title: Hydriding of triethylaluminium with aluminium and hydrogen
+    equation: 4 Al(C2H5)3 + 2 Al + 3 H2 -> 6 (C2H5)2AlH
+    stoichiometry: {TEA: -4, AL: -2, H2: -3, DEAH: 6}
+    phase: liquid
+    reversible: false
+    conversion: {key: TEA, value: 0.8119, provenance: assumed, source: "ASSUMED reading of the article's 83 wt% diethylaluminium hydride in the reactor effluent as 83 wt% of the aluminium alkyls (DEAH + TEA) at the example slurry (Ullmann's Encyclopedia, Aluminum Compounds, Organic, DOI 10.1002/14356007.a01_543, Sec. 2.3.1, p. 591); conversion solved from that ratio (DESIGN.md D-004)"}
+    sources:
+      - "Ullmann's Encyclopedia of Industrial Chemistry, Aluminum Compounds, Organic, DOI 10.1002/14356007.a01_543, Sec. 2.3.1, p. 590-591 (Eq. 4; 132 C, hydrogen partial pressure 10 MPa)"
+  - id: ETHYL
+    title: Ethylation of the hydride
+    equation: (C2H5)2AlH + C2H4 -> Al(C2H5)3
+    stoichiometry: {DEAH: -1, C2H4: -1, TEA: 1}
+    phase: liquid
+    reversible: false
+    conversion: {key: DEAH, value: 1.0, provenance: given, source: "Ullmann's Encyclopedia, Aluminum Compounds, Organic, DOI 10.1002/14356007.a01_543, Sec. 2.3.1, p. 591: ethylene added to react completely with the Al-H bonds (85 C)"}
+    sources:
+      - "Ullmann's Encyclopedia, Aluminum Compounds, Organic, DOI 10.1002/14356007.a01_543, Sec. 2.3.1, p. 590-591 (Eq. 5)"
