@@ -724,12 +724,46 @@ those twenty stubs are pinned; every run between them is generated, so what was 
 was proposed stay apart. With the file in place the model routes **486 of 486 segments**, and the
 `vents` rule OI-6 asked for could finally be written, because it needs lines to act on.
 
-What this does not establish: the clashes. 88 pipe-to-pipe, 28 pipe-to-equipment and 42
-pipe-to-steel clashes, 105 headroom findings and 88 free spans remain, and they are accepted in
+What this does not establish: the clashes. 89 pipe-to-pipe, 29 pipe-to-equipment and 42
+pipe-to-steel clashes, 108 headroom findings and 88 free spans remain, and they are accepted in
 `checks/checks.yaml` as a first routing pass rather than resolved. Each is a deterministic
 router's first guess at 0.1 m spacing with no stress, no support design and no pipe-way
 discipline; resolving them is detail engineering and needs a model of the supports, which this
 study does not have (OI-31).
+
+### D-058 The HAZOP: what it is, and what an agent may not write in one
+
+The study `safety/hazop/H-01` works through all ten sheets in 22 nodes, in the order the plant
+runs: medium make-up and continuous sterilisation, air compression and the sterile filters, the
+seed train, the fermenter in normal fed-batch and again under sterilisation, the charge headers,
+the off-gas path, the harvest vessel, the drum filters, acidification, extraction, evaporation,
+crystallisation, the filter-dryer, the two recovery columns, the CIP skid, the ammonia bullet and
+the two tank farms. It is drafted from the plant **as drawn**: 91 scenarios, each with the tags
+the sheets carry, and the node spine is the one D-031 asked for before any sheet existed.
+
+Three things in it are deliberate and a reviewer should check them first.
+
+- **Nothing is rated.** No scenario carries a severity, a likelihood or a band. The repository's
+  risk matrix is the example `cheme init` writes (`example: true`), no team has sat, and a risk
+  rating is a company's criteria applied by the people who carry the risk. Writing bands from an
+  example matrix would make the study look assessed when it is not, so the study's state is
+  `draft` and 91 scenarios are reported unrated. The team rates them.
+- **A safeguard is only what a sheet draws.** The register holds 45 of them, and the plant's
+  whole protection is: 24 control loops, **two** alarms (LSH-2005 and LSH-8106), four entries
+  covering its check valves, four indications that are read and not acted on, two procedures,
+  eight mechanical arrangements (spare filters, breathers, jackets, separations) and **one**
+  relief device, PSV-2028 on the air discharge. Everything a
+  competent team would expect and that is not on a sheet — a trip, an overfill protection, a
+  relief device, an integrity test — is written as an **action**, never as a safeguard. There are
+  67 of them, and that asymmetry is the study's main result.
+- **`control/cause-effect.yaml` is empty, so the plant as drawn has no interlock anywhere.** Not
+  one scenario can credit a trip, because none exists to credit. This is recorded in the study's
+  assessment basis and carried by action A1: the safeguarding philosophy and the cause-and-effect
+  have to be written before the study can be assessed at all, and before any SIL screening has
+  something to work on.
+
+Everything in the file is `status: proposed`, which is what an agent may write. The team accepts,
+changes or deletes each entry; this design does not pretend the HAZOP has been held.
 
 ---
 
