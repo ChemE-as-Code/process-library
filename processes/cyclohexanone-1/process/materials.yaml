@@ -15,7 +15,9 @@
 #   estimates from thermo 0.6.1, ASSUMED. It is 0.1 % of the phenol converted, so its heat is
 #   negligible in R101's duty.
 # - normal boiling and melting points: thermo 0.6.1 / chemicals 1.5.2 as packaged (CRC and
-#   the HEOS reference equations); CHCH's from Joback, ASSUMED.
+#   the HEOS reference equations); CHCH's boiling point (537.15 K) and melting point (241.15 K)
+#   are the tabulated values of CRC / CAS Common Chemistry / Yaws as packaged for CAS 90-42-6
+#   (DESIGN.md D-014; the Joback estimates, 581.1 K and 308.0 K, were replaced).
 # - The heats of reaction these data give at 298.15 K (gas): phenol + 2 H2 -> cyclohexanone
 #   -226.1 + 96.4 = -129.7 kJ/mol; phenol + 3 H2 -> cyclohexanol -189.8 kJ/mol; cyclohexanol ->
 #   cyclohexanone + H2 +60.1 kJ/mol. R101's and R301's duties, which `cheme process propagate`
@@ -81,7 +83,7 @@ components:
       Pc: 2740.0
       omega: 0.315
       provenance: assumed
-      source: "chemicals 1.5.2 as packaged for CAS 90-42-6 (an estimate, method not traced; its normal boiling point there is 537.15 K, not this entry's Joback 581.1 K), registered only for the DWSIM cross-check (D-012); ASSUMED"
+      source: "chemicals 1.5.2 for CAS 90-42-6: Tc 787.0 K is tabulated (IUPAC, CRC, NIST WebBook and Yaws all give it; Joback would be 828 K); Pc 2740 kPa and omega 0.315 come from Yaws' handbook only (Joback's Pc 2699 kPa, Wilson-Jasperson 2747 kPa, agree within 1.5 %); registered only for the DWSIM cross-check (D-012); ASSUMED, a single-source tabulation of an uncommon compound, not verified against a measurement"
     vapour_pressure:
       a: 4.01923
       b: 1857.688
@@ -89,13 +91,13 @@ components:
       form: log10
       pressure_unit: bar
       temperature_unit: K
-      temperature_range: [380, 581]
+      temperature_range: [380, 537]
       provenance: assumed
-      source: "three-constant Antoine fitted by us (maximum 0.25 % in P) to chemicals 1.5.2's Ambrose-Walton correlation from the critical constants above, 380-581 K; an ASSUMED fit of an estimate, not data (D-012)"
+      source: "three-constant Antoine fitted by us (maximum 0.25 % in P over 380-537 K) to chemicals 1.5.2's Ambrose-Walton correlation from the critical constants above; it gives 1.0135 bar at 537 K, the tabulated normal boiling point below; an ASSUMED fit of an estimate, not data (D-012)"
     molar_mass: 180.291
-    normal_boiling_point: 581.1
-    melting_point: 308.0
-    ideal_gas: {dHf_298: -320070.0, S_298: 483.7, cp_R: [-12.364, 0.146696, -6.57890e-05, 4.5463e-09], temperature_range: [298, 700], provenance: assumed, source: "thermo 0.6.1 Joback group contribution (estimate): dHf_298 -320.07 kJ/mol; S_298 = S(elements) 1478.3 + (dHf - dGf -23.53 kJ/mol)/298.15 K; cp_R a cubic fitted by us to Joback's ideal-gas heat capacity over 298-700 K; normal boiling and melting points Joback; ASSUMED"}
+    normal_boiling_point: 537.15
+    melting_point: 241.15
+    ideal_gas: {dHf_298: -320070.0, S_298: 483.7, cp_R: [-12.364, 0.146696, -6.57890e-05, 4.5463e-09], temperature_range: [298, 700], provenance: assumed, source: "thermo 0.6.1 Joback group contribution (estimate): dHf_298 -320.07 kJ/mol; S_298 = S(elements) 1478.3 + (dHf - dGf -23.53 kJ/mol)/298.15 K; cp_R a cubic fitted by us to Joback's ideal-gas heat capacity over 298-700 K; ASSUMED. Normal boiling point 537.15 K and melting point 241.15 K: CRC (organic constants), CAS Common Chemistry and, for the boiling point, Yaws, as packaged by chemicals 1.5.2 (Joback's 581.1 K and 308.0 K were replaced, D-014)"}
 templates:
   - id: process
     title: Hydrogenation gas, crude and column streams (phenol, hydrogen, nitrogen, water, cyclohexanone, cyclohexanol, heavies)

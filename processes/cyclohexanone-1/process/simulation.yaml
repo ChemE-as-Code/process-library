@@ -39,8 +39,11 @@ method_selection:
     (phenol with cyclohexanone, which forms a maximum-boiling azeotrope the design ASSUMES, D-006)
     are not represented with a trustworthy parameter; (2) DWSIM's flash is VLE only, so the water
     / organic liquid-liquid split of the lights column's decanter cannot be predicted (C-201 is
-    excluded); (3) the effective relative volatility of cyclohexanone to cyclohexanol in this
-    package is far below the vapour-pressure ratio of thermo's correlations (D-012). Accepted for
+    excluded); (3) the shortcut columns' effective volatilities are far below the vapour-pressure ratios of
+    the same compounds: cyclohexanone to cyclohexanol 1.12 against 1.74 to 1.94 at 370 to 390 K
+    from Peng-Robinson vapour pressures (thermo's own measured correlations give 1.54 to 1.86),
+    and phenol to the high boilers 1.6 against 7.6 to 8.0; this is a tool result the package's
+    own constants do not explain, not a property-data difference (D-013). Accepted for
     a concept-level cross-check as mtbe-1 and cumene-1 do; to be confirmed by the reviewer.
 # Left out of the DWSIM model, with the reason (D-012):
 # - C201: the lights column's overhead is a decanted aqueous phase beside an organic reflux, a
@@ -51,15 +54,20 @@ method_selection:
 #   takes one reboiler-type stream (cheme.process-sim-unmapped). Splitting the duty is a
 #   flowsheet change this cross-check does not make. S18 to S19 and S20 stay propagate's
 #   values, so C203 is fed the design's S20. A side probe on a copy of the folder with Q1 and P3
-#   detached is recorded in D-012; it is NOT part of this model.
-# - V101 and R101: V101 (phenol evaporator and superheater) has two material inlets (liquid and
-#   hydrogen) and a heater takes one; R101 has two energy streams (Q1 to C-202, Q2 to V101) and
-#   a conversion reactor takes one. S09 and S10 stay propagate's values (the reactor's duty is
+#   detached was run; its result (a 16.4 MW reboiler) is WITHDRAWN as a sizing basis, an
+#   unexplained tool result that contradicts the package's own vapour pressures (D-013); it is
+#   NOT part of this model.
+# - V101 and R101: V101 (phenol evaporator and superheater, class Mixing, a mixer that takes
+#   several inlets) is excluded as a judgement: core maps a mixer without an energy stream
+#   (`mixer` is not in its ENERGY_UNITS), so the duty Q2 (2.87 MW) would be ignored with an info
+#   (sim-energy-ignored) and V101's outlet would be the adiabatic mix, not the design's 423 K;
+#   R101 has two energy streams (Q1 to C-202, Q2 to V101) and a conversion reactor takes one
+#   (a hard refusal, "more than one reactor energy stream"). S09 and S10 stay propagate's values (the reactor's duty is
 #   core's conversion-step duty, already on the elements basis). So the hydrogen loop is open at
 #   the reactor and DWSIM computes it once through from S10 to the recycle S06.
 exclude: [C201, C202, V101, R101]
 specs:
-  # ---- HYD (D-005): S10 (350 kPa(a), 443.15 K, propagate) cooled to D-101's 313.15 K
+  # ---- HYD (D-005): S10 (350 kPa(a), 443.15 K, propagate) cooled to drum D101's 313.15 K
   E102:
     outlet_temperature: {value: 313.15, provenance: assumed, source: "D-005: cooling water 298 K plus approach"}
     pressure_drop: {value: 20, unit: kPa, provenance: assumed, source: "flowsheet S10 350 to S11 330 kPa(a), D-005"}
@@ -91,7 +99,12 @@ specs:
     light_key_in_bottoms: 0.761511    # propagate's S23: x(PHEN) in the residue (the 2 % phenol loss of D-006)
     # NUMERICAL FLOOR, disclosed (D-012): the design's CHCH in the distillate S03 is exactly 0
     # and a key spec must be above 0; 1e-6 is used. DWSIM's minimum reflux for 1e-6, 1e-4 and
-    # 1e-3 is 1.669, 1.659 and 1.567; 1e-2 does not solve.
+    # 1e-3 is 1.669, 1.659 and 1.567 (1.362 at 3e-3, 1.158 at 5e-3); 1e-2 does not solve. A
+    # minimum reflux that falls steadily with an arbitrary trace spec on a 0.1 % by-product is
+    # itself a sign of an artefact. On a binary phenol/CHCH feed (a scratch run, not committed)
+    # DWSIM still reports 3.25 where Underwood on the package's own vapour pressures (alpha 7.6
+    # to 8.0 at kij 0) gives 0.13: the difference is in DWSIM's shortcut column, not in the data
+    # (DESIGN.md D-013).
     heavy_key_in_distillate: 0.000001
     # NOT THE DESIGN'S REFLUX. The design's reflux ratio 1 (D-009, scripts/balance.py
     # REFLUX['C204']) is BELOW the minimum DWSIM reports, 1.669, and the column does not solve

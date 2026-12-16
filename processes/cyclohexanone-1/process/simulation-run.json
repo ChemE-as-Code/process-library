@@ -4,7 +4,7 @@
   "cases": {
     "design": {
       "case": "design",
-      "run_at": "2026-12-16T18:34:02Z",
+      "run_at": "2026-12-16T19:24:34Z",
       "tool": "cheme-as-code 1.17.0",
       "simulator": {
         "name": "dwsim",
@@ -12,19 +12,19 @@
         "method": "Peng-Robinson (PR)"
       },
       "property_package": "Peng-Robinson (PR)",
-      "model_fingerprint": "a4b4bcae440fba44",
+      "model_fingerprint": "410fb33f4f31fb9c",
       "inputs": {
-        "commit": "97944acbba4bf11583f226bc87dd130126140df2",
+        "commit": "0df0f2b7c3f6faa816bb20e7dac56a346c9100b5",
         "dirty": [
           "process/flowsheet.yaml",
           "process/materials.yaml",
           "process/simulation.yaml"
         ],
         "fingerprints": {
-          "process/flowsheet.yaml": "sha256:b77cdb4f401cc157c1dc4d1a1b0e0f8a1d9df1e8fadefbbd5544a866ffb1f9e3",
-          "process/materials.yaml": "sha256:8d7f5dc30aee8c2a2205ed65d1153ee274edd73a9456244dde03368c28b0b5e3",
+          "process/flowsheet.yaml": "sha256:612105572314972834340bc71f205fc380900fefc2ec0806d06646d3f572f789",
+          "process/materials.yaml": "sha256:b671b171c0cf097d5f7558da53128e1ce3b472cee08c5d66496216a9ea15b9e5",
           "process/reactions.yaml": "sha256:0f7c559dbad4cedc6431871d9846b4d003ce36bc6c430c4d913f4d4c0794b7a5",
-          "process/simulation.yaml": "sha256:8a631a21213c721f08f744a8c492eae58919ca1cd844839020b34a2f98d73818"
+          "process/simulation.yaml": "sha256:dd483aaf9ce03d5f72b0d91bcdb4d4d0dff0ace23df5695f9489d3a7643400d3"
         }
       },
       "converged": true,
@@ -1073,7 +1073,7 @@
           "line": 26,
           "level": "info",
           "rule": "cheme.process-sim-method-substituted",
-          "message": "property package 'Peng-Robinson (PR)' is neither recommended nor the table's substitute for a recommended model; accepted: The selection (Carlson tree) for a polar mixture at 5 bar(a) without known interaction parameters and with a liquid-liquid split recommends UNIFAC for liquid-liquid systems (UNIFAC-LL), which this route does not run (methods.yml: no executable substitute, and the route's NRTL/UNIQUAC need DWSIM's own binary parameters). With the parameters assumed available, the tree recommends NRTL or UNIQUAC with an ideal-gas vapour, which the route runs; that was tried first and refused, because the heavy by-product CHCH (2-cyclohexylcyclohexanone, 0.1 % of the phenol) is not in DWSIM's database and a user-defined compound is registered only for the cubic equations of state (Peng-Robinson, PR78, SRK), never for NRTL or UNIQUAC. CHCH is not deleted or replaced by a look-alike: the model uses Peng-Robinson with CHCH registered from its constants (process/materials.yaml, ASSUMED estimates). Known weak spots of the substitute, all of which show up in the differences of D-012: (1) kij of every pair is DWSIM's default, the hydrogen-bonded pairs (phenol with cyclohexanone, which forms a maximum-boiling azeotrope the design ASSUMES, D-006) are not represented with a trustworthy parameter; (2) DWSIM's flash is VLE only, so the water / organic liquid-liquid split of the lights column's decanter cannot be predicted (C-201 is excluded); (3) the effective relative volatility of cyclohexanone to cyclohexanol in this package is far below the vapour-pressure ratio of thermo's correlations (D-012). Accepted for a concept-level cross-check as mtbe-1 and cumene-1 do; to be confirmed by the reviewer.",
+          "message": "property package 'Peng-Robinson (PR)' is neither recommended nor the table's substitute for a recommended model; accepted: The selection (Carlson tree) for a polar mixture at 5 bar(a) without known interaction parameters and with a liquid-liquid split recommends UNIFAC for liquid-liquid systems (UNIFAC-LL), which this route does not run (methods.yml: no executable substitute, and the route's NRTL/UNIQUAC need DWSIM's own binary parameters). With the parameters assumed available, the tree recommends NRTL or UNIQUAC with an ideal-gas vapour, which the route runs; that was tried first and refused, because the heavy by-product CHCH (2-cyclohexylcyclohexanone, 0.1 % of the phenol) is not in DWSIM's database and a user-defined compound is registered only for the cubic equations of state (Peng-Robinson, PR78, SRK), never for NRTL or UNIQUAC. CHCH is not deleted or replaced by a look-alike: the model uses Peng-Robinson with CHCH registered from its constants (process/materials.yaml, ASSUMED estimates). Known weak spots of the substitute, all of which show up in the differences of D-012: (1) kij of every pair is DWSIM's default, the hydrogen-bonded pairs (phenol with cyclohexanone, which forms a maximum-boiling azeotrope the design ASSUMES, D-006) are not represented with a trustworthy parameter; (2) DWSIM's flash is VLE only, so the water / organic liquid-liquid split of the lights column's decanter cannot be predicted (C-201 is excluded); (3) the shortcut columns' effective volatilities are far below the vapour-pressure ratios of the same compounds: cyclohexanone to cyclohexanol 1.12 against 1.74 to 1.94 at 370 to 390 K from Peng-Robinson vapour pressures (thermo's own measured correlations give 1.54 to 1.86), and phenol to the high boilers 1.6 against 7.6 to 8.0; this is a tool result the package's own constants do not explain, not a property-data difference (D-013). Accepted for a concept-level cross-check as mtbe-1 and cumene-1 do; to be confirmed by the reviewer.",
           "ids": [
             "Peng-Robinson (PR)"
           ],
@@ -1082,7 +1082,7 @@
         },
         {
           "file": "process/simulation.yaml",
-          "line": 73,
+          "line": 81,
           "level": "info",
           "rule": "cheme.process-sim-default",
           "message": "K101 (compressor): outlet pressure from its outlet stream S06 (400, assumed)",
@@ -1095,7 +1095,7 @@
         },
         {
           "file": "process/simulation.yaml",
-          "line": 108,
+          "line": 121,
           "level": "info",
           "rule": "cheme.process-sim-default",
           "message": "E301 (heater): pressure_drop not given, 0 used",
@@ -1131,7 +1131,7 @@
         },
         {
           "file": "process/simulation.yaml",
-          "line": 110,
+          "line": 123,
           "level": "info",
           "rule": "cheme.process-sim-default",
           "message": "E302 (heater): pressure_drop not given, 0 used",
@@ -1143,7 +1143,7 @@
         },
         {
           "file": "process/simulation.yaml",
-          "line": 116,
+          "line": 129,
           "level": "info",
           "rule": "cheme.process-sim-default",
           "message": "K301 (compressor): outlet pressure from its outlet stream S07 (400, assumed)",
@@ -1156,10 +1156,10 @@
         },
         {
           "file": "process/materials.yaml",
-          "line": 78,
+          "line": 80,
           "level": "info",
           "rule": "cheme.process-sim-user-compound",
-          "message": "compound CHCH is registered in DWSIM as a user-defined compound: molar mass 180.291 kg/kmol (process/materials.yaml: molar_mass); normal boiling point 581.1 K (process/materials.yaml: normal_boiling_point); critical temperature 787 K (process/materials.yaml: critical (assumed, chemicals 1.5.2 as packaged for CAS 90-42-6 (an estimate, method not traced; its normal boiling point there is 537.15 K, not this entry's Joback 581.1 K), registered only for the DWSIM cross-check (D-012); ASSUMED)); critical pressure 2.74e+06 Pa (process/materials.yaml: critical (assumed, chemicals 1.5.2 as packaged for CAS 90-42-6 (an estimate, method not traced; its normal boiling point there is 537.15 K, not this entry's Joback 581.1 K), registered only for the DWSIM cross-check (D-012); ASSUMED)); acentric factor 0.315 1 (process/materials.yaml: critical (assumed, chemicals 1.5.2 as packaged for CAS 90-42-6 (an estimate, method not traced; its normal boiling point there is 537.15 K, not this entry's Joback 581.1 K), registered only for the DWSIM cross-check (D-012); ASSUMED)); ideal gas cp polynomial (process/materials.yaml: ideal_gas (assumed, thermo 0.6.1 Joback group contribution (estimate): dHf_298 -320.07 kJ/mol; S_298 = S(elements) 1478.3 + (dHf - dGf -23.53 kJ/mol)/298.15 K; cp_R a cubic fitted by us to Joback's ideal-gas heat capacity over 298-700 K; normal boiling and melting points Joback; ASSUMED)); vapour pressure antoine (process/materials.yaml: vapour_pressure (assumed, three-constant Antoine fitted by us (maximum 0.25 % in P) to chemicals 1.5.2's Ambrose-Walton correlation from the critical constants above, 380-581 K; an ASSUMED fit of an estimate, not data (D-012)))",
+          "message": "compound CHCH is registered in DWSIM as a user-defined compound: molar mass 180.291 kg/kmol (process/materials.yaml: molar_mass); normal boiling point 537.15 K (process/materials.yaml: normal_boiling_point); critical temperature 787 K (process/materials.yaml: critical (assumed, chemicals 1.5.2 for CAS 90-42-6: Tc 787.0 K is tabulated (IUPAC, CRC, NIST WebBook and Yaws all give it; Joback would be 828 K); Pc 2740 kPa and omega 0.315 come from Yaws' handbook only (Joback's Pc 2699 kPa, Wilson-Jasperson 2747 kPa, agree within 1.5 %); registered only for the DWSIM cross-check (D-012); ASSUMED, a single-source tabulation of an uncommon compound, not verified against a measurement)); critical pressure 2.74e+06 Pa (process/materials.yaml: critical (assumed, chemicals 1.5.2 for CAS 90-42-6: Tc 787.0 K is tabulated (IUPAC, CRC, NIST WebBook and Yaws all give it; Joback would be 828 K); Pc 2740 kPa and omega 0.315 come from Yaws' handbook only (Joback's Pc 2699 kPa, Wilson-Jasperson 2747 kPa, agree within 1.5 %); registered only for the DWSIM cross-check (D-012); ASSUMED, a single-source tabulation of an uncommon compound, not verified against a measurement)); acentric factor 0.315 1 (process/materials.yaml: critical (assumed, chemicals 1.5.2 for CAS 90-42-6: Tc 787.0 K is tabulated (IUPAC, CRC, NIST WebBook and Yaws all give it; Joback would be 828 K); Pc 2740 kPa and omega 0.315 come from Yaws' handbook only (Joback's Pc 2699 kPa, Wilson-Jasperson 2747 kPa, agree within 1.5 %); registered only for the DWSIM cross-check (D-012); ASSUMED, a single-source tabulation of an uncommon compound, not verified against a measurement)); ideal gas cp polynomial (process/materials.yaml: ideal_gas (assumed, thermo 0.6.1 Joback group contribution (estimate): dHf_298 -320.07 kJ/mol; S_298 = S(elements) 1478.3 + (dHf - dGf -23.53 kJ/mol)/298.15 K; cp_R a cubic fitted by us to Joback's ideal-gas heat capacity over 298-700 K; ASSUMED. Normal boiling point 537.15 K and melting point 241.15 K: CRC (organic constants), CAS Common Chemistry and, for the boiling point, Yaws, as packaged by chemicals 1.5.2 (Joback's 581.1 K and 308.0 K were replaced, D-014))); vapour pressure antoine (process/materials.yaml: vapour_pressure (assumed, three-constant Antoine fitted by us (maximum 0.25 % in P over 380-537 K) to chemicals 1.5.2's Ambrose-Walton correlation from the critical constants above; it gives 1.0135 bar at 537 K, the tabulated normal boiling point below; an ASSUMED fit of an estimate, not data (D-012)))",
           "ids": [
             "CHCH"
           ],
@@ -2231,7 +2231,7 @@
             },
             "CHCH": {
               "dHf_298_kJ_kmol": -320070.0,
-              "source": "declared in process/materials.yaml (assumed; thermo 0.6.1 Joback group contribution (estimate): dHf_298 -320.07 kJ/mol; S_298 = S(elements) 1478.3 + (dHf - dGf -23.53 kJ/mol)/298.15 K; cp_R a cubic fitted by us to Joback's ideal-gas heat capacity over 298-700 K; normal boiling and melting points Joback; ASSUMED)",
+              "source": "declared in process/materials.yaml (assumed; thermo 0.6.1 Joback group contribution (estimate): dHf_298 -320.07 kJ/mol; S_298 = S(elements) 1478.3 + (dHf - dGf -23.53 kJ/mol)/298.15 K; cp_R a cubic fitted by us to Joback's ideal-gas heat capacity over 298-700 K; ASSUMED. Normal boiling point 537.15 K and melting point 241.15 K: CRC (organic constants), CAS Common Chemistry and, for the boiling point, Yaws, as packaged by chemicals 1.5.2 (Joback's 581.1 K and 308.0 K were replaced, D-014))",
               "origin": "declared",
               "molar_mass": 180.291,
               "simulator_dHf_298_kJ_kmol": 0.0,
@@ -2385,24 +2385,24 @@
               "source": "process/materials.yaml: molar_mass"
             },
             "normal_boiling_point": {
-              "value": 581.1,
+              "value": 537.15,
               "unit": "K",
               "source": "process/materials.yaml: normal_boiling_point"
             },
             "critical_temperature": {
               "value": 787.0,
               "unit": "K",
-              "source": "process/materials.yaml: critical (assumed, chemicals 1.5.2 as packaged for CAS 90-42-6 (an estimate, method not traced; its normal boiling point there is 537.15 K, not this entry's Joback 581.1 K), registered only for the DWSIM cross-check (D-012); ASSUMED)"
+              "source": "process/materials.yaml: critical (assumed, chemicals 1.5.2 for CAS 90-42-6: Tc 787.0 K is tabulated (IUPAC, CRC, NIST WebBook and Yaws all give it; Joback would be 828 K); Pc 2740 kPa and omega 0.315 come from Yaws' handbook only (Joback's Pc 2699 kPa, Wilson-Jasperson 2747 kPa, agree within 1.5 %); registered only for the DWSIM cross-check (D-012); ASSUMED, a single-source tabulation of an uncommon compound, not verified against a measurement)"
             },
             "critical_pressure": {
               "value": 2740000.0,
               "unit": "Pa",
-              "source": "process/materials.yaml: critical (assumed, chemicals 1.5.2 as packaged for CAS 90-42-6 (an estimate, method not traced; its normal boiling point there is 537.15 K, not this entry's Joback 581.1 K), registered only for the DWSIM cross-check (D-012); ASSUMED)"
+              "source": "process/materials.yaml: critical (assumed, chemicals 1.5.2 for CAS 90-42-6: Tc 787.0 K is tabulated (IUPAC, CRC, NIST WebBook and Yaws all give it; Joback would be 828 K); Pc 2740 kPa and omega 0.315 come from Yaws' handbook only (Joback's Pc 2699 kPa, Wilson-Jasperson 2747 kPa, agree within 1.5 %); registered only for the DWSIM cross-check (D-012); ASSUMED, a single-source tabulation of an uncommon compound, not verified against a measurement)"
             },
             "acentric_factor": {
               "value": 0.315,
               "unit": "1",
-              "source": "process/materials.yaml: critical (assumed, chemicals 1.5.2 as packaged for CAS 90-42-6 (an estimate, method not traced; its normal boiling point there is 537.15 K, not this entry's Joback 581.1 K), registered only for the DWSIM cross-check (D-012); ASSUMED)"
+              "source": "process/materials.yaml: critical (assumed, chemicals 1.5.2 for CAS 90-42-6: Tc 787.0 K is tabulated (IUPAC, CRC, NIST WebBook and Yaws all give it; Joback would be 828 K); Pc 2740 kPa and omega 0.315 come from Yaws' handbook only (Joback's Pc 2699 kPa, Wilson-Jasperson 2747 kPa, agree within 1.5 %); registered only for the DWSIM cross-check (D-012); ASSUMED, a single-source tabulation of an uncommon compound, not verified against a measurement)"
             },
             "ideal_gas_cp": {
               "equation": "polynomial",
@@ -2418,7 +2418,7 @@
                 298.0,
                 700.0
               ],
-              "source": "process/materials.yaml: ideal_gas (assumed, thermo 0.6.1 Joback group contribution (estimate): dHf_298 -320.07 kJ/mol; S_298 = S(elements) 1478.3 + (dHf - dGf -23.53 kJ/mol)/298.15 K; cp_R a cubic fitted by us to Joback's ideal-gas heat capacity over 298-700 K; normal boiling and melting points Joback; ASSUMED)"
+              "source": "process/materials.yaml: ideal_gas (assumed, thermo 0.6.1 Joback group contribution (estimate): dHf_298 -320.07 kJ/mol; S_298 = S(elements) 1478.3 + (dHf - dGf -23.53 kJ/mol)/298.15 K; cp_R a cubic fitted by us to Joback's ideal-gas heat capacity over 298-700 K; ASSUMED. Normal boiling point 537.15 K and melting point 241.15 K: CRC (organic constants), CAS Common Chemistry and, for the boiling point, Yaws, as packaged by chemicals 1.5.2 (Joback's 581.1 K and 308.0 K were replaced, D-014))"
             },
             "vapour_pressure": {
               "equation": "antoine",
@@ -2432,9 +2432,9 @@
               "unit": "Pa",
               "range": [
                 380.0,
-                581.0
+                537.0
               ],
-              "source": "process/materials.yaml: vapour_pressure (assumed, three-constant Antoine fitted by us (maximum 0.25 % in P) to chemicals 1.5.2's Ambrose-Walton correlation from the critical constants above, 380-581 K; an ASSUMED fit of an estimate, not data (D-012))"
+              "source": "process/materials.yaml: vapour_pressure (assumed, three-constant Antoine fitted by us (maximum 0.25 % in P over 380-537 K) to chemicals 1.5.2's Ambrose-Walton correlation from the critical constants above; it gives 1.0135 bar at 537 K, the tabulated normal boiling point below; an ASSUMED fit of an estimate, not data (D-012))"
             }
           }
         }
