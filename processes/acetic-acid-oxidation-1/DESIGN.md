@@ -90,10 +90,15 @@ columns); this entry is the air oxidation of acetaldehyde (Mn/Cu acetate, aldehy
 methyl acetate columns, azeotropic finishing). They share only the product and part of the
 acid/water refining logic; feeds, reactor, catalyst, by-products and utilities differ, and
 `coverage.yaml` already names acetic acid as a product with carbonylation as the covered route.
-Issue #1414 asks explicitly to keep the air-oxidation routes apart from carbonylation. The entry is
+The reason is issue ChemE-as-Code/process-library#1414, which asks explicitly to keep the air-oxidation routes apart from carbonylation (the library's acetic-acid-1). The entry is
 registered in `coverage.yaml` under the `acetic-acid` product as a second route (tier 2, with the note
 that the butane/naphtha oxidation of the same issue stays open). It should not be merged into
 acetic-acid-1 and it is not a duplicate.
+
+Single-source caveat: the route, the conditions and the yield statement come from one encyclopedia
+article (Ullmann's, Acetic Acid, DOI 10.1002/14356007.a01_045.pub3, Sec. 4.3) and no independent open
+source was found (I-06). Every flow, conversion and split is ASSUMED around it. This entry is weaker than
+its siblings that cite patents or open papers.
 
 ## D-010 Simulator: cheme process propagate, no DWSIM (2026-12-16)
 Decision: the entry stays on `cheme process propagate` (specified conversions and splits, two

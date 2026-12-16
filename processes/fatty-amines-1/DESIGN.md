@@ -100,15 +100,8 @@ Joback ideal-gas heat capacity (estimated) and formation data from chemicals/the
 two-constant vapour-pressure fit (max 3.3 %) to the Landolt-Boernstein Antoine set of thermo.
 Didodecylamine: no vapour-pressure data in the open sets; an Ambrose-Walton two-constant fit is an
 ESTIMATE (ASSUMED) and so is its normal boiling point (673.7 K).
-Flowsheet changes the simulation required: reactions PRIM and SEC are `phase: mixed`; a flash drum
-V-202 at 50 kPa(a) after the let-down valve with the flash gas (31 kg/h, 96 wt% ammonia) to a new
-off-gas product FG (the 30 bar liquid carries 9 mol% ammonia; DWSIM's column bubble point fails on a
-distillate with that much ammonia, and a real plant would degas first).
-Column: shortcut column, keys dodecylamine/didodecylamine, 1 mol% primary amine in the bottoms and
-0.01 mol% secondary amine in the distillate (both ASSUMED), reflux 0.1 (1.3 x the minimum 0.076),
-5/8 kPa(a), 17.8 stages from DWSIM's estimate. A rigorous column did not converge; a first spec
-(0.1 mol% in the bottoms) gave a bottoms composition sum of 0.997, above the 0.001 the flowsheet
-accepts; the chosen specs give 1.00006 (a shortcut-column effect, warned by core).
+Flowsheet changes the simulation made necessary: D-012 (reaction phase), D-013 (let-down flash drum V-202,
+product FG) and the column, D-014.
 Differences from the hand balance (D-005 to D-008), all in the simulated part: the loop gas holds
 about 6 mol% ammonia, not 40 %: ammonia condenses in the 30 bar separator at 313 K (the liquid holds
 about 9 mol%), so the hand assumption of 99.5 % of the ammonia in the gas does not hold; the
@@ -120,9 +113,60 @@ secondary amine 189 kg/h with 0.5 wt% primary amine. Duties of the simulated par
 1522 kW (to cooling water as placeholder, D-009), preheater 45 kW, effluent cooler 249 kW, column
 reboiler 782 kW (hot oil; bottoms at 545 K), condenser 1175 kW, power 18 kW. The nitrile section has no
 duties (not simulated; O-05 stays open for it).
+Screening-level only: every column result (key splits, reflux, stages, duties, temperatures) rests on
+estimated or refitted pure-component vapour pressures of the user-defined compounds (dodecylamine, didodecylamine; the latter also with an estimated normal boiling point) and on
+Peng-Robinson without interaction parameters. It is a screening balance, not design data, and no
+separation here may be sized from it.
 Known weak spots: no kij, ammonia and hydrogen solubility in the amines, the estimated vapour pressures,
 the chain-length mixture (C12 only), the sharp key specs, the amine column's overhead temperature
 (76 C at 5 kPa(a) is lowered by the ammonia in it), and the not simulated nitrile section.
+
+## D-012 Reaction phase of the conversion reactors (2026-12-16)
+Decision: PRIM and SEC are declared `phase: mixed` (the conversion applies to the nitrile in the whole
+reactor inlet), as in cyclohexylamine-1 (its D-012).
+Chemistry: a nitrile hydrogenation over a nickel or cobalt catalyst at 120 C and 3.2 MPa is a
+gas-liquid-solid reaction. The nitrile is a high boiler and is practically all liquid at
+the inlet; the hydrogen is in the gas and dissolved in the liquid. The reaction therefore takes place in
+the liquid on the catalyst, with hydrogen supplied from the gas, and for the nitrile `liquid` and
+`mixed` describe nearly the same inlet. I chose `mixed` for consistency with cyclohexylamine-1 and did
+not isolate whether the choice matters here: a run with `liquid` did not converge at the amine column,
+so it gives no usable comparison. The real limit is hydrogen mass transfer and solubility, which the
+conversion model ignores. The nitrile conversion 1.0 and the 0.95 / 0.05 split (D-007) stay ASSUMED.
+Open question O-07: kinetics, hydrogen solubility and the ammonia effect on selectivity.
+
+## D-013 Let-down flash drum V-202 and the off-gas product FG (2026-12-16)
+Decision: a flash drum V-202 at 50 kPa(a) after the let-down valve; gas to a new off-gas product FG, liquid
+to the amine column.
+Reason: the 30 bar liquid carries dissolved hydrogen and about 9 mol% ammonia; letting it down releases
+them, and a real plant degasses before a vacuum column. Flash gas 31 kg/h (96 wt% ammonia, 4 wt%
+hydrogen). I did not test the column without the drum.
+Boundary: FG and PURGE are off-gas products of `process.yaml` (`product:FG`, `product:PURGE`), so a later
+LCI includes both as flows leaving the plant. No `lca/` exists yet (`lca.source: none`); when built,
+each needs an assigned fate (ammonia recovery, fuel-gas credit or flare), not omission.
+
+## D-014 Amine column: shortcut stands in for a rigorous column (2026-12-16)
+A rigorous column was tried and did not converge in DWSIM; a shortcut column (Fenske-Underwood-Gilliland)
+stands in its place. That is a model-choice limitation: ADR 0113 prefers the rigorous model for a
+critical unit, and its stages, reflux and duties are therefore less reliable than a rigorous result.
+Reflux ratio 0.1 is 1.3 x the shortcut minimum 0.076. The minimum is low because the model gives a large
+relative volatility of dodecylamine to didodecylamine (about 40 at 500 K from the fitted vapour
+pressures, 0.57 against 0.014 bar), and the didodecylamine value is an estimate. The reflux is ASSUMED
+(1.3 x a minimum that rests on that estimate); if the real volatility is lower, the reflux and the 17.8
+stages rise. Key specs ASSUMED: 1 mol% primary amine in the bottoms and 0.01 mol% secondary amine in the
+distillate; tighter and looser first specs gave bottoms composition sums of 1.0006 and 0.997 (the flowsheet accepts
+0.001), and the chosen 1 mol% gives 1.00006; the sum error is a shortcut-column effect, warned by core.
+
+## D-015 Ammonia in the loop: a prediction against an assumption (2026-12-16, ADR 0113)
+The hand balance assumed 99.5 % of the ammonia in the gas (40 mol% ammonia in the recycle gas) and a
+purge of 43 kg/h; DWSIM predicts about 6 mol% ammonia in the loop gas, a purge of 8 kg/h, and about 9 mol%
+ammonia in the separator liquid. The assumption was wrong: at 30 bar and 313 K ammonia condenses. It
+undermines the assumed 5 % secondary-amine selectivity (D-007), which rested on a suppressant
+concentration that the loop does not hold with this make-up; the selectivity is now unsupported until
+the ammonia concentration at the reactor is raised or the selectivity is taken from data. Source class
+(ADR 0113): property data (ammonia and hydrogen solubility, Peng-Robinson with no fitted interaction
+parameters). Critical units: the high-pressure separator V-201, the hydrogenation reactor R-201
+(selectivity), the recycle compressor K-202 and the purge. No Aspen Plus cross-check exists, so these
+values are an open question, not settled; the plant is not final.
 
 ## ASSUMED values (count 19)
 Capacity and hours; feed purities and states; acid conversion 0.99; nitrile conversion 1.0; primary

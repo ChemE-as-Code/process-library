@@ -103,15 +103,11 @@ Antoine set of thermo, extended above 408 K with the scaled Ambrose-Walton estim
 materials.yaml); the Antoine form itself made DWSIM's shortcut-column bubble point return a nonsense
 temperature (42 K). Dicyclohexylamine: no vapour-pressure data in the open sets; an Ambrose-Walton
 two-constant fit is an ESTIMATE (ASSUMED; it matters only in the aniline column bottoms).
-Changes to the flowsheet that the simulation required: (1) reactions HYD and DCHA are `phase: mixed`
-(the reactor inlet is two-phase; a liquid-phase conversion reaches only 0.74 instead of 0.9457);
-(2) a flash drum V-102 at 110 kPa(a) after the let-down valve, with the flash gas (about 5.7 kg/h:
-hydrogen 0.83, ammonia 0.15 mole fraction, 1.8 mol% amine vapour) to a new off-gas product FG:
-the liquid carries 2.9 mol% dissolved hydrogen and 1.5 mol% ammonia out of the 59 bar separator, and
-hydrogen in the column feed breaks the shortcut column's bubble point; (3) the aniline column is a
-rigorous column (16 stages, reflux ratio 0.5, bottoms 83 kg/h) at 8/12 kPa(a): the shortcut column's
-bottoms composition summed to 1.0013 (the flowsheet accepts 0.001) and a 120 kPa(a) column needed a
-538 K reboiler, above the MP steam level (the vacuum bottoms are 447 K, 24 K below MP steam).
+Changes to the flowsheet that the simulation made necessary are D-012 (reaction phase), D-013 (let-down
+flash drum V-102) and the aniline column: it is a rigorous column (16 stages, reflux ratio 0.5, bottoms
+83 kg/h) at 8/12 kPa(a), because the shortcut column's bottoms composition summed to 1.0013 (the
+flowsheet accepts 0.001) and a 120 kPa(a) column needed a 538 K reboiler, above the MP steam level (the
+vacuum bottoms are 447 K, 24 K below MP steam).
 Column 1 stays a shortcut column (reflux 0.40 = 1.3 x the minimum 0.31; about 24.5 stages); C-202's
 rigorous stages come from the shortcut estimate (minimum 6.4, about 16 stages at 1.3 x 0.36).
 Differences from the hand balance (D-004 to D-008): the two feeds are unchanged (aniline 2430 kg/h,
@@ -119,14 +115,59 @@ hydrogen 174 kg/h) and the product is 2499.8 kg/h; ammonia stays mostly in the l
 holds 0.5 mol% ammonia, not 3.5 %; the hand split put 95 % of it in the gas), so the purge is 15.8
 kg/h (hand balance 21.5) and 0.19 wt% ammonia leaves with the product (99.81 wt% cyclohexylamine,
 above the article's more than 99.5 %); the purge gas carries 2.3 wt% amine vapour. The heat of
-hydrogenation is 1413 kW (to cooling water as placeholder, D-009); duties: preheater 568 kW, effluent
+hydrogenation is 1413 kW (to cooling water as placeholder, D-009); duties: preheater 571 kW, effluent
 cooler 551 kW, reboilers 558 + 6 kW, condensers 406 + 11 kW, power 83 kW.
+Screening-level only: every column result (key splits, reflux, stages, duties, temperatures) rests on
+estimated or refitted pure-component vapour pressures of the user-defined compounds (cyclohexylamine, dicyclohexylamine) and on
+Peng-Robinson without interaction parameters. It is a screening balance, not design data, and no
+separation here may be sized from it.
 Known weak spots: no kij, hydrogen and ammonia solubility in the amines (the flash and the
 separator), the estimated vapour pressures, the sharp key specs of the shortcut column C-201, no
 amine-water behaviour (no water enters), the recycle aniline leaves C-202 at 8 kPa(a) and the mixer
 takes the lowest inlet pressure (a recycle pump to 300 kPa is not modelled). The energy balance is
 closed by DWSIM (reactor on a formation basis, residual 0.1 kW); the reactor duty to cooling water at
 503 K is a placeholder (steam raising likely).
+
+## D-012 Reaction phase of the conversion reactor (2026-12-16)
+Decision: HYD and DCHA are declared `phase: mixed` (the conversion applies to the aniline in the
+whole reactor inlet, vapour and liquid), not `liquid`.
+Chemistry: this is a gas-liquid-solid hydrogenation over a cobalt catalyst at 230 C and 6 MPa. The
+hydrogen is in the gas (84 mol% of the inlet) and dissolved in the liquid; the aniline is mostly
+liquid but, at 503 K and 61 bar, partly in the vapour (Peng-Robinson puts a share of it there; no
+data checks that). In a packed bed at this temperature the two phases are in contact with the
+same catalyst and exchange fast compared with the reaction, so aniline is converted wherever it
+sits; taking only the liquid share as reacting would make the vapour-liquid split of the inlet a
+conversion limit, which nothing in the chemistry supports. That is the reason for `mixed`.
+What is not known: the article gives no rate law, reactor type or phase of the rate-determining
+step, so whether the reaction goes in the liquid film only, and how the gas-liquid mass transfer
+limits it, cannot be decided here. The per-pass conversion 0.98 and the selectivity (D-004) stay
+ASSUMED either way; this declaration does not support them. Open question O-07: the real conversion
+for a trickle-bed or slurry reactor needs kinetics and mass-transfer data (patents, O-01).
+
+## D-013 Let-down flash drum V-102 and the off-gas product FG (2026-12-16)
+Decision: a flash drum V-102 at 110 kPa(a) after the let-down valve; its gas goes to a new off-gas
+product FG (fuel gas or ammonia recovery), its liquid to the columns.
+Reason: the liquid leaving the 59 bar separator holds dissolved hydrogen (2.9 mol%) and ammonia
+(1.5 mol%) at 313 K; letting it down releases them, and a real plant has a drum for it before the
+columns. Flash gas about 5.7 kg/h. (The shortcut column's failed bubble point that first seemed to
+need the drum turned out to be the Antoine form of the cyclohexylamine vapour pressure, D-011; the
+drum is kept on the physical argument alone.)
+Boundary: FG and the purge PURGE are off-gas products of `process.yaml` (`product:FG`,
+`product:PURGE`), so a later LCI includes both as flows leaving the plant. No `lca/` exists yet
+(`lca.source: none`); when it is built, each must be assigned a fate (fuel-gas credit, flare or
+ammonia recovery), not left out.
+
+## D-014 Ammonia in the loop: a prediction against an assumption (2026-12-16, ADR 0113)
+The hand balance assumed 95 % of the ammonia in the gas at the separator; DWSIM predicts the loop gas at
+0.5 mol% ammonia (hand: 3.5 mol%), a purge of 15.8 kg/h (hand: 21.5), 0.19 wt% ammonia in the product
+(hand: 0.1) and 15 mol% ammonia in the flash gas of V-102. The assumption was wrong: it was an
+unsupported sharp split, and the prediction replaces it. Source class (ADR 0113): property data
+(ammonia and hydrogen solubility in the amines; Peng-Robinson with no fitted interaction parameters,
+so the prediction itself is not measured data). Critical units (sized or costed from these values):
+the high-pressure separator V-101 and the recycle compressor K-101 (gas flow 142 kg/h), the purge, and
+the first column C-201 (its ammonia load). No Aspen Plus cross-check exists, so none of these values is
+settled; per ADR 0113 equipment sized from them needs the more demanding of two results once a second
+result exists, and the plant is not final.
 
 ## ASSUMED values (count 17)
 Capacity (2500 kg/h) and 8000 h/a; feed purities and conditions; per-pass conversion 0.98;
