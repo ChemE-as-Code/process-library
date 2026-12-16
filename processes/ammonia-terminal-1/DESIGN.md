@@ -12,7 +12,7 @@ figure or passage is copied.
 | id | source | locator | used for |
 |---|---|---|---|
 | SRC-1 | Ullmann's Encyclopedia of Industrial Chemistry, "Ammonia, 1. Introduction", DOI 10.1002/14356007.a02_143.pub3 | Sec. 4.1.1-4.1.2 pp. 117-119, Table 9 p. 117, Fig. 5; Sec. 4.2 pp. 120-121; Sec. 5 p. 121, Table 10 and footnote | storage types and their pressure, temperature and size ranges; atmospheric tank design pressure 1.1-1.5 bar; about 20 days of storage customary; ambient ammonia flashed to -33 C with the flash vapour recompressed; two-stage reciprocating compressors, standby unit mostly diesel; inerts about 50 mL/kg in atmospheric storage; inert bleed to a water wash; commercial grade at least 99.5 wt%; 25 wt% aqueous ammonia limit; about 80 kWh per t for a terminal that also receives and delivers pressurised ammonia |
-| SRC-2 | CoolProp 8.1.0 (Bell et al.), ammonia reference equation of state | `scripts/ammonia_terminal_balance.py` (CoolProp 8.0.0 to 8.1.0) | saturation temperature of the tank, enthalpies, compressor and condenser duties of D-006 |
+| SRC-2 | CoolProp 8.0.0 (Bell et al.), ammonia reference equation of state | `scripts/ammonia_terminal_balance.py` (CoolProp 8.0.0) | saturation temperature of the tank, enthalpies, compressor and condenser duties of D-006 |
 
 Not used: the article's physical-property tables (its Table 1 is scrambled in the text copy, so
 the dossier marked them derived); no property value of the article is relied on.

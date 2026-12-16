@@ -2,7 +2,7 @@
 
 Run with `cheme run scripts/ammonia_terminal_balance.py` from the process folder (needs the
 CoolProp package in cheme's interpreter). It prints, and with BALANCE_OUTPUT set writes as JSON
-(balance-output contract, library ADR 0027), the stream values and duties that
+(balance-output contract, library ADR 0027); the numbers of the flowsheet were produced with CoolProp 8.0.0, the stream values and duties that
 process/flowsheet.yaml gives as `assumed` with the source "scripts/ammonia_terminal_balance.py"
 (DESIGN.md D-006, D-009, D-011, D-012).
 
