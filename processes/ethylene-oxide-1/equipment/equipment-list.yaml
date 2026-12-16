@@ -15,12 +15,12 @@ equipment:
     TagName: E-101
     type: TubularHeatExchanger
     EquipmentDescription: 'Feed/effluent exchanger, cold side: the reactor feed heated by the reactor effluent'
-    note: '36.3 MW (Q6): the feed from 330 to 473 K, the effluent from 530 to about 400 K (scripts/balance.py, D-008); E-101 and E-102 are one exchanger with a trim cooler in the PFD''s two steps.'
+    note: '36.3 MW (Q6): the feed from 330 to 473 K, the effluent from 530 to about 400 K (scripts/balance.py, D-008); E-101 and E-102 are one exchanger with a trim cooler in the PFD''s two steps. DWSIM cross-check: Q6 36.3 MW against 37.6 MW (+3.5 %, Peng-Robinson with default parameters against ideal-gas heat capacities); the hot side leaves at 397 K in DWSIM against about 400 K here.'
   - id: eq_r101
     TagName: R-101
     type: TubularReactor
     EquipmentDescription: 'Ethylene oxidation reactor: multitubular fixed bed of silver catalyst, boiling water on the shell'
-    note: '1870 kPa(a) inlet (US 7 193 094 B2 Example 1), 473 K in, 530 K out, 9 % of the ethylene converted per pass at 85 % selectivity (SRC-1 ranges, D-004); 43.2 MW of reaction heat, of which 16.5 MW heat the gas and 26.7 MW raise steam at about 3600 kPa(a) on the shell (Q1 to Q4, cheme process propagate); tube count and catalyst volume not sized (no kinetics, L-3); the steam drum''s pressure sets the coolant temperature and is the main control handle (skill tech-petchem-oxygenates).'
+    note: '1870 kPa(a) inlet (US 7 193 094 B2 Example 1), 473 K in, 530 K out, 9 % of the ethylene converted per pass at 85 % selectivity (SRC-1 ranges, D-004); 43.2 MW of reaction heat, of which 16.5 MW heat the gas and 26.7 MW raise steam at about 3600 kPa(a) on the shell (Q1 to Q4, cheme process propagate); tube count and catalyst volume not sized (no kinetics, L-3); the steam drum''s pressure sets the coolant temperature and is the main control handle (skill tech-petchem-oxygenates). DWSIM cross-check (D-012, D-013): the shell duty (steam raised) 26.7 MW agrees with DWSIM''s 26.5 MW within 0.7 % on a temporary copy of the flowsheet with the conversions fixed; this checks arithmetic and the gas''s sensible heat, NOT the reaction heat, which follows from the ASSUMED selectivity. The reactor is excluded from the plant''s own simulate --check (four energy streams): the plant''s dominant energy term is not checked there.'
   - id: eq_e102
     TagName: E-102
     type: TubularHeatExchanger
@@ -30,32 +30,32 @@ equipment:
     TagName: C-101
     type: Column
     EquipmentDescription: 'EO absorber: the reactor gas scrubbed with the lean absorbent (water with about 9 wt% glycol)'
-    note: '1700-1720 kPa(a), 650 t/h of lean absorbent at 308 K, the rich absorbent leaves at about 317 K with 3.0 wt% ethylene oxide; 0.02 % of the ethylene oxide left in the gas (ASSUMED, D-005); stages not set.'
+    note: '1700-1720 kPa(a), 650 t/h of lean absorbent at 308 K, the rich absorbent leaves at about 317 K with 3.0 wt% ethylene oxide; 0.02 % of the ethylene oxide left in the gas (ASSUMED, D-005); stages not set. NOT CHECKED: a rigorous DWSIM absorber (4, 8 and 12 stages, Peng-Robinson) did not converge on the design''s feeds (D-012); its separation, stage count and the 0.02 % EO slip are unchecked (I-7).'
   - id: eq_k101
     TagName: K-101
     type: CentrifugalCompressor
     EquipmentDescription: Cycle-gas compressor
-    note: '472 t/h from 1700 to 1970 kPa(a), 313 to 327 K, 3.15 MW electric (P1, isentropic efficiency 0.75 and drive 0.95 ASSUMED; a steam-turbine drive is the common alternative, D-008).'
+    note: '472 t/h from 1700 to 1970 kPa(a), 313 to 327 K, 3.15 MW electric (P1, isentropic efficiency 0.75 and drive 0.95 ASSUMED; a steam-turbine drive is the common alternative, D-008). DWSIM cross-check (D-013): 3.145 MW published against 2.981 MW (-5.2 %, Peng-Robinson with default interaction parameters); the published, more demanding value stays; OPEN until the real-gas data are settled.'
   - id: eq_k102
     TagName: K-102
     type: Compressor
     EquipmentDescription: 'Light-ends compressor: the stripper overhead''s non-condensables back to the cycle gas'
-    note: '0.84 t/h (24 wt% ethylene oxide) from 240 to 1700 kPa(a) in two intercooled stages, 61 kW electric (P2), 58 kW to cooling water (Q15); the ethylene oxide in this gas sets a limit on the discharge temperature (decomposition, D-009).'
+    note: '0.84 t/h (24 wt% ethylene oxide) from 240 to 1700 kPa(a) in two intercooled stages, 61 kW electric (P2), 58 kW to cooling water (Q15); the ethylene oxide in this gas sets a limit on the discharge temperature (decomposition, D-009). DWSIM cross-check (D-013, D-014 item 2): at the published flow 61 kW against 55 kW, BUT DWSIM''s flash of the stripper overhead puts 5.29 t/h at 82 mol% EO into this machine, not 0.84 t/h at 18 mol%. Size for the DWSIM flow (about 4.6 times the moles, of order 0.3 MW by scaling, NOT run) and review the EO decomposition hazard (D-009) at 82 mol% EO; OPEN, critical (I-2). Property substitution: the dissolved gases are NRTL components by vapour-pressure extension, so the gas composition of that stream is not a usable check.'
   - id: eq_c102
     TagName: C-102
     type: Column
     EquipmentDescription: 'CO2 removal: hot potassium carbonate absorber and atmospheric regenerator (with the solution pumps and the regenerator''s condenser)'
-    note: 'Slip of 14 % of the cycle gas (66 t/h, set by the CO2 specification), 90 % of its CO2 removed (ASSUMED, D-005); regenerator steam 5.87 MW (Q2, 3.0 GJ/t CO2 ASSUMED), 4.82 MW to cooling water (Q12), 0.30 MW of pumps (P4); 7.08 t/h of vent, 99.4 wt% CO2 (SRC-1 section 7.2.2.3).'
+    note: 'Slip of 14 % of the cycle gas (66 t/h, set by the CO2 specification), 90 % of its CO2 removed (ASSUMED, D-005); regenerator steam 5.87 MW (Q2, 3.0 GJ/t CO2 ASSUMED), 4.82 MW to cooling water (Q12), 0.30 MW of pumps (P4); 7.08 t/h of vent, 99.4 wt% CO2 (SRC-1 section 7.2.2.3). NOT CHECKED: the hot potassium carbonate unit is an electrolyte solution, which DWSIM refuses; Q2, Q12 and P4 are the hand balance''s (D-012, I-7).'
   - id: eq_e201
     TagName: E-201
     type: PlateHeatExchanger
     EquipmentDescription: 'Lean/rich exchanger, rich side: the stripper feed heated to 388 K'
-    note: '53.7 MW (Q8, cheme process propagate on R201''s liquid basis): the rich absorbent from 317 to 388 K, 15 K below the lean absorbent leaving the stripper (ASSUMED approach, D-006); 1 % of the dissolved ethylene oxide hydrolyses to glycol in the hot feed (R201, ASSUMED, D-006). E-201 and E-202 are one exchanger in the PFD''s two steps.'
+    note: '53.7 MW (Q8, cheme process propagate on R201''s liquid basis): the rich absorbent from 317 to 388 K, 15 K below the lean absorbent leaving the stripper (ASSUMED approach, D-006); 1 % of the dissolved ethylene oxide hydrolyses to glycol in the hot feed (R201, ASSUMED, D-006). E-201 and E-202 are one exchanger in the PFD''s two steps. DWSIM cannot take R201 and E-202 (one energy stream between two steps): Q8 is checked only by a sensible-heat sum from thermo heat capacities (53.6 MW against 53.7 MW), not by DWSIM. DWSIM''s mixer M201 gives the rich absorbent 2.3 K warmer (a 3 % lower Q8, unexplained, I-8); the published, larger Q8 stays.'
   - id: eq_c201
     TagName: C-201
     type: Column
     EquipmentDescription: EO stripper (desorber)
-    note: '250 kPa(a) top, 270 kPa(a) and 403 K bottoms; the ethylene oxide and the dissolved gases overhead with 0.5 % of the water (ASSUMED, D-006); reboiler 15.4 MW: 12.7 MW of R-101''s steam (Q1) and 2.73 MW of imported MP steam (Q5).'
+    note: '250 kPa(a) top, 270 kPa(a) and 403 K bottoms; the ethylene oxide and the dissolved gases overhead with 0.5 % of the water (ASSUMED, D-006); reboiler 15.4 MW: 12.7 MW of R-101''s steam (Q1) and 2.73 MW of imported MP steam (Q5). DWSIM cross-check (D-013, D-014 item 1): the published reboiler 15.4 MW (Q1 + Q5) is NOT achievable by a reboiled stripper with no reflux for the specified overhead: DWSIM''s shortcut column needs a reflux of at least 4.77 (an independent Underwood estimate 3.1 to 6.0) and gives 53.4 MW at a TUNED reflux of 5.0 (not a duty claim: the total condenser acts on the dissolved gases); an independent minimum boil-up estimate is 60 MW at an activity coefficient of 1 and 15 to 30 MW at 4 to 2. Size the reboiler against 53.4 MW until settled; the imported steam Q5 is understated. OPEN, critical (I-1). Property substitution: dissolved gases as NRTL components; EO-water NRTL pair unread.'
   - id: eq_e202
     TagName: E-202
     type: PlateHeatExchanger
@@ -70,24 +70,24 @@ equipment:
     TagName: E-203
     type: TubularHeatExchanger
     EquipmentDescription: Stripper overhead condenser
-    note: '5.56 MW to cooling water (Q10): the overhead from 368 to 313 K (D-007).'
+    note: '5.56 MW to cooling water (Q10): the overhead from 368 to 313 K (D-007). DWSIM cross-check (D-013): condenser duty 5.56 MW published against 4.65 MW in DWSIM, which condenses less (the EO stays in the vapour at 313 K, 240 kPa(a): Raoult''s law needs at least 88 mol% EO in the vapour); the published, larger duty stays. OPEN, critical (I-2).'
   - id: eq_v201
     TagName: V-201
     type: Vessel
     EquipmentDescription: 'Light-ends drum: non-condensables to K-102, EO-water condensate to the EO column'
-    note: '240 kPa(a), 313 K; 1 % of the ethylene oxide leaves with the light ends (ASSUMED, D-007); an ethylene oxide inventory: nitrogen-purged vent connection and relief to the EO scrubber (D-009).'
+    note: '240 kPa(a), 313 K; 1 % of the ethylene oxide leaves with the light ends (ASSUMED, D-007); an ethylene oxide inventory: nitrogen-purged vent connection and relief to the EO scrubber (D-009). DWSIM cross-check (D-013, D-014 item 2): the light-ends vapour would be 5.29 t/h at 82 mol% EO (DWSIM) against 0.84 t/h at 18 mol% EO published, the condensate 18.5 t/h against 23.0 t/h; size for DWSIM''s flows. OPEN, critical (I-2). The gas composition from the NRTL run is not a usable check (dissolved gases as NRTL components).'
   - id: eq_c202
     TagName: C-202
     type: Column
     EquipmentDescription: EO purification column
-    note: '300 kPa(a) top, ethylene oxide condensed at 314 K with cooling water (6.19 MW, Q11, reflux 1.0 ASSUMED), 20.0 t/h of 99.998 wt% ethylene oxide overhead; bottoms water at 409 K back to the stripper; reboiler 6.53 MW of R-101''s steam (Q3); pumps and auxiliaries 150 kW (P6), D-007.'
+    note: '300 kPa(a) top, ethylene oxide condensed at 314 K with cooling water (6.19 MW, Q11, reflux 1.0 ASSUMED), 20.0 t/h of 99.998 wt% ethylene oxide overhead; bottoms water at 409 K back to the stripper; reboiler 6.53 MW of R-101''s steam (Q3); pumps and auxiliaries 150 kW (P6), D-007. DWSIM cross-check (D-013): reboiler 6.53 MW published against 6.90 MW (+5.7 %, liquid enthalpy basis; sized against 6.90 MW), condenser 6.19 against 6.05 MW (-2.3 %); minimum reflux 0.035 (independent Underwood 0.036) against the assumed 1.0, so the design is not below minimum. OPEN until the enthalpy data are settled (I-4).'
   - id: eq_e204
     TagName: E-204
     type: HeatExchanger
     EquipmentDescription: EO product chiller with its refrigeration unit
-    note: '20.0 t/h from 313 to 283 K, 0.39 MW of refrigeration at a COP of 3.0 (ASSUMED): 130 kW electric (P5), 0.52 MW to cooling water (Q14), D-007.'
+    note: '20.0 t/h from 313 to 283 K, 0.39 MW of refrigeration at a COP of 3.0 (ASSUMED): 130 kW electric (P5), 0.52 MW to cooling water (Q14), D-007. DWSIM cross-check (D-013): 0.39 MW published against 1.13 MW in DWSIM; an independent sensible-heat estimate gives 0.34 to 0.35 MW, so DWSIM''s EO liquid enthalpy is the suspect. Sized against the more demanding 1.13 MW until settled, as core ADR 0113 asks. OPEN, critical (I-4).'
   - id: eq_c203
     TagName: C-203
     type: Evaporator
     EquipmentDescription: Glycol bleed concentrator
-    note: '3.12 t/h of bleed (9.2 wt% MEG), 96 % of the water evaporated at atmospheric pressure (ASSUMED, D-006): 0.40 t/h of crude glycols (72 wt% MEG) and 2.72 t/h of condensate; 1.62 MW of R-101''s steam (Q4), 1.89 MW to cooling water (Q13).'
+    note: '3.12 t/h of bleed (9.2 wt% MEG), 96 % of the water evaporated at atmospheric pressure (ASSUMED, D-006): 0.40 t/h of crude glycols (72 wt% MEG) and 2.72 t/h of condensate; 1.62 MW of R-101''s steam (Q4), 1.89 MW to cooling water (Q13). DWSIM cross-check (D-013): reboiler 1.62 MW published against 2.20 MW in DWSIM (+36 %; DWSIM''s shortcut column at a TUNED reflux of 0.05 stands in for an evaporator; an independent latent-heat estimate gives 1.65 to 1.74 MW), condenser 1.89 against 1.87 MW. Sized against 2.20 MW until settled. OPEN, critical (I-5). Pressure inconsistency: the flowsheet draws the concentrator''s products at 300 kPa(a), D-006 says atmospheric (I-3).'

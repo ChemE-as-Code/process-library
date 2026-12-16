@@ -239,6 +239,15 @@ steam system's feedwater and blowdown, nitrogen for blanketing and purging, vent
 the cooling tower's own power beyond the shared proxy. No open per-tonne utility figure exists
 to compare (SRC-1 7.3.4); the duties are a lumped estimate (+/-30 % or worse, L-2).
 
+Update 2026-12-16 (D-012 to D-014, a cross-check that changes no value here): the steam figures
+above are NOT confirmed. R-101's 26.7 MW of steam is within 0.7 % of a DWSIM run that fixes the
+conversions (the reactor is excluded from the plant's own `process simulate --check`, so the
+plant's dominant energy term is checked only on a temporary copy, and only for arithmetic and
+gas heat capacity); the stripper's reboiler (Q1 + Q5, 15.4 MW) and with it the imported steam Q5
+are NOT achievable as drawn (D-014 item 1: DWSIM 53.4 MW, an independent estimate 15 to 60 MW
+depending on the activity coefficient), so "close to steam-neutral" is not supported. Q2 and Q12
+(the carbonate unit) are not checked at all.
+
 ## D-009 Hazards (2026-12-03)
 
 Main hazards, for the next stage's HAZOP (none is safeguarded in this concept entry):
@@ -311,6 +320,190 @@ Decision:
   lci/mappings.yaml for ethylene oxide on 2026-12-03); natural-gas-processing-1's MDEA and TEG
   gaps name EO as a precursor of products the library does not make.
 
+## D-012 DWSIM cross-check: role, scope, what is left out (2026-12-16)
+
+Decision: DWSIM 9.0.5 (cheme-as-code 1.17.0) is a **cross-check only** (core ADR 0110, 0113). It
+fills no plant value: every run is `cheme process simulate --check`, never `--fill`; no number in
+process/flowsheet.yaml, process/design-basis.yaml's sourced values or the equipment list was
+replaced by a DWSIM value. The plant's values stay those of `cheme process propagate` and
+scripts/balance.py (the hand balance); the reason is reproducibility without a licence, and no
+Aspen Plus model of this plant exists. Where DWSIM and the published design differ, D-013 records
+both values.
+
+What was run (three files, because no single DWSIM property package carries a hydrocarbon gas loop
+and aqueous ethylene oxide liquids, and because the flowsheet draws several energy streams on one
+unit, which DWSIM refuses):
+
+| file | package | units simulated | how it runs |
+|---|---|---|---|
+| process/simulation.yaml | NRTL (ideal-gas vapour) | M201, X102 (specified split), C103 (a flash at 313 K, 240 kPa(a)), C105 (shortcut column used as the nearest thing to an evaporator) | `cheme process simulate --check` in the plant, as drawn |
+| scripts/dwsim-crosscheck/gas-loop.yaml | Peng-Robinson | M101, M102, E101/E102 (as one exchanger), **R101**, X101, K102, M104, K101, X103 | `python scripts/dwsim-crosscheck/run.py gas-loop`: on a temporary copy that drops the flowsheet's energy streams Q2, Q3, Q4 so that R101 has one |
+| scripts/dwsim-crosscheck/columns.yaml | NRTL (ideal-gas vapour) | C102 stripper, C104 EO column, E104 chiller (shortcut columns) | `python scripts/dwsim-crosscheck/run.py columns`: on a temporary copy that drops Q5, P5, P6 |
+
+The temporary copies change nothing in the plant and nothing but the deleted energy streams in
+the copy; they are a workaround for a flowsheet drawing DWSIM cannot take, not an edit of the
+design. Their reported duties are compared with the flowsheet's by hand in D-013 (R-101 with
+Q1 + Q2 + Q3 + Q4, C-201's reboiler with Q1 + Q5). scripts/dwsim-crosscheck/independent_checks.py
+holds the independent estimates D-013 uses on DWSIM's verdicts (Raoult's law and the Underwood
+and minimum-boil-up relations on the vapour pressures and heats of the `thermo` package).
+
+**Left out of the simulation, with the reason (their values stay the hand balance's, NOT CHECKED):**
+
+- **C101, the EO absorber.** As drawn the step has two material inlets and two outlets, which no
+  DWSIM unit takes, and a dilute absorber is not a shortcut column. A **rigorous** column
+  (condenser none, no reboiler, gas at the bottom stage, lean absorbent at stage 1, Peng-Robinson)
+  was tried at 4, 8 and 12 stages on the design's own feeds and **did not converge** (maximum
+  iterations at 4 and 8; a mass-balance failure for ethylene, relative error 0.71, at 12). The
+  stage count is not in the published design, so it would have been a tuning variable and the
+  recovery that followed not a check. The cross-check says nothing about the absorber's stage count, the 0.02 % EO left in the gas, the
+  rich absorbent's 317 K or the dissolved-gas loads that follow. Its duty is zero in the design
+  (adiabatic), so no duty is missing, but nothing about its separation is checked.
+- **A101, the hot potassium carbonate CO2 removal.** An electrolyte solution; DWSIM refuses
+  electrolytes. Q2 (5.87 MW regeneration steam, 3.0 GJ/t CO2 ASSUMED), Q12 (4.82 MW) and P4 are
+  not checked, and neither is the CO2 split (90 % of the slip, ASSUMED).
+- **R201 and E103, the lean/rich exchanger (Q8 53.7 MW, Q9 16.6 MW).** One energy stream runs
+  between two steps and E103 carries three streams; DWSIM refuses both. Q8 is a sensible-heat
+  sum: scripts/dwsim-crosscheck/independent_checks.py reproduces it from the `thermo` heat
+  capacities (53.6 MW), which is no DWSIM result.
+- **The hydrolysis in R201 (1 % of the EO to glycol) and R-101's selectivity** are specified
+  conversions in both models: nothing about the chemistry is predicted, only the energy
+  consequence of the specified conversions.
+- **R-101 in process/simulation.yaml.** It is excluded there (four energy streams). The plant's
+  dominant energy term, **R-101's 43.2 MW of reaction heat (26.7 MW of it raised as steam, Q1 to
+  Q4), is therefore not checked by `cheme process simulate --check` on the plant as drawn**; it
+  is checked only in the temporary-copy run of gas-loop.yaml (D-013), and there with the
+  conversions and selectivity fixed.
+
+A rigorous stripper was also tried (distillation_column, no condenser, feed on stage 1, 8 to 12
+stages, NRTL, reboiler fixed at the published 15.4 MW, at 30 MW, at 60 MW, or at 403 K): none
+converged (maximum iterations, or a mass-balance failure for ethylene). So the stripper rests on
+the shortcut minimum reflux and the independent estimates (D-014 item 1), not on a rigorous
+column; the likely cause is the dissolved gases carried as NRTL components, but that was not
+established.
+
+**Tuning variables (all ASSUMED; anything that follows from them is NOT a check):**
+
+| variable | file | value | why | what follows and is not a check |
+|---|---|---|---|---|
+| C105 reflux ratio | process/simulation.yaml | 0.05 | the concentrator is a single-effect evaporator with no reflux; a shortcut column cannot run below its minimum (0.033), so the reflux is set 1.5 times the minimum | C105's reboiler and condenser duties are those of a column at that reflux and 14 stages, not of an evaporator; the stage count is not a design |
+| C105 glycol in the condensate | process/simulation.yaml | 1.0e-6 (mole fraction) | stands in for the exact zero of S33 | the condensate's glycol purity |
+| C102 reflux ratio | columns.yaml | 5.0 | the drawn stripper has no reflux; DWSIM's minimum for the specified split is 4.77, so 5.0 is the nearest feasible value | the duties of C102 (reboiler 53.4 MW, condenser 44.1 MW), the 16 stages and the overhead temperature (187 K, an artefact of a total condenser acting on the dissolved gases); only the **minimum reflux ratio** is read as a result |
+| C102 and C104 key specs | columns.yaml | S26/S27/S23/S31 compositions of the flowsheet | the design's own splits | the recoveries and product purities (they are inputs here) |
+| C103 temperature and pressure | process/simulation.yaml | 313.15 K, 240 kPa(a) | the design's | none: the flash result is the check |
+
+**Property-data substitutions that every affected difference carries (stated again in D-013's
+table, in the equipment-list notes and in design-basis.yaml):**
+
+1. NRTL carries the dissolved gases (CO2, ethylene, methane, ethane, oxygen, argon) as ordinary
+   components by extension of their vapour pressures past the critical point. That is a
+   substitution, not a model of gas solubility; the gases are 0.07 mol% of the liquid at the
+   absorber, so the duties of the liquid units barely feel it, but **the composition of any
+   gas-bearing stream the NRTL runs give (S13, S26) is not a usable check**, and the shortcut
+   column's total condenser acts on them unphysically (C102's 187 K overhead).
+2. Whether DWSIM's NRTL set holds fitted binary parameters for ethylene oxide-water and
+   ethylene oxide-glycol could not be read (the databank sits inside DWSIM's binaries). Where a
+   result below depends on them, the independent estimate uses Raoult's law (activity coefficient
+   1) and says so, and D-013 says which direction a different coefficient moves it.
+3. Peng-Robinson in gas-loop.yaml uses DWSIM's default interaction parameters; whether they are
+   fitted for ethylene oxide and water with methane could not be read either. The PR differences
+   (3 to 9 %) therefore mix real-gas effects and unfitted parameters and are not split.
+4. No component of this plant was substituted or user-defined: DWSIM found ethylene oxide,
+   ethylene glycol and every other component by CAS number.
+
+## D-013 Differences between DWSIM and the published design, classified (2026-12-16)
+
+Decision: each difference beyond the listing threshold (5 % relative) on a **critical unit** (one
+sized or costed from the value) is an open question, classified by source as core ADR 0113
+asks (property data, model choice, convention). Equipment is sized against the more demanding
+of the two values with both named where it is sized (design-basis.yaml `assumptions`, the
+equipment-list note). **The plant is not final while any of the open ones below is open.**
+Critical units judged here: R-101, E-101/E-102, K-101, K-102, V-201/E-203, C-201 and its reboiler,
+C-202, E-204, C-203, E-201 (through Q8).
+
+Hand value is the flowsheet's; DWSIM is the cross-check. Duties in kW.
+
+| unit (tag) | quantity | published | DWSIM | difference | class | status |
+|---|---|---|---|---|---|---|
+| C103 (V-201, E-203) | lights S13 flow | 837 kg/h, 17.7 mol% EO | 5285 kg/h, 82.4 mol% EO | x6.3; the design's EO split of 1 % to the lights is not reached | model choice (a specified split against a VLE flash); with a property-data caveat 1 and 2 above | **open, critical**: the independent Raoult bound agrees with DWSIM's direction (D-014) |
+| C103 | condensate S30 to C-202 | 22 996 kg/h, x(EO) 0.733 | 18 548 kg/h, x(EO) 0.683 | -19 % | model choice (same) | open |
+| C103 (E-203) | condenser duty Q10 | 5 561.5 | 4 646.2 | -16.5 % | model choice (it condenses less) | open; E-203 stays at the published, larger value |
+| C-201 stripper (C102) | minimum reflux ratio | none (reboiled stripper, reflux 0) | 4.77; independent Underwood 3.1 to 6.0 | design below minimum | model choice (a column with a condenser and reflux against a stripper) - **but the independent checks say the published stripper is the thing that cannot work (D-014)** | **open, critical** |
+| C-201 reboiler | Q1 + Q5 | 15 416 (12 691 + 2 725) | 53 410 at R = 5.0 (TUNING, not a check); independent minimum boil-up 60 MW at gamma = 1, 30 / 20 / 15 MW at gamma = 2 / 3 / 4 | x3.5 | model choice; the 53.4 MW itself is polluted by the total condenser on the dissolved gases (caveat 1) and is not claimed as a duty | **open, critical**: size C-201's reboiler against 53.4 MW until settled |
+| C-202 (C104) | reflux ratio | 1.0 (ASSUMED) | minimum 0.035; independent Underwood 0.036 | design is 28 times the minimum: not below minimum | none | agrees |
+| C-202 | reboiler Q3 | 6 528 | 6 899 | +5.7 % | property data (liquid enthalpies: constant heat capacities against NRTL), caveat 2 | open; sized against 6.90 MW |
+| C-202 | condenser Q11 | 6 193 | 6 048 | -2.3 % | within threshold | agrees; the independent latent-heat estimate also gives about 6.2 MW |
+| C-202 | top temperature at 300 kPa | 314 K | 314.3 K | +0.3 K | none | agrees (the bubble point is also the one of `thermo`'s seven vapour-pressure methods, 314.4 K) |
+| E-204 chiller | duty S31 to S32 | 389.7 (Q14 less P5) | 1 125 | x2.9 | property data (DWSIM's EO liquid enthalpy implies a liquid heat capacity near 6.5 J/(g K); `thermo`'s methods give about 2.0 and the independent sensible-heat estimate 337 to 350 kW) | **open**; the independent estimate supports the published value, so DWSIM is the suspect here; E-204 stays sized against the more demanding 1 125 kW as the rule says |
+| C-203 (C105) | reboiler Q4 | 1 616 | 2 198 | +36 % | property data (DWSIM's own stream enthalpies show the products carrying 0.32 MW more than the feed, unexplained) and a convention (the hand balance leaves the glycol bottoms at 403 K and subcools the condensate to 318 K; DWSIM boils both at 392 and 373 K); evaporator modelled as a column at reflux 0.05 (TUNING) | **open**; the independent latent-heat estimate (1.70 MW less a small feed credit, about 1.65 to 1.74 MW with the reflux) supports the published value; C-203 stays sized against 2.20 MW |
+| C-203 | condenser Q13 | 1 886 | 1 874 | -0.6 % | agrees | - |
+| M201 | S24 temperature | 316.96 K | 319.26 K | +2.3 K | property data (NRTL enthalpy of mixing; not investigated); the outlet pressure 320 against 400 kPa is a convention (a mixer takes its lowest inlet pressure) | open, minor; Q8 would be 3 % lower, so the published Q8 is the more demanding and stays |
+| R-101 | shell duty (steam raised) | 26 701 (Q1 + Q2 + Q3 + Q4) | 26 503 | -0.7 % | agrees; caveat: the conversions are specified and the reaction heats rest on near-identical ATcT formation data (DWSIM's differ by 12.6 kW in total), so this checks the gas's sensible heat (Peng-Robinson against ideal-gas heat capacities) and the arithmetic, **not the real reaction heat, which scales with the assumed selectivity** | agrees |
+| E-101/E-102 | Q6 | 36 314 | 37 585 | +3.5 % | within threshold (PR against ideal-gas heat capacity) | agrees; hot side leaves at 397 K (published: about 400 K) |
+| K-101 | power P1 | 3 145 | 2 981 | -5.2 % | property data (real-gas Peng-Robinson against ideal-gas compression), caveat 3 | open (just past the threshold); the published value is the more demanding and stays |
+| K-102 | power P2 | 60.6 | 55.2 | -8.9 % at the **design** flow | as K-101 | open, but see C103: at DWSIM's lights flow (4.6 times the moles, 82 mol% EO) K-102 is a different machine, about 0.3 MW by scaling, NOT run |
+| K-102 | cooling Q15 | 57.5 | 59.3 | +3.1 % | within threshold | agrees |
+
+Conventions recorded once: DWSIM mixers and exchangers carry the lowest inlet pressure, so
+S6/S7/S8/S9 (1930, 1870, 1770, 1720 kPa(a) in the flowsheet) and S24 (400) come out at 1950 and
+320 kPa(a); the flowsheet's pressure drops are not simulated. Not physical differences.
+
+Sizing consequences (equipment-list notes and design-basis.yaml name both values): C-201's reboiler
+at 53.4 MW; V-201, E-203 and K-102 at DWSIM's lights flow (5.29 t/h) with decomposition hazard
+reviewed at 82 mol% EO (D-009); C-202's reboiler at 6.90 MW; E-204 at 1.13 MW; C-203's reboiler at
+2.20 MW. Nothing was resized in the flowsheet: the flowsheet's values are unchanged.
+
+## D-014 What the cross-check found wrong in the published design (2026-12-16)
+
+Decision: record, do not repair. The published values stay (ADR 0110); D-013's rows and
+I-1 to I-3 carry the open questions.
+
+1. **The stripper C-201 cannot deliver the overhead the flowsheet specifies with a reboiler alone
+   and no reflux.** The design takes 99.95 % of the EO overhead as a vapour that is 71 mol% EO and
+   26 mol% water (S26) from a feed that is 1.3 mol% EO. At 388 K and 300 kPa(a) the volatility of
+   EO relative to water is about 11 (vapour pressures from `thermo`; Raoult's law), the EO's K
+   value 6.2, so the vapour in equilibrium with the feed is about 8 mol% EO on a gas-free basis,
+   not 71. A stripper with no reflux must also boil up at least 1/K = 0.16 of the liquid flow:
+   about 5 500 kmol/h of vapour, **about 60 MW** of latent heat at gamma = 1 (30, 20 and 15 MW
+   if EO's activity coefficient in water were 2, 3 or 4; no measured coefficient was used), against
+   the published reboiler of 15.4 MW, of which about 12 MW only heats the feed from 388 to 403 K.
+   The published reboiler duty (and with it Q5, the imported steam: 2.73 MW, 0.49 GJ/t EO) is
+   unachievable. DWSIM's own verdict (minimum reflux 4.77) lies inside the independent Underwood
+   range for the same split (3.1 to 6.0 over 388 to 403 K and a feed slightly subcooled to
+   boiling), so the package is not wrong here: **the published stripper is.** The balance script
+   sets the reboiler as whatever closes the energy balance of the assumed streams
+   (`q_reb102 = h(S26) + h(S27) - h(S25)`), so no thermodynamics enters it. Every steam figure of
+   D-008 (R-101's 12.7 MW to the stripper, the 2.73 MW import, "close to steam-neutral", the
+   LCA's steam input) inherits this and is understated by an order of 3 to 4 for the stripper;
+   the LCA, which is built from the published values, is NOT changed here (I-6).
+2. **The stripper overhead condenser C103 cannot condense what the flowsheet says at 313 K and
+   240 kPa(a).** With the design's own condensate (x(EO) 0.733) the ethylene oxide alone exerts 210
+   kPa and the water 2 kPa at 313 K (Raoult, seven vapour-pressure methods agreeing within 1.6 %),
+   so the vapour in equilibrium holds at least 88 mol% EO before any gas is counted; the
+   flowsheet's lights S13 hold 17.7 mol%. DWSIM gives 82 mol% and six times the flow. Whatever
+   gas is present has to be held in an equilibrium vapour that is nearly all EO: the light-ends
+   compressor K-102 would compress an EO-rich vapour (D-009's decomposition hazard, in a machine
+   sized for 0.84 t/h).
+3. **The design reflux of C-202 is not below its minimum**: 1.0 against 0.035 (DWSIM) and 0.036
+   (Underwood on the vapour pressures): the EO column's reflux is not what limits it. DWSIM's shortcut
+   gives 6.2 stages at 1.0; a lower reflux with more stages is possible, so the published duty is
+   conservative, and it rests on the ASSUMED 1.0, not on a separation requirement.
+4. **The concentrator's pressure is inconsistent in the flowsheet**: D-006 says atmospheric; S33 and
+   S34 are drawn at 300 kPa(a). DWSIM was given the atmospheric pressure of D-006. The EO column's
+   product S31/S32 is drawn at 400 kPa(a) against its 300 kPa(a) condenser. Neither was changed.
+5. **What the cross-check agrees with**: R-101's steam raising within 0.7 % (with the caveat in
+   D-013's table); Q6, K-102's cooling and C-202's condenser within 4 %; the EO vapour pressure
+   at the column's top (314 K at 300 kPa).
+
+What the cross-check does NOT establish: the absorber (C-101) and the CO2 removal (A-101) are not\nchecked (the absorber's rigorous column did not converge, the carbonate unit is an electrolyte), so 5.87 MW of regeneration steam, 4.8 MW of cooling and the whole of the
+solvent loop are unchecked; the reactor's selectivity, conversion and the EO's consecutive
+combustion are inputs, so 43 MW of reaction heat is checked for arithmetic and gas heat capacity
+only; the hydrolysis is a specified 1 %; no stage count or column diameter is checked (shortcut
+columns, no tray hydraulics); the NRTL runs cannot say anything reliable about the dissolved
+gases; EO-water and EO-glycol activity coefficients were not read from DWSIM or from data; the
+EO's decomposition and flammability limits are not touched. The two units that carry the
+steam and the condensing duty of the plant, the stripper and its condenser, are exactly those
+where the published design and the thermodynamics disagree.
+
 ## Method and dependency table
 
 | value | from | changes when |
@@ -360,3 +553,44 @@ core, so no core issue is opened in this change.
 - A property package for the loop gas and the EO-water-glycol liquids (L-2).
 - Whether the crude glycols are sold (a by-product) or incinerated; ethylene recovery from the
   purge; CO2 recovery or oxidation (D-005, D-006, D-010).
+
+## Open items (I-entries, from the DWSIM cross-check D-012 to D-014)
+
+The plant is **not final** while I-1 to I-5 are open (core ADR 0113).
+
+- **I-1 (critical, model choice, C-201 and the steam figures).** The stripper's published overhead
+  and reboiler are not reachable by a reboiled stripper with no reflux (D-014 item 1). Settle with
+  a rigorous column model (not available in DWSIM here, which has shortcut columns only), measured
+  EO-water vapour-liquid data at 380 to 410 K, or by redrawing the section (a rectifying section or
+  a reabsorber as in common practice, which changes the flowsheet and is a design decision, not a
+  cross-check). Until then C-201's reboiler is sized against 53.4 MW, and every steam figure in
+  D-008, the README and the LCA is understated; the plant's steam import is NOT checked by this
+  cross-check, which has no sound number for it.
+- **I-2 (critical, model choice, C103/V-201/E-203/K-102).** The stripper overhead condenser's split
+  (1 % of the EO to the lights) is inconsistent with 313 K and 240 kPa(a) (D-014 item 2). Settle by
+  a flash on measured EO-water data with the dissolved gases at their solubility (Henry-type), or
+  by changing the condensing pressure or temperature (a design decision). K-102, V-201 and E-203
+  are sized against DWSIM's flow until then; K-102's decomposition hazard (D-009) is worse than
+  assumed.
+- **I-3 (flowsheet consistency).** S33/S34 at 300 kPa(a) against the atmospheric concentrator of
+  D-006; S30 to S32 at 400 kPa(a) against the 300 kPa(a) EO column. Not changed.
+- **I-4 (critical, property data, E-204).** DWSIM's EO liquid enthalpy gives 1 125 kW against the
+  published 390 kW and an independent 340 to 350 kW; the suspect is DWSIM's heat of vaporization or
+  heat capacity correlation for ethylene oxide. Settle with measured liquid heat capacity of EO
+  (not read here) and, if confirmed, record that DWSIM's EO liquid enthalpies are not usable.
+  The same enthalpy basis may be behind C-203's 36 % and C-202's 5.7 % differences.
+- **I-5 (critical, property data, C-203).** DWSIM's reboiler for the glycol bleed concentrator is
+  2.20 MW against 1.62 MW (and an independent 1.65 to 1.74 MW); DWSIM's own stream enthalpies show
+  0.32 MW unexplained; the shortcut column used for an evaporator is a model choice (reflux 0.05
+  TUNING). Settle with an evaporator model or measured glycol-water enthalpy data.
+- **I-6 (LCA, not final).** The LCA (lca/) uses the published steam import (0.49 GJ/t EO) and
+  the published light-ends flow. It was NOT regenerated: nothing in process.yaml or the flowsheet
+  changed. A corrected stripper (I-1) changes the imported steam and the steam balance.
+- **I-7 (not checked).** The EO absorber, the carbonate CO2 removal (Q2, Q12, P4), the lean/rich
+  exchanger beyond its sensible-heat sum, and the hydrolysis are not simulated (D-012); R-101's heat
+  is checked only for arithmetic and gas heat capacity (D-013). A rigorous absorber and an
+  electrolyte-capable simulator are needed for these.
+- **I-8 (property data, minor).** The Peng-Robinson interaction parameters for EO, water and CO2
+  with methane, and NRTL's EO-water and EO-glycol pairs, could not be read from DWSIM; M201's +2.3 K
+  and K-101's -5.2 % may trace to them. Read them from DWSIM's own database at run time if the
+  cross-check is extended (no coefficient set is kept in this repository).
