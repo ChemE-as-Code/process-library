@@ -229,6 +229,72 @@ with an ASSUMED 2-year life (3.2 t/a, 3.0 ppm of the input mass of 133 567 kg/h;
 product mass): no open source read here gives
 its life. Fugitive and storage losses are declared exclusions (no P&ID yet).
 
+## D-011 DWSIM as the primary simulator, for the exchangers only (2026-12-16)
+
+Decided: `process/simulation.yaml` runs the flowsheet's feed mixers and heaters (M100, E104,
+M101, E103) and the two product coolers (E101, E102) in DWSIM 9.0.5 (`cheme process simulate`),
+Peng-Robinson (PR), converged, no recycle in the simulated part. The package follows the
+thermodynamic-model selection (Carlson tree: polar mixture at 13 bar(a), pair parameters not
+known, a water/C4 liquid-liquid split in the wash): it recommends PSRK or an equation of state
+with Huron-Vidal mixing rules (PR-MHV2, RKS-MHV2), and core's methods table names
+Peng-Robinson as the executable substitute of PR-MHV2. The facts and the substitution are
+recorded in `method_selection`. Activity-coefficient packages (NRTL, UNIQUAC) were considered
+for the methanol/C4 and methanol/MTBE azeotropes and not used: the tree does not recommend them
+above 10 bar, and the pair parameters of methanol with isobutene, 1-butene and MTBE are not at
+hand (DWSIM's database coverage was not checked, so a missing pair would silently count as
+ideal, which hides exactly the azeotropes).
+
+Left out of the DWSIM model, with their values from `cheme process propagate` and the source:
+- **R101** (the reactive zone): no reactive-distillation model (L-1). Its adiabatic energy mode
+  stays declared for `cheme process reactors` (D-008).
+- **C101 and C202**, the columns: not a stage-by-stage column, because the package represents
+  none of the methanol azeotropes (with kij of 0 the methanol/C4 volatility is wrong in the
+  direction that matters for the distillate's methanol), and because the pumps' power streams
+  P1 and P2 sit on the columns, which DWSIM's column units refuse ("more than one reboiler
+  energy stream"). A specified-split unit was tried and rejected: it returns the inlet's
+  temperature and pressure, which contradicts the column's given 348.8 and 423.8 K.
+- **C201**, the water wash: a liquid-liquid extraction with two inlets; DWSIM's flash here is
+  VLE only (L-3).
+- **E201, X201, M201**, the wash-water loop: water only, with the pumps implicit between the
+  steps, so the pressures of the flowsheet (160 kPa(a) after the column, 1100 after the wash
+  pump) are not a chain DWSIM can follow; nothing is learned from simulating it.
+
+The pressure of the flowsheet is not conserved along the chain because the pumps and
+let-down valves are implicit (the pumps' power is the lumped P1 and P2): the heaters and
+coolers therefore carry the flowsheet's pressure step as a `pressure_drop` spec (E104 and E103
+1300 to 1100, E101 1110 to 800, E102 1100 to 1050 kPa(a)). Where DWSIM's value contradicts a
+given, assumed or propagate-calculated value it reports a `sim-deviation` and never overwrites
+it; `--fill` wrote no stream value (the flowsheet already holds every one) and recorded the run
+in `process/simulation-run.json`. The duties of `scripts/balance.py` (D-008) stay the
+flowsheet's values: the Peng-Robinson figures are a cross-check, labelled as such.
+
+| duty | scripts/balance.py (D-008), kW | DWSIM PR, kW | difference |
+|---|---|---|---|
+| Q1 E-104, raffinate vaporised to 350 K | 12954.5 | 13216.9 | +2.0 % |
+| Q2 E-103, methanol 299-300 K to 320 K | 337.9 | 461.1 | +36 % |
+| Q5 E-101, MTBE 423.8 to 313.15 K | 4686.8 | 4492.0 | -4.2 % |
+| Q6 E-102, distillate 348.8 to 313.15 K | 1809.3 | 1851.5 | +2.3 % |
+
+Reading: the large duties agree within 5 % although the two methods are independent (thermo's
+liquid heat capacities and pure-component heats of vaporization against PR enthalpies). The
+36 % of Q2 is a small duty (0.4 MW); the likely cause is PR's liquid heat capacity of polar
+methanol (a known weakness of a cubic equation of state; not isolated by a run here), of which
+the script's thermo HeatCapacityLiquid is the better figure, so Q2 is not changed. DWSIM's mixer also gives 299.08 K for S6 against the script's 300.43 K
+(adiabatic mixing of the methanol recycle without a heat of mixing; S6 stays the script's, a
+`sim-deviation` of 1.3 K). The sum of the heaters' and coolers' duties is therefore consistent
+with D-008 to within the property package's accuracy; nothing of the plant's duties moved.
+
+Known weak spots (ADR 0113): PR with default or zero kij does not represent the methanol/C4
+and methanol/MTBE azeotropes (activity coefficients of methanol up to about 12 in the C4), is
+poor for liquid methanol's and water's heat capacity and density, and the VLE-only flash gives
+no liquid-liquid split. Core has no benchmark for this mixture (its simulation benchmarks cover
+N2/O2/Ar, ethanol-water and a few packages); the run is a concept-level cross-check on a
+second implementation, not a validated model, and `validation.status` stays `unreviewed`.
+Open for the reviewer: a rigorous C-101 and C-202 need the pumps' power moved off the columns
+(own pump steps) and a package with qualified methanol/C4/MTBE pair parameters; then the
+distillate's methanol (3.2 mol% in SRC-1) and the columns' duties (D-008) can be predicted
+instead of taken from the source.
+
 ## Method and dependency table
 
 | value | from | changes when |
@@ -237,6 +303,7 @@ its life. Fugitive and storage losses are declared exclusions (no P&ID yet).
 | Q3, Q4, the column's temperatures | SRC-1 | the column basis |
 | Q1, Q2, Q5 to Q9, P1, P2, the temperatures of S6 and S16 | scripts/balance.py | any stream (rerun the script after propagate) |
 | LCA outputs | cheme assess lca --write | the flowsheet or lca.yaml |
+| process/simulation-run.json, the DWSIM cross-check of Q1, Q2, Q5, Q6 | cheme process simulate --fill | the flowsheet, the exchangers' specs or the package (D-011) |
 
 ## Core features used (core 1.13.0)
 
@@ -256,7 +323,7 @@ its life. Fugitive and storage losses are declared exclusions (no P&ID yet).
   the duties, and a continuation over a feed would show SRC-2's multiple steady states.
 - **L-2** No property package covers methanol, C4, MTBE and water (UNIQUAC with methanol
   activity coefficients up to 11.6, the methanol/C4 and methanol/MTBE azeotropes, two liquid
-  phases in the wash): the liquid and phase-change duties stay outside core in the script.
+  phases in the wash): the liquid and phase-change duties stay in the script; DWSIM's Peng-Robinson (D-011) cross-checks the exchangers only, not the columns.
 - **L-3** No liquid-liquid equilibrium system for methanol, water and C4 in `cheme process
   extract`: the wash's split is ASSUMED and its stages are not sized.
 - **L-4** No thermal or hot-spot screening for a catalytic packing inside a column:
