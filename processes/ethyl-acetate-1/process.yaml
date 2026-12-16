@@ -4,9 +4,11 @@ schema: cheme-as-code/process/v1
 id: ethyl-acetate-1
 title: Ethyl acetate by esterification of acetic acid with ethanol (reactive distillation, 100 kt/a, concept)
 summary: >-
-  Glacial acetic acid and anhydrous ethanol to 99.9 wt% ethyl acetate over a sulfonic acid resin
-  in a Type II reactive distillation with a decanter, a finishing column and a water stripper.
-  Concept stage from open literature, 100 kt/a, hybrid DWSIM model (NRTL), preliminary LCI.
+  Glacial acetic acid and anhydrous ethanol to ethyl acetate (99.93 wt% as modelled, but about
+  340 ppm acid against the 100 ppm of the cited source: not on specification, D-012) over a
+  sulfonic acid resin in a Type II reactive distillation with a decanter, a finishing column and
+  a water stripper. Concept stage from open literature, 100 kt/a, hybrid DWSIM model (NRTL), in
+  which the reactive column's duties (about 90 % of the steam) are assumed, preliminary LCI.
 description: |
   Ethanol and acetic acid (about 1:1 mol/mol, 0.2 % ethanol excess) are fed to the reaction zone
   of a reactive distillation column filled with a sulfonic acid resin; the acid is used up in the
@@ -38,17 +40,20 @@ validation:
     calculation), not a rigorous reactive column; the recycle is closed by hand between
     scripts/balance.py and DWSIM; the property package is NRTL with an ideal vapour
     (acetic acid association not represented); stage counts, reflux ratios and the conversion are
-    assumed (DESIGN.md).
+    assumed (DESIGN.md). Open gap: the modelled product carries about 340 ppm acid, the source
+    column delivers below 100 ppm (D-012). The reactive column's reboiler and condenser duties
+    are scaled from the published design, not calculated (D-010); DWSIM's NRTL parameters differ
+    from the published set for ethyl acetate/water (D-006).
 chemistry:
   inputs:
     - {chemical: acetic-acid, role: feedstock, inventory_key: "feed:HACF", note: "Glacial acetic acid, 142.3 kmol/h"}
     - {chemical: ethanol, role: feedstock, inventory_key: "feed:ETOHF", note: "Anhydrous ethanol, 0.2 % molar excess over the acid"}
   outputs:
-    - {chemical: ethyl-acetate, role: main-product, inventory_key: "product:EACP", note: "At least 99.9 wt% ethyl acetate to storage"}
+    - {chemical: ethyl-acetate, role: main-product, inventory_key: "product:EACP", note: "99.93 wt% ethyl acetate as modelled, with about 340 ppm acetic acid (the cited source gives below 100 ppm): open gap, D-012"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Stripper bottoms with about 0.1 mol% organics"}
   utilities:
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "Two pumps"}
-    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "LP steam 450 kPa(a): feed heater and reboilers"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "LP steam 450 kPa(a): feed heater and reboilers; about 90 % of it is the assumed (scaled, not simulated) duty of the reactive column, D-010"}
     - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "Condensers and the product cooler"}
 basis:
   capacity: "12.5 t/h ethyl acetate (100 kt/a in 8000 h), ASSUMED (DESIGN.md D-002)"

@@ -36,7 +36,7 @@ Assumptions: the sulfonic resin and its catalyst life are outside the model (D-0
 Decision: 100 kt/a at 8000 h/a, 12.5 t/h of ethyl acetate with at least 99.9 wt%, delivered liquid at 40 C.
 Reason: a world-scale single train; the sizes quoted openly for ethyl acetate plants range widely
 and the issue names none. ASSUMED. The converged model gives 12.54 t/h at 99.93 wt% ester, 0.034 wt% acid and
-0.031 wt% ethanol, water below 1 ppm (the acid content is a modelling consequence, D-005).
+0.031 wt% ethanol, water below 1 ppm. The acid content, about 340 ppm, is above the below-100-ppm of the cited source: the product is NOT on that specification (D-012).
 Assumptions: turndown 60 % (not checked).
 
 ## D-003 Feeds and their producers (2026-12-16)
@@ -88,7 +88,7 @@ process/simulation.yaml. Known weak spots: acetic acid dimerises in the vapour, 
 volatility near atmospheric pressure (the acid in the overhead and the acid-water separation are off); the
 flash is VLE only, so the decanter's liquid-liquid split is not in DWSIM (D-007); the parameters are DWSIM's
 own set, not checked against SRC-1 Table 1, so the VLE of the columns may differ from the published design;
-NRTL is not qualified by core for this mixture, and the energy closure of the plant is reported as unsupported for a
+DWSIM's own NRTL parameters were compared with SRC-1 Table 1 (the data file of DWSIM 9.0.5, cal/mol, tau = dg/RT; where the file holds more than one set for a pair, the first was used) and they DIFFER: ethyl acetate/water, the pair of the heteroazeotrope, gives ln(gamma-infinity) of ethyl acetate in water 4.66 with SRC-1 against 3.13 with DWSIM (a factor of about 4.6 in the activity coefficient, so DWSIM's ester is more soluble in water), and acetic acid/water 0.63 and 1.01 against 0.18 and 0.13; ethanol/water (1.83, 0.92 against 1.70, 0.97), ethanol/ethyl acetate (0.81, 0.78 against 0.86, 0.85) and ethanol/acetic acid agree within about 0.15 in ln gamma. All stream compositions, stage requirements and column duties of C-102 and C-103 therefore come from DWSIM's set, not from Lai's, and the ester/water separation in particular is not that of the published design. The effect of the ideal vapour (acetic acid association, which changes the vapour enthalpy and the relative volatilities in exactly the columns whose duties are published) was not quantified: no Hayden-O'Connell run is possible here, so it is unquantified, not small. NRTL is not qualified by core for this mixture, and the energy closure of the plant is reported as unsupported for a
 reacting unit (R-101) with this package.
 Rejected: UNIQUAC and Peng-Robinson (no better for the heteroazeotrope; no executable HOC route).
 
@@ -97,6 +97,7 @@ Decision: the decanter at 40 C is a split of X-101; scripts/decanter_lle.py comp
 coefficients of SRC-1 Table 1 (tau = a + b/T, G = exp(-c tau)) and checks the transcription by recomputing
 the azeotropes of SRC-1 Table 2 from the same set (`--check`).
 Reason: DWSIM has no liquid-liquid flash in this route. Assumes the acid is a trace in the decanter feed.
+The script is an independent check and an input of no flowsheet value: the recoveries applied (D-005) are the net flows of SRC-1 Table 4 in scripts/balance.py, which is why no flowsheet `source:` cites decanter_lle.py. The agreement of its split with those recoveries was not quantified.
 
 ## D-008 Columns (2026-12-16)
 Decision: the finishing column C-102 (105/120 kPa(a), 25 stages, feed stage 13, total condenser, reflux
@@ -124,7 +125,7 @@ Assumptions: the hand iteration is a modelling aid, not a result; re-run balance
 Decision: cooling water 25/35 C, LP steam 450 kPa(a), electric pumps (ASSUMED levels).
 Result (design case): LP steam 16.9 MW (the reactive column 15.3 MW, the feed heater 0.75 MW, the finishing and stripping
 reboilers 0.87 MW), cooling water 17.9 MW, power 2 kW (two pumps), that is 1.35 kWh steam heat, 1.43 kWh cooling duty and
-0.00016 kWh power per kg of ester. The reactive column's duties are the scaled figures of the published design (D-005).
+0.00016 kWh power per kg of ester. The reactive column's duties (Q2 15.3 MW, Q5 17.0 MW) are NOT simulated: they are scaled from the published design (D-005, `provenance: assumed`). Q2 is 90.5 % of the plant's 16.9 MW of LP steam and Q5 95 % of its 17.9 MW of cooling duty, so the headline 1.35 kWh/kg of steam (and the 1.43 kWh/kg of cooling) is substantially an assumption, not a simulation result; only the feed heater and the two small columns (about 1.6 MW of steam) are calculated by DWSIM, and those with the property-package limits of D-006.
 
 ## D-011 Preliminary LCI (2026-12-16)
 Decision: a gate-to-gate inventory per kg of ester (lca/lca.yaml): 0.683 kg acetic acid, 0.526 kg ethanol,
@@ -132,11 +133,26 @@ Decision: a gate-to-gate inventory per kg of ester (lca/lca.yaml): 0.683 kg acet
 utility entries. No background values are copied; gaps stay gaps. The resin and its disposal are a gap. Single
 product, no allocation. Fugitive emissions, tanks and non-routine releases are excluded and recorded.
 
+## D-012 Acid content of the product: an open gap (2026-12-16)
+Decision (option b, the figure is not adjusted): the design as modelled delivers about 340 ppm
+(0.034 wt%) acetic acid in the ethyl acetate, against the below 100 ppm of the cited source
+(SRC-1). The plant as modelled therefore does NOT make ester on that specification, and no
+text of this design may say it does. It is an open gap.
+Reason: the unconverted acid (0.05 % of the feed acid, 0.071 kmol/h) is heavier than the ester
+and follows it to the bottoms of the finishing column; assigning it to the crude ester in X-101
+(D-005) is the consistent modelling choice, since there is no step that removes it. Moving it to
+the aqueous phase or the stripper to make the figure pass would be fitting the design to the
+specification, and no chemistry supports it (a water wash was not designed).
+What would close it: a conversion of the acid of at least 99.985 % in the reactive column
+(a tighter split of X-101, i.e. more reaction-zone stages or catalyst), a heavy-ends draw or a
+short column on the finishing column's bottoms, or a wash of the product; more stages in the
+finishing column would not help.
+
 ## Limitations
 
 - L-1 The reactive column is a conversion zone plus a specified split, not a rigorous reactive column; internal profiles,
   column stages, catalyst inventory and hold-up are not designed.
-- L-2 The product carries 340 ppm acid, an artefact of D-005 (the acid is assigned to the crude ester).
+- L-2 The product carries about 340 ppm acid against below 100 ppm in the source (D-012): off specification.
 - L-3 NRTL has no heat-of-formation basis verified for reacting units in DWSIM, so the energy balances
   of the plant are not closed; the reaction heat is nearly zero in the liquid and the reboiler duties are from the published design.
 - L-4 Vapour phase ideal: no acetic acid dimerisation (D-006). No liquid-liquid flash in DWSIM (D-007).

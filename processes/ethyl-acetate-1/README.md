@@ -16,6 +16,11 @@ decanter are a specified split, DESIGN.md D-004 and D-007). The decisions, sourc
 assumptions are in `DESIGN.md`; the balance in `process/flowsheet.yaml` (BFD and PFD generated
 from it); the preliminary LCI in `lca/`. Library issue ChemE-as-Code/process-library#1476.
 
+Limits to read first: as modelled the ester carries about 340 ppm acetic acid against below 100 ppm
+in the cited source (not on that specification, D-012); the reactive column's reboiler and
+condenser duties (about 90 % of the steam) are scaled from the published design, not simulated
+(D-010); DWSIM's NRTL parameters differ from the published set for ethyl acetate/water (D-006).
+
 A plant design kept as plain files in git: P&IDs in DEXPI 2.0.1 (the open P&ID exchange
 standard) in `pid/`, engineering lists as YAML, decisions and progress as Markdown. Edited by
 people and by coding agents (Claude Code), checked by
