@@ -1,0 +1,216 @@
+# Equipment placement (schema: cheme schema placement). DESIGN.md D-032; every position ASSUMED.
+# position is the centre of the footprint with z the bottom elevation; a horizontal item's own x
+# is its axis, so rotation_deg 0 (the default used throughout) lays it out east-west.
+#
+# Every item that stands on grade stands on a concrete plinth, and its z is the top of that
+# plinth: the schema requires the two to agree, which is also what the concrete take-off needs.
+# The plinth heights are ASSUMED bands, not foundation design: 0.6 m under a 57 t fermenter,
+# 0.8 m under a 22 m column, 0.3 to 0.5 m under a vessel or a package, 0.2 m under a pump.
+#
+# Only four items do not stand on grade: the two fermenter exhaust filters on the top deck of
+# ST-201, so that the exhaust runs up and out instead of down into a low point, and the two
+# reflux drums of the recovery columns on the first level of ST-701, which is where their
+# elevation gives the reflux pumps on grade a flooded suction.
+equipment:
+
+  # ======== A-110 raw material tank farm ========
+  # The four bulk tanks in one row along the rack, dosing pumps in front of them to the south.
+  - {tag: T-101A, position: [32, 34, 0.3], plinth: 0.3}
+  - {tag: T-101B, position: [44, 34, 0.3], plinth: 0.3}
+  - {tag: T-102, position: [56, 34, 0.3], plinth: 0.3}
+  - {tag: T-103, position: [66, 34, 0.3], plinth: 0.3}
+  - {tag: V-103, position: [76, 34, 0.3], plinth: 0.3}
+  - {tag: M-103, position: [76, 34, 4.5]}
+  - {tag: P-101A, position: [32, 24, 0.2], plinth: 0.2}
+  - {tag: P-101B, position: [36, 24, 0.2], plinth: 0.2}
+  # The fed-batch dosing pumps stand at their own tanks, not at the fermenters 150 m away:
+  # a metering pump wants a flooded suction and the dosed line is small bore (D-032).
+  - {tag: P-202A, position: [56, 24, 0.2], plinth: 0.2}
+  - {tag: P-202B, position: [60, 24, 0.2], plinth: 0.2}
+  - {tag: P-203A, position: [66, 24, 0.2], plinth: 0.2}
+  - {tag: P-203B, position: [70, 24, 0.2], plinth: 0.2}
+
+  # ======== A-120 anhydrous ammonia ========
+  # Alone in its own bunded area, 30 m from anything occupied (site-plan separations).
+  - {tag: T-104, position: [119, 32, 0.5], plinth: 0.5}
+
+  # ======== A-100 medium preparation, sterilisation and CIP ========
+  # Make-up tank, then the steriliser train west to east, then the sterile hold tank, which is
+  # the only vessel the sterile medium pumps take suction from.
+  - {tag: V-101, position: [32, 86, 0.3], plinth: 0.3}
+  # The agitators stand on the top heads of their tanks: V-101 is 8.0 m tall on a 0.3 m plinth,
+  # V-103 is 4.2 m tall on a 0.3 m plinth. Their drives are what the crane has to reach, which
+  # is why they are placed and not left implicit in the tank (D-033).
+  - {tag: M-101, position: [32, 86, 8.3]}
+  - {tag: E-101, position: [46, 92, 0.2], plinth: 0.2}
+  - {tag: X-101, position: [54, 98, 0.3], plinth: 0.3}
+  - {tag: E-102, position: [46, 84, 0.2], plinth: 0.2}
+  - {tag: V-102, position: [64, 86, 0.3], plinth: 0.3}
+  - {tag: P-102A, position: [64, 76, 0.2], plinth: 0.2}
+  - {tag: P-102B, position: [68, 76, 0.2], plinth: 0.2}
+  # The raw material transfer pumps stand at the tank farm, under their suction manifold.
+  - {tag: P-103A, position: [48, 24, 0.2], plinth: 0.2}
+  - {tag: P-103B, position: [52, 24, 0.2], plinth: 0.2}
+  # CIP at the east end of the area, next to the spine rack that takes the solutions everywhere.
+  - {tag: X-102, position: [100, 90, 0.3], plinth: 0.3}
+  - {tag: T-105, position: [96, 78, 0.3], plinth: 0.3}
+  - {tag: T-106, position: [106, 78, 0.3], plinth: 0.3}
+
+  # ======== A-220 process air ========
+  # Intake filter at the north-west corner, upwind of everything; three compressors in a row
+  # 10 m apart so each can be pulled out past its neighbours (lane KC-220, layout/zones.yaml);
+  # then the aftercooler, the receiver and the two sterile filters, which are the last
+  # carbon-steel-to-316L break before the fermenters (equipment list, area 200 conventions).
+  - {tag: F-200, position: [30, 198, 0.2], plinth: 0.2}
+  - {tag: K-201A, position: [40, 190, 0.5], plinth: 0.5}
+  - {tag: K-201B, position: [40, 180, 0.5], plinth: 0.5}
+  - {tag: K-201C, position: [40, 170, 0.5], plinth: 0.5}
+  - {tag: E-202, position: [62, 192, 0.4], plinth: 0.4}
+  - {tag: V-202, position: [62, 178, 0.3], plinth: 0.3}
+  - {tag: F-202A, position: [76, 192, 0.2], plinth: 0.2}
+  - {tag: F-202B, position: [76, 186, 0.2], plinth: 0.2}
+
+  # ======== A-210 seed train ========
+  # Three stages, two of each, the pairs side by side so one train can be cleaned while the
+  # other is growing. The area sits against the central road, about 50 m from the first
+  # fermenter it inoculates, which is the shortest sterile transfer the plot allows (D-032).
+  - {tag: V-211A, position: [100, 200, 0.2], plinth: 0.2}
+  - {tag: V-211B, position: [104, 200, 0.2], plinth: 0.2}
+  - {tag: V-212A, position: [100, 192, 0.2], plinth: 0.2}
+  - {tag: V-212B, position: [106, 192, 0.2], plinth: 0.2}
+  - {tag: V-213A, position: [102, 180, 0.3], plinth: 0.3}
+  - {tag: V-213B, position: [112, 180, 0.3], plinth: 0.3}
+  # Each seed vessel's agitator on its top head, as M-101 is on V-101 (D-045): the drive is what
+  # the crane has to reach, so it is placed and not left implicit in the vessel.
+  - {tag: M-211A, position: [100, 200, 2.6]}
+  - {tag: M-211B, position: [104, 200, 2.6]}
+  - {tag: M-212A, position: [100, 192, 4.2]}
+  - {tag: M-212B, position: [106, 192, 4.2]}
+  - {tag: M-213A, position: [102, 180, 7.8]}
+  - {tag: M-213B, position: [112, 180, 7.8]}
+
+  # ======== A-200 production fermentation ========
+  # Nine 337 m3 fermenters in two rows either side of the rack: five on the south row at 12 m
+  # centres, four on the north row offset by 6 m so that no two vessels of different rows are
+  # opposite one another. 12 m centres on a 5.9 m shell leaves 6.1 m between shells, enough to
+  # walk round each skirt and to get a lift line to the next vessel (D-032). This is not a
+  # toppling separation: the vessels are 19 m tall and nothing on this plot stands 19 m from its
+  # neighbour, which is normal for a vessel farm and is recorded as a decision rather than
+  # left to be read off the coordinates.
+  - {tag: R-201A, position: [172, 150, 0.6], plinth: 0.6}
+  - {tag: R-201B, position: [184, 150, 0.6], plinth: 0.6}
+  - {tag: R-201C, position: [196, 150, 0.6], plinth: 0.6}
+  - {tag: R-201D, position: [208, 150, 0.6], plinth: 0.6}
+  - {tag: R-201E, position: [220, 150, 0.6], plinth: 0.6}
+  - {tag: R-201F, position: [178, 180, 0.6], plinth: 0.6}
+  - {tag: R-201G, position: [190, 180, 0.6], plinth: 0.6}
+  - {tag: R-201H, position: [202, 180, 0.6], plinth: 0.6}
+  - {tag: R-201J, position: [214, 180, 0.6], plinth: 0.6}
+  # The nine agitator drives, each on its vessel's top head at 19.6 m. At 485 kW and an ASSUMED
+  # 12 t they are the heaviest lift on the plot after the vessels themselves, and the lifting
+  # study has to reach every one of them (D-045).
+  - {tag: M-201A, position: [172, 150, 19.6]}
+  - {tag: M-201B, position: [184, 150, 19.6]}
+  - {tag: M-201C, position: [196, 150, 19.6]}
+  - {tag: M-201D, position: [208, 150, 19.6]}
+  - {tag: M-201E, position: [220, 150, 19.6]}
+  - {tag: M-201F, position: [178, 180, 19.6]}
+  - {tag: M-201G, position: [190, 180, 19.6]}
+  - {tag: M-201H, position: [202, 180, 19.6]}
+  - {tag: M-201J, position: [214, 180, 19.6]}
+  # The two exhaust filters serve both rows from the top deck of ST-201, 20 m up: above the
+  # vessel top heads, so the exhaust header never has a low point to collect condensate.
+  - {tag: F-201A, position: [243, 165, 20], mount: {structure: ST-201, level: L3}}
+  - {tag: F-201B, position: [247, 165, 20], mount: {structure: ST-201, level: L3}}
+  # Harvest tank at the east end, between the two rows, so both rows drain into it.
+  - {tag: V-203, position: [266, 140, 0.4], plinth: 0.4}
+  - {tag: M-203, position: [266, 140, 12.4]}
+  - {tag: P-201A, position: [266, 130, 0.2], plinth: 0.2}
+  - {tag: P-201B, position: [270, 130, 0.2], plinth: 0.2}
+
+  # ======== A-300 cell filtration, acidification and chilling ========
+  - {tag: S-301A, position: [174, 44, 0.4], plinth: 0.4}
+  - {tag: S-301B, position: [174, 34, 0.4], plinth: 0.4}
+  - {tag: V-301, position: [188, 42, 0.3], plinth: 0.3}
+  # 4.5 m apart: as RotaryCompressor (a liquid-ring set compresses gas, D-050) they are machines,
+  # and the machine-to-machine rule asks for 3 m clear.
+  - {tag: P-301A, position: [186, 32, 0.2], plinth: 0.2}
+  - {tag: P-301B, position: [192, 32, 0.2], plinth: 0.2}
+  - {tag: P-302A, position: [198, 42, 0.2], plinth: 0.2}
+  - {tag: P-302B, position: [198, 38, 0.2], plinth: 0.2}
+  # The cake conveyor runs south out of the area to the skip standing on the perimeter road.
+  - {tag: C-301, position: [180, 22, 0.3], plinth: 0.3}
+  - {tag: T-301, position: [208, 40, 0.3], plinth: 0.3}
+  - {tag: P-303A, position: [208, 32, 0.2], plinth: 0.2}
+  - {tag: P-303B, position: [212, 32, 0.2], plinth: 0.2}
+  # Acidification sits at the outlet of the filtrate pumps, immediately before the chiller, so
+  # the broth is at pH 2.5 for the shortest time the layout allows (D-012).
+  - {tag: M-401, position: [200, 26, 0.3], plinth: 0.3}
+  - {tag: E-401, position: [206, 22, 0.2], plinth: 0.2}
+
+  # ======== A-500 solvent extraction ========
+  - {tag: X-501A, position: [240, 42, 0.3], plinth: 0.3}
+  - {tag: X-501B, position: [240, 34, 0.3], plinth: 0.3}
+  - {tag: P-501A, position: [250, 42, 0.2], plinth: 0.2}
+  - {tag: P-501B, position: [250, 38, 0.2], plinth: 0.2}
+  - {tag: P-502A, position: [250, 30, 0.2], plinth: 0.2}
+  - {tag: P-502B, position: [250, 26, 0.2], plinth: 0.2}
+
+  # ======== A-600 evaporation, crystallisation, filtration and drying ========
+  # Evaporation on the south side against the rack; the crystallisation and drying train on the
+  # north side, running west to east so the product leaves at the hopper nearest the road.
+  - {tag: E-601, position: [168, 78, 0.3], plinth: 0.3}
+  - {tag: V-601, position: [176, 78, 0.3], plinth: 0.3}
+  - {tag: E-602, position: [185, 78, 0.3], plinth: 0.3}
+  - {tag: P-504A, position: [194, 78, 0.2], plinth: 0.2}
+  - {tag: P-504B, position: [194, 74, 0.2], plinth: 0.2}
+  - {tag: T-601, position: [168, 100, 0.3], plinth: 0.3}
+  - {tag: R-601, position: [180, 96, 0.3], plinth: 0.3}
+  - {tag: S-601, position: [190, 96, 0.3], plinth: 0.3}
+  - {tag: D-601, position: [199, 96, 0.3], plinth: 0.3}
+  - {tag: V-603, position: [208, 96, 0.3], plinth: 0.3}
+  - {tag: P-601A, position: [180, 88, 0.2], plinth: 0.2}
+  - {tag: P-601B, position: [184, 88, 0.2], plinth: 0.2}
+  # The two agitators sit on their vessels' top heads, as M-101 does on V-101 (D-045): R-601 is
+  # 6.0 m on a 0.3 m plinth, S-601 4.5 m on the same.
+  - {tag: M-601, position: [180, 96, 6.3]}
+  - {tag: M-602, position: [190, 96, 4.8]}
+  # The dosing pumps under T-601, which is what they take suction from; the dosed line is the
+  # long one, out to the extract on P-04 (D-053).
+  - {tag: P-603A, position: [166, 94, 0.2], plinth: 0.2}
+  - {tag: P-603B, position: [170, 94, 0.2], plinth: 0.2}
+  # The methanol pumps stand in the tank farm beside T-602, not in A-600: the suction is the
+  # line that must be short, and the methanol inventory is kept in one bund (D-029, D-030).
+  - {tag: P-602A, position: [272, 86, 0.2], plinth: 0.2}
+  - {tag: P-602B, position: [272, 82, 0.2], plinth: 0.2}
+
+  # ======== A-700 solvent recovery ========
+  # Both columns inside the access frame ST-701, their exchangers in line to the east of them
+  # and the reflux drums on the frame's first level above the reflux pumps.
+  - {tag: C-701, position: [238, 98, 0.8], plinth: 0.8}
+  - {tag: C-702, position: [238, 88, 0.8], plinth: 0.8}
+  - {tag: E-701, position: [247, 98, 0.4], plinth: 0.4}
+  - {tag: E-702, position: [247, 88, 0.4], plinth: 0.4}
+  - {tag: E-703, position: [256, 98, 0.4], plinth: 0.4}
+  - {tag: E-704, position: [256, 88, 0.4], plinth: 0.4}
+  - {tag: V-701, position: [252, 94, 6.5], mount: {structure: ST-701, level: L1}}
+  - {tag: V-702, position: [252, 86, 6.5], mount: {structure: ST-701, level: L1}}
+  # The pumps start at x 240, not at the west edge of the area: the first 6 m of A-700 is the
+  # crane lane KC-701 that the two columns are erected and pulled through (layout/zones.yaml).
+  - {tag: P-701A, position: [240, 74, 0.2], plinth: 0.2}
+  - {tag: P-701B, position: [244, 74, 0.2], plinth: 0.2}
+  - {tag: P-702A, position: [250, 74, 0.2], plinth: 0.2}
+  - {tag: P-702B, position: [254, 74, 0.2], plinth: 0.2}
+
+  # ======== A-510 solvent tank farm ========
+  # One bund, three tanks at 10 m centres, the far corner of the plot from the ammonia bullet,
+  # the compressor house and the substation (site-plan separations).
+  - {tag: T-501, position: [278, 76, 0.3], plinth: 0.3}
+  - {tag: T-602, position: [278, 86, 0.3], plinth: 0.3}
+  - {tag: T-701, position: [278, 96, 0.3], plinth: 0.3}
+notes: >-
+  ASSUMED throughout (D-032). Positions were chosen to give each area a working arrangement and
+  to keep the sterile runs short; they are not the result of an operability or constructability
+  review, and no vendor has told us the real footprint of any package item. Access platforms and
+  ladders are left for cheme layout build to propose, so that what is proposed and what has been
+  reviewed stay apart.

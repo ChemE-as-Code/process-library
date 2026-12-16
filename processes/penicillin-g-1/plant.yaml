@@ -1,0 +1,80 @@
+# The root of this plant repository. Schema: `cheme schema plant`.
+schema: cheme/plant/v1
+name: "Benzylpenicillin potassium by fed-batch fermentation"
+# The oldest cheme-as-code this repository works with; an older one stops with an upgrade hint.
+requires: cheme-as-code>=1.17
+description: >-
+  A 2000 t/a plant making benzylpenicillin potassium as a non-sterile bulk crystalline solid.
+  Nine fed-batch fermenters of about 337 m3 run Penicillium chrysogenum for 230 h on glucose,
+  soybean oil and a phenylacetic acid precursor; the mycelium is filtered off, the filtrate is
+  acidified to pH 2.5 and extracted into n-butyl acetate, and the potassium salt is crystallised
+  from the extract by metathesis with potassium acetate in methanol, filtered and vacuum dried.
+  Solvent and methanol are recovered by distillation and recirculated. Concept stage, taken to
+  basic engineering with a HAZOP; every figure is from open sources or marked ASSUMED (DESIGN.md).
+units: SI
+stage: concept
+stages:
+  - {id: concept, title: Concept and feasibility}
+  - {id: basic, title: Basic engineering}
+  - {id: detail, title: Detail engineering}
+# Where the plant's issues are tracked (optional): actions, engineering holds, technical
+# queries and design changes as GitHub issues with the engineering labels of cheme-as-code's
+# docs/framework/issues.md; `cheme issues` lists them, the gates of kind issues use them.
+# issues: {repository: your-org/your-plant, label: "process:your-plant",
+#          forms: {action: 1-action-item.yml, hold: 2-engineering-hold.yml}}
+project: {number: "PEN-G-1", client: "ChemE-as-Code library", site: "ASSUMED generic site", revision: A}
+# P&ID sheets, DEXPI 2.0.1 XML. Empty: every pid/*.xml. A sheet not drawn yet is
+# `status: planned` (no file needed); `cheme sheet new P-01` starts it.
+# The five sheets follow the five blocks of process/flowsheet.yaml, with the air supply and the
+# seed train on the fermentation sheet because they serve nothing else.
+sheets:
+  - {id: BFD, kind: bfd, file: process/BFD.xml, title: Block flow diagram}
+  - {id: PFD, kind: pfd, file: process/PFD.xml, title: Process flow diagram}
+  # P-01 is a generated sheet: scripts/draft_P-01.py is the source, pid/P-01.xml is built from
+  # it over the empty frame of commit b6d585f8 by `cheme regen P-01`, and is never hand-edited.
+  - {id: P-01, file: pid/P-01.xml, title: "Medium prep. and sterilisation", status: drafted,
+     generator: {script: scripts/draft_P-01.py, frame: b6d585f8}}
+  # Area 200 was one sheet in revision A. Drawing P-01 showed what 20 items and 37 lines do to
+  # an A3, and area 200 has 32: the air plant, six seed fermenters and nine production
+  # fermenters with their harvest. It is drawn on three sheets instead (D-038).
+  - {id: P-02, file: pid/P-02.xml, title: "Process air", status: drafted,
+     generator: {script: scripts/draft_P-02.py, frame: 008a9478}}
+  # The titles are kept to about 30 characters: longer ones overflow the title block cell
+  # (cheme.title-text-overflow), as P-01's first title did.
+  - {id: P-03, file: pid/P-03.xml, title: "Filtration and acidification", status: drafted,
+     generator: {script: scripts/draft_P-03.py, frame: 008a9478}}
+  - {id: P-04, file: pid/P-04.xml, title: "Extraction and evaporation", status: drafted,
+     generator: {script: scripts/draft_P-04.py, frame: 008a9478}}
+  # Area 600 and area 700 were one sheet, "Crystallisation and recovery", with 21 items on it.
+  # That is more than P-01's twenty, which filled an A3, and the two halves are different
+  # plants: a batch product train and two continuous columns. They are P-05 and P-10 (D-052).
+  - {id: P-05, file: pid/P-05.xml, title: "Crystallisation and drying", status: drafted,
+     generator: {script: scripts/draft_P-05.py, frame: 461c5d00}}
+  # P-06 came out of drawing P-01: the clean-in-place set serves all five process sheets, and
+  # drawn on P-01 it buried the medium train (D-036).
+  - {id: P-06, file: pid/P-06.xml, title: "Clean-in-place", status: drafted,
+     generator: {script: scripts/draft_P-06.py, frame: b9a27c2f}}
+  # P-07, P-08 and P-09 are the other sheets of area 200 (D-038, D-044). They are numbered after
+  # P-06 because that is the order the sheets were drawn; the area they belong to is 200.
+  - {id: P-07, file: pid/P-07.xml, title: "Seed train", status: drafted,
+     generator: {script: scripts/draft_P-07.py, frame: 008a9478}}
+  # D-038 gave fermentation one sheet, "Fermenters and harvest". Counting its lines before
+  # drawing it -- six headers, four to each of nine vessels, and the filters, the tank and six
+  # pumps with their own -- came to about seventy, twice the densest sheet drawn. It is two
+  # sheets instead (D-044).
+  - {id: P-08, file: pid/P-08.xml, title: "Production fermenters", status: drafted,
+     generator: {script: scripts/draft_P-08.py, frame: dbc84790}}
+  - {id: P-09, file: pid/P-09.xml, title: "Off-gas, dosing and harvest", status: drafted,
+     generator: {script: scripts/draft_P-09.py, frame: dbc84790}}
+  # The other half of what was P-05 (D-052): the butyl acetate and methanol columns that send
+  # the recovered solvent back to P-04 and the recovered methanol back to P-05.
+  - {id: P-10, file: pid/P-10.xml, title: "Solvent recovery", status: drafted,
+     generator: {script: scripts/draft_P-10.py, frame: 461c5d00}}
+# The block and process flow diagrams are generated from process/flowsheet.yaml by
+# `cheme process build` (skill `process-design`); declare them by kind:
+#  - {id: BFD, kind: bfd, file: process/BFD.xml, title: Block flow diagram}
+#  - {id: PFD, kind: pfd, file: process/PFD.xml, title: Process flow diagram}
+# A generated sheet names its generator (script and the frame it starts from, a commit or a
+# file); it is then rebuilt with `cheme regen P-02`, never edited by hand:
+#  - {id: P-02, file: pid/P-02.xml, title: Utilities,
+#     generator: {script: scripts/draft_P-02.py, frame: 1a2b3c4}}
