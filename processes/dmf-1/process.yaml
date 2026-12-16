@@ -44,7 +44,15 @@ validation:
     specified values from scripts/dmf_balance.py. Energy closure is evaluable for the CO
     compressor only (closed); the liquid units are gated on a qualified polar property package.
     Not reviewed. Main products and feeds are listed under chemistry with their chemicals
-    registry entries (issue #251).
+    registry entries (issue #251). Simulation coverage (D-014): process/simulation.yaml models the
+    CO compressor K-101 alone in DWSIM, 1 of 9 steps and 414 of 8469 kW (4.9 %) of the summed
+    energy-stream duties, and fills no value (--fill must not be run); the reactor, flash, filter,
+    feed drum, pump and both columns are excluded because DWSIM lacks sodium methoxide, has no
+    solid phase (sodium formate), takes one reactor inlet and one energy stream per column duty.
+    Hand checks on open data (D-013, scripts/check_columns.py, check_energy.py) leave the column
+    reflux ratios and duties within a few percent of their own stream enthalpies, but the
+    reactor cooler duty (2429 kW) counts dimethylamine as a gas although the feed is liquid; the
+    liquid basis gives 1827 kW (-25 %). Both numbers stand until a sourced reactor heat decides.
 chemistry:
   inputs:
     - {chemical: dimethylamine, role: feedstock, note: "feed:DMA: anhydrous dimethylamine (e.g. methylamines-1), 0.624 kg/kg DMF"}
