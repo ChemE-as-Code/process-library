@@ -55,7 +55,7 @@ in these files should be reproduced before it has been checked against its sourc
 |---|---|
 | P&IDs | ten A3 sheets, all generated from `scripts/draft_P-*.py`: medium preparation and sterilisation, process air, seed train, production fermenters, off-gas and harvest, filtration and acidification, extraction and evaporation, crystallisation and drying, solvent recovery, clean-in-place |
 | Lists | 122 equipment items, 320 lines, 80 instruments, 32 control loops (`control/loops.yaml`), 122 draft datasheets |
-| Layout | site plan, steel structures, zones and placements; the model routes every line (11 678 m of pipe) and takes off 664 t of steel, 1966 m² of grating and 472 m³ of concrete (`estimate/mto.md`) |
+| Layout | site plan, steel structures, zones and placements; the model routes every line (11 637 m of pipe) and takes off 664 t of steel, 1966 m² of grating and 472 m³ of concrete (`estimate/mto.md`) |
 | Dynamics | a model of the fed-batch fermentation in time (`process/workers/`, D-059), and the same model as an FMI 2.0 FMU: five states, published kinetics except one rate fitted to this design's titre. It reproduces the design's biomass to 0.2 % and says its titre needs a strain 2.85 times as productive as the published laboratory one |
 | Safety | HAZOP H-01: 22 nodes, 91 scenarios, 45 candidate safeguards, 67 actions — all proposed, none rated |
 | Reviews | `reviews/2026-12-16-design.md`, `-layout.md`, `-hazop.md`: 34 findings, 30 of them open, three critical. All three are `reviewer_kind: self` and so carry no gate; the basic stage is not signed off |

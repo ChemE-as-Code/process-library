@@ -5,7 +5,7 @@ kind: layout_model
 provenance:
   generator: cheme layout build
   generator_version: '2'
-  generator_sha256: c80fd8a4af6814f0048d6866a4754d5ffe492a8a03d2c8494255a3b0828a59d3
+  generator_sha256: ebaff559e18a3fb53b33f746652e31563afccde8cd1818e43897656d2231e49a
   sources:
     equipment/equipment-list.yaml: sha256:2b71cf4ce9e17f7fe2b26c4c4ea13a7593969081bee31da139a2dfaf258ca7b8
     layout/equipment-placement.yaml: sha256:ff36c53ae0da3dbefe9f5b7e211679e0e8d7cee85d931b74bc4fe6144825bec7
@@ -23,8 +23,8 @@ provenance:
     pid/P-09.xml: sha256:a1e1a3abac2c52b6ed66bb94e1d6e3d6fff85edf9115b80603e4957372f764aa
     pid/P-10.xml: sha256:45e3bd8bcddfb393740cc15b351af064cd9ad92457a72b7680827237d1fb26e6
     piping/line-list.yaml: sha256:8af2e4eff5989e4c8f02c11831c7620f12780cab3d7d1f1d62fdedea2d8b3c87
-    piping/routing.yaml: sha256:cb218eb9ebe110ee7b70bdb48c70c8dab448478ee0fc345129ad5e41d39b8a73
-  output_sha256: 8668ad95aec9fe142a02b8511f7050c2999d127b2c3835a65ad25060deaf00ba
+    piping/routing.yaml: sha256:68eb8b22ca428dea2631b72cca786f7d658e481044241e1526b29d77a39b00c1
+  output_sha256: 5728b5a89fd741b23ef8d2e512ffd3868bcc867a53a9abed40e528f6b6d86a82
 units: m
 site:
   id: site
@@ -56998,14 +56998,14 @@ pipes:
   od: 0.114
   insulation_mm: 0.0
   fluid: HB
-  points: [[220.0, 150.0, 2.673], [220.0, 150.0, 2.373], [220.0, 153.607, 2.373], [220.0, 153.607, 21.074], [221.0, 153.607, 21.074], [221.0, 153.607, 3.557], [221.0, 159.107, 3.557], [221.0, 159.107, 3.057], [221.0, 161.607, 3.057], [220.0, 161.607, 3.057], [220.0, 161.635, 3.057], [220.0, 161.635, 5.057], [221.0, 161.635, 5.057], [221.0, 161.635, 6.057], [220.0, 161.635, 6.057], [220.0, 161.635, 6.084], [220.0, 161.135, 6.084]]
-  length: 56.18
-  method: direct
+  points: [[220.0, 150.0, 2.673], [220.0, 150.0, 2.373], [220.0, 153.607, 2.373], [220.0, 153.607, 6.0], [220.0, 161.135, 6.0], [220.0, 161.135, 6.084]]
+  length: 15.146
+  method: via+direct
   ends:
   - {kind: nozzle, ref: R-201E/N9}
   - {kind: junction, ref: 'pid/P-08.xml:HB_E'}
   review_needed: true
-  reason: 'local: pipe-way'
+  reason: 'intent: elevation'
 - id: P-08/Line_100HB8605_S1
   refs: {sheet: pid/P-08.xml, lines: [100-HB-8605], segments: [Line_100HB8605_S1]}
   source: generated
@@ -181673,43 +181673,43 @@ support_steel:
     size: [0.6, 0.6, 0.5]
     rotation_deg: 0.0
     lod: 2
-- id: P-08/Line_100HB8505_S1/SP-43.9
+- id: P-08/Line_100HB8505_S1/SP-11.3
   refs: {lines: [100-HB-8505], segments: [Line_100HB8505_S1]}
   source: generated
   kind: t_post
-  at: [221.0, 156.357]
-  top: 3.4
+  at: [220.0, 157.371]
+  top: 5.843
   base: 0.0
   width: 1.0
   rotation_deg: 0.0
   serves: [P-08/Line_100HB8505_S1]
   review_needed: true
-  reason: pipe P-08/Line_100HB8505_S1 (100-HB-8505, DN 100) spans 5.5 m there (> 4.3 m, ASSUMED table)
+  reason: 'pipe P-08/Line_100HB8505_S1 (100-HB-8505, DN 100) spans 7.5 m there (> 4.3 m, ASSUMED table); it passes 0.00 m from pipe P-08/Line_350VT8501_S1 (< 0.1 m) wherever it stands in this span: place it by hand'
   parts:
-  - id: P-08/Line_100HB8505_S1/SP-43.9/column
+  - id: P-08/Line_100HB8505_S1/SP-11.3/column
     refs: {lines: [100-HB-8505]}
     source: generated
     kind: member
     material: steel
-    start: [221.0, 156.357, 0.0]
-    end: [221.0, 156.357, 3.2]
+    start: [220.0, 157.371, 0.0]
+    end: [220.0, 157.371, 5.643]
     profile: [0.2, 0.2]
     section: HEB200
-  - id: P-08/Line_100HB8505_S1/SP-43.9/crossbar
+  - id: P-08/Line_100HB8505_S1/SP-11.3/crossbar
     refs: {lines: [100-HB-8505]}
     source: generated
     kind: member
     material: steel
-    start: [220.5, 156.357, 3.3]
-    end: [221.5, 156.357, 3.3]
+    start: [219.5, 157.371, 5.743]
+    end: [220.5, 157.371, 5.743]
     profile: [0.2, 0.2]
     section: HEB200
-  - id: P-08/Line_100HB8505_S1/SP-43.9/footing
+  - id: P-08/Line_100HB8505_S1/SP-11.3/footing
     refs: {lines: [100-HB-8505]}
     source: generated
     kind: box
     material: concrete
-    centre: [221.0, 156.357, -0.15]
+    centre: [220.0, 157.371, -0.15]
     size: [0.6, 0.6, 0.5]
     rotation_deg: 0.0
     lod: 2
@@ -231628,23 +231628,6 @@ supports:
     size: [0.3, 0.154, 0.1]
     rotation_deg: 180.0
     lod: 2
-- id: P-08/Line_100HB8505_S1/support-1
-  refs: {lines: [100-HB-8505], segments: [Line_100HB8505_S1]}
-  source: generated
-  kind: shoe
-  pipe: P-08/Line_100HB8505_S1
-  'on': PR-2/bent-10/beam-6
-  point: [220.0, 161.635, 6.0]
-  parts:
-  - id: P-08/Line_100HB8505_S1/support-1/shoe
-    refs: {lines: [100-HB-8505]}
-    source: generated
-    kind: box
-    material: steel
-    centre: [220.0, 161.635, 6.05]
-    size: [0.3, 0.154, 0.1]
-    rotation_deg: 180.0
-    lod: 2
 - id: P-08/Line_100HB8605_S1/support-1
   refs: {lines: [100-HB-8605], segments: [Line_100HB8605_S1]}
   source: generated
@@ -237255,18 +237238,19 @@ routing:
   methods:
     astar: 150
     astar_coarse: 58
-    direct: 11
+    direct: 10
     open: 17
     pinned: 20
     rack: 71
     rack+astar_coarse: 8
     rack+direct: 4
     via: 1
+    via+direct: 1
   reasons:
-    'intent: elevation': 1
+    'intent: elevation': 2
     'local: above the pipe-way': 33
     'local: no rack in reach': 52
-    'local: pipe-way': 58
+    'local: pipe-way': 57
     'local: pump run at grade': 34
     'local: rack detour too long': 5
     'local: rack run too short': 21
