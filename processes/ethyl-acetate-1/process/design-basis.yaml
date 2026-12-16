@@ -25,13 +25,17 @@ feeds:
 products:
   - name: Ethyl acetate
     purity: "target at least 99.9 wt% ethyl acetate, ASSUMED (D-005); the commercial grades of the open literature range from 99.0 to 99.9 wt%. AS MODELLED: 99.93 wt% ester but about 340 ppm acetic acid, against below 100 ppm in the cited source (Lai et al. 2007). The design does not meet that acid limit: open gap, DESIGN.md D-012 (needs a higher conversion of the acid in the reactive column, a heavy-ends cut or a wash; more stages in the finishing column would not remove an acid that is heavier than the ester)"
-    delivery: {pressure: {value: 130, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}, battery_limit: "liquid to storage (outside the boundary)"}
+    # The pressure is what the plant delivers at S12, not a sourced requirement: no delivery
+    # specification was found in the open literature, and the basis previously read 130 kPa(a),
+    # which no decision supported and which the model does not meet. Corrected to the simulated
+    # value. The temperature is the ASSUMED product-cooler outlet of D-005.
+    delivery: {pressure: {value: 120.0, unit: "kPa{a}", provenance: calculated, source: "process/flowsheet.yaml S12, cheme process simulate: DWSIM 9.0.5.0, NRTL"}, temperature: {value: 313.15, unit: K, provenance: assumed, source: "ASSUMED product-cooler outlet (D-005); no sourced delivery specification"}, battery_limit: "liquid to storage (outside the boundary)"}
   - name: Process water
     use: "stripper bottoms to biological wastewater treatment outside the boundary (D-007); about 0.1 mol% organics, ASSUMED"
 utilities:
   - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-010)}
   - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: the reactor feed heater and the three column reboilers, note: ASSUMED level (D-010)}
-  - {name: Electric power, use: three pumps, note: ASSUMED electric drives (D-010)}
+  - {name: Electric power, use: two pumps, note: ASSUMED electric drives (D-010)}
 site:
   location: ASSUMED generic site, not chosen
   design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
@@ -39,6 +43,6 @@ site:
 assumptions:
   - "Esterification over a sulfonic acid resin at about 90 C: the acid is used up in the reaction zone of a reactive column (Type II, Lai et al. 2007); the conversion of the acid is 99.95 % (D-004)."
   - "Reactive distillation is represented by a conversion step ahead of a non-reactive rigorous column, since DWSIM has no reactive column (D-004, L-1)."
-  - "Decanter at 40 C inside X-101: its split is the net recovery of the published column (Lai et al. 2007 Table 4) applied by scripts/balance.py (D-005); scripts/decanter_lle.py is an independent liquid-liquid check, not an input of any flowsheet value (D-007)."
+  - "Decanter at 40 C inside X-101: its split is the net recovery of the published column (Lai et al. 2007 Table 4) applied by scripts/balance.py (D-005). The acid is assigned entirely to the crude ester (organic) phase, which is what produces the residual acid of D-012. No independent liquid-liquid calculation stands behind the split: the NRTL script that did has been removed, because it held a transcribed coefficient set that ADR 0037 forbids, and it fed no flowsheet value (D-007, open item I-06)."
   - "Rigorous (stage-by-stage) columns with stage counts, feed stages and reflux ASSUMED (D-008)."
   - "Property package NRTL with DWSIM's own parameters, vapour phase ideal (acetic acid dimerisation not represented) (D-006)."

@@ -11,7 +11,7 @@ concept study, not client or licensor data.
 | SRC-1 | Lai, I-K. et al. (2007), Chem. Eng. Sci. 62, doi 10.1016/j.ces.2006.10.019 | NRTL coefficients (Table 1), azeotropes (Table 2), kinetics and equilibrium constant (Table 3), steady-state design of the Type II column (Table 4) | abstract and tables via open search results; the paper is not reproduced here | reaction chemistry (D-004), the net split and duties of the reactive column (D-005), the decanter LLE (D-007) |
 | SRC-2 | Celanese, US 6,768,021 B2, "Process improvement for continuous ethyl acetate production", https://patents.google.com/patent/US6768021B2/en | abstract and description | description (Google Patents) | reaction zone 70 to 145 C and up to 3 atm, near-equimolar feed, resin catalyst, organic phase recycled to the reaction zone (D-001, D-004) |
 | SRC-3 | PubChem (NCBI) | ethyl acetate, ethanol, acetic acid, water | queried | formulas, identifiers (registry entries) |
-| SRC-4 | `chemicals` 1.5.2 and `thermo` 0.6.1, through `cheme chemistry thermo` | critical constants, formation enthalpies, heat capacities, vapour pressures | queried | process/materials.yaml, the azeotrope check of scripts/decanter_lle.py |
+| SRC-4 | `chemicals` 1.5.2 and `thermo` 0.6.1, through `cheme chemistry thermo` | critical constants, formation enthalpies, heat capacities, vapour pressures | queried | process/materials.yaml |
 | SRC-5 | DWSIM 9.0.5 (docker image of cheme-as-code), NRTL package with its own parameter set | - | run | the simulation (D-006) |
 | SRC-6 | Ullmann's Encyclopedia, chapter on acetic acid and its derivatives | - | **not read** (licensed; clean-room build, the issue's own-words outline only) | orientation only; no number used |
 
@@ -93,11 +93,20 @@ reacting unit (R-101) with this package.
 Rejected: UNIQUAC and Peng-Robinson (no better for the heteroazeotrope; no executable HOC route).
 
 ## D-007 Decanter (2026-12-16)
-Decision: the decanter at 40 C is a split of X-101; scripts/decanter_lle.py computes the two-liquid split with the NRTL
-coefficients of SRC-1 Table 1 (tau = a + b/T, G = exp(-c tau)) and checks the transcription by recomputing
-the azeotropes of SRC-1 Table 2 from the same set (`--check`).
-Reason: DWSIM has no liquid-liquid flash in this route. Assumes the acid is a trace in the decanter feed.
-The script is an independent check and an input of no flowsheet value: the recoveries applied (D-005) are the net flows of SRC-1 Table 4 in scripts/balance.py, which is why no flowsheet `source:` cites decanter_lle.py. The agreement of its split with those recoveries was not quantified.
+Decision: the decanter at 40 C is a specified component split of X-101. The recoveries applied are the net flows of
+SRC-1 Table 4, computed in scripts/balance.py as `RECOVERY_AQ` (D-005). The acid is assigned entirely to the crude
+ester (organic) phase, which is what produces the residual acid of D-012; it is not sent to the aqueous phase.
+Reason: DWSIM has no liquid-liquid flash in this route, so the split cannot be computed inside the simulation.
+No independent liquid-liquid calculation stands behind the split. There was one - scripts/decanter_lle.py, an NRTL
+two-liquid flash - and it was REMOVED on 2026-12-16, for two reasons. First, it carried the whole binary coefficient
+set of SRC-1 Table 1 (six pairs, five coefficients each) and the three azeotropes of its Table 2, transcribed into
+the file; ADR 0037 forbids copying a table or a coefficient set into any file of the library, whatever its use, and
+the script's own docstring described itself as a transcription. Second, it was an input of no flowsheet value and no
+`source:` cited it, so deleting it changes no number here. A replacement check may be built, but only on interaction
+parameters read at run time from an open package's own database (processes/thf-1/scripts/thf_balance.py does this
+with `IPDB.get_ip_asymmetric_matrix`), with no coefficients in the file.
+Consequence: the split rests on SRC-1 Table 4 alone and is unverified against an independent liquid-liquid
+calculation. Recorded as an open item (I-06).
 
 ## D-008 Columns (2026-12-16)
 Decision: the finishing column C-102 (105/120 kPa(a), 25 stages, feed stage 13, total condenser, reflux
@@ -167,8 +176,11 @@ finishing column would not help.
 8. Utility levels and efficiencies (D-010). 9. 25 a service life, no construction inventory (D-011).
 
 ## Open items
-- I-01 Library: `coverage.yaml` has no ethyl-acetate entry for this issue (not edited here).
+- I-01 CLOSED 2026-12-16: `coverage.yaml` now carries ethyl-acetate at rank 187, with the matching `docs/coverage.md`
+  row. The rank is provisional and renumbers if another branch merges first; the entry's own note says so.
 - I-02 A rigorous reactive-distillation column (Aspen or a custom model) and the real decanter would replace D-005.
 - I-03 Property package: NRTL-HOC with the parameters of SRC-1 and a check of DWSIM's own set against them (D-006).
 - I-04 Heat integration: the 15.3 MW column reboiler and the 17.0 MW condenser; the Tishchenko route as an alternative study.
 - I-05 Resin life and replacement figure for the LCI; the vent, the safety concept (flammable solvent) and the HAZOP.
+- I-06 The decanter split rests on SRC-1 Table 4 alone. An independent liquid-liquid calculation is wanted, built on
+  interaction parameters read at run time from an open package's database, never transcribed into a file (D-007).

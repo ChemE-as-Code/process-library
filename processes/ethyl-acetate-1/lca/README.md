@@ -2,6 +2,20 @@
 
 The life cycle assessment of the plant's operation (ISO 14040/44), per functional unit.
 
+> **ethyl-acetate-1: a 0 is not a result.** Every background of this study is still a gap
+> (`gaps.csv`), so there is no total. The total of 0 in `results.csv` and the uncertainty row of
+> `results.md` are generated placeholders and mean "no total", never a zero footprint
+> (DESIGN.md D-011; `results.md` says the same in words).
+>
+> **And about 90 % of the steam figure is an assumption, not a result.** The reactive column's
+> reboiler and condenser duties are scaled from the published design, not simulated, and they
+> carry 90.5 % of the plant's steam and 95 % of its cooling (DESIGN.md D-010). The inventory
+> marks them `assumed`, but the share is what makes the intensity figures provisional.
+>
+> **The product is off its cited specification.** As modelled it is 99.93 wt% ester but carries
+> about 340 ppm acetic acid against the below 100 ppm of the source (DESIGN.md D-012), so the
+> functional unit is a kg of this model's product, not of on-specification ethyl acetate.
+
 | file | what | written by |
 |---|---|---|
 | `lca.yaml` | goal and scope: the functional unit (a product of `process/flowsheet.yaml`), the case, the allocation between co-products, the impact categories, and the background of every feed, product and emitted component (`cheme schema lca`) | people; `cheme init` writes none, since the flowsheet has no products yet |

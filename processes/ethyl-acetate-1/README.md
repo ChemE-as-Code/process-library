@@ -19,7 +19,11 @@ from it); the preliminary LCI in `lca/`. Library issue ChemE-as-Code/process-lib
 Limits to read first: as modelled the ester carries about 340 ppm acetic acid against below 100 ppm
 in the cited source (not on that specification, D-012); the reactive column's reboiler and
 condenser duties (about 90 % of the steam) are scaled from the published design, not simulated
-(D-010); DWSIM's NRTL parameters differ from the published set for ethyl acetate/water (D-006).
+(D-010); the vapour is treated as ideal, so acetic acid's vapour-phase dimerisation is not
+modelled and its effect on the column duties and stage counts is unquantified (D-006); DWSIM's
+NRTL parameters differ from the published set for ethyl acetate/water (D-006); and the decanter
+split rests on the published net recoveries alone, with no independent liquid-liquid calculation
+behind it (D-007, I-06).
 
 A plant design kept as plain files in git: P&IDs in DEXPI 2.0.1 (the open P&ID exchange
 standard) in `pid/`, engineering lists as YAML, decisions and progress as Markdown. Edited by
@@ -49,7 +53,7 @@ not engineering advice.
 | `reviews/` | review records |
 | `runs/` | one record per design session, written by `cheme runs record` (`runs/README.md`); never edited |
 | `DESIGN.md`, `PROGRESS.md`, `STAGES.md` | decisions, change log, stage definitions |
-| `scripts/` | scripts that generate sheets (see `generator:` in `plant.yaml`) and `decanter_lle.py` (DESIGN.md D-007) |
+| `scripts/` | scripts that generate sheets (see `generator:` in `plant.yaml`) and `balance.py`, which closes the part DWSIM does not solve (DESIGN.md D-009) |
 | `.claude/skills/` | skills: the instructions an AI agent follows when it works here |
 
 ## How this repository works
@@ -85,7 +89,6 @@ cheme process simulate --fill   # the rest of the flowsheet in DWSIM (docker ima
 cheme process streams           # stream table with provenance, block balances
 cheme assess lca --write        # the preliminary LCI in lca/
 cheme run scripts/balance.py            # closes the part DWSIM does not solve (D-009)
-cheme run scripts/decanter_lle.py --check   # decanter split and azeotrope check (D-007)
 ```
 
 ## Licence

@@ -58,6 +58,7 @@ production_volume:
   source: product:EACP per hour x operation.hours_per_year (8000 h/a)
 classification:
   isic: '2011'
+  cpc: '34160'
 modelling:
   principle: attributional
 review:
@@ -145,7 +146,9 @@ exchanges:
     source: 'ASSUMED duties, not a simulated figure: about 90 % is the reactive column X-101 reboiler
       (Q2, scaled from the published design, D-010); energy streams Q1 (E-101), Q2 (reboiler of the reactive
       column X-101), Q3 (C-102) and Q4 (C-103), D-010'
-    missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
+    missing: 'ABOUT 90 % OF THIS FIGURE IS AN ASSUMPTION, NOT A SIMULATED RESULT: the reactive column
+      X-101 reboiler (Q2) is scaled from the published design and carries 90.5 % of the plant steam (D-010).
+      Also linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       LP 450 kPa(a), natural-gas-fired site boiler, per kWh of condensing heat'
   streams:
   - Q1
@@ -237,9 +240,11 @@ exchanges:
   link:
     source: ASSUMED duties, 95 % of it the scaled condenser of the reactive column (D-010); energy streams
       Q5 (condenser of X-101), Q6 (C-102), Q7 (C-103) and Q8 (E-103), D-010
-    missing: 'no background in core''s study; the Atlas build links it to the cooling-water utility per
-      kWh removed through the shared lci/mappings.yaml; connect to: heat rejected to a recirculating cooling-water
-      system (processes/utility-cooling-tower), per kWh'
+    missing: 'ABOUT 95 % OF THIS FIGURE IS AN ASSUMPTION, NOT A SIMULATED RESULT: the condenser of the
+      reactive column X-101 (Q5) is scaled from the published design (D-010). Also: no background in core''s
+      study; the Atlas build links it to the cooling-water utility per kWh removed through the shared
+      lci/mappings.yaml; connect to: heat rejected to a recirculating cooling-water system (processes/utility-cooling-tower),
+      per kWh'
   streams:
   - Q5
   - Q6
@@ -277,9 +282,9 @@ provenance:
   plant: Ethyl acetate by esterification of acetic acid with ethanol, 100 kt/a
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:de84f5461e15706fc50093dd4911f618c02339eddef627f67c4e3af27f565f36
-    lca/lca.yaml: sha256:a6e223b1dab5691cf7f63d11d870b3a182eac9bf05a6ae9b0dae2b5d8660d3e0
-    process.yaml: sha256:01cedf9caab718ff3fcfc2d3b404c66d376b8da962f58df404b9caed0bac3e9f
+    equipment/equipment-list.yaml: sha256:27275fc4f7de2cc2651909bce19bc83ed90c2bc2713b99302a3518597a639c3c
+    lca/lca.yaml: sha256:7f95f3acdb1fee04f0c60e00bbbdb89afeef3241208738f08e4e8999a775d609
+    process.yaml: sha256:24e95f15a701c903d6c17b216008b193b51f6e47df746f6fa84d7b25490345e1
     process/flowsheet.yaml: sha256:4325e21cbcea0530a76f044c0d910f8028e8546ce805a1881c941ab0c5ab7e31
     process/materials.yaml: sha256:3385b9b3663dd9b9b55dfafc977f60e314e3bbdadf05e940a4db20c753ebdbed
     process/simulation.yaml: sha256:8476a30a6c12296d5673b951fdf08a810faba5ea58348108a1a3f773487b14ee

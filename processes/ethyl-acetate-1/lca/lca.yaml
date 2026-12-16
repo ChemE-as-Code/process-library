@@ -17,7 +17,7 @@ goal: >-
   acetic acid and bioethanol datasets and the site utilities. Flows are concept estimates from a
   hybrid model (a specified split for the reactive column and the decanter) and assumed column
   specifications (D-004 to D-010).
-functional_unit: {product: EACP, amount: 1, unit: kg, source: "1 kg of liquid ethyl acetate (at least 99.9 wt%) at the plant gate, stream S12 (D-002)"}
+functional_unit: {product: EACP, amount: 1, unit: kg, source: "1 kg of liquid ethyl acetate at the plant gate, stream S12 (D-002). As modelled 99.93 wt% ester, but carrying about 340 ppm acetic acid against the below 100 ppm of the cited source: the design does NOT meet that acid limit (open gap, DESIGN.md D-012). The 99.9 wt% figure is an ester-basis target, not an achieved specification."}
 boundary: gate-to-gate   # the foreground only; the Atlas build links the backgrounds it can (D-011)
 case: design
 location: GLO   # generic site, country not chosen
@@ -33,8 +33,8 @@ flows:
   - {key: feed:ETOHF, missing: "no background in core's study; the Atlas build links bioethanol-1's product:ETOH (lca/mappings.yaml); connect to: ethanol, anhydrous, per kg", source: "stream S2, fresh anhydrous ethanol (D-003)"}
   # ---- utilities
   - {key: feed:POWER, missing: "no background in core's study; the Atlas build links it as medium-voltage electricity through the shared lci/mappings.yaml; connect to: electricity, medium voltage, grid mix of the (undecided) site country, per kWh", source: "energy streams P1 (P-101) and P2 (P-103), D-010"}
-  - {key: feed:LPS, missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, LP 450 kPa(a), natural-gas-fired site boiler, per kWh of condensing heat", source: "ASSUMED duties, not a simulated figure: about 90 % is the reactive column X-101 reboiler (Q2, scaled from the published design, D-010); energy streams Q1 (E-101), Q2 (reboiler of the reactive column X-101), Q3 (C-102) and Q4 (C-103), D-010"}
-  - {key: product:CW, missing: "no background in core's study; the Atlas build links it to the cooling-water utility per kWh removed through the shared lci/mappings.yaml; connect to: heat rejected to a recirculating cooling-water system (processes/utility-cooling-tower), per kWh", source: "ASSUMED duties, 95 % of it the scaled condenser of the reactive column (D-010); energy streams Q5 (condenser of X-101), Q6 (C-102), Q7 (C-103) and Q8 (E-103), D-010"}
+  - {key: feed:LPS, missing: "ABOUT 90 % OF THIS FIGURE IS AN ASSUMPTION, NOT A SIMULATED RESULT: the reactive column X-101 reboiler (Q2) is scaled from the published design and carries 90.5 % of the plant steam (D-010). Also linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, LP 450 kPa(a), natural-gas-fired site boiler, per kWh of condensing heat", source: "ASSUMED duties, not a simulated figure: about 90 % is the reactive column X-101 reboiler (Q2, scaled from the published design, D-010); energy streams Q1 (E-101), Q2 (reboiler of the reactive column X-101), Q3 (C-102) and Q4 (C-103), D-010"}
+  - {key: product:CW, missing: "ABOUT 95 % OF THIS FIGURE IS AN ASSUMPTION, NOT A SIMULATED RESULT: the condenser of the reactive column X-101 (Q5) is scaled from the published design (D-010). Also: no background in core's study; the Atlas build links it to the cooling-water utility per kWh removed through the shared lci/mappings.yaml; connect to: heat rejected to a recirculating cooling-water system (processes/utility-cooling-tower), per kWh", source: "ASSUMED duties, 95 % of it the scaled condenser of the reactive column (D-010); energy streams Q5 (condenser of X-101), Q6 (C-102), Q7 (C-103) and Q8 (E-103), D-010"}
   # ---- wastes and residues
   - key: product:WW
     treatment: {kind: waste, route: "stripper bottoms (about 0.1 mol% ethanol and ethyl acetate) to the site's biological wastewater treatment"}
@@ -78,7 +78,7 @@ dataset:
   geography: {description: "One concept design for a generic, not chosen site; no regional background"}
   system_model: cutoff
   technology_level: current
-  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  classification: {isic: "2011", cpc: "34160"}   # ISIC Rev.4 2011 Manufacture of basic chemicals; CPC Ver. 2.1 34160 carboxylic acids and their derivatives, which is where HS 2915.31 (ethyl acetate) corresponds (to verify against UNSD)
   modelling: {principle: attributional}
   review: unreviewed
   data_generator: "ChemE-as-Code process library, ethyl-acetate-1 concept run (agent-generated from open sources, unreviewed)"
