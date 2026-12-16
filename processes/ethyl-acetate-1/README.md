@@ -11,7 +11,8 @@ Ethyl acetate at 100 kt/a, concept stage: esterification of glacial acetic acid 
 ethanol over a sulfonic acid resin, represented as the Type II reactive distillation of the open
 literature (a reaction zone ahead of an azeotropic dehydration column with organic reflux), a
 decanter, a finishing column for the ester and a stripper for the aqueous phase. The flowsheet
-is solved by DWSIM through `cheme process simulate` (NRTL). The decisions, sources and
+is solved in part by DWSIM through `cheme process simulate` (NRTL; the reactive column and the
+decanter are a specified split, DESIGN.md D-004 and D-007). The decisions, sources and
 assumptions are in `DESIGN.md`; the balance in `process/flowsheet.yaml` (BFD and PFD generated
 from it); the preliminary LCI in `lca/`. Library issue ChemE-as-Code/process-library#1476.
 
@@ -75,11 +76,11 @@ To look at the plant in a browser (P&IDs, streams, 3D layout), install the Viewe
 ```sh
 cheme status                    # where the plant stands: sheets, findings, gates, sign-offs
 cheme process build             # BFD and PFD from process/*.yaml
-cheme process propagate --fill  # the H2S generator R-101 (outside DWSIM)
 cheme process simulate --fill   # the rest of the flowsheet in DWSIM (docker image cheme-dwsim)
 cheme process streams           # stream table with provenance, block balances
 cheme assess lca --write        # the preliminary LCI in lca/
-cheme run scripts/check_stripper_dew_point.py   # dew point of the stripper overhead (D-008)
+cheme run scripts/balance.py            # closes the part DWSIM does not solve (D-009)
+cheme run scripts/decanter_lle.py --check   # decanter split and azeotrope check (D-007)
 ```
 
 ## Licence

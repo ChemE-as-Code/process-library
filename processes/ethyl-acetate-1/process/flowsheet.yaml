@@ -3,9 +3,12 @@
 #
 # Ethyl acetate by esterification of acetic acid with ethanol, 100 kt/a (DESIGN.md D-001 to D-004).
 # Where the values come from:
-# - the two fresh feeds and the reactor feed S3 are design choices (D-002, D-003, D-009),
-#   ASSUMED; S3 is closed against the feed drum M101 (fresh feeds plus the recycle S16) by hand,
-#   outside DWSIM (D-009);
+# - the two fresh feeds are design choices (D-002, D-003), ASSUMED;
+# - the reactor feed S3 and the two streams around the reactive column with its decanter,
+#   X101 (crude ester S7, aqueous phase S8) and the duties Q2 and Q5 are ASSUMED figures from
+#   scripts/balance.py (D-005, D-007, D-009): DWSIM has no reactive column and no liquid-liquid
+#   flash, so X101 and the feed drum M101 are excluded from the model; the recycles S10 and S13
+#   are closed by hand between the script and DWSIM;
 # - every other stream and duty is calculated by `cheme process simulate --fill` (DWSIM, NRTL,
 #   D-006): an unqualified model of a heteroazeotropic system, a concept balance and not
 #   validated data.
@@ -30,7 +33,7 @@ feeds:
     title: Electric power
     category: utility
     utility: {kind: electricity}
-    ports: [{id: p1, direction: out, kind: energy}, {id: p2, direction: out, kind: energy}, {id: p3, direction: out, kind: energy}]
+    ports: [{id: p1, direction: out, kind: energy}, {id: p2, direction: out, kind: energy}]
   - id: LPS
     title: LP steam 450 kPa(a)
     category: utility
@@ -61,28 +64,27 @@ blocks:
     ports:
       - {id: s1, direction: in}
       - {id: s2, direction: in}
-      - {id: s7, direction: out}
-      - {id: s16, direction: in}
+      - {id: s6, direction: out}
+      - {id: s10, direction: in}
       - {id: p1, direction: in, kind: energy}
       - {id: q1, direction: in, kind: energy}
-  - id: AZE
-    title: Azeotropic dehydration, condensation and decanter
+  - id: RDC
+    title: Reactive distillation column and decanter (Type II)
     class: SeparatingByThermalProcess
     ports:
-      - {id: s7, direction: in}
-      - {id: s9, direction: out}
-      - {id: s13, direction: out}
-      - {id: s19, direction: in}
-      - {id: p2, direction: in, kind: energy}
+      - {id: s6, direction: in}
+      - {id: s7, direction: out}
+      - {id: s8, direction: out}
+      - {id: s13, direction: in}
       - {id: q2, direction: in, kind: energy}
       - {id: q5, direction: out, kind: energy}
   - id: PUR
     title: Ethyl acetate finishing
     class: Distilling
     ports:
-      - {id: s9, direction: in}
-      - {id: s16, direction: out}
-      - {id: s18, direction: out}
+      - {id: s7, direction: in}
+      - {id: s10, direction: out}
+      - {id: s12, direction: out}
       - {id: q3, direction: in, kind: energy}
       - {id: q6, direction: out, kind: energy}
       - {id: q8, direction: out, kind: energy}
@@ -90,10 +92,10 @@ blocks:
     title: Aqueous phase stripping
     class: Distilling
     ports:
-      - {id: s13, direction: in}
-      - {id: s19, direction: out}
-      - {id: s20, direction: out}
-      - {id: p3, direction: in, kind: energy}
+      - {id: s8, direction: in}
+      - {id: s13, direction: out}
+      - {id: s14, direction: out}
+      - {id: p2, direction: in, kind: energy}
       - {id: q4, direction: in, kind: energy}
       - {id: q7, direction: out, kind: energy}
 
@@ -105,7 +107,7 @@ steps:
     ports:
       - {id: fresh_ac, direction: in, delegates: s1}
       - {id: fresh_et, direction: in, delegates: s2}
-      - {id: rec, direction: in, delegates: s16}
+      - {id: rec, direction: in, delegates: s10}
       - {id: out, direction: out}
   - id: P101
     block: RXN
@@ -131,63 +133,25 @@ steps:
     reactor: conversion
     ports:
       - {id: in, direction: in}
-      - {id: out, direction: out}
-  - id: V101
-    block: RXN
-    title: Effluent let-down valve
-    class: SteeringFlow
+      - {id: out, direction: out, delegates: s6}
+  - id: X101
+    block: RDC
+    title: Rectifying section, condenser and decanter of the reactive column (specified split of its overhead and bottoms)
+    class: SeparatingByThermalProcess
     ports:
-      - {id: in, direction: in}
-      - {id: out, direction: out, delegates: s7}
-  - id: C101
-    block: AZE
-    title: Azeotropic dehydration column (organic reflux; crude ester at the bottom)
-    class: Distilling
-    ports:
-      - {id: feed, direction: in, delegates: s7}
-      - {id: reflux, direction: in}
-      - {id: top, direction: out}
-      - {id: bot, direction: out, delegates: s9}
+      - {id: in, direction: in, delegates: s6}
+      - {id: rec, direction: in, delegates: s13}
+      - {id: bot, direction: out, delegates: s7}
+      - {id: aq, direction: out, delegates: s8}
       - {id: reb, direction: in, kind: energy, delegates: q2}
-  - id: M102
-    block: AZE
-    title: Overhead and stripper distillate junction
-    class: Mixing
-    ports:
-      - {id: c101, direction: in}
-      - {id: c103, direction: in, delegates: s19}
-      - {id: out, direction: out}
-  - id: E102
-    block: AZE
-    title: Overhead condenser and cooler (to the decanter temperature)
-    class: RemovingThermalEnergy
-    ports:
-      - {id: in, direction: in}
-      - {id: out, direction: out}
-      - {id: cw, direction: out, kind: energy, delegates: q5}
-  - id: D101
-    block: AZE
-    title: Decanter (organic and aqueous phase)
-    class: SeparatingMechanically
-    ports:
-      - {id: in, direction: in}
-      - {id: org, direction: out}
-      - {id: aq, direction: out, delegates: s13}
-  - id: P102
-    block: AZE
-    title: Organic reflux pump
-    class: Pumping
-    ports:
-      - {id: in, direction: in}
-      - {id: out, direction: out}
-      - {id: power, direction: in, kind: energy, delegates: p2}
+      - {id: cond, direction: out, kind: energy, delegates: q5}
   - id: C102
     block: PUR
     title: Ethyl acetate finishing column
     class: Distilling
     ports:
-      - {id: feed, direction: in, delegates: s9}
-      - {id: top, direction: out, delegates: s16}
+      - {id: feed, direction: in, delegates: s7}
+      - {id: top, direction: out, delegates: s10}
       - {id: bot, direction: out}
       - {id: reb, direction: in, kind: energy, delegates: q3}
       - {id: cond, direction: out, kind: energy, delegates: q6}
@@ -197,24 +161,24 @@ steps:
     class: RemovingThermalEnergy
     ports:
       - {id: in, direction: in}
-      - {id: out, direction: out, delegates: s18}
+      - {id: out, direction: out, delegates: s12}
       - {id: cw, direction: out, kind: energy, delegates: q8}
   - id: P103
     block: WAT
     title: Aqueous phase pump
     class: Pumping
     ports:
-      - {id: in, direction: in, delegates: s13}
+      - {id: in, direction: in, delegates: s8}
       - {id: out, direction: out}
-      - {id: power, direction: in, kind: energy, delegates: p3}
+      - {id: power, direction: in, kind: energy, delegates: p2}
   - id: C103
     block: WAT
     title: Aqueous phase stripper
     class: Distilling
     ports:
       - {id: feed, direction: in}
-      - {id: top, direction: out, delegates: s19}
-      - {id: bot, direction: out, delegates: s20}
+      - {id: top, direction: out, delegates: s13}
+      - {id: bot, direction: out, delegates: s14}
       - {id: reb, direction: in, kind: energy, delegates: q4}
       - {id: cond, direction: out, kind: energy, delegates: q7}
 
@@ -230,6 +194,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "D-003: ambient storage"}
         flow: {value: 8560.0, basis: mass, provenance: assumed, source: "D-002: 142.3 kmol/h acetic acid, set for 12.5 t/h of product (D-009)"}
         composition: {basis: mole_fraction, values: {HAC: 0.995018, H2O: 0.004982}, provenance: assumed, source: "D-003: glacial grade, 99.85 wt% acetic acid, 0.15 wt% water"}
+
   - id: S2
     title: Fresh ethanol
     from: ETOHF.out
@@ -241,6 +206,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "D-003: ambient storage"}
         flow: {value: 6600.0, basis: mass, provenance: assumed, source: "D-002: 142.6 kmol/h ethanol, 0.2 % above the acid on a molar basis so that the acid is the limiting reactant (D-009)"}
         composition: {basis: mole_fraction, values: {ETOH: 0.987311, H2O: 0.012689}, provenance: assumed, source: "D-003: anhydrous fuel-grade ethanol, 99.5 wt% ethanol, 0.5 wt% water"}
+
   - id: S3
     title: Reactor feed
     from: M101.out
@@ -250,147 +216,213 @@ streams:
       design:
         pressure: {value: 150, provenance: assumed, source: "D-009: feed drum"}
         temperature: {value: 305.0, provenance: assumed, source: "D-009: fresh feeds at 298 K with the warm recycle"}
-        flow: {value: 15589.6, basis: mass, provenance: assumed, source: "D-009: S1 + S2 + the finishing-column overhead S16 of the trial run, closed by hand against M101"}
-        composition: {basis: mole_fraction, values: {HAC: 0.48261, ETOH: 0.49351, EAC: 0.01017, H2O: 0.0137}, provenance: assumed, source: "D-009: S1 + S2 + the finishing-column overhead S16 of the trial run"}
+        flow: {value: 16282.97, basis: mass, provenance: assumed, source: "scripts/balance.py: S1 + S2 + the finishing column overhead S10 (D-009)"}
+        composition: {basis: mole_fraction, values: {HAC: 0.473972, ETOH: 0.475062, EAC: 0.0422, H2O: 0.008766}, provenance: assumed, source: "scripts/balance.py: S1 + S2 + the finishing column overhead S10 (D-009)"}
+
   - id: S4
     title: Reactor feed, pumped
     from: P101.out
     to: E101.in
     template: process
+    state:
+      design:
+        temperature: {value: 305.085, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        pressure: {value: 400.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        flow: {value: 16283.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        composition: {basis: mole_fraction, values: {ETOH: 0.475062, HAC: 0.473972, EAC: 0.0422, H2O: 0.008766}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
   - id: S5
     title: Reactor feed, heated
     from: E101.out
     to: R101.in
     template: process
+    state:
+      design:
+        temperature: {value: 363.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        pressure: {value: 380.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        flow: {value: 16283.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        composition: {basis: mole_fraction, values: {ETOH: 0.475062, HAC: 0.473972, EAC: 0.0422, H2O: 0.008766}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
   - id: S6
     title: Reactor effluent
     from: R101.out
-    to: V101.in
+    to: X101.in
     template: process
+    state:
+      design:
+        temperature: {value: 382.058, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        pressure: {value: 350.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        flow: {value: 16283.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        composition: {basis: mole_fraction, values: {ETOH: 0.00132698, HAC: 0.000236989, EAC: 0.515933, H2O: 0.482503}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
   - id: S7
-    title: Effluent to the column
-    from: V101.out
-    to: C101.feed
-    template: process
-  - id: S8
-    title: Column overhead vapour
-    from: C101.top
-    to: M102.c101
-    template: process
-  - id: S9
-    title: Column bottoms (crude ethyl acetate)
-    from: C101.bot
+    title: Crude ethyl acetate (column bottoms)
+    from: X101.bot
     to: C102.feed
     template: process
-  - id: S10
-    title: Condenser feed
-    from: M102.out
-    to: E102.in
-    template: process
-  - id: S11
-    title: Decanter feed
-    from: E102.out
-    to: D101.in
-    template: process
-  - id: S12
-    title: Organic phase
-    from: D101.org
-    to: P102.in
-    template: process
-  - id: S13
-    title: Aqueous phase
-    from: D101.aq
+    state:
+      design:
+        pressure: {value: 125, provenance: assumed, source: "D-008"}
+        temperature: {value: 350.0, provenance: assumed, source: "D-009: bottoms of the reactive column, about the boiling point of the crude ester"}
+        flow: {value: 13664.71, basis: mass, provenance: assumed, source: "scripts/balance.py: aqueous recoveries of X-101 on S6 + S13 (D-005, D-009)"}
+        composition: {basis: mole_fraction, values: {HAC: 0.000458, ETOH: 0.001233, EAC: 0.997744, H2O: 0.000565}, provenance: assumed, source: "scripts/balance.py: aqueous recoveries of X-101 on S6 + S13 (D-005, D-009)"}
+
+  - id: S8
+    title: Aqueous phase of the decanter
+    from: X101.aq
     to: P103.in
     template: process
-  - id: S14
-    title: Organic reflux
-    from: P102.out
-    to: C101.reflux
-    template: process
-  - id: S15
+    state:
+      design:
+        pressure: {value: 105, provenance: assumed, source: "D-008"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: decanter temperature"}
+        flow: {value: 2920.44, basis: mass, provenance: assumed, source: "scripts/balance.py: aqueous recoveries of X-101 on S6 + S13 (D-005, D-009)"}
+        composition: {basis: mole_fraction, values: {HAC: 0.0, ETOH: 0.00387, EAC: 0.019835, H2O: 0.976295}, provenance: assumed, source: "scripts/balance.py: aqueous recoveries of X-101 on S6 + S13 (D-005, D-009)"}
+
+  - id: S9
     title: Aqueous phase to the stripper
     from: P103.out
     to: C103.feed
     template: process
-  - id: S16
+    state:
+      design:
+        temperature: {value: 313.156, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        pressure: {value: 140.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        flow: {value: 2920.44, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        composition: {basis: mole_fraction, values: {ETOH: 0.00387, HAC: 0.0, EAC: 0.019835, H2O: 0.976295}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+  - id: S10
     title: Finishing column overhead (recycle to the reactor feed)
     from: C102.top
     to: M101.rec
     template: process
-  - id: S17
-    title: Ethyl acetate, crude bottoms
+    state:
+      design:
+        temperature: {value: 350.205, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        pressure: {value: 105.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        flow: {value: 1124.07, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        composition: {basis: mole_fraction, values: {ETOH: 0.00834172, HAC: 9.45646e-09, EAC: 0.984852, H2O: 0.00680643}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+  - id: S11
+    title: Ethyl acetate, finishing column bottoms
     from: C102.bot
     to: E103.in
     template: process
-  - id: S18
+    state:
+      design:
+        temperature: {value: 355.557, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        pressure: {value: 120.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        flow: {value: 12540.6, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        composition: {basis: mole_fraction, values: {ETOH: 0.000589583, HAC: 0.000499453, EAC: 0.998911, H2O: 8.20702e-08}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+  - id: S12
     title: Ethyl acetate product
     from: E103.out
     to: EACP.in
     template: process
-  - id: S19
-    title: Stripper overhead (recycle to the condenser)
+    state:
+      design:
+        temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        pressure: {value: 120.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        flow: {value: 12540.6, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        composition: {basis: mole_fraction, values: {ETOH: 0.000589583, HAC: 0.000499453, EAC: 0.998911, H2O: 8.20702e-08}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+  - id: S13
+    title: Stripper overhead (recycle to the reactive column)
     from: C103.top
-    to: M102.c103
+    to: X101.rec
     template: process
-  - id: S20
+    state:
+      design:
+        temperature: {value: 344.601, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        pressure: {value: 105.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        flow: {value: 302.473, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        composition: {basis: mole_fraction, values: {ETOH: 0.0807915, HAC: 0.0, EAC: 0.637082, H2O: 0.282126}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+  - id: S14
     title: Process water
     from: C103.bot
     to: WW.in
     template: process
+    state:
+      design:
+        temperature: {value: 377.567, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        pressure: {value: 120.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        flow: {value: 2617.94, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
+        composition: {basis: mole_fraction, values: {ETOH: 0.00139854, HAC: 0.0, EAC: 3.04896e-06, H2O: 0.998598}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
   - id: P1
     title: P-101 power
     kind: energy
     from: POWER.p1
     to: P101.power
+    state:
+      design:
+        duty: {value: 1.97207, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
   - id: P2
-    title: P-102 power
-    kind: energy
-    from: POWER.p2
-    to: P102.power
-  - id: P3
     title: P-103 power
     kind: energy
-    from: POWER.p3
+    from: POWER.p2
     to: P103.power
+    state:
+      design:
+        duty: {value: 0.0468134, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
   - id: Q1
     title: E-101 heat
     kind: energy
     from: LPS.q1
     to: E101.heat
+    state:
+      design:
+        duty: {value: 748.113, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
   - id: Q2
-    title: C-101 reboiler
+    title: X-101 reboiler
     kind: energy
     from: LPS.q2
-    to: C101.reb
+    to: X101.reb
+    state:
+      design:
+        duty: {value: 15326.7, provenance: assumed, source: "scripts/balance.py: reboiler of the reactive column: the published design's 5113.4 kW scaled to this plant (D-005)"}
+
   - id: Q3
     title: C-102 reboiler
     kind: energy
     from: LPS.q3
     to: C102.reb
+    state:
+      design:
+        duty: {value: 555.645, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
   - id: Q4
     title: C-103 reboiler
     kind: energy
     from: LPS.q4
     to: C103.reb
+    state:
+      design:
+        duty: {value: 310.525, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
   - id: Q5
-    title: E-102 condenser
+    title: X-101 condenser
     kind: energy
-    from: E102.cw
+    from: X101.cond
     to: CW.q5
+    state:
+      design:
+        duty: {value: 16999.1, provenance: assumed, source: "scripts/balance.py: condenser and subcooler of the reactive column: the published design's 5671.4 kW scaled to this plant (D-005)"}
+
   - id: Q6
     title: C-102 condenser
     kind: energy
     from: C102.cond
     to: CW.q6
+    state:
+      design:
+        duty: {value: 514.41, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
   - id: Q7
     title: C-103 condenser
     kind: energy
     from: C103.cond
     to: CW.q7
+    state:
+      design:
+        duty: {value: 67.2951, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
   - id: Q8
     title: E-103 cooler
     kind: energy
     from: E103.cw
     to: CW.q8
+    state:
+      design:
+        duty: {value: 308.154, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: b9ea55f1ed2c2c89, origin: simulated}
 
 layout: {bfd: {}, pfd: {}}

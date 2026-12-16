@@ -1,11 +1,158 @@
 # Design decisions
 
-One entry per decision: what was decided, why, what was rejected, and what it assumes.
+One entry per decision: what was decided, why, what was rejected, and what it assumes. Library
+issue ChemE-as-Code/process-library#1476. Values marked ASSUMED are engineering choices of this
+concept study, not client or licensor data.
 
-<!--
-## D-001 <title> (<YYYY-MM-DD>)
-Decision:
-Reason:
-Rejected:
-Assumptions:
--->
+## Source register
+
+| id | source | locator | read | used for |
+|---|---|---|---|---|
+| SRC-1 | Lai, I-K. et al. (2007), Chem. Eng. Sci. 62, doi 10.1016/j.ces.2006.10.019 | NRTL coefficients (Table 1), azeotropes (Table 2), kinetics and equilibrium constant (Table 3), steady-state design of the Type II column (Table 4) | abstract and tables via open search results; the paper is not reproduced here | reaction chemistry (D-004), the net split and duties of the reactive column (D-005), the decanter LLE (D-007) |
+| SRC-2 | Celanese, US 6,768,021 B2, "Process improvement for continuous ethyl acetate production", https://patents.google.com/patent/US6768021B2/en | abstract and description | description (Google Patents) | reaction zone 70 to 145 C and up to 3 atm, near-equimolar feed, resin catalyst, organic phase recycled to the reaction zone (D-001, D-004) |
+| SRC-3 | PubChem (NCBI) | ethyl acetate, ethanol, acetic acid, water | queried | formulas, identifiers (registry entries) |
+| SRC-4 | `chemicals` 1.5.2 and `thermo` 0.6.1, through `cheme chemistry thermo` | critical constants, formation enthalpies, heat capacities, vapour pressures | queried | process/materials.yaml, the azeotrope check of scripts/decanter_lle.py |
+| SRC-5 | DWSIM 9.0.5 (docker image of cheme-as-code), NRTL package with its own parameter set | - | run | the simulation (D-006) |
+| SRC-6 | Ullmann's Encyclopedia, chapter on acetic acid and its derivatives | - | **not read** (licensed; clean-room build, the issue's own-words outline only) | orientation only; no number used |
+
+## D-001 Route and boundary (2026-12-16)
+Decision: Fischer esterification of acetic acid with ethanol over a sulfonic acid ion-exchange
+resin in a Type II reactive distillation column (SRC-1), with a decanter, a finishing column and
+a stripper for the aqueous phase. The boundary is the plant from the fresh glacial acid and the
+anhydrous ethanol to the liquid ester to storage and the process water to treatment.
+Reason: the open literature gives, for this route, the NRTL parameters of the whole four-component
+system, the kinetics, the equilibrium constant and a complete steady-state design (SRC-1), and
+a patent with the process conditions (SRC-2). The library holds producers of both feeds
+(acetic-acid-1, bioethanol-1 and ethanol-1).
+Rejected: the Tishchenko route (acetaldehyde, or ethanol dehydrogenation to the ester): the open
+sources reached give thin figures for selectivities, catalyst and the separation train, and no
+thermodynamic parameter set for the by-products; a plant on it would be mostly assumptions.
+A reactor with equilibrium conversion followed by distillation: the equilibrium constant is about
+3.5 at 363 K, so a stoichiometric mixture stops at about 65 % conversion and the recycle of
+unreacted acid, with the acid-water separation, is a much larger flowsheet than the reactive column.
+Assumptions: the sulfonic resin and its catalyst life are outside the model (D-011).
+
+## D-002 Capacity and product (2026-12-16)
+Decision: 100 kt/a at 8000 h/a, 12.5 t/h of ethyl acetate with at least 99.9 wt%, delivered liquid at 40 C.
+Reason: a world-scale single train; the sizes quoted openly for ethyl acetate plants range widely
+and the issue names none. ASSUMED. The converged model gives 12.54 t/h at 99.93 wt% ester, 0.034 wt% acid and
+0.031 wt% ethanol, water below 1 ppm (the acid content is a modelling consequence, D-005).
+Assumptions: turndown 60 % (not checked).
+
+## D-003 Feeds and their producers (2026-12-16)
+Decision: glacial acetic acid, 99.85 wt% (ASSUMED grade), from acetic-acid-1, and anhydrous
+ethanol, 99.5 wt% (ASSUMED fuel grade), from bioethanol-1 (its dataset lists 99.55 wt%) or
+ethanol-1, both at 200 kPa(a) and 25 C. The ethanol is fed 0.2 % above the acid on a molar basis, so
+that the acid is the limiting reactant and leaves only through the reaction (D-009).
+Reason: the two library producers exist; the near-stoichiometric feed is what the reactive column needs.
+Assumptions: purities, state and the 0.2 % excess.
+
+## D-004 Reaction and its representation (2026-12-16)
+Decision: CH3COOH + C2H5OH <=> CH3COOC2H5 + H2O, liquid phase, equilibrium constant about 3.5
+(mole fractions, 363 K, from the pseudo-homogeneous kinetics of SRC-1 Table 3). The reaction zone is a
+DWSIM conversion reactor R-101 (adiabatic, 363.15 K feed, 30 kPa drop) with a conversion of the acid of 99.95 %.
+Reason: DWSIM converts liquid-phase reactions only by conversion (no kinetic or equilibrium
+reactor for them here), and has no reactive distillation column. In the real column the water
+leaves overhead and shifts the equilibrium, so a conversion of the acid of 99.95 % is a property of
+the column, not of the resin bed (SRC-1 specifies the acid in the product below 100 ppm). The
+conversion is ASSUMED. The heat of reaction is from the ideal-gas formation enthalpies
+(-18.7 MJ/kmol; the liquid-phase heat is far smaller), and DWSIM takes its own enthalpies for the duty (L-3).
+Rejected: an equilibrium reactor (it would stop at 65 %, which is not what the column does) and
+a kinetic reactor (no resin load or catalyst life figures for this plant).
+Assumptions: conversion 99.95 %; the reactor stands for the column's reaction zone.
+
+## D-005 Reactive column and decanter as a specified split (2026-12-16)
+Decision: the reactive column's rectifying section, condenser and decanter are one flowsheet step X-101 that is
+not solved by DWSIM. Its two outlets are the crude ethyl acetate (column bottoms, S7) and the
+aqueous phase of the decanter (S8), split from the reactor effluent plus the stripper overhead by the
+net recoveries to the aqueous phase of SRC-1 Table 4 (ethanol 75.2 %, ethyl acetate 1.9 %, water 99.94 %; the
+published ester column's net flows applied to this plant's total feed) and scripts/balance.py.
+The reboiler and condenser duties (15.3 and 17.0 MW) are those of the published column scaled by the
+product rate (factor 3.0). The unconverted acid (0.05 % of the feed acid) is assigned to the crude ester, not the aqueous
+phase: with the acid in the stripper feed the rigorous stripper did not converge, so the product
+carries about 340 ppm of acid (SRC-1 specifies below 100 ppm; ASSUMED simplification, L-2).
+Reason: in DWSIM 9.0.5 the reactive column cannot be built and a rigorous
+non-reactive column with a decanter loop on this heteroazeotropic system did not converge (C-101
+with a total or no condenser and the decanter loop: mass-balance error on ethanol; the full loop ran
+4 min 19 s without converging), so the strongest part of the nonlinearity is
+taken out of DWSIM and kept as a specified split whose numbers have a source.
+Assumptions: the net recoveries and the duties scaled by the product rate; the approximation hides the
+internal profiles, so the column's stage count, feed, reflux and catalyst loading are not designed here.
+
+## D-006 Property package (2026-12-16)
+Decision: DWSIM's NRTL (activity coefficients, ideal vapour) for the whole flowsheet.
+Reason: the mixture is polar, has a heteroazeotrope and known binary parameters; the method selection
+(ADR 0113) recommends NRTL with a Hayden-O'Connell vapour (NRTL-HOC), which the DWSIM route does not run,
+so NRTL with an ideal vapour is the executable substitution and stays visible in
+process/simulation.yaml. Known weak spots: acetic acid dimerises in the vapour, which raises its apparent
+volatility near atmospheric pressure (the acid in the overhead and the acid-water separation are off); the
+flash is VLE only, so the decanter's liquid-liquid split is not in DWSIM (D-007); the parameters are DWSIM's
+own set, not checked against SRC-1 Table 1, so the VLE of the columns may differ from the published design;
+NRTL is not qualified by core for this mixture, and the energy closure of the plant is reported as unsupported for a
+reacting unit (R-101) with this package.
+Rejected: UNIQUAC and Peng-Robinson (no better for the heteroazeotrope; no executable HOC route).
+
+## D-007 Decanter (2026-12-16)
+Decision: the decanter at 40 C is a split of X-101; scripts/decanter_lle.py computes the two-liquid split with the NRTL
+coefficients of SRC-1 Table 1 (tau = a + b/T, G = exp(-c tau)) and checks the transcription by recomputing
+the azeotropes of SRC-1 Table 2 from the same set (`--check`).
+Reason: DWSIM has no liquid-liquid flash in this route. Assumes the acid is a trace in the decanter feed.
+
+## D-008 Columns (2026-12-16)
+Decision: the finishing column C-102 (105/120 kPa(a), 25 stages, feed stage 13, total condenser, reflux
+ratio 3.5, rigorous) takes the ester as bottoms with the specified product rate of 142.4 kmol/h and sends the light ends
+and some ester to the feed drum; the stripper C-103 (105/120 kPa(a), 10 stages, feed stage 4, total
+condenser, reflux ratio 0.5, bottoms flow set to 145 kmol/h) returns ethanol and ester to X-101 and leaves the process water with
+0.14 mol% ethanol. Stage counts, feed stages, reflux ratios and pressures are ASSUMED.
+Reason: the converged solutions are the ones DWSIM reaches; the stripper's low reflux and
+the product-rate spec of C-102 were chosen because other specs did not converge (a purity spec on C-102 leaves the ester recycle
+unbounded, D-009; stripper flow/reflux/stage combinations hit the iteration limit).
+Assumptions: all column specs; the finishing column spec is a flow, so the purity is a result.
+
+## D-009 Loop closure (2026-12-16)
+Decision: the feed drum M-101 and X-101 are excluded from the DWSIM model, with the assumed outflows S3, S7, S8 and the duties
+Q2, Q5 computed by scripts/balance.py from the DWSIM streams S10 (finishing column overhead) and S13 (stripper overhead).
+The script and `cheme process simulate --fill` were run alternately to a fixed point; the last
+three iterations changed the recycle S10 (1.12 t/h) by 0.1 % each, the plant mass
+balance closes to 0.01 % (15 160 kg/h in, 15 158.5 kg/h out) and the feed drum's own balance to 0.007 %.
+Reason: marginal inventory of the recycled reactants: the recycle has no restoring feedback, so a
+purity-based spec on C-102 drifted (S10 grew linearly with the iterations) and the product rate is the spec that closes it
+(cumene-1 uses the same device for its excluded feed drum).
+Assumptions: the hand iteration is a modelling aid, not a result; re-run balance.py and the simulation after any change.
+
+## D-010 Utilities (2026-12-16)
+Decision: cooling water 25/35 C, LP steam 450 kPa(a), electric pumps (ASSUMED levels).
+Result (design case): LP steam 16.9 MW (the reactive column 15.3 MW, the feed heater 0.75 MW, the finishing and stripping
+reboilers 0.87 MW), cooling water 17.9 MW, power 2 kW (two pumps), that is 1.35 kWh steam heat, 1.43 kWh cooling duty and
+0.00016 kWh power per kg of ester. The reactive column's duties are the scaled figures of the published design (D-005).
+
+## D-011 Preliminary LCI (2026-12-16)
+Decision: a gate-to-gate inventory per kg of ester (lca/lca.yaml): 0.683 kg acetic acid, 0.526 kg ethanol,
+1.35 kWh steam heat, 1.43 kWh cooling water, 0.21 kg wastewater, power negligible; mappings link acetic-acid-1, bioethanol-1 and the shared
+utility entries. No background values are copied; gaps stay gaps. The resin and its disposal are a gap. Single
+product, no allocation. Fugitive emissions, tanks and non-routine releases are excluded and recorded.
+
+## Limitations
+
+- L-1 The reactive column is a conversion zone plus a specified split, not a rigorous reactive column; internal profiles,
+  column stages, catalyst inventory and hold-up are not designed.
+- L-2 The product carries 340 ppm acid, an artefact of D-005 (the acid is assigned to the crude ester).
+- L-3 NRTL has no heat-of-formation basis verified for reacting units in DWSIM, so the energy balances
+  of the plant are not closed; the reaction heat is nearly zero in the liquid and the reboiler duties are from the published design.
+- L-4 Vapour phase ideal: no acetic acid dimerisation (D-006). No liquid-liquid flash in DWSIM (D-007).
+- L-5 The recycle is closed by hand (D-009); residual 0.1 % per iteration.
+- L-6 No inerts, vent system, off-spec handling, start-up or safety study; no equipment sizing.
+
+## ASSUMED values (summary)
+1. Capacity 100 kt/a, 8000 h/a, 99.9 wt% product (D-002). 2. Feed grades and the 0.2 % ethanol excess (D-003).
+3. Conversion of the acid 99.95 %, the adiabatic reactor with 30 kPa drop, 90 C feed (D-004).
+4. Net recoveries of X-101 and its duties scaled from the published column (D-005). 5. Decanter at 40 C (D-007).
+6. Column stages, feed stages, refluxes, pressures and the two flow specs (D-008). 7. Crude ester temperature 350 K (D-009).
+8. Utility levels and efficiencies (D-010). 9. 25 a service life, no construction inventory (D-011).
+
+## Open items
+- I-01 Library: `coverage.yaml` has no ethyl-acetate entry for this issue (not edited here).
+- I-02 A rigorous reactive-distillation column (Aspen or a custom model) and the real decanter would replace D-005.
+- I-03 Property package: NRTL-HOC with the parameters of SRC-1 and a check of DWSIM's own set against them (D-006).
+- I-04 Heat integration: the 15.3 MW column reboiler and the 17.0 MW condenser; the Tishchenko route as an alternative study.
+- I-05 Resin life and replacement figure for the LCI; the vent, the safety concept (flammable solvent) and the HAZOP.
