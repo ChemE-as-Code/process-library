@@ -1658,7 +1658,7 @@ class Linker:
         return plants[0] if plants else None
 
     def _open_atlas_plants(self, chemical: str, grade: str) -> list[dict]:
-        plants = [r for _, r in self.producers.get(chemical, []) if (not grade or r.get("grade") == grade) and not r.get("exported_energy")]
+        plants = [r for _, r in self.producers.get(chemical, []) if (not grade or r.get("grade") == grade) and not r.get("exported_energy") and not r.get("not_producer")]
         plants.sort(key=lambda r: (r.get("deprecated", False), r.get("design_case") is not None, r["code"]))
         return plants
 
@@ -2174,7 +2174,7 @@ class Linker:
         wanted = process.grades.get(exchange["key"])
         candidates, refused = [], []
         for pid, row in self.producers.get(chemical or "", []):
-            if pid == process.pid or row["unit"] != unit or row.get("exported_energy"):
+            if pid == process.pid or row["unit"] != unit or row.get("exported_energy") or row.get("not_producer"):
                 continue
             if wanted and row.get("grade") and row["grade"] != wanted:
                 refused.append(f"{pid}: {row['name']} | {row['reference product']} (grade {chemical}/{row['grade']}, the input is {chemical}/{wanted})")
@@ -2967,6 +2967,8 @@ def build_activities(processes: list[Process], mappings: dict, products: reg.Reg
                 linker.by_dataset[(dataset.path, row["key"])] = row
                 if row["key"] in exported:
                     row["exported_energy"] = True  # never an automatic Atlas producer of the grid commodity
+                if (mappings["exchanges"].get(f"{process.pid}/{row['key']}") or {}).get("atlas") is False:
+                    row["not_producer"] = True  # a distribution step (ADR 0068): re-delivers a product it did not make
                 if row["chemical"]:
                     linker.producers.setdefault(row["chemical"], []).append((process.pid, row))
     for producers in linker.producers.values():
