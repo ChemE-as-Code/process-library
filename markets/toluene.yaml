@@ -1,0 +1,88 @@
+# Markets of toluene: production mixes with route shares (ADR 0047). Schema:
+# schemas/markets.schema.json; rules: docs/markets.md.
+#
+# Routes: separation from catalytic reformate is btx-1 (sulfolane extraction) and the toluene
+# recovered as a by-product of styrene manufacture is styrene-1's co-product. Toluene separated
+# from steam-cracker pyrolysis gasoline and from coal tar are gaps: no Atlas process. p-xylene-1's
+# "toluene/rich-cut" is a different grade (a 91 wt% cut returned to the BTX plant) and is not a
+# route here.
+#
+# Only the United States is encoded: the one open statement of toluene's sources read is the US
+# toxicological profile of toluene (ATSDR 2017). No open source with shares for the world or for
+# Europe was read; a snippet of an EU risk assessment (about 87 % reformate, 9 % pyrolysis
+# gasoline) was seen but its document could not be fetched, so it is not used.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: toluene
+    region: US
+    layer: production-mix
+    title: Toluene, production mix of the United States (by source)
+    consumption:
+      equals_production: false
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so the market stands for the region's production, not its
+        consumption.
+    statistic:
+      basis: production
+      year: 2017
+      note: >-
+        The profile (2017) gives the shares of the toluene produced by source without a year of
+        its own; it draws them from a 2006 encyclopedia chapter it cites (Ozokwelu), which was
+        not read. The profile adds that most toluene made is never recovered but stays in
+        gasoline; it does not say whether the shares refer to the recovered toluene only.
+    suppliers:
+      - process: btx-1
+        technology: catalytic-reformate
+        share:
+          value: 0.8
+          status: calculated
+          source: >-
+            Agency for Toxic Substances and Disease Registry (ATSDR), Toxicological Profile for
+            Toluene (2017). Calculated: the profile names catalytic reforming as the source of
+            toluene and gives the other sources as about 15 % pyrolysis gasoline, 4 % coal tar and
+            1 % styrene by-product, so reforming is the remainder, 1 - 0.15 - 0.04 - 0.01.
+          url: https://www.atsdr.cdc.gov/toxprofiles/tp56-c5.pdf
+          locator: "Chapter 5.1 Production, first paragraph after Table 5-1 (profile page 301)"
+          accessed: "2026-12-16"
+      - process: styrene-1
+        technology: styrene-by-product
+        share:
+          value: 0.01
+          status: cited
+          source: >-
+            Agency for Toxic Substances and Disease Registry (ATSDR), Toxicological Profile for
+            Toluene (2017): about 1 % of toluene is recovered as a by-product of styrene
+            manufacture.
+          url: https://www.atsdr.cdc.gov/toxprofiles/tp56-c5.pdf
+          locator: "Chapter 5.1 Production, first paragraph after Table 5-1 (profile page 301)"
+          accessed: "2026-12-16"
+      - technology: pyrolysis-gasoline
+        gap: >-
+          Toluene separated from the pyrolysis gasoline of steam crackers: no Atlas process
+          (ethylene-1 sends its pyrolysis gasoline out as a by-product and no library plant
+          extracts toluene from it).
+        share:
+          value: 0.15
+          status: cited
+          source: >-
+            Agency for Toxic Substances and Disease Registry (ATSDR), Toxicological Profile for
+            Toluene (2017): about 15 % of toluene is separated out of pyrolysis gasoline.
+          url: https://www.atsdr.cdc.gov/toxprofiles/tp56-c5.pdf
+          locator: "Chapter 5.1 Production, first paragraph after Table 5-1 (profile page 301)"
+          accessed: "2026-12-16"
+      - technology: coal-tar
+        gap: >-
+          Toluene separated from coal tar: no Atlas process.
+        share:
+          value: 0.04
+          status: cited
+          source: >-
+            Agency for Toxic Substances and Disease Registry (ATSDR), Toxicological Profile for
+            Toluene (2017): about 4 % of toluene is separated from coal tar.
+          url: https://www.atsdr.cdc.gov/toxprofiles/tp56-c5.pdf
+          locator: "Chapter 5.1 Production, first paragraph after Table 5-1 (profile page 301)"
+          accessed: "2026-12-16"
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
