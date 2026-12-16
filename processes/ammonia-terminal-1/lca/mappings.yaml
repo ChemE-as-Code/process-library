@@ -3,4 +3,8 @@
 # preliminary LCI leaves every background unmapped, so each exchange is a reported gap, not a
 # guessed link. Candidates for a later mapping step are named in lca/lca.yaml (each `missing:`).
 schema: cheme-as-code/lci-process-mappings/v1
-exchanges: {}
+exchanges:
+  # A terminal stores and reloads ammonia that a synthesis plant made; it does not produce it, so
+  # its product is never an automatic Atlas producer of ammonia (ADR 0068, DESIGN.md D-014). It
+  # stays linkable by a pin (link.dataset).
+  "product:SHIP": {atlas: false, source: "The terminal re-delivers the ammonia of feed:FEED; counting it beside ammonia-1 in a production mix or as a default producer would count that ammonia twice."}

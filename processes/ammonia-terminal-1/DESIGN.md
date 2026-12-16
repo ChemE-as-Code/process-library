@@ -226,3 +226,14 @@ method has no factor for ammonia and hydrogen: gaps). The cooling air is a free 
 background is a gap (`missing:`); no impact result is claimed and `lca.source` stays `none`.
 Omissions are declared (standby diesel, fugitive leaks, relief and loading-arm purges, fan power).
 The flows rest on the ASSUMED throughput, boil-off and inert content.
+
+## D-014 The terminal is not an automatic producer of ammonia (2026-12-16)
+Decision: `lca/mappings.yaml` marks `product:SHIP` with `atlas: false` (ADR 0068). The terminal
+receives liquid ammonia from a synthesis loop (`feed:FEED`, 1.002 kg per kg loaded) and
+re-delivers it, so it adds distribution and storage, not production. Left as an automatic
+producer it made every ammonia consumer that names no plant (nitric-acid-1 and the three brine
+and ice utilities) refuse to choose between it and the world ammonia market in a strict build.
+With the mark, those consumers keep linking to the ammonia markets (which stand for the step from
+plant gate to consumer) and the ammonia market does not list the terminal as a supplier, so the
+ammonia is not counted twice. A user who wants the terminal's ammonia (a ship-loaded supply
+chain) pins it with `link.dataset`. The dataset, its flows and its gaps are unchanged.
