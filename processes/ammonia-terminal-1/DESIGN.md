@@ -18,7 +18,7 @@ Not used: the article's physical-property tables (its Table 1 is scrambled in th
 the dossier marked them derived); no property value of the article is relied on.
 
 ## D-001 Route and boundary
-Decision: base case is the large-scale low-temperature (atmospheric, about -33 C) storage terminal
+Decision: base case is the large-scale low-temperature (atmospheric, about -33 C in the article, -31.7 C at the modelled 110 kPa) storage terminal
 that receives ambient-temperature liquid ammonia from a synthesis loop and loads a refrigerated
 ship. Why: it is the dossier's best-supported route (article Sec. 4.1.2 describes the flash,
 recompression and inert bleed in enough detail to fix the flowsheet topology) and the one with a
@@ -82,8 +82,11 @@ script's (0.01159, was 0.01202). A DWSIM run was tried and not used (D-011).
 ## D-007 Pressures and phases (partly given)
 The tank pressure of 110 kPa(a) lies in the 1.1-1.2 bar the article's Table 9 gives for
 low-temperature storage; it is given as sourced on the tank-side streams. The tank temperature
-(241.48 K, saturation at 110 kPa) is calculated on the equation of state; the article quotes
--33 C at atmospheric pressure, 239.8 K. The condenser vent is let down to 120 kPa(a) for the
+(241.48 K or -31.7 C, saturation at 110 kPa) is calculated on the equation of state. The article
+quotes -33 C for the flash and -33.43 C (239.72 K) for the boiling point in its property table
+(its table of physical properties); the CoolProp 8.0.0 reference equation gives 239.83 K, and the NIST WebBook page prints no
+boiling point (Antoine data only). The modelled tank is 1.65 K warmer than the boiling point, the
+effect of the chosen 110 kPa. The condenser vent is let down to 120 kPa(a) for the
 wash (the article bleeds inerts through a pressure-reducing valve into a water wash); its
 temperature after the valve (272 K) is the same-enthalpy result on the equation of state for
 pure ammonia vapour, ASSUMED.
@@ -183,7 +186,10 @@ Why: a flash vessel receives its feed at its own pressure; without the valves th
 streams at 1800 and 1450 kPa straight into a 110 kPa vessel, which no real terminal does and
 which a simulator cannot treat as adiabatic. The valves are isenthalpic and move no mass; their
 outlet streams S14, S15, S16 carry the flow and composition of their inlet and the tank state of
-D-006 (241.48 K, 110 kPa(a) given) as ASSUMED values. Rejected: leaving the vessel to throttle
+D-006 (241.48 K, 110 kPa(a) given) as ASSUMED values. S14 and S15 are two-phase, not liquid: the
+isenthalpic letdown of the loop liquid (303.15 K, 1800 kPa) to 110 kPa gives a vapour fraction of
+0.209 and that of the condensate (308.15 K, 1450 kPa) 0.227 by mass (CoolProp, printed by the script);
+the flash vessel then only separates the phases. Rejected: leaving the vessel to throttle
 internally (hides the letdown from the PFD and the equipment list).
 
 Open item I-07: the hand estimate itself condenses at 1450 kPa(a) (saturation about 310.7 K, outlet
@@ -192,3 +198,31 @@ utility terminal; about 1700 kPa(a) or a water condenser would fit 30 C ambient 
 here. Also open: a DWSIM or other run needs a package that matches the reference equation near
 saturation and a core check of the flash vessel's energy (D-011). Inert gases dissolved in the
 product are the article's 50 mL/kg (an assumption of D-005, not predicted).
+
+Open item I-08: the second-stage discharge is 447 K (174 C) at the equal pressure ratio of 3.63
+(D-006). Reciprocating ammonia compressors are normally held to about 140-150 C for oil and valve
+life (engineering judgement of the review, not a calculation here), which in practice would call for
+a third stage or more intercooling; the two-stage machine is the article's description of the
+terminal, so the design is kept and the question is open (a third stage lowers the discharge and the
+power slightly).
+Open item I-09: the `equipment/equipment-list.yaml` is empty (`equipment: []`): the equipment
+(tank, flash vessel, compressor, condenser, wash column, pump, valves) is only in the flowsheet and
+the DESIGN decisions; no list, sizing, line or instrument list, no P&IDs exist at the concept stage.
+Open item I-06 (registration): the entry is not in `coverage.yaml` and not in REFERENCE.md's process
+table; ranks are assigned centrally. A coverage entry for an ammonia storage and terminal
+(`lng-terminal-1` is the analogue) is worth adding.
+I-07 addendum (letdown state): the DWSIM probes used letdown valves computed by DWSIM itself (isenthalpic,
+two-phase outlets, 0.21 and 0.23 vapour), not a declared saturated liquid, so the vessel was not
+asked to supply latent heat for a declared-liquid feed; the declared liquid state of S14, S15 in the
+first draft of the flowsheet (corrected, D-012) does not explain the 318 kW. Not tested further.
+
+## D-013 Preliminary gate-to-gate LCI, all backgrounds open (2026-12-16)
+Decision: `lca/lca.yaml` states the scope (per kg of ammonia loaded, cradle-to-gate, design case) and
+`cheme assess lca --write` writes the inventory from the flowsheet: the loop ammonia (the stored
+product itself, 1.002 kg per kg loaded), wash water, power, cooling water, the aqueous ammonia
+by-product (no co-product allocation is made, mass share 0.6 percent) and the washed vent by
+component (nitrogen and argon free; ammonia, methane and hydrogen released, the packaged climate
+method has no factor for ammonia and hydrogen: gaps). The cooling air is a free sink. Every
+background is a gap (`missing:`); no impact result is claimed and `lca.source` stays `none`.
+Omissions are declared (standby diesel, fugitive leaks, relief and loading-arm purges, fan power).
+The flows rest on the ASSUMED throughput, boil-off and inert content.

@@ -1,4 +1,20 @@
-# aluminium-chloride-anhydrous-1
+# Anhydrous aluminium chloride (molten aluminium chlorination)
+
+> **AI-generated research output, not engineering advice.** This design was produced by AI coding
+> agents (Claude Code) under human direction and is checked by automated tools; it has had
+> no independent human review. It is not approved for construction, operation, procurement or
+> safety decisions and comes with no warranty. Check the design maturity and review status in
+> `process.yaml` before relying on any number.
+
+Concept-stage design of a 20 kt/a plant that makes anhydrous aluminium chloride by passing chlorine
+through molten aluminium (670-850 C), desubliming the vapour, milling and sieving the solid and
+scrubbing the off-gas chlorine with caustic soda. Built from the Ullmann encyclopedia article on
+inorganic aluminium compounds (DOI 10.1002/14356007.a01_527.pub2) and open thermochemical data
+(NIST-JANAF, PubChem), library issue #1431. The article gives no capacity, flows or yield: the
+capacity, the chlorine conversion and the duties are assumed (`DESIGN.md` lists every assumption).
+Mass, component and element balances close; the entry is not simulated in DWSIM (`DESIGN.md` D-007)
+and carries a preliminary inventory with every background open (D-008). Maturity `concept`, review
+status `unreviewed`.
 
 <p align="center">
   <a href="https://cheme-as-code.org"><img src="https://img.shields.io/badge/built_with-ChemE--as--Code-0b7285" alt="Built with ChemE-as-Code"></a>

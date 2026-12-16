@@ -10,7 +10,7 @@ What it does (every input is a design-basis value, ASSUMED, DESIGN.md; the ammon
 are the CoolProp reference equation of state, Tillner-Roth and Baehr 1993, treated as pure
 ammonia: the inerts are at ppm level and carry no enthalpy):
 - tank at the saturation temperature of the tank pressure; the product keeps 50 mL inerts per kg
-  (Ullmann, Sec. 5), the loop liquid 200 mL/kg (ASSUMED), the boil-off is pure ammonia, so every
+  (Ullmann's Encyclopedia of Industrial Chemistry, Ammonia, 1. Introduction, DOI 10.1002/14356007.a02_143.pub3, Sec. 5, p. 121), the loop liquid 200 mL/kg (ASSUMED), the boil-off is pure ammonia, so every
   other inert leaves with the flash vapour and the condenser vent;
 - the condenser vent carries the saturation ammonia of the condensing gas (Psat of the outlet
   temperature over the condensing pressure, ideal-gas mixing);
@@ -32,14 +32,14 @@ from CoolProp.CoolProp import PropsSI
 FLUID = "Ammonia"
 # design basis, ASSUMED unless noted (DESIGN.md)
 CAPACITY_KG_H = 350e6 / 8000.0  # D-002: 350 kt/a at 8000 h/a
-P_TANK = 110e3  # Pa, D-007 (Ullmann Table 9: 1.1-1.2 bar)
+P_TANK = 110e3  # Pa, D-007 (Ullmann's Encyclopedia of Industrial Chemistry, Ammonia, 1. Introduction, DOI 10.1002/14356007.a02_143.pub3, Table 9, p. 117: 1.1-1.2 bar)
 T_FEED, P_FEED = 303.15, 1800e3  # D-003
 BOIL_OFF = 417.0  # kg/h, D-004: 0.05 % per day of 20 000 t (416.7), rounded
 P_COND, T_COND = 1450e3, 308.15  # D-006
 T_INTER = 313.15  # D-006
 ETA_K, ETA_P = 0.75, 0.7  # D-006
 P_SHIP, P_WASH = 500e3, 120e3  # D-006, D-007
-ML_PRODUCT, ML_FEED = 50.0, 200.0  # inerts, mL per kg (gas at 0 C, 101.325 kPa): Ullmann; D-005
+ML_PRODUCT, ML_FEED = 50.0, 200.0  # inerts, mL per kg (gas at 0 C, 101.325 kPa): Ullmann's Encyclopedia of Industrial Chemistry, Ammonia, 1. Introduction, DOI 10.1002/14356007.a02_143.pub3, Sec. 5, p. 121; D-005
 INERT_MOLE = {"H2": 0.30, "N2": 0.45, "CH4": 0.15, "AR": 0.10}  # D-005
 MW = {"NH3": 17.031, "H2": 2.016, "N2": 28.013, "CH4": 16.043, "AR": 39.948}  # g/mol
 ABSORBED, AQ_WT, DH_ABS = 0.999, 0.25, 34.0  # D-009 (kJ/mol)
@@ -142,8 +142,8 @@ def main():
     s["S11"] = {"flow": aq, "composition": {"NH3": AQ_WT, "H2O": 1 - AQ_WT}}
     s["S12"] = {"flow": vent_washed, "composition": mf(vent_nh3 - absorbed, i_vent)}
     s["S13"] = {"flow": prod, "temperature": t_tank, "composition": s["S5"]["composition"]}
-    s["S14"] = {"flow": f, "temperature": t_tank, "composition": s["S1"]["composition"]}
-    s["S15"] = {"flow": condensate, "temperature": t_tank, "composition": {"NH3": 1.0}}
+    s["S14"] = {"flow": f, "temperature": t_tank, "composition": s["S1"]["composition"], "phase": "two-phase"}
+    s["S15"] = {"flow": condensate, "temperature": t_tank, "composition": {"NH3": 1.0}, "phase": "two-phase"}
     s["S16"] = {"flow": vent, "composition": s["S9"]["composition"]}
     s["Q1"] = {"duty": shaft}
     s["Q2"] = {"duty": pump}
@@ -154,6 +154,9 @@ def main():
     print(f"tank {t_tank:.2f} K at {P_TANK / 1000:.0f} kPa(a); feed {f:.2f} kg/h; recycle {r:.2f}; flash vapour {v_flash:.2f}")
     print(f"vent {vent:.2f} kg/h (NH3 fraction in the gas {y_nh3:.4f}); compressor {shaft:.2f} kW, T7 {t7:.2f} K")
     print(f"intercooler {q_inter:.2f} kW, condenser {q_cond:.2f} kW, pump {pump:.2f} kW, wash {q_wash:.2f} kW, T9 {t9:.2f} K")
+    x14 = (hf - h_liq) / (h_vap - h_liq)  # isenthalpic letdown of the loop liquid: vapour fraction by mass
+    x15 = (hr - h_liq) / (h_vap - h_liq)  # the same for the condensate return
+    print(f"letdown vapour fractions: loop liquid S14 {x14:.3f}, condensate S15 {x15:.3f}")
     print(f"condensate {condensate:.2f} against recycle {r:.2f} kg/h (closure of the loop)")
     write_balance_output({"design": s})
 

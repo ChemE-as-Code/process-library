@@ -1,4 +1,20 @@
-# ammonia-terminal-1
+# Anhydrous ammonia storage and ship-loading terminal (refrigerated atmospheric tank)
+
+> **AI-generated research output, not engineering advice.** This design was produced by AI coding
+> agents (Claude Code) under human direction and is checked by automated tools; it has had
+> no independent human review. It is not approved for construction, operation, procurement or
+> safety decisions and comes with no warranty. Check the design maturity and review status in
+> `process.yaml` before relying on any number.
+
+Concept-stage design of a 350 kt/a ammonia terminal: liquid ammonia from a synthesis loop is let
+down and flashed to an atmospheric refrigerated tank (110 kPa(a), about -32 C), the flash and
+boil-off vapour is recompressed in two stages and condensed in an air-cooled condenser, the inert
+bleed is washed with water, and refrigerated ammonia is pumped to a ship. Built from the Ullmann
+encyclopedia article on ammonia (DOI 10.1002/14356007.a02_143.pub3), library issue #1412. The article
+gives no flows: the throughput, boil-off and inert content are assumed, and the vapour loop is the
+balance script `scripts/ammonia_terminal_balance.py` on the CoolProp ammonia reference equation
+(CI re-runs it against the flowsheet). A DWSIM run was tried and not used (`DESIGN.md` D-011).
+Maturity `concept`, review status `unreviewed`.
 
 <p align="center">
   <a href="https://cheme-as-code.org"><img src="https://img.shields.io/badge/built_with-ChemE--as--Code-0b7285" alt="Built with ChemE-as-Code"></a>
