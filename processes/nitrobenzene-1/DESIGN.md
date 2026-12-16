@@ -226,7 +226,7 @@ vapours through their heats of vaporization at their temperature (SRC-8).
 | Q6 | 899.9 | C-101's reboiler on MP steam 1500 kPa(a): the column's balance with Q5 |
 | Q7 | 371.8 | E-105: the product from 339.4 to 313.15 K |
 | P1 | 74.6 | P-101: 515 t/h at 1615 kg/m3 (ASSUMED) over 590 kPa, efficiency 0.70 |
-| P2, P3 | 75, 150 | the flash's vacuum pump; C-101's vacuum pump and the wash, reflux, product and effluent pumps, ASSUMED |
+| P2, P3, P4 | 75, 100, 50 | the flash's vacuum pump; the wash and effluent pumps; C-101's vacuum system and the reflux and product pumps (P3 and P4 split an ASSUMED 150 kW lump, D-012) |
 
 The script also gives the temperatures of the mixed acid S4 (374.1 K), the benzene S5 (299.1 K),
 the nitrator's outlet S6 and with it S8 and S9 (396.8 K), the heated acid S10 (412.0 K), the
@@ -334,48 +334,79 @@ final: the C-101 reboiler and E-104 differences below are open.
 
 | unit, quantity | script | DWSIM | difference | source | state |
 |---|---|---|---|---|---|
-| C-101 reboiler | 900 kW (Q6) | 1094 kW | +22 % | property data (below) | open, critical |
-| E-104 duty | 1533 kW (Q4) | 1808 kW | +18 % | property data (below) | open, critical |
+| C-101 reboiler | 900 kW (Q6) | 1092 kW | +21 % | property data for part (E-104-type liquid enthalpy), the rest unexplained, see below | open, critical |
+| E-104 duty | 1533 kW (Q4) | 1810 kW | +18 % | property data (constant liquid cp in the script) | open, critical |
 | E-105 duty | 372 kW (Q7) | 391 kW | +5 % | property data, same cause | open, critical, small |
 | C-101 condenser | 472 kW (Q5) | 486 kW | +3 % | agrees (same reflux, same top flow) | none |
 | feed S26 leaving E-104 | 411.9 K | 419.6 K | +7.7 K | property data (E-104 chain) | open |
-| bottoms S28 | 447.7 K | 450.8 K | +3 K | property data (PR bubble point at 40 kPa(a) with the traces) | small |
+| bottoms S28 | 447.7 K | 450.8 K | +3 K | PR bubble point at 40 kPa(a) with the traces | small |
 
-Isolation of the reboiler (scratch run, not committed): the column was run with E-104's cold
-outlet fixed at the script's 411.9 K, so that the feed to C-101 is the script's. The reboiler then
-rises to 1229 kW (+37 %), the exchanger duty is 1673 kW (+9 %) and the condenser is unchanged at
-486 kW. So the reboiler difference is **not inherited** from E-104's hotter feed (a hotter feed
-lowers the reboiler: 1229 to 1094 kW); the two differences share a cause and partly mask each other.
-The condenser, with the same reflux and top flow, agrees to 3 %, so the column model (shortcut
-against the script's balance) is not the cause. The remaining candidate is the liquid enthalpy:
-the script holds each liquid heat capacity constant at its 298 K handbook value (nitrobenzene
-185.8 J/(mol K), SRC-8), while the packaged temperature-dependent correlation gives 168 at 298 K
-and about 215 at 430 K (thermo, queried 2026-12-16, a single value each), 16 % above the script's
-over the crude's 310 to 450 K range; DWSIM's Peng-Robinson liquid enthalpy is of the same kind
-(the package's departure on the ideal-gas heat capacity). The heat that takes the crude from the
-feed to the bottoms temperature, and the exchanger's, scale with that. This is a property-data
-difference. The script's constant value is the weaker side, but DWSIM's value is not validated
-either: no measured enthalpy of the mixture was found. ADR 0113: the more demanding result
-(DWSIM's, 1094 kW reboiler, 1808 kW exchanger) is the margin for sizing C-101's reboiler and
-E-104 until the difference is settled with measured or published liquid heat capacities of
-nitrobenzene and benzene (an open input); the equipment list still shows the script's values.
-A partial vaporisation of the feed at 200 kPa(a), which DWSIM allows and the script
-does not, was not separated out and may add to it.
+(The first run, before the pump P102 was drawn, gave 1094 kW; the figures are those of the
+recorded run, `process/simulation-run.json`.)
 
-Not a simulator difference: the overhead (S27, S29, S30) is at its predicted bubble point of
-317 K at 35 kPa(a), while the flowsheet assumes 313 K. The assumption was wrong, not the
-simulation: a total condenser cannot deliver a liquid colder than the mixture's bubble point
-without subcooling. The flowsheet's 313 K stays (it is protected and the condenser duty Q5 is
-unchanged in effect, the 4 K being a subcooling of about 3 kW); the amendment to 317 K, or an
-explicit subcooler, is the owner's.
+**E-104 and the liquid cp.** The script (SRC-8) holds nitrobenzene's liquid heat capacity at the
+handbook's constant 185.8 J/(mol K) (the `chemicals` CRCSTD value, the only method of the packaged
+`HeatCapacityLiquid` for this compound at the reference temperature, returned at every T). The
+exchanger's implied mean cp is 185.82 J/(mol K) in the script and 213.2 in DWSIM (+14.7 %),
+against 212.1 from the packaged Rowlinson-Bondi estimator over the same range (an estimator
+needing critical data and acentric factor, 188.7 at 298.15 K against the measured 185.8; the
+Rowlinson-Poling estimator gives 190.4 at 298.15 K). DWSIM's 1810 kW is within about 0.5 % of a
+temperature-dependent estimate, so for E-104 the constant-cp side is the weaker one (values from
+the independent review of this entry; the estimator means over 310 to 450 K of the crude are
+Dadgostar-Shaw 199.3, Rowlinson-Bondi 208.4 J/(mol K), +7 % and +12 % over the script, so the
+size of the effect depends on the estimator). The Dadgostar-Shaw group-contribution estimator
+gives 168 J/(mol K) at 298 K, 9 % below the handbook value: it is not evidence for either side.
+Both liquid enthalpies are estimates; no measured enthalpy of the mixture at 400 to 450 K was
+found, so none of the numbers is validated.
 
-The pressures downstream of the column (S29 to S32) are the column's: the pumps that lift them
-to 250 to 650 kPa(a) are not drawn as steps; their power is P3 (see below).
+**C-101 reboiler: isolation and the unexplained remainder.** A scratch run (not committed) with
+E-104's cold outlet fixed at the script's 411.9 K gave a reboiler of 1229 kW and an exchanger
+duty of 1673 kW, the condenser unchanged: the reboiler difference is not inherited from E-104's
+hotter feed (a hotter feed lowers it). The column balance gives the reboiler as
+Q6 = Q5 + (enthalpy of the products minus the feed): the script's difference Q6 - Q5 is 427.7 kW
+(reproducible to 0.2 kW with constant-cp liquid enthalpy) and DWSIM's 606 kW (1092 - 486).
+Substituting any temperature-dependent cp in the script's balance moves its 427.7 kW only to
+424 to 446 kW (the independent review). Liquid cp therefore explains little of the reboiler: of
+the +180 kW roughly 160 to 180 kW is something else. The candidate that fits in size is the
+V-103 specified-split residual that the run states: -180.5 kW (enthalpy out minus in: the
+split's two outlets carry 180.5 kW less than its inlet, which the plant closure takes as a
+stated residual). A VLE-only Peng-Robinson treats the benzene and the water of the overhead,
+subcooled at 317 K and 35 kPa(a) and immiscible, as one liquid phase, so the
+mixing/demixing enthalpy of the pair appears in the column's top products and not in the
+decanter's; that is a model artefact of the VLE-only flash, not vaporisation. This is the
+arithmetic's candidate, not a proven cause: it was not tested (a DWSIM run with a
+liquid-liquid-capable overhead is not available in the route). Do not read the +21 % as a
+settled shortfall of the script's reboiler: the open input is the column's balance with an
+immiscible-liquid model or measured data. ADR 0113: until then the more demanding result
+(DWSIM's 1092 kW reboiler, 1810 kW exchanger, 391 kW product cooler) is the margin for sizing
+and costing; both values are named in equipment/equipment-list.yaml, whose rows still use the
+script's duties as the design values.
 
-The flowsheet change for this run: the electricity P3 (vacuum pump, wash, reflux, product and
-effluent pumps, 150 kW, ASSUMED, unchanged) was attached to C-101 as a second reboiler-type
-energy stream, which the simulation refuses; it now enters the effluent mixer M-201 (block WASH),
-where the wash pumps are. The value, the LCA exchange and the total power are unchanged.
+**Not a simulator difference: the overhead temperature.** The overhead (S27, S29, S30) is at its
+predicted bubble point of 317 K at 35 kPa(a), while the flowsheet assumes 313 K. The assumption
+was wrong, not the simulation: a total condenser cannot deliver a liquid colder than the
+mixture's bubble point without subcooling. The 313 K reaches further than Q5: it is
+`T_DECANT` in scripts/balance.py (line 84), which sets Q5 and the temperature of S30, the benzene
+recycle into the nitration mixer M102 (effect on the mixer under 0.3 K), and it is the operating
+basis of V103's specified split in simulation.yaml (now stated as the bubble point, 317 K).
+Subcooling the overhead from 317 K to 313 K is about 6.5 kW including the reflux (the net
+product alone is about 3 kW). The flowsheet, Q5 and the script stay unchanged; amending them to
+317 K, or an explicit subcooler, is the owner's decision.
+
+Pressures downstream of the column: the pump P102 (drawn for this run, 300 kPa(a), efficiency
+0.65 and drive 0.95 ASSUMED) lifts the bottoms to the 300 kPa(a) that S31 states; DWSIM gives it
+3.8 kW (shaft 3.6 kW), while P4 (50 kW) lumps the column's vacuum system and the reflux and
+product pumps, so P4 stays a stated assumption and shows as a deviation; the pumps to 500 kPa(a)
+(S32) and 650 kPa(a) (S30) and the effluent pump are not drawn.
+
+The flowsheet change for this run: the electricity P3 of 150 kW (ASSUMED; column vacuum pump, wash,
+reflux, product and effluent pumps) was attached to C-101 as a second reboiler-type energy stream,
+which the simulation refuses. It is now split, ASSUMED, with no source for the split, which only
+places the lump: P3 100 kW (wash and effluent pumps) to the effluent mixer M-201 in block WASH, and
+P4 50 kW (column vacuum system, reflux and product pumps) to the new pump step P-102 in block DIS,
+on the column bottoms (S28 to S34). The total (150 kW), the LCA exchange and the plant's power are
+unchanged. M-201 is a mixer: the wash pumps are not drawn as steps, so P3 hangs on it only to
+place the power in WASH.
 
 ## Method and dependency table
 

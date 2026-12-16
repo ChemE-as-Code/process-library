@@ -34,6 +34,10 @@ specs:
   # R-101 (excluded above) stays adiabatic: it has no utility (D-001, D-005, D-009)
   R101: {mode: adiabatic}
   # ---- DIS (D-008)
+  P102:
+    outlet_pressure: {value: 300, provenance: assumed, source: "D-008: the bottoms pumped to 300 kPa(a), as S31 states"}
+    efficiency: {value: 0.65, provenance: assumed, source: "D-009: pump efficiency of the script's pumps, ASSUMED"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-009: motor, ASSUMED"}
   E104B:
     min_approach: {value: 30, unit: K, provenance: assumed, source: "D-009: the exchanger's cold-end approach, 30 K"}
     outlet_temperature: {value: 339.41, provenance: assumed, source: "D-009: the bottoms leave 30 K above the column feed S24, the exchanger's cold-end approach"}
@@ -56,7 +60,7 @@ specs:
     recoveries: {BZ: 1.0, NB: 1.0, DNB: 1.0, H2O: 0.0}
     recovery_outlet: org
     basis_source: "D-008 (ASSUMED): the recoveries of process/flowsheet.yaml's V103; benzene and nitrobenzene form the organic phase, the water the aqueous one; DWSIM's flash here is VLE only, so the liquid-liquid split is specified, not predicted (D-012)"
-    operating_basis: "313.15 K, 35 kPa(a), the overhead condensate of C-101"
+    operating_basis: "35 kPa(a), the overhead condensate of C-101 at its predicted bubble point of 317 K (the assumed 313 K, T_DECANT of balance.py, is wrong by 4 K, D-012)"
   E105:
     outlet_temperature: {value: 313.15, provenance: assumed, source: "D-008: to storage; aniline-1 takes it at 313 K"}
     pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-008: neglected"}

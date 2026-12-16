@@ -1,8 +1,8 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:d8b23a662195c075d3b1b54a20404e32b612dede15332ce4bcae828c11bcaae3
-# cheme-derived-from: process/flowsheet.yaml sha256:3cd772f66df0d15762ccf9f73bc426a6f2c50cdc23d7bddc91f366a76981ca5e
+# cheme-derived-from: process/simulation.yaml sha256:ffccf1ea7c2e0d77145072e1bf59077912f23ae64712bf1e8327760d380fd887
+# cheme-derived-from: process/flowsheet.yaml sha256:36ee277cb11bcb6524ecbe265025f5244880c64ed53c0ba78fc786853b0afdfa
 # cheme-derived-from: process/materials.yaml sha256:febe8e6a46101fcd175d00d3d01f494b5a3ce1cd1f209c72cb6d5853acd59e48
 #
 # The header of process/simulation.yaml:
@@ -44,6 +44,10 @@ specs:
   # R-101 (excluded above) stays adiabatic: it has no utility (D-001, D-005, D-009)
   R101: {}
   # ---- DIS (D-008)
+  P102:
+    outlet_pressure: {value: 300, unit: "kPa{a}", source: 'D-008: the bottoms pumped to 300 kPa(a), as S31 states'}
+    efficiency: {value: 0.65, unit: "1", source: 'D-009: pump efficiency of the script''s pumps, ASSUMED'}
+    drive_efficiency: {value: 0.95, unit: "1", source: 'D-009: motor, ASSUMED'}
   E104B:
     min_approach: {value: 30, unit: K, source: 'D-009: the exchanger''s cold-end approach, 30 K'}
     outlet_temperature: {value: 339.41, unit: K, source: 'D-009: the bottoms leave 30 K above the column feed S24, the exchanger''s cold-end approach'}
@@ -67,7 +71,7 @@ specs:
       water: {value: 0.0, unit: "1"}
     recovery_outlet: org
     basis_source: 'D-008 (ASSUMED): the recoveries of process/flowsheet.yaml''s V103; benzene and nitrobenzene form the organic phase, the water the aqueous one; DWSIM''s flash here is VLE only, so the liquid-liquid split is specified, not predicted (D-012)'
-    operating_basis: '313.15 K, 35 kPa(a), the overhead condensate of C-101'
+    operating_basis: '35 kPa(a), the overhead condensate of C-101 at its predicted bubble point of 317 K (the assumed 313 K, T_DECANT of balance.py, is wrong by 4 K, D-012)'
   E105:
     outlet_temperature: {value: 313.15, unit: K, source: 'D-008: to storage; aniline-1 takes it at 313 K'}
     pressure_drop: {value: 0, unit: kPa, source: 'D-008: neglected'}
