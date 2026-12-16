@@ -358,7 +358,7 @@ reproducibility without a licence (ADR 0113); there is no Aspen cross-check of t
   property-data difference above only through the column duties; E-401, the evaporator and the
   TEG column are the hand estimate. The plant cannot be called final while the two open
   critical-unit differences stand.
-- **Known weak spots**: shortcut columns leave small mole sums off 1 (up to 2.7e-4 (S35, DEG column bottoms); warnings
+- **Known weak spots**: shortcut columns leave small mole sums off 1 (up to 2.5e-4 (S35, DEG column bottoms); warnings
   `pydexpi_composition_fractions` in BFD/PFD); core does not verify NRTL's enthalpy reference
   (reactor energy closure unsupported, moot while R401 is excluded); stage counts are Gilliland
   estimates; column reflux ratios are D-008's assumptions.
