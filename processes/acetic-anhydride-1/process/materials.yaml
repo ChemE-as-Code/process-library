@@ -3,8 +3,8 @@
 # normal_boiling_point in K at 101.325 kPa.
 # Ideal-gas and critical data: `cheme chemistry thermo <names> --fit 298.15,1100` (the
 # `chemicals` package: ATcT/CRC formation enthalpies, CRC/Yaws entropies, heat capacities fitted
-# to thermo's TRC ideal-gas correlations); acetic anhydride without --fit (Poling 5th ed., 298 to
-# 1000 K: it is never hotter than about 450 K in this process). Normal boiling points: the
+# to thermo's TRC ideal-gas correlations); acetic anhydride fitted over 298.15 to 500 K only (`--fit 298.15,500`:
+# it is never hotter than about 450 K in this process). Normal boiling points: the
 # `chemicals` package (Tb). DHA (dehydroacetic acid) stands for the heavy ends (ketene
 # oligomers, tars) as one lumped component (D-007); TEP (triethyl phosphate, the cracking
 # catalyst) and NH3 (its neutraliser) are carried as inert components to the dilute acid and
@@ -76,7 +76,7 @@ components:
     molar_mass: 102.09
     normal_boiling_point: 412.65
     critical: {Tc: 606, Pc: 4000, omega: 0.4419, provenance: given, source: "chemicals: Tc IUPAC, Pc IUPAC, omega PSRK"}
-    ideal_gas: {dHf_298: -572500.0, S_298: 389.95, cp_R: [-1.274, 0.050172, -1.459e-05, -1.951e-08, 1.244e-11], temperature_range: [298, 1000], provenance: given, source: "chemicals: dHf_298 CRC, S_298 WEBBOOK, cp_R Poling (5th ed.)"}
+    ideal_gas: {dHf_298: -572500.0, S_298: 389.95, cp_R: [-9.95835, 0.135447, -0.000323492, 4.70912e-07, -2.76148e-10], temperature_range: [298.15, 500], provenance: given, source: "chemicals: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-500 K (max deviation 0.01%)"}
   - id: DHA
     name: Dehydroacetic acid (lumped heavy ends)
     formula: C8H8O4
