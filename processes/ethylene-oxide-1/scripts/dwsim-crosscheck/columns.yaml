@@ -1,0 +1,66 @@
+# DWSIM cross-check of the EO stripper C102, the EO purification column C104 and the product
+# chiller E104 (DESIGN.md D-012; core ADR 0110 and 0113). It fills no plant value and is run on a
+# temporary copy by scripts/dwsim-crosscheck/run.py, never by `cheme process simulate` on the
+# plant itself.
+#
+# Why a copy: the flowsheet gives C102 two reboiler streams (Q1 R-101's steam and Q5 imported MP
+# steam), C104 an auxiliary-power stream P6 beside its reboiler Q3, and E104 a power stream P5
+# beside its cooling Q14; DWSIM refuses "more than one energy stream per duty". run.py drops Q5,
+# P5 and P6 from the COPY (no value in the plant's flowsheet changes). DWSIM's C102 reboiler is
+# therefore compared by hand with Q1 + Q5 (15.42 MW), and C104's with Q3 (6.53 MW).
+#
+# Property package NRTL (ideal-gas vapour), the same as process/simulation.yaml; its limits are
+# listed there and in DESIGN.md D-012 (dissolved gases as ordinary components by vapour-pressure
+# extension; EO-water binary parameters not readable).
+#
+# C103 is excluded here (it is in process/simulation.yaml): C104's feed S30 and C102's overhead
+# are the flowsheet's own values, so each column is checked against the design's feed, not against
+# a feed another DWSIM unit changed.
+#
+# TUNING VARIABLES (ASSUMED), and what follows from them is NOT a check:
+# - C102 reflux_ratio 5.0: the real stripper has no reflux; a shortcut column cannot run below
+#   its minimum (4.77 as DWSIM reports it) so it is set 5 % above. The duties are those of a
+#   rectifying column at that reflux, not of the drawn stripper. The minimum itself is the
+#   result; checked independently by an Underwood estimate in DESIGN.md D-012.
+# - C102 heavy_key_in_distillate and light_key_in_bottoms are the flowsheet's S26 and S27
+#   compositions (mole fractions the 99.95 % EO recovery and 0.5 % water recovery give).
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: NRTL
+method_selection:
+  facts:
+    pressure_value: 4
+    pressure_unit: bar(a)
+    is_polar: true
+    is_electrolyte: false
+    has_pseudocomponents: false
+    interaction_parameters_available: true   # UNCERTAIN, see process/simulation.yaml
+    liquid_liquid_expected: false
+    vapor_association_expected: false
+exclude: [M101, M102, E101, R101, E102, C101, X101, K102, M104, K101, X103, A101, M103, R201, E103, M201, X102, C103, C105]
+specs:
+  C102:
+    unit: shortcut_column
+    light_key: EO
+    heavy_key: H2O
+    light_key_in_bottoms: 6.778e-6    # flowsheet S27: EO mole fraction in the lean absorbent (0.05 % of the EO)
+    heavy_key_in_distillate: 0.2561   # flowsheet S26: water mole fraction of the overhead (0.5 % of the water), with the dissolved gases
+    reflux_ratio: 5.0                 # TUNING VARIABLE, ASSUMED: just above DWSIM's minimum, see the header
+    condenser: total
+    condenser_pressure: {value: 250, provenance: assumed, source: "D-006: stripper top at 250 kPa(a)"}
+    reboiler_pressure: {value: 270, provenance: assumed, source: "D-006: stripper bottoms at 270 kPa(a)"}
+    outlets: {top: distillate, bot: bottoms}
+  C104:
+    unit: shortcut_column
+    light_key: EO
+    heavy_key: H2O
+    light_key_in_bottoms: 0.002744    # flowsheet S23: EO mole fraction in the bottoms water (0.1 % of the EO)
+    heavy_key_in_distillate: 3.638e-5 # flowsheet S31: water mole fraction in the product (15 ppm(wt) is the design's; this follows from the ASSUMED 0.01 % water split)
+    reflux_ratio: 1.0                 # the design's ASSUMED reflux ratio (scripts/balance.py C104_REFLUX, D-007)
+    condenser: total
+    condenser_pressure: {value: 300, provenance: assumed, source: "D-007: EO column at 300 kPa(a)"}
+    reboiler_pressure: {value: 320, provenance: assumed, source: "flowsheet S23: bottoms at 320 kPa(a)"}
+    outlets: {top: distillate, bot: bottoms}
+  E104:
+    outlet_temperature: {value: 283.15, provenance: assumed, source: "flowsheet S32 (D-007)"}

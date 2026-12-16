@@ -1,0 +1,52 @@
+# DWSIM cross-check of the methane-ballasted gas loop WITH the reactor (DESIGN.md D-012; core ADR
+# 0110 and 0113). It fills no plant value and is run on a temporary copy by
+# scripts/dwsim-crosscheck/run.py, never by `cheme process simulate` on the plant itself.
+#
+# Why a copy: the flowsheet draws R-101 with four energy streams (Q1 to Q4: its steam to four
+# consumers), which DWSIM refuses on one conversion reactor. run.py drops Q2, Q3 and Q4 from the
+# COPY (no value in the plant's flowsheet changes), so R101 has the one energy stream Q1 and DWSIM
+# reports the reactor's whole shell duty. That duty is compared by hand with the flowsheet's
+# Q1 + Q2 + Q3 + Q4 (DESIGN.md D-012).
+#
+# Property package Peng-Robinson (default interaction parameters of DWSIM's database; whether they
+# are fitted for ethylene oxide, CO2 and water with methane could not be read, D-012): a
+# hydrocarbon-rich gas at 17 to 20 bar(a) with 2 mol% ethylene oxide and 0.4-1 mol% water.
+#
+# EXCLUDED: C101 (EO absorber: two material streams in and out, and not a shortcut column),
+# A101 and M103 (hot potassium carbonate: an electrolyte, which DWSIM refuses), and the aqueous
+# side (another package: process/simulation.yaml and columns.yaml).
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 20           # the cycle gas after K-101, 1970 kPa(a)
+    pressure_unit: bar(a)
+    is_polar: false              # a methane/ethylene/CO2/oxygen gas; the water (0.4 mol%) and ethylene oxide (2 mol%) are minor
+    is_electrolyte: false
+    has_pseudocomponents: false
+    liquid_liquid_expected: false
+    vapor_association_expected: false
+exclude: [C101, A101, M103, M201, R201, C102, X102, E103, C103, C104, E104, C105]
+specs:
+  # cold outlet from the flowsheet's S7 (D-004: ASSUMED 473 K); the hot side follows
+  E101: {outlet_temperature: {value: 473.15, provenance: assumed, source: "flowsheet S7 (D-004)"}}
+  R101:
+    mode: outlet_temperature
+    outlet_temperature: {value: 530.15, provenance: assumed, source: "flowsheet S8: SRC-2 Example 1's 257 C taken as the gas outlet (D-004)"}
+  K101:
+    efficiency: {value: 0.75, provenance: assumed, source: "scripts/balance.py ETA_COMPRESSOR (D-008)"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "scripts/balance.py ETA_DRIVE (D-008)"}
+  K102:
+    efficiency: {value: 0.75, provenance: assumed, source: "scripts/balance.py ETA_COMPRESSOR (D-008)"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "scripts/balance.py ETA_DRIVE (D-008)"}
+    stages: 2                    # the flowsheet's K-102: two stages with intercooler and aftercooler (D-007)
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "flowsheet S14: the aftercooler outlet; the intercooler is taken at the same temperature (D-007)"}
+  X101:
+    split:
+      purge: {value: 0.0015, provenance: assumed, source: "flowsheet X101 split (D-005)"}
+  X103:
+    split:
+      slip: {value: 0.13958, provenance: assumed, source: "flowsheet S17/S16 (65834 / 471644 kg/h), the slip core's spec `co2` solved (D-005)"}
+
