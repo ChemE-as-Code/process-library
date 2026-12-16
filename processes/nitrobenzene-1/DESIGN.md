@@ -295,6 +295,53 @@ dataset (their lca/mappings.yaml); paracetamol-1's 4-aminophenol is linked to 4-
 which closes its nitrobenzene through that producer. Their own `lca.yaml` texts are left as
 they are (rewriting their datasets is their own change).
 
+## D-012 DWSIM as primary simulator for the organic side (2026-12-16)
+
+Decided: `cheme process simulate` (DWSIM 9.0.5, Peng-Robinson) models the benzene-stripping
+block DIS: the feed/bottoms exchanger E-104, the vacuum column C-101 (Fenske-Underwood-Gilliland
+shortcut, total condenser, 35/40 kPa(a), keys benzene and nitrobenzene with the end specs of
+D-008 as mole fractions: 160 ppm benzene in the bottoms, 1.16 mol% nitrobenzene in the overhead),
+the decanter V-103 (a specified split, DWSIM's flash is VLE only) and the product cooler E-105
+(core's ADR 0110/0113: DWSIM is the primary simulator). The package follows from the selection
+recorded in `process/simulation.yaml` (polar, a second liquid expected, no fitted interaction
+parameters, below 10 bar): the recommended activity-coefficient model with a liquid-liquid flash
+is not run by the route, so Peng-Robinson is the recorded substitute, to be confirmed by the
+reviewer. Known weak spots (ADR 0113): no liquid-liquid equilibrium (the benzene/water and
+nitrobenzene/water splits of the overhead and the water in the washed crude are stated, not
+predicted), no fitted binary parameters, 1,3-dinitrobenzene (a solid at room temperature) enters
+as a liquid compound, the shortcut method gives stages and reflux minima only.
+
+Excluded and kept on `cheme process propagate` and scripts/balance.py: the whole nitration loop
+NIT (mixed acid tee, nitrator, separator, acid heater, flash, pump, vapour condenser) and the
+washes WASH (acid, alkaline and neutral wash with H2SO4, HNO3 and NaOH in water). Sulfuric acid,
+nitric acid and caustic with water are an electrolyte, which the DWSIM route refuses
+(`cheme.process-sim-electrolyte`, L-2). The washed crude S24 enters the simulation as a boundary
+stream with propagate's values.
+
+Result: the model converges (feed/bottoms exchanger torn at S26, energy closure within
+tolerance, the stated V-103 split imbalance is shown as such). Every flowsheet value is already
+`assumed` or calculated by propagate and is protected, so `--fill` wrote no stream value; the run
+is recorded in `process/simulation-run.json` and the differences show as `sim-deviation`
+warnings, which are the cross-check, not corrections. Differences against the script's hand
+balance (D-008, D-009), all left unchanged:
+- reboiler 1094 kW against Q6 900 kW (+22 %, 0.006 kWh/kg of product more): the simulated feed
+  leaves E-104 at 419.6 K, not the 411.9 K of the script, and the bottoms at 450.8 K, not
+  447.7 K; the cause was not isolated (candidates: the script's ideal-mixing liquid enthalpies
+  against Peng-Robinson's, and the partial vaporisation of the feed at 200 kPa(a), which the
+  script treats as liquid). Condenser 486 against Q5 472 kW, E-104 1808 against Q4 1533 kW,
+  E-105 391 against Q7 372 kW. Not propagated into the LCI: a reviewer decision.
+- the decanted overhead is at its bubble point 317.0 K (the flowsheet assumes 313 K, subcooled
+  after the condenser); the minimum reflux ratio is 0.09 and the minimum number of stages 3.6
+  (5.3 stages at reflux 1), so the assumed reflux 1 is well above the minimum and may be
+  conservative.
+- pressures downstream of the column (S29 to S32) are the column's: the pumps that lift them to
+  250 to 650 kPa(a) are not drawn as steps; their power is P3 (see below).
+
+The flowsheet change for this run: the electricity P3 (vacuum pump, wash, reflux, product and
+effluent pumps, 150 kW, ASSUMED, unchanged) was attached to C-101 as a second reboiler-type
+energy stream, which the simulation refuses; it now enters the effluent mixer M-201 (block WASH),
+where the wash pumps are. The value, the LCA exchange and the total power are unchanged.
+
 ## Method and dependency table
 
 | value | from | changes when |
@@ -314,8 +361,8 @@ they are (rewriting their datasets is their own change).
 
 ## Core limits hit (each a candidate core issue)
 
-- **L-1** No continuous column model: C-101 is a component split, its duties from the script on
-  an ASSUMED reflux (as vinyl-acetate-1's L-1).
+- **L-1** No continuous column model in propagate: C-101 is a component split, its duties from the script on
+  an ASSUMED reflux (as vinyl-acetate-1's L-1); D-012 cross-checks it with DWSIM's shortcut column.
 - **L-2** No property package for the sulfuric acid, nitric acid and water electrolyte with the
   aromatics: no heats of mixing and dilution, no vapour pressure of water over the acid, no
   liquid-liquid split of the acid and the crude. The script takes the heat of desorption and
