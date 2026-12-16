@@ -332,6 +332,68 @@ for kg, the same 99.99+ wt% grade); pvc-1's own LCA is unchanged (`cheme assess 
 current) because the link acts in the Atlas build; its DESIGN.md SRC-10 and D-011 and PROGRESS.md
 say so. No proxy for vinyl chloride exists in lci/mappings.yaml.
 
+## D-015 DWSIM scope and the cross-check of the cracking section (2026-12-16)
+
+**Decided.** DWSIM 9.0.5 with Peng-Robinson (PR) simulates only the EDC evaporator and
+superheater E401 (`process/simulation.yaml`, converged, `process/simulation-run.json`). The
+package follows the thermodynamic-model-selection skill: weakly polar chlorinated hydrocarbons,
+no ions, up to 29 bar(a); `interaction_parameters_available` is recorded false (not checked), the
+conservative answer. Everything else stays on `cheme process propagate` and scripts/balance.py.
+
+**Why the scope is this small.** The cracked gas, the HCl column C401 and the VCM column C402
+carry HCl together with 3 to 4 ppm mol of water, which comes from the 4 ppm mol of water that
+C301's decanter leaves in the EDC (recovery 0.999, D-007; a real drying column leaves a few ppm,
+so the value stays). DWSIM's route refuses HCl with water as an electrolyte system
+(`cheme.process-sim-electrolyte`), whatever the amount: the translation takes every component of
+a feed above 1e-12 mole fraction and has no setting to leave a trace out of the simulated set.
+The oxychlorination (quench, caustic neutraliser, stripper), EDC purification and incineration
+blocks are water, HCl and caustic systems anyway (L-2). Leaving the trace water out would need
+the flowsheet's composition or C301's recovery changed to a value no column reaches; that was
+tried once and reverted, because a design value must not be changed to satisfy a tool.
+H401, RF401 and PM401 are excluded as units without a material model. A core change that lets a
+trace component below a stated limit be left out of the simulated set would allow the columns
+(see the diagnostic below); not done here.
+
+**Flowsheet change kept.** P3 (refrigeration of the HCl condenser) and P4 (pumps) ended at the
+columns C401 and C402 as a second reboiler stream, which DWSIM's translation refuses; they now
+end at two machine steps RF401 (Compressing) and PM401 (Pumping) of block PYR, which carry no
+material stream. P3 and P4 keep their values.
+
+**Cross-check of E401 (ADR 0113).** E401 is a critical unit: its duty Q10 sets the furnace's
+convection section and, with Q9, the fuel (S44) and the LCI.
+
+| quantity | hand balance | DWSIM (PR) | difference | class | critical |
+|---|---|---|---|---|---|
+| Q10, EDC 353 to 533 K at 2.9 to 2.8 MPa | 15242 kW | 14214 kW | -1028 kW, -6.7 % | property data (the script's constant liquid heat capacity and heat of vaporization against PR's enthalpy near EDC's critical region; not separated) | yes |
+
+Open: not settled with data. Sizing the convection section against the more demanding value
+(15242 kW) is the rule of ADR 0113; the plant is not final while this stays open.
+
+**Diagnostic run, not a plant value (scratch, not committed).** To see what the columns would
+give, the cracking section (E401, R401, E402, C401, C402, shortcut columns, same PR) was run once
+on a scratch copy whose C301 water recovery was 1.0, so that the electrolyte refusal did not
+apply. It filled nothing. It is reported so that the reviewer sees what a water-tolerant route
+would show; none of these numbers is a plant value, and the ADR 0113 classification below is
+provisional for them. Minimum reflux ratios: C401 0.63 (assumed 1.0), C402 0.26 (assumed 0.4);
+about 23 and 21 theoretical stages.
+
+| quantity | hand balance | DWSIM diagnostic | difference | class | critical |
+|---|---|---|---|---|---|
+| Q9 cracking coil | 18648 kW | 20611 kW | +1963 kW, +10.5 % | about 1001 kW property data (DWSIM's ChemSep formation enthalpies, EDC -129.79 and HCl -92.31 kJ/mol against ATcT -130.09 and -92.173 in process/materials.yaml; the check `sim-formation-data`); the residual about 962 kW is probably property data too (real-gas enthalpy of EDC and cracked gas at 2.3 to 2.8 MPa that the ideal-gas script omits), not separated | yes (coil duty, furnace fuel) |
+| Q5 C402 reboiler | 4689 kW | 6534 kW | +1845 kW, +39 % | property data (enthalpy of the liquid and vapour streams), not model choice: DWSIM's reboiler minus condenser is 2208 kW at reflux 0.4 and again at 0.8 (condenser 4326 and 5562 kW, reboiler 6534 and 7770 kW), so the reflux or stage model does not move it (C402 has a total condenser, S40 leaves as liquid, so the partial-condenser point of C401 does not apply to it); the hand balance has 125 kW for that term (h(S40) + h(S43) - h(S39) of scripts/balance.py). Which side's enthalpies are right is not settled | yes (C402 reboiler sized from it; R-201's steam) |
+| Q18 C402 condenser | 4564 kW | 4326 kW | -238 kW, -5.2 % | property data (the script's constant heat of vaporization of VCM at 313 K against PR) | yes |
+| Q17 and Q8, C401 condenser and reboiler | 3480 kW with P3 (condenser alone 2237 kW), 3418 kW | 4658 kW, 4039 kW | condenser +108 % on the hand value alone | model choice: C401 has a partial condenser (S10, the HCl product, leaves as vapour, so the condenser only condenses the reflux, R x D x heat of vaporization as scripts/balance.py has it, which is right for that design); DWSIM's shortcut column models a total condenser and condenses the whole overhead, (R + 1) x D x heat of vaporization. The route's shortcut column does not model a partial condenser: `condenser: partial` there changes nothing (4657.9 kW either way, tested) and the partial form with a vapour product exists only for the rigorous column (`condenser: partial`, `vapor_flow`, stages and end specs), not run here. The difference cannot be closed with the current route and is not a fault of either number | yes (HCl column, refrigeration P3) |
+| Q16 cooler E402 | 22679 kW | 22248 kW | -1.9 % | below the listing threshold | |
+| bottoms temperature S39 | 368.2 K ASSUMED | 375.3 K predicted | +7.2 K | the assumption was off: the value was a guess, not a simulator disagreement; DWSIM's is the prediction at the specs | no |
+| bottoms temperature S43 | 423.2 K ASSUMED | 428.8 K predicted | +5.6 K | same: the assumption was off | no |
+
+Nothing in this table was written into the flowsheet, scripts/balance.py or the LCI.
+
+**Known weak spots (ADR 0113).** PR with kij = 0 for the HCl pairs (not fitted, no open data
+read); HCl at 246 K and 1.2 MPa is a weak regime of a cubic EOS, so C401 numbers are screening
+values. Shortcut columns (Fenske-Underwood-Gilliland) give no profile and no azeotropes; the
+cracker is a conversion reactor (D-004). Status stays unreviewed.
+
 ## Method and dependency table
 
 | quantity | method | depends on |
@@ -342,6 +404,7 @@ say so. No proxy for vinyl chloride exists in lci/mappings.yaml.
 | S10, S13, S43 | tears (core ADR 0060) | the loops |
 | R101, R201, R401, X501, H401, R202, R501 outlets | conversion steps | D-004, D-005, D-010 |
 | Q2, Q9, Q20 | conversion duties (core ADR 0059) | ideal-gas data (SRC-6), the other energy streams of R201 and R101 |
+| E401 | DWSIM 9.0.5, Peng-Robinson; compared with propagate, nothing overwritten | D-015 |
 | Q1, Q3 to Q8, Q10 to Q19, P1 to P4, S44, T of S13, S14, S30, S60 | scripts/balance.py (library ADR 0027) | SRC-6, the ASSUMED refluxes, COPs, efficiencies (D-007, D-008) |
 
 ## Core features used (core 1.13.0)
