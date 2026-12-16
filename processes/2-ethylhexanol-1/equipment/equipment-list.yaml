@@ -30,12 +30,12 @@ equipment:
     TagName: K-101
     type: Compressor
     EquipmentDescription: Oxo cycle-gas compressor
-    note: '9.8 t/h from 4950 to 5100 kPa(a), 20 kW (P1, isentropic efficiency 0.75, drive 0.95, ASSUMED); 5 % of the cycle gas purged ahead of it to the fuel gas (X101, D-004).'
+    note: '9.8 t/h from 4950 to 5100 kPa(a), 20 kW (P1, isentropic efficiency 0.75, drive 0.95, ASSUMED); 5 % of the cycle gas purged ahead of it to the fuel gas (X101, D-004). Power NOT cross-checked (D-012 item 6): the inlet is a dry gas at 4950 kPa(a), ten times the pressure the DWSIM model''s NRTL is declared for, so it was not simulated (K-301''s 250 kW, sized the same way, agrees to 0.2 %).'
   - id: eq_c102
     TagName: C-102
     type: Column
     EquipmentDescription: 'n/iso-Butanal column with overhead decanter, 100 theoretical plates, head 100 kPa(a), bottom 170 kPa(a)'
-    note: 'As US 4 684 750 A''s example (SRC-1): head 60-70 C, bottom 90-100 C, overhead 99.9 wt% isobutanal, bottoms 0.2 wt% isobutanal. Pressures from those temperatures, not SRC-1''s "50 to 80 kPa" (isobutanal boils at 338 K at about 100 kPa(a); 0.7 kPa per plate ASSUMED; D-004 amendment, as n-butyraldehyde-1 D-005). Reflux 50 (1.1 x Underwood''s minimum 45.5 at a relative volatility of 1.43, thermo''s vapour pressures; ASSUMED, D-004); reboiler 5.21 MW, all from R-101 (Q1, Q17); condenser 5.31 MW to cooling water (Q5): the organic overhead refluxed, the decanted water condensed once. No vacuum: the vent goes to the fuel gas by the vent compressor K-102.'
+    note: 'As US 4 684 750 A''s example (SRC-1): head 60-70 C, bottom 90-100 C, overhead 99.9 wt% isobutanal, bottoms 0.2 wt% isobutanal. Pressures from those temperatures, not SRC-1''s "50 to 80 kPa" (isobutanal boils at 338 K at about 100 kPa(a); 0.7 kPa per plate ASSUMED; D-004 amendment, as n-butyraldehyde-1 D-005). Reflux 50 (1.1 x Underwood''s minimum 45.5 at the head''s relative volatility of 1.43, thermo''s vapour pressures; ASSUMED, D-004; but 1.03 x the minimum 48.4 at the column''s mean volatility, and below the minimum 52.0 at the bottom volatility 1.376, D-013); reboiler 5.21 MW, all from R-101 (Q1, Q17); condenser 5.31 MW to cooling water (Q5): the organic overhead refluxed, the decanted water condensed once. No vacuum: the vent goes to the fuel gas by the vent compressor K-102. QUESTIONED, OPEN (D-013): on the plant''s own thermo volatilities the minimum is 48 to 52, so 50 has no margin, and DWSIM''s minimum (n-butyraldehyde-1''s run, a dried degassed feed; this plant''s real feed carries 3.9 mol% water and 0.33 mol% C3) is 63.6; to be sized for the more demanding, a reflux of 70 (about 7.3 MW reboiler, 7.4 MW condenser by hand scaling; own-data leg alone 53 to 57, about 6.0 MW), the 5.21 and 5.31 MW above being not achievable at 50.'
   - id: eq_k102
     TagName: K-102
     type: LiquidRingCompressor
@@ -75,7 +75,7 @@ equipment:
     TagName: E-302
     type: HeatExchanger
     EquipmentDescription: First-stage product condenser
-    note: '433 to 313 K, 4.45 MW to cooling water (Q9).'
+    note: '433 to 313 K; the balance gives 4.45 MW to cooling water (Q9). SETTLED against thermo''s data (D-012 item 1): sized for 4.52 MW (+1.5 %: the 2-ethylhexanol term with the 68.5 kJ/mol heat of vaporization and measured liquid heat capacity). DWSIM''s 4.15 MW (-6.7 %, property data) is for its SURROGATE 1-octanol (DWSIM holds no 2-ethylhexanol); the gap is DWSIM''s 1-octanol enthalpy of condensation, not the liquid heat capacity of 385 kJ/(kmol K).'
   - id: eq_v301
     TagName: V-301
     type: Vessel
@@ -105,22 +105,22 @@ equipment:
     TagName: C-401
     type: Column
     EquipmentDescription: 'Light-ends column with overhead decanter (water, butanols)'
-    note: 'SRC-1''s first column; 60 kPa(a) at the bottom, reflux 3 (ASSUMED) of the light ends, the decanted water condensed once; reboiler 0.91 MW on MP steam (Q10), condenser 0.39 MW (Q11).'
+    note: 'SRC-1''s first column; 60 kPa(a) at the bottom, reflux 3 (ASSUMED) of the light ends, the decanted water condensed once; reboiler 0.91 MW on MP steam (Q10), condenser 0.39 MW (Q11). OPEN (D-012 item 1): not simulated by DWSIM (D-011); these duties rest on the liquid heat capacity of 2-ethylhexanol that the cross-check settled above the balance''s constant (2 to 5 % higher), unchecked here.'
   - id: eq_c402
     TagName: C-402
     type: Column
     EquipmentDescription: '2-Ethylhexanol column: pure product overhead at 20 kPa(a)'
-    note: 'SRC-1''s second column; reflux 1 (ASSUMED); reboiler 2.92 MW on MP steam (Q12), condenser 3.30 MW (Q13).'
+    note: 'SRC-1''s second column; reflux 1 (ASSUMED); reboiler 2.92 MW on MP steam (Q12), condenser 3.30 MW (Q13). OPEN (D-012 item 1): not simulated by DWSIM (D-011); both duties are larger than E-302''s exposure and rest on the same liquid heat capacity of 2-ethylhexanol (the condenser''s latent heat is vapour less liquid enthalpy at 409 K, the reboiler takes the liquid enthalpies of S44, S45, S47), which the cross-check settled 2 to 5 % above the balance''s constant; unchecked here. Feed S44 is listed 12.6 K above its bubble point (D-012 item 3).'
   - id: eq_e401
     TagName: E-401
     type: HeatExchanger
     EquipmentDescription: Product cooler
-    note: '409 to 313 K, 1.18 MW (Q14); 15.0 t/h of 2-ethylhexanol, 99.98 wt% as modelled.'
+    note: '409 to 313 K; the balance gives 1.18 MW (Q14, a constant 385 kJ/(kmol K)); 15.0 t/h of 2-ethylhexanol, 99.98 wt% as modelled. SETTLED against thermo''s measured liquid heat capacity of 2-ethylhexanol (D-012 item 1): sized for 1.24 MW (1237 kW, thermo 0.6.1 ZABRANSKY_SPLINE_C, 313.15-409.15 K, 115.21 kmol/h, mean 402.5 kJ/(kmol K); the fit ends at 353.1 K, best estimate 1.21 MW, floor 1.16 MW). DWSIM''s 0.99 MW (-16.7 %, property data) is for its SURROGATE 1-octanol (DWSIM holds no 2-ethylhexanol): DWSIM''s correlation for 1-octanol (321 kJ/(kmol K) effective) against thermo''s fit; of the 251 kW to the measured duty, 83.5 kW is the surrogate and 167.5 kW DWSIM''s own correlation.'
   - id: eq_c403
     TagName: C-403
     type: Column
     EquipmentDescription: 'After-run column: reusable 2-ethylhexanol back to C-402, heavies out'
-    note: 'SRC-1''s third column; 30 kPa(a), reflux 1 (ASSUMED); reboiler 0.10 MW (Q15), condenser and heavies cooler 0.12 MW (Q16).'
+    note: 'SRC-1''s third column; 30 kPa(a), reflux 1 (ASSUMED); reboiler 0.10 MW (Q15), condenser and heavies cooler 0.12 MW (Q16). OPEN (D-012 items 1 and 5): not simulated by DWSIM; the shortcut trial with butyl butyrate (438.1 K, below 2-ethylhexanol''s 459.35 K) as heavy key gave a minimum reflux of -1.6 and -8 minimum stages, so the model was refused; the duties are the balance''s alone, on the same open liquid heat capacity.'
   - id: eq_p401
     TagName: P-401
     type: LiquidRingVacuumPump

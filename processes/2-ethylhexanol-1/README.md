@@ -36,9 +36,16 @@ Headline numbers and their caveats:
 - The per-pass propylene conversion (90 %), the gas composition and the purges are ASSUMED: no
   open source read gives them (D-004). The crude's n/iso/heavies split, the column's purities,
   the aldol's caustic strength and the overall yield are the patent's.
-- The n/iso column runs at a reflux of 50 (1.1 x Underwood's minimum at a relative volatility
-  of 1.43), only its organic overhead refluxed; R-101's heat covers its 5.2 MW reboiler, as
+- The n/iso column runs at a reflux of 50 (1.1 x Underwood's minimum at the head's relative
+  volatility of 1.43), only its organic overhead refluxed; R-101's heat covers its 5.2 MW reboiler, as
   US 4 523 036 A does, and the rest of R-101's 8.7 MW goes to cooling water (D-009).
+  **QUESTIONED, not a feasible point (D-013):** the volatility falls to 1.376 at the column's
+  bottom, where Underwood's minimum, 52.0, exceeds 50 (1.03 x the minimum at the mean volatility, not 1.1),
+  and a DWSIM cross-check (n-butyraldehyde-1's run, a dried degassed feed) gives a minimum reflux of
+  63.6. The 5.2 MW reboiler, the 5.3 MW condenser and the R-101 heat split here are unachievable at 50;
+  the column is to be sized for a reflux of 70 (about 7.3 MW), and the plant is not final.
+  The same cross-check settles E-401 at 1.24 MW and E-302 at 4.52 MW (above the balance's 1.18 and
+  4.45 MW) and leaves C-401 to C-403's duties open (D-012).
 - No property package of core covers these liquids: every duty comes from `scripts/balance.py`
   on formation enthalpies and constant heat capacities (L-2); the columns are component splits
   (L-5).
