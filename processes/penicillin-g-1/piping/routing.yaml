@@ -147,6 +147,14 @@ lines:
   - {line: 1000-VT-8096, segment: S1, route: [[166, 168, 20.6], [172, 168, 20.6]]}
   - {line: 150-HB-8099, rack: PR-2}
   - {line: 150-HB-8099, segment: S1, route: [[166, 164, 6.08], [172, 164, 6.08]]}
+  # R-201E's harvest is the one of the nine whose vessel stands nearest the rack: its nozzle at
+  # 2.7 m is inside the vessel's own maintenance envelope, and left to the router it escaped the
+  # envelope upwards, over the top head at 21.1 m, to move the 1 m it needed sideways (56 m of
+  # DN 100 for an 11 m job; cheme.layout-pipe-rise reports it). The other eight harvests reach
+  # the header along PR-2 at tier 6, so this one says so too. A `rack:` intent alone does not
+  # reach it: its ends are 11 m apart, under `local_max_m`, so the route stays local whatever
+  # rack it names, and what the local route needs is the elevation to run at.
+  - {line: 100-HB-8505, rack: PR-2, elevation: 6}
   # The five charge headers are drawn once as the typical branch to R-201A (D-047), so each has
   # one tee on the sheet. The pinned stub carries the header from that tee to the blind flange
   # past the last vessel, which keeps the length of pipe in the take-off right; the nine real

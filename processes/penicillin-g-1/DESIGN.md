@@ -122,7 +122,11 @@ the fermenter's power as an earlier draft had them.
 **D-059 A dynamic model of the batch, in Python and as an FMU.** The four net conversions of
 D-005 give the right quantities per batch and no time in them (L-4), so the oxygen uptake, the
 metabolic heat and the chilled-water duty are averages over 230 h. The chiller, the air plant and
-the fermenter coil are sized by the peak, which no file of this design contained.
+the fermenter coil are sized by the peak. The `fermenter:` block of D-012 does give a peak
+(`cheme process fermenter`, ADR 0082: OUR peak 43.9 against mean 33.8 mmol/(L·h), a ratio of
+1.30, and a peak cooling duty of 1846 kW), but it reads that peak off the **declared** growth
+profile — the segments and the growth share this design wrote down — so it is an input restated,
+not a result. What no file of this design held is a peak that follows from kinetics.
 `process/workers/penicillin_fermenter.py` integrates the batch: five states (biomass, carbon
 source in glucose equivalents, penicillin, dissolved oxygen, volume), the structure Bajpai and
 Reuss published in 1980 (SRC-16) — Contois growth, substrate-inhibited production, the
@@ -166,9 +170,12 @@ design's own substrate split independently supports (0.034 against 0.029 kg/(kg�
 agreement is what the 17 % costs; one of the two oxygen figures is wrong and the model says the
 design's is the low one.
 
-**The peak-to-mean ratio, 1.16, is the number the steady model could not give**, and it is the
-reassuring one: a vessel's oxygen demand is nearly flat once the biomass is grown, so sizing the
-chiller and the air plant on a batch average is not the error it might have been — for one
+**The peak-to-mean ratio is 1.16, against the 1.30 the `fermenter:` block reads off the declared
+profile**: the kinetics make the demand flatter than the profile this design assumed, and the
+peak is what the chiller and the air plant are sized on, so the 12 % between the two is a real
+difference and the one this model was written to settle. It is the reassuring direction — a
+vessel's oxygen demand is nearly flat once the biomass is grown, so sizing the chiller and the
+air plant on a batch average is not the error it might have been — for one
 vessel. Nine vessels staggered at 30.2 h is a different question (OI-33). Dissolved oxygen stays
 above 72 % of saturation throughout at the declared kLa of 350 1/h, consistent with the 112 1/h
 the fermenter check requires.
