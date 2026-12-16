@@ -731,9 +731,7 @@ router's first guess at 0.1 m spacing with no stress, no support design and no p
 discipline; resolving them is detail engineering and needs a model of the supports, which this
 study does not have (OI-31).
 
-### D-058 The HAZOP: what it is, and what an agent may not write in one
-
-The study `safety/hazop/H-01` works through all ten sheets in 22 nodes, in the order the plant
+**D-058 The HAZOP: what it is, and what an agent may not write in one.** The study `safety/hazop/H-01` works through all ten sheets in 22 nodes, in the order the plant
 runs: medium make-up and continuous sterilisation, air compression and the sterile filters, the
 seed train, the fermenter in normal fed-batch and again under sterilisation, the charge headers,
 the off-gas path, the harvest vessel, the drum filters, acidification, extraction, evaporation,
@@ -1064,8 +1062,8 @@ with the source recorded.
   Until then the pins have to be checked whenever a header's tees change, because a pinned route is
   not regenerated.
 - **OI-31 (before the detail-stage sign-off): resolve the 3D clashes, spans and supports.** With
-  every line routed the model reports 88 pipe-to-pipe, 28 pipe-to-equipment and 42 pipe-to-steel
-  clashes, 105 headroom findings, 88 free spans over the unsupported length and 201 missing
+  every line routed the model reports 89 pipe-to-pipe, 29 pipe-to-equipment and 42 pipe-to-steel
+  clashes, 108 headroom findings, 88 free spans over the unsupported length and 201 missing
   supports. They are accepted in `checks/checks.yaml` with that reason and not resolved. Three
   things have to exist before they can be: a support and sleeper model (there is none, which is
   why 201 runs have no support and why the off-gas header hangs at 20.6 m on nothing), a pipe-way
@@ -1073,3 +1071,23 @@ with the source recorded.
   shortest path it can find), and the stress and flexibility work that decides where a line may
   actually be held. It replaces OI-14, which asked the same question of the air plant alone before
   the routing intent existed, and it is the largest single piece of work left on the layout.
+- **OI-32 (before the basic-stage sign-off): two control loops on P-01 do not work as drawn.**
+  Writing `control/loops.yaml` off the sheets found them, and neither is visible in a drawing
+  check because both are about what a signal line means rather than where it is.
+  **FIC-1012** — the steriliser feed rate, which with the holding temperature is the whole of the
+  sterilisation — has its controller and the control valve FV-1012 drawn in line 150-MD-1012, and
+  no signal line between them: the valve has no actuating system and the loop has no final
+  element. The flow element's sensing tap is also placed at the valve's own position. Until this
+  is fixed the HAZOP may not credit the loop (safeguard SG5 names it).
+  **LIC-1018** — the sterile hold tank's level — is signalled to HV-1022, the hand ball valve on
+  V-102's outlet into the transfer pumps' suction. A level controller cannot act on a hand valve,
+  and a pump suction block is the wrong element in any case. The usual arrangement is for the
+  hold tank's level to cascade to the steriliser feed, which would give FIC-1012 something to
+  follow and V-102 a level that is actually held; the alternative is a control valve of its own
+  on the discharge. It is a design change to a drawn sheet, so it is raised here rather than
+  made: `scripts/draft_P-01.py` is the source of that sheet and the authoring helper signals a
+  controller to a valve only, so a cascade needs either a tool change or hand-written XML.
+  A third, smaller thing belongs with them: `cheme validate` reports `decision-unknown` for every
+  decision a YAML file cites, because the rule looks for a `## D-xxx` heading and this document
+  writes its decisions as bold run-in headings. Either the document adopts the tool's heading or
+  the rule learns this form; today no decision citation in any list file resolves.

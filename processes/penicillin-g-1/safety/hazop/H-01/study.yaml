@@ -1200,11 +1200,12 @@ nodes:
       Take the mother liquor from the crystallisation and distil the methanol off overhead in
       C-702, which runs first because methanol is the lightest thing in the feed (D-056): 18
       ASSUMED theoretical stages, reboiled by E-702 on LP steam under TIC-10092, condensed in
-      E-704, the drum V-702 holding its level on the reflux (LIC-10003/LIC-10004) with the
+      E-704, the drum V-702 holding its level on the reflux (LIC-10003) and the column bottoms
+      on LIC-10001, with the
       distillate metered on FIC-10005 back to the crystalliser, and the bottoms passing to C-701.
       The column is drawn at atmospheric pressure with PI-10008 indicating only (OI-29).
-    members: [C-702, E-702, E-704, V-702, P-702A, P-702B, TIC-10092, TV-10092, LIC-10003,
-              LIC-10004, LV-10003, LV-10004, FIC-10005, FV-10005, PI-10008, NRV-10008, NRV-10009]
+    members: [C-702, E-702, E-704, V-702, P-702A, P-702B, TIC-10092, TV-10092, LIC-10001,
+              LIC-10003, LV-10001, LV-10003, FIC-10005, FV-10005, PI-10008, NRV-10008, NRV-10009]
     deviations:
       - id: N17-TM
         guide_word: more
@@ -1248,9 +1249,9 @@ nodes:
         parameter: level
         scenarios:
           - id: S76
-            cause: The column bottoms level is run down on a failed LIC-10004 while E-702 is still firing
+            cause: The column bottoms level is run down on a failed LIC-10001 while E-702 is still firing
             consequence: The thermosiphon loses its circulation and the reboiler tubes run dry and foul; restarting against a dry, hot bundle is also how a tube sheet is cracked. The bottoms temperature is read on the downcomer to the reboiler rather than on the shell (D-056), which is the right place to see it.
-            refs: [C-702, E-702, LIC-10004]
+            refs: [C-702, E-702, LIC-10001]
             safeguards: [SG40, SG41]
             actions: []
             status: proposed
@@ -1262,12 +1263,13 @@ nodes:
     by: agent
     design_intent: >-
       Recover the n-butyl acetate overhead from C-701 (20 ASSUMED stages, reboiled by E-701,
-      condensed in E-703, drum V-701 on LIC-10001/LIC-10002, pumps P-701A/B) and send it through
+      condensed in E-703, drum V-701 on LIC-10004 and the bottoms on LIC-10002, pumps
+      P-701A/B) and send it through
       the surge tank T-701 back to the contactors on P-04; bleed 83 kg/h of acetic acid, water,
       potassium acetate and the penicillin residues out of the bottom as the purge, which is what
       keeps the metathesis by-product from building up in the closed loop (D-013, D-056).
-    members: [C-701, E-701, E-703, V-701, P-701A, P-701B, T-701, TIC-10091, TV-10091, LIC-10001,
-              LIC-10002, LV-10001, LV-10002, PI-10007, LI-10006, NRV-10006, NRV-10007]
+    members: [C-701, E-701, E-703, V-701, P-701A, P-701B, T-701, TIC-10091, TV-10091, LIC-10002,
+              LIC-10004, LV-10002, LV-10004, PI-10007, LI-10006, NRV-10006, NRV-10007]
     deviations:
       - id: N18-FN
         guide_word: 'no'
@@ -1517,7 +1519,7 @@ safeguards:
   - {id: SG2, title: "LIC-1007 holds V-101's level and makes the batch up with process water on LV-1007", kind: control, refs: [LIC-1007, LV-1007], status: proposed, by: agent}
   - {id: SG3, title: "Only one raw material source is lined up on the P-103A/B suction manifold at a time", kind: procedural, refs: [P-103A, P-103B], status: proposed, by: agent, notes: "A convention of the design (D-037), not a device: there is nothing on the sheet that prevents two valves being open."}
   - {id: SG4, title: "TIC-1021 holds the holding-tube temperature on the injected steam valve TV-1015", kind: control, refs: [TIC-1021, TV-1015], status: proposed, by: agent}
-  - {id: SG5, title: "FIC-1012 holds the steriliser feed rate on FV-1012", kind: control, refs: [FIC-1012, FV-1012], status: proposed, by: agent}
+  - {id: SG5, title: "FIC-1012 indicates and is meant to hold the steriliser feed rate", kind: other, refs: [FIC-1012, FV-1012], status: proposed, by: agent, notes: "Credit this as an indication only until OI-32 is closed: P-01 draws the controller and the valve FV-1012 but no signal line between them, so the loop has no final element (control/loops.yaml)."}
   - {id: SG6, title: "NRV-1011A/B on the sterile medium pump discharges", kind: check-valve, refs: [NRV-1011A, NRV-1011B], status: proposed, by: agent}
   - {id: SG7, title: "V-102's atmospheric vent 100-VT-1066", kind: mechanical, refs: [V-102], status: proposed, by: agent, notes: "A breather, not a relief device: it protects against filling and emptying, not against a pump's shut-off head."}
   - {id: SG8, title: "Three compressor packages, so the loss of one machine is not the loss of the air", kind: mechanical, refs: [K-201A, K-201B, K-201C], status: proposed, by: agent}
