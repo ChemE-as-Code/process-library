@@ -1,0 +1,95 @@
+# Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
+# cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
+# `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
+# cheme-derived-from: process/simulation.yaml sha256:2f2d7927ec13b7d7a7a8f546d23531cd7a2ebfffea15f5f31b73a9dc5b85e2e2
+# cheme-derived-from: process/flowsheet.yaml sha256:71407f8b256c9046accf3eb58cec77f0ba2369b357271821b6f5b580a3a23d41
+# cheme-derived-from: process/materials.yaml sha256:5532d073336293d89cd6c43da980db6a4c1a72cecd11cf2068c69cf1c216ca3f
+#
+# The header of process/simulation.yaml:
+# The DWSIM model of acetic-anhydride-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-015 in DESIGN.md.
+#
+# COVERAGE: 3 of 16 steps (M103, H101, C201) and 5.63 of 15.52 MW (36 %) of the flowsheet's
+# energy-stream duties (Q2 4543.8 + Q8 685.7 + Q9 398.1 kW of the thirteen streams Q1-Q13, heat
+# and power together). It FILLS NO VALUE: `cheme process simulate --fill` must never be run against
+# this file; no run record (process/simulation-run.json) exists; every simulated figure that
+# differs from the flowsheet is a warning, not a plant value (ADR 0113 table in DESIGN.md D-015).
+# This file is the plant's primary simulation slot, not a labelled cross-check of ADR 0110
+# (`cheme process crosscheck` does not exist in the pinned core).
+#
+# What is simulated: the burner mixer M103, the cracking furnace firebox H101 (complete
+# combustion, conversion reactor, outlet 443 K) and the acid column C201 as a rigorous 60-stage
+# column at the design's reflux ratio 3 and bottoms flow.
+#
+# What is left out, each tried on its own (cheme 1.17.0, DWSIM 9.0.5.0, Peng-Robinson):
+# - M101, E101, M102, V102 (and R101, E102, C401 behind their own refusals): triethyl phosphate,
+#   the cracking catalyst, is in their streams. "compound TEP (CAS 78-40-0) is not in the DWSIM
+#   database; give its DWSIM name under components: ... or let it be registered from its constants
+#   (simulator_compound: user-defined ...)"; with that opt-in: "compound TEP (CAS 78-40-0) is
+#   user-defined but lacks ideal gas cp (neither process/materials.yaml nor chemicals/thermo gives
+#   it)". Not given an invented heat capacity.
+# - R101 (cracking coil): "DWSIM takes a conversion per reaction; this step gives a selectivity
+#   -- give the step conversion: per reaction ... or leave it to cheme process propagate". The
+#   flowsheet states a selectivity (the patent example); changing it is a flowsheet edit.
+# - E102 (condenser train): "E102 (cooler) has more than one energy energy stream (Q3, Q4) --
+#   keep one energy stream per duty" (cooling water and brine).
+# - T301 (absorbers): "T301 (conversion_reactor) has more than one energy energy stream (Q5, Q6)
+#   -- keep one energy stream per duty" (cooling water out, pump power in).
+# - C401 (dilute acid recovery, extraction plus azeotropic dehydration, lumped): "C401 (class
+#   SeparatingByThermalProcess) maps to no unit operation -- give specs.C401.unit"; as a
+#   component_separator it would only repeat the 99 % recovery the flowsheet specifies, and the
+#   entrainer, extraction solvent and the liquid-liquid split are not in the model.
+# - K301 (liquid-ring vent pump): runs, but DWSIM's compressor is adiabatic: outlet 640.8 K, 39.6 kW
+#   against the design's near-isothermal 333 K, 33.3 kW. No check.
+# - SP101 (fresh acid split): runs, but only reproduces its specified split. No check.
+# - M301 (absorber inlet mixer): runs; with C201 simulated its recycle inlet S25 is DWSIM's
+#   infeasible distillate (see C201), so it would only pass that on. Left out.
+# - V301 (absorber top flash): runs alone (vent 369.7 against 303.25 kg/h: the design neglects the
+#   acid and anhydride vapour), but with C201 simulated the solver stops: "C201: Solver reached the
+#   maximum number of iterations without converging." Left out; reported as a scratch diagnostic.
+# - C202 (anhydride column): runs, but its feed S18 (413 K, 110 kPa) sits at the edge of its
+#   bubble point and DWSIM treats it as vapour (reboiler 787 kW against 1598 kW with the feed at
+#   405 K): a feed-phase artefact, not a column prediction. Left out.
+# DHA (the lumped heavy ends, 520-45-6) is not in the DWSIM database either; it is registered as a
+# user-defined compound from ESTIMATED constants (process/materials.yaml, provenance assumed).
+schema: pac/simulation-basis/0.2
+profiles: [pac-process/0.3]
+provenance: assumed
+simulator: dwsim
+
+property_method:
+  model: Peng-Robinson (PR)
+  package: Peng-Robinson (PR)
+  selection:
+    facts:
+      pressure: {value: 1.2, unit: "bar{a}"}
+      is_polar: true
+      is_electrolyte: false
+      has_pseudocomponents: false
+      interaction_parameters_available: false
+      liquid_liquid_expected: false
+      vapor_association_expected: true
+      polymerization_degree: dimer
+    substitution: 'The recorded selection recommends UNIFAC with Hayden-O''Connell vapour fugacity (UNIF-HOC), which the DWSIM route does not run; Peng-Robinson is the only package that registers the user-defined heavy ends and the ketene of the firebox. Known weakness, quantified in scripts/check_open_data.py: a cubic equation of state has no vapour association, so the acetic acid vapour pressure at its normal boiling point is 114.0 kPa against 101.3 kPa measured (Wagner correlation of thermo), and the acid/anhydride relative volatility is 2.1 against 1.9 (+11 %), which makes the column result optimistic (less reflux needed than in reality). The acid column''s finding (reflux 3 below minimum) holds on both bases. Proposed by the agent on 2026-12-16; not reviewed or accepted by an engineer.'
+
+cases:
+  - id: design
+    description: 'Design case: 6250 kg/h acetic anhydride 99.5 wt%, cracking conversion 0.84 and ketene selectivity 0.92 (US 4,455,439 example), D-002, D-005'
+    default: true
+
+exclude: [SP101, M101, E101, R101, M102, E102, V102, M301, T301, V301, K301, C202, C401]
+
+specs:
+  M103: {}
+  H101:
+    outlet_temperature: {value: 443.15, unit: K, source: 'D-010: flue gas to the stack after the convection section'}
+    pressure_drop: {value: 0, unit: kPa, source: 'neglected; the burner inlet S33 is 103 kPa(a) in DWSIM against the flowsheet''s 101.3 (air supply S31, 103 kPa(a))'}
+  C201:
+    stages: 60  # ASSUMED: the design has no stage count; 30, 60 and 100 stages give the same result at reflux 3 (D-015)
+    feed_stage: 30
+    condenser: total
+    condenser_pressure: {value: 101.3, unit: "kPa{a}", source: 'D-008: atmospheric acid column'}
+    reboiler_pressure: {value: 110, unit: "kPa{a}", source: 'S18 at 110 kPa(a), D-008'}
+    reflux_ratio: {value: 3, unit: "1"}  # D-008: reflux ratio 3, the design's value; the check is what that gives
+    reboiler_spec:
+      flow: {value: 6301.95, unit: kg/h, source: 'S18 of the flowsheet (scripts/ac2o_balance.py, D-008)'}
