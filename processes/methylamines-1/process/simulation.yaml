@@ -11,16 +11,19 @@
 #   mixer takes the lowest inlet pressure, at which the ammonia would flash. S3 stays a boundary
 #   stream with the balance's values. As a result the NH3/TMA recycle is NOT closed in the model:
 #   C101's distillate is compared with the S10 the balance put into S3.
-# - R101 (converter): DWSIM's equilibrium reactor did not solve with this package (it reported
-#   negative mole fractions), and the equilibrium is the ideal-gas one the balance script already
-#   reproduces to six digits (D-005). S7 stays a boundary stream (713.15 K, the balance's
-#   composition), so E102's hot outlet and E103 are compared, but not the converter's adiabatic
-#   energy balance.
-# - C102 (TMA extractive distillation with water): two inlets (feed and extraction water) that a
-#   shortcut column does not take, and a shortcut (constant relative volatility between two keys)
-#   is not a model of an extractive column whose whole point is that water changes the relative
-#   volatilities. S11 leaves the simulation as a boundary and S13 returns as one; S12, S22 and the
-#   C102 reboiler and condenser duties are not simulated.
+# - R101 (converter): DWSIM's equilibrium reactor did not solve with this package (the run
+#   reports `R101: TP Flash: One or more flash specification values are invalid`), and the
+#   equilibrium is the ideal-gas one the balance script already reproduces to six digits (D-005).
+#   S7 stays a boundary stream (713.15 K, the balance's composition), so E102's hot outlet and E103
+#   are compared, but not the converter's adiabatic energy balance. (With R101 in the model cheme
+#   would also tear a recycle at S7, which this model does not have.)
+# - C102 (TMA extractive distillation with water): a shortcut column takes one feed and is not a
+#   model of an extractive column, but cheme does have a rigorous `distillation_column` (stages,
+#   feed_stages by inlet port, side_draws; processes/asu-1 runs one with three feeds) that could
+#   take C102's two feeds. It was not run: its stage count and feed stages are open inputs (O-3),
+#   and Peng-Robinson with kij = 0 on every amine-water pair cannot represent the extractive effect
+#   of water at all (D-016). S11 leaves the simulation as a boundary and S13 returns as one; S12,
+#   S22 and the C102 reboiler and condenser duties are not simulated.
 # The recycles S17 and S20 therefore follow from the balance's S13 through C103-C105 and do not
 # feed back; the TMA recycle is the only loop, cut at S3.
 schema: cheme/simulation/v1
@@ -105,9 +108,9 @@ specs:
     unit: shortcut_column
     light_key: MMA
     heavy_key: DMA
-    light_key_in_bottoms: 0.0001      # ASSUMED, D-015: the balance has none
-    heavy_key_in_distillate: 0.0001   # ASSUMED, D-015: the balance has none
-    reflux_ratio: 4.0   # ASSUMED, D-008: design reflux ratio of C-104
+    light_key_in_bottoms: 0.0001      # ASSUMED, D-015: the balance has none; at 1e-3 the reboiler moves from 4,839 to 4,172 kW (D-017)
+    heavy_key_in_distillate: 0.0001   # ASSUMED, D-015: the balance has none; the results of this column are conditional on it
+    reflux_ratio: 4.0  # ASSUMED, D-008: design reflux ratio of C-104
     condenser: total
     condenser_pressure: {value: 600, provenance: assumed, source: "D-008: flowsheet S15"}
     reboiler_pressure: {value: 650, provenance: assumed, source: "D-008: flowsheet S18"}
