@@ -1,0 +1,388 @@
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema process-materials`).
+# molar_mass in kg/kmol from the formulas with the standard atomic weights (C 12.011, H 1.008,
+# N 14.007). The boiling point of cyclohexylamine is from Ullmann's (Sec. 5, p. 20); no other
+# property is recorded except the user-defined constants of the two amines DWSIM lacks (D-011).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: ANI, name: Aniline, formula: C6H7N, cas: 62-53-3, molar_mass: 93.129}
+  - id: CHA
+    name: Cyclohexylamine
+    formula: C6H13N
+    cas: 108-91-8
+    molar_mass: 99.177
+    normal_boiling_point: 407.65
+    simulator_compound: user-defined
+    vapour_pressure:
+      a: 5.03831
+      b: 2045.59
+      c: 0.0
+      form: log10
+      pressure_unit: bar
+      temperature_unit: K
+      temperature_range: [304, 520]
+      provenance: assumed
+      source: "two-constant fit log10 P/bar = a - b/T (maximum deviation 4.8 % in P) to the Landolt-Boernstein Antoine set of thermo 0.6.1 (304-408 K, 1.02 bar at 406.75 K) and, above 408 K, to the Ambrose-Walton estimate scaled to match it at 408 K (Tc 626.8 K, Pc 3.9 MPa, omega 0.36 of chemicals); refitted because DWSIM's bubble point of the shortcut column returned a nonsense temperature on the Antoine form (D-011); ASSUMED fit, not data"
+  - id: DCHA
+    name: Dicyclohexylamine
+    formula: C12H23N
+    cas: 101-83-7
+    molar_mass: 181.322
+    simulator_compound: user-defined
+    normal_boiling_point: 524.15
+    vapour_pressure:
+      a: 5.22522
+      b: 2759.61
+      c: 0.0
+      form: log10
+      pressure_unit: bar
+      temperature_unit: K
+      temperature_range: [430, 600]
+      provenance: assumed
+      source: "two-constant fit log10 P/bar = a - b/T (maximum deviation 5.7 % in P) to the Ambrose-Walton estimate of thermo from the critical constants of chemicals (Tc 737 K, Pc 2.52 MPa, omega 0.513, YAWS); no measured vapour pressure of dicyclohexylamine was found in the open sets of chemicals or thermo, so this is an ESTIMATE, ASSUMED (DESIGN.md D-011); the normal boiling point 524.15 K is the value of chemicals (the estimate gives 1.0 bar at 526 K)"
+  - {id: H2, name: Hydrogen, formula: H2, cas: 1333-74-0, molar_mass: 2.016}
+  - {id: NH3, name: Ammonia, formula: NH3, cas: 7664-41-7, molar_mass: 17.031}
+templates:
+  - {id: process, title: Aniline hydrogenation streams, components: [ANI, CHA, DCHA, H2, NH3]}
+property_method:
+  adapter: thermo
+  status: configured
+  package: syngas-pr-vapor
+  phase_models:
+    phase: Peng-Robinson flash; vapour only (a single-phase state on the only EOS root above the pseudo-critical
+      temperature counts as vapour)
+    vapor_density: Peng-Robinson
+    enthalpy: Peng-Robinson departure + ideal-gas heat capacities; ideal gas 298.15 K, 101.325 kPa = 0
+  eos: Peng-Robinson (thermo PRMIX)
+  binary_interaction: ChemSep PR kij (thermo IPDB 'ChemSep PR')
+  application_range:
+    temperature:
+    - 250.0
+    - 1000.0
+    pressure:
+    - 100.0
+    - 30000.0
+    phases:
+    - vapor
+    components:
+    - 124-38-9
+    - 1333-74-0
+    - 630-08-0
+    - 74-82-8
+    - 7440-37-1
+    - 7664-41-7
+    - 7727-37-9
+    component_regions:
+      1333-74-0:
+      - temperature:
+        - 250.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 5000.0
+      - temperature:
+        - 350.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 10000.0
+      - temperature:
+        - 450.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 15000.0
+      - temperature:
+        - 500.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 20000.0
+      - temperature:
+        - 600.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 30000.0
+      7727-37-9:
+      - temperature:
+        - 250.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 5000.0
+      - temperature:
+        - 300.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 10000.0
+      - temperature:
+        - 400.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 15000.0
+      - temperature:
+        - 500.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 20000.0
+      - temperature:
+        - 725.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 25000.0
+      7440-37-1:
+      - temperature:
+        - 250.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 5000.0
+      - temperature:
+        - 300.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 10000.0
+      - temperature:
+        - 400.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 15000.0
+      - temperature:
+        - 450.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 20000.0
+      - temperature:
+        - 550.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 25000.0
+      - temperature:
+        - 700.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 30000.0
+      74-82-8:
+      - temperature:
+        - 250.0
+        - 625.0
+        pressure:
+        - 100.0
+        - 2000.0
+      - temperature:
+        - 300.0
+        - 625.0
+        pressure:
+        - 100.0
+        - 3000.0
+      - temperature:
+        - 350.0
+        - 625.0
+        pressure:
+        - 100.0
+        - 5000.0
+      - temperature:
+        - 400.0
+        - 625.0
+        pressure:
+        - 100.0
+        - 10000.0
+      - temperature:
+        - 450.0
+        - 625.0
+        pressure:
+        - 100.0
+        - 15000.0
+      - temperature:
+        - 500.0
+        - 625.0
+        pressure:
+        - 100.0
+        - 20000.0
+      - temperature:
+        - 625.0
+        - 673.1
+        pressure:
+        - 100.0
+        - 20000.0
+        max_mole_fraction: 0.2026
+      630-08-0:
+      - temperature:
+        - 250.0
+        - 500.0
+        pressure:
+        - 100.0
+        - 5000.0
+      - temperature:
+        - 300.0
+        - 500.0
+        pressure:
+        - 100.0
+        - 10000.0
+      - temperature:
+        - 350.0
+        - 500.0
+        pressure:
+        - 100.0
+        - 15000.0
+      - temperature:
+        - 450.0
+        - 500.0
+        pressure:
+        - 100.0
+        - 20000.0
+      124-38-9:
+      - temperature:
+        - 250.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 1000.0
+      - temperature:
+        - 300.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 3000.0
+      - temperature:
+        - 350.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 5000.0
+      - temperature:
+        - 400.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 10000.0
+      - temperature:
+        - 450.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 20000.0
+      - temperature:
+        - 700.0
+        - 1000.0
+        pressure:
+        - 100.0
+        - 30000.0
+      7664-41-7:
+      - temperature:
+        - 350.0
+        - 725.0
+        pressure:
+        - 100.0
+        - 1000.0
+      - temperature:
+        - 400.0
+        - 725.0
+        pressure:
+        - 100.0
+        - 3000.0
+      - temperature:
+        - 450.0
+        - 725.0
+        pressure:
+        - 100.0
+        - 10000.0
+      - temperature:
+        - 500.0
+        - 725.0
+        pressure:
+        - 100.0
+        - 15000.0
+      - temperature:
+        - 600.0
+        - 725.0
+        pressure:
+        - 100.0
+        - 20000.0
+      - temperature:
+        - 320.0
+        - 725.0
+        pressure:
+        - 100.0
+        - 5000.0
+        max_mole_fraction: 0.25
+      - temperature:
+        - 375.0
+        - 725.0
+        pressure:
+        - 100.0
+        - 10000.0
+        max_mole_fraction: 0.25
+      - temperature:
+        - 450.0
+        - 725.0
+        pressure:
+        - 100.0
+        - 15000.0
+        max_mole_fraction: 0.25
+      - temperature:
+        - 500.0
+        - 725.0
+        pressure:
+        - 100.0
+        - 20000.0
+        max_mole_fraction: 0.25
+    pairs:
+    - 124-38-9&1333-74-0
+    - 124-38-9&630-08-0
+    - 124-38-9&74-82-8
+    - 124-38-9&7440-37-1
+    - 124-38-9&7727-37-9
+    - 1333-74-0&630-08-0
+    - 1333-74-0&74-82-8
+    - 1333-74-0&7440-37-1
+    - 1333-74-0&7664-41-7
+    - 1333-74-0&7727-37-9
+    - 630-08-0&74-82-8
+    - 630-08-0&7440-37-1
+    - 630-08-0&7727-37-9
+    - 74-82-8&7440-37-1
+    - 74-82-8&7664-41-7
+    - 74-82-8&7727-37-9
+    - 7440-37-1&7664-41-7
+    - 7440-37-1&7727-37-9
+    - 7664-41-7&7727-37-9
+    pair_limits:
+      1333-74-0&7664-41-7:
+        7664-41-7: 0.25
+      74-82-8&7664-41-7:
+        7664-41-7: 0.25
+        74-82-8: 0.2
+      7440-37-1&7664-41-7:
+        7664-41-7: 0.25
+        7440-37-1: 0.1
+      7664-41-7&7727-37-9:
+        7664-41-7: 0.25
+  versions:
+    thermo: 0.6.1
+    chemicals: 1.5.2
+  benchmark:
+    test: tests/test_property_packages.py
+    reference: 'CoolProp 8.0.0 (HEOS) reference equations of state, evaluated by the test: CoolProp keys
+      Leachman-JPCRD-2009 (H2), Span-JPCRD-2000 (N2), Tegeler-JPCRD-1999 (Ar), Setzmann-JPCRD-1991 (CH4),
+      Lemmon-JCED-2006 (CO), Span-JPCRD-1996 (CO2), Gao-JPCRD-2020 (NH3); mixtures with the GERG-2008
+      (Kunz-JCED-2012) and Gernert-Thesis-2013 departure functions, and for ammonia with H2, N2, Ar and
+      CH4 the Neumann et al. (Fluid Phase Equilib. 511, 112496, 2020) models with the parameters of EOS-CG-2021
+      (Neumann et al., Int. J. Thermophys. 44, 178, 2023, Tables 4 and 5). Measured: Date (Rev. Phys.
+      Chem. Jpn. 43, 63, 1973) N2-NH3 and Ar-NH3 compressibility factors at 323.15 K; Cheng et al. (J.
+      Chem. Eng. Data 64, 1693, 2019) H2-CO2-CH4 densities at 673.1 K. Values in tests/data/syngas_references.yaml'
+    tolerances:
+      density_rel_pure: 0.02
+      density_rel: 0.03
+      enthalpy_difference_abs_kJ_per_kmol: 300.0
+      measured_density_rel: 0.03

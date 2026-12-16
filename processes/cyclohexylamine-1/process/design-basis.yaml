@@ -1,0 +1,41 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Cyclohexylamine by liquid-phase hydrogenation of aniline, candidate issue
+# ChemE-as-Code/process-library#1438. Values marked ASSUMED are choices of this concept;
+# every decision is in DESIGN.md.
+schema: cheme/design_basis/v1
+capacity:
+  basis: Cyclohexylamine, 99.9 wt% in the model (the article gives above 99.5 %), to storage
+  product_t_per_a: 20000            # ASSUMED (D-002): about one fifth of the 100 kt/a world market the article names
+  product_kg_per_h: 2500            # = 20 000 t/a / 8000 h/a
+  operating_hours_per_year: 8000    # ASSUMED (D-002)
+feeds:
+  - name: Aniline (boundary feed)
+    source_of_values: ASSUMED (D-003)
+    composition: taken as pure aniline
+    origin: "outside the boundary (aniline-1 of this library makes aniline)"
+    conditions: {pressure_kPa_a: 300, temperature_K: 303.15}
+    flow: set by the product rate through the balance (D-004); stream S1 of process/flowsheet.yaml
+  - name: Hydrogen (boundary feed)
+    composition: taken as pure hydrogen (ASSUMED, D-003)
+    conditions: {pressure_kPa_a: 3000, temperature_K: 303.15}
+products:
+  - name: Cyclohexylamine
+    purity: "99.9 wt% in the model (ammonia 0.1 wt%, aniline traces); the article states a commercial purity above 99.5 % with ammonia and water as contaminants (Sec. 5, p. 21); no water enters this process"
+    delivery: {pressure_kPa_a: 110, temperature_K: 313.15, battery_limit: storage (iron tanks, nitrogen blanket, as the article advises)}
+  - name: Dicyclohexylamine (by-product)
+    use: sold or burned outside the boundary (D-008)
+  - name: Purge gas (hydrogen and ammonia)
+    use: fuel gas or ammonia recovery outside the boundary (D-006)
+utilities:
+  - {name: HP steam, pressure_kPa_a: 4000, saturation_K: 523.5, use: reactor feed preheater, note: ASSUMED level (D-010)}
+  - {name: MP steam, pressure_kPa_a: 1500, saturation_K: 471.4, use: distillation reboilers, note: ASSUMED level (D-010)}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-010)}
+  - {name: Electric power, use: feed pump and gas compressors, note: ASSUMED electric drives (D-010)}
+site:
+  location: ASSUMED generic site, not chosen
+assumptions:
+  - "Reactor at 6 MPa and 230 C over a Raney-cobalt catalyst treated with CaO and Na2CO3: the article's example, with a cyclohexylamine yield above 96 % (D-004). Pressure read as absolute (the article does not say)."
+  - "Per-pass aniline conversion 0.98 and selectivity 0.965 mol cyclohexylamine per mol aniline converted are ASSUMED; the overall yield of 0.965 is set to meet the article's >96 % (D-004)."
+  - "Hydrogen to aniline 6 mol/mol at the reactor inlet (2 x stoichiometric), purge of 10 % of the separator gas, 95 % of the ammonia formed in the gas (D-005, D-006): all ASSUMED."
+  - "Column splits ASSUMED (D-007): cyclohexylamine column overhead takes 99.9 % of the amine, all ammonia and 0.1 % of the aniline; the aniline column recycles 99.5 % of the aniline."
+  - "All temperatures other than the reactor's, all column pressures and every duty are ASSUMED or left open; no VLE of these mixtures is in the article (O-02, O-05)."

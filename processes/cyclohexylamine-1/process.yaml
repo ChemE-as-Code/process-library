@@ -1,0 +1,67 @@
+# Process Atlas manifest of cyclohexylamine-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1).
+schema: cheme-as-code/process/v1
+id: cyclohexylamine-1
+title: Cyclohexylamine by aniline hydrogenation (20 kt/a, concept)
+summary: >-
+  Aniline hydrogenated with recycled hydrogen over a cobalt catalyst at 6 MPa and 230 C, the
+  gas separated and recycled with a purge, the liquid distilled to cyclohexylamine, an aniline
+  recycle and dicyclohexylamine. Concept from one encyclopedia article, mostly assumed values.
+description: |
+  Liquid aniline and hydrogen (fresh and recycled) enter a fixed-bed hydrogenation reactor at
+  230 C and 6 MPa. The effluent is cooled, the gas (mostly hydrogen) is split from the liquid and
+  recycled with a purge, and the liquid is let down to near-atmospheric pressure, flashed (the
+  dissolved hydrogen and ammonia leave as flash gas) and sent to two shortcut columns: the first
+  takes cyclohexylamine (with a little ammonia) overhead, the second recycles unconverted aniline
+  and takes dicyclohexylamine as bottoms.
+
+  Route, conditions and the product purity are from the article; conversion, selectivity, key
+  splits, reflux ratios and capacity are ASSUMED (DESIGN.md lists them). The flowsheet is
+  simulated in DWSIM (Peng-Robinson, the amines as user-defined compounds, D-011), and the stream
+  values, duties and energy balance are DWSIM results, not validated. Unreviewed.
+families: [nitrogen-organics]
+keywords: [cyclohexylamine, aniline hydrogenation, dicyclohexylamine, cobalt catalyst, amines]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, compression, heat-exchange]
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass and component balances on every block and step (cheme
+    validate, cheme process streams) and a converged DWSIM simulation (Peng-Robinson, one
+    package for the whole flowsheet; cyclohexylamine and dicyclohexylamine are user-defined
+    compounds with estimated vapour pressures). Conversion, selectivity, column key splits and
+    reflux ratios, pressures, temperatures and capacity are ASSUMED; stream values and duties are
+    DWSIM results without validation. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: aniline, role: feedstock, inventory_key: "feed:ANI", note: "feed:ANI: aniline, 0.972 kg/kg product (e.g. from aniline-1)"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2", note: "feed:H2: make-up hydrogen, 0.070 kg/kg product"}
+  outputs:
+    - {chemical: cyclohexylamine, role: main-product, inventory_key: "product:CHA", note: "Cyclohexylamine to storage, 2500 kg/h, 99.8 wt% with about 0.2 wt% ammonia (DWSIM)"}
+    - {chemical: dicyclohexylamine, role: by-product, inventory_key: "product:DCHA", note: "Dicyclohexylamine by-product, about 83 kg/h"}
+    - {chemical: hydrogen, role: waste, inventory_key: "product:PURGE", note: "Purge gas of the hydrogen loop (hydrogen with 0.5 mol% ammonia and a little amine vapour), about 16 kg/h,"}
+    - {chemical: ammonia, role: waste, inventory_key: "product:FG", note: "Flash gas FG of the let-down drum (hydrogen, ammonia, amine vapour), about 6 kg/h; to fuel gas or ammonia recovery"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "Feed pump and gas compressors"}
+    - {chemical: steam, role: utility, note: "HP steam (feed preheater) and MP steam (reboilers)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "25/35 C (ASSUMED)"}
+basis:
+  capacity: "20 kt/a cyclohexylamine (ASSUMED)"
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+  - {title: "Ullmann's Encyclopedia of Industrial Chemistry, Amines, Aliphatic, Sec. 5 Cycloalkylamines (Cyclohexylamine), pp. 20-21; Sec. 3.1 (alcohol amination) for context", doi: 10.1002/14356007.a02_001.pub3}
+  - {title: "ChemE-as-Code/process-library#1438 (candidate issue: Cyclohexylamine, source the production route and process boundary)", url: "https://github.com/ChemE-as-Code/process-library/issues/1438"}
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/cyclohexylamine-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
