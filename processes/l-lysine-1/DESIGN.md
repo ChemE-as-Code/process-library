@@ -77,7 +77,7 @@ of water is evaporated and 10.7 t/h dried off; a multi-effect or recompression e
 be chosen at the next stage.
 
 ## D-008 Gas side
-Air of dry-air composition, off-gas with 17 mol% O2 (ASSUMED, about 20 % of the oxygen used),
+Air of dry-air composition, off-gas with 17 mol% O2 (ASSUMED; about 17 % of the oxygen fed is consumed, 83 % leaves in the off-gas),
 all N2, O2 and CO2 in the gas, no dissolved CO2 and no water vapour in the off-gas (ASSUMED;
 real off-gas is saturated, which adds some tonnes per hour of water and a heat loss). Air
 compression and sterile filtration are not modelled.
@@ -102,7 +102,7 @@ fermenter heat estimate from the oxygen uptake (`cheme process fermenter`), whic
 next stage with the energy balance (D-009).
 
 ## ASSUMED values (summary)
-Capacity and hours; unit of the 55 % yield; glucose fully used; broth density; syrup 60 wt%;
+Capacity and hours; the 0.55 g/g yield taken from a laboratory result as a plant design basis (D-003); glucose fully used; broth density; syrup 60 wt%;
 net equations and the cell mass split; 1 % NH3 excess; 0.1 % acid excess; complete conversion
 to the sulfate; medium salts lump (to 55 wt% lysine); 3 wt% moisture; 50 wt% water after the
 evaporator; 17 mol% O2 in the off-gas; no CO2 dissolved and no water vapour in the off-gas;

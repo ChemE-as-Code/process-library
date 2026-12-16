@@ -140,10 +140,10 @@ streams:
     template: hydrate
     state:
       design:
-        flow: {value: 3594.335, basis: mass, provenance: assumed, source: "D-002, D-004 (hydroxide rate from the product rate through the assumed conversions), D-006 (stoichiometric balance of the dehydration, rehydration and reactivation steps from the assumed conversions, run outside the folder)"}
+        flow: {value: 3594.310, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
         temperature: {value: 298.15, provenance: assumed, source: "D-007"}
         pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
-        composition: {basis: mass_fraction, values: {ALOH3: 0.9993, NA2O: 0.0007}, provenance: given, source: "Ullmann's Encyclopedia of Industrial Chemistry, Aluminum Oxide, DOI 10.1002/14356007.a01_557.pub2, Sec. 6.2.1, p. 51 (soda below 0.07 percent for some grades); rest taken as Al(OH)3, D-004"}
+        composition: {basis: mass_fraction, values: {ALOH3: 0.9993, NA2O: 0.0007}, provenance: assumed, source: "ASSUMED: the article gives only an upper limit for soda (below 0.07 percent for some grades, Ullmann Aluminum Oxide, DOI 10.1002/14356007.a01_557.pub2, Sec. 6.2.1, p. 51); the limit is used as the value, the rest taken as Al(OH)3 (D-003)"}
   - id: S2
     title: "Flash calciner outlet (partly dehydrated solid and steam)"
     from: FC.out
@@ -153,8 +153,8 @@ streams:
       design:
         temperature: {value: 650.0, provenance: assumed, source: "D-007"}
         pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
-        flow: {value: 3594.34, provenance: calculated, source: 'cheme process propagate: reactor FC from S1', fingerprint: fee419335579c682}
-        composition: {basis: mole_fraction, values: {ALOH3: 0.111057, NA2O: 0.000489541, AL2O3: 0.222113, H2O: 0.66634}, provenance: calculated, source: 'cheme process propagate: reactor FC from S1', fingerprint: d512a0bfa578cadf}
+        flow: {value: 3594.31, provenance: calculated, source: 'cheme process propagate: reactor FC from S1', fingerprint: 1d350c4e01e3ee2f}
+        composition: {basis: mole_fraction, values: {ALOH3: 0.111057, NA2O: 0.000489541, AL2O3: 0.222113, H2O: 0.66634}, provenance: calculated, source: 'cheme process propagate: reactor FC from S1', fingerprint: b96cd726778a0067}
   - id: S3
     title: "Partly dehydrated alumina powder (rho-alumina) from the cyclone"
     from: CY.solid
@@ -162,10 +162,10 @@ streams:
     template: solids
     state:
       design:
-        flow: {value: 2598.862, basis: mass, provenance: assumed, source: "D-006 (stoichiometric balance of the dehydration, rehydration and reactivation steps from the assumed conversions, run outside the folder)"}
+        flow: {value: 2598.845, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
         temperature: {value: 650.0, provenance: assumed, source: "D-007"}
         pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
-        composition: {basis: mass_fraction, values: {ALOH3: 0.276414669, AL2O3: 0.722617202, NA2O: 0.000968129}, provenance: assumed, source: "D-004, D-005, D-006"}
+        composition: {basis: mass_fraction, values: {ALOH3: 0.276414669, AL2O3: 0.722617202, NA2O: 0.000968129}, provenance: assumed, source: "scripts/alumina_balance.py (D-006): from the assumed conversions of D-004"}
   - id: S4
     title: "Flash calciner steam to the vent (cyclone gas)"
     from: CY.gas
@@ -173,11 +173,11 @@ streams:
     template: steam
     state:
       design:
-        flow: {value: 995.435, basis: mass, provenance: assumed, source: "D-006 (stoichiometric balance of the dehydration, rehydration and reactivation steps from the assumed conversions, run outside the folder)"}
+        flow: {value: 995.428, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
         temperature: {value: 650.0, provenance: assumed, source: "D-007"}
         pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-004, D-005, D-006"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "scripts/alumina_balance.py (D-006): from the assumed conversions of D-004"}
   - id: S5
     title: "Powder after the air cooler"
     from: COOL.out
@@ -185,10 +185,10 @@ streams:
     template: solids
     state:
       design:
-        flow: {value: 2598.862, basis: mass, provenance: assumed, source: "D-006 (stoichiometric balance of the dehydration, rehydration and reactivation steps from the assumed conversions, run outside the folder)"}
+        flow: {value: 2598.845, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
         temperature: {value: 330.0, provenance: assumed, source: "D-007"}
         pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
-        composition: {basis: mass_fraction, values: {ALOH3: 0.276414669, AL2O3: 0.722617202, NA2O: 0.000968129}, provenance: assumed, source: "D-004, D-005, D-006"}
+        composition: {basis: mass_fraction, values: {ALOH3: 0.276414669, AL2O3: 0.722617202, NA2O: 0.000968129}, provenance: assumed, source: "scripts/alumina_balance.py (D-006): from the assumed conversions of D-004"}
   - id: S6
     title: "Ground powder to the pan agglomerator"
     from: MILL.out
@@ -196,10 +196,10 @@ streams:
     template: solids
     state:
       design:
-        flow: {value: 2598.862, basis: mass, provenance: assumed, source: "D-006 (stoichiometric balance of the dehydration, rehydration and reactivation steps from the assumed conversions, run outside the folder)"}
+        flow: {value: 2598.845, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
         temperature: {value: 330.0, provenance: assumed, source: "D-007"}
         pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
-        composition: {basis: mass_fraction, values: {ALOH3: 0.276414669, AL2O3: 0.722617202, NA2O: 0.000968129}, provenance: assumed, source: "D-004, D-005, D-006"}
+        composition: {basis: mass_fraction, values: {ALOH3: 0.276414669, AL2O3: 0.722617202, NA2O: 0.000968129}, provenance: assumed, source: "scripts/alumina_balance.py (D-006): from the assumed conversions of D-004"}
   - id: S7
     title: "Binder and rehydration water"
     from: WATER.out
@@ -207,11 +207,11 @@ streams:
     template: steam
     state:
       design:
-        flow: {value: 909.602, basis: mass, provenance: assumed, source: "D-005 (0.35 kg water per kg powder, ASSUMED)"}
+        flow: {value: 909.596, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
         temperature: {value: 298.15, provenance: assumed, source: "D-007"}
         pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-004, D-005, D-006"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "scripts/alumina_balance.py (D-006): from the assumed conversions of D-004"}
   - id: S8
     title: "Wet agglomerated balls"
     from: AGG.out
@@ -221,8 +221,8 @@ streams:
       design:
         temperature: {value: 330.0, provenance: assumed, source: "D-007"}
         pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
-        flow: {value: 3508.46, provenance: calculated, source: 'cheme process propagate: mixer AGG from S6 S7', fingerprint: 20f381b6185792b0}
-        composition: {basis: mole_fraction, values: {ALOH3: 0.117827, AL2O3: 0.235653, NA2O: 0.000519383, H2O: 0.646001}, provenance: calculated, source: 'cheme process propagate: mixer AGG from S6 S7', fingerprint: cfed2fe4b8c088d0}
+        flow: {value: 3508.44, provenance: calculated, source: 'cheme process propagate: mixer AGG from S6 S7', fingerprint: f7a31f17f89e74f7}
+        composition: {basis: mole_fraction, values: {ALOH3: 0.117827, AL2O3: 0.235653, NA2O: 0.000519383, H2O: 0.646001}, provenance: calculated, source: 'cheme process propagate: mixer AGG from S6 S7', fingerprint: 297b4b16deaf0389}
   - id: S9
     title: "Cured balls (rehydrated to bayerite, hardened)"
     from: CURE.out
@@ -232,8 +232,8 @@ streams:
       design:
         temperature: {value: 330.0, provenance: assumed, source: "D-007"}
         pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
-        flow: {value: 3508.46, provenance: calculated, source: 'cheme process propagate: reactor CURE from S8', fingerprint: 45c0b70de4d365a4}
-        composition: {basis: mole_fraction, values: {ALOH3: 0.558563, AL2O3: 0.131426, NA2O: 0.000724165, H2O: 0.309287}, provenance: calculated, source: 'cheme process propagate: reactor CURE from S8', fingerprint: 0244a8145c46961e}
+        flow: {value: 3508.44, provenance: calculated, source: 'cheme process propagate: reactor CURE from S8', fingerprint: d4155f433bb78652}
+        composition: {basis: mole_fraction, values: {ALOH3: 0.558563, AL2O3: 0.131426, NA2O: 0.000724165, H2O: 0.309287}, provenance: calculated, source: 'cheme process propagate: reactor CURE from S8', fingerprint: d4f8a3c87282384d}
   - id: S10
     title: "Cured balls after drying"
     from: DRY.solid
@@ -241,10 +241,10 @@ streams:
     template: solids
     state:
       design:
-        flow: {value: 3196.146, basis: mass, provenance: assumed, source: "D-006 (stoichiometric balance of the dehydration, rehydration and reactivation steps from the assumed conversions, run outside the folder)"}
+        flow: {value: 3196.124, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
         temperature: {value: 400.0, provenance: assumed, source: "D-007"}
         pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
-        composition: {basis: mass_fraction, values: {ALOH3: 0.764181866, AL2O3: 0.235030925, NA2O: 0.000787209}, provenance: assumed, source: "D-004, D-005, D-006"}
+        composition: {basis: mass_fraction, values: {ALOH3: 0.764181866, AL2O3: 0.235030925, NA2O: 0.000787209}, provenance: assumed, source: "scripts/alumina_balance.py (D-006): from the assumed conversions of D-004"}
   - id: S11
     title: "Dryer vapour to the vent"
     from: DRY.vap
@@ -252,11 +252,11 @@ streams:
     template: steam
     state:
       design:
-        flow: {value: 312.341, basis: mass, provenance: assumed, source: "D-006 (stoichiometric balance of the dehydration, rehydration and reactivation steps from the assumed conversions, run outside the folder)"}
+        flow: {value: 312.339, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
         temperature: {value: 400.0, provenance: assumed, source: "D-007"}
         pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-004, D-005, D-006"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "scripts/alumina_balance.py (D-006): from the assumed conversions of D-004"}
   - id: S12
     title: "Activator outlet (activated balls and steam)"
     from: ACT.out
@@ -266,8 +266,8 @@ streams:
       design:
         temperature: {value: 725.0, provenance: assumed, source: "D-007"}
         pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
-        flow: {value: 3196.15, provenance: calculated, source: 'cheme process propagate: reactor ACT from S10', fingerprint: 0875a16e495e50af}
-        composition: {basis: mole_fraction, values: {ALOH3: 0.0860976, AL2O3: 0.314013, NA2O: 0.000629576, H2O: 0.59926}, provenance: calculated, source: 'cheme process propagate: reactor ACT from S10', fingerprint: 4689cd5616f9f198}
+        flow: {value: 3196.12, provenance: calculated, source: 'cheme process propagate: reactor ACT from S10', fingerprint: 76999e2c31e061b1}
+        composition: {basis: mole_fraction, values: {ALOH3: 0.0860976, AL2O3: 0.314013, NA2O: 0.000629576, H2O: 0.59926}, provenance: calculated, source: 'cheme process propagate: reactor ACT from S10', fingerprint: ec7b2069d9283547}
   - id: S13
     title: "Activated alumina balls (loss on ignition 6 wt%)"
     from: CY2.solid
@@ -275,10 +275,10 @@ streams:
     template: solids
     state:
       design:
-        flow: {value: 2500.0, basis: mass, provenance: assumed, source: "D-006 (stoichiometric balance of the dehydration, rehydration and reactivation steps from the assumed conversions, run outside the folder)"}
+        flow: {value: 2500.000, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
         temperature: {value: 725.0, provenance: assumed, source: "D-007"}
         pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
-        composition: {basis: mass_fraction, values: {ALOH3: 0.173197891, AL2O3: 0.825795695, NA2O: 0.001006414}, provenance: assumed, source: "D-004, D-005, D-006"}
+        composition: {basis: mass_fraction, values: {ALOH3: 0.173216422, AL2O3: 0.825777171, NA2O: 0.001006407}, provenance: assumed, source: "scripts/alumina_balance.py (D-006): from the assumed conversions of D-004"}
   - id: S14
     title: "Activator steam to the vent"
     from: CY2.gas
@@ -286,11 +286,11 @@ streams:
     template: steam
     state:
       design:
-        flow: {value: 696.12, basis: mass, provenance: assumed, source: "D-006 (stoichiometric balance of the dehydration, rehydration and reactivation steps from the assumed conversions, run outside the folder)"}
+        flow: {value: 696.098, basis: mass, provenance: assumed, source: "scripts/alumina_balance.py (D-006): material balance back-solved from the product rate through the assumed conversions of D-004, D-005"}
         temperature: {value: 725.0, provenance: assumed, source: "D-007"}
         pressure: {value: 101.325, provenance: assumed, source: "D-007 (atmospheric)"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
-        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-004, D-005, D-006"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "scripts/alumina_balance.py (D-006): from the assumed conversions of D-004"}
   - {id: Q1, title: "Flash calciner heat (hot gas, fired heat absorbed by the solids)", kind: energy, from: FUEL.f1, to: FC.heat, state: {design: {duty: {value: 1415.0, provenance: assumed, source: "D-008"}}}}
   - {id: Q2, title: "Powder cooler duty to air", kind: energy, from: COOL.heat, to: AIRC.in, state: {design: {duty: {value: 254.0, provenance: assumed, source: "D-008"}}}}
   - {id: Q3, title: "Mill power", kind: energy, from: POWER.m, to: MILL.power, state: {design: {duty: {value: 40.0, provenance: assumed, source: "D-008 (15 kWh/t of powder, ASSUMED)"}}}}
