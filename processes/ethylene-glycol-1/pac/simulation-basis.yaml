@@ -1,14 +1,14 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:86d9b71c49cea38942b509d07b1ee6ed04a95dff6f3a47776f63b2c8b3c1304f
-# cheme-derived-from: process/flowsheet.yaml sha256:68e8aeaf6ef6c172e6e62e8d721275541d18cc906e69d195641acf46f401b72a
-# cheme-derived-from: process/materials.yaml sha256:6a40eb7f65a7dc643a26d9bd8bb663d2e7b2a3fdc99d5abc109bb58c60f12f3c
+# cheme-derived-from: process/simulation.yaml sha256:05f4a87ff2f196ac860ff4f08b33b21718f4e4f1797ab1e84f3a43dec226b759
+# cheme-derived-from: process/flowsheet.yaml sha256:e2fa46f4ce82debe00242c517dd648a064a48a76608fb94a80a8ad86e5974c04
+# cheme-derived-from: process/materials.yaml sha256:ca5b5c4de6e125e2e4bdd8dc733d1b8d0e609421c8390f40abbdb76303551b42
 #
 # The header of process/simulation.yaml:
 # The DWSIM model of ethylene-glycol-1 (`cheme process simulate`; schema `cheme schema
-# process-simulation`). Decision D-013 in DESIGN.md. Scope: the glycol section only (feed heater,
-# hydration reactor, evaporation, drying and the MEG/DEG/TEG columns). The EO reaction loop with
+# process-simulation`). Decision D-013 in DESIGN.md. Scope: the drying, MEG and DEG columns with
+# their product coolers and pumps. The EO reaction loop with
 # its methane-ethylene-oxygen gas stays excluded and keeps the hand balance (D-007, D-013).
 schema: pac/simulation-basis/0.2
 profiles: [pac-process/0.3]
@@ -27,21 +27,16 @@ property_method:
       interaction_parameters_available: true
       liquid_liquid_expected: false
       vapor_association_expected: false
-    substitution: 'The tree is asked at the pressure of the vapour-liquid units (2 bar(a)), where it recommends NRTL with an ideal-gas vapour. The hydration reactor and its feed heater run at 29-30 bar(a), where the tree would name a polar equation of state with Wong-Sandler or Huron-Vidal mixing; there the mixture is a single liquid (EO is held liquid by the pressure, 423-478 K is below the glycol boiling points) and only the liquid enthalpy and the reaction heat matter, which the NRTL route gives through DWSIM''s liquid heat capacities. The recorded risk is that the reactor outlet temperature rests on those heat capacities and on formation enthalpies (D-013), not on an equation of state for the compressed liquid. The EO reaction loop gas (methane, ethylene, oxygen, EO at 20 bar(a)) is outside the model for exactly this reason.'
+    substitution: 'None needed for the simulated units: the drying, MEG and DEG columns and the product coolers and pumps run at 0.1-3 bar(a), where the tree recommends NRTL with an ideal-gas vapour. The units at 29-30 bar(a) (glycol feed heater and reactor) and the EO loop gas are excluded, so that the tree''s answer for them (a polar EOS) is not needed here (D-013).'
 
 cases:
   - id: design
     description: 'Design case: 50 t/h MEG (1200 t/d, 400 kt/a at 8000 h/a), fresh-catalyst selectivity 85 % (D-002, D-004)'
     default: true
 
-exclude: [M101, E100, R101, E101, C201, C202, C203, M102, K101, SP101, SP102, C301, M103, EV501, M501, SP501, C603]
+exclude: [M101, E100, R101, E101, C201, C202, C203, M102, K101, SP101, SP102, C301, M103, M401, E401, R401, EV501, M501, SP501, C603]
 
 specs:
-  E401:
-    outlet_temperature: {value: 423.15, unit: K, source: 'D-005: reactor inlet 423 K'}
-    pressure_drop: {value: 50, unit: kPa, source: 'D-004: 3000 -> 2950 kPa(a)'}
-  R401:
-    pressure_drop: {value: 50, unit: kPa, source: 'D-004: 2950 -> 2900 kPa(a)'}
   C501:
     unit: shortcut_column
     # light_key_in_bottoms (not carried): D-005: 0.037 wt% water in the crude glycols S29, as mole fraction
@@ -66,3 +61,16 @@ specs:
     condenser: total
     condenser_pressure: {value: 3, unit: "kPa{a}", source: 'ASSUMED, D-013: vacuum column, bottoms S35 at 5 kPa(a)'}
     reboiler_pressure: {value: 5, unit: "kPa{a}", source: 'D-005: bottoms S35 at 5 kPa(a)'}
+  # Product coolers and pumps (D-013): the vacuum columns deliver their products at condenser state.
+  E601:
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-004: product to storage at 313 K, as the earlier hand balance'}
+    pressure_drop: {value: 0, unit: kPa, source: neglected}
+  P601:
+    outlet_pressure: {value: 300, unit: "kPa{a}", source: 'D-004: storage feed pressure of the earlier hand balance'}
+    efficiency: {value: 0.7, unit: "1", source: 'D-008: pump efficiency'}
+  E602:
+    outlet_temperature: {value: 313.15, unit: K, source: 'D-004: product to storage at 313 K'}
+    pressure_drop: {value: 0, unit: kPa, source: neglected}
+  P602:
+    outlet_pressure: {value: 300, unit: "kPa{a}", source: 'D-004: storage feed pressure of the earlier hand balance'}
+    efficiency: {value: 0.7, unit: "1", source: 'D-008: pump efficiency'}
