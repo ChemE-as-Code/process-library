@@ -10,7 +10,7 @@ this file keeps the reasons.
 | id | source | locator | used for |
 |---|---|---|---|
 | SRC-1 | Ullmann's Encyclopedia of Industrial Chemistry, Amino Acids, 1. Production, DOI 10.1002/14356007.a02_057.pub3 | Sec. 3.2.12, p. 24 | lysine volume (about 2 Mt/a), strain titer 120 g/L, yield 55 %, productivity 4.0 g/(L h) (2011 strain), later strains 200 g/L, above 70 %, up to 5.5 g/(L h); stirred tanks up to several 100 m3; conventional and feed-grade recovery; granulate with lysine sulfate and typically 55 % lysine, above 60 % for some products |
-| SRC-3 | Becker, J. et al. (2011) From zero to hero: design-based systems metabolic engineering of Corynebacterium glutamicum for L-lysine production, Metabolic Engineering 13(2) 159-168 (open abstract) | abstract | titer 120 g/L, yield 0.55 g lysine per g glucose, productivity 4.0 g/(L h) in fed-batch: the original of the strain figures SRC-1 quotes; settles the unit of the 55 % (D-003) |
+| SRC-3 | Becker, J., Zelder, O., Haefner, S., Schroeder, H., Wittmann, C. (2011) From zero to hero - Design-based systems metabolic engineering of Corynebacterium glutamicum for L-lysine production, Metabolic Engineering 13(2) 159-168, DOI 10.1016/j.ymben.2011.01.003 | ABSTRACT ONLY (the full paper was not read) | titer 120 g/L, yield 0.55 g lysine per g glucose, productivity 4.0 g/(L h) in fed-batch: the original of the strain figures SRC-1 quotes; settles the unit of the 55 % (D-003); a laboratory fed-batch result of an engineered strain, see D-003 |
 | SRC-2 | Roels (1983) Energetics and Kinetics in Biotechnology, via the cheme skill tech-bioprocessing | biomass formula | cell mass CH1.8O0.5N0.2 |
 
 ## D-001 Route (2026-12-10)
@@ -41,6 +41,14 @@ density 1050 kg/m3 (ASSUMED) turns 120 g/L into a mass fraction of 0.1143 (spec 
 the process water). Ammonia: stoichiometric need plus 1 % excess (ASSUMED, pH control).
 Not used: the later strains (200 g/L, above 70 %): a base case with the fully documented
 2011 strain is the more defensible; run them as a sensitivity.
+
+**Caveat on the strain figures.** The 120 g/L, 0.55 g/g and 4.0 g/(L h) are a laboratory
+fed-batch result for a genetically defined engineered strain (SRC-3, abstract), quoted by the
+article as that strain's performance. They are used here as the design basis of a concept-level
+plant, not as demonstrated industrial performance: a large industrial fermenter, or a
+continuous operation, would not necessarily reach them (scale effects on mixing, oxygen transfer,
+strain stability and by-products). Treat the glucose use, the water balance and the fermenter
+volume derived from them as optimistic until plant data are available.
 
 ## D-004 Cell mass and carbon
 Net equations are ours (the article gives none): LYSF with 0.75 mol lysine per mol glucose

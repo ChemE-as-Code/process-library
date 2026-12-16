@@ -7,14 +7,14 @@ and brought to the library conventions 2026-12-16 (cheme-as-code 1.17.0).
 
 ## Source register
 
-Facts are restated in our own words; no table, figure or text is copied. Ullmann-derived numbers
+Facts are restated in our own words; no table, figure or text is copied. The patents are supporting context for the loop concept: no flowsheet number of this entry is taken from them (the flowsheet values are the article's example or ASSUMED). Ullmann-derived numbers
 carry the article's DOI and section.
 
 | id | source | locator | read | used for |
 |---|---|---|---|---|
 | SRC-1 | Ullmann's Encyclopedia of Industrial Chemistry, Aluminum Compounds, Organic, DOI 10.1002/14356007.a01_543 | Sec. 2.3.1 pp. 590-591, Fig. 1 (process example); Sec. 2.3.2-2.3.6 pp. 591-594 (other routes) | read | reaction equations, conditions, example slurry, unit sequence; hazards and handling (Sec. 2.2.2 p. 589, Sec. 4 pp. 600-601) |
-| SRC-2 | Schering AG, US 3,960,912 (1976), open patent | examples and description | read (summary) | cross-check of the loop concept: a hydriding stage of 80-180 C and 50-250 atm (examples about 125-130 C, 130-150 atm), an olefin stage of 60-140 C at 1-20 atm, 70-85 % of the olefin-stage product recycled to the hydriding stage, 3-50 mol % hydride in that product, a residual hydride of about 0.2-1.4 wt % and 3.9 wt % tributylaluminium in the final TEA of the three-stage variant (11.5 wt % in a two-stage comparison); no solvent: the alkyl itself is the medium |
-| SRC-3 | Continental Oil Co, US 3,293,274 (1966), open patent | description | read (summary) | hydriding zone 90-150 C (preferred 105-125 C), 500-3000 psig, 2 mol alkyl : 1 mol Al : 1.5 mol H2, optional hydrocarbon diluent; olefin zone 60-150 C at about atmospheric pressure, hydride and olefin equimolar, essentially quantitative |
+| SRC-2 | Schering AG, US 3,960,912 (1976), open patent | examples and description | key passages checked against the patent text (quoted sentences for every figure listed here); not read in full | cross-check of the loop concept: a hydriding stage of 80-180 C and 50-250 atm (examples about 125-130 C, 130-150 atm), an olefin stage of 60-140 C at 1-20 atm, 70-85 % of the olefin-stage product recycled to the hydriding stage, 3-50 mol % hydride in that product, a residual hydride of about 0.2-1.4 wt % and 3.9 wt % tributylaluminium in the final TEA of the three-stage variant (11.5 wt % in a two-stage comparison); no solvent: the alkyl itself is the medium |
+| SRC-3 | Continental Oil Co, US 3,293,274 (1966), open patent | description | key passages checked against the patent text; not read in full (its scanned text has gaps: the lower bound of the hydriding range and the upper bound of the olefin-zone range are garbled) | hydriding zone 90-150 C (preferred 105-125 C; the lower bound is read from claim 5), 500-3000 psig, 2 mol alkyl : 1 mol Al : 1.5 mol H2, optional hydrocarbon diluent; olefin zone from 60 C (upper bound illegible), preferred 90-115 C, at about atmospheric pressure, hydride and olefin equimolar, essentially quantitative |
 
 ## D-001 Route (2026-12-10)
 Decision: the continuous two-step hydroalumination of the article's process example (Fig. 1) is the
