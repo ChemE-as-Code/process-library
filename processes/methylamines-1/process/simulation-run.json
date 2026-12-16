@@ -4,7 +4,7 @@
   "cases": {
     "design": {
       "case": "design",
-      "run_at": "2026-12-16T18:32:19Z",
+      "run_at": "2026-12-16T19:26:56Z",
       "tool": "cheme-as-code 1.17.0",
       "simulator": {
         "name": "dwsim",
@@ -14,16 +14,14 @@
       "property_package": "Peng-Robinson (PR)",
       "model_fingerprint": "441d7fd544ba173c",
       "inputs": {
-        "commit": "97944acbba4bf11583f226bc87dd130126140df2",
-        "dirty": [
-          "process/simulation.yaml"
-        ],
+        "commit": "8dcd70827dfee0ccdf243b2ff6b71287aa0c34c6",
+        "dirty": [],
         "fingerprints": {
           "process/catalysts.yaml": "sha256:47d20a9a73397e434b7834387a099765d5790b592119e84204b76f9b1bb5c2e6",
           "process/flowsheet.yaml": "sha256:95f7bc1b69cd2284b07c9222d9f93c2b746c492280bcc809e2affb3cf2da47e4",
           "process/materials.yaml": "sha256:3c544e632bf457294046155d901714c80b199eef705dcb248c00f1dcdb2fff5e",
           "process/reactions.yaml": "sha256:35282c5633c6a8e312f05538f5c24f7876cee412935994b6544144e727bc6002",
-          "process/simulation.yaml": "sha256:64793ee298b7038ce260fc289ee4e03d983a50b9d4e2457ef80d2a97bff2e2cc"
+          "process/simulation.yaml": "sha256:2faa6ec479d5d3f174598e830ab1dab2b8d830a70c2546bb1a1356e49ffb0834"
         }
       },
       "converged": true,
@@ -92,7 +90,7 @@
           "converged": true,
           "results": {
             "condenser_kW": 8860.285522688924,
-            "reboiler_kW": 13868.86671644235,
+            "reboiler_kW": 13868.866716442351,
             "min_reflux": 0.8886804988074524,
             "min_stages": 14.860991363435923,
             "stages": 39.06384767556325
@@ -112,7 +110,7 @@
           "converged": true,
           "results": {
             "condenser_kW": 3163.3077747686557,
-            "reboiler_kW": 1962.5445930735314,
+            "reboiler_kW": 1962.5445930750375,
             "min_reflux": 0.3290751313712163,
             "min_stages": 1.394935408070197,
             "stages": 2.662945159847989
@@ -132,10 +130,10 @@
           "converged": true,
           "results": {
             "condenser_kW": 4820.233625128608,
-            "reboiler_kW": 4839.239578101191,
-            "min_reflux": 3.8274584618638885,
-            "min_stages": 44.352704115446,
-            "stages": 124.53879883432654
+            "reboiler_kW": 4839.239578099685,
+            "min_reflux": 3.827458461865419,
+            "min_stages": 44.35270411545499,
+            "stages": 124.53879883454576
           },
           "messages": [],
           "warnings": [
@@ -951,7 +949,7 @@
       "findings": [
         {
           "file": "process/simulation.yaml",
-          "line": 40,
+          "line": 43,
           "level": "info",
           "rule": "cheme.process-sim-method-substituted",
           "message": "property package 'Peng-Robinson (PR)' is a substitution for Peng-Robinson with modified Huron-Vidal mixing rules (loses: the modified Huron-Vidal (excess Gibbs energy) mixing rules; classical one-fluid mixing with kij); accepted: The Carlson selection for a polar non-electrolyte above 10 bar(a) without usable interaction parameters recommends PSRK, PR-MHV2 or RKS-MHV2, none of which this route executes (methods.yml names Peng-Robinson as the executable substitute of PR-MHV2). With fitted parameters it would recommend Schwartzentruber-Renon or Wong-Sandler mixing; also not executable. One package serves the whole flowsheet, and the highest pressure, in the ammonia column and the converter train, sets it, although the separation columns downstream run at 1.5 to 6 bar(a), where an activity-coefficient model (NRTL, UNIQUAC) would be the usual choice. The binaries the system relies on are ammonia-water, methanol-water, the three methylamines with water and with methanol, ammonia with each amine, and trimethylamine with ammonia, water and monomethylamine (the constant-boiling pairs); DWSIM's own parameter sets give their values and cheme cannot replace them for an activity model. Known weak spots of the substitute, probed in D-016 (no package reproduces the ammonia-trimethylamine azeotrope): the ammonia-trimethylamine azeotrope and the methylamine-water non-ideality, and the water/trimethylamine liquid-liquid split (VLE only). Not validated for this mixture (core benchmarks cover N2/O2/Ar and ethanol-water only): a concept-level cross-check, to be confirmed by the reviewer.",
@@ -963,7 +961,7 @@
         },
         {
           "file": "process/simulation.yaml",
-          "line": 69,
+          "line": 72,
           "level": "info",
           "rule": "cheme.process-sim-approach-undeclared",
           "message": "E102: least approach 88.4 K; no min_approach declared, only temperature crosses are checked",
@@ -1615,38 +1613,38 @@
             {
               "id": "C101",
               "unit": "shortcut_column",
-              "heat_in_kW": 5008.581193753425,
+              "heat_in_kW": 5008.581193753427,
               "work_in_kW": 0.0,
               "basis": "simulator",
               "status": "ok",
               "enthalpy_in_kW": -11288.365679062,
-              "enthalpy_out_kW": -6279.784485308577,
-              "residual_kW": -1.8189894035458565e-12,
-              "tolerance_kW": 51.31464850544045
+              "enthalpy_out_kW": -6279.7844853085735,
+              "residual_kW": 0.0,
+              "tolerance_kW": 51.31464850544047
             },
             {
               "id": "C103",
               "unit": "shortcut_column",
-              "heat_in_kW": -1200.7631816951243,
+              "heat_in_kW": -1200.7631816936182,
               "work_in_kW": 0.0,
               "basis": "simulator",
               "status": "ok",
               "enthalpy_in_kW": -12698.911566648361,
-              "enthalpy_out_kW": -13899.674748343488,
+              "enthalpy_out_kW": -13899.674748341982,
               "residual_kW": -2.7284841053187847e-12,
-              "tolerance_kW": 13.508458075466232
+              "tolerance_kW": 13.508458075451319
             },
             {
               "id": "C104",
               "unit": "shortcut_column",
-              "heat_in_kW": 19.005952972583145,
+              "heat_in_kW": 19.005952971077022,
               "work_in_kW": 0.0,
               "basis": "simulator",
               "status": "ok",
-              "enthalpy_in_kW": 54.29391840319168,
+              "enthalpy_in_kW": 54.293918404697806,
               "enthalpy_out_kW": 73.29987137577481,
               "residual_kW": -1.4210854715202004e-14,
-              "tolerance_kW": 0.297389516863409
+              "tolerance_kW": 0.2973895168483477
             },
             {
               "id": "SPM",
@@ -1702,15 +1700,15 @@
               "S23",
               "S6"
             ],
-            "heat_in_kW": 788.0093320784506,
+            "heat_in_kW": 788.0093320784524,
             "work_in_kW": 23.39432580198907,
             "basis": "simulator",
             "reasons": [],
             "status": "ok",
             "enthalpy_in_kW": -13653.753054664261,
-            "enthalpy_out_kW": -12842.349393320981,
+            "enthalpy_out_kW": -12842.34939332098,
             "residual_kW": 3.4628402971748073e-06,
-            "tolerance_kW": 11.401761123986697
+            "tolerance_kW": 11.401761123986715
           }
         },
         "formation": null,
@@ -1795,7 +1793,7 @@
               "id": "C101",
               "role": "reboiler",
               "class": "hot_utility",
-              "kW": 13868.86671644235,
+              "kW": 13868.866716442351,
               "terminal": "MPS"
             },
             {
@@ -1809,7 +1807,7 @@
               "id": "C103",
               "role": "reboiler",
               "class": "hot_utility",
-              "kW": 1962.5445930735314,
+              "kW": 1962.5445930750375,
               "terminal": "MPS"
             },
             {
@@ -1823,7 +1821,7 @@
               "id": "C104",
               "role": "reboiler",
               "class": "hot_utility",
-              "kW": 4839.239578101191,
+              "kW": 4839.239578099685,
               "terminal": "LPS"
             },
             {
