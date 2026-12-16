@@ -1,0 +1,84 @@
+# The NRTL sensitivity of the DWSIM cross-check (DESIGN.md D-018): the same model as
+# process/simulation.yaml with DWSIM's NRTL package, run by `scripts/nrtl_sensitivity.py` (which
+# copies the plant folder to a scratch directory and swaps this file in as simulation.yaml; it
+# fills no value and records nothing in this folder). It is NOT a second primary simulation and
+# is not adopted: DWSIM's NRTL entries for these pairs are its own database and estimates (the
+# five ammonia pairs hold the 1e-10 placeholder, i.e. ideal; four pairs sit at the +/-2000 clamp;
+# see scripts/azeotrope_probe.py), and cheme cannot replace them.
+# C104 and SPM are excluded: C104 (MMA/DMA shortcut column) did not converge with NRTL, and SPM
+# takes its outlet. S15 is then a boundary stream with the balance's values.
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: NRTL
+method_selection:
+  facts:
+    pressure_value: 24
+    pressure_unit: bar(a)
+    is_polar: true
+    is_electrolyte: false
+    has_pseudocomponents: false
+    interaction_parameters_available: false   # DWSIM's own NRTL entries and estimates, not sourced data (D-016)
+    liquid_liquid_expected: true
+    vapor_association_expected: false
+  substitution: >-
+    NRTL with DWSIM's own interaction parameters (five ammonia pairs at the 1e-10 placeholder,
+    four pairs at the +/-2000 clamp, the rest estimated), run as a sensitivity of the Peng-Robinson
+    cross-check only (D-018); not a qualified model of this system.
+exclude: [M101, R101, C102, C104, SPM]
+specs:
+  P101:
+    unit: pump
+    outlet_pressure: {value: 2400, provenance: assumed, source: "D-004: pumped converter feed S4"}
+    efficiency: {value: 0.6, provenance: assumed, source: "D-010: pump efficiency"}
+    drive_efficiency: {value: 1.0, provenance: assumed, source: "D-010: duty compared as shaft power, no motor loss in the balance"}
+  E101:
+    unit: heater
+    outlet_temperature: {value: 453.15, provenance: assumed, source: "D-004, scripts/mass_balance.py T_VAP"}
+    pressure_drop: {value: 100, unit: kPa, provenance: assumed, source: "flowsheet S4 2400 to S5 2300 kPa(a)"}
+  E102:
+    unit: heat_exchanger
+    cold_outlet_temperature: {value: 624.79, provenance: assumed, source: "scripts/mass_balance.py: converter inlet temperature (D-006), flowsheet S6"}
+    cold_pressure_drop: {value: 100, unit: kPa, provenance: assumed, source: "flowsheet S5 2300 to S6 2200 kPa(a)"}
+    hot_pressure_drop: {value: 50, unit: kPa, provenance: assumed, source: "flowsheet S7 2000 to S8 1950 kPa(a)"}
+  R101: {mode: adiabatic}
+  E103:
+    unit: cooler
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-008: effluent condensed on cooling water, flowsheet S9"}
+    pressure_drop: {value: 50, unit: kPa, provenance: assumed, source: "flowsheet S8 1950 to S9 1900 kPa(a)"}
+  C101:
+    unit: shortcut_column
+    light_key: NH3
+    heavy_key: MMA
+    light_key_in_bottoms: 0.0001      # ASSUMED, D-015
+    heavy_key_in_distillate: 0.001    # ASSUMED, D-015
+    reflux_ratio: 1.0   # ASSUMED, D-008
+    condenser: total
+    condenser_pressure: {value: 1900, provenance: assumed, source: "D-008: flowsheet S10"}
+    reboiler_pressure: {value: 1950, provenance: assumed, source: "D-008: flowsheet S11"}
+    outlets: {top: distillate, bot: bottoms}
+  C103:
+    unit: shortcut_column
+    light_key: DMA
+    heavy_key: CH3OH
+    light_key_in_bottoms: 0.0001      # ASSUMED, D-015
+    heavy_key_in_distillate: 0.001    # ASSUMED, D-015
+    reflux_ratio: 1.0   # ASSUMED, D-008
+    condenser: total
+    condenser_pressure: {value: 600, provenance: assumed, source: "D-008: flowsheet S14"}
+    reboiler_pressure: {value: 650, provenance: assumed, source: "D-008: flowsheet S19"}
+    outlets: {top: distillate, bot: bottoms}
+  C105:
+    unit: shortcut_column
+    light_key: CH3OH
+    heavy_key: H2O
+    light_key_in_bottoms: 5.6e-05     # D-008: 100 ppm(wt) methanol in the water
+    heavy_key_in_distillate: 0.001    # ASSUMED, D-015
+    reflux_ratio: 20.5   # as the Peng-Robinson run (D-017); the NRTL minimum reflux is reported beside it
+    condenser: total
+    condenser_pressure: {value: 150, provenance: assumed, source: "D-008: flowsheet S20"}
+    reboiler_pressure: {value: 200, provenance: assumed, source: "D-008: flowsheet S21"}
+    outlets: {top: distillate, bot: bottoms}
+  SPW:
+    unit: splitter
+    split: {solvent: 0.737053592}     # as the flowsheet: extraction water 1 kg/kg C-102 feed, D-008
