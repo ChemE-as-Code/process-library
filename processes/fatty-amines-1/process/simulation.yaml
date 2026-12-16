@@ -1,0 +1,75 @@
+# The DWSIM model of fatty-amines-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-011 in DESIGN.md. The nitrile section (blocks NIT and NPUR) is
+# outside DWSIM and stays on `cheme process propagate`; the hydrogenation loop and the amine
+# column are simulated. Every spec repeats a design choice of DESIGN.md or is ASSUMED with its
+# reason. Peng-Robinson is not qualified by core for these mixtures (ADR 0113).
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 33                # the highest simulated pressure: the loop at 3300 kPa(a) (D-007)
+    pressure_unit: bar(a)
+    is_polar: true                    # amines and ammonia
+    is_electrolyte: false             # no ions
+    has_pseudocomponents: false       # pure compounds; the C12 members stand for the coco cut (D-001)
+    interaction_parameters_available: false  # uncertain: not checked which pairs DWSIM's PR set covers (amines with H2 and NH3); the conservative answer
+    liquid_liquid_expected: false     # in the simulated part (no water: it leaves in the nitrile section, which is not simulated)
+    vapor_association_expected: false # no carboxylic acids in the simulated part
+  substitution: >-
+    The selection (Carlson tree) for a polar mixture at 33 bar(a) without interaction parameters
+    recommends an activity-coefficient model with a cubic vapour or a cubic equation of state with
+    Huron-Vidal mixing rules (PSRK, PR-MHV2), none of which the DWSIM route runs; methods.yml
+    names Peng-Robinson as the executable substitute. One package serves the hydrogen/ammonia loop
+    and the vacuum column. Known weak spots: ammonia condensation in the 30 bar separator (no
+    interaction parameters), hydrogen and ammonia solubility in the amines, the estimated vapour
+    pressures of the two amines, the nitrile section (not simulated, so its water and acid
+    behaviour is not tested). Used as methanol-1, cumene-1, methanethiol-1 and cyclohexylamine-1
+    do, to be confirmed by the reviewer (D-011).
+# Outside DWSIM (D-011): the nitrile section. Its streams S12 to S14 reach the simulated part as
+# boundary values from `cheme process propagate` (S14 is the boundary feed of M-201).
+exclude: [NIT, NPUR]
+tear_streams: [S18]
+guesses:
+  S18:
+    temperature: {value: 320.0, provenance: assumed, source: "D-007: K-202 outlet"}
+    pressure: {value: 3300, provenance: assumed, source: "D-007"}
+    flow: {value: 816.6, basis: mass, provenance: assumed, source: "D-007: hand balance"}
+    composition: {basis: mole_fraction, values: {H2: 0.598, NH3: 0.402}, provenance: assumed, source: "D-007: hand balance"}
+specs:
+  K201:
+    outlet_pressure: {value: 3300, provenance: assumed, source: "D-007: make-up hydrogen to the loop pressure"}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-010: isentropic efficiency"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010: motor and gear"}
+  E201:
+    outlet_temperature: {value: 393.15, provenance: assumed, source: "D-007: hydrogenation temperature 120 C (inside the article's 80-140 C)"}
+    pressure_drop: {value: 100, unit: kPa, provenance: assumed, source: "D-007: 3300 -> 3200 kPa(a)"}
+  R201:
+    mode: outlet_temperature
+    outlet_temperature: {value: 393.15, provenance: assumed, source: "D-007: 120 C"}
+    pressure_drop: {value: 100, unit: kPa, provenance: assumed, source: "D-007: 3200 -> 3100 kPa(a)"}
+  E202:
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-007: separator temperature"}
+    pressure_drop: {value: 100, unit: kPa, provenance: assumed, source: "D-007: 3100 -> 3000 kPa(a)"}
+  V201:
+    outlets: {gas: vapor, liq: liquid}
+  K202:
+    outlet_pressure: {value: 3300, provenance: assumed, source: "D-007: recycle gas back to the loop pressure"}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-010: isentropic efficiency"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010: motor and gear"}
+  VLV201:
+    outlet_pressure: {value: 50, provenance: assumed, source: "D-008: column feed at 50 kPa(a)"}
+  V202:
+    outlets: {gas: vapor, liq: liquid}   # adiabatic flash at the let-down valve's outlet pressure, 50 kPa(a) (D-008)
+  C201:
+    unit: shortcut_column
+    light_key: DDA
+    heavy_key: DLA
+    light_key_in_bottoms: 0.01        # ASSUMED, D-008: 99.99 % of the primary amine overhead (0.001 gave a bottoms sum of 1.0006, 0.01 gives 1.00006)
+    heavy_key_in_distillate: 0.0001   # ASSUMED, D-008
+    reflux_ratio: 0.1                 # ASSUMED, D-008: 1.3 x the shortcut minimum of the run (0.076)
+    condenser: total
+    condenser_pressure: {value: 5, provenance: assumed, source: "D-008"}
+    reboiler_pressure: {value: 8, provenance: assumed, source: "D-008"}
+    outlets: {top: distillate, bot: bottoms}

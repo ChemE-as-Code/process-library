@@ -1,0 +1,45 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Primary fatty amine (dodecylamine as the C12 representative of the coco cut) by the nitrile
+# route, candidate issue ChemE-as-Code/process-library#1436. Values marked ASSUMED are choices
+# of this concept; every decision
+# is in DESIGN.md.
+schema: cheme/design_basis/v1
+capacity:
+  basis: Dodecylamine (primary fatty amine), 99.9 wt% in the model, to storage
+  product_t_per_a: 30000            # ASSUMED (D-002): the article gives only a world nitrile-route capacity of about 260 kt/a (Sec. 7.5, p. 40)
+  product_kg_per_h: 3750            # = 30 000 t/a / 8000 h/a
+  operating_hours_per_year: 8000    # ASSUMED (D-002)
+feeds:
+  - name: Lauric acid (C12 fatty acid, boundary feed)
+    source_of_values: ASSUMED (D-001, D-003)
+    composition: taken as pure lauric acid; real feeds are coconut, palm kernel or tallow cuts with a chain-length mix (article Table 3, Sec. 7.1, p. 32)
+    conditions: {pressure_kPa_a: 350, temperature_K: 333.15}
+    flow: set by the product rate through the balance (D-004); stream S1 of process/flowsheet.yaml
+  - name: Ammonia (boundary feed, nitrile section and make-up of the hydrogenation loop)
+    composition: taken as pure ammonia (ASSUMED, D-003)
+  - name: Hydrogen (boundary feed)
+    composition: taken as pure hydrogen (ASSUMED, D-003)
+    conditions: {pressure_kPa_a: 2500, temperature_K: 303.15}
+products:
+  - name: Dodecylamine (primary fatty amine)
+    purity: "99.9 wt% in the model (ammonia 0.1 wt%); no product specification is in the article for fatty amines"
+    delivery: {battery_limit: storage (carbon steel; the article advises against aluminium and copper)}
+  - name: Didodecylamine (secondary amine, by-product)
+    use: sold or recycled outside the boundary (D-008)
+  - name: Reaction water with ammonia
+    use: ammonia stripping and biological treatment outside the boundary (D-005)
+  - name: Purge gas (hydrogen and ammonia)
+    use: fuel gas or ammonia recovery outside the boundary (D-007)
+utilities:
+  - {name: Hot oil, supply_K: 603.15, return_K: 583.15, use: nitrile reactor, preheater and reboilers of the two columns, note: ASSUMED level (D-010)}
+  - {name: MP steam, pressure_kPa_a: 1500, saturation_K: 471.4, use: hydrogenation feed preheater, note: ASSUMED level (D-010)}
+  - {name: Cooling water, supply_K: 298.15, return_K: 308.15, note: ASSUMED (D-010)}
+  - {name: Electric power, use: pumps and compressors, note: ASSUMED electric drives (D-010)}
+site:
+  location: ASSUMED generic site, not chosen
+assumptions:
+  - "Nitrile formation at 280 C and 0.33 MPa, hydrogenation at 120 C and 3.2 MPa: chosen inside the ranges the article states (160-430 C and 0.03-0.7 MPa; 80-140 C and 1-4 MPa), D-005, D-007."
+  - "Per-pass acid conversion 0.99, nitrile conversion 1.0 and primary amine selectivity 0.95 are ASSUMED; the article gives no conversion or selectivity for these steps (D-004, D-007)."
+  - "Ammonia 3 mol per mol acid at the nitrile reactor inlet; hydrogen 5 and ammonia 2 mol per mol nitrile at the hydrogenation inlet: all ASSUMED (D-005, D-007)."
+  - "Sharp separator and column splits ASSUMED (D-005 to D-008); no VLE, no solubility data."
+  - "No energy balance, no duty (O-05)."
