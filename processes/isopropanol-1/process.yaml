@@ -30,9 +30,10 @@ description: |
   specifications and three tears close the recycles (the water, the aqueous phase, the entrainer).
   The reactors' heat removal is core's conversion-step duty; the column duties and the heat
   integration come from a balance script on modified UNIFAC bubble points (the crude column at 1.3
-  times its pinch-based minimum reflux). Per kg of isopropanol: 0.706 kg propylene converted
+  times its pinch-based minimum reflux). Per kg of isopropanol: 0.707 kg propylene converted
   (taken out of 0.793 kg of C3 cut, whose unconverted propylene and propane go to the fuel system),
-  0.306 kg demineralised water, 1.310 kWh LP steam, 0.0451 kWh MP steam, 1.563 kWh to
+  0.307 kg demineralised water, 6.34 g cyclohexane (the make-up for a purge of the entrainer loop),
+  1.311 kWh LP steam (a lower bound), 0.0451 kWh MP steam, 1.563 kWh to
   cooling water, 0.0423 kWh electricity (the pumps to 100 bar). See DESIGN.md for every
   assumption; the indirect sulfuric-acid route and the acetone hydrogenation are recorded as
   alternatives there.
@@ -51,15 +52,16 @@ validation:
   status: unreviewed
   notes: >-
     Concept continuous PFD with closed mass, component and element balances (cheme validate,
-    cheme process streams: 3 blocks and 14 steps within tolerance). cheme process propagate solves
+    cheme process streams: 3 blocks and 16 steps within tolerance). cheme process propagate solves
     the feeds and the three recycles (water, decanter aqueous phase, entrainer) with three design
     specifications (100 kt/a, the cut's propane and unconverted propylene per kg converted, the
-    entrainer loss) together with the conversion step R101 (97.2 % of the propylene, 99.4 % of it
+    entrainer make-up for the purge of the organic recycle, D-012) together with the conversion step R101 (97.2 % of the propylene, 99.4 % of it
     to isopropanol, US 4,760,203 Example 6, ASSUMED to carry over) and component separators with
     ASSUMED splits. R101's heat removal (24 kW) is core's conversion-step duty on the heat of
     reaction. scripts/balance.py gives the column duties (modified UNIFAC bubble points, liquid
     heat capacities, heats of vaporization; thermo 0.6.1; no column model, no liquid-liquid model:
-    the decanter split is ASSUMED, DESIGN.md L-1 to L-4), the feed/effluent exchanger and the pumps.
+    the decanter split is ASSUMED, DESIGN.md L-1 to L-4; the LP steam is therefore a lower bound,
+    D-012), the feed/effluent exchanger and the pumps.
     DWSIM (Peng-Robinson) simulates only the cold feed of the reactors (D-011); no rigorous simulation backs the reactor, the separator or the splits. Preliminary cradle-to-gate
     LCI with the C3 cut subdivided: its converted propylene linked to propylene-pdh-1, the passing
     propylene and the propane outside the system; steam as heat, process water as deionised water,
@@ -69,15 +71,15 @@ validation:
     Needs cheme-as-code 1.17.0.
 chemistry:
   inputs:
-    - {chemical: propylene, role: feedstock, inventory_key: "feed:PRC", note: "The propylene of the C3 cut the reactors convert, 0.706 kg/kg. The cut's unconverted propylene (feed:PRU, 0.0203 kg/kg) and its propane (feed:PRA, 0.0662 kg/kg) leave as residual gas to the fuel system, outside the system (DESIGN.md D-003, D-010)"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised make-up water, 0.306 kg/kg (0.300 kg/kg is the water of reaction; the ether and the residual gas carry a little water out)"}
-    - {chemical: cyclohexane, role: feedstock, inventory_key: "feed:CYH", note: "Entrainer make-up, 4.1 mg/kg (ASSUMED loss, DESIGN.md D-007)"}
+    - {chemical: propylene, role: feedstock, inventory_key: "feed:PRC", note: "The propylene of the C3 cut the reactors convert, 0.707 kg/kg (0.709 at the 1.0 % ether of the patent's counterflow range, 0.763 at the co-current 8 %, DESIGN.md D-012). The cut's unconverted propylene (feed:PRU, 0.0203 kg/kg) and its propane (feed:PRA, 0.0662 kg/kg) leave as residual gas to the fuel system, outside the system (DESIGN.md D-003, D-010)"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised make-up water, 0.307 kg/kg (0.300 kg/kg is the water of reaction; the ether and the residual gas carry a little water out)"}
+    - {chemical: cyclohexane, role: feedstock, inventory_key: "feed:CYH", note: "Entrainer make-up, 6.34 g/kg: replaces the cyclohexane of a 0.155 % purge of the organic recycle that carries out the C6 by-products (calculated on an ASSUMED 5 wt% limit of C6 in the loop, DESIGN.md D-012); cyclohexane-1 (#1739) is to supply it"}
   outputs:
     - {chemical: isopropanol, role: main-product, inventory_key: "product:IPAP", note: "Isopropanol, 99.96 wt% with 0.04 wt% water (the 99.9 wt% grade), 12.5 t/h"}
     - {chemical: propane, role: by-product, inventory_key: "product:RGAS", note: "Residual gas: propane and unconverted propylene with the ether, to the fuel system, 0.0954 kg/kg"}
-    - {chemical: diisopropyl-ether, role: by-product, inventory_key: "product:LTE", note: "Light ends of the crude column: ether with isopropanol and water, to the fuel system, 0.0035 kg/kg"}
+    - {chemical: diisopropyl-ether, role: by-product, inventory_key: "product:LTE", note: "Light ends of the crude column (ether with isopropanol and water) and the entrainer purge, to the fuel system, 0.0106 kg/kg"}
   utilities:
-    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "1.310 kWh/kg of LP steam 450 kPa(a) for the reboilers of C-101 (7.31 MW) and C-301 (9.06 MW)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "1.311 kWh/kg of LP steam 450 kPa(a) for the reboilers of C-101 (7.32 MW) and C-301 (9.07 MW); a lower bound (DESIGN.md D-012)"}
     - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.0451 kWh/kg of MP steam 1500 kPa(a) for the water trim heater E-102 (0.56 MW)"}
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0423 kWh/kg: the pumps to 100 bar (0.52 MW), the others small"}
     - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.563 kWh/kg removed by cooling water: both condensers, the product cooler, the reactors' residual heat"}
@@ -88,6 +90,8 @@ basis:
 references:
   - {title: "US 4,760,203 A (1988) Process for the production of isopropanol and tertiary alcohols (Deutsche Texaco / Veba): counterflow resin reactors at 150 degC and 100 bar, conversion, selectivity and ether by-product (Example 6)", url: "https://patents.google.com/patent/US4760203A/en"}
   - {title: "US 4,161,429 A (1979) Process for the dehydration of isopropyl alcohol by azeotropic distillation with a hydrocarbon entrainer: the ternary heteroazeotrope and the decanter", url: "https://patents.google.com/patent/US4161429A/en"}
+  - {title: "US 4,340,769 A (1982) Process for the continuous production of lower aliphatic alcohols (Deutsche Texaco): the prior co-current resin process and its ether and polymer by-products", url: "https://patents.google.com/patent/US4340769A/en"}
+  - {title: "Tan, M.; Ibarra-Gonzalez, P.; Nikolic, I.; Ramirez Ramirez, A. (2024) Representative model of the petrochemical cluster in the Port of Rotterdam, 4TU.ResearchData, CC BY 4.0 (NOTICE.md): the isopropanol plant's entrainer make-up, steam and light ends, for comparison only", doi: 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545}
   - {title: "Chumjam, V. (2001) Dehydration of isopropanol/water by azeotropic distillation with cyclohexane (M.Sc. thesis, Chulalongkorn University): operating conditions of the azeotropic column", url: "https://digital.car.chula.ac.th/chulaetd/54956"}
   - {title: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (JRC109279): routes only, no figures", doi: 10.2760/77304}
   - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): ideal-gas and liquid formation enthalpies, heat capacities, heats of vaporization, vapour pressures, modified UNIFAC (Dortmund) groups and parameters; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}

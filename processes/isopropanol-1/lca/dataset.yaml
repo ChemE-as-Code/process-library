@@ -17,8 +17,8 @@ technology: Direct hydration of the propylene of a C3 cut (92 mol% propylene, pr
   at 423 K and 10 000 kPa(a) (US 4 760 203); 97.2 % of the propylene converted, 99.4 % of it to isopropanol,
   0.6 % to diisopropyl ether; high-pressure separator with the residual gas to the fuel system, feed/effluent
   heat recovery, crude column at 150 kPa(a) with the water recycled to the reactors, azeotropic column
-  with cyclohexane and a decanter dehydrating the near-azeotrope to 99.96 wt%; about 100 kt/a in 8000
-  h; no heat integration of the columns
+  with cyclohexane and a decanter dehydrating the near-azeotrope to 99.96 wt%, a 0.155 % purge of the
+  organic phase to the fuel system; about 100 kt/a in 8000 h; no heat integration of the columns
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
 - key: cutoff:resin-replacement
@@ -46,7 +46,7 @@ cutoff:
   reason: The columns' condenser vents and the reactor relief go to the site flare header (ASSUMED); no
     continuous vent is in the balance and the flare is not estimated (D-009, D-010).
 uuid: 6fcc860a-a01b-5b77-a80e-d731328fbc7b
-version: 0.2.0
+version: 0.3.0
 geography:
   description: Generic site beside a refinery or steam cracker that supplies the C3 cut, not chosen (GLO);
     one design case
@@ -55,6 +55,31 @@ time:
 valid_until: 2031
 system_model: cutoff
 technology_level: current
+system_boundary:
+  included:
+  - the C3 cut and water feed, the feed/effluent exchanger and trim heater, the resin reactor train and
+    the high-pressure separator
+  - the crude column with its light-ends draw and the water recycle; the azeotropic column, the decanter,
+    the entrainer purge and the product cooler
+  - the process duties of LP and MP steam and cooling water, and the process pumps
+  excluded:
+  - 'The LP steam is a lower bound (D-012). The balance gives 1311 kWh/t (4.72 GJ/t) from component-split
+    columns at or near their minimum energy: C-101 at 1.3 times the minimum reflux of the isopropanol/water
+    binary''s pinch, C-301 with its top at the ternary heteroazeotrope and no reflux beyond the organic
+    phase. Stages, feed conditions, heats of mixing, heat losses and tracing are not counted. C-301 alone
+    takes 2.61 GJ/t, 0.62 of the gross 4.2 GJ/t of 175 psig steam in US 4 161 429''s plant test of a pressurised
+    azeotropic column on a like feed; the Port of Rotterdam model (Tan et al. 2024) takes about 12.6 GJ/t
+    of LP steam for its whole plant. A rigorous ternary column model would replace the figure.'
+  - 'A purge of the water recycle for resin leachates and an aqueous waste water stream: the crude column''s
+    bottoms are all recycled to the reactors (D-006); no open source for the resin process gives such
+    a purge (L-10).'
+  - 'By-products other than the ether (C6 olefins, n-propanol, acetone): not in the balance; the entrainer
+    purge is sized for an upper bound of the C6 olefins (D-012, L-3).'
+  - Fugitive, storage and vent emissions and the flare (emission_exclusions).
+  cutoff: the ion-exchange resin's replacement (0.58 g/kg, cutoff); no other flow is cut off by mass
+  infrastructure: excluded
+  catalysts: excluded
+  non_routine: excluded
 production_volume:
   amount: 100000000.0
   unit: kg/a
@@ -65,21 +90,26 @@ modelling:
   principle: attributional
 review:
 - type: none
-data_generator: 'ChemE-as-Code agent session (Claude Sonnet 5.5) for issues #1129 and #1223, unreviewed'
+data_generator: 'ChemE-as-Code agent sessions (Claude Sonnet 5.5) for issues #1129 and #1223, revised
+  (Claude Opus 5.5) for #1901, unreviewed'
 exchanges:
 - key: feed:PRC
   title: Propylene of the C3 cut converted in the reactors
   type: input
-  amount: 8825.8
+  amount: 8831.8
   unit: kg
   link:
-    source: flowsheet stream S1, the cut's propylene converted to isopropanol and ether, 0.7061 kg/kg
+    source: flowsheet stream S1, the cut's propylene converted to isopropanol and ether, 0.7065 kg/kg
       (D-003, D-004, D-010)
     missing: 'linked to processes/propylene-pdh-1 (lca/mappings.yaml): the propylene of the C3 cut the
       reactors convert, by mass, polymer-grade propylene standing for the cut''s propylene (D-003, D-010)'
+    notes: 'At US 4 760 203 Example 6''s 0.6 % ether selectivity. Bound (D-012): the patent''s counterflow
+      examples on the 92 mol% cut give 0.5 to 1.0 % (0.709 kg/kg at 1.0 %); its co-current comparisons
+      give 7 to 8 % (0.763 kg/kg at 8 %, plus the ether to the fuel system), the order of the Port of
+      Rotterdam model''s 6 %. The design follows the counterflow train.'
   streams:
   - S1
-  source: flowsheet stream S1, the cut's propylene converted to isopropanol and ether, 0.7061 kg/kg (D-003,
+  source: flowsheet stream S1, the cut's propylene converted to isopropanol and ether, 0.7065 kg/kg (D-003,
     D-004, D-010)
   pedigree:
     scores: [4, 4, 1, 3, 3]
@@ -94,7 +124,7 @@ exchanges:
 - key: feed:PRU
   title: Propylene of the C3 cut that passes the reactors, leaves in the residual gas
   type: input
-  amount: 254.241
+  amount: 254.414
   unit: kg
   free: true
   streams:
@@ -114,7 +144,7 @@ exchanges:
 - key: feed:PRA
   title: Propane of the C3 cut, leaves in the residual gas
   type: input
-  amount: 827.472
+  amount: 828.034
   unit: kg
   free: true
   streams:
@@ -134,17 +164,17 @@ exchanges:
 - key: feed:DMW
   title: Demineralised make-up water
   type: input
-  amount: 3829.46
+  amount: 3832.87
   unit: kg
   link:
-    source: 'flowsheet stream S5, the make-up water, 0.3064 kg/kg: the water of reaction (0.3018 kg/kg)
-      and what leaves with the residual gas, the light ends and the product (D-005)'
+    source: 'flowsheet stream S5, the make-up water, 0.3066 kg/kg: the water of reaction (0.3018 kg/kg)
+      and what leaves with the residual gas, the light ends, the entrainer purge and the product (D-005)'
     missing: 'linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised
       water from the site''s water treatment, per kg'
   streams:
   - S5
-  source: 'flowsheet stream S5, the make-up water, 0.3064 kg/kg: the water of reaction (0.3018 kg/kg)
-    and what leaves with the residual gas, the light ends and the product (D-005)'
+  source: 'flowsheet stream S5, the make-up water, 0.3066 kg/kg: the water of reaction (0.3018 kg/kg)
+    and what leaves with the residual gas, the light ends, the entrainer purge and the product (D-005)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -158,17 +188,24 @@ exchanges:
 - key: feed:CYH
   title: Cyclohexane make-up (entrainer losses)
   type: input
-  amount: 0.0512078
+  amount: 79.1913
   unit: kg
   link:
-    source: 'flowsheet stream S25, the entrainer''s make-up, 4.1 mg/kg: the losses in the product and
-      the crude column''s bottoms, ASSUMED trace losses (D-007, D-010)'
-    missing: 'linked in the Atlas LCI to the shared generic organic chemical estimate (specialty-organic-additive,
-      lca/mappings.yaml), ASSUMED; connect to: cyclohexane, by mass (no cyclohexane producer in the library)'
+    source: 'flowsheet stream S25, the entrainer''s make-up, 6.34 g/kg: the cyclohexane of the entrainer
+      purge S27 (0.155 % of the organic phase, sized for an upper bound of the C6 by-product at an ASSUMED
+      5 wt% limit in the loop) and 4 wppm in the product (D-007, D-012)'
+    missing: 'linked in the Atlas LCI by lca/mappings.yaml (the shared generic organic chemical estimate
+      until a cyclohexane producer, cyclohexane-1 of #1739, supplies it); connect to: cyclohexane, by
+      mass'
+    notes: 'Calculated from a bound and an assumption, not measured (D-012): it scales with the inverse
+      of the assumed C6 limit (3.2 g/kg at 10 wt%, 15.8 g/kg at 2 wt%). Open range: below 0.1 g/kg in
+      the product and water streams of US 4 161 429''s plant test (vents and purges not listed) to 16.9
+      g/kg in the Port of Rotterdam model (Tan et al. 2024, CC BY 4.0, NOTICE.md).'
   streams:
   - S25
-  source: 'flowsheet stream S25, the entrainer''s make-up, 4.1 mg/kg: the losses in the product and the
-    crude column''s bottoms, ASSUMED trace losses (D-007, D-010)'
+  source: 'flowsheet stream S25, the entrainer''s make-up, 6.34 g/kg: the cyclohexane of the entrainer
+    purge S27 (0.155 % of the organic phase, sized for an upper bound of the C6 by-product at an ASSUMED
+    5 wt% limit in the loop) and 4 wppm in the product (D-007, D-012)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -182,17 +219,22 @@ exchanges:
 - key: feed:LPS
   title: LP steam 450 kPa(a)
   type: input
-  amount: 16377.6
+  amount: 16383.2
   unit: kWh
   link:
-    source: flowsheet energy streams Q2 (C-101's reboiler) and Q4 (C-301's reboiler), 1.310 kWh/kg (D-008)
+    source: flowsheet energy streams Q2 (C-101's reboiler) and Q4 (C-301's reboiler), 1.311 kWh/kg (D-008)
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of
       condensing heat'
+    notes: 'A lower bound (D-012): 4.72 GJ/t from component-split columns taken at or near their minimum
+      energy (C-101 at 1.3 times a binary pinch''s minimum reflux, C-301 with its top at the heteroazeotrope),
+      no column model, no heat losses. C-301 alone takes 2.61 GJ/t against about 4.2 GJ/t of 175 psig
+      steam in US 4 161 429''s plant test of a pressurised azeotropic column (gross, before the steam
+      it regenerates); the Port of Rotterdam model takes about 12.6 GJ/t of LP steam for the whole plant.'
   streams:
   - Q2
   - Q4
-  source: flowsheet energy streams Q2 (C-101's reboiler) and Q4 (C-301's reboiler), 1.310 kWh/kg (D-008)
+  source: flowsheet energy streams Q2 (C-101's reboiler) and Q4 (C-301's reboiler), 1.311 kWh/kg (D-008)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -206,7 +248,7 @@ exchanges:
 - key: feed:MPS
   title: MP steam 1500 kPa(a)
   type: input
-  amount: 563.6
+  amount: 564.0
   unit: kWh
   link:
     source: flowsheet energy stream Q1 (the water trim heater E-102), 0.0451 kWh/kg (D-008)
@@ -229,7 +271,7 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 528.9
+  amount: 529.2
   unit: kWh
   link:
     source: flowsheet energy streams P1 (the 100 bar feed pumps, 0.0418 kWh/kg), P2 and P3, 0.0423 kWh/kg
@@ -265,13 +307,13 @@ exchanges:
     phase: liquid
     pressure: 3.0
     temperature: 40.0
-    purity: 0.998603
+    purity: 0.998602
     basis: mole
     component: IPA
   composition:
     fractions:
-      H2O: 0.000418388
-      IPA: 0.999577516
+      H2O: 0.000418508
+      IPA: 0.999577395
       CYH: 4.097e-06
     formulas:
       H2O: H2O
@@ -281,7 +323,7 @@ exchanges:
 - key: product:RGAS
   title: Residual gas (propane, propylene, ether) to the fuel gas system
   type: output
-  amount: 1192.68
+  amount: 1193.49
   unit: kg
   provenance: calculated
   link:
@@ -317,42 +359,46 @@ exchanges:
       DIPE: C6H14O
     source: stream table (S8)
 - key: product:LTE
-  title: Light ends (diisopropyl ether with isopropanol and water) to the fuel system
+  title: Light ends (diisopropyl ether with isopropanol and water) and the entrainer purge to the fuel
+    system
   type: output
-  amount: 44.3436
+  amount: 132.819
   unit: kg
   provenance: calculated
   link:
-    source: 'flowsheet stream S13: 0.0035 kg/kg, 30 wt% ether, 48 wt% isopropanol, 22 wt% water (D-006,
-      D-010)'
+    source: 'flowsheet stream S28 (the light ends S13 and the entrainer purge S27): 0.0106 kg/kg, 60 wt%
+      cyclohexane, 22 wt% isopropanol, 10 wt% ether, 8 wt% water (D-006, D-010, D-012)'
     missing: 'linked in the Atlas LCI to the shared energy-recovery exclusion (lca/mappings.yaml); connect
-      to: combustion of the light ends in a site boiler or the incinerator, per kg'
+      to: combustion of the light ends and the entrainer purge in a site boiler or the incinerator, per
+      kg'
   streams:
-  - S13
-  source: 'flowsheet stream S13: 0.0035 kg/kg, 30 wt% ether, 48 wt% isopropanol, 22 wt% water (D-006,
-    D-010)'
+  - S28
+  source: 'flowsheet stream S28 (the light ends S13 and the entrainer purge S27): 0.0106 kg/kg, 60 wt%
+    cyclohexane, 22 wt% isopropanol, 10 wt% ether, 8 wt% water (D-006, D-010, D-012)'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
   basic_uncertainty: 1.05
   treatment:
     kind: waste
-    route: the light ends (ether, isopropanol, water) burnt in the site's fuel system; its heat not credited
-      (D-010)
+    route: the light ends (ether, isopropanol, water) and the entrainer purge (cyclohexane, isopropanol)
+      burnt in the site's fuel system; its heat not credited (D-010, D-012)
   composition:
     fractions:
-      H2O: 0.21953323
-      IPA: 0.476008516
-      DIPE: 0.304458254
+      H2O: 0.079436771
+      IPA: 0.222995264
+      DIPE: 0.101716657
+      CYH: 0.595851308
     formulas:
       H2O: H2O
       IPA: C3H8O
       DIPE: C6H14O
-    source: stream table (S13)
+      CYH: C6H12
+    source: stream table (S28)
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 19536.2697
+  amount: 19543.5859
   unit: kWh
   link:
     source: flowsheet energy streams Q3 (C-101's condenser), Q5 (C-301's condenser and the decanter cooler),
@@ -382,8 +428,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:a9e19d000fcefe73ef34509a4c0dff3bdcccc85c8b9ba35662528dd8c0fde5f6
-    lca/lca.yaml: sha256:dbdd0a443818c8dddb0d749d93a44546ca5256011a9e732af6e13007c69393f8
-    process.yaml: sha256:7331c14420a5b8eab00eb14ba870a70f2a1ecf5a5e76c5046c110c19d35fb795
-    process/flowsheet.yaml: sha256:714caacf9c21332b2fec83a0bf227e97bf51c3b32a7805f52f7c13ca0e110deb
+    lca/lca.yaml: sha256:6206bee15ddea0058115bc4d7e67721c5a8075ff8579392d460526e3ce05b3d7
+    process.yaml: sha256:a40fea8e03f0855285f3363b41c44238502b3e2bbfafe6a0b5f9ba7679563afb
+    process/flowsheet.yaml: sha256:ac57076362e4648c5627a3a61b79da751fbcba38355f0304894c15050c210072
     process/materials.yaml: sha256:78852b31f05687013f0210767855ab0229c5f889261e38ff55fc8938e67ea1af
     process/simulation.yaml: sha256:ba9d18d123f700849c6de471fd1c68e45e14e5933d7e4ab116680119aeb39b98
