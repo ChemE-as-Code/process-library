@@ -1168,6 +1168,13 @@ technosphere:
       acrylic-acid-1: no library process makes it and no background activity is curated for it,
       so the estimate proxy below stands for it (ADR 0039, with its co-product acetone allocated
       by ADR 0050); a library producer of it, once one exists, takes precedence automatically.
+  gamma-butyrolactone:
+    proxy: gamma-butyrolactone
+    source: >-
+      gamma-Butyrolactone (registry gamma-butyrolactone), the feed of n-methyl-2-pyrrolidone-1
+      (feed:GBLF): no library process makes it, so the estimate proxy below stands for it
+      (ADR 0039, 1,4-butanediol dehydrogenation, its hydrogen co-product allocated by mass); a
+      library producer of it, once one exists, takes precedence automatically.
   inert-waste-landfill:
     activity: {name: "market for inert waste, for final disposal", reference_product: "inert waste, for final disposal", unit: kilogram, location: RoW}
     open:
@@ -4429,6 +4436,35 @@ proxies:
       the solvent (methyl isobutyl ketone), the acid catalyst, the heat, utilities, purification
       and transport; so the proxy is low by an unknown amount. Used by acrolein-1
       (consumable:hydroquinone-inhibitor, D-011 there) and acrylic-acid-1 (feed:HQ).
+  gamma-butyrolactone:
+    name: "gamma-butyrolactone, by dehydrogenation of 1,4-butanediol, hydrogen co-product allocated (Atlas estimate proxy)"
+    reference_product: "gamma-butyrolactone, estimated"
+    unit: kilogram
+    location: GLO
+    chemical: gamma-butyrolactone
+    basis: stoichiometric
+    reaction: "C4H10O2 -> C4H6O2 + 2 H2"
+    inputs:
+      - {dataset: {path: processes/1-4-butanediol-1/lca/dataset.yaml, product: "product:BDOP"}, amount: 1.047389, content: {component: BDO, fraction: 0.999470467}, source: "90.122 / 86.090 = 1.046835 kg 1,4-butanediol per kg GBL by the reaction (registry molar masses, IUPAC 2021), counted by the BDO of the library's 1-4-butanediol-1 (99.947 wt%): 1.046835 / 0.999470467 kg"}
+    coproducts:
+      - {chemical: hydrogen, amount: 0.046835, source: "2 x 2.016 / 86.090 kg hydrogen per kg GBL by the reaction (registry molar masses); the dehydrogenation releases it (US 5,955,620 A)"}
+    allocation:
+      method: mass
+      source: >-
+        docs/system-model.md section 2, step 3: no price of GBL or hydrogen is recorded in the
+        registry (docs/registry.md, missing prices), so the hierarchy falls back to mass: GBL
+        takes 1 / 1.046835 = 0.9553 of the route's inputs.
+    source: >-
+      Stoichiometric estimate of gamma-butyrolactone (GBL) by the gas-phase dehydrogenation of
+      1,4-butanediol over copper catalysts, the route US 5,210,229 A (Tonen, 1993, background)
+      names as the one generally used and US 5,955,620 A (BASF, 1999) runs at about 200 C with
+      97 to 99 % selectivity. The maleic anhydride hydrogenation route is not used. Not counted:
+      the selectivity losses (tetrahydrofuran, butanol), the catalyst, the reaction heat
+      (endothermic), the hydrogen's compression or use, the product distillation, utilities and
+      transport; so the proxy is low by an unknown amount. The open background activity
+      gamma-butyrolactone-bdo-dehydrogenation (lci/open) is the same route with ASSUMED energy
+      and no hydrogen allocation. Used by n-methyl-2-pyrrolidone-1 (feed:GBLF, D-003 and D-010
+      there).
 
   # --- chemical feeds (#309, group B): solutions and bases ---------------------------------------
   sodium-hydroxide-10:

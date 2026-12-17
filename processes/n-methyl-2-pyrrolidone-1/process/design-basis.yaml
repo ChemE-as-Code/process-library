@@ -1,0 +1,49 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# N-methyl-2-pyrrolidone (NMP), library issue ChemE-as-Code/process-library#1674. Values marked
+# ASSUMED are engineering choices of this concept study, not client or licensor data; every
+# decision is in DESIGN.md. Built from open sources only (patents, NIST WebBook, PubChem, the
+# chemicals and thermo packages).
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: N-methyl-2-pyrrolidone, liquid, to storage
+  product: {value: 30000, unit: t/a, provenance: assumed}            # ASSUMED (D-002): no open plant capacity was read
+  product_kg_per_h: 3750              # = 30 000 t/a / 8000 h/a
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}     # ASSUMED (D-002)
+  turndown: {value: 60, unit: "%", provenance: assumed}               # ASSUMED, not checked
+feeds:
+  - name: gamma-Butyrolactone (GBL)
+    composition: "Taken pure (ASSUMED); impurities such as methyl-GBL, which end as methyl-NMP in the product (US 7,227,029 B2), are not modelled"
+    origin: "No producer in the library; bought in, in the LCA an estimate from 1,4-butanediol (D-003, D-010)"
+    conditions: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: "0.920 kg per kg of product (scripts/balance.py)"
+  - name: Monomethylamine (MMA), anhydrous
+    composition: "Pure MMA as methylamines-1 delivers it (product:MMAP)"
+    origin: "methylamines-1 of this library (D-003)"
+    conditions: {pressure: {value: 600, unit: "kPa{a}", provenance: assumed}, temperature: {value: 315.0, unit: K, provenance: assumed}}
+    rate: "0.333 kg per kg of product: the MMA consumed and the MMA lost with the reaction water (scripts/balance.py)"
+products:
+  - name: N-Methyl-2-pyrrolidone
+    purity: "99.95 wt% NMP, 0.03 wt% water, 0.02 wt% GBL (ASSUMED design specification, inside the open specifications of US 6,248,902 B1 and US 7,227,029 B2: at least 99.5 to 99.8 wt% NMP, water below 0.05 wt%, GBL below 0.05 wt%)"
+    delivery: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}, battery_limit: "storage tank (outside the boundary)"}
+  - name: Reaction water
+    use: "C-202 distillate with 0.34 wt% MMA and 500 ppm NMP to biological wastewater treatment outside the boundary (D-007)"
+  - name: Heavy residue
+    use: "C-203 bottoms, by-products (hydroxyamide surrogate) with 30 wt% NMP, to incineration outside the boundary (D-007)"
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-008)}
+  - {name: MP steam, pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 471.4, unit: K, provenance: assumed}, use: "reboiler of C-202", note: ASSUMED level (D-008)}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "reboiler of C-203", note: ASSUMED level (D-008)}
+  - {name: Electric power, use: the two feed pumps, note: ASSUMED electric drive (D-008)}
+site:
+  location: ASSUMED generic site, not chosen
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "Route: GBL and anhydrous MMA in three adiabatic stages without catalyst and without added water, after US 6,248,902 B1 (D-001); the single-reactor route of US 7,227,029 B2 is the alternative not modelled."
+  - "MMA:GBL 1.2 mol/mol at the reactor inlet and about 51 bar(a), the patent example's values (D-005, D-006)."
+  - "Selectivity 96.3 % on GBL from the patent's effluent analysis (NMP 43.7, lights 0.7, heavies 1.0 mol%); lights and heavies lumped as the hydroxyamide surrogate NMH (D-004, D-005)."
+  - "80 % of the hydroxyamide cyclised in stage II (ASSUMED); stage III finishes to the selectivity (D-005)."
+  - "Reaction heat from the open liquid formation enthalpies of GBL, MMA, NMP and water (NIST WebBook); the hydroxyamide's is inferred from the patent's 190 C stage I outlet (D-006)."
+  - "Ideal liquid (Raoult) with thermo's pure-component data for every flash and column; no interaction parameters are open for these pairs (D-009)."
+  - "Column specifications: 99.5 wt% MMA in the recycle, 500 ppm MMA left in the crude, 500 ppm NMP in the water, 30 wt% NMP in the residue; refluxes 0.5 (C-202) and 1.0 (C-203) ASSUMED (D-007, D-008)."

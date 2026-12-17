@@ -90,6 +90,12 @@
 # acrolein or HCN use per kg of methionine was read (clean-room build, the licensed encyclopedia
 # chapter not read). The stoichiometric floors (0.3757 kg acrolein and 0.1811 kg HCN per kg) are
 # limits, not ranges.
+#
+# N-Methyl-2-pyrrolidone (n-methyl-2-pyrrolidone-1, #1674): the dataset takes its feed ratio and
+# selectivity from US 6,248,902 B1, so they are not bound. US 7,227,029 B2 gives a conversion and
+# selectivity for one reactor of its variant, not a plant's consumption; no other open figure for
+# a plant's GBL or MMA use per kg of NMP was read. The stoichiometric floors (0.8684 kg GBL and
+# 0.3133 kg MMA per kg) are limits, not ranges.
 schema: cheme-as-code/benchmarks/v1
 family: nitrogen-organics
 
@@ -437,6 +443,14 @@ kpis:
     title: Hydrogen cyanide consumption per kg of DL-methionine
     unit: kg/kg
     no_open_reference: "No open source independent of the dataset with a plant's HCN use per kg of methionine found (searched 2026-12-10 as for methionine-specific-acrolein). US 5,770,769 A's HCN/MMP ratio of 1.005-1.05 is the dataset's own basis; the stoichiometric floor is 0.1811 kg/kg."
+  nmp-specific-gbl:
+    title: gamma-Butyrolactone consumption per kg of N-methyl-2-pyrrolidone
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's GBL use per kg of NMP found (searched 2026-12-17: Google Patents US 6,248,902 B1 and US 7,227,029 B2 read; the first is the dataset's own basis, its effluent analysis giving the selectivity; the second gives a GBL conversion above 99 % and a selectivity above 97 % for its single-reactor variant, a bound on one reactor, not a plant's consumption with its distillation losses). The stoichiometric floor is 86.090 / 99.133 = 0.8684 kg/kg, a limit, not a range of plants."
+  nmp-specific-mma:
+    title: Monomethylamine consumption per kg of N-methyl-2-pyrrolidone
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's MMA use per kg of NMP found (searched 2026-12-17 as for nmp-specific-gbl). The MMA:GBL ratio of 1.05 to 1.4 in US 6,248,902 B1 is the reactor feed with the excess recycled, not a consumption. The stoichiometric floor is 31.058 / 99.133 = 0.3133 kg/kg, a limit, not a range of plants."
 
 datasets:
   - process: caprolactam-1
@@ -598,3 +612,9 @@ datasets:
     kpis:
       methionine-specific-acrolein: {expression: feed:ACRF / product:METP, per: product:METP}
       methionine-specific-hcn: {expression: feed:HCNF / product:METP, per: product:METP}
+  - process: n-methyl-2-pyrrolidone-1
+    dataset: n-methyl-2-pyrrolidone-from-gamma-butyrolactone-and-monomethylamine-30-kt-a
+    conditions: {technology: "gamma-butyrolactone and anhydrous monomethylamine (1:1.2) in three adiabatic liquid-phase stages without catalyst at about 50 bar, MMA recycle, vacuum dewatering and NMP distillation", basis: "concept balance, the selectivity of the effluent analysis of US 6,248,902 B1, ASSUMED column splits and refluxes (DESIGN.md D-004 to D-009)"}
+    kpis:
+      nmp-specific-gbl: {expression: feed:GBLF / product:NMPP, per: product:NMPP}
+      nmp-specific-mma: {expression: feed:MMAF / product:NMPP, per: product:NMPP}

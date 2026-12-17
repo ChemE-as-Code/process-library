@@ -300,6 +300,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 189 | `l-lysine` | L-Lysine (fermentation, feed-grade granulate) | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | l-lysine-1 (T2) |
 | 190 | `activated-alumina` | Activated alumina balls (flash dehydration of Bayer hydroxide) | aluminium | n/a, to be sourced | n/a | - | - | 2 | activated-alumina-1 (T2) |
 | 191 | `ethyl-acetate` | Ethyl acetate by Fischer esterification (reactive distillation) | oxygenates | n/a, to be sourced | medium | VOC emissions | - | 2 | ethyl-acetate-1 (T2) |
+| 192 | `n-methyl-2-pyrrolidone` | N-Methyl-2-pyrrolidone (NMP) from gamma-butyrolactone and monomethylamine | nitrogen-organics | n/a, to be sourced | n/a | reproductive toxicity (REACH Annex XVII entry 71) | acetylene, butadiene | 2 | n-methyl-2-pyrrolidone-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
