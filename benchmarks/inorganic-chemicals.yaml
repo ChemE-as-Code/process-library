@@ -454,6 +454,14 @@ kpis:
         source:
           <<: *unido-1991-alum
           locator: Table 4.1-4 Specific consumptions, ATH column (printed p. 305)
+  naome-specific-caustic:
+    title: Caustic soda (50 wt%) consumption per kg of sodium methoxide solution (30 wt%)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's caustic soda use per kg of 30 wt% sodium methoxide solution found independent of the dataset (searched 2026-12-16: US 6,759,560 B2 and US 2,877,274 A read, whose examples are the dataset's own basis; web search for sodium methylate production consumption gave only patents). The stoichiometric amount (0.444 kg/kg) follows from the entry's own assumed product composition and lies within 0.3 % of the dataset, so it discriminates nothing and is no sanity bound."
+  naome-specific-methanol:
+    title: Fresh methanol consumption per kg of sodium methoxide solution (30 wt%)
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's methanol use per kg of 30 wt% solution found (searched 2026-12-16 as for naome-specific-caustic). The stoichiometric amount (0.878 kg/kg, the product's methanol plus the methanol consumed) follows from the entry's own assumed product composition and lies within 0.4 % of the dataset, so it discriminates nothing and is no sanity bound."
 
 datasets:
   - process: phosphorus-tribromide-1
@@ -566,3 +574,9 @@ datasets:
         expression: feed:POWER / (product:PROD + product:LIQ * const:liquid-alum-equivalent)
         reference: unido-1991-alum-electricity
         out_of_range_reason: "7.57 kWh per t of 17.5 % equivalent: the solid takes UNIDO's 10 kWh/t, but the liquid alum's share of the melt takes only the digestion's half (5 kWh/t), as it is not solidified or crushed; the split is ASSUMED (aluminium-sulfate-1 DESIGN.md D-007)"
+  - process: sodium-methoxide-1
+    dataset: sodium-methoxide-30-wt-in-methanol-from-caustic-soda-and-methanol-50-kt-a-of-solution
+    conditions: {technology: "50 wt% caustic soda and methanol in a reaction column with the water stripped overhead, methanol/water rectifier with recycle, atmospheric pressure, 30 wt% product"}
+    kpis:
+      naome-specific-caustic: {expression: feed:CAUS / product:NAOMEP, per: product:NAOMEP}
+      naome-specific-methanol: {expression: feed:MEOHF / product:NAOMEP, per: product:NAOMEP}

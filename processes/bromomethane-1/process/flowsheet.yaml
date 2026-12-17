@@ -1,0 +1,315 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Bromomethane (methyl bromide) from methanol and 48 wt-% hydrobromic acid in a continuous
+# reactive still (about 45 wt-% HBr, 121 C, water reflux; EP 0 446 537 A1), the overhead
+# partly condensed, the aqueous condensate steam-stripped of its dissolved bromomethane, the gas
+# dried and freed of dimethyl ether in concentrated sulfuric acid, compressed and condensed to a
+# liquid for pressure storage (DESIGN.md D-001..D-009). Methanol (methanol-1) and the acid
+# (hydrogen-bromide-1) are boundary feeds. Simulated in DWSIM only for K301 and E301 (D-006):
+# every electrolyte and aqueous stage is outside the DWSIM route; the reactions carry no cheme
+# reactor model.
+# Where the values come from:
+# - the feeds' temperatures and pressures are design choices (D-003), ASSUMED;
+# - every flow, composition and duty is from the independent balance script scripts/balance.py
+#   (D-006), run with `cheme run scripts/balance.py` and given as ASSUMED; its inputs are
+#   sourced or ASSUMED in DESIGN.md. The reflux of the still is not drawn: its heat load is in Q1
+#   and Q2 (reflux ratio 1.0, ASSUMED);
+# - temperatures and pressures of the process streams are design choices (D-004, D-007..D-009).
+schema: cheme/process/v1
+kind: flowsheet
+title: Bromomethane from methanol and hydrobromic acid, 4 kt/a
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - {id: design, description: "Design case: 500 kg/h liquid bromomethane at the gate, 8000 h/a, 98.5 mol-% of the methanol to bromomethane (D-002, D-005)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: MEOH, title: "Methanol (methanol-1) from storage", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: HBRAC, title: "Hydrobromic acid 48 wt-% (hydrogen-bromide-1, S12 there)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: H2SO4F, title: "Sulfuric acid 98 wt-% for the drying circuit", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: LP steam 450 kPa(a) (condensate returned)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "D-010: site LP steam level, as hydrogen-bromide-1 D-007"}
+      supply_temperature: {value: 421.1, provenance: assumed, source: "saturation at 450 kPa(a): IAPWS-IF97 region 4 (R7-97(2012) Eq. 31), 421.06 K, D-010"}
+      min_approach: {value: 10, provenance: assumed, source: D-010}
+    ports:
+      - {id: r101, direction: out, kind: energy}
+      - {id: c101, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power (AC, grid)
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: k301, direction: out, kind: energy}
+      - {id: aux, direction: out, kind: energy}
+products:
+  - {id: MEBR, title: "Liquid bromomethane (99.99 wt-%) to pressure storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: EFF, title: "Stripped aqueous effluent (dilute acid water, 0.2 wt-% HBr) to neutralisation and treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: SPENT, title: "Spent sulfuric acid 90 wt-% (with absorbed dimethyl ether) to regeneration or neutralisation", category: wastewater, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: D-010}
+      return_temperature: {value: 308.15, provenance: assumed, source: D-010}
+      min_approach: {value: 5, provenance: assumed, source: D-010}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: e101, direction: in, kind: energy}
+      - {id: e301, direction: in, kind: energy}
+      - {id: c201, direction: in, kind: energy}
+
+blocks:
+  - id: REACT
+    title: Reactive still, condensation and condensate stripping
+    class: ReactingChemicals
+    ports:
+      - {id: meoh, direction: in}
+      - {id: acid, direction: in}
+      - {id: gas, direction: out}
+      - {id: eff, direction: out}
+      - {id: heat1, direction: in, kind: energy}
+      - {id: heat2, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: PURIFY
+    title: Acid drying, compression and condensation
+    class: SeparatingByThermalProcess
+    ports:
+      - {id: gas, direction: in}
+      - {id: h2so4, direction: in}
+      - {id: prod, direction: out}
+      - {id: spent, direction: out}
+      - {id: power, direction: in, kind: energy}
+      - {id: aux, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+
+steps:
+  # REACT: reactive still with water reflux, partial condenser, steam stripper (D-004, D-005, D-007)
+  - id: R101
+    block: REACT
+    title: Reactive still (methanol and HBr acid, about 45 wt-% HBr in the pot, packed rectifying section)
+    class: ReactingChemicals
+    reactions: [MEBR_SYN, DME_SIDE]
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: meoh, direction: in, delegates: meoh}
+      - {id: acid, direction: in, delegates: acid}
+      - {id: strip, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy, delegates: heat1}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: E101
+    block: REACT
+    title: Overhead partial condenser (cooling water, 40 C)
+    class: Cooling
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: gas}
+      - {id: liq, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: C101
+    block: REACT
+    title: Condensate steam stripper (reboiled)
+    class: Distilling
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out}
+      - {id: bot, direction: out, delegates: eff}
+      - {id: heat, direction: in, kind: energy, delegates: heat2}
+  # PURIFY: sulfuric acid circuit, compressor, product condenser (D-008, D-009)
+  - id: C201
+    block: PURIFY
+    title: Sulfuric acid dryer and dimethyl ether absorber (98 to 90 wt-%, circulating, cooled)
+    class: Absorbing
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: gas, direction: in, delegates: gas}
+      - {id: acid, direction: in, delegates: h2so4}
+      - {id: out, direction: out}
+      - {id: spent, direction: out, delegates: spent}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: K301
+    block: PURIFY
+    title: Bromomethane compressor (95 to 400 kPa(a))
+    class: Compressing
+    links: [{target: equipment, ref: K-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: power}
+  - id: E301
+    block: PURIFY
+    title: Product condenser (cooling water, 40 C)
+    class: Cooling
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: prod}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: U101
+    block: PURIFY
+    title: Acid circulation pump, feed pumps, instruments and analysers
+    class: ProcessStep
+    links: [{target: equipment, ref: C-201}]
+    ports:
+      - {id: aux, direction: in, kind: energy, delegates: aux}
+
+# Material streams: flow (kg/h) and composition (mass fractions) from scripts/balance.py (D-006);
+# temperatures and pressures are design choices (D-003, D-004, D-007..D-009), ASSUMED.
+streams:
+  - id: S1
+    title: Methanol feed
+    from: MEOH.out
+    to: R101.meoh
+    template: methanol
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: delivered from the methanol-1 tank farm at ambient"}
+        pressure: {value: 200.0, provenance: assumed, source: "D-003: transfer pump of the tank farm (outside the boundary)"}
+        flow: {value: 171.301, basis: mass, provenance: assumed, source: "scripts/balance.py: methanol for 500 kg/h product at 98.5 mol-% yield (D-005)"}
+        composition: {basis: mass_fraction, values: {MEOH: 1.0000000}, provenance: assumed, source: "D-003: pure methanol; real grade AA carries water below 0.1 wt-%, not modelled"}
+  - id: S2
+    title: Hydrobromic acid 48 wt-% feed
+    from: HBRAC.out
+    to: R101.acid
+    template: acid
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "hydrogen-bromide-1 S12 delivery (D-003)"}
+        pressure: {value: 300.0, provenance: assumed, source: "hydrogen-bromide-1 S12 delivery, D-003"}
+        flow: {value: 890.049, basis: mass, provenance: assumed, source: "scripts/balance.py: HBr equal to the bromomethane formed plus the HBr of the effluent (D-005)"}
+        composition: {basis: mass_fraction, values: {HBR: 0.4800000, H2O: 0.5200000}, provenance: assumed, source: "hydrogen-bromide-1 S12 composition (48.0 wt-% HBr), D-003"}
+  - id: S3
+    title: Still overhead vapour to the condenser
+    from: R101.out
+    to: E101.in
+    template: overhead
+    state:
+      design:
+        temperature: {value: 370.0, provenance: assumed, source: "D-004: column head at about 97 C under 105 kPa(a), water-rich vapour (pot 121 C, EP 0 446 537 A1 Ex. 13: 118-121 C)"}
+        pressure: {value: 105.0, provenance: assumed, source: "D-004: 5 kPa above the condenser plus the packing"}
+        flow: {value: 1088.928, basis: mass, provenance: assumed, source: "scripts/balance.py: net overhead of the reactive still plus the stripper vapour S6 (D-005, D-007)"}
+        composition: {basis: mass_fraction, values: {MEBR: 0.4684443, DME: 0.0005654, H2O: 0.5283701, HBR: 0.0010481, MEOH: 0.0015721}, provenance: assumed, source: "scripts/balance.py: net overhead of the reactive still plus the stripper vapour S6 (D-005, D-007)"}
+  - id: S4
+    title: Wet bromomethane gas to the acid dryer
+    from: E101.gas
+    to: C201.gas
+    template: overhead
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: cooling-water condenser outlet, 40 C"}
+        pressure: {value: 100.0, provenance: assumed, source: "D-007: 100 kPa(a) at the condenser outlet"}
+        flow: {value: 508.138, basis: mass, provenance: assumed, source: "scripts/balance.py: water-saturated at 313.15 K and 100 kPa(a), 7.385 kPa vapour pressure of water (D-007)"}
+        composition: {basis: mass_fraction, values: {MEBR: 0.9838637, DME: 0.0012117, H2O: 0.0149246}, provenance: assumed, source: "scripts/balance.py: water-saturated at 313.15 K and 100 kPa(a), 7.385 kPa vapour pressure of water (D-007)"}
+  - id: S5
+    title: Aqueous condensate to the stripper
+    from: E101.liq
+    to: C101.in
+    template: aqueous
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: condenser outlet"}
+        pressure: {value: 100.0, provenance: assumed, source: "D-007"}
+        flow: {value: 580.790, basis: mass, provenance: assumed, source: "scripts/balance.py: 0.2 wt-% HBr, 0.3 wt-% methanol, bromomethane dissolved at 1.75 g/100 g solution (D-005, D-007)"}
+        composition: {basis: mass_fraction, values: {MEBR: 0.0175000, H2O: 0.9775875, HBR: 0.0019650, MEOH: 0.0029475}, provenance: assumed, source: "scripts/balance.py: 0.2 wt-% HBr, 0.3 wt-% methanol, bromomethane dissolved at 1.75 g/100 g solution (D-005, D-007)"}
+  - id: S6
+    title: Stripper vapour (bromomethane and steam) to the still
+    from: C101.vap
+    to: R101.strip
+    template: aqueous
+    state:
+      design:
+        temperature: {value: 373.15, provenance: assumed, source: "D-007: saturated at the stripper top"}
+        pressure: {value: 115.0, provenance: assumed, source: "D-007: 10 kPa above the still head, driven by the stripper pressure"}
+        flow: {value: 27.577, basis: mass, provenance: assumed, source: "scripts/balance.py: 99.9 % of the dissolved bromomethane and the boil-up water, 3 wt-% of the feed (D-007)"}
+        composition: {basis: mass_fraction, values: {MEBR: 0.3681883, H2O: 0.6318117}, provenance: assumed, source: "scripts/balance.py: 99.9 % of the dissolved bromomethane and the boil-up water, 3 wt-% of the feed (D-007)"}
+  - id: S7
+    title: Stripped aqueous effluent to treatment
+    from: C101.bot
+    to: EFF.in
+    template: aqueous
+    state:
+      design:
+        temperature: {value: 376.15, provenance: assumed, source: "D-007: bubble point at 115 kPa(a)"}
+        pressure: {value: 115.0, provenance: assumed, source: "D-007"}
+        flow: {value: 553.213, basis: mass, provenance: assumed, source: "scripts/balance.py: S5 less the stripper vapour (D-007)"}
+        composition: {basis: mass_fraction, values: {MEBR: 0.0000184, H2O: 0.9948242, HBR: 0.0020630, MEOH: 0.0030944}, provenance: assumed, source: "scripts/balance.py: S5 less the stripper vapour (D-007)"}
+  - id: S8
+    title: Sulfuric acid 98 wt-% make-up
+    from: H2SO4F.out
+    to: C201.acid
+    template: sulfuric
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-008: from storage at ambient"}
+        pressure: {value: 200.0, provenance: assumed, source: "D-008"}
+        flow: {value: 91.552, basis: mass, provenance: assumed, source: "scripts/balance.py: make-up that holds the circulating acid at 90 wt-% when it takes up the water and DME of the gas (D-008)"}
+        composition: {basis: mass_fraction, values: {H2SO4: 0.9800000, H2O: 0.0200000}, provenance: assumed, source: "D-008: 98 wt-% sulfuric acid, 2 wt-% water"}
+  - id: S9
+    title: Dry bromomethane gas to the compressor
+    from: C201.out
+    to: K301.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: out of the acid circuit at 40 C"}
+        pressure: {value: 95.0, provenance: assumed, source: "D-008: 5 kPa below the wet gas, packing and demister"}
+        flow: {value: 500.000, basis: mass, provenance: assumed, source: "scripts/balance.py: dry gas, 90 % of the DME absorbed (D-008)"}
+        composition: {basis: mass_fraction, values: {MEBR: 0.9998769, DME: 0.0001231}, provenance: assumed, source: "scripts/balance.py: dry gas, 90 % of the DME absorbed (D-008)"}
+  - id: S10
+    title: Spent sulfuric acid 90 wt-% to regeneration
+    from: C201.spent
+    to: SPENT.in
+    template: sulfuric
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 150.0, provenance: assumed, source: "D-008: pumped out of the circuit"}
+        flow: {value: 99.689, basis: mass, provenance: assumed, source: "scripts/balance.py: make-up plus the water and DME absorbed (D-008)"}
+        composition: {basis: mass_fraction, values: {H2SO4: 0.9000000, H2O: 0.0944413, DME: 0.0055587}, provenance: assumed, source: "scripts/balance.py: make-up plus the water and DME absorbed (D-008)"}
+  - id: S11
+    title: Compressed bromomethane gas to the condenser
+    from: K301.out
+    to: E301.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 432.02, provenance: assumed, source: "scripts/balance.py: isentropic compression 95 to 400 kPa(a), efficiency 0.75 ASSUMED (D-009)"}
+        pressure: {value: 400.0, provenance: assumed, source: "D-009: 400 kPa(a), a MINIMUM: the product bubble pressure at 313 K is 345.6 kPa on the correlation and 380.6 kPa on Peng-Robinson (5.1 % margin on the governing PR value); I-08"}
+        flow: {value: 500.000, basis: mass, provenance: assumed, source: "scripts/balance.py: the dry gas S9 (D-009)"}
+        composition: {basis: mass_fraction, values: {MEBR: 0.9998769, DME: 0.0001231}, provenance: assumed, source: "scripts/balance.py: the dry gas S9 (D-009)"}
+  - id: S12
+    title: Liquid bromomethane to pressure storage
+    from: E301.out
+    to: MEBR.in
+    template: gas
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-009: condensed against cooling water at 40 C (supply 25 C, return 35 C)"}
+        pressure: {value: 390.0, provenance: assumed, source: "D-009: 390 kPa(a) after the condenser pressure drop, a MINIMUM: bubble pressure at 313 K 345.6 kPa (correlation) or 380.6 kPa (Peng-Robinson), so the liquid is subcooled by 44 kPa or, governing, 9.4 kPa (2.5 %); I-08"}
+        flow: {value: 500.000, basis: mass, provenance: assumed, source: "scripts/balance.py: 500 kg/h design basis (D-002)"}
+        composition: {basis: mass_fraction, values: {MEBR: 0.9998769, DME: 0.0001231}, provenance: assumed, source: "scripts/balance.py: 500 kg/h design basis (D-002)"}
+  - {id: Q1, title: "Still reboil duty (net heating plus reflux boil-up), LP steam", kind: energy, from: LPS.r101, to: R101.heat, state: {design: {duty: {value: 782.980, provenance: assumed, source: "scripts/balance.py: still net duty 432 kW (reaction, feed heating, vaporisation of the water at the still head, 6.07 kmol gross per kmol product including the stripper return) plus the reflux boil-up (reflux ratio 1.0 ASSUMED, D-007); steam 1 330 kg/h"}}}}
+  - {id: Q2, title: "Dephlegmator cooling water duty (reflux condensation)", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 350.990, provenance: assumed, source: "scripts/balance.py: reflux ratio 1.0 mol/mol of the net overhead water at 370 K (D-007)"}}}}
+  - {id: Q3, title: "Overhead condenser cooling water duty", kind: energy, from: E101.cw, to: CW.e101, state: {design: {duty: {value: 402.116, provenance: assumed, source: "scripts/balance.py: S3 to the gas S4 and condensate S5 at 313.15 K (D-007)"}}}}
+  - {id: Q4, title: "Stripper reboiler LP steam duty", kind: energy, from: LPS.c101, to: C101.heat, state: {design: {duty: {value: 53.307, provenance: assumed, source: "scripts/balance.py: heating S5 from 313 to 376 K and the boil-up of 3 wt-% of the feed (D-007)"}}}}
+  - {id: Q5, title: "Compressor shaft power", kind: energy, from: POWER.k301, to: K301.power, state: {design: {duty: {value: 8.344, provenance: assumed, source: "scripts/balance.py: ideal-gas isentropic compression 95 to 400 kPa(a), efficiency 0.75 ASSUMED (D-009); DWSIM 8.196 kW, the script's 8.344 kW is the more demanding (D-006, I-11)"}}}}
+  - {id: Q6, title: "Product condenser cooling water duty", kind: energy, from: E301.cw, to: CW.e301, state: {design: {duty: {value: 41.930, provenance: assumed, source: "scripts/balance.py: de-superheating and condensation of S11 to the liquid at 313.15 K (D-009); DWSIM 42.26 kW is the more demanding, E-301 is sized on it (D-006, I-11)"}}}}
+  - {id: Q7, title: "Acid circuit cooler cooling water duty", kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 4.771, provenance: assumed, source: "scripts/balance.py: latent heat of the water absorbed by the sulfuric acid; heat of dilution not estimated (D-008)"}}}}
+  - {id: Q8, title: "Pumps, instruments and analysers (ASSUMED allowance)", kind: energy, from: POWER.aux, to: U101.aux, state: {design: {duty: {value: 5.000, provenance: assumed, source: "scripts/balance.py: 5 kW ASSUMED allowance for the acid circulation pump, feed pumps, instruments and analysers (D-010)"}}}}
+layout: {bfd: {}, pfd: {}}

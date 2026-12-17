@@ -1,0 +1,20 @@
+# Reactions of sodium-methoxide-1 (DESIGN.md D-004). Schema cheme/reactions/v1.
+# One reaction, in the reaction column R-101 (caustic soda in methanol, the water stripped out
+# with methanol vapour): NaOH + CH3OH -> CH3ONa + H2O. It is an equilibrium that the water removal
+# drives to the right, so the conversion of the caustic soda is the residual caustic of the
+# product (410 ppm by weight in the sourced example, US 6,759,560 B2 Example 1). No heat of
+# reaction is given: no open value was read for caustic soda in methanol, and the reaction column
+# is solved as a specified split by scripts/balance.py (a salt in water and methanol: outside
+# DWSIM, D-007). Heat of reaction and of mixing are ASSUMED zero in that script (D-008).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: NAOME
+    title: Sodium methoxide from caustic soda and methanol
+    equation: NaOH + CH3OH -> CH3ONa + H2O
+    stoichiometry: {NAOH: -1.0, MEOH: -1.0, NAOME: 1.0, H2O: 1.0}
+    phase: liquid
+    reversible: true
+    conversion: {key: NAOH, value: 0.998158, provenance: assumed, source: "D-004: the product of US 6,759,560 B2 Example 1 holds 410 ppm NaOH beside 30 wt% sodium methoxide, i.e. 0.18 mol% of the methoxide's equivalent: 99.82 % of the caustic soda converted (the product holds 2.56 kg/h of the 1390.7 kg/h fed)"}
+    catalyst: none
+    sources: ["US 6,759,560 B2 (BASF, 2004): alkali methylates from aqueous alkali hydroxide and methanol in a reaction column, the water removed with the methanol vapour", "US 2,877,274 A (DuPont, 1959): the same reaction in one distillation column"]
