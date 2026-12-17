@@ -89,6 +89,7 @@ TOOLING_SCRIPTS = (
     "export_snapshots",
     "fetch_issues",
     "fetch_prices",
+    "lca_allocation_notes",
     "lci_activities",
     "lci_flows",
     "lci_results",
