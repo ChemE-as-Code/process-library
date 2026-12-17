@@ -1,0 +1,13 @@
+# Simulation settings. Schema: `cheme schema process-simulation`.
+# Not run: no property package of the DWSIM route covers the aqueous HCl, the scrubber's salts and
+# the furnace's chlorine chemistry together (DESIGN.md L-1).
+# This file only records the energy mode of two steps: the furnace's residence zone R102 (the
+# Deacon equilibrium) is adiabatic, its small heat of reaction staying in the gas that the boiler
+# H101 cools (D-005); the caustic scrubber R201 is adiabatic, its heat of neutralisation (about
+# 0.1 MW) left in the liquor and the gas, the scrubber taken as isothermal in scripts/balance.py
+# (D-008).
+schema: cheme/simulation/v1
+kind: simulation
+specs:
+  R102: {mode: adiabatic}
+  R201: {mode: adiabatic}

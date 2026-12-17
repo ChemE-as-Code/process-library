@@ -1,0 +1,110 @@
+# Reactions of chlorinated-residue-incineration-1 (DESIGN.md D-004 to D-008). Schema: `cheme
+# schema process-reactions`. Model basis: conversions per step, not kinetics; no duty is written
+# by core for these steps (the furnace's wall loss, the boiler's heat and the absorber's cooling
+# come from scripts/balance.py).
+#
+# - The residues burn out completely in the furnace R101 (destruction above 1100 C for two
+#   seconds, IED Chapter IV as LVOC BREF 11.4.3.5 and BAT 76 state it; D-004): carbon to CO2,
+#   chlorine to HCl, the hydrogen left over to water. Tetrachloromethane brings no hydrogen: it is
+#   written as hydrolysed by the furnace's water (the net effect of its oxidation to Cl2 and the
+#   Deacon reaction run backwards). The residues carry more H than Cl (111 against 58 kmol/h), so
+#   no hydrogen donor is needed (D-004).
+# - The minor products (CO, TVOC, NOx) are written as small conversions so that the stack gas
+#   leaves at the medians of the LVOC BREF's EDC/VCM end-of-pipe data (Table 11.4); they are
+#   bookkeeping, not mechanisms: CO and TVOC take their carbon from the natural gas, NOx its
+#   nitrogen from the N2 at the furnace inlet (D-007).
+# - At the furnace exit R102 part of the HCl is oxidised to chlorine by the Deacon equilibrium at
+#   1473 K, taken as frozen through the boiler and the quench (D-005).
+# - The caustic scrubber R201 neutralises what the absorber leaves of the HCl and takes the Cl2 as
+#   hypochlorite (D-008).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # ---------------------------------------------------------------- furnace R-101 (step R101)
+  - id: COMB_TCE
+    title: Combustion of 1,1,2-trichloroethane
+    equation: C2H3Cl3 + 2 O2 -> 2 CO2 + 3 HCl
+    stoichiometry: {TCE: -1, O2: -2, CO2: 2, HCL: 3}
+    phase: vapor
+    conversion: {key: TCE, value: 1.0, provenance: given, source: "complete destruction above 1100 C for 2 s (LVOC BREF 2017, section 11.4.3.5: residues converted completely to CO2, HCl and water; BAT 76); EDC and VCM at the stack below detection in most plants (Table 11.4), D-004"}
+    sources: ["Falcke et al. (2017) LVOC BREF, EUR 28882 EN, section 11.4.3.5 and Table 11.4"]
+  - id: COMB_EDC
+    title: Combustion of 1,2-dichloroethane
+    equation: C2H4Cl2 + 2.5 O2 -> 2 CO2 + H2O + 2 HCl
+    stoichiometry: {EDC: -1, O2: -2.5, CO2: 2, H2O: 1, HCL: 2}
+    phase: vapor
+    conversion: {key: EDC, value: 1.0, provenance: given, source: "complete destruction (LVOC BREF 11.4.3.5, Table 11.4), D-004"}
+    sources: ["Falcke et al. (2017) LVOC BREF, EUR 28882 EN, section 11.4.3.5"]
+  - id: COMB_EC
+    title: Combustion of chloroethane
+    equation: C2H5Cl + 3 O2 -> 2 CO2 + 2 H2O + HCl
+    stoichiometry: {EC: -1, O2: -3, CO2: 2, H2O: 2, HCL: 1}
+    phase: vapor
+    conversion: {key: EC, value: 1.0, provenance: given, source: "complete destruction (LVOC BREF 11.4.3.5), D-004"}
+  - id: COMB_MECL
+    title: Combustion of chloromethane
+    equation: CH3Cl + 1.5 O2 -> CO2 + H2O + HCl
+    stoichiometry: {MECL: -1, O2: -1.5, CO2: 1, H2O: 1, HCL: 1}
+    phase: vapor
+    conversion: {key: MECL, value: 1.0, provenance: given, source: "complete destruction (LVOC BREF 11.4.3.5), D-004"}
+  - id: HYD_TECM
+    title: Tetrachloromethane to CO2 and HCl with the furnace's water (net reaction)
+    equation: CCl4 + 2 H2O -> CO2 + 4 HCl
+    stoichiometry: {TECM: -1, H2O: -2, CO2: 1, HCL: 4}
+    phase: vapor
+    conversion: {key: TECM, value: 1.0, provenance: given, source: "complete destruction (LVOC BREF 11.4.3.5), written as the net reaction with the water of the furnace gas (D-004)"}
+  - id: COMB_VCM
+    title: Combustion of vinyl chloride
+    equation: C2H3Cl + 2.5 O2 -> 2 CO2 + H2O + HCl
+    stoichiometry: {VCM: -1, O2: -2.5, CO2: 2, H2O: 1, HCL: 1}
+    phase: vapor
+    conversion: {key: VCM, value: 1.0, provenance: given, source: "complete destruction (LVOC BREF 11.4.3.5, Table 11.4), D-004"}
+  - id: COMB_CH4
+    title: Combustion of the pilot and support gas (as methane)
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1, O2: -2, CO2: 1, H2O: 2}
+    phase: vapor
+    conversion: {key: CH4, value: 0.999187596, provenance: assumed, source: "scripts/balance.py: the methane less what PIC_CO and PIC_VOC take (D-007)"}
+  - id: PIC_CO
+    title: Carbon left as CO (incomplete combustion), written against the natural gas
+    equation: CH4 + 1.5 O2 -> CO + 2 H2O
+    stoichiometry: {CH4: -1, O2: -1.5, CO: 1, H2O: 2}
+    phase: vapor
+    conversion: {key: CH4, value: 0.000637501394, provenance: assumed, source: "scripts/balance.py: CO at 1.7 mg/Nm3 in the stack gas, dry at 11 % O2, the median of LVOC BREF Table 11.4 (EDC/VCM combined end-of-pipe treatment), D-007"}
+    sources: ["Falcke et al. (2017) LVOC BREF, EUR 28882 EN, Table 11.4"]
+  - id: PIC_VOC
+    title: Carbon left as volatile organic compounds (TVOC as C3H6), written against the natural gas
+    equation: 3 CH4 + 1.5 O2 -> C3H6 + 3 H2O
+    stoichiometry: {CH4: -3, O2: -1.5, NMVOC: 1, H2O: 3}
+    phase: vapor
+    conversion: {key: CH4, value: 0.000174902555, provenance: assumed, source: "scripts/balance.py: TVOC at 0.2 mg C/Nm3 in the stack gas, dry at 11 % O2, the median of LVOC BREF Table 11.4, D-007"}
+    sources: ["Falcke et al. (2017) LVOC BREF, EUR 28882 EN, Table 11.4"]
+  - id: NOX
+    title: Nitrogen oxides formed in the furnace (thermal NOx, as NO2)
+    equation: N2 + 2 O2 -> 2 NO2
+    stoichiometry: {N2: -1, O2: -2, NO2: 2}
+    phase: vapor
+    conversion: {key: N2, value: 1.16631845e-05, provenance: assumed, source: "scripts/balance.py: NOx at 36 mg/Nm3 as NO2 in the stack gas, dry at 11 % O2, the median of LVOC BREF Table 11.4 (incinerators 8 to 101 mg/Nm3, section 11.4.1.3), without a DeNOx step (D-007)"}
+    sources: ["Falcke et al. (2017) LVOC BREF, EUR 28882 EN, Table 11.4 and section 11.4.1.3"]
+  # ---------------------------------------------------------------- furnace exit (step R102)
+  - id: DEACON
+    title: Oxidation of HCl to chlorine at the furnace exit (Deacon equilibrium)
+    equation: 4 HCl + O2 -> 2 Cl2 + 2 H2O
+    stoichiometry: {HCL: -4, O2: -1, CL2: 2, H2O: 2}
+    phase: vapor
+    conversion: {key: HCL, value: 0.036103326, provenance: assumed, source: "scripts/balance.py: the ideal-gas equilibrium at 1473 K and 100.8 kPa(a) (K = 0.0014 from the formation enthalpies, entropies and heat capacities of chemicals 1.5.2 and thermo 0.6.1), frozen through the boiler and the quench (ASSUMED, D-005)"}
+  # ---------------------------------------------------------------- caustic scrubber (step R201)
+  - id: NEUT_HCL
+    title: Neutralisation of the residual HCl with caustic soda
+    equation: HCl + NaOH -> NaCl + H2O
+    stoichiometry: {HCL: -1, NAOH: -1, NACL: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: HCL, value: 0.975961123, provenance: assumed, source: "scripts/balance.py: HCl at 3 mg/Nm3 in the stack gas, dry at 11 % O2, the median of LVOC BREF Table 11.4 (BAT-AEL 2 to 10 mg/Nm3, Table 13.11), D-008"}
+    sources: ["Falcke et al. (2017) LVOC BREF, EUR 28882 EN, Tables 11.4 and 13.11"]
+  - id: NEUT_CL2
+    title: Absorption of chlorine in caustic soda as hypochlorite
+    equation: Cl2 + 2 NaOH -> NaCl + NaClO + H2O
+    stoichiometry: {CL2: -1, NAOH: -2, NACL: 1, NACLO: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: CL2, value: 0.999735982, provenance: assumed, source: "scripts/balance.py: Cl2 at 1.2 mg/Nm3 in the stack gas, dry at 11 % O2, the median of LVOC BREF Table 11.4 (BAT-AEL below 1 to 4 mg/Nm3, Table 13.11), D-008"}
+    sources: ["Falcke et al. (2017) LVOC BREF, EUR 28882 EN, Tables 11.4 and 13.11"]
