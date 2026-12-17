@@ -282,7 +282,7 @@ What changed against the Tier 0 dataset (per kg of tert-butanol):
 |---|---|---|---|
 | isobutene | 0.7638 kg, high-purity isobutene of isobutene-1 | 0.7568 kg converted, the isobutene of butadiene-1's raffinate-1 | no dimer (D-004); the raffinate linked directly, its raffinate-2 now booked (D-003) |
 | water | 0.2430 kg, water of reaction | 0.2439 kg, process water | the water of reaction plus what leaves with the raffinate-2 and the product |
-| electricity | 0.333 kWh, core's Tier 0 default (a dated site average) | 0.0033 kWh, the pumps | calculated; the cooling water's pumps and fans are in its shared proxy |
+| electricity | 0.333 kWh, core's Tier 0 default (a dated site average) | 0.0033 kWh, the pumps; 0.0040 kWh with R-101's circulation pump (D-011), a lower bound | calculated; the cooling water's pumps and fans are in its shared proxy |
 | heat | 0.556 kWh, core's default heat from fossil fuel | 0.945 kWh, LP steam to two reboilers | calculated from the columns (D-007, D-008) |
 | cooling | not counted | 0.997 kWh cooling water, 0.047 kWh tempered water | calculated |
 | diisobutene | 6.9 g, to the fuel system, free | none | SRC-1's suppressed oligomerisation; the Tier 0 rate is an upper bound (D-004) |
@@ -303,6 +303,31 @@ either an azeotrope-grade product here or a dry feed there, dropping its sieve u
 feed. Resolved 2026-12-03 by the second (potassium-tert-butoxide-1 D-018): the consumer buys
 this dry product as delivered, its sieve unit and water feed are gone, and the drying is counted
 once, here in C-201; nothing in this entry changes.
+
+## D-011 R-101's circulation pump; electricity a lower bound (2026-12-17)
+
+Issue #1904 asked whether the 3.3 kWh/t of electricity (P1 and P2, D-008) misses a consumer.
+P1 and P2 already hold every pump the stream table has: the raffinate, the water, both columns'
+reflux, the crude and azeotrope recycles and the product (scripts/balance.py). The one machine
+the flowsheet cannot show is R-101's product circulation: the train is one conversion step
+(D-005), but SRC-1 circulates the first reactor's product through a cooler at 1 to 4, preferably
+2 to 3.5, times the fresh feed.
+
+Decision: R-101's circulation pump is counted as an electricity consumable of lca/lca.yaml
+(`r101-circulation-power`, kWh, mapped to the same grid electricity as feed:POWER in
+lca/mappings.yaml). Calculated: 2.75 times the fresh feed (the middle of SRC-1's preferred
+range), the fresh feed read as the raffinate S4 (26 277.5 kg/h; the lower reading, since R-101
+also takes part of the recycles), 72 263 kg/h at 643 kg/m3 (S6's composition, scripts/balance.py's
+liquid densities, volumes additive), lifted 200 kPa (bed, cooler and piping, ASSUMED) at
+efficiency 0.65 (D-008): 9.6 kW, 76 900 kWh/a, 0.77 kWh/t. Over SRC-1's 2 to 3.5 it is 7.0 to
+12.2 kW (0.56 to 0.98 kWh/t).
+
+Result: electricity 3.26 kWh/t in feed:POWER plus 0.77 = 4.0 kWh/t of tert-butanol, stated as a
+lower bound in feed:POWER's notes. Not in it: the cooling and tempered water's pumps and fans
+(about 10.4 kWh/t, in the product:CW and product:TW services by the Atlas proxy of 0.01 kWh per
+kWh rejected), instrument air, lighting, tank farm and flare. No open source with a plant's
+metered power was found (benchmarks/oxygenates.yaml, `tba-specific-electricity`), so the gap to a
+real plant stays unknown rather than filled by a guess.
 
 ## Method and dependency table
 

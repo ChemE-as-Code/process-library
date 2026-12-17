@@ -167,6 +167,12 @@ exchanges:
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of
       condensing heat'
+    notes: 'The raffinate vaporiser E-104 (Q1, 12.95 MW, 0.208 kWh/kg, 0.75 GJ/t) is most of this. At
+      the source''s fixed reflux it is not extra heat: a liquid C4 feed would move about the same duty
+      into C-101''s MP reboiler. At a reflux set by the separation it is: a liquid feed lowers the minimum
+      reflux to about 0.44 (0.25 to 0.86), and its reboiler at 1.3 times that minimum would be about 10
+      to 12 MW of MP steam (0.56 to 0.71 GJ/t) against 6.4 MW plus the 12.95 MW vaporiser (1.12 GJ/t)
+      for the vapour feed (D-012).'
   streams:
   - Q1
   - Q2
@@ -195,6 +201,13 @@ exchanges:
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       1500 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of
       condensing heat'
+    notes: 'An upper estimate (D-012): the source''s reflux ratio 7 is about 5 times the minimum of the
+      separation (1.3 by Underwood on modified UNIFAC, 1.15 to 1.67 over the column''s volatilities, with
+      the vapour C4 feed). At 1.3 times that minimum C-101''s reboiler would be about 6.4 MW, 0.10 kWh/kg
+      (0.37 GJ/t; 0.29 to 0.54 GJ/t), against 39.3 MW, 0.631 kWh/kg (2.27 GJ/t) here. The plant column
+      of Bao et al. (2002, with a pre-reactor) ran at a reflux ratio of about 0.5 (Murat et al. Table
+      4). The design case keeps the source''s 7 because it is the only open reactive-distillation result
+      with this column''s 99.5 % conversion; the reflux the reaction needs is not modelled (L-1).'
   streams:
   - Q3
   source: flowsheet energy stream Q3, C-101's reboiler, 39.3 MW of Murat et al. (2003) Table 2, 0.631
@@ -218,6 +231,10 @@ exchanges:
     source: flowsheet energy streams P1 and P2, the pumps, 0.0038 kWh/kg (D-008)
     missing: 'linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage);
       connect to: electricity, medium voltage, grid mix of the (undecided) site country'
+    notes: 'A lower bound of the plant''s power: every pump of the stream table (P1 includes C-101''s
+      reflux at the source''s ratio 7), 3.8 kWh per t of product. Not counted: instrument air, lighting,
+      buildings, tracing, tank farm and flare; the cooling water''s pumps and fans (about 9.3 kWh/t at
+      the Atlas cooling-water proxy''s 0.01 kWh per kWh rejected) sit in the product:CW service (D-012).'
   streams:
   - P1
   - P2
@@ -326,6 +343,9 @@ exchanges:
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling
       tower (processes/utility-cooling-tower), per kWh removed'
+    notes: 'An upper estimate, with the MP steam (D-012): C-101''s condenser follows the reflux ratio
+      7; at 1.3 times the minimum reflux it would be about 16.8 MW (0.97 GJ/t) against 49.7 MW (2.87 GJ/t),
+      and this flow about 0.40 kWh/kg against 0.934.'
   streams:
   - Q4
   - Q5
@@ -349,8 +369,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:8d74fda480b6e77afe17e3604dddee58d9e8785df90ef68ab03ab7ab470d8f7b
-    lca/lca.yaml: sha256:7a5ab83eb1806c5a7b355e30c7c0eac34b58786851b24299191785b5c521041c
-    process.yaml: sha256:d7d304eaeb2a44d971c883c7050568f3283d27f3c085a99a3221fe4a545f70e9
+    lca/lca.yaml: sha256:015d7c741d7e3402b4fe2e93bd79a5530e184793fea67af3693555c9f58d058e
+    process.yaml: sha256:92d1bb0ad79f200d09327b4f9fd7a60189d3b8896f9d91ac1c12de1714954478
     process/flowsheet.yaml: sha256:cb632565d6609801f90ff73b2c650caa514f680497458636e354f3639beb0fe9
     process/materials.yaml: sha256:631b12745694d339752edfd8b7aa656229cfa13eac5fddf57735da7edd73b822
     process/simulation.yaml: sha256:4fa6db9392eb67bdd8cd5b8a6f16cc87b490f2d2ab730b690173d5c4d6cfa24c

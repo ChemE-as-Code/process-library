@@ -275,7 +275,7 @@ the flowsheet-derived LCI; each is a KPI in `benchmarks/styrenics.yaml`, with an
 | benzene | 0.7374 t/t (0.7374) | 0.735 to 0.746 (5.3.4.1) | inside | near stoichiometry (0.7358) plus the flux oil's benzene; not independent |
 | ethylene | 0.2669 t/t (0.2669) | 0.254 to 0.265 (5.3.4.1) | 0.7 % above | the flux oil is modelled as pentaethylbenzene (5 ethylenes per benzene); the Tier 1 model's diphenylethane gave 0.2649 |
 | flux oil (tar) | 4.30 kg/t | 3 to 5.6 (5.3.6.1.2) | midpoint by design | an input (D-005) |
-| electricity | 6.4 kWh/t (6.0) | 25 to 32 (5.3.5) | far below | only the three feed pumps are steps; reflux and vacuum pumps are cut-offs (about 1.2 kWh/t), cooling-water and drying-column duties and feed compression are outside the model (ethylene arrives at pressure, D-003) |
+| electricity | 6.4 kWh/t (6.0); 7.8 with the consumables of D-019 | 25 to 32 (5.3.5) | far below, a lower bound | only the three feed pumps are steps; the reflux, distillate and flux oil pumps (1.0 kWh/t) and the C-203 vacuum pump (0.4 kWh/t) are consumables since D-019 (cut-offs before); cooling-water and drying-column duties and feed compression are outside the model (ethylene arrives at pressure, D-003) |
 | steam used | 521 kWh/t (492 at the script's own C-202 reflux, 519 at DWSIM's) | 100 to 2600 (5.3.5) | inside, low third | three columns at 1.3 x minimum reflux, the hot alkylator effluent preheats the C-201 feed |
 | heat recovered (steam raised) | 742 kWh/t (717; 744 at DWSIM's C-202 reflux) | 700 to 2600 (5.3.5) | inside, low end | reaction heat 174 kWh/t, C-201 condenser 388 kWh/t, C-202 condenser 180 kWh/t, all at 200 kPa(a) |
 | electricity + steam | 527 kWh/t | total 760 to 2600 (5.3.5) | below | follows from the two rows above; how the BREF nets recovery in its total is not stated |
@@ -308,6 +308,42 @@ Decision: C-203's difference (D-017's second item) is **property data**: the hea
 - Settle: a measured heat of vaporisation (or vapour pressures over a range, through Clapeyron) of 1,4-diethylbenzene; then, if the programs still differ, the rigorous C-203 of I-06.
 - The share rule (ADR 0113) lists no further value on this plant.
 
+### D-019 Implicit machines into the inventory; electricity a lower bound, exported steam an upper bound (2026-12-17)
+Decision (issue #1904, from the Port of Rotterdam comparison #1887): the machines that are not
+PFD steps move from `cutoff:` into the inventory as `consumables:` in kWh, linked like
+`feed:electricity` (lca/mappings.yaml `use: electricity`), and lca.yaml states the plant's
+electricity as a lower bound and the exported steam as an upper bound of any credit.
+- **Implicit pumps, calculated** (replaces the ASSUMED 40 kW of D-013): reflux of C-201 (0.66 x
+  S19, 79.7 t/h), C-202 (0.97 x S21, 48.5 t/h) and C-203 (0.3 x S24, 1.5 t/h); the distillates
+  S19 (120.7 t/h, to M-101) and S21 (50.0 t/h, the product to storage); the flux oil S25 out of
+  the vacuum (0.2 t/h). C-203's distillate is P-103's (a PFD step) and the bottoms of C-201 and
+  C-202 flow on their own pressure. 300.7 t/h at thermo 0.6.1's liquid densities at each
+  stream's temperature (734 to 759 kg/m3), over 300 kPa (ASSUMED: the middle of D-008's 200 to
+  400 kPa, static head to the column top plus control valve), efficiency 0.65 (D-010): 51.7 kW,
+  413 300 kWh/a, 1.03 kWh/t.
+- **C-203 vacuum pump, ASSUMED**: 20 kW as before (0.40 kWh/t). Its load is the air leaking into
+  a 20 kPa(a) column, which needs the column's volume (not sized); the feeds carry no
+  non-condensables (D-003).
+- **Electricity a lower bound.** The dataset now counts 6.37 + 1.03 + 0.40 = 7.8 kWh/t, against
+  the LVOC BREF's 25 to 32 kWh/t (5.3.5): 17 to 24 kWh/t are not in it. Not modelled: the
+  benzene drying column and guard beds (outside the boundary, D-003), ethylene compression where
+  the pipeline delivers below 4000 kPa(a), instrument air, lighting, buildings and tracing. The
+  cooling water's pumps and fans are not missing but sit in the `product:cw` service: 73 kWh/t
+  rejected at the Atlas cooling-water proxy's 0.01 kWh per kWh is about 0.7 kWh/t. No open
+  source splits the BREF's figure by consumer, so the gap is stated (feed:electricity `notes`)
+  rather than filled with a number by difference.
+- **Exported steam an upper bound of a credit.** The design raises 742 kWh/t of 200 kPa(a) steam
+  from R-101 (174), C-201's condenser (388) and C-202's condenser (180), 91 % of the 815 kWh/t it
+  rejects; only 73 kWh/t go to cooling water. Raising it is feasible (C-201 condenses at about
+  411 K and C-202 above 420 K against 393 K steam, D-008), but a credit needs a site user for
+  all of it all year. Without one, the two condensers (568 kWh/t) reject to cooling water and
+  only the reaction heat remains exportable. The dataset's shares 1/0/0 give the steam no burden
+  and no credit, so its result does not change; the `substitution.steam_export.notes` say so
+  for a substitution variant.
+Results per t EB: electricity 6.37 kWh (feed) + 1.03 + 0.40 kWh (consumables) = 7.8 kWh (was
+6.4 in the inventory with 1.2 cut off); every other exchange unchanged. Benchmarks
+`eb-electricity` and `eb-total-energy` add the two consumables (7.8 and 528 kWh/t).
+
 ## LCI summary (lca/inventory.csv, per kg ethylbenzene)
 
 | exchange | amount | unit | provenance (flowsheet) | background to link later |
@@ -320,9 +356,11 @@ Decision: C-203's difference (D-017's second item) is **property data**: the hea
 | product:flux_oil | 0.004300 | kg | S25 (DWSIM) | co-product, share 0 |
 | product:steam_export | 0.742063 | kWh | Q4, Q7, Q9 (DWSIM) | co-product, share 0 (substitution: LP steam) |
 | product:cw | 0.073243 | kWh | Q11, Q12 (DWSIM) | cooling water circulation |
+| consumable:column-pumps-power | 0.001033 | kWh | reflux, distillate and flux oil pumps, calculated (D-019) | electricity, medium voltage |
+| consumable:c203-vacuum-power | 0.000400 | kWh | C-203 vacuum pump, ASSUMED (D-019) | electricity, medium voltage |
 
 Checks: `cheme assess lca --balance` mass 50215 kg/h in and out, C 45442.4 and H 4772.6 kg/h
-closed. `--coverage`: partial screening carbon footprint, 5 gaps, no total; DQR 2.33.
+closed. `--coverage`: partial screening carbon footprint, 7 gaps, no total; DQR 2.33.
 
 ## Reaction and model evidence
 
