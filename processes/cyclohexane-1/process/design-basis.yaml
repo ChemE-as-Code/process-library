@@ -2,7 +2,8 @@
 # Cyclohexane by gas-phase catalytic hydrogenation of benzene, library issue
 # ChemE-as-Code/process-library#1739. Values marked ASSUMED are engineering choices of this
 # concept study, not client or licensor data; every decision is in DESIGN.md. Built from open
-# sources only (EU LVOC BREF, US EPA report, patents, PubChem, the chemicals and thermo packages).
+# documents (EU LVOC BREF, US EPA report, patents, PubChem); property values of the chemicals and
+# thermo packages are single facts with their source, not open data (ADR 0037, DESIGN.md SRC-CHEM).
 schema: cheme/design_basis/v1
 provenance: specified  # the owner's requirements; a value marked otherwise says so
 capacity:
@@ -13,7 +14,7 @@ capacity:
   turndown: {value: 50, unit: "%", provenance: assumed}            # ASSUMED, not checked
 feeds:
   - name: Benzene
-    composition: "99.9 mol% benzene, 0.1 mol% toluene, sulfur-free (hda-1's product S27); the nickel catalyst needs sulfur below about 1 ppm (US 4,731,496 A), so a sulfur guard is outside the boundary"
+    composition: "99.9 mol% benzene, 0.1 mol% toluene, sulfur-free (hda-1's product S21); US 4,731,496 A (background) reports that liquid-phase nickel and platinum processes need benzene with below 1 ppm sulfur, taken as ASSUMED for this gas-phase nickel bed, so a sulfur guard is outside the boundary (D-012)"
     origin: "hda-1 of this library (toluene hydrodealkylation); btx-1's benzene is the alternative (D-003)"
     conditions: {pressure: {value: 150, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}
     rate: "11 646 kg/h: the stoichiometric need of the target product plus about 0.25 % for the losses with the purge and the off-gas (scripts/hand_balance.py, D-002)"
@@ -21,7 +22,7 @@ feeds:
     composition: "99.9 mol% hydrogen, the rest nitrogen (hydrogen-1's PSA product S17); no CO or CO2, which would poison the nickel (D-003)"
     origin: "hydrogen-1 of this library (steam methane reforming with PSA)"
     conditions: {pressure: {value: 2850, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}
-    rate: "947 kg/h: the hydrogen consumed plus the purge and the dissolved losses (D-004, D-006)"
+    rate: "947 kg/h of gas (934 kg/h hydrogen, 13 kg/h nitrogen): the hydrogen consumed plus the purge, off-gas and dissolved losses, about 3.5 % of the make-up hydrogen (D-004, D-006)"
   - name: Hydrogenation catalyst
     composition: "nickel on a support (kieselguhr or alumina), reduced; about 6 t per charge, a life of about 6 years (ASSUMED, D-012)"
     rate: "about 1 t/a as charged, 0.01 g per kg of cyclohexane (D-012)"
@@ -50,4 +51,4 @@ assumptions:
   - "Hydrogen at the reactor inlet about 1.75 times the stoichiometric need (US 4,108,912 A: 1.8), 4 % of the separator gas purged (D-004, D-006)."
   - "High-pressure separator at 313 K and 2600 kPa(a); the make-up hydrogen enters the loop at its delivery pressure without compression (D-006)."
   - "Stabilisation modelled as one heated flash at 385 K, 310 kPa(a) with an off-gas condenser at 313 K: one equilibrium stage standing for the stabiliser column (D-007)."
-  - "Property package Peng-Robinson without interaction parameters (D-011)."
+  - "Property package Peng-Robinson with DWSIM's own interaction-parameter table, which has no kij for hydrogen or nitrogen with cyclohexane, methylcyclohexane or methylcyclopentane, nor for hydrogen/benzene (D-011)."

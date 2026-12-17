@@ -168,29 +168,73 @@ kpis:
   cyclohexane-benzene-consumption:
     title: Benzene fed per kg of cyclohexane
     unit: kg/kg
-    no_open_reference: >-
-      No open plant or licensor benzene consumption for benzene hydrogenation found (2026-12-17).
-      Read: the LVOC BREF's cyclohexane section (process, catalysts, catalyst life, EU capacity;
-      no consumption figure in the part read), the US EPA benzene report EPA-454/R-98-011
-      section 5.2 (process and emissions, no consumption), US 4,108,912 A, US 6,153,805 A,
-      US 3,387,049 A and US 3,597,489 A (conversions and purities of examples, no plant
-      consumption). The stoichiometric requirement is 0.928 kg/kg and is a floor, not a
-      benchmark.
+    # No open plant or licensor figure was found (2026-12-17): the LVOC BREF's cyclohexane section
+    # and the US EPA report EPA-454/R-98-011 section 5.2 give no consumption. Two open figures of a
+    # modelled plant and of a patent example are recorded instead. The stoichiometric requirement,
+    # 0.928 kg/kg, is a floor.
+    references:
+      - id: rotterdam-a2-benzene-consumption
+        range: [0.930, 0.930]
+        basis: unallocated
+        note: "Node A2 (Cyclohexane) of the TU Delft model of the Port of Rotterdam cluster: benzene in 254.15 kt/y (99.993 wt%) over the product 270.76 + 2.65 = 273.41 kt/y (99.907 wt% cyclohexane), calculated by us from material_links.json. One value of an Aspen Plus V12 model, not plant data; recorded as a zero-width range and not widened. CC BY 4.0, attribution in processes/cyclohexane-1/NOTICE.md."
+        conditions: {technology: "benzene hydrogenation, Aspen Plus V12 representative model of a plant of about 273 kt/a", region: "Port of Rotterdam (NL)", year: 2024}
+        source:
+          citation: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545 (CC BY 4.0); paper: Circular Economy and Sustainability 5 (2025) 125-146, doi:10.1007/s43615-024-00410-5"
+          url: https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545
+          locator: "node_data.json and material_links.json, node A2 (links A1 -> A2 PS-BENZ, A2 -> PROD and A2 -> P7 PS-CHEX)"
+          kind: other
+          accessed: "2026-12-17"
+      - id: us3387049-example-benzene
+        range: [0.931, 0.931]
+        basis: unallocated
+        note: "The patent's worked example feeds 363 mol of benzene per hour and recovers 362 mol of cyclohexane (with 3 mol methane); 363 x 78.11 / (362 x 84.16), calculated by us. One example of a patent (three adiabatic zones with liquid cyclohexane recycle, 530 psig), not plant data, so it is not bound."
+        conditions: {technology: "three adiabatic zones with liquid cyclohexane recycle, 530 psig (patent example)", region: US, year: 1968}
+        source:
+          citation: "Air Products and Chemicals (1968) Catalytic hydrogenation of aromatic hydrocarbons. US Patent 3,387,049 A"
+          url: https://patents.google.com/patent/US3387049A/en
+          locator: "Description, worked example (Figure 1)"
+          kind: other
+          accessed: "2026-12-17"
   cyclohexane-hydrogen-consumption:
-    title: Hydrogen fed per kg of cyclohexane
+    title: Hydrogen fed per kg of cyclohexane (as hydrogen, inerts of the make-up gas excluded)
     unit: kg/kg
-    no_open_reference: >-
-      As for the benzene consumption: the open sources read give the hydrogen excess at the
-      reactor inlet (US 4,108,912 A: 1.8 times the theoretical; US 3,387,049 A: hydrogen/benzene
-      about 9) but no make-up per kg of product, which depends on the purge (2026-12-17). The
-      stoichiometric requirement is 0.0719 kg/kg and is a floor, not a benchmark.
+    # As for the benzene: no open plant or licensor make-up found (2026-12-17); US 4,108,912 A
+    # gives only the excess at the reactor inlet (1.8 times the theoretical). The stoichiometric
+    # requirement, 0.0719 kg/kg, is a floor.
+    references:
+      - id: rotterdam-a2-hydrogen-consumption
+        range: [0.0734, 0.0734]
+        basis: unallocated
+        note: "Node A2 (Cyclohexane) of the TU Delft model of the Port of Rotterdam cluster: pure hydrogen supplied 20.06 kt/y (auxiliary material FS-H2-1, at 15 bar) over the product 273.41 kt/y, calculated by us from node_data.json and material_links.json. One value of an Aspen Plus V12 model, not plant data; recorded as a zero-width range and not widened. CC BY 4.0, attribution in processes/cyclohexane-1/NOTICE.md."
+        conditions: {technology: "benzene hydrogenation, Aspen Plus V12 representative model of a plant of about 273 kt/a, pure hydrogen make-up", region: "Port of Rotterdam (NL)", year: 2024}
+        source:
+          citation: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545 (CC BY 4.0); paper: Circular Economy and Sustainability 5 (2025) 125-146, doi:10.1007/s43615-024-00410-5"
+          url: https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545
+          locator: "node_data.json, node A2, auxiliary_materials H2 (FS-H2-1); material_links.json, A2 product links"
+          kind: other
+          accessed: "2026-12-17"
+      - id: us3387049-example-hydrogen-makeup
+        range: [0.0794, 0.0794]
+        basis: unallocated
+        note: "The patent's worked example adds a make-up gas of 1200 mol hydrogen (with 62 mol methane) per hour for 362 mol of cyclohexane recovered; 1200 x 2.016 / (362 x 84.16), calculated by us, hydrogen only. The hydrogen/benzene ratio of about 9 at its first zone is derived from the same example (3263 mol hydrogen over the 363 mol benzene fed); the patent states only a minimum hydrogen/hydrocarbon ratio. One patent example (adiabatic zones, 530 psig), not plant data, so it is not bound."
+        conditions: {technology: "three adiabatic zones with liquid cyclohexane recycle, 530 psig (patent example)", region: US, year: 1968}
+        source:
+          citation: "Air Products and Chemicals (1968) Catalytic hydrogenation of aromatic hydrocarbons. US Patent 3,387,049 A"
+          url: https://patents.google.com/patent/US3387049A/en
+          locator: "Description, worked example (Figure 1)"
+          kind: other
+          accessed: "2026-12-17"
   cyclohexane-steam-export:
     title: Steam heat exported per kg of cyclohexane
     unit: kWh/kg
     no_open_reference: >-
       No open figure for the steam a cyclohexane plant exports found (2026-12-17): the LVOC BREF
       and the US EPA report say the reaction heat raises steam, US 4,108,912 A that low-pressure
-      steam is recovered on the reactor shell, none gives an amount. The heat of reaction (about
+      steam is recovered on the reactor shell, none gives an amount. The open TU Delft model of
+      the Port of Rotterdam cluster (doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node A2)
+      raises 0.0785 kWh/kg of low-level steam but uses 0.0876 kWh/kg of MP steam, so it is a net
+      importer and no reference for an export; it rejects most of the reaction heat to cooling
+      water (compared in processes/cyclohexane-1 DESIGN.md D-015). The heat of reaction (about
       0.68 kWh per kg of cyclohexane at 298 K, ideal gas) is a ceiling, not a benchmark.
 
 datasets:
@@ -248,13 +292,23 @@ datasets:
         expression: feed:POWER / (product:PX + product:OX)
         reference: bref-lvoc-xylene-units-electricity
         out_of_range_reason: "About 53 kWh/t against the BREF's 292 to 320: the flowsheet counts the recycle compressor and four pumps only; the adsorber's pump-around and rotary valve, reflux and bottoms pumps, air coolers and the heater's fans are a cut-off without an amount (p-xylene-1 D-010, lca/lca.yaml)."
-  # processes/cyclohexane-1 DESIGN.md D-013: the flowsheet-derived dataset (DWSIM balance); no
-  # open consumption or steam figure, so the KPIs record no_open_reference (floors and ceiling
-  # in DESIGN.md D-013).
+  # processes/cyclohexane-1 DESIGN.md D-013 and D-015: the flowsheet-derived dataset (DWSIM
+  # balance); benzene and hydrogen bound to the Rotterdam cluster model (node A2), the steam
+  # export without an open reference.
   - process: cyclohexane-1
     dataset: cyclohexane-by-gas-phase-hydrogenation-of-benzene-100-kt-a-concept
     conditions: {technology: "gas-phase hydrogenation over supported nickel in a steam-raising multitubular reactor, hydrogen recycle with purge, flash stabilisation", basis: conceptual design (simulated flowsheet)}
     kpis:
-      cyclohexane-benzene-consumption: {expression: feed:BZF / product:CYHP, per: product:CYHP}
-      cyclohexane-hydrogen-consumption: {expression: feed:H2F / product:CYHP, per: product:CYHP}
+      cyclohexane-benzene-consumption:
+        expression: feed:BZF / product:CYHP
+        per: product:CYHP
+        reference: rotterdam-a2-benzene-consumption
+        out_of_range_reason: "0.931 against the model's 0.930 (0.1 % above): this entry loses about 0.25 % of its benzene as cyclohexane vapour in the purge and the off-gas (D-006, D-007) and feeds a 99.9 mol% benzene; it equals the 0.931 of the US 3,387,049 A example (D-013, D-015 in processes/cyclohexane-1/DESIGN.md)."
+      # feed:H2F is 99.9 mol% hydrogen with 0.1 mol% nitrogen: 0.98628 of its mass is hydrogen
+      # (0.999 x 2.01588 / (0.999 x 2.01588 + 0.001 x 28.0134)), so the KPI is on hydrogen alone
+      cyclohexane-hydrogen-consumption:
+        expression: feed:H2F * 0.98628 / product:CYHP
+        per: product:CYHP
+        reference: rotterdam-a2-hydrogen-consumption
+        out_of_range_reason: "0.0746 against the model's 0.0734 (1.7 % above): this entry purges 4 % of the loop gas to hold the nitrogen of its 99.9 mol% make-up, losing about 3.5 % of the make-up hydrogen with the off-gas, where the Rotterdam make-up is pure hydrogen; it lies below the 0.0794 of the US 3,387,049 A example (D-006, D-015 in processes/cyclohexane-1/DESIGN.md)."
       cyclohexane-steam-export: {expression: product:STX / product:CYHP, per: product:CYHP}

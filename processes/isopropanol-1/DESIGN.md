@@ -174,8 +174,9 @@ converted propylene (feed:PRC) is linked to the `product:propylene` of propylene
 passing propylene (PRU) and the propane (PRA) are free: they leave in the residual gas, which goes to the fuel system
 and is cut off at energy recovery without credit (ADR 0054). Demineralised water links the
 shared water entry; steam (LP, MP) the shared steam-heat entry; electricity and cooling water
-the shared proxies; cyclohexane the generic organic estimate (4 mg/kg, ASSUMED, L-6); the
-residual gas and the light ends the energy-recovery entry. The resin's replacement is cut off at
+the shared proxies; cyclohexane the library producer cyclohexane-1 (product:CYHP, kg for kg,
+4 mg/kg, ASSUMED; amended 2026-12-17, see L-6); the residual gas and the light ends the
+energy-recovery entry. The resin's replacement is cut off at
 58 t/a (0.58 g per kg of product, 0.007 % of the input mass). Fugitive losses, storage breathing and
 column vents are excluded as zero without an amount (an emission_exclusion). No values from
 ecoinvent, GaBi or Carbon Minds are used; the factors are the library's open ones.
@@ -207,8 +208,10 @@ which core's conversion duty closes, D-005).
   designed, an atmospheric azeotropic column is used.
 - L-5 Polymer-grade propylene (propylene-pdh-1) stands in for the propylene of a refinery or
   steam-cracker C3 cut; the cut's real supply chain is not modelled.
-- L-6 Cyclohexane is mapped to the generic organic estimate; no cyclohexane producer is in the
-  library.
+- L-6 Closed 2026-12-17: the cyclohexane make-up was mapped to the generic organic estimate
+  while no cyclohexane producer was in the library; since cyclohexane-1 (benzene hydrogenation,
+  99.86 wt%, #1739) joined, feed:CYH links to its product:CYHP kg for kg (lca/mappings.yaml).
+  Its 0.12 wt% methylcyclohexane is neglected at the 4 mg/kg make-up.
 - L-7 DWSIM covers only the cold feed of the reactors (D-011): the material balance is core's, the
   energy balance is the balance script's (thermo packages), with no rigorous simulation behind the
   reactor, the separator or the splits.

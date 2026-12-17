@@ -34,11 +34,14 @@ description: |
   about 100 ppm each of methylcyclopentane and benzene.
 
   The flowsheet is solved by DWSIM 9.0.5 (Peng-Robinson, two tear streams): 0.931 kg benzene and
-  0.0757 kg hydrogen per kg of cyclohexane (stoichiometric 0.928 and 0.0719), 0.660 kWh of
-  600 kPa(a) steam exported, 0.045 kWh LP steam, 0.0038 kWh power and 0.072 kWh to cooling
-  water. Mass, elements and energy close. The conversion, the hydrogen ratio, the purge, the
-  catalyst use and the stabilisation are assumed or simplified; the off-gas compositions rest
-  on an equation of state without interaction parameters (DESIGN.md).
+  0.0757 kg of 99.9 mol% make-up hydrogen (0.0746 kg of hydrogen) per kg of cyclohexane
+  (stoichiometric 0.928 and 0.0719 kg), 0.660 kWh of 600 kPa(a) steam exported, 0.045 kWh LP
+  steam, 0.0038 kWh power and 0.072 kWh to cooling water. Mass, elements and energy close. The
+  feeds agree within 2 % with the open Port of Rotterdam cluster model of TU Delft (CC BY 4.0,
+  NOTICE.md); its steam, cooling and power differ by design (DESIGN.md D-015). The conversion,
+  the hydrogen ratio, the purge, the catalyst use and the stabilisation are assumed or
+  simplified; the off-gas compositions rest on an equation of state with no interaction
+  parameters for hydrogen and nitrogen with cyclohexane (DESIGN.md D-011).
 families: [aromatics]
 keywords: [cyclohexane, benzene hydrogenation, hydrogenation, nickel catalyst, multitubular reactor, steam raising, hydrogen recycle, stabiliser, methylcyclopentane, methylcyclohexane, adipic acid, caprolactam]
 facets:
@@ -59,16 +62,18 @@ validation:
     ratio, the purge, the catalyst charge and life, and every pressure drop and approach are
     ASSUMED. Known limits: the stabiliser is one heated flash (DWSIM's shortcut column put the
     hydrogen-rich overhead at 25 K and its rigorous column did not converge), the steam export is
-    taken from the reactor duty at one level, the equation of state has no interaction
-    parameters for hydrogen and nitrogen in the hydrocarbons, and the utility-level check of
+    taken from the reactor duty at one level, DWSIM's Peng-Robinson table has no interaction
+    parameters for hydrogen or nitrogen with cyclohexane (nor for hydrogen/benzene), and the utility-level check of
     core reads the cooled reactor as a heated stream (DESIGN.md D-011). Preliminary gate-to-gate
     LCI: the benzene links to hda-1 and the hydrogen to hydrogen-1, the exported steam is a
     co-product by exergy, the off-gases go to the energy-recovery cut-off, the nickel catalyst is
-    counted as nickel metal. Built from open sources only; not reviewed.
+    counted as nickel metal. Built from open documents (BREF, EPA report, patents, PubChem, the
+    CC BY 4.0 Rotterdam dataset); package property values and Szargut's exergies are single facts
+    with their source (ADR 0037, ADR 0056). Not reviewed.
 chemistry:
   inputs:
     - {chemical: benzene, role: feedstock, inventory_key: "feed:BZF", note: "Benzene 99.9 mol% with 0.1 mol% toluene, 0.931 kg/kg (stoichiometric 0.928), from hda-1 (D-003)"}
-    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Make-up hydrogen 99.9 mol%, 0.0757 kg/kg (stoichiometric 0.0719): consumed, purged and dissolved, from hydrogen-1 (D-003)"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Make-up hydrogen 99.9 mol% (1.4 wt% nitrogen), 0.0757 kg/kg of gas, 0.0746 kg/kg as hydrogen (stoichiometric 0.0719): consumed, about 3.5 % of it purged, in the off-gas and dissolved, from hydrogen-1 (D-003, D-006)"}
     - {chemical: nitrogen, role: feedstock, inventory_key: "feed:H2F", note: "0.1 mol% nitrogen of the make-up hydrogen, leaves with the purge and the off-gas"}
     - {chemical: nickel, role: feedstock, inventory_key: "consumable:hydrogenation-catalyst", note: "Supported nickel catalyst, about 6 t per charge every 6 years, counted as nickel metal (an upper bound, ASSUMED, D-012)"}
   outputs:
@@ -91,16 +96,17 @@ basis:
 references:
   - {title: "European Commission JRC (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals (JRC109279, EUR 28882 EN), chapter 4 Aromatics, cyclohexane by benzene hydrogenation (conditions, catalysts, hydrogen recycle and purge, off-gas to fuel, catalyst to metal reclaiming, EU capacity)", url: "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf"}
   - {title: "US EPA (1998) Locating and Estimating Air Emissions from Sources of Benzene, EPA-454/R-98-011, section 5.2 Cyclohexane production (reactors with steam generation, nickel and platinum catalysts, stabiliser, product purity, US plant capacities)", url: "https://www.epa.gov/sites/production/files/2020-11/documents/benzene_pt1.pdf"}
-  - {title: "Idemitsu Kosan (1978) US 4,108,912 A, Process for producing cyclohexane (two multitubular nickel/kieselguhr reactors cooled by steam on the shell, about 160 C, 20 kg/cm2 g, hydrogen 1.8 times the theoretical, product purity)", url: "https://patents.google.com/patent/US4108912A/en"}
-  - {title: "YPF (2000) US 6,153,805 A, Method for hydrogenating benzene to cyclohexane (gas phase over Pt/Al2O3, inlet 200 C, 30 kg/cm2, methylcyclopentane above 300 C, methylcyclohexane from toluene)", url: "https://patents.google.com/patent/US6153805A/en"}
-  - {title: "Air Products (1968) US 3,387,049 A, Catalytic hydrogenation of benzene to cyclohexane (three adiabatic zones with cyclohexane recycle, 530 psig, outlets below 500 F, hydrogen/benzene about 9)", url: "https://patents.google.com/patent/US3387049A/en"}
-  - {title: "Institut Francais du Petrole (1971) US 3,597,489 A, Preparation of cyclohexane by hydrogenation of benzene (liquid and vapour zones, nickel on alumina, 160 to 220 C, 28 kg/cm2, benzene in the product)", url: "https://patents.google.com/patent/US3597489A/en"}
-  - {title: "Phillips Petroleum (1964) US 3,146,187 A, Hydrogenation of benzene (vapour phase over nickel, heat of reaction)", url: "https://patents.google.com/patent/US3146187A/en"}
-  - {title: "US 4,731,496 A, cited for the sulfur tolerance of the nickel hydrogenation catalyst (below about 1 ppm sulfur in the benzene feed)", url: "https://patents.google.com/patent/US4731496A/en"}
+  - {title: "Idemitsu Petrochemical (1978) US 4,108,912 A, Two-stage hydrogenation of benzene to form cyclohexane using nickel catalyst (two multitubular nickel/kieselguhr reactors cooled by steam on the shell, about 160 C, 20 kg/cm2 g, hydrogen 1.8 times the theoretical, product purity)", url: "https://patents.google.com/patent/US4108912A/en"}
+  - {title: "YPF (2000) US 6,153,805 A, Process for obtaining cyclohexane by catalytic benzene hydrogenation (background: gas phase over platinum on alumina, inlet 200 C, 30 kg/cm2, methylcyclopentane above 300 C, methylcyclohexane from toluene)", url: "https://patents.google.com/patent/US6153805A/en"}
+  - {title: "Air Products (1968) US 3,387,049 A, Catalytic hydrogenation of aromatic hydrocarbons (three adiabatic zones with cyclohexane recycle, 530 psig, outlets below 500 F; worked example: 363 mol benzene and a make-up of 1200 mol hydrogen with 62 mol methane per 362 mol cyclohexane, about 0.931 kg benzene and 0.079 kg hydrogen per kg; hydrogen/benzene about 9 derived from it, 3263/363)", url: "https://patents.google.com/patent/US3387049A/en"}
+  - {title: "Institut Francais du Petrole (1971) US 3,597,489 A, Manufacture of naphthenic hydrocarbons by hydrogenation of the corresponding aromatic hydrocarbons (liquid and vapour zones, nickel on alumina, 160 to 220 C, 28 kg/cm2, benzene in the product)", url: "https://patents.google.com/patent/US3597489A/en"}
+  - {title: "Phillips Petroleum (1964) US 3,146,187 A, Catalytic hydrogenation of benzene (vapour phase over nickel, heat of reaction)", url: "https://patents.google.com/patent/US3146187A/en"}
+  - {title: "Chinese Petroleum Corp. (1988) US 4,731,496 A, Process for the hydrogenation of benzene to cyclohexane (background: liquid-phase nickel and platinum processes need benzene with below 1 ppm sulfur; taken as ASSUMED for this gas-phase nickel bed)", url: "https://patents.google.com/patent/US4731496A/en"}
+  - {title: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data, 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, CC BY 4.0 (node A2 Cyclohexane: comparison per kg, DESIGN.md D-015; benzene and hydrogen benchmarks; attribution in NOTICE.md)", url: "https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545"}
   - {title: "ChemE-as-Code/process-library#1739: cyclohexane by benzene hydrogenation (the issue this entry answers)", url: "https://github.com/ChemE-as-Code/process-library/issues/1739"}
   - {title: "PubChem CIDs 8078 (cyclohexane), 241 (benzene), 1140 (toluene), 7962 (methylcyclohexane), 7296 (methylcyclopentane) (identities)", url: "https://pubchem.ncbi.nlm.nih.gov/"}
-  - {title: "Caleb Bell and contributors: chemicals 1.5.2 and thermo 0.6.1, Python packages (MIT licence): formation enthalpies, entropies, ideal-gas heat capacities, critical constants, vapour pressures, IAPWS-95", url: "https://github.com/CalebBell/thermo"}
-  - {title: "Szargut, J., Morris, D. R. and Steward, F. R. (1988) Exergy analysis of thermal, chemical and metallurgical processes, Hemisphere: standard chemical exergies of the elements (C 410.26, H2 236.09 kJ/mol), used for the allocation"}
+  - {title: "Caleb Bell and contributors: chemicals 1.5.2 and thermo 0.6.1, Python packages (MIT licence), queried 2026-12-17: formation enthalpies, entropies, ideal-gas heat capacities, critical constants, vapour pressures, IAPWS-95; single values from ATcT, the CRC Handbook, Yaws, the NIST WebBook, TRC and CoolProp as the packages cite them, not open data (ADR 0037; the underlying works were not read; DESIGN.md SRC-CHEM)", url: "https://github.com/CalebBell/thermo"}
+  - {title: "Szargut, J., Morris, D. R. and Steward, F. R. (1988) Exergy analysis of thermal, chemical and metallurgical processes, Hemisphere (a licensed book; values known, not re-read; single facts, ADR 0056): standard chemical exergies of the elements (C 410.26, H2 236.09 kJ/mol), used for the allocation"}
 lca:
   source: auto
 maintainers:

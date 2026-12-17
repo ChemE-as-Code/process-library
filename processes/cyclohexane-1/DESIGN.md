@@ -9,22 +9,28 @@ thermo 0.6.1 and chemicals 1.5.2 as bundled with cheme.
 
 ## Sources
 
-Only open sources are used: facts and numbers, in our own words, each cited where it is used.
-No encyclopedia (Ullmann's, Kirk-Othmer or other Wiley works), no licensed database and no
+The documents read for this entry are open (the BREF, the EPA report, the patents, PubChem and,
+since the review of 2026-12-17, the CC BY 4.0 Rotterdam dataset with its attribution in NOTICE.md):
+facts and numbers, in our own words, each cited where it is used. Two further kinds of source are
+single facts with their source, not open data: the property values the `chemicals`/`thermo`
+packages carry from licensed works (SRC-CHEM, library ADR 0037) and the standard chemical
+exergies of Szargut et al. (SRC-SZ, a licensed book; values known, not re-read; ADR 0056). No
+encyclopedia (Ullmann's, Kirk-Othmer or other Wiley works), no licensed database and no
 published flowsheet was opened for data.
 
 | id | source | used for |
 |---|---|---|
 | SRC-BREF | European Commission JRC (2017) LVOC BREF, JRC109279 / EUR 28882 EN, chapter 4 (cyclohexane) | route, temperature and pressure window, catalysts, excess hydrogen with recycle compressor and purge, stabiliser, off-gas to fuel, spent catalyst to metal reclaiming |
 | SRC-EPA | US EPA (1998) EPA-454/R-98-011, section 5.2 (cyclohexane production) | reactors with steam generation, nickel and platinum catalysts, stabiliser, product above 99.9 %, US plant sizes |
-| SRC-P912 | US 4,108,912 A (Idemitsu, 1978) | multitubular nickel reactors with steam on the shell, about 160 C and 20 kg/cm2 g, hydrogen 1.8 times the theoretical, product purity |
-| SRC-P805 | US 6,153,805 A (YPF, 2000) | gas phase, inlet 200 C, 30 kg/cm2, methylcyclopentane growing above 300 C, methylcyclohexane from the toluene of the feed |
-| SRC-P049 | US 3,387,049 A (Air Products, 1968) | adiabatic zones with liquid cyclohexane recycle (the rejected alternative heat removal) |
-| SRC-P489 | US 3,597,489 A (IFP, 1971) | liquid-phase main reactor with vapour finishing (the rejected route), per-pass conversion above 99 % |
-| SRC-P187 | US 3,146,187 A (Phillips, 1964) | vapour phase over nickel, heat of reaction |
-| SRC-P496 | US 4,731,496 A | sulfur tolerance of the nickel catalyst (design basis, D-012) |
-| SRC-CHEM | chemicals 1.5.2 / thermo 0.6.1 (MIT) | formation enthalpies, ideal-gas heat capacities, IAPWS-95 steam, equilibrium (scripts/hand_balance.py) |
-| SRC-SZ | Szargut et al. (1988) | standard chemical exergies of C and H2 for the exergy allocation |
+| SRC-P912 | US 4,108,912 A (Idemitsu Petrochemical, 1978), Two-stage hydrogenation of benzene to form cyclohexane using nickel catalyst | multitubular nickel reactors with steam on the shell, about 160 C and 20 kg/cm2 g, hydrogen 1.8 times the theoretical, product purity |
+| SRC-P805 | US 6,153,805 A (YPF, 2000), Process for obtaining cyclohexane by catalytic benzene hydrogenation | gas phase over platinum on alumina (its background), inlet 200 C, 30 kg/cm2, methylcyclopentane growing above 300 C, methylcyclohexane from the toluene of the feed |
+| SRC-P049 | US 3,387,049 A (Air Products, 1968), Catalytic hydrogenation of aromatic hydrocarbons | adiabatic zones with liquid cyclohexane recycle (the rejected alternative heat removal); its worked example (363 mol benzene and a make-up of 1200 mol hydrogen per 362 mol cyclohexane) as an unbound check of the feeds per kg (D-013, benchmarks/aromatics.yaml) |
+| SRC-P489 | US 3,597,489 A (IFP, 1971), Manufacture of naphthenic hydrocarbons by hydrogenation of the corresponding aromatic hydrocarbons | liquid-phase main reactor with vapour finishing (the rejected route), per-pass conversion above 99 % |
+| SRC-P187 | US 3,146,187 A (Phillips Petroleum, 1964), Catalytic hydrogenation of benzene | vapour phase over nickel, heat of reaction |
+| SRC-P496 | US 4,731,496 A (Chinese Petroleum Corp., 1988), Process for the hydrogenation of benzene to cyclohexane | its background: liquid-phase nickel and platinum processes need benzene with below 1 ppm sulfur; taken as ASSUMED for this gas-phase nickel bed (design basis, D-012) |
+| SRC-RDAM | Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data, 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545 (CC BY 4.0; paper doi:10.1007/s43615-024-00410-5), node A2 "Cyclohexane" of node_data.json and its links in material_links.json, read 2026-12-17 | comparison per kg (D-015) and the benzene and hydrogen benchmarks; attribution in NOTICE.md |
+| SRC-CHEM | chemicals 1.5.2 and thermo 0.6.1 packages of core's environment (C. Bell and contributors, MIT), through `cheme chemistry thermo`: gas formation enthalpies from chemicals' Active Thermochemical Tables data (`ATCT_G`: benzene, toluene, H2, N2, cyclohexane) and its packaged CRC Handbook table (`CRC`: methylcyclohexane, methylcyclopentane); standard entropies from the CRC Handbook table (`CRC`: benzene, H2, N2), the Yaws table (`YAWS`: toluene, methylcyclopentane) and the NIST WebBook (`WEBBOOK`: cyclohexane, methylcyclohexane); ideal-gas cp fitted to thermo's TRC ideal-gas correlation (`TRCIG`) or to CoolProp's Helmholtz fits (`HEOS_FIT`: H2, N2); critical constants from CoolProp (`HEOS`), IUPAC and PSRK tables; steam from IAPWS-95; the CRC Handbook and Yaws are licensed books and the other underlying works were not read here | printed per component in process/materials.yaml; formation enthalpies, ideal-gas heat capacities, IAPWS-95 steam, equilibrium (scripts/hand_balance.py) | open-source packages queried 2026-12-17; single values, facts only; not open data (library ADR 0037); the underlying works were not read here |
+| SRC-SZ | Szargut, J., Morris, D. R., Steward, F. R. (1988) Exergy analysis of thermal, chemical and metallurgical processes, Hemisphere (a licensed book) | standard chemical exergies of C and H2 for the exergy allocation; values known, not re-read in this run; facts (ADR 0056) |
 
 ## Route and boundary memo
 
@@ -108,8 +114,13 @@ Result: about 90 ppm benzene and 100 ppm MCP in the product.
 Decision: high-pressure separator V-101 at 313 K and 2600 kPa(a); 96 % of its gas recompressed by
 K-101 to the loop pressure and recycled, 4 % purged to fuel gas (ASSUMED).
 Reason: SRC-BREF names a recycle compressor and a purge to hold the inerts; the 4 % purge holds
-nitrogen at about 2.5 mol% in the loop at the 1.75 ratio, and loses about 5 % of the make-up
-hydrogen. Purge recovery (a membrane or PSA back to hydrogen-1) is not modelled (I-04).
+nitrogen at about 2.5 mol% in the loop at the 1.75 ratio, and loses about 3 % of the make-up
+hydrogen (2.9 %; about 3.5 % with the stabiliser off-gas, 0.55 %, and the hydrogen dissolved in
+the product, 0.03 %; scripts/hand_balance.py: hydrogen used/fed 0.9655). The make-up of 0.0757 kg
+per kg of cyclohexane is the mass of the 99.9 mol% gas, of which 1.4 wt% is nitrogen: 0.0746 kg
+is hydrogen, 3.8 % above the stoichiometric 0.0719 kg (amended 2026-12-17 after review: the
+earlier "about 5 %" compared the gas mass with pure hydrogen). Purge recovery (a membrane or PSA
+back to hydrogen-1) is not modelled (I-04).
 
 ### D-007 Stabilisation as one heated flash (2026-12-17)
 Decision: the HP separator liquid is let down to 320 kPa(a) (VLV-101), heated on LP steam to
@@ -154,8 +165,14 @@ mass-balance error 0.42 on hydrogen and failed convergence; partial condenser wi
 reboiler 600 kW left 0.26 % benzene error, 620 kW hit the iteration limit, 700 kW boiled 1.2 t/h
 overhead; replaced by the flash pair (D-007). (3) E-101 cold outlet 453 K -> 443 K (D-004).
 (4) export steam 1000 -> 600 kPa(a) (D-008).
-Known limits: Peng-Robinson without interaction parameters for H2 and N2 in the hydrocarbons, so
-dissolved hydrogen, the purge and the off-gas compositions are approximate. The core check
+Known limits: the binary interaction parameters were not set by hand; DWSIM uses its own
+Peng-Robinson table. The table embedded in DWSIM 9.0.5 (the ChemSep set, read from
+DWSIM.Thermodynamics.dll of the cheme-dwsim:9.0.5 image on 2026-12-17) holds kij for H2/N2,
+H2/toluene, N2/benzene and benzene/cyclohexane, and none for H2 or N2 with cyclohexane,
+methylcyclohexane or methylcyclopentane, nor for H2/benzene: those pairs run at kij = 0 (so
+simulation.yaml keeps `interaction_parameters_available: false`). Peng-Robinson is not
+benchmarked here for hydrogen in C6 hydrocarbons, so the dissolved hydrogen, the purge and the
+off-gas compositions are approximate (I-01). The core check
 `sim-utility-level` still flags R-101 against STX: it reads the cooled reactor (443 K in, 503 K
 out) as a stream being heated, as for cumene-1 and ethylbenzene-1; the steam level is physically
 below the whole tube side except at the inlet end, where the 10 K approach holds. The
@@ -168,8 +185,10 @@ counted in the LCI as nickel metal (an upper bound on the nickel content) and se
 reclaimer at its end of life (SRC-BREF: spent hydrogenation catalysts go to metal recovery).
 Reason: no open source read here gives a charge per tonne of product, so the charge and life are
 an ASSUMED order of magnitude; at 0.01 g per kg of cyclohexane the choice does not move the
-inventory beyond the nickel line itself. The nickel needs a sulfur-free benzene (below about
-1 ppm sulfur, US 4,731,496 A); the guard bed is outside the boundary (I-06).
+inventory beyond the nickel line itself. The benzene is taken as sulfur-free: US 4,731,496 A
+(background) reports that liquid-phase nickel and platinum processes need benzene with below
+1 ppm sulfur; the same limit is ASSUMED for this gas-phase nickel bed, and a sulfur guard is
+outside the boundary (I-06).
 
 ### D-013 LCA: functional unit, allocation, cut-offs, benchmarks (2026-12-17)
 Decision: gate-to-gate, 1 kg cyclohexane (product CYHP); exergy allocation between cyclohexane
@@ -177,14 +196,64 @@ Decision: gate-to-gate, 1 kg cyclohexane (product CYHP); exergy allocation betwe
 600 kPa(a), IAPWS-95, scripts/hand_balance.py): 98.5 % and 1.5 %. Purge and off-gas go to the
 site fuel gas: the energy-recovery cut-off. Fugitive leaks, storage tanks and non-routine releases
 are declared exclusions (I-05). Benchmarks in benchmarks/aromatics.yaml (benzene, hydrogen,
-steam export per kg) are `no_open_reference`: no open plant figure was found to compare with, so
-none is invented.
+steam export per kg): no open plant or licensor figure was found, but two open modelled or
+worked-example figures exist (amended 2026-12-17 after review). The benzene and hydrogen KPIs are
+bound to the Rotterdam cluster model (SRC-RDAM, node A2: 0.930 kg benzene and 0.0734 kg hydrogen
+per kg), with the worked example of US 3,387,049 A (SRC-P049: 0.931 kg benzene and 0.079 kg
+hydrogen per kg) recorded beside it, unbound. This entry gives 0.931 kg benzene and 0.0746 kg
+hydrogen (0.0757 kg of make-up gas); the hydrogen KPI is evaluated on the hydrogen in the make-up
+(its 98.63 wt%), so both bindings compare like with like. The steam export stays
+`no_open_reference`: the Rotterdam node raises steam at two low levels but imports more MP steam
+than it raises, so it is no reference for an export (D-015).
 Reason: ADR 0056 and the cumene-1 and aniline-1 precedent for exported steam.
 
 ### D-014 Consumers (2026-12-17)
 Decision: isopropanol-1's `feed:CYH` (cyclohexane as entrainer make-up) is linked to this
 dataset's `product:CYHP` (isopropanol-1 lca/mappings.yaml).
 Reason: it was a gap waiting for a cyclohexane producer; the strict LCI build stays green.
+isopropanol-1's lca.yaml, DESIGN.md (D-010, L-6), process.yaml and LCA outputs follow the link
+(amended 2026-12-17 after review).
+
+### D-015 Comparison with the Port of Rotterdam cluster model (2026-12-17)
+Decision: compare the per-kg figures with node A2 "Cyclohexane" of the open TU Delft dataset of
+the Port of Rotterdam cluster (SRC-RDAM, an Aspen Plus V12 model of a plant of about 273 kt/a,
+not plant data), as tracker #1887 asks; keep the design as it is.
+Comparison per kg of cyclohexane (Rotterdam: node A2 in TJ/y and kt/y divided by its 273.4 kt/y
+of product; this entry: lca/dataset.yaml):
+
+| quantity | this entry | Rotterdam A2 | ratio |
+|---|---|---|---|
+| benzene, kg | 0.931 | 0.930 | 1.00 |
+| hydrogen in the make-up, kg | 0.0746 | 0.0734 | 1.02 |
+| steam raised, kWh | 0.660 (600 kPa(a), exported) | 0.0785 (LLPS 0.0218, LPS 0.0566) | 8.4 |
+| steam used, kWh | 0.045 (LP) | 0.0876 (MP) | 0.51 |
+| electricity, kWh | 0.0038 | 0.0303 | 0.13 |
+| cooling water, kWh | 0.072 | 0.287 | 0.25 |
+| purge and off-gas, kg | 0.0065 | 0.0030 | 2.2 |
+| product purity, wt% | 99.86 | 99.91 | |
+
+Reason for the differences above a factor of 1.5:
+- Steam raised and cooling water: the two models remove the same reaction heat (about 0.68 kWh
+  per kg) in different ways. Here all of it raises 600 kPa(a) steam on the reactor shell
+  (D-001, D-008, as SRC-P912 and SRC-EPA describe); the Rotterdam node raises only about 12 % of
+  it as low-level steam and rejects a large part to cooling water (0.287 kWh/kg). Its raised
+  steam and cooling together (0.37 kWh/kg) are below the reaction heat; the node data do not show
+  where the rest goes (process-to-process heat exchange inside the node is not reported).
+- Steam used: the Rotterdam node uses MP steam (0.0876 kWh/kg, more than it raises); the node
+  data do not say where, a stabiliser reboiler is one possibility. Here a one-stage flash on LP
+  steam stands for the stabiliser column (D-007, I-01), which needs less heat.
+- Electricity: the Rotterdam node has eight times more power. Its make-up hydrogen arrives at
+  15 bar and must be compressed to the loop; here the make-up is delivered at the loop pressure
+  (D-003, ASSUMED) and only the recycle compressor and the benzene pump use power. The rest is
+  not explained by the node data (drives, air coolers or a larger recycle are possible).
+- Purge and off-gas: here 0.0065 kg/kg (the 4 % purge holding the 0.1 mol% nitrogen of the
+  make-up, D-006, and an off-gas with 9 mol% cyclohexane, D-007); the Rotterdam make-up is pure
+  hydrogen, so its purge is smaller.
+- Product: the Rotterdam benzene carries 70 ppm toluene by mass, this entry's 0.1 mol% (hda-1's grade),
+  which ends as methylcyclohexane (D-002, I-02).
+The feeds agree within 2 %, which supports the balance; the energy figures differ by design
+choices that are open in both models. Open item I-09 records the energy differences for a later
+check.
 
 ## ASSUMED values
 
@@ -203,9 +272,15 @@ are assumed and 87 calculated by DWSIM; every assumed value carries its reason i
   in hda-1's benzene; a purer benzene grade or a toluene cut upstream would close it.
 - I-03 Heat integration: E-202 could take export steam instead of site LP steam; the
   feed/effluent exchanger and steam export are the only integration modelled.
-- I-04 Hydrogen recovery from the purge (about 5 % of the make-up) is not modelled.
+- I-04 Hydrogen recovery from the purge (about 3 % of the make-up hydrogen; 3.5 % with the
+  off-gas and the dissolved hydrogen, D-006) is not modelled.
 - I-05 Fugitive and storage emissions of benzene and cyclohexane, and non-routine releases, are
   not estimated (declared exclusions in lca/lca.yaml).
 - I-06 Sulfur guard bed and catalyst activation/regeneration are not modelled.
 - I-07 Coverage rank 192 is provisional (coverage.yaml).
 - I-08 No P&IDs, lists beyond the equipment list, layout, estimate or HAZOP (concept stage).
+- I-09 Energy against the Rotterdam cluster model (D-015): steam raised 8 times, cooling a quarter
+  and power an eighth of node A2's per kg. The reaction heat supports this entry's steam export;
+  the stabiliser heat and the power should be rechecked when the stabiliser becomes a column
+  (I-01) and if the hydrogen is delivered below the loop pressure. The comparison row is for
+  tracker #1887.
