@@ -19,7 +19,9 @@ its droplets until the pressure drops at 90 % conversion (`reactor: batch`, core
 0059). A short-stop is added and the unreacted VCM is vented to a gas holder. The slurry is
 dropped to a buffer tank with the autoclave's rinse water. From there it is stripped
 continuously with live steam to below 1 g of VCM per t of resin, cooled, dewatered in a decanter
-centrifuge and dried in a fluid bed on LP steam (core's solid separation and dryer, ADR 0057).
+centrifuge and dried in a fluid bed with air heated on LP steam (core's solid separation and
+dryer, ADR 0057; the air and its fans from the dryer's energy and humidity balance,
+`scripts/dryer_air.py`, D-013).
 The VCM of the venting and the stripper is compressed and condensed, and 99.8 % of it returns to
 the charge: core converges that recycle at a tear stream (ADR 0060), and the venting, the
 stripper and the recovery are component separators (ADR 0070).
@@ -49,10 +51,15 @@ Headline numbers and their caveats:
   emergency vent to the recovery are therefore design requirements. There is no criticality
   class without a TD24 (D-010).
 - Steam is 0.91 t/t of resin (the BREF's example plant uses 0.879 t/t) and thermal energy
-  2.0 GJ/t (BREF 2 to 3 GJ/t). Electricity is 139 kWh/t without the chiller. Wastewater is
-  1.28 t/t (BREF 1 to 4 m3/t). All three cross-checks are in D-008.
+  2.0 GJ/t (BREF 2 to 3 GJ/t). Electricity is 139 kWh/t without the chiller (the BREF's example
+  plant; of it the dryer's fans, 25 kWh/t, are calculated). The chiller adds about 98 kWh/t
+  (COP 5.46), which the LCI carries through the chilled water, about 238 kWh/t in all (BREF 194
+  to 306 kWh/t). Wastewater is 1.28 t/t (BREF 1 to 4 m3/t). All three cross-checks are in D-008
+  and D-013.
+- The fluid-bed dryer takes 14.3 t of air per t of resin, heated to 387 K; the exhaust leaves
+  at 338 K with 13 % relative humidity, about 250 000 Nm3/h (D-013).
 - The preliminary LCI links the VCM to vcm-1 and the chilled water to the Atlas chiller
-  (`utility-chiller`). The suspending agent, the initiator, the short-stop and the vent
+  (`utility-chiller`), with its electricity. The suspending agent, the initiator, the short-stop and the vent
   treatment are gaps, and so is the dryer's VCM to air, which has no biosphere flow identity
   yet: five gaps (D-011).
 

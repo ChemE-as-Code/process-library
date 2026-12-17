@@ -54,7 +54,7 @@ validation:
   status: unreviewed
   notes: >-
     Concept batch PFD with closed mass and component balances (cheme validate, cheme process
-    streams: 5 blocks and 12 steps within tolerance; the recovered VCM converged at the tear
+    streams: 5 blocks and 13 steps within tolerance; the recovered VCM converged at the tear
     S17). The batch R101 (from its ASSUMED zero-order rate, 3.71 h to 90 % conversion at
     330.15 K), the venting DG101, the stripper ST301, its condenser CN301 and the recovery
     REC401 (ASSUMED component splits), the centrifuge CF501 (cake 0.30 kg/kg, ASSUMED) and the
@@ -63,7 +63,9 @@ validation:
     model's (cheme process crystallizers); the heat-up's time and Q1 by hand from the charge and
     the autoclave's ASSUMED metal (the recipe heats the end-of-batch content when nothing is
     dosed, L-6); Q4 to Q6 (Q6 with the compressor's shaft power) and the motors' power (139
-    kWh/t, the EU Polymers BREF's example plant) by hand. The recipe's year-average rate of the
+    kWh/t, the EU Polymers BREF's example plant) by hand; the dryer's air (14.27 t/t) and fans
+    (25.0 kWh/t, inside the 139) from scripts/dryer_air.py, its energy and humidity balance
+    (D-013). The recipe's year-average rate of the
     resin agrees with the flowsheet (no cheme.recipe-basis finding); its jacket check warns
     (cheme.recipe-jacket): the jacket and baffles remove 3887 of the 5438 kW peak, which the
     zero-order rate puts at the start, before the reflux condenser runs (D-005, D-008). Thermal
@@ -71,21 +73,23 @@ validation:
     accumulation 1 (a batch), MTSR 557.7 K against an MTT of 357.10 K (the relief set pressure
     1700 kPa(a), ASSUMED); no criticality class without a TD24 (3, 4 or 5). Preliminary
     gate-to-gate LCI, single product: the VCM linked to vcm-1, the water and the steam to the
-    shared entries; the suspending agent, the initiator, the short-stop, the chilled water, the
-    vent treatment and the dryer's VCM to air (no biosphere flow identity) are gaps. Not reviewed. Needs cheme-as-code 1.12.0.
+    shared entries, the chilled water to the library's chiller with its electricity (COP 5.46,
+    about 98 kWh/t); the suspending agent, the initiator, the short-stop, the vent treatment and
+    the dryer's VCM to air (no biosphere flow identity) are gaps. Not reviewed. Needs cheme-as-code 1.12.0.
 chemistry:
   inputs:
     - {chemical: vinyl-chloride, role: feedstock, inventory_key: "feed:VCMF", note: "Vinyl chloride monomer (vcm-1), 0.997 kg per kg of resin; 1.11 kg charged per kg, 0.11 kg of it recovered and recycled"}
     - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water, 1.41 kg/kg: the charge (1.36 kg/kg) and the autoclave rinse (ASSUMED)"}
     - {chemical: polyvinyl-alcohol, role: feedstock, inventory_key: "feed:PVAF", note: "Suspending agents (two partially hydrolysed polyvinyl alcohols and a cellulose ether in the source, lumped), 0.53 g/kg"}
     - {chemical: di-2-ethylhexyl-peroxydicarbonate, role: feedstock, inventory_key: "feed:INITF", note: "Initiator, 0.54 g/kg"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Ambient drying air of the fluid-bed dryer, 14.27 kg/kg, heated on LP steam and vented through the cyclones (scripts/dryer_air.py, D-013), free"}
   outputs:
     - {chemical: polyvinyl-chloride, role: main-product, inventory_key: "product:PVCP", note: "Suspension PVC resin, 0.3 wt% volatiles, below 1 g/t VCM, to sieving and silos"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "1.28 kg/kg: centrate, stripper condensate and the recovery's water to the wastewater stripper and the site's treatment"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.139 kWh/kg: agitators, the recovery compressor, the centrifuge, the dryer's fans and conveying (the EU Polymers BREF's example plant, without utilities)"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.139 kWh/kg: agitators, the recovery compressor, the centrifuge, the dryer's fans (0.025 kWh/kg, calculated) and conveying (the EU Polymers BREF's example plant, without utilities); the chiller's 0.098 kWh/kg comes with product:CHW"}
     - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.434 kWh/kg of LP steam heat: the autoclaves' heat-up (by hand) and the dryer (core's dryer model), plus 0.170 kg/kg of live steam to the stripper (feed:LSTM)"}
-    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "0.452 kWh/kg removed by chilled water at 283 K: the polymerisation heat (core's batch model; in the plant 26 to 45 % goes to the reflux condenser on cooling water) and the recovery's condensers with the compressor's heat"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "0.452 kWh/kg removed by chilled water at 283 K: the polymerisation heat (core's batch model; in the plant 26 to 45 % goes to the reflux condenser on cooling water) and the recovery's condensers with the compressor's heat; linked to the library's chiller, 0.216 kWh of electricity per kWh (COP 5.46)"}
     - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.104 kWh/kg removed by cooling water: the slurry cooler and the stripper's condenser"}
 basis:
   capacity: "174.6 kt/a of dried suspension PVC: 4179 batches/a of 41 794 kg in 8000 h on four autoclaves (21.83 t/h year average), the batch from US 6 825 288 B2, Example 1, the plant's size ASSUMED (DESIGN.md D-002, D-003)"
