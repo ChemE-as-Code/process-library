@@ -2146,7 +2146,10 @@ Decision: `control/loops.yaml` follows the D-040 design case: FIC-1006 setpoint 
 the flowsheet's unit) with the design case to its written precision (0.05 K, 0.01 % for flows and
 pressures) and every ratio link whose notes name `S<a>/S<b>` with the flow ratio to three
 decimals; it lists 19 comparisons, all equal now, and failed on exactly the three values above
-before the change.
+before the change. The script is also a declared check script (library ADR 0069): library CI's
+balance-scripts job runs it when this entry changes, and because it exits 1 on any loop-target
+or ratio-link difference, such a drift fails that job, deliberately, so a re-simulation cannot
+leave the loops behind.
 - **Why a gate**: `cheme.control-case` compares stream setpoints only within its general
   tolerance (the 0.3 % FIC-1006 difference passed) and does not read ratio links, so the D-040
   re-simulation left the ratios 6 % (steam) and 8 % (air) low without a finding (H-01 S76).

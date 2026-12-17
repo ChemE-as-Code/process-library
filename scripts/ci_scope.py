@@ -23,7 +23,8 @@ the tooling tests) is checked by the library job on every run. So:
   and no balance script (ADR 0051): no step of the validate, engineering or balance-scripts
   job reads them (``tests/test_ci_scope.py`` parses the workflow and fails when one does);
 - a change to the balance checker (``scripts/check_balance_scripts.py``, its list of known
-  deviations) checks no plant but every process's balance scripts;
+  deviations) or the check-script runner (``scripts/run_check_scripts.py``, ADR 0069) checks no
+  plant but every process's balance and check scripts;
 - any other change (the workflows, ``scripts/ci_scope.py``, a script not listed in
   ``TOOLING``, the core pin, ...) checks every plant, as does a run without a change list
   (schedule, manual run, a push whose previous commit is unknown).
@@ -77,7 +78,7 @@ NO_PLANT = (
 #: listed by name so that a new one checks every plant until it is added here; the test
 #: ``test_tooling_is_not_read_by_a_plant_job`` fails when a step of the validate, engineering or
 #: balance-scripts job reads one of them. ``ci_scope.py`` (it decides the scope) and
-#: ``check_balance_scripts.py`` (BALANCE) are not in the list.
+#: ``check_balance_scripts.py`` and ``run_check_scripts.py`` (BALANCE) are not in the list.
 TOOLING_SCRIPTS = (
     "benchmarks",
     "build_catalog",
@@ -111,9 +112,12 @@ TOOLING = (
     re.compile(r"schemas/[^/]+\.schema\.json"),
     re.compile(r"python/.+"),
 )
-#: What the balance-scripts job runs besides the process folders: a change checks every
-#: process's balance scripts, no plant.
-BALANCE = (re.compile(r"scripts/(?:check_balance_scripts\.py|balance_known_deviations\.yaml)"),)
+#: What the balance-scripts job runs besides the process folders (the balance checker, its known
+#: deviations, the check-script runner of ADR 0069): a change checks every process's balance and
+#: check scripts, no plant.
+BALANCE = (
+    re.compile(r"scripts/(?:check_balance_scripts\.py|balance_known_deviations\.yaml|run_check_scripts\.py)"),
+)
 PROCESS = re.compile(r"processes/([^/]+)/.+")
 TEST_MODULE = re.compile(r"tests/test_[^/]+\.py")
 #: The engineering marker applied in a module: at the start of a line (a decorator, an

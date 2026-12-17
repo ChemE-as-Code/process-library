@@ -1,3 +1,4 @@
+# check-script: DESIGN.md D-012 and D-013 (estimates behind the DWSIM verdicts)
 """Independent estimates behind the DWSIM cross-check of ethylene-oxide-1 (DESIGN.md D-012).
 
 These are the checks DESIGN.md D-012 uses on DWSIM's verdicts (minimum reflux, a flash that
