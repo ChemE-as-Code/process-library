@@ -62,6 +62,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_balance_scripts as cbs  # noqa: E402
 
 MARKER = re.compile(r"#[ \t]*check-script:[ \t]*(.*?)[ \t]*$")
+LINE_MARKER = re.compile(r"^#[ \t]*check-script:[ \t]*(.*?)[ \t]*\r?$", re.M)
 TIMEOUT_S = 900
 TAIL_LINES = 15
 
@@ -85,15 +86,19 @@ def check_marker(text: str) -> str | None:
     """The text of a script's ``# check-script:`` comment ('' when it names nothing), or None
     when the script carries none. Only a comment that starts its line counts; the words in a
     docstring, a string or after code do not."""
+    text = text.removeprefix("\ufeff")  # a UTF-8 BOM would move the comment off column 0
     try:
-        tokens = list(tokenize.generate_tokens(io.StringIO(text).readline))
+        # token by token, so a marker is found before a later tokenize error is raised
+        for tok in tokenize.generate_tokens(io.StringIO(text).readline):
+            if tok.type == tokenize.COMMENT and tok.start[1] == 0:
+                match = MARKER.fullmatch(tok.string)
+                if match:
+                    return match.group(1)
     except (tokenize.TokenError, SyntaxError):
-        return None
-    for tok in tokens:
-        if tok.type == tokenize.COMMENT and tok.start[1] == 0:
-            match = MARKER.fullmatch(tok.string)
-            if match:
-                return match.group(1)
+        # A script that no longer tokenizes must not drop out of the checks unseen: a marker
+        # line at column 0 still declares it, and `cheme run` then reports it as an error.
+        match = LINE_MARKER.search(text)
+        return match.group(1) if match else None
     return None
 
 

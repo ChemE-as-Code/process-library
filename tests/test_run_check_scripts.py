@@ -40,6 +40,28 @@ def test_marker_is_a_comment_of_its_own_line():
     assert rcs.check_marker("# a check script: D-1\n") is None
 
 
+def test_a_declared_script_that_no_longer_tokenizes_stays_declared():
+    """A syntax error after the marker must not make the script drop out of the checks unseen."""
+    for broken in ("x = (1,\n", 's = """abc\n', "s = 'abc\n", "if x:\n    a = 1\n  b = 2\n", "def f(:\n"):
+        assert rcs.check_marker("# check-script: D-1\n" + broken) == "D-1", broken
+    assert rcs.check_marker("x = (1,\n# check-script: D-1\n") == "D-1"  # marker after the error
+    assert rcs.check_marker("x = (1,\n") is None
+    assert rcs.check_marker("\ufeff# check-script: D-1\nx = 1\n") == "D-1"  # a UTF-8 BOM
+
+
+def test_a_declared_script_with_a_syntax_error_fails(tmp_path):
+    folder = tmp_path / "processes" / "p-1"
+    (folder / "scripts").mkdir(parents=True)
+    (folder / "scripts" / "chk.py").write_text("# check-script: DESIGN.md D-1\nx = compute(\nprint(x)\n")
+    fake = tmp_path / "fake_cheme.py"
+    fake.write_text(FAKE_CHEME)
+    js = tmp_path / "checks.json"
+    code = rcs.main(["--library", str(tmp_path), "--cheme", f'"{sys.executable}" "{fake}"', "--json", str(js)])
+    assert code == 1
+    (result,) = json.loads(js.read_text())
+    assert result["script"] == "scripts/chk.py" and result["status"] == "error"
+
+
 def test_contract_is_followed_by_code_not_by_prose():
     """#1878: the balance-output contract was detected by a plain substring, so a docstring that
     named the variable pulled a script into it."""
@@ -52,7 +74,7 @@ def test_contract_is_followed_by_code_not_by_prose():
 
 
 def test_every_balance_script_of_the_library_still_follows_the_contract():
-    """The code-based detection drops no script the substring test found (174 in December 2026)."""
+    """The code-based detection drops no script the substring test found (171 in December 2026)."""
     lost = []
     for path in sorted((KIT / "processes").glob("*/scripts/**/*.py")):
         text = path.read_text(encoding="utf-8")

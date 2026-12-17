@@ -14,8 +14,10 @@ Several entries carry a script under `scripts/` that computes an independent bou
 design (a minimum reflux, an energy-balance residual, an equilibrium limit, a dew point) and
 whose result `DESIGN.md` quotes: dmf-1 `check_columns.py` and `check_energy.py`,
 cyclohexanone-1 `column_shortcut.py` (C-202's bottoms minimum reflux of 2.16 above its design
-reflux of 2) and eight more. Such a check supplies the flowsheet no value, so no flowsheet
-`source` cites it and `check_balance_scripts.py` (ADR 0027), which runs only cited scripts,
+reflux of 2) and eight more. Such a check supplies the flowsheet no value through the
+balance-output contract: no flowsheet stream value's `source` starts with its path (a source or
+a hand-set design basis may name it in passing, as formic-acid-1's reflux of 1.2 R_min names
+`c301_rmin.py`), so `check_balance_scripts.py` (ADR 0027), which runs only cited scripts,
 never runs it. Nothing else did: a check that stopped running (a renamed stream, a moved
 helper, a core bump that changed `thermo`) went unnoticed while its numbers stayed in print.
 They also need core's `props` extra (thermo, chemicals), which a plain `cheme` install lacks.
@@ -65,7 +67,7 @@ Where a script could declare itself a check:
   a comment is not code): `check_balance_scripts.follows_contract`, used by the checker's
   `is_migrated` and by `tests/test_conversion_step_duties.py`. The test also leaves out declared
   check scripts, so a check that writes an (empty) balance output is not required to be cited.
-  All 174 scripts the substring test found are still found (a test asserts it).
+  All 171 scripts the substring test found are still found (a test asserts it).
 - **Declared on 2026-12-17** (all 11 pass with the pinned core, about 20 s in total):
   ammonia-1 `check_loop_targets.py`; bioethanol-1 `separation_train_check.py`; butadiene-1
   `hand_checks.py`; cyclohexanone-1 `column_shortcut.py`; dmf-1 `check_columns.py`,

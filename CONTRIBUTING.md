@@ -123,8 +123,10 @@ when a docstring or a comment names the variable.
 
 A script that computes an independent bound on the design (a minimum reflux, an energy-balance
 residual, an equilibrium limit) and whose result `DESIGN.md` quotes, but that supplies the
-flowsheet no value, is a **check script**: no flowsheet `source` cites it and it writes no
-balance output. It declares itself with a comment line of its own, best the file's first line,
+flowsheet no value through the balance-output contract, is a **check script**: it writes no
+balance output and no flowsheet stream value's `source` starts with its path (a source or a
+hand-set design basis, such as a reflux taken as a multiple of its minimum, may still name it
+as the basis). It declares itself with a comment line of its own, best the file's first line,
 naming where its numbers are published
 ([ADR 0069](docs/adr/0069-check-scripts-declare-themselves-and-ci-runs-them.md)):
 
