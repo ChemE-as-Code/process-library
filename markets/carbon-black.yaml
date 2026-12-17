@@ -1,0 +1,39 @@
+# Markets of carbon black. Schema: schemas/markets.schema.json; rules: docs/markets.md.
+#
+# STATE: the GLO market is exported. Its Atlas producer is carbon-black-1 (oil-furnace process with
+# a tail-gas boiler, Rotterdam node CB1 of Tan et al. 2024), added in the same change as this file:
+# a market naming a producer must land with that producer, because a `process:` that does not
+# resolve is a build error.
+#
+# The single supplier at a share of 1.0 is an ASSUMPTION, not a statistic. US EPA AP-42 section 6.1
+# describes the oil-furnace process as the source of nearly all carbon black made today, beside the
+# thermal, lamp-black and acetylene processes, but gives no share for a region the library's
+# consumers use; no open source read splits world production among the routes. Replace it by sourced
+# route shares, with gaps for the other routes, once such a source is read.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: carbon-black
+    region: GLO
+    layer: production-mix
+    title: Carbon black, production mix (world)
+    consumption:
+      equals_production: true
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so consumption is taken equal to production.
+    suppliers:
+      - process: carbon-black-1
+        technology: oil-furnace
+        share:
+          value: 1.0
+          status: assumed
+          source: >-
+            ASSUMED: the market stands for the single route the library models, the oil-furnace
+            process, which US EPA AP-42 section 6.1 (Carbon Black, 1983 text) names as the main
+            process; the thermal, lamp-black and acetylene-black processes have no Atlas process and
+            no open source read gives their share of world production, so they are not represented.
+            The share also takes carbon-black-1's tail-gas boiler, oil sulfur and capacity as typical
+            of world production, which no source read confirms.
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."

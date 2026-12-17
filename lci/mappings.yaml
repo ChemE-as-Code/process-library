@@ -1021,9 +1021,9 @@ technosphere:
   carbon-black:
     activity: {name: "carbon black (Atlas open activity)", reference_product: "carbon black", unit: kilogram, location: GLO}
     open:
-      activity: carbon-black-furnace-aromatic-oil
+      atlas: carbon-black
       source: >-
-        The open profile (#1811 batch 3): Furnace carbon black from the heavy cycle oil of fcc-1, tail-gas CO2 by the carbon balance (lci/open/chemicals-organics-b3.yaml).
+        Atlas carbon-black-1 (#1111) through its GLO market: oil-furnace black from fcc-1's heavy cycle oil with a tail-gas boiler, replacing the Tier-0 open profile carbon-black-furnace-aromatic-oil (lci/open/chemicals-organics-b3.yaml), which stays as a screening record.
     source: >-
       Carbon black for tyre rubber compound, by mass.
     notes: "not checked: no ecoinvent licence"
@@ -5450,6 +5450,15 @@ allocation:
       raise: exported steam is a co-product allocated by exergy (step 2a, ADR 0056); energy content
       would give the steam 21 % instead of 7.5 %. Same method as the study (formaldehyde-1 DESIGN.md
       D-012): about 92.5 % to the formalin.
+  carbon-black-1:
+    method: exergy
+    rule: physical-exergy
+    reason: >-
+      Pelletised carbon black with the saturated MP steam (2000 kPa(a)) its tail-gas boiler raises:
+      exported steam is a co-product allocated by exergy (step 2a, ADR 0056). The black's exergy is
+      its chemical exergy (graphite carbon and retained sulfur, Szargut 1988), the steam's core's
+      Carnot factor. Same method as the study (carbon-black-1 DESIGN.md D-013): about 78.4 % to the
+      black.
 
 # Emissions of the plant itself, by component (emission:<component>), to biosphere3 flows. None
 # of the ASU's emissions is a burden (see pass_through), so this list is for other processes.
@@ -6736,3 +6745,7 @@ pass_through:
     decision: "Declared zero (tris-hydrochloride-1: the ethanol it loses to air carries none, zero in the stream template; solid tris hydrochloride); not exported. A release is an emission with its flow, not free."
   HCL:
     decision: "Declared zero (tris-hydrochloride-1: the ethanol it loses to air carries none, zero in the stream template; the component id HCL, as HCl for chlor-alkali-1); not exported. A release is an emission with its flow, not free."
+  KAC:
+    decision: "Declared zero (carbon-black-1: the potassium acetate additive stays in the black; the stack template lists it at 0 kg); not exported. A release is an emission with its flow, not free."
+  OIL:
+    decision: "Declared zero (carbon-black-1: the feedstock oil pseudo-component is fully converted in the reactor; the stack template lists it at 0 kg); not exported. A release is an emission with its flow, not free."

@@ -1,4 +1,20 @@
-# Carbon black
+# Carbon black (oil-furnace process with tail-gas boiler)
+
+> **AI-generated research output, not engineering advice.** This design was produced by AI coding
+> agents (Claude Code) under human direction from open sources only (the Port of Rotterdam
+> dataset of Tan et al. 2024 under CC BY 4.0, the EU BREF LVIC-S 2007, US EPA AP-42 section 6.1,
+> an open patent, the open chemicals and thermo packages) and is checked by automated tools; it
+> has had no independent human review. It is not approved for construction, operation,
+> procurement or safety decisions and comes with no warranty. Check the design maturity and
+> review status in `process.yaml` before relying on any number.
+
+Furnace carbon black at 83.8 kt/a, concept stage, sized on the feeds of the Port of Rotterdam
+node CB1 (issue #1111, tracker #1887): heavy aromatic oil cracked in natural-gas combustion gas,
+water quench, bag filters, wet pelletising and a tail-gas fired dryer, and a tail-gas boiler (the
+dataset's node U8-PL, drawn inside the boundary) exporting MP steam. The reactor outlet follows
+from element balances (`scripts/balance.py`), the rest is propagated by `cheme`. Decisions,
+sources and the deviations from the dataset are in `DESIGN.md`; the dataset's licence and
+attribution in `NOTICE.md`; the LCI in `lca/`.
 
 <p align="center">
   <a href="https://cheme-as-code.org"><img src="https://img.shields.io/badge/built_with-ChemE--as--Code-0b7285" alt="Built with ChemE-as-Code"></a>
