@@ -73,15 +73,17 @@ modelling:
   multifunctionality: 'unallocated multi-output dataset; default allocation exergy: D-020: exergy allocation
     over the four hydrocarbon products and the exported SHP steam (product:HPS), the library''s rule for
     exported steam (docs/system-model.md section 2, ADR 0056): the products leave in different thermodynamic
-    qualities, chemical energy and heat at 520 C, which energy content would weigh alike. About 82.6 %
-    to ethylene, 7.4 % to the propylene, crude C4 and pyrolysis gasoline together and 10.3 % to the steam.
-    Among the hydrocarbons alone exergy is within a few per cent of mass (their exergy per kg differs
-    by 15 % at most). Each product''s standard chemical exergy is computed from its stream composition:
-    the ideal-gas formation enthalpy and absolute entropy of each component (the chemicals package 1.5.2,
-    Hfg and S0g) with the element exergies of Szargut, Morris and Steward (1988), reference environment
-    model II, 298.15 K; gas-phase basis, mixing and condensation terms neglected (about 1 %). The fuel
-    that raises and superheats the steam and its CO2 now go with it in part; netting HPS against POWER
-    or crediting it by substitution stay open scenarios (D-015).'
+    qualities, chemical energy and heat at 520 C, which energy content would weigh alike. About 84.6 %
+    to ethylene, 7.3 % to the propylene, crude C4 and pyrolysis gasoline together and 8.1 % to the steam
+    (lca/results.md; the steam at 1717 kJ of exergy per kWh, the Carnot factor 0.477 of the mean temperature
+    570 K of raising it from 115 C BFW, computed by core, D-021). Among the hydrocarbons alone exergy
+    is within a few per cent of mass (their exergy per kg differs by 15 % at most). Each product''s standard
+    chemical exergy is computed from its stream composition: the ideal-gas formation enthalpy and absolute
+    entropy of each component (the chemicals package 1.5.2, Hfg and S0g) with the element exergies of
+    Szargut, Morris and Steward (1988), reference environment model II, 298.15 K; gas-phase basis, mixing
+    and condensation terms neglected (about 1 %). The fuel that raises and superheats the steam and its
+    CO2 now go with it in part; netting HPS against POWER or crediting it by substitution stay open scenarios
+    (D-015).'
 review:
 - type: none
 data_generator: ChemE-as-Code process library, agent-drafted concept design (unreviewed)
@@ -467,9 +469,9 @@ exchanges:
   amount: 337237.9
   unit: kWh
   properties:
-    exergy: 1703.99481
-    source: Carnot factor at the mean temperature Tm = Δh/Δs = 566.11 K of raising 520 °C steam at 115
-      bar(a) from feed water at 105 °C (ASSUMED, a deaerator outlet), IAPWS-IF97, T0 = 298.15 K
+    exergy: 1717.038192
+    source: Carnot factor at the mean temperature Tm = Δh/Δs = 570.03 K of raising 520 °C steam at 115
+      bar(a) from feed water at 115 °C (the utility's return temperature), IAPWS-IF97, T0 = 298.15 K
   streams:
   - Q102
   - Q103
@@ -871,22 +873,24 @@ allocation:
   source: 'D-020: exergy allocation over the four hydrocarbon products and the exported SHP steam (product:HPS),
     the library''s rule for exported steam (docs/system-model.md section 2, ADR 0056): the products leave
     in different thermodynamic qualities, chemical energy and heat at 520 C, which energy content would
-    weigh alike. About 82.6 % to ethylene, 7.4 % to the propylene, crude C4 and pyrolysis gasoline together
-    and 10.3 % to the steam. Among the hydrocarbons alone exergy is within a few per cent of mass (their
-    exergy per kg differs by 15 % at most). Each product''s standard chemical exergy is computed from
-    its stream composition: the ideal-gas formation enthalpy and absolute entropy of each component (the
-    chemicals package 1.5.2, Hfg and S0g) with the element exergies of Szargut, Morris and Steward (1988),
-    reference environment model II, 298.15 K; gas-phase basis, mixing and condensation terms neglected
-    (about 1 %). The fuel that raises and superheats the steam and its CO2 now go with it in part; netting
-    HPS against POWER or crediting it by substitution stay open scenarios (D-015).'
+    weigh alike. About 84.6 % to ethylene, 7.3 % to the propylene, crude C4 and pyrolysis gasoline together
+    and 8.1 % to the steam (lca/results.md; the steam at 1717 kJ of exergy per kWh, the Carnot factor
+    0.477 of the mean temperature 570 K of raising it from 115 C BFW, computed by core, D-021). Among
+    the hydrocarbons alone exergy is within a few per cent of mass (their exergy per kg differs by 15
+    % at most). Each product''s standard chemical exergy is computed from its stream composition: the
+    ideal-gas formation enthalpy and absolute entropy of each component (the chemicals package 1.5.2,
+    Hfg and S0g) with the element exergies of Szargut, Morris and Steward (1988), reference environment
+    model II, 298.15 K; gas-phase basis, mixing and condensation terms neglected (about 1 %). The fuel
+    that raises and superheats the steam and its CO2 now go with it in part; netting HPS against POWER
+    or crediting it by substitution stay open scenarios (D-015).'
 provenance:
   generator: cheme assess lca
   plant: Ethylene and propylene by ethane steam cracking (1000 kt/a ethylene)
   case: design
   files:
     equipment/equipment-list.yaml: sha256:eddadbef07ff5902fd0f190620d7899f226dcdf83ad38daa68bc76f6d8bba13e
-    lca/lca.yaml: sha256:43f72d1f731b946905430f5e491f79446f129e5fde803f96c1d1049638b5b324
-    process.yaml: sha256:05331fa90137b34e947c2cecb0e43a77d700d3e96e97e4476ce52e1b6d8f80e5
-    process/flowsheet.yaml: sha256:ef54581fa3857739cd8ce885f4e1831d2d0966dfe28d3077fba0a4bbe9135ed6
+    lca/lca.yaml: sha256:ac02bb406ba6163b0fea040e096e6e57ed85e6140f827b58e02e060ba34e4bb7
+    process.yaml: sha256:8d5ca5b2babb62f6100e8b358b084db36fb04c8fd48539a513e4bcde1177689b
+    process/flowsheet.yaml: sha256:caa25e2adefe13f9619c4761963b52fe217ddfda6575c3494d277a9f39ed4948
     process/materials.yaml: sha256:0e803b8e00ff06c369ed6f59b3951dd2d4ddc6cf0a0203da7d9d7c38be36a07a
     process/simulation.yaml: sha256:db30009fb7d0731784b5846672a8ae0a0ad7d212a972655aa224afa06bd48336

@@ -5411,8 +5411,9 @@ allocation:
 
   # Wave 8B: co-products and boundary outputs (ADR 0056, #309)
   # Exported steam is a co-product, allocated by exergy (docs/system-model.md section 2): the
-  # product's standard chemical exergy from its stream composition, the steam's the Carnot factor
-  # of its carrier, both in the study (lca/lca.yaml allocation.properties and core's carrier exergy).
+  # product's standard chemical exergy from its stream composition, the steam's core's carrier
+  # exergy (for steam with a pressure the Carnot factor of the mean temperature of raising it from
+  # feed water, core ADR 0105), both in the study (lca/lca.yaml allocation.properties, core).
   ethylene-1:
     method: exergy
     rule: physical-exergy
@@ -5421,9 +5422,11 @@ allocation:
       convection sections raise: the steam is an exported utility, a co-product allocated by energy
       or exergy and never credited (docs/system-model.md section 2, ADR 0042), and it leaves in a
       different thermodynamic quality from the hydrocarbons' chemical energy, so exergy is the
-      physical relationship (step 2a; ADR 0056). Energy would give the steam 16 % instead of 10 %.
-      Same method as the study (ethylene-1 DESIGN.md D-020): about 82.6 % to ethylene and 10.3 % to
-      the steam; among the hydrocarbons alone exergy is within a few per cent of mass.
+      physical relationship (step 2a; ADR 0056). Energy would give the steam 16 % instead of 8 %.
+      Same method as the study (ethylene-1 DESIGN.md D-020, D-021): about 84.6 % to ethylene and
+      8.1 % to the steam, whose exergy is the Carnot factor of the mean temperature of raising it
+      from the 115 C BFW (0.477 kWh per kWh, core); among the hydrocarbons alone exergy is within a
+      few per cent of mass.
   mto-olefins-1:
     method: exergy
     rule: physical-exergy

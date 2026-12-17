@@ -154,8 +154,8 @@ whose overhead is 67 mol% ethylene near its critical point; ethylene for the C2 
 Upper bound (review 2026-10-28-pfd-lci-review#2): the refrigeration shaft power (Q402,
 78.3 MW, about twice the CGC's 40.6 MW, whereas the CGC is normally the largest machine of an
 ethane cracker) is therefore a conservative upper estimate, and so is feed:POWER
-(0.87 kWh/kg ethylene with mass allocation, 91.6 %, 0.79 kWh/kg with the exergy allocation of
-D-020, 82.6 %; 0.95 kWh/kg unallocated, i.e. the 3.42 GJ/t of D-018). Crediting the T401/T502 reboilers and using mixture latent heats waits for
+(0.87 kWh/kg ethylene with mass allocation, 91.6 %, 0.81 kWh/kg with the exergy allocation of
+D-020 and D-021, 84.6 %; 0.95 kWh/kg unallocated, i.e. the 3.42 GJ/t of D-018). Crediting the T401/T502 reboilers and using mixture latent heats waits for
 the qualified property package (D-012).
 
 ## D-015 Machine drives in the inventory
@@ -168,7 +168,7 @@ Consequence for the LCI (review #3, until D-020): the SHP export carried no burd
 allocation, while the fuel that preheats and superheats it (convection duty Q102, 196 MW, about
 32 % of the 611 MW fired) and that fuel's CO2 were allocated to the hydrocarbon products, and
 the compressors are charged again as grid power. Since D-020 the steam is a co-product of the
-exergy allocation and takes its share (10.3 %). The CO2 and power per kg ethylene are
+exergy allocation and takes its share (8.1 %, D-021). The CO2 and power per kg ethylene are
 therefore both gross. This is stated next to the CO2 figure in `process.yaml` and in the
 allocation `source:` of `lca/lca.yaml`. Still open as scenarios: netting HPS against POWER
 (steam-turbine drives) or crediting the export by substitution.
@@ -181,7 +181,7 @@ electricity HV, site MP/LP steam from utility-steam-ng-boiler, cooling water fro
 utility-cooling-tower, NaOH from chlor-alkali-1, wastewater treatment from utility-wwtp).
 These are gaps, not zeros (ADR 0022). Mass allocation over ethylene, propylene, crude C4 and
 pyrolysis gasoline was proposed (ethylene share 91.6 %); D-020 replaced it with an exergy
-allocation that includes the exported steam (ethylene share 82.6 %). `lca/inventory.csv` is per functional
+allocation that includes the exported steam (ethylene share 84.6 %, D-021). `lca/inventory.csv` is per functional
 unit with the allocation applied to the inputs and emissions, while the co-products are
 listed unallocated; `lca/dataset.yaml` (per hour) is the unallocated dataset (corrected after
 review #1). `lca/mappings.yaml` holds the overrides for the library's Atlas build: the steam
@@ -227,7 +227,7 @@ SO2 from sulphur doping, non-routine flaring, effluent loads. Each is declared i
   including steam and refrigeration, ours is shaft power only, and the refrigeration part is
   an upper estimate (D-014).
 - Furnace CO2 0.472 kg/kg ethylene unallocated; 0.433 kg/kg ethylene with mass allocation
-  (91.6 %), 0.390 kg/kg with the exergy allocation of D-020 (82.6 %), which gives the exported
+  (91.6 %), 0.400 kg/kg with the exergy allocation of D-020 and D-021 (84.6 %), which gives the exported
   SHP steam its share of the fuel (D-015).
 
 ## D-019 Casing loss as its own stream; convection duty from core's model (2026-11-12)
@@ -258,22 +258,47 @@ Context: the library's system model treats exported steam as a co-product, alloc
 or exergy and never credited (docs/system-model.md section 2). Library ADR 0056 settles it as
 exergy, so the 337 MW SHP export no longer leaves without a burden (D-015, D-016).
 Decision: `lca/lca.yaml` allocates by exergy over ETHYLENE, PROPYLENE, CRUDEC4, PYGAS and HPS.
-The steam's exergy per kWh is core's Carnot factor of its carrier (520 C), an upper bound for
-superheated steam: by IAPWS-97 the heat taken up from boiler feed water carries about 0.47 kWh
-of exergy per kWh, not 0.62, so the steam's share would be about 8 % (ADR 0056; the fix, a
-mean-temperature exergy in core, is proposed there). Each hydrocarbon
+The steam's exergy per kWh is computed by core from its carrier (D-021: the Carnot factor of
+the mean temperature of raising it from BFW, 0.477, not the 0.62 of the 520 C supply
+temperature this entry first stated). Each hydrocarbon
 product's standard chemical exergy (kJ/kg) is computed from its stream composition: the
 ideal-gas formation enthalpy and absolute entropy of each component (the chemicals package
 1.5.2) with the element exergies of Szargut, Morris and Steward (1988, reference environment
 model II, 298.15 K), gas-phase basis, mixing and condensation terms neglected (about 1 %).
 Ethylene 48 524, propylene 47 581, crude C4 46 537, pyrolysis gasoline 42 246 (taken as
-benzene). Shares: ethylene 82.6 %, propylene 2.1 %, crude C4 2.8 %, pyrolysis gasoline 2.2 %,
-SHP steam 10.3 %. Per kg ethylene: CO2 0.390 kg, power 0.79 kWh (lca/results.md).
+benzene). Shares (lca/results.md, since D-021): ethylene 84.6 %, propylene 2.2 %, crude C4
+2.8 %, pyrolysis gasoline 2.3 %, SHP steam 8.1 %. Per kg ethylene: CO2 0.400 kg, power
+0.805 kWh (lca/inventory.csv).
 The library build (lci/mappings.yaml) uses the same method (rule physical-exergy); the steam has
 no `inventory_key`, so it does not become an Atlas supplier of `steam` to other plants.
 Rejected: energy allocation (it weighs 1 kWh of heat as 1 kWh of chemical energy and would give
 the steam 16 %); keeping the steam outside the allocation (a burden-free export, against the
 system model); a substitution credit (the library's cut-off model gives none).
+
+## D-021 The steam's exergy: mean temperature of raising it from the BFW (2026-12-17)
+Context (issue #1893): D-020, process.yaml, lca/lca.yaml and lci/mappings.yaml stated 82.6 % to
+ethylene and 10.3 % to the steam (CO2 0.390 kg/kg, power 0.79 kWh/kg). Those shares follow from
+an exergy of 0.624 kWh per kWh of steam, the Carnot factor of the 520 C supply temperature. The
+generated lca/results.md and inventory.csv said 84.7 % and 8.0 % (CO2 0.40005 kg/kg, power
+0.8055 kWh/kg): the pinned core (core ADR 0105, the fix library ADR 0056 proposed) computes the
+exergy of exported steam as the Carnot factor of the mean temperature Tm = dh/ds of raising it
+from feed water, and, with no return temperature on the HPS utility, took core's default feed
+water of 105 C (ASSUMED there, a deaerator outlet): Tm 566.11 K, 1704.0 kJ/kWh. The prose was
+written from the supply temperature and not updated when the core pin moved.
+Decision: the mean-temperature exergy is the right one. The 337 MW of product:HPS are the heat
+taken up from BFW to 520 C steam, most of it well below 520 C, and ADR 0056 already names the
+supply-temperature factor an upper bound for superheated steam. The HPS utility in
+process/flowsheet.yaml now states `return_temperature` 388.15 K, the 115 C BFW of D-007 and
+scripts/balance.py (BFW_T), so core raises the steam from the same feed water as the kWh it
+counts. Tm = 570.03 K, 0.4770 kWh of exergy per kWh, 1717.04 kJ/kWh (calculated by core,
+IAPWS-IF97; checked by hand with CoolProp IAPWS-95 at 11.5 MPa, 115 C liquid to 520 C: same
+value). Regenerated: ethylene 84.6 %, propylene 2.2 %, crude C4 2.8 %, pyrolysis gasoline 2.3 %,
+SHP steam 8.1 %; per kg ethylene CO2 0.3998 kg (was 0.40005 generated, 0.390 stated), power
+0.8050 kWh (was 0.8055 generated, 0.79 stated), climate change 0.4007 kg CO2-eq (was 0.4009).
+The prose now quotes the generated numbers.
+Rejected: keeping core's 105 C default (it disagrees with the 115 C BFW from which the steam's
+kWh are counted; the difference is 0.06 points of share); the supply-temperature Carnot factor
+(an upper bound that overstates the steam's exergy by 31 %).
 
 ## Open inputs and next stage
 Sourced feed specification and capacity; sourced hydrogenation selectivities; a coke make and
