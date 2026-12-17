@@ -105,3 +105,15 @@ live in a local Brightway project. Give each factor its registry entry (`source_
 `sources:` with provider, exact version, licence, attribution and `publication: public |
 restricted | local`). The registry records terms; it does not grant rights: free access alone
 does not make results publishable.
+
+## This entry: the mother liquor is a lower bound
+
+The mother liquor (`product:ML`, 1.76 kg per kg of product) is linked per kg to the shared
+wastewater treatment (processes/utility-wwtp), which models the IWA BSM1 municipal influent
+(COD 381, TKN 54 g/m3). This liquor is far stronger: COD about 32 g/kg, nitrogen about 3.8 g/kg
+and sulfur about 4.4 g/kg (the last two from about 1 wt% thiourea), and it carries 28.8 kg/h of
+fossil carbon, up to about 0.085 kg of fossil CO2 per kg of product if fully mineralised (our
+calculation on stream S9, DESIGN.md D-007). The per-kg link therefore undercounts the treatment
+(aeration, sludge, N2O) and counts none of that CO2; the thiourea and sulfate passing to water are
+not estimated. `lca.yaml` declares this as the emission exclusion `ml-organic-load`; open item
+I-03 in DESIGN.md.

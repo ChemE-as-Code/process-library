@@ -24,7 +24,9 @@ The anhydride dissolves and hydrolyses completely; the reaction releases heat, a
 steam holds the solution at about 363 K. The hot solution overflows into the isomeriser R-102,
 where thiourea is dosed as the catalyst (about 1.75 % of the maleic acid). In about three hours
 almost all the maleic acid turns into fumaric acid, which is much less soluble and starts to
-crystallise in the reactor. The heat of isomerisation is removed by cooling water in the jacket.
+crystallise in the reactor: most of it (about 1120 kg/h) is already solid at 363 K. The heat of
+isomerisation and of this crystallisation, about 150 kW together, is removed by cooling water in
+the reactor's coils (DESIGN.md D-005).
 
 ## CRY Crystallisation and centrifuge
 

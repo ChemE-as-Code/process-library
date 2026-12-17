@@ -11,9 +11,10 @@ this file keeps the reasons. Run of 2026-12-17 (cheme-as-code 1.17.0).
 **Open sources only.** Everything here comes from patents read on Google Patents, the NIST
 Chemistry WebBook, PubChem, the JECFA specification, one open-access review, the open
 `chemicals`/`thermo` packages and the library's own registry. No encyclopedia (Ullmann's,
-Kirk-Othmer) and no licensed database is used; where a secondary source (the HSDB records in
-PubChem) quotes an encyclopedia, that value is left out (the resin-grade purity and impurity
-limits, D-002). Facts are restated in our own words; no table, figure or text is copied.
+Kirk-Othmer) and no licensed database is used; where a secondary source quotes an encyclopedia,
+that value is left out (the resin-grade purity and impurity limits in PubChem's HSDB records,
+D-002; the 112 % w/w chemical yield that SRC-11 cites to the Ullmann's chapter, D-012). Facts
+are restated in our own words; no table, figure or text is copied.
 
 ## Source register
 
@@ -21,15 +22,15 @@ limits, D-002). Facts are restated in our own words; no table, figure or text is
 |---|---|---|---|---|
 | SRC-1 | Allied Chemical & Dye Corp., US 2,548,687 A (1951), https://patents.google.com/patent/US2548687A/en | description and claims | full text | thiourea 0.01 to 0.1 mol per mol of maleic acid; 5 to 75 % maleic acid (20 to 60 % preferred); 70 to 100 C; 2 to 6 h; yields 80 to 100 %; excess thiourea forms a by-product (pseudothiohydantoin acetic acid) (D-001, D-005) |
 | SRC-2 | United States Rubber Co., US 2,454,387 A (1948), https://patents.google.com/patent/US2454387A/en | description and example | full text | thioureas at 0.1 to 5 % of the solution, 40 to 60 % maleic acid, 50 C to reflux; maleic anhydride dissolved in water and taken straight to the isomerisation (D-004) |
-| SRC-3 | Nitrokemia, DE 37 27 553 A1 (1989), https://patents.google.com/patent/DE3727553A1/en | examples | full text (machine translation) | thiourea 1.7 to 1.8 % of the maleic acid, 80 C, 30 min, yields 80 to 91 %, product 99.7 to 99.9 % without recrystallisation, from maleic acid wash liquors (D-001, D-005) |
+| SRC-3 | Nitrokemia, DE 37 27 553 A1 (1989), https://patents.google.com/patent/DE3727553A1/en | claim 1, examples | full text (machine translation) | coloured maleic acid wash liquors (about 25 to 27 % maleic acid) from phthalic or maleic anhydride plants, first clarified with activated carbon at 90 C for 15 to 30 min, then isomerised at 80 C for 30 min with thiourea at 1.7 to 1.8 % of the maleic acid together with hydrochloric acid and sodium bisulfite or sulfite; yields 80 to 91 %, product 99.7 to 99.9 % without recrystallisation (D-001, D-005) |
 | SRC-4 | Halcon International, US 3,262,972 A, US 3,332,992 A, US 3,389,173 A; Pfizer, US 3,702,342 A | descriptions | abstracts and descriptions | the bromide and persulfate catalyst system (rejected, D-001); slow cooling for coarse crystals (D-006) |
 | SRC-5 | Xinjiang Jinyuan, CN 103204772 A (2013), https://patents.google.com/patent/CN103204772A/en | description | full text (machine translation) | fumaric acid from an n-butane maleic anhydride plant's wash water; first mother liquor to wastewater treatment; fluid-bed drying at 130 to 150 C to at most 0.5 % moisture (D-001, D-006, D-007) |
 | SRC-6 | US 2,955,136 A (hydrochloric acid), US 2,816,923 A (non-catalytic, with liquor recycle), US 6,103,935 A (mineral acid catalysis, liquor recycle) | abstracts | abstracts only | alternatives named and not taken (D-001, D-007) |
 | SRC-7 | Takeda, US 6,375,974 B1 (2002), https://patents.google.com/patent/US6375974B1/en | detailed description, the paragraph on fumaric acid | full text | solubility of fumaric acid in water at 30 to 100 C (D-006) |
 | SRC-8 | NIST Chemistry WebBook, SRD 69 (fumaric acid C110178, maleic acid C110167, maleic anhydride C108316) | condensed-phase thermochemistry, reaction thermochemistry | read | heat of hydrolysis -34.9 kJ/mol (Conn, Kistiakowsky et al. 1942); enthalpies of formation of the solid acids (Wilhoit and Shiao 1964); heat capacities (D-004, D-005, D-006) |
-| SRC-9 | PubChem CIDs 444972 (fumaric acid, ICSC 1173), 444266 (maleic acid), 7923 (maleic anhydride), 2723790 (thiourea) | identifiers, solubility, GHS classification | read | identities, solubility 0.63 g/100 mL at 25 C, hazards (D-006, D-009) |
-| SRC-10 | JECFA (1999), Fumaric acid, FAO Food and Nutrition Paper 52 Add 7, https://www.fao.org/4/X3860E/X3860E18.htm | specification | read | assay at least 99.5 % on the dry basis, maleic acid at most 0.1 %, loss on drying at most 0.5 % (D-002) |
-| SRC-11 | Roa Engel, C. A. et al. (2008) Fumaric acid production by fermentation, Appl. Microbiol. Biotechnol. 78, 379-389, doi:10.1007/s00253-007-1341-x (open access, PMC2243254) | abstract; section on petrochemical routes; Table 1; Table 2 | read | chemical yield 112 % w/w from maleic anhydride; about 3 % of a 1.8 Mt/a maleic anhydride capacity (2007) used for fumaric acid; fermentation yields up to 0.85 g/g glucose and titres about 90 g/L (D-002, D-012, fermentation variant) |
+| SRC-9 | PubChem CIDs 444972 (fumaric acid, ICSC 1173), 444266 (maleic acid), 7923 (maleic anhydride), 2723790 (thiourea) | identifiers, solubility, GHS classification, environmental fate (thiourea) | read | identities, solubility 0.63 g/100 mL at 25 C, hazards (D-006, D-009); thiourea not readily biodegradable (2.6 % of its theoretical BOD in 2 weeks in the MITI test) and toxic to or very poorly oxidised by activated sludges at 500 mg/L (Warburg) (D-007) |
+| SRC-10 | JECFA (1999), Fumaric acid, FAO Food and Nutrition Paper 52 Add 7, https://www.fao.org/4/X3860E/X3860E18.htm | specification | read | assay at least 99.0 % on the dried basis, maleic acid at most 0.1 %, loss on drying at most 0.5 % (D-002) |
+| SRC-11 | Roa Engel, C. A. et al. (2008) Fumaric acid production by fermentation, Appl. Microbiol. Biotechnol. 78, 379-389, doi:10.1007/s00253-007-1341-x (open access, PMC2243254) | abstract; section on petrochemical routes; Table 1; Table 2 | read | about 3 % of a 1.8 Mt/a maleic anhydride capacity (2007) used for fumaric acid; fermentation yields up to 0.85 g/g glucose and titres about 90 g/L (D-002, fermentation variant). Not used: its chemical yield of 112 % w/w, which its Table 2 cites to Lohbeck et al. (1990), the Ullmann's Encyclopedia chapter on maleic and fumaric acids (D-012) |
 | SRC-12 | `chemicals` 1.5.2 and `thermo` 0.6.1 (Caleb Bell and contributors, MIT licence) | water heat capacity, heat of vaporization | used | dryer and crystallizer energy inputs (D-006) |
 | SRC-13 | the library: processes/maleic-anhydride-1 (product MAP, molten, 343 K), chemicals/chemicals.yaml | flowsheet, lca/dataset.yaml | used | feed state and LCA link (D-003, D-010) |
 
@@ -64,8 +65,8 @@ thiourea, 0.2 wt% water, at 313 K.
 Reason: no open capacity of a single plant was read. SRC-11 puts fumaric acid's share of maleic
 anhydride use at about 3 %; a 10 kt/a unit beside one maleic anhydride plant (maleic-anhydride-1
 makes 25 kt/a, of which this plant would take about 35 %) is of that order. The product
-specification is ASSUMED from the open JECFA limits (SRC-10): at least 99.5 % on the dry basis, at
-most 0.1 % maleic acid, at most 0.5 % loss on drying; the modelled product meets all three.
+specification is ASSUMED from the open JECFA limits (SRC-10): at least 99.0 % on the dried basis,
+at most 0.1 % maleic acid, at most 0.5 % loss on drying; the modelled product meets all three.
 Rejected: the resin-grade purity and impurity limits quoted in the HSDB records (they cite an
 encyclopedia, which this library does not use).
 
@@ -101,12 +102,23 @@ acids with equal heats of solution ASSUMED (no open heat of solution of maleic a
 hydrogenation-based estimate gives -22.9 kJ/mol, so the uncertainty is a few kJ/mol). Q2 = 60.4
 kW to cooling water (calculated).
 Reason: the dose is the one patent figure tied to a high-purity product without
-recrystallisation (SRC-3). A higher dose speeds the reaction but SRC-1 warns of a sulfur by-product,
-and more catalyst in the liquor burdens the treatment plant (D-007).
+recrystallisation (SRC-3), but SRC-3 reaches that purity from carbon-clarified wash liquors with
+hydrochloric acid and bisulfite or sulfite as co-catalysts. The dose is borrowed from that
+co-catalysed system; that thiourea alone, without activated carbon, reaches the technical grade
+from a clean molten anhydride is ASSUMED (inside SRC-1's 0.01 to 0.1 mol/mol of thiourea alone).
+A higher dose speeds the reaction but SRC-1 warns of a sulfur by-product, and more catalyst in the
+liquor burdens the treatment plant (D-007).
 Assumes: the catalyst is not consumed and leaves dissolved with the liquor; no by-products
-(pseudothiohydantoin acetic acid, malic acid) are modelled; in the model the fumaric acid stays
-dissolved until CR-201, though in practice it starts to crystallise in R-102 (the duty of the
-crystallisation is counted in CR-201 either way).
+(pseudothiohydantoin acetic acid, malic acid) are modelled. In the model the fumaric acid stays
+dissolved until CR-201, so S5 is a supersaturated solution (FA_S = 0, 1269 kg/h of fumaric acid in
+1962 kg/h of water). On the entry's own solubility curve (0.0753 kg/kg at 363 K) only about 148
+kg/h stays dissolved; about 1120 kg/h crystallises already in R-102 (about 34 wt% solids), and its
+heat of crystallisation, about 90 kW at -290 kJ/kg, is released there, not in CR-201. So R-102
+rejects about 150 kW (60 kW isomerisation, Q2, plus about 90 kW crystallisation) and CR-201 about
+161 kW (151 kW sensible plus about 10 kW crystallisation). The model's Q2 + Q3 (312 kW), the
+balances and the LCI are unaffected; the equipment list sizes the coils and the external cooler on
+this split (our calculation on the stream table). Modelling a crystallizer step at 363 K in R-102
+is open item I-09.
 
 ## D-006 Crystallizer, centrifuge and dryer (2026-12-17)
 Decision:
@@ -116,7 +128,8 @@ Decision:
   spectators with no salting out (ASSUMED, no open data read). Energy: liquid heat capacity
   3.0 kJ/(kg K) ASSUMED; heat of crystallisation -290 kJ/kg, the van 't Hoff heat of solution of
   the 298 and 373 K solubility points (33.7 kJ/mol, our calculation, ideal solution). Q3 = 251.7
-  kW to cooling water (calculated: 151 kW sensible, 101 kW crystallisation).
+  kW to cooling water (calculated: 151 kW sensible, 101 kW crystallisation). About 90 kW of the
+  crystallisation is in fact released in R-102 (D-005), so CR-201's own duty is about 161 kW.
 - F-201, a continuous centrifuge: 99.8 % of the crystals to the cake, 0.10 kg of liquid per kg of
   crystals, washed with 0.25 kg of water per kg of anhydride (2.2 kg per kg of retained liquor) at
   a displacement efficiency of 0.8; the wash leaves saturated at 298 K (1.7 kg/h of crystals
@@ -140,14 +153,25 @@ the purge or the effect on the product. Once through is the simple, conservative
 Rejected for now: recycle of the liquor to the hydrolyser (SRC-6's US 2,816,923 A and US
 6,103,935 A recycle theirs), which would recover about 0.05 kg of acids and 0.018 kg of thiourea
 per kg of product. Open item I-02.
-Assumes: the treatment plant can take the load. Thiourea is harmful to aquatic life and inhibits
-nitrification (SRC-9); about 23 kg/h of it reaches the treatment plant. Open item I-03.
+Assumes: the treatment plant can take the load; not assessed. The liquor is far stronger than a
+municipal influent (our calculation on S9): COD about 32 g/kg (about 70 kg O2/h: 23 g/kg from the
+acids, the rest from thiourea), nitrogen about 3.8 g/kg and sulfur about 4.4 g/kg, both from the
+thiourea (about 23 kg/h, 10 g/L). Thiourea is toxic to aquatic life (SRC-9), not readily
+biodegradable (2.6 % of its theoretical BOD in 2 weeks, MITI test) and was toxic to or very poorly
+oxidised by activated sludges at 500 mg/L (SRC-9), a twentieth of its concentration in the
+liquor before any dilution with the site's other wastewater. Its effect on nitrification was not
+read in an open source. The liquor carries 28.8 kg/h of fossil carbon (0.023 kg C per kg of
+product, from butane via the anhydride): fully mineralised in the treatment plant it would be up
+to about 0.085 kg of fossil CO2 per kg of product, more than the steam and power together, and
+less where carbon goes to the sludge. The LCI counts none of it (D-010). Open item I-03.
 
 ## D-008 Utilities and energy (2026-12-17)
 Decision: LP steam at 450 kPa(a), saturated at 420.8 K, 10 K minimum approach, to the hydrolyser
 jacket (Q1) and the dryer (Q4). Cooling water 298.15 to 303.15 K, 5 K minimum approach, to R-102
-(Q2), CR-201 (Q3) and the dryer's cooling zone (Q5). Electric power 45 kW for the centrifuge (P1)
-and 30 kW for the dryer fans, conveying, agitators and pumps (P2), ASSUMED. Per kg of product:
+(Q2), CR-201 (Q3) and the dryer's cooling zone (Q5). Electric power, ASSUMED: P1 45 kW for the
+agitators of R-101, R-102 A/B and CR-201 (about 4 x 5.5 kW), the slurry and liquor pumps (about 5
+kW) and the pusher centrifuge (about 18 kW); P2 30 kW for the fluid bed's air fan and the bag
+filter's and rotary valves' drives. Per kg of product:
 0.200 kWh of steam heat, 0.267 kWh to cooling water, 0.060 kWh of electricity.
 Reason: the plant's duties are small and low-temperature; LP steam and cooling water are the site
 utilities of maleic-anhydride-1's site. No heat integration: the exothermic isomerisation and the
@@ -156,7 +180,8 @@ crystallizer could preheat the hydrolysis water, a saving of at most Q1 (I-05).
 ## D-009 Hazards and exclusions (2026-12-17)
 Molten maleic anhydride is corrosive and a respiratory and skin sensitiser (SRC-9): its feed line
 is traced and closed, and the hydrolyser vent goes to a scrubber (not sized). Thiourea is
-classified as suspected of causing cancer and of damaging fertility, harmful if swallowed and
+classified as suspected of causing cancer and of damaging the unborn child (H361d, the EU
+harmonised classification), harmful if swallowed and
 toxic to aquatic life with long-lasting effects (SRC-9): it is dosed from closed bags or a
 solution tank. Fumaric acid dust is an eye irritant and, as a fine organic powder, a dust
 explosion hazard in the dryer and its bag filter (no explosion data read; I-06). The dust after
@@ -171,6 +196,14 @@ cooling water and wastewater link through the shared lci/mappings.yaml. Thiourea
 in the library and no open dataset was found: an honest gap (lca/gaps.csv), never zero. Core's own
 study links no background, so its result is a partial screening footprint without a total; the
 Atlas build adds the links.
+The mother liquor is linked per kg to the shared wastewater treatment (processes/utility-wwtp),
+which models one defined influent, the IWA BSM1's (COD 381, TKN 54 g/m3). For this liquor (COD
+about 32 g/kg, nitrogen about 3.8 g/kg, D-007) that link is a lower bound: it carries neither the
+extra aeration, sludge and N2O of about 80 times the COD and 70 times the nitrogen, nor the fossil
+CO2 of the liquor's carbon (up to about 0.085 kg per kg of product if fully mineralised), nor the
+thiourea and sulfate that pass the plant to water. lca/lca.yaml declares this as the emission
+exclusion ml-organic-load. No foreground CO2 is added for the off-site treatment: it would be
+counted twice once a COD-based treatment link exists (process-library#1760).
 Assumes: water vapour from the dryer is free; the zero-flow air emissions (maleic anhydride,
 the acids, thiourea) are listed because the template carries them.
 
@@ -181,7 +214,9 @@ that varies the anhydride (and its followers: water, thiourea, wash water at fix
 10 kt/a of product. Every block and step balance closes (`cheme process streams`); the element
 balance across the boundary (C, H, O, N, S, feeds S1, S2, S3, S7 against S9, S10, S11) closes to
 better than 3e-6 relative (our check on the stream table). No balance script is needed (ADR 0027).
-Key figures per kg of product: 0.884 kg of maleic anhydride (95.5 % molar yield; 113 % w/w),
+Key figures per kg of product: 0.884 kg of maleic anhydride (95.3 % molar yield on the fumaric
+acid in the product, 112.8 % w/w; on the product mass, which includes 0.2 % water, 95.5 % and
+113 %),
 1.95 kg of water, 0.018 kg of thiourea, 1.76 kg of mother liquor, 0.097 kg of water vapour.
 Provenance: 21 flowsheet values calculated by core (all flows, the compositions of the
 internal and outlet streams, Q1 to Q3), 55 ASSUMED (feed states, stream temperatures and
@@ -191,9 +226,12 @@ alone, 80 % (the dryer). Of the heat to cooling water, 6 % (Q5) is assumed.
 
 ## D-012 Family and benchmarks (2026-12-17)
 Decision: family oxygenates (a C4 dicarboxylic acid next to maleic anhydride). Two KPIs in
-benchmarks/oxygenates.yaml: maleic anhydride per kg, bound to SRC-11's 112 % w/w (0.893 kg/kg as a
-zero-width range; the dataset's 0.884 is below it with its reason), and steam per kg,
-no_open_reference (none found).
+benchmarks/oxygenates.yaml, both no_open_reference: maleic anhydride per kg (the dataset's 0.884
+against the stoichiometric floor of 0.845 kg/kg) and steam per kg.
+Rejected: binding the anhydride KPI to SRC-11's 112 % w/w. SRC-11 gives that figure in its
+abstract without a source and in its Table 2 with the citation Lohbeck et al. (1990), the
+Ullmann's Encyclopedia chapter on maleic and fumaric acids; an encyclopedia value relayed by an
+open source is left out here, as the HSDB limits are (D-002).
 
 ## D-013 Market (2026-12-17)
 Decision: markets/fumaric-acid.yaml, a GLO production mix with fumaric-acid-1 as the single
@@ -232,15 +270,23 @@ variant only, and the open data cover laboratory and pilot fermenters, not a pla
 | service life | 25 a | lca.yaml | no construction inventory |
 
 ## Open items
-- I-01 The 97 % isomerisation and the absence of by-products give a yield (113 % w/w) slightly
-  above SRC-11's 112 %; a kinetic model or plant data would settle it (benchmark out of range).
+- I-01 The 97 % isomerisation and the absence of by-products give a yield of 95.3 % (112.8 % w/w
+  on the fumaric acid) that no open plant figure checks; a kinetic model, an open yield of an
+  industrial plant or plant data would settle it (the benchmark has no open reference, D-012).
 - I-02 Mother-liquor recycle with a purge: recovers acids and catalyst; needs open data on the
   purge and the product quality.
-- I-03 Thiourea in the wastewater: its removal in biological treatment and its effect on
-  nitrification are not assessed; a pretreatment (oxidation) may be needed.
+- I-03 The mother liquor in the wastewater treatment (D-007, D-010): its COD (about 32 g/kg),
+  nitrogen and sulfur load are far above the shared treatment's BSM1 influent, so the LCI's
+  per-kg link is a lower bound (emission exclusion ml-organic-load). Open: the fate of the
+  thiourea (removal, the share passing to water), the sulfate and N2O formed, the fossil CO2 of
+  the liquor's carbon, the effect on nitrification, and whether an oxidative pretreatment is
+  needed; a COD-based treatment link (process-library#1760) would count the load.
 - I-04 Solubility of fumaric acid in the real mother liquor (maleic acid, thiourea) and the
   crystal size: both set the losses and the cake liquid.
 - I-05 Heat integration of R-102 and CR-201 with the hydrolysis water.
 - I-06 Dust explosion data of fumaric acid and the bag filter design; dust emission factor.
 - I-07 A producer of thiourea for the LCA (gap).
 - I-08 The wash-water variant if a water-scrubbing maleic anhydride plant enters the library.
+- I-09 R-102 modelled with the crystallisation at 363 K (a crystallizer step after the conversion
+  step), so that core puts the about 90 kW of crystallisation in R-102 and S5 carries the crystals
+  (D-005).

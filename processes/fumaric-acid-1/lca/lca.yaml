@@ -48,15 +48,15 @@ flows:
     source: "energy streams Q1 (hydrolysis R-101, calculated) and Q4 (dryer D-301, assumed from core's dryer model), 0.2005 kWh/kg (D-006, D-008)"
   - key: feed:POWER
     missing: "no background in core's study; the Atlas build links it as medium-voltage electricity through the shared lci/mappings.yaml; connect to: electricity, medium voltage, grid mix of the (undecided) site country, per kWh"
-    source: "energy streams P1 (centrifuge F-201) and P2 (dryer fans and conveying D-301), 0.06 kWh/kg, ASSUMED (D-008)"
+    source: "energy streams P1 (agitators of R-101, R-102 A/B and CR-201, the slurry and liquor pumps and the pusher centrifuge F-201, 45 kW) and P2 (the fluid bed's air fan and the bag filter's and rotary valves' drives, D-301, 30 kW), 0.06 kWh/kg, ASSUMED (D-008)"
   - key: product:CW
     missing: "no background in core's study; the Atlas build links it to the cooling-water utility per kWh removed through the shared lci/mappings.yaml; connect to: heat rejected to a recirculating cooling-water system (processes/utility-cooling-tower), per kWh"
     source: "energy streams Q2 (isomerisation R-102), Q3 (crystallizer CR-201), both calculated, and Q5 (product cooler, assumed), 0.267 kWh/kg (D-008)"
   # ---- wastes to treatment
   - key: product:ML
     treatment: {kind: waste, route: "mother liquor and wash filtrate (about 96 wt% water, 1.8 wt% maleic acid, 0.9 wt% dissolved fumaric acid, 1 wt% thiourea) once through to the site's biological wastewater treatment (D-007)"}
-    missing: "no background in core's study; the Atlas build links it to the wastewater treatment utility per kg through its registry slug; connect to: treatment of industrial wastewater with an organic acid load and a sulfur/nitrogen catalyst (thiourea), per kg (processes/utility-wwtp)"
-    source: "stream S9, 1.76 kg/kg (D-007). The thiourea load inhibits nitrification; its fate in the treatment plant is open (I-03)"
+    missing: "no background in core's study; the Atlas build links it to the wastewater treatment utility per kg through its registry slug (processes/utility-wwtp, which models the BSM1 municipal influent, COD 0.38 g/kg), a lower bound for this liquor (emission exclusion ml-organic-load); connect to: treatment of industrial wastewater with an organic acid load and a sulfur/nitrogen catalyst (thiourea), COD about 32 g/kg, N about 3.8 g/kg, S about 4.4 g/kg, per kg"
+    source: "stream S9, 1.76 kg/kg (D-007): COD about 32 g/kg (about 70 kg O2/h), nitrogen about 3.8 g/kg and sulfur about 4.4 g/kg from the thiourea, 28.8 kg/h of fossil carbon (0.023 kg C per kg of product), our calculation on the stream table. Thiourea is not readily biodegradable and toxic to or very poorly oxidised by activated sludges at 500 mg/L (PubChem); its fate in the treatment plant is open (I-03)"
   # ---- emissions: the dryer exhaust, counted by its components
   - {key: product:VAP, emission: true, source: "dryer exhaust after the bag filter, stream S11: the water evaporated from the cake (D-006)"}
   - {key: emission:H2O, free: true, source: "the dryer's water vapour, 0.097 kg/kg"}
@@ -67,6 +67,11 @@ flows:
   - {key: emission:TU, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0 in the design case (non-volatile, stays in the cake); listed because propagate carries every component of the template"}
 
 emission_exclusions:
+  - id: ml-organic-load
+    method: effluent
+    exchange: product:ML
+    reason: "The per-kg treatment link carries the BSM1 municipal-strength influent of the shared wastewater treatment (COD 381, TKN 54 g/m3), not this liquor (stream S9: about 2.8 wt% maleic and fumaric acid and 1 wt% thiourea; COD about 32 g/kg, nitrogen about 3.8 g/kg, sulfur about 4.4 g/kg). The treatment burden of its organic and nitrogen load (aeration, sludge, N2O) is undercounted, and the fossil CO2 of its carbon (28.8 kg C/h, up to about 0.085 kg CO2 per kg of product if fully mineralised, less where carbon goes to the sludge) is not counted. The thiourea that passes the plant to water (not readily biodegradable, PubChem) and the sulfate formed are not estimated, nor is an oxidative pretreatment that the liquor may need. No foreground CO2 is added for the off-site treatment, which would be counted twice once a COD-based treatment link exists (process-library#1760) (D-007, D-010, I-03)."
+    source: "DESIGN.md D-007, D-010"
   - id: dryer-dust
     method: non-routine
     reason: "fumaric acid dust in the dryer exhaust after the bag filter is not estimated, not claimed negligible: no open emission factor for this product was found (D-009)"

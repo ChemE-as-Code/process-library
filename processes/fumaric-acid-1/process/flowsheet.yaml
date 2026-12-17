@@ -14,10 +14,12 @@
 #   their duties (ADR 0059) from the heats of reaction and the streams' sensible heat;
 # - CR201 is core's crystallizer on open solubility data of fumaric acid in water, F201 core's
 #   centrifuge with a displacement wash, D301 core's dryer: they write the remaining flows and
-#   compositions and the crystallizer's and dryer's duties (D-006);
+#   compositions and the crystallizer's duty; core compares the dryer's duties with its model
+#   but does not write them, so Q4 and Q5 are entered as assumed from that model (D-006);
 # - the power streams P1 and P2 are ASSUMED (D-008).
 # No balance script is needed: `cheme process propagate --fill` calculates every flow, composition
-# and duty but the ASSUMED power and the feeds' fixed compositions and temperatures.
+# and duty but the ASSUMED power, the dryer duties Q4/Q5 (assumed from core's dryer model) and the
+# feeds' fixed compositions and temperatures.
 schema: cheme/process/v1
 kind: flowsheet
 title: Fumaric acid from maleic anhydride by hydrolysis and thiourea-catalysed isomerisation (10 kt/a)
@@ -309,7 +311,7 @@ streams:
       design:
         temperature: {value: 363.15, provenance: assumed, source: "D-005"}
         pressure: {value: 200, provenance: assumed, source: "D-005"}
-        phase: {value: two-phase, provenance: assumed, source: "D-005: crystals in the solution"}
+        phase: {value: two-phase, provenance: assumed, source: "D-005: in the plant about 1120 kg/h of fumaric acid crystallises in R-102 (about 34 wt% solids); the model carries it all as dissolved until CR-201 (FA_S = 0, a supersaturated model stream), so the crystallisation heat sits in Q3"}
         flow: {value: 3293.68, provenance: calculated, source: 'cheme process propagate: reactor R102 from S3 S4', fingerprint: a68b76df14ad2b65}
         composition: {basis: mole_fraction, values: {MA: 0.0, H2O: 0.903956, MAC: 0.00280645, FA: 0.0907418, FA_S: 0.0, TU: 0.00249582}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S3 S4', fingerprint: 4d98c1c0f1710cb3}
   # ---------------------------------------------------------------- crystallisation and centrifuge

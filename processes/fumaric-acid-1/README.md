@@ -18,7 +18,8 @@ sources and assumptions are in `DESIGN.md` (fermentation as a variant only); the
 `process/flowsheet.yaml` (BFD and PFD generated from it); the preliminary LCI in `lca/`.
 
 **Hazards.** Molten maleic anhydride is corrosive and a respiratory and skin sensitiser.
-Thiourea is suspected of causing cancer and of damaging fertility and is toxic to aquatic life;
+Thiourea is suspected of causing cancer and of damaging the unborn child (H361d, EU harmonised
+classification) and is toxic to aquatic life;
 it leaves with the mother liquor to the wastewater treatment. Dry fumaric acid is an eye
 irritant and its dust can explode in the dryer and the bag filter (DESIGN.md D-009). No HAZOP at
 the concept stage.
