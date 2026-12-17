@@ -121,8 +121,16 @@ def test_energy_per_tonne(streams):
     assert _duty(streams, "Q3") / btx * 1000.0 == pytest.approx(344, abs=1)
     assert _duty(streams, "Q1") / btx * 1000.0 == pytest.approx(394, abs=1)
     assert _duty(streams, "P1") / btx * 1000.0 == pytest.approx(4.0, abs=0.05)
-    bb2 = (steam + _duty(streams, "P1")) / btx * 1000.0
+    power = sum(_duty(streams, p) for p in ("P1", "P2", "P3"))  # pumps and fans (D-014, #1892)
+    assert power / btx * 1000.0 == pytest.approx(11.2, abs=0.05)
+    assert 11 <= power / btx * 1000.0 <= 72  # LVOC BREF Table 4.3, BB2 electrical energy
+    air = sum(_duty(streams, q) for q in ("Q2", "Q7", "Q10", "Q13", "Q16", "Q17", "Q18", "Q19"))
+    cw = sum(_duty(streams, q) for q in ("Q4", "Q8", "Q11", "Q14", "Q15"))
+    assert air / btx * 1000.0 == pytest.approx(691, abs=1)
+    assert cw / btx * 1000.0 == pytest.approx(388, abs=1)
+    bb2 = (steam + power) / btx * 1000.0
     assert 633 <= bb2 <= 1564  # LVOC BREF Table 4.3, BTX extraction units
+    assert bb2 == pytest.approx(692, abs=1)
 
 
 def test_tier1_dataset_removed_and_consumers_linked():

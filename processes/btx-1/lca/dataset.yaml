@@ -20,14 +20,14 @@ technology: reformate splitter (C8/C9 cut, fired reboiler); sulfolane liquid-liq
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
 - key: cutoff:other-power
-  title: Electrical consumers besides the process pumps
-  amount: 400.0
+  title: Electrical consumers besides the pumps and fans
   unit: kWh
-  reason: 'air coolers, vacuum pumps if any, instrument air, lighting, the reboiler furnace''s fans: not
-    sized at the concept stage; about 400 kW x 8000 h/a ASSUMED, which brings the electricity to about
-    12.5 kWh per t of benzene, toluene and xylenes against the modelled 4.0 kWh/t of pumps and the LVOC
-    BREF''s 11 to 72 kWh/t for BTX extraction units (Table 4.3). Cut off with its amount (D-007, D-009)'
-  source: D-007, D-009; ASSUMED
+  reason: 'instrument and plant air, lighting, control room and buildings, electric heat tracing of the
+    sulfolane lines: not sized at the concept stage, amount not known. The pumps and the fans of the furnace
+    and the air coolers are counted (P1 to P3, 11.2 kWh per t of benzene, toluene and xylenes), inside
+    the LVOC BREF''s 11 to 72 kWh/t for BTX extraction units (Table 4.3), so what is left out is the site-type
+    load above that (D-014)'
+  source: D-014
 - key: cutoff:ejector-steam
   title: Motive steam of the vacuum ejectors (C-203, V-205, C-403)
   amount: 600.0
@@ -230,17 +230,23 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 187.9
+  amount: 529.9
   unit: kWh
   link:
-    source: flowsheet energy stream P1, the pumps, 188 kW; other electrical consumers are a cut-off below
-      (D-007)
+    source: 'flowsheet energy streams P1, the pumps (188 kW), P2, the C-101 furnace''s combustion-air
+      fan and overhead air-condenser fans (162 kW), and P3, the fractionation''s air-cooler fans (180
+      kW): 530 kW, 11.2 kWh per t of benzene, toluene and xylenes; instrument air, lighting and heat tracing
+      are a cut-off below (D-007, D-014)'
     missing: 'linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage);
       connect to: electricity, medium voltage, grid mix of the (undecided) site country'
   streams:
   - P1
-  source: flowsheet energy stream P1, the pumps, 188 kW; other electrical consumers are a cut-off below
-    (D-007)
+  - P2
+  - P3
+  source: 'flowsheet energy streams P1, the pumps (188 kW), P2, the C-101 furnace''s combustion-air fan
+    and overhead air-condenser fans (162 kW), and P3, the fractionation''s air-cooler fans (180 kW): 530
+    kW, 11.2 kWh per t of benzene, toluene and xylenes; instrument air, lighting and heat tracing are
+    a cut-off below (D-007, D-014)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -454,29 +460,50 @@ exchanges:
     formulas:
       SULF: C4H8O2S
     source: stream table (S16)
+- key: product:AIR
+  title: Heat rejected to air (column condensers and rundown air coolers)
+  type: output
+  amount: 32554.0
+  unit: kWh
+  free: true
+  streams:
+  - Q2
+  - Q7
+  - Q10
+  - Q13
+  - Q16
+  - Q17
+  - Q18
+  - Q19
+  source: heat rejected to air by the column condensers (Q2, Q7, Q10, Q13) and the rundown air coolers
+    (Q16 to Q19), 32.6 MW; their fan power is in P2 and P3 (D-014)
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  carrier:
+    kind: cold
+    temperature: 25.0
+    source: utility of AIR in process/flowsheet.yaml
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 50814.3
+  amount: 18260.3
   unit: kWh
   link:
-    source: flowsheet energy streams Q2, Q4, Q7, Q8, Q10, Q11, Q13, Q14 and Q15, the condensers, the extraction
-      section's coolers and the rundown coolers (D-007)
+    source: flowsheet energy streams Q4, the extraction section's condensers and coolers (17.7 MW), and
+      Q8, Q11, Q14 and Q15, the rundown coolers' cooling-water trims below 328 K (D-007, D-014)
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling
       tower (processes/utility-cooling-tower), per kWh removed'
   streams:
-  - Q2
   - Q4
-  - Q7
   - Q8
-  - Q10
   - Q11
-  - Q13
   - Q14
   - Q15
-  source: flowsheet energy streams Q2, Q4, Q7, Q8, Q10, Q11, Q13, Q14 and Q15, the condensers, the extraction
-    section's coolers and the rundown coolers (D-007)
+  source: flowsheet energy streams Q4, the extraction section's condensers and coolers (17.7 MW), and
+    Q8, Q11, Q14 and Q15, the rundown coolers' cooling-water trims below 328 K (D-007, D-014)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -549,8 +576,8 @@ provenance:
   plant: Benzene, toluene and mixed xylenes from reformate by sulfolane extraction (100 t/h reformate)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:41ce16248efb34d654a4fcfea1307d812a6f00809f7c1a72b42f8b51942d0587
-    lca/lca.yaml: sha256:70b34d68b8d16582aed92595d1ca831854f8aeb616e82a1ee36b598eec23b3af
-    process.yaml: sha256:53e14bd1992d073efc4597be9872d70e652b7b8b85a17bf81a1114f031147768
-    process/flowsheet.yaml: sha256:ba852f24192a83f5b12b421a6d7916bd55ff8d371592f03fa975f73ff72ed94b
+    equipment/equipment-list.yaml: sha256:c29e295a805c9d79673d4291109500a0014a4e3a358784ff5671855bcf0f0f04
+    lca/lca.yaml: sha256:d531c12f0daaae1832918021212c907fc82cf1f1e2d184539e40159bc9560894
+    process.yaml: sha256:77915aaf5b224860bf6de49d665b3432b0102d20839536a65937a50d697665bc
+    process/flowsheet.yaml: sha256:01c7fb007f39b586134d424098bf05582e8f263790918399be6a6f80b378f297
     process/materials.yaml: sha256:f91a1c6e6e83b9ec1bb14f2c7c7b6821b3a97c4b39bf8ac1f4e19e7bd2a1b91a

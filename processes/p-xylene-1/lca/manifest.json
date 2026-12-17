@@ -5,15 +5,15 @@
   "boundary": "cradle-to-gate",
   "allocation": "energy",
   "inputs": {
-    "process.yaml": "sha256:a0a7928e4691fea01330ed5f14934327f0958772a7de527cfcf03ad782a6671a",
+    "process.yaml": "sha256:df5a3227b629c5d1dcb3853b24093331e59333ed3ab28f5c9113ef178882de41",
     "process/materials.yaml": "sha256:656a340c7c61f9529d7bfdf73fc76acad29adf4ad885b3d562bf51fbef63e4be",
     "process/flowsheet.yaml": "sha256:48b3ba2f2f1d7c0691087d11a99b444d0bc4cedc91838fdaf831c12e20b3c317",
-    "lca/lca.yaml": "sha256:ef12add5ae179bc762d07f284d780818d575b03974a0c3c61ff6d868f2f9ce4c",
+    "lca/lca.yaml": "sha256:38b9d5c2d570184ef48bbad170b25f68ed380e27725d84b5505120d16875e086",
     "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847",
     "process/simulation.yaml": "sha256:68cf7111f5f22069395893aab533422af1beedd067b666361508348edf5c1065"
   },
   "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
-  "mapping": "sha256:0353f5cfe50927014537dff7846cb8b6041d0ca94ba2872374863926f4c9088e",
+  "mapping": "sha256:085ebd9b0c6a69bd54c458a4f47dde73b6b954284854e292a5f5034341a2f3d2",
   "background": {
     "backend": "factors",
     "profiles": [
@@ -43,7 +43,7 @@
   "result": {
     "classification": "partial",
     "label": "partial screening carbon footprint",
-    "gaps": 9,
+    "gaps": 10,
     "publication": "public",
     "publishable": true,
     "factors_published": false,
@@ -62,7 +62,8 @@
       "product:TOL": "none",
       "product:HEAVY": "none",
       "product:FUELGAS": "none",
-      "product:CW": "gap"
+      "product:CW": "gap",
+      "consumable:auxiliary-power": "gap"
     }
   },
   "data_quality": {
@@ -70,14 +71,14 @@
     "GeR": 3.0,
     "TiR": 1.0,
     "dqr": 2.3333,
-    "P": 3.2222,
+    "P": 3.3,
     "C": 4.0,
-    "dqr_pef": 2.5556,
+    "dqr_pef": 2.575,
     "primary_share": 0.0,
     "weighted": false,
     "basis": "unit process (unweighted)",
     "weakest": "TeR",
-    "exchanges": 9
+    "exchanges": 10
   },
   "balance": {
     "dataset": "para-xylene-and-ortho-xylene-from-mixed-xylenes-xylene-loop-with-adsorptive-separation-and-isomerisation",
@@ -145,10 +146,13 @@
       },
       "outputs": {},
       "closure": 0.0,
-      "unclassified": [],
+      "unclassified": [
+        "consumable:auxiliary-power"
+      ],
       "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
     },
     "excluded": {
+      "consumable:auxiliary-power": "energy: in the energy closure",
       "feed:FUEL": "energy: in the energy closure",
       "feed:HPS": "energy: in the energy closure",
       "feed:LPS": "energy: in the energy closure",
@@ -179,7 +183,7 @@
       },
       "cutoff:other-power": {
         "direction": "input",
-        "amount": 0.0,
+        "amount": 3785.625,
         "unit": "kWh"
       },
       "emission-excluded:fugitive-leaks": {

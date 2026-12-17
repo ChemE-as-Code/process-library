@@ -219,9 +219,11 @@ reboiler stays (more C9+ aromatics at the bottom, less heart cut overhead).
   linked to heat from natural gas, whose background holds the combustion.
 - **Pumps (P1):** V dP over 0.65 for the reformate, the heart cut, the lean solvent (840 kPa), the
   extract (1462 kPa), the refluxes (300 kPa) and the products: 188 kW, 134 kW of it in the
-  extraction section. Air coolers, vacuum pumps, instrument air and the furnace's fans are an
-  LCI cut-off with an ASSUMED amount (about 400 kW, D-009); the vacuum ejectors' motive steam is
-  another (about 600 kW of steam, ASSUMED).
+  extraction section. Since #1892 the fans are calculated too (D-014): the column condensers and
+  the rundown coolers above 328 K reject their heat to air, and the furnace's combustion-air fan
+  and the air-cooler fans take 342 kW (P2, P3). Instrument air, lighting and heat tracing are an
+  LCI cut-off without an amount (D-014); the vacuum ejectors' motive steam is another (about
+  600 kW of steam, ASSUMED).
 - **No heat integration** between the columns, the extraction section and the reformer: the
   utilities are an upper estimate for this layout.
 - **Energy closure** of the script: 0.10 % (51.63 MW in, 51.58 MW out), the difference being the
@@ -232,7 +234,9 @@ Per t of benzene, toluene and xylenes: MP steam 681 kWh (extraction 344, E-301 6
 C-402 152, C-403 84), fired heat 394 kWh (splitter), pumps 4.0 kWh, cooling water 1078 kWh. On
 the DOE slate they were 662, 310, 3.6 and 975 kWh: per t of product the splitter's fired heat
 rises most, because this reformate gives fewer t of benzene, toluene and xylenes per t
-(0.471 against 0.600).
+(0.471 against 0.600). Since #1892 (D-014): electricity 11.2 kWh (pumps 4.0, furnace fan 0.6,
+air-cooler fans 6.7), heat to air 691 kWh and cooling water 388 kWh; steam and fired heat
+unchanged.
 
 ## D-008 Allocation among the co-products (2026-12-03)
 
@@ -308,8 +312,11 @@ plant consumed, and its benzene was ten times the supplier's). Relinked at the b
 2026-12-03 from catalytic-reforming-1's superseded Tier 1 dataset `catalytic-reforming-ccr`
 (C9H15, 0.877 kg C/kg, about 1.5 % short in carbon), which was then removed. Gaps: the sulfolane make-up (no
 library producer, no shared entry), the clay and the spent clay, the regenerator residue.
-Cut-offs with an ASSUMED amount: other electrical consumers (about 3.2 GWh/a, 8.5 kWh per t of
-benzene, toluene and xylenes), the ejectors' motive steam (4.8 GWh/a); and the clay steaming.
+Cut-offs: the ejectors' motive steam with an ASSUMED amount (4.8 GWh/a), the clay steaming, and
+the electrical consumers besides the pumps and fans without an amount (until #1892 an ASSUMED
+3.2 GWh/a, 8.5 kWh per t of benzene, toluene and xylenes, most of which were the fans now
+calculated, D-014). The heat rejected to air is a free output (`product:AIR`), as in
+refinery-distillation-1.
 Emission exclusions (not quantified in the sources): fugitive and vent VOC including benzene,
 SO2 from sulfolane degradation, storage, organics in the effluents.
 
@@ -347,10 +354,10 @@ SRC-2, SRC-5) stay here and in process.yaml. Per t of benzene, toluene and xylen
 | reformate | 1661 kg | 1666 kg | 2122 kg |
 | raffinate / C9+ aromatics | 438 / 223 kg | 440 / 226 kg | 528 / 594 kg |
 | benzene / toluene / xylenes | 140 / 435 / 425 kg | 141 / 436 / 423 kg | 19 / 487 / 494 kg |
-| electricity | 41.5 kWh (BREF midpoint) | 3.6 kWh pumps (+ 6.7 kWh cut off) | 4.0 kWh pumps (+ 8.5 kWh cut off) |
-| steam | 576.5 kWh (BREF midpoint) | 662 kWh (calculated; 6 % above the BREF's BB2 steam maximum of 622) | 681 kWh (calculated; 9 % above 622) |
+| electricity | 41.5 kWh (BREF midpoint) | 3.6 kWh pumps (+ 6.7 kWh cut off) | 4.0 kWh pumps (+ 8.5 kWh cut off); since #1892 11.2 kWh, pumps and fans (D-014) |
+| steam | 576.5 kWh (BREF midpoint) | 662 kWh (calculated; 6 % above the BREF's BB2 steam maximum of 622) | 681 kWh (calculated; 9 % above 622, explained in D-014) |
 | fired heat | 512 kWh (BREF fuel midpoint, extraction unit) | 310 kWh (reformate splitter, outside the BREF's BB2) | 394 kWh (reformate splitter) |
-| total, BREF's BB2 boundary | 1130 kWh | 665 kWh (without the splitter) | 685 kWh (without the splitter) |
+| total, BREF's BB2 boundary | 1130 kWh | 665 kWh (without the splitter) | 685 kWh (without the splitter); 692 kWh since #1892 |
 | clay / sludge | 0.377 / 0.0265 kg | 0.377 / 0.027 kg | 0.377 / 0.029 kg |
 
 The Tier 1 dataset's energy was the BREF's midpoints and so "inside" its range by construction;
@@ -359,6 +366,8 @@ with no fired heat inside the BB2 boundary, because every reboiler there is on s
 row it does not sit inside: its MP steam, 681 kWh/t (662 on the DOE slate), is 9 % above the
 BREF's BB2 steam maximum of 622 kWh/t (Table 4.3), while it has none of the BB2 fuel row's 149
 to 875 kWh/t, which the BREF's plants burn in fired reboilers where this design uses steam (and no heat integration, D-007).
+Its electricity, 4.0 kWh/t of pumps, was below the BB2 row's 11 to 72 kWh/t; D-014 (#1892) adds
+the fans and explains the steam.
 
 ## D-013 Feed: catalytic-reforming-1's reformate, not the DOE slate (2026-12-03, #648)
 
@@ -396,6 +405,63 @@ toluene 99.88 (99.86), mixed xylenes 99.86 (99.88). Per t of benzene, toluene an
 kg of reformate (1666), 681 kWh of MP steam (662), 394 kWh of fired heat (310), 4.0 kWh of pumps
 (3.6). Benzene stays the reference product (D-008). Consumers: D-011.
 
+## D-014 Air coolers, fans and the BREF's electricity and steam rows (2026-12-17, #1892)
+
+Issue #1892: the electricity (4.0 kWh/t, pumps only) was below the LVOC BREF's BB2 range of 11 to
+72 kWh/t (SRC-1, Table 4.3) and the MP steam (681 kWh/t) above its maximum of 622.
+
+Decision, electricity: calculate the consumers the flowsheet left out instead of carrying an
+ASSUMED lump.
+- **Cooling to air above 328 K** (ASSUMED, the split refinery-distillation-1 D-010 uses): the
+  column condensers (C-101 at 411 K and its heart-cut cooler down to 358 K, C-401 362 K, C-402
+  390 K, C-403 394 K) reject their heat to air coolers (Q2, Q7, Q10, Q13), and each rundown cooler
+  is an air cooler down to 328.15 K (Q16 to Q19) with a cooling-water trim to 313 K (Q8, Q11, Q14,
+  Q15). The extraction section's heat (Q4) stays on cooling water: its exchangers sit inside a
+  lumped section whose temperatures are not resolved (ASSUMED). Heat to air 32.6 MW (691 kWh/t),
+  cooling water 18.3 MW (388 kWh/t, was 50.8 MW).
+- **Air-cooler fans**, from the air each needs: air at 298 K heated 20 K (ASSUMED, 10 K below the
+  coldest process outlet), fan static pressure 150 Pa over bundle and plenum, fan, drive and motor
+  efficiency 0.65 (both ASSUMED): 9.7 kW per MW rejected, close to the library's 1 % of duty
+  (refinery-distillation-1, hydrotreating-1, fcc-1). C-101's condenser 135 kW, the fractionation's
+  air coolers 180 kW (P3).
+- **C-101 furnace combustion-air fan**: 18.5 MW absorbed at 0.90 furnace efficiency with an air
+  preheater (ASSUMED), fuel taken as methane (LHV 50.0 MJ/kg, 1484 kg/h), stoichiometric air with
+  15 % excess (ASSUMED), 2.5 kPa across burners, preheater and ducts (ASSUMED), efficiency 0.65:
+  26.5 kW. With C-101's condenser fans it is P2 (162 kW).
+- Electricity 530 kW: 11.2 kWh per t of benzene, toluene and xylenes (pumps 4.0, furnace fan 0.6,
+  air-cooler fans 6.7), at the low end of BB2's 11 to 72 kWh/t. Still left out (a cut-off without
+  an amount, lca/lca.yaml `other-power`): instrument and plant air, lighting, buildings, electric
+  heat tracing of the sulfolane lines; not sized at the concept stage. The cooling-tower fans and
+  cooling-water pumps for Q4 and the trims are in the cooling-water link (the Atlas's cooling
+  water entry), not here.
+
+Decision, steam: keep the calculated 681 kWh/t and explain the gap to 622 (no redesign within this
+issue). The BREF's rows come from "only a few operators" (data collection 2012, its 4.3.4), so
+its row maximum is not a design limit, and three choices of this design put steam where the
+BREF's plants put fuel or save it:
+- **C-403 on MP steam**: the BREF says xylenes columns are often fired (its 4.2.2.3.1). Fired,
+  its 84 kWh/t would move to the fuel row: steam 597 kWh/t, inside 531 to 622.
+- **The extraction heat is US 5,176,821's prior-art figure** (526 Btu/lb, SRC-3, D-007); the
+  patent's improved schemes need 446 and 457 Btu/lb, which would give 292 or 299 kWh/t instead of
+  344 (our arithmetic, pro rata).
+- **No heat integration** (D-007, O-5): the BREF's 4.2.2.3.1 names the xylenes column run at up
+  to 11 bar so its overhead reboils other columns.
+The BREF's BB2 total (633 to 1564 kWh/t) holds this design inside its boundary: 681 kWh of steam
+and 11 kWh of electricity, 692 kWh/t, at its low end (the splitter's fired heat is outside BB2).
+
+Rejected:
+- **Leaving the ASSUMED 400 kW cut-off** (the earlier D-007, D-010): the fans can be calculated
+  from the duties, and a cut-off is not in the inventory.
+- **A sourced lump to the BREF's midpoint** (41.5 kWh/t): the BREF gives a range from few plants
+  without the consumers behind it; the calculated fans already reach the range.
+- **Firing C-403 or taking the improved extraction scheme now**: both are design changes
+  outside the issue's scope (O-5, O-7).
+
+Consequences: `feed:POWER` 188 to 530 kWh/h (P1 to P3), `product:CW` 50.8 to 18.3 MW, a new free
+`product:AIR` of 32.6 MW. Per kg of benzene in the LCI (D-010) 0.0019 to 0.0053 kWh of
+electricity. The consumers that link btx-1's benzene and toluene (D-011) take these through the
+Atlas; their own studies do not read the link, so their files do not change.
+
 ## Method and dependency table
 
 | result | method | depends on |
@@ -403,6 +469,7 @@ kg of reformate (1666), 681 kWh of MP steam (662), 394 kWh of fired heat (310), 
 | material balance | core propagate, specified splits, 2 specs, 1 tear | D-003 to D-006 |
 | column temperatures and duties | scripts/balance.py, Raoult, Underwood x 1.3 | D-005, D-007, SRC-6 |
 | extraction heat | SRC-3's 526 Btu/lb | D-007, L-1 |
+| air coolers, fans | scripts/balance.py, air flow x fan pressure / efficiency | D-014 |
 | LCI | core assess lca, mass allocation with deviation | D-008, D-010 |
 
 ## Core features used (core 1.13.0)
@@ -440,3 +507,4 @@ consumable with its disposal.
 | O-4 | a sulfolane LCI (butadiene and SO2 via sulfolene) | the make-up gap (0.033 kg/t) |
 | O-5 | heat integration (the xylenes column's overhead reboiling other columns, BREF 4.2.2.3.1) | the steam (D-007) |
 | O-6 | a reformate rich in benzene: a reformer entry on a C6-rich (full-range or C6-C7) naphtha, or catalytic-reforming-1 on such a feed | the benzene share (0.9 wt% here), the product split and the allocation shares (D-003, D-008, D-013) |
+| O-7 | a fired xylenes column C-403 and the improved extraction scheme of SRC-3 (446 to 457 Btu/lb); the extraction section's exchanger temperatures, to split Q4 between air and cooling water | the MP steam (681 to about 550 kWh/t), the cooling water and the fans (D-014) |

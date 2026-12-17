@@ -195,8 +195,9 @@ recycle compressor at 0.75 isentropic; electric drives. All ASSUMED.
 Reason: the library's usual concept utility levels (hda-1, btx-1).
 Assumptions: p-xylene melts at 286.15 K (chemicals 1.5.2), below the cooling-water supply, so
 the p-xylene condenser and cooler cannot freeze it at design (a minimum cooling-water
-temperature control would be needed in winter, not designed). Only the pumps and the
-compressor are counted as power; other consumers are a cut-off (lca/lca.yaml).
+temperature control would be needed in winter, not designed). The flowsheet's power is the
+four simulated pumps and the compressor; since #1892 the consumers DWSIM does not give are
+calculated outside it (D-016).
 
 ## D-011 Simulation model (2026-12-12)
 Decision: the flowsheet is solved by DWSIM 9.0.5 (cheme process simulate) on Peng-Robinson.
@@ -271,7 +272,9 @@ the benchmark's expression, 16.54 t/h):
   simulate`). The fired heat and the compressor power rose with the lower hydrogen purge (D-004),
   not with the integration.
 - Electricity stays below the BREF's range (about 53 against 292 to 320 kWh/t): only the pumps
-  and the recycle compressor are counted (D-010, the lca.yaml cut-off other-power).
+  and the recycle compressor are counted (D-010). Since #1892 the auxiliaries are calculated,
+  63 kWh/t with them, and the rest of the gap is explained (D-016); the total moves from about
+  2550 to 2560 kWh/t.
 Remaining potential, not taken: `cheme process pinch --dt-min 10` on this run gives a minimum
 hot utility of 37.2 MW against 41.2 MW used (a theoretical 4.0 MW, about 240 kWh/t; pinch at
 417 K shifted). Above the pinch, the desorbent cooler E-203 (1.3 MW, 480 to 450 K) and the trim
@@ -305,7 +308,9 @@ modified ZSM-5 (US 4,086,287 A; US 5,530,170 A, both Mobil). The proxy leaves ou
 selectivity, the separation and the utilities, so it is low by an unknown amount; at 0.10 g/kg
 it changes the result negligibly. A library producer, once one exists, takes precedence.
 Gaps and cut-offs: the isomerisation catalyst and the adsorbent (not quantified, recorded as
-cut-offs), the clay and the rerun column (left out, D-002).
+cut-offs), the clay and the rerun column (left out, D-002); the electricity besides the
+simulated machines is the consumable auxiliary-power, linked to electricity, and the gap to the
+BREF a cut-off with an upper-bound amount (D-016).
 Assumptions: the heater's combustion is inside the heat background; fugitive emissions not
 estimated.
 
@@ -336,3 +341,47 @@ worked around (review of 2026-12-12).
 Reason: both are below the accuracy of a concept balance on an unqualified property package
 (Peng-Robinson for aromatics with hydrogen, D-011).
 Revisit: in basic engineering, with a qualified property package and a rigorous splitter.
+
+## D-016 Electricity besides the simulated machines, against the BREF's BB3 row (2026-12-17, #1892)
+Decision: the consumers DWSIM does not give are calculated by scripts/auxiliary_power.py from the
+simulated streams and carried in lca/lca.yaml as the consumable `auxiliary-power` (172 kW,
+1.376 GWh/a, 10.4 kWh per t of p- and o-xylene), linked to electricity in lca/mappings.yaml as
+feed:POWER is. With the simulated machines (876 kW, 52.9 kWh/t) the plant draws 1048 kW,
+63 kWh/t. The rest of the distance to the LVOC BREF's BB3 minimum (292 kWh/t, Table 4.3) is
+the cut-off other-power with an upper-bound amount (3.79 MW, 30.3 GWh/a), not a consumer.
+Calculated (efficiencies and pressure rises ASSUMED, as D-010):
+- the simulated moving bed's bed circulation, 87 kW: the prior-art unit of US 8,722,955 B2
+  (IFP Energies nouvelles), Example 1, pumps four zone flows of 22.6 to 32.7 m3/min through
+  24 beds of 7 m diameter at 0.0252 MPa per bed; with the bed pressure drop in proportion to
+  the flow (Darcy), its friction power is about 290 kW for a feed of 6.79 m3/min (the step
+  between zones 2 and 3); scaled by the feed volume (S11, x 0.195) and pump efficiency 0.65.
+  The bed count, cycle and zone ratios are the patent's, not designed here;
+- the reflux pumps of seven columns, 65 kW: R x D, or (R + 1) x D where no simulated pump takes
+  the distillate, at 300 kPa (reflux drum to column top through the control valve, as btx-1);
+  C-401's partial condenser returns under 0.1 kW of liquid and is left out;
+- the bottoms, isomerate and C-103 feed pumps, 16 kW (300 kPa; 440 kPa from the feed drum to
+  the pressurised splitter);
+- H-301's combustion-air fan, 4.5 kW (fuel at a furnace efficiency of 0.90, 15 % excess air,
+  2.5 kPa, as btx-1 D-014).
+Why the rest is not added as a consumer: the BREF's BB3 row comes from a few operators (data
+collection 2012, section 4.3.4) and gives neither the configuration nor the drives. Part of it
+is outside this boundary or already counted:
+- the cooling tower's fans and pumps for the 42.6 MW rejected to cooling water, about 0.83 MW
+  (50 kWh/t) at processes/utility-cooling-tower's 19.4 kWh per MWh, come in through the
+  cooling-water link; a plant with air-cooled condensers counts that power on site;
+- BREF 4.2.2.3.2 names crystallisation as the other p-xylene recovery; its refrigeration is
+  electric and large, and an operator using it would report it in this row;
+- compressors on electric drives at some sites, steam turbines at others, change the split
+  between the steam and electricity rows, not the total.
+Not quantified (in the cut-off): the rotary valve, instrument air, lighting and buildings.
+Rejected:
+- adding the 3.79 MW as a consumer: it would put a number without a consumer behind it into
+  every downstream dataset (terephthalic-acid-1, phthalic-anhydride-1);
+- air-cooled condensers in the flowsheet, as btx-1 has since #1892: the energy streams are
+  DWSIM's, and DWSIM cannot be rerun on this machine, so the flowsheet is not edited; left for
+  the next simulation (about 10 kW of fans per MW moved to air, as btx-1 finds, against the
+  cooling tower's 19 kW per MW now in the cooling-water link).
+Consequence: electricity per t of p- and o-xylene 52.9 -> 63.3 kWh (still below the BREF row,
+now with a stated reason); total energy about 2550 -> 2560 kWh/t, inside the BREF's
+1757 to 2854. Per kg p-xylene the electricity goes from 0.0368 to 0.0440 kWh.
+Revisit: with a sized adsorber (bed count, cycle, valve) and when the flowsheet is resimulated.

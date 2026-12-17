@@ -36,7 +36,8 @@ description: |
   of extract). Per t of benzene, toluene and xylenes together (19 kg benzene, 487 kg toluene, 494
   kg mixed xylenes): 2122 kg of reformate, 528 kg of raffinate and 594 kg of C9+ aromatics as
   co-products, 681 kWh of MP steam (344 of it the extraction), 394 kWh of fired heat for the
-  splitter, 4.0 kWh of pump power, 1078 kWh to cooling water, 0.033 kg sulfolane, 0.38 kg clay.
+  splitter, 11.2 kWh of electricity (pumps and fans), 691 kWh to air and 388 kWh to cooling water,
+  0.033 kg sulfolane, 0.38 kg clay.
   No heat integration. See DESIGN.md for every
   assumption.
 families: [aromatics]
@@ -63,9 +64,10 @@ validation:
     Preliminary gate-to-gate LCI: reformate linked to catalytic-reforming-1, fired heat to heat
     from natural gas, MP steam as heat, make-up water as deionised water, electricity, cooling
     water and the drained water through the shared entries; sulfolane, clay and the regenerator
-    residue are gaps. The extraction and fractionation energy (685 kWh/t) is at the low end of
-    the LVOC BREF's 633 to 1564 kWh/t for BTX extraction units; the reformate splitter's 394 kWh/t
-    is outside that boundary. cheme maturity reaches no level (assumed splits); the claim
+    residue are gaps. The extraction and fractionation energy (692 kWh/t) is at the low end of
+    the LVOC BREF's 633 to 1564 kWh/t for BTX extraction units, the electricity (11.2 kWh/t) at
+    the low end of its 11 to 72, the MP steam (681 kWh/t) 9 % above its 622 (explained in
+    DESIGN.md D-014); the reformate splitter's 394 kWh/t is outside that boundary. cheme maturity reaches no level (assumed splits); the claim
     `maturity: concept` is the lowest value of the schema, not an evidenced level. Not reviewed.
     Needs cheme-as-code 1.13.0.
 chemistry:
@@ -82,8 +84,8 @@ chemistry:
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Water drained from the benzene column's water boot, 14 kg/h, to wastewater treatment"}
   utilities:
     - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam 1500 kPa(a), 32.1 MW: the extraction section 16.2 MW, the clay treater feed heater 3.0 MW and the reboilers of C-401, C-402 and C-403"}
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "Pumps, 188 kW; other consumers are a cut-off"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "50.8 MW removed by cooling water: the condensers, the extraction section's coolers and the rundown coolers"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "Pumps 188 kW, the splitter furnace's combustion-air fan 26 kW and the air-cooler fans 315 kW: 530 kW; instrument air, lighting and heat tracing are a cut-off (D-014)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "18.3 MW removed by cooling water: the extraction section's coolers and the rundown coolers' trims below 328 K; the column condensers and the rundown air coolers reject 32.6 MW to air (D-014)"}
 basis:
   capacity: "100 t/h of debutanised reformate (800 kt/a in 8000 h), 47.1 t/h of benzene, toluene and mixed xylenes, ASSUMED (DESIGN.md D-002)"
   operating_hours_per_year: 8000
