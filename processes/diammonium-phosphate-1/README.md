@@ -14,8 +14,8 @@ rotary drum, dried on natural gas, screened, crushed and cooled. An acid and a w
 the ammonia, fluoride and dust out of all off-gases and return them to the pre-neutraliser; there
 is no liquid effluent. Every stream comes from `scripts/balance.py` (closed mass, component and
 element balances, energy balances of the pre-neutraliser, granulator, dryer and scrubbers). The
-decisions, sources, assumptions and open items (drying fuel above the open figures, the real
-acid's impurities and the grade, fluorine and ammonia scrubbing) are in `DESIGN.md`; the BFD and
+decisions, sources, assumptions and open items (drying fuel with liquid ammonia and an estimated
+solidification heat, the real acid's impurities and the grade, fluorine and ammonia scrubbing) are in `DESIGN.md`; the BFD and
 PFD are generated from `process/flowsheet.yaml`; the preliminary LCI is in `lca/`. Monoammonium
 phosphate is a variant of the same plant, recorded but not modelled (DESIGN.md D-012).
 

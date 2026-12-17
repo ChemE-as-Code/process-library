@@ -81,7 +81,7 @@ exchanges:
 - key: feed:ACID
   title: Wet-process phosphoric acid, 54 % P2O5 (phosphoric-acid-1)
   type: input
-  amount: 46612.08
+  amount: 46613.17
   unit: kg
   link:
     source: flowsheet stream S01, 0.932 kg/kg (0.503 kg P2O5), D-003
@@ -110,15 +110,17 @@ exchanges:
 - key: feed:NH3L
   title: Liquid ammonia, refrigerated (ammonia-1)
   type: input
-  amount: 12370.86
+  amount: 12370.33
   unit: kg
   link:
-    source: flowsheet stream S04, 0.247 kg/kg, fed liquid to R-101 and R-201 (D-005)
+    source: flowsheet stream S04, 0.247 kg/kg, fed liquid to R-101 and R-201 without a vaporiser (D-003,
+      D-005)
     missing: 'linked to processes/ammonia-1 (lca/mappings.yaml): refrigerated liquid ammonia, kg for kg;
       connect otherwise to: liquid ammonia at the plant gate'
   streams:
   - S04
-  source: flowsheet stream S04, 0.247 kg/kg, fed liquid to R-101 and R-201 (D-005)
+  source: flowsheet stream S04, 0.247 kg/kg, fed liquid to R-101 and R-201 without a vaporiser (D-003,
+    D-005)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -132,15 +134,15 @@ exchanges:
 - key: feed:NG
   title: Natural gas to the dryer's air heater
   type: input
-  amount: 499.49
+  amount: 388.25
   unit: kg
   link:
-    source: flowsheet stream S13, 10.0 g/kg (0.50 GJ/t LHV; D-008)
+    source: flowsheet stream S13, 7.8 g/kg (0.39 GJ/t LHV; D-008)
     missing: 'linked to the shared natural-gas entry by mass (lca/mappings.yaml): pipeline natural gas
       taken as methane, burnt in the dryer''s air heater; its CO2 is in the stack (emission:CO2)'
   streams:
   - S13
-  source: flowsheet stream S13, 10.0 g/kg (0.50 GJ/t LHV; D-008)
+  source: flowsheet stream S13, 7.8 g/kg (0.39 GJ/t LHV; D-008)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -154,7 +156,7 @@ exchanges:
 - key: feed:WAT
   title: Process water to the tail-gas scrubber
   type: input
-  amount: 19672.73
+  amount: 19301.93
   unit: kg
   link:
     source: flowsheet stream S27, 0.39 kg/kg, the tail-gas scrubber's make-up, all of it back to R-101
@@ -177,14 +179,14 @@ exchanges:
 - key: feed:AIR
   title: Ambient air
   type: input
-  amount: 164885.66
+  amount: 146896.48
   unit: kg
   free: true
   streams:
   - S10
   - S14
   - S23
-  source: 'ambient air to the granulator, the air heater and the cooler, streams S10, S14 and S23, 3.3
+  source: 'ambient air to the granulator, the air heater and the cooler, streams S10, S14 and S23, 2.9
     kg/kg: a resource taken from nature without burden; its nitrogen and oxygen leave in the stack'
   pedigree:
     scores: [4, 4, 1, 3, 3]
@@ -235,18 +237,18 @@ exchanges:
   state:
     pressure: 1.01325
     temperature: 50.0
-    purity: 0.861458
+    purity: 0.861478
     basis: mass
     component: DAP
   composition:
     fractions:
-      MAP: 0.065248488
-      DAP: 0.861457848
-      AS: 0.048429391
-      ASF: 0.014408097
-      NH4F: 0.000350793
-      SIO2: 0.000105384
-      H2O: 0.009999998
+      MAP: 0.065250005
+      DAP: 0.861478064
+      AS: 0.048430504
+      ASF: 0.014458901
+      NH4F: 0.000294157
+      SIO2: 8.8369e-05
+      H2O: 0.010000001
     formulas:
       MAP: NH6PO4
       DAP: N2H9PO4
@@ -259,7 +261,7 @@ exchanges:
 - key: product:STACK
   title: Scrubbed gases to atmosphere (NH3, fluoride, dust, CO2)
   type: output
-  amount: 194040.82
+  amount: 175570.16
   unit: kg
   streams:
   - S30
@@ -270,17 +272,17 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      N2: 0.651755704
-      O2: 0.187722915
-      CO2: 0.007061377
-      H2O: 0.15334893
-      NH3: 1.8037e-05
-      HF: 5.427e-06
-      MAP: 5.774e-06
-      DAP: 7.6235e-05
-      AS: 4.286e-06
-      ASF: 1.275e-06
-      NH4F: 3.1e-08
+      N2: 0.641735018
+      O2: 0.186126005
+      CO2: 0.00606618
+      H2O: 0.165951005
+      NH3: 1.9935e-05
+      HF: 5.03e-06
+      MAP: 6.382e-06
+      DAP: 8.4257e-05
+      AS: 4.737e-06
+      ASF: 1.414e-06
+      NH4F: 2.9e-08
       SIO2: 9.0e-09
     formulas:
       N2: N2
@@ -299,7 +301,7 @@ exchanges:
 - key: emission:AS
   title: AS to the environment
   type: emission
-  amount: 0.8316143251
+  amount: 0.8316354668
   unit: kg
   link:
     source: part of the 0.34 kg/t of dust (D-009)
@@ -321,12 +323,12 @@ exchanges:
 - key: emission:ASF
   title: ASF to the environment
   type: emission
-  amount: 0.2474117475
+  amount: 0.2482842975
   unit: kg
   link:
     source: part of the 0.34 kg/t of dust (D-009)
-    missing: particulate matter (fertiliser dust) to air, as emission:DAP; its fluoride is not counted
-      as a fluoride emission (D-009)
+    missing: particulate matter (fertiliser dust) to air, as emission:DAP; its fluorine, with the NH4F's
+      0.0032 kg F/t of the stack's 0.02, is counted as dust, not as a fluoride flow (D-009)
   cas: 16919-19-0
   streams:
   - S30
@@ -344,12 +346,12 @@ exchanges:
 - key: emission:CO2
   title: CO2 to the environment
   type: emission
-  amount: 1370.195966
+  amount: 1065.040193
   unit: kg
   link:
     elementary:
       subcompartment: non-urban-high-stack
-    source: 27 g/kg, the natural gas burnt in H-201 (D-008)
+    source: 21 g/kg, the natural gas burnt in H-201 (D-008)
   cas: 124-38-9
   flow:
   - list: ef-3.1
@@ -362,7 +364,7 @@ exchanges:
     unit: kg
   streams:
   - S30
-  source: 27 g/kg, the natural gas burnt in H-201 (D-008)
+  source: 21 g/kg, the natural gas burnt in H-201 (D-008)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -376,7 +378,7 @@ exchanges:
 - key: emission:DAP
   title: DAP to the environment
   type: emission
-  amount: 14.79270191
+  amount: 14.79305009
   unit: kg
   link:
     source: part of the 0.34 kg/t of dust after the scrubbers, US EPA AP-42 Table 8.5.3-1, controlled;
@@ -401,7 +403,7 @@ exchanges:
 - key: emission:H2O
   title: H2O to the environment
   type: emission
-  amount: 29755.96571
+  amount: 29136.04362
   unit: kg
   free: true
   cas: 7732-18-5
@@ -422,13 +424,14 @@ exchanges:
 - key: emission:HF
   title: HF to the environment
   type: emission
-  amount: 1.05305759
+  amount: 0.8830388982
   unit: kg
   link:
     elementary:
       subcompartment: non-urban-high-stack
-    source: 0.02 kg F/t (0.021 kg HF/t) after the scrubbers, US EPA AP-42 Table 8.5.3-1, controlled; fluoride
-      counted as HF (D-009)
+    source: '0.0168 kg F/t (0.0177 kg HF/t) after the scrubbers: US EPA AP-42 Table 8.5.3-1''s controlled
+      0.02 kg F/t (gaseous and particulate fluoride) less the 0.0032 kg F/t in the stack dust''s fluorosilicate
+      and NH4F (D-009)'
   cas: 7664-39-3
   flow:
   - list: ef-3.1
@@ -441,8 +444,9 @@ exchanges:
     unit: kg
   streams:
   - S30
-  source: 0.02 kg F/t (0.021 kg HF/t) after the scrubbers, US EPA AP-42 Table 8.5.3-1, controlled; fluoride
-    counted as HF (D-009)
+  source: '0.0168 kg F/t (0.0177 kg HF/t) after the scrubbers: US EPA AP-42 Table 8.5.3-1''s controlled
+    0.02 kg F/t (gaseous and particulate fluoride) less the 0.0032 kg F/t in the stack dust''s fluorosilicate
+    and NH4F (D-009)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -456,7 +460,7 @@ exchanges:
 - key: emission:MAP
   title: MAP to the environment
   type: emission
-  amount: 1.120428562
+  amount: 1.120453647
   unit: kg
   link:
     source: part of the 0.34 kg/t of dust (D-009)
@@ -478,7 +482,7 @@ exchanges:
 - key: emission:N2
   title: N2 to the environment
   type: emission
-  amount: 126467.2687
+  amount: 112669.5166
   unit: kg
   free: true
   cas: 7727-37-9
@@ -498,7 +502,7 @@ exchanges:
 - key: emission:NH3
   title: NH3 to the environment
   type: emission
-  amount: 3.499991887
+  amount: 3.500008697
   unit: kg
   link:
     elementary:
@@ -532,7 +536,7 @@ exchanges:
 - key: emission:NH4F
   title: NH4F to the environment
   type: emission
-  amount: 0.0060237256
+  amount: 0.00505117106
   unit: kg
   link:
     source: part of the 0.34 kg/t of dust (D-009)
@@ -554,7 +558,7 @@ exchanges:
 - key: emission:O2
   title: O2 to the environment
   type: emission
-  amount: 36425.92485
+  amount: 32678.1716
   unit: kg
   free: true
   cas: 7782-44-7
@@ -574,7 +578,7 @@ exchanges:
 - key: emission:SIO2
   title: SIO2 to the environment
   type: emission
-  amount: 0.001809618866
+  amount: 0.001517451137
   unit: kg
   link:
     source: part of the 0.34 kg/t of dust (D-009)
@@ -600,8 +604,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:c804b18391460778729967597432572a02e57bafc228627458c3c45e7e0cda73
-    lca/lca.yaml: sha256:930eb08cf820cb48c42296461c8e157e85e277759bd3efd56cb9dfff668402eb
-    process.yaml: sha256:fdd875ef04ad1f3beff0da2c6d32ea4a8241d94a7c787e8ea8f99956285eac2f
-    process/flowsheet.yaml: sha256:7555e83f232fc0f38d07d3e5f77b2ef02cfb740a8cb35971e32b8d881a46b03f
+    lca/lca.yaml: sha256:86ee13d50b1c1691e75be59b90c5e26b9ca020a6fd7dbcd231002977d9116403
+    process.yaml: sha256:2945cf6d3a041a20e8259d6e5e9f558134a5f5905e47650df172a0d8407dee87
+    process/flowsheet.yaml: sha256:21bfda437827d909509d552770d84d6433b23d25cc0500fcad52f3bc038dfeba
     process/materials.yaml: sha256:32bd55356f783e46af69b61b914912cd8682066f7d761e7dc5a552e266f78f90
     process/simulation.yaml: sha256:8bae76b1529879575b4cbe6e4283da393d6a6a81cbfbead7d774d4fd8500f901

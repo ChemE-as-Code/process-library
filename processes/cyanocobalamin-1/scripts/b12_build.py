@@ -429,7 +429,7 @@ UT = lambda kind, **k: {"kind": kind, **k}
 for f_, t_ in [("MOLF", "Beet molasses 80 Brix (no library process)"), ("CSLF", "Corn steep liquor (no library process)"),
                ("WATP", "Process water (demineralised, demineralised-water-1 proxy)"), ("BETF", "Betaine (no library process)"),
                ("DMBF", "5,6-Dimethylbenzimidazole (no library process)"), ("COF", "Cobalt(II) chloride hexahydrate (no library process)"),
-               ("DAPF", "Diammonium hydrogen phosphate (no library process)"), ("SALF", "Mineral salts and trace metals (no library process)"),
+               ("DAPF", "Diammonium hydrogen phosphate (fertiliser grade)"), ("SALF", "Mineral salts and trace metals (no library process)"),
                ("AMHF", "Ammonium hydroxide 25 wt% (ammonium-hydroxide-1), nitrogen source and pH control"),
                
                ("NACNF", "Sodium cyanide (sodium-cyanide-1)"), ("NAOHF", "Sodium hydroxide 32 wt% (chlor-alkali-1), cyanidation pH"),

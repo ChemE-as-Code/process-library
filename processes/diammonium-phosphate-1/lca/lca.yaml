@@ -25,25 +25,25 @@ flows:
     source: "flowsheet stream S01, 0.932 kg/kg (0.503 kg P2O5), D-003"
   - key: feed:NH3L
     missing: "linked to processes/ammonia-1 (lca/mappings.yaml): refrigerated liquid ammonia, kg for kg; connect otherwise to: liquid ammonia at the plant gate"
-    source: "flowsheet stream S04, 0.247 kg/kg, fed liquid to R-101 and R-201 (D-005)"
+    source: "flowsheet stream S04, 0.247 kg/kg, fed liquid to R-101 and R-201 without a vaporiser (D-003, D-005)"
   - key: feed:WAT
     missing: "linked to the shared water entry (lca/mappings.yaml): process water, by mass"
     source: "flowsheet stream S27, 0.39 kg/kg, the tail-gas scrubber's make-up, all of it back to R-101 with the liquor (D-009)"
   - key: feed:NG
     missing: "linked to the shared natural-gas entry by mass (lca/mappings.yaml): pipeline natural gas taken as methane, burnt in the dryer's air heater; its CO2 is in the stack (emission:CO2)"
-    source: "flowsheet stream S13, 10.0 g/kg (0.50 GJ/t LHV; D-008)"
-  - {key: feed:AIR, free: true, source: "ambient air to the granulator, the air heater and the cooler, streams S10, S14 and S23, 3.3 kg/kg: a resource taken from nature without burden; its nitrogen and oxygen leave in the stack"}
+    source: "flowsheet stream S13, 7.8 g/kg (0.39 GJ/t LHV; D-008)"
+  - {key: feed:AIR, free: true, source: "ambient air to the granulator, the air heater and the cooler, streams S10, S14 and S23, 2.9 kg/kg: a resource taken from nature without burden; its nitrogen and oxygen leave in the stack"}
   - key: feed:POWER
     missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
     source: "flowsheet energy streams P1 to P5, 0.033 kWh/kg (D-010)"
   - {key: product:STACK, emission: true, source: "scrubbed gases to atmosphere, stream S30 (D-009)"}
-  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "27 g/kg, the natural gas burnt in H-201 (D-008)"}
+  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "21 g/kg, the natural gas burnt in H-201 (D-008)"}
   - {key: emission:NH3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0.07 kg/t after the scrubbers, US EPA AP-42 Table 8.5.3-1, ammonium phosphates, total plant, controlled (D-009)"}
-  - {key: emission:HF, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0.02 kg F/t (0.021 kg HF/t) after the scrubbers, US EPA AP-42 Table 8.5.3-1, controlled; fluoride counted as HF (D-009)"}
+  - {key: emission:HF, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0.0168 kg F/t (0.0177 kg HF/t) after the scrubbers: US EPA AP-42 Table 8.5.3-1's controlled 0.02 kg F/t (gaseous and particulate fluoride) less the 0.0032 kg F/t in the stack dust's fluorosilicate and NH4F (D-009)"}
   - {key: emission:DAP, missing: "particulate matter (fertiliser dust) to air; mapped to the shared dust entry for an ammonium phosphate granulation plant with a wet scrubber (lca/mappings.yaml)", source: "part of the 0.34 kg/t of dust after the scrubbers, US EPA AP-42 Table 8.5.3-1, controlled; dust counted by the product's components (D-009)"}
   - {key: emission:MAP, missing: "particulate matter (fertiliser dust) to air, as emission:DAP", source: "part of the 0.34 kg/t of dust (D-009)"}
   - {key: emission:AS, missing: "particulate matter (fertiliser dust) to air, as emission:DAP", source: "part of the 0.34 kg/t of dust (D-009)"}
-  - {key: emission:ASF, missing: "particulate matter (fertiliser dust) to air, as emission:DAP; its fluoride is not counted as a fluoride emission (D-009)", source: "part of the 0.34 kg/t of dust (D-009)"}
+  - {key: emission:ASF, missing: "particulate matter (fertiliser dust) to air, as emission:DAP; its fluorine, with the NH4F's 0.0032 kg F/t of the stack's 0.02, is counted as dust, not as a fluoride flow (D-009)", source: "part of the 0.34 kg/t of dust (D-009)"}
   - {key: emission:NH4F, missing: "particulate matter (fertiliser dust) to air, as emission:DAP", source: "part of the 0.34 kg/t of dust (D-009)"}
   - {key: emission:SIO2, missing: "particulate matter (fertiliser dust) to air, as emission:DAP", source: "part of the 0.34 kg/t of dust (D-009)"}
   - {key: emission:N2, free: true, source: "nitrogen of the air, returned unchanged"}

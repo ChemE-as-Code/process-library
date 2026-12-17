@@ -6,11 +6,15 @@
 # diammonium-phosphate-1 (the Tier 2 dataset generated from its balance script, #1641):
 # - The drying fuel is bound to two figures of US 4,619,684 A (the pre-neutraliser process's
 #   range and one 50 t/h plant's normal operation), which the dataset does not use: its fuel is the
-#   dryer's energy balance. The dataset lies above both (see its out_of_range_reason).
+#   dryer's energy balance, compared on the lower heating value (const:ch4-lhv; on the higher it is
+#   431 MJ/t, also inside; the patent states no basis). Not like for like: the patent's plant fed
+#   steam-vaporised ammonia, the dataset liquid ammonia whose cold the granulator's heat pays
+#   (diammonium-phosphate-1 DESIGN.md D-003, D-008).
 # - The electricity reference is EFMA's drum-ammoniation figure for an NPK, which the dataset takes
 #   as its own total (ASSUMED to apply to DAP): a transcription check, not an independent one.
 # - Ammonia, fluoride and dust to air are bound to EFMA's BAT values for the mixed acid route; the
-#   dataset takes its stack from US EPA AP-42 Table 8.5.3-1, a separate source.
+#   dataset takes its stack from US EPA AP-42 Table 8.5.3-1, a separate source. Its fluoride KPI
+#   counts the HF and the fluorine of the stack dust (fluorosilicate, NH4F), as AP-42's total does.
 #
 # ammonium-nitrate-1 (the Tier 2 dataset generated from its flowsheet, #609), how independent
 # they are:
@@ -483,7 +487,8 @@ kpis:
         note: >-
           EFMA's BAT value, recorded as 0 to the value; the booklet notes that high-phosphorus grades
           give the highest fluoride emissions. The dataset takes its stack fluoride from US EPA AP-42
-          Table 8.5.3-1 (0.02 kg F per t, controlled), a separate source with the same figure.
+          Table 8.5.3-1 (0.02 kg F per t, controlled, gaseous and particulate), a separate source with
+          the same figure; the dataset's KPI counts the HF and the dust's fluorine.
         conditions: {technology: "NPK and ammonium phosphate granulation, mixed acid route, new plants", product: NPK, region: EU, year: 2000}
         source: *efma-b8-81
   dap-dust-to-air:
@@ -632,7 +637,7 @@ datasets:
         out_of_range_reason: "The dataset's 0.141 kWh/kg is the Brazil Potash summary's process electrical demand per t of product for a hot-leach plant (Table 128, without mining, crushing, brine injection, the electrode boilers and the port; D-008); the reference's 0.1875 is a carnallite plant of another route (flotation and decomposition, Khur, Iran) whose boundary was not compared. Both are single cited figures."
   - process: diammonium-phosphate-1
     dataset: granular-diammonium-phosphate-from-wet-process-phosphoric-acid-and-ammonia-400-kt-a
-    conditions: {technology: "tank pre-neutraliser (NH4/P 1.45, 20 wt% water) and rotary ammoniator-granulator (1.92), recycle 5, gas-fired rotary dryer at 593 K inlet, rotary cooler, acid and water scrubbers with all liquor returned", product: "granular DAP, 20.3 % N, 50.3 % P2O5, 1 wt% water", capacity: 50 t/h, basis: "concept balance script; stack at AP-42 8.5.3 controlled factors (DESIGN.md D-005 to D-010)"}
+    conditions: {technology: "tank pre-neutraliser (NH4/P 1.45, 20 wt% water) and rotary ammoniator-granulator (1.92), recycle 5, gas-fired rotary dryer at 593 K inlet, rotary cooler, acid and water scrubbers with all liquor returned", product: "granular DAP, at least 18-46-0 (the model's granules 20.3 % N, 50.3 % P2O5), 1 wt% water, liquid ammonia feed", capacity: 50 t/h, basis: "concept balance script; stack at AP-42 8.5.3 controlled factors (DESIGN.md D-005 to D-010)"}
     constants:
       ch4-lhv:
         value: 50.03
@@ -643,13 +648,22 @@ datasets:
         value: 0.949615
         unit: kg/kg
         provenance: calculated
-        source: "mass fraction of fluorine in HF, 18.998 / 20.006 (IUPAC 2021 abridged atomic weights); the stack's fluoride is counted as HF (emission:HF)"
+        source: "mass fraction of fluorine in HF, 18.998 / 20.006 (IUPAC 2021 abridged atomic weights); the stack's gaseous fluoride is counted as HF (emission:HF)"
+      f-in-asf:
+        value: 0.639831
+        unit: kg/kg
+        provenance: calculated
+        source: "mass fraction of fluorine in ammonium fluorosilicate (NH4)2SiF6, 6 x 18.998 / 178.151 (IUPAC 2021 abridged atomic weights); the stack dust's fluorosilicate (emission:ASF)"
+      f-in-nh4f:
+        value: 0.512947
+        unit: kg/kg
+        provenance: calculated
+        source: "mass fraction of fluorine in ammonium fluoride NH4F, 18.998 / 37.037 (IUPAC 2021 abridged atomic weights); the stack dust's NH4F (emission:NH4F)"
     kpis:
       dap-drying-fuel:
         expression: feed:NG * const:ch4-lhv / product:DAPP
         per: product:DAPP
         reference: us4619684-dap-dryer-heat
-        out_of_range_reason: "500 MJ/t (LHV), 8 % above the patent's 349 to 465 MJ/t for the pre-neutraliser process and nearly three times the 175 MJ/t of its 50 t/h plant in normal operation. The dryer evaporates all the water the slurry brings beyond what the granulator boils off: the slurry carries 20 wt% water (US 3,954,942 A; AP-42 8.5.3 gives 22 %), the heats of solution are left out and the granulator's ammonia evolution (20 %, ASSUMED) cools the bed. With 13.5 wt% in the slurry (US 6,241,796 B1 Example B) the balance gives about 240 MJ/t (diammonium-phosphate-1 DESIGN.md D-008, I-01)."
       dap-specific-electricity:
         expression: feed:POWER / product:DAPP
         per: product:DAPP
@@ -659,7 +673,7 @@ datasets:
         per: product:DAPP
         reference: efma-2000-npk-ammonia-bat
       dap-fluoride-to-air:
-        expression: emission:HF * const:f-in-hf / product:DAPP
+        expression: ( emission:HF * const:f-in-hf + emission:ASF * const:f-in-asf + emission:NH4F * const:f-in-nh4f ) / product:DAPP
         per: product:DAPP
         reference: efma-2000-npk-fluoride-bat
       dap-dust-to-air:

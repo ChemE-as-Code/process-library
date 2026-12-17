@@ -32,7 +32,8 @@ acid ammonium fluorosilicate, both of which stay in the slurry.
 
 The slurry is distributed over a rolling bed of recycled granules in the rotary
 ammoniator-granulator R-201, and liquid ammonia is sparged under the bed to raise the ratio to
-about 1.92 (diammonium phosphate). The heat of this second ammoniation dries the granules partly;
+about 1.92 (diammonium phosphate). The heat of this second ammoniation and of the salts' solidifying
+dries the granules partly, less the heat the liquid ammonia takes to vaporise;
 a draught of air carries off the water vapour, the ammonia that is not absorbed and some dust.
 The moist granules pass a co-current rotary dryer D-201, heated by natural gas burnt in the air
 heater H-201 and diluted with air to about 320 C, and leave it with about 1 wt% water. The screens
