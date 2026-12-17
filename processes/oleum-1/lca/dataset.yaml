@@ -54,12 +54,12 @@ classification:
   cpc: '34240'
 modelling:
   principle: attributional
-  multifunctionality: 'unallocated multi-output dataset; default allocation mass: D-013: oleum and liquid
-    SO3 share one absorption loop, one acid feed and one SO3 feed; the SO3 distillation alone is attributable
-    to the liquid SO3, but its lean oleum returns to the shared loop, so the process cannot be subdivided.
-    Neither product has an energy or exergy content that reflects its use (both are SO3 carriers sold
-    by mass), so the hierarchy goes to its third step, where the WBCSD price-ratio rule picks mass for
-    a ratio below 5.'
+  multifunctionality: 'unallocated multi-output dataset; default allocation shares: D-013: oleum and liquid
+    SO3 share one absorption loop, one acid feed and one SO3 feed. The process only redistributes SO3:
+    its material inputs are SO3 (feed SO3A) and acid, whose H2SO4 is SO3 bound to water, and both products
+    are SO3 carriers. The shares are each product''s SO3 content, free SO3 plus the SO3 bound in H2SO4
+    (oleum 0.875 kg, liquid SO3 1.000 kg per kg; 10939 and 2500 kg/h), which conserves the sulfur: each
+    kg of liquid SO3 is allocated 1.00 kg of SO3 equivalent and each kg of oleum 0.875 kg.'
 review:
 - type: none
 data_generator: ChemE-as-Code process library, oleum-1 concept run (agent-generated from open sources,
@@ -143,7 +143,7 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 114.0
+  amount: 115.8
   unit: kWh
   link:
     source: energy stream P1 (P-101), D-007
@@ -163,7 +163,7 @@ exchanges:
 - key: feed:MPS
   title: MP steam 900 kPa(a)
   type: input
-  amount: 584.5
+  amount: 603.1
   unit: kWh
   link:
     source: energy stream Q4 (E-103), D-008
@@ -261,7 +261,7 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 5882.6
+  amount: 5903.7
   unit: kWh
   link:
     source: energy streams Q1 (E-101), Q2 (E-104) and Q5 (E-105), D-010
@@ -282,27 +282,36 @@ exchanges:
     temperature: 25.0
     source: utility of CW in process/flowsheet.yaml
 allocation:
+  method: shares
   coproducts:
   - OLEUM
   - SO3L
-  source: 'D-013: oleum and liquid SO3 share one absorption loop, one acid feed and one SO3 feed; the
-    SO3 distillation alone is attributable to the liquid SO3, but its lean oleum returns to the shared
-    loop, so the process cannot be subdivided. Neither product has an energy or exergy content that reflects
-    its use (both are SO3 carriers sold by mass), so the hierarchy goes to its third step, where the WBCSD
-    price-ratio rule picks mass for a ratio below 5.'
-  deviation: 'The WBCSD price ratio cannot be confirmed: no open price of oleum or of liquid SO3 was read
-    (D-013). Mass is kept on the expectation that both, sold as SO3 carriers per tonne, differ in price
-    by much less than a factor of 5. All of the trim acid ends in the oleum, so mass allocation gives
-    the liquid SO3 a share of the acid''s burden it does not contain; an allocation by SO3 content (0.814
-    / 0.186 instead of 0.833 / 0.167) is recorded in DESIGN.md D-013 as the sensitivity.'
+  shares:
+    OLEUM: 0.814
+    SO3L: 0.186
+  source: 'D-013: oleum and liquid SO3 share one absorption loop, one acid feed and one SO3 feed. The
+    process only redistributes SO3: its material inputs are SO3 (feed SO3A) and acid, whose H2SO4 is SO3
+    bound to water, and both products are SO3 carriers. The shares are each product''s SO3 content, free
+    SO3 plus the SO3 bound in H2SO4 (oleum 0.875 kg, liquid SO3 1.000 kg per kg; 10939 and 2500 kg/h),
+    which conserves the sulfur: each kg of liquid SO3 is allocated 1.00 kg of SO3 equivalent and each
+    kg of oleum 0.875 kg.'
+  deviation: 'docs/system-model.md names exergy and energy as the physical relationships of its second
+    step; neither reflects these products'' use (both are sold as SO3 carriers), and the third step''s
+    price-ratio test cannot be run (no open price of oleum or of liquid SO3 read, I-05). The SO3 content
+    is chosen instead as the physical relationship that conserves the sulfur. Mass allocation (0.833 /
+    0.167) would give each kg of either product the same 0.469 kg of SO3 and 0.531 kg of acid, 0.359 kg
+    of sulfur, against 0.400 kg in a kg of liquid SO3 and 0.350 kg in a kg of oleum: the liquid SO3 would
+    be under-burdened by about 10 %. Mass is kept as the comparison (DESIGN.md D-013). The SO3 distillation''s
+    own duties (E-103 steam, E-105 cooling) serve only the liquid SO3 but are shared here too, because
+    core''s study has no subdivision of single exchanges; recorded as I-09.'
 provenance:
   generator: cheme assess lca
   plant: Oleum 32 wt% and liquid SO3 from sulfuric-acid-1 contact gas (100 kt/a oleum, 20 kt/a SO3)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:2e072ee51f51915a2c6956301e975b82a7c927c04664475929cc25b163d5fa1b
-    lca/lca.yaml: sha256:f7a2821a9800bb662aa599ddf8db29e80d01e39668a56586858441dac9c56b68
-    process.yaml: sha256:e065c0e16bc17019d6a296e68e37641bb542be3692a3d275e4d20951ed7a15aa
-    process/flowsheet.yaml: sha256:a85cb84e42b4f02f3cccfcda8e50a6cdb005d09d21fc56924c1d3e29c740faed
-    process/materials.yaml: sha256:eb6cfc6211e2cef6e71f34a5fdb01de7cfe00b2c79ec604c67f97f157aa76e0a
+    equipment/equipment-list.yaml: sha256:701be70b5715c85025b3bf0bd1022a1763890f451b4862808e668a692700fc6b
+    lca/lca.yaml: sha256:ad02906da36d9c5a3603fed9a74377d6143d6213c7765e0c6d965b60f0ace9b1
+    process.yaml: sha256:a7a6920e34215d25cd07b498e059968c4a67f504c820860312448aefd2e874cf
+    process/flowsheet.yaml: sha256:136f3eac5631b8b9894584f61a8a3e199f582a62c550c5e2431ae0e34bf42d57
+    process/materials.yaml: sha256:d45c7ab89fff3eeeb5186c3de251f844abf8afa7031038fa6738b055fa482c1c
     process/simulation.yaml: sha256:2e7a7b9f9f94c701ab2e87d6932eab7f6c4bc485e094bb8957d4d7dc008e23ca

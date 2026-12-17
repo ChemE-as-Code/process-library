@@ -27,19 +27,25 @@ Enthalpies, one basis throughout (kJ/kmol of each component, formation from the 
 - gas: ideal gas, dHf_298 and cp_R of process/materials.yaml (chemicals: CRC, ATcT; cp Poling);
 - liquid SO3: the gas's dHf_298 less the vaporization enthalpy of SO3 at 298.15 K from the NBS
   tables (SO3 g -395.72, l -441.04 kJ/mol: 45.32 kJ/mol), cp 3.22 kJ/(kg K) (Veolia bulletin);
-- SO3 dissolved in oleum: the gas's dHf_298 less the desorption enthalpy of SO3 from 20 to 30 wt%
-  oleum, calculated below by Clausius-Clapeyron from vapour pressures at 20 C and atmospheric
-  boiling points (Veolia bulletin; Brand and Rutherford 1952 credited there), taken constant;
+- SO3 dissolved in oleum: the gas's enthalpy at the same temperature less the desorption enthalpy
+  of SO3 from 20 to 30 wt% oleum, calculated below by Clausius-Clapeyron from vapour pressures at
+  20 C and atmospheric boiling points (Veolia bulletin; Brand and Rutherford 1952 credited there).
+  The desorption enthalpy is so the same at every temperature, as the Clausius-Clapeyron fit
+  that gives it, the oleum vapour pressures and the boiling points all take it (ASSUMED, D-009);
 - H2SO4 in oleum and in the trim acid: liquid H2SO4 of the NBS tables (-813.989 kJ/mol), its
-  heat of mixing with SO3 and water taken as zero (ASSUMED, D-009: bounded below);
+  heat of mixing with SO3 and water taken as zero (ASSUMED, D-009: an order-of-magnitude
+  estimate below, which likely understates it);
 - water in the trim acid: liquid water of the NBS tables (-285.830 kJ/mol), its heat of dilution
-  in the acid ASSUMED zero (D-009: bounded below);
-- liquid heat capacities: oleum 1.34 kJ/(kg K) (Veolia: 0.32 cal/(g C) for 20 to 30 wt%), taken
-  for every strength; 98.5 wt% acid 1.416 kJ/(kg K) (NBS Cp of H2SO4 l, 138.91 J/(mol K)).
+  in the acid ASSUMED zero (D-009: the same estimate);
+- liquid heat capacities: oleum 1.34 kJ/(kg K) (Veolia: 0.32 cal/(g C) for 20 to 30 wt%). The
+  dissolved SO3 carries the gas's cp, so the H2SO4 of the oleum gets the cp that makes 32 wt%
+  oleum average 1.34 kJ/(kg K) between 298.15 K and the evaporator's boiling point (ASSUMED,
+  D-009); 98.5 wt% acid 1.416 kJ/(kg K) (NBS Cp of H2SO4 l, 138.91 J/(mol K)).
 
 Every value is a concept estimate: the products' rates, temperatures, pressures, approaches and
-pump data are ASSUMED (DESIGN.md), the property data are open (NBS tables, chemicals 1.5.2, the
-Veolia bulletin).
+pump data are ASSUMED (DESIGN.md); the property data come from the NBS tables, the Veolia bulletin
+and single values from the chemicals 1.5.2 package (CRC Handbook and ATcT for dHf_298, Poling et
+al. 5th ed. for cp; those works not read here).
 """
 
 from __future__ import annotations
@@ -64,7 +70,7 @@ CP_R = {
     "SO3": [3.426, 0.006479, 1.691e-05, -3.356e-08, 1.59e-11],
 }
 
-# ---- open property data
+# ---- property data
 NBS_SO3_G, NBS_SO3_L = -395.72, -441.04  # kJ/mol, Wagman et al. 1982 (NBS tables), 298.15 K
 DHVAP_SO3_298 = (NBS_SO3_G - NBS_SO3_L) * 1000.0  # kJ/kmol
 H2SO4_L = -813989.0  # kJ/kmol, NBS tables
@@ -158,18 +164,39 @@ def liq(mass: dict) -> dict:
     return {c: m / MW[c] for c, m in mass.items()}
 
 
-def h_liquid(mass: dict, t: float, cp: float) -> float:
-    """Enthalpy flow of a liquid (oleum: SO3 dissolved; acid: H2SO4 + H2O), kW."""
-    n = liq(mass)
-    h298 = n.get("H2SO4", 0.0) * H2SO4_L + n.get("H2O", 0.0) * H2O_L + n.get("SO3", 0.0) * H_SO3_DISS
-    return (h298 + sum(mass.values()) * cp * (t - T0)) / 3600.0
+# Oleum's sensible heat: the dissolved SO3 follows the gas (so the desorption enthalpy DH_DES holds
+# at every temperature), and the H2SO4 of the oleum takes the cp that makes the product strength
+# average CP_OLEUM between T0 and the evaporator's boiling point (ASSUMED, D-009).
+T_CP_HI = t_boil(int(round(W_LEAN * 100)), P_EVAP)
+CP_H2SO4_OLEUM = (CP_OLEUM * (T_CP_HI - T0) - W_OLEUM * cp_int("SO3", T0, T_CP_HI) / MW["SO3"]) / (
+    (1.0 - W_OLEUM) * (T_CP_HI - T0))  # kJ/(kg K)
 
 
-def t_liquid(mass: dict, h_kw: float, cp: float) -> float:
-    """Temperature of a liquid with enthalpy flow h_kw."""
+def h_oleum(mass: dict, t: float) -> float:
+    """Enthalpy flow of oleum (H2SO4 with dissolved SO3), kW."""
     n = liq(mass)
-    h298 = n.get("H2SO4", 0.0) * H2SO4_L + n.get("H2O", 0.0) * H2O_L + n.get("SO3", 0.0) * H_SO3_DISS
-    return T0 + (h_kw * 3600.0 - h298) / (sum(mass.values()) * cp)
+    h_so3 = n.get("SO3", 0.0) * (DHF_G["SO3"] + cp_int("SO3", T0, t) - DH_DES)
+    h_acid = n.get("H2SO4", 0.0) * H2SO4_L + mass.get("H2SO4", 0.0) * CP_H2SO4_OLEUM * (t - T0)
+    return (h_so3 + h_acid) / 3600.0
+
+
+def t_oleum(mass: dict, h_kw: float) -> float:
+    """Temperature of oleum with enthalpy flow h_kw (bisection; h_oleum rises with t)."""
+    lo, hi = 250.0, 600.0
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        if h_oleum(mass, mid) < h_kw:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi)
+
+
+def h_acid(mass: dict, t: float) -> float:
+    """Enthalpy flow of the trim acid (liquid H2SO4 and water), kW."""
+    n = liq(mass)
+    h298 = n.get("H2SO4", 0.0) * H2SO4_L + n.get("H2O", 0.0) * H2O_L
+    return (h298 + sum(mass.values()) * CP_ACID * (t - T0)) / 3600.0
 
 
 def h_so3_liquid(kg: float, t: float) -> float:
@@ -239,7 +266,7 @@ def solve() -> dict:
     def resid(c: float) -> float:
         circ = oleum(c, W_OLEUM)
         sump = {"H2SO4": circ["H2SO4"], "SO3": circ["SO3"] + absorbed}
-        return h_liquid(circ, T_LOOP, CP_OLEUM) + h_gas_in - h_liquid(sump, T_SUMP, CP_OLEUM) - h_gas_out
+        return h_oleum(circ, T_LOOP) + h_gas_in - h_oleum(sump, T_SUMP) - h_gas_out
     r0, r1 = resid(0.0), resid(1.0e6)
     circ_rate = -r0 * 1.0e6 / (r1 - r0)
     circ = oleum(circ_rate, W_OLEUM)
@@ -254,31 +281,31 @@ def solve() -> dict:
         "H2SO4": sump["H2SO4"] + acid_mass["H2SO4"] + lean_mass["H2SO4"] + water / MW["H2O"] * MW["H2SO4"],
         "SO3": sump["SO3"] + lean_mass["SO3"] - so3_reacted,
     }
-    h_tank_in = h_liquid(sump, T_SUMP, CP_OLEUM) + h_liquid(acid_mass, T_ACID, CP_ACID) + h_liquid(lean_mass, t_lean_ret, CP_OLEUM)
-    t_tank = t_liquid(tank_out, h_tank_in, CP_OLEUM)
+    h_tank_in = h_oleum(sump, T_SUMP) + h_acid(acid_mass, T_ACID) + h_oleum(lean_mass, t_lean_ret)
+    t_tank = t_oleum(tank_out, h_tank_in)
     loop_total = sum(tank_out.values())
     w_loop = tank_out["SO3"] / loop_total
 
     # ---- pump P-101: shaft power into the liquid, motor losses to ambient
     shaft = loop_total / 3600.0 * G * PUMP_HEAD / PUMP_EFF / 1000.0  # kW
     power = shaft / MOTOR_EFF
-    t_pump = t_tank + shaft * 3600.0 / (loop_total * CP_OLEUM)
+    t_pump = t_oleum(tank_out, h_oleum(tank_out, t_tank) + shaft)
     p_pump = P_TANK + RHO_OLEUM * G * PUMP_HEAD / 1000.0
     p_loop = p_pump - DP_COOLER
 
     # ---- cooler E-101
-    q_e101 = h_liquid(tank_out, t_pump, CP_OLEUM) - h_liquid(tank_out, T_LOOP, CP_OLEUM)
+    q_e101 = h_oleum(tank_out, t_pump) - h_oleum(tank_out, T_LOOP)
 
     # ---- product cooler E-104
     prod = oleum(OLEUM_RATE, W_OLEUM)
-    q_e104 = h_liquid(prod, T_LOOP, CP_OLEUM) - h_liquid(prod, T_PRODUCT, CP_OLEUM)
+    q_e104 = h_oleum(prod, T_LOOP) - h_oleum(prod, T_PRODUCT)
 
     # ---- interchanger E-102 and evaporator E-103
     rich = oleum(feed_evap, W_OLEUM)
-    q_e102 = h_liquid(lean_mass, t_evap, CP_OLEUM) - h_liquid(lean_mass, t_lean_ret, CP_OLEUM)
-    t_rich = t_liquid(rich, h_liquid(rich, T_LOOP, CP_OLEUM) + q_e102, CP_OLEUM)
+    q_e102 = h_oleum(lean_mass, t_evap) - h_oleum(lean_mass, t_lean_ret)
+    t_rich = t_oleum(rich, h_oleum(rich, T_LOOP) + q_e102)
     vap = {"SO3": SO3L_RATE / MW["SO3"]}
-    q_e103 = h_gas(vap, t_evap) + h_liquid(lean_mass, t_evap, CP_OLEUM) - h_liquid(rich, t_rich, CP_OLEUM)
+    q_e103 = h_gas(vap, t_evap) + h_oleum(lean_mass, t_evap) - h_oleum(rich, t_rich)
 
     # ---- condenser E-105
     q_e105 = h_gas(vap, t_evap) - h_so3_liquid(SO3L_RATE, T_SO3L)
@@ -306,23 +333,27 @@ def solve() -> dict:
         for e, m in elements(v).items():
             el_out[e] = el_out.get(e, 0.0) + m
     h_in = (h_gas({"SO3": n_abs}, S13["temperature"]) + h_gas(rest, S13["temperature"])
-            + h_liquid(acid_mass, T_ACID, CP_ACID) + power + q_e103)
-    h_out = (h_gas(gas_out, T_GAS_OUT) + h_liquid(prod, T_PRODUCT, CP_OLEUM) + h_so3_liquid(SO3L_RATE, T_SO3L)
+            + h_acid(acid_mass, T_ACID) + power + q_e103)
+    h_out = (h_gas(gas_out, T_GAS_OUT) + h_oleum(prod, T_PRODUCT) + h_so3_liquid(SO3L_RATE, T_SO3L)
              + q_e101 + q_e104 + q_e105 + (power - shaft))
 
-    # tank heat of reaction at 298.15 K and the bounds of D-009
+    # tank heat of reaction at 298.15 K and the estimate of D-009
     dh_rxn = H2SO4_L - H_SO3_DISS - H2O_L  # kJ/kmol
     q_rxn = water / MW["H2O"] * -dh_rxn / 3600.0
     # integral heat of solution of H2SO4 in 1.0 mol H2O (NBS: -841.791 against -813.989 kJ/mol for the
-    # liquid), per mol of H2SO4 and so per mol of water at 1:1: the bound of the water's dilution heat
+    # liquid), per mol of H2SO4 and so, on average, per mol of water between 0 and 1 mol per mol
+    # H2SO4. The trim acid's water sits at about 0.08 mol per mol H2SO4, where each mol of water
+    # releases more than this average: an order-of-magnitude estimate of the heat left out, which
+    # likely understates it (D-009)
     nbs_mix_1to1 = (-841.791 - (-813.989)) * 1000.0  # kJ/kmol
-    bound_dilution = water / MW["H2O"] * abs(nbs_mix_1to1) / 3600.0
+    est_dilution = water / MW["H2O"] * abs(nbs_mix_1to1) / 3600.0
 
     # where the cooling and the steam come from (kW): the tower's gas cooling rests on the ASSUMED
     # gas outlet temperature, the absorption and desorption heats on the calculated DH_DES
     gas_sensible = h_gas(gas_in, S13["temperature"]) - h_gas(gas_in, T_GAS_OUT)
-    q_absorption = n_abs * DH_DES / 3600.0
+    q_absorption = n_abs * DH_DES / 3600.0  # the tower's absorption heat in the balance (DH_DES constant)
     q_desorption = SO3L_RATE / MW["SO3"] * DH_DES / 3600.0
+    q_e103_sensible = h_oleum(rich, t_evap) - h_oleum(rich, t_rich)  # q_e103 = q_desorption + this
 
     # equilibrium driving forces in the tower
     y_out = gas_out["SO3"] / sum(gas_out.values())
@@ -407,7 +438,7 @@ def main() -> None:
     print(f"duties kW: E-101 {r['q_e101']:.1f}, E-104 {r['q_e104']:.1f}, E-102 {r['q_e102']:.1f} (rich to {r['t_rich']:.2f} K), "
           f"E-103 steam {r['q_e103']:.1f}, E-105 {r['q_e105']:.1f}; P-101 {r['power']:.1f} kW (shaft {r['shaft']:.1f})")
     print(f"pure-SO3 condensing temperature at {P_COND} kPa(a): {r['t_cond']:.2f} K")
-    print(f"tank reaction heat {r['q_rxn']:.1f} kW (dH {r['dh_rxn'] / 1000:.2f} kJ/mol); dilution-heat bound {r['bound_dilution']:.1f} kW")
+    print(f"tank reaction heat {r['q_rxn']:.1f} kW (dH {r['dh_rxn'] / 1000:.2f} kJ/mol); dilution heat left out, estimate (likely low) {r['est_dilution']:.1f} kW")
     for k, v in r["drive"].items():
         print(f"tower {k}: SO3 partial pressure gas {v['p_gas']:.2f} kPa > oleum {v['p_oleum']:.2f} kPa: {v['p_gas'] > v['p_oleum']}")
     print(f"mass in {r['m_in']:.3f}, out {r['m_out']:.3f}, diff {r['m_in'] - r['m_out']:.2e} kg/h")
@@ -417,13 +448,16 @@ def main() -> None:
     cooling = r["q_e101"] + r["q_e104"] + r["q_e105"]
     print(f"cooling {cooling:.1f} kW: tower gas sensible heat (453 -> 333 K) {r['gas_sensible']:.1f} kW "
           f"({r['gas_sensible'] / cooling:.1%}), SO3 absorption {r['q_absorption']:.1f} kW, tank reaction {r['q_rxn']:.1f} kW, "
-          f"SO3 condensation {r['q_e105']:.1f} kW; steam {r['q_e103']:.1f} kW, of it SO3 desorption {r['q_desorption']:.1f} kW")
+          f"SO3 condensation {r['q_e105']:.1f} kW; steam {r['q_e103']:.1f} kW = SO3 desorption {r['q_desorption']:.1f} kW "
+          f"+ rich oleum heated to boiling {r['q_e103_sensible']:.1f} kW")
+    print(f"cp of the H2SO4 in oleum {CP_H2SO4_OLEUM:.4f} kJ/(kg K) (32 wt% oleum averages {CP_OLEUM} between {T0} and {T_CP_HI:.2f} K)")
     steam_kwh = r["q_e103"] / SO3L_RATE
     print(f"steam heat per kg liquid SO3 {steam_kwh:.4f} kWh/kg; power per kg product {r['power'] / (OLEUM_RATE + SO3L_RATE):.5f} kWh/kg")
     assert abs(r["m_in"] - r["m_out"]) < 1e-6
     assert all(abs(r["el_in"][e] - r["el_out"][e]) < 1e-6 for e in r["el_in"])
     assert abs(r["h_in"] - r["h_out"]) < 1e-6
     assert abs(r["w_loop"] - W_OLEUM) < 1e-9
+    assert abs(r["q_e103"] - r["q_desorption"] - r["q_e103_sensible"]) < 1e-6
     assert all(v["p_gas"] > v["p_oleum"] for v in r["drive"].values())
     write_balance_output(cases(r))
 
