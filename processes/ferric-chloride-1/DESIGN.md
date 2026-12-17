@@ -46,17 +46,27 @@ Reason: the acid and chlorine grades match the library's producers, so the LCI l
 kg; the patent's acid is about 20 wt% after dilution, which the dilution tank reproduces (19.75 wt%).
 Assumptions: scrap is pure iron; its carbon, alloying elements, oxide and the insoluble residue are
 not modelled (ASSUMED, I-02). Feed temperatures and pressures ASSUMED (ambient, as delivered).
-Process water is pure water (ASSUMED). The scrap is fed slightly below stoichiometric so that a
-trace of free acid, not of iron, remains (S20 holds 3e-9 HCl).
+Process water is pure water (ASSUMED). The scrap feed is set a hair below the stoichiometric
+ratio to the acid, so that all iron fed dissolves and a trace of free acid remains (S20 holds
+3e-9 HCl). This is a modelling choice that deviates from the source: US 5,547,637 A keeps iron in
+stoichiometric excess at all times, so that no hydrochloric acid remains in the liquor (its
+Example 1 charges turnings greatly in excess beforehand). In the model the excess iron is the bed
+held in R-101, an inventory that is not fed beyond what dissolves; the steady-state feed equals
+the iron consumed (ASSUMED, A-21). The effect on the balance is negligible.
 
 ## D-004 Digestion (2026-12-17)
-Decision: R-101 at 40 C and atmospheric pressure (US 5,547,637 A); all iron dissolves; the
-hydrogen leaves saturated with water at 40 C (water share of the liquor 0.478 %, IAPWS-95 vapour
-pressure from `chemicals`), with no HCl. The reaction heat is removed with cooling water.
-Reason: the patent's digestion conditions; complete conversion because the acid is in slight
-excess.
-Assumptions: complete conversion ASSUMED; HCl vapour in the off-gas left out (ASSUMED, small at
-20 wt% and 40 C; I-06); the vent is not scrubbed in the model.
+Decision: R-101 at 40 C and atmospheric pressure; all iron fed dissolves; the hydrogen leaves
+saturated with water at 40 C (water share of the liquor 0.478 %, IAPWS-95 vapour pressure from
+`chemicals`), with no HCl. The reaction heat is removed with cooling water.
+Reason: US 5,547,637 A digests at atmospheric pressure and gives the acid's temperature as a range,
+20-50 C, preferably 35-45 C; 40 C is a point chosen in the preferred range (ASSUMED, A-22), not a
+value of the patent (its Example 1 states no digestion temperature). The patent gets complete
+conversion of the acid by keeping iron in excess; the model instead dissolves all the iron fed and
+leaves a trace of acid (D-003, a deviation for the steady-state balance, A-21).
+Assumptions: complete conversion of the iron fed ASSUMED (A-07); HCl vapour in the off-gas left out
+(ASSUMED, A-08: the gas leaves over the exhausted liquor, but neither its HCl nor the breathing of
+the acid dilution tank T-101 is estimated; declared as the LCA exclusion `hcl-vapour`, I-06); the
+vent is not scrubbed in the model.
 
 ## D-005 Chlorination (2026-12-17)
 Decision: C-201 absorbs the chlorine completely and converts 99.5 % of the FeCl2 (0.157 wt% FeCl2
@@ -74,10 +84,13 @@ Decision: 85.7 % of the flashed solution returns to the column (S-301), the liqu
 water evaporated is what the chlorination heat boils off, calculated by `scripts/balance.py`; it is
 condensed (E-301) and returned to the acid dilution, so the plant has no liquid effluent in
 normal operation. Two tear streams (S18, S22) close the loops (Wegstein).
-Reason: the patent's scheme uses the reaction heat for concentration. Check against the example:
-0.331 kg of water evaporated per kg FeCl3 here against 0.356 in Example 1 (-7 %), and a column
-outlet of 85.7 C against 82 C in the patent (+3.7 K), both within what the simplified enthalpy
-basis of D-007 can resolve.
+Reason: the patent's scheme uses the reaction heat for concentration. Check against the example,
+like with like: Example 1 feeds 680 kg/h of water with its acid and its product holds 545 kg/h, so
+135 kg/h of water leaves per 379 kg/h FeCl3 (0.356 kg/kg; the patent states no evaporation figure,
+this is a difference of its flows), and that removal includes the water carried off with the
+digester's hydrogen. Here the flash and the digester vent remove (827.8 + 21.9)/2500 = 0.340 kg per
+kg FeCl3 (-4.6 %; the flash alone 0.331). The column outlet is 85.7 C against 82 C in the patent
+(+3.7 K). Both are within what the simplified enthalpy basis of D-007 can resolve.
 Assumptions: condensate subcooled 15 K to 45 C (ASSUMED); product cooled to 40 C for storage
 (ASSUMED).
 
@@ -120,7 +133,10 @@ lci/mappings.yaml gets an open target: this dataset with `content: {component: F
 0.4}` (ADR 0043/0052), so a consumer counting FeCl3 without water takes 2.5 kg of solution per kg.
 It replaces the Tier-0 estimate `ferric-chloride-scrap-iron-chlorine`, which stays published (ADR
 0063). The default (licensed) build keeps the ecoinvent market. The vents list Fe, FeCl2 and FeCl3
-at 0 kg; they are declared zeros in lci/mappings.yaml `pass_through`.
+at 0 kg; they are declared zeros in lci/mappings.yaml `pass_through`. The vents' water, oxygen,
+chlorine and HCl also pass through there, each entry naming this plant's own case: the digester's
+water vapour, the chlorine's oxygen, the chlorine absorbed in C-201 (0 kg) and the HCl vapour that
+is not modelled (0 kg only for that reason, declared as the exclusion `hcl-vapour`, I-06).
 A market `markets/ferric-chloride.yaml` (share 1, ASSUMED) makes ferric-chloride-1 the automatic
 Atlas producer of `ferric-chloride`. Because its product is the 40 % solution while the consumers
 count FeCl3 without water, an automatic link would be kg for kg and understate the FeCl3 2.5-fold.
@@ -133,7 +149,14 @@ content through the open target, and keeps the background market in the default 
 counts its catalyst at 0 per year (an exclusion), so it needs no link. Both LCI builds (`--strict`
 and `--background open`) pass with these links, and the linked amounts are 2.5 times the FeCl3
 counted (checked in the build). Any future consumer of `ferric-chloride` that counts FeCl3 must
-pin with `content` or set `atlas: false` (open item I-07).
+pin with `content` or set `atlas: false`; tests/test_lci_dataset_link_content.py fails for a
+consumer in a `process.yaml` that does neither (open item I-07).
+The product and the market carry the registry grade `ferric-chloride/solution-40` (counted by mass
+of the solution), so the exported market and activity name the 40 wt% solution; the substance
+`ferric-chloride` keeps the anhydrous FeCl3 basis. The grade alone does not protect a consumer: an
+input that names only the substance takes the market of the first candidate's grade
+(docs/markets.md, Chaining Atlas processes, step 2), so it would still be linked kg for kg; only an
+input that names another grade is refused. Hence the per-consumer `content` pins stay.
 Assumptions: market share 1 ASSUMED (no route statistics read; I-03); 25 a service life
 ASSUMED; no construction inventory.
 
@@ -147,8 +170,8 @@ ASSUMED; no construction inventory.
 | A-04 | scrap is pure iron, no residue | D-003 |
 | A-05 | feed temperatures and pressures (ambient, as delivered) | D-003 |
 | A-06 | process water is pure water | D-003 |
-| A-07 | complete iron conversion | D-004 |
-| A-08 | no HCl in the digester off-gas | D-004 |
+| A-07 | complete conversion of the iron fed | D-004 |
+| A-08 | no HCl in the digester off-gas (not estimated; LCA exclusion `hcl-vapour`, I-06) | D-004 |
 | A-09 | 99.5 % FeCl2 conversion | D-005 |
 | A-10 | no water in the oxygen vent | D-005 |
 | A-11 | heats of reaction at infinite dilution, no heats of dilution or mixing | D-007 |
@@ -161,6 +184,8 @@ ASSUMED; no construction inventory.
 | A-18 | vacuum pump 7.5 kW (instead of the patent's ejector) | D-008 |
 | A-19 | market share 1 for this route | D-010 |
 | A-20 | 25 a service life | D-010 |
+| A-21 | scrap fed a hair below stoichiometric, the iron excess held as a bed in R-101 (a deviation from the patent's iron excess) | D-003 |
+| A-22 | digestion at 40 C, a point chosen in the patent's preferred 35-45 C | D-004 |
 
 Calculated, not assumed: every stream flow and composition (core `propagate` with two design
 specifications and two tears), the water evaporated, the column outlet temperature and the four
@@ -181,7 +206,18 @@ throughout (A-17, A-18).
 - I-04 Heat integration: the product (E-302) could heat the liquor (E-201).
 - I-05 Materials of construction (rubber- or plastic-lined steel, titanium for wet chlorine).
 - I-06 HCl vapour over the acid and digester, the chlorine vent scrubber and the water in the
-  vents.
-- I-07 The registry slug `ferric-chloride` is counted as FeCl3 by its consumers and as 40 wt%
-  solution by this producer and its market; a grade (e.g. `ferric-chloride/solution-40`) or a
-  content factor on automatic links would remove the need for per-consumer overrides.
+  vents. The vent's HCl is 0 kg in the inventory only because it is not modelled (A-08); it is
+  declared as the exclusion `hcl-vapour`, and lci/mappings.yaml `pass_through` HCl says so for
+  this plant. An ASSUMED estimate (HCl partial pressure over the acid and the liquor at 40 C,
+  carried by the hydrogen, after the water scrubber practice uses) from an open vapour-liquid
+  equilibrium source would replace the exclusion with an elementary emission.
+- I-07 Consumers count `ferric-chloride` as FeCl3 without water; this producer and its market
+  deliver the grade `ferric-chloride/solution-40`. The grade names the product correctly but does
+  not stop an automatic kg-for-kg link from a consumer that names only the substance (it takes the
+  first candidate's grade, docs/markets.md step 2). Removing the per-consumer overrides needs one
+  of: (a) a grade named by every consumer that counts FeCl3 (an anhydrous or "as FeCl3 contained"
+  grade, like `ammonium-nitrate/solution`), so the solution-40 producer is refused and they stay
+  on the background, which is still an edit per consumer; or (b) a pipeline change that carries a
+  content factor on automatic prefer_atlas links (the generalisation ADR 0043 leaves open), which
+  changes the LCI pipeline and so needs an ADR. Until then the guard test of D-010 catches an
+  unpinned consumer.

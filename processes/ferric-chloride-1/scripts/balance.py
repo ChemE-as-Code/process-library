@@ -185,12 +185,13 @@ def main():
     # ---- report -------------------------------------------------------------------------------
     print("Mass balance (closed form), kg/h")
     rows = {
+        # stream ids as in process/flowsheet.yaml
         "S1 iron (scrap as Fe)": m_fe, "S2 hydrochloric acid 33 wt%": acid, "S3 process water": pw,
-        "S17 condensate recycled": cond, "S5 dilute acid": sum(dil_acid.values()),
+        "S22 condensate to the acid dilution": cond, "S4/S5 dilute acid": sum(dil_acid.values()),
         "S7 digester vent (H2 + water)": n_h2 * MW["H2"] + m_vent_w, "S8 FeCl2 liquor": m_liquor,
-        "S10 chlorine (99.19 wt% Cl2)": chlorine, "S11 column vent (O2)": m_o2,
-        "S13 flash vapour": m_evap, "S14 flash liquor": flash_liq, "S16 recycle": recycle,
-        "S19 product": PRODUCT,
+        "S11 chlorine (99.19 wt% Cl2)": chlorine, "S13 column vent (O2)": m_o2,
+        "S15 flash vapour": m_evap, "S16 flash liquor": flash_liq, "S18 recycle": recycle,
+        "S20 product to storage": PRODUCT,
     }
     for k, v in rows.items():
         print(f"  {k:36s} {v:12.3f}")
@@ -215,9 +216,13 @@ def main():
         print(f"  {k} {v:.3f}")
     print("Per kg of product: steam %.5f kWh, cooling water %.5f kWh, electricity %.5f kWh"
           % (q2 / PRODUCT, (q1 + q3 + q4) / PRODUCT, sum(powers.values()) / PRODUCT))
-    # the sourced example scaled: US 5,547,637 A Ex. 1 evaporates 680 - 545 = 135 kg/h of water
-    # for 379 kg/h FeCl3
-    print(f"  check: evaporated per kg FeCl3 {m_evap / m_fecl3:.4f} (the example's water balance: {135 / 379:.4f})")
+    # the sourced example scaled: US 5,547,637 A Ex. 1 feeds 680 kg/h of water with the acid and
+    # its product holds 545 kg/h, so 135 kg/h of water leaves between the digester feed and the
+    # product per 379 kg/h FeCl3 (the patent states no evaporation figure; this is a difference of
+    # its flows). That removal includes the water carried off with the digester's hydrogen, so the
+    # like-for-like figure here is the flash plus the vent water (S15 + the water of S7).
+    print(f"  check: water removed (flash + digester vent) per kg FeCl3 {(m_evap + m_vent_w) / m_fecl3:.4f}"
+          f" (the example's water balance: {135 / 379:.4f}); the flash alone {m_evap / m_fecl3:.4f}")
 
     design = {
         "Q1": {"duty": round(q1, 3)},

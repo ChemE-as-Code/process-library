@@ -2339,11 +2339,18 @@ chemicals:
     inchikey: RBTARNINKXHZNM-UHFFFAOYSA-K
     pubchem_cid: 24380
     synonyms: [ferric chloride, FeCl3]
-    note: "Sold as a 40 wt-% solution in water: ferric-chloride-1 makes it from steel scrap, hydrochloric acid and chlorine, counted by mass of the solution (0.40 kg FeCl3 per kg). The phosphorus precipitant of utility-wwtp and the direct-chlorination catalyst of vcm-1, which count it without water. No ChEBI cross-reference checked."
+    note: "Counted as FeCl3 without water: the phosphorus precipitant of utility-wwtp, the effluent precipitant of cocarboxylase-1 and cyanocobalamin-1 and the direct-chlorination catalyst of vcm-1. Sold as a 40 wt-% solution in water, the grade solution-40 (ferric-chloride-1's product); a consumer that counts FeCl3 and is linked to that grade needs a `content` (ADR 0043). No ChEBI cross-reference checked."
     properties:
       molar_mass: {value: 162.195, unit: g/mol, source: "IUPAC 2021 abridged standard atomic weights, applied to the formula"}
       elemental_composition: {value: {Fe: 0.3443, Cl: 0.6557}, unit: kg/kg, source: derived from the formula and the IUPAC 2021 atomic weights}
       carbon_content: {value: 0, unit: kg/kg, source: derived from the formula (no carbon)}
+    grades:
+      - slug: solution-40
+        name: Iron(III) chloride solution, about 40 wt% FeCl3, by mass of solution
+        phase: solution
+        concentration: {value: 40, unit: wt%, bound: nominal}
+        source: "US 4,066,748 A (UCB): at least about 40 % FeCl3 for water treatment; US 5,422,091 A (Atochem): about 41 %; the Shuaiba plant sells FeCl3 as a 40 % solution (Chemical Engineering, February 2022)"
+        note: "Iron(III) chloride in water counted by the mass of the solution (0.40 kg FeCl3 per kg; ferric-chloride-1's product also carries about 0.16 wt% FeCl2). A consumer that counts FeCl3 without water links it with `content: {component: FeCl3, fraction: 0.4}`; an input that names only the substance is otherwise linked to this grade's market kg for kg (docs/markets.md), so the library's consumers are pinned (#1762)."
 
   - slug: ferroalloys
     name: Ferroalloys

@@ -12,8 +12,8 @@ summary: >-
   preliminary LCI.
 description: |
   Steel turnings are dissolved in hydrochloric acid of about 20 wt% (hydrogen-chloride-1's 33 wt%
-  acid diluted with process water and the plant's own condensate) at 40 C and atmospheric
-  pressure, over an excess bed of scrap, giving a liquor of about 30 wt% iron(II) chloride and
+  acid diluted with process water and the plant's own condensate) at 40 C (chosen in the
+  patent's preferred 35-45 C) and atmospheric pressure, over a bed of scrap, giving a liquor of about 30 wt% iron(II) chloride and
   hydrogen, which is vented. The liquor is heated to 70 C and fed with 6 times its mass of
   recycled product to the top of an adiabatic packed column at 1.1 bar(a), where chlorine from
   chlor-alkali-1 rises against it and is absorbed, oxidising the iron(II) to iron(III). The liquor
@@ -30,8 +30,8 @@ description: |
   three specified separators, two recycles, two design specifications); the duties come from
   scripts/balance.py, on heats of reaction at infinite dilution from the ions' enthalpies of
   formation and an additive heat-capacity rule (no property package covers these electrolytes).
-  That energy balance reproduces the sourced example to within 7 % (water evaporated per kg FeCl3)
-  and 4 K (column outlet). The scrap is counted as iron: its other elements and the filtered
+  That energy balance reproduces the sourced example to within 5 % (water removed by the flash
+  and the digester vent per kg FeCl3) and 4 K (column outlet). The scrap is counted as iron: its other elements and the filtered
   residue are not modelled.
 
   Not covered: chlorination of iron(II) chloride from spent steel pickling liquor (the most common
@@ -66,8 +66,10 @@ validation:
     the ions' standard enthalpies of formation; heats of dilution and mixing are left out and the
     liquids' heat capacities follow an additive rule (ASSUMED): the steam (100 %) and the cooling
     duties rest on these assumptions, the electricity on ASSUMED pump heads, efficiencies and a
-    7.5 kW vacuum pump. Check against the source: 0.331 kg water flashed per kg FeCl3 against the
-    0.356 kg of US 5,547,637 A Example 1's water balance (-7 %), column outlet 85.7 C against 82 C.
+    7.5 kW vacuum pump. Check against the source: 0.340 kg water removed (flash and digester vent) per kg FeCl3 against
+    the 0.356 kg of US 5,547,637 A Example 1's water balance (-4.6 %; the flash alone 0.331),
+    column outlet 85.7 C against 82 C. The digestion's 40 C is chosen in the patent's range, and
+    the model leaves a trace of acid where the patent keeps iron in excess (DESIGN.md A-21, A-22).
     Capacity, temperatures of storage and condensate, the residual FeCl2 and all pump data are
     ASSUMED. Preliminary gate-to-gate LCI, the acid linked to hydrogen-chloride-1, the chlorine to
     chlor-alkali-1, the scrap cut-off. Built from open sources only; not reviewed.
@@ -78,7 +80,7 @@ chemistry:
     - {chemical: chlorine, role: feedstock, inventory_key: "feed:CL2", note: "Chlorine gas (chlor-alkali-1, 99.19 wt% Cl2), 0.088 kg/kg"}
     - {chemical: water, role: feedstock, inventory_key: "feed:PW", note: "Process water for the acid dilution, 0.235 kg/kg; the flash condensate (0.132 kg/kg) is recycled inside the plant"}
   outputs:
-    - {chemical: ferric-chloride, role: main-product, inventory_key: "product:FECL3", note: "Iron(III) chloride solution, 40.0 wt% FeCl3 (about 0.16 wt% FeCl2) in water, 313 K, counted by mass of the solution (0.40 kg FeCl3 per kg)"}
+    - {chemical: ferric-chloride/solution-40, role: main-product, inventory_key: "product:FECL3", note: "Iron(III) chloride solution, 40.0 wt% FeCl3 (about 0.16 wt% FeCl2) in water, 313 K, counted by mass of the solution (0.40 kg FeCl3 per kg)"}
     - {chemical: hydrogen, role: emission, inventory_key: "emission:H2", note: "Hydrogen of the digestion, 5.0 g/kg, vented to air after dilution (D-009)"}
   utilities:
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0025 kWh/kg: four pumps and the vacuum pump (ASSUMED, D-008)"}

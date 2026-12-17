@@ -264,7 +264,7 @@ specs:
     vary: {stream: S2, initial: 3422.85, with: {S1: 0.25274082, S11: 0.16094247}}
     target: {stream: S20, quantity: flow, value: 6250, unit: kg/h}
     provenance: assumed
-    source: "D-002: 50 kt/a of 40 wt% solution in 8000 h; the scrap (Fe for the acid's HCl, slightly short of stoichiometric so that a trace of free acid, not of iron, is left) and the chlorine (for 99.5 % of the FeCl2, D-005) follow the acid at fixed ratios"
+    source: "D-002: 50 kt/a of 40 wt% solution in 8000 h; the scrap (Fe for the acid's HCl, a hair short of stoichiometric so that all iron fed dissolves and a trace of free acid is left: a modelling choice that deviates from US 5,547,637 A, which keeps iron in excess so that no acid remains; the excess iron is the bed held in R-101, not fed, D-003, A-21) and the chlorine (for 99.5 % of the FeCl2, D-005) follow the acid at fixed ratios"
   - id: strength
     vary: {stream: S3, initial: 1468.8}
     target: {stream: S20, component: FeCl3, quantity: fraction, basis: mass, value: 0.40}
@@ -283,7 +283,7 @@ streams:
         pressure: {value: 101.325, provenance: assumed, source: "D-003: charged at ambient"}
         temperature: {value: 298.15, provenance: assumed, source: "D-003: ambient"}
         composition: {basis: mass_fraction, values: {Fe: 1.0}, provenance: assumed, source: "D-003: the scrap counted as iron; its carbon, alloying elements and oxide are not modelled"}
-        flow: {value: 865.094, provenance: calculated, source: 'cheme process propagate: spec rate (0.252741 x S2)', fingerprint: e061cb3e2f4bf6f4}
+        flow: {value: 865.094, provenance: calculated, source: 'cheme process propagate: spec rate (0.252741 x S2)', fingerprint: 5fa13f6173948eb5}
   - id: S2
     title: Hydrochloric acid 33 wt%
     from: HCLA.out
@@ -294,7 +294,7 @@ streams:
         pressure: {value: 250, provenance: assumed, source: "D-003: as hydrogen-chloride-1 delivers its acid"}
         temperature: {value: 298.15, provenance: assumed, source: "D-003: from storage at ambient"}
         composition: {basis: mass_fraction, values: {HCl: 0.33, H2O: 0.67}, provenance: given, source: "hydrogen-chloride-1's product (33 wt% HCl), D-003"}
-        flow: {value: 3422.85, provenance: calculated, source: 'cheme process propagate: spec rate (S20 flow kg/h 6250)', fingerprint: e061cb3e2f4bf6f4}
+        flow: {value: 3422.85, provenance: calculated, source: 'cheme process propagate: spec rate (S20 flow kg/h 6250)', fingerprint: 5fa13f6173948eb5}
   - id: S3
     title: Process water for the acid dilution
     from: PW.out
@@ -305,7 +305,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-003: site process water"}
         temperature: {value: 298.15, provenance: assumed, source: "D-003: ambient"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-003"}
-        flow: {value: 1468.81, provenance: calculated, source: 'cheme process propagate: spec strength (S20 FeCl3 mass fraction 0.4)', fingerprint: e061cb3e2f4bf6f4}
+        flow: {value: 1468.81, provenance: calculated, source: 'cheme process propagate: spec strength (S20 FeCl3 mass fraction 0.4)', fingerprint: 5fa13f6173948eb5}
   - id: S11
     title: Chlorine gas
     from: CL2.out
@@ -316,7 +316,7 @@ streams:
         pressure: {value: 130, provenance: assumed, source: "D-003: chlor-alkali-1's 400 kPa(a) chlorine let down to the column bottom (110 kPa(a), US 5,547,637 A Example 1)"}
         temperature: {value: 298.15, provenance: assumed, source: "D-003: ambient"}
         composition: {basis: mass_fraction, values: {Cl2: 0.991881465, O2: 0.008118535}, provenance: given, source: "chlor-alkali-1's product:CL2 (D-003)"}
-        flow: {value: 550.882, provenance: calculated, source: 'cheme process propagate: spec rate (0.160942 x S2)', fingerprint: e061cb3e2f4bf6f4}
+        flow: {value: 550.882, provenance: calculated, source: 'cheme process propagate: spec rate (0.160942 x S2)', fingerprint: 5fa13f6173948eb5}
   # ---- DIG
   - id: S4
     title: Dilute acid (about 20 wt% HCl)
@@ -346,7 +346,7 @@ streams:
     state:
       design:
         pressure: {value: 101.325, provenance: given, source: "US 5,547,637 A: digestion at atmospheric pressure (D-004)"}
-        temperature: {value: 313.15, provenance: given, source: "US 5,547,637 A: 35-45 C preferred; 40 C chosen (D-004)"}
+        temperature: {value: 313.15, provenance: assumed, source: "ASSUMED: chosen within US 5,547,637 A's preferred 35-45 C (range 20-50 C) for the acid fed; the patent's Example 1 states no digestion temperature (D-004, A-22)"}
         flow: {value: 6584.53, provenance: calculated, source: 'cheme process propagate: reactor R101 from S1 S5', fingerprint: 45fbe7ad7ee9b0bf}
         composition: {basis: mole_fraction, values: {Fe: 0.0, HCl: 1.76535e-10, H2O: 0.891582, FeCl2: 0.054209, FeCl3: 0.0, Cl2: 0.0, O2: 0.0, H2: 0.054209}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S1 S5', fingerprint: f8c14b813f4543a6}
   - id: S7
@@ -469,8 +469,8 @@ streams:
       design:
         pressure: {value: 420, provenance: assumed, source: "D-008"}
         temperature: {value: 343.15, provenance: assumed, source: "D-006: returned unheated, within the 55-80 C of US 5,547,637 A"}
-        flow: {value: 37456.3, provenance: calculated, source: 'cheme process propagate: recycle S301 from S17 (tear, broyden)', fingerprint: 25064dea8f4111a6}
-        composition: {basis: mole_fraction, values: {FeCl3: 0.0690862, FeCl2: 0.000347163, H2O: 0.930567, HCl: 2.77963e-09, Cl2: 0.0, O2: 0.0, H2: 0.0, Fe: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle S301 from S17 (tear, broyden)', fingerprint: 25064dea8f4111a6}
+        flow: {value: 37456.3, provenance: calculated, source: 'cheme process propagate: recycle S301 from S17 (tear, broyden)', fingerprint: d08415bd161e81af}
+        composition: {basis: mole_fraction, values: {FeCl3: 0.0690862, FeCl2: 0.000347163, H2O: 0.930567, HCl: 2.77963e-09, Cl2: 0.0, O2: 0.0, H2: 0.0, Fe: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle S301 from S17 (tear, broyden)', fingerprint: d08415bd161e81af}
   - id: S19
     title: Product to the cooler
     from: S301.prod
@@ -513,8 +513,8 @@ streams:
       design:
         pressure: {value: 220, provenance: assumed, source: "D-008: P-302 discharge"}
         temperature: {value: 318.15, provenance: assumed, source: "D-006"}
-        flow: {value: 827.782, provenance: calculated, source: 'cheme process propagate: recycle P302 from S21 (tear, broyden)', fingerprint: 25064dea8f4111a6}
-        composition: {basis: mole_fraction, values: {H2O: 1.0, HCl: 0.0, FeCl2: 0.0, FeCl3: 0.0, Cl2: 0.0, O2: 0.0, H2: 0.0, Fe: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle P302 from S21 (tear, broyden)', fingerprint: 25064dea8f4111a6}
+        flow: {value: 827.782, provenance: calculated, source: 'cheme process propagate: recycle P302 from S21 (tear, broyden)', fingerprint: d08415bd161e81af}
+        composition: {basis: mole_fraction, values: {H2O: 1.0, HCl: 0.0, FeCl2: 0.0, FeCl3: 0.0, Cl2: 0.0, O2: 0.0, H2: 0.0, Fe: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle P302 from S21 (tear, broyden)', fingerprint: d08415bd161e81af}
   # ---- energy
   - id: Q1
     title: Digester heat to cooling water

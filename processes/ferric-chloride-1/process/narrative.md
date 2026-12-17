@@ -40,8 +40,10 @@ stirred digester near 40 C at atmospheric pressure; the iron dissolves completel
 hydrogen formed leaves saturated with water. The reaction heat is removed with cooling water
 (Q1). P-201 sends the liquor to C-201.
 
-**Assumptions and open points.** Complete iron conversion, no HCl or impurities in the off-gas,
-no undissolved residue (D-004, I-02, I-06).
+**Assumptions and open points.** Complete conversion of the iron fed, no HCl or impurities in
+the off-gas, no undissolved residue (D-004, I-02, I-06). The 40 C is chosen in the patent's
+preferred 35-45 C (A-22); the model leaves a trace of acid where the patent keeps iron in excess
+so that none remains (D-003, A-21).
 
 ## CHL Chlorination, flash and product
 
