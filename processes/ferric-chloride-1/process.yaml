@@ -1,0 +1,114 @@
+# Process Atlas manifest of ferric-chloride-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: ferric-chloride-1
+title: Iron(III) chloride 40 wt% solution from steel scrap, hydrochloric acid and chlorine (50 kt/a, concept)
+summary: >-
+  Steel scrap is digested in dilute hydrochloric acid to an iron(II) chloride liquor, which a
+  packed column chlorinates against a large recycle of product; the chlorination heat boils water
+  off in a vacuum flash, so a 20 % acid gives the 40 wt% product without an evaporator. 50 kt/a of
+  solution. Concept from open patents; material balance by core, energies by a balance script;
+  preliminary LCI.
+description: |
+  Steel turnings are dissolved in hydrochloric acid of about 20 wt% (hydrogen-chloride-1's 33 wt%
+  acid diluted with process water and the plant's own condensate) at 40 C and atmospheric
+  pressure, over an excess bed of scrap, giving a liquor of about 30 wt% iron(II) chloride and
+  hydrogen, which is vented. The liquor is heated to 70 C and fed with 6 times its mass of
+  recycled product to the top of an adiabatic packed column at 1.1 bar(a), where chlorine from
+  chlor-alkali-1 rises against it and is absorbed, oxidising the iron(II) to iron(III). The liquor
+  leaves the column at about 86 C and is flashed to 0.2 bar(a): the heat of the chlorination boils
+  off 0.13 kg of water per kg of product, and the 40 wt% solution leaves at 70 C, cooled to 40 C
+  for storage. This is the route and the operating window of US 5,547,637 A and US 5,422,091 A
+  (Atochem), whose Example 1 the design follows; the same three feeds are used by a 20 kt/a
+  (FeCl3) plant commissioned in Kuwait in 2021.
+
+  Per kg of product: 0.138 kg of scrap (as iron), 0.548 kg of 33 wt% acid, 0.088 kg of chlorine
+  and 0.235 kg of process water; 5.0 g of hydrogen to air; 0.027 kWh of LP steam, 0.161 kWh to
+  cooling water and 0.0025 kWh of electricity. The product holds 40.0 wt% FeCl3 and about
+  0.16 wt% FeCl2. The flows are calculated by cheme process propagate (two conversion reactors,
+  three specified separators, two recycles, two design specifications); the duties come from
+  scripts/balance.py, on heats of reaction at infinite dilution from the ions' enthalpies of
+  formation and an additive heat-capacity rule (no property package covers these electrolytes).
+  That energy balance reproduces the sourced example to within 7 % (water evaporated per kg FeCl3)
+  and 4 K (column outlet). The scrap is counted as iron: its other elements and the filtered
+  residue are not modelled.
+
+  Not covered: chlorination of iron(II) chloride from spent steel pickling liquor (the most common
+  route in North America by the US EPA's profile, which needs an evaporator and depends on a steel
+  plant's waste), oxidation with oxygen instead of chlorine, and iron(III) chloride as a by-product
+  of the chloride TiO2 process.
+
+  Hazards: chlorine gas (toxic) is absorbed in a hot corrosive liquor; the digester releases
+  hydrogen (flammable) that must be diluted below its lower flammable limit; hydrochloric acid
+  and the product are corrosive and attack steel. No HAZOP at the concept stage.
+families: [inorganic-chemicals]
+keywords: [iron(III) chloride, ferric chloride, FeCl3, iron(II) chloride, ferrous chloride, steel scrap, hydrochloric acid, chlorine, chlorination, coagulant, water treatment, phosphate precipitation, vacuum flash, recycle]
+facets:
+  feedstock_basis: [recycled, mineral, electricity]
+  product_classes: [chemicals]
+  unit_operations: [reaction, absorption, evaporation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest; see validation.notes.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances (cheme validate, no errors):
+    every flow and composition calculated by cheme process propagate from the feeds, the
+    conversions of the two reactions (iron dissolved completely, chlorine absorbed completely,
+    99.5 % of the FeCl2 chlorinated), the specified splits of three separators and the recycle
+    split, with the product rate and its 40 wt% FeCl3 as design specifications and the product
+    recycle and the condensate as tears. The split shares that follow from energy or phase
+    balances (water with the hydrogen, water flashed) and every duty and power come from
+    scripts/balance.py (ADR 0027 output, checked in CI), which also solves the mass balance in
+    closed form and agrees with propagate. The heats of reaction are infinite-dilution values from
+    the ions' standard enthalpies of formation; heats of dilution and mixing are left out and the
+    liquids' heat capacities follow an additive rule (ASSUMED): the steam (100 %) and the cooling
+    duties rest on these assumptions, the electricity on ASSUMED pump heads, efficiencies and a
+    7.5 kW vacuum pump. Check against the source: 0.331 kg water flashed per kg FeCl3 against the
+    0.356 kg of US 5,547,637 A Example 1's water balance (-7 %), column outlet 85.7 C against 82 C.
+    Capacity, temperatures of storage and condensate, the residual FeCl2 and all pump data are
+    ASSUMED. Preliminary gate-to-gate LCI, the acid linked to hydrogen-chloride-1, the chlorine to
+    chlor-alkali-1, the scrap cut-off. Built from open sources only; not reviewed.
+chemistry:
+  inputs:
+    - {chemical: steel-scrap, role: feedstock, inventory_key: "feed:SCRAP", note: "Steel turnings counted as iron, 0.138 kg/kg; cut-off scrap (D-003, D-010)"}
+    - {chemical: hydrogen-chloride, role: feedstock, inventory_key: "feed:HCLA", note: "Hydrochloric acid 33 wt% (hydrogen-chloride-1), 0.548 kg/kg, counted by mass of the acid"}
+    - {chemical: chlorine, role: feedstock, inventory_key: "feed:CL2", note: "Chlorine gas (chlor-alkali-1, 99.19 wt% Cl2), 0.088 kg/kg"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:PW", note: "Process water for the acid dilution, 0.235 kg/kg; the flash condensate (0.132 kg/kg) is recycled inside the plant"}
+  outputs:
+    - {chemical: ferric-chloride, role: main-product, inventory_key: "product:FECL3", note: "Iron(III) chloride solution, 40.0 wt% FeCl3 (about 0.16 wt% FeCl2) in water, 313 K, counted by mass of the solution (0.40 kg FeCl3 per kg)"}
+    - {chemical: hydrogen, role: emission, inventory_key: "emission:H2", note: "Hydrogen of the digestion, 5.0 g/kg, vented to air after dilution (D-009)"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0025 kWh/kg: four pumps and the vacuum pump (ASSUMED, D-008)"}
+    # Steam without inventory_key: the inventory counts it as heat delivered (kWh), the registry
+    # slug by mass (kg); lca/mappings.yaml links feed:LPS to steam-heat.
+    - {chemical: steam, role: utility, note: "LP steam 450 kPa(a), 0.027 kWh/kg, the liquor heater E-201 (feed:LPS); heat delivered"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.161 kWh/kg removed, 25/35 C (ASSUMED): the digester, the flash condenser and the product cooler"}
+basis:
+  capacity: "50 kt/a of 40 wt% solution (6.25 t/h; 20 kt/a FeCl3), the size of the Shuaiba plant (Chemical Engineering, 2022); ASSUMED for this generic plant"
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+  - {title: "ChemE-as-Code/process-library#1762: [candidate] Iron(III) chloride (40 wt-% solution): source the production route and process boundary", url: "https://github.com/ChemE-as-Code/process-library/issues/1762"}
+  - {title: "Atochem (Clair, Gallet; 1996) US 5,547,637 A, Production of concentrated aqueous solutions of ferric chloride (iron digested in 15-25 % HCl at 35-45 C with iron in excess; FeCl2 liquor and 5-10 times recycled FeCl3 solution down an adiabatic packed column against chlorine; flash at 0.05-0.3 bar; Example 1: 170 kg/h HCl in 680 kg/h water, liquor at 70 C, 82.7 kg/h chlorine, column 1.1 bar(a) and 82 C, flash to 0.2 bar and 70 C, product 379 kg/h FeCl3 in 545 kg/h water)", url: "https://patents.google.com/patent/US5547637A/en"}
+  - {title: "Atochem (1995) US 5,422,091 A, Production of concentrated aqueous solutions of ferric chloride (parent of US 5,547,637 A; the conventional route of about 24 % acid to about 36 % FeCl2, chlorinated to about 41 % FeCl3)", url: "https://patents.google.com/patent/US5422091A/en"}
+  - {title: "UCB (Lietard, Matthijs; 1978) US 4,066,748 A, Continuous process for producing an aqueous solution of ferric chloride (the pickle-liquor route: evaporation to at least 34 % FeCl2, free acid neutralised on mill scale, two-stage chlorination to at least 40 % FeCl3 with below 0.1 % FeCl2 and HCl; not the base case)", url: "https://patents.google.com/patent/US4066748A/en"}
+  - {title: "US EPA (2022) Ferric Chloride Supply Chain - Full Profile, EPA 817-F-22-024 (uses; routes: spent pickle liquor most common in North America; producers rely on chlorine, hydrochloric acid and scrap steel; 322 million kg made in the US in 2019)", url: "https://www.epa.gov/system/files/documents/2023-03/Ferric%20Chloride%20Supply%20Chain%20Profile.pdf"}
+  - {title: "Chemical Engineering (February 2022) First ferric chloride plant based on proprietary technology built in Kuwait (Chemieanlagenbau Chemnitz; Shuaiba, commissioned end of 2021; 20,000 t/a FeCl3 as 40 % solution from iron scrap, hydrochloric acid and chlorine)", url: "https://www.chemengonline.com/first-ferric-chloride-plant-based-on-proprietary-technology-built-in-kuwait"}
+  - {title: "Parker, V. B., Khodakovskii, I. L. (1995) Thermodynamic properties of the aqueous ions (2+ and 3+) of iron and the key compounds of iron, J. Phys. Chem. Ref. Data 24, 1699-1745 (enthalpies of formation of Fe2+(ao) -90.0 and Fe3+(ao) -49.0 kJ/mol)", doi: 10.1063/1.555964}
+  - {title: "Cox, J. D., Wagman, D. D., Medvedev, V. A. (1989) CODATA Key Values for Thermodynamics, Hemisphere (enthalpy of formation of Cl-(ao), -167.080 kJ/mol)", url: "https://www.codata.info/resources/databases/key1.html"}
+  - {title: "PubChem CIDs 24380 (iron(III) chloride), 24458 (iron(II) chloride), 313 (hydrogen chloride), 24526 (chlorine), 23925 (iron) (identities)", url: "https://pubchem.ncbi.nlm.nih.gov/"}
+  - {title: "Caleb Bell and contributors: chemicals 1.5.2 and thermo 0.6.1, Python packages (MIT licence): water's saturation pressure and heat of vaporization (IAPWS-95), heat capacities of chlorine, oxygen and water vapour (scripts/balance.py)", url: "https://github.com/CalebBell/thermo"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/ferric-chloride-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

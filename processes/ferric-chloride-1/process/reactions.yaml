@@ -1,0 +1,30 @@
+# Reactions of ferric-chloride-1 (DESIGN.md D-004, D-005). Schema cheme/reactions/v1.
+# Two steps in aqueous solution, as US 5,547,637 A / US 5,422,091 A (Atochem) run them:
+# 1. digestion: steel scrap dissolves in dilute hydrochloric acid to iron(II) chloride and hydrogen;
+# 2. chlorination: the iron(II) chloride liquor absorbs chlorine and becomes iron(III) chloride.
+# The heats of reaction are those at infinite dilution, from the standard enthalpies of formation
+# of the aqueous ions at 298.15 K (Fe2+ -90.0, Fe3+ -49.0 kJ/mol: Parker and Khodakovskii 1995;
+# Cl- -167.080 kJ/mol: CODATA Key Values 1989; H+ 0 by convention), taken for the concentrated
+# liquors (ASSUMED, D-007). They are used by scripts/balance.py, not by core (no enthalpies of the
+# dissolved salts in the toolchain).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: DIG
+    title: Digestion of iron in hydrochloric acid
+    equation: Fe + 2 HCl -> FeCl2 + H2
+    stoichiometry: {Fe: -1.0, HCl: -2.0, FeCl2: 1.0, H2: 1.0}
+    phase: liquid
+    reversible: false
+    conversion: {key: Fe, value: 1.0, provenance: assumed, source: "D-004: the scrap fed is the scrap dissolved (the digester keeps an excess bed of turnings, which US 5,547,637 A requires so that no acid is left); the acid is fed in stoichiometric ratio, so the liquor carries only a trace of free HCl"}
+    heat_of_reaction: {value: -90000, provenance: assumed, source: "D-007: Fe(s) + 2 H+(aq) -> Fe2+(aq) + H2(g) at infinite dilution, 298.15 K: the enthalpy of formation of Fe2+(ao), -90.0 kJ/mol (Parker and Khodakovskii 1995, J. Phys. Chem. Ref. Data 24, 1699), ASSUMED for the concentrated liquor"}
+    sources: ["US 5,547,637 A and US 5,422,091 A (Atochem): iron (steel turnings) digested in 15-25 wt% hydrochloric acid at 20-50 C, preferably 35-45 C, at atmospheric pressure, with iron in excess"]
+  - id: CHL
+    title: Chlorination of iron(II) chloride
+    equation: 2 FeCl2 + Cl2 -> 2 FeCl3
+    stoichiometry: {FeCl2: -2.0, Cl2: -1.0, FeCl3: 2.0}
+    phase: liquid
+    reversible: false
+    conversion: {key: Cl2, value: 1.0, provenance: assumed, source: "D-005: all chlorine fed is absorbed in the packed column (US 5,547,637 A Example 1 feeds 82.7 kg/h of chlorine for 170 kg/h of HCl digested, the stoichiometric amount); the chlorine is dosed for 99.5 % of the FeCl2, leaving about 0.16 wt% FeCl2 in the product, inside the 0.1-1 wt% the same patent says specifications allow"}
+    heat_of_reaction: {value: -252160, provenance: assumed, source: "D-007: 2 Fe2+(aq) + Cl2(g) -> 2 Fe3+(aq) + 2 Cl-(aq) at infinite dilution, 298.15 K: 2 x (-49.0 - 167.080 + 90.0) kJ/mol from Fe3+(ao) and Fe2+(ao) (Parker and Khodakovskii 1995) and Cl-(ao) (CODATA Key Values, Cox, Wagman and Medvedev 1989), ASSUMED for the concentrated liquor"}
+    sources: ["US 5,547,637 A (Atochem, 1996): FeCl2 liquor and recycled FeCl3 solution down a packed column against chlorine, adiabatic, 1.1 bar(a), outlet 60-95 C", "US 4,066,748 A (UCB, 1978): chlorination of concentrated pickle liquor to at least 40 wt% FeCl3, practically quantitative"]

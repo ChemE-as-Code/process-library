@@ -1,0 +1,59 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Iron(III) chloride, 40 wt% in water, library issue ChemE-as-Code/process-library#1762. Values
+# marked ASSUMED are engineering choices of this concept study, not client or licensor data; every
+# decision is in DESIGN.md. Built from open sources only (patents, a trade-press plant report,
+# a US EPA supply-chain profile, a NIST reference-data paper, the chemicals and thermo packages).
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: Iron(III) chloride solution, 40 wt% FeCl3 in water, liquid, to storage
+  product: {value: 50000, unit: t/a, provenance: assumed}            # ASSUMED (D-002): of the solution, 20 kt/a FeCl3, the size of the Shuaiba plant (Chemical Engineering, February 2022)
+  product_kg_per_h: 6250              # = 50 000 t/a / 8000 h/a
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}     # ASSUMED (D-002)
+  turndown: {value: 50, unit: "%", provenance: assumed}               # ASSUMED, not checked
+feeds:
+  - name: Steel scrap
+    composition: "Clean steel turnings and stamping offcuts, counted as iron; carbon, alloying elements, oxide and oil are not modelled (D-003, ASSUMED)"
+    origin: "merchant scrap (cut-off: no burden of its earlier life, D-010)"
+    conditions: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: "0.138 kg Fe per kg of product, set by the stoichiometry (scripts/balance.py)"
+  - name: Hydrochloric acid
+    composition: "33 wt% HCl in water (hydrogen-chloride-1's product)"
+    origin: "hydrogen-chloride-1 of this library (D-003)"
+    conditions: {pressure: {value: 250, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: "0.548 kg per kg of product, two HCl per Fe dissolved"
+  - name: Chlorine
+    composition: "99.19 wt% Cl2 with 0.81 wt% O2 (chlor-alkali-1's product)"
+    origin: "chlor-alkali-1 of this library (D-003)"
+    conditions: {pressure: {value: 130, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: "0.088 kg per kg of product, for 99.5 % of the FeCl2 (D-005)"
+  - name: Process water
+    composition: "Site process water"
+    origin: "site utility"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: "0.235 kg per kg of product, the dilution of the acid to about 20 wt% HCl that the product strength asks for (design specification strength)"
+products:
+  - name: Iron(III) chloride solution
+    purity: "40.0 wt% FeCl3 (D-002); about 0.16 wt% FeCl2 (specifications allow 0.1-1 wt%, US 5,547,637 A) and a trace of free HCl; heavy metals of the scrap not modelled"
+    delivery: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}, battery_limit: "storage tank (outside the boundary)"}
+  - name: Digester off-gas
+    use: "hydrogen (about 31 kg/h) with water vapour, diluted with air below its lower flammable limit and vented after a water scrubber (scrubber and dilution air not modelled, D-009)"
+  - name: Chlorination vent
+    use: "the oxygen of the chlorine (about 4.5 kg/h) through a caustic vent scrubber, which catches chlorine at upsets (not modelled, D-005)"
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-008)}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 420.8, unit: K, provenance: assumed}, use: "the liquor heater E-201", note: ASSUMED level (D-008)}
+  - {name: Electric power, use: "pumps and the vacuum pump", note: ASSUMED electric drives (D-008)}
+site:
+  location: ASSUMED generic site with a chlorine and hydrochloric acid supply, not chosen
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "Route: steel scrap digested in dilute hydrochloric acid, the FeCl2 liquor chlorinated (D-001); the pickle-liquor route, the oxygen route and FeCl3 as a by-product of the TiO2 chloride process are not covered."
+  - "The scrap is iron; its other elements, its oxide layer and the insoluble residue filtered from the liquor are not modelled (D-003)."
+  - "Digestion complete on the iron fed, at 40 C and atmospheric pressure (US 5,547,637 A), the acid in stoichiometric ratio (D-004)."
+  - "Chlorine fully absorbed and dosed for 99.5 % of the FeCl2 (D-005)."
+  - "Chlorination column adiabatic at 110 kPa(a) with 85.7 % of the flash liquor recycled, liquor fed at 70 C, flash at 20 kPa(a) and 70 C, all as US 5,547,637 A Example 1; the flash's water follows from the chlorination heat (D-006)."
+  - "Heats of reaction at infinite dilution, heats of dilution and mixing left out, liquid heat capacities by an additive rule (D-007)."
+  - "The flash condensate is returned to the acid dilution, so the plant has no liquid effluent in normal operation (D-006)."
+  - "No heat integration: the liquor heater is on steam and the product cooler on cooling water (open item I-04)."

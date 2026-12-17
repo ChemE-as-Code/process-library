@@ -443,15 +443,21 @@ technosphere:
   ferric-chloride:
     activity: {name: "market for iron(III) chloride, without water, in 40% solution state", reference_product: "iron(III) chloride, without water, in 40% solution state", unit: kilogram, location: GLO}
     open:
-      activity: ferric-chloride-scrap-iron-chlorine
+      dataset: {path: processes/ferric-chloride-1/lca/dataset.yaml, product: "product:FECL3"}
+      content: {component: FeCl3, fraction: 0.4}
       source: >-
-        The open profile (ADR 0052): Tier-0 estimate of FeCl3 (without water) from scrap
-        iron (cut-off, burden-free) and the chlorine of chlor-alkali-1; lci/open/chemicals-
-        tier0.yaml (#1756).
+        The open profile (ADR 0052): ferric-chloride-1's solution (40 wt-% FeCl3 in water, steel
+        scrap digested in hydrochloric acid and chlorinated, GLO, per kg of solution), pinned as
+        hydrochloric-acid is, counted as FeCl3 without water, the entry's basis: 1 kg of FeCl3
+        takes 1/0.4 kg of the solution (`content`, ADR 0043, checked against the product's stated
+        composition, 0.39999985). The water of the solution is part of the product, so it is
+        counted once. Replaces the Tier-0 estimate ferric-chloride-scrap-iron-chlorine of
+        lci/open/chemicals-tier0.yaml, which stays published (ADR 0063) (#1762, #1756).
     source: >-
       Ferric chloride counted as FeCl3 without water, the background's basis (utility-wwtp
-      feed:ferric-chloride, the phosphorus precipitant, by its link.factor). No library process
-      makes it; an ecoinvent proxy until one does. The names are ecoinvent 3.10's and later (3.9
+      feed:ferric-chloride, the phosphorus precipitant, by its link.factor; vcm-1, cocarboxylase-1,
+      cyanocobalamin-1). ferric-chloride-1 makes it as a 40 wt-% solution (the open target above);
+      the default build keeps the ecoinvent market. The names are ecoinvent 3.10's and later (3.9
       wrote the reference product "iron (III) chloride, ..."), as the default background 3.11 uses.
   sodium-sulfite:
     activity: {name: "market for sodium sulfite", reference_product: "sodium sulfite", unit: kilogram, location: GLO}
@@ -6736,3 +6742,9 @@ pass_through:
     decision: "Declared zero (tris-hydrochloride-1: the ethanol it loses to air carries none, zero in the stream template; solid tris hydrochloride); not exported. A release is an emission with its flow, not free."
   HCL:
     decision: "Declared zero (tris-hydrochloride-1: the ethanol it loses to air carries none, zero in the stream template; the component id HCL, as HCl for chlor-alkali-1); not exported. A release is an emission with its flow, not free."
+  Fe:
+    decision: "Declared zero (ferric-chloride-1: the scrap iron dissolves completely in R-101, at 0 in the vents S7 and S13, whose templates list every component of the plant, D-004); not exported. A release is an emission with its flow, not free."
+  FeCl2:
+    decision: "Declared zero (ferric-chloride-1: iron(II) chloride, a dissolved salt, non-volatile, at 0 in the vents S7 and S13); not exported. A release is an emission with its flow, not free."
+  FeCl3:
+    decision: "Declared zero (ferric-chloride-1: iron(III) chloride, a dissolved salt, at 0 in the vents S7 and S13); not exported. A release is an emission with its flow, not free."
