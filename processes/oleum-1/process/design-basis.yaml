@@ -1,0 +1,50 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Oleum and liquid sulfur trioxide, library issue ChemE-as-Code/process-library#1686. Values
+# marked ASSUMED are engineering choices of this concept study, not client or licensor data; every
+# decision is in DESIGN.md. Built from open sources only (EU BREF LVIC-AAF 2007, patents, the NBS
+# thermochemical tables, a producer's technical bulletin, the chemicals package).
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: Oleum 32 wt% free SO3 and liquid SO3, to storage, from part of the SO3 of sulfuric-acid-1's contact gas
+  product: {value: 100000, unit: t/a, provenance: assumed}            # ASSUMED (D-002): oleum 32 wt%; no open plant capacity was read
+  product_kg_per_h: 12500             # = 100 000 t/a / 8000 h/a
+  co_product: "liquid SO3 20 000 t/a (2500 kg/h), ASSUMED (D-002)"
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}     # ASSUMED (D-002), as sulfuric-acid-1
+  turndown: {value: 50, unit: "%", provenance: assumed}               # ASSUMED, not checked
+feeds:
+  - name: SO3-rich contact gas
+    composition: "sulfuric-acid-1 stream S13 as stated there: 11.56 mol% SO3, 0.61 mol% SO2, 4.22 mol% O2, 0.98 mol% Ar, rest N2, dry"
+    origin: "sulfuric-acid-1 of this library, the gas from its first catalysis stage after the economiser, before the intermediate absorber (D-004); taken as stated, that plant not remodelled"
+    conditions: {pressure: {value: 128, unit: "kPa{a}", provenance: given}, temperature: {value: 453.15, unit: K, provenance: given}}
+    flow: "120 971 kg/h passes the oleum tower; 7031 kg/h of its SO3 (21.7 %) is absorbed, the rest returns to sulfuric-acid-1 (scripts/balance.py)"
+  - name: Sulfuric acid
+    composition: "98.5 wt% H2SO4, sulfuric-acid-1's product (its stream S27)"
+    origin: "sulfuric-acid-1 of this library (D-004, D-005)"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: given}, temperature: {value: 313.15, unit: K, provenance: given}}
+    flow: "7969 kg/h: the H2SO4 of the oleum product, with the SO3 its water binds (scripts/balance.py)"
+products:
+  - name: Oleum
+    purity: "32 wt% free SO3 (68 wt% H2SO4), the strength caprolactam-1 takes (its D-006), ASSUMED as the design specification (D-003)"
+    delivery: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}, battery_limit: "heated, dry storage tank (outside the boundary)"}
+  - name: Liquid sulfur trioxide
+    purity: "SO3 as distilled, unstabilised (no inhibitor added, D-008); traces of SO2 and acid mist not modelled"
+    delivery: {pressure: {value: 110, unit: "kPa{a}", provenance: assumed}, temperature: {value: 311.15, unit: K, provenance: assumed}, battery_limit: "storage tank held at 35 to 41 C (Veolia bulletin), outside the boundary"}
+  - name: Lean contact gas
+    use: "back to sulfuric-acid-1's intermediate absorber, cooled to 333 K and leaner in SO3 (D-004, D-011)"
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-010); the SO3 condenser rejects to it through a tempered coolant loop held above 17 C (D-008)"}
+  - {name: MP steam, pressure: {value: 900, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 448.5, unit: K, provenance: assumed}, use: "SO3 evaporator E-103", note: "ASSUMED level (D-008)"}
+  - {name: Electric power, use: oleum circulation pump P-101, note: "ASSUMED electric drive (D-007)"}
+site:
+  location: "ASSUMED: next to sulfuric-acid-1 (the contact gas and the trim acid come from it), site not chosen"
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "Route: an oleum tower upstream of sulfuric-acid-1's intermediate absorber, irrigated with circulating oleum, with an SO3 evaporator and condenser on part of the oleum (D-001)."
+  - "The contact gas is sulfuric-acid-1's stream S13, taken as stated; the cooler, SO3-leaner gas it gets back is not fed into that plant's model (D-004, D-011)."
+  - "Loop strength 32 wt% (the product's), oleum to the tower at 323.15 K, sump at 338.15 K, gas out at 333.15 K (D-006)."
+  - "Evaporator strips 32 to 20 wt% oleum at its boiling point at 115 kPa(a), MP steam (D-008)."
+  - "Heats of mixing of H2SO4 with SO3 and of the trim acid's water: zero (D-009, bounded at about 51 kW)."
+  - "The desorption enthalpy of SO3 from oleum, 54.3 kJ/mol, is constant over 20 to 32 wt% and 290 to 420 K (D-009)."
+  - "Not in the base case: electronic-grade (semiconductor) sulfuric acid, made by absorbing distilled SO3 in ultrapure water (D-012); the stabilisation of the liquid SO3 with an inhibitor, the storage and the loading (D-008)."

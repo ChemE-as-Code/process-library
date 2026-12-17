@@ -1,0 +1,431 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Oleum (32 wt% free SO3) and liquid SO3 from the SO3-rich contact gas of sulfuric-acid-1, in an
+# oleum tower upstream of that plant's intermediate absorber, with an SO3 distillation from part of
+# the tower's oleum (DESIGN.md D-001). Every stream value and duty is ASSUMED from
+# scripts/balance.py (mass, component, element and energy balances closed there; checked against
+# this file in CI, ADR 0027 of the library): no core model covers SO3 absorption into oleum or its
+# desorption, and no property package covers oleum (D-009).
+#
+# The feed S3 is sulfuric-acid-1's stream S13, taken as stated (D-004). For the inventory it is
+# split, as an accounting junction M001 only, into the SO3 this plant absorbs (S1, feed SO3A) and
+# the rest of the gas (S2, feed CGR), which returns, leaner in SO3, as S4 (product RGAS) to
+# sulfuric-acid-1's intermediate absorber; nothing is physically split (D-004, D-011).
+schema: cheme/process/v1
+kind: flowsheet
+title: Oleum 32 wt% and liquid SO3 from sulfuric-acid-1 contact gas (100 kt/a oleum, 20 kt/a SO3)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference: {state: ideal_gas, temperature: 298.15}
+cases:
+- {id: design, description: "Design case: 12.5 t/h of 32 wt% oleum and 2.5 t/h of liquid SO3 (100 and 20 kt/a in 8000 h) from 7.03 t/h of the SO3 in sulfuric-acid-1's contact gas S13 (D-002)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+- {id: SO3A, title: "Contact gas: the SO3 absorbed (accounting share of sulfuric-acid-1 S13)", category: raw_material, ports: [{id: out, direction: out}]}
+- {id: CGR, title: "Contact gas: the rest, passing through (accounting share of sulfuric-acid-1 S13)", category: raw_material, ports: [{id: out, direction: out}]}
+- {id: ACID, title: "Sulfuric acid 98.5 wt% (sulfuric-acid-1)", category: raw_material, ports: [{id: out, direction: out}]}
+- id: POWER
+  title: Electric power
+  category: utility
+  utility: {kind: electricity}
+  ports: [{id: p101, direction: out, kind: energy}]
+- id: MPS
+  title: MP steam 900 kPa(a)
+  category: utility
+  utility:
+    kind: steam
+    level: MP
+    pressure: {value: 900, provenance: assumed, source: "design basis, D-008"}
+    supply_temperature: {value: 448.5, provenance: assumed, source: "saturation at 900 kPa(a) (IAPWS-95, chemicals 1.5.2), D-008"}
+    min_approach: {value: 10, provenance: assumed, source: "D-008"}
+  ports: [{id: e103, direction: out, kind: energy}]
+products:
+- {id: OLEUM, title: "Oleum 32 wt% free SO3 to storage", category: product, ports: [{id: in, direction: in}]}
+- {id: SO3L, title: "Liquid sulfur trioxide to storage", category: product, ports: [{id: in, direction: in}]}
+- {id: RGAS, title: "Lean contact gas back to sulfuric-acid-1's intermediate absorber", category: by_product, ports: [{id: in, direction: in}]}
+- id: CW
+  title: Cooling water return
+  category: utility
+  utility:
+    kind: cooling_water
+    supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-010"}
+    return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-010"}
+    min_approach: {value: 5, provenance: assumed, source: "D-010"}
+  ports:
+  - {id: e101, direction: in, kind: energy}
+  - {id: e104, direction: in, kind: energy}
+  - {id: e105, direction: in, kind: energy}
+
+blocks:
+- id: ABS
+  title: Oleum absorption (oleum tower, pump tank, loop cooler, product draw)
+  class: Absorbing
+  ports:
+  - {id: so3, direction: in}
+  - {id: cgr, direction: in}
+  - {id: acid, direction: in}
+  - {id: lean, direction: in}
+  - {id: rgas, direction: out}
+  - {id: oleum, direction: out}
+  - {id: evf, direction: out}
+  - {id: pw, direction: in, kind: energy}
+  - {id: cw1, direction: out, kind: energy}
+  - {id: cw2, direction: out, kind: energy}
+- id: DIS
+  title: SO3 distillation (interchanger, evaporator, condenser)
+  class: SeparatingByThermalProcess
+  ports:
+  - {id: evf, direction: in}
+  - {id: lean, direction: out}
+  - {id: so3l, direction: out}
+  - {id: stm, direction: in, kind: energy}
+  - {id: cw, direction: out, kind: energy}
+
+steps:
+  # ---- ABS (D-004 to D-007)
+- id: M001
+  block: ABS
+  title: Contact gas junction (accounting only - the gas is one stream, S13 of sulfuric-acid-1)
+  class: Mixing
+  ports:
+  - {id: so3, direction: in, delegates: so3}
+  - {id: rest, direction: in, delegates: cgr}
+  - {id: out, direction: out}
+- id: C101
+  block: ABS
+  title: Oleum tower (SO3 absorbed into circulating 32 wt% oleum)
+  class: Absorbing
+  links: [{target: equipment, ref: C-101}]
+  ports:
+  - {id: gas, direction: in}
+  - {id: liq, direction: in}
+  - {id: top, direction: out, delegates: rgas}
+  - {id: bot, direction: out}
+- id: V101
+  block: ABS
+  title: Oleum pump tank (trim acid and lean oleum in; the acid's water binds free SO3)
+  class: ReactingChemicals
+  reactions: [HYD]
+  reactor: conversion
+  links: [{target: equipment, ref: V-101}]
+  ports:
+  - {id: sump, direction: in}
+  - {id: acid, direction: in, delegates: acid}
+  - {id: lean, direction: in, delegates: lean}
+  - {id: out, direction: out}
+- id: P101
+  block: ABS
+  title: Oleum circulation pump
+  class: Pumping
+  links: [{target: equipment, ref: P-101}]
+  ports:
+  - {id: in, direction: in}
+  - {id: out, direction: out}
+  - {id: power, direction: in, kind: energy, delegates: pw}
+- id: E101
+  block: ABS
+  title: Oleum cooler
+  class: Cooling
+  links: [{target: equipment, ref: E-101}]
+  ports:
+  - {id: in, direction: in}
+  - {id: out, direction: out}
+  - {id: cw, direction: out, kind: energy, delegates: cw1}
+- id: SP101
+  block: ABS
+  title: Oleum distribution (to the tower, to the SO3 distillation, to product)
+  class: SplittingMaterial
+  ports:
+  - {id: in, direction: in}
+  - {id: tower, direction: out}
+  - {id: evap, direction: out, delegates: evf}
+  - {id: prod, direction: out}
+- id: E104
+  block: ABS
+  title: Oleum product cooler
+  class: Cooling
+  links: [{target: equipment, ref: E-104}]
+  ports:
+  - {id: in, direction: in}
+  - {id: out, direction: out, delegates: oleum}
+  - {id: cw, direction: out, kind: energy, delegates: cw2}
+  # ---- DIS (D-008); E-102 is one exchanger, drawn as its two sides joined by Q3
+- id: E102A
+  block: DIS
+  title: Oleum interchanger, rich side (evaporator feed heated)
+  class: ExchangingThermalEnergy
+  links: [{target: equipment, ref: E-102}]
+  ports:
+  - {id: in, direction: in, delegates: evf}
+  - {id: out, direction: out}
+  - {id: heat, direction: in, kind: energy}
+- id: E103
+  block: DIS
+  title: SO3 evaporator (32 to 20 wt% oleum, MP steam)
+  class: Evaporating
+  links: [{target: equipment, ref: E-103}]
+  ports:
+  - {id: in, direction: in}
+  - {id: vap, direction: out}
+  - {id: liq, direction: out}
+  - {id: steam, direction: in, kind: energy, delegates: stm}
+- id: E102B
+  block: DIS
+  title: Oleum interchanger, lean side (lean oleum cooled)
+  class: ExchangingThermalEnergy
+  links: [{target: equipment, ref: E-102}]
+  ports:
+  - {id: in, direction: in}
+  - {id: out, direction: out, delegates: lean}
+  - {id: heat, direction: out, kind: energy}
+- id: E105
+  block: DIS
+  title: SO3 condenser (tempered coolant loop, to cooling water)
+  class: Cooling
+  links: [{target: equipment, ref: E-105}]
+  ports:
+  - {id: in, direction: in}
+  - {id: out, direction: out, delegates: so3l}
+  - {id: cw, direction: out, kind: energy, delegates: cw}
+
+streams:
+- id: S1
+  title: Contact gas, the SO3 this plant absorbs (accounting share of sulfuric-acid-1 S13)
+  from: SO3A.out
+  to: M001.so3
+  template: so3
+  state:
+    design:
+      pressure: {value: 128.0, provenance: assumed, source: "scripts/balance.py: the SO3 absorbed: SO3 of the 32 wt% oleum product, the liquid SO3 and the SO3 the trim acid's water binds (D-002, D-004)"}
+      temperature: {value: 453.15, provenance: assumed, source: "scripts/balance.py: the SO3 absorbed: SO3 of the 32 wt% oleum product, the liquid SO3 and the SO3 the trim acid's water binds (D-002, D-004)"}
+      flow: {value: 7031.23, basis: mass, provenance: assumed, source: "scripts/balance.py: the SO3 absorbed: SO3 of the 32 wt% oleum product, the liquid SO3 and the SO3 the trim acid's water binds (D-002, D-004)"}
+      composition: {basis: mole_fraction, values: {SO3: 1.0}, provenance: assumed, source: "scripts/balance.py: the SO3 absorbed: SO3 of the 32 wt% oleum product, the liquid SO3 and the SO3 the trim acid's water binds (D-002, D-004)"}
+- id: S2
+  title: Contact gas, the rest (accounting share of sulfuric-acid-1 S13)
+  from: CGR.out
+  to: M001.rest
+  template: contactgas
+  state:
+    design:
+      pressure: {value: 128.0, provenance: assumed, source: "scripts/balance.py: sulfuric-acid-1 S13 less the SO3 absorbed (D-004)"}
+      temperature: {value: 453.15, provenance: assumed, source: "scripts/balance.py: sulfuric-acid-1 S13 less the SO3 absorbed (D-004)"}
+      flow: {value: 113939.77, basis: mass, provenance: assumed, source: "scripts/balance.py: sulfuric-acid-1 S13 less the SO3 absorbed (D-004)"}
+      composition: {basis: mole_fraction, values: {N2: 0.847588, O2: 0.0432638, AR: 0.0100903, SO2: 0.00623862, SO3: 0.0928192}, provenance: assumed, source: "scripts/balance.py: sulfuric-acid-1 S13 less the SO3 absorbed (D-004)"}
+- id: S3
+  title: Contact gas to the oleum tower (sulfuric-acid-1 S13, as stated there)
+  from: M001.out
+  to: C101.gas
+  template: contactgas
+  state:
+    design:
+      pressure: {value: 128.0, provenance: assumed, source: "scripts/balance.py: sulfuric-acid-1 process/flowsheet.yaml stream S13, taken as stated (D-004)"}
+      temperature: {value: 453.15, provenance: assumed, source: "scripts/balance.py: sulfuric-acid-1 process/flowsheet.yaml stream S13, taken as stated (D-004)"}
+      flow: {value: 120971.0, basis: mass, provenance: assumed, source: "scripts/balance.py: sulfuric-acid-1 process/flowsheet.yaml stream S13, taken as stated (D-004)"}
+      composition: {basis: mole_fraction, values: {N2: 0.826339, O2: 0.0421792, AR: 0.00983736, SO2: 0.00608222, SO3: 0.115562}, provenance: assumed, source: "scripts/balance.py: sulfuric-acid-1 process/flowsheet.yaml stream S13, taken as stated (D-004)"}
+- id: S4
+  title: Lean contact gas back to sulfuric-acid-1's intermediate absorber
+  from: C101.top
+  to: RGAS.in
+  template: contactgas
+  state:
+    design:
+      pressure: {value: 125.0, provenance: assumed, source: "scripts/balance.py: S13 less the SO3 absorbed, cooled to 10 K above the oleum fed (D-006)"}
+      temperature: {value: 333.15, provenance: assumed, source: "scripts/balance.py: S13 less the SO3 absorbed, cooled to 10 K above the oleum fed (D-006)"}
+      flow: {value: 113939.77, basis: mass, provenance: assumed, source: "scripts/balance.py: S13 less the SO3 absorbed, cooled to 10 K above the oleum fed (D-006)"}
+      composition: {basis: mole_fraction, values: {N2: 0.847588, O2: 0.0432638, AR: 0.0100903, SO2: 0.00623862, SO3: 0.0928192}, provenance: assumed, source: "scripts/balance.py: S13 less the SO3 absorbed, cooled to 10 K above the oleum fed (D-006)"}
+- id: S5
+  title: Tower sump oleum
+  from: C101.bot
+  to: V101.sump
+  template: oleum
+  state:
+    design:
+      pressure: {value: 128.0, provenance: assumed, source: "scripts/balance.py: circulation plus the SO3 absorbed; circulation from the tower's adiabatic energy balance (D-006)"}
+      temperature: {value: 338.15, provenance: assumed, source: "scripts/balance.py: circulation plus the SO3 absorbed; circulation from the tower's adiabatic energy balance (D-006)"}
+      flow: {value: 915062.67, basis: mass, provenance: assumed, source: "scripts/balance.py: circulation plus the SO3 absorbed; circulation from the tower's adiabatic energy balance (D-006)"}
+      composition: {basis: mass_fraction, values: {H2SO4: 0.674775, SO3: 0.325225}, provenance: assumed, source: "scripts/balance.py: circulation plus the SO3 absorbed; circulation from the tower's adiabatic energy balance (D-006)"}
+- id: S6
+  title: Trim acid 98.5 wt% (sulfuric-acid-1)
+  from: ACID.out
+  to: V101.acid
+  template: acid
+  state:
+    design:
+      pressure: {value: 300.0, provenance: assumed, source: "scripts/balance.py: H2SO4 balance of the oleum product; state of sulfuric-acid-1 stream S27 (D-004, D-005)"}
+      temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: H2SO4 balance of the oleum product; state of sulfuric-acid-1 stream S27 (D-004, D-005)"}
+      flow: {value: 7968.77, basis: mass, provenance: assumed, source: "scripts/balance.py: H2SO4 balance of the oleum product; state of sulfuric-acid-1 stream S27 (D-004, D-005)"}
+      composition: {basis: mass_fraction, values: {H2SO4: 0.985, H2O: 0.015}, provenance: assumed, source: "scripts/balance.py: H2SO4 balance of the oleum product; state of sulfuric-acid-1 stream S27 (D-004, D-005)"}
+- id: S7
+  title: Loop oleum 32 wt% from the pump tank
+  from: V101.out
+  to: P101.in
+  template: oleum
+  state:
+    design:
+      pressure: {value: 110.0, provenance: assumed, source: "scripts/balance.py: pump tank mixed adiabatically, the trim acid's water bound by free SO3 (D-005, D-006)"}
+      temperature: {value: 338.36, provenance: assumed, source: "scripts/balance.py: pump tank mixed adiabatically, the trim acid's water bound by free SO3 (D-005, D-006)"}
+      flow: {value: 937198.11, basis: mass, provenance: assumed, source: "scripts/balance.py: pump tank mixed adiabatically, the trim acid's water bound by free SO3 (D-005, D-006)"}
+      composition: {basis: mass_fraction, values: {H2SO4: 0.68, SO3: 0.32}, provenance: assumed, source: "scripts/balance.py: pump tank mixed adiabatically, the trim acid's water bound by free SO3 (D-005, D-006)"}
+- id: S8
+  title: Loop oleum, pump discharge
+  from: P101.out
+  to: E101.in
+  template: oleum
+  state:
+    design:
+      pressure: {value: 669.0, provenance: assumed, source: "scripts/balance.py: 30 m head, pump shaft power into the liquid (D-007)"}
+      temperature: {value: 338.67, provenance: assumed, source: "scripts/balance.py: 30 m head, pump shaft power into the liquid (D-007)"}
+      flow: {value: 937198.11, basis: mass, provenance: assumed, source: "scripts/balance.py: 30 m head, pump shaft power into the liquid (D-007)"}
+      composition: {basis: mass_fraction, values: {H2SO4: 0.68, SO3: 0.32}, provenance: assumed, source: "scripts/balance.py: 30 m head, pump shaft power into the liquid (D-007)"}
+- id: S9
+  title: Loop oleum, cooled
+  from: E101.out
+  to: SP101.in
+  template: oleum
+  state:
+    design:
+      pressure: {value: 619.0, provenance: assumed, source: "scripts/balance.py: cooled to 50 C (US 9,849,419 B2: 40 to 70 C, preferably 50 C; D-006)"}
+      temperature: {value: 323.15, provenance: assumed, source: "scripts/balance.py: cooled to 50 C (US 9,849,419 B2: 40 to 70 C, preferably 50 C; D-006)"}
+      flow: {value: 937198.11, basis: mass, provenance: assumed, source: "scripts/balance.py: cooled to 50 C (US 9,849,419 B2: 40 to 70 C, preferably 50 C; D-006)"}
+      composition: {basis: mass_fraction, values: {H2SO4: 0.68, SO3: 0.32}, provenance: assumed, source: "scripts/balance.py: cooled to 50 C (US 9,849,419 B2: 40 to 70 C, preferably 50 C; D-006)"}
+- id: S10
+  title: Circulating oleum to the tower
+  from: SP101.tower
+  to: C101.liq
+  template: oleum
+  state:
+    design:
+      pressure: {value: 619.0, provenance: assumed, source: "scripts/balance.py: the circulation that holds the sump at 338.15 K (D-006)"}
+      temperature: {value: 323.15, provenance: assumed, source: "scripts/balance.py: the circulation that holds the sump at 338.15 K (D-006)"}
+      flow: {value: 908031.44, basis: mass, provenance: assumed, source: "scripts/balance.py: the circulation that holds the sump at 338.15 K (D-006)"}
+      composition: {basis: mass_fraction, values: {H2SO4: 0.68, SO3: 0.32}, provenance: assumed, source: "scripts/balance.py: the circulation that holds the sump at 338.15 K (D-006)"}
+- id: S11
+  title: Oleum to the SO3 distillation
+  from: SP101.evap
+  to: E102A.in
+  template: oleum
+  state:
+    design:
+      pressure: {value: 619.0, provenance: assumed, source: "scripts/balance.py: evaporator feed: 2500 kg/h SO3 stripped from 32 to 20 wt% (D-008)"}
+      temperature: {value: 323.15, provenance: assumed, source: "scripts/balance.py: evaporator feed: 2500 kg/h SO3 stripped from 32 to 20 wt% (D-008)"}
+      flow: {value: 16666.67, basis: mass, provenance: assumed, source: "scripts/balance.py: evaporator feed: 2500 kg/h SO3 stripped from 32 to 20 wt% (D-008)"}
+      composition: {basis: mass_fraction, values: {H2SO4: 0.68, SO3: 0.32}, provenance: assumed, source: "scripts/balance.py: evaporator feed: 2500 kg/h SO3 stripped from 32 to 20 wt% (D-008)"}
+- id: S12
+  title: Oleum product draw
+  from: SP101.prod
+  to: E104.in
+  template: oleum
+  state:
+    design:
+      pressure: {value: 619.0, provenance: assumed, source: "scripts/balance.py: the oleum product (D-002)"}
+      temperature: {value: 323.15, provenance: assumed, source: "scripts/balance.py: the oleum product (D-002)"}
+      flow: {value: 12500.0, basis: mass, provenance: assumed, source: "scripts/balance.py: the oleum product (D-002)"}
+      composition: {basis: mass_fraction, values: {H2SO4: 0.68, SO3: 0.32}, provenance: assumed, source: "scripts/balance.py: the oleum product (D-002)"}
+- id: S13
+  title: Oleum 32 wt% free SO3 to storage
+  from: E104.out
+  to: OLEUM.in
+  template: oleum
+  state:
+    design:
+      pressure: {value: 300.0, provenance: assumed, source: "scripts/balance.py: 100 kt/a of 32 wt% oleum, cooled to 40 C (D-002, D-003)"}
+      temperature: {value: 313.15, provenance: assumed, source: "scripts/balance.py: 100 kt/a of 32 wt% oleum, cooled to 40 C (D-002, D-003)"}
+      flow: {value: 12500.0, basis: mass, provenance: assumed, source: "scripts/balance.py: 100 kt/a of 32 wt% oleum, cooled to 40 C (D-002, D-003)"}
+      composition: {basis: mass_fraction, values: {H2SO4: 0.68, SO3: 0.32}, provenance: assumed, source: "scripts/balance.py: 100 kt/a of 32 wt% oleum, cooled to 40 C (D-002, D-003)"}
+- id: S14
+  title: Preheated oleum to the evaporator
+  from: E102A.out
+  to: E103.in
+  template: oleum
+  state:
+    design:
+      pressure: {value: 569.0, provenance: assumed, source: "scripts/balance.py: heated by the lean oleum in E-102 (D-008)"}
+      temperature: {value: 391.46, provenance: assumed, source: "scripts/balance.py: heated by the lean oleum in E-102 (D-008)"}
+      flow: {value: 16666.67, basis: mass, provenance: assumed, source: "scripts/balance.py: heated by the lean oleum in E-102 (D-008)"}
+      composition: {basis: mass_fraction, values: {H2SO4: 0.68, SO3: 0.32}, provenance: assumed, source: "scripts/balance.py: heated by the lean oleum in E-102 (D-008)"}
+- id: S15
+  title: SO3 vapour
+  from: E103.vap
+  to: E105.in
+  template: so3
+  state:
+    design:
+      pressure: {value: 115.0, provenance: assumed, source: "scripts/balance.py: SO3 stripped at the boiling point of 20 wt% oleum at 115 kPa(a) (D-008)"}
+      temperature: {value: 418.52, provenance: assumed, source: "scripts/balance.py: SO3 stripped at the boiling point of 20 wt% oleum at 115 kPa(a) (D-008)"}
+      flow: {value: 2500.0, basis: mass, provenance: assumed, source: "scripts/balance.py: SO3 stripped at the boiling point of 20 wt% oleum at 115 kPa(a) (D-008)"}
+      composition: {basis: mole_fraction, values: {SO3: 1.0}, provenance: assumed, source: "scripts/balance.py: SO3 stripped at the boiling point of 20 wt% oleum at 115 kPa(a) (D-008)"}
+- id: S16
+  title: Lean oleum 20 wt% from the evaporator
+  from: E103.liq
+  to: E102B.in
+  template: oleum
+  state:
+    design:
+      pressure: {value: 115.0, provenance: assumed, source: "scripts/balance.py: evaporator bottoms at its boiling point (D-008)"}
+      temperature: {value: 418.52, provenance: assumed, source: "scripts/balance.py: evaporator bottoms at its boiling point (D-008)"}
+      flow: {value: 14166.67, basis: mass, provenance: assumed, source: "scripts/balance.py: evaporator bottoms at its boiling point (D-008)"}
+      composition: {basis: mass_fraction, values: {H2SO4: 0.8, SO3: 0.2}, provenance: assumed, source: "scripts/balance.py: evaporator bottoms at its boiling point (D-008)"}
+- id: S17
+  title: Lean oleum return to the pump tank
+  from: E102B.out
+  to: V101.lean
+  template: oleum
+  state:
+    design:
+      pressure: {value: 112.0, provenance: assumed, source: "scripts/balance.py: cooled in E-102 to 15 K above the cold oleum (D-008)"}
+      temperature: {value: 338.15, provenance: assumed, source: "scripts/balance.py: cooled in E-102 to 15 K above the cold oleum (D-008)"}
+      flow: {value: 14166.67, basis: mass, provenance: assumed, source: "scripts/balance.py: cooled in E-102 to 15 K above the cold oleum (D-008)"}
+      composition: {basis: mass_fraction, values: {H2SO4: 0.8, SO3: 0.2}, provenance: assumed, source: "scripts/balance.py: cooled in E-102 to 15 K above the cold oleum (D-008)"}
+- id: S18
+  title: Liquid SO3 to storage
+  from: E105.out
+  to: SO3L.in
+  template: so3
+  state:
+    design:
+      pressure: {value: 110.0, provenance: assumed, source: "scripts/balance.py: 20 kt/a of liquid SO3, condensed and subcooled to 38 C (D-002, D-008)"}
+      temperature: {value: 311.15, provenance: assumed, source: "scripts/balance.py: 20 kt/a of liquid SO3, condensed and subcooled to 38 C (D-002, D-008)"}
+      flow: {value: 2500.0, basis: mass, provenance: assumed, source: "scripts/balance.py: 20 kt/a of liquid SO3, condensed and subcooled to 38 C (D-002, D-008)"}
+      composition: {basis: mole_fraction, values: {SO3: 1.0}, provenance: assumed, source: "scripts/balance.py: 20 kt/a of liquid SO3, condensed and subcooled to 38 C (D-002, D-008)"}
+- id: P1
+  title: P-101 loop pump power
+  kind: energy
+  from: POWER.p101
+  to: P101.power
+  state: {design: {duty: {value: 114.0, provenance: assumed, source: "scripts/balance.py: electric, 30 m, pump 0.70, motor 0.96 (D-007)"}}}
+- id: Q1
+  title: E-101 oleum cooler to cooling water
+  kind: energy
+  from: E101.cw
+  to: CW.e101
+  state: {design: {duty: {value: 5414.5, provenance: assumed, source: "scripts/balance.py: the tower's gas cooling and SO3 absorption heat, the tank's reaction heat and the pump's work (D-006)"}}}
+- id: Q2
+  title: E-104 product cooler to cooling water
+  kind: energy
+  from: E104.cw
+  to: CW.e104
+  state: {design: {duty: {value: 46.5, provenance: assumed, source: "scripts/balance.py: oleum product 50 to 40 C (D-006)"}}}
+- id: Q3
+  title: E-102 interchanger, lean to rich oleum
+  kind: energy
+  from: E102B.heat
+  to: E102A.heat
+  state: {design: {duty: {value: 423.8, provenance: assumed, source: "scripts/balance.py: lean oleum 418.5 to 338.15 K (D-008)"}}}
+- id: Q4
+  title: E-103 SO3 evaporator, MP steam
+  kind: energy
+  from: MPS.e103
+  to: E103.steam
+  state: {design: {duty: {value: 584.5, provenance: assumed, source: "scripts/balance.py: SO3 desorption and the oleum's heat-up to its boiling point (D-008, D-009)"}}}
+- id: Q5
+  title: E-105 SO3 condenser to cooling water (through the tempered loop)
+  kind: energy
+  from: E105.cw
+  to: CW.e105
+  state: {design: {duty: {value: 421.6, provenance: assumed, source: "scripts/balance.py: SO3 vapour desuperheated, condensed and subcooled to 38 C (D-008)"}}}

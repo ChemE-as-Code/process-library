@@ -1,0 +1,76 @@
+# Components and templates of oleum-1. Schema cheme/process/v1 (`cheme schema process-materials`).
+# molar_mass in kg/kmol, normal_boiling_point and melting_point in K at 101.325 kPa.
+#
+# The gas components carry the same data as processes/sulfuric-acid-1/process/materials.yaml
+# (printed there by `cheme chemistry thermo`: chemicals package, CRC, ATcT, cp from Poling 5th ed.),
+# so that the contact gas this plant takes from that process (its stream S13) has the same molar
+# mass and enthalpy here. H2SO4 is a molecular pseudo-component of oleum and acid (no dissociation,
+# no H2S2O7 species): oleum is counted as H2SO4 plus free SO3 by mass, as its strength is stated.
+# The liquid enthalpies (dissolved SO3, liquid H2SO4 and water) are in scripts/balance.py with their
+# sources (NBS tables, the Veolia bulletin; DESIGN.md D-009), not here.
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: N2
+    name: Nitrogen
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.013
+    normal_boiling_point: 77.36
+    critical: {Tc: 126.192, Pc: 3395.8, omega: 0.0372, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.539, -0.000261, 7e-08, 1.57e-09, -9.9e-13], temperature_range: [50, 1000], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: O2
+    name: Oxygen
+    formula: O2
+    cas: 7782-44-7
+    molar_mass: 31.999
+    normal_boiling_point: 90.19
+    critical: {Tc: 154.581, Pc: 5043.0, omega: 0.0222, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 205.2, cp_R: [3.63, -0.001794, 6.58e-06, -6e-09, 1.79e-12], temperature_range: [50, 1000], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: AR
+    name: Argon
+    formula: Ar
+    cas: 7440-37-1
+    molar_mass: 39.948
+    normal_boiling_point: 87.30
+    critical: {Tc: 150.687, Pc: 4863.0, omega: -0.00219, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 154.8, cp_R: [2.5, 0.0, 0.0, 0.0, 0.0], temperature_range: [50, 3000], source: "chemicals: dHf_298 ATCT_G, S_298 CRC, cp_R Poling (5th ed.): monatomic ideal gas"}
+  - id: SO2
+    name: Sulfur dioxide
+    formula: SO2
+    cas: 7446-09-5
+    molar_mass: 64.064
+    normal_boiling_point: 263.1
+    critical: {Tc: 430.64, Pc: 7886.6, omega: 0.256, source: "chemicals: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -296800.0, S_298: 248.2, cp_R: [4.417, -0.002234, 2.344e-05, -3.271e-08, 1.393e-11], temperature_range: [50, 1000], source: "chemicals: dHf_298 CRC, S_298 CRC, cp_R Poling (5th ed.)"}
+  - id: SO3
+    name: Sulfur trioxide
+    formula: SO3
+    cas: 7446-11-9
+    molar_mass: 80.063
+    normal_boiling_point: 317.95
+    melting_point: 289.95
+    critical: {Tc: 491.0, Pc: 8207.33, omega: 0.4121, source: "chemicals: Tc MATTHEWS, Pc MATTHEWS, omega PSRK"}
+    ideal_gas: {dHf_298: -395700.0, S_298: 256.8, cp_R: [3.426, 0.006479, 1.691e-05, -3.356e-08, 1.59e-11], temperature_range: [50, 1000], source: "chemicals: dHf_298 CRC, S_298 CRC, cp_R Poling (5th ed.); normal boiling point 44.8 C (Veolia, Sulfur Trioxide and Oleum bulletin); melting point of the gamma form 16.8 C (same bulletin, Table 1; chemicals 1.5.2 gives 301.3 K, a higher-melting polymeric form)"}
+  - id: H2SO4
+    name: Sulfuric acid
+    formula: H2SO4
+    cas: 7664-93-9
+    molar_mass: 98.078
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    melting_point: 273.15
+templates:
+  - {id: contactgas, title: "SO3-rich contact gas of sulfuric-acid-1 (N2, O2, Ar, SO2, SO3)", components: [N2, O2, AR, SO2, SO3]}
+  - {id: so3, title: "Sulfur trioxide (absorbed share, vapour, liquid product)", components: [SO3]}
+  - {id: oleum, title: "Oleum, H2SO4 with free SO3", components: [H2SO4, SO3]}
+  - {id: acid, title: "Sulfuric acid 98.5 wt% (H2SO4 + H2O)", components: [H2SO4, H2O]}
+# No benchmarked property package covers SO3 gas, oleum or sulfuric acid (as for sulfuric-acid-1).
+# The stream values are given or assumed with their source (scripts/balance.py).
+property_method:
+  adapter: thermo
+  status: placeholder

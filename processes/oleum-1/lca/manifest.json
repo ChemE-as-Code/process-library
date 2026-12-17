@@ -1,0 +1,186 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg OLEUM",
+  "case": "design",
+  "boundary": "gate-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:e065c0e16bc17019d6a296e68e37641bb542be3692a3d275e4d20951ed7a15aa",
+    "process/materials.yaml": "sha256:eb6cfc6211e2cef6e71f34a5fdb01de7cfe00b2c79ec604c67f97f157aa76e0a",
+    "process/flowsheet.yaml": "sha256:a85cb84e42b4f02f3cccfcda8e50a6cdb005d09d21fc56924c1d3e29c740faed",
+    "lca/lca.yaml": "sha256:f7a2821a9800bb662aa599ddf8db29e80d01e39668a56586858441dac9c56b68",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847",
+    "process/simulation.yaml": "sha256:2e7a7b9f9f94c701ab2e87d6932eab7f6c4bc485e094bb8957d4d7dc008e23ca"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:472dbc8f2b713d015915b79626b124227b8b7eda4265ba946ca10af0ab6c0068",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.17"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 5,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:SO3A": "gap",
+      "feed:CGR": "none",
+      "feed:ACID": "gap",
+      "feed:POWER": "gap",
+      "feed:MPS": "gap",
+      "product:OLEUM": "none",
+      "product:SO3L": "none",
+      "product:RGAS": "none",
+      "product:CW": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 4.0,
+    "C": 4.0,
+    "dqr_pef": 2.75,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 5
+  },
+  "balance": {
+    "dataset": "oleum-32-wt-and-liquid-so3-from-sulfuric-acid-1-contact-gas-100-kt-a-oleum-20-kt-a-so3",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 128939.77,
+      "out": 128939.77,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "Ar": {
+        "in": 1376.645368,
+        "out": 1376.645368,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      },
+      "H": {
+        "in": 174.7278908,
+        "out": 174.7287707,
+        "residual": -0.000879936,
+        "relative": -5e-06,
+        "closed": true
+      },
+      "N": {
+        "in": 81090.0155,
+        "out": 81090.0155,
+        "residual": 0.0,
+        "relative": 0.0,
+        "closed": true
+      },
+      "O": {
+        "in": 30069.71821,
+        "out": 30069.72048,
+        "residual": -0.002268965,
+        "relative": 0.0,
+        "closed": true
+      },
+      "S": {
+        "in": 16228.66303,
+        "out": 16228.65988,
+        "residual": 0.003148901,
+        "relative": 0.0,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 0.0,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {},
+      "declared_outputs": {},
+      "in": 0.0,
+      "out": 0,
+      "residual": 0.0,
+      "relative": 0.0,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "electricity": 114.0,
+        "steam": 584.5,
+        "heat rejected": 5882.6
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:MPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "emission-excluded:condenser-vent": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:fugitive-leaks": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:storage-tanks": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}

@@ -93,7 +93,7 @@ def test_library_markets_load_without_problems() -> None:
         "market:hydrogen:CN", "market:hydrogen:GLO", "market:hydrogen:RAF", "market:hydrogen:RER",
         "market:hydrogen:US", "market:methanol:CN", "market:methanol:EG", "market:methanol:GLO", "market:methanol:RER", "market:methanol:ZA",
         "market:n-butanol:GLO",
-        "market:nitrogen/gan-8barg-10ppm:RER", LIN_MARKET, "market:oxygen/gox-30barg-99.5:RER", "market:oxygen/lox:RER",
+        "market:nitrogen/gan-8barg-10ppm:RER", LIN_MARKET, "market:oleum/free-so3-32:GLO", "market:oxygen/gox-30barg-99.5:RER", "market:oxygen/lox:RER",
         "market:polyvinyl-chloride:CN", "market:polyvinyl-chloride:GLO", "market:polyvinyl-chloride:IN", "market:polyvinyl-chloride:RAS",
         "market:polyvinyl-chloride:RER",
         "market:propylene:CN", "market:propylene:RER", "market:propylene:US", "market:sodium-carbonate:BW", "market:sodium-carbonate:CN",

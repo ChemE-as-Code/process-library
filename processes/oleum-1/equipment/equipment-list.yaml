@@ -1,0 +1,18 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps
+# with the duties of scripts/balance.py (process/flowsheet.yaml, design case). Design pressures,
+# temperatures, sizes and materials are not set (basic engineering). Oleum and SO3 service: carbon
+# steel is usual for strong oleum at moderate temperature; the hot evaporator and the interchanger
+# need an alloy to be chosen. All values ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - {id: c_101, TagName: C-101, type: Column, EquipmentDescription: "Oleum tower: packed absorber in sulfuric-acid-1's contact gas, irrigated with 32 wt% oleum at 323 K", note: "Takes 7031 kg/h of SO3 from the gas; gas out at 333 K, sump at 338 K (D-006); not sized (I-04)."}
+  - {id: v_101, TagName: V-101, type: Vessel, EquipmentDescription: "Oleum pump tank: tower sump, trim acid and the lean oleum of the distillation join", note: "110 kPa(a), adiabatic; the trim acid's water reacts with SO3 here, 144 kW (D-005, D-006)."}
+  - {id: p_101, TagName: P-101, type: Pump, EquipmentDescription: "Oleum circulation pump, 908 t/h", note: "30 m head, 114 kW electric, data as sulfuric-acid-1 D-010 (D-007)."}
+  - {id: e_101, TagName: E-101, type: HeatExchanger, EquipmentDescription: "Oleum cooler: loop oleum to 323 K", note: "Cooling water 5414.5 kW (D-006, D-010)."}
+  - {id: e_104, TagName: E-104, type: HeatExchanger, EquipmentDescription: "Oleum product cooler to 313 K", note: "Cooling water 46.5 kW (D-002)."}
+  - {id: e_102, TagName: E-102, type: HeatExchanger, EquipmentDescription: "Oleum interchanger: rich oleum to the evaporator against the lean oleum returned", note: "423.8 kW, 15 K approach (D-008)."}
+  - {id: e_103, TagName: E-103, type: HeatExchanger, EquipmentDescription: "SO3 evaporator: 32 wt% oleum boiled down to 20 wt% at 115 kPa(a), 418.5 K", note: "MP steam 900 kPa(a), 584.5 kW (D-008)."}
+  - {id: e_105, TagName: E-105, type: HeatExchanger, EquipmentDescription: "SO3 condenser: SO3 vapour condensed at 110 kPa(a) and cooled to 311 K", note: "Tempered loop to cooling water, 421.6 kW; the coolant is kept above the SO3 freezing point (D-008)."}

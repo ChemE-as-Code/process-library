@@ -1,4 +1,5 @@
-# Benchmarks of the sulfuric acid and sulfur family: for now sulfur recovery (Claus).
+# Benchmarks of the sulfuric acid and sulfur family: for now sulfur recovery (Claus) and oleum /
+# liquid SO3 (two KPIs without an open reference, bound to oleum-1).
 # Schema: schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the
 # cited source, in our own form.
 #
@@ -128,6 +129,31 @@ kpis:
           locator: Section 3.23.2, Table 3.88, p. 217
           kind: bref
           accessed: "2026-11-05"
+  so3-distillation-specific-steam:
+    title: Steam heat per kg of liquid SO3 distilled from oleum
+    unit: kWh/kg
+    description: >-
+      Heat delivered to the SO3 evaporator (steam condensing) per kg of liquid SO3. Its
+      thermodynamic floor is the desorption enthalpy of SO3 from oleum, about 0.19 kWh/kg
+      (54 kJ/mol, oleum-1 DESIGN.md D-009), before the oleum's heat-up and any heat recovery.
+    no_open_reference: >-
+      No open source with a plant's steam or heat use per kg of liquid SO3 found (searched
+      2026-12-17): the LVIC-AAF BREF (2007) names the oleum absorber but gives no oleum or SO3
+      energy figures; EP 0189285 A2, DE 10 2005 032 797 A1, CN 101381075 A and US 9,849,419 B2
+      give temperatures and strengths, no specific heat use; the Veolia bulletin on SO3 and oleum
+      gives properties only. Encyclopaedias were not used (licensed).
+  oleum-tower-specific-cooling:
+    title: Heat rejected to cooling water per kg of SO3 taken up from the contact gas
+    unit: kWh/kg
+    description: >-
+      Cooling-water duty of an oleum section (oleum cooler, product cooler, SO3 condenser) per kg
+      of SO3 absorbed from the contact gas. It depends mostly on how far the gas is cooled in the
+      oleum tower, heat an integrated acid plant would otherwise remove in its intermediate
+      absorber.
+    no_open_reference: >-
+      No open source with the cooling duty of an oleum tower per kg of SO3 found (searched
+      2026-12-17, the same sources as so3-distillation-specific-steam; US 9,849,419 B2 gives the
+      gas inlet range, 160 to 240 C, but no duty).
 
 datasets:
   - process: sulfur-recovery-1
@@ -207,3 +233,9 @@ datasets:
           The dataset's NOx is AP-42's average of US incinerator source tests (0.11 kg/t, Table
           8.13-2), a measurement-based factor. The BREF's 0.58 kg/t is one site's load computed from
           its limit values, so it sits above a measured average.
+  - process: oleum-1
+    dataset: oleum-32-wt-and-liquid-so3-from-sulfuric-acid-1-contact-gas-100-kt-a-oleum-20-kt-a-so3
+    conditions: {technology: "oleum tower on the contact gas upstream of the intermediate absorber, loop 32 wt% at 323 K; MP-steam evaporator 32 to 20 wt% at 115 kPa(a) with a 15 K interchanger; 100 kt/a oleum, 20 kt/a SO3", basis: "concept balance, scripts/balance.py on open thermochemistry; gas outlet temperature and strengths ASSUMED (DESIGN.md D-006 to D-009)", year: 2026}
+    kpis:
+      so3-distillation-specific-steam: {expression: feed:MPS / product:SO3L, per: product:SO3L}
+      oleum-tower-specific-cooling: {expression: product:CW / feed:SO3A}
