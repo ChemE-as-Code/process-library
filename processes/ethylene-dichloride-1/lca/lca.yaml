@@ -25,7 +25,7 @@ boundary: cradle-to-gate
 case: design
 year: 2026
 location: GLO
-technology: "Direct chlorination of ethylene with chlorine in boiling EDC with FeCl3 (HTC) at 386 K and 250 kPa(a), 400 kt/a in 8000 h, the reaction heat (27 MW) raised as 150 kPa(a) steam; overhead condensed on cooling water, crude degassed at 150 kPa(a), vent condensed to 263 K on brine; EDC rectified in a heavy-ends column at 60 kPa(a) with an LP-steam reboiler; the vent and the heavy ends burnt at 1373 K with natural-gas support fuel and excess air, the flue gas quenched with water and scrubbed with 50 wt% caustic soda"
+technology: "Direct chlorination of ethylene with chlorine in boiling EDC with FeCl3 (HTC) at 386 K and 250 kPa(a), 400 kt/a in 8000 h, the reaction heat (27 MW) raised as 110 kPa(a) steam; overhead condensed on cooling water, crude degassed at 150 kPa(a), vent condensed to 263 K on brine; EDC rectified in a heavy-ends column at 60 kPa(a) with an LP-steam reboiler; the vent and the heavy ends burnt at 1373 K with natural-gas support fuel and excess air, the flue gas quenched with water and scrubbed with 50 wt% caustic soda"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 system_model: cutoff   # D-011: the exported steam is allocated (shares), never credited
 allocation:
@@ -38,12 +38,12 @@ allocation:
     credit, as ethylbenzene-1 does for its exported steam.
   deviation: >-
     The library hierarchy allocates exported steam by energy or exergy (docs/system-model.md).
-    The 150 kPa(a) steam is a waste heat of the reaction that the plant has no use for, and its
+    The 110 kPa(a) steam (D-017) is a waste heat of the reaction that the plant has no use for, and its
     allocation depends on a site network not chosen. Shares 1/0 are the conservative choice for the
     EDC; the credit the steam would earn by substitution is shown for comparison once its
     background is chosen (D-011).
   substitution:
-    STMX: {missing: "no background chosen yet: heat from low-pressure steam (150 kPa(a)) of the site steam system it displaces, e.g. a natural-gas boiler, per kWh of heat", source: "steam raised in R-101, Q1 (D-009)"}
+    STMX: {missing: "no background chosen yet: heat from low-pressure steam (110 kPa(a)) of the site steam system it displaces, e.g. a natural-gas boiler, per kWh of heat", source: "steam raised in R-101, Q1 (D-009)"}
 flows:
   # --- raw materials
   - key: feed:ETH
@@ -58,7 +58,7 @@ flows:
   - key: feed:NG
     missing: "linked in the Atlas LCI to the shared natural-gas entry by mass (lca/mappings.yaml); connect to: natural gas, high pressure, at the site, per kg"
     source: "flowsheet stream S30, the incinerator's pilot fuel, ASSUMED 20 kg/h (D-010)"
-  - {key: feed:AIR, free: true, source: "combustion air of the incinerator, stream S31 (from the energy balance of scripts/edc_balance.py): taken from nature without burden; the fan's electricity is not modelled (D-011)"}
+  - {key: feed:AIR, free: true, source: "combustion air of the incinerator, stream S31 (from the energy balance of scripts/edc_balance.py): taken from nature without burden; the fan K-501's electricity is in feed:POWER (Q12, D-016)"}
   - key: feed:QW
     resource: true
     source: "flowsheet stream S38, the quench water of the flue-gas scrubber, 0.061 kg/kg: the water drawn (D-010)"
@@ -81,7 +81,7 @@ flows:
   # --- utilities
   - key: feed:POWER
     missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-011; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
-    source: "flowsheet energy stream Q7 (product pump P-201), 0.0000837 kWh/kg; the incinerator's fan, the scrubber's circulation pump and the refrigeration's compressor work are not modelled (D-009, D-011)"
+    source: "flowsheet energy streams Q7 and Q9 to Q13: the product pump P-201 (DWSIM), the loop condensate pump P-101, the reflux and heavy-ends pumps P-202/P-203, the vacuum pump K-201, the combustion-air fan K-501 and the scrubber pump P-501 (scripts/edc_balance.py), 74.5 kW, 0.00148 kWh/kg; the brine chiller's compressor is counted in the linked brine utility (product:BRINE), not here (D-016)"
   - key: feed:STEAM
     missing: "linked in the Atlas LCI as heat from steam (lca/mappings.yaml, shared steam-heat); connect to: steam in the chemical industry, 300 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
     source: "flowsheet energy stream Q4, the LP steam of the heavy-ends column's reboiler, 0.160 kWh/kg (D-007, D-009)"

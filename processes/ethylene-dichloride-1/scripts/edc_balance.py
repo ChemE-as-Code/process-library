@@ -16,7 +16,13 @@ the DWSIM route refuses, D-012). This script reads the solved streams and gives:
   quench water S38 (298.15 K) to the gas S36 and the brine S37 (343.15 K), on the same formation basis with the
   aqueous formation enthalpies of NaOH, NaCl and liquid water (CRC Handbook values, single facts) and the neutralisation
   HCl + NaOH -> NaCl + H2O in solution (heats of concentration neglected, ASSUMED);
-- the check that the stack gas S36 is saturated with water at its temperature and pressure.
+- the check that the stack gas S36 is saturated with water at its temperature and pressure;
+- the electricity of the drives that DWSIM does not model (D-016, issue #1899), each from a flow of the
+  solved flowsheet and an ASSUMED pressure rise and efficiency: the loop-reactor condensate pump P-101
+  (Q9, the EDC vapour that carries R-101's heat to its steam generator, condensed and pumped back to the
+  loop's downpipe), the reflux and heavy-ends pumps P-202/P-203 of C-201 (Q10), the vacuum pump K-201 of
+  C-201 (Q11), the incinerator's combustion-air fan K-501 (Q12) and the circulation pump P-501 of the
+  quench and scrubber (Q13).
 
 Run: cheme run scripts/edc_balance.py (prints; writes the balance-output JSON of the library's ADR 0027 when
 BALANCE_OUTPUT names a file).
@@ -45,6 +51,31 @@ HF_NACL_AQ = -407270.0
 CP_H2O_L = 75.4  # kJ/(kmol K)
 # water vapour pressure at 343.15 K, kPa (Antoine, constants of NIST WebBook for 1-100 C: log10 P[bar] = 5.20389 - 1733.926/(T - 39.485))
 A_W, B_W, C_W = 5.20389, 1733.926, -39.485
+
+# --- drives not in DWSIM (D-016). Liquid properties of EDC from thermo/chemicals (Caleb Bell, MIT), single values.
+P_AMB = 101.325  # kPa, ambient air at the fan's suction
+HVAP_EDC_386 = 306.9  # kJ/kg, EDC's heat of vaporisation at 386.15 K (thermo 0.6.1, Chemical('107-06-2'))
+RHO_EDC_386 = 1108.0  # kg/m3, liquid EDC at 386.15 K (thermo)
+RHO_EDC_328 = 1202.0  # kg/m3, liquid EDC at 328 K, the reflux (thermo)
+RHO_HEAVIES = 1148.0  # kg/m3, liquid EDC at 362 K for the heavy ends (thermo; TCE is denser, ASSUMED negligible)
+RHO_BRINE = 1120.0  # kg/m3, about 17 wt% NaCl at 343 K, ASSUMED
+DP_LOOP = 300.0  # kPa, ASSUMED: lift from the steam generator's condensate drum to the downpipe nozzle of the
+# natural-circulation loop (about 10 m static and a 200 kPa nozzle drop; the pumped EDC part stream that supports the
+# natural circulation of US 7,182,840 B1, whose pressures are not stated)
+DP_REFLUX = 300.0  # kPa, ASSUMED: reflux drum at 60 kPa(a) to the top of the 29-stage column (about 20 m) with line and valve losses
+REFLUX_RATIO = 0.75  # simulation.yaml C201 reflux_ratio (D-007)
+P_BURNER = 600.0  # kPa(a), ASSUMED atomising pressure of the heavy ends at the incinerator's liquid burner
+AIR_LEAK = 15.0  # kg/h, ASSUMED air in-leakage of the vacuum column system (no flange count at the concept stage)
+VAC_LOAD_FACTOR = 2.0  # ASSUMED: the saturated EDC vapour and dissolved gases that leave with the leaked air double the molar load
+P_VAC_OUT = 110.0  # kPa(a), the vacuum pump discharges to the vent line of the incinerator (S31 pressure)
+T_VAC = 313.15  # K, ASSUMED suction temperature after the column's vent condenser
+DT_SCRUB = 8.0  # K, ASSUMED cooling range of the quench and scrubber liquor in its cooler (343 to 335 K on 298/308 K water)
+DP_SCRUB = 250.0  # kPa, ASSUMED: about 10 m of tower, 100 kPa at the spray nozzles, the cooler and lines
+ETA_PUMP = 0.70  # ASSUMED centrifugal pump efficiency for the large pumps (P-101)
+ETA_PUMP_SMALL = 0.65  # ASSUMED, as P-201 (simulation.yaml)
+ETA_PUMP_TINY = 0.40  # ASSUMED, a small metering pump for the heavy ends
+ETA_FAN = 0.70  # ASSUMED fan efficiency
+ETA_LRVP = 0.30  # ASSUMED isothermal efficiency of a liquid-ring vacuum pump
 
 
 def load():
@@ -162,8 +193,36 @@ def saturation(streams: dict, comp: dict) -> tuple[float, float]:
     return yw * p, psat
 
 
+def drives(streams: dict, duties: dict) -> dict[str, float]:
+    """Electric power (kW) of the drives DWSIM does not model, D-016."""
+    out = {}
+    # P-101: the reaction heat leaves the boiling loop as EDC vapour, condenses in the steam generator and is pumped back
+    m_loop = duties["Q1"] / HVAP_EDC_386  # kg/s
+    out["Q9"] = m_loop / RHO_EDC_386 * DP_LOOP / ETA_PUMP
+    # P-202 reflux and P-203 heavy ends of C-201
+    m_reflux = REFLUX_RATIO * streams["S17"]["flow"]["value"] / 3600.0
+    reflux = m_reflux / RHO_EDC_328 * DP_REFLUX / ETA_PUMP_SMALL
+    s16 = streams["S16"]
+    heavies = s16["flow"]["value"] / 3600.0 / RHO_HEAVIES * (P_BURNER - s16["pressure"]["value"]) / ETA_PUMP_TINY
+    out["Q10"] = reflux + heavies
+    # K-201: isothermal compression of the vacuum system's gas load from the condenser pressure to the vent line
+    p_cond = streams["S17"]["pressure"]["value"]
+    n = VAC_LOAD_FACTOR * AIR_LEAK / 28.96 / 3600.0  # kmol/s
+    out["Q11"] = n * R * T_VAC * math.log(P_VAC_OUT / p_cond) / ETA_LRVP
+    # K-501: combustion air S31 from ambient to its pressure (incompressible, the pressure ratio is 1.09)
+    s31 = streams["S31"]
+    rho_air = P_AMB * 28.96 / (R * s31["temperature"]["value"])
+    out["Q12"] = s31["flow"]["value"] / 3600.0 / rho_air * (s31["pressure"]["value"] - P_AMB) / ETA_FAN
+    # P-501: the liquor that takes the quench duty Q8 through its cooler
+    m_scrub = duties["Q8"] / (CP_H2O_L / 18.015 * DT_SCRUB)
+    out["Q13"] = m_scrub / RHO_BRINE * DP_SCRUB / ETA_PUMP_SMALL
+    return out
+
+
 def main() -> None:
     streams, comp = load()
+    fs = yaml.safe_load((ROOT / "process" / "flowsheet.yaml").read_text(encoding="utf-8"))
+    duties = {e["id"]: e["state"]["design"]["duty"]["value"] for e in fs["streams"] if e.get("kind") == "energy"}
     air = air_for_temperature(streams, comp)
     t, y_o2 = flame(streams, comp, streams["S31"]["flow"]["value"])
     q8 = quench_duty(streams, comp)
@@ -173,10 +232,19 @@ def main() -> None:
     print(f"quench and scrubber R501: duty Q8 {q8:.1f} kW to the cooling water")
     print(f"stack gas S36: water partial pressure {pw:.2f} kPa, saturation {psat:.2f} kPa at "
           f"{streams['S36']['temperature']['value']:.2f} K ({100 * pw / psat:.1f} % of saturation)")
+    power = drives(streams, duties | {"Q8": q8})
+    names = {"Q9": "P-101 loop condensate pump", "Q10": "P-202/P-203 reflux and heavy-ends pumps",
+             "Q11": "K-201 vacuum pump", "Q12": "K-501 combustion-air fan", "Q13": "P-501 scrubber circulation pump"}
+    for q, kw in power.items():
+        print(f"{names[q]} ({q}): {kw:.2f} kW")
+    total = sum(power.values()) + duties["Q7"]
+    product = streams["S19"]["flow"]["value"]
+    print(f"electricity with P-201 (Q7 {duties['Q7']:.2f} kW): {total:.1f} kW, {1000 * total / product:.2f} kWh/t of EDC")
     target = os.environ.get("BALANCE_OUTPUT")
     if target:
         doc = {"contract": "balance-output/1", "script": f"scripts/{Path(__file__).name}",
-               "cases": {"design": {"S31": {"flow": round(air, 1)}, "Q8": {"duty": round(q8, 1)}}}}
+               "cases": {"design": {"S31": {"flow": round(air, 1)}, "Q8": {"duty": round(q8, 1)},
+                                       **{q: {"duty": round(kw, 2)} for q, kw in power.items()}}}}
         Path(target).write_text(json.dumps(doc, indent=1), encoding="utf-8")
     if not math.isfinite(q8):
         raise SystemExit("no finite duty")

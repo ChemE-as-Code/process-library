@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-17 | scripts/edc_balance.py, process/flowsheet.yaml, process/simulation.yaml, equipment/equipment-list.yaml, lca/, DESIGN.md, process.yaml, tests | issue #1899: the drives DWSIM does not model (loop condensate pump, reflux and heavy-ends pumps, vacuum pump, combustion-air fan, scrubber pump) calculated by the balance script, electricity 0.084 to 1.48 kWh/t; raised steam from 150 to 110 kPa(a) for a 10.7 K approach (was 1.6 K); LCI regenerated | D-016, D-017 |
 | 2026-12-13 | all | scaffold from the library template and cheme init (cheme-as-code 1.17.0) | start of the case, issue #905 |
 | 2026-12-13 | process/materials.yaml, process/reactions.yaml, process/flowsheet.yaml | components with ideal-gas data (as vcm-1), the three chlorination reactions and the combustion and neutralisation reactions; flowsheet of three blocks and 16 steps (reaction and condensation, degassing and vent train, heavy-ends column, incinerator and scrubber) | D-001 to D-010 |
 | 2026-12-13 | process/simulation.yaml, process/flowsheet.yaml | DWSIM model (Peng-Robinson) of the reactor and the purification train, energy closure on the formation basis; the incinerator and scrubber excluded (electrolyte); the light-ends column dropped after rigorous columns did not converge and the shortcut column gave an unphysical condenser temperature | D-005 to D-008, D-012 |

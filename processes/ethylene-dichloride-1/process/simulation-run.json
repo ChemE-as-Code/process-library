@@ -4,7 +4,7 @@
   "cases": {
     "design": {
       "case": "design",
-      "run_at": "2026-12-13T14:45:15Z",
+      "run_at": "2026-12-17T20:56:09Z",
       "tool": "cheme-as-code 1.17.0",
       "simulator": {
         "name": "dwsim",
@@ -14,18 +14,16 @@
       "property_package": "Peng-Robinson (PR)",
       "model_fingerprint": "840d41c99d87684c",
       "inputs": {
-        "commit": "806416b1d99c3f29d7c06ded5477cc2ccae0eaa3",
+        "commit": "147b2e556f090af3690f60ad8bde6ba5cdd536af",
         "dirty": [
           "process/flowsheet.yaml",
-          "process/materials.yaml",
-          "process/reactions.yaml",
           "process/simulation.yaml"
         ],
         "fingerprints": {
-          "process/flowsheet.yaml": "sha256:ea6827f90d3984f690b026569deba79b819ef0afe225d3853fb349e22aeb322f",
+          "process/flowsheet.yaml": "sha256:b97dc9c063e7937e91aa403b74f7421f91e5806016dc6af228190cb48feec3b6",
           "process/materials.yaml": "sha256:10cc25760d3e484e233631dcdc96b7ca86aaf6d0f72e1e242257e37fa4e6cf27",
           "process/reactions.yaml": "sha256:f3e4c7dbc8c66ffb83117c654b1fb86e3a4be17a5e162ea509f651a3d211438f",
-          "process/simulation.yaml": "sha256:7535257f77c6967b433188e2a112c08353f26ee8f4e6f208d33cf3788c7b52aa"
+          "process/simulation.yaml": "sha256:58e12c6c7c584f43f382068f9e08655e0b978ac0be2e6285e5c877bf68c0ec7f"
         }
       },
       "converged": true,
@@ -65,7 +63,7 @@
           },
           "messages": [],
           "warnings": [
-            "R101 (energy): STMX (steam, 384.50 -> 384.50 K) cannot cool it"
+            "R101 (energy): STMX (steam, 375.40 -> 375.40 K) cannot cool it"
           ],
           "coupling": "native"
         },
@@ -196,7 +194,22 @@
           "coupling": "native"
         },
         {
+          "id": "K201",
+          "status": "excluded",
+          "reason": "exclude: in process/simulation.yaml"
+        },
+        {
           "id": "M501",
+          "status": "excluded",
+          "reason": "exclude: in process/simulation.yaml"
+        },
+        {
+          "id": "P101",
+          "status": "excluded",
+          "reason": "exclude: in process/simulation.yaml"
+        },
+        {
+          "id": "P202",
           "status": "excluded",
           "reason": "exclude: in process/simulation.yaml"
         },
@@ -961,7 +974,7 @@
           "line": 25,
           "level": "warning",
           "rule": "cheme.process-sim-utility-level",
-          "message": "R101 (energy): STMX (steam, 384.50 -> 384.50 K) cannot cool it",
+          "message": "R101 (energy): STMX (steam, 375.40 -> 375.40 K) cannot cool it",
           "ids": [
             "R101",
             "STMX"
@@ -1326,9 +1339,9 @@
             "role": "energy",
             "terminal": "STMX",
             "utility": "steam",
-            "supply_K": 384.5,
-            "return_K": 384.5,
-            "min_approach_K": 5.0,
+            "supply_K": 375.4,
+            "return_K": 375.4,
+            "min_approach_K": 10.0,
             "status": "infeasible",
             "reason": "an exchanger needs a hot and a cold stream"
           },

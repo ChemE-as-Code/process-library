@@ -16,6 +16,9 @@ ASSUMED are engineering choices of this concept study, not data. Issue ChemE-as-
 | SRC-7 | DWSIM 9.0.5 (GPL) through `cheme process simulate` | Peng-Robinson property package, conversion reactor, flash, cooler, valve, pump and shortcut column models, the ChemSep component data | run (Docker image cheme-dwsim:9.0.5) | D-005 to D-008, D-012, D-013 |
 | SRC-8 | CRC Handbook of Chemistry and Physics, standard values | aqueous formation enthalpies of NaOH, NaCl and liquid water, and water's liquid heat capacity, in scripts/edc_balance.py | single values, facts only | D-010 |
 | SRC-9 | Antoine constants of the NIST WebBook for water (1 to 100 C) | the saturation pressure at the stack's 343 K, 31.2 kPa, to check that the scrubbed gas is saturated | single values, facts only | D-010 |
+| SRC-10 | US 7,182,840 B1 (Uhde GmbH, priority DE 199 53 762, 1999, granted 2007): method and device for exploiting heat resulting from the production of 1,2-dichloroethane, https://patents.google.com/patent/US7182840 | a boiling direct-chlorination loop reactor at about 110 C and 2.1 bar(a) with natural circulation, supported by an EDC part stream pumped into the downpipe; the reactor's EDC vapour condensed in a falling-film evaporator that heats a column whose bottom is about 10 K colder (110 C against 100 C); the patent states no pump pressures or powers | read 2026-12-17 (Google Patents full text); a patent, public; facts only, our own words | D-016, D-017 |
+| SRC-11 | `thermo` 0.6.1 and `chemicals` 1.5.2 (Caleb Bell, MIT) | EDC's heat of vaporisation (306.9 kJ/kg) and liquid density (1108 kg/m3) at 386.15 K, 1202 kg/m3 at 328 K, 1148 kg/m3 at 362 K; water's saturation temperature at 110 kPa(a) (375.4 K, IAPWS-97) and at 150 kPa(a) (384.5 K) | queried 2026-12-17 | D-016, D-017 |
+| SRC-12 | processes/utility-brine-minus-30 (this library) | the electricity of the library's two-stage ammonia brine plant, 0.532 kWh per kWh of cold at -30 C (its lca/inventory.csv) | library | D-016 |
 
 The EU LVOC BREF is the source of the route and of the operating window, not of any plant figure for a
 stand-alone EDC plant: it reports consumptions for the balanced EDC/VCM complex only. No open
@@ -146,21 +149,22 @@ Rejected: a rigorous column (not converging); a light-ends column in the shortcu
 DWSIM 9.0.5 with Peng-Robinson solves the sections DCH and EDP. Energy closure of the reactor on the formation basis: residual -0.03 kW against a
 tolerance of 277 kW (the simulated reaction heat differs by -55 kW from the formation enthalpies of materials.yaml, mostly the 300 kJ/kmol of
 EDC's formation enthalpy between the two sources, within the data tolerance of 259 kW); of the plant: 1.1 kW against 311 kW.
-`cheme process simulate` also warns that STMX (steam, 384.5 K) "cannot cool" R101 as the utility check
-looks at the reactor's inlet range from 313 K; the reaction heat is released at the 386 K outlet and the steam at 150 kPa(a) saturates at 384.5 K, so the steam has a driving
-force of only 1.6 K at the outlet temperature: the heat recovery at 150 kPa(a) is marginal, and steam at 100 kPa(a) (373 K) would give a 13 K approach. The warning is kept, not silenced (D-009, D-015).
-Duties (kW): R-101 27 389 raised as steam; E-101 2 344; E-102 142; C-201 reboiler 8 063 and condenser 8 691; E-201 262; P-201 4.2; R-501 1 282 (script).
+`cheme process simulate` also warns that STMX "cannot cool" R101, as the utility check
+looks at the reactor's inlet range from 313 K; the reaction heat is released at the 386 K outlet. Until 2026-12-17 the steam was raised at 150 kPa(a) (384.5 K), a
+driving force of only 1.6 K at the outlet temperature; D-017 lowers it to 110 kPa(a) (375.4 K, 10.7 K). The warning about the inlet range is kept, not silenced (D-009, D-015).
+Duties (kW): R-101 27 389 raised as steam; E-101 2 344; E-102 142; C-201 reboiler 8 063 and condenser 8 691; E-201 262; P-201 4.2; R-501 1 282 (script);
+the drives of D-016 (script): P-101 34.5, P-202/P-203 4.1, K-201 1.5, K-501 17.1, P-501 13.2.
 
 ## D-009 Utilities and heat integration (2026-12-13)
 
 Decision: cooling water 298 to 308 K (ASSUMED); LP steam 300 kPa(a) (406.7 K) for the reboiler; chilled brine 253/258 K for the vent condenser;
-the reactor's heat raised as steam at 150 kPa(a) (384.5 K) and exported (STMX), not integrated with the reboiler and not credited. The heat
+the reactor's heat raised as steam at 110 kPa(a) (375.4 K; 150 kPa(a) until D-017) and exported (STMX), not integrated with the reboiler and not credited. The heat
 integration is not credited because the allocation of exported steam depends on a site network not chosen (D-011), as in ethylbenzene-1.
 
-Why not integrated: the vacuum column's reboiler at 75 kPa(a) boils at about 362 K and R-101's steam at 384.5 K could heat it (27 MW against 8 MW).
+Why not integrated: the vacuum column's reboiler at 75 kPa(a) boils at about 362 K and R-101's heat at 386 K could heat it (27 MW against 8 MW; 24 K, as SRC-10 does with reactor vapour).
 The model does not do it: the plant would then import no steam (0.16 kWh/kg less) and export 19 MW. Recorded as the main open design improvement (D-015).
-Electricity: only the product pump (4.2 kW) is counted; the incinerator's fan, the scrubber's circulation pump, the recirculation of the loop reactor
-and the refrigeration compressor are not modelled (the brine is bought as a utility).
+Electricity: until 2026-12-17 only the product pump (4.2 kW) was counted; D-016 adds the loop condensate pump, the column's reflux, heavy-ends and
+vacuum pumps, the incinerator's fan and the scrubber's circulation pump (74.5 kW in all). The refrigeration compressor stays in the brine utility that is bought (D-016).
 
 ## D-010 Incineration and caustic scrubbing (2026-12-13)
 
@@ -191,8 +195,8 @@ with allocation shares 1/0 (all burden to the EDC, no credit), as ethylbenzene-1
 or exergy; recorded as a deviation for the LCA practitioner. CO2 from the stack is fossil (0.0114 kg/kg).
 
 Not counted (declared): the FeCl3 catalyst (named in the BREF, no amount sourced; a cut-off with per_year 0), fugitive losses, tank breathing, the incinerator's residual
-emissions after the scrubber, the brine's organic traces, the construction. The incinerator's fan and the scrubber's pump electricity are not in
-the inventory (D-009), so the electricity is understated.
+emissions after the scrubber, the brine's organic traces, the construction. The electricity of the drives is counted since 2026-12-17 (D-016, 1.48 kWh/t); lighting, instruments,
+buildings, trace heating and the site utilities' own pumps are not.
 
 Benchmarks (benchmarks/chlorinated-organics.yaml): ethylene, chlorine and steam use per kg of EDC are computed and
 shown as `no_open_reference`: no open source gives a stand-alone EDC plant's consumptions (the BREF's tables are per t of VCM of the balanced complex). Stoichiometric floors
@@ -235,5 +239,53 @@ range before the incinerator (not analysed: a flammability check of the vent and
 - Stage 2 (basic engineering): the light-ends column and stripping of the dissolved gases, a rigorous heavy-ends column, a vent flammability study, the loop reactor's circulation, the FeCl3 make-up and its sludge, the P&IDs.
 - Use the reactor's steam for the reboiler (D-009), which removes the imported LP steam; the exported steam then falls to about 19 MW.
 - An open source for the per-t consumptions of a merchant EDC plant, to replace the `no_open_reference` of the benchmarks.
-- The incinerator's flame temperature and residual emissions (NOx, CO, dioxins), a fan and a recirculation pump for the scrubber, an HCl recovery variant.
+- The incinerator's flame temperature and residual emissions (NOx, CO, dioxins), an HCl recovery variant.
+- The drives of D-016 are sized from flows and ASSUMED pressure rises, not from a hydraulic design; the loop's circulation (natural, or forced through the steam generator, about +350 kW) is a basic-engineering choice.
 - A cradle-to-gate carbon footprint needs the Atlas build with the background linked (the per-plant result is the foreground's 0.0114 kg CO2 per kg only).
+
+## D-016 Electricity of the drives that DWSIM does not model (2026-12-17)
+
+Issue #1899: the electricity was 4.21 kW (0.084 kWh/t), the product pump P-201 only. The other drives are now counted, each calculated in
+scripts/edc_balance.py from a flow of the solved flowsheet and an ASSUMED pressure rise and efficiency, and written to energy streams Q9 to Q13 from POWER
+(power-only steps P101, P202, K201, excluded from DWSIM, and the excluded X501 and R501):
+
+| drive | basis (calculated) | ASSUMED | kW |
+|---|---|---|---|
+| P-101 loop condensate pump (Q9) | the reaction heat Q1 leaves the boiling loop as EDC vapour, condenses in the steam generator and is pumped back: 27 389 kW / 306.9 kJ/kg (SRC-11) = 89.2 kg/s, 321 t/h at 1108 kg/m3 | 300 kPa (about 10 m of lift and a 200 kPa downpipe nozzle, as SRC-10's pumped part stream that supports the natural circulation), efficiency 0.70 | 34.5 |
+| P-202 reflux pump and P-203 heavy-ends pump (Q10) | reflux 0.75 x S17 = 37.7 t/h at 1202 kg/m3; heavy ends S16 247 kg/h from 75 kPa(a) | 300 kPa for the reflux (a 29-stage column), 600 kPa(a) at the liquid burner, efficiencies 0.65 and 0.40 | 4.1 |
+| K-201 vacuum pump of C-201 (Q11) | isothermal compression at 313 K from the condenser's 60 kPa(a) to 110 kPa(a) | 15 kg/h of air in-leakage, the molar load doubled for the vapour it carries, liquid-ring isothermal efficiency 0.30 | 1.5 |
+| K-501 combustion-air fan (Q12) | S31, 5 862 kg/h at 298 K (1.38 m3/s), from 101.3 kPa to its 110 kPa(a) | efficiency 0.70 | 17.1 |
+| P-501 quench and scrubber circulation pump (Q13) | the liquor that carries Q8 (1 282 kW) through its cooler: 38.3 kg/s at the cp of water | 8 K cooling range, 250 kPa (about 10 m of tower, the spray nozzles, the cooler), 1120 kg/m3, efficiency 0.65 | 13.2 |
+| P-201 product pump (Q7, DWSIM, unchanged) | 50.3 t/h from 60 to 300 kPa(a) | efficiency 0.65 | 4.2 |
+
+Total 74.5 kW, 1.48 kWh per t of EDC (before: 0.084). The loop is a natural-circulation loop (SRC-10), so no pump circulates the reactor's liquid; the heat leaves as
+vapour, as in SRC-10 where the reactor vapour heats an evaporator. If the heat were instead taken by forced circulation of the reactor's liquid through the steam generator
+(1.41 kJ/(kg K), 10 K range, 1 945 kg/s, 150 kPa, efficiency 0.75, all ASSUMED), the loop pump would need about 350 kW more, about 7 kWh/t: an upper bound of the choice, recorded and not used.
+
+Not in feed:POWER, and why:
+- The 258 K brine chiller's compressor: E-102's 142 kW of cold is bought as product:BRINE and linked to the library's brine plant, whose own electricity (0.532 kWh per kWh of cold,
+  SRC-12) is counted there, about 75 kW or 1.5 kWh/t. Counting it here as well would count it twice.
+- The cooling-water pumps and tower fans, and the boiler-feed-water pumps of the raised steam: in the site's utility systems (D-001), the cooling water through its linked utility.
+- Lighting, instruments, control room, trace heating: not estimated (no open source for a merchant EDC plant); declared here.
+
+The issue's comparison estimated about 5 to 20 kWh/t. The calculated 1.48 kWh/t on site plus about 1.5 kWh/t in the brine utility is below that range; the difference is
+mostly a forced-circulation loop (the bound above) and general site loads. No open source gives a merchant EDC plant's electricity (the LVOC BREF reports the balanced
+EDC/VCM complex only, D-011), so the calculated value stands, with its assumptions named.
+
+## D-017 Steam level of the raised steam: 110 kPa(a) for a 10 K approach (2026-12-17)
+
+Decision: STMX, the steam raised from R-101's heat, is raised at 110 kPa(a), saturated at 375.4 K (SRC-11), instead of 150 kPa(a) (384.5 K). The heat is taken from the
+reactor's EDC vapour, which condenses at about 386 K in the steam generator and returns to the loop by P-101 (D-016). The approach is 10.7 K, against 1.6 K before.
+
+Reason: issue #1899: a 1.6 K approach is not a feasible exchanger, and the entry's own simulate warning flagged it. SRC-10 heats a column with reactor vapour at about 10 K
+(110 C reactor, 100 C column bottom), which sets the minimum approach used here (ASSUMED 10 K). The level is the highest with that approach (saturation at 376.15 K is 112.8 kPa(a));
+110 kPa(a) is rounded down. The amount of heat raised is unchanged (27.4 MW, 0.544 kWh/kg, 1.96 GJ/t): only its temperature, and so its exergy, falls. Because the steam has
+allocation share 0 and no credit (D-011), the EDC's inventory does not change with it.
+
+Rejected: keeping 150 kPa(a) (infeasible approach); raising the reactor temperature (D-005: the reactor outlet temperature sets DWSIM's vapour/liquid split and was chosen for
+the simulation's convergence; a change needs a new simulation and is not in the scope of #1899); integrating the heat with C-201's reboiler (D-009, D-015: the better
+design, which removes the imported LP steam, but a change of the flowsheet beyond this issue, left open).
+
+Assumes: steam at 110 kPa(a), about 9 kPa above the atmosphere, has a user on the site (deaerator, tracing, a low-pressure header); if not, the heat goes to cooling water, and
+the inventory of the EDC is the same (share 0).
+

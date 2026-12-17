@@ -13,7 +13,7 @@ location: GLO
 year: 2026
 boundary: gate-to-gate foreground of the plant
 technology: Direct chlorination of ethylene with chlorine in boiling EDC with FeCl3 (HTC) at 386 K and
-  250 kPa(a), 400 kt/a in 8000 h, the reaction heat (27 MW) raised as 150 kPa(a) steam; overhead condensed
+  250 kPa(a), 400 kt/a in 8000 h, the reaction heat (27 MW) raised as 110 kPa(a) steam; overhead condensed
   on cooling water, crude degassed at 150 kPa(a), vent condensed to 263 K on brine; EDC rectified in a
   heavy-ends column at 60 kPa(a) with an LP-steam reboiler; the vent and the heavy ends burnt at 1373
   K with natural-gas support fuel and excess air, the flue gas quenched with water and scrubbed with 50
@@ -158,7 +158,7 @@ exchanges:
   streams:
   - S31
   source: 'combustion air of the incinerator, stream S31 (from the energy balance of scripts/edc_balance.py):
-    taken from nature without burden; the fan''s electricity is not modelled (D-011)'
+    taken from nature without burden; the fan K-501''s electricity is in feed:POWER (Q12, D-016)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -215,23 +215,29 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 4.21438
+  amount: 74.54438
   unit: kWh
-  provenance: calculated
-  origin: simulated
   link:
-    source: flowsheet energy stream Q7 (product pump P-201), 0.0000837 kWh/kg; the incinerator's fan,
-      the scrubber's circulation pump and the refrigeration's compressor work are not modelled (D-009,
-      D-011)
+    source: 'flowsheet energy streams Q7 and Q9 to Q13: the product pump P-201 (DWSIM), the loop condensate
+      pump P-101, the reflux and heavy-ends pumps P-202/P-203, the vacuum pump K-201, the combustion-air
+      fan K-501 and the scrubber pump P-501 (scripts/edc_balance.py), 74.5 kW, 0.00148 kWh/kg; the brine
+      chiller''s compressor is counted in the linked brine utility (product:BRINE), not here (D-016)'
     missing: 'linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage),
       D-011; connect to: electricity, medium voltage, grid mix of the (undecided) site country'
   streams:
   - Q7
-  source: flowsheet energy stream Q7 (product pump P-201), 0.0000837 kWh/kg; the incinerator's fan, the
-    scrubber's circulation pump and the refrigeration's compressor work are not modelled (D-009, D-011)
+  - Q9
+  - Q10
+  - Q11
+  - Q12
+  - Q13
+  source: 'flowsheet energy streams Q7 and Q9 to Q13: the product pump P-201 (DWSIM), the loop condensate
+    pump P-101, the reflux and heavy-ends pumps P-202/P-203, the vacuum pump K-201, the combustion-air
+    fan K-501 and the scrubber pump P-501 (scripts/edc_balance.py), 74.5 kW, 0.00148 kWh/kg; the brine
+    chiller''s compressor is counted in the linked brine utility (product:BRINE), not here (D-016)'
   pedigree:
-    scores: [3, 4, 1, 3, 3]
-    rule: cheme default pedigree v1 (simulated, design maturity concept)
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
   carrier:
     kind: electricity
@@ -358,17 +364,17 @@ exchanges:
       NACL: NaCl
     source: stream table (S37)
 - key: product:STMX
-  title: LP steam raised 150 kPa(a) (reaction heat)
+  title: LP steam raised 110 kPa(a) (reaction heat)
   type: product
   amount: 27389.2
   unit: kWh
   provenance: calculated
   origin: simulated
   properties:
-    exergy: 808.21367
-    source: Carnot factor at the mean temperature Tm = Δh/Δs = 384.46 K of raising saturated (111.35 °C)
-      steam at 1.5 bar(a) from feed water at 105 °C (ASSUMED, a deaerator outlet), IAPWS-IF97, T0 = 298.15
-      K
+    exergy: 741.146044
+    source: Carnot factor at the mean temperature Tm = Δh/Δs = 375.44 K of raising saturated (102.29 °C)
+      steam at 1.1 bar(a) from feed water at 105 °C (ASSUMED, a deaerator outlet; above saturation, taken
+      as saturated liquid at 102.29 °C), IAPWS-IF97, T0 = 298.15 K
   streams:
   - Q1
   pedigree:
@@ -377,8 +383,8 @@ exchanges:
   basic_uncertainty: 1.05
   carrier:
     kind: steam
-    temperature: 111.35
-    pressure: 1.5
+    temperature: 102.25
+    pressure: 1.1
     level: LP
     source: utility of STMX in process/flowsheet.yaml
 - key: product:CW
@@ -1117,23 +1123,24 @@ allocation:
   substitution:
     STMX:
       source: steam raised in R-101, Q1 (D-009)
-      missing: 'no background chosen yet: heat from low-pressure steam (150 kPa(a)) of the site steam
+      missing: 'no background chosen yet: heat from low-pressure steam (110 kPa(a)) of the site steam
         system it displaces, e.g. a natural-gas boiler, per kWh of heat'
   source: 'D-011 (agent proposal, for the LCA practitioner to confirm): all burdens to the EDC; the LP
     steam raised in R-101 (27.4 MW, 0.54 kWh per kg of EDC) leaves without a burden and without a credit,
     as ethylbenzene-1 does for its exported steam.'
   deviation: The library hierarchy allocates exported steam by energy or exergy (docs/system-model.md).
-    The 150 kPa(a) steam is a waste heat of the reaction that the plant has no use for, and its allocation
-    depends on a site network not chosen. Shares 1/0 are the conservative choice for the EDC; the credit
-    the steam would earn by substitution is shown for comparison once its background is chosen (D-011).
+    The 110 kPa(a) steam (D-017) is a waste heat of the reaction that the plant has no use for, and its
+    allocation depends on a site network not chosen. Shares 1/0 are the conservative choice for the EDC;
+    the credit the steam would earn by substitution is shown for comparison once its background is chosen
+    (D-011).
 provenance:
   generator: cheme assess lca
   plant: 1,2-Dichloroethane (EDC) by high-temperature direct chlorination of ethylene (about 400 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:4240ae64fe67758d84aa5837d3126e73426eaaef617826726e2203014bb2c464
-    lca/lca.yaml: sha256:0d04f07baf33773cd976fdbb63d8e7b6fbac5d1432142238e85fdb3d67ed588e
-    process.yaml: sha256:ff5073869a70b6e766e1251567deb0e7bdaa265e1fb54c083724abd877c53392
-    process/flowsheet.yaml: sha256:609bd649f7584766274aa6a2a44fb5365693cf64447ff3d651d46f22b64bfc13
+    equipment/equipment-list.yaml: sha256:b39f85f1de640f53242c3bdb90378cb42743044c5a699d6e660039d54bb27c64
+    lca/lca.yaml: sha256:9d1a72cf75f83380c81aa03cef7fefbf4bbbfd0459c2c09109115508ac4d8f86
+    process.yaml: sha256:23f69aeabd60c844bf41af7d5184f6ff2aa7da57e9c91d1dd02e9479b7321168
+    process/flowsheet.yaml: sha256:b97dc9c063e7937e91aa403b74f7421f91e5806016dc6af228190cb48feec3b6
     process/materials.yaml: sha256:10cc25760d3e484e233631dcdc96b7ca86aaf6d0f72e1e242257e37fa4e6cf27
-    process/simulation.yaml: sha256:708ba9ab9b4d13bbfc66677dd81e5a10e775e6343c9ea7593dedcb92568c88d9
+    process/simulation.yaml: sha256:58e12c6c7c584f43f382068f9e08655e0b978ac0be2e6285e5c877bf68c0ec7f
