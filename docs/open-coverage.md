@@ -915,7 +915,7 @@ Of the 45 products of batch 9, **28 are new open activities** (30 activities wit
 | group | activities | method and source |
 |---|---|---|
 | wood | `wood-roundwood-industrial`, `sawnwood`, `plywood`, `glulam-clt-engineered-timber` | machine diesel 1.7 L per m3 (Skogforsk 2006 survey, one figure, found by search and not re-read in the report) plus ASSUMED haul; sawnwood, plywood, glulam yields and energy ASSUMED |
-| panels | `particleboard`, `fibreboard-mdf`, `oriented-strand-board`, `resin-urea-formaldehyde` | EU Wood-based Panels BREF (2016) Table 3.2 site-level power and heat per m3 (midpoints), Table 1.1 densities, Table 3.1 composition; heat 80 % wood-residue boiler (ASSUMED); UF resin from Atlas urea-1 and formaldehyde-1 (stoichiometry); pMDI of OSB not modelled (UF stand-in) |
+| panels | `particleboard`, `fibreboard-mdf`, `oriented-strand-board`, `resin-urea-formaldehyde` | EU Wood-based Panels BREF (2016) Table 3.2 site-level power and heat per m3 (midpoints), Table 1.1 densities, Table 3.1 composition; heat 80 % wood-residue boiler (ASSUMED); UF resin solids as batch 3's 65 wt% UF solution from Atlas urea-1 and formaldehyde-1 (#1849); pMDI of OSB not modelled (UF stand-in) |
 | pulp | `pulp-mechanical`, `pulp-recycled-recovered-paper`, `pulp-dissolving`, `paper-recovered-collection` | EU Pulp, Paper and Board BREF (2015) Table 2.9 note 8 (TMP) and Table 6.1 (stock preparation); recovered paper burden-free with ASSUMED collection (cut-off); dissolving pulp as 1.35 times Atlas kraft pulp (ASSUMED) |
 | paper and board | `paper-newsprint`, `-uncoated-woodfree`, `-coated`, `-printing-writing`, `-specialty`, `-tissue`, `-kraft-sack`, `paperboard-containerboard`, `-folding-boxboard`, `cardboard-recycled`, `corrugated-board-box` | BREF Tables 2.9, 5.17 and 6.25 midpoints of power and heat per tonne; furnish ASSUMED; heat 50 % biomass boiler, 50 % site steam (ASSUMED) |
 | fibres and fabrics | `polyester-fibre`, `nylon-fibre`, `acrylic-fibre`, `viscose-fibre`, `polyester-fabric`, `nonwoven-polypropylene`, `textile-wet-processing-synthetic` | Atlas pet-1, polyamide-6-1, acrylonitrile-1, polypropylene-1 plus ASSUMED spinning and forming electricity; viscose recipe ASSUMED; wet processing from the 2003 EU Textiles BREF (3.5 to 17 kWh per kg, electricity 1.5 to 6) |
@@ -1050,8 +1050,9 @@ PTFE, PVDF, PPS, polyimide, PEEK, polysulfone and liquid crystal polymer (specia
 route figure and no Atlas monomer plant; the fluoropolymers need chlorodifluoromethane, the others multi-step
 aromatics), the PVC heat stabiliser and the nucleating additive (unspecified chemistry). The rubbers, UF, alkyd and
 liquid epoxy, phenol-formaldehyde and melamine-formaldehyde resins of the polymer family are rows of batch 3, written
-in parallel; the epoxy, phenolic and melamine activities here build their resin inline so that no activity is
-duplicated. The open database has 498 activities (455 before). Files: `lci/open/polymers.yaml` (29),
+in parallel; the epoxy, phenolic and melamine activities here first built their resin inline, and since #1849 take
+batch 3's resin activities as inputs (`epoxy-resin-liquid`, `phenol-formaldehyde-resin`, `melamine-formaldehyde-resin`),
+so that each resin is modelled once. The open database has 498 activities (455 before). Files: `lci/open/polymers.yaml` (29),
 `plastics-conversion.yaml` (14); 33 technosphere entries in `lci/mappings.yaml` (30 Atlas monomer and polymer plants
 with ids ending `-atlas`, so that no Atlas process exchange is relinked by its chemical slug, and 3 open activities).
 
@@ -1059,7 +1060,7 @@ with ids ending `-atlas`, so that no Atlas process exchange is relinked by its c
 |---|---|---|
 | commodity and engineering polymers | ABS, SAN, EPS beads, EVA, PE wax, EVOH, PBT, PBAT, PLA, POM, PHA, thermoplastic starch, SBS, TPO | the library's monomer plants by stoichiometry or an ASSUMED recipe; polymerisation energy from the EU Polymers BREF (Tables 3.10, 3.11, 4.10, 4.12, 4.14, 7.3: EPS 1.8 GJ, GPPS 1.08, HIPS 1.48, EVA 1250 kWh per tonne, ESBR steam and power), else ASSUMED |
 | polyurethanes | polyether polyol, flexible foam (TDI), rigid foam (polymeric MDI, pentane), TPU | ASSUMED recipes, CO2 of the water-isocyanate reaction as fossil CO2, foaming energy DOE Table 3-2 |
-| resins | cured epoxy, unsaturated polyester, melamine laminate, phenolic moulding compound, silicone rubber | inline stoichiometry from BPA and epichlorohydrin, maleic and phthalic anhydride and glycol (BREF Table 6.6 energy), melamine from urea, novolac, chlorosilane |
+| resins | cured epoxy, unsaturated polyester, melamine laminate, phenolic moulding compound, silicone rubber | batch 3's liquid epoxy, melamine and phenol formaldehyde resins plus ASSUMED hardener, paper, wood flour and conversion energy (#1849; the resol stands in for a novolac); inline stoichiometry from maleic and phthalic anhydride and glycol (BREF Table 6.6 energy) and chlorosilane |
 | plasticisers, additives | DINP, ATBC citrate, TBBPA, ATH, white masterbatch | stoichiometry from phthalic anhydride, butanol, bromine (HBr recycled), aluminium hydroxide, TiO2; ASSUMED energies |
 | conversion | injection moulding, blown film, bag, extruded profile, blow moulding, thermoforming, BOPP and PET film, PET fibre, PVC flooring | polymer plus the on-site energy per lb of resin of the US DOE bandwidth study (Table 3-2, public domain), split ASSUMED 60 % electricity, 40 % gas heat, with an ASSUMED yield |
 | recycled pellets | HDPE, LDPE, PP, PET | burden-free bales (cut-off, ADR 0056), ASSUMED sorting and washing energy, DOE sheet-extrusion energy; PET from the library's washed flake |

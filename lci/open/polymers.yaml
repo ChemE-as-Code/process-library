@@ -771,26 +771,17 @@ activities:
   unit: kilogram
   location: GLO
   inputs:
-  - use: bisphenol-a-atlas
-    amount: 0.607879
-    source: stoichiometry 228.29 / 340.4 = 0.6707 per kg of resin, x 0.88 resin share x 1.03 loss
-  - use: epichlorohydrin-atlas
-    amount: 0.492715
-    source: stoichiometry 2 x 92.52 / 340.4 = 0.5436 per kg of resin, x 0.88 x 1.03 loss (the excess recovers)
-  - use: sodium-hydroxide
-    amount: 0.42604
-    source: 'stoichiometry 2 x 40.0 / 340.4 = 0.2350 kg NaOH per kg of resin, x 0.88 x 1.03, as 50 % solution: / 0.5'
+  - use: epoxy-resin-liquid
+    amount: 0.88
+    source: 'ASSUMED 88 % liquid DGEBA resin, as batch 3''s liquid epoxy resin (epoxy-resin-liquid-bpa-epichlorohydrin:
+      bisphenol A, epichlorohydrin and caustic soda by stoichiometry, with its own steam and power for the salt removal and
+      the epichlorohydrin recovery); built inline here until #1849'
   - use: ethyleneamines-atlas
     amount: 0.12
     source: ASSUMED 12 % amine hardener (ethylene diamine as the library's ethyleneamines product)
-  - use: heat-from-steam
-    amount: 2.544
-    source: 'ASSUMED 3 MJ per kg of resin for the dehydrochlorination, washing and distillation, and 0.15 kWh for the cure;
-      80% of it ASSUMED steam: 3.18 x 0.8 = 2.544 MJ per kg'
   - use: electricity
-    amount: 0.176667
-    source: 'ASSUMED 3 MJ per kg of resin for the dehydrochlorination, washing and distillation, and 0.15 kWh for the cure;
-      the other 20% ASSUMED electricity: 3.18 x 0.2 / 3.6 = 0.1767 kWh per kg'
+    amount: 0.15
+    source: ASSUMED 0.15 kWh per kg for the cure (mixing, casting and oven); the resin's own energy is in the liquid resin
   data_quality:
     status: screening
     sources:
@@ -801,13 +792,12 @@ activities:
         4.0 (ADR 0052).
     reference_year: 2006
     geography: global Tier-0 screening value; steam and grid follow the site
-    notes: The liquid resin is built inline in this activity so that it does not duplicate a separate liquid-epoxy activity.
-      ASSUMED hardener share and yields.
-  source: 'Cured epoxy per kg: 88 % liquid DGEBA resin by the stoichiometry of the library''s bisphenol A and epichlorohydrin
-    with sodium hydroxide (0.6706 kg BPA, 0.5436 kg epichlorohydrin and 0.2350 kg NaOH per kg of resin at the n=0 molecule
-    340.4 g/mol, 3 % ASSUMED loss, the NaCl brine not counted) and 12 % ethylene diamine as the library''s ethyleneamine
-    (ASSUMED hardener), ASSUMED steam for the resin finishing and electricity for the cure. Left out: fillers, accelerators,
-    infrastructure.'
+    notes: The liquid resin is batch 3's activity (lci/open/chemicals-organics-b3.yaml), so that the resin is modelled once
+      (#1849; it was built inline here before). ASSUMED hardener share and cure energy.
+  source: 'Cured epoxy per kg: 88 % liquid DGEBA resin, batch 3''s liquid epoxy resin activity (the stoichiometry of the
+    library''s bisphenol A and epichlorohydrin with sodium hydroxide at the n=0 molecule 340.4 g/mol, the NaCl brine not
+    counted), and 12 % ethylene diamine as the library''s ethyleneamine (ASSUMED hardener), with ASSUMED electricity for
+    the cure. Left out: fillers, accelerators, infrastructure.'
 - id: unsaturated-polyester-resin
   name: unsaturated polyester resin, 35 % styrene (open screening)
   reference_product: unsaturated polyester resin
@@ -869,28 +859,16 @@ activities:
   - use: kraft-pulp-atlas
     amount: 0.65
     source: ASSUMED 65 % paper, bleached kraft pulp as a stand-in
-  - use: urea-atlas
-    amount: 0.63753
-    source: stoichiometry 6 x 60.06 / 126.12 = 2.857 kg urea per kg melamine, x 0.2188 kg melamine per kg x 1.02 loss ASSUMED
-  - use: formalin-atlas
-    amount: 0.42
-    source: ASSUMED 1.2 kg of 50 wt% formalin per kg of resin solids x 0.35 = 0.42 kg per kg
+  - use: melamine-formaldehyde-resin
+    amount: 0.35
+    source: 'ASSUMED 35 % melamine-formaldehyde resin solids, as batch 3''s melamine formaldehyde resin (melamine of batch 3
+      from urea-1 with its process CO2, and formaldehyde-1''s formalin); built inline here until #1849'
   - use: heat-from-steam
-    amount: 5.625
-    source: ASSUMED 12 MJ of steam per kg melamine (0.2188 x 12) and 3 MJ per kg for impregnation, drying and pressing
+    amount: 3.0
+    source: ASSUMED 3 MJ of steam per kg for impregnation, drying and pressing (the melamine's steam is in batch 3's melamine)
   - use: electricity
     amount: 0.3
     source: ASSUMED 0.3 kWh per kg for the press and the drives
-  emissions:
-  - flow:
-      uuid: 349b29d1-3e58-4c66-98b9-9d1a076efd2e
-      name: Carbon dioxide, fossil
-      categories:
-      - air
-      unit: kilogram
-    amount: 0.229001
-    source: 'stoichiometry: 3 CO2 per melamine, 3 x 44.01 / 126.12 = 1.047 kg per kg melamine x 0.2188 = 0.2290 kg fossil
-      CO2 per kg (the carbon is the natural-gas CO2 of the urea)'
   data_quality:
     status: screening
     sources:
@@ -901,30 +879,27 @@ activities:
         4.0 (ADR 0052).
     reference_year: 2006
     geography: global Tier-0 screening value; steam and grid follow the site
-    notes: Inline resin so that it does not duplicate a melamine-formaldehyde resin activity. All shares and energies ASSUMED.
+    notes: The resin is batch 3's melamine formaldehyde resin (lci/open/chemicals-organics-b3.yaml), so that the resin is
+      modelled once (#1849; it was built inline here before). All shares and energies ASSUMED.
   source: 'Laminate per kg: ASSUMED 65 % paper (the library''s bleached kraft pulp as the stand-in) and 35 % melamine-formaldehyde
-    resin solids. The resin is built inline: melamine from urea (stoichiometry 6 urea to 1 melamine with 3 CO2 and 6 NH3,
-    2.857 kg of urea per kg melamine, ASSUMED 12 MJ of steam per kg melamine, CO2 released as fossil CO2) and 50 wt% formalin
-    (ASSUMED 1.2 kg per kg of resin solids) at 62.5 % melamine. Left out: the impregnation drying solvent, overlay, infrastructure.'
+    resin solids, batch 3''s resin activity (melamine from urea by the high-pressure process with its process CO2, and 50
+    wt% formalin), with ASSUMED steam for impregnation, drying and pressing and power for the press. Left out: the impregnation
+    drying solvent, overlay, infrastructure.'
 - id: phenolic-resin-moulding
   name: phenolic moulding compound, novolac with wood flour (open screening)
   reference_product: phenolic moulding compound
   unit: kilogram
   location: GLO
   inputs:
-  - use: phenol-atlas
-    amount: 0.499031
-    source: 'stoichiometry: x (1 + 0.8 x 30.03/94.11 - 0.8 x 18.015/94.11) = 1 gives 0.9073 kg phenol per kg novolac, x
-      0.55'
-  - use: formalin-atlas
-    amount: 0.254781
-    source: 0.8 x 30.03 / 94.11 = 0.2553 kg CH2O per kg phenol x 0.9073 x 0.55, as 50 wt% formalin (x 2)
+  - use: phenol-formaldehyde-resin
+    amount: 0.55
+    source: 'ASSUMED 55 % phenolic resin solids, as batch 3''s phenol formaldehyde resin (acetone-1''s phenol and formaldehyde-1''s
+      formalin, with its own steam and power). That activity is a resol (formaldehyde to phenol 1.5, 0.723 kg phenol per
+      kg); it stands in for the novolac of a moulding compound (ratio about 0.8, 0.907 kg phenol per kg), so the phenol is
+      about 20 % low; built inline here until #1849'
   - use: wood-chips
     amount: 0.4
     source: ASSUMED 40 % wood flour, the wood-chip supply as a stand-in
-  - use: heat-from-steam
-    amount: 0.825
-    source: ASSUMED 1.5 MJ of steam per kg novolac (reaction heat, vacuum dehydration) x 0.55
   - use: electricity
     amount: 0.3
     source: ASSUMED 0.3 kWh per kg for hot-roll or extruder compounding and grinding
@@ -938,12 +913,13 @@ activities:
         4.0 (ADR 0052).
     reference_year: 2006
     geography: global Tier-0 screening value; steam and grid follow the site
-    notes: Inline resin (no separate novolac activity). The phenol is the co-product of the cumene route with the library's
-      allocation.
-  source: 'Moulding compound per kg: ASSUMED 55 % novolac resin (phenol and 50 wt% formalin at an ASSUMED 0.8 formaldehyde
-    to phenol mol ratio, water of condensation leaves; the library''s phenol from cumene and its formalin plant), 40 % wood
-    flour (the library''s wood-chip supply as a stand-in) and 5 % additives (not counted), with ASSUMED steam for the resin
-    and electricity for the compounding. Left out: hexamine curing agent, additives, infrastructure.'
+    notes: The resin is batch 3's phenol formaldehyde resin (lci/open/chemicals-organics-b3.yaml), so that the resin is modelled
+      once (#1849; a novolac was built inline here before). The library has no novolac activity; the resol stands in for it.
+      The phenol is the co-product of the cumene route with the library's allocation.
+  source: 'Moulding compound per kg: ASSUMED 55 % phenolic resin, batch 3''s phenol formaldehyde resin (a resol standing in
+    for the novolac; the library''s phenol from cumene and its formalin plant), 40 % wood flour (the library''s wood-chip supply
+    as a stand-in) and 5 % additives (not counted), with ASSUMED electricity for the compounding. Left out: hexamine curing
+    agent, additives, infrastructure.'
 - id: silicone-rubber
   name: silicone rubber, peroxide-cured HTV (open screening)
   reference_product: silicone rubber
