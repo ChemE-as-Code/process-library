@@ -121,8 +121,10 @@ ANL_WW_PPM = 50.0               # aniline in the stripped wastewater
 DPA_RESIDUE_WT = 0.5            # diphenylamine mass fraction in the C-202 bottoms
 LIGHTS_ANL_PER_BZ = 1.0         # kg aniline per kg benzene in the C-201 low-boiler draw
 T_RIN = 513.15                  # reactor inlet
-P = {"S1": 500, "S1B": 650, "S2": 2850, "S3": 400, "S4": 560, "S5": 540, "S6": 530, "S7": 500,
-     "S8": 485, "S9": 460, "S10": P_SEP}
+# loop pressures S3..S10 from scripts/loop_pressure_drop.py (D-014): calculated item drops with a
+# 25 % allowance, 45 kPa from the circulator discharge to its suction
+P = {"S1": 500, "S1B": 650, "S2": 2850, "S3": 409, "S4": 454, "S5": 431, "S6": 431, "S7": 419,
+     "S8": 418, "S9": 414, "S10": P_SEP}
 ETA_K = 0.75
 REFLUX_MARGIN = 1.3
 C201_PTOP, C201_PBOT = 60.0, 70.0
