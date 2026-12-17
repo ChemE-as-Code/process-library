@@ -52,8 +52,8 @@ Sensitivity, Climate change (kg CO2-eq) (Spearman rank correlation with the tota
 
 | flow | phase | per functional unit | provenance | background |
 |---|---|---|---|---|
-| feed:ETH (input) | operation | 0.547967 kg | assumed | missing: no background linked yet. Connect: ethylene, polymer grade, from steam cracking of naphtha or ethane (market for ethylene), per kg; no olefins process in the library yet (chemicals registry has no ethylene entry) |
-| feed:OXY (input) | operation | 0.543378 kg | assumed | missing: no background linked yet. Connect: the library's asu-1 dataset (product GOXP, gaseous oxygen 99.5 mol% at 30 barg, by pipeline), or a market for oxygen, gaseous, per kg |
+| feed:ETH (input) | operation | 0.547967 kg | assumed | missing: linked to processes/ethylene-1 (lca/mappings.yaml): polymer-grade ethylene by ethane steam cracking, kg for kg (D-014); a naphtha cracker or a market for ethylene, per kg, would be the alternative background |
+| feed:OXY (input) | operation | 0.543378 kg | assumed | missing: linked to processes/asu-1 (lca/mappings.yaml): product GOXP, gaseous oxygen 99.5 mol% at 30 barg by pipeline, kg for kg (D-014) |
 | feed:MET (input) | operation | 0.00925373 kg | assumed | missing: no background linked yet. Connect: natural gas, high pressure, at the site (market for natural gas), per kg, as the methane ballast make-up (counted as pure CH4, D-004) |
 | feed:PW (input) | operation | 0.21203 kg | assumed | missing: no background linked yet. Connect: water, deionised/demineralised, from the site's water treatment, per kg |
 | feed:MPS (input) | operation | 1.05808 kWh | assumed | missing: no background linked yet. Connect: heat from MP steam 2800 kPa(a) of the site's boiler or CHP plant (natural gas fired, condensate returned), per kWh of heat delivered; the library's utility-steam-ng-boiler is a candidate once its grade matches |
@@ -82,8 +82,8 @@ These exchanges have no burden in the category: the totals exclude them (they ar
 
 | category | flow | quantity | why |
 |---|---|---|---|
-| climate-change | feed:ETH | 0.547967 kg | declared missing: no background available (no background linked yet. Connect: ethylene, polymer grade, from steam cracking of naphtha or ethane (market for ethylene), per kg; no olefins process in the library yet (chemicals registry has no ethylene entry)) |
-| climate-change | feed:OXY | 0.543378 kg | declared missing: no background available (no background linked yet. Connect: the library's asu-1 dataset (product GOXP, gaseous oxygen 99.5 mol% at 30 barg, by pipeline), or a market for oxygen, gaseous, per kg) |
+| climate-change | feed:ETH | 0.547967 kg | declared missing: no background available (linked to processes/ethylene-1 (lca/mappings.yaml): polymer-grade ethylene by ethane steam cracking, kg for kg (D-014); a naphtha cracker or a market for ethylene, per kg, would be the alternative background) |
+| climate-change | feed:OXY | 0.543378 kg | declared missing: no background available (linked to processes/asu-1 (lca/mappings.yaml): product GOXP, gaseous oxygen 99.5 mol% at 30 barg by pipeline, kg for kg (D-014)) |
 | climate-change | feed:MET | 0.00925373 kg | declared missing: no background available (no background linked yet. Connect: natural gas, high pressure, at the site (market for natural gas), per kg, as the methane ballast make-up (counted as pure CH4, D-004)) |
 | climate-change | feed:PW | 0.21203 kg | declared missing: no background available (no background linked yet. Connect: water, deionised/demineralised, from the site's water treatment, per kg) |
 | climate-change | feed:MPS | 1.05808 kWh | declared missing: no background available (no background linked yet. Connect: heat from MP steam 2800 kPa(a) of the site's boiler or CHP plant (natural gas fired, condensate returned), per kWh of heat delivered; the library's utility-steam-ng-boiler is a candidate once its grade matches) |
