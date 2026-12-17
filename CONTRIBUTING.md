@@ -116,6 +116,36 @@ When the script changes, update the flowsheet values it sources in the same comm
 fails the `balance-scripts` job. A duty that `cheme process propagate --fill` writes for a
 conversion step (`provenance: calculated`) stays out of the script's balance output (print it as
 a cross-check instead): the checker reports it as `duplicate`, which fails the job too.
+The contract counts only in code: a script follows it when its code reads `BALANCE_OUTPUT`, not
+when a docstring or a comment names the variable.
+
+#### A check script whose numbers DESIGN.md quotes
+
+A script that computes an independent bound on the design (a minimum reflux, an energy-balance
+residual, an equilibrium limit) and whose result `DESIGN.md` quotes, but that supplies the
+flowsheet no value, is a **check script**: no flowsheet `source` cites it and it writes no
+balance output. It declares itself with a comment line of its own, best the file's first line,
+naming where its numbers are published
+([ADR 0069](docs/adr/0069-check-scripts-declare-themselves-and-ci-runs-them.md)):
+
+```python
+# check-script: DESIGN.md D-013 (column reflux margins)
+"""Hand check of the two distillation columns ..."""
+```
+
+The `balance-scripts` job runs every declared script of the processes a change touches with
+`cheme run` and the `props` extra (thermo, chemicals), and fails when one exits non-zero; it
+does not compare the printed numbers with `DESIGN.md` yet, so update the quoted numbers in the
+same commit as the script. Run them locally with the pinned core (the commit in
+`.github/workflows/validate.yml`):
+
+```sh
+uv run scripts/run_check_scripts.py --library . --process <id> \
+  --cheme "uvx --python 3.12 --from 'cheme-as-code[props,units,cantera] @ git+https://github.com/ChemE-as-Code/core.git@<pinned commit>' cheme"
+```
+
+A script that needs DWSIM or anything else CI does not install is not declared; its decision
+says that no CI job runs it.
 
 #### An LCI dataset, its mappings, gaps and allocation
 
