@@ -1,0 +1,93 @@
+# The DWSIM model of cyclohexane-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-011 in DESIGN.md. It covers the whole flowsheet. Every spec
+# repeats a design choice of DESIGN.md (source given) or is ASSUMED with its reason.
+# Peng-Robinson is not benchmarked by core for hydrogen with C6/C7 hydrocarbons (core's simulation
+# benchmarks cover N2/O2/Ar and ethanol-water only): the results are a concept balance, not a
+# validated model.
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 28.5              # the highest pressure of the flowsheet: the pump and compressor discharge and the make-up hydrogen, 2850 kPa(a) (D-004)
+    pressure_unit: bar(a)
+    is_polar: false                   # benzene, toluene, the cycloalkanes, hydrogen and nitrogen: nonpolar
+    is_electrolyte: false             # no ions
+    has_pseudocomponents: false       # seven pure compounds with CAS numbers (process/materials.yaml)
+    interaction_parameters_available: false  # uncertain: not checked which hydrogen/hydrocarbon pairs DWSIM's PR set covers; the conservative answer
+    liquid_liquid_expected: false     # no water enters; the hydrocarbons are fully miscible
+    vapor_association_expected: false # no carboxylic acids or HF
+# Two recycles: the hydrogen loop, torn at the compressed recycle gas S4, and the feed/effluent
+# exchanger E-101, torn at the reactor effluent S7. First guesses from the hand balance
+# (scripts/hand_balance.py; guesses, never stream values).
+tear_streams: [S4, S7]
+guesses:
+  S7:
+    temperature: {value: 503.15, provenance: assumed, source: "D-004: reactor outlet"}
+    pressure: {value: 2700, provenance: assumed, source: D-004}
+    flow: {value: 13412.0, basis: mass, provenance: assumed, source: "scripts/hand_balance.py: the fresh feeds plus the recycle gas"}
+    composition: {basis: mole_fraction, values: {H2: 0.683, N2: 0.0235, CYH: 0.2932, MCH: 0.0003}, provenance: assumed, source: "scripts/hand_balance.py, D-005"}
+  S4:
+    temperature: {value: 325.0, provenance: assumed, source: "D-006: K-101 outlet, about 12 K above the separator"}
+    pressure: {value: 2850, provenance: assumed, source: D-004}
+    flow: {value: 820.0, basis: mass, provenance: assumed, source: "scripts/hand_balance.py: 341 kmol/h hydrogen with about 3 mol% nitrogen and 1 mol% cyclohexane vapour"}
+    composition: {basis: mole_fraction, values: {H2: 0.955, N2: 0.033, CYH: 0.012}, provenance: assumed, source: "scripts/hand_balance.py, D-006"}
+specs:
+  # ---- feed (D-004)
+  P101:
+    unit: pump
+    outlet_pressure: {value: 2850, provenance: assumed, source: "D-004: the loop pressure at the feed mixer, equal to the make-up hydrogen's delivery pressure"}
+    efficiency: {value: 0.65, provenance: assumed, source: "D-010: pump efficiency"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010: motor"}
+  # ---- reaction (D-004, D-005, D-008)
+  E101:
+    cold_outlet_temperature: {value: 443.15, provenance: assumed, source: "D-004: reactor inlet 170 C, between US 4,108,912 A's 160 C and US 6,153,805 A's 200 C; 453 K left the exchanger short of heat (D-011)"}
+    cold_pressure_drop: {value: 50, unit: kPa, provenance: assumed, source: "D-004: 50 kPa per exchanger side"}
+    hot_pressure_drop: {value: 50, unit: kPa, provenance: assumed, source: "D-004: 50 kPa per exchanger side"}
+    min_approach: {value: 10, unit: K, provenance: assumed, source: "D-009: least approach of a process/process exchanger"}
+  R101:
+    mode: outlet_temperature
+    # the boiling water on the shell raises 600 kPa(a) steam (432 K), below the 443 K inlet (D-005)
+    outlet_temperature: {value: 503.15, provenance: assumed, source: "D-004: outlet 230 C, the tubes held by the boiling water on the shell; below the 300 C above which US 6,153,805 A finds methylcyclopentane rising and below 500 F (US 3,387,049 A's limit per zone)"}
+    pressure_drop: {value: 100, unit: kPa, provenance: assumed, source: "D-004: 2800 to 2700 kPa(a) over the catalyst tubes"}
+  E102:
+    unit: cooler
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-006: separator at 40 C on cooling water"}
+    pressure_drop: {value: 50, unit: kPa, provenance: assumed, source: "D-004: 50 kPa"}
+  # ---- loop (D-006)
+  V101:
+    outlets: {gas: vapor, liq: liquid}   # adiabatic at the cooler outlet, 313.15 K and 2600 kPa(a)
+  SP101:
+    split:
+      rec: {value: 0.96, provenance: assumed, source: "D-006: 4 % of the separator gas purged to hold the make-up's nitrogen at a few mol% in the loop"}
+  K101:
+    unit: compressor
+    outlet_pressure: {value: 2850, provenance: assumed, source: "D-004: back to the feed mixer's pressure"}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-010: isentropic efficiency"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010: motor and gear"}
+  # ---- stabiliser (D-007)
+  VLV101:
+    unit: valve
+    outlet_pressure: {value: 320, provenance: assumed, source: "D-007: stabiliser feed pressure"}
+  # D-007, D-011: the stabiliser is modelled as one equilibrium stage: the let-down liquid heated
+  # on LP steam and flashed, the flash vapour cooled on cooling water and knocked out, the
+  # condensate returned to the product. DWSIM's shortcut column put the partial condenser of this
+  # hydrogen-rich overhead at 25 K (the distillate's bubble point), and the rigorous column did not
+  # converge with hydrogen in the feed (trials recorded in D-011).
+  E202:
+    unit: heater
+    outlet_temperature: {value: 385.15, provenance: assumed, source: "D-007: 112 C at 320 kPa(a), some 13 K below the bubble point of cyclohexane there, enough to drive the dissolved hydrogen and nitrogen out"}
+    pressure_drop: {value: 10, unit: kPa, provenance: assumed, source: "D-007: 320 to 310 kPa(a)"}
+  V201:
+    outlets: {gas: vapor, liq: liquid}   # adiabatic at the heater outlet
+  E203:
+    unit: cooler
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-007: off-gas condensed at 40 C on cooling water, as the effluent condenser"}
+    pressure_drop: {value: 10, unit: kPa, provenance: assumed, source: "D-007: 310 to 300 kPa(a)"}
+  V202:
+    outlets: {gas: vapor, liq: liquid}   # adiabatic at the condenser outlet
+  E201:
+    unit: cooler
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "D-007: product to storage at 40 C"}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-007: neglected"}
