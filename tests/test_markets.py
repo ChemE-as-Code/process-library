@@ -96,7 +96,7 @@ def test_library_markets_load_without_problems() -> None:
         "market:nitrogen/gan-8barg-10ppm:RER", LIN_MARKET, "market:oxygen/gox-30barg-99.5:RER", "market:oxygen/lox:RER",
         "market:polyvinyl-chloride:CN", "market:polyvinyl-chloride:GLO", "market:polyvinyl-chloride:IN", "market:polyvinyl-chloride:RAS",
         "market:polyvinyl-chloride:RER",
-        "market:propylene:CN", "market:propylene:RER", "market:propylene:US", "market:sodium-carbonate:BW", "market:sodium-carbonate:CN",
+        "market:propylene-glycol-methyl-ether:GLO", "market:propylene:CN", "market:propylene:RER", "market:propylene:US", "market:sodium-carbonate:BW", "market:sodium-carbonate:CN",
         "market:sodium-carbonate:DE", "market:sodium-carbonate:GLO", "market:sodium-carbonate:KE", "market:sodium-carbonate:US",
         "market:sulfuric-acid:CL", "market:sulfuric-acid:CN", "market:sulfuric-acid:JP", "market:sulfuric-acid:RER", "market:sulfuric-acid:US",
         "market:titanium-dioxide:CN", "market:titanium-dioxide:GLO", "market:titanium-dioxide:IN", "market:titanium-dioxide:JP",

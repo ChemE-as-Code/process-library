@@ -1,0 +1,121 @@
+# Goal and scope of the propylene-glycol-methyl-ether-1 LCI. Schema: `cheme schema lca`.
+# Outputs: `cheme assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json,
+# results); never edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-008): every exchange of the plant
+# with its amount per kg of PGME from the design case of process/flowsheet.yaml. This study links
+# no background, so every feed, utility and waste carries `missing:` with the activity it should
+# connect to, never zero. In the Atlas LCI (scripts/build_lci.py) lca/mappings.yaml links the
+# propylene oxide to propylene-oxide-1, the methanol to methanol-1, the catalyst solution to the
+# shared sodium methoxide 30 % entry, the LP and MP steam as heat and the three wastes to
+# incineration at their carbon levels; the shared lci/mappings.yaml links electricity and cooling
+# water.
+#
+# Two products (PGME, DPGME) from one reactor and one separation train: mass allocation (D-009),
+# recorded below with its deviation from the library hierarchy. DPGME is a co-product of the
+# allocation, never an output linked to a supply (ADR 0042).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of propylene glycol methyl ether (PGME,
+  1-methoxy-2-propanol) made from methanol and propylene oxide over dissolved sodium methoxide,
+  with dipropylene glycol methyl ether (DPGME) as co-product, at the concept stage: which raw
+  materials, utilities and wastes the plant exchanges per kg of PGME, as the foreground for a
+  cradle-to-gate study with the library's propylene oxide and methanol producers, and as the
+  producer future consumers of PGME link.
+functional_unit: {product: PGMEP, amount: 1, unit: kg, source: "1 kg of PGME (99.66 wt% 1-methoxy-2-propanol, 0.29 wt% 2-methoxy-1-propanol, 0.05 wt% methanol) at the plant gate to storage, stream S12 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Base-catalysed (sodium methoxide, 0.55 mol% of the propylene oxide) liquid-phase reaction of propylene oxide with 6.1 mol methanol per mol in a feed-cooled multitubular reactor (326 K feed, 456 K outlet, 3.0-3.2 MPa(a), complete conversion), product split 81.7/0.8/12.5/5.0 % of the propylene oxide to PGME, 2-methoxy-1-propanol, DPGME and TPGME after the Port of Rotterdam node P3 (Tan et al. 2024); methanol column near atmospheric pressure with recycle and 0.16 % purge; vacuum columns for PGME (50 kPa(a)), an isomer cut and DPGME; 90 kt/a of PGME in 8000 h; no heat integration"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA); capacity and product split derived from the CC BY 4.0 dataset of Tan et al. 2024 (NOTICE.md)"
+system_model: cutoff
+allocation:
+  method: mass
+  coproducts: [PGMEP, DPGMEP]
+  source: >-
+    D-009: mass allocation between PGME and DPGME (88.84 and 11.16 % of the product mass). Both
+    come from one reactor, whose split is set by the methanol ratio for both at once, and one
+    separation train, so neither product can be singled out as the cause of a feed or a utility
+    and subdivision is not possible; the isomer cut, the purge and the residue are wastes. Both
+    are glycol ether solvents sold by mass at prices of the same order (no open, dated price was
+    sourced), so the WBCSD price-ratio test of the library hierarchy (docs/system-model.md section
+    2) would be expected to give mass.
+  deviation: >-
+    The library hierarchy asks for the WBCSD price ratio to decide between mass and economic
+    allocation. No open, dated prices of PGME and DPGME were sourced in this work (open item,
+    DESIGN.md D-009), so the ratio is not shown; mass is used as the physical basis for two
+    similar co-products of one reactor and train, as propylene-glycol-1 does. To revisit with
+    open prices.
+flows:
+  # --- raw materials
+  - key: feed:POF
+    missing: "linked to processes/propylene-oxide-1 (lca/mappings.yaml): propylene oxide by the HPPO route, 99.99 wt%, kg for kg"
+    source: "flowsheet stream S1, 0.794 kg per kg of PGME before allocation (D-003, D-004)"
+  - key: feed:MEF
+    missing: "linked to processes/methanol-1 (lca/mappings.yaml): methanol grade AA, kg for kg"
+    source: "flowsheet stream S2, 0.391 kg per kg of PGME: the methanol taken up by the reaction, the purge and the methanol left in the product (D-003)"
+  - key: feed:CAT
+    missing: "linked in the Atlas LCI to the shared sodium methoxide 30 wt% in methanol entry (lca/mappings.yaml); connect to: sodium methoxide solution 30 wt% in methanol (the library's sodium-methoxide-1 once merged), per kg of solution"
+    source: "flowsheet stream S3, 0.0136 kg of solution per kg of PGME (4.1 g sodium methoxide), the dose of FVO 3206 (D-003)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (pumps, 74 kW) and P2 (vacuum systems, 30 kW ASSUMED), 0.0093 kWh per kg of PGME (D-007)"
+    notes: "A lower estimate: the vacuum systems' power is ASSUMED at 10 kW each (no source read), the pumps' from V dP; the site's other loads are not in it, and the cooling water's pumps and fans sit in the linked cooling-water service (D-007). The Rotterdam node uses 0.0039 kWh/kg."
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy stream Q1 (the reboiler of the methanol column C-201), 0.543 kWh per kg of PGME (D-005, D-007)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q3, Q6 and Q9 (the reboilers of C-301, C-302 and C-303), 0.825 kWh per kg of PGME, of which C-301 0.801 (D-006, D-007)"
+    notes: "Steam in all 1.368 kWh/kg (4.93 GJ/t) against 6.11 GJ/t in the Rotterdam node P3 (Tan et al. 2024, its LLPS, MPS and HPS energy over its PGME output): the node's columns are not described, so the gap is not explained; heat losses, tracing and start-up are not counted here (dataset system_boundary.excluded, D-007, D-010)."
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q2, Q4, Q7, Q10 (condensers) and Q5, Q8, Q11, Q12 (coolers), 1.737 kWh per kg of PGME (D-007)"
+  # --- wastes to treatment
+  - key: product:ISO
+    treatment: {kind: waste, route: "incineration of the isomer cut (PGME and 2-methoxy-1-propanol with some DPGME) in a hazardous-waste incinerator"}
+    missing: "linked in the Atlas LCI to incineration at 60 wt% fossil carbon (lca/mappings.yaml); connect to: treatment of an oxygenated solvent waste (no halogen or nitrogen), hazardous-waste incineration, per kg"
+    source: "flowsheet stream S15, 0.0182 kg per kg of PGME, as the Rotterdam node's WS-IPGME (D-006)"
+  - key: product:PRG
+    treatment: {kind: waste, route: "incineration of the methanol purge"}
+    missing: "linked in the Atlas LCI to incineration at 30 wt% fossil carbon (lca/mappings.yaml); connect to: treatment of a methanol waste, hazardous-waste incineration, per kg"
+    source: "flowsheet stream S10, 0.0036 kg per kg of PGME (0.16 % of the distillate, sized on the Rotterdam node's WS-PURGE, D-005)"
+  - key: product:RES
+    treatment: {kind: waste, route: "incineration of the heavy residue (TPGME with the spent sodium methoxide)"}
+    missing: "linked in the Atlas LCI to incineration at 60 wt% fossil carbon (lca/mappings.yaml); connect to: treatment of an organic distillation residue with a sodium salt, hazardous-waste incineration, per kg"
+    source: "flowsheet stream S20, 0.051 kg per kg of PGME (D-006)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of propylene oxide and methanol from the feed system and of glycol ethers from flanges, seals and valves are not estimated at the concept stage (D-008)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The propylene oxide tank (under nitrogen, vented to the site's vent treatment, ASSUMED) and the methanol and product tanks' breathing are not estimated (D-008)."}
+  - {id: vacuum-vents, method: non-routine, reason: "The vacuum pumps' exhaust (air leaked in, methanol and glycol ether traces) is not modelled (D-008)."}
+  - {id: purge-vapour, method: non-routine, reason: "The Rotterdam node purges methanol as a vapour; here it is a liquid bleed to incineration, and the condenser vent of C-201 (propylene oxide traces, inerts) is not modelled (D-005, D-008)."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site beside a propylene oxide plant, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  system_boundary:
+    included:
+      - "feed mixing and pumping, the feed-cooled reactor, the methanol column with the recycle and purge, the PGME, isomer-cut and DPGME columns and the product and waste coolers"
+      - "the process duties of LP and MP steam and cooling water, and the process drives (pumps, vacuum systems)"
+    excluded:
+      - "The steam is a concept estimate, not a plant figure: 1368 kWh/t (4.93 GJ/t) of PGME from component-split columns on FVO 3206's refluxes and modified UNIFAC (Dortmund) bubble points; the Rotterdam node P3 (Tan et al. 2024, an Aspen Plus model) uses 6.11 GJ/t; FVO 3206 (85 kt/a of PGME and 15 kt/a of DPGME in about 8400 h) lists 5.91 MW of LP and 7.56 MW of MP steam to its reboilers, 4.8 GJ per t of PGME. Left out: heat losses of the columns and exchangers, steam tracing, start-up and the catalyst make-up system (D-007, D-010)."
+      - "The electricity is a lower estimate: the pumps from V dP and ASSUMED 10 kW per vacuum system; the site's other loads are not counted, and the cooling water's pumps and fans are in the linked cooling-water service (D-007)."
+      - "Fugitive, storage, vacuum-vent and condenser-vent emissions (emission_exclusions, D-008)."
+    cutoff: "no flow is cut off by mass"
+    infrastructure: excluded
+    catalysts: included
+    non_routine: excluded
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #1888 (coverage rank 192), unreviewed"

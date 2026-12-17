@@ -1,0 +1,39 @@
+# Components and templates of the process. Schema cheme/process/v1 (`cheme schema
+# process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+#
+# Identities: PubChem (CIDs 6378, 887, 7900, 14846, 25485, 30111, 10942334; DPGME and TPGME as
+# the chemicals package maps their mixture CAS numbers, chemicals/chemicals.yaml). Molar masses from
+# the formulas (IUPAC 2021 atomic weights). Normal boiling points: chemicals 1.5.2 (HEOS for
+# propylene oxide and methanol, CRC organic table for PGME, 2-methoxy-1-propanol and DPGME,
+# Yaws for TPGME); the TU Delft pre-design FVO 3206 (1998) lists 120.1 degC for PGME and
+# 242.4 degC for TPGME, within 1 K of these; for DPGME it lists 188 degC, 15 K below CRC's
+# 203 degC (the isomer mixture against one isomer, DESIGN.md D-007).
+# DPGME (CAS 34590-94-8) and TPGME (CAS 25498-49-1) are the commercial isomer mixtures; the
+# balance treats each as one component (D-004).
+# liquid_heat_capacity, kJ/(kmol K): thermo 0.6.1's HeatCapacityLiquid at 400 K, inside the
+# plant's 298-460 K (HEOS_FIT for propylene oxide and methanol, DADGOSTAR_SHAW, an estimate,
+# for the glycol ethers). No step of core uses it (R101 is adiabatic and its outlet comes from
+# scripts/balance.py, which integrates the temperature-dependent correlations, D-007).
+# Sodium methoxide is the dissolved catalyst: non-volatile, it leaves with the column bottoms;
+# it has no boiling point (it decomposes) and its heat capacity is left out of the energy
+# balance (under 0.3 wt% of every stream but the residue, D-007).
+schema: cheme/process/v1
+kind: materials
+components:
+  - {id: PO, name: Propylene oxide (methyloxirane), formula: C3H6O, cas: 75-56-9, inchikey: GOOHAUXETOMSMM-UHFFFAOYSA-N, molar_mass: 58.079, normal_boiling_point: 307.27, liquid_heat_capacity: 149.95}
+  - {id: MEOH, name: Methanol, formula: CH4O, cas: 67-56-1, inchikey: OKKJLVBELUTLKV-UHFFFAOYSA-N, molar_mass: 32.042, normal_boiling_point: 337.63, liquid_heat_capacity: 111.86}
+  - {id: PGME, name: "Propylene glycol methyl ether (1-methoxy-2-propanol, PGME)", formula: C4H10O2, cas: 107-98-2, inchikey: ARXJGSRGQADJSQ-UHFFFAOYSA-N, molar_mass: 90.121, normal_boiling_point: 393.15, liquid_heat_capacity: 203.25}
+  - {id: MP1, name: "2-Methoxy-1-propanol (the beta isomer of PGME)", formula: C4H10O2, cas: 1589-47-5, inchikey: YTTFFPATQICAQN-UHFFFAOYSA-N, molar_mass: 90.121, normal_boiling_point: 403.15, liquid_heat_capacity: 203.25}
+  - {id: DPGME, name: "Dipropylene glycol methyl ether (isomer mixture, DPGME)", formula: C7H16O3, cas: 34590-94-8, inchikey: CUDYYMUUJHLCGZ-UHFFFAOYSA-N, molar_mass: 148.202, normal_boiling_point: 476.15, liquid_heat_capacity: 332.06}
+  - {id: TPGME, name: "Tripropylene glycol methyl ether (isomer mixture, TPGME)", formula: C10H22O4, cas: 25498-49-1, inchikey: HPFDGTFXAVIVTH-UHFFFAOYSA-N, molar_mass: 206.282, normal_boiling_point: 515.55, liquid_heat_capacity: 460.84}
+  - {id: NAOME, name: Sodium methoxide (dissolved catalyst), formula: CH3NaO, cas: 124-41-4, inchikey: WQDUMFSSJAZKTM-UHFFFAOYSA-N, molar_mass: 54.024}
+templates:
+  - {id: pgme, title: "Methoxypropanol mixture: propylene oxide, methanol, PGME, 2-methoxy-1-propanol, DPGME, TPGME, sodium methoxide", components: [PO, MEOH, PGME, MP1, DPGME, TPGME, NAOME]}
+# property_method is a placeholder: no benchmarked property package of core covers these
+# liquids, so `props --fill` and `simulate --fill` are not used. The bubble points, latent and
+# sensible heats come from scripts/balance.py on modified UNIFAC (Dortmund) and thermo's
+# correlations (DESIGN.md D-007, L-2).
+property_method:
+  adapter: thermo
+  status: placeholder

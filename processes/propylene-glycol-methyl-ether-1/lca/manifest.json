@@ -1,0 +1,191 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg PGMEP",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "mass",
+  "inputs": {
+    "process.yaml": "sha256:24301a26eaa52cd444b7031b25a950719bccd678b1953fe72cf9a0a9fe163108",
+    "process/materials.yaml": "sha256:5adfe56c7df9128e50658a64080c1c6dc82206247190e32ef300a89b7de81021",
+    "process/flowsheet.yaml": "sha256:6ad81312cfeb287de426322d5ddf44e9907c0d019b4e3f5bcb0b975f9db3f594",
+    "lca/lca.yaml": "sha256:98cd22a4cb91de8a8161b97d721128c122b9755ed54cd14f50202589799d676a",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847",
+    "process/simulation.yaml": "sha256:c65d3d3bdbdd5c64252153555ae282c739856811998fc1cd60e5877952cbf120"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:e0c4dbcc5e70f7ff730f9173334f1a11506e719b9bb22982a35aad30a8056353",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.17"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 10,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:POF": "gap",
+      "feed:MEF": "gap",
+      "feed:CAT": "gap",
+      "feed:LPS": "gap",
+      "feed:MPS": "gap",
+      "feed:POWER": "gap",
+      "product:PGMEP": "none",
+      "product:DPGMEP": "none",
+      "product:ISO": "gap",
+      "product:PRG": "gap",
+      "product:RES": "gap",
+      "product:CW": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 3.7,
+    "C": 4.0,
+    "dqr_pef": 2.675,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 10
+  },
+  "balance": {
+    "dataset": "propylene-glycol-methyl-ether-from-methanol-and-propylene-oxide-base-catalysed-90-kt-a-pgme",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 13482.096,
+      "out": 13482.0894,
+      "residual": 0.0066,
+      "relative": 0.0,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 7240.428619,
+        "out": 7240.440658,
+        "residual": -0.012039507,
+        "relative": -2e-06,
+        "closed": true
+      },
+      "H": {
+        "in": 1499.418208,
+        "out": 1499.41612,
+        "residual": 0.002088352,
+        "relative": 1e-06,
+        "closed": true
+      },
+      "Na": {
+        "in": 19.59103421,
+        "out": 19.59090671,
+        "residual": 0.000127498,
+        "relative": 7e-06,
+        "closed": true
+      },
+      "O": {
+        "in": 4722.658139,
+        "out": 4722.641715,
+        "residual": 0.016424026,
+        "relative": 3e-06,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 7240.428619,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 6798.13654,
+        "outputs": 442.3041182
+      },
+      "declared_outputs": {},
+      "in": 7240.428619,
+      "out": 7240.440658,
+      "residual": -0.012039507,
+      "relative": -2e-06,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "steam": 15393.0,
+        "electricity": 104.4,
+        "heat rejected": 19546.1
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:LPS": "energy: in the energy closure",
+      "feed:MPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "emission-excluded:fugitive-losses": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:purge-vapour": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:storage-breathing": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:vacuum-vents": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}
