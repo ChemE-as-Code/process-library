@@ -110,6 +110,13 @@
 # dependent; the sodium formate KPI is bound to one plant's cleared capacities, which the dataset
 # does not use. Steam and electricity have no open reference.
 #
+# oxalic-acid-1 (#1618): the glycol KPI is bound to the two yields of US 3,691,232 A's continuous
+# Example 2 (one vessel and two in series), a sister patent of the same applicant to US 3,678,107 A,
+# whose Example 4 yield the dataset takes; partly dependent (same applicant and chemistry), and the
+# span of two stated values, not a range of plants. The N2O, nitric acid and steam KPIs record
+# no_open_reference: the dataset's N2O is itself an analogue factor (Japan's inventory, glyoxylic
+# acid), so binding it to that factor would check nothing.
+#
 schema: cheme-as-code/benchmarks/v1
 family: oxygenates
 
@@ -1020,6 +1027,38 @@ kpis:
           locator: "US 4 280 010 A, Example 3 (yield); US 4 464 229 A, Examples 1 and 2 (overall acid yield)"
           kind: other
           accessed: "2026-12-13"
+  oxa-specific-glycol:
+    title: Ethylene glycol consumption per kg of oxalic acid dihydrate (nitric acid / oxygen oxidation)
+    unit: kg/kg
+    references:
+      - id: us3691232-glycol-yield
+        range: [0.5352, 0.6154]
+        basis: unallocated
+        note: >-
+          The patent's continuous Example 2 gives yields of oxalic acid on glycol of 92 % with two
+          reactors in series and 80 % with one; as glycol per kg of dihydrate, 62.068 / (126.065 x
+          yield). The span of two stated values of one pilot run, not a range of plants, and a
+          reactor yield that leaves out the losses of crystallisation and purge. Partly dependent:
+          the same applicant's US 3,678,107 A Example 4 (91.1 %) is the dataset's yield.
+        conditions: {technology: "ethylene glycol oxidised by nitric acid (at least 3 mol per mol) in a sulfuric acid medium, NO absorbed in the mother liquor; continuous, 3.1 h residence", region: JP, year: 1972}
+        source:
+          citation: "Mitsubishi Edogawa Kagaku (1972) Process for producing oxalic acid. US Patent 3,691,232 A"
+          url: https://patents.google.com/patent/US3691232A/en
+          locator: "Example 2 (continuous run, one and two reaction vessels)"
+          kind: other
+          accessed: "2026-12-17"
+  oxa-n2o-emission:
+    title: N2O emitted per t of oxalic acid dihydrate (glycol oxidation, no abatement)
+    unit: kg/t
+    no_open_reference: "No open source with a measured N2O emission of a glycol-to-oxalic-acid plant found (searched 2026-12-17: US 3,678,107 A and US 3,691,232 A give no N2O analysis; Japan's national GHG inventory methodology, category 2.B.4.c, gives 99 kg N2O per t for glyoxylic acid production, which is the dataset's own basis as an analogue (oxalic-acid-1 DESIGN.md D-005) and another technology, so it is not bound here; the IPCC guidance page on glyoxal and glyoxylic acid could not be read)."
+  oxa-specific-nitric-acid:
+    title: Nitric acid make-up (60 wt% solution) per kg of oxalic acid dihydrate
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's nitric acid make-up per kg of oxalic acid found (searched 2026-12-17: US 3,678,107 A and US 3,691,232 A state that the mother liquor is recycled with small make-ups but give no consumption; Japan's inventory methodology gives none). With full regeneration the stoichiometric floor is zero: the make-up replaces the nitrogen lost as N2O, in the purge, the condensate and the vents."
+  oxa-specific-steam:
+    title: Steam heat per kg of oxalic acid dihydrate (mother liquor concentration and drying)
+    unit: kWh/kg
+    no_open_reference: "No open source with a plant's steam use per kg of oxalic acid found (searched 2026-12-17: US 3,678,107 A and US 3,691,232 A describe no water removal or drying; the EU LVOC BREF 2017 has no oxalic acid chapter). The dataset's value is scripts/balance.py's concentrator and dryer duties on ASSUMED parameters (oxalic-acid-1 DESIGN.md D-007, D-009)."
   acrylate-ester-specific-lp-steam:
     title: Steam heat to the distillation train per kg of n-butyl acrylate
     unit: kWh/kg
@@ -1366,4 +1405,12 @@ datasets:
           n-butyraldehyde-1 (process-library#1764), not a validated advantage.
       butanols-specific-hydrogen:
         expression: feed:H2F / (product:NBOL + product:IBOL)
+  - process: oxalic-acid-1
+    dataset: oxalic-acid-dihydrate-by-nitric-acid-oxygen-oxidation-of-ethylene-glycol-in-sulfuric-acid-10-kt-a
+    conditions: {technology: "ethylene glycol oxidised by nitric acid in a sulfuric / nitric acid liquor at 353 K and 4.9 bar(a) under oxygen, NO regenerated in the reactor and an absorber, cooling crystallisation of the dihydrate, cake wash, vacuum concentration of the mother liquor, no N2O abatement; 10 kt/a", basis: "concept balance, US 3,678,107 A Example 4's yield and Example 7's mother liquor, N2O by an analogue factor, ASSUMED splits, regeneration and water removal (oxalic-acid-1 DESIGN.md D-004 to D-009)", region: generic, year: 2026}
+    kpis:
+      oxa-specific-glycol: {expression: feed:EGF / product:PROD, per: product:PROD, reference: us3691232-glycol-yield}
+      oxa-n2o-emission: {expression: emission:N2O / product:PROD, per: product:PROD}
+      oxa-specific-nitric-acid: {expression: feed:HNF / product:PROD, per: product:PROD}
+      oxa-specific-steam: {expression: feed:LPS / product:PROD, per: product:PROD}
 
