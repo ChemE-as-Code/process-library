@@ -1,3 +1,4 @@
+# check-script: DESIGN.md D-014
 """Pressure drop of the hydrogen recycle loop of aniline-1 (DESIGN.md D-014).
 
 Run with `cheme run scripts/loop_pressure_drop.py` (thermo and fluids are in cheme's
