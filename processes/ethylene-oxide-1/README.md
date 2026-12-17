@@ -33,14 +33,15 @@ shell. Needs cheme-as-code 1.13.0. DESIGN.md lists the core features used and th
 Headline numbers and their caveats:
 - Capacity 160 kt/a of ethylene oxide (20 t/h), ASSUMED.
 - Per kg of ethylene oxide: 0.770 kg ethylene, 0.761 kg oxygen (inside the BREF's 0.70-0.85 and
-  0.60-1.10 kg/kg), 0.015 kg methane; 0.136 kWh of imported MP steam (understated, see below), 0.212 kWh of electricity,
-  2.74 kWh to cooling water; 0.352 kg of CO2 vented (inside the BREF's 0.22-0.86 kg/kg); 35 g of
+  0.60-1.10 kg/kg), 0.015 kg methane; 0.395 kWh (1.42 GJ/t) of imported MP steam, 0.212 kWh of electricity,
+  3.00 kWh to cooling water; 0.352 kg of CO2 vented (inside the BREF's 0.22-0.86 kg/kg); 35 g of
   purge to fuel gas, 20 g of crude glycols to incineration, 0.14 kg of condensate to treatment.
 - The reactor's steam (4.8 GJ/t) covers the CO2 regenerator, the EO column, the bleed concentrator
-  and most of the stripper in the drawn balance, which is close to steam-neutral. A DWSIM
-  cross-check does NOT support that: the stripper's reboiler (15.4 MW) is under the minimum its
-  specified overhead needs (about 20 MW), so the imported steam (0.136 kWh/kg) is understated by at
-  least about 4 MW and the plant is not steam-neutral (D-014, I-1); the LCA still uses the drawn value.
+  and 12.7 MW of the EO stripper's 20.6 MW reboiler; the rest, 7.9 MW, is imported. The stripper
+  has a rectifying section and a reflux at 1.2 times the minimum that the measured activity
+  coefficient of ethylene oxide in water gives (D-015, which replaced a reboiler below its minimum
+  and an import of 0.136 kWh/kg). The steam balance depends on the selectivity: steam-neutral at
+  about 80 %, a surplus below it, 0.73 kWh/kg imported at 90 % (D-016, the BREF's 75-90 % range).
 - The separators' splits, the purge, the hydrolysis share, the reflux ratio and the regeneration
   heat are ASSUMED (D-005 to D-008); no property package of core covers the loop gas or the
   ethylene oxide-water-glycol liquids, so every duty but R-101's and the lean/rich exchanger's
