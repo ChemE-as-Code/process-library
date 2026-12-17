@@ -1,0 +1,573 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Granular diammonium phosphate (DAP, about 18-46-0 class) from wet-process phosphoric acid and
+# liquid ammonia: a tank pre-neutraliser, a rotary ammoniator-granulator with a recycle loop, a
+# gas-fired rotary dryer, screens, a crusher and a rotary cooler, and an acid scrubber plus a
+# tail-gas scrubber whose liquor returns all the ammonia, fluoride and dust it takes to the
+# pre-neutraliser (DESIGN.md D-001). Every value is a design value of scripts/balance.py (ASSUMED,
+# with the decision it rests on): the slurry, liquor and granules are concentrated electrolytes with
+# solids, which no property package of core covers, so the script solves the loop as specified
+# chemistry with energy balances (D-005 to D-010; library ADR 0027: `uv run
+# scripts/check_balance_scripts.py --process diammonium-phosphate-1` compares the two).
+# Where the wet acid's impurities go: its sulfate to ammonium sulfate and its fluorosilicic acid to
+# ammonium fluorosilicate, both in the product; the share of the fluorine that hydrolyses leaves
+# as HF with the pre-neutraliser vapour, the scrubbers return 90 % of it (to NH4F in the product)
+# and the rest is the stack's 0.02 kg F per t (D-004, D-009).
+schema: cheme/process/v1
+kind: flowsheet
+title: Granular diammonium phosphate from wet-process phosphoric acid and ammonia (400 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  normal_conditions: {temperature: 273.15, pressure: 101.325, basis: ideal_gas}
+cases:
+  - id: design
+    description: "Design case: 50 t/h of granular DAP (400 kt/a in 8000 h) from phosphoric-acid-1's 54 % P2O5 merchant acid, slurry NH4/P 1.45 with 20 wt% water, granules NH4/P 1.92, recycle 5 kg/kg (D-002 to D-007)"
+    default: true
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: ACID, title: "Wet-process phosphoric acid, 54 % P2O5 (phosphoric-acid-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NH3L, title: "Liquid ammonia, refrigerated (ammonia-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NG, title: Natural gas to the dryer's air heater, category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: WAT, title: Process water to the tail-gas scrubber, category: raw_material, ports: [{id: out, direction: out}]}
+  - id: AIR
+    title: Ambient air
+    category: raw_material
+    ports:
+      - {id: r201, direction: out}
+      - {id: h201, direction: out}
+      - {id: e301, direction: out}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: fan, direction: out, kind: energy}
+      - {id: r201, direction: out, kind: energy}
+      - {id: d201, direction: out, kind: energy}
+      - {id: e301, direction: out, kind: energy}
+      - {id: mech, direction: out, kind: energy}
+products:
+  - {id: DAPP, title: "Granular DAP to coating and storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: "Scrubbed gases to atmosphere (NH3, fluoride, dust, CO2)", category: emission, ports: [{id: in, direction: in}]}
+
+blocks:
+  - id: NEU
+    title: Pre-neutralisation (acid and ammonia to an NH4/P 1.45 slurry)
+    class: ReactingChemicals
+    ports:
+      - {id: acid, direction: in}
+      - {id: nh3, direction: in}
+      - {id: liq, direction: in}
+      - {id: slurry, direction: out}
+      - {id: vap, direction: out}
+      - {id: acidscr, direction: out}
+      - {id: nh3gr, direction: out}
+  - id: GRA
+    title: Ammoniation-granulation, drying, screening and cooling
+    class: ReactingChemicals
+    ports:
+      - {id: slurry, direction: in}
+      - {id: nh3, direction: in}
+      - {id: air1, direction: in}
+      - {id: air2, direction: in}
+      - {id: air3, direction: in}
+      - {id: ng, direction: in}
+      - {id: gas1, direction: out}
+      - {id: gas2, direction: out}
+      - {id: gas3, direction: out}
+      - {id: prod, direction: out}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: pw3, direction: in, kind: energy}
+      - {id: pw4, direction: in, kind: energy}
+  - id: SCR
+    title: Off-gas scrubbing (acid scrubber, tail-gas scrubber, fan and stack)
+    class: SeparatingByContact
+    ports:
+      - {id: acid, direction: in}
+      - {id: v1, direction: in}
+      - {id: v2, direction: in}
+      - {id: v3, direction: in}
+      - {id: v4, direction: in}
+      - {id: water, direction: in}
+      - {id: liq, direction: out}
+      - {id: stack, direction: out}
+      - {id: pw, direction: in, kind: energy}
+
+steps:
+  # ---- NEU (D-004 to D-006)
+  - id: X101
+    block: NEU
+    title: Acid split between the pre-neutraliser and the acid scrubber
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in, delegates: acid}
+      - {id: pn, direction: out}
+      - {id: scr, direction: out, delegates: acidscr}
+  - id: X102
+    block: NEU
+    title: Ammonia split between the pre-neutraliser and the granulator
+    class: SplittingMaterial
+    ports:
+      - {id: in, direction: in, delegates: nh3}
+      - {id: pn, direction: out}
+      - {id: gr, direction: out, delegates: nh3gr}
+  # The pre-neutraliser R-101: an agitated tank, adiabatic; the heat of neutralisation boils off
+  # the water above the slurry's 20 wt% (D-006). The fluorosilicate's hydrolysis releases the HF
+  # that leaves with the vapour (D-004).
+  - id: R101
+    block: NEU
+    title: Pre-neutraliser (acid, scrubber liquor and ammonia to an NH4/P 1.45 slurry at 116 C)
+    class: ReactingChemicals
+    reactions: [R_MAP, R_DAP, R_AS, R_ASF, R_FVOL, R_NH4F]
+    ports:
+      - {id: acid, direction: in}
+      - {id: nh3, direction: in}
+      - {id: liq, direction: in, delegates: liq}
+      - {id: slurry, direction: out, delegates: slurry}
+      - {id: vap, direction: out, delegates: vap}
+  # ---- GRA (D-007, D-008)
+  - id: R201
+    block: GRA
+    title: "Ammoniator-granulator (rotary drum: slurry and ammonia onto the recycle, NH4/P 1.92)"
+    class: ReactingChemicals
+    reactions: [R_DAP]
+    ports:
+      - {id: slurry, direction: in, delegates: slurry}
+      - {id: nh3, direction: in, delegates: nh3}
+      - {id: rec, direction: in}
+      - {id: air, direction: in, delegates: air1}
+      - {id: gran, direction: out}
+      - {id: gas, direction: out, delegates: gas1}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: H201
+    block: GRA
+    title: Dryer air heater (natural gas burnt, diluted with air to 320 C)
+    class: ReactingChemicals
+    reactions: [R_COMB]
+    ports:
+      - {id: fuel, direction: in, delegates: ng}
+      - {id: air, direction: in, delegates: air2}
+      - {id: out, direction: out}
+  - id: D201
+    block: GRA
+    title: Rotary dryer (co-current, granules to 1 wt% water)
+    class: Drying
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: in}
+      - {id: out, direction: out}
+      - {id: exh, direction: out, delegates: gas2}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+  - id: S201
+    block: GRA
+    title: Screens (product size to the cooler, oversize to the crusher, fines and recycle back)
+    class: Sieving
+    ports:
+      - {id: in, direction: in}
+      - {id: prod, direction: out}
+      - {id: over, direction: out}
+      - {id: fines, direction: out}
+  - id: C201
+    block: GRA
+    title: Oversize crusher
+    class: Crushing
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw4}
+  - id: M201
+    block: GRA
+    title: Recycle conveyor (crushed oversize and fines to the granulator)
+    class: Mixing
+    ports:
+      - {id: crush, direction: in}
+      - {id: fines, direction: in}
+      - {id: out, direction: out}
+  - id: E301
+    block: GRA
+    title: Rotary product cooler (ambient air, granules to 50 C)
+    class: Cooling
+    ports:
+      - {id: in, direction: in}
+      - {id: air, direction: in, delegates: air3}
+      - {id: out, direction: out, delegates: prod}
+      - {id: exh, direction: out, delegates: gas3}
+      - {id: pw, direction: in, kind: energy, delegates: pw3}
+  # ---- SCR (D-009, D-010): the acid scrubber takes the ammonia into the acid (to MAP), the dust and
+  # most of the HF reach the tail-gas scrubber's water, whose liquor goes to the acid scrubber
+  - id: A401
+    block: SCR
+    title: Acid scrubber (venturi and packed section, phosphoric acid liquor)
+    class: SeparatingByContact
+    reactions: [R_MAP]
+    ports:
+      - {id: acid, direction: in, delegates: acid}
+      - {id: v1, direction: in, delegates: v1}
+      - {id: v2, direction: in, delegates: v2}
+      - {id: v3, direction: in, delegates: v3}
+      - {id: v4, direction: in, delegates: v4}
+      - {id: liq, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq_out, direction: out, delegates: liq}
+  - id: A402
+    block: SCR
+    title: Tail-gas scrubber (process water, fluoride and dust)
+    class: SeparatingByContact
+    ports:
+      - {id: gas, direction: in}
+      - {id: water, direction: in, delegates: water}
+      - {id: out, direction: out}
+      - {id: liq, direction: out}
+  - id: K401
+    block: SCR
+    title: Off-gas fan to the stack
+    class: Compressing
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: stack}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+
+streams:
+  - id: S01
+    title: "Wet-process phosphoric acid, 54 % P2O5"
+    from: ACID.out
+    to: X101.in
+    template: acid
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: the acid that the product's P2O5 and the dust need (D-003)"}
+        temperature: {value: 318.15, provenance: assumed, source: "scripts/balance.py: the acid that the product's P2O5 and the dust need (D-003)"}
+        flow: {value: 46612.08, basis: mass, provenance: assumed, source: "scripts/balance.py: the acid that the product's P2O5 and the dust need (D-003)"}
+        composition: {basis: mass_fraction, values: {H2O: 0.203049, H2SIF6: 0.0127758, H2SO4: 0.0385709, H3PO4: 0.745604}, provenance: assumed, source: "scripts/balance.py: the acid that the product's P2O5 and the dust need (D-003)"}
+  - id: S02
+    title: "Acid to the pre-neutraliser"
+    from: X101.pn
+    to: R101.acid
+    template: acid
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: the acid not sent to the scrubbers (D-009)"}
+        temperature: {value: 318.15, provenance: assumed, source: "scripts/balance.py: the acid not sent to the scrubbers (D-009)"}
+        flow: {value: 22779.21, basis: mass, provenance: assumed, source: "scripts/balance.py: the acid not sent to the scrubbers (D-009)"}
+        composition: {basis: mass_fraction, values: {H2O: 0.203049, H2SIF6: 0.0127758, H2SO4: 0.0385709, H3PO4: 0.745604}, provenance: assumed, source: "scripts/balance.py: the acid not sent to the scrubbers (D-009)"}
+  - id: S03
+    title: "Acid to the acid scrubber"
+    from: X101.scr
+    to: A401.acid
+    template: acid
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: acid for 0.80 NH3 per H3PO4 in the scrubber liquor (US 4,619,684 A Table I; D-009)"}
+        temperature: {value: 318.15, provenance: assumed, source: "scripts/balance.py: acid for 0.80 NH3 per H3PO4 in the scrubber liquor (US 4,619,684 A Table I; D-009)"}
+        flow: {value: 23832.87, basis: mass, provenance: assumed, source: "scripts/balance.py: acid for 0.80 NH3 per H3PO4 in the scrubber liquor (US 4,619,684 A Table I; D-009)"}
+        composition: {basis: mass_fraction, values: {H2O: 0.203049, H2SIF6: 0.0127758, H2SO4: 0.0385709, H3PO4: 0.745604}, provenance: assumed, source: "scripts/balance.py: acid for 0.80 NH3 per H3PO4 in the scrubber liquor (US 4,619,684 A Table I; D-009)"}
+  - id: S04
+    title: "Liquid ammonia"
+    from: NH3L.out
+    to: X102.in
+    template: ammonia
+    state:
+      design:
+        pressure: {value: 600.0, provenance: assumed, source: "scripts/balance.py: the ammonia of the product's salts plus 0.07 kg/t to the stack (D-005)"}
+        temperature: {value: 240.15, provenance: assumed, source: "scripts/balance.py: the ammonia of the product's salts plus 0.07 kg/t to the stack (D-005)"}
+        flow: {value: 12370.86, basis: mass, provenance: assumed, source: "scripts/balance.py: the ammonia of the product's salts plus 0.07 kg/t to the stack (D-005)"}
+        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "scripts/balance.py: the ammonia of the product's salts plus 0.07 kg/t to the stack (D-005)"}
+  - id: S05
+    title: "Ammonia to the pre-neutraliser"
+    from: X102.pn
+    to: R101.nh3
+    template: ammonia
+    state:
+      design:
+        pressure: {value: 600.0, provenance: assumed, source: "scripts/balance.py: NH4/P 1.45 in the slurry, 3 % slip to the vapour (D-005)"}
+        temperature: {value: 240.15, provenance: assumed, source: "scripts/balance.py: NH4/P 1.45 in the slurry, 3 % slip to the vapour (D-005)"}
+        flow: {value: 7176.88, basis: mass, provenance: assumed, source: "scripts/balance.py: NH4/P 1.45 in the slurry, 3 % slip to the vapour (D-005)"}
+        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "scripts/balance.py: NH4/P 1.45 in the slurry, 3 % slip to the vapour (D-005)"}
+  - id: S06
+    title: "Ammonia to the ammoniator-granulator"
+    from: X102.gr
+    to: R201.nh3
+    template: ammonia
+    state:
+      design:
+        pressure: {value: 600.0, provenance: assumed, source: "scripts/balance.py: NH4/P 1.45 to 1.92 and 20 % of all ammonia evolved (D-005)"}
+        temperature: {value: 240.15, provenance: assumed, source: "scripts/balance.py: NH4/P 1.45 to 1.92 and 20 % of all ammonia evolved (D-005)"}
+        flow: {value: 5193.98, basis: mass, provenance: assumed, source: "scripts/balance.py: NH4/P 1.45 to 1.92 and 20 % of all ammonia evolved (D-005)"}
+        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: assumed, source: "scripts/balance.py: NH4/P 1.45 to 1.92 and 20 % of all ammonia evolved (D-005)"}
+  - id: S07
+    title: "Scrubber liquor to the pre-neutraliser"
+    from: A401.liq_out
+    to: R101.liq
+    template: liquor
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: the scrubbed acid, ammonia, HF and dust with the water R-101 needs (D-009)"}
+        temperature: {value: 334.78, provenance: assumed, source: "scripts/balance.py: the scrubbed acid, ammonia, HF and dust with the water R-101 needs (D-009)"}
+        flow: {value: 39991.4, basis: mass, provenance: assumed, source: "scripts/balance.py: the scrubbed acid, ammonia, HF and dust with the water R-101 needs (D-009)"}
+        composition: {basis: mass_fraction, values: {AS: 0.00205349, ASF: 0.00061093, DAP: 0.0365274, H2O: 0.421063, H2SIF6: 0.00761374, H2SO4: 0.0229863, H3PO4: 0.0888685, HF: 0.000236989, MAP: 0.420021, NH4F: 1.48743e-05, SIO2: 4.46846e-06}, provenance: assumed, source: "scripts/balance.py: the scrubbed acid, ammonia, HF and dust with the water R-101 needs (D-009)"}
+  - id: S08
+    title: "Ammonium phosphate slurry, NH4/P 1.45, 20 wt% water"
+    from: R101.slurry
+    to: R201.slurry
+    template: solids
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: R-101's chemistry and its energy balance (D-005, D-006)"}
+        temperature: {value: 389.15, provenance: assumed, source: "scripts/balance.py: R-101's chemistry and its energy balance (D-005, D-006)"}
+        flow: {value: 60325.8, basis: mass, provenance: assumed, source: "scripts/balance.py: R-101's chemistry and its energy balance (D-005, D-006)"}
+        composition: {basis: mass_fraction, values: {AS: 0.0415149, ASF: 0.012351, DAP: 0.361206, H2O: 0.2, MAP: 0.384537, NH4F: 0.000300709, SIO2: 9.03377e-05}, provenance: assumed, source: "scripts/balance.py: R-101's chemistry and its energy balance (D-005, D-006)"}
+  - id: S09
+    title: "Pre-neutraliser vapour"
+    from: R101.vap
+    to: A401.v1
+    template: offgas
+    state:
+      design:
+        pressure: {value: 101.0, provenance: assumed, source: "scripts/balance.py: R-101's energy balance: the water boiled off, ammonia slip and HF (D-004, D-006)"}
+        temperature: {value: 389.15, provenance: assumed, source: "scripts/balance.py: R-101's energy balance: the water boiled off, ammonia slip and HF (D-004, D-006)"}
+        flow: {value: 9621.7, basis: mass, provenance: assumed, source: "scripts/balance.py: R-101's energy balance: the water boiled off, ammonia slip and HF (D-004, D-006)"}
+        composition: {basis: mass_fraction, values: {H2O: 0.976528, HF: 0.00109446, NH3: 0.0223772}, provenance: assumed, source: "scripts/balance.py: R-101's energy balance: the water boiled off, ammonia slip and HF (D-004, D-006)"}
+  - id: S10
+    title: "Ventilation air through the granulator"
+    from: AIR.r201
+    to: R201.air
+    template: air
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: 0.40 kg per kg of product (ASSUMED, D-007)"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: 0.40 kg per kg of product (ASSUMED, D-007)"}
+        flow: {value: 20000.0, basis: mass, provenance: assumed, source: "scripts/balance.py: 0.40 kg per kg of product (ASSUMED, D-007)"}
+        composition: {basis: mass_fraction, values: {N2: 0.767, O2: 0.233}, provenance: assumed, source: "scripts/balance.py: 0.40 kg per kg of product (ASSUMED, D-007)"}
+  - id: S11
+    title: "Granulator off-gas"
+    from: R201.gas
+    to: A401.v2
+    template: offgas
+    state:
+      design:
+        pressure: {value: 100.5, provenance: assumed, source: "scripts/balance.py: R-201's energy balance and the evolved ammonia (D-005, D-007)"}
+        temperature: {value: 373.15, provenance: assumed, source: "scripts/balance.py: R-201's energy balance and the evolved ammonia (D-005, D-007)"}
+        flow: {value: 23645.41, basis: mass, provenance: assumed, source: "scripts/balance.py: R-201's energy balance and the evolved ammonia (D-005, D-007)"}
+        composition: {basis: mass_fraction, values: {AS: 0.000527554, ASF: 0.000156951, DAP: 0.00938409, H2O: 0.0478547, MAP: 0.000710769, N2: 0.648752, NH3: 0.0955308, NH4F: 3.82128e-06, O2: 0.197078, SIO2: 1.14797e-06}, provenance: assumed, source: "scripts/balance.py: R-201's energy balance and the evolved ammonia (D-005, D-007)"}
+  - id: S12
+    title: "Moist granules to the dryer"
+    from: R201.gran
+    to: D201.in
+    template: solids
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: R-201's energy balance (D-007)"}
+        temperature: {value: 373.15, provenance: assumed, source: "scripts/balance.py: R-201's energy balance (D-007)"}
+        flow: {value: 311874.36, basis: mass, provenance: assumed, source: "scripts/balance.py: R-201's energy balance (D-007)"}
+        composition: {basis: mass_fraction, values: {AS: 0.0468114, ASF: 0.0139268, DAP: 0.832678, H2O: 0.0430738, MAP: 0.0630687, NH4F: 0.000339074, SIO2: 0.000101863}, provenance: assumed, source: "scripts/balance.py: R-201's energy balance (D-007)"}
+  - id: S13
+    title: "Natural gas to the air heater"
+    from: NG.out
+    to: H201.fuel
+    template: gas
+    state:
+      design:
+        pressure: {value: 300.0, provenance: assumed, source: "scripts/balance.py: the dryer's energy balance (D-008)"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: the dryer's energy balance (D-008)"}
+        flow: {value: 499.49, basis: mass, provenance: assumed, source: "scripts/balance.py: the dryer's energy balance (D-008)"}
+        composition: {basis: mass_fraction, values: {CH4: 1.0}, provenance: assumed, source: "scripts/balance.py: the dryer's energy balance (D-008)"}
+  - id: S14
+    title: "Combustion and dilution air"
+    from: AIR.h201
+    to: H201.air
+    template: air
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: air for a hot gas at 320 C (D-008)"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: air for a hot gas at 320 C (D-008)"}
+        flow: {value: 80770.83, basis: mass, provenance: assumed, source: "scripts/balance.py: air for a hot gas at 320 C (D-008)"}
+        composition: {basis: mass_fraction, values: {N2: 0.767, O2: 0.233}, provenance: assumed, source: "scripts/balance.py: air for a hot gas at 320 C (D-008)"}
+  - id: S15
+    title: "Hot gas to the dryer"
+    from: H201.out
+    to: D201.gas
+    template: fluegas
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: adiabatic combustion and dilution to 593 K (D-008)"}
+        temperature: {value: 593.15, provenance: assumed, source: "scripts/balance.py: adiabatic combustion and dilution to 593 K (D-008)"}
+        flow: {value: 81270.32, basis: mass, provenance: assumed, source: "scripts/balance.py: adiabatic combustion and dilution to 593 K (D-008)"}
+        composition: {basis: mass_fraction, values: {CO2: 0.0168597, H2O: 0.013803, N2: 0.762286, O2: 0.207051}, provenance: assumed, source: "scripts/balance.py: adiabatic combustion and dilution to 593 K (D-008)"}
+  - id: S16
+    title: "Dryer exhaust"
+    from: D201.exh
+    to: A401.v3
+    template: offgas
+    state:
+      design:
+        pressure: {value: 100.0, provenance: assumed, source: "scripts/balance.py: the dryer's water and dust (D-008, D-009)"}
+        temperature: {value: 368.15, provenance: assumed, source: "scripts/balance.py: the dryer's water and dust (D-008, D-009)"}
+        flow: {value: 92719.69, basis: mass, provenance: assumed, source: "scripts/balance.py: the dryer's water and dust (D-008, D-009)"}
+        composition: {basis: mass_fraction, values: {AS: 0.000538148, ASF: 0.000160103, CO2: 0.0147778, DAP: 0.00957254, H2O: 0.124581, MAP: 0.000725042, N2: 0.668156, NH4F: 3.89802e-06, O2: 0.181484, SIO2: 1.17103e-06}, provenance: assumed, source: "scripts/balance.py: the dryer's water and dust (D-008, D-009)"}
+  - id: S17
+    title: "Dried granules to the screens"
+    from: D201.out
+    to: S201.in
+    template: solids
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: 1 wt% water, the product and recycle (D-007)"}
+        temperature: {value: 363.15, provenance: assumed, source: "scripts/balance.py: 1 wt% water, the product and recycle (D-007)"}
+        flow: {value: 300425.0, basis: mass, provenance: assumed, source: "scripts/balance.py: 1 wt% water, the product and recycle (D-007)"}
+        composition: {basis: mass_fraction, values: {AS: 0.0484294, ASF: 0.0144081, DAP: 0.861458, H2O: 0.01, MAP: 0.0652485, NH4F: 0.000350793, SIO2: 0.000105384}, provenance: assumed, source: "scripts/balance.py: 1 wt% water, the product and recycle (D-007)"}
+  - id: S18
+    title: "Product-size granules to the cooler"
+    from: S201.prod
+    to: E301.in
+    template: solids
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: the product and the cooler's dust (D-007)"}
+        temperature: {value: 363.15, provenance: assumed, source: "scripts/balance.py: the product and the cooler's dust (D-007)"}
+        flow: {value: 50425.0, basis: mass, provenance: assumed, source: "scripts/balance.py: the product and the cooler's dust (D-007)"}
+        composition: {basis: mass_fraction, values: {AS: 0.0484294, ASF: 0.0144081, DAP: 0.861458, H2O: 0.01, MAP: 0.0652485, NH4F: 0.000350793, SIO2: 0.000105384}, provenance: assumed, source: "scripts/balance.py: the product and the cooler's dust (D-007)"}
+  - id: S19
+    title: "Oversize to the crusher"
+    from: S201.over
+    to: C201.in
+    template: solids
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: 10 % of the screen feed (ASSUMED, D-007)"}
+        temperature: {value: 363.15, provenance: assumed, source: "scripts/balance.py: 10 % of the screen feed (ASSUMED, D-007)"}
+        flow: {value: 30042.5, basis: mass, provenance: assumed, source: "scripts/balance.py: 10 % of the screen feed (ASSUMED, D-007)"}
+        composition: {basis: mass_fraction, values: {AS: 0.0484294, ASF: 0.0144081, DAP: 0.861458, H2O: 0.01, MAP: 0.0652485, NH4F: 0.000350793, SIO2: 0.000105384}, provenance: assumed, source: "scripts/balance.py: 10 % of the screen feed (ASSUMED, D-007)"}
+  - id: S20
+    title: "Crushed oversize"
+    from: C201.out
+    to: M201.crush
+    template: solids
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: the crusher passes its feed (D-007)"}
+        temperature: {value: 363.15, provenance: assumed, source: "scripts/balance.py: the crusher passes its feed (D-007)"}
+        flow: {value: 30042.5, basis: mass, provenance: assumed, source: "scripts/balance.py: the crusher passes its feed (D-007)"}
+        composition: {basis: mass_fraction, values: {AS: 0.0484294, ASF: 0.0144081, DAP: 0.861458, H2O: 0.01, MAP: 0.0652485, NH4F: 0.000350793, SIO2: 0.000105384}, provenance: assumed, source: "scripts/balance.py: the crusher passes its feed (D-007)"}
+  - id: S21
+    title: "Fines and on-size recycle"
+    from: S201.fines
+    to: M201.fines
+    template: solids
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: the recycle less the crushed oversize (D-007)"}
+        temperature: {value: 363.15, provenance: assumed, source: "scripts/balance.py: the recycle less the crushed oversize (D-007)"}
+        flow: {value: 219957.5, basis: mass, provenance: assumed, source: "scripts/balance.py: the recycle less the crushed oversize (D-007)"}
+        composition: {basis: mass_fraction, values: {AS: 0.0484294, ASF: 0.0144081, DAP: 0.861458, H2O: 0.01, MAP: 0.0652485, NH4F: 0.000350793, SIO2: 0.000105384}, provenance: assumed, source: "scripts/balance.py: the recycle less the crushed oversize (D-007)"}
+  - id: S22
+    title: "Recycle to the granulator"
+    from: M201.out
+    to: R201.rec
+    template: solids
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: 5 kg per kg of product (US 4,619,684 A; D-007)"}
+        temperature: {value: 363.15, provenance: assumed, source: "scripts/balance.py: 5 kg per kg of product (US 4,619,684 A; D-007)"}
+        flow: {value: 250000.0, basis: mass, provenance: assumed, source: "scripts/balance.py: 5 kg per kg of product (US 4,619,684 A; D-007)"}
+        composition: {basis: mass_fraction, values: {AS: 0.0484294, ASF: 0.0144081, DAP: 0.861458, H2O: 0.01, MAP: 0.0652485, NH4F: 0.000350793, SIO2: 0.000105384}, provenance: assumed, source: "scripts/balance.py: 5 kg per kg of product (US 4,619,684 A; D-007)"}
+  - id: S23
+    title: "Cooling air"
+    from: AIR.e301
+    to: E301.air
+    template: air
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: the cooler's energy balance, granules 363 to 323 K (D-008)"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: the cooler's energy balance, granules 363 to 323 K (D-008)"}
+        flow: {value: 64114.83, basis: mass, provenance: assumed, source: "scripts/balance.py: the cooler's energy balance, granules 363 to 323 K (D-008)"}
+        composition: {basis: mass_fraction, values: {N2: 0.767, O2: 0.233}, provenance: assumed, source: "scripts/balance.py: the cooler's energy balance, granules 363 to 323 K (D-008)"}
+  - id: S24
+    title: "Cooler exhaust air"
+    from: E301.exh
+    to: A401.v4
+    template: offgas
+    state:
+      design:
+        pressure: {value: 100.5, provenance: assumed, source: "scripts/balance.py: the cooler's air and dust (D-008, D-009)"}
+        temperature: {value: 343.15, provenance: assumed, source: "scripts/balance.py: the cooler's air and dust (D-008, D-009)"}
+        flow: {value: 64539.83, basis: mass, provenance: assumed, source: "scripts/balance.py: the cooler's air and dust (D-008, D-009)"}
+        composition: {basis: mass_fraction, values: {AS: 0.000318911, ASF: 9.48786e-05, DAP: 0.00567277, H2O: 6.58508e-05, MAP: 0.000429666, N2: 0.761949, NH4F: 2.31e-06, O2: 0.231466, SIO2: 6.9396e-07}, provenance: assumed, source: "scripts/balance.py: the cooler's air and dust (D-008, D-009)"}
+  - id: S25
+    title: "Granular DAP to storage"
+    from: E301.out
+    to: DAPP.in
+    template: solids
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: 50 t/h, 1 wt% water (D-002)"}
+        temperature: {value: 323.15, provenance: assumed, source: "scripts/balance.py: 50 t/h, 1 wt% water (D-002)"}
+        flow: {value: 50000.0, basis: mass, provenance: assumed, source: "scripts/balance.py: 50 t/h, 1 wt% water (D-002)"}
+        composition: {basis: mass_fraction, values: {AS: 0.0484294, ASF: 0.0144081, DAP: 0.861458, H2O: 0.01, MAP: 0.0652485, NH4F: 0.000350793, SIO2: 0.000105384}, provenance: assumed, source: "scripts/balance.py: 50 t/h, 1 wt% water (D-002)"}
+  - id: S26
+    title: "Gas from the acid scrubber"
+    from: A401.gas
+    to: A402.gas
+    template: offgas
+    state:
+      design:
+        pressure: {value: 95.5, provenance: assumed, source: "scripts/balance.py: saturated at the adiabatic saturation temperature (D-009)"}
+        temperature: {value: 334.78, provenance: assumed, source: "scripts/balance.py: saturated at the adiabatic saturation temperature (D-009)"}
+        flow: {value: 194050.3, basis: mass, provenance: assumed, source: "scripts/balance.py: saturated at the adiabatic saturation temperature (D-009)"}
+        composition: {basis: mass_fraction, values: {AS: 4.28556e-06, ASF: 1.27499e-06, CO2: 0.00706104, DAP: 7.62313e-05, H2O: 0.153341, HF: 5.42673e-05, MAP: 5.77391e-06, N2: 0.651724, NH3: 1.80366e-05, NH4F: 3.10421e-08, O2: 0.187714, SIO2: 9.32551e-09}, provenance: assumed, source: "scripts/balance.py: saturated at the adiabatic saturation temperature (D-009)"}
+  - id: S27
+    title: "Make-up water to the tail-gas scrubber"
+    from: WAT.out
+    to: A402.water
+    template: water
+    state:
+      design:
+        pressure: {value: 300.0, provenance: assumed, source: "scripts/balance.py: the water the liquor needs less what the gases bring (D-009)"}
+        temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: the water the liquor needs less what the gases bring (D-009)"}
+        flow: {value: 19672.73, basis: mass, provenance: assumed, source: "scripts/balance.py: the water the liquor needs less what the gases bring (D-009)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "scripts/balance.py: the water the liquor needs less what the gases bring (D-009)"}
+  - id: S28
+    title: "Tail-gas scrubber liquor to the acid scrubber"
+    from: A402.liq
+    to: A401.liq
+    template: liquor
+    state:
+      design:
+        pressure: {value: 95.5, provenance: assumed, source: "scripts/balance.py: the make-up water with the HF it takes (D-009)"}
+        temperature: {value: 334.78, provenance: assumed, source: "scripts/balance.py: the make-up water with the HF it takes (D-009)"}
+        flow: {value: 19682.21, basis: mass, provenance: assumed, source: "scripts/balance.py: the make-up water with the HF it takes (D-009)"}
+        composition: {basis: mass_fraction, values: {H2O: 0.999518, HF: 0.000481528}, provenance: assumed, source: "scripts/balance.py: the make-up water with the HF it takes (D-009)"}
+  - id: S29
+    title: "Scrubbed gas to the fan"
+    from: A402.out
+    to: K401.in
+    template: offgas
+    state:
+      design:
+        pressure: {value: 94.5, provenance: assumed, source: "scripts/balance.py: the stack's NH3, HF and dust (AP-42 Table 8.5.3-1; D-009)"}
+        temperature: {value: 334.78, provenance: assumed, source: "scripts/balance.py: the stack's NH3, HF and dust (AP-42 Table 8.5.3-1; D-009)"}
+        flow: {value: 194040.82, basis: mass, provenance: assumed, source: "scripts/balance.py: the stack's NH3, HF and dust (AP-42 Table 8.5.3-1; D-009)"}
+        composition: {basis: mass_fraction, values: {AS: 4.28577e-06, ASF: 1.27505e-06, CO2: 0.00706138, DAP: 7.6235e-05, H2O: 0.153349, HF: 5.42699e-06, MAP: 5.77419e-06, N2: 0.651756, NH3: 1.80374e-05, NH4F: 3.10436e-08, O2: 0.187723, SIO2: 9.32597e-09}, provenance: assumed, source: "scripts/balance.py: the stack's NH3, HF and dust (AP-42 Table 8.5.3-1; D-009)"}
+  - id: S30
+    title: "Gases to the stack"
+    from: K401.out
+    to: STACK.in
+    template: offgas
+    state:
+      design:
+        pressure: {value: 102.0, provenance: assumed, source: "scripts/balance.py: the fan's heat of compression (D-010)"}
+        temperature: {value: 345.19, provenance: assumed, source: "scripts/balance.py: the fan's heat of compression (D-010)"}
+        flow: {value: 194040.82, basis: mass, provenance: assumed, source: "scripts/balance.py: the fan's heat of compression (D-010)"}
+        composition: {basis: mass_fraction, values: {AS: 4.28577e-06, ASF: 1.27505e-06, CO2: 0.00706138, DAP: 7.6235e-05, H2O: 0.153349, HF: 5.42699e-06, MAP: 5.77419e-06, N2: 0.651756, NH3: 1.80374e-05, NH4F: 3.10436e-08, O2: 0.187723, SIO2: 9.32597e-09}, provenance: assumed, source: "scripts/balance.py: the fan's heat of compression (D-010)"}
+  - {id: P1, title: "Off-gas fan K-401", kind: energy, from: POWER.fan, to: K401.pw, state: {design: {duty: {value: 643.1, provenance: assumed, source: "scripts/balance.py: the gas volume times the pressure rise over 0.70 (D-010)"}}}}
+  - {id: P2, title: "Ammoniator-granulator drum drive", kind: energy, from: POWER.r201, to: R201.pw, state: {design: {duty: {value: 302.07, provenance: assumed, source: "scripts/balance.py: 30 % of the drives' share of 33 kWh/t (EFMA booklet No. 8, 4.3.1; D-010)"}}}}
+  - {id: P3, title: "Dryer drum drive", kind: energy, from: POWER.d201, to: D201.pw, state: {design: {duty: {value: 302.07, provenance: assumed, source: "scripts/balance.py: 30 % of the drives' share of 33 kWh/t (D-010)"}}}}
+  - {id: P4, title: "Cooler drum drive", kind: energy, from: POWER.e301, to: E301.pw, state: {design: {duty: {value: 151.03, provenance: assumed, source: "scripts/balance.py: 15 % of the drives' share of 33 kWh/t (D-010)"}}}}
+  - {id: P5, title: "Screens, crusher, elevators and conveyors", kind: energy, from: POWER.mech, to: C201.pw, state: {design: {duty: {value: 251.73, provenance: assumed, source: "scripts/balance.py: 25 % of the drives' share of 33 kWh/t (D-010)"}}}}
+layout: {bfd: {}, pfd: {}}

@@ -1,6 +1,16 @@
 # Benchmarks of fertilisers: ammonium nitrate (AN) and calcium ammonium nitrate (CAN), NPK by the
-# nitrophosphate route, ammonium sulfate and potassium chloride. Schema: schemas/benchmarks.schema.json; rules:
-# docs/benchmarks.md. Ranges are facts from the cited source, in our own form.
+# nitrophosphate route, ammonium sulfate, potassium chloride and diammonium phosphate. Schema:
+# schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the cited
+# source, in our own form.
+#
+# diammonium-phosphate-1 (the Tier 2 dataset generated from its balance script, #1641):
+# - The drying fuel is bound to two figures of US 4,619,684 A (the pre-neutraliser process's
+#   range and one 50 t/h plant's normal operation), which the dataset does not use: its fuel is the
+#   dryer's energy balance. The dataset lies above both (see its out_of_range_reason).
+# - The electricity reference is EFMA's drum-ammoniation figure for an NPK, which the dataset takes
+#   as its own total (ASSUMED to apply to DAP): a transcription check, not an independent one.
+# - Ammonia, fluoride and dust to air are bound to EFMA's BAT values for the mixed acid route; the
+#   dataset takes its stack from US EPA AP-42 Table 8.5.3-1, a separate source.
 #
 # ammonium-nitrate-1 (the Tier 2 dataset generated from its flowsheet, #609), how independent
 # they are:
@@ -388,6 +398,106 @@ kpis:
       ASSUMED efficiency (ammonium-sulfate-1 DESIGN.md D-006). An evaporative (by-product) crystallizer is
       heated with steam and its energy is the main running cost (GEA 2010, PDF p. 6), so a figure for that
       route would not apply here.
+  dap-drying-fuel:
+    title: Fuel to the dryer per t of granular diammonium phosphate
+    unit: MJ/t
+    references:
+      - id: us4619684-dap-dryer-heat
+        range: [349, 465]
+        basis: unallocated
+        note: >-
+          The patent's statement of 300 000 to 400 000 Btu per short ton of product for drying in a
+          conventional TVA-type DAP plant with a pre-neutraliser, converted by us (1 Btu = 1.0551 kJ,
+          1 short ton = 0.90718 t). The heating value basis is not stated. Independent of the
+          dataset, whose fuel is the dryer's energy balance (diammonium-phosphate-1 DESIGN.md D-008).
+        conditions: {technology: "tank pre-neutraliser and rotary ammoniator-granulator (TVA process), rotary dryer", product: "granular DAP 18-46-0", region: US}
+        source: &us4619684
+          citation: "Salladay, D. G. and Achorn, F. P. (TVA) (1986) US 4,619,684 A, Pressure reactor for producing diammonium phosphate"
+          url: https://patents.google.com/patent/US4619684A/en
+          locator: "Description: the background on the pre-neutraliser process (drying heat) and the plant-scale test (the plant's normal operation)"
+          kind: other
+          accessed: "2026-12-17"
+      - id: us4619684-dap-plant-normal-drying
+        range: [175, 175]
+        basis: unallocated
+        note: >-
+          The same patent's 50 t/h plant with a conventional tank pre-neutraliser, normal operation:
+          about 150 000 Btu of fossil fuel per short ton of on-grade DAP with about 1 % water, converted
+          by us; one plant, recorded as a zero-width range and not widened.
+        conditions: {technology: "tank pre-neutraliser and rotary ammoniator-granulator (TVA process), 50 t/h, recycle about 5", product: "granular DAP, about 1 % water", region: US}
+        source: *us4619684
+      - id: efma-2000-npk-drum-ammoniation-drying
+        range: [300, 300]
+        basis: unallocated
+        note: >-
+          The total drying energy of EFMA's example of drum granulation with ammoniation, recorded as a
+          zero-width range and not widened. It is an NPK formula (with nitric acid and TSP), not DAP,
+          made by the same kind of plant; the pipe-reactor example of the same booklet gives 320 MJ/t.
+        conditions: {technology: "drum granulation with ammoniation, mixed acid route", product: NPK, region: EU, year: 2000}
+        source: &efma-b8
+          citation: "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 8 of 8: Production of NPK fertilizers by the mixed acid route (Fertilizers Europe)"
+          url: https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_8_final.pdf
+          locator: Section 4.3.1, p. 20
+          kind: other
+          accessed: "2026-12-17"
+  dap-specific-electricity:
+    title: Electricity per t of granular ammonium phosphate or NPK by drum ammoniation
+    unit: kWh/t
+    references:
+      - id: efma-2000-npk-drum-ammoniation-electricity
+        range: [33, 33]
+        basis: unallocated
+        note: >-
+          The electricity of EFMA's example of drum granulation with ammoniation (an NPK formula),
+          recorded as a zero-width range. Not independent of diammonium-phosphate-1: its total
+          electricity is this figure, ASSUMED to apply to DAP and split between the fan and the drives
+          (DESIGN.md D-010), so the KPI checks a transcription, not the plant.
+        conditions: {technology: "drum granulation with ammoniation, mixed acid route", product: NPK, region: EU, year: 2000}
+        source: *efma-b8
+  dap-ammonia-to-air:
+    title: Ammonia to air per t of product, ammonium phosphate and NPK granulation plants
+    unit: kg/t
+    references:
+      - id: efma-2000-npk-ammonia-bat
+        range: [0, 0.2]
+        basis: unallocated
+        note: >-
+          EFMA's BAT value for NPK plants by the mixed acid route, an average over most formulations,
+          recorded as 0 to the value; the booklet notes that drum ammoniation emits more ammonia than
+          pipe-reactor systems. The dataset takes its stack ammonia from US EPA AP-42 Table 8.5.3-1, not
+          from this booklet.
+        conditions: {technology: "NPK and ammonium phosphate granulation, mixed acid route, new plants", product: NPK, region: EU, year: 2000}
+        source: &efma-b8-81
+          citation: "EFMA (2000) Best Available Techniques for Pollution Prevention and Control in the European Fertilizer Industry, Booklet No. 8 of 8: Production of NPK fertilizers by the mixed acid route (Fertilizers Europe)"
+          url: https://www.fertilizerseurope.com/wp-content/uploads/2019/08/Booklet_8_final.pdf
+          locator: Section 8.1, p. 26
+          kind: other
+          accessed: "2026-12-17"
+  dap-fluoride-to-air:
+    title: Fluoride (as F) to air per t of product, ammonium phosphate and NPK granulation plants
+    unit: kg/t
+    references:
+      - id: efma-2000-npk-fluoride-bat
+        range: [0, 0.02]
+        basis: unallocated
+        note: >-
+          EFMA's BAT value, recorded as 0 to the value; the booklet notes that high-phosphorus grades
+          give the highest fluoride emissions. The dataset takes its stack fluoride from US EPA AP-42
+          Table 8.5.3-1 (0.02 kg F per t, controlled), a separate source with the same figure.
+        conditions: {technology: "NPK and ammonium phosphate granulation, mixed acid route, new plants", product: NPK, region: EU, year: 2000}
+        source: *efma-b8-81
+  dap-dust-to-air:
+    title: Dust to air per t of product, ammonium phosphate and NPK granulation plants
+    unit: kg/t
+    references:
+      - id: efma-2000-npk-dust-bat
+        range: [0, 0.2]
+        basis: unallocated
+        note: >-
+          EFMA's BAT value for wet dust expressed as dry matter, recorded as 0 to the value; not a range
+          of measured plants.
+        conditions: {technology: "NPK and ammonium phosphate granulation, mixed acid route, new plants", product: NPK, region: EU, year: 2000}
+        source: *efma-b8-81
 
 datasets:
   - process: ammonium-nitrate-1
@@ -520,3 +630,40 @@ datasets:
         per: product:KCLP
         reference: farahani-2024-kcl-electricity
         out_of_range_reason: "The dataset's 0.141 kWh/kg is the Brazil Potash summary's process electrical demand per t of product for a hot-leach plant (Table 128, without mining, crushing, brine injection, the electrode boilers and the port; D-008); the reference's 0.1875 is a carnallite plant of another route (flotation and decomposition, Khur, Iran) whose boundary was not compared. Both are single cited figures."
+  - process: diammonium-phosphate-1
+    dataset: granular-diammonium-phosphate-from-wet-process-phosphoric-acid-and-ammonia-400-kt-a
+    conditions: {technology: "tank pre-neutraliser (NH4/P 1.45, 20 wt% water) and rotary ammoniator-granulator (1.92), recycle 5, gas-fired rotary dryer at 593 K inlet, rotary cooler, acid and water scrubbers with all liquor returned", product: "granular DAP, 20.3 % N, 50.3 % P2O5, 1 wt% water", capacity: 50 t/h, basis: "concept balance script; stack at AP-42 8.5.3 controlled factors (DESIGN.md D-005 to D-010)"}
+    constants:
+      ch4-lhv:
+        value: 50.03
+        unit: MJ/kg
+        provenance: calculated
+        source: "lower heating value of methane at 298.15 K from the formation enthalpies of chemicals 1.5.2 (ATcT: CH4 -74.53, CO2 -393.47, H2O gas -241.826 kJ/mol): 802.59 kJ/mol / 16.043 g/mol; feed:NG is natural gas taken as methane (processes/diammonium-phosphate-1 DESIGN.md D-008)"
+      f-in-hf:
+        value: 0.949615
+        unit: kg/kg
+        provenance: calculated
+        source: "mass fraction of fluorine in HF, 18.998 / 20.006 (IUPAC 2021 abridged atomic weights); the stack's fluoride is counted as HF (emission:HF)"
+    kpis:
+      dap-drying-fuel:
+        expression: feed:NG * const:ch4-lhv / product:DAPP
+        per: product:DAPP
+        reference: us4619684-dap-dryer-heat
+        out_of_range_reason: "500 MJ/t (LHV), 8 % above the patent's 349 to 465 MJ/t for the pre-neutraliser process and nearly three times the 175 MJ/t of its 50 t/h plant in normal operation. The dryer evaporates all the water the slurry brings beyond what the granulator boils off: the slurry carries 20 wt% water (US 3,954,942 A; AP-42 8.5.3 gives 22 %), the heats of solution are left out and the granulator's ammonia evolution (20 %, ASSUMED) cools the bed. With 13.5 wt% in the slurry (US 6,241,796 B1 Example B) the balance gives about 240 MJ/t (diammonium-phosphate-1 DESIGN.md D-008, I-01)."
+      dap-specific-electricity:
+        expression: feed:POWER / product:DAPP
+        per: product:DAPP
+        reference: efma-2000-npk-drum-ammoniation-electricity
+      dap-ammonia-to-air:
+        expression: emission:NH3 / product:DAPP
+        per: product:DAPP
+        reference: efma-2000-npk-ammonia-bat
+      dap-fluoride-to-air:
+        expression: emission:HF * const:f-in-hf / product:DAPP
+        per: product:DAPP
+        reference: efma-2000-npk-fluoride-bat
+      dap-dust-to-air:
+        expression: ( emission:DAP + emission:MAP + emission:AS + emission:ASF + emission:NH4F + emission:SIO2 ) / product:DAPP
+        per: product:DAPP
+        reference: efma-2000-npk-dust-bat
+        out_of_range_reason: "0.34 kg/t, above EFMA's 0.2 kg/t BAT value for NPK plants: the dataset takes US EPA AP-42 Table 8.5.3-1's controlled total for ammonium phosphate plants (0.34 kg/t), a US emission factor of older plants, not a BAT level (diammonium-phosphate-1 DESIGN.md D-009)."
