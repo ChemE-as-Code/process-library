@@ -1,3 +1,4 @@
+# check-script: DESIGN.md D-014 (hand checks of the published numbers)
 """Independent hand checks of the butadiene plant's published numbers (DESIGN.md D-014).
 
 Run: cheme run scripts/hand_checks.py     (prints every number with its basis; no file is written,

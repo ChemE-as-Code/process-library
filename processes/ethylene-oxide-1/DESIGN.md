@@ -340,9 +340,12 @@ scripts/balance.py (the hand balance); the reason is reproducibility without a l
 Aspen Plus model of this plant exists. Where DWSIM and the published design differ, D-013 records
 both values.
 
-**No CI job runs `process simulate` or the scripts in scripts/dwsim-crosscheck/** (validate.yml has
+**No CI job runs `process simulate` or `scripts/dwsim-crosscheck/run.py`** (validate.yml has
 no such step, and `cheme.process-sim-run-missing` fires on every run because `--fill` was never
-run): nothing detects drift between this entry's tables and a re-run. The tables of D-013 and
+run): nothing detects drift between this entry's tables and a re-run. The third script,
+`scripts/dwsim-crosscheck/independent_checks.py`, needs no DWSIM: it is a declared check script
+(library ADR 0069) that the balance-scripts job runs when this entry changes, so CI catches it
+failing, but it does not compare its printed numbers with D-013 either. The tables of D-013 and
 D-014 are refreshed by hand and are current only as of 2026-12-16 (cheme-as-code 1.17.0, DWSIM
 9.0.5.0). The output of that day's runs is kept in scripts/dwsim-crosscheck/run-record-2026-12-16.txt
 (a text record, not a process/simulation-run.json: that file is what `--fill` writes, and this

@@ -1,3 +1,4 @@
+# check-script: DESIGN.md D-013 and O-8 (minimum reflux of C-202, C-203, C-204)
 """Minimum reflux and the reflux margin of the columns C-202, C-203 and C-204 (DESIGN.md D-013).
 
 An independent Underwood calculation for the split the flowsheet states (propagate's feed,
@@ -16,14 +17,14 @@ The vapour pressure is the load-bearing choice, so it is reported on BOTH bases,
 - "measured": thermo's own vapour-pressure correlations (Wagner, Antoine, IAPWS; for CHCH the
   Ambrose-Walton estimate, the only one there is, so that component is not measured).
 
-Run: cheme run scripts/column_shortcut.py. It only prints.
+Run: cheme run scripts/column_shortcut.py (needs the `props` extra). It only prints.
 
-It writes no balance-output JSON (library ADR 0027) and the flowsheet cites no value of it,
-because it gives the flowsheet nothing: it is a printed cross-check of the design's reflux
-ratios, not a source of plant values. Do not add one. A script that honours the balance-output
-environment variable is collected by tests/test_conversion_step_duties.py as a migrated balance
-script, which then requires the flowsheet to cite it -- and citing a script that supplies no
-value would be a false citation.
+It is a declared check script (the `# check-script:` line above, library ADR 0069): the
+balance-scripts job of library CI runs it when this entry changes and fails if it no longer
+runs; its printed numbers are not compared with D-013 by any job. It writes no balance-output
+JSON (library ADR 0027) and the flowsheet cites no value of it, because it gives the flowsheet
+nothing: it is a printed cross-check of the design's reflux ratios, not a source of plant
+values. Do not add one.
 """
 
 from __future__ import annotations
