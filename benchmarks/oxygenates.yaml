@@ -110,6 +110,12 @@
 # dependent; the sodium formate KPI is bound to one plant's cleared capacities, which the dataset
 # does not use. Steam and electricity have no open reference.
 #
+#
+# formaldehyde-silver-1 (#1907): both KPIs are bound to the LVOC BREF's Table 6.10 for the silver
+# process. The methanol KPI is partly dependent: the dataset's yield comes from US 4 072 717 A
+# Example 1 and was checked against the same BREF table (DESIGN.md D-004), so it tests the
+# balance's losses (off-gas, product methanol), not new data. The electricity KPI is independent
+# of the dataset's own drive powers.
 schema: cheme-as-code/benchmarks/v1
 family: oxygenates
 
@@ -1024,6 +1030,67 @@ kpis:
     title: Steam heat to the distillation train per kg of n-butyl acrylate
     unit: kWh/kg
     no_open_reference: "No open source with a plant's steam use per kg of acrylate ester found (searched 2026-12-13: Google Patents US 4 464 229 A, US 4 280 010 A, US 4 280 009 A and US 6 846 948 B2, which give column reflux ratios but no steam per kg; the EU LVOC BREF 2017 has no acrylate chapter; no IEA or open LCA report with a butyl acrylate steam figure found). The dataset's value is scripts/ester_balance.py's reboiler and preheater duties (DESIGN.md D-010)."
+  formaldehyde-specific-methanol:
+    title: Methanol fed per t of formaldehyde (100 %)
+    unit: kg/t
+    description: >-
+      All methanol fed to the plant per t of formaldehyde counted as 100 %, whatever the strength of
+      the formalin delivered; the methanol left in the product counts as consumed.
+    references:
+      - id: bref-lvoc-2017-fa-silver-methanol
+        range: [1185, 1226]
+        basis: unallocated
+        note: >-
+          The LVOC BREF's figure for both silver variants (high and partial methanol conversion),
+          which it relates to a conversion of methanol to formaldehyde of 87 to 90 %; taken over
+          from the 2003 BREF with industry's comments.
+        conditions: {technology: "silver catalyst process, high or partial methanol conversion", product: "formaldehyde, 100 % basis", region: EU, year: 2017}
+        source:
+          citation: "European Commission, Joint Research Centre (EIPPCB) (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals, EUR 28882 EN"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: "Section 6.3.4, Table 6.10, row methanol consumption (PDF p. 384, printed p. 347)"
+          kind: bref
+          accessed: "2026-12-17"
+      - id: bref-lvoc-2017-fa-oxide-methanol
+        range: [1135, 1151]
+        basis: unallocated
+        note: "The same table's figure for the metal oxide process (91 to 94 % conversion to formaldehyde)."
+        conditions: {technology: "metal oxide catalyst process", product: "formaldehyde, 100 % basis", region: EU, year: 2017}
+        source:
+          citation: "European Commission, Joint Research Centre (EIPPCB) (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals, EUR 28882 EN"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: "Section 6.3.4, Table 6.10, row methanol consumption (PDF p. 384, printed p. 347)"
+          kind: bref
+          accessed: "2026-12-17"
+  formaldehyde-specific-electricity:
+    title: Electricity per t of formaldehyde (100 %)
+    unit: kWh/t
+    description: >-
+      The plant's electricity per t of formaldehyde counted as 100 %, including the off-gas
+      treatment (combustion or catalytic oxidation).
+    references:
+      - id: bref-lvoc-2017-fa-silver-electricity
+        range: [50, 100]
+        basis: unallocated
+        note: "The LVOC BREF's figure for both silver variants, including the off-gas combustion."
+        conditions: {technology: "silver catalyst process, high or partial methanol conversion, off-gas combustion included", product: "formaldehyde, 100 % basis", region: EU, year: 2017}
+        source:
+          citation: "European Commission, Joint Research Centre (EIPPCB) (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals, EUR 28882 EN"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: "Section 6.3.4, Table 6.10, row electricity consumption (PDF p. 384, printed p. 347)"
+          kind: bref
+          accessed: "2026-12-17"
+      - id: bref-lvoc-2017-fa-oxide-electricity
+        range: [80, 190]
+        basis: unallocated
+        note: "The same table's figure for the metal oxide process, off-gas treatment included."
+        conditions: {technology: "metal oxide catalyst process, off-gas treatment included", product: "formaldehyde, 100 % basis", region: EU, year: 2017}
+        source:
+          citation: "European Commission, Joint Research Centre (EIPPCB) (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals, EUR 28882 EN"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: "Section 6.3.4, Table 6.10, row electricity consumption (PDF p. 384, printed p. 347)"
+          kind: bref
+          accessed: "2026-12-17"
 
 datasets:
   - process: terephthalic-acid-1
@@ -1366,4 +1433,27 @@ datasets:
           n-butyraldehyde-1 (process-library#1764), not a validated advantage.
       butanols-specific-hydrogen:
         expression: feed:H2F / (product:NBOL + product:IBOL)
+  - process: formaldehyde-silver-1
+    dataset: formaldehyde-silver-catalyst-methanol-oxidative-dehydrogenation-12.5-t-h-formalin-50-wt
+    conditions: {technology: "silver catalyst, high methanol conversion (98.6 %), single pass with steam ballast, adiabatic bed at 953 K, absorption to 50 wt% formalin without a methanol column, thermal oxidiser of the off-gas raising HP steam; 12.5 t/h formalin", basis: "concept balance by scripts/silver_balance.py, yield 0.899 and conversion from US 4 072 717 A Example 1 (formaldehyde-silver-1 DESIGN.md D-004 to D-008)", region: RER, year: 2026}
+    constants:
+      hcho-in-formalin:
+        value: 0.5
+        unit: kg/kg
+        provenance: calculated
+        source: "formaldehyde mass fraction of the product stream S11 (FORMALIN), the absorber water set by scripts/silver_balance.py for 50 wt% (processes/formaldehyde-silver-1/process/flowsheet.yaml, D-006)"
+    kpis:
+      formaldehyde-specific-methanol:
+        expression: feed:MEOH / (product:FORMALIN * const:hcho-in-formalin)
+        per: product:FORMALIN
+        reference: bref-lvoc-2017-fa-silver-methanol
+      formaldehyde-specific-electricity:
+        expression: feed:POWER / (product:FORMALIN * const:hcho-in-formalin)
+        per: product:FORMALIN
+        reference: bref-lvoc-2017-fa-silver-electricity
+        out_of_range_reason: >-
+          46 kWh/t, below the range: the air blower, the combustion air fan and an 80 kW pumps
+          lump, all at ASSUMED efficiencies, and no gas engine or other off-gas machine; the pumps
+          lump is the weakest number and was not tuned up to meet the range (D-007 in
+          processes/formaldehyde-silver-1/DESIGN.md). ROT M7's 54 kWh/t lies inside.
 
