@@ -1,0 +1,110 @@
+# Process Atlas manifest of fumaric-acid-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: fumaric-acid-1
+title: Fumaric acid from maleic anhydride by thiourea-catalysed isomerisation (technical grade, 10 kt/a, concept)
+summary: >-
+  Molten maleic anhydride hydrolysed in water to 40 wt% maleic acid, isomerised to fumaric acid
+  with thiourea at 90 C, cooling crystallisation, centrifuge with a water wash and fluid-bed drying;
+  10 kt/a of technical (resin) grade. Concept from open patents, balances and duties by core's
+  reactor, crystallizer, centrifuge and dryer models; preliminary LCI.
+description: |
+  Molten maleic anhydride from the neighbouring maleic anhydride plant (maleic-anhydride-1, outside
+  the boundary) is run into hot water in a stirred hydrolyser at 90 C, giving a 40 wt% maleic acid
+  solution. Thiourea (1.75 % of the maleic acid) is dosed into two stirred isomerisers in series
+  (90 C, 3 h), where 97 % of the maleic acid turns into fumaric acid; because fumaric acid is about
+  a hundred times less soluble in water than maleic acid, it crystallises as it forms. The slurry is
+  cooled to 35 C in a crystallizer, the crystals are centrifuged and washed with water, and the cake
+  is dried in a fluid bed with steam-heated air and cooled to 40 C in its discharge zone. The
+  conditions are those of open patents: US 2,548,687 A (thiourea, 70 to 100 C, 2 to 6 h, 20 to 60 %
+  maleic acid, yields 80 to 100 %), DE 37 27 553 A1 (thiourea at 1.7 to 1.8 % of the acid), US
+  2,454,387 A (anhydride straight into water); the solubility curve is open data (PubChem, US
+  6,375,974 B1).
+
+  Every flow, composition and duty except the assumed drive power is calculated by core (cheme
+  process propagate): the two conversion steps with their heats of reaction (hydrolysis -34.9
+  kJ/mol from the NIST WebBook; isomerisation -20.5 kJ/mol from the solids' formation enthalpies),
+  the crystallizer on the solubility data, the centrifuge with a displacement wash and the dryer.
+  Per kg of product: 0.884 kg of maleic anhydride (95.3 % of the theoretical yield), 0.018 kg of
+  thiourea, 1.95 kg of process water, 0.20 kWh of LP steam (80 % of it in the dryer), 0.27 kWh
+  removed by cooling water and 0.06 kWh of power. The mother liquor (1.76 kg/kg, with the
+  unconverted maleic acid, dissolved fumaric acid and all the thiourea) goes once through to
+  biological treatment; recycling it would save catalyst and acid but is not modelled (DESIGN.md
+  D-007). The product is 99.8 wt% fumaric acid with 54 ppm maleic acid and 0.2 % water. No
+  recrystallisation, no activated carbon: the food grade is not covered.
+
+  Hazards: molten maleic anhydride is corrosive and a respiratory sensitiser; hot maleic and
+  fumaric acid solutions are corrosive; thiourea is suspected of causing cancer and of damaging
+  the unborn child and is toxic to aquatic life, so the mother liquor needs a treatment plant that
+  accepts it; fumaric acid dust in the dryer and silo is combustible (DESIGN.md D-009). No HAZOP
+  at the concept stage.
+families: [oxygenates]
+keywords: [fumaric acid, trans-butenedioic acid, maleic acid, maleic anhydride, isomerisation, thiourea, crystallisation, centrifuge, fluid-bed dryer, unsaturated polyester resins, food acidulant]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, crystallization, centrifugation, drying]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest; see validation.notes.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD solved by cheme process propagate (cheme-as-code 1.17.0): two conversion steps
+    (hydrolysis complete, isomerisation 97 % ASSUMED inside the 80 to 100 % of US 2,548,687 A),
+    core's cooling crystallizer on open solubility data (PubChem/ICSC and US 6,375,974 B1), its
+    centrifuge with a displacement wash and its dryer, with one design specification for 10 kt/a.
+    Mass, component and element balances close per block and step. The duties of R-101, R-102 and
+    CR-201 are core's; the dryer's are its model's, carried by hand onto Q4 and Q5. ASSUMED:
+    capacity, conversion, thiourea dose, crystallizer temperature, salting-out (none), centrifuge
+    cake liquid and wash efficiency, dryer efficiency (55 %, which sets 80 % of the steam),
+    residual moisture, power, the heat capacities of the dissolved acids, and equal heats of
+    solution of maleic and fumaric acid. No by-product (malic acid, pseudothiohydantoin acetic
+    acid) is modelled. Preliminary gate-to-gate LCI with maleic anhydride linked to
+    maleic-anhydride-1; thiourea is a gap. Built from open sources only; not reviewed.
+chemistry:
+  inputs:
+    - {chemical: maleic-anhydride, role: feedstock, inventory_key: "feed:MAF", note: "Molten maleic anhydride from maleic-anhydride-1, 0.884 kg/kg"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:PWF", note: "Demineralised process water to the hydrolyser, 1.73 kg/kg"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WSH", note: "Demineralised process water to the centrifuge wash, 0.22 kg/kg"}
+    - {chemical: thiourea, role: feedstock, inventory_key: "feed:TUF", note: "Isomerisation catalyst, 0.0183 kg/kg, once through to the mother liquor (no library process)"}
+  outputs:
+    - {chemical: fumaric-acid, role: main-product, inventory_key: "product:FAP", note: "Fumaric acid crystals, technical (resin) grade, 99.8 wt% with 0.2 wt% water, 313 K, to the bagging silo"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:ML", note: "Mother liquor and wash filtrate, 1.76 kg/kg, with 1.8 wt% maleic acid, 1.0 wt% fumaric acid and 1.0 wt% thiourea, to biological treatment"}
+    - {chemical: water, role: emission, inventory_key: "product:VAP", note: "Water evaporated in the fluid-bed dryer, 0.097 kg/kg, with the drying air to atmosphere"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.060 kWh/kg: agitators, pumps, centrifuge and the dryer's fan (ASSUMED)"}
+    # Steam without inventory_key: the inventory counts it as heat delivered (kWh), the registry
+    # slug by mass (kg); lca/mappings.yaml links feed:LPS to steam-heat.
+    - {chemical: steam, role: utility, note: "LP steam 450 kPa(a), 0.200 kWh/kg: the hydrolyser jacket (0.040) and the dryer's air heater (0.160) (feed:LPS); heat delivered"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.267 kWh/kg removed, 25/30 C (ASSUMED): isomerisers, crystallizer and the dryer's discharge zone"}
+basis:
+  capacity: "10 kt/a of fumaric acid (1.25 t/h), ASSUMED: no open plant capacity read"
+  operating_hours_per_year: 8000
+  location: generic site beside a maleic anhydride plant (not chosen)
+references:
+  - {title: "ChemE-as-Code/process-library#1627: [candidate] Fumaric acid: source the production route and process boundary", url: "https://github.com/ChemE-as-Code/process-library/issues/1627"}
+  - {title: "Allied Chemical & Dye Corp. (1951) US 2,548,687 A, Process for the production of fumaric acid (thiourea 0.01 to 0.1 mol per mol of maleic acid, 5 to 75 % maleic acid, preferably 20 to 60 %, 70 to 100 C, 2 to 6 h, yields 80 to 100 %; excess thiourea forms pseudothiohydantoin acetic acid)", url: "https://patents.google.com/patent/US2548687A/en"}
+  - {title: "United States Rubber Co. (1948) US 2,454,387 A, Isomerization of maleic acid to fumaric acid (thioureas at 0.1 to 5 % of the solution, 40 to 60 % maleic acid, 50 C to reflux; maleic anhydride dissolved in water straight to the isomerisation)", url: "https://patents.google.com/patent/US2454387A/en"}
+  - {title: "Nitrokemia (1989) DE 37 27 553 A1, process for fumaric acid from maleic acid wash liquors (thiourea 1.7 to 1.8 % of the maleic acid, 80 C, 30 min, yields 80 to 91 %, product 99.7 to 99.9 % without recrystallisation)", url: "https://patents.google.com/patent/DE3727553A1/en"}
+  - {title: "Halcon International (1966, 1967, 1968) US 3,262,972 A, US 3,332,992 A, US 3,389,173 A, isomerisation of maleic acid with a bromide and a persulfate (the rejected catalyst system, D-005)", url: "https://patents.google.com/patent/US3262972A/en"}
+  - {title: "Pfizer (1972) US 3,702,342 A, fumaric acid from maleic acid liquor with ammonium bromide and persulfate (slow cooling to 25 C for coarse crystals)", url: "https://patents.google.com/patent/US3702342A/en"}
+  - {title: "Xinjiang Jinyuan (2013) CN 103204772 A, fumaric acid from the waste water of an n-butane maleic anhydride plant (first mother liquor to waste-water treatment, fluid-bed drying at 130 to 150 C, moisture at most 0.5 %)", url: "https://patents.google.com/patent/CN103204772A/en"}
+  - {title: "Takeda (2002) US 6,375,974 B1 (detailed description: solubility of fumaric acid in water at 10 to 100 C)", url: "https://patents.google.com/patent/US6375974B1/en"}
+  - {title: "NIST Chemistry WebBook, SRD 69: fumaric acid (C110178), maleic acid (C110167), maleic anhydride (C108316): formation enthalpies, heat capacities, hydrolysis enthalpy, melting point", url: "https://webbook.nist.gov/chemistry/"}
+  - {title: "PubChem CIDs 444972 (fumaric acid; ICSC 1173 solubility), 444266 (maleic acid), 7923 (maleic anhydride), 2723790 (thiourea)", url: "https://pubchem.ncbi.nlm.nih.gov/"}
+  - {title: "JECFA (1999) Fumaric acid, FAO Food and Nutrition Paper 52 Add 7 (assay, loss on drying, maleic acid limit)", url: "https://www.fao.org/4/X3860E/X3860E18.htm"}
+  - {title: "Roa Engel, C. A. et al. (2008) Fumaric acid production by fermentation, Appl. Microbiol. Biotechnol. 78, 379-389 (open access; maleic anhydride share to fumaric acid, chemical yield 112 % w/w, fermentation yields)", doi: 10.1007/s00253-007-1341-x}
+  - {title: "Caleb Bell and contributors: chemicals 1.5.2 and thermo 0.6.1, Python packages (MIT licence): water heat capacity and heat of vaporization", url: "https://github.com/CalebBell/thermo"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/fumaric-acid-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

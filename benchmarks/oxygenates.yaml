@@ -110,6 +110,13 @@
 # dependent; the sodium formate KPI is bound to one plant's cleared capacities, which the dataset
 # does not use. Steam and electricity have no open reference.
 #
+# fumaric-acid-1 (#1627; a dicarboxylic acid from maleic anhydride, filed among the oxygenates):
+# the maleic anhydride KPI is bound to the chemical route's overall yield that Roa Engel et al.
+# (2008) report (a single value, recorded as a zero-width range, not widened). The dataset takes
+# its conversion from US 2,548,687 A's range and its catalyst dose from DE 37 27 553 A1, neither
+# of which the reference uses, so the check is independent. The steam KPI records
+# no_open_reference.
+#
 schema: cheme-as-code/benchmarks/v1
 family: oxygenates
 
@@ -1024,6 +1031,29 @@ kpis:
     title: Steam heat to the distillation train per kg of n-butyl acrylate
     unit: kWh/kg
     no_open_reference: "No open source with a plant's steam use per kg of acrylate ester found (searched 2026-12-13: Google Patents US 4 464 229 A, US 4 280 010 A, US 4 280 009 A and US 6 846 948 B2, which give column reflux ratios but no steam per kg; the EU LVOC BREF 2017 has no acrylate chapter; no IEA or open LCA report with a butyl acrylate steam figure found). The dataset's value is scripts/ester_balance.py's reboiler and preheater duties (DESIGN.md D-010)."
+  fumaric-specific-maleic-anhydride:
+    title: Maleic anhydride per kg of fumaric acid (hydrolysis and catalytic isomerisation)
+    unit: kg/kg
+    references:
+      - id: roa-engel-2008-chemical-yield
+        range: [0.893, 0.893]
+        basis: unallocated
+        note: >-
+          Roa Engel et al. state that the petrochemical route gives 112 % w/w of fumaric acid from
+          maleic anhydride (abstract; Table 2 lists the same figure); our inversion, 1 / 1.12 =
+          0.893 kg of anhydride per kg of fumaric acid. A single value, kept as a zero-width range.
+          The stoichiometric floor is 0.845 kg/kg (98.06 / 116.07).
+        conditions: {technology: "maleic anhydride hydrolysed to maleic acid and isomerised to fumaric acid (catalyst not named), crystallised", region: generic, year: 2008}
+        source:
+          citation: "Roa Engel, C. A.; Straathof, A. J. J.; Zijlmans, T. W.; van Gulik, W. M.; van der Wielen, L. A. M. (2008) Fumaric acid production by fermentation. Applied Microbiology and Biotechnology 78, 379-389"
+          url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2243254/
+          locator: "Abstract; Table 2 (section Economics of fumaric acid production)"
+          kind: peer-reviewed
+          accessed: "2026-12-17"
+  fumaric-specific-steam:
+    title: Steam heat per kg of fumaric acid (hydrolysis, isomerisation and drying)
+    unit: kWh/kg
+    no_open_reference: "No open source with a plant's steam use per kg of fumaric acid from maleic anhydride found (searched 2026-12-17: Google Patents US 2,548,687 A, US 2,454,387 A, DE 37 27 553 A1, US 3,702,342 A and CN 103204772 A, which give reaction and drying temperatures but no steam per kg; the EU LVOC BREF 2017 has no fumaric acid chapter; Roa Engel et al. 2008 give yields and prices, no energy). The dataset's value is the hydrolyser's calculated duty and the dryer's duty from core's dryer model on ASSUMED parameters (fumaric-acid-1 DESIGN.md D-006, D-008)."
 
 datasets:
   - process: terephthalic-acid-1
@@ -1366,4 +1396,24 @@ datasets:
           n-butyraldehyde-1 (process-library#1764), not a validated advantage.
       butanols-specific-hydrogen:
         expression: feed:H2F / (product:NBOL + product:IBOL)
+  - process: fumaric-acid-1
+    dataset: fumaric-acid-from-maleic-anhydride-by-hydrolysis-and-thiourea-catalysed-isomerisation-10-kt-a
+    conditions: {technology: "molten maleic anhydride hydrolysed to 40 wt% maleic acid at 363 K, isomerised with thiourea (1.75 % of the maleic acid), cooling crystallisation at 308 K, centrifuge with a water wash, steam-heated dryer; mother liquor once through to wastewater treatment; 10 kt/a", basis: "concept balance, ASSUMED 97 % isomerisation inside US 2,548,687 A's yields, crystallizer on the pure-water solubility (DESIGN.md D-004 to D-007)", region: generic, year: 2026}
+    kpis:
+      fumaric-specific-maleic-anhydride:
+        expression: feed:MAF / product:FAP
+        per: product:FAP
+        reference: roa-engel-2008-chemical-yield
+        out_of_range_reason: >-
+          Below the single value (0.884 against 0.893 kg/kg, 1 % less anhydride; 113 % against
+          112 % w/w): the isomerisation's 97 % conversion is ASSUMED inside US 2,548,687 A's 80 to
+          100 % yields (DESIGN.md D-005 in processes/fumaric-acid-1), and the only losses counted
+          are the maleic acid left unconverted and the fumaric acid dissolved in the mother liquor
+          at the pure-water solubility (D-006, D-007). By-products (malic acid, the thiourea
+          adducts), handling losses and dust are not modelled, so the dataset's yield is an upper
+          estimate; the reference is a single figure with no stated conditions. An open review item
+          (I-01), not a validated advantage.
+      fumaric-specific-steam:
+        expression: feed:LPS / product:FAP
+        per: product:FAP
 

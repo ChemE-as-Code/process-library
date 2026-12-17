@@ -1,0 +1,433 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Fumaric acid, technical (resin) grade, 10 kt/a, from molten maleic anhydride (DESIGN.md D-001 to
+# D-003): the anhydride is hydrolysed in hot water to a 40 wt% maleic acid solution, isomerised to
+# fumaric acid with thiourea at 363 K, the slurry cooled to 308 K, centrifuged and washed with
+# water, and the cake dried in a steam-heated fluid bed with a cooled discharge zone. The mother
+# liquor, with the catalyst and the unconverted maleic acid, goes to biological treatment (D-007).
+# Where the values come from:
+# - the feeds' states and compositions are ASSUMED design values (D-003); their flows are solved by
+#   the design specification `rate` (10 kt/a of product) with the water, thiourea and wash water
+#   at fixed ratios to the anhydride (D-002, D-004, D-005, D-006);
+# - R101 and R102 are conversion steps (process/reactions.yaml); core writes their outlets and
+#   their duties (ADR 0059) from the heats of reaction and the streams' sensible heat;
+# - CR201 is core's crystallizer on open solubility data of fumaric acid in water, F201 core's
+#   centrifuge with a displacement wash, D301 core's dryer: they write the remaining flows and
+#   compositions and the crystallizer's and dryer's duties (D-006);
+# - the power streams P1 and P2 are ASSUMED (D-008).
+# No balance script is needed: `cheme process propagate --fill` calculates every flow, composition
+# and duty but the ASSUMED power and the feeds' fixed compositions and temperatures.
+schema: cheme/process/v1
+kind: flowsheet
+title: Fumaric acid from maleic anhydride by hydrolysis and thiourea-catalysed isomerisation (10 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 10 kt/a of technical-grade fumaric acid in 8000 h, 1250 kg/h (D-002)"
+    default: true
+    capacity: 1.25 t/h fumaric acid
+    provenance: assumed
+    source: "D-002: 10 kt/a ASSUMED, of the order of the plants that take part of one maleic anhydride plant's output; 8000 h ASSUMED"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+specs:
+  - id: rate
+    vary: {stream: S1, initial: 1100, with: {S2: 1.959, S3: 0.02071, S7: 0.25}}
+    target: {stream: S10, quantity: annual, value: 10000, unit: t, hours: 8000}
+    provenance: assumed
+    source: "D-002: 10 kt/a of dried fumaric acid in 8000 h, ASSUMED. Followers per kg of anhydride: process water 1.959 kg (40 wt% maleic acid after hydrolysis, D-004), thiourea 0.02071 kg (1.75 % of the maleic acid, D-005), wash water 0.25 kg (D-006)"
+
+feeds:
+  - {id: MAF, title: "Molten maleic anhydride (maleic-anhydride-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: PWF, title: "Process water to the hydrolyser", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: TUF, title: "Thiourea (isomerisation catalyst)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: WSH, title: "Process water to the centrifuge wash", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: LP steam 450 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 450, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 420.8, provenance: assumed, source: "saturation at 450 kPa(a), D-008"}
+      min_approach: {value: 10, provenance: assumed, source: "D-008"}
+    ports:
+      - {id: r101, direction: out, kind: energy}
+      - {id: d301, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: f201, direction: out, kind: energy}
+      - {id: d301, direction: out, kind: energy}
+products:
+  - {id: FAP, title: "Fumaric acid, technical grade, to the bagging silo", category: product, ports: [{id: in, direction: in}]}
+  - {id: ML, title: "Mother liquor and wash filtrate (thiourea, maleic acid) to biological treatment", category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: VAP, title: "Water evaporated in the dryer, with the drying air to atmosphere", category: emission, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 303.15, provenance: assumed, source: "design basis, D-008: a 5 K rise, so that the crystallizer at 308.15 K keeps a 5 K approach"}
+      min_approach: {value: 5, provenance: assumed, source: "D-008"}
+    ports:
+      - {id: r102, direction: in, kind: energy}
+      - {id: cr201, direction: in, kind: energy}
+      - {id: d301, direction: in, kind: energy}
+
+blocks:
+  - id: RXN
+    title: Hydrolysis and isomerisation (maleic anhydride to fumaric acid in water, thiourea)
+    class: ReactingChemicals
+    ports:
+      - {id: ma, direction: in}
+      - {id: pw, direction: in}
+      - {id: tu, direction: in}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: CRY
+    title: Crystallisation, centrifuging and washing
+    class: Crystallizing
+    ports:
+      - {id: in, direction: in}
+      - {id: wash, direction: in}
+      - {id: cake, direction: out}
+      - {id: ml, direction: out}
+      - {id: cw, direction: out, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+  - id: DRY
+    title: Drying and cooling of the crystals
+    class: Drying
+    ports:
+      - {id: cake, direction: in}
+      - {id: prod, direction: out}
+      - {id: vap, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- hydrolysis and isomerisation (D-004, D-005)
+  - id: R101
+    block: RXN
+    title: Hydrolyser R-101 (molten anhydride into hot water, 363 K, steam jacket)
+    class: ReactingChemicals
+    reactions: [HYD]
+    reactor: conversion
+    energy_port: q
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: ma, direction: in, delegates: ma}
+      - {id: pw, direction: in, delegates: pw}
+      - {id: out, direction: out}
+      - {id: q, direction: in, kind: energy, delegates: stm}
+  - id: R102
+    block: RXN
+    title: Isomerisers R-102 A/B (two stirred tanks in series, thiourea, 363 K, 3 h)
+    class: ReactingChemicals
+    reactions: [ISO]
+    reactor: conversion
+    energy_port: q
+    links: [{target: equipment, ref: R-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: tu, direction: in, delegates: tu}
+      - {id: out, direction: out, delegates: out}
+      - {id: q, direction: out, kind: energy, delegates: cw}
+  # ---------------------------------------------------------------- crystallisation and centrifuge (D-006)
+  - id: CR201
+    block: CRY
+    title: Cooling crystallizer CR-201 (slurry to 308 K)
+    class: Crystallizing
+    energy_port: q
+    links: [{target: equipment, ref: CR-201}]
+    crystallizer:
+      solute: FA
+      solvent: H2O
+      crystal: FA_S
+      basis: solubility
+      temperature: 308.15
+      solubility:
+        unit: kg/kg_solvent
+        points: [[298.15, 0.0063], [303.15, 0.0080], [313.15, 0.0107], [323.15, 0.016], [333.15, 0.024], [353.15, 0.0525], [373.15, 0.098]]
+        provenance: given
+        source: "Fumaric acid in water: 0.63 g/100 mL at 25 C (ICSC 1173 via PubChem CID 444972); 0.8, 1.07, 1.6, 2.4, 5.25 and 9.8 g/100 mL at 30, 40, 50, 60, 80 and 100 C (US 6,375,974 B1, detailed description, the paragraph on fumaric acid); per 100 mL taken as per 100 g of water, ASSUMED (dilute); interpolated linearly by core, 0.00935 at 308.15 K (D-006)"
+        salting_out:
+          coefficients: {MAC: 0.0, TU: 0.0}
+          provenance: assumed
+          source: "D-006: no open data on fumaric acid's solubility in maleic acid or thiourea solutions read; the pure-water solubility taken for the mother liquor (about 1.8 wt% maleic acid), ASSUMED"
+      spectators: [MAC, TU]
+      energy:
+        heat_capacity: 3.0
+        heat_of_crystallization: -290.0
+        provenance: assumed
+        source: "D-006: the feed (40 wt% acids in water) about 3.0 kJ/(kg K), ASSUMED from water 4.18 and the acids about 1.2 kJ/(kg K) by mass; heat of crystallisation -290 kJ/kg, the van 't Hoff heat of solution (33.7 kJ/mol) of the solubility points at 298.15 and 373.15 K above, ideal solution, reversed (calculated here, an estimate)"
+      outlets: {slurry: out}
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: q, direction: out, kind: energy, delegates: cw}
+  - id: F201
+    block: CRY
+    title: Pusher centrifuge F-201 with a water wash
+    class: Filtering
+    links: [{target: equipment, ref: F-201}]
+    solid_separation:
+      solid_recovery: 0.998
+      cake_liquid: {value: 0.10, basis: per_kg_solid}
+      outlets: {cake: cake, filtrate: ml}
+      provenance: assumed
+      source: "D-006: 99.8 % of the crystals to the cake (coarse crystals, slow cooling as US 3,702,342 A prefers), 0.10 kg of liquid per kg of crystals after spinning, ASSUMED"
+      wash:
+        port: wash
+        efficiency: 0.8
+        provenance: assumed
+        source: "D-006: displacement efficiency 0.8 per unit wash ratio, ASSUMED; the wash water from the specification rate"
+        dissolution:
+          crystal: FA_S
+          solute: FA
+          solubility: {unit: kg/kg_solvent, points: [[298.15, 0.0063], [303.15, 0.0080]], provenance: given, source: "as CR201 (ICSC 1173 via PubChem; US 6,375,974 B1)"}
+          temperature: 298.15
+          saturation: 1.0
+          provenance: assumed
+          source: "D-006: the wash leaves saturated with fumaric acid at 298 K, the upper bound of the loss"
+    ports:
+      - {id: in, direction: in}
+      - {id: wash, direction: in, delegates: wash}
+      - {id: cake, direction: out, delegates: cake}
+      - {id: ml, direction: out, delegates: ml}
+      - {id: power, direction: in, kind: energy, delegates: pw}
+  # ---------------------------------------------------------------- drying (D-006)
+  - id: D301
+    block: DRY
+    title: Fluid-bed dryer D-301 (steam-heated air, 363 K bed) with a water-cooled discharge zone
+    class: Drying
+    links: [{target: equipment, ref: D-301}]
+    dryer:
+      volatiles: [H2O]
+      residual_moisture: {value: 0.002, basis: mass_fraction, provenance: assumed, source: "D-006: 0.2 wt% water in the product, ASSUMED, inside the 0.5 % loss on drying of the JECFA specification (FAO FNP 52 Add 7, 1999) and CN 103204772 A's 0.5 % moisture"}
+      temperature: 363.15
+      energy:
+        heat_capacity: 1.45
+        latent_heat: {H2O: 2282.5}
+        efficiency: 0.55
+        port: steam
+        provenance: assumed
+        source: "D-006: wet cake about 1.45 kJ/(kg K) from the crystals' 1.22 (NIST WebBook) and about 9 wt% liquid, ASSUMED; latent heat of water at 363.15 K, 2282.5 kJ/kg (thermo 0.6.1, HEOS_FIT); 55 % of the steam's heat reaches the cake, the rest leaves with the exhaust air, ASSUMED; bed at 363 K (CN 103204772 A dries in a fluid bed with air at 130 to 150 C)"
+      cooling:
+        product_temperature: 313.15
+        heat_capacity: 1.22
+        port: cool
+        provenance: assumed
+        source: "D-006: the crystals cooled to 313 K in the discharge zone on water-cooled plates, ASSUMED; heat capacity 141.8 J/(mol K) (NIST WebBook)"
+      outlets: {product: prod, vapour: vap}
+    ports:
+      - {id: in, direction: in, delegates: cake}
+      - {id: prod, direction: out, delegates: prod}
+      - {id: vap, direction: out, delegates: vap}
+      - {id: steam, direction: in, kind: energy, delegates: stm}
+      - {id: cool, direction: out, kind: energy, delegates: cw}
+      - {id: power, direction: in, kind: energy, delegates: pw}
+
+streams:
+  # ---------------------------------------------------------------- feeds
+  - id: S1
+    title: Molten maleic anhydride
+    from: MAF.out
+    to: R101.ma
+    template: mixture
+    state:
+      design:
+        temperature: {value: 343.15, provenance: assumed, source: "D-003: maleic-anhydride-1's molten product (343.15 K)"}
+        pressure: {value: 200, provenance: assumed, source: "D-003: maleic-anhydride-1's product pump discharge"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {MA: 1.0}, provenance: assumed, source: "D-003: maleic-anhydride-1's product (99.99 wt%) taken as pure anhydride"}
+        flow: {value: 1105.37, provenance: calculated, source: 'cheme process propagate: spec rate (S10 t/a 10000)', fingerprint: 80a7a39d8512c770}
+  - id: S2
+    title: Process water to the hydrolyser
+    from: PWF.out
+    to: R101.pw
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 300, provenance: assumed, source: "D-003"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-003: demineralised water"}
+        flow: {value: 2165.42, provenance: calculated, source: 'cheme process propagate: spec rate (1.959 x S1)', fingerprint: 80a7a39d8512c770}
+  - id: S3
+    title: Thiourea
+    from: TUF.out
+    to: R102.tu
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {TU: 1.0}, provenance: assumed, source: "D-003"}
+        flow: {value: 22.8922, provenance: calculated, source: 'cheme process propagate: spec rate (0.02071 x S1)', fingerprint: 80a7a39d8512c770}
+  - id: S7
+    title: Wash water to the centrifuge
+    from: WSH.out
+    to: F201.wash
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 300, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006: demineralised water"}
+        flow: {value: 276.342, provenance: calculated, source: 'cheme process propagate: spec rate (0.25 x S1)', fingerprint: 80a7a39d8512c770}
+  # ---------------------------------------------------------------- hydrolysis and isomerisation
+  - id: S4
+    title: Maleic acid solution (40 wt%) to the isomerisers
+    from: R101.out
+    to: R102.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 363.15, provenance: assumed, source: "D-004: 90 C, inside the 70 to 100 C of US 2,548,687 A"}
+        pressure: {value: 200, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 3270.79, provenance: calculated, source: 'cheme process propagate: reactor R101 from S1 S2', fingerprint: 6d14f5bcfe4db7e8}
+        composition: {basis: mole_fraction, values: {MA: 0.0, H2O: 0.906218, MAC: 0.0937824, FA: 0.0, FA_S: 0.0, TU: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S1 S2', fingerprint: 12f05f655f8ca885}
+  - id: S5
+    title: Isomeriser slurry (fumaric acid crystallising) to the crystallizer
+    from: R102.out
+    to: CR201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 363.15, provenance: assumed, source: "D-005"}
+        pressure: {value: 200, provenance: assumed, source: "D-005"}
+        phase: {value: two-phase, provenance: assumed, source: "D-005: crystals in the solution"}
+        flow: {value: 3293.68, provenance: calculated, source: 'cheme process propagate: reactor R102 from S3 S4', fingerprint: a68b76df14ad2b65}
+        composition: {basis: mole_fraction, values: {MA: 0.0, H2O: 0.903956, MAC: 0.00280645, FA: 0.0907418, FA_S: 0.0, TU: 0.00249582}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S3 S4', fingerprint: 4d98c1c0f1710cb3}
+  # ---------------------------------------------------------------- crystallisation and centrifuge
+  - id: S6
+    title: Crystallizer slurry to the centrifuge
+    from: CR201.out
+    to: F201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 308.15, provenance: assumed, source: "D-006: the crystallizer's temperature"}
+        pressure: {value: 150, provenance: assumed, source: "D-006"}
+        phase: {value: two-phase, provenance: assumed, source: "D-006"}
+        flow: {value: 3293.68, provenance: calculated, source: 'cheme process propagate: crystallizer CR201 from S5', fingerprint: d68ed92677ef42b8}
+        composition: {basis: mole_fraction, values: {FA: 0.00131179, H2O: 0.903956, FA_S: 0.08943, MAC: 0.00280645, TU: 0.00249582}, provenance: calculated, source: 'cheme process propagate: crystallizer CR201 from S5', fingerprint: d68ed92677ef42b8}
+  - id: S8
+    title: Washed cake to the dryer
+    from: F201.cake
+    to: D301.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-006: between the slurry (308 K) and the wash (298 K)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: two-phase, provenance: assumed, source: "D-006: wet cake"}
+        flow: {value: 1371.26, provenance: calculated, source: 'cheme process propagate: solid-separation F201 from S7 S6', fingerprint: 71c5ab040272bcc2}
+        composition: {basis: mole_fraction, values: {FA_S: 0.609606, MA: 0.0, H2O: 0.389945, MAC: 3.32668e-05, FA: 0.000386358, TU: 2.95847e-05}, provenance: calculated, source: 'cheme process propagate: solid-separation F201 from S7 S6', fingerprint: 71c5ab040272bcc2}
+  - id: S9
+    title: Mother liquor and wash filtrate to biological treatment
+    from: F201.ml
+    to: ML.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 307.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 150, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 2198.76, provenance: calculated, source: 'cheme process propagate: solid-separation F201 from S7 S6', fingerprint: 71c5ab040272bcc2}
+        composition: {basis: mole_fraction, values: {MA: 0.0, H2O: 0.993016, MAC: 0.00285557, FA: 0.00140636, FA_S: 0.000182307, TU: 0.00253951}, provenance: calculated, source: 'cheme process propagate: solid-separation F201 from S7 S6', fingerprint: 71c5ab040272bcc2}
+  # ---------------------------------------------------------------- drying
+  - id: S10
+    title: Fumaric acid, technical grade, to the bagging silo
+    from: D301.prod
+    to: FAP.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: after the cooled discharge zone"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        flow: {value: 1250.0, provenance: calculated, source: 'cheme process propagate: dryer D301 from S8', fingerprint: 6d21c7d125dd23fb}
+        composition: {basis: mole_fraction, values: {MA: 0.0, H2O: 0.0127472, MAC: 5.38357e-05, FA: 0.000625243, FA_S: 0.986526, TU: 4.78769e-05}, provenance: calculated, source: 'cheme process propagate: dryer D301 from S8', fingerprint: 6d21c7d125dd23fb}
+  - id: S11
+    title: Water evaporated in the dryer (with the exhaust air)
+    from: D301.vap
+    to: VAP.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 363.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 121.262, provenance: calculated, source: 'cheme process propagate: dryer D301 from S8', fingerprint: 6d21c7d125dd23fb}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: dryer D301 from S8', fingerprint: 6d21c7d125dd23fb}
+  # ---------------------------------------------------------------- energy
+  - id: Q1
+    title: R-101 jacket steam
+    kind: energy
+    from: LPS.r101
+    to: R101.q
+    state:
+      design:
+        duty: {value: 50.5904, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S1 S2 S4', fingerprint: d4656d842e230970}
+  - id: Q2
+    title: R-102 heat of isomerisation to cooling water
+    kind: energy
+    from: R102.q
+    to: CW.r102
+    state:
+      design:
+        duty: {value: 60.432, provenance: calculated, source: 'cheme process propagate: conversion duty R102 from S3 S4 S5', fingerprint: c53097bce90fe6ab}
+  - id: Q3
+    title: CR-201 cooling to cooling water
+    kind: energy
+    from: CR201.q
+    to: CW.cr201
+    state:
+      design:
+        duty: {value: 251.723, provenance: calculated, source: 'cheme process propagate: crystallizer duty CR201 from S5', fingerprint: 4dafdba587f595ce}
+  - id: Q4
+    title: D-301 air heater steam
+    kind: energy
+    from: LPS.d301
+    to: D301.steam
+    state:
+      design:
+        duty: {value: 200.041, provenance: assumed, source: "D-006: the duty of core's dryer model D301 as `cheme process crystallizers` reports it (sensible heat of the wet cake and the latent heat of the water evaporated, over the ASSUMED 55 % efficiency); core compares this stream with its model but does not write it"}
+  - id: Q5
+    title: D-301 discharge zone to cooling water
+    kind: energy
+    from: D301.cool
+    to: CW.d301
+    state:
+      design:
+        duty: {value: 21.1805, provenance: assumed, source: "D-006: the cooling duty of core's dryer model D301 (the product from 363.15 to 313.15 K) as `cheme process crystallizers` reports it; core compares this stream with its model but does not write it"}
+  - id: P1
+    title: Power of the agitators, pumps and centrifuge
+    kind: energy
+    from: POWER.f201
+    to: F201.power
+    state:
+      design:
+        duty: {value: 45.0, provenance: assumed, source: "D-008: agitators of R-101, R-102 A/B and CR-201 (about 4 x 5.5 kW), the slurry and liquor pumps (about 5 kW) and the pusher centrifuge (about 18 kW), ASSUMED"}
+  - id: P2
+    title: Power of the dryer's fan and rotary valves
+    kind: energy
+    from: POWER.d301
+    to: D301.power
+    state:
+      design:
+        duty: {value: 30.0, provenance: assumed, source: "D-008: the fluid bed's air fan and the bag filter's and rotary valves' drives, ASSUMED"}
+layout: {bfd: {}, pfd: {}}
