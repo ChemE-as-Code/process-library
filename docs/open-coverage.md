@@ -30,7 +30,10 @@ products those are, which are already covered, and in which order the rest are w
    (by registry slug, from `processes/*/process.yaml`).
 4. **Coverage status**, from the library's own files at the date of this page:
    - `atlas-product`: an Atlas process lists it among its main products or co-products (`chemistry.outputs`),
-     directly or as a grade of the same registry substance;
+     directly or as a grade of the same registry substance. `covered_by` means "can supply the product": a
+     grade that the registry names as not a product grade of the substance (a cut that goes back to another
+     plant or to blending, such as p-xylene-1's `toluene/rich-cut`, #1875) does not make its process a
+     producer of the substance, and a row's optional `note` says why such a process is left out;
    - `open-activity`: an activity of `lci/open/*.yaml` is its open target (a `technosphere:` entry of
      `lci/mappings.yaml` with an `open:` activity, an activity id equal to the slug, or a named alias);
    - `uncovered`: neither.
