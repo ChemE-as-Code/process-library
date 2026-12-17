@@ -775,7 +775,7 @@ activities:
     amount: 0.88
     source: 'ASSUMED 88 % liquid DGEBA resin, as batch 3''s liquid epoxy resin (epoxy-resin-liquid-bpa-epichlorohydrin:
       bisphenol A, epichlorohydrin and caustic soda by stoichiometry, with its own steam and power for the salt removal and
-      the epichlorohydrin recovery); built inline here until #1849'
+      the epichlorohydrin recovery); built inline here before #1849'
   - use: ethyleneamines-atlas
     amount: 0.12
     source: ASSUMED 12 % amine hardener (ethylene diamine as the library's ethyleneamines product)
@@ -862,7 +862,7 @@ activities:
   - use: melamine-formaldehyde-resin
     amount: 0.35
     source: 'ASSUMED 35 % melamine-formaldehyde resin solids, as batch 3''s melamine formaldehyde resin (melamine of batch 3
-      from urea-1 with its process CO2, and formaldehyde-1''s formalin); built inline here until #1849'
+      from urea-1 with its process CO2, and formaldehyde-1''s formalin); built inline here before #1849'
   - use: heat-from-steam
     amount: 3.0
     source: ASSUMED 3 MJ of steam per kg for impregnation, drying and pressing (the melamine's steam is in batch 3's melamine)
@@ -891,15 +891,19 @@ activities:
   unit: kilogram
   location: GLO
   inputs:
-  - use: phenol-formaldehyde-resin
-    amount: 0.55
-    source: 'ASSUMED 55 % phenolic resin solids, as batch 3''s phenol formaldehyde resin (acetone-1''s phenol and formaldehyde-1''s
-      formalin, with its own steam and power). That activity is a resol (formaldehyde to phenol 1.5, 0.723 kg phenol per
-      kg); it stands in for the novolac of a moulding compound (ratio about 0.8, 0.907 kg phenol per kg), so the phenol is
-      about 20 % low; built inline here until #1849'
+  - use: phenol-atlas
+    amount: 0.499031
+    source: 'stoichiometry: x (1 + 0.8 x 30.03/94.11 - 0.8 x 18.015/94.11) = 1 gives 0.9073 kg phenol per kg novolac, x
+      0.55'
+  - use: formalin-atlas
+    amount: 0.254781
+    source: 0.8 x 30.03 / 94.11 = 0.2553 kg CH2O per kg phenol x 0.9073 x 0.55, as 50 wt% formalin (x 2)
   - use: wood-chips
     amount: 0.4
     source: ASSUMED 40 % wood flour, the wood-chip supply as a stand-in
+  - use: heat-from-steam
+    amount: 0.825
+    source: ASSUMED 1.5 MJ of steam per kg novolac (reaction heat, vacuum dehydration) x 0.55
   - use: electricity
     amount: 0.3
     source: ASSUMED 0.3 kWh per kg for hot-roll or extruder compounding and grinding
@@ -913,13 +917,14 @@ activities:
         4.0 (ADR 0052).
     reference_year: 2006
     geography: global Tier-0 screening value; steam and grid follow the site
-    notes: The resin is batch 3's phenol formaldehyde resin (lci/open/chemicals-organics-b3.yaml), so that the resin is modelled
-      once (#1849; a novolac was built inline here before). The library has no novolac activity; the resol stands in for it.
-      The phenol is the co-product of the cumene route with the library's allocation.
-  source: 'Moulding compound per kg: ASSUMED 55 % phenolic resin, batch 3''s phenol formaldehyde resin (a resol standing in
-    for the novolac; the library''s phenol from cumene and its formalin plant), 40 % wood flour (the library''s wood-chip supply
-    as a stand-in) and 5 % additives (not counted), with ASSUMED electricity for the compounding. Left out: hexamine curing
-    agent, additives, infrastructure.'
+    notes: Inline resin (no separate novolac activity). Batch 3's phenol formaldehyde resin (lci/open/chemicals-organics-b3.yaml)
+      is a resol (formaldehyde to phenol 1.5, 0.723 kg phenol and 0.346 kg CH2O per kg) and does not replace this novolac
+      (0.907 kg phenol and 0.232 kg CH2O per kg), so the novolac stays inline (#1849); a novolac activity of its own would
+      let it move. The phenol is the co-product of the cumene route with the library's allocation.
+  source: 'Moulding compound per kg: ASSUMED 55 % novolac resin (phenol and 50 wt% formalin at an ASSUMED 0.8 formaldehyde
+    to phenol mol ratio, water of condensation leaves; the library''s phenol from cumene and its formalin plant), 40 % wood
+    flour (the library''s wood-chip supply as a stand-in) and 5 % additives (not counted), with ASSUMED steam for the resin
+    and electricity for the compounding. Left out: hexamine curing agent, additives, infrastructure.'
 - id: silicone-rubber
   name: silicone rubber, peroxide-cured HTV (open screening)
   reference_product: silicone rubber
