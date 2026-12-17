@@ -1,0 +1,578 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Carbon black by the oil-furnace process, with the tail gas burnt in the pellet dryer's furnace
+# and in a tail-gas boiler raising MP steam for export (DESIGN.md D-001, D-009). Where the values
+# come from:
+# - the oil and natural gas feeds and their temperatures: the Rotterdam node CB1 (Tan et al. 2024,
+#   4TU dataset, CC BY 4.0, NOTICE.md), D-002, D-004;
+# - the process air, the quench and pelletising water, the air of the two combustors and the
+#   temperatures the energy balances fix: scripts/balance.py (ADR 0027), D-005 to D-010;
+# - the reactor outlet: core's conversion reactor on the extents of process/reactions.yaml
+#   (themselves fixed by scripts/balance.py, D-005, D-006); everything downstream by `cheme
+#   process propagate --fill` (mixers, the filter's and the dryer's recoveries, the tail-gas
+#   split, the combustors' conversions), and the conversion duties of the dryer furnace F301 and
+#   the boiler B401 too (the script's values are its printed cross-checks, D-009, D-010).
+schema: cheme/process/v1
+kind: flowsheet
+title: Carbon black by the oil-furnace process with tail-gas boiler (83.8 kt/a, Rotterdam node CB1 basis)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference: {state: ideal_gas, temperature: 298.15}
+cases:
+  - {id: design, description: "Design case: 18.3 t/h oil and 2.1 t/h natural gas (Rotterdam node CB1, 8000 h/a), 0.5618 kg black carbon per kg oil, 13.7 % of the tail gas to the dryer furnace (its heat demand), the rest to the boiler (D-002 to D-010)", default: true}
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: OIL, title: "Carbon black feedstock oil (heavy aromatic oil, fcc-1 slurry type)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NG, title: "Natural gas (secondary feedstock)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Process air", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: KAC, title: "Potassium acetate solution 5 wt%", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: QW, title: "Quench water", category: raw_material, ports: [{id: q1, direction: out}, {id: q2, direction: out}]}
+  - {id: PW, title: "Pelletising water", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DAIR, title: "Combustion air, dryer furnace", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: BAIR, title: "Combustion air, tail-gas boiler", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports: [{id: k101, direction: out, kind: energy}, {id: other, direction: out, kind: energy}]
+products:
+  - {id: CB, title: "Carbon black, wet-pelletised and dried, to storage", category: product, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: "Stack (dryer furnace flue, dryer vapour, boiler flue)", category: emission, ports: [{id: in, direction: in}]}
+  - id: MPS
+    title: MP steam export 2000 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 2000, provenance: assumed, source: "the Rotterdam dataset's MPS level read as about 20 bar from its 1.88 MJ/kg (node U8-PL), D-009"}
+      supply_temperature: {value: 485.5, provenance: assumed, source: "saturation at 2000 kPa(a) (IAPWS-IF97), D-009"}
+      min_approach: {value: 25, provenance: assumed, source: "D-009"}
+    ports: [{id: b401, direction: in, kind: energy}]
+
+blocks:
+  - id: RXN
+    title: Furnace reactor with air and oil preheat and water quench
+    class: ReactingChemicals
+    ports:
+      - {id: oil, direction: in}
+      - {id: ng, direction: in}
+      - {id: air, direction: in}
+      - {id: kac, direction: in}
+      - {id: q1, direction: in}
+      - {id: q2, direction: in}
+      - {id: smoke, direction: out}
+      - {id: pw, direction: in, kind: energy}
+  - id: SEP
+    title: Bag filter (black from tail gas) and tail-gas split
+    class: SeparatingMechanically
+    ports:
+      - {id: smoke, direction: in}
+      - {id: black, direction: out}
+      - {id: tgd, direction: out}
+      - {id: tgb, direction: out}
+  - id: FIN
+    title: Wet pelletising and drying (dryer heated by burning tail gas)
+    class: Pelletizing
+    ports:
+      - {id: black, direction: in}
+      - {id: water, direction: in}
+      - {id: tg, direction: in}
+      - {id: air, direction: in}
+      - {id: prod, direction: out}
+      - {id: flue, direction: out}
+      - {id: vap, direction: out}
+      - {id: pw, direction: in, kind: energy}
+  - id: TGB
+    title: Tail-gas boiler (MP steam) and stack
+    class: ReactingChemicals
+    ports:
+      - {id: tg, direction: in}
+      - {id: air, direction: in}
+      - {id: flue, direction: in}
+      - {id: vap, direction: in}
+      - {id: stack, direction: out}
+      - {id: stm, direction: out, kind: energy}
+
+steps:
+  # ---- RXN (D-005 to D-007)
+  - id: K101
+    block: RXN
+    title: Process air blower
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in, delegates: air}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: pw}
+  - id: E101C
+    block: RXN
+    title: Air preheater, air side (to 650 C)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy}
+  - id: E102C
+    block: RXN
+    title: Oil preheater, oil side (to 200 C)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in, delegates: oil}
+      - {id: out, direction: out}
+      - {id: heat, direction: in, kind: energy}
+  - id: R101
+    block: RXN
+    title: Furnace reactor (natural gas burnt in the air, oil cracked and partly oxidised)
+    class: ReactingChemicals
+    reactions: [NG_CH4, NG_C2H6, NG_C3H8, NG_NC4, BLACK_S, BLACK, OIL_CO, OIL_CO2, OIL_CH4, OIL_C2H2, H2_COMB]
+    reactor: conversion
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: oil, direction: in}
+      - {id: ng, direction: in, delegates: ng}
+      - {id: air, direction: in}
+      - {id: kac, direction: in, delegates: kac}
+      - {id: out, direction: out}
+  - id: M101
+    block: RXN
+    title: Primary water quench (to 800 C)
+    class: Mixing
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: q, direction: in, delegates: q1}
+      - {id: out, direction: out}
+  - id: E101H
+    block: RXN
+    title: Air preheater, smoke side
+    class: Cooling
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: out, kind: energy}
+  - id: E102H
+    block: RXN
+    title: Oil preheater, smoke side
+    class: Cooling
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: heat, direction: out, kind: energy}
+  - id: M102
+    block: RXN
+    title: Secondary water quench (to 250 C)
+    class: Mixing
+    links: [{target: equipment, ref: V-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: q, direction: in, delegates: q2}
+      - {id: out, direction: out, delegates: smoke}
+  # ---- SEP (D-008)
+  - id: F201
+    block: SEP
+    title: Main bag filter (black collected from the tail gas)
+    class: SeparatingMechanically
+    links: [{target: equipment, ref: F-201}]
+    recovery:
+      outlets:
+        black: {C: 1.0, S: 1.0, KAC: 1.0}
+      provenance: assumed
+      source: "all of the black to the collected product, ASSUMED: the filtered tail gas keeps under 100 mg/m3 (BREF LVIC-S 4.2.3.1), burnt in the combustors; the black that escapes the plant is the emission estimate of lca/lca.yaml (D-008)"
+    ports:
+      - {id: in, direction: in, delegates: smoke}
+      - {id: black, direction: out, delegates: black}
+      - {id: gas, direction: out}
+  - id: SP201
+    block: SEP
+    title: Tail-gas split (dryer furnace / boiler)
+    class: SplittingMaterial
+    split: {dry: 0.137398}
+    links: [{target: equipment, ref: F-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: dry, direction: out, delegates: tgd}
+      - {id: blr, direction: out, delegates: tgb}
+  # ---- FIN (D-008, D-009)
+  - id: M301
+    block: FIN
+    title: Pin-mixer pelletiser (fluffy black and water to wet pellets)
+    class: Pelletizing
+    links: [{target: equipment, ref: M-301}]
+    ports:
+      - {id: black, direction: in, delegates: black}
+      - {id: water, direction: in, delegates: water}
+      - {id: out, direction: out}
+      - {id: power, direction: in, kind: energy, delegates: pw}
+  - id: F301
+    block: FIN
+    title: Dryer furnace (tail gas burnt with air)
+    class: ReactingChemicals
+    reactions: [TG_CO, TG_H2, TG_CH4, TG_C2H2, TG_H2S]
+    reactor: conversion
+    energy_port: heat
+    links: [{target: equipment, ref: D-301}]
+    ports:
+      - {id: tg, direction: in, delegates: tg}
+      - {id: air, direction: in, delegates: air}
+      - {id: flue, direction: out, delegates: flue}
+      - {id: heat, direction: out, kind: energy}
+  - id: D301
+    block: FIN
+    title: Rotary drum dryer, indirectly heated (to 0.5 wt% moisture at 200 C)
+    class: Drying
+    links: [{target: equipment, ref: D-301}]
+    recovery:
+      outlets:
+        vap: {H2O: 0.994975}
+      provenance: assumed
+      source: "scripts/balance.py: the pellets' water evaporated down to 0.5 wt% moisture in the product (ASSUMED), D-009"
+    ports:
+      - {id: in, direction: in}
+      - {id: prod, direction: out, delegates: prod}
+      - {id: vap, direction: out, delegates: vap}
+      - {id: heat, direction: in, kind: energy}
+  # ---- TGB (D-009, D-010)
+  - id: B401
+    block: TGB
+    title: Tail-gas boiler (MP steam)
+    class: ReactingChemicals
+    reactions: [TG_CO, TG_H2, TG_CH4, TG_C2H2, TG_H2S]
+    reactor: conversion
+    links: [{target: equipment, ref: B-401}]
+    ports:
+      - {id: tg, direction: in, delegates: tg}
+      - {id: air, direction: in, delegates: air}
+      - {id: flue, direction: out}
+      - {id: stm, direction: out, kind: energy, delegates: stm}
+  - id: M401
+    block: TGB
+    title: Stack (the three gas streams combined)
+    class: Mixing
+    links: [{target: equipment, ref: X-401}]
+    ports:
+      - {id: blr, direction: in}
+      - {id: dry, direction: in, delegates: flue}
+      - {id: vap, direction: in, delegates: vap}
+      - {id: out, direction: out, delegates: stack}
+
+streams:
+  # ---- feeds
+  - id: S1
+    title: Feedstock oil
+    from: OIL.out
+    to: E102C.in
+    template: oil
+    state:
+      design:
+        flow: {value: 18300.0, basis: mass, provenance: given, source: "Tan et al. 2024, 4TU dataset doi 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node CB1, FS-CCOIL 146.4 kt/a, at 8000 h/a (D-002)"}
+        composition: {basis: mass_fraction, values: {OIL: 1.0}, provenance: assumed, source: "one pseudo-component (D-004)"}
+        temperature: {value: 363.15, provenance: given, source: "Tan et al. 2024, node CB1, FS-CCOIL 90 C"}
+        pressure: {value: 1500, provenance: assumed, source: "atomising pressure at the injector, D-007"}
+  - id: S3
+    title: Natural gas
+    from: NG.out
+    to: R101.ng
+    template: natgas
+    state:
+      design:
+        flow: {value: 2100.0, basis: mass, provenance: given, source: "Tan et al. 2024, node CB1, FS-NG-1 16.8 kt/a, at 8000 h/a (D-002)"}
+        composition: {basis: mass_fraction, values: {CH4: 0.8002, C2H6: 0.0883, C3H8: 0.0418, NC4: 0.0203, CO2: 0.0411, N2: 0.0083}, provenance: assumed, source: "Tan et al. 2024, node CB1, FS-NG-1 mass fractions; i-butane, n-butane and the C5 lumped as n-butane, N2 rounded to close at 1 (D-004)"}
+        temperature: {value: 288.15, provenance: given, source: "Tan et al. 2024, node CB1, FS-NG-1 15 C"}
+        pressure: {value: 400, provenance: assumed, source: "D-007"}
+  - id: S4
+    title: Process air
+    from: AIR.out
+    to: K101.in
+    template: air
+    state:
+      design:
+        flow: {value: 73122.2, basis: mass, provenance: assumed, source: "scripts/balance.py: the air that closes the oxygen balance of the reactor (27.0 % of the stoichiometric air), D-005"}
+        composition: {basis: mass_fraction, values: {N2: 0.767083, O2: 0.232917}, provenance: given, source: "Tan et al. 2024, node CB1, FS-AIR-1 mass fractions"}
+        temperature: {value: 288.15, provenance: given, source: "Tan et al. 2024, node CB1, FS-AIR-1 15 C"}
+        pressure: {value: 101.325, provenance: assumed, source: "ambient"}
+  - id: S6
+    title: Potassium acetate solution
+    from: KAC.out
+    to: R101.kac
+    template: kac
+    state:
+      design:
+        flow: {value: 9.001, basis: mass, provenance: assumed, source: "scripts/balance.py: 26.93 g potassium acetate per m3 of oil (US 5,190,739 A, Examples 20 to 25) as a 5 wt% solution (ASSUMED), D-007"}
+        composition: {basis: mass_fraction, values: {KAC: 0.05, H2O: 0.95}, provenance: assumed, source: "D-007"}
+        temperature: {value: 298.15, provenance: assumed, source: "D-007"}
+        pressure: {value: 1500, provenance: assumed, source: "D-007"}
+  # ---- reactor section
+  - id: S5
+    title: Air from the blower
+    from: K101.out
+    to: E101C.in
+    template: air
+    state:
+      design:
+        temperature: {value: 333.72, provenance: assumed, source: "scripts/balance.py: adiabatic compression to 150 kPa(a), efficiency 0.75 (ASSUMED), D-007"}
+        pressure: {value: 150, provenance: assumed, source: "D-007"}
+        flow: {value: 73122.2, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S4', fingerprint: 377e35f716608c1e}
+        composition: {basis: mass_fraction, values: {N2: 0.767083, O2: 0.232917}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S4', fingerprint: 377e35f716608c1e}
+  - id: S7
+    title: Preheated process air
+    from: E101C.out
+    to: R101.air
+    template: air
+    state:
+      design:
+        temperature: {value: 923.15, provenance: assumed, source: "650 C, within the 500 to 700 C of BREF LVIC-S 4.2.3.1, D-007"}
+        pressure: {value: 140, provenance: assumed, source: "D-007"}
+        flow: {value: 73122.2, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through E101C from S5', fingerprint: 49be95ba516499d1}
+        composition: {basis: mass_fraction, values: {N2: 0.767083, O2: 0.232917}, provenance: calculated, source: 'cheme process propagate: pass-through E101C from S5', fingerprint: 49be95ba516499d1}
+  - id: S2
+    title: Preheated oil to the injectors
+    from: E102C.out
+    to: R101.oil
+    template: oil
+    state:
+      design:
+        temperature: {value: 473.15, provenance: assumed, source: "200 C, within the 150 to 250 C of BREF LVIC-S 4.2.3.1, D-007"}
+        pressure: {value: 1400, provenance: assumed, source: "D-007"}
+        flow: {value: 18300.0, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through E102C from S1', fingerprint: c886e61162af1bfc}
+        composition: {basis: mass_fraction, values: {OIL: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102C from S1', fingerprint: c886e61162af1bfc}
+  - id: S8
+    title: Reactor smoke before the quench
+    from: R101.out
+    to: M101.in
+    template: smoke
+    state:
+      design:
+        temperature: {value: 1941.8, provenance: assumed, source: "scripts/balance.py: adiabatic energy balance of the reactor, 1669 C (BREF LVIC-S 4.2.3.1: 1200 to 1900 C), D-005"}
+        pressure: {value: 130, provenance: assumed, source: "D-007"}
+        flow: {value: 93531.2, provenance: calculated, source: 'cheme process propagate: reactor R101 from S3 S6 S7 S2', fingerprint: e3d10369eb0ff55a}
+        composition: {basis: mole_fraction, values: {CH4: 0.00490447, C2H6: 0.0, C3H8: 0.0, NC4: 0.0, CO2: 0.0311578, N2: 0.459591, KAC: 1.05158e-06, H2O: 0.07849, O2: 0.000806384, OIL: 1.90945e-20, C: 0.196274, S: 0.00104908, H2: 0.11886, H2S: 0.0019483, CO: 0.102705, C2H2: 0.00421206}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S3 S6 S7 S2', fingerprint: 7243ec8fdba11c22}
+  - id: S9
+    title: Primary quench water
+    from: QW.q1
+    to: M101.q
+    template: water
+    state:
+      design:
+        flow: {value: 32116.0, basis: mass, provenance: assumed, source: "scripts/balance.py: water to quench the smoke to 1073.15 K, D-007"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "water"}
+        temperature: {value: 288.15, provenance: given, source: "Tan et al. 2024, node CB1, FS-WATQ 15 C"}
+        pressure: {value: 1000, provenance: assumed, source: "spray pressure, D-007"}
+  - id: S10
+    title: Quenched smoke
+    from: M101.out
+    to: E101H.in
+    template: smoke
+    state:
+      design:
+        temperature: {value: 1073.15, provenance: assumed, source: "800 C, the upper end of the 500 to 800 C quench of BREF LVIC-S 4.2.3.1 (below 900 C the surface reactions stop), D-007"}
+        pressure: {value: 125, provenance: assumed, source: "D-007"}
+        flow: {value: 125647.0, provenance: calculated, source: 'cheme process propagate: mixer M101 from S8 S9', fingerprint: c65e3f636c706606}
+        composition: {basis: mole_fraction, values: {C: 0.139319, S: 0.000744656, KAC: 7.46431e-07, N2: 0.326226, O2: 0.000572386, H2O: 0.345896, CO: 0.0729019, CO2: 0.0221164, H2: 0.084369, CH4: 0.00348128, C2H2: 0.0029898, H2S: 0.00138294, C2H6: 0.0, C3H8: 0.0, NC4: 0.0, OIL: 1.35536e-20}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S8 S9', fingerprint: 01bd651d567f5a1a}
+  - id: S11
+    title: Smoke after the air preheater
+    from: E101H.out
+    to: E102H.in
+    template: smoke
+    state:
+      design:
+        temperature: {value: 855.44, provenance: assumed, source: "scripts/balance.py: energy balance of the air preheater, D-007"}
+        pressure: {value: 120, provenance: assumed, source: "D-007"}
+        flow: {value: 125647.0, provenance: calculated, source: 'cheme process propagate: pass-through E101H from S10', fingerprint: 572ce8b7b1e85cfe}
+        composition: {basis: mole_fraction, values: {C: 0.139319, S: 0.000744656, KAC: 7.46431e-07, N2: 0.326226, O2: 0.000572386, H2O: 0.345896, CO: 0.0729019, CO2: 0.0221164, H2: 0.084369, CH4: 0.00348128, C2H2: 0.0029898, H2S: 0.00138294, C2H6: 0.0, C3H8: 0.0, NC4: 0.0, OIL: 1.35536e-20}, provenance: calculated, source: 'cheme process propagate: pass-through E101H from S10', fingerprint: 572ce8b7b1e85cfe}
+  - id: S13
+    title: Smoke after the oil preheater
+    from: E102H.out
+    to: M102.in
+    template: smoke
+    state:
+      design:
+        temperature: {value: 835.78, provenance: assumed, source: "scripts/balance.py: energy balance of the oil preheater, D-007"}
+        pressure: {value: 118, provenance: assumed, source: "D-007"}
+        flow: {value: 125647.0, provenance: calculated, source: 'cheme process propagate: pass-through E102H from S11', fingerprint: f145cb1c1a5fd8e3}
+        composition: {basis: mole_fraction, values: {C: 0.139319, S: 0.000744656, KAC: 7.46431e-07, N2: 0.326226, O2: 0.000572386, H2O: 0.345896, CO: 0.0729019, CO2: 0.0221164, H2: 0.084369, CH4: 0.00348128, C2H2: 0.0029898, H2S: 0.00138294, C2H6: 0.0, C3H8: 0.0, NC4: 0.0, OIL: 1.35536e-20}, provenance: calculated, source: 'cheme process propagate: pass-through E102H from S11', fingerprint: f145cb1c1a5fd8e3}
+  - id: S12
+    title: Secondary quench water
+    from: QW.q2
+    to: M102.q
+    template: water
+    state:
+      design:
+        flow: {value: 20899.2, basis: mass, provenance: assumed, source: "scripts/balance.py: water to cool the smoke to 523.15 K, D-007"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "water"}
+        temperature: {value: 288.15, provenance: given, source: "Tan et al. 2024, node CB1, FS-WATQ 15 C"}
+        pressure: {value: 1000, provenance: assumed, source: "D-007"}
+  - id: S14
+    title: Smoke to the bag filter
+    from: M102.out
+    to: F201.in
+    template: smoke
+    state:
+      design:
+        temperature: {value: 523.15, provenance: assumed, source: "250 C: the smoke cooled to 250 to 350 C and the filter kept above 200 C (BREF LVIC-S 4.2.3.1), D-007"}
+        pressure: {value: 115, provenance: assumed, source: "D-007"}
+        flow: {value: 146546.0, provenance: calculated, source: 'cheme process propagate: mixer M102 from S13 S12', fingerprint: 7bd5dd0e41b1a225}
+        composition: {basis: mole_fraction, values: {C: 0.11719, S: 0.000626375, KAC: 6.27868e-07, N2: 0.274408, O2: 0.000481468, H2O: 0.449794, CO: 0.0613222, CO2: 0.0186034, H2: 0.0709678, CH4: 0.00292831, C2H2: 0.0025149, H2S: 0.00116327, C2H6: 0.0, C3H8: 0.0, NC4: 0.0, OIL: 1.14007e-20}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S13 S12', fingerprint: fa0a915f4305bd1a}
+  # ---- filter and split
+  - id: S15
+    title: Fluffy black
+    from: F201.black
+    to: M301.black
+    template: black
+    state:
+      design:
+        temperature: {value: 523.15, provenance: assumed, source: "the filter's temperature, D-008"}
+        pressure: {value: 110, provenance: assumed, source: "D-008"}
+        flow: {value: 10427.4, provenance: calculated, source: 'cheme process propagate: separator F201 from S14', fingerprint: 21c10f03db1aa44b}
+        composition: {basis: mole_fraction, values: {C: 0.994678, S: 0.00531651, KAC: 5.32918e-06, N2: 0.0, O2: 0.0, H2O: 0.0, CO: 0.0, CO2: 0.0, H2: 0.0, CH4: 0.0, C2H2: 0.0, H2S: 0.0, C2H6: 0.0, C3H8: 0.0, NC4: 0.0, OIL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator F201 from S14', fingerprint: 21c10f03db1aa44b}
+  - id: S17
+    title: Filtered tail gas
+    from: F201.gas
+    to: SP201.in
+    template: tailgas
+    state:
+      design:
+        temperature: {value: 523.15, provenance: assumed, source: "the filter's temperature, D-008"}
+        pressure: {value: 110, provenance: assumed, source: "D-008"}
+        flow: {value: 136119.0, provenance: calculated, source: 'cheme process propagate: separator F201 from S14', fingerprint: 21c10f03db1aa44b}
+        composition: {basis: mole_fraction, values: {C: 0.0, S: 0.0, KAC: 0.0, N2: 0.311056, O2: 0.000545769, H2O: 0.509865, CO: 0.0695119, CO2: 0.0210879, H2: 0.0804456, CH4: 0.00331939, C2H2: 0.00285077, H2S: 0.00131863, C2H6: 0.0, C3H8: 0.0, NC4: 0.0, OIL: 1.29233e-20}, provenance: calculated, source: 'cheme process propagate: separator F201 from S14', fingerprint: 21c10f03db1aa44b}
+  - id: S18
+    title: Tail gas to the dryer furnace
+    from: SP201.dry
+    to: F301.tg
+    template: tailgas
+    state:
+      design:
+        temperature: {value: 523.15, provenance: assumed, source: "D-009"}
+        pressure: {value: 108, provenance: assumed, source: "D-009"}
+        flow: {value: 18702.5, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S17', fingerprint: 9bd71d29b3c8cdf8}
+        composition: {basis: mole_fraction, values: {C: 0.0, S: 0.0, KAC: 0.0, N2: 0.311056, O2: 0.000545769, H2O: 0.509865, CO: 0.0695119, CO2: 0.0210879, H2: 0.0804456, CH4: 0.00331939, C2H2: 0.00285077, H2S: 0.00131863, C2H6: 0.0, C3H8: 0.0, NC4: 0.0, OIL: 1.29233e-20}, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S17', fingerprint: a74465ba0f45959f}
+  - id: S19
+    title: Tail gas to the boiler
+    from: SP201.blr
+    to: B401.tg
+    template: tailgas
+    state:
+      design:
+        temperature: {value: 523.15, provenance: assumed, source: "D-009"}
+        pressure: {value: 108, provenance: assumed, source: "D-009"}
+        flow: {value: 117416.0, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S17 S18', fingerprint: 6289df0b55cd61a7}
+        composition: {basis: mole_fraction, values: {C: 0.0, S: 0.0, KAC: 0.0, N2: 0.311056, O2: 0.000545769, H2O: 0.509865, CO: 0.0695119, CO2: 0.0210879, H2: 0.0804456, CH4: 0.00331939, C2H2: 0.00285077, H2S: 0.00131863, C2H6: 0.0, C3H8: 0.0, NC4: 0.0, OIL: 1.29233e-20}, provenance: calculated, source: 'cheme process propagate: splitter SP201 from S17', fingerprint: a74465ba0f45959f}
+  # ---- pelletising and drying
+  - id: S16
+    title: Pelletising water
+    from: PW.out
+    to: M301.water
+    template: water
+    state:
+      design:
+        flow: {value: 10427.4, basis: mass, provenance: assumed, source: "scripts/balance.py: water for wet pellets of 50 wt% water (BREF LVIC-S 4.2.3.1), D-008"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "water"}
+        temperature: {value: 288.15, provenance: given, source: "Tan et al. 2024, node CB1, FS-WAT2 15 C"}
+        pressure: {value: 300, provenance: assumed, source: "D-008"}
+  - id: S21
+    title: Wet pellets to the dryer
+    from: M301.out
+    to: D301.in
+    template: black
+    state:
+      design:
+        temperature: {value: 334.8, provenance: assumed, source: "scripts/balance.py: the black's heat taken up by the pelletising water (conveying losses left out), D-008"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-008"}
+        flow: {value: 20854.8, basis: mass, provenance: assumed, source: "scripts/balance.py: fluffy black plus pelletising water, D-008"}
+        composition: {basis: mass_fraction, values: {C: 0.492946, S: 0.007033, KAC: 2.158e-05, H2O: 0.5}, provenance: assumed, source: "scripts/balance.py: fluffy black plus pelletising water, D-008"}
+  - id: S20
+    title: Carbon black product
+    from: D301.prod
+    to: CB.in
+    template: black
+    state:
+      design:
+        temperature: {value: 473.15, provenance: given, source: "Tan et al. 2024, node CB1, PS-CB 200 C (BREF LVIC-S 4.2.3.1: drying at 150 to 250 C)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 10479.8, provenance: calculated, source: 'cheme process propagate: separator D301 from S21', fingerprint: 6a57f646a48b71c1}
+        composition: {basis: mole_fraction, values: {C: 0.991327, S: 0.00529876, KAC: 5.31121e-06, H2O: 0.00336875, OIL: 0.0, N2: 0.0, O2: 0.0, CO: 0.0, CO2: 0.0, H2: 0.0, CH4: 0.0, C2H2: 0.0, H2S: 0.0, C2H6: 0.0, C3H8: 0.0, NC4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D301 from S21', fingerprint: 6a57f646a48b71c1}
+  - id: S24
+    title: Dryer vapour (purge)
+    from: D301.vap
+    to: M401.vap
+    template: vapour
+    state:
+      design:
+        temperature: {value: 473.15, provenance: assumed, source: "the dryer's temperature, D-009"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 10375.0, provenance: calculated, source: 'cheme process propagate: separator D301 from S21', fingerprint: 6a57f646a48b71c1}
+        composition: {basis: mole_fraction, values: {C: 0.0, S: 0.0, KAC: 0.0, H2O: 1.0, OIL: 0.0, N2: 0.0, O2: 0.0, CO: 0.0, CO2: 0.0, H2: 0.0, CH4: 0.0, C2H2: 0.0, H2S: 0.0, C2H6: 0.0, C3H8: 0.0, NC4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D301 from S21', fingerprint: 6a57f646a48b71c1}
+  - id: S22
+    title: Combustion air to the dryer furnace
+    from: DAIR.out
+    to: F301.air
+    template: air
+    state:
+      design:
+        flow: {value: 12598.3, basis: mass, provenance: assumed, source: "scripts/balance.py: 15 % excess air (ASSUMED), D-009"}
+        composition: {basis: mass_fraction, values: {N2: 0.767083, O2: 0.232917}, provenance: assumed, source: "scripts/balance.py: dry air as the Rotterdam dataset's"}
+        temperature: {value: 288.15, provenance: assumed, source: "ambient"}
+        pressure: {value: 105, provenance: assumed, source: "D-009"}
+  - id: S23
+    title: Dryer furnace flue after the drum jacket
+    from: F301.flue
+    to: M401.dry
+    template: flue
+    state:
+      design:
+        temperature: {value: 673.15, provenance: assumed, source: "400 C leaving the indirectly heated drum's jacket, ASSUMED (D-009)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 31300.8, provenance: calculated, source: 'cheme process propagate: reactor F301 from S18 S22', fingerprint: 78e69367509874df}
+        composition: {basis: mole_fraction, values: {N2: 0.49477, O2: 0.0095443, H2O: 0.424419, CO: 9.81615e-05, CO2: 0.070229, H2: 0.0, CH4: 4.68749e-06, C2H2: 4.02572e-06, H2S: 3.72422e-06, C: 0.0, S: 0.0, KAC: 0.0, C2H6: 0.0, C3H8: 0.0, NC4: 0.0, OIL: 9.12484e-21, SO2: 0.00092733}, provenance: calculated, source: 'cheme process propagate: reactor F301 from S18 S22', fingerprint: 539e316789309ca2}
+  # ---- boiler and stack
+  - id: S25
+    title: Combustion air to the boiler
+    from: BAIR.out
+    to: B401.air
+    template: air
+    state:
+      design:
+        flow: {value: 104907.2, basis: mass, provenance: assumed, source: "scripts/balance.py: air for 3 vol% O2 in the wet flue gas (ASSUMED), D-010"}
+        composition: {basis: mass_fraction, values: {N2: 0.767083, O2: 0.232917}, provenance: assumed, source: "scripts/balance.py: dry air as the Rotterdam dataset's"}
+        temperature: {value: 288.15, provenance: assumed, source: "ambient"}
+        pressure: {value: 105, provenance: assumed, source: "D-010"}
+  - id: S26
+    title: Boiler flue gas
+    from: B401.flue
+    to: M401.blr
+    template: flue
+    state:
+      design:
+        temperature: {value: 448.15, provenance: given, source: "Tan et al. 2024, node U8-PL, WS-FLUEG 175.7 C, rounded to 175 C (D-010)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-010"}
+        flow: {value: 222323.0, provenance: calculated, source: 'cheme process propagate: reactor B401 from S19 S25', fingerprint: c2cd49fb50e5c545}
+        composition: {basis: mole_fraction, values: {N2: 0.524903, O2: 0.0300051, H2O: 0.381099, CO: 8.81423e-05, CO2: 0.0630609, H2: 0.0, CH4: 4.20905e-06, C2H2: 3.61483e-06, H2S: 3.34409e-06, C: 0.0, S: 0.0, KAC: 0.0, C2H6: 0.0, C3H8: 0.0, NC4: 0.0, OIL: 8.19349e-21, SO2: 0.000832679}, provenance: calculated, source: 'cheme process propagate: reactor B401 from S19 S25', fingerprint: e3f5ed7ac4e86386}
+  - id: S27
+    title: Stack gas to atmosphere
+    from: M401.out
+    to: STACK.in
+    template: flue
+    state:
+      design:
+        temperature: {value: 477.07, provenance: assumed, source: "scripts/balance.py: the three streams mixed adiabatically, D-010"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-010"}
+        flow: {value: 263999.0, provenance: calculated, source: 'cheme process propagate: mixer M401 from S24 S23 S26', fingerprint: 900dd09915bed00b}
+        composition: {basis: mole_fraction, values: {H2O: 0.419864, C: 0.0, S: 0.0, KAC: 0.0, OIL: 7.85836e-21, N2: 0.492808, O2: 0.0259532, CO: 8.45371e-05, CO2: 0.0604816, H2: 0.0, CH4: 4.03689e-06, C2H2: 3.46698e-06, H2S: 3.20731e-06, C2H6: 0.0, C3H8: 0.0, NC4: 0.0, SO2: 0.000798621}, provenance: calculated, source: 'cheme process propagate: mixer M401 from S24 S23 S26', fingerprint: e669b9247ec7b0b2}
+  # ---- energy
+  - {id: Q1, title: "Air preheater duty", kind: energy, from: E101H.heat, to: E101C.heat, state: {design: {duty: {value: 12780.8, provenance: assumed, source: "scripts/balance.py: air 333.7 to 923.15 K on ideal-gas enthalpies, D-007"}}}}
+  - {id: Q2, title: "Oil preheater duty", kind: energy, from: E102H.heat, to: E102C.heat, state: {design: {duty: {value: 1118.3, provenance: assumed, source: "scripts/balance.py: oil 363.15 to 473.15 K at 2.0 kJ/(kg K) (ASSUMED), D-007"}}}}
+  - {id: Q3, title: "Dryer furnace heat to the drum", kind: energy, from: F301.heat, to: D301.heat, state: {design: {duty: {value: 8749.85, provenance: calculated, source: 'cheme process propagate: conversion duty F301 from S18 S22 S23', fingerprint: 11d461bd30167ace}}}}
+  - {id: Q4, title: "MP steam raised in the tail-gas boiler", kind: energy, from: B401.stm, to: MPS.b401, state: {design: {duty: {value: 70322.0, provenance: calculated, source: 'cheme process propagate: conversion duty B401 from S19 S25 S26', fingerprint: c0a1d7f50c824785}}}}
+  - {id: E1, title: "Process air blower", kind: energy, from: POWER.k101, to: K101.power, state: {design: {duty: {value: 936.7, provenance: assumed, source: "scripts/balance.py: adiabatic compression to 150 kPa(a), efficiency 0.75 (ASSUMED), D-011"}}}}
+  - {id: E2, title: "Other drives (filter fans, pelletiser, dryer drive, conveyors, boiler fans, pumps)", kind: energy, from: POWER.other, to: M301.power, state: {design: {duty: {value: 3569.6, provenance: assumed, source: "scripts/balance.py: 430 kWh per t of carbon black for a plant above 75 kt/a (BREF LVIC-S Table 4.10) less the blower E1, D-011"}}}}
+layout: {bfd: {}, pfd: {}}
