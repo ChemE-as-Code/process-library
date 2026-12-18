@@ -1,0 +1,53 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Naphtha steam cracker, issue ChemE-as-Code/process-library#1905 (tracker #1887). The feed rate,
+# feed cut distribution, dilution steam ratio and caustic rate are those of node O1 of the open
+# Port of Rotterdam cluster model (Tan et al. 2024, 4TU.ResearchData, CC BY 4.0, see NOTICE.md);
+# the yields are the open EU BREF LVOC 2017 light-naphtha yields (DESIGN.md D-005). Values marked
+# ASSUMED are choices of this concept study, not client, licensor or vendor data.
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: naphtha cracked (feed to the battery limit); the products follow from the yields
+  feed: {value: 3000, unit: kt/a, provenance: given, source: "Tan et al. 2024, 4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node O1, FS-NAP"}
+  feed_kg_per_h: 375000              # = 3000 kt/a / 8000 h
+  operating_time: {value: 8000, unit: h/a, provenance: given, source: "Tan et al. 2024, 4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, the model's annual basis"}
+  product: {value: 963.4, unit: kt/a, provenance: calculated, source: "polymer-grade ethylene from scripts/balance.py (120.4 t/h); the Rotterdam node gives 878.2 kt/a (D-002, D-005)"}
+feeds:
+  - name: Naphtha (refinery straight-run, paraffinic)
+    source_of_values: "cut distribution: Tan et al. 2024, node O1, FS-NAP pseudo-cuts; sulfur: BREF LVOC 2017 average; aromatics 10 wt% ASSUMED; naphthenes fitted to the yield slate's hydrogen (D-003)"
+    composition: {basis: mass, unit: "%", values: {n-pentane: 19.3, n-hexane: 17.3, n-heptane: 11.9, n-octane: 9.3, n-nonane: 5.6, n-decane: 5.2, methylcyclohexane: 21.3, toluene: 10.0, sulfur_as_methanethiol: 0.027}}
+    conditions: {pressure: {value: 102, unit: "kPa{a}", provenance: given, source: "Tan et al. 2024, node O1, FS-NAP 1.02 bar"}, temperature: {value: 313.15, unit: K, provenance: given, source: "Tan et al. 2024, node O1, FS-NAP 40 C"}}
+    note: "Library link: processes/refinery-distillation-1, full-range naphtha (lca/mappings.yaml)."
+  - name: Caustic soda 50 wt%
+    source_of_values: "Tan et al. 2024, node O1, PS-NAOH 17.79 kt/a from the chlor-alkali node CL1 (D-009)"
+    note: "Library link: processes/chlor-alkali-1, caustic soda 50 wt% (lca/mappings.yaml)."
+  - name: Boiler feed water (dilution steam make-up)
+  - name: Combustion air
+products:
+  - name: Ethylene, polymer grade
+    purity: "C2H4 >= 99.95 mol% (ethane the only impurity modelled, D-010)"
+    delivery: {pressure: {value: 1900, unit: "kPa{a}"}, temperature: {value: 243.15, unit: K}, battery_limit: "C2 splitter top; product compression and storage outside the boundary"}
+  - name: Propylene, polymer grade
+    purity: "C3H6 >= 99.5 mol% (propane the only impurity modelled, D-010)"
+  - name: Crude C4 cut (butadiene-rich), to a butadiene extraction outside the boundary
+  - name: "Raw pyrolysis gasoline (C5 to C8: isoprene for the C5 dienes, benzene, toluene, xylenes, methylcyclohexane for the non-aromatics), to hydrotreating outside the boundary (issue #1906)"
+  - name: Pyrolysis fuel oil (naphthalene and chrysene lumps), sold as fuel or carbon-black feed
+  - name: SHP steam, exported (D-007, D-015)
+  - name: Fuel gas (tail gas, vents, propane)
+    use: "burnt in the cracking furnaces; no natural gas import and no export (D-013)"
+utilities:
+  - {name: Electric power, use: "cracked gas and refrigeration compressor drives (D-015)", note: "ASSUMED electric drives in the inventory; steam turbines are usual"}
+  - {name: SHP steam raised, pressure: {value: 11500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 793.15, unit: K, provenance: assumed}, use: export (D-007), note: ASSUMED level}
+  - {name: MP steam, pressure: {value: 1800, unit: "kPa{a}", provenance: assumed}, use: dilution steam generation top-up, note: ASSUMED level (D-007)}
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, use: column reboilers, note: ASSUMED level (D-014)}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: ASSUMED (D-014)}
+  - {name: Refrigeration, note: "propylene and ethylene cascade inside the plant (K-701), driven by power (D-014)"}
+site:
+  location: "generic; the feed basis is that of a Port of Rotterdam cracker in the open cluster model, the plant is not tied to that site"
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Furnace: one lumped conversion step to the BREF LVOC 2017 Table 3.3 light-naphtha once-through yields, aromatics split as the Rotterdam node makes them; coil outlet 840 C, 200 kPa(a), 0.5 kg steam/kg naphtha (D-004, D-005). Sourced yields, not kinetics."
+  - "Ethane is recycled to extinction in its own coil (BREF ethane yields at 70 % conversion); propane goes to fuel (D-010)."
+  - "Separations are specified splits (recoveries, purities) in scripts/balance.py, not rigorous columns (D-006, D-010)."
+  - "Firebox: complete combustion of the plant's own fuel gas, 15 % excess air, stack 120 C, casing loss 1.5 % of the LHV (D-013)."
+  - "Compressor isentropic efficiency 0.78; refrigeration COP 60 % of Carnot (D-008, D-014)."
+  - "All values are concept estimates; accuracy not stated."
