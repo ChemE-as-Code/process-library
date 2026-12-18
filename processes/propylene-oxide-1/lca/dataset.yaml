@@ -15,10 +15,12 @@ boundary: gate-to-gate foreground of the plant
 technology: 'HPPO: propylene and 50 wt% hydrogen peroxide (1.85 mol propylene per mol H2O2, 57 wt% methanol)
   over titanium silicalite TS-1 in a cooled fixed-bed tube reactor at 2.5 MPa(a) and 308-323 K, 95.8 %
   H2O2 conversion and 90 % selectivity to propylene oxide (US 6,878,836 B2 Example 4); pre-evaporator
-  at 300 kPa(a) with propylene recovery by compression and condensation, oxygen vent diluted with nitrogen
-  to the flare; extractive distillation of the propylene oxide with water; residual H2O2 decomposed; methanol
-  column at 200 kPa(a) and reflux 2 with the methanol recycled (US 7,141,683 B2); about 100 kt/a in 8000
-  h; no heat integration'
+  at 300 kPa(a) with propylene recovery by compression and absorption into the methanol recycle, oxygen
+  vents diluted with nitrogen and chilled on brine to the flare; extractive distillation of the propylene
+  oxide with water; residual H2O2 decomposed; two-pressure methanol distillation (600 and 1200 kPa(a),
+  the high-pressure column''s condenser reboiling the low-pressure one, whose top vapour reboils the pre-evaporator
+  and the extractive column; MP steam on the high-pressure column only, US 8,134,018 B2) with the methanol
+  recycled; about 100 kt/a in 8000 h'
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
 - key: cutoff:ts1-catalyst
@@ -62,15 +64,17 @@ cutoff:
 - key: emission-excluded:v301-vent-methanol
   title: flare emissions of the plant
   direction: output
-  reason: The methanol vapour carried by V-301's oxygen and nitrogen at 372 K is ASSUMED returned by a
-    vent condenser; what passes it to the flare is not estimated (D-007, D-010).
+  reason: The methanol vapour of both vents is condensed by a cooling-water vent condenser on V-301 and
+    the brine vent chillers E-105 and E-306 to 268 K; what passes them at saturation, about 1.0 kmol/h
+    (2.6 g per kg of product, script estimate), goes to the flare with S23 and is not in the material
+    balance (D-007, D-011).
 - key: emission-excluded:flare-combustion
   title: flare emissions of the plant
   direction: output
-  reason: The vent's 4.0 g of propylene per kg burns to about 12.5 g CO2 in the flare; the flare is the
-    gap product:VENT, not modelled here (D-010).
+  reason: The vent's 4.0 g of propylene and about 2.6 g of methanol per kg burn to about 12.5 + 3.6 =
+    16 g CO2 in the flare; the flare is the gap product:VENT, not modelled here (D-010).
 uuid: 301eb4aa-ea7a-5788-8d56-3dfdb3cf79ff
-version: 0.2.0
+version: 0.3.0
 geography:
   description: Generic site integrated with a hydrogen peroxide plant and a propylene supply, not chosen
     (GLO); one design case
@@ -146,12 +150,16 @@ exchanges:
   unit: kg
   link:
     source: 'flowsheet stream S3, the methanol make-up, 0.0196 kg/kg: what the methoxypropanols take (0.0116
-      kg/kg) and what the effluent and the product carry (D-005, D-006)'
+      kg/kg) and what the effluent and the product carry (D-005, D-006); understated by the methanol that
+      passes the vent chillers to the flare, about 2.6 g/kg (33 kg/h, 13 % of S3), which is not in the
+      material balance (D-010, D-011)'
     missing: 'linked to processes/methanol-1 (lca/mappings.yaml): Grade AA methanol, kg for kg'
   streams:
   - S3
   source: 'flowsheet stream S3, the methanol make-up, 0.0196 kg/kg: what the methoxypropanols take (0.0116
-    kg/kg) and what the effluent and the product carry (D-005, D-006)'
+    kg/kg) and what the effluent and the product carry (D-005, D-006); understated by the methanol that
+    passes the vent chillers to the flare, about 2.6 g/kg (33 kg/h, 13 % of S3), which is not in the material
+    balance (D-010, D-011)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -209,47 +217,47 @@ exchanges:
     formulas:
       N2: N2
     source: stream table (S25, S26)
-- key: feed:LPS
-  title: LP steam 450 kPa(a)
+- key: feed:MPS
+  title: MP steam 1600 kPa(a)
   type: input
-  amount: 64078.7
+  amount: 22103.8
   unit: kWh
   link:
-    source: flowsheet energy streams Q2 (C-101), Q5 (C-102) and Q9 (C-301), 5.13 kWh/kg, 3.74 kWh/kg of
-      it the methanol column (D-008)
+    source: flowsheet energy stream Q9, the reboiler of C-301B, 1.768 kWh/kg; C-101's and C-102's reboilers
+      are heated by C-301A's top vapour and C-301A by C-301B's condenser, so no other steam (D-011)
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
-      450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of
+      1600 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of
       condensing heat'
   streams:
-  - Q2
-  - Q5
   - Q9
-  source: flowsheet energy streams Q2 (C-101), Q5 (C-102) and Q9 (C-301), 5.13 kWh/kg, 3.74 kWh/kg of
-    it the methanol column (D-008)
+  source: flowsheet energy stream Q9, the reboiler of C-301B, 1.768 kWh/kg; C-101's and C-102's reboilers
+    are heated by C-301A's top vapour and C-301A by C-301B's condenser, so no other steam (D-011)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
   carrier:
     kind: steam
-    temperature: 147.9
-    pressure: 4.5
-    level: LP
-    source: utility of LPS in process/flowsheet.yaml
+    temperature: 201.35
+    pressure: 16.0
+    level: MP
+    source: utility of MPS in process/flowsheet.yaml
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 736.0
+  amount: 1004.8
   unit: kWh
   link:
-    source: flowsheet energy streams P1 (K-101 and the nitrogen booster) and P2 (pumps), 0.0589 kWh/kg
-      (D-008)
+    source: flowsheet energy streams P1 (K-101 and the nitrogen booster, 0.0495 kWh/kg), P2 (pumps, 0.0105
+      kWh/kg) and P3 (R-101's tempered-water pump, 0.0204 kWh/kg), 0.0804 kWh/kg (D-008, D-011)
     missing: 'linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage);
       connect to: electricity, medium voltage, grid mix of the (undecided) site country'
   streams:
   - P1
   - P2
-  source: flowsheet energy streams P1 (K-101 and the nitrogen booster) and P2 (pumps), 0.0589 kWh/kg (D-008)
+  - P3
+  source: flowsheet energy streams P1 (K-101 and the nitrogen booster, 0.0495 kWh/kg), P2 (pumps, 0.0105
+    kWh/kg) and P3 (R-101's tempered-water pump, 0.0204 kWh/kg), 0.0804 kWh/kg (D-008, D-011)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -354,11 +362,11 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 79072.056
+  amount: 37200.256
   unit: kWh
   link:
-    source: flowsheet energy streams Q1 (R-101, 1.08 kWh/kg), Q8 (R-301) and the condensers and coolers
-      Q3, Q4, Q6, Q7, Q10 to Q12, 6.33 kWh/kg in all (D-008)
+    source: flowsheet energy streams Q1 (R-101, 1.10 kWh/kg), Q8 (R-301) and the condensers and coolers
+      Q3, Q4, Q6, Q7, Q10 to Q12 and V-301's vent condenser Q17, 2.98 kWh/kg in all (D-008, D-011)
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling
       tower (processes/utility-cooling-tower), per kWh removed'
@@ -372,8 +380,9 @@ exchanges:
   - Q10
   - Q11
   - Q12
-  source: flowsheet energy streams Q1 (R-101, 1.08 kWh/kg), Q8 (R-301) and the condensers and coolers
-    Q3, Q4, Q6, Q7, Q10 to Q12, 6.33 kWh/kg in all (D-008)
+  - Q17
+  source: flowsheet energy streams Q1 (R-101, 1.10 kWh/kg), Q8 (R-301) and the condensers and coolers
+    Q3, Q4, Q6, Q7, Q10 to Q12 and V-301's vent condenser Q17, 2.98 kWh/kg in all (D-008, D-011)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -382,14 +391,40 @@ exchanges:
     kind: cold
     temperature: 25.0
     source: utility of CW in process/flowsheet.yaml
+- key: product:BRN
+  title: Brine -15 C (refrigeration) return
+  type: output
+  amount: 211.5
+  unit: kWh
+  link:
+    source: flowsheet energy streams Q15 and Q16, the vent chillers E-105 (D-102) and E-306 (V-301) to
+      268 K, 0.0169 kWh/kg (D-011)
+    missing: 'linked in the Atlas LCI by lca/mappings.yaml to the shared chilled-water entry at its -15
+      C brine level (processes/utility-brine-minus-15, library ADR 0049); connect to: cold at -15 C brine
+      from a compression refrigeration plant, per kWh removed: compressor electricity at its COP and condenser
+      cooling water'
+  streams:
+  - Q15
+  - Q16
+  source: flowsheet energy streams Q15 and Q16, the vent chillers E-105 (D-102) and E-306 (V-301) to 268
+    K, 0.0169 kWh/kg (D-011)
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  carrier:
+    kind: cold
+    temperature: -15.0
+    level: brine -15 C
+    source: utility of BRN in process/flowsheet.yaml
 allocation: {}
 provenance:
   generator: cheme assess lca
   plant: Propylene oxide by HPPO, propylene and hydrogen peroxide over TS-1 in methanol (100 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:210fa304894837ab2f4f5abb7d7b7aa255d53f334a08f3a09e91f7c2d16b1c49
-    lca/lca.yaml: sha256:640aeea8872b6a0885ea2621de1ac8fc9202294f5df1c0392c2052e575f6eeb2
-    process.yaml: sha256:ec086f37d57e4595903c3bac9bbed921380f1cbc56a6cc1bf942ee44ac3ef70b
-    process/flowsheet.yaml: sha256:2f5b44998f6e6969b50dae478aa77ae12471feba3f95ac5626cb5b8a75ce54f2
+    equipment/equipment-list.yaml: sha256:538727fe16eb6262befecb4f92400e2defbe72ab60647bcc722e47fa67a2ed16
+    lca/lca.yaml: sha256:275951bcb81d46bb4348ae2857a678de35e36fbf8358c533c12e82bae5ebc064
+    process.yaml: sha256:cfc5974a45e8ad0cb34a5346adc3af4d6fc8d381c8efec997ed2be17b73005f6
+    process/flowsheet.yaml: sha256:7cca9a7d38e58d00245a199a1ddf4a0af131aca99a96d9b1c0a2fb94895c3487
     process/materials.yaml: sha256:9e03a6064013df07bbfb766015c031b412f494b78ba56b6dd3e89f1c55084082
