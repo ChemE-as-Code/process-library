@@ -1,0 +1,103 @@
+# Process Atlas manifest of oleum-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: oleum-1
+title: Oleum 32 wt% and liquid SO3 from contact gas (oleum tower and SO3 distillation, concept)
+summary: >-
+  An oleum tower upstream of sulfuric-acid-1's intermediate absorber takes 21.7 % of the SO3 of
+  its contact gas into circulating 32 wt% oleum, trimmed with that plant's 98.5 wt% acid; part of
+  the oleum is boiled on MP steam to liquid SO3. 100 kt/a of oleum and 20 kt/a of liquid SO3.
+  Concept, open sources; balances by script; preliminary LCI.
+description: |
+  The SO3-rich gas of a double-contact sulfuric acid plant, after the first catalysis stage and
+  cooled to about 190 C, can pass an oleum absorber before the intermediate absorber (BREF
+  LVIC-AAF 2007, section 4.4.2). This process takes that gas from the library's sulfuric-acid-1
+  (its stream S13, 121 t/h with 11.6 mol% SO3), as stated there, without remodelling that plant.
+  In the packed tower C-101 the gas meets 32 wt% oleum cooled to 50 C (US 9,849,419 B2: oleum
+  circulated at 40 to 70 C, typically at least 33 to 40 %); 7.0 t/h of SO3 dissolves and the gas returns, cooled to 60 C and
+  leaner, to sulfuric-acid-1's intermediate absorber. The loop is held at strength with 98.5 wt%
+  acid from sulfuric-acid-1 in the pump tank, where the acid's water binds free SO3, and cooled
+  in E-101. The oleum product (32 wt% free SO3, the strength caprolactam-1 takes) is drawn
+  after the cooler. A side stream is preheated against the returning lean oleum and boiled in
+  an MP-steam evaporator from 32 to 20 wt% at 115 kPa(a) (DE 10 2005 032 797 A1 and
+  CN 101381075 A describe evaporation of 25 to 64 % oleum, heated there with the acid plant's
+  process gas); the SO3 vapour is condensed
+  against a tempered coolant loop held above its freezing point and stored at 35 to 41 C.
+
+  The mass, component, element (S, O, H, N, Ar) and energy balances close in scripts/balance.py
+  (checked in CI). The heats come from open thermochemistry: the NBS tables for SO3, H2SO4 and
+  water, and a desorption enthalpy of SO3 from oleum of 54.3 kJ/mol, calculated by
+  Clausius-Clapeyron from the vapour pressures and boiling points of 20 to 30 % oleum in a
+  producer's bulletin. Per kg of liquid SO3 the evaporator takes 0.24 kWh of steam; the plant
+  rejects 5.9 MW to cooling water, 64.5 % of it the gas's own cooling from 453 to 333 K, which rests
+  on an ASSUMED gas outlet temperature. The capacities, approaches, pressures and the lean
+  strength are ASSUMED. Electronic-grade acid is not in the base case.
+
+  Hazards: SO3 and oleum react violently with water, fume dense acid mist and cause severe
+  burns; the plant circulates about 950 t/h of oleum; liquid SO3 must be kept between about 17 C
+  (it freezes) and its boiling point (45 C), and can polymerise if moisture enters. No HAZOP at
+  the concept stage.
+families: [sulfuric-acid]
+keywords: [oleum, fuming sulfuric acid, sulfur trioxide, liquid SO3, SO3 distillation, oleum tower, double contact, intermediate absorption, contact gas]
+facets:
+  feedstock_basis: [mineral]
+  product_classes: [chemicals]
+  unit_operations: [absorption, evaporation, condensation, heat-exchange]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest; see validation.notes.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD balanced by scripts/balance.py (mass, components, elements and energy close to
+    rounding; values checked against the flowsheet in CI, ADR 0027). Not simulated: no core
+    property package or model covers SO3 absorption into oleum. The SO3 desorption enthalpy is a
+    Clausius-Clapeyron estimate from a producer's bulletin data (54.2 to 54.6 kJ/mol over 20 to
+    30 wt%), taken constant at every temperature; the heats of mixing of H2SO4 with SO3 and of
+    the acid's water are left out (an order-of-magnitude estimate of 51 kW, which likely
+    understates them). The tower's driving forces are checked at both ends (gas
+    SO3 partial pressure above that over the oleum). ASSUMED: both capacities, the loop and lean
+    strengths, the temperatures of the gas outlet, sump and loop, the evaporator and condenser
+    pressures, the interchanger approach, the pump data. The returned gas is not fed back into
+    sulfuric-acid-1's model (DESIGN.md D-011). Preliminary gate-to-gate LCI, allocation by SO3
+    content (shares 0.814 / 0.186) with its deviation stated. Built from open sources only; not reviewed.
+chemistry:
+  inputs:
+    - {chemical: sulfur-trioxide, role: feedstock, inventory_key: "feed:SO3A", note: "The SO3 this plant takes from sulfuric-acid-1's contact gas (S13), 0.469 kg per kg of the two products: the oleum's free SO3, the liquid SO3 and the SO3 the trim acid's water binds; an accounting share of the gas (D-004)"}
+    - {chemical: sulfuric-acid, role: reactant, inventory_key: "feed:ACID", note: "Sulfuric acid 98.5 wt% from sulfuric-acid-1, 0.531 kg per kg of the two products, counted by mass of the acid (D-005)"}
+  outputs:
+    - {chemical: oleum/free-so3-32, role: main-product, inventory_key: "product:OLEUM", note: "Oleum 32 wt% free SO3 (68 wt% H2SO4), 313 K, counted by mass of the oleum (D-003)"}
+    - {chemical: sulfur-trioxide, role: co-product, inventory_key: "product:SO3L", note: "Liquid SO3, unstabilised, 311 K, counted by mass (D-008)"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0077 kWh per kg of the two products: the oleum circulation pump (electric drive ASSUMED)"}
+    # Steam without inventory_key: the inventory counts it as heat delivered (kWh), the registry
+    # slug by mass (kg); lca/mappings.yaml links feed:MPS to steam-heat.
+    - {chemical: steam, role: utility, note: "MP steam 900 kPa(a), 0.241 kWh per kg of liquid SO3, the SO3 evaporator E-103 (feed:MPS); heat delivered"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.39 kWh per kg of the two products removed, 25/35 C (ASSUMED): oleum cooler, product cooler and SO3 condenser"}
+basis:
+  capacity: "100 kt/a of 32 wt% oleum (12.5 t/h) and 20 kt/a of liquid SO3 (2.5 t/h), ASSUMED: no open plant capacity read"
+  operating_hours_per_year: 8000
+  location: generic (beside sulfuric-acid-1, site not chosen)
+references:
+  - {title: "ChemE-as-Code/process-library#1686: [candidate] Oleum and liquid sulfur trioxide", url: "https://github.com/ChemE-as-Code/process-library/issues/1686"}
+  - {title: "European Commission JRC (2007) Reference Document on BAT for the Manufacture of Large Volume Inorganic Chemicals - Ammonia, Acids and Fertilisers (LVIC-AAF), sections 4.4.1 and 4.4.2 (oleum absorber upstream of the intermediate absorber, gas cooled to about 190 C) and Table 4.2 (EU plants making H2SO4 and oleum)", url: "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic_aaf.pdf"}
+  - {title: "Outotec Finland Oy (2017) US 9,849,419 B2, Process and plant for the production of liquid acid (priority 2014-05-09): oleum absorber, preferably of a sulfuric acid plant, oleum of typically at least 33 to 40 % circulated at 40 to 70 C, preferably 50 C, gas at 160 to 240 C, strength adjusted with 98 to 99 % acid", url: "https://patents.google.com/patent/US9849419B2/en"}
+  - {title: "Canadian Industries Ltd (1986) EP 0189285 A2, Generation of sulphur trioxide from oleum (priority 1985-01-21): SO3 stripped with hot air from 35 to 40 % oleum to about 10 %, giving SO3 in air", url: "https://patents.google.com/patent/EP0189285A2/en"}
+  - {title: "Outokumpu (2007) DE 10 2005 032 797 A1 (priority 2005-07-14): SO3 vaporised from oleum at about 120 C, heated with acid-plant process gas or hot air, the depleted oleum recycled to the oleum preheater, and condensed at 40 to 45 C against a coolant held at 25 to 35 C", url: "https://patents.google.com/patent/DE102005032797A1/en"}
+  - {title: "Hubei Xinhui Chemical (2009) CN 101381075 A (application 2008-10-15): liquid SO3 from 25 to 30 % oleum, the evaporator heated with converter gas, the spent oleum returned to the acid plant's oleum circulation tank, the vapour condensed at about 43 C", url: "https://patents.google.com/patent/CN101381075A/en"}
+  - {title: "Veolia North America, Sulfur Trioxide and Oleum, technical bulletin: SO3 boiling point, heat of vaporization, liquid heat capacity and freezing point; oleum boiling and freezing points, specific gravity and heat capacity (Table 3); SO3 vapour pressure over oleum (Figure 4B, credited to Brand and Rutherford 1952); storage at 35 to 41 C", url: "https://info.veolianorthamerica.com/hubfs/offers/info-sheets/industrial/sulfur-trioxide-and-oleum-push-information.pdf"}
+  - {title: "Wagman, D. D. et al. (1982) The NBS tables of chemical thermodynamic properties. J. Phys. Chem. Ref. Data 11, Suppl. 2 (SO3 g, l; H2SO4 l and in 1 H2O; H2O l)", url: "https://srd.nist.gov/JPCRD/jpcrdS2Vol11.pdf"}
+  - {title: "PubChem CIDs 24682 (sulfur trioxide), 1118 (sulfuric acid), 962 (water) (identities)", url: "https://pubchem.ncbi.nlm.nih.gov/"}
+  - {title: "Caleb Bell and contributors: chemicals 1.5.2, Python package (MIT licence), queried for single values: gas dHf_298 and S_298 (CRC Handbook, ATcT) and cp (Poling et al., 5th ed.) of the contact gas (process/materials.yaml, scripts/balance.py); MP-steam saturation by IAPWS-95 (process/flowsheet.yaml); the underlying works not read", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/oleum-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

@@ -538,6 +538,8 @@ technosphere:
       estimate proxy, ADR 0039). The library's sulfuric-acid-1 makes no SO3 or oleum product: its
       SO3 is absorbed inside the plant to 98.5 wt-% acid, so its product is not a fit (SO3 would
       have to be recovered from the acid). ASSUMED that the background counts SO3 as 100 %.
+      oleum-1 feed:SO3A (the SO3 it takes from sulfuric-acid-1's contact gas) uses this entry;
+      oleum-1 product:SO3L is a library liquid SO3, which hydrogen-fluoride-1 links directly.
     notes: "not checked: no ecoinvent licence"
   chlorosulfonic-acid:
     proxy: chlorosulfonic-acid
@@ -2741,8 +2743,10 @@ technosphere:
         The open profile (ADR 0052): Tier-0 mix of SO3 (contact process, open) and the Atlas sulfuric acid
         to 32 wt% free SO3, lci/open/chemicals-feeds-c2.yaml (#309).
     source: >-
-      Oleum 32 wt% SO3 (caprolactam-1 feed:OLEF, 1.267 kg per kg oxime melt). The default build links
-      sulfuric acid, which has no free SO3: it understates the SO3 share's burden.
+      Oleum 32 wt% SO3. The Atlas has an oleum producer, processes/oleum-1 (product:OLEUM), which
+      caprolactam-1 feed:OLEF links directly (its lca/mappings.yaml); this shared entry stays for the
+      open and default profiles of other users (e.g. the sulfamic-acid open estimate). The default
+      build links sulfuric acid, which has no free SO3: it understates the SO3 share's burden.
     notes: "not checked: no ecoinvent licence"
   phosphorus-pentoxide:
     activity: {name: "market for phosphorus pentoxide", reference_product: "phosphorus pentoxide", unit: kilogram, location: GLO}
