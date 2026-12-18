@@ -80,6 +80,11 @@ air rate that keeps the adiabatic bed at 953.15 K (680 C, BREF s. 6.2.2.1: 650-7
 O2 in the off-gas). The H2 selectivity follows from the O2 the bed consumes. The HCHO make
 includes the 300 mg/Nm3 lost with the off-gas, so the product holds exactly 88.7 % of the
 methanol fed (selectivity to HCHO 0.900 per methanol converted).
+PAT Example 1 itself runs at about 0.54 mol O2 per mol methanol (14.6 parts air to 6.28 parts
+methanol by weight), with recycled off-gas as thermal ballast. Without that recycle (D-001) the
+adiabatic bed allows less air, so the example's selectivities, CO/CO2 split and off-gas CO2 are
+carried over to the lower air rate as an assumption (ASSUMED); the off-gas H2 shows the difference
+(23 vol% here against the example's 17.7 vol%).
 Result: O2/methanol 0.353 mol/mol (PAT: 0.3-0.8, preferred 0.4-0.6; ROT M7 process air: 0.392);
 off-gas 23.0 vol% H2 and 4.4 vol% CO2 (BREF Table 6.3: 18-27 % and 4 %; PAT Example 1: CO2
 4.4 vol%); 1204 kg methanol per t HCHO (PAT Example 1: 6.28/5.218 = 1204 kg/t).
