@@ -497,7 +497,7 @@ trim cooling (D-012): 397 K is the effluent's temperature after the feed exchang
 | C103 (V-201, E-203) | lights S13 flow | 837 kg/h, 17.7 mol% EO | 5285 kg/h, 82.4 mol% EO (an NRTL gas composition the entry disowns, caveat 1); Raoult bound (D-014 item 2): y(EO) at least 0.876, flow at least 7.7 t/h with 160 kmol/h of EO if the design's gases all stay in the vapour | DWSIM x6.3, Raoult bound at least x9; the design's EO split of 1 % to the lights is not reached | model choice (a specified split against a VLE flash); with a property-data caveat 1 and 2 above | **open, critical**: the Raoult bound is a true lower bound (gamma(EO) >= 1, so the real partial pressure can only be higher) and agrees with DWSIM's direction (D-014 item 2) |
 | C103 | condensate S30 to C-202 | 22 996 kg/h, x(EO) 0.733 | 18 548 kg/h, x(EO) 0.683 | -19 % | model choice (same) | open |
 | C103 (E-203) | condenser duty Q10 | 5 561.5 | 4 646.2 | -16.5 % | model choice (it condenses less) | open; E-203 stays at the published, larger value. Since D-015 Q10 is 10 734.7: the 5 561.5 compared here for the net overhead S26 plus 5 173.2 for the stripper's reflux, which the DWSIM run did not have |
-| C-201 stripper (C102) | minimum reflux ratio | none (reboiled stripper, reflux 0) | 4.77 (DWSIM); independent Underwood 3.1 to 6.0 at gamma 1, about 0 to 0.6 at the measured gamma 6.5 | design needs a small reflux, not none (D-014 item 1) | model choice (a column with a condenser and reflux against a stripper); DWSIM's 4.77 sits on the Raoult value (4.86 for a saturated feed), so it is an ideal-solution number and NOT usable as the minimum at the real activity coefficient - **the surviving defect is the published overhead composition (D-014 item 1)** | **closed by D-015 (2026-12-17)**: C-201 gets a rectifying section and a reflux, Rmin 0.746 at gamma 6.5 (Underwood on an adiabatic flash of the feed, q 0.989), design R 0.896; a rigorous column on fitted EO-water parameters stays a next-stage check |
+| C-201 stripper (C102) | minimum reflux ratio | none (reboiled stripper, reflux 0) | 4.77 (DWSIM); independent Underwood 3.1 to 6.0 at gamma 1, about 0 to 0.6 at gamma 6.5 for an assumed saturated or subcooled feed, q 1 to 1.04 (superseded by D-015: the feed flashes, q 0.989, Rmin 0.746) | design needs a small reflux, not none (D-014 item 1) | model choice (a column with a condenser and reflux against a stripper); DWSIM's 4.77 sits on the Raoult value (4.86 for a saturated feed), so it is an ideal-solution number and NOT usable as the minimum at the real activity coefficient - **the surviving defect is the published overhead composition (D-014 item 1)** | **closed by D-015 (2026-12-17)**: C-201 gets a rectifying section and a reflux, Rmin 0.746 at gamma 6.5 (Underwood on an adiabatic flash of the feed, q 0.989; the same split with a saturated-liquid feed, q 1, gives 0.42, so the difference to the earlier 0 to 0.6 is the 1.07 % of the feed that flashes), design R 0.896; a rigorous column on fitted EO-water parameters stays a next-stage check |
 | C-201 reboiler | Q1 + Q5 | 15 416 (12 691 + 2 725) | 53 410 at R = 5.0 (TUNING; an artefact, rejected as a sizing basis); independent MINIMUM total 19 800 (270 kPa(a)) to 20 800 (300 kPa(a)) at gamma 6.5 = 11 500 to heat the feed + 8 300 to 9 300 of boil-up; 19 200 to 21 500 for gamma 6 to 7. The gamma 1 boil-up of 54 to 60 MW is the latent heat of the boil-up ONLY and is not comparable with a total duty | published is 1.25 to 1.4 below its minimum; DWSIM x3.5 | model choice; the 53.4 MW is polluted by a total condenser on the dissolved gases (caveat 1) and a reflux of 5.0 that the real activity coefficient does not need: it is not a duty | **closed by D-015 (2026-12-17)**: the design duty is now 20 590 (15 416 for the drawn streams + 5 173 for the reflux), inside the independent minimum's 19 200 to 21 500 and 19 700 to 21 200 over D-015's own sensitivity; C-201's reboiler stays sized at 22 MW (the gamma 6 to 7 minimum at 300 kPa(a), 21.5 MW, rounded up), which covers that range |
 | C-202 (C104) | reflux ratio | 1.0 (ASSUMED) | minimum 0.035; independent Underwood 0.036 | design is 28 times the minimum: not below minimum | none | agrees |
 | C-202 | reboiler Q3 | 6 528 | 6 899 | +5.7 % | model choice, probably (a shortcut column's duties come from its boil-up and reflux rates, not from an enthalpy balance round the feed, the mechanism that leaves C-203 424 kW out of balance); cause not isolated here, and DWSIM's EO liquid enthalpy (the E-204 row) may add to it | open; sized against 6.90 MW (not shown to be an artefact) |
@@ -574,7 +574,8 @@ recorded but no longer sizes anything).
    contact with the feed gives about 0.5 EO/(EO + water) in the vapour (a bubble point of 381 to
    385 K, gas-free), not 0.71; the earlier "about 8 mol%" was the gamma = 1 value at 388 K (0.11 to
    0.12 at the bubble point). At gamma 6.5 the Underwood minimum reflux of the split is about 0 to
-   0.6 (constant volatility, ASSUMED): a modest reflux or a rectifying section would do what the
+   0.6 (constant volatility, ASSUMED; for an assumed saturated or subcooled feed, q 1 to 1.04;
+   superseded by D-015: the feed flashes, q 0.989, and Rmin is 0.746): a modest reflux or a rectifying section would do what the
    published design leaves to the reboiler alone; the published design has none.
 
    **The reboiler duty is not the defect, and "unachievable" and "understated by an order of 3
@@ -592,7 +593,7 @@ recorded but no longer sizes anything).
    as it is; "close to steam-neutral" is not supported, but no steam figure is replaced here. The
    earlier statement that DWSIM's minimum reflux (4.77) "lies inside" the Underwood range (3.1 to
    6.0) is true but empty: both are Raoult (gamma 1) values, and at the measured gamma the minimum
-   is about 0 to 0.6, so DWSIM's 4.77 and its 53.4 MW at R = 5.0 are not usable here. The balance
+   is about 0 to 0.6 (for an assumed q 1 to 1.04; 0.746 for the flashing feed, D-015), so DWSIM's 4.77 and its 53.4 MW at R = 5.0 are not usable here. The balance
    script sets the reboiler as whatever closes the energy balance of the assumed streams
    (`q_reb102 = h(S26) + h(S27) - h(S25)`), so no phase equilibrium enters it (enthalpy data does).
    Every steam figure of D-008 inherits this; the LCA, which is built from the published values, is
@@ -656,15 +657,23 @@ only the energy changes. scripts/balance.py calculates it (no value is set by ha
 
 1. the stripper feed S25 (388.15 K liquid) flashes adiabatically at the feed stage, 260 kPa(a)
    (ASSUMED, between the 250 kPa(a) top and 270 kPa(a) bottoms): K = gamma psat / P with
-   **gamma(EO) 6.5** (measured 6 to 7 at the stripper's conditions, D-014 item 1: Sander 2023,
-   Conway et al. 1983, Huang et al. 2012), gamma 1 for water and glycol (ASSUMED; water is 96 mol%
+   **gamma(EO) 6.5** (ASSUMED central value: the open measured source, Conway et al. 1983 via
+   Sander 2023, gives about 5.8 to 5.9 at 384 to 388 K; the higher values of 6.7 to 7 in D-014
+   item 1 come from sources that are not open or were not read, and are not used as support here;
+   the sensitivity below covers 5.9), gamma 1 for water and glycol (ASSUMED; water is 96 mol%
    of the feed), vapour pressures of `thermo` 0.6.1 (SRC-5), the dissolved gases all to the vapour,
    the energy on the script's enthalpy basis: **384.0 K, liquid fraction q 0.989** (the feed is
    about 7 K above its bubble point at the measured gamma, so a little of it flashes);
 2. Underwood's minimum reflux for the drawn split (feed S25, distillate S26) at constant relative
    volatility, taken at the flash temperature: alpha(EO/H2O) 75.7, glycol 0.03, the gases five times
-   EO (they leave overhead whatever their value): **Rmin 0.746**; design **R 0.896**, a reflux of
-   578 kmol/h on 646 kmol/h of net overhead;
+   EO (ASSUMED; they leave overhead whatever their value: Rmin 0.760 at 1.01 times, 0.745 as the
+   factor goes to infinity, Q5 within 0.1 MW): **Rmin 0.746**; design **R 0.896**, a reflux of
+   578 kmol/h on 646 kmol/h of net overhead. D-014 item 1's independent "about 0 to 0.6" at gamma
+   6.5 (scripts/dwsim-crosscheck/independent_checks.py) assumed a saturated or subcooled feed (q 1
+   to 1.04; with this split and q 1 the same Underwood gives 0.42 at 384 K to 0.60 at 403 K). At
+   gamma 6.5 the 388 K feed is above its bubble point (381 to 385 K), and 1.07 % of it flashes at the
+   ASSUMED 260 kPa(a) feed stage (q 0.989), which raises Rmin to 0.746, the value used; that range
+   is superseded. Rmin rises with the feed temperature and falls with the feed-stage pressure;
 3. the reboiler is the balance of the drawn streams (15 416 kW, as before) **plus the reflux's
    condensing duty** (5 173 kW: condensate of S30's composition from S26's 368 K vapour to 313 K):
    **20 590 kW**; the overhead condenser E-203 (Q10) takes the same 5 173 kW more: **10 735 kW**;
@@ -679,11 +688,13 @@ lie inside D-014's independent minimum of 19.2 to 21.5 MW (a different route: wa
 for the boil-up at a stripping pinch, no rectifier); the issue's "at least about 7 MW" import is met.
 
 Sensitivity of the reboiler (each one changed alone; scripts/balance.py with the constant edited):
-gamma 6.0 / 7.0: 20.9 / 20.4 MW; R/Rmin 1.0 / 1.35: 19.7 / 21.2 MW; feed stage 250 / 270 kPa(a):
+gamma 5.9 / 6.0 / 7.0: 20.9 / 20.9 / 20.4 MW (Q5 at 5.9: 8.24 MW, 0.412 kWh/kg); R/Rmin 1.0 / 1.35: 19.7 / 21.2 MW; feed stage 250 / 270 kPa(a):
 20.9 / 20.4 MW. **So Q5 lies between 7.0 and 8.5 MW (0.35 to 0.43 kWh/kg)** for the design's
 selectivity; C-201's reboiler sized at 22 MW (D-013) covers the range.
 
 What stays ASSUMED or open (honest bounds, not repaired here):
+- gamma(EO) 6.5, a central value above the open measured 5.8 to 5.9 (item 1), and the gases' volatility
+  of five times EO's (item 2), both with their effect given above;
 - constant relative volatility and constant molal overflow (Underwood); gamma(EO) taken constant at
   its infinite-dilution value, which holds in the stripping section (x(EO) below 0.014) but not in
   the rectifier's top trays (x(EO) up to 0.7), where the real EO-water volatility is lower: the
@@ -722,8 +733,10 @@ reactor feed, the lean absorbent), then scripts/balance.py with D-015's stripper
 | **85 % (design)** | 0.770 | 0.761 | 0.0146 | 0.352 | 26.7 | 34.6 (20.6) | +7.9 | +0.395 | 0.212 | 3.00 | 0.371 |
 | 90 % | 0.727 | 0.616 | 0.0137 | 0.220 | 16.6 | 31.2 (20.0) | +14.6 | +0.731 | 0.203 | 2.78 | 0.233 |
 
-Read: every case stays inside SRC-1's ranges (ethylene 0.70-0.85 t/t except 75 %, which needs 0.873;
-oxygen 0.6-1.1 t/t; the CO2 of 0.22 to 0.67 t/t sits on SRC-1 7.3.6.1's 0.22 t/t at 90 % and below
+Read: every case except 75 % stays inside SRC-1's ranges (ethylene 0.70-0.85 t/t, 75 % needs 0.873;
+oxygen 0.6-1.1 t/t, 75 % needs 1.107, just above it; both per kg of product, while SRC-1's ranges
+are per t of EO ex reactor, where the 75 % case's stoichiometric needs, about 0.85 kg ethylene and
+1.09 kg oxygen, sit at the upper ends; the CO2 of 0.22 to 0.67 t/t sits on SRC-1 7.3.6.1's 0.22 t/t at 90 % and below
 its 0.86 t/t at 70 %, a check the model passes without being fitted to it). The steam balance
 changes sign: the plant imports steam above about 80 % selectivity and exports below it, the BREF's
 point (SRC-1 7.3.4). The direct emission per kg of EO doubles between 85 and 75 %. For the

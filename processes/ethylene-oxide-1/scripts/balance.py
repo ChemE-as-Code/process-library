@@ -24,8 +24,9 @@ for:
   condensation.
 
 The EO stripper C-201 (step C102) has a short rectifying section above its feed and a reflux
-from the overhead condenser E-203 (DESIGN.md D-015): the measured activity coefficient of ethylene
-oxide in water (about 6.5, DESIGN.md D-014 item 1) sets its minimum reflux by Underwood's method on
+from the overhead condenser E-203 (DESIGN.md D-015): an activity coefficient of ethylene
+oxide in water of 6.5 (ASSUMED central value; the open measured source gives about 5.9, DESIGN.md
+D-015 item 1) sets its minimum reflux by Underwood's method on
 an adiabatic flash of the feed, with the vapour pressures of `thermo` (the property extra of
 cheme-as-code). The reflux adds its condensing duty to the reboiler (Q1 + Q5) and to E-203 (Q10);
 the drawn streams S26 and S30 stay the net overhead and condensate.
@@ -69,11 +70,15 @@ CARBONATE_PUMPS_KW = 300.0  # solution pumps of A-101
 AUX_KW = 150.0  # EO column reflux and bottoms pumps, condensate, bleed and product pumps
 
 # EO stripper C-201 (step C102) with a rectifying section and reflux (DESIGN.md D-015)
-GAMMA_EO = 6.5  # EO in water at the stripper's conditions: measured 6 to 7 (DESIGN.md D-014 item 1)
+# ASSUMED central value for EO in water at the stripper's conditions; the open measured source
+# (Conway et al. 1983 via Sander 2023) gives about 5.8 to 5.9 at 384 to 388 K; DESIGN.md D-015 item 1
+GAMMA_EO = 6.5
 C102_FEED_STAGE_KPA = 260.0  # ASSUMED, between the 250 kPa(a) top and the 270 kPa(a) bottoms
 C102_REFLUX_FACTOR = 1.2  # reflux ratio over its minimum, ASSUMED (1.2 to 1.35 is the usual range)
 VLE_CAS = {"EO": "75-21-8", "H2O": "7732-18-5", "MEG": "107-21-1"}
-GAS_ALPHA_FACTOR = 5.0  # the dissolved gases as five times as volatile as EO (they leave overhead)
+# ASSUMED: the dissolved gases as five times as volatile as EO (they leave overhead;
+# Rmin 0.760 at 1.01 times, 0.745 as the factor goes to infinity; Q5 within 0.1 MW)
+GAS_ALPHA_FACTOR = 5.0
 
 
 def load(root=ROOT):
@@ -165,10 +170,10 @@ def bisect(f, lo, hi, n=200):
 
 
 def stripper_reflux(feed, t_feed, distillate, comps):
-    """C-201's minimum reflux (Underwood, constant volatility) at the measured activity coefficient.
+    """C-201's minimum reflux (Underwood, constant volatility) at the ASSUMED activity coefficient.
 
     The feed (liquid at t_feed) is flashed adiabatically at the feed stage's pressure: K = gamma
-    psat / P with gamma 6.5 for EO and 1 for water and glycol (ASSUMED), the dissolved gases all
+    psat / P with gamma 6.5 for EO and 1 for water and glycol (all ASSUMED), the dissolved gases all
     to the vapour; the energy on this script's enthalpy basis. Its liquid fraction is Underwood's
     q, its temperature sets the relative volatilities. Returns (Rmin, q, flash K, alpha EO/H2O).
     """

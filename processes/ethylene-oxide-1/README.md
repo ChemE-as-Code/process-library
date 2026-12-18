@@ -38,8 +38,9 @@ Headline numbers and their caveats:
   purge to fuel gas, 20 g of crude glycols to incineration, 0.14 kg of condensate to treatment.
 - The reactor's steam (4.8 GJ/t) covers the CO2 regenerator, the EO column, the bleed concentrator
   and 12.7 MW of the EO stripper's 20.6 MW reboiler; the rest, 7.9 MW, is imported. The stripper
-  has a rectifying section and a reflux at 1.2 times the minimum that the measured activity
-  coefficient of ethylene oxide in water gives (D-015, which replaced a reboiler below its minimum
+  has a rectifying section and a reflux at 1.2 times the minimum that an activity coefficient of
+  ethylene oxide in water of 6.5 gives (ASSUMED central value; the open measured 5.9 gives 0.41
+  instead of 0.40 kWh/kg imported; D-015, which replaced a reboiler below its minimum
   and an import of 0.136 kWh/kg). The steam balance depends on the selectivity: steam-neutral at
   about 80 %, a surplus below it, 0.73 kWh/kg imported at 90 % (D-016, the BREF's 75-90 % range).
 - The separators' splits, the purge, the hydrolysis share, the reflux ratio and the regeneration
@@ -63,6 +64,7 @@ Headline numbers and their caveats:
 | `checks/checks.yaml` | engineering-step gates |
 | `DESIGN.md`, `PROGRESS.md`, `STAGES.md` | decisions, change log, stage definitions |
 | `scripts/balance.py` | the duties and powers core does not calculate, and the mixers', compressor's and absorber's outlet temperatures (D-008) |
+| `scripts/selectivity_sensitivity.py` | the D-016 selectivity sensitivity (re-solves the plant on a temporary copy for 75-90 % selectivity) |
 | `.claude/skills/` | how an agent works here (not in git: run `cheme skills update` once after cloning) |
 
 ## How this repository works
@@ -87,6 +89,7 @@ cheme process build             # BFD and PFD from process/*.yaml
 cheme process streams           # stream table with provenance, block balances
 cheme process propagate --fill  # the feeds, the loops, R-101's and the lean/rich exchanger's duties
 cheme run scripts/balance.py    # the other duties and powers (then propagate again: Q1 follows Q2 to Q4)
+cheme run scripts/selectivity_sensitivity.py  # D-016 selectivity sensitivity (temporary copy; changes no file)
 cheme process reactors          # R-101's extents and duty
 cheme assess lca --write        # the preliminary LCI
 ```
