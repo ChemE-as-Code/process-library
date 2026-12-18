@@ -352,6 +352,55 @@ the 1e-6 tolerance of the PFD export (S18 0.99997835, S19 1.00001787, S23 1.0000
 2.3e-5 off, kept as returned, never normalised), which gives `pydexpi_composition_fractions`
 warnings in `cheme validate` (3, on the PFD); the mass balances close within 1 kg/h.
 
+## D-019 The Aspen Plus cross-check (2026-12-18)
+An Aspen Plus V14 model of the simulated part (`process/aspen/acetone-1.inp`, `.bkp`, mapping
+`process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input`, built with
+the batch engine and compared with DWSIM's run (`process/simulation-run.aspen-plus.md`, ADR
+0110, 0113). C401 and C403 are DSTWU shortcut columns with the same keys, pressures and
+reflux ratios as in DWSIM (design specs on the recoveries restate the 100 ppm mole key
+specs), C402 and C404 are component separators with the D-009 recoveries, plus the two
+pumps and two coolers; OXI, CONC, CLV, HYD and VP404 stay outside, as in D-017. Peng-Robinson
+(PENG-ROB) on both sides.
+Hand edits to the draft: acetone's alias `C3H6O-1` (bare `C3H6O` is not in the databank;
+checked by its normal boiling point, 330 K), `H2SO4` instead of the drafted `H2O4S`, `NAOH`
+instead of `HNAO`, the databank `APV140 VLE-IG` added, and the feed S17 written as mass
+fractions as the case gives them (the draft converts them to mole fractions, which the
+cross-check rejects: core#579). The aliases of cumene (`C9H12-2`), alpha-methylstyrene,
+acetophenone, phenol, cumylphenol, cumene hydroperoxide and methanol were checked by boiling
+point and are the intended compounds. 2-Phenyl-2-propanol (DMBA, `C9H12O`) resolves to a
+compound that boils at 458 K against 475 K for the real one: wrong or an isomer, but DMBA is
+not in S17 or in any simulated stream, so it affects no value. The model ends with no error
+and 4 warnings, all for compounds that carry no flow (sodium sulfate is not in a databank, no
+molecular weight; the vapour pressure of NaOH at its normal boiling point looks unreasonable).
+Property data compared: standard Peng-Robinson on both sides; Aspen's pure-component
+constants and binary parameters from its databank, DWSIM's from its own. Neither is qualified
+for this mixture (D-012, D-017).
+Listed differences (ADR 0113). None is a **convention** except where stated; the unit models
+and specifications are the same.
+- Q05 (C401 reboiler): 6201 against 8515 kW (-27.2 %), **property data** or DWSIM's shortcut
+  duty definition, cause not established. The condensers agree (Q13 +4.1 %) and the products
+  and feed are the same within 1.5 %, so the difference is in the reboiler. A hand balance
+  (feed 51.3 t/h from 333 K, bottoms 35.5 t/h at 458 K, liquid heat capacity about 2.2 kJ/kg/K)
+  gives reboiler minus condenser of about 2.8 MW: Aspen's is 2.56 MW, DWSIM's 5.0 MW. Critical
+  (reboiler and steam sizing, D-011's 8.0 MW); sizing keeps DWSIM's 8.5 MW, the more
+  demanding.
+- Q07, Q15 (C403 reboiler and condenser): +8.3 % and +6.4 % (5314 against 4905 kW, 6657
+  against 6257 kW), **property data**; follow from the different relative volatility of the
+  cumene/AMS/phenol keys (Aspen's minimum reflux ratio is 3.22 against DWSIM's 4.81 at the same
+  specified 6.3, its minimum stages 17.6, 23.7 actual). Not listed, but also critical for the
+  height of C403, whose 59 stages (D-017) stay as the more demanding value.
+- S22 (C403 distillate, cumene/AMS cut): 354.0 against 372.4 K (-18.4 K), 4.9 mol% acetone
+  against about 0, cumene 0.816 against 0.859, AMS 0.134 against 0.141, flow +2.5 %; and S19
+  carries 1.1 mol% acetone in Aspen. **Model choice** (the shortcut column's distribution of
+  the non-key acetone: DWSIM sends all of it to the distillate, Aspen's DSTWU leaves about
+  0.2 t/h in the bottoms) with **property data** (acetone/water relative volatility, which
+  D-017 already finds unreliable under Peng-Robinson). S18 and S20 are 1.4 and 1.5 % lighter
+  for the same reason. Not critical: no product specification changes, S20's water stays
+  within 0.014 mol%; the acetone in the cumene recycle is to be watched (I-12).
+- S18, S21, S31, S32, S19 temperatures and the other streams agree within 6 K (S19: 457.8
+  against 463.5 K) and 3 % in flow; Q13 +4.1 %, Q19-Q22 within 1.4 %.
+Open: I-12 (issue #1948, `needs:human`). The tracker is #1942.
+
 ## Results (generated values are in the files)
 
 - Balances: `cheme process streams`: every block and step closes within 1 kg/h; the oxidiser,
@@ -396,3 +445,4 @@ warnings in `cheme validate` (3, on the PFD); the mass balances close within 1 k
 - I-11 Aqueous effluent (D-016): the water-use question is closed (audit 2026-11-19): S1
   8.3.5's 1-4 t/t is total water use including cooling-water make-up, not a waste water
   volume. Adding the missing effluent streams or a sourced allowance stays with I-05.
+- I-12 Aspen Plus cross-check (D-019, issue #1948): C401 reboiler duty 6.2 MW (Aspen) against 8.5 MW (DWSIM), and the minimum reflux of the shortcut columns differ; a hand balance sides with Aspen. Sizing keeps DWSIM's values until the cause is found.

@@ -360,6 +360,39 @@ Atlas proxy) sit in the product:CW service.
 Reason: the issue asked to compute the minimum reflux and decide; changing the reflux without a
 model of the reaction would trade a sourced conversion for an unsourced one.
 
+## D-013 The Aspen Plus cross-check (2026-12-18)
+
+An Aspen Plus V14 model of the simulated part (`process/aspen/mtbe-1.inp`, `.bkp`, mapping
+`process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input`, built with the
+batch engine and compared with DWSIM's run (`process/simulation-run.aspen-plus.md`, ADR 0110,
+0113). It is the scope of D-011: the feed mixers M100 and M101, the heaters E104 and E103 and the
+two product coolers E101 and E102; the reactive column, the two columns, the wash and the
+wash-water loop stay outside. Peng-Robinson (PENG-ROB) on both sides.
+
+Hand edits to the draft: the draft refused isobutene and 1-butene (both `C4H8`), so the aliases
+were given with `--alias`: isobutene `C4H8-5` (Aspen's `ISOBUTYLENE`, 266.2 K), 1-butene `C4H8-1`
+(`1-BUTENE`, 266.8 K); MTBE is the databank name `METHYL-TERT-BUTYL-ETHER` (327.7 K against 328.4 K
+measured), because the bare `C5H12O` resolves to a compound that boils at 332.3 K. With these
+Aspen ends with no error and no warning.
+
+Result of the recorded cross-check: no listed difference. The six compared streams agree in
+flow within 0.01 % and in mole fraction within 3e-7. The case authors every temperature and
+pressure and the four duties (D-011), so the cross-check cannot compare them and does not read
+them back; it tests the mixing arithmetic and the feed definition only.
+
+The duties, read by hand from Aspen's report (not recorded by `crosscheck`, which leaves
+authored values alone): Q1 13166 kW, Q2 455.7 kW, Q5 4613.6 kW, Q6 1848.8 kW, against DWSIM's
+13216.9, 461.1, 4492.0 and 1851.5 kW (-0.4 %, -1.2 %, +2.7 %, -0.1 %) and the script's 12954.5,
+337.9, 4686.8 and 1809.3 kW (D-011). Aspen therefore agrees with DWSIM within 3 % and repeats its
+differences from the script: **property data** (Peng-Robinson's liquid heat capacities of
+methanol and MTBE and the C4 heat of vaporisation near their critical region; both simulators
+use the same equation of state, so this is not an independent check of D-011's classification).
+Q2 in particular: Aspen's 455.7 kW against the script's 337.9 kW (+35 %) is the same PR methanol
+heat capacity (about 113 J/(mol K), thermo's measured fit 83.8) that D-011 identified; D-011's
+settlement stands (the script's value, the fit of measured data, is kept). None of the four
+changes the sizing basis of D-011; the more demanding values stay as D-011 lists them.
+No difference is open.
+
 ## Method and dependency table
 
 | value | from | changes when |
