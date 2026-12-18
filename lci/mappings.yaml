@@ -1062,9 +1062,9 @@ technosphere:
   carbon-black:
     activity: {name: "carbon black (Atlas open activity)", reference_product: "carbon black", unit: kilogram, location: GLO}
     open:
-      activity: carbon-black-furnace-aromatic-oil
+      atlas: carbon-black
       source: >-
-        The open profile (#1811 batch 3): Furnace carbon black from the heavy cycle oil of fcc-1, tail-gas CO2 by the carbon balance (lci/open/chemicals-organics-b3.yaml).
+        Atlas carbon-black-1 (#1111) through its GLO market: oil-furnace black from fcc-1's heavy cycle oil with a tail-gas boiler, replacing the Tier-0 open profile carbon-black-furnace-aromatic-oil (lci/open/chemicals-organics-b3.yaml), which stays as a screening record.
     source: >-
       Carbon black for tyre rubber compound, by mass.
     notes: "not checked: no ecoinvent licence"
@@ -5507,6 +5507,25 @@ allocation:
       (step 2a, ADR 0056), and the steam is in kWh, so the WBCSD price ratio would not apply. Same
       method as the study (formaldehyde-silver-1 DESIGN.md D-010): formalin 88.4 %, MP steam
       4.2 %, HP steam 7.4 %.
+  carbon-black-1:
+    method: exergy
+    rule: physical-exergy
+    reason: >-
+      Pelletised carbon black with the saturated MP steam (2000 kPa(a)) its tail-gas boiler raises:
+      exported steam is a co-product allocated by exergy (step 2a, ADR 0056). The black's exergy is
+      its chemical exergy (graphite carbon and retained sulfur, Szargut 1988), the steam's core's
+      Carnot factor at the mean temperature of raising it (Tm = dh/ds, about 473 K from feed water
+      at 105 C); energy content would give the steam about 43 % instead of 20.9 %. Same method as
+      the study (carbon-black-1 DESIGN.md D-013): about 79.1 % to the black.
+  chlorinated-residue-incineration-1:
+    method: exergy
+    rule: physical-exergy
+    reason: >-
+      Hydrochloric acid (30 wt%) recovered from incinerated EDC/VCM residues with the saturated MP
+      steam (1500 kPa(a), 198 C) its waste-heat boiler raises: exported steam is a co-product
+      allocated by exergy (step 2a, ADR 0056). The residues enter burden-free under the cut-off
+      model. Same method as the study (chlorinated-residue-incineration-1 DESIGN.md D-003): about
+      42 % to the acid and 58 % to the steam, the acid's exergy taken on the gas-phase basis.
 
 # Emissions of the plant itself, by component (emission:<component>), to biosphere3 flows. None
 # of the ASU's emissions is a burden (see pass_through), so this list is for other processes.
@@ -6831,3 +6850,7 @@ pass_through:
     decision: "Declared zero (ferric-chloride-1: iron(II) chloride, a dissolved salt, non-volatile, at 0 in the vents S7 and S13); not exported. A release is an emission with its flow, not free."
   FeCl3:
     decision: "Declared zero (ferric-chloride-1: iron(III) chloride, a dissolved salt, at 0 in the vents S7 and S13); not exported. A release is an emission with its flow, not free."
+  KAC:
+    decision: "Declared zero (carbon-black-1: the potassium acetate additive stays in the black; the stack template lists it at 0 kg); not exported. A release is an emission with its flow, not free."
+  OIL:
+    decision: "Declared zero (carbon-black-1: the feedstock oil pseudo-component is fully converted in the reactor; the stack template lists it at 0 kg); not exported. A release is an emission with its flow, not free."
