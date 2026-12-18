@@ -7,8 +7,9 @@
 # shell loss and the electricity from scripts/balance.py). Core's study links no background, so
 # every feed, utility and treatment carries `missing:` with the activity it should connect to,
 # never zero, and no values from licensed databases. In the Atlas LCI (scripts/build_lci.py)
-# lca/mappings.yaml links the quicklime to lime-1's dataset, the water to the shared water entry
-# and the grit to inert landfill; the shared lci/mappings.yaml links the electricity.
+# lca/mappings.yaml links the quicklime to lime-1's dataset, the water to the shared water entry,
+# the grit to inert landfill and the vent dust to particulate matter by size (ADR 0055); the shared
+# lci/mappings.yaml links the electricity.
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -52,13 +53,13 @@ flows:
   - {key: emission:N2, free: true, source: "nitrogen of the air drawn in"}
   - {key: emission:O2, free: true, source: "oxygen of the air drawn in"}
   - {key: emission:AR, free: true, source: "argon of the air drawn in"}
-  - {key: emission:CAOH2, missing: "elementary flow to name later: particulate matter (hydrated lime dust) to air; no particle size distribution of a hydrator's filtered dust was read, so it is not split by size (D-011)", source: "dust in the vent after the fabric filter, about 4 g per t of hydrated lime with the other dust keys, about 5 mg/Nm3 as emitted (D-008)"}
-  - {key: emission:CAO, missing: "elementary flow to name later: particulate matter (hydrated lime dust) to air, size not known", source: "unhydrated CaO of the vent dust (D-008)"}
-  - {key: emission:CACO3, missing: "elementary flow to name later: particulate matter (hydrated lime dust) to air, size not known", source: "carbonate of the vent dust (D-008)"}
-  - {key: emission:MGO, missing: "elementary flow to name later: particulate matter (hydrated lime dust) to air, size not known", source: "MgO of the vent dust (D-008)"}
-  - {key: emission:SIO2, missing: "elementary flow to name later: particulate matter (hydrated lime dust) to air, size not known", source: "inert oxides of the vent dust (D-008)"}
-  - {key: emission:AL2O3, missing: "elementary flow to name later: particulate matter (hydrated lime dust) to air, size not known", source: "alumina of the vent dust (D-008)"}
-  - {key: emission:FE2O3, missing: "elementary flow to name later: particulate matter (hydrated lime dust) to air, size not known", source: "iron oxide of the vent dust (D-008)"}
+  - {key: emission:CAOH2, missing: "linked by lca/mappings.yaml to particulate matter to air, split into the three size classes by dust.lime-hydrator-fabric-filter (AP-42 Appendix B.2 category 4 through a fabric filter, ASSUMED proxy; ADR 0055, D-011)", source: "dust in the vent after the fabric filter, about 4 g per t of hydrated lime with the other dust keys, about 5 mg/Nm3 as emitted (D-008)"}
+  - {key: emission:CAO, missing: "linked by lca/mappings.yaml to particulate matter to air by size (dust.lime-hydrator-fabric-filter, ADR 0055, D-011)", source: "unhydrated CaO of the vent dust (D-008)"}
+  - {key: emission:CACO3, missing: "linked by lca/mappings.yaml to particulate matter to air by size (dust.lime-hydrator-fabric-filter, ADR 0055, D-011)", source: "carbonate of the vent dust (D-008)"}
+  - {key: emission:MGO, missing: "linked by lca/mappings.yaml to particulate matter to air by size (dust.lime-hydrator-fabric-filter, ADR 0055, D-011)", source: "MgO of the vent dust (D-008)"}
+  - {key: emission:SIO2, missing: "linked by lca/mappings.yaml to particulate matter to air by size (dust.lime-hydrator-fabric-filter, ADR 0055, D-011)", source: "inert oxides of the vent dust (D-008)"}
+  - {key: emission:AL2O3, missing: "linked by lca/mappings.yaml to particulate matter to air by size (dust.lime-hydrator-fabric-filter, ADR 0055, D-011)", source: "alumina of the vent dust (D-008)"}
+  - {key: emission:FE2O3, missing: "linked by lca/mappings.yaml to particulate matter to air by size (dust.lime-hydrator-fabric-filter, ADR 0055, D-011)", source: "iron oxide of the vent dust (D-008)"}
 emission_exclusions:
   - {id: silo-venting, method: storage-tank, equipment: [T-101, T-201], reason: "The quicklime bin and the hydrate silo hold dry solids, no volatile liquid: their displaced air is dedusted by bin-vent filters (CLM BREF section 2.2.8.1.2: bulk hydrate silos vented through a filter); that dust is not estimated (D-011)"}
   - {id: mill-aspiration, method: non-routine, equipment: [Z-101], reason: "The quicklime mill's aspiration filter and its dust: not estimated (its dust returns to the feed, ASSUMED; the CLM BREF gives no flow per t for it) (D-011)"}

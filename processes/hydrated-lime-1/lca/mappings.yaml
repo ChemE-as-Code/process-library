@@ -5,10 +5,34 @@
 # Linked here: the quicklime to lime-1's dataset kg for kg (this plant counts lime-1's commercial
 # quicklime with its composition, not pure CaO, so no `content:` of ADR 0043 applies), the
 # process water to the shared water entry (deionised, a conservative proxy) and the grit to inert
-# landfill. Electricity is linked by the shared lci/mappings.yaml. The dust keys stay gaps: no
-# particle size distribution of a hydrator's filtered dust was read (D-011).
+# landfill. Electricity is linked by the shared lci/mappings.yaml. The dust keys have no
+# particulate-matter identity in the crosswalk: their overrides below name an AP-42 size split
+# (ADR 0055), an ASSUMED proxy for a hydrator's filtered dust (D-011, I-05).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:QL": {dataset: {path: processes/lime-1/lca/dataset.yaml, product: "product:quicklime"}, source: "the Atlas producer lime-1 (EU natural-gas PFRK), kg for kg: this exchange is lime-1's commercial quicklime of the composition of its stream S9 (93.6 wt% CaO), which flowsheet stream S1 takes over component for component (D-003); its calcination CO2 comes with it"}
   "feed:WATER": {use: water, source: "process water to the premixer by mass, linked to the shared entry water (deionised) as a conservative proxy until a process-water entry exists: deionisation overstates plain process water (as bioethanol-1 and epichlorohydrin-1) (D-011)"}
   "product:GRIT": {use: inert-waste-landfill, source: "classifier grit (coarse carbonate-rich lime with unhydrated cores) to landfill, the CLM BREF's route for the inferior grade that is not used in other products (section 2.2.6.4.1, p. 199); ASSUMED inert (its residual alkalinity is not counted) (D-009, ADR 0054)"}
+  # ADR 0055: the dataset states no particle size; each dust key names the lci/mappings.yaml biosphere entry that
+  # splits it by an AP-42 size distribution (Appendix B.2 category 4 through the fabric filter, ASSUMED proxy).
+  "emission:AL2O3":
+    biosphere: "dust.lime-hydrator-fabric-filter"
+    source: "the alumina of the hydrator vent dust after the fabric filter F-101 (S10, to atmosphere; D-008, D-011), to air."
+  "emission:CACO3":
+    biosphere: "dust.lime-hydrator-fabric-filter"
+    source: "the residual carbonate of the hydrator vent dust after the fabric filter F-101 (S10, to atmosphere; D-008, D-011), to air."
+  "emission:CAO":
+    biosphere: "dust.lime-hydrator-fabric-filter"
+    source: "the unhydrated CaO of the hydrator vent dust after the fabric filter F-101 (S10, to atmosphere; D-008, D-011), to air."
+  "emission:CAOH2":
+    biosphere: "dust.lime-hydrator-fabric-filter"
+    source: "the hydrated lime of the hydrator vent dust after the fabric filter F-101 (S10, to atmosphere; D-008, D-011), to air."
+  "emission:FE2O3":
+    biosphere: "dust.lime-hydrator-fabric-filter"
+    source: "the iron oxide of the hydrator vent dust after the fabric filter F-101 (S10, to atmosphere; D-008, D-011), to air."
+  "emission:MGO":
+    biosphere: "dust.lime-hydrator-fabric-filter"
+    source: "the MgO of the hydrator vent dust after the fabric filter F-101 (S10, to atmosphere; D-008, D-011), to air."
+  "emission:SIO2":
+    biosphere: "dust.lime-hydrator-fabric-filter"
+    source: "the silica of the hydrator vent dust after the fabric filter F-101 (S10, to atmosphere; D-008, D-011), to air."

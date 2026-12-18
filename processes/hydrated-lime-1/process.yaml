@@ -19,7 +19,8 @@ description: |
   closes the hydrator's energy balance with the hydrate and the vent gas at 100 C, 0.5 wt% free
   moisture left in the hydrate and 5 % of the heat lost through the shells (all ASSUMED). The
   balance gives 2.09 times the water the reaction binds, the CLM BREF's "about twice", and
-  0.625 kg of water per kg of quicklime, inside the 0.5 to 0.76 of a patent's hydrator runs.
+  0.625 kg of water per kg of quicklime, inside the 0.5 to 0.76 of a patent's hydrator runs (its
+  feeds read in US short tons).
   The steam leaves with the air drawn in by the filter fan through a fabric filter on top of the
   hydrator, which returns the dust (about 5 mg/Nm3 left); the hydrate is air-classified and a
   coarse, carbonate-rich grit (3.9 % of the product, splits ASSUMED) is rejected to landfill.
@@ -52,15 +53,16 @@ validation:
     data through core's Cantera integration; the residual of the balance is printed), checked by
     scripts/check_balance_scripts.py: 2.09 times the water bound, against the CLM BREF's about
     twice. Every energy term rests on the hydration enthalpy (data) and on ASSUMED temperatures,
-    moisture and shell loss; the air drawn in is set to the BREF's 800 m3/t. Preliminary
+    moisture and shell loss; the air drawn in is set to the BREF's 800 m3/t of hydrate. Preliminary
     gate-to-gate LCI; the quicklime linked to lime-1 kg for kg, water and grit to shared entries,
-    electricity by the shared mapping; the vent dust is a gap (no size distribution). cheme
+    electricity by the shared mapping; the vent dust split by size by an AP-42 Appendix B.2 generic
+    distribution through the fabric filter (ADR 0055, ASSUMED proxy for a hydrator). cheme
     maturity reaches no level (assumed values); the claim `maturity: concept` is the lowest value
     of the schema, not an evidenced level. Not reviewed.
 chemistry:
   inputs:
     - {chemical: calcium-oxide, role: feedstock, inventory_key: "feed:QL", note: "lime-1's commercial quicklime of its own composition (93.6 wt% CaO), 0.795 kg/kg, counted by mass as lime-1's product:quicklime is"}
-    - {chemical: water, role: feedstock, inventory_key: "feed:WATER", note: "Process water, 0.497 kg/kg: 0.30 bound, 0.005 kept as moisture, the rest evaporated by the hydration heat"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:WATER", note: "Process water, 0.497 kg/kg: 0.238 bound, 0.005 kept as moisture, 0.254 evaporated by the hydration heat"}
     - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Air drawn into the hydrator by the filter fan, 0.625 kg/kg, free"}
   outputs:
     - {chemical: calcium-hydroxide, role: main-product, inventory_key: "product:hydrated-lime", note: "Dry hydrated lime: 96.9 wt% Ca(OH)2, 1.1 wt% CaCO3, 0.9 wt% MgO, 0.5 wt% free water, 0.5 wt% inert oxides, 0.07 wt% CaO"}
@@ -69,7 +71,7 @@ chemistry:
   utilities:
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0195 kWh/kg: quicklime mill (7 kWh per t of quicklime) and hydrator, classifier, conveying and filter fan (17.5 kWh per t of quicklime)"}
 basis:
-  capacity: "10 t/h of dry hydrated lime (80 kt/a in 8000 h), ASSUMED normalisation basis: one hydrator taking 7.95 t/h of quicklime, about the 5.5 to 8.2 t/h of the hydrators of US 8 673 226 B2 (DESIGN.md D-002)"
+  capacity: "10 t/h of dry hydrated lime (80 kt/a in 8000 h), ASSUMED normalisation basis: one hydrator taking 7.95 t/h of quicklime, about 7 % above the 5.0 to 7.4 t/h (5.5 to 8.2 US short tons/h) of the hydrators of US 8 673 226 B2 (DESIGN.md D-002)"
   operating_hours_per_year: 8000
   location: generic EU site beside its lime kiln (not chosen)
 publication: {status: public, license: CC-BY-4.0}
@@ -77,7 +79,7 @@ references:
   - {title: "ChemE-as-Code/process-library#1617: [candidate] Hydrated lime and milk of lime: source the production route and process boundary", url: "https://github.com/ChemE-as-Code/process-library/issues/1617"}
   - {title: "Schorcht, F., Kourti, I., Scalet, B.M., Roudier, S., Delgado Sancho, L. (2013) Best Available Techniques (BAT) Reference Document for the Production of Cement, Lime and Magnesium Oxide. JRC Reference Report EUR 26129 EN: section 2.2.6.4 (hydrated lime, p. 198-199), 2.3.2.2 (energy, p. 224), 2.3.3.1.1 (hydrator vent and dust, p. 227), BAT conclusion 42 in section 4.3.6.2 and Table 4.7 (p. 361)", doi: 10.2788/12850}
   - {title: "McBride, B.J., Gordon, S., Reno, M.A. (1993) Coefficients for calculating thermodynamic and transport properties of individual species. NASA TM-4513 (the NASA Glenn data, JANAF-based for CaO, Ca(OH)2 and MgO, used through Cantera)", url: "https://ntrs.nasa.gov/citations/19940013151"}
-  - {title: "Schoof, W.H., Carmeuse Lime Inc. (priority 2011) US 8 673 226 B2: Apparatus and method for forming hydrated lime (hydrator feed rates 5.5 to 8.2 t/h of quicklime with 14.4 to 19.1 US gal/min of water; hydrate for SO2 removal below 2.0 % free moisture)", url: "https://patents.google.com/patent/US8673226B2/en"}
+  - {title: "Schoof, W.H., Carmeuse Lime Inc. (priority 2011) US 8 673 226 B2: Apparatus and method for forming hydrated lime (hydrator feed rates 5.5 to 8.2 tons/hr, read as US short tons: 5.0 to 7.4 t/h of quicklime, with 14.4 to 19.1 US gal/min of water; hydrate for SO2 removal below 2.0 % free moisture)", url: "https://patents.google.com/patent/US8673226B2/en"}
   - {title: "Cimprogetti: Lime hydrating process, brochure (2018): three-stage hydrator (reaction, mixing and seasoning chamber), bag filter on the hydrator below 10 mg/Nm3, separator for a chemical and a building grade", url: "https://www.cimprogetti.com/2018_03_depliant_hydration_EN_EMAIL.pdf"}
   - {title: "NIST Chemistry WebBook, SRD 69: Water, Antoine equation parameters (Stull 1947, 255.9 to 373 K)", url: "https://webbook.nist.gov/cgi/cbook.cgi?ID=C7732185&Mask=4"}
 lca:
