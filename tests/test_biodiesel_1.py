@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 from pathlib import Path
 
 import plant_lists
@@ -179,13 +180,15 @@ def test_the_stated_specific_consumptions(streams, kg):
     assert lps / bd == pytest.approx(0.124, abs=0.0005)
     assert mps / bd == pytest.approx(0.032, abs=0.0005)
     assert power / bd == pytest.approx(0.0183, abs=0.00005)
+    # D-014: P7, the plant services, closes the total to SRC-2's 439 Btu/gal at 0.8739 kg/L
+    assert (power + _duty(streams, "P7")) / bd == pytest.approx(439 * 0.00029307107 / (3.785411784 * 0.8739), abs=0.00005)
     assert cw / bd == pytest.approx(0.096, abs=0.0005)
     readme = _text("README.md")
     for stated in (
         "1.005 kg of oil",
         "0.124 kWh of LP-steam heat",
         "0.032 kWh of MP-steam heat",
-        "0.018 kWh of power",
+        "0.039 kWh of power",
         "1.15 kg of wash water",
     ):
         assert stated in readme
@@ -339,3 +342,20 @@ def test_published_public_with_cc_by():
 
 def test_requires_core_1_12():
     assert _load("plant.yaml")["requires"] == "cheme-as-code>=1.12"
+
+
+def test_the_exported_steam_uncertainty_reaches_src2():
+    """D-014: the LP and MP steam are lower bounds; the lognormal the LCI exports for them (the
+    exchange's own uncertainty, else its pedigree's) puts SRC-2's steam, 3550 Btu/gal at the
+    boiler's 80 % and 0.8739 kg/L over the modelled 0.156 kWh/kg, inside the 95 % range."""
+    import build_lci
+
+    exchanges = {e["key"]: e for e in _load("lca/dataset.yaml")["exchanges"]}
+    modelled = (exchanges["feed:LPS"]["amount"] + exchanges["feed:MPS"]["amount"]) / exchanges["product:BD"]["amount"]
+    src2 = 3550 * 0.00029307107 / (3.785411784 * 0.8739) * 0.8
+    assert src2 / modelled == pytest.approx(1.62, abs=0.005)
+    for key in ("feed:LPS", "feed:MPS"):
+        assert "uncertainty" not in exchanges[key], key  # no explicit gsd2 narrower than the pedigree's
+        spec = build_lci._uncertainty(exchanges[key], exchanges[key]["amount"])
+        assert spec["uncertainty type"] == 2, key
+        assert math.exp(1.96 * spec["scale"]) >= src2 / modelled, key

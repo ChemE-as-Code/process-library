@@ -99,7 +99,7 @@ def test_reactions_balance_and_give_the_stated_by_products(comps, streams):
 def test_product_purity_and_specific_consumptions(streams, comps):
     p = _kg(streams["S32"], comps)
     total = sum(p.values())
-    assert p["NB"] == pytest.approx(270000e3 / 8000, rel=1e-5)
+    assert p["NB"] == pytest.approx(283500e3 / 8400, rel=1e-5)
     assert p["NB"] / total == pytest.approx(0.9996, abs=5e-5)
     assert p["BZ"] / total * 1e6 == pytest.approx(100, rel=0.05)
     assert p["H2O"] / total * 1e6 == pytest.approx(63, rel=0.05)

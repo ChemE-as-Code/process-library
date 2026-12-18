@@ -68,13 +68,15 @@ flows:
   # utilities
   - key: feed:POWER
     missing: "not mapped yet (D-011); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
-    source: "flowsheet energy streams P1 to P6 (D-009)"
+    source: "flowsheet energy streams P1 to P6 (D-009) and P7, the plant services and drives P1 to P6 do not list, closing the total to SRC-2's model plant of the same capacity, 0.0389 kWh/kg (D-014)"
   - key: feed:LPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat"
     source: "flowsheet energy streams Q1 (R-101) and Q5 (the wash, its water warmed from 298 to 333 K), core's conversion duties, Q3 (the ester flash) and Q6 (the dryer), hand estimates, D-009"
+    notes: "A lower bound (D-014): the process duties only, without heat losses, tracing, tank heating or start-up, and with no heat integration. LP and MP steam together are 0.156 kWh/kg (0.56 GJ/t); SRC-2's model plant of the same capacity uses 0.252 kWh/kg as steam (0.91 GJ/t), 1.62 times as much, unexplained in the source read. The exchange's pedigree uncertainty (scores [4, 4, 1, 3, 3] on a basic 1.05, gsd2 2.09) already puts that inside its 95 % range (97.5th percentile 2.06 times the modelled value), so no explicit gsd2 is set (D-014)."
   - key: feed:MPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1000 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat"
     source: "flowsheet energy stream Q10 (the glycerol column's reboiler, whose bottoms boil at 405 K), hand estimate, D-008, D-009"
+    notes: "A lower bound with the LP steam (D-014): the reboiler at an ASSUMED reflux of 1, no losses; the pedigree's gsd2 of 2.09 covers SRC-2's steam, as for feed:LPS."
   - key: product:CW
     missing: "not mapped yet (D-011); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
     source: "flowsheet energy streams Q2 (R-102), Q4, Q7, Q8, Q9, Q11 and Q12 (D-009)"
