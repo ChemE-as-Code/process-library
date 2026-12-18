@@ -296,6 +296,31 @@ notes, dataset system_boundary.excluded) and in the flowsheet's reboiler duties.
 a rigorous model of both columns with a fitted ternary liquid-liquid model (NRTL or UNIQUAC).
 It would replace the bound and is the open item of L-1.
 
+## D-013 The Aspen Plus cross-check (2026-12-18)
+
+An Aspen Plus V14 model of the simulated part (`process/aspen/isopropanol-1.inp`, `.bkp`, mapping
+`process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input`, built with the
+batch engine and compared with DWSIM's run (`process/simulation-run.aspen-plus.md`, ADR 0110,
+0113). It is the scope of D-011: the cut mixer M100, the water trim heater E102 (403.15 K to
+407.95 K, 50 kPa pressure drop) and the feed mixer M101; everything else stays outside.
+Peng-Robinson (PENG-ROB) on both sides.
+
+Hand edits to the draft: the bare formulas of isopropanol, diisopropyl ether and cyclohexane are
+not found in the databank (Aspen names the isomers `FORMULA-n`), so the aliases are `C3H8O-2`
+(isopropanol, the isomer that is neither n-propanol, `C3H8O-1`, 369.4 K, nor methyl ethyl ether,
+`C3H8O-3`, 279.5 K), `C6H14O-3` (diisopropyl ether, normal boiling point 341.6 K against 341.5 K)
+and `C6H12-1` (cyclohexane, 354.6 K against 353.9 K); each checked by its boiling point under
+Peng-Robinson. Isopropanol's is 348.5 K under Peng-Robinson against 355.4 K measured, which is
+the package's, not an alias error, and matters for the excluded columns (D-006, D-007), not for
+this scope. With the three aliases Aspen ends with no error and no warning.
+
+Result: no listed difference. The three compared streams (S4, S19 and S6, the reactor feed) agree
+in flow within 0.01 % and in mole fraction within 1e-6. The case authors the temperatures,
+pressures and the trim duty Q1 (D-011), so they are not compared and Aspen's E102 duty is not
+read back; the check of the reactor feed temperature and of Q1 that D-011 names stays with
+DWSIM. The cross-check therefore tests the mixing arithmetic and the feed definition only, not
+the property data. No difference is critical and none stays open.
+
 ## Limits
 
 - L-1 No column model: the columns are component splits with ASSUMED shares; stages, reflux
