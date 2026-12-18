@@ -205,12 +205,11 @@ mdi-1, neopentyl-glycol-1, pentaerythritol-1, trimethylolpropane-1, tris-1) keep
 pins to formaldehyde-1 in the default and unlocated builds. In an install for a European location
 (RER, EU or a member state) those pins yield to market:formaldehyde:RER under library ADR 0059
 rule 5, because none is marked `regional: {fixed: ...}`; none is known to need the metal-oxide
-product technically, so none is fixed here. The shared open target `formalin-50` of
-lci/mappings.yaml (`open: {atlas: formaldehyde}`, GLO) now resolves to the market instead of
-formaldehyde-1's plant (ADR 0052), so the open activity resin-urea-formaldehyde
-(lci/open/wood-products.yaml) and the UF-bonded panels that use it (particleboard, MDF, OSB) take
-half silver-route formalin; their source texts and docs/open-coverage.md now name the market.
-Without the market, two producers would have made that target an ambiguity gap.
+product technically, so none is fixed here. The open screening activities take their formalin
+by a dataset pin to formaldehyde-1 (lci/mappings.yaml and lci/open/*.yaml, since #1849 replaced
+the `open: {atlas: formaldehyde}` target `formalin-50`), so the default open build is unchanged
+too. (An earlier draft of this branch re-pointed `formalin-50` to the market; that target no
+longer exists on main, and the edit was dropped at integration on 2026-12-18.)
 
 ## Rotterdam node M7: how it is used and where this design deviates
 Used (cited per value in the YAML): operating hours, HCHO capacity, process air temperature and
