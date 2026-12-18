@@ -122,9 +122,10 @@ DPA_RESIDUE_WT = 0.5            # diphenylamine mass fraction in the C-202 botto
 LIGHTS_ANL_PER_BZ = 1.0         # kg aniline per kg benzene in the C-201 low-boiler draw
 T_RIN = 513.15                  # reactor inlet
 # loop pressures S3..S10 from scripts/loop_pressure_drop.py (D-014): calculated item drops with a
-# 25 % allowance, 45 kPa from the circulator discharge to its suction
-P = {"S1": 500, "S1B": 650, "S2": 2850, "S3": 409, "S4": 454, "S5": 431, "S6": 431, "S7": 419,
-     "S8": 418, "S9": 414, "S10": P_SEP}
+# 25 % allowance, 54 kPa from the circulator discharge to its suction; S10 is the E-104 outlet,
+# above the separator by the drop of line PG-111
+P = {"S1": 500, "S1B": 650, "S2": 2850, "S3": 409, "S4": 463, "S5": 440, "S6": 439, "S7": 423,
+     "S8": 421, "S9": 416, "S10": 411}
 ETA_K = 0.75
 REFLUX_MARGIN = 1.3
 C201_PTOP, C201_PBOT = 60.0, 70.0

@@ -4,7 +4,7 @@ One value in this folder comes from an openly licensed dataset: the electricity 
 aniline node (N8) of
 
 > M. Tan, P. Ibarra-Gonzalez, I. Nikolic, A. Ramirez Ramirez (2024), "Representative model of
-> the petrochemical cluster in the Port of Rotterdam", 4TU.ResearchData, TU Delft,
+> the Port of Rotterdam input data" (version 1), 4TU.ResearchData, TU Delft,
 > https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545 (data of "Understanding the Level
 > of Integration in Existing Chemical Clusters: Case Study in the Port of Rotterdam",
 > https://doi.org/10.1007/s43615-024-00410-5)

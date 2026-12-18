@@ -27,7 +27,7 @@ the scripts; this file keeps the decisions and where each fact comes from.
 | SRC-6 | Kahl et al., Aniline, Ullmann's Encyclopedia (doi:10.1002/14356007.a02_303.pub2) | - | not read (licensed) | - | route reference lead only; no value taken |
 | SRC-7 | hydrogen-1 (this library), process/flowsheet.yaml stream S17 | product stream | read | own data | hydrogen feed state and purity (D-002) |
 | SRC-8 | fluids 1.3.1 (Caleb Bell, MIT licence) as packaged with thermo in cheme | `fluids.packed_bed.Ergun`, `fluids.friction_factor` | used 2026-12-17 | open software | bed and tube pressure drops of the recycle loop (D-014) |
-| SRC-9 | Tan, Ibarra-Gonzalez, Nikolic, Ramirez Ramirez (2024), representative model of the petrochemical cluster in the Port of Rotterdam, TU Delft dataset doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545 (CC BY 4.0, NOTICE.md) | node N8 (aniline): electricity and aniline outputs | read 2026-12-17 | CC BY 4.0: one value with attribution | cross-check of the plant electricity only (D-014); no value enters the balance |
+| SRC-9 | Tan, Ibarra-Gonzalez, Nikolic, Ramirez Ramirez (2024), "Representative model of the Port of Rotterdam input data" (version 1), 4TU.ResearchData, TU Delft dataset doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545 (CC BY 4.0, NOTICE.md) | node N8 (aniline): electricity and aniline outputs | read 2026-12-17 | CC BY 4.0: one value with attribution | cross-check of the plant electricity only (D-014); no value enters the balance |
 | SRC-10 | European Commission JRC (2017), Best Available Techniques Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF), doi:10.2760/77304 | section 2.1.4.2.4 (aniline) | read 2026-12-17 | facts with citation | route described, no energy or power figure for it (D-014) |
 | SRC-11 | US 5,808,157 B (Bayer AG) and US 6,043,394 A (Bayer AG), Google Patents | descriptions | read 2026-12-17 (machine summaries) | patent: facts with citation | circulating-gas operation; no numeric loop pressure drop or circulator power (D-014) |
 
@@ -42,8 +42,8 @@ The held-out benchmark of the issue was not searched for.
 | nitrobenzene feed | pure, 313 K, 500 kPa(a) | proposed, ASSUMED; real impurities missing (D-002) |
 | hydrogen feed | 99.9 mol% H2, 0.1 % N2, 2850 kPa(a), 313 K | sourced: hydrogen-1 S17 (SRC-7) |
 | product | 99.95 wt% aniline, 0.05 wt% water | proposed; 99.90 wt% achieved in SRC-2 examples |
-| reactor inlet | 513 K, 431 kPa(a) | proposed inside SRC-1 preferred ranges (200-300 C, 2-20 bar); pressure = separator + calculated loop drop (D-014) |
-| loop pressure drop | 45 kPa circulator discharge to suction (36 kPa calculated + 25 % allowance) | calculated from the loop equipment with ASSUMED geometry (D-014); range 28-78 kPa |
+| reactor inlet | 513 K, 439 kPa(a) | proposed inside SRC-1 preferred ranges (200-300 C, 2-20 bar); pressure = separator + calculated loop drop (D-014) |
+| loop pressure drop | 54 kPa circulator discharge to suction (43 kPa calculated + 25 % allowance) | calculated from the loop equipment with ASSUMED geometry (D-014); range 36-92 kPa |
 | H2/NB at inlet | 60 mol/mol | proposed inside SRC-1 most preferred 50-90 |
 | conversion | complete | sourced (SRC-1 examples: NB-free crude until breakthrough) |
 | selectivity to aniline | 0.997 | sourced (SRC-1 example 3, average) |
@@ -95,7 +95,7 @@ phenol content of the product (SRC-2).
 
 ## D-003 Reactor (2026-10-28)
 Decision: one adiabatic fixed bed of Pd-V-Pb on alpha-alumina (catalyst PD_AL2O3), inlet 513 K,
-530 kPa(a), outlet 729 K, 500 kPa(a) (pressures superseded by D-014: 431 and 419 kPa(a)), no internal cooling; the reaction heat leaves with the
+530 kPa(a), outlet 729 K, 500 kPa(a) (pressures superseded by D-014: 439 and 423 kPa(a)), no internal cooling; the reaction heat leaves with the
 effluent and raises MP steam in E-103 (SRC-1: steam raising from the product gas).
 Reason: SRC-1 preferred inlet 200-300 C, pressure 2-10 bar (most preferred), maximum catalyst
 temperature 500 C (most preferred): the calculated outlet, 456 C, is inside. One bed keeps the
@@ -123,7 +123,7 @@ no equilibrium limit.
 Decision: H2/NB 60 mol/mol at the reactor inlet; the loop gas carries water (about 3 mol per mol
 NB at the inlet) and some aniline (5.5 % of the production) back to the reactor; a purge holds
 N2 at 5 mol% in the separator gas (purge fraction 0.00097, 70 kg/h). Recycle circulator K-101
-400 -> 560 kPa(a) (superseded by D-014: 409 -> 454 kPa(a), from a calculated loop pressure
+400 -> 560 kPa(a) (superseded by D-014: 409 -> 463 kPa(a), from a calculated loop pressure
 drop). Liquid nitrobenzene is sprayed into the recycle gas preheated to 556 K in
 E-102 and evaporates in it (V-102), giving 513 K.
 Reason: SRC-1 most preferred 50-90 mol H2 per mol nitro groups and 4-25 mol water; a recycle of
@@ -182,13 +182,16 @@ Assumptions: ASSUMED pressures, reflux, splits and margins; stages not sized.
 ## D-009 Utilities and heat recovery (2026-10-28)
 Decision: E-103 raises saturated steam at 1500 kPa(a) (23.5 MW); it feeds the C-201 and C-202
 reboilers and, let down, the C-102 reboiler (10.2 MW together); 13.3 MW are exported. Cooling
-water 298/308 K for E-104, the decanter cooler, the condensers and the water cooler (29.9 MW
-since D-014; 34.4 MW before). Electric drives: K-101 1.94 MW since D-014 (6.48 MW before;
+water 298/308 K for E-104, the decanter cooler, the condensers and the water cooler (30.2 MW
+since D-014; 34.4 MW before). Electric drives: K-101 2.31 MW since D-014 (6.48 MW before;
 isentropic efficiency 0.75), P-101 2 kW, column pumps and the vacuum pump 150 kW lumped.
 Reason: SRC-1 recovers the reaction heat as steam; using it for the reboilers avoids imported
 steam. E-102 hot inlet 30 K above its cold outlet.
-Rejected: LP steam raising in E-104 or feed/bottoms exchange on C-102 (open heat-integration
-items, would cut cooling water and raise export).
+Rejected: feed/bottoms exchange on C-102 or preheating the C-102 feed with the upper part of
+E-104 (open heat-integration items, would cut cooling water and raise export). LP steam raising
+in E-104, an open item before D-014, is no longer possible: with the lower loop pressure E-102
+takes more heat and E-104's gas inlet (393 K) is at or below the saturation temperature of any
+usable LP steam level (about 393 K at 200 kPa(a)).
 Assumptions: ASSUMED levels, efficiencies and the 150 kW lump; no start-up heater.
 
 ## D-010 Lists (2026-10-28)
@@ -232,11 +235,11 @@ the worked example of an unmapped preliminary LCI (ADR 0022: an unmapped exchang
 internal process is a reported gap).
 Note 2026-11-01: the owner has since marked all 50 processes public, so this one is no longer internal.
 Results (unallocated per kg aniline): nitrobenzene 1.329 kg, hydrogen 0.0674 kg, electricity
-0.084 kWh (0.265 before D-014), heat to cooling water 1.195 kWh (1.377 before D-014), MP steam
+0.099 kWh (0.265 before D-014), heat to cooling water 1.210 kWh (1.377 before D-014), MP steam
 export 0.532 kWh, process water 0.388 kg
 (50 ppm aniline, about 0.12 wt% NH3), residue and low boilers 5.2 g, purge 2.8 g, catalyst
 0.026 g. cheme: mass balance closed; element balance not assessable (the catalyst consumable
-has no composition in the lca schema); its "energy closure 32 %" compares the energy exchanges
+has no composition in the lca schema); its "energy closure 41 %" (32 % before D-014) compares the energy exchanges
 only (power in, cooling water and steam out) and does not see the reaction heat, which the
 script's plant energy balance closes (D-006).
 Library build (`scripts/build_lci.py --strict`, run locally): aniline-1 reports 4 gaps
@@ -253,36 +256,50 @@ Assumptions: the flows are concept estimates; geography generic (GLO).
 
 ## D-014 Recycle loop pressure drop calculated, not assumed (2026-12-17)
 Decision: the pressure drop of the hydrogen loop is calculated item by item
-(scripts/loop_pressure_drop.py) instead of the unsourced 160 kPa of D-005: 36 kPa calculated,
-45 kPa with a 25 % allowance. The separator stays at 410 kPa(a) (D-007, so the flash and all
-compositions are unchanged); the circulator K-101 now runs 409 -> 454 kPa(a) (ratio 1.11
-instead of 1.40) and the reactor inlet is 431 kPa(a). K-101 draws 1.94 MW instead of 6.48 MW;
-plant electricity 2.09 MW, 0.084 kWh per kg aniline (0.265 before). With less compression heat
-E-102 takes 31.0 MW (26.5 before) and E-104 19.2 MW (23.7 before): cooling water 29.9 MW
-(34.4 before). Steam raised, reboilers and steam export are unchanged, so the exergy allocation
-(98.19 % aniline) is unchanged. Loop lines PG-106 to PG-109 are resized by the D-010 velocity
-rule at the lower pressure (DN1800-DN2200).
-Calculated items (kPa, before the allowance): R-101 catalyst bed 8.2 (Ergun, SRC-8), inert
-layers 0.4, distributor and nozzles 0.6; E-102 recycle-gas shell side and discharge line 18.0,
-E-102 effluent tube side 3.5, E-103 0.8, E-104 3.0; V-102 0.5; V-101 and suction line 1.1.
+(scripts/loop_pressure_drop.py) instead of the unsourced 160 kPa of D-005: 43 kPa calculated,
+54 kPa with a 25 % allowance. The separator stays at 410 kPa(a) (D-007, so the flash and all
+compositions are unchanged); the circulator K-101 now runs 409 -> 463 kPa(a) (ratio 1.13
+instead of 1.40) and the reactor feed is at 439 kPa(a). K-101 draws 2.31 MW instead of 6.48 MW;
+plant electricity 2.47 MW, 0.099 kWh per kg aniline (0.265 before). With less compression heat
+E-102 takes 30.7 MW (26.5 before) and E-104 19.5 MW (23.7 before), both from
+scripts/aniline_balance.py: cooling water 30.2 MW (34.4 before). Steam raised, reboilers and
+steam export are unchanged, so the exergy allocation (98.19 % aniline) is unchanged. Loop lines
+PG-106 to PG-109 are resized by the D-010 velocity rule at the lower pressure (DN1800-DN2200).
+Calculated items (kPa, before the allowance): R-101 catalyst bed 11.2 (Ergun, SRC-8), inert
+layers 0.6, distributor and collector 0.6; E-102 recycle-gas shell side and discharge line
+PG-105 17.9, E-102 effluent tube side and line PG-109 3.5, E-103 and line PG-108 2.0, E-104 and
+line PG-110 4.4; V-102 and line PG-106 0.6; line PG-107 0.5; two-phase line PG-111 0.8; V-101
+and the suction run PG-112/PG-113/PG-104 (one segment) 1.1.
 Basis of each item:
-- bed: 1.6 mm spheres (SRC-1 examples 1 and 3), depth 0.5 m (inside SRC-1's most preferred
-  30-60 cm), volume about 28 m3 from SRC-1 example 1's 1.2 g nitrobenzene per ml catalyst and
-  hour, so 55 m2 of bed cross-section (one bed of 8.4 m or, as SRC-1 prefers, several beds);
-  superficial velocity about 1.1 m/s; voidage 0.38 ASSUMED (random spheres); inert layers 0.1 m
-  of 6 mm spheres ahead of and behind the catalyst, ASSUMED (SRC-1 places inert beds of 1.5-100
-  times the catalyst size around the catalyst);
+- bed: 1.6 mm mean particle diameter (SRC-1 examples 1 and 3), taken as spheres (sphericity 1
+  in Ergun), ASSUMED: SRC-1 allows any grain shape; a solid non-spherical grain of the same size
+  would raise the drop, the hollow shapes SRC-1 prefers (rings, saddles) would lower it through
+  a higher voidage. Depth 0.5 m (inside SRC-1's most preferred 30-60 cm). Volume about 22 m3
+  from SRC-1 example 3's loading of about 1.5 g nitrobenzene per g catalyst and hour, the
+  Pd-V-Pb catalyst and loading of D-003 and D-011 (about 22 t), at a bulk density of 1.0 kg/l,
+  ASSUMED (SRC-1 gives 9 g Pd per litre as about 0.9 mass %); so 44 m2 of bed cross-section
+  (one bed of 7.5 m or, as SRC-1 prefers, several beds), superficial velocity about 1.4 m/s.
+  Example 1's first reactor ran at 1.2 g per ml and hour (its second and third at 1.5), which
+  would give a 28 m3 bed and about 4 kPa less with the allowance (50 kPa). Voidage 0.38 ASSUMED (random
+  spheres). SRC-1 places an inert bed of particles 1.5-100 times the catalyst size ahead of the
+  catalyst in the flow direction, and its example 1 has inert layers on both sides: 0.1 m of
+  6 mm spheres ahead of and behind the catalyst, ASSUMED;
 - exchangers: gas in 25.4 x 2.1 mm tubes at an ASSUMED inlet velocity of 30 m/s; tube count from
   that velocity, tube length from the duty, the log-mean temperature difference and an overall
   coefficient (Dittus-Boelter on the gas side with thermo's gas properties, SRC-4; ASSUMED 5000
-  W/m2K boiling water, 3000 W/m2K cooling water, fouling 0.0004 m2K/W); Darcy friction (SRC-8)
-  plus 1.5 velocity heads per 6.1 m pass. The E-102 shell side is ASSUMED at twice the tube-side
-  value (baffled cross flow) and the condensing gas in E-104 at 1.5 times its gas-only value;
-- lines and vessels: ASSUMED velocity heads at the 20 m/s line velocity of D-010 (4 per line,
-  3 for the V-102 spray, 5 for the reactor internals, 5 for V-101 with its mesh pad).
-Sensitivity (with the allowance): 28 kPa at 20 m/s tube velocity, 72 kPa at 40 m/s, 37-51 kPa
-for a 0.3-0.6 m bed, 78 kPa at 40 m/s and 0.6 m. Over 28-78 kPa, K-101 draws about 1.2-3.3 MW,
-plant electricity about 55-137 kWh per t aniline.
+  W/m2K boiling water, 3000 W/m2K cooling water, fouling 0.0004 m2K/W), at least one full
+  6.1 m pass (the duty alone gives E-103 tubes of 0.9 m and E-104 tubes of 3.3 m, not buildable
+  or practical bundles at that tube count; the extra area is accepted: E-103 about 3 300 m2,
+  E-104 about 1 800 m2); Darcy friction (SRC-8) plus 1.5 velocity heads per 6.1 m pass. The
+  E-102 shell side is ASSUMED at twice the tube-side value (baffled cross flow) and the
+  condensing gas in E-104 at 1.5 times its gas-only value;
+- lines and vessels: ASSUMED velocity heads at the 20 m/s line velocity of D-010: 4 for each of
+  the nine loop lines (the suction run PG-112/PG-113/PG-104 counted as one; PG-111 two-phase,
+  the separator gas density times 1.5), 3 for the V-102 spray, 5 for the reactor distributor and
+  collector, 5 for V-101 with its mesh pad.
+Sensitivity (with the allowance): 36 kPa at 20 m/s tube velocity, 82 kPa at 40 m/s, 43-63 kPa
+for a 0.3-0.6 m bed, 92 kPa at 40 m/s and 0.6 m. Over 36-92 kPa, K-101 draws about 1.6-3.8 MW,
+plant electricity about 68-159 kWh per t aniline.
 Reason: issue #1898 (from the Port of Rotterdam comparison, #1887): about 98 % of the plant's
 electricity rested on the ASSUMED 160 kPa, which no source supports. No open source read gives a
 loop pressure drop or a plant power figure for this route: SRC-1 and the related Bayer patents
@@ -293,18 +310,19 @@ EU LVOC BREF (SRC-10) describes the route but gives no energy figure for it. A c
 loop's own equipment, with each assumption stated, is therefore the defensible basis.
 Cross-check: the TU Delft Rotterdam cluster model (SRC-9, an Aspen Plus model, not plant data)
 gives 30.6 TJ/a of electricity for 268.6 kt/a of aniline at its node N8, about 32 kWh/t; this
-design is now about 2.6 times that (8.4 times before). The model's loop ratio and pressures are not
+design is now about 3.1 times that (8.4 times before). The model's loop ratio and pressures are not
 published with it, so the remaining gap is not resolved; no value of it enters this design.
-Rejected: keeping 160 kPa (unsourced, about four times the calculated value); a reactor inlet
+Rejected: keeping 160 kPa (unsourced, about three times the calculated value); a reactor inlet
 held at 530 kPa(a) with the separator raised to about 485 kPa(a) (it would change the flash and
 the loop water and aniline for no modelled benefit; the reactor model is conversion-based);
 sizing E-102 for its economic optimum (needs prices, basic engineering).
-Assumptions: ASSUMED tube velocity, tube size, outer coefficients, fouling, voidage, inert
-layers, velocity heads and the 25 % allowance (fouling, catalyst ageing between regenerations,
-flow control). The loop design pressure of 7 barg (D-010) is kept, although the new highest
-operating pressure (454 kPa(a)) alone would give 6 barg: SRC-1 raises the system pressure over
+Assumptions: ASSUMED particle shape, bulk density, tube velocity, tube size, minimum tube
+length, outer coefficients, fouling, voidage, inert layers, velocity heads and the 25 %
+allowance (fouling, catalyst ageing between regenerations, flow control). The loop design
+pressure of 7 barg (D-010) is kept, although the new highest operating pressure (463 kPa(a))
+alone would give 6 barg: SRC-1 raises the system pressure over
 the catalyst cycle. Exchanger areas in the estimate are not a thermal design (the two sides of
-E-102 give 3 900 and 4 500 m2).
+E-102 give 3 800 and 4 500 m2).
 
 ## Missing entries of the chemicals registry (for the consolidated PR)
 aniline (C6H7N, 62-53-3, main product), nitrobenzene (C6H5NO2, 98-95-3, feedstock), benzene
