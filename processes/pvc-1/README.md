@@ -52,16 +52,17 @@ Headline numbers and their caveats:
   class without a TD24 (D-010).
 - Steam is 0.91 t/t of resin (the BREF's example plant uses 0.879 t/t) and thermal energy
   2.0 GJ/t (BREF 2 to 3 GJ/t). Electricity is 139 kWh/t without the chiller (the BREF's example
-  plant; of it the dryer's fans, 25 kWh/t, are calculated). The chiller adds about 98 kWh/t
-  (COP 5.46), which the LCI carries through the chilled water, about 238 kWh/t in all (BREF 194
-  to 306 kWh/t). Wastewater is 1.28 t/t (BREF 1 to 4 m3/t). All three cross-checks are in D-008
+  plant; of it the dryer's fans, 25 kWh/t, are calculated). The chiller adds about 103 kWh/t
+  (its compressor at a COP of 5.46, its pump and its condenser's cooling tower: 0.227 kWh per
+  kWh of cold in all), which the LCI carries through the chilled water, and the cooling tower
+  about 2 kWh/t: about 244 kWh/t in all (BREF 194 to 306 kWh/t). Wastewater is 1.28 t/t (BREF 1 to 4 m3/t). All three cross-checks are in D-008
   and D-013.
 - The fluid-bed dryer takes 14.3 t of air per t of resin, heated to 387 K; the exhaust leaves
   at 338 K with 13 % relative humidity, about 250 000 Nm3/h (D-013).
 - The preliminary LCI links the VCM to vcm-1 and the chilled water to the Atlas chiller
   (`utility-chiller`), with its electricity. The suspending agent, the initiator, the short-stop and the vent
-  treatment are gaps, and so is the dryer's VCM to air, which has no biosphere flow identity
-  yet: five gaps (D-011).
+  treatment are gaps: four gaps. The dryer's VCM to air is identified through the shared
+  biosphere mapping but has no factor in the climate method (D-011).
 
 | path | what |
 |---|---|

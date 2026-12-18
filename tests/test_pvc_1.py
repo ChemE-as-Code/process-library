@@ -196,10 +196,22 @@ def test_dryer_air_closes_the_dryers_heat_balance(sheet, streams) -> None:
     assert energy["P4"] + energy["P5"] == pytest.approx(0.40 * 139 * resin / 1000, rel=1e-4)
     total = sum(energy[p] for p in ("P1", "P2", "P3", "P4", "P5"))
     assert total / resin * 1000 == pytest.approx(139.0, abs=0.05)
-    # the chiller's electricity behind product:CHW: 0.21580 kWh per kWh of cold (utility-chiller)
-    chiller = (energy["Q2"] + energy["Q6"]) * 0.21580 / resin * 1000
-    assert chiller == pytest.approx(98, abs=1)
-    assert "COP 5.46" in _text("DESIGN.md") and "about 98 kWh" in _text("README.md")
+    # the chiller's electricity behind product:CHW on the Atlas link (prefer_atlas, the default):
+    # utility-chiller per kWh of cold, plus its condenser heat at utility-cooling-tower
+    def _per_unit(process: str, key: str, ref: str) -> float:
+        with (KIT / "processes" / process / "lca" / "inventory.csv").open(encoding="utf-8") as fh:
+            rows = {r["key"]: float(r["quantity"]) for r in csv.DictReader(fh)}
+        return rows[key] / rows[ref]
+
+    tower = _per_unit("utility-cooling-tower", "feed:POWER", "product:heat-rejected")
+    factor = (_per_unit("utility-chiller", "feed:electricity", "product:cold")
+              + _per_unit("utility-chiller", "product:heat-rejected", "product:cold") * tower)
+    assert factor == pytest.approx(0.227, abs=5e-4)
+    chiller = (energy["Q2"] + energy["Q6"]) * factor / resin * 1000
+    assert chiller == pytest.approx(103, abs=1)
+    cooling = (energy["Q4"] + energy["Q5"]) * tower / resin * 1000
+    assert 139.0 + chiller + cooling == pytest.approx(244, abs=1)
+    assert "COP of 5.46" in _text("DESIGN.md") and "about 103 kWh" in _text("README.md")
 
 
 def test_every_inventory_flow_has_a_background_or_a_gap() -> None:

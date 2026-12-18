@@ -8,7 +8,10 @@ on the air and sizes the fans from it:
 - the air heater: Q3 = m_air * cp_in * (T_in - T_amb), dry ambient air heated on LP steam;
 - the bed: the exhaust leaves at the bed temperature (a well-mixed fluid bed, ASSUMED), so the
   heat that does not reach the cake is the exhaust's sensible heat above ambient,
-  (1 - eff) * Q3 = m_air * cp_out * (T_out - T_amb), which fixes m_air; then T_in;
+  (1 - eff) * Q3 = m_air * cp_out * (T_out - T_amb), which fixes m_air; then T_in. The supply
+  fan's heat (about 270 kW of shaft power into the air ahead of the heater, about 3.5 % of Q3
+  and 8 % of the exhaust loss) is not counted (ASSUMED, within the uncertainty of the 55 %
+  efficiency, D-013);
 - the humidity: the evaporated water over the dry air, its partial pressure and the exhaust's
   relative humidity at the bed temperature (a check that the air can carry the water);
 - the fans: a supply fan at ambient and an exhaust fan after the cyclones, P = V * dp / eta,
