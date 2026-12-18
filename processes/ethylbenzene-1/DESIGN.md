@@ -140,7 +140,8 @@ inside the BREF's 1.1 to 1.7 bar for the EB column, also condensing above 420 K;
 vacuum so that its bottoms stay below 300 C (5.2.2.1.4: about 494 K here). All three reboilers
 take HP steam (526 K saturation).
 Assumptions: ASSUMED values; stage counts are DWSIM's shortcut estimates where usable (D-014);
-the reflux and distillate pumps are implicit (not PFD steps, their power is a cut-off, D-013).
+the reflux and distillate pumps are implicit (not PFD steps, their power was a cut-off, D-013;
+counted as electricity consumables since D-019).
 The BREF's benzene drag (lights) column is not needed with pure feeds.
 
 ### D-009 By-product and heat dispositions (2026-11-03)
@@ -197,7 +198,7 @@ or exergy allocation is not used. Omissions declared: fugitive leaks (the BREF's
 10 g benzene and 50 g VOC per t are quoted, not counted), storage, no process effluent (drying
 column outside the boundary; the BREF's 0.117 to 0.144 m3/t is quoted), no combustion, catalyst
 regeneration; cut-offs: implicit column pumps (about 0.8 kWh/t) and the vacuum system (about
-0.4 kWh/t), and the zeolite (7.5 g/t, the BREF midpoint, with no background yet).
+0.4 kWh/t) (both counted as electricity consumables since D-019), and the zeolite (7.5 g/t, the BREF midpoint, with no background yet).
 Results: see the LCI summary below. `cheme assess lca --balance`: mass, C and H closed; the
 energy closure reads 123.6 % because the reaction heat (and the feeds' and products' heating
 values) are not in its basis: the exported steam exceeds the steam bought by the alkylation heat.
@@ -278,7 +279,7 @@ the flowsheet-derived LCI; each is a KPI in `benchmarks/styrenics.yaml`, with an
 | electricity | 6.4 kWh/t (6.0); 7.8 with the consumables of D-019 | 25 to 32 (5.3.5) | far below, a lower bound | only the three feed pumps are steps; the reflux, distillate and flux oil pumps (1.0 kWh/t) and the C-203 vacuum pump (0.4 kWh/t) are consumables since D-019 (cut-offs before); cooling-water and drying-column duties and feed compression are outside the model (ethylene arrives at pressure, D-003) |
 | steam used | 521 kWh/t (492 at the script's own C-202 reflux, 519 at DWSIM's) | 100 to 2600 (5.3.5) | inside, low third | three columns at 1.3 x minimum reflux, the hot alkylator effluent preheats the C-201 feed |
 | heat recovered (steam raised) | 742 kWh/t (717; 744 at DWSIM's C-202 reflux) | 700 to 2600 (5.3.5) | inside, low end | reaction heat 174 kWh/t, C-201 condenser 388 kWh/t, C-202 condenser 180 kWh/t, all at 200 kPa(a) |
-| electricity + steam | 527 kWh/t | total 760 to 2600 (5.3.5) | below | follows from the two rows above; how the BREF nets recovery in its total is not stated |
+| electricity + steam | 527 kWh/t; 528 with the consumables of D-019 | total 760 to 2600 (5.3.5) | below | follows from the two rows above; how the BREF nets recovery in its total is not stated |
 | zeolite spent | 7.5 g/t (cut-off) | 3 to 12 (5.3.4.2) | midpoint by choice | not a design result |
 | wastewater | none in the model | 0.117 to 0.144 m3/t (5.3.3.1) | excluded | drying column outside the boundary (D-013) |
 
@@ -318,8 +319,8 @@ electricity as a lower bound and the exported steam as an upper bound of any cre
   S19 (120.7 t/h, to M-101) and S21 (50.0 t/h, the product to storage); the flux oil S25 out of
   the vacuum (0.2 t/h). C-203's distillate is P-103's (a PFD step) and the bottoms of C-201 and
   C-202 flow on their own pressure. 300.7 t/h at thermo 0.6.1's liquid densities at each
-  stream's temperature (734 to 759 kg/m3), over 300 kPa (ASSUMED: the middle of D-008's 200 to
-  400 kPa, static head to the column top plus control valve), efficiency 0.65 (D-010): 51.7 kW,
+  stream's temperature (734 to 759 kg/m3), over 300 kPa (ASSUMED: static head to the column top plus control
+  valve, the middle of the 200 to 400 kPa order of magnitude the former cut-off assumed), efficiency 0.65 (D-010): 51.7 kW,
   413 300 kWh/a, 1.03 kWh/t.
 - **C-203 vacuum pump, ASSUMED**: 20 kW as before (0.40 kWh/t). Its load is the air leaking into
   a 20 kPa(a) column, which needs the column's volume (not sized); the feeds carry no

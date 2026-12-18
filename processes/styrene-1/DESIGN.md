@@ -323,7 +323,7 @@ dataset carries them:
   efficiency 0.65 (D-010) with the stream's liquid density, 82.4 kW in all; plus the
   combustion air fan (air S37 from 101.3 to 105 kPa(a), efficiency 0.75), 49.3 kW.
   1 053 600 kWh/a, 3.5 kWh/t styrene.
-- `vacuum-systems-power`, 500 kW ASSUMED as before (C-301 to C-304 run at 10 to 45 kPa(a); the
+- `vacuum-systems-power`, 500 kW ASSUMED as before (C-301 to C-304 run at 8 to 65 kPa(a), top/bottom per D-008: C-302 and C-303 at 8 to 25 kPa(a), the B/T columns C-301 and C-304 at 45 to 65; the
   load of the vacuum pumps follows from leakage and non-condensables, which the flowsheet does
   not give). 4 000 000 kWh/a, 13.3 kWh/t.
 Result: electricity 29.1 kWh/t in feed:POWER (Q1 to Q3) plus 3.5 plus 13.3 = 46 kWh/t styrene

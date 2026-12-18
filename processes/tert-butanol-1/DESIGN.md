@@ -310,8 +310,8 @@ Issue #1904 asked whether the 3.3 kWh/t of electricity (P1 and P2, D-008) misses
 P1 and P2 already hold every pump the stream table has: the raffinate, the water, both columns'
 reflux, the crude and azeotrope recycles and the product (scripts/balance.py). The one machine
 the flowsheet cannot show is R-101's product circulation: the train is one conversion step
-(D-005), but SRC-1 circulates the first reactor's product through a cooler at 1 to 4, preferably
-2 to 3.5, times the fresh feed.
+(D-005), but SRC-1 circulates part of the first reactor's product at 1 to 4, preferably
+2 to 3.5, times the fresh feed; this design runs that loop through a cooler (D-005).
 
 Decision: R-101's circulation pump is counted as an electricity consumable of lca/lca.yaml
 (`r101-circulation-power`, kWh, mapped to the same grid electricity as feed:POWER in
