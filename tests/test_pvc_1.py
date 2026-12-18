@@ -178,6 +178,42 @@ def test_lci_specifics_are_the_stated_ones() -> None:
     assert "0.16 g per t" in _text("lca/lca.yaml")
 
 
+def test_dryer_air_closes_the_dryers_heat_balance(sheet, streams) -> None:
+    """#1900, D-013: the air S27 carries the 45 % of Q3 that does not reach the cake as the
+    exhaust's sensible heat from ambient to the bed; the fans P4 and the rest P5 keep the BREF's
+    40 % share and the total at 139 kWh/t; the chiller behind product:CHW is stated."""
+    energy = {s["id"]: s["state"]["design"]["duty"]["value"] for s in sheet["streams"] if s.get("kind") == "energy"}
+    dr = next(s for s in sheet["steps"] if s["id"] == "DR601")
+    eff = dr["dryer"]["energy"]["efficiency"]
+    air = streams["S27"]["flow"]["value"]
+    cp_out = (1.01135 + 1.01384) / 2  # thermo 0.6.1, air 298.15 to 338.15 K
+    assert air / 3600 * cp_out * (338.15 - 298.15) == pytest.approx((1 - eff) * energy["Q3"], rel=1e-4)
+    resin = streams["S23"]["flow"]["value"]
+    assert air / resin == pytest.approx(14.27, abs=5e-3)
+    # the exhaust is the air and the evaporated water (propagate stores six significant figures)
+    assert streams["S28"]["flow"]["value"] == pytest.approx(air + streams["S24"]["flow"]["value"], rel=1e-5)
+    assert energy["P4"] / resin * 1000 == pytest.approx(25.0, abs=0.05)  # kWh per t
+    assert energy["P4"] + energy["P5"] == pytest.approx(0.40 * 139 * resin / 1000, rel=1e-4)
+    total = sum(energy[p] for p in ("P1", "P2", "P3", "P4", "P5"))
+    assert total / resin * 1000 == pytest.approx(139.0, abs=0.05)
+    # the chiller's electricity behind product:CHW on the Atlas link (prefer_atlas, the default):
+    # utility-chiller per kWh of cold, plus its condenser heat at utility-cooling-tower
+    def _per_unit(process: str, key: str, ref: str) -> float:
+        with (KIT / "processes" / process / "lca" / "inventory.csv").open(encoding="utf-8") as fh:
+            rows = {r["key"]: float(r["quantity"]) for r in csv.DictReader(fh)}
+        return rows[key] / rows[ref]
+
+    tower = _per_unit("utility-cooling-tower", "feed:POWER", "product:heat-rejected")
+    factor = (_per_unit("utility-chiller", "feed:electricity", "product:cold")
+              + _per_unit("utility-chiller", "product:heat-rejected", "product:cold") * tower)
+    assert factor == pytest.approx(0.227, abs=5e-4)
+    chiller = (energy["Q2"] + energy["Q6"]) * factor / resin * 1000
+    assert chiller == pytest.approx(103, abs=1)
+    cooling = (energy["Q4"] + energy["Q5"]) * tower / resin * 1000
+    assert 139.0 + chiller + cooling == pytest.approx(244, abs=1)
+    assert "COP of 5.46" in _text("DESIGN.md") and "about 103 kWh" in _text("README.md")
+
+
 def test_every_inventory_flow_has_a_background_or_a_gap() -> None:
     lca = _load("lca/lca.yaml")
     keys = {f["key"] for f in lca["flows"]}

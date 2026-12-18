@@ -29,50 +29,54 @@ Rewrite them with `cheme assess lca --inventory --write`; check with `cheme asse
 
 ## Inventory per functional unit (1 kg hydrogen product, S17, 99.9 mol% H2, 2.85 MPa)
 
-From `inventory.csv` (generated); provenance: all flows `assumed` (scripts/h2_balance.py and
-the design basis, D-006) except what cheme calculates from them.
-The numbers below are from the concept balance (before the DWSIM run of DESIGN.md D-016, which
-lowers the product by 0.35 % and raises the per-kg flows by about as much); `inventory.csv` and
-`results.md` are current.
+From `inventory.csv` (generated): its `plant` column (per hour) divided by the simulated
+product flow S17, 9 077.69 kg/h (DESIGN.md D-016, D-019). Its `quantity` column multiplies
+the inputs and outputs by hydrogen's exergy share (90.1 %, D-013), so they are about 10 % lower;
+the two co-product rows (product:H2, the reference flow, and product:STEAMX) are not scaled.
+Provenance: all flows `assumed` (scripts/h2_balance.py and the design basis, D-006) or simulated
+(DWSIM, D-016) except what cheme calculates from them. (The concept balance before D-016 used
+9 109.9 kg/h and the script's stream values: most per-kg flows were 0.3-0.5 % lower, but heat
+to cooling water was 3.6 % lower and flue-gas O2 3.9 % higher, because the DWSIM run also
+changed the streams; D-019 lists before and after.)
 
 | exchange | stream | per kg H2 | background to connect (now a gap) |
 |---|---|---|---|
-| in: natural gas feedstock | S1 | 3.217 kg | market for natural gas, high pressure, site country (incl. upstream methane leakage) |
-| in: natural gas trim fuel | S20 | 0.617 kg | the same natural gas supply (supply only: its combustion is in the stack gas) |
-| in: demineralised water | S27 | 15.66 kg | deionised water at the user (treatment chemicals, energy, raw water withdrawn) |
-| in: combustion air | S22 | 30.89 kg | free (ambient air) |
+| in: natural gas feedstock | S1 | 3.228 kg | market for natural gas, high pressure, site country (incl. upstream methane leakage) |
+| in: natural gas trim fuel | S20 | 0.619 kg | the same natural gas supply (supply only: its combustion is in the stack gas) |
+| in: demineralised water | S27 | 15.71 kg | deionised water at the user (treatment chemicals, energy, raw water withdrawn) |
+| in: combustion air | S22 | 31.00 kg | free (ambient air) |
 | in: electricity | Q1, Q10-Q12 | 0.164 kWh | market for electricity, medium voltage, site country |
 | out: hydrogen (reference flow) | S17 | 1 kg | - |
-| out: export steam, 4.3 MPa / 673 K (co-product) | S33 | 10.55 kg | co-product, exergy allocation (1256.6 kJ/kg against 121 243.5 kJ/kg for H2, `scripts/allocation_exergy.py`); system expansion kept for a substitution variant |
-| out: boiler blowdown (waste water) | S34 | 0.210 kg | treatment of waste water |
-| out: CO2 (and traces of H2, CO), fossil, to air from the deaerator vent (since D-016) | S35 | 0.028 kg (simulated basis, unallocated; inventory.csv has 0.0253 exergy-allocated) | elementary (characterised by CAS) |
-| out: heat to cooling water | Q9 | 3.30 kWh | cooling water supply / heat rejection in a cooling tower |
-| out: CO2, fossil, to air | S26 | 10.10 kg | elementary (characterised by CAS) |
-| out: H2O vapour to air | S26 | 4.06 kg | elementary (no climate factor) |
-| out: N2, O2, Ar to air | S26 | 23.42 / 0.650 / 0.396 kg | free (atmospheric, returned) |
+| out: export steam, 4.3 MPa / 673 K (co-product) | S33 | 10.585 kg | co-product, exergy allocation (1256.6 kJ/kg against 121 243.5 kJ/kg for H2, `scripts/allocation_exergy.py`); system expansion kept for a substitution variant |
+| out: boiler blowdown (waste water) | S34 | 0.211 kg | treatment of waste water |
+| out: CO2 (and traces of H2, CO), fossil, to air from the deaerator vent (since D-016) | S35 | 0.028 kg (inventory.csv has 0.0253 exergy-allocated) | elementary (characterised by CAS) |
+| out: heat to cooling water | Q9 | 3.42 kWh | cooling water supply / heat rejection in a cooling tower |
+| out: CO2, fossil, to air | S26 | 10.107 kg | elementary (characterised by CAS) |
+| out: H2O vapour to air | S26 | 4.09 kg | elementary (no climate factor) |
+| out: N2, O2, Ar to air | S26 | 23.50 / 0.625 / 0.398 kg | free (atmospheric, returned) |
 
-**CO2 by origin (process and combustion kept apart; concept balance, before D-016).** In the
-concept balance all carbon leaves as CO2 through the reformer stack (complete combustion,
-D-009); since D-016 a small part (0.028 kg per kg H2, unallocated) leaves dissolved in the
-process condensate through the deaerator vent S35. Split by the carbon of the two natural gas
-terminals (2.635 kg CO2 per kg of this gas, from its composition, D-004):
+**CO2 by origin (process and combustion kept apart).** All carbon leaves as CO2 (complete
+combustion, D-009): 10.107 kg per kg H2 through the reformer stack S26 and, since D-016,
+0.028 kg dissolved in the process condensate through the deaerator vent S35; together the
+inventory's `emission:CO2`, 10.135 kg. Split by the carbon of the two natural gas terminals
+(2.635 kg CO2 per kg of this gas, from its composition, D-004):
 
 | origin | from | kg CO2 per kg H2 |
 |---|---|---|
-| process (feedstock carbon: reforming and shift, released when the PSA tail gas burns) | feed:NG, 3.217 kg | 8.47 |
-| combustion (trim fuel carbon) | feed:NGF, 0.617 kg | 1.63 |
-| total at the stack | emission:CO2 | 10.10 |
+| process (feedstock carbon: reforming and shift, released when the PSA tail gas burns or the condensate is stripped) | feed:NG, 3.228 kg | 8.51 |
+| combustion (trim fuel carbon) | feed:NGF, 0.619 kg | 1.63 |
+| total, stack and vent | emission:CO2 | 10.14 |
 
 The inventory carries one CO2 exchange (stack S26 and vent S35 together); the split above
 follows from the two feed exchanges and the closed carbon balance.
 
-## Balance checks against the flowsheet (2026-10-27)
+## Balance checks against the flowsheet (2026-12-17, simulated basis of D-016)
 
-- Mass per kg H2: in 3.217 + 0.617 + 15.661 + 30.888 = 50.383 kg; out 1 + 10.548 + 38.625
-  + 0.210 = 50.383 kg. `cheme assess lca --balance`: mass, Ar, C, H, N and O closed (largest
-  residual C -0.01 %), carbon fossil in = fossil out.
+- Mass per kg H2: in 3.228 + 0.619 + 15.706 + 30.998 = 50.551 kg; out 1 + 10.585 + 38.726
+  (flue gas S26) + 0.211 + 0.028 = 50.551 kg. `cheme assess lca --balance`: mass, Ar, C, H, N
+  and O closed (largest residual C -0.05 %: fossil carbon in 25 109 kg/h, out 25 120 kg/h).
 - The inventory equals the flowsheet's boundary streams (S1, S20, S22, S27, S17, S33, S26,
-  S34, Q-streams) divided by the product flow 9 109.9 kg/h.
+  S34, S35, Q-streams) divided by the product flow 9 077.69 kg/h.
 - Energy closure is not evaluated: the natural gas has no lower heating value declared to the
   LCA (carrier `lhv`), a next-stage item.
 

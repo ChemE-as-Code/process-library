@@ -20,8 +20,11 @@
 # - the crude column C101 and the azeotropic column C301 are component splits (`recovery:`,
 #   D-006, D-007), the decanter DEC a split of the condensed top of C301 into an aqueous and an
 #   organic phase (D-007); the aqueous phase goes back to C101, the organic phase to C301 as
-#   reflux and entrainer; the cyclohexane make-up S25 holds the top of C301 at the composition
-#   of the ternary heteroazeotrope (design specification `cyh`);
+#   reflux and entrainer; the cyclohexane make-up S25 holds the top of C301 at Chumjam's
+#   calculated top product, near the ternary heteroazeotrope (design specification `entrainer`);
+# - the entrainer purge X301 bleeds 0.155 % of the organic phase (S27) to the fuel system with
+#   the light ends (M103, S28): it carries out the C6 hydrocarbons the loop would otherwise
+#   accumulate, and the make-up S25 replaces the cyclohexane it takes (D-012);
 # - three design specifications (core ADR 0070), solved with the three tears S14, S15 and S16
 #   (ADR 0060): the C3 cut for 100 kt/a of product, the make-up water, the cyclohexane make-up;
 #   `cheme process propagate --fill` writes every flow and composition but the feeds';
@@ -65,10 +68,10 @@ specs:
     provenance: assumed
     source: "D-005: 10 kg of water per kg of C3 cut at the reactor inlet, the ratio of US 4 760 203 Examples 1 and 6 (8000 g/h of water on 800 g/h of cut); 25.4 mol of water per mol of propylene, inside the patent's preferred 10 to 30"
   - id: entrainer
-    vary: {stream: S25, initial: 5}
+    vary: {stream: S25, initial: 80}
     target: {stream: S22, component: CYH, quantity: fraction, basis: mass, value: 0.8416}
     provenance: assumed
-    source: "D-007: 84.16 wt% cyclohexane in the top of the azeotropic column, the calculated top product of Chumjam (2001) (12.13 % isopropanol, 3.71 % water); the make-up only replaces the losses, so this fixes the circulation of the entrainer"
+    source: "D-007, D-012: 84.16 wt% cyclohexane in the top of the azeotropic column, the calculated top product of Chumjam (2001) (12.13 % isopropanol, 3.71 % water); the make-up replaces the cyclohexane of the entrainer purge (S27) and the traces in the product, so this fixes the circulation of the entrainer"
 
 feeds:
   - {id: PRC, title: "Propylene of the C3 cut converted in the reactors", category: raw_material, ports: [{id: out, direction: out}]}
@@ -108,7 +111,7 @@ feeds:
 products:
   - {id: IPAP, title: "Isopropanol (99.9 wt%) to storage", category: product, ports: [{id: in, direction: in}]}
   - {id: RGAS, title: "Residual gas (propane, propylene, ether) to the fuel gas system", category: product, ports: [{id: in, direction: in}]}
-  - {id: LTE, title: "Light ends (diisopropyl ether with isopropanol and water) to the fuel system", category: product, ports: [{id: in, direction: in}]}
+  - {id: LTE, title: "Light ends (diisopropyl ether with isopropanol and water) and the entrainer purge to the fuel system", category: product, ports: [{id: in, direction: in}]}
   - id: CW
     title: Cooling water return
     category: utility
@@ -143,6 +146,7 @@ blocks:
     ports:
       - {id: crude, direction: in}
       - {id: aq, direction: in}
+      - {id: epg, direction: in}
       - {id: az, direction: out}
       - {id: lt, direction: out}
       - {id: rw, direction: out}
@@ -157,6 +161,7 @@ blocks:
       - {id: cyh, direction: in}
       - {id: prod, direction: out}
       - {id: aq, direction: out}
+      - {id: epg, direction: out}
       - {id: lps, direction: in, kind: energy}
       - {id: pw, direction: in, kind: energy}
       - {id: cw1, direction: out, kind: energy}
@@ -265,11 +270,19 @@ steps:
     ports:
       - {id: in, direction: in}
       - {id: top, direction: out, delegates: az}
-      - {id: lt, direction: out, delegates: lt}
+      - {id: lt, direction: out}
       - {id: bot, direction: out, delegates: rw}
       - {id: stm, direction: in, kind: energy, delegates: lps}
       - {id: pw, direction: in, kind: energy, delegates: pw}
       - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: M103
+    block: CRU
+    title: Light ends and the entrainer purge to the fuel system
+    class: Mixing
+    ports:
+      - {id: lt, direction: in}
+      - {id: epg, direction: in, delegates: epg}
+      - {id: out, direction: out, delegates: lt}
   # ---------------------------------------------------------------- dehydration (D-007)
   - id: M301
     block: DRY
@@ -288,7 +301,7 @@ steps:
       outlets:
         top: {H2O: 0.998, IPA: 0.36, CYH: 0.999999}
       provenance: assumed
-      source: "D-007: ASSUMED split. 99.95 % of the water and (practically) all the cyclohexane overhead, which leaves 0.04 wt% water and below 1 wppm cyclohexane in the product (US 4 161 429: product below about 500 wppm water and about 1 wppm cyclohexane); the isopropanol share overhead puts the top at the composition of Chumjam's calculated top product, 12.13 wt% isopropanol"
+      source: "D-007: ASSUMED split. 99.95 % of the water and (practically) all the cyclohexane overhead, which leaves 0.04 wt% water and about 4 wppm cyclohexane in the product (ASSUMED loss share; above US 4 161 429's product of below about 500 wppm water and about 1 wppm cyclohexane); the isopropanol share overhead puts the top at the composition of Chumjam's calculated top product, 12.13 wt% isopropanol"
     links: [{target: equipment, ref: C-301}]
     ports:
       - {id: in, direction: in}
@@ -311,6 +324,21 @@ steps:
       - {id: in, direction: in}
       - {id: top, direction: out, delegates: aq}
       - {id: bot, direction: out}
+  # D-012: the purge carries out the C6 by-product of the reactors. ASSUMED rate 0.05 % of the
+  # converted propylene, half of US 4 760 203's bound (isohexenes plus n-propanol below 0.1 mol%
+  # in Example 6); ASSUMED worst case: all of it reaches the entrainer loop (the model sends the
+  # ether to the residual gas and the light ends instead); ASSUMED limit of 5 wt% C6 hydrocarbons
+  # in the circulating organic phase: 0.0005 x 8832 kg/h / 0.05 = 88 kg/h of the 57 t/h organic
+  # phase, a split of 0.00155 (about 0.0031 at the patent's full 0.1 %)
+  - id: X301
+    block: DRY
+    title: Entrainer purge (a bleed of the organic phase to the fuel system)
+    class: SplittingMaterial
+    split: {purge: 0.00155}
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out, delegates: epg}
+      - {id: out, direction: out}
   - id: E301
     block: DRY
     title: Product cooler (cooling water)
@@ -333,7 +361,7 @@ streams:
         pressure: {value: 1500, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {C3H6: 1.0}, provenance: assumed, source: "D-003"}
-        flow: {value: 8825.8, provenance: calculated, source: 'cheme process propagate: spec rate (S24 t/a 100000)', fingerprint: 908488e3e27d1ab5}
+        flow: {value: 8831.8, provenance: calculated, source: 'cheme process propagate: spec rate (S24 t/a 100000)', fingerprint: d7b0a8b6dfde202c}
   - id: S2
     title: Propylene of the C3 cut that passes the reactors
     from: PRU.out
@@ -345,7 +373,7 @@ streams:
         pressure: {value: 1500, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {C3H6: 1.0}, provenance: assumed, source: "D-003"}
-        flow: {value: 254.241, provenance: calculated, source: 'cheme process propagate: spec rate (0.0288066 x S1)', fingerprint: 908488e3e27d1ab5}
+        flow: {value: 254.414, provenance: calculated, source: 'cheme process propagate: spec rate (0.0288066 x S1)', fingerprint: d7b0a8b6dfde202c}
   - id: S3
     title: Propane of the C3 cut
     from: PRA.out
@@ -357,7 +385,7 @@ streams:
         pressure: {value: 1500, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {C3H8: 1.0}, provenance: assumed, source: "D-003"}
-        flow: {value: 827.472, provenance: calculated, source: 'cheme process propagate: spec rate (0.093756 x S1)', fingerprint: 908488e3e27d1ab5}
+        flow: {value: 828.034, provenance: calculated, source: 'cheme process propagate: spec rate (0.093756 x S1)', fingerprint: d7b0a8b6dfde202c}
   - id: S4
     title: C3 cut to the reactor train (92 mol% propylene)
     from: M100.out
@@ -368,8 +396,8 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "D-003"}
         pressure: {value: 10200, provenance: assumed, source: "D-003: pumped to the reactors (P1)"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
-        flow: {value: 9907.51, provenance: calculated, source: 'cheme process propagate: mixer M100 from S1 S2 S3', fingerprint: b937cda6a2eca7ee}
-        composition: {basis: mole_fraction, values: {C3H6: 0.919993, C3H8: 0.0800068, H2O: 0.0, IPA: 0.0, DIPE: 0.0, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M100 from S1 S2 S3', fingerprint: 3c931e9c28ac58ee}
+        flow: {value: 9914.25, provenance: calculated, source: 'cheme process propagate: mixer M100 from S1 S2 S3', fingerprint: c2f8414d8016d5ec}
+        composition: {basis: mole_fraction, values: {C3H6: 0.919993, C3H8: 0.0800068, H2O: 0.0, IPA: 0.0, DIPE: 0.0, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M100 from S1 S2 S3', fingerprint: 72a09c8cbbbe4366}
   - id: S5
     title: Demineralised make-up water
     from: DMW.out
@@ -381,7 +409,7 @@ streams:
         pressure: {value: 200, provenance: assumed, source: "D-005"}
         phase: {value: liquid, provenance: assumed, source: "D-005"}
         composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-005: demineralised water"}
-        flow: {value: 3829.46, provenance: calculated, source: 'cheme process propagate: spec water (S6 H2O per S4 (mass) 10)', fingerprint: 908488e3e27d1ab5}
+        flow: {value: 3832.87, provenance: calculated, source: 'cheme process propagate: spec water (S6 H2O per S4 (mass) 10)', fingerprint: d7b0a8b6dfde202c}
   - id: S16
     title: Water recycle (crude column bottoms)
     from: C101.bot
@@ -392,8 +420,8 @@ streams:
         temperature: {value: 388.28, provenance: assumed, source: "scripts/balance.py: bubble point at C-101's bottom (D-006)"}
         pressure: {value: 170, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 95255.5, provenance: calculated, source: 'cheme process propagate: recycle C101 from S11 (tear, broyden)', fingerprint: ff718134e4a18111}
-        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.999969, IPA: 3.10019e-05, DIPE: 0.0, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C101 from S11 (tear, broyden)', fingerprint: ff718134e4a18111}
+        flow: {value: 95319.4, provenance: calculated, source: 'cheme process propagate: recycle C101 from S11 (tear, broyden)', fingerprint: b1b8af9e35a25cb7}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.999969, IPA: 3.09998e-05, DIPE: 0.0, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C101 from S11 (tear, broyden)', fingerprint: b1b8af9e35a25cb7}
   - id: S17
     title: Water to the reactors (cold side of E-101)
     from: M110.out
@@ -404,8 +432,8 @@ streams:
         temperature: {value: 384.82, provenance: assumed, source: "scripts/balance.py: S5 and S16 mixed adiabatically, pumped (D-005, D-008)"}
         pressure: {value: 10300, provenance: assumed, source: "D-005: pumped (P1)"}
         phase: {value: liquid, provenance: assumed, source: "D-005"}
-        flow: {value: 99085.0, provenance: calculated, source: 'cheme process propagate: mixer M110 from S5 S16', fingerprint: 501c48312218252e}
-        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.99997, IPA: 2.98036e-05, DIPE: 0.0, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M110 from S5 S16', fingerprint: 0e028c0311652f9d}
+        flow: {value: 99152.3, provenance: calculated, source: 'cheme process propagate: mixer M110 from S5 S16', fingerprint: dec67697ec5fef77}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.99997, IPA: 2.98014e-05, DIPE: 0.0, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M110 from S5 S16', fingerprint: c6c9373990e8f898}
   - id: S18
     title: Water after the feed / effluent exchanger
     from: E101C.out
@@ -416,8 +444,8 @@ streams:
         temperature: {value: 403.15, provenance: assumed, source: "scripts/balance.py: water heated by the crude to 20 K below its inlet (D-008)"}
         pressure: {value: 10250, provenance: assumed, source: "D-005"}
         phase: {value: liquid, provenance: assumed, source: "D-005"}
-        flow: {value: 99085.0, provenance: calculated, source: 'cheme process propagate: pass-through E101C from S17', fingerprint: cb35fc1fabe2771f}
-        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.99997, IPA: 2.98036e-05, DIPE: 0.0, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101C from S17', fingerprint: cb35fc1fabe2771f}
+        flow: {value: 99152.3, provenance: calculated, source: 'cheme process propagate: pass-through E101C from S17', fingerprint: fe39339d455ff7cf}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.99997, IPA: 2.98014e-05, DIPE: 0.0, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101C from S17', fingerprint: fe39339d455ff7cf}
   - id: S19
     title: Hot water to the reactor train
     from: E102.out
@@ -428,8 +456,8 @@ streams:
         temperature: {value: 407.95, provenance: assumed, source: "scripts/balance.py: the water temperature at which S4 and S19 mix to S6 (D-008)"}
         pressure: {value: 10200, provenance: assumed, source: "D-005"}
         phase: {value: liquid, provenance: assumed, source: "D-005"}
-        flow: {value: 99085.0, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S18', fingerprint: 728a63772f743ac6}
-        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.99997, IPA: 2.98036e-05, DIPE: 0.0, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S18', fingerprint: 728a63772f743ac6}
+        flow: {value: 99152.3, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S18', fingerprint: 8c337d468858f8d5}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.99997, IPA: 2.98014e-05, DIPE: 0.0, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S18', fingerprint: 8c337d468858f8d5}
   - id: S6
     title: Total feed of the reactor train (C3 cut and water; distributed over the beds)
     from: M101.out
@@ -440,8 +468,8 @@ streams:
         temperature: {value: 400.7, provenance: assumed, source: "D-005: ASSUMED reactor inlet, so that the adiabatic temperature rise brings the train to the 423 K of S7 (US 4 760 203 gives the overall 150 and 158 degC only)"}
         pressure: {value: 10200, provenance: assumed, source: "D-005: 100 bar, US 4 760 203 Examples"}
         phase: {value: two-phase, provenance: assumed, source: "D-005: dense propylene and water"}
-        flow: {value: 108993.0, provenance: calculated, source: 'cheme process propagate: mixer M101 from S4 S19', fingerprint: 6a18ef9809d82792}
-        composition: {basis: mole_fraction, values: {C3H6: 0.0376289, C3H8: 0.00327238, H2O: 0.95907, IPA: 2.85846e-05, DIPE: 0.0, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S4 S19', fingerprint: d4a4c9620f38b46e}
+        flow: {value: 109067.0, provenance: calculated, source: 'cheme process propagate: mixer M101 from S4 S19', fingerprint: e30ca32318e8de15}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0376289, C3H8: 0.00327238, H2O: 0.95907, IPA: 2.85825e-05, DIPE: 0.0, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S4 S19', fingerprint: bc348f3efc1d3aab}
   - id: S7
     title: Reactor train effluent (liquid and gas from R-104 and R-101)
     from: R101.out
@@ -452,8 +480,8 @@ streams:
         temperature: {value: 423.15, provenance: assumed, source: "D-005: 150 degC, US 4 760 203 Examples 1 to 3, 6, 7"}
         pressure: {value: 10000, provenance: assumed, source: "D-005: 100 bar"}
         phase: {value: two-phase, provenance: assumed, source: "D-005"}
-        flow: {value: 108993.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 415ed8ca6ab89f90}
-        composition: {basis: mole_fraction, values: {C3H6: 0.00109353, C3H8: 0.00339661, H2O: 0.95763, IPA: 0.0377658, DIPE: 0.000113892, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: eba2a456816d5253}
+        flow: {value: 109067.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: d31c45acc6855859}
+        composition: {basis: mole_fraction, values: {C3H6: 0.00109353, C3H8: 0.00339661, H2O: 0.95763, IPA: 0.0377658, DIPE: 0.000113892, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 63b59cfb7d21fd8b}
   - id: S8
     title: Residual gas to the fuel gas system
     from: V101.top
@@ -464,8 +492,8 @@ streams:
         temperature: {value: 423.15, provenance: assumed, source: "D-005"}
         pressure: {value: 10000, provenance: assumed, source: "D-005"}
         phase: {value: vapor, provenance: assumed, source: "D-005"}
-        flow: {value: 1192.68, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: b0269996eb3d536e}
-        composition: {basis: mole_fraction, values: {C3H6: 0.214557, C3H8: 0.666434, H2O: 0.0939462, IPA: 0.00740986, DIPE: 0.0176535, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: b0269996eb3d536e}
+        flow: {value: 1193.49, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: c6fdef7e4ec9de0b}
+        composition: {basis: mole_fraction, values: {C3H6: 0.214557, C3H8: 0.666434, H2O: 0.0939462, IPA: 0.00740986, DIPE: 0.0176535, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: c6fdef7e4ec9de0b}
   - id: S9
     title: Aqueous crude (hot side of E-101)
     from: V101.bot
@@ -476,8 +504,8 @@ streams:
         temperature: {value: 423.15, provenance: assumed, source: "D-005"}
         pressure: {value: 10000, provenance: assumed, source: "D-005"}
         phase: {value: liquid, provenance: assumed, source: "D-005"}
-        flow: {value: 107800.0, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: b0269996eb3d536e}
-        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.962055, IPA: 0.0379213, DIPE: 2.40398e-05, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: b0269996eb3d536e}
+        flow: {value: 107874.0, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: c6fdef7e4ec9de0b}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.962055, IPA: 0.0379213, DIPE: 2.40398e-05, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V101 from S7', fingerprint: c6fdef7e4ec9de0b}
   - id: S10
     title: Cooled crude, let down to the crude column
     from: E101H.out
@@ -488,8 +516,8 @@ streams:
         temperature: {value: 406.34, provenance: assumed, source: "scripts/balance.py: S9 after E-101's duty (D-008)"}
         pressure: {value: 200, provenance: assumed, source: "D-006: let down"}
         phase: {value: two-phase, provenance: assumed, source: "D-006: a few percent flash"}
-        flow: {value: 107800.0, provenance: calculated, source: 'cheme process propagate: pass-through E101H from S9', fingerprint: 7f63b0512ad9891c}
-        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.962055, IPA: 0.0379213, DIPE: 2.40398e-05, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101H from S9', fingerprint: 7f63b0512ad9891c}
+        flow: {value: 107874.0, provenance: calculated, source: 'cheme process propagate: pass-through E101H from S9', fingerprint: 85a996471ee503e9}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.962055, IPA: 0.0379213, DIPE: 2.40398e-05, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101H from S9', fingerprint: 85a996471ee503e9}
   - id: S11
     title: Feed of the crude column
     from: M102.out
@@ -500,8 +528,8 @@ streams:
         temperature: {value: 403.49, provenance: assumed, source: "scripts/balance.py: S10 and S15 mixed adiabatically (D-006)"}
         pressure: {value: 190, provenance: assumed, source: "D-006"}
         phase: {value: two-phase, provenance: assumed, source: "D-006"}
-        flow: {value: 111588.0, provenance: calculated, source: 'cheme process propagate: mixer M102 from S10 S15', fingerprint: 1f50d64b56139f50}
-        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.958134, IPA: 0.0415189, DIPE: 2.34284e-05, CYH: 0.00032366}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S10 S15', fingerprint: 70df57896d9cc9b4}
+        flow: {value: 111662.0, provenance: calculated, source: 'cheme process propagate: mixer M102 from S10 S15', fingerprint: 8838e07ac8b4edd6}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.958137, IPA: 0.0415162, DIPE: 2.34286e-05, CYH: 0.000323465}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S10 S15', fingerprint: 256325f0fa4ded20}
   - id: S12
     title: Isopropanol/water azeotrope (C-101 distillate)
     from: C101.top
@@ -512,20 +540,32 @@ streams:
         temperature: {value: 363.21, provenance: assumed, source: "scripts/balance.py: the distillate's bubble point at C-101's 150 kPa(a) top (D-006)"}
         pressure: {value: 150, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006: total condenser"}
-        flow: {value: 16287.6, provenance: calculated, source: 'cheme process propagate: separator C101 from S11', fingerprint: e94de99b055836a9}
-        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.330385, IPA: 0.664424, DIPE: 0.0, CYH: 0.00519093}, provenance: calculated, source: 'cheme process propagate: separator C101 from S11', fingerprint: e94de99b055836a9}
+        flow: {value: 16297.5, provenance: calculated, source: 'cheme process propagate: separator C101 from S11', fingerprint: 3b6c1e536478e164}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.330401, IPA: 0.664411, DIPE: 0.0, CYH: 0.00518803}, provenance: calculated, source: 'cheme process propagate: separator C101 from S11', fingerprint: 3b6c1e536478e164}
   - id: S13
-    title: Light ends (ether with isopropanol and water) to the fuel system
+    title: Light ends of C-101 (ether with isopropanol and water)
     from: C101.lt
-    to: LTE.in
+    to: M103.lt
     template: mixture
     state:
       design:
         temperature: {value: 313.15, provenance: assumed, source: "D-006: a vent condenser's liquid, cooled to 313 K"}
         pressure: {value: 150, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 44.3436, provenance: calculated, source: 'cheme process propagate: separator C101 from S11', fingerprint: e94de99b055836a9}
-        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.527839, IPA: 0.343093, DIPE: 0.129068, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S11', fingerprint: e94de99b055836a9}
+        flow: {value: 44.372, provenance: calculated, source: 'cheme process propagate: separator C101 from S11', fingerprint: 3b6c1e536478e164}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.527851, IPA: 0.343078, DIPE: 0.129071, CYH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S11', fingerprint: 3b6c1e536478e164}
+  - id: S28
+    title: Light ends and entrainer purge to the fuel system
+    from: M103.out
+    to: LTE.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006, D-012: both liquids at 313 K"}
+        pressure: {value: 150, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 132.819, provenance: calculated, source: 'cheme process propagate: mixer M103 from S13 S27', fingerprint: 868f6c0b8ac43b01}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.272261, IPA: 0.229116, DIPE: 0.0614675, CYH: 0.437155}, provenance: calculated, source: 'cheme process propagate: mixer M103 from S13 S27', fingerprint: 3e572555b6b17f98}
   - id: S25
     title: Cyclohexane make-up
     from: CYH.out
@@ -537,10 +577,22 @@ streams:
         pressure: {value: 200, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
         composition: {basis: mole_fraction, values: {CYH: 1.0}, provenance: assumed, source: "D-007"}
-        flow: {value: 0.0512078, provenance: calculated, source: 'cheme process propagate: spec entrainer (S22 CYH mass fraction 0.8416)', fingerprint: 908488e3e27d1ab5}
+        flow: {value: 79.1913, provenance: calculated, source: 'cheme process propagate: spec entrainer (S22 CYH mass fraction 0.8416)', fingerprint: d7b0a8b6dfde202c}
   - id: S14
-    title: Organic phase (cyclohexane-rich) of the decanter to the azeotropic column
+    title: Organic phase (cyclohexane-rich) of the decanter
     from: DEC.bot
+    to: X301.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: decanter temperature, ASSUMED"}
+        pressure: {value: 200, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 57062.3, provenance: calculated, source: 'cheme process propagate: recycle DEC from S22 (tear, broyden)', fingerprint: b1b8af9e35a25cb7}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.0398695, IPA: 0.125498, DIPE: 0.0, CYH: 0.834633}, provenance: calculated, source: 'cheme process propagate: recycle DEC from S22 (tear, broyden)', fingerprint: b1b8af9e35a25cb7}
+  - id: S26
+    title: Organic phase returned to the azeotropic column (reflux and entrainer)
+    from: X301.out
     to: M301.org
     template: mixture
     state:
@@ -548,8 +600,20 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-007: decanter temperature, ASSUMED"}
         pressure: {value: 200, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 57058.2, provenance: calculated, source: 'cheme process propagate: recycle DEC from S22 (tear, broyden)', fingerprint: ff718134e4a18111}
-        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.0398612, IPA: 0.125507, DIPE: 0.0, CYH: 0.834631}, provenance: calculated, source: 'cheme process propagate: recycle DEC from S22 (tear, broyden)', fingerprint: ff718134e4a18111}
+        flow: {value: 56973.9, provenance: calculated, source: 'cheme process propagate: splitter X301 from S14 S27', fingerprint: ae240ea029aeb2ff}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.0398695, IPA: 0.125498, DIPE: 0.0, CYH: 0.834633}, provenance: calculated, source: 'cheme process propagate: splitter X301 from S14', fingerprint: a321fd3badcf23a3}
+  - id: S27
+    title: Entrainer purge (organic phase) to the fuel system
+    from: X301.purge
+    to: M103.epg
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-012: decanter temperature"}
+        pressure: {value: 200, provenance: assumed, source: "D-012"}
+        phase: {value: liquid, provenance: assumed, source: "D-012"}
+        flow: {value: 88.4466, provenance: calculated, source: 'cheme process propagate: splitter X301 from S14', fingerprint: 27637a867b7a6a45}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.0398695, IPA: 0.125498, DIPE: 0.0, CYH: 0.834633}, provenance: calculated, source: 'cheme process propagate: splitter X301 from S14', fingerprint: a321fd3badcf23a3}
   - id: S21
     title: Feed of the azeotropic column
     from: M301.out
@@ -557,11 +621,11 @@ streams:
     template: mixture
     state:
       design:
-        temperature: {value: 328.95, provenance: assumed, source: "scripts/balance.py: S12, S14 and S25 mixed adiabatically (D-007)"}
+        temperature: {value: 328.95, provenance: assumed, source: "scripts/balance.py: S12, S26 and S25 mixed adiabatically (D-007, D-012)"}
         pressure: {value: 200, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 73345.9, provenance: calculated, source: 'cheme process propagate: mixer M301 from S12 S25 S14', fingerprint: aa155ae066b4a95c}
-        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.134589, IPA: 0.301227, DIPE: 0.0, CYH: 0.564184}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S12 S25 S14', fingerprint: 04f853001a856cb1}
+        flow: {value: 73350.6, provenance: calculated, source: 'cheme process propagate: mixer M301 from S12 S25 S26', fingerprint: 3b44010d0be77f24}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.134617, IPA: 0.301202, DIPE: 0.0, CYH: 0.564181}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S12 S25 S26', fingerprint: f98a2182075bb06c}
   - id: S22
     title: Top of the azeotropic column, condensed (ternary heteroazeotrope) to the decanter
     from: C301.top
@@ -572,8 +636,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-007: condensed and cooled to the decanter's 313 K"}
         pressure: {value: 150, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 60845.9, provenance: calculated, source: 'cheme process propagate: separator C301 from S21', fingerprint: dfab53d4ae672870}
-        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.166455, IPA: 0.134385, DIPE: 0.0, CYH: 0.69916}, provenance: calculated, source: 'cheme process propagate: separator C301 from S21', fingerprint: dfab53d4ae672870}
+        flow: {value: 60850.6, provenance: calculated, source: 'cheme process propagate: separator C301 from S21', fingerprint: 1a4abf169aefc70a}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.166486, IPA: 0.134372, DIPE: 0.0, CYH: 0.699142}, provenance: calculated, source: 'cheme process propagate: separator C301 from S21', fingerprint: 1a4abf169aefc70a}
   - id: S15
     title: Aqueous phase of the decanter to the crude column
     from: DEC.top
@@ -584,8 +648,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-007"}
         pressure: {value: 200, provenance: assumed, source: "D-007: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 3787.61, provenance: calculated, source: 'cheme process propagate: recycle DEC from S22 (tear, broyden)', fingerprint: ff718134e4a18111}
-        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.807906, IPA: 0.179369, DIPE: 0.0, CYH: 0.0127254}, provenance: calculated, source: 'cheme process propagate: recycle DEC from S22 (tear, broyden)', fingerprint: ff718134e4a18111}
+        flow: {value: 3788.21, provenance: calculated, source: 'cheme process propagate: recycle DEC from S22 (tear, broyden)', fingerprint: b1b8af9e35a25cb7}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.807949, IPA: 0.179328, DIPE: 0.0, CYH: 0.0127234}, provenance: calculated, source: 'cheme process propagate: recycle DEC from S22 (tear, broyden)', fingerprint: b1b8af9e35a25cb7}
   - id: S23
     title: Dry isopropanol (C-301 bottoms) to the product cooler
     from: C301.bot
@@ -596,8 +660,8 @@ streams:
         temperature: {value: 368.96, provenance: assumed, source: "scripts/balance.py: the bottoms' bubble point at 170 kPa(a) (D-007)"}
         pressure: {value: 170, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 12500.0, provenance: calculated, source: 'cheme process propagate: separator C301 from S21', fingerprint: dfab53d4ae672870}
-        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.00139431, IPA: 0.998603, DIPE: 0.0, CYH: 2.9224e-06}, provenance: calculated, source: 'cheme process propagate: separator C301 from S21', fingerprint: dfab53d4ae672870}
+        flow: {value: 12500.0, provenance: calculated, source: 'cheme process propagate: separator C301 from S21', fingerprint: 1a4abf169aefc70a}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.00139471, IPA: 0.998602, DIPE: 0.0, CYH: 2.92263e-06}, provenance: calculated, source: 'cheme process propagate: separator C301 from S21', fingerprint: 1a4abf169aefc70a}
   - id: S24
     title: Isopropanol product (99.9 wt%) to storage
     from: E301.out
@@ -608,20 +672,20 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-002: cooled to 313 K for storage, ASSUMED"}
         pressure: {value: 300, provenance: assumed, source: "D-002"}
         phase: {value: liquid, provenance: assumed, source: "D-002"}
-        flow: {value: 12500.0, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S23', fingerprint: 1c2a13dfe9b6663f}
-        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.00139431, IPA: 0.998603, DIPE: 0.0, CYH: 2.9224e-06}, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S23', fingerprint: 1c2a13dfe9b6663f}
+        flow: {value: 12500.0, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S23', fingerprint: bce798935ff1f01a}
+        composition: {basis: mole_fraction, values: {C3H6: 0.0, C3H8: 0.0, H2O: 0.00139471, IPA: 0.998602, DIPE: 0.0, CYH: 2.92263e-06}, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S23', fingerprint: bce798935ff1f01a}
   # energy streams: Q7 is core's conversion-step duty of R101 (about 24 kW of 3100 kW of reaction
   # heat: the reactor is adiabatic at the assumed inlet S6, D-005); the rest from
   # scripts/balance.py (D-008)
-  - {id: Q7, title: "Reactor train R-101 to R-104: heat of reaction not taken up by the feed", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 23.5697, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S6 S7', fingerprint: f068b8e676da5d6d}}}}
-  - {id: Q8, title: "Feed / effluent exchanger E-101: heat from the crude to the water", kind: energy, from: E101H.q, to: E101C.q, state: {design: {duty: {value: 2141.4, provenance: assumed, source: "scripts/balance.py: S17 heated to S18 (E-101's duty)"}}}}
-  - {id: Q1, title: "Water trim heater E-102 (MP steam)", kind: energy, from: MPS.e102, to: E102.stm, state: {design: {duty: {value: 563.6, provenance: assumed, source: "scripts/balance.py: S18 heated to the 407.95 K that S6 needs"}}}}
-  - {id: Q2, title: "C-101 reboiler (LP steam)", kind: energy, from: LPS.c101, to: C101.stm, state: {design: {duty: {value: 7313.4, provenance: assumed, source: "scripts/balance.py: C-101's energy balance with its condenser Q3"}}}}
-  - {id: Q3, title: "C-101 overhead condenser", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 9710.0, provenance: assumed, source: "scripts/balance.py: the distillate and light ends at 1.3 times the minimum reflux, condensed at their bubble point"}}}}
-  - {id: Q4, title: "C-301 reboiler (LP steam)", kind: energy, from: LPS.c301, to: C301.stm, state: {design: {duty: {value: 9064.2, provenance: assumed, source: "scripts/balance.py: C-301's energy balance with its condenser Q5"}}}}
-  - {id: Q5, title: "C-301 overhead condenser and decanter cooler", kind: energy, from: C301.cw, to: CW.c301, state: {design: {duty: {value: 9187.7, provenance: assumed, source: "scripts/balance.py: the top vapour condensed at its bubble point and cooled to the decanter's 313 K, no reflux beyond the organic phase"}}}}
+  - {id: Q7, title: "Reactor train R-101 to R-104: heat of reaction not taken up by the feed", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 23.5859, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S6 S7', fingerprint: c7b59420c9ffce9a}}}}
+  - {id: Q8, title: "Feed / effluent exchanger E-101: heat from the crude to the water", kind: energy, from: E101H.q, to: E101C.q, state: {design: {duty: {value: 2142.9, provenance: assumed, source: "scripts/balance.py: S17 heated to S18 (E-101's duty)"}}}}
+  - {id: Q1, title: "Water trim heater E-102 (MP steam)", kind: energy, from: MPS.e102, to: E102.stm, state: {design: {duty: {value: 564.0, provenance: assumed, source: "scripts/balance.py: S18 heated to the 407.95 K that S6 needs"}}}}
+  - {id: Q2, title: "C-101 reboiler (LP steam)", kind: energy, from: LPS.c101, to: C101.stm, state: {design: {duty: {value: 7317.9, provenance: assumed, source: "scripts/balance.py: C-101's energy balance with its condenser Q3; a lower bound near minimum reflux (D-012)"}}}}
+  - {id: Q3, title: "C-101 overhead condenser", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 9716.3, provenance: assumed, source: "scripts/balance.py: the distillate and light ends at 1.3 times the minimum reflux, condensed at their bubble point"}}}}
+  - {id: Q4, title: "C-301 reboiler (LP steam)", kind: energy, from: LPS.c301, to: C301.stm, state: {design: {duty: {value: 9065.3, provenance: assumed, source: "scripts/balance.py: C-301's energy balance with its condenser Q5; a lower bound, the top fixed at Chumjam's calculated top product with no reflux beyond the organic phase (D-012)"}}}}
+  - {id: Q5, title: "C-301 overhead condenser and decanter cooler", kind: energy, from: C301.cw, to: CW.c301, state: {design: {duty: {value: 9188.7, provenance: assumed, source: "scripts/balance.py: the top vapour condensed at its bubble point and cooled to the decanter's 313 K, no reflux beyond the organic phase"}}}}
   - {id: Q6, title: "Product cooler E-301", kind: energy, from: E301.cw, to: CW.e301, state: {design: {duty: {value: 615.0, provenance: assumed, source: "scripts/balance.py: S23 cooled to S24"}}}}
-  - {id: P1, title: "Pumps of the reactor feed: C3 cut and water to 100 bar", kind: energy, from: POWER.rxn, to: M101.pw, state: {design: {duty: {value: 522.4, provenance: assumed, source: "scripts/balance.py: V dP / efficiency, ASSUMED"}}}}
+  - {id: P1, title: "Pumps of the reactor feed: C3 cut and water to 100 bar", kind: energy, from: POWER.rxn, to: M101.pw, state: {design: {duty: {value: 522.7, provenance: assumed, source: "scripts/balance.py: V dP / efficiency, ASSUMED"}}}}
   - {id: P2, title: "Pumps of the crude column: reflux, aqueous recycle, feed to C-301", kind: energy, from: POWER.cru, to: C101.pw, state: {design: {duty: {value: 2.4, provenance: assumed, source: "scripts/balance.py: V dP / efficiency, ASSUMED"}}}}
   - {id: P3, title: "Pumps of the azeotropic column: organic recycle, product", kind: energy, from: POWER.dry, to: C301.pw, state: {design: {duty: {value: 4.1, provenance: assumed, source: "scripts/balance.py: V dP / efficiency, ASSUMED"}}}}
 layout: {bfd: {}, pfd: {}}

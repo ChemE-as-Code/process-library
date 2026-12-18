@@ -17,21 +17,6 @@ technology: adiabatic dehydrogenation of ethylbenzene over iron oxide in two rad
   condensation and decanting, vacuum fractionation with EB recycle; 300 kt/a, concept design
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
-- key: cutoff:vacuum-systems-power
-  title: Column vacuum systems power
-  amount: 500.0
-  unit: kWh
-  reason: dry vacuum pumps or ejector systems of C-301 to C-304, about 500 kW x 8000 h/a (ASSUMED order
-    of magnitude, not sized; the BREF's electricity of 50-170 kWh/t SM includes them, D-010); not in the
-    flowsheet's power feed
-  source: D-010
-- key: cutoff:small-machines-power
-  title: Combustion air fan, reflux, product and condensate pumps power
-  amount: 500.0
-  unit: kWh
-  reason: about 500 kW x 8000 h/a together (ASSUMED upper estimate, D-010); not in the flowsheet's power
-    feed
-  source: D-010
 - key: emission-excluded:fugitive-leaks
   title: equipment-leaks emissions of the plant
   direction: output
@@ -113,6 +98,10 @@ exchanges:
     source: dilution steam S3 (D-003, D-004)
     missing: 'background: steam, MP 11 bar(a), from a natural gas boiler at the site, per kg (the library''s
       utility-steam-ng-boiler or heat from steam in the chemical industry)'
+    notes: 'A material feed counted in kg, not an energy carrier: 2.19 kg of saturated 1100 kPa(a) steam
+      per kg of styrene (unallocated) is about 1650 kWh (5.9 GJ) per t as heat above 15 C water. An energy
+      reading of this dataset that takes feed:LPS (1096 kWh/t) alone sees 3.9 GJ/t of steam; with the
+      dilution steam it is 2746 kWh/t (9.9 GJ/t), inside the LVOC BREF''s 1850 to 2900 kWh/t (D-014, D-017).'
   streams:
   - S3
   source: dilution steam S3 (D-003, D-004)
@@ -178,6 +167,12 @@ exchanges:
     source: K-101, P-201, P-302 (Q1-Q3; D-010)
     missing: 'background: electricity, medium voltage, market for the site''s grid (site not chosen),
       per kWh'
+    notes: 'A lower bound of the plant''s power. With the machines that are not PFD steps (consumables
+      small-machines-power, calculated, and vacuum-systems-power, ASSUMED, D-017) the dataset counts 46
+      kWh per t of styrene (unallocated), below the LVOC BREF''s 50 to 170 kWh/t (5.3.5). Not counted:
+      instrument air, lighting, buildings, tracing and the condensate stripper; the cooling water''s pumps
+      and fans (about 31 kWh/t at the Atlas cooling-water proxy''s 0.01 kWh per kWh rejected) sit in the
+      product:CW service (D-017).'
   streams:
   - Q1
   - Q2
@@ -887,6 +882,44 @@ exchanges:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
+- key: consumable:small-machines-power
+  title: Reflux, column outlet and process condensate pumps and the combustion air fan (electricity)
+  type: input
+  amount: 131.7
+  unit: kWh
+  link:
+    source: 'D-017: calculated from the flowsheet''s flows: the reflux of C-301 (29.86 x S27), C-304 (2.91
+      x S29), C-302 (11.55 x S31) and C-303 (0.5 x S34), every liquid out of the vacuum columns not pumped
+      by P-201 or P-302 (S27, S28, S29, S30, S33, S34, S35) and the process condensate S24, 82.4 kW over
+      300 kPa (ASSUMED) at efficiency 0.65 (D-010); the combustion air S37 from 101.3 to 105 kPa(a) at
+      efficiency 0.75, 49.3 kW; 131.7 kW x 8000 h/a'
+    missing: 'background: electricity, medium voltage, market for the site''s grid (site not chosen),
+      per kWh, as feed:POWER'
+  source: 'D-017: calculated from the flowsheet''s flows: the reflux of C-301 (29.86 x S27), C-304 (2.91
+    x S29), C-302 (11.55 x S31) and C-303 (0.5 x S34), every liquid out of the vacuum columns not pumped
+    by P-201 or P-302 (S27, S28, S29, S30, S33, S34, S35) and the process condensate S24, 82.4 kW over
+    300 kPa (ASSUMED) at efficiency 0.65 (D-010); the combustion air S37 from 101.3 to 105 kPa(a) at efficiency
+    0.75, 49.3 kW; 131.7 kW x 8000 h/a'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+- key: consumable:vacuum-systems-power
+  title: Column vacuum systems of C-301 to C-304 (electricity)
+  type: input
+  amount: 500.0
+  unit: kWh
+  link:
+    source: 'D-017: dry vacuum pumps of C-301 to C-304, about 500 kW x 8000 h/a (ASSUMED order of magnitude,
+      not sized: the load is the air leaking into the columns, which needs their volumes; D-010)'
+    missing: 'background: electricity, medium voltage, market for the site''s grid (site not chosen),
+      per kWh, as feed:POWER'
+  source: 'D-017: dry vacuum pumps of C-301 to C-304, about 500 kW x 8000 h/a (ASSUMED order of magnitude,
+    not sized: the load is the air leaking into the columns, which needs their volumes; D-010)'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
 allocation:
   coproducts:
   - STYRENE
@@ -903,7 +936,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:4c706a69eca1b68d0eed74ccbc026387836ec6961300da35a5dc06c5b7914607
-    lca/lca.yaml: sha256:f70fd3ebf4e38902eafa5f682cb06a1fe84c1c3dfb449a34ab1c940616c035f4
+    lca/lca.yaml: sha256:a12e7b8fa5ff7bed5fe1d1d70964e1e1f0fd4517cefdeae61f60c1ee155abc6b
     process.yaml: sha256:5f44fac7a9aec020577f6e669f441195faea093e8f84b33867d899f035d4b31d
     process/flowsheet.yaml: sha256:89a7cbb111d2c1fb86be6ad8b73836a6cc77b7f12bb7e39c1ff3196a2e583a15
     process/materials.yaml: sha256:77ea0d40431b4d81b0e3bb0a784ce60d3e291a34c98a1a9c03770f9e1ee1e013

@@ -201,7 +201,10 @@ predicts the crystals from SRC-5, but it takes no dissolved component but the an
 N-methyl tris or formaldehyde is refused; CR-401 is therefore an imposed yield, and scripts/solubility_check.py runs
 core's table reader on the converged feed (water, tris and methanol only) and prints the crystals the table predicts
 at 288 K against the imposed 45 % (the table value is the pure-system one; the impurities' effect on the solubility is
-not counted). A drowning-out from a tris solution is inherently a low-yield-per-pass step (the solvent grows as the
+not counted). On the converged feed (549 kg/h tris, 739 kg/h water, 1128 kg/h methanol, solute-free methanol fraction
+0.60) the table gives 0.174 kg tris per kg of solvent and 224 kg/h of crystals, a yield of 0.41; the imposed 0.45 is
+ASSUMED above it (the script is a declared check script, library ADR 0069, so library CI runs it when this entry
+changes). A drowning-out from a tris solution is inherently a low-yield-per-pass step (the solvent grows as the
 antisolvent is added): the mother liquor goes to C-401 (99.5 % of the methanol to the overhead, recycled as the
 antisolvent, the rest to the hydrogenator's diluent), the aqueous bottoms (tris 28 wt%) back to the dissolver with a
 3 % purge. Rejected: recrystallisation from water by cooling from 80 C (CN100343226C: no solubility of tris in water

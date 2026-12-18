@@ -25,7 +25,7 @@ molybdate catalyst, with off-gas recycle, absorption in water to formalin and ca
 oxidation of the vent (ECS), as the case notes of the run ask. Gate-to-gate boundary: methanol,
 air and process water in; formalin, treated off-gas, exported steam and the heat to cooling water
 out; electricity in. Methanol is a boundary feed; in this library it is made by
-`processes/methanol-1` (Grade AA), which has no LCI dataset yet. Product storage, ion exchange
+`processes/methanol-1` (Grade AA), whose LCI dataset the library build links since #309 (D-013). Product storage, ion exchange
 (formic acid removal), boiler feed water preparation, the cooling tower and the tank farm are
 outside the boundary.
 Reason: the metal oxide route reaches a higher yield than the silver route (BREF s. 6.3.3,
@@ -233,10 +233,9 @@ steam on the override.
 - **NOx, fugitives, storage**: NOx is a two-plant estimate; fugitives need the P&ID take-off.
 - **Registry** (one consolidated library PR): `chemicals/chemicals.yaml` lacks `formaldehyde`
   (CAS 50-00-0) with a `formalin` grade (50 wt%, as made here), `methanol` (67-56-1),
-  `carbon-monoxide` (630-08-0) and `dimethyl-ether` (115-10-6); `lci/mappings.yaml` lacks a
-  technosphere entry for methanol (link methanol-1), formaldehyde/formalin, iron molybdate and
-  platinum oxidation catalysts, heat-transfer oil, and biosphere identities for methanol,
-  formaldehyde and dimethyl ether emissions to air.
+  `carbon-monoxide` (630-08-0) and `dimethyl-ether` (115-10-6). The Atlas links of methanol
+  (to methanol-1), the catalysts, the oil and filters and their disposal are in
+  `lca/mappings.yaml` since #309 (D-013).
 - **Allocation of the steam export**: settled by exergy (D-012); a substitution credit or
   economic allocation stays a scenario.
 
@@ -261,3 +260,25 @@ Atlas supplier of `steam` to other plants.
 Rejected: energy allocation (it weighs heat like the formalin's chemical energy and would give the
 steam 21 %); 100 % to the formalin (a burden-free export, against the system model); a
 substitution credit (the cut-off model gives none).
+
+## D-013 Product grade by mass; methanol link text brought up to date (2026-12-17)
+Context: the Port of Rotterdam comparison (issue #1897, tracker #1887) found two defects in the
+published dataset. (1) The `product:FORMALIN` state gave `purity: 0.62245, basis: mole,
+component: H2O`: cheme reads a product's purity off the largest fraction of its stream, and on a
+mole basis the formalin's largest fraction is water (HCHO 0.376, H2O 0.622 mol/mol). (2) The
+`feed:MEOH` text in `lca/lca.yaml` (and so in the generated dataset, inventory, gaps and results)
+still said "methanol-1 has no dataset yet", and the `lca/mappings.yaml` header still said "There is
+no override", although `lca/mappings.yaml` links `feed:MEOH` to methanol-1's `product:MEOH` since
+the #309 wave (2026-12-13).
+Decision: stream S14 (formalin) carries its composition as mass fractions (HCHO 0.500, CH3OH
+0.0028, H2O 0.4972), the basis of its grade (50 wt% HCHO, D-002); `scripts/formox_balance.py`
+reports S14 by mass for the balance-output check. The dataset now records `purity: 0.5, basis:
+mass, component: HCHO`. The same composition, so no inventory amount, allocation share or result
+changes (lca/results.md: 0.0474 kg fossil CO2 per kg formalin, exergy-allocated, before and
+after). The `feed:MEOH` text
+says that the library's Atlas build links methanol-1 and that this project's own assessment,
+without a Brightway background, keeps it as a gap; the mappings header lists the overrides it has.
+D-001 and the open-inputs list no longer call the methanol link missing.
+Rejected: leaving the mole basis and dropping the state's purity (core derives it from the stream,
+with no per-product override); stating the purity in the design basis only (not what the dataset
+reads).

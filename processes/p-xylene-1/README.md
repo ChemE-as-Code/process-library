@@ -37,6 +37,7 @@ not engineering advice.
 | `process/design-basis.yaml` | capacity, feeds, products, utilities, site |
 | `process/materials.yaml`, `process/reactions.yaml`, `process/flowsheet.yaml` | components, reactions, blocks and streams: the source of the block flow and process flow diagrams (BFD, PFD) in `process/*.xml` |
 | `process/simulation.yaml` | the DWSIM model: property package, unit specs, tear streams (`cheme process simulate`) |
+| `scripts/auxiliary_power.py` | the electricity the simulation does not give (bed circulation, reflux and transfer pumps, the heater's forced-draft fan), carried in `lca/lca.yaml` (DESIGN.md D-016) |
 | `equipment/equipment-list.yaml` | the equipment of the PFD with its duties |
 | `lca/` | life cycle inventory: `lca.yaml` (goal and scope), `mappings.yaml` (Atlas links), generated results and `dataset.yaml` |
 | `checks/checks.yaml` | engineering-step gates (checks that must pass before a stage is signed off) |

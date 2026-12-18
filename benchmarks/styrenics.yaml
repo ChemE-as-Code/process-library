@@ -129,23 +129,25 @@ datasets:
           diphenylethane would give about 0.265 t/t (D-005 and D-015 in
           processes/ethylbenzene-1/DESIGN.md).
       eb-total-energy:
-        expression: (feed:electricity + feed:steam) / product:ethylbenzene
+        expression: (feed:electricity + consumable:column-pumps-power + consumable:c203-vacuum-power + feed:steam) / product:ethylbenzene
         per: product:ethylbenzene
         reference: bref-lvoc-eb-total-energy
         out_of_range_reason: >-
-          About 527 kWh/t, below the range: the concept counts the pumps only (the BREF's
-          electricity is a plant total) and HP steam for three columns at 1.3 x minimum reflux,
+          About 528 kWh/t, below the range: the concept counts the pumps and the C-203 vacuum pump
+          only (the BREF's electricity is a plant total) and HP steam for three columns at 1.3 x minimum reflux,
           with no feed drying or lights column; how the BREF nets recovery in its total is not
           stated (D-015 in processes/ethylbenzene-1/DESIGN.md).
       eb-electricity:
-        expression: feed:electricity / product:ethylbenzene
+        expression: (feed:electricity + consumable:column-pumps-power + consumable:c203-vacuum-power) / product:ethylbenzene
         per: product:ethylbenzene
         reference: bref-lvoc-eb-electricity
         out_of_range_reason: >-
-          About 6.4 kWh/t: only the three feed pumps are flowsheet steps; reflux and distillate
-          pumps, the vacuum system (cut-off, about 1.2 kWh/t), cooling-water and drying-column
-          duties are outside the model, and ethylene arrives above reactor pressure (D-003, D-013,
-          D-015 in processes/ethylbenzene-1/DESIGN.md).
+          About 7.8 kWh/t, a lower bound: the three feed pumps (6.4 kWh/t), the implicit reflux,
+          distillate and flux oil pumps (1.0 kWh/t, calculated from the flows) and the C-203 vacuum
+          pump (0.4 kWh/t, ASSUMED). The drying column, instrument air, buildings and tracing are
+          outside the model, ethylene arrives above reactor pressure, and the cooling water's
+          pumps and fans (about 0.7 kWh/t) sit in the cooling-water service (D-003, D-015, D-020
+          in processes/ethylbenzene-1/DESIGN.md).
       eb-steam: {expression: feed:steam / product:ethylbenzene, per: product:ethylbenzene, reference: bref-lvoc-eb-steam}
       eb-heat-recovery: {expression: product:steam_export / product:ethylbenzene, per: product:ethylbenzene, reference: bref-lvoc-eb-heat-recovery}
   - process: styrene-1

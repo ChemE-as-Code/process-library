@@ -1,7 +1,7 @@
 # Components, in pac/components/0.1: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/materials.yaml sha256:9f630e8cd38bdba27cf6eb5d0aef616d257ad9ae95f55df8041c360467b0f573
+# cheme-derived-from: process/materials.yaml sha256:08442d1b51796e78ea70c557cab96054dd76c7f53ada3bb00b215418b9a4ee8a
 #
 # The header of process/materials.yaml:
 # Components and templates of pvc-1. Schema cheme/process/v1 (`cheme schema process-materials`).
@@ -74,3 +74,18 @@ components:
     CASRegistryNumber: 36443-68-2
     MolecularFormula: C34H50O8
     MolecularWeight: {value: 586.766, unit: kg/kmol}
+  # The dryer's air (DESIGN.md D-009, #1900): dry air as 79 mol% nitrogen and 21 mol% oxygen;
+  # identities and molar masses from the `chemicals` 1.5.2 package, liquid heat capacities as
+  # ammonium-sulfate-1 records them (not used: the air stays a gas).
+  - id: nitrogen
+    Label: Nitrogen
+    CASRegistryNumber: 7727-37-9
+    MolecularFormula: N2
+    MolecularWeight: {value: 28.013, unit: kg/kmol}
+    NormalBoilingPoint: {value: 77.35, unit: K}
+  - id: oxygen
+    Label: Oxygen
+    CASRegistryNumber: 7782-44-7
+    MolecularFormula: O2
+    MolecularWeight: {value: 31.999, unit: kg/kmol}
+    NormalBoilingPoint: {value: 90.19, unit: K}
