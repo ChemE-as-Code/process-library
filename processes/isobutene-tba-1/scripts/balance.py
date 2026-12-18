@@ -23,7 +23,8 @@ Reflux: C-401's overhead vapour per kg of product is that of US 7,235,704 B2 Exa
 4 (SRC-1); C-601's reflux 10 and C-1601's none are ASSUMED; C-901's boil-up is 1.3 times its
 minimum, from the pinches of the tert-butanol/water binary in both sections at the feed's
 flash (DESIGN.md D-007). The script also prints R101's duty on its own heat capacities as a
-cross-check of core's Q2, and the reactor effluent's bubble pressure against R-101's pressure.
+cross-check of core's Q2, the reactor effluent's bubble pressure against R-101's pressure, and
+C-1601's overhead water against the water/isobutene hetero-azeotrope bound (D-006).
 
 Run: cheme run scripts/balance.py (prints the table; writes the balance-output JSON of the
 library's ADR 0027 when BALANCE_OUTPUT names a file).
@@ -300,6 +301,21 @@ def main() -> None:
         + h_liq(n["S4"], temp["S4"]) - h_liq(n["S3"], temp["S3"])
     print(f"R101 cross-check: extents DEH {ext_deh:.2f}, DIM {ext_dim:.4f} kmol/h; heat supplied {q2_script:.1f} kW here, "
           f"{q2:.1f} kW core (Q2)")
+    # C-1601 is a stripper without reflux fed with water-saturated isobutene: its overhead vapour
+    # can hold at most the water of the water/isobutene hetero-azeotrope, y(H2O) <= Psat(H2O, T top)
+    # / P top (the top pinch), so its isobutene share overhead must be large enough to carry the
+    # water split (DESIGN.md D-006)
+    y_w8 = n["S8"]["H2O"] / sum(n["S8"].values())
+    y_az = chem("H2O").VaporPressure(t8) / (C1601_TOP_KPA * 1000.0)
+    f_w = n["S8"]["H2O"] / n["S7"]["H2O"]
+    # the smallest isobutene share overhead that carries this water at the bound, with the
+    # product's isobutene fixed: f/(1 - f) = water overhead (1 - y_az) / (y_az isobutene product)
+    r_min = n["S8"]["H2O"] * (1.0 - y_az) / (y_az * n["S9"]["IB"])
+    f_ib_min = r_min / (1.0 + r_min)
+    print(f"C-1601 check: overhead y(H2O) {y_w8:.4f} against the hetero-azeotrope bound Psat(H2O)/P {y_az:.4f} "
+          f"at {t8:.2f} K ({y_w8 / y_az:.2f} of it; {'feasible' if y_w8 < y_az else 'infeasible'}); "
+          f"isobutene overhead {n['S8']['IB'] / n['S7']['IB']:.3f} of the feed against a minimum of {f_ib_min:.3f} "
+          f"for {f_w:.3f} of the water; product water {n['S9']['H2O'] * 18.015 / mass['S9'] * 1e6:.1f} ppm(wt)")
     pb = bubble_pressure(n["S4"], T_REACTOR)
     print(f"R-101 effluent bubble pressure at {T_REACTOR} K: {pb:.0f} kPa(a) against {P_REACTOR:.0f} kPa(a) "
           f"({'liquid' if pb < P_REACTOR else 'would boil'})")

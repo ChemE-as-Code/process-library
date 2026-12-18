@@ -9,12 +9,12 @@
 #   reactor's 1950 kPa(a), so that no gas phase forms (SRC-1: 5 to 25 bar, liquid only);
 # - the reactor R-101 (fixed bed of resin at 393 K, heated so that it stays near isothermal) is a
 #   conversion step: 26.8 % of the tert-butanol entering converted per pass, as across SRC-1's
-#   Example 2 reactor, and 2.26e-4 kmol of C8 olefin (as 2,4,4-trimethyl-1-pentene) per kmol of
+#   Example 2 reactor (a prophetic example), and 2.26e-4 kmol of C8 olefin (as 2,4,4-trimethyl-1-pentene) per kmol of
 #   tert-butanol converted, the C8 of the same example (D-004);
 # - the isobutene column C401 (SRC-1's column 4), the C8 column C601 (column 6), the
 #   azeotrope column C901 (column 9), the decanter V131 and the drying column C1601 (column 16)
 #   are component splits (`recovery:`, D-005 to D-007). C901's distillate (tert-butanol with
-#   16.4 wt% water, the patent's recycle, on the water side of the azeotrope) returns to M101; its bottoms
+#   about 16.1 wt% water, close to the patent's recycle, on the water side of the azeotrope) returns to M101; its bottoms
 #   and the decanter's water phase are the wastewater; C1601's overhead (the water/isobutene
 #   azeotrope) returns to the decanter; its bottoms are the dry isobutene product;
 # - one design specification (core ADR 0070), solved with the two tears S14 and S8 (ADR 0060):
@@ -44,7 +44,9 @@ tears:
   - stream: S14
     initial: {flow: 53960, unit: kg/h, basis: mass_fraction, composition: {TBA: 0.836, H2O: 0.164}}
   - stream: S8
-    initial: {flow: 2230, unit: kg/h, basis: mass_fraction, composition: {IB: 0.9936, H2O: 0.0064}}
+    initial: {flow: 3540, unit: kg/h, basis: mass_fraction, composition: {IB: 0.9953, H2O: 0.0047}}
+# with the design specification active, core solves the spec and the tears together (Newton with
+# Broyden's update); the method below is used only when no spec is active
 convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.01, rel: 1.0e-6}}
 specs:
   - id: rate
@@ -176,7 +178,7 @@ steps:
       conversion: 0.268
       products: {IB: 0.999548, DIB: 0.000226}
       provenance: assumed
-      source: "D-004: per-pass conversion of US 7,235,704 B2 Example 2's single reactor (tert-butanol 8.314 kg/h in, 6.088 kg/h out, its Table 2), ASSUMED for this drier feed; C8 2.26e-4 kmol per kmol of tert-butanol converted from the same example's C8 in its column-6 distillate (about 99.95 % selectivity to isobutene; US 4,423,271 A: above 99.9 %)"
+      source: "D-004: per-pass conversion of US 7,235,704 B2 Example 2's single reactor (a prophetic example, not reported as carried out; tert-butanol 8.314 kg/h in, 6.088 kg/h out, its Table 2), ASSUMED for this drier feed; C8 2.26e-4 kmol per kmol of tert-butanol converted from the same example's C8 in its column-6 distillate (about 99.95 % selectivity to isobutene; US 4,423,271 A: above 99.9 %)"
     links: [{target: equipment, ref: R-101}]
     ports:
       - {id: in, direction: in}
@@ -229,9 +231,9 @@ steps:
     class: Distilling
     recovery:
       outlets:
-        top: {IB: 0.15, H2O: 0.975, TBA: 0.0, DIB: 0.0}
+        top: {IB: 0.22, H2O: 0.975, TBA: 0.0, DIB: 0.0}
       provenance: assumed
-      source: "D-006: ASSUMED split after US 7,235,704 B2 Example 2's column 16: about 15 % of its isobutene feed overhead (0.300 of 1.988 kg/h) and 97.5 % of the water, which leaves about 30 ppm(wt) water in the product (the patent prefers below 50 ppm)"
+      source: "D-006: ASSUMED split. US 7,235,704 B2 Example 2's column 16 (a prophetic example) takes about 15 % of its isobutene feed overhead (0.300 of 1.988 kg/h) with about 75 % of its water; 97.5 % of the water, which leaves about 34 ppm(wt) water in the product (the patent prefers below 50 ppm), needs at least about 17 % of the isobutene overhead, because the overhead vapour of a stripper fed with water-saturated isobutene holds at most the hetero-azeotrope's water, y(H2O) <= Psat(H2O, T top)/P top, about 2 mol% at 600 kPa(a); 22 % is taken, ASSUMED, which keeps the overhead at about three quarters of that bound (scripts/balance.py prints the check)"
     links: [{target: equipment, ref: C-1601}]
     ports:
       - {id: in, direction: in}
@@ -264,7 +266,7 @@ steps:
       outlets:
         top: {TBA: 0.999996, H2O: 0.712, IB: 1.0, DIB: 1.0}
       provenance: assumed
-      source: "D-007: ASSUMED split; about 50 ppm(wt) tert-butanol left in the bottoms water (US 7,235,704 B2 Example 2: 99.995 wt% water), 71.2 % of the water overhead, which puts the distillate at about 83.6 wt% tert-butanol and 16.4 wt% water, the composition of the recycle of US 7,235,704 B2 Example 2 (its column-9 distillate), on the water side of the tert-butanol/water azeotrope (about 88 wt% tert-butanol, US 4,423,271 A)"
+      source: "D-007: ASSUMED split; about 50 ppm(wt) tert-butanol left in the bottoms water, ASSUMED equal to the 0.005 wt% of other components (2-butanol, C12) in the column-9 bottoms of US 7,235,704 B2 Example 2, which gives no tert-butanol figure for that stream; 71.2 % of the water overhead, which puts the converged distillate at about 83.9 wt% tert-butanol and 16.1 wt% water, close to the 16.4 wt% water of the recycle of US 7,235,704 B2 Example 2 (its column-9 distillate), on the water side of the tert-butanol/water azeotrope (about 88 wt% tert-butanol at normal pressure, US 4,423,271 A)"
     links: [{target: equipment, ref: C-901}]
     ports:
       - {id: in, direction: in}
@@ -303,7 +305,7 @@ streams:
         pressure: {value: 300, provenance: given, source: "processes/tert-butanol-1, its product stream S12 (D-003)"}
         phase: {value: liquid, provenance: given, source: "processes/tert-butanol-1 (D-003)"}
         composition: {basis: mole_fraction, values: {TBA: 0.998404, H2O: 0.00159603, IB: 0.0, DIB: 0.0}, provenance: given, source: "processes/tert-butanol-1, its product stream S12: 99.96 wt% tert-butanol, 0.04 wt% water (D-003)"}
-        flow: {value: 16546.7, provenance: calculated, source: 'cheme process propagate: spec rate (S9 t/a 100000)', fingerprint: 13f33739632010ad}
+        flow: {value: 16546.7, provenance: calculated, source: 'cheme process propagate: spec rate (S9 t/a 100000)', fingerprint: b7ed04a1cf647cfb}
   - id: S2
     title: Reactor feed (fresh and recycle, pumped) to the preheater
     from: M101.out
@@ -362,8 +364,8 @@ streams:
         temperature: {value: 322.31, provenance: assumed, source: "scripts/balance.py: S5 and S8 mixed adiabatically (D-006)"}
         pressure: {value: 600, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006: two liquid phases"}
-        flow: {value: 15241.6, provenance: calculated, source: 'cheme process propagate: mixer M131 from S5 S8', fingerprint: 135be633fe5e0ede}
-        composition: {basis: mole_fraction, values: {IB: 0.898006, H2O: 0.101994, TBA: 0.0, DIB: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M131 from S5 S8', fingerprint: 79f60f7b49629131}
+        flow: {value: 16561.3, provenance: calculated, source: 'cheme process propagate: mixer M131 from S5 S8', fingerprint: 1a08f6774c554284}
+        composition: {basis: mole_fraction, values: {IB: 0.905613, H2O: 0.094387, TBA: 0.0, DIB: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M131 from S5 S8', fingerprint: 52802e611ee747f5}
   - id: S7
     title: Isobutene phase (about 0.1 wt% water) to C-1601
     from: V131.org
@@ -374,8 +376,8 @@ streams:
         temperature: {value: 322.31, provenance: assumed, source: "scripts/balance.py: as S6 (D-006)"}
         pressure: {value: 650, provenance: assumed, source: "D-006: pumped into C-1601"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 14722.5, provenance: calculated, source: 'cheme process propagate: separator V131 from S6', fingerprint: 57ed3635e547f4cd}
-        composition: {basis: mole_fraction, values: {IB: 0.996379, H2O: 0.00362134, TBA: 0.0, DIB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V131 from S6', fingerprint: 57ed3635e547f4cd}
+        flow: {value: 16042.2, provenance: calculated, source: 'cheme process propagate: separator V131 from S6', fingerprint: f1f43158c87614e9}
+        composition: {basis: mole_fraction, values: {IB: 0.996676, H2O: 0.0033241, TBA: 0.0, DIB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V131 from S6', fingerprint: f1f43158c87614e9}
   - id: S8
     title: Water/isobutene azeotrope (C-1601 overhead, condensed) back to the decanter
     from: C1601.top
@@ -383,11 +385,11 @@ streams:
     template: c4
     state:
       design:
-        temperature: {value: 322.18, provenance: assumed, source: "scripts/balance.py: the condensate's bubble point at C-1601's 600 kPa(a) top (D-006)"}
+        temperature: {value: 322.25, provenance: assumed, source: "scripts/balance.py: the condensate's bubble point at C-1601's 600 kPa(a) top (D-006)"}
         pressure: {value: 600, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 2222.54, provenance: calculated, source: 'cheme process propagate: recycle C1601 from S7 (tear, broyden)', fingerprint: 8a0e46d6c4a470b4}
-        composition: {basis: mole_fraction, values: {IB: 0.976921, H2O: 0.0230789, TBA: 0.0, DIB: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C1601 from S7 (tear, broyden)', fingerprint: 8a0e46d6c4a470b4}
+        flow: {value: 3542.25, provenance: calculated, source: 'cheme process propagate: recycle C1601 from S7 (tear, broyden)', fingerprint: b9a5251ef3eea4d4}
+        composition: {basis: mole_fraction, values: {IB: 0.985434, H2O: 0.0145656, TBA: 0.0, DIB: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C1601 from S7 (tear, broyden)', fingerprint: b9a5251ef3eea4d4}
   - id: S9
     title: Dry high-purity isobutene product (C-1601 bottoms, pumped) to storage
     from: C1601.bot
@@ -398,8 +400,8 @@ streams:
         temperature: {value: 323.76, provenance: assumed, source: "scripts/balance.py: the bottoms' bubble point at C-1601's 620 kPa(a) (D-006)"}
         pressure: {value: 800, provenance: assumed, source: "D-002: delivered as a liquid at 8 bar(a), the pressure of the isobutene product of the Rotterdam node M6 (Tan et al. 2024, 4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node M6, PS-IB)"}
         phase: {value: liquid, provenance: assumed, source: "D-002"}
-        flow: {value: 12500.0, provenance: calculated, source: 'cheme process propagate: separator C1601 from S7', fingerprint: 5e6cc2fe3c109eb1}
-        composition: {basis: mole_fraction, values: {IB: 0.999893, H2O: 0.000106886, TBA: 0.0, DIB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C1601 from S7', fingerprint: 5e6cc2fe3c109eb1}
+        flow: {value: 12500.0, provenance: calculated, source: 'cheme process propagate: separator C1601 from S7', fingerprint: d979234fd01e228d}
+        composition: {basis: mole_fraction, values: {IB: 0.999893, H2O: 0.000106886, TBA: 0.0, DIB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C1601 from S7', fingerprint: d979234fd01e228d}
   - id: S10
     title: Decanter water phase to wastewater
     from: V131.aq
@@ -410,8 +412,8 @@ streams:
         temperature: {value: 322.31, provenance: assumed, source: "scripts/balance.py: as S6 (D-006)"}
         pressure: {value: 600, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 519.123, provenance: calculated, source: 'cheme process propagate: separator V131 from S6', fingerprint: 57ed3635e547f4cd}
-        composition: {basis: mole_fraction, values: {IB: 0.0, H2O: 1.0, TBA: 0.0, DIB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V131 from S6', fingerprint: 57ed3635e547f4cd}
+        flow: {value: 519.121, provenance: calculated, source: 'cheme process propagate: separator V131 from S6', fingerprint: f1f43158c87614e9}
+        composition: {basis: mole_fraction, values: {IB: 0.0, H2O: 1.0, TBA: 0.0, DIB: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V131 from S6', fingerprint: f1f43158c87614e9}
   - id: S11
     title: tert-Butanol and water (C-401 bottoms) to C-601
     from: C401.bot
@@ -458,8 +460,8 @@ streams:
         temperature: {value: 357.37, provenance: assumed, source: "scripts/balance.py: the distillate's bubble point at C-901's 120 kPa(a) top, total condenser (D-007)"}
         pressure: {value: 2000, provenance: assumed, source: "D-007: pumped to the reactor"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 53754.8, provenance: calculated, source: 'cheme process propagate: recycle C901 from S13 (tear, broyden)', fingerprint: 8a0e46d6c4a470b4}
-        composition: {basis: mole_fraction, values: {TBA: 0.558949, H2O: 0.441051, IB: 0.0, DIB: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C901 from S13 (tear, broyden)', fingerprint: 8a0e46d6c4a470b4}
+        flow: {value: 53754.8, provenance: calculated, source: 'cheme process propagate: recycle C901 from S13 (tear, broyden)', fingerprint: b9a5251ef3eea4d4}
+        composition: {basis: mole_fraction, values: {TBA: 0.558949, H2O: 0.441051, IB: 0.0, DIB: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C901 from S13 (tear, broyden)', fingerprint: b9a5251ef3eea4d4}
   - id: S15
     title: Water (C-901 bottoms)
     from: C901.bot
@@ -482,8 +484,8 @@ streams:
         temperature: {value: 373.76, provenance: assumed, source: "scripts/balance.py: S15 and S10 mixed adiabatically (D-007)"}
         pressure: {value: 135, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 4018.24, provenance: calculated, source: 'cheme process propagate: mixer M901 from S10 S15', fingerprint: 771c03262bee5392}
-        composition: {basis: mole_fraction, values: {H2O: 0.999989, TBA: 1.09131e-05, IB: 0.0, DIB: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M901 from S10 S15', fingerprint: 602d4d057be64cea}
+        flow: {value: 4018.24, provenance: calculated, source: 'cheme process propagate: mixer M901 from S10 S15', fingerprint: a615cb0d2c7f3ed5}
+        composition: {basis: mole_fraction, values: {H2O: 0.999989, TBA: 1.09131e-05, IB: 0.0, DIB: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M901 from S10 S15', fingerprint: d85dcb4c291096ee}
   - id: S17
     title: Wastewater to treatment
     from: E901.out
@@ -506,10 +508,10 @@ streams:
   - {id: Q6, title: "C-601 overhead condenser", kind: energy, from: C601.cw, to: CW.c601, state: {design: {duty: {value: 51.5, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 10, ASSUMED, condensed at its bubble point"}}}}
   - {id: Q7, title: "C-901 reboiler (LP steam)", kind: energy, from: LPS.c901, to: C901.stm, state: {design: {duty: {value: 12904.4, provenance: assumed, source: "scripts/balance.py: C-901's energy balance with its condenser Q8"}}}}
   - {id: Q8, title: "C-901 overhead condenser", kind: energy, from: C901.cw, to: CW.c901, state: {design: {duty: {value: 15975.5, provenance: assumed, source: "scripts/balance.py: the boil-up at 1.3 times its minimum (the stripping pinch governs) and the feed's flashed vapour, condensed at the distillate's bubble point"}}}}
-  - {id: Q9, title: "C-1601 reboiler (LP steam)", kind: energy, from: LPS.c1601, to: C1601.stm, state: {design: {duty: {value: 225.8, provenance: assumed, source: "scripts/balance.py: C-1601's energy balance with its condenser Q10"}}}}
-  - {id: Q10, title: "C-1601 overhead condenser", kind: energy, from: C1601.cw, to: CW.c1601, state: {design: {duty: {value: 213.3, provenance: assumed, source: "scripts/balance.py: the overhead (no reflux) condensed at its bubble point"}}}}
+  - {id: Q9, title: "C-1601 reboiler (LP steam)", kind: energy, from: LPS.c1601, to: C1601.stm, state: {design: {duty: {value: 346.7, provenance: assumed, source: "scripts/balance.py: C-1601's energy balance with its condenser Q10"}}}}
+  - {id: Q10, title: "C-1601 overhead condenser", kind: energy, from: C1601.cw, to: CW.c1601, state: {design: {duty: {value: 334.2, provenance: assumed, source: "scripts/balance.py: the overhead (no reflux) condensed at its bubble point"}}}}
   - {id: Q11, title: "Wastewater cooler E-901", kind: energy, from: E901.cw, to: CW.e901, state: {design: {duty: {value: 283.7, provenance: assumed, source: "scripts/balance.py: S16 cooled to S17"}}}}
   - {id: P1, title: "Pumps of the reactor feed: fresh tert-butanol and azeotrope recycle", kind: energy, from: POWER.rxn, to: R101.pw, state: {design: {duty: {value: 73.7, provenance: assumed, source: "scripts/balance.py: V dP / efficiency 0.65, ASSUMED"}}}}
-  - {id: P2, title: "Pumps of the isobutene section: C-401 reflux, decanter phase, product", kind: energy, from: POWER.ibr, to: C401.pw, state: {design: {duty: {value: 9.5, provenance: assumed, source: "scripts/balance.py: V dP / efficiency 0.65, ASSUMED"}}}}
+  - {id: P2, title: "Pumps of the isobutene section: C-401 reflux, decanter phase, product", kind: energy, from: POWER.ibr, to: C401.pw, state: {design: {duty: {value: 9.6, provenance: assumed, source: "scripts/balance.py: V dP / efficiency 0.65, ASSUMED"}}}}
   - {id: P3, title: "Pumps of the water section: C-601 and C-901 reflux, wastewater", kind: energy, from: POWER.wtr, to: C901.pw, state: {design: {duty: {value: 2.3, provenance: assumed, source: "scripts/balance.py: V dP / efficiency 0.65, ASSUMED"}}}}
 layout: {bfd: {}, pfd: {}}

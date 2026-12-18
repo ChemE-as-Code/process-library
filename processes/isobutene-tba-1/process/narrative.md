@@ -49,7 +49,8 @@ converted per pass; the rest is recycled. A small part of the isobutene dimerise
 
 **Modes.** Only normal operation is described. The resin is replaced at intervals (DESIGN.md I-04).
 
-**Assumptions and open points.** The conversion is one laboratory example's (DESIGN.md D-004).
+**Assumptions and open points.** The conversion is that of one patent example, which the patent
+labels prophetic (DESIGN.md D-004, I-07).
 The resin volume and life are not designed (I-04).
 
 ## IBR Isobutene recovery
@@ -69,7 +70,8 @@ the liquid product.
 **Modes.** Only normal operation is described.
 
 **Assumptions and open points.** The splits are component splits with ASSUMED shares; C-401's
-reflux follows the patent's laboratory column (DESIGN.md D-005, D-006, D-008, I-01).
+reflux follows the patent's prophetic example; C-1601 takes 22 % of its isobutene overhead so that
+its overhead stays below the water/isobutene hetero-azeotrope (DESIGN.md D-005, D-006, D-008, I-01).
 
 ## WTR C8 and water removal
 

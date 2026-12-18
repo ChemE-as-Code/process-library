@@ -26,7 +26,7 @@ boundary: cradle-to-gate
 case: design
 year: 2026
 location: GLO
-technology: "Dehydration of tert-butanol in the liquid phase on a strongly acidic ion-exchange resin in one fixed bed at 393 K and 1950 kPa(a), heated by LP steam (US 7,235,704 B2 Example 2); 26.8 % of the tert-butanol converted per pass, 99.95 % selectivity to isobutene; isobutene column at 600 kPa(a), decanter and drying column for the isobutene, C8 column, azeotrope column near atmospheric pressure recycling tert-butanol with 16.4 wt% water and rejecting the water; about 100 kt/a in 8000 h; no heat integration"
+technology: "Dehydration of tert-butanol in the liquid phase on a strongly acidic ion-exchange resin in one fixed bed at 393 K and 1950 kPa(a), heated by LP steam (US 7,235,704 B2 Example 2, a prophetic example); 26.8 % of the tert-butanol converted per pass, 99.95 % selectivity to isobutene; isobutene column at 600 kPa(a), decanter and drying column for the isobutene, C8 column, azeotrope column near atmospheric pressure recycling tert-butanol with about 16.1 wt% water and rejecting the water; about 100 kt/a in 8000 h; no heat integration"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 system_model: cutoff
 flows:
@@ -40,13 +40,13 @@ flows:
     source: "flowsheet energy streams P1 to P3, the pumps only, 0.0068 kWh/kg (D-008; a lower bound, I-05)"
   - key: feed:LPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
-    source: "flowsheet energy streams Q1 (E-101), Q2 (R-101), Q7 (C-901's reboiler) and Q9 (C-1601's reboiler), 1.477 kWh/kg (D-008)"
+    source: "flowsheet energy streams Q1 (E-101), Q2 (R-101), Q7 (C-901's reboiler) and Q9 (C-1601's reboiler), 1.487 kWh/kg (D-008)"
   - key: feed:MPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
     source: "flowsheet energy streams Q3 (C-401's reboiler) and Q5 (C-601's reboiler), 0.545 kWh/kg (D-008)"
   - key: product:CW
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
-    source: "flowsheet energy streams Q4, Q6, Q8 and Q10 (the condensers) and Q11 (the wastewater cooler), 1.842 kWh/kg (D-008)"
+    source: "flowsheet energy streams Q4, Q6, Q8 and Q10 (the condensers) and Q11 (the wastewater cooler), 1.851 kWh/kg (D-008)"
   # --- wastes
   - key: product:C8P
     treatment: {kind: waste, route: "incineration of the C8 purge (C-601's distillate: about 68 wt% tert-butanol, 20 wt% C8 olefins, 12 wt% water) as a non-halogenated liquid organic waste"}
@@ -61,7 +61,7 @@ emission_exclusions:
   - {id: storage-breathing, method: storage-tank, reason: "The isobutene product is stored under pressure and the tert-butanol feed tank is blanketed (ASSUMED); their losses are not estimated (D-010)."}
   - {id: column-vents, method: flare, reason: "The condensers' inert vents and the relief valves go to the site flare header (ASSUMED); no continuous vent is in the balance and the flare is not estimated (D-010)."}
 cutoff:
-  - {id: resin-replacement, title: "Acidic ion-exchange resin of the reactor R-101", unit: kg, per_year: 5000, reason: "Of the order of 10 m3 of resin (about 2 m3 at US 7,235,704 B2 Example 2's space-time yield of 5.8 kg isobutene per litre and hour, times a margin of about 5 for a plant bed and for ageing, ASSUMED) at about 0.5 t/m3 bulk (ASSUMED), replaced every year (ASSUMED: no open source read here gives its life): about 5 t/a, 0.05 g per kg of product, 30 ppm of the input mass (0.6 of 16 547 kg/h); its manufacture and the spent resin's disposal cut off with the amount", source: "D-010; the volume and life ASSUMED"}
+  - {id: resin-replacement, title: "Acidic ion-exchange resin of the reactor R-101", unit: kg, per_year: 5000, reason: "Of the order of 10 m3 of resin (about 2 m3 at US 7,235,704 B2 Example 2's space-time yield of 5.8 kg isobutene per litre and hour, times a margin of about 5 for a plant bed and for ageing, ASSUMED) at about 0.5 t/m3 bulk (ASSUMED), replaced every year (ASSUMED: no open source read here gives its life): about 5 t/a, 0.05 g per kg of product, about 38 ppm of the input mass (0.625 of 16 547 kg/h); its manufacture and the spent resin's disposal cut off with the amount", source: "D-010; the volume and life ASSUMED"}
 operation:
   hours_per_year: 8000
   life_years: 20

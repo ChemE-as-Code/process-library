@@ -22,18 +22,18 @@ description: |
   phase, returning it to the decanter, so the product leaves the drying column's bottom as a
   liquid at 8 bar(a) with about 34 ppm(wt) water. A C8 purge column on the isobutene column's
   bottoms takes the dimers overhead with some tert-butanol (2.3 g per kg of product) to
-  incineration. A tert-butanol recovery column near atmospheric pressure returns its overhead, wet tert-butanol near the azeotrope (16.4 wt% water, as the
-  patent's recovery column distillate), to the reactor and leaves the water of reaction at its
+  incineration. A tert-butanol recovery column near atmospheric pressure returns its overhead, wet tert-butanol near the azeotrope (about 16.1 wt% water, close to
+  the patent's recovery column distillate), to the reactor and leaves the water of reaction at its
   bottom (0.32 kg per kg of product, about 45 ppm(wt) tert-butanol) to wastewater treatment.
 
   The material balance is solved by cheme-as-code: the reactor is a conversion step at the
   patent's conversion and dimer selectivity, the columns and the decanter are component splits;
   a design specification sets the fresh tert-butanol for 100 kt/a, with two tears. The reactor
   duty is core's conversion-step duty; the column duties come from a balance script on modified
-  UNIFAC (Dortmund) bubble points, the isobutene column at the patent's laboratory reflux and the
-  recovery column at 1.3 times its minimum boil-up. Per kg of isobutene: 1.324 kg tert-butanol
-  (stoichiometric 1.321), 1.477 kWh LP and 0.545 kWh MP steam (7.3 GJ per t together, without
-  heat integration), 1.84 kWh to cooling water, 0.0068 kWh electricity (pumps only). The design is
+  UNIFAC (Dortmund) bubble points, the isobutene column at the overhead vapour of the patent's
+  example (a prophetic one) and the recovery column at 1.3 times its minimum boil-up. Per kg of
+  isobutene: 1.324 kg tert-butanol (stoichiometric 1.321), 1.487 kWh LP and 0.545 kWh MP steam
+  (7.3 GJ per t together, without heat integration), 1.85 kWh to cooling water, 0.0068 kWh electricity (pumps only). The design is
   cross-checked against the Rotterdam cluster dataset of Tan et al. (2024, node M6), which makes
   isobutene together with MTBE. See DESIGN.md for every assumption and deviation.
 families: [olefins]
@@ -51,13 +51,14 @@ validation:
   notes: >-
     Concept continuous PFD with closed mass, component and element balances (cheme validate,
     cheme process propagate --check). A design specification sets the fresh tert-butanol for
-    100 kt/a of isobutene, with two tears (the wet tert-butanol recycle and the isobutene column's
-    reflux). The conversion step R101 converts 26.8 % of the tert-butanol per pass with 2.26e-4 kmol
-    of C8 per kmol converted, both from US 7,235,704 B2 Example 2 (a laboratory reactor); the
+    100 kt/a of isobutene, with two tears (the wet tert-butanol recycle S14 and the drying column
+    C-1601's condensed overhead S8 back to the decanter). The conversion step R101 converts 26.8 % of the tert-butanol per pass with 2.26e-4 kmol
+    of C8 per kmol converted, both from US 7,235,704 B2 Example 2 (labelled a prophetic example in the patent,
+    not reported as carried out), ASSUMED; the
     column and decanter splits are ASSUMED. R101's heat input (2.06 MW) is core's conversion-step
     duty; scripts/balance.py gives the column duties and pump powers on modified UNIFAC (Dortmund)
     bubble points, liquid heat capacities and heats of vaporization (thermo 0.6.1), with ASSUMED
-    refluxes (C-401 from the patent's laboratory runback; C-901 at 1.3 times its minimum boil-up
+    refluxes (C-401 from the runback of the patent's prophetic example; C-901 at 1.3 times its minimum boil-up
     from the stripping pinch), so about 92 % of the steam rests on assumed column parameters.
     Preliminary gate-to-gate LCI: the tert-butanol linked to tert-butanol-1, steam as heat,
     the C8 purge to incineration, the water to wastewater treatment, electricity and cooling
@@ -70,10 +71,10 @@ chemistry:
     - {chemical: tert-butanol, role: waste, inventory_key: "product:C8P", note: "C8 purge (overhead of C-601): about 68 wt% tert-butanol, 20 wt% C8 olefins, 12 wt% water, 2.3 g/kg, to incineration (D-007)"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Water of reaction from C-901's bottoms and the decanter, 0.321 kg/kg, about 45 ppm(wt) tert-butanol, to wastewater treatment (D-007)"}
   utilities:
-    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "1.477 kWh/kg of LP steam 450 kPa(a): feed heater E-101 (3.27 MW), reactor R-101 (2.06 MW), reboilers of C-901 (12.90 MW) and C-1601 (0.23 MW)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "1.487 kWh/kg of LP steam 450 kPa(a): feed heater E-101 (3.27 MW), reactor R-101 (2.06 MW), reboilers of C-901 (12.90 MW) and C-1601 (0.35 MW)"}
     - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.545 kWh/kg of MP steam 1500 kPa(a): reboilers of C-401 (6.80 MW) and C-601 (0.01 MW)"}
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0068 kWh/kg: pumps only, a lower bound (I-05)"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.842 kWh/kg removed: the condensers of C-401, C-601, C-901 and C-1601 and the wastewater cooler E-901"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.851 kWh/kg removed: the condensers of C-401, C-601, C-901 and C-1601 and the wastewater cooler E-901"}
 basis:
   capacity: "100 kt/a of high-purity isobutene (12.5 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
   operating_hours_per_year: 8000

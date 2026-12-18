@@ -27,12 +27,12 @@ and pump powers core does not calculate (library ADR 0027, `scripts/check_balanc
 Headline numbers and their caveats:
 - 100 kt/a of isobutene (12.5 t/h, ASSUMED), 99.997 wt% with about 34 ppm(wt) water, liquid at
   8 bar(a); 26.8 % of the tert-butanol converted per pass and the C8 formation as in one
-  laboratory example of the patent.
-- Per kg of isobutene: 1.324 kg tert-butanol (stoichiometric 1.321), 1.477 kWh LP steam and
-  0.545 kWh MP steam (7.3 GJ/t), 1.84 kWh to cooling water, 0.0068 kWh electricity (pumps only,
+  example of the patent, which the patent labels prophetic (not reported as carried out).
+- Per kg of isobutene: 1.324 kg tert-butanol (stoichiometric 1.321), 1.487 kWh LP steam and
+  0.545 kWh MP steam (7.3 GJ/t), 1.85 kWh to cooling water, 0.0068 kWh electricity (pumps only,
   a lower bound), 0.321 kg wastewater and 2.3 g of C8 purge to incineration.
 - About 92 % of the steam rests on ASSUMED column parameters (the isobutene column's reflux from
-  the patent's laboratory column, the recovery column at 1.3 times its minimum boil-up); only the
+  the patent's prophetic example, the recovery column at 1.3 times its minimum boil-up); only the
   reactor's duty (2.06 MW) is core's calculation. No heat integration: the steam is more than
   twice the Rotterdam node M6's net steam per tonne of isobutene equivalent, which co-produces
   MTBE and exports low-pressure steam (DESIGN.md D-008, D-012, I-03).

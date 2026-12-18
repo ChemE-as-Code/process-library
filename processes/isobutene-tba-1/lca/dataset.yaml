@@ -13,10 +13,11 @@ location: GLO
 year: 2026
 boundary: gate-to-gate foreground of the plant
 technology: Dehydration of tert-butanol in the liquid phase on a strongly acidic ion-exchange resin in
-  one fixed bed at 393 K and 1950 kPa(a), heated by LP steam (US 7,235,704 B2 Example 2); 26.8 % of the
-  tert-butanol converted per pass, 99.95 % selectivity to isobutene; isobutene column at 600 kPa(a), decanter
-  and drying column for the isobutene, C8 column, azeotrope column near atmospheric pressure recycling
-  tert-butanol with 16.4 wt% water and rejecting the water; about 100 kt/a in 8000 h; no heat integration
+  one fixed bed at 393 K and 1950 kPa(a), heated by LP steam (US 7,235,704 B2 Example 2, a prophetic example);
+  26.8 % of the tert-butanol converted per pass, 99.95 % selectivity to isobutene; isobutene column at
+  600 kPa(a), decanter and drying column for the isobutene, C8 column, azeotrope column near atmospheric
+  pressure recycling tert-butanol with about 16.1 wt% water and rejecting the water; about 100 kt/a in
+  8000 h; no heat integration
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
 - key: cutoff:resin-replacement
@@ -25,8 +26,8 @@ cutoff:
   reason: 'Of the order of 10 m3 of resin (about 2 m3 at US 7,235,704 B2 Example 2''s space-time yield
     of 5.8 kg isobutene per litre and hour, times a margin of about 5 for a plant bed and for ageing,
     ASSUMED) at about 0.5 t/m3 bulk (ASSUMED), replaced every year (ASSUMED: no open source read here
-    gives its life): about 5 t/a, 0.05 g per kg of product, 30 ppm of the input mass (0.6 of 16 547 kg/h);
-    its manufacture and the spent resin''s disposal cut off with the amount'
+    gives its life): about 5 t/a, 0.05 g per kg of product, about 38 ppm of the input mass (0.625 of 16
+    547 kg/h); its manufacture and the spent resin''s disposal cut off with the amount'
   source: D-010; the volume and life ASSUMED
 - key: emission-excluded:fugitive-losses
   title: equipment-leaks emissions of the plant
@@ -93,11 +94,11 @@ exchanges:
 - key: feed:LPS
   title: LP steam 450 kPa(a)
   type: input
-  amount: 18464.87
+  amount: 18585.77
   unit: kWh
   link:
     source: flowsheet energy streams Q1 (E-101), Q2 (R-101), Q7 (C-901's reboiler) and Q9 (C-1601's reboiler),
-      1.477 kWh/kg (D-008)
+      1.487 kWh/kg (D-008)
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of
       condensing heat'
@@ -107,7 +108,7 @@ exchanges:
   - Q7
   - Q9
   source: flowsheet energy streams Q1 (E-101), Q2 (R-101), Q7 (C-901's reboiler) and Q9 (C-1601's reboiler),
-    1.477 kWh/kg (D-008)
+    1.487 kWh/kg (D-008)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -144,7 +145,7 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 85.5
+  amount: 85.6
   unit: kWh
   link:
     source: flowsheet energy streams P1 to P3, the pumps only, 0.0068 kWh/kg (D-008; a lower bound, I-05)
@@ -256,11 +257,11 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 23019.2
+  amount: 23140.1
   unit: kWh
   link:
     source: flowsheet energy streams Q4, Q6, Q8 and Q10 (the condensers) and Q11 (the wastewater cooler),
-      1.842 kWh/kg (D-008)
+      1.851 kWh/kg (D-008)
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling
       tower (processes/utility-cooling-tower), per kWh removed'
@@ -271,7 +272,7 @@ exchanges:
   - Q10
   - Q11
   source: flowsheet energy streams Q4, Q6, Q8 and Q10 (the condensers) and Q11 (the wastewater cooler),
-    1.842 kWh/kg (D-008)
+    1.851 kWh/kg (D-008)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -286,8 +287,8 @@ provenance:
   plant: High-purity isobutene by dehydration of tert-butanol over acidic resin (100 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:20ae8f229a5dc6fe8fb549b39079755930cc116eb4fd209f418c6c674b0691ae
-    lca/lca.yaml: sha256:a09d9d8e553de6cc9fb8ff0b2f6d53b53986ffd258a8c2e97c5aea8bcf3e00c4
-    process.yaml: sha256:0784488f503b5779335952bdd9ab85683f7dbb1a176bd525aacce71e24cb253c
-    process/flowsheet.yaml: sha256:bffc318ff232b19c21e01e12ffa76d79f0fb3a84a2ee62237fc5c08582c95882
+    equipment/equipment-list.yaml: sha256:ac692b28bb9740473d1bf2df3f5c775c21551966899b175607aa6df463c21341
+    lca/lca.yaml: sha256:a264fe499b6946d2ba4896c1f8136fa071f7c84bc058f076d930405d3450c704
+    process.yaml: sha256:5c27eee3532bdea555f45d397fba56857090ff51d81a9980e91c5a5e5d7470cf
+    process/flowsheet.yaml: sha256:a53ddc42fe8857c16fb3ca329592751672b892d48b941edfc818f0c88eaa63e8
     process/materials.yaml: sha256:f76f76fc91ea1e6bf82b9a2f6aa39c05b3c8fd68120851d5146ee5702666c991
