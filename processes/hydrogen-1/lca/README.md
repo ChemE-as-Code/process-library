@@ -30,11 +30,14 @@ Rewrite them with `cheme assess lca --inventory --write`; check with `cheme asse
 ## Inventory per functional unit (1 kg hydrogen product, S17, 99.9 mol% H2, 2.85 MPa)
 
 From `inventory.csv` (generated): its `plant` column (per hour) divided by the simulated
-product flow S17, 9 077.69 kg/h (DESIGN.md D-016, D-019); its `quantity` column is the same
-divided again by the exergy share of hydrogen (90.1 %), so it is about 10 % lower. Provenance:
-all flows `assumed` (scripts/h2_balance.py and the design basis, D-006) or simulated (DWSIM,
-D-016) except what cheme calculates from them. (The concept balance before D-016 used
-9 109.9 kg/h, which made every per-kg flow 0.35 % lower.)
+product flow S17, 9 077.69 kg/h (DESIGN.md D-016, D-019). Its `quantity` column multiplies
+the inputs and outputs by hydrogen's exergy share (90.1 %, D-013), so they are about 10 % lower;
+the two co-product rows (product:H2, the reference flow, and product:STEAMX) are not scaled.
+Provenance: all flows `assumed` (scripts/h2_balance.py and the design basis, D-006) or simulated
+(DWSIM, D-016) except what cheme calculates from them. (The concept balance before D-016 used
+9 109.9 kg/h and the script's stream values: most per-kg flows were 0.3-0.5 % lower, but heat
+to cooling water was 3.6 % lower and flue-gas O2 3.9 % higher, because the DWSIM run also
+changed the streams; D-019 lists before and after.)
 
 | exchange | stream | per kg H2 | background to connect (now a gap) |
 |---|---|---|---|
