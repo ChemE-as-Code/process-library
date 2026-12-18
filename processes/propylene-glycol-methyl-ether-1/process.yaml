@@ -19,7 +19,7 @@ description: |
   3206, 1998). The reactor feed holds 6.1 mol methanol per mol propylene oxide and 0.55 mol% of
   sodium methoxide on the propylene oxide (both FVO 3206); it enters at 326 K and 3.2 MPa(a), and
   the propylene oxide reacts completely; the reactor is adiabatic overall (the cold feed cools the
-  tubes in the shell), leaving at 456 K.
+  tubes in the shell), leaving at 450 K.
 
   The plant follows the PGME node P3 of the Port of Rotterdam model of Tan et al. (2024, TU
   Delft, 4TU.ResearchData, CC BY 4.0): 90 kt/a of PGME, and the shares of propylene oxide going
@@ -34,7 +34,7 @@ description: |
   ratio and the catalyst solution, with the methanol recycle as a tear. The duties come from a
   balance script on modified UNIFAC (Dortmund) bubble points with the refluxes of FVO 3206. Per
   kg of PGME before allocation: 0.794 kg propylene oxide, 0.391 kg methanol, 0.0136 kg catalyst
-  solution (30 wt% sodium methoxide in methanol), 1.368 kWh steam (4.93 GJ/t; LP 0.543, MP 0.825
+  solution (30 wt% sodium methoxide in methanol), 1.391 kWh steam (5.01 GJ/t; LP 0.566, MP 0.825
   kWh), 0.0093 kWh electricity, 1.74 kWh to cooling water; 0.126 kg DPGME as co-product; 0.073 kg
   of wastes to incineration. Mass allocation: PGME 88.8 %. The Rotterdam node uses 6.1 GJ/t of
   steam. See DESIGN.md for every assumption and the deviations from the node.
@@ -58,13 +58,13 @@ validation:
     sodium methoxide) and one tear (the methanol recycle), the conversion step R101 (complete
     conversion, the product split derived from the outputs of the Port of Rotterdam node P3, Tan
     et al. 2024) and four component separators with the node's shares. scripts/balance.py gives
-    the reactor's adiabatic outlet (456 K), the bubble points (modified UNIFAC (Dortmund), thermo
+    the reactor's adiabatic outlet (450 K), the bubble points (modified UNIFAC (Dortmund), thermo
     0.6.1) and the column, cooler and drive duties on FVO 3206's refluxes; the plant's energy
     balance closes. No property package of core covers these liquids. The vacuum pressures of the
     three product columns are ASSUMED (FVO 3206 runs them near atmospheric pressure) so that MP
     steam boils their bottoms. Preliminary gate-to-gate LCI with mass allocation between PGME and
     DPGME: propylene oxide linked to propylene-oxide-1, methanol to methanol-1, steam as heat, the
-    three wastes to incineration at their carbon levels; the sodium methoxide catalyst is a gap.
+    three wastes to incineration at their carbon levels, the sodium methoxide 30 wt% catalyst solution to the shared sodium-methoxide-30 proxy (lci/mappings.yaml); in the entry's own cheme assess lca every exchange stays a declared gap, linked only in the Atlas LCI build.
     cheme maturity reaches no level (assumed splits); the claim `maturity: concept` is the lowest
     value of the schema, not an evidenced level. Not reviewed. Needs cheme-as-code 1.17.0.
 chemistry:
@@ -81,7 +81,7 @@ chemistry:
   utilities:
     # Steam without inventory_key: the inventory counts it as heat delivered (kWh), the registry
     # slug by mass (kg); lca/mappings.yaml links feed:LPS and feed:MPS to steam-heat.
-    - {chemical: steam, role: utility, note: "LP steam 450 kPa(a), 0.543 kWh/kg of PGME: the reboiler of the methanol column C-201 (feed:LPS); heat delivered"}
+    - {chemical: steam, role: utility, note: "LP steam 450 kPa(a), 0.566 kWh/kg of PGME: the reboiler of the methanol column C-201 (feed:LPS); heat delivered"}
     - {chemical: steam, role: utility, note: "MP steam 1500 kPa(a), 0.825 kWh/kg of PGME: the reboilers of C-301, C-302 and C-303 (feed:MPS); heat delivered"}
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0093 kWh/kg: the pumps and the vacuum systems"}
     - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.737 kWh/kg removed by cooling water, 25/35 C (ASSUMED): the column condensers and the product and waste coolers"}
@@ -98,7 +98,7 @@ references:
   - {title: "Lyondell Chemical Technology (2015) US 9,187,392 B2, Production of propylene glycol monoalkyl ether: alkali metal alkoxide catalyst, methanol to propylene oxide 1.5 to 5 (about 2), 100 to 180 degC, first column recycling the methanol, second column taking the PGME overhead", url: "https://patents.google.com/patent/US9187392B2/en"}
   - {title: "BASF AG (2005) US 6,846,961 B2, Preparation of 1-methoxy-2-propanol: background on the industrial NaOH-catalysed process with methanol in large excess (about 90 % PGME, 5 % 2-methoxy-1-propanol and 5 % DPGME) and on the teratogenicity of the 2-isomer", url: "https://patents.google.com/patent/US6846961B2/en"}
   - {title: "NIST Chemistry WebBook, SRD 69, 2-Propanol, 1-methoxy- (CAS 107-98-2): enthalpy of vaporization 46.2 kJ/mol at 331 to 373 K (Antosik et al. 2004) and 46.4 kJ/mol (Chylinski et al. 2004)", url: "https://webbook.nist.gov/cgi/cbook.cgi?ID=C107982&Mask=4"}
-  - {title: "PubChem: identities of 1-methoxy-2-propanol (CID 7900), 2-methoxy-1-propanol (CID 14846), dipropylene glycol methyl ether (CID 25485) and tripropylene glycol methyl ether (CID 30111)", url: "https://pubchem.ncbi.nlm.nih.gov/compound/7900"}
+  - {title: "PubChem: identities of 1-methoxy-2-propanol (CID 7900), 2-methoxy-1-propanol (CID 14846), dipropylene glycol methyl ether (CID 25484, PubChem's record for the mixture CAS 34590-94-8, the main isomer; the chemicals package maps that CAS to the minor isomer CID 25485, chemicals/chemicals.yaml) and tripropylene glycol methyl ether (CID 30111, the main isomer; the mixture CAS 25498-49-1 has no PubChem record)", url: "https://pubchem.ncbi.nlm.nih.gov/compound/7900"}
   - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): critical constants, heat capacities, heats of vaporization, vapour pressures, liquid volumes, modified UNIFAC (Dortmund) groups and parameters; single values with the package named (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
 lca:
   source: auto

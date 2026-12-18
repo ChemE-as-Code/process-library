@@ -16,16 +16,21 @@ Phase equilibrium (D-007, L-2): modified UNIFAC (Dortmund) activity coefficients
 DPGME with the groups of its isomer 1-(2-methoxypropoxy)propan-2-ol, CAS 13429-07-7), ideal
 vapour, sodium methoxide non-volatile (it counts in the liquid's mole fractions, the activity
 coefficients are taken on the salt-free liquid, ASSUMED). Vapour pressures: thermo's
-correlations for propylene oxide, methanol and PGME; for 2-methoxy-1-propanol, DPGME and TPGME
-thermo's estimates miss the normal boiling point by 45 to 70 % in pressure, so the Lee-Kesler
-correlation is used with chemicals 1.5.2's critical constants and an acentric factor refitted
-to the normal boiling point (CRC, Yaws) instead. Heats of vaporization: thermo's correlations
-for propylene oxide, methanol and PGME; Clausius-Clapeyron on the refitted Lee-Kesler curve for
-the other three, except PGME's, which follows NIST's measured value (HVAP_ANCHOR).
+correlations for propylene oxide, methanol and PGME. For 2-methoxy-1-propanol and DPGME
+thermo's estimates miss the normal boiling point in pressure (by -45 % and +71 %), so the
+Lee-Kesler correlation is used with chemicals 1.5.2's critical constants and an acentric factor
+refitted to the normal boiling point (CRC) instead; TPGME's estimate is within 3 % at its
+boiling point (Yaws), and it is refitted the same way for consistency (one correlation and one
+Clausius-Clapeyron heat of vaporization for all the heavier ethers). Heats of vaporization:
+thermo's correlations for propylene oxide and methanol; Clausius-Clapeyron on the refitted
+Lee-Kesler curve for the other three; PGME's follows NIST's measured value (HVAP_ANCHOR).
 
 Enthalpy basis: each component as a liquid at 298.15 K, its liquid heat capacity integrated
 (thermo's HeatCapacityLiquid); a vapour adds its heat of vaporization at its temperature.
-Sodium methoxide's heat capacity and the heats of mixing are left out (D-007).
+Sodium methoxide's heat capacity and the heats of mixing are left out (D-007). The heats of
+reaction of reactions.yaml are quoted at 430.15 and 450.15 K (FVO 3206); they are carried to
+the 298.15 K liquid basis with the same heat capacities (Kirchhoff) before they enter the
+reactor's energy balance (D-004, D-007).
 
 Column duties: condenser = (reflux + 1) x the distillate's heat of vaporization at its bubble
 point; reboiler = condenser + distillate + bottoms - feed (liquid enthalpies). The refluxes are
@@ -151,6 +156,14 @@ def h_liq(n: dict[str, float], t: float) -> float:
     return sum(v * h_comp(c, t) for c, v in n.items()) / 3600.0
 
 
+def dh298(reaction: dict) -> float:
+    """kJ/kmol of extent: the heat of reaction on the 298.15 K liquid basis, carried from its
+    quoted temperature with the liquid heat capacities (Kirchhoff, D-004)."""
+    hr = reaction["heat_of_reaction"]
+    t = hr.get("temperature", T0)
+    return hr["value"] - sum(nu * h_comp(c, t) for c, nu in reaction["stoichiometry"].items())
+
+
 def latent(n: dict[str, float], t: float) -> float:
     """kW: the heat of vaporization of the stream n at t."""
     return sum(v * hvap(c, t) for c, v in n.items() if c in VOLATILE) / 3600.0
@@ -245,9 +258,17 @@ def main() -> None:
           f"{chem('PGME').EnthalpyVaporization(350.0) / 1000:.1f} kJ/mol")
     from chemicals import Hfg, Hfl
 
-    hr_liq = (Hfg("107-98-2") - hvap("PGME", T0)) - Hfl("75-56-9") - Hfl("67-56-1")
-    print(f"MP2F on the liquid basis at 298.15 K from chemicals' Joback ideal-gas PGME and thermo's heat of "
-          f"vaporization: {hr_liq / 1000:.1f} kJ/mol (reactions.yaml: FVO 3206's -98.36 kJ/mol)")
+    hr_gas = Hfg("107-98-2") - Hfl("75-56-9") - Hfl("67-56-1")
+    hr_liq = hr_gas - hvap("PGME", T0)
+    hr_liq_thermo = hr_gas - chem("PGME").EnthalpyVaporization(T0)
+    rx = {r["id"]: r for r in reactions["reactions"]}
+    print(f"MP2F on the liquid basis at 298.15 K from chemicals' Joback ideal-gas PGME: {hr_liq / 1000:.1f} kJ/mol "
+          f"with the NIST-anchored heat of vaporization (HVAP_ANCHOR, Watson), {hr_liq_thermo / 1000:.1f} kJ/mol with "
+          f"thermo's; reactions.yaml: FVO 3206's {rx['MP2F']['heat_of_reaction']['value'] / 1000:.2f} kJ/mol at "
+          f"{rx['MP2F']['heat_of_reaction']['temperature']:.2f} K, {dh298(rx['MP2F']) / 1000:.2f} kJ/mol at 298.15 K")
+    for k, r in rx.items():
+        print(f"  {k}: {r['heat_of_reaction']['value'] / 1000:.2f} kJ/mol at {r['heat_of_reaction']['temperature']:.2f} K "
+              f"-> {dh298(r) / 1000:.2f} kJ/mol at 298.15 K (Kirchhoff on the liquid heat capacities)")
 
     # --- the specified split against a one-parameter series model (D-004)
     r101 = next(st for st in fs["steps"] if st["id"] == "R101")["selectivity"]["products"]
@@ -269,15 +290,38 @@ def main() -> None:
     v5 = mass["S5"] / 3600.0 / rho(n["S5"], comps, t5)  # m3/s
     p_feed = v5 * (pres["S6"] - pres["S5"]) / PUMP_EFF  # kW
     t6 = t5  # the pump's heat left out (D-007)
-    rx = {r["id"]: r for r in reactions["reactions"]}
     po_in = n["S6"]["PO"]
-    xi = {"TPF": r101["TPGME"] * po_in}
-    xi["DPF"] = r101["DPGME"] * po_in + xi["TPF"]
-    xi["MP1F"] = r101["MP1"] * po_in
-    xi["MP2F"] = r101["PGME"] * po_in + xi["DPF"]
-    released = sum(-rx[k]["heat_of_reaction"]["value"] * v for k, v in xi.items()) / 3600.0
+
+    def extents(split: dict[str, float]) -> dict[str, float]:
+        """kmol/h of each reaction's extent for a split in kmol product per kmol oxide."""
+        x = {"TPF": split["TPGME"] * po_in}
+        x["DPF"] = split["DPGME"] * po_in + x["TPF"]
+        x["MP1F"] = split["MP1"] * po_in
+        x["MP2F"] = split["PGME"] * po_in + x["DPF"]
+        return x
+
+    def outlet(split: dict[str, float], h_in: float) -> tuple[float, float]:
+        """kW released and the adiabatic outlet (K) for a split, complete conversion."""
+        x = extents(split)
+        q = sum(-dh298(rx[k]) * v for k, v in x.items()) / 3600.0
+        n_out = dict(n["S6"])
+        for k, v in x.items():
+            for c, nu in rx[k]["stoichiometry"].items():
+                n_out[c] = n_out.get(c, 0.0) + nu * v
+        n_out = {c: v for c, v in n_out.items() if v > 1e-12}
+        return q, brentq(lambda t: h_liq(n_out, t) - h_in - q, 300.0, 650.0)
+
+    xi = extents(r101)
+    released = sum(-dh298(rx[k]) * v for k, v in xi.items()) / 3600.0
+    released_quoted = sum(-rx[k]["heat_of_reaction"]["value"] * v for k, v in xi.items()) / 3600.0
     h6 = h_liq(n["S6"], t6)
     t7 = brentq(lambda t: h_liq(n["S7"], t) - h6 - released, 300.0, 650.0)
+    # cross-checks of the outlet (D-003, I-02): FVO 3206's first-reactor split (Appendix E1.2, kmol
+    # per kmol oxide: PGME 0.892, 2-isomer 0.0933, DPGME 0.0069, TPGME 2.35e-5), pure PGME, and
+    # the feed temperature that would hold the outlet at FVO's 170 degC limit
+    q_fvo, t7_fvo = outlet({"PGME": 0.892, "MP1": 0.0933, "DPGME": 0.0069, "TPGME": 2.35e-5}, h6)
+    q_pure, t7_pure = outlet({"PGME": 1.0, "MP1": 0.0, "DPGME": 0.0, "TPGME": 0.0}, h6)
+    t6_limit = brentq(lambda t: h_liq(n["S7"], 443.15) - released - h_liq(n["S6"], t), 200.0, 443.0)
     cp_in = sum(n["S6"][c] * comps[c].get("liquid_heat_capacity", 0.0) for c in n["S6"]) / 3600.0
     cp_out = sum(n["S7"][c] * comps[c].get("liquid_heat_capacity", 0.0) for c in n["S7"]) / 3600.0
     t7_const = T0 + (cp_in * (t6 - T0) + released) / cp_out
@@ -323,9 +367,14 @@ def main() -> None:
     steam_mp = sum(duty[c][0] for c in ("C301", "C302", "C303"))
     steam = steam_lp + steam_mp
     cooling = sum(d[1] for d in duty.values()) + sum(cool.values())
-    print(f"R101: {released:.1f} kW released, feed {t6:.2f} K, adiabatic outlet {t7:.2f} K "
+    print(f"R101: {released:.1f} kW released ({released * 3600 / po_in / 1000:.2f} kJ/mol oxide on the 298.15 K basis; "
+          f"{released_quoted:.1f} kW with the heats as quoted), feed {t6:.2f} K, adiabatic outlet {t7:.2f} K "
           f"(on materials.yaml's constant heat capacities {t7_const:.2f} K); outlet bubble pressure "
           + (f"{p7_bubble:.0f} kPa(a)" if p7_bubble else "not found"))
+    print(f"R101 cross-checks: FVO 3206's first-reactor split {q_fvo * 3600 / po_in / 1000:.2f} kJ/mol oxide, outlet "
+          f"{t7_fvo:.2f} K; pure PGME {q_pure * 3600 / po_in / 1000:.2f} kJ/mol oxide, outlet {t7_pure:.2f} K; "
+          f"feed temperature for a 443.15 K outlet {t6_limit:.2f} K; mean liquid heat capacity of the reactor "
+          f"stream over the rise {released / (mass['S7'] / 3600.0) / (t7 - t6):.3f} kJ/(kg K)")
     print("columns: " + "; ".join(f"{c} top {tb[COLUMNS[c][1]]:.1f} K, bottom {tb[COLUMNS[c][2]]:.1f} K, "
                                    f"reboiler {d[0]:.0f} kW, condenser {d[1]:.0f} kW" for c, d in duty.items()))
     print(f"per kg PGME: steam {steam / product:.4f} kWh ({steam / product * 3.6:.3f} GJ/t; LP {steam_lp / product:.4f}, "

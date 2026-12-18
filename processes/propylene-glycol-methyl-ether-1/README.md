@@ -20,7 +20,7 @@ cheme-as-code 1.17.0.
 - **Reaction (R-101).** Propylene oxide (from the library's `propylene-oxide-1`), fresh and
   recycled methanol (6.1 mol per mol oxide) and a 30 wt% sodium methoxide solution react
   completely in a liquid-full multitubular reactor at 3.2 MPa(a). The cold feed takes up the
-  reaction heat in the shell, so the reactor is adiabatic overall (326 to 456 K). Base
+  reaction heat in the shell, so the reactor is adiabatic overall (326 to 450 K). Base
   catalysis opens the epoxide mostly at its less substituted carbon: 81.7 % of the oxide gives
   PGME, 0.8 % the 2-isomer, 12.5 % DPGME and 5.0 % TPGME (the Rotterdam node's split).
 - **Methanol recovery (C-201).** A column at atmospheric pressure takes the methanol overhead
@@ -36,13 +36,13 @@ cheme-as-code 1.17.0.
 | propylene oxide | 0.794 kg (propylene-oxide-1) |
 | methanol | 0.391 kg (methanol-1) |
 | sodium methoxide solution, 30 wt% | 0.0136 kg |
-| steam | 1.368 kWh (4.93 GJ/t; LP 0.543, MP 0.825) |
+| steam | 1.391 kWh (5.01 GJ/t; LP 0.566, MP 0.825) |
 | electricity | 0.0093 kWh |
 | cooling water | 1.74 kWh removed |
 | co-product | 0.126 kg DPGME (mass allocation: PGME 88.8 %) |
 | wastes to incineration | 0.073 kg (isomer cut, methanol purge, residue) |
 
-The steam is 3 % above FVO 3206's reboiler figure and 19 % below the Rotterdam node's
+The steam is 5 % above FVO 3206's reboiler figure and 18 % below the Rotterdam node's
 (DESIGN.md D-010).
 
 ## How it is built
@@ -58,8 +58,11 @@ The steam is 3 % above FVO 3206's reboiler figure and 19 % below the Rotterdam n
 ## What is weak
 
 - The product split is the Rotterdam node's, not a kinetic result: at this methanol ratio a
-  series model gives far less TPGME, and FVO 3206 and US 6,846,961 B2 report more 2-isomer. The
-  adiabatic outlet (456 K) is 13 K above FVO 3206's reactor limit.
+  series model gives far less TPGME, and FVO 3206 and US 6,846,961 B2 report more 2-isomer.
+- The adiabatic outlet (450 K) is 7 K above FVO 3206's 170 degC reactor limit. The split is not
+  the cause (FVO 3206's own split would give 449 K): complete conversion at 6.1 mol/mol on
+  thermo's liquid heat capacities gives a 125 K rise, where FVO 3206 reports 97 K (55 to 152
+  degC) at the same ratio and heat of reaction; the gap is not reconciled (DESIGN.md I-02).
 - Every column is a component split with the node's shares; the refluxes are FVO 3206's (one
   assumed by analogy); the vacuum pressures, the vacuum power and the utility levels are
   assumed. No DWSIM cross-check has been run.

@@ -389,14 +389,14 @@ kpis:
           kind: other
           accessed: "2026-12-17"
       - id: fvo3206-pgme-oxide
-        range: [0.729, 0.729]
+        range: [0.808, 0.808]
         basis: unallocated
-        note: "Our division of the design's propylene oxide feed (7377 kg/h) by its PGME rate (85 kt/a over its 50 weeks on stream, 8400 h, 10.12 t/h). A student pre-design with 15 kt/a of DPGME as co-product and about 90 % PGME selectivity; a single value, recorded as a zero-width range and not widened."
+        note: "Our division of the design's two propylene oxide feeds (7377 kg/h to the MP-2 reactor and 800 kg/h to the MDP reactor, Table 2.2 streams 3 and 4) by its PGME rate (85.024 kt/a over its 50 weeks on stream, 8400 h, 10.12 t/h). A student pre-design that makes 15 kt/a of DPGME as co-product from the second oxide feed; a single value, recorded as a zero-width range and not widened."
         conditions: {technology: "sodium methylate catalysed reaction of propylene oxide with methanol, two reactor sections, near-atmospheric columns", capacity: "85 kt/a PGME, 15 kt/a DPGME", region: "Botlek, NL (design)", year: 1998}
         source:
           citation: "van den Eijnden, M.G., IJsebaert, J.C., Regenbogen, B.R., Wieland, F.A.M. (1998) The production of methoxy-propanol and methoxy-propoxy-propanol from propylene oxide and methanol, TU Delft preliminary plant design FVO 3206"
           url: https://repository.tudelft.nl/file/File_0cbbb448-04a4-4c45-8c0a-b497b4fe9b58
-          locator: chapter 2 (capacity, on-stream period) and Table 2.2 (feed)
+          locator: chapter 2 (capacity, on-stream period), Table 2.2 (streams 3 and 4), Table 7.10 (PGME production)
           kind: other
           accessed: "2026-12-17"
   pgme-specific-steam:
@@ -1154,20 +1154,20 @@ datasets:
       pgme-specific-propylene-oxide:
         expression: feed:POF / product:PGMEP
         per: product:PGMEP
-        reference: tan2024-p3-pgme-oxide
+        reference: fvo3206-pgme-oxide
         out_of_range_reason: >-
-          0.06 % above the node (0.7941 against 0.7936 kg/kg): the product split of DESIGN.md D-004
-          in processes/propylene-glycol-methyl-ether-1 is derived from this node's outputs and
-          rounded to three decimals, and the PGME product holds 99.66 wt% PGME against the
-          node's 99.6, so the small difference is rounding, not an independent result. The
-          check against the node is therefore not independent; FVO 3206 (0.729 kg/kg) makes
-          more PGME per oxide because its reactor gives about 90 % PGME (D-004).
+          1.7 % below FVO 3206 (0.7941 against 0.808 kg/kg), the independent reference: FVO
+          3206 deliberately makes 15 kt/a of DPGME from a second oxide feed (0.176 kg DPGME per
+          kg PGME against 0.126 here), so it uses more oxide per kg of PGME. The plant is 0.06 %
+          above the Rotterdam node (0.7936 kg/kg), but that check is not independent: the
+          product split of DESIGN.md D-004 in processes/propylene-glycol-methyl-ether-1 is
+          derived from the node's outputs and rounded to three decimals.
       pgme-specific-steam:
         expression: (feed:LPS + feed:MPS) / product:PGMEP
         per: product:PGMEP
         reference: tan2024-p3-pgme-steam
         out_of_range_reason: >-
-          19 % below the node (1368 against 1697 kWh/t) and 3 % above FVO 3206 (1331 kWh/t):
+          18 % below the node (1391 against 1697 kWh/t) and 5 % above FVO 3206 (1331 kWh/t):
           DESIGN.md D-010 in processes/propylene-glycol-methyl-ether-1. The columns are component
           splits with FVO 3206's refluxes on modified UNIFAC bubble points (D-006, D-007), the
           node's column design is not published, and heat losses, tracing and start-up are not

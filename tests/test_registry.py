@@ -144,7 +144,11 @@ def test_every_identified_substance_has_a_formula_and_cas() -> None:
 #: it ("a valid InChI Key ... is not in the database", which raises instead of returning nothing).
 #: The CAS, the formula C16H17KN2O4S and the InChIKey IYNDLOXRXUOGIU-LQDWTQKMSA-M are those of
 #: PubChem CID 23664709 (PUG REST, 2026-12-16).
-CHEMICALS_PACKAGE_EXCEPTIONS = {"1-3-dichloropropene", "benzylpenicillin-potassium", "cocarboxylase-tetrahydrate", "hydroxylammonium-sulfate", "polyamide-6", "polyamide-66", "polybutadiene", "polycarbonate", "polyethylene", "polyethylene-terephthalate", "polymethyl-methacrylate", "polypropylene", "polystyrene", "polyvinyl-alcohol", "polyvinyl-chloride", "tromethamine-hydrochloride"}
+#: propylene-glycol-methyl-ether-1 (#1888) added dipropylene glycol methyl ether: its CAS 34590-94-8
+#: names the isomer mixture, which PubChem gives the main isomer's key WGYZMNBUZFHYRX-UHFFFAOYSA-N
+#: (CID 25484, PUG REST, 2026-12-18); the package resolves the CAS to the minor isomer
+#: 2-(2-methoxypropoxy)propan-1-ol (CUDYYMUUJHLCGZ-UHFFFAOYSA-N, CID 25485, chemicals 1.5.2).
+CHEMICALS_PACKAGE_EXCEPTIONS = {"1-3-dichloropropene", "benzylpenicillin-potassium", "cocarboxylase-tetrahydrate", "dipropylene-glycol-methyl-ether", "hydroxylammonium-sulfate", "polyamide-6", "polyamide-66", "polybutadiene", "polycarbonate", "polyethylene", "polyethylene-terephthalate", "polymethyl-methacrylate", "polypropylene", "polystyrene", "polyvinyl-alcohol", "polyvinyl-chloride", "tromethamine-hydrochloride"}
 
 
 def test_registry_identities_agree_with_the_chemicals_package() -> None:

@@ -13,11 +13,15 @@
 # Heats of reaction: the TU Delft pre-design FVO 3206 (van den Eijnden et al. 1998, section
 # 2.1.1, Benson group contributions in ChemCad) gives -98.36 kJ/mol at 157 degC for MeOH + PO ->
 # 1-methoxy-2-propanol and -112.58 kJ/mol at 177 degC for 2-methoxy-1-propanol + PO -> the
-# dipropylene glycol ether. chemicals 1.5.2 has no liquid formation enthalpy of any of the glycol
-# ethers; its Joback ideal-gas values (PGME -415.62 kJ/mol) with the liquid values of propylene
-# oxide (-123.27, WebBook) and methanol (-238.4, ATcT) and the heats of vaporization of thermo
-# 0.6.1 at 298.15 K give about -98 kJ/mol for MP2F on the liquid basis, a cross-check
-# (scripts/balance.py prints it). Negative = exothermic, kJ/kmol of extent.
+# dipropylene glycol ether. scripts/balance.py carries these values to the 298.15 K liquid basis
+# of its enthalpies with thermo 0.6.1's liquid heat capacities (Kirchhoff): -92.08 kJ/mol for
+# MP2F and MP1F, -109.46 kJ/mol for DPF and TPF (D-004, D-007). Cross-check: chemicals 1.5.2 has
+# no liquid formation enthalpy of any of the glycol ethers; its Joback ideal-gas value (PGME
+# -415.62 kJ/mol) with the liquid values of propylene oxide (-123.27, WebBook) and methanol
+# (-238.4, ATcT) gives for MP2F on the liquid basis at 298.15 K -104.0 kJ/mol with the
+# NIST-anchored heat of vaporization of PGME (D-007) and -97.9 kJ/mol with thermo's own, against
+# -92.08 for FVO 3206's value at 298.15 K: the routes agree only to 6 to 13 % (scripts/balance.py
+# prints all three). Negative = exothermic, kJ/kmol of extent.
 schema: cheme/reactions/v1
 kind: reactions
 reactions:
@@ -26,7 +30,7 @@ reactions:
     equation: CH4O + C3H6O -> C4H10O2
     stoichiometry: {MEOH: -1, PO: -1, PGME: 1}
     phase: liquid
-    heat_of_reaction: {value: -98360, temperature: 430.15, provenance: assumed, source: "TU Delft FVO 3206 (1998), section 2.1.1: -98.36 kJ/mol at 157 degC (Benson group contributions); about -98 kJ/mol on the liquid basis at 298.15 K from chemicals 1.5.2 and thermo 0.6.1 (header), D-004"}
+    heat_of_reaction: {value: -98360, temperature: 430.15, provenance: assumed, source: "TU Delft FVO 3206 (1998), section 2.1.1: -98.36 kJ/mol at 157 degC (Benson group contributions); -92.08 kJ/mol at 298.15 K by Kirchhoff on thermo 0.6.1's liquid heat capacities (scripts/balance.py); cross-check from chemicals 1.5.2's Joback PGME -104.0 (NIST-anchored heat of vaporization) or -97.9 kJ/mol (thermo's) at 298.15 K (header), D-004"}
     sources: ["US 9,187,392 B2 (Lyondell, 2015); US 6,846,961 B2 (BASF, 2005), background; TU Delft FVO 3206 (1998)"]
   - id: MP1F
     title: Methanol and propylene oxide to 2-methoxy-1-propanol (the beta isomer)
