@@ -311,6 +311,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 200 | `propylene-glycol-methyl-ether` | Propylene glycol methyl ether (PGME) from methanol and propylene oxide | oxygenates | n/a, to be sourced | n/a | VOC emissions | - | 2 | propylene-glycol-methyl-ether-1 (T2) |
 | 201 | `isobutane` | Isobutane by n-butane isomerisation | refining | n/a, to be sourced | n/a | - | - | 2 | butane-isomerisation-1 (T2) |
 | 202 | `carbon-black` | Carbon black by the oil-furnace process (with tail-gas boiler) | inorganic-chemicals | n/a, to be sourced | medium | SO2 emissions, particulate matter | - | 2 | carbon-black-1 (T2) |
+| 203 | `chlorinated-residue-incineration` | Incineration of chlorinated EDC/VCM residues with HCl recovery | waste-treatment | n/a, to be sourced | low | - | - | 2 | chlorinated-residue-incineration-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
