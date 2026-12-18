@@ -1,0 +1,643 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Two-stage hydrotreating of pyrolysis gasoline to a C6-C8 heart cut for aromatics extraction,
+# the configuration of the LVOC BREF 2017, section 4.2.2.1 (DESIGN.md D-001): predistillation
+# (C9+ removal in two columns, the second under vacuum), first-stage selective hydrogenation of
+# dienes and styrene in a trickle bed, second-stage vapour-phase hydrogenation of olefins and
+# sulfur species, and a depentaniser (stabiliser) that takes the C5- off the product.
+#
+# Where the values come from:
+# - the raw pygas S1: composition of the Rotterdam dataset's feed FS-PYGAS (Tan et al. 2024,
+#   4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node A1) with thiophene for
+#   600 ppm(wt) sulfur (US 4,098,683 A), flow 100 t/h ASSUMED (D-002, D-003, D-004);
+# - the make-up hydrogen S7: hydrogen-1's product grade at the Rotterdam node's ratio of
+#   hydrogen to pygas (D-006);
+# - every other flow and composition is calculated by `cheme process propagate --fill` from
+#   the specified splits (recovery) and conversions of the steps (D-004, D-005, D-007);
+# - temperatures and every duty and power are from scripts/balance.py (D-008), ASSUMED.
+# The recycle-gas loop of the second stage and the product recycle of the first stage are not
+# streams: they sit inside V302/R301 and R201 and enter only the duties of scripts/balance.py
+# (D-007, L-1).
+schema: cheme/process/v1
+kind: flowsheet
+title: Pyrolysis gasoline hydrotreating to a C6-C8 heart cut (two stages, 100 t/h raw pygas)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 100 t/h of raw pyrolysis gasoline, 8000 h/a (D-002)"
+    default: true
+    capacity: 100 t/h raw pyrolysis gasoline
+    provenance: assumed
+    source: "D-002: 100 t/h (800 kt/a) ASSUMED, one large train; the Rotterdam dataset's node A1 processes 2220.7 kt/a of pygas, about 2.8 such trains"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+
+feeds:
+  - {id: PYG, title: "Raw pyrolysis gasoline from a naphtha steam cracker (not linked yet, D-003)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: H2F, title: "Make-up hydrogen (hydrogen-1, 99.9 mol%)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: MPS
+    title: MP steam 1500 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1500, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 471.4, provenance: assumed, source: "saturation at 1500 kPa(a) (IAPWS-IF97), D-008"}
+    ports:
+      - {id: c101, direction: out, kind: energy}
+      - {id: c102, direction: out, kind: energy}
+      - {id: e201, direction: out, kind: energy}
+      - {id: c401, direction: out, kind: energy}
+  - id: FUEL
+    title: Fired heat from natural gas (second-stage reactor heater H-301)
+    category: utility
+    utility:
+      kind: fired_heat
+      level: natural gas firing
+      supply_temperature: {value: 1100, provenance: assumed, source: "D-008: flue gas leaving the radiant section, a concept value"}
+    ports: [{id: h301, direction: out, kind: energy}]
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: pre, direction: out, kind: energy}
+      - {id: hy1, direction: out, kind: energy}
+      - {id: k101, direction: out, kind: energy}
+      - {id: k301, direction: out, kind: energy}
+      - {id: stb, direction: out, kind: energy}
+products:
+  - {id: HCUT, title: "Hydrotreated C6-C8 heart cut to aromatics extraction", category: product, ports: [{id: in, direction: in}]}
+  - {id: C5CUT, title: "Hydrogenated C4/C5 cut back to the steam cracker", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: C9CUT, title: "C9+ cut (DCPD-rich) from predistillation", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: OFFGAS, title: "Recycle-gas purge and stabiliser off-gas to the site fuel gas system", category: by_product, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: c101, direction: in, kind: energy}
+      - {id: c102, direction: in, kind: energy}
+      - {id: e303, direction: in, kind: energy}
+      - {id: c401, direction: in, kind: energy}
+
+blocks:
+  - id: PRE
+    title: Predistillation (C9+ removal, atmospheric column and vacuum rerun column)
+    class: Distilling
+    ports:
+      - {id: in, direction: in}
+      - {id: cut, direction: out}
+      - {id: c9, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+  - id: HY1
+    title: First-stage hydrogenation (make-up hydrogen compressor, selective diene hydrogenation)
+    class: ReactingChemicals
+    ports:
+      - {id: cut, direction: in}
+      - {id: h2, direction: in}
+      - {id: h2b, direction: out}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+  - id: HY2
+    title: Second-stage hydrotreating (feed/effluent exchanger, heater, reactor, cold separator)
+    class: ReactingChemicals
+    ports:
+      - {id: liq, direction: in}
+      - {id: h2, direction: in}
+      - {id: purge, direction: out}
+      - {id: out, direction: out}
+      - {id: fh, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+  - id: STB
+    title: Stabilisation (depentaniser) and off-gas
+    class: Distilling
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: in}
+      - {id: offgas, direction: out}
+      - {id: c5, direction: out}
+      - {id: hcut, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+
+steps:
+  - id: C101
+    block: PRE
+    title: Predistillation column C-101 (C5-C8 overhead, C8 tail and C9+ to the rerun column)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {BD: 1.0, IB: 1.0, IP: 1.0, PE1: 1.0, IC5: 1.0, MCP: 1.0, CH: 1.0, BZ: 1.0, DMP: 1.0, THIO: 1.0, TOL: 1.0, EB: 0.95, PX: 0.94, MX: 0.94, OX: 0.88, STY: 0.88, TMB: 0.02}
+      provenance: assumed
+      source: "D-005: ASSUMED split; the LVOC BREF 2017 4.2.2.1.1 removes the C9+ in two columns in series and asks for little C9+ and DCPD overhead; the C8 tail left in the bottoms keeps C-101's bottom temperature down and is recovered in C-102"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out}
+      - {id: reb, direction: in, kind: energy, delegates: stm1}
+      - {id: cond, direction: out, kind: energy, delegates: cw1}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: C102
+    block: PRE
+    title: Vacuum rerun column C-102 (C8 overhead, C9+ cut at the bottom, cooled)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {BD: 1.0, IB: 1.0, IP: 1.0, PE1: 1.0, IC5: 1.0, MCP: 1.0, CH: 1.0, BZ: 1.0, DMP: 1.0, THIO: 1.0, TOL: 1.0, EB: 1.0, PX: 1.0, MX: 1.0, OX: 0.99, STY: 0.98, TMB: 0.03}
+      provenance: assumed
+      source: "D-005: ASSUMED split; the BREF's second column runs under vacuum to keep the bottom temperature low and avoid polymerisation; no DCPD or naphthalene overhead (their hydrogen use is left out, D-005)"
+    links: [{target: equipment, ref: C-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out}
+      - {id: bot, direction: out, delegates: c9}
+      - {id: reb, direction: in, kind: energy, delegates: stm2}
+      - {id: cond, direction: out, kind: energy, delegates: cw2}
+  - id: M103
+    block: PRE
+    title: First-stage feed drum V-103 (overheads of C-101 and C-102)
+    class: Mixing
+    ports:
+      - {id: a, direction: in}
+      - {id: b, direction: in}
+      - {id: out, direction: out, delegates: cut}
+  - id: K101
+    block: HY1
+    title: Make-up hydrogen compressor K-101
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in, delegates: h2}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+  - id: SP102
+    block: HY1
+    title: Make-up hydrogen to the first and second stages
+    class: SplittingMaterial
+    split: {h1: 0.2}
+    ports:
+      - {id: in, direction: in}
+      - {id: h1, direction: out}
+      - {id: h2, direction: out, delegates: h2b}
+  - id: M201
+    block: HY1
+    title: First-stage charge pump P-201, hydrogen mixing (and the product recycle pump P-202)
+    class: Mixing
+    ports:
+      - {id: cut, direction: in, delegates: cut}
+      - {id: h2, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: E201
+    block: HY1
+    title: First-stage feed preheater E-201 (MP steam)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+  - id: R201
+    block: HY1
+    title: First-stage reactor R-201 (Pd trickle bed, adiabatic, with product recycle 2.5:1)
+    class: ReactingChemicals
+    reactions: [BD_H, IP_H, STY_H]
+    reactor: conversion
+    conversion: {BD_H: 0.99, IP_H: 0.99, STY_H: 0.95}
+    links: [{target: equipment, ref: R-201}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out, delegates: out}
+  - id: M301
+    block: HY2
+    title: Second-stage feed with make-up hydrogen (and the recycle gas, not a stream)
+    class: Mixing
+    ports:
+      - {id: liq, direction: in, delegates: liq}
+      - {id: h2, direction: in, delegates: h2}
+      - {id: out, direction: out}
+  - id: E301
+    block: HY2
+    title: Feed/effluent exchanger E-301, cold side (feed partly vaporised)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: hx, direction: in, kind: energy}
+  - id: H301
+    block: HY2
+    title: Second-stage reactor heater H-301 (fired)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: H-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: fh, direction: in, kind: energy, delegates: fh}
+  - id: R301
+    block: HY2
+    title: Second-stage reactor R-301 (NiMo and CoMo beds, vapour phase, adiabatic)
+    class: ReactingChemicals
+    reactions: [BD_H, IP_H, STY_H, B1_H, IB_H, M2B_H, PE1_H, HDS]
+    reactor: conversion
+    conversion: {BD_H: 0.999, IP_H: 0.999, STY_H: 0.999, B1_H: 0.998, IB_H: 0.998, M2B_H: 0.998, PE1_H: 0.998, HDS: 0.999}
+    links: [{target: equipment, ref: R-301}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: E302
+    block: HY2
+    title: Feed/effluent exchanger E-301, hot side (reactor effluent)
+    class: ExchangingThermalEnergy
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: hx, direction: out, kind: energy}
+  - id: E303
+    block: HY2
+    title: Reactor effluent trim cooler E-303
+    class: RemovingThermalEnergy
+    links: [{target: equipment, ref: E-303}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: V302
+    block: HY2
+    title: Cold separator V-302 with the recycle gas compressor K-301 (net vapour = purge)
+    class: SeparatingByGravity
+    recovery:
+      outlets:
+        vap: {H2: 0.95, N2: 0.95, H2S: 0.4, IC4: 0.08, NC4: 0.06, IB: 0.08, B1: 0.06, BD: 0.06, IC5: 0.02, NC5: 0.015, PE1: 0.015, M2B: 0.012, IP: 0.012, MCP: 0.003, CH: 0.002, BZ: 0.002, DMP: 0.002, THIO: 0.001, TOL: 0.0005}
+      provenance: assumed
+      source: "D-007: ASSUMED net split of the cold separator at 313 K: of the hydrogen not consumed, 95 % leaves with the recycle-gas purge to fuel gas (BREF 4.2.2.1.2), the rest dissolved in the liquid; light hydrocarbons and H2S partly in the purge, the rest to the depentaniser's off-gas"
+    links: [{target: equipment, ref: V-302}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out, delegates: purge}
+      - {id: liq, direction: out, delegates: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: C401
+    block: STB
+    title: Depentaniser C-401 (off-gas and C4/C5 distillate overhead, heart cut at the bottom, cooled)
+    class: Distilling
+    recovery:
+      outlets:
+        vent: {H2: 1.0, N2: 1.0, H2S: 1.0, IC4: 0.5, NC4: 0.4, IB: 0.5, B1: 0.4, BD: 0.4, IC5: 0.05, NC5: 0.04, PE1: 0.04, M2B: 0.03, IP: 0.03}
+        c5: {IC4: 0.5, NC4: 0.6, IB: 0.5, B1: 0.6, BD: 0.6, IC5: 0.945, NC5: 0.955, PE1: 0.955, M2B: 0.965, IP: 0.965, MCP: 0.01, CH: 0.002, BZ: 0.001}
+      provenance: assumed
+      source: "D-005: ASSUMED split; BREF 4.2.2.1.3: the uncondensed hydrogen, light gases and some butanes and pentanes go to fuel gas, the C5- distillate has very little benzene (0.1 % of the benzene here) and the bottoms are free of C5-; 0.5 % of the pentanes left in the heart cut"
+    links: [{target: equipment, ref: C-401}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: vent, direction: out}
+      - {id: c5, direction: out, delegates: c5}
+      - {id: bot, direction: out, delegates: hcut}
+      - {id: reb, direction: in, kind: energy, delegates: stm}
+      - {id: cond, direction: out, kind: energy, delegates: cw}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+  - id: M402
+    block: STB
+    title: Off-gas to the site fuel gas system (purge and depentaniser vent)
+    class: Mixing
+    ports:
+      - {id: purge, direction: in, delegates: purge}
+      - {id: vent, direction: in}
+      - {id: out, direction: out, delegates: offgas}
+
+streams:
+  - id: S1
+    title: Raw pyrolysis gasoline
+    from: PYG.out
+    to: C101.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 298.15, provenance: given, source: "Tan et al. 2024, 4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node A1, FS-PYGAS temperature (25 degC)"}
+        pressure: {value: 102.0, provenance: given, source: "Tan et al. 2024, 4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node A1, FS-PYGAS pressure (1.02 bar)"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        flow: {value: 100000.0, basis: mass, provenance: assumed, source: "D-002: 100 t/h, ASSUMED"}
+        composition: {basis: mass_fraction, values: {BZ: 0.250156, IC5: 0.149294, TMB: 0.089856, MCP: 0.075647, MX: 0.070044, PX: 0.070044, PE1: 0.050031, CH: 0.045428, EB: 0.030019, OX: 0.028018, IP: 0.025416, NAPH: 0.024515, STY: 0.020013, TOL: 0.019012, DCPD: 0.01571, BD: 0.014609, DMP: 0.010607, IB: 0.010006, THIO: 0.001575}, provenance: given, source: "Tan et al. 2024, 4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node A1, FS-PYGAS mass fractions (18 lumps, sum 0.9978) normalised to 1 and scaled by 0.998425 to make room for thiophene at 600 ppm(wt) sulfur (US 4,098,683 A, example feed); the lump identities are ASSUMED (D-003, D-004)"}
+  - id: S2
+    title: C-101 overhead (C5-C8) to the feed drum
+    from: C101.top
+    to: M103.a
+    template: mixture
+    state:
+      design:
+        temperature: {value: 336.06, provenance: assumed, source: "scripts/balance.py: the distillate's bubble point at C-101's top pressure (D-008)"}
+        pressure: {value: 400, provenance: assumed, source: "D-005: pumped from C-101's 150 kPa(a) reflux drum to the feed drum"}
+        phase: {value: liquid, provenance: assumed, source: "D-005: total condenser"}
+        flow: {value: 85604.6, provenance: calculated, source: 'cheme process propagate: separator C101 from S1', fingerprint: f3796ff50ef409ef}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, H2S: 0.0, IC4: 0.0, NC4: 0.0, IB: 0.0169824, B1: 0.0, BD: 0.0257188, IC5: 0.197042, NC5: 0.0, PE1: 0.0679304, M2B: 0.0, IP: 0.0355303, MCP: 0.085593, CH: 0.0514009, BZ: 0.304958, DMP: 0.0100801, THIO: 0.00178248, TOL: 0.0196488, EB: 0.0255791, STY: 0.0161023, PX: 0.0590561, MX: 0.0590561, OX: 0.0221149, TMB: 0.0014238, DCPD: 0.0, NAPH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S1', fingerprint: f3796ff50ef409ef}
+  - id: S3
+    title: C-101 bottoms (C8 tail and C9+) to the vacuum rerun column
+    from: C101.bot
+    to: C102.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 466.66, provenance: assumed, source: "scripts/balance.py: the bottoms' bubble point at C-101's bottom pressure (D-008)"}
+        pressure: {value: 180, provenance: assumed, source: "D-005: C-101 at 150 kPa(a) top, 180 bottom, ASSUMED"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 14395.4, provenance: calculated, source: 'cheme process propagate: separator C101 from S1', fingerprint: f3796ff50ef409ef}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, H2S: 0.0, IC4: 0.0, NC4: 0.0, IB: 0.0, B1: 0.0, BD: 0.0, IC5: 0.0, NC5: 0.0, PE1: 0.0, M2B: 0.0, IP: 0.0, MCP: 0.0, CH: 0.0, BZ: 0.0, DMP: 0.0, THIO: 0.0, TOL: 0.0, EB: 0.0118727, STY: 0.0193643, PX: 0.0332434, MX: 0.0332434, OX: 0.0265951, TMB: 0.615265, DCPD: 0.0997936, NAPH: 0.160623}, provenance: calculated, source: 'cheme process propagate: separator C101 from S1', fingerprint: f3796ff50ef409ef}
+  - id: S4
+    title: C-102 overhead (C8) to the feed drum
+    from: C102.top
+    to: M103.b
+    template: mixture
+    state:
+      design:
+        temperature: {value: 375.71, provenance: assumed, source: "scripts/balance.py: the distillate's bubble point at C-102's top pressure (D-008)"}
+        pressure: {value: 400, provenance: assumed, source: "D-005: pumped from C-102's 30 kPa(a) reflux drum to the feed drum"}
+        phase: {value: liquid, provenance: assumed, source: "D-005: total condenser"}
+        flow: {value: 1823.01, provenance: calculated, source: 'cheme process propagate: separator C102 from S3', fingerprint: 120e4f0abb937245}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, H2S: 0.0, IC4: 0.0, NC4: 0.0, IB: 0.0, B1: 0.0, BD: 0.0, IC5: 0.0, NC5: 0.0, PE1: 0.0, M2B: 0.0, IP: 0.0, MCP: 0.0, CH: 0.0, BZ: 0.0, DMP: 0.0, THIO: 0.0, TOL: 0.0, EB: 0.0835378, STY: 0.133525, PX: 0.233905, MX: 0.233905, OX: 0.185255, TMB: 0.129873, DCPD: 0.0, NAPH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C102 from S3', fingerprint: 120e4f0abb937245}
+  - id: S5
+    title: C9+ cut to storage
+    from: C102.bot
+    to: C9CUT.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: cooled to 40 degC in C-102's bottoms cooler, ASSUMED"}
+        pressure: {value: 300, provenance: assumed, source: "D-005: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 12572.4, provenance: calculated, source: 'cheme process propagate: separator C102 from S3', fingerprint: 120e4f0abb937245}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, H2S: 0.0, IC4: 0.0, NC4: 0.0, IB: 0.0, B1: 0.0, BD: 0.0, IC5: 0.0, NC5: 0.0, PE1: 0.0, M2B: 0.0, IP: 0.0, MCP: 0.0, CH: 0.0, BZ: 0.0, DMP: 0.0, THIO: 0.0, TOL: 0.0, EB: 0.0, STY: 0.000451447, PX: 0.0, MX: 0.0, OX: 0.000310011, TMB: 0.695679, DCPD: 0.116326, NAPH: 0.187233}, provenance: calculated, source: 'cheme process propagate: separator C102 from S3', fingerprint: 120e4f0abb937245}
+  - id: S6
+    title: C5-C8 cut to the first stage
+    from: M103.out
+    to: M201.cut
+    template: mixture
+    state:
+      design:
+        temperature: {value: 336.8, provenance: assumed, source: "scripts/balance.py: S2 and S4 mixed adiabatically (D-008)"}
+        pressure: {value: 400, provenance: assumed, source: "D-005: feed drum V-103"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 87427.6, provenance: calculated, source: 'cheme process propagate: mixer M103 from S2 S4', fingerprint: 740e65d7d765dfb5}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, H2S: 0.0, IC4: 0.0, NC4: 0.0, IB: 0.0167131, B1: 0.0, BD: 0.0253109, IC5: 0.193917, NC5: 0.0, PE1: 0.066853, M2B: 0.0, IP: 0.0349668, MCP: 0.0842355, CH: 0.0505857, BZ: 0.300121, DMP: 0.00992023, THIO: 0.00175421, TOL: 0.0193372, EB: 0.0264983, STY: 0.0179646, PX: 0.0618293, MX: 0.0618293, OX: 0.0247023, TMB: 0.00346102, DCPD: 0.0, NAPH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M103 from S2 S4', fingerprint: a8f00f447aa2d368}
+  - id: S7
+    title: Make-up hydrogen (hydrogen-1)
+    from: H2F.out
+    to: K101.in
+    template: hydrogen
+    state:
+      design:
+        temperature: {value: 313.15, provenance: given, source: "processes/hydrogen-1 process/flowsheet.yaml, product stream S17 (PSA hydrogen at 313.15 K)"}
+        pressure: {value: 2850, provenance: given, source: "processes/hydrogen-1 process/flowsheet.yaml, product stream S17 (2850 kPa(a))"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 1057.38, basis: mass, provenance: assumed, source: "D-006: 1042.82 kg/h of H2, 0.010428 kg per kg of raw pygas: the ratio of FS-H2-1 (23.188 kt/a at 99.87 wt% H2) to FS-PYGAS (2220.704 kt/a) of Tan et al. 2024, 4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node A1; assigning FS-H2-1 to the pygas unit is ASSUMED; the total includes hydrogen-1's nitrogen"}
+        composition: {basis: mole_fraction, values: {H2: 0.998996, N2: 0.001004}, provenance: given, source: "processes/hydrogen-1 process/flowsheet.yaml, product stream S17 (99.9 mol% H2, rest N2)"}
+  - id: S8
+    title: Compressed make-up hydrogen
+    from: K101.out
+    to: SP102.in
+    template: hydrogen
+    state:
+      design:
+        temperature: {value: 415.22, provenance: assumed, source: "scripts/balance.py: K-101's discharge, one stage, isentropic efficiency 0.75 (D-008)"}
+        pressure: {value: 6100, provenance: assumed, source: "D-006: above the first-stage reactor's 5900 kPa(a)"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 1057.38, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S7', fingerprint: 3207e8b98d6be771}
+        composition: {basis: mole_fraction, values: {H2: 0.998996, N2: 0.001004}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S7', fingerprint: 3207e8b98d6be771}
+  - id: S9
+    title: Make-up hydrogen to the first stage
+    from: SP102.h1
+    to: M201.h2
+    template: hydrogen
+    state:
+      design:
+        temperature: {value: 415.22, provenance: assumed, source: "scripts/balance.py: K-101's discharge, one stage, isentropic efficiency 0.75 (D-008)"}
+        pressure: {value: 6100, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 211.476, basis: mass, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S8', fingerprint: e5b02675e3f59a67}
+        composition: {basis: mole_fraction, values: {H2: 0.998996, N2: 0.001004}, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S8', fingerprint: 89a610ea24938ee2}
+  - id: S10
+    title: Make-up hydrogen to the second stage
+    from: SP102.h2
+    to: M301.h2
+    template: hydrogen
+    state:
+      design:
+        temperature: {value: 415.22, provenance: assumed, source: "scripts/balance.py: K-101's discharge, one stage, isentropic efficiency 0.75 (D-008)"}
+        pressure: {value: 6100, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 845.904, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S8 S9', fingerprint: 9bf74bced0b20057}
+        composition: {basis: mole_fraction, values: {H2: 0.998996, N2: 0.001004}, provenance: calculated, source: 'cheme process propagate: splitter SP102 from S8', fingerprint: 89a610ea24938ee2}
+  - id: S11
+    title: First-stage feed with hydrogen
+    from: M201.out
+    to: E201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 337.69, provenance: assumed, source: "scripts/balance.py: S6 and S9 mixed adiabatically (D-008)"}
+        pressure: {value: 6000, provenance: assumed, source: "D-006: charge pump P-201 to the first stage; US 4,098,683 A runs its first zone at about 840 psig (5.9 MPa(a))"}
+        phase: {value: two-phase, provenance: assumed, source: "D-006: liquid with hydrogen"}
+        flow: {value: 87639.1, provenance: calculated, source: 'cheme process propagate: mixer M201 from S6 S9', fingerprint: fbd452b7724427d8}
+        composition: {basis: mole_fraction, values: {H2: 0.0883743, N2: 8.8817e-05, H2S: 0.0, IC4: 0.0, NC4: 0.0, IB: 0.0152346, B1: 0.0, BD: 0.0230718, IC5: 0.176763, NC5: 0.0, PE1: 0.060939, M2B: 0.0, IP: 0.0318735, MCP: 0.0767838, CH: 0.0461108, BZ: 0.273571, DMP: 0.00904266, THIO: 0.00159903, TOL: 0.0176266, EB: 0.0241542, STY: 0.0163754, PX: 0.0563597, MX: 0.0563597, OX: 0.0225171, TMB: 0.00315485, DCPD: 0.0, NAPH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M201 from S6 S9', fingerprint: 49d2c5f10a27f118}
+  - id: S12
+    title: First-stage feed, preheated
+    from: E201.out
+    to: R201.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 373.93, provenance: assumed, source: "scripts/balance.py: the preheat that brings the adiabatic first stage to S13's outlet temperature (D-008)"}
+        pressure: {value: 5950, provenance: assumed, source: "D-006"}
+        phase: {value: two-phase, provenance: assumed, source: "D-006"}
+        flow: {value: 87639.1, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S11', fingerprint: 2433c15f2e3f924b}
+        composition: {basis: mole_fraction, values: {H2: 0.0883743, N2: 8.8817e-05, H2S: 0.0, IC4: 0.0, NC4: 0.0, IB: 0.0152346, B1: 0.0, BD: 0.0230718, IC5: 0.176763, NC5: 0.0, PE1: 0.060939, M2B: 0.0, IP: 0.0318735, MCP: 0.0767838, CH: 0.0461108, BZ: 0.273571, DMP: 0.00904266, THIO: 0.00159903, TOL: 0.0176266, EB: 0.0241542, STY: 0.0163754, PX: 0.0563597, MX: 0.0563597, OX: 0.0225171, TMB: 0.00315485, DCPD: 0.0, NAPH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S11', fingerprint: 2433c15f2e3f924b}
+  - id: S13
+    title: First-stage product to the second stage
+    from: R201.out
+    to: M301.liq
+    template: mixture
+    state:
+      design:
+        temperature: {value: 413.15, provenance: assumed, source: "D-006: first-stage outlet 140 degC, ASSUMED inside US 4,098,683 A's first zone (about 250 degF inlet, 350 degF outlet)"}
+        pressure: {value: 5900, provenance: assumed, source: "D-006"}
+        phase: {value: two-phase, provenance: assumed, source: "D-006: trickle bed, liquid with the unreacted hydrogen"}
+        flow: {value: 87639.1, provenance: calculated, source: 'cheme process propagate: reactor R201 from S12', fingerprint: 895c133388e43f10}
+        composition: {basis: mole_fraction, values: {H2: 0.0198074, N2: 9.54973e-05, H2S: 0.0, IC4: 0.0, NC4: 0.0, IB: 0.0163805, B1: 0.0245591, BD: 0.000248071, IC5: 0.190058, NC5: 0.0, PE1: 0.0655225, M2B: 0.0339281, IP: 0.000342708, MCP: 0.082559, CH: 0.049579, BZ: 0.294147, DMP: 0.00972279, THIO: 0.0017193, TOL: 0.0189524, EB: 0.0426976, STY: 0.000880353, PX: 0.0605987, MX: 0.0605987, OX: 0.0242107, TMB: 0.00339214, DCPD: 0.0, NAPH: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S12', fingerprint: 3c7fb88f29403c51}
+  - id: S14
+    title: Second-stage feed with make-up hydrogen
+    from: M301.out
+    to: E301.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 410.0, provenance: assumed, source: "scripts/balance.py: S13 and S10 mixed adiabatically (D-008)"}
+        pressure: {value: 5850, provenance: assumed, source: "D-006"}
+        phase: {value: two-phase, provenance: assumed, source: "D-006"}
+        flow: {value: 88485.0, provenance: calculated, source: 'cheme process propagate: mixer M301 from S10 S13', fingerprint: 32737c1a33124c3a}
+        composition: {basis: mole_fraction, values: {H2: 0.289679, N2: 0.000345887, H2S: 0.0, IC4: 0.0, NC4: 0.0, IB: 0.0118659, B1: 0.0177904, BD: 0.000179701, IC5: 0.137677, NC5: 0.0, PE1: 0.047464, M2B: 0.0245773, IP: 0.000248255, MCP: 0.0598051, CH: 0.0359147, BZ: 0.213078, DMP: 0.00704312, THIO: 0.00124545, TOL: 0.013729, EB: 0.0309298, STY: 0.000637721, PX: 0.0438973, MX: 0.0438973, OX: 0.0175381, TMB: 0.00245724, DCPD: 0.0, NAPH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S10 S13', fingerprint: 745ec846ca714cfb}
+  - id: S15
+    title: Second-stage feed after the feed/effluent exchanger
+    from: E301.out
+    to: H301.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 523.15, provenance: assumed, source: "D-008: E-301 cold-side outlet 250 degC, ASSUMED 35 K below the reactor inlet so that H-301 does the final heating and the control (BREF 4.2.2.1.2: partly vaporised in the exchanger, fully vaporised and raised to the reactor temperature in the heater)"}
+        pressure: {value: 5750, provenance: assumed, source: "D-006"}
+        phase: {value: two-phase, provenance: assumed, source: "D-006: partly vaporised (BREF 4.2.2.1.2)"}
+        flow: {value: 88485.0, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S14', fingerprint: 5e8165a4ac733ab5}
+        composition: {basis: mole_fraction, values: {H2: 0.289679, N2: 0.000345887, H2S: 0.0, IC4: 0.0, NC4: 0.0, IB: 0.0118659, B1: 0.0177904, BD: 0.000179701, IC5: 0.137677, NC5: 0.0, PE1: 0.047464, M2B: 0.0245773, IP: 0.000248255, MCP: 0.0598051, CH: 0.0359147, BZ: 0.213078, DMP: 0.00704312, THIO: 0.00124545, TOL: 0.013729, EB: 0.0309298, STY: 0.000637721, PX: 0.0438973, MX: 0.0438973, OX: 0.0175381, TMB: 0.00245724, DCPD: 0.0, NAPH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S14', fingerprint: 5e8165a4ac733ab5}
+  - id: S16
+    title: Second-stage reactor inlet
+    from: H301.out
+    to: R301.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 558.15, provenance: assumed, source: "D-006: about 545 degF, the second zone's inlet of US 4,098,683 A"}
+        pressure: {value: 5650, provenance: assumed, source: "D-006: US 4,098,683 A runs its second zone at about 790 psig (5.55 MPa(a))"}
+        phase: {value: vapor, provenance: assumed, source: "D-006: fully vaporised in H-301 (BREF 4.2.2.1.2)"}
+        flow: {value: 88485.0, provenance: calculated, source: 'cheme process propagate: pass-through H301 from S15', fingerprint: b5fed2db76b18524}
+        composition: {basis: mole_fraction, values: {H2: 0.289679, N2: 0.000345887, H2S: 0.0, IC4: 0.0, NC4: 0.0, IB: 0.0118659, B1: 0.0177904, BD: 0.000179701, IC5: 0.137677, NC5: 0.0, PE1: 0.047464, M2B: 0.0245773, IP: 0.000248255, MCP: 0.0598051, CH: 0.0359147, BZ: 0.213078, DMP: 0.00704312, THIO: 0.00124545, TOL: 0.013729, EB: 0.0309298, STY: 0.000637721, PX: 0.0438973, MX: 0.0438973, OX: 0.0175381, TMB: 0.00245724, DCPD: 0.0, NAPH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through H301 from S15', fingerprint: b5fed2db76b18524}
+  - id: S17
+    title: Second-stage reactor effluent
+    from: R301.out
+    to: E302.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 632.28, provenance: assumed, source: "scripts/balance.py: adiabatic outlet of R-301 with the recycle gas (D-008)"}
+        pressure: {value: 5550, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 88485.0, provenance: calculated, source: 'cheme process propagate: reactor R301 from S16', fingerprint: 63574a61e100ddab}
+        composition: {basis: mole_fraction, values: {H2: 0.203806, N2: 0.000387024, H2S: 0.00139218, IC4: 0.0132506, NC4: 0.0212586, IB: 2.65543e-05, B1: 0.000240685, BD: 2.01073e-07, IC5: 0.181497, NC5: 0.0530028, PE1: 0.000106218, M2B: 0.000332504, IP: 2.77781e-07, MCP: 0.0669179, CH: 0.0401861, BZ: 0.23842, DMP: 0.00788078, THIO: 1.39357e-06, TOL: 0.0153618, EB: 0.0353212, STY: 7.13567e-07, PX: 0.0491181, MX: 0.0491181, OX: 0.019624, TMB: 0.00274949, DCPD: 0.0, NAPH: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R301 from S16', fingerprint: 776db0d94ef1f752}
+  - id: S18
+    title: Reactor effluent after the feed/effluent exchanger
+    from: E302.out
+    to: E303.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 459.26, provenance: assumed, source: "scripts/balance.py: the effluent with the recycle gas after giving E-301's duty Q6 (D-008)"}
+        pressure: {value: 5500, provenance: assumed, source: "D-006"}
+        phase: {value: two-phase, provenance: assumed, source: "D-006"}
+        flow: {value: 88485.0, provenance: calculated, source: 'cheme process propagate: pass-through E302 from S17', fingerprint: 9270f47ac3618c25}
+        composition: {basis: mole_fraction, values: {H2: 0.203806, N2: 0.000387024, H2S: 0.00139218, IC4: 0.0132506, NC4: 0.0212586, IB: 2.65543e-05, B1: 0.000240685, BD: 2.01073e-07, IC5: 0.181497, NC5: 0.0530028, PE1: 0.000106218, M2B: 0.000332504, IP: 2.77781e-07, MCP: 0.0669179, CH: 0.0401861, BZ: 0.23842, DMP: 0.00788078, THIO: 1.39357e-06, TOL: 0.0153618, EB: 0.0353212, STY: 7.13567e-07, PX: 0.0491181, MX: 0.0491181, OX: 0.019624, TMB: 0.00274949, DCPD: 0.0, NAPH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E302 from S17', fingerprint: 9270f47ac3618c25}
+  - id: S19
+    title: Cooled reactor effluent to the cold separator
+    from: E303.out
+    to: V302.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: cold separator at 40 degC, ASSUMED"}
+        pressure: {value: 5450, provenance: assumed, source: "D-006"}
+        phase: {value: two-phase, provenance: assumed, source: "D-007"}
+        flow: {value: 88485.0, provenance: calculated, source: 'cheme process propagate: pass-through E303 from S18', fingerprint: c135c0416519a822}
+        composition: {basis: mole_fraction, values: {H2: 0.203806, N2: 0.000387024, H2S: 0.00139218, IC4: 0.0132506, NC4: 0.0212586, IB: 2.65543e-05, B1: 0.000240685, BD: 2.01073e-07, IC5: 0.181497, NC5: 0.0530028, PE1: 0.000106218, M2B: 0.000332504, IP: 2.77781e-07, MCP: 0.0669179, CH: 0.0401861, BZ: 0.23842, DMP: 0.00788078, THIO: 1.39357e-06, TOL: 0.0153618, EB: 0.0353212, STY: 7.13567e-07, PX: 0.0491181, MX: 0.0491181, OX: 0.019624, TMB: 0.00274949, DCPD: 0.0, NAPH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E303 from S18', fingerprint: c135c0416519a822}
+  - id: S20
+    title: Recycle-gas purge to fuel gas
+    from: V302.vap
+    to: M402.purge
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: cold separator"}
+        pressure: {value: 5450, provenance: assumed, source: "D-007"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 1261.46, provenance: calculated, source: 'cheme process propagate: separator V302 from S19', fingerprint: f4a6994b5ce4c0b5}
+        composition: {basis: mole_fraction, values: {H2: 0.957999, N2: 0.00181922, H2S: 0.00275537, IC4: 0.00524505, NC4: 0.00631117, IB: 1.05111e-05, B1: 7.14537e-05, BD: 5.96938e-08, IC5: 0.0179607, NC5: 0.00393382, PE1: 7.8834e-06, M2B: 1.97425e-05, IP: 1.64933e-08, MCP: 0.000993317, CH: 0.000397677, BZ: 0.00235938, DMP: 7.79872e-05, THIO: 6.8953e-09, TOL: 3.80046e-05, EB: 0.0, STY: 0.0, PX: 0.0, MX: 0.0, OX: 0.0, TMB: 0.0, DCPD: 0.0, NAPH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V302 from S19', fingerprint: f4a6994b5ce4c0b5}
+  - id: S21
+    title: Cold separator liquid to the depentaniser
+    from: V302.liq
+    to: C401.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: cold separator"}
+        pressure: {value: 5450, provenance: assumed, source: "D-007: let down into C-401"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 87223.5, provenance: calculated, source: 'cheme process propagate: separator V302 from S19', fingerprint: f4a6994b5ce4c0b5}
+        composition: {basis: mole_fraction, values: {H2: 0.0127715, N2: 2.42528e-05, H2S: 0.00104689, IC4: 0.0152784, NC4: 0.0250447, IB: 3.0618e-05, B1: 0.000283551, BD: 2.36884e-07, IC5: 0.22292, NC5: 0.0654318, PE1: 0.000131126, M2B: 0.000411725, IP: 3.43964e-07, MCP: 0.0836164, CH: 0.0502644, BZ: 0.298213, DMP: 0.0098572, THIO: 1.74481e-06, TOL: 0.0192433, EB: 0.0442679, STY: 8.94311e-07, PX: 0.0615595, MX: 0.0615595, OX: 0.0245947, TMB: 0.00344593, DCPD: 0.0, NAPH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V302 from S19', fingerprint: f4a6994b5ce4c0b5}
+  - id: S22
+    title: Depentaniser off-gas
+    from: C401.vent
+    to: M402.vent
+    template: mixture
+    state:
+      design:
+        temperature: {value: 339.75, provenance: assumed, source: "scripts/balance.py: the reflux drum at the C4/C5 distillate's bubble point (D-008)"}
+        pressure: {value: 350, provenance: assumed, source: "D-005: C-401 at 350 kPa(a) top, 400 bottom, ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 2239.79, provenance: calculated, source: 'cheme process propagate: separator C401 from S21', fingerprint: 395dc54eb4d1a2a4}
+        composition: {basis: mole_fraction, values: {H2: 0.281252, N2: 0.000534092, H2S: 0.0230545, IC4: 0.168229, NC4: 0.220612, IB: 0.000337133, B1: 0.00249773, BD: 2.08665e-06, IC5: 0.245456, NC5: 0.0576372, PE1: 0.000115506, M2B: 0.000272009, IP: 2.27242e-07, MCP: 0.0, CH: 0.0, BZ: 0.0, DMP: 0.0, THIO: 0.0, TOL: 0.0, EB: 0.0, STY: 0.0, PX: 0.0, MX: 0.0, OX: 0.0, TMB: 0.0, DCPD: 0.0, NAPH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C401 from S21', fingerprint: 395dc54eb4d1a2a4}
+  - id: S23
+    title: Off-gas to the site fuel gas system
+    from: M402.out
+    to: OFFGAS.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 322.03, provenance: assumed, source: "scripts/balance.py: S20 and S22 mixed adiabatically as ideal gases (D-008)"}
+        pressure: {value: 350, provenance: assumed, source: "D-007: purge let down to the off-gas header; the compression into the site fuel gas system is outside the boundary"}
+        phase: {value: vapor, provenance: assumed, source: "D-007"}
+        flow: {value: 3501.25, provenance: calculated, source: 'cheme process propagate: mixer M402 from S20 S22', fingerprint: d4018f19c1fba9af}
+        composition: {basis: mole_fraction, values: {H2: 0.855119, N2: 0.00162385, H2S: 0.00584125, IC4: 0.0300219, NC4: 0.0388893, IB: 6.01643e-05, B1: 0.000440297, BD: 3.67832e-07, IC5: 0.0525446, NC5: 0.0120978, PE1: 2.42442e-05, M2B: 5.80921e-05, IP: 4.85314e-08, MCP: 0.000842312, CH: 0.000337222, BZ: 0.00200071, DMP: 6.61315e-05, THIO: 5.84707e-09, TOL: 3.22271e-05, EB: 0.0, STY: 0.0, PX: 0.0, MX: 0.0, OX: 0.0, TMB: 0.0, DCPD: 0.0, NAPH: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M402 from S20 S22', fingerprint: 4dd9566f18ccc108}
+  - id: S24
+    title: Hydrogenated C4/C5 cut to the steam cracker
+    from: C401.c5
+    to: C5CUT.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: subcooled to 40 degC in C-401's overhead system, ASSUMED"}
+        pressure: {value: 600, provenance: assumed, source: "D-005: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 22693.2, provenance: calculated, source: 'cheme process propagate: separator C401 from S21', fingerprint: 395dc54eb4d1a2a4}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, H2S: 0.0, IC4: 0.0256559, NC4: 0.0504669, IB: 5.14146e-05, B1: 0.000571376, BD: 4.77338e-07, IC5: 0.70749, NC5: 0.209861, PE1: 0.000420563, M2B: 0.00133436, IP: 1.11476e-06, MCP: 0.00280822, CH: 0.000337621, BZ: 0.00100153, DMP: 0.0, THIO: 0.0, TOL: 0.0, EB: 0.0, STY: 0.0, PX: 0.0, MX: 0.0, OX: 0.0, TMB: 0.0, DCPD: 0.0, NAPH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C401 from S21', fingerprint: 395dc54eb4d1a2a4}
+  - id: S25
+    title: Hydrotreated C6-C8 heart cut to aromatics extraction
+    from: C401.bot
+    to: HCUT.in
+    template: mixture
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: cooled to 40 degC in C-401's bottoms cooler, ASSUMED"}
+        pressure: {value: 500, provenance: assumed, source: "D-005: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 62290.6, provenance: calculated, source: 'cheme process propagate: separator C401 from S21', fingerprint: 395dc54eb4d1a2a4}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, H2S: 0.0, IC4: 0.0, NC4: 0.0, IB: 0.0, B1: 0.0, BD: 0.0, IC5: 0.00169693, NC5: 0.000498085, PE1: 9.98167e-07, M2B: 3.13416e-06, IP: 2.61835e-09, MCP: 0.126029, CH: 0.0763722, BZ: 0.453562, DMP: 0.0150071, THIO: 2.65639e-06, TOL: 0.0292971, EB: 0.0673959, STY: 1.36155e-06, PX: 0.0937215, MX: 0.0937215, OX: 0.0374443, TMB: 0.00524627, DCPD: 0.0, NAPH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C401 from S21', fingerprint: 395dc54eb4d1a2a4}
+  # energy streams: every duty and power from scripts/balance.py (D-008)
+  - {id: Q1, title: "C-101 reboiler (MP steam)", kind: energy, from: MPS.c101, to: C101.reb, state: {design: {duty: {value: 14083.6, provenance: assumed, source: "scripts/balance.py: C-101's energy balance with its condenser Q2"}}}}
+  - {id: Q2, title: "C-101 overhead condenser", kind: energy, from: C101.cond, to: CW.c101, state: {design: {duty: {value: 10852.5, provenance: assumed, source: "scripts/balance.py: the distillate at 1.3 x the Underwood minimum reflux (D-008)"}}}}
+  - {id: Q3, title: "C-102 reboiler (MP steam)", kind: energy, from: MPS.c102, to: C102.reb, state: {design: {duty: {value: 797.7, provenance: assumed, source: "scripts/balance.py: C-102's energy balance with its condenser Q4"}}}}
+  - {id: Q4, title: "C-102 overhead condenser and C9+ cut cooler", kind: energy, from: C102.cond, to: CW.c102, state: {design: {duty: {value: 2000.6, provenance: assumed, source: "scripts/balance.py: the distillate at 1.3 x the Underwood minimum reflux, and S5 cooled to 40 degC (D-008)"}}}}
+  - {id: Q5, title: "First-stage feed preheater E-201 (MP steam)", kind: energy, from: MPS.e201, to: E201.stm, state: {design: {duty: {value: 2097.9, provenance: assumed, source: "scripts/balance.py: S11 heated to S12 (D-008)"}}}}
+  - {id: Q6, title: "Feed/effluent exchanger E-301", kind: energy, from: E302.hx, to: E301.hx, state: {design: {duty: {value: 15168.9, provenance: assumed, source: "scripts/balance.py: the effluent with the recycle gas cooled from S17 to S18 (D-008)"}}}}
+  - {id: Q7, title: "Second-stage reactor heater H-301 (fired)", kind: energy, from: FUEL.h301, to: H301.fh, state: {design: {duty: {value: 2448.3, provenance: assumed, source: "scripts/balance.py: the feed with the recycle gas heated from S15 to S16 and fully vaporised (D-008)"}}}}
+  - {id: Q8, title: "Reactor effluent trim cooler E-303", kind: energy, from: E303.cw, to: CW.e303, state: {design: {duty: {value: 14445.4, provenance: assumed, source: "scripts/balance.py: the effluent with the recycle gas cooled from S18 to S19 (D-008)"}}}}
+  - {id: Q9, title: "C-401 reboiler (MP steam)", kind: energy, from: MPS.c401, to: C401.reb, state: {design: {duty: {value: 9179.2, provenance: assumed, source: "scripts/balance.py: C-401's energy balance with its condenser Q10"}}}}
+  - {id: Q10, title: "C-401 overhead condenser, C4/C5 and heart cut coolers", kind: energy, from: C401.cond, to: CW.c401, state: {design: {duty: {value: 8942.6, provenance: assumed, source: "scripts/balance.py: the distillate at 1.3 x the Underwood minimum reflux, S24 and S25 cooled to 40 degC (D-008)"}}}}
+  - {id: P1, title: "Predistillation pumps (feed, refluxes, products)", kind: energy, from: POWER.pre, to: C101.pw, state: {design: {duty: {value: 52.0, provenance: assumed, source: "scripts/balance.py: V dP / efficiency 0.65, ASSUMED"}}}}
+  - {id: P2, title: "First-stage charge pump P-201 and product recycle pump P-202", kind: energy, from: POWER.hy1, to: M201.pw, state: {design: {duty: {value: 332.5, provenance: assumed, source: "scripts/balance.py: V dP / efficiency 0.65, recycle 2.5 times the fresh feed (D-006)"}}}}
+  - {id: P3, title: "Make-up hydrogen compressor K-101", kind: energy, from: POWER.k101, to: K101.pw, state: {design: {duty: {value: 424.7, provenance: assumed, source: "scripts/balance.py: ideal-gas compression, isentropic efficiency 0.75, ASSUMED"}}}}
+  - {id: P4, title: "Recycle gas compressor K-301", kind: energy, from: POWER.k301, to: V302.pw, state: {design: {duty: {value: 109.4, provenance: assumed, source: "scripts/balance.py: the recycle gas (1500 scf/bbl, US 4,098,683 A) over a loop pressure drop of 500 kPa, isentropic efficiency 0.75 (D-007)"}}}}
+  - {id: P5, title: "Stabiliser pumps (refluxes, products)", kind: energy, from: POWER.stb, to: C401.pw, state: {design: {duty: {value: 13.8, provenance: assumed, source: "scripts/balance.py: V dP / efficiency 0.65, ASSUMED"}}}}
+layout: {bfd: {}, pfd: {}}

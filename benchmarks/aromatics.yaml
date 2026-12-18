@@ -1,4 +1,4 @@
-# Benchmarks of aromatics: cumene, BTX extraction, linear alkylbenzene and the xylene loop. Schema: schemas/benchmarks.schema.json;
+# Benchmarks of aromatics: cumene, BTX extraction, linear alkylbenzene, the xylene loop and pygas hydrotreating. Schema: schemas/benchmarks.schema.json;
 # rules: docs/benchmarks.md. Ranges are facts from the cited source, in our own form.
 #
 # btx-1: since the Tier 2 upgrade (process-library#633) its energy is calculated from the
@@ -166,6 +166,37 @@ kpis:
           kind: bref
           accessed: "2026-12-12"
 
+  pygas-hydrotreating-total-energy:
+    title: Electricity, steam and fired heat per t of hydrotreated pyrolysis gasoline
+    unit: kWh/t
+    references:
+      - id: bref-lvoc-pygas-units-energy
+        range: [418, 462]
+        basis: unallocated
+        note: "The source's total for pygas hydrotreating units (BB1), per tonne of product; reading the product as the hydrotreated heart cut is ours. The BREF notes that only a few operators reported and that configurations differ widely. Independent of pygas-hydrotreating-1, whose energy is calculated from its flowsheet."
+        conditions: {technology: "steam-cracked naphtha hydrofining: predistillation, two-stage hydrogenation, stabilisation (BB1)", region: EU, year: 2012}
+        source:
+          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: Table 4.3, p. 217
+          kind: bref
+          accessed: "2026-12-17"
+  pygas-hydrotreating-electricity:
+    title: Electricity per t of hydrotreated pyrolysis gasoline
+    unit: kWh/t
+    references:
+      - id: bref-lvoc-pygas-units-electricity
+        range: [15, 54]
+        basis: unallocated
+        note: "The source's electrical energy for pygas hydrotreating units (BB1), per tonne of product; reading the product as the hydrotreated heart cut is ours. Independent of pygas-hydrotreating-1."
+        conditions: {technology: "steam-cracked naphtha hydrofining (BB1)", region: EU, year: 2012}
+        source:
+          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: Table 4.3, p. 217
+          kind: bref
+          accessed: "2026-12-17"
+
 datasets:
   # The flowsheet-derived dataset since 2026-11-03 (processes/cumene-1 DESIGN.md D-013); it
   # replaces the pilot's Tier 0 dataset cumene-zeolite-alkylation.
@@ -221,3 +252,18 @@ datasets:
         expression: feed:POWER / (product:PX + product:OX)
         reference: bref-lvoc-xylene-units-electricity
         out_of_range_reason: "About 53 kWh/t against the BREF's 292 to 320: the flowsheet counts the recycle compressor and four pumps only; the adsorber's pump-around and rotary valve, reflux and bottoms pumps, air coolers and the heater's fans are a cut-off without an amount (p-xylene-1 D-010, lca/lca.yaml)."
+  # processes/pygas-hydrotreating-1 DESIGN.md D-009: the flowsheet-derived dataset (scripts/balance.py
+  # energy balance). Total energy above the BREF's BB1 range because the columns are not heat
+  # integrated; electricity at the bottom edge.
+  - process: pygas-hydrotreating-1
+    dataset: pyrolysis-gasoline-hydrotreating-to-a-c6-c8-heart-cut-two-stages-100-t-h-raw-pygas
+    conditions: {technology: "two-stage pygas hydrotreating with C9+ predistillation (vacuum rerun column), Pd first stage, NiMo/CoMo second stage with fired heater, depentaniser", basis: conceptual design (scripted energy balance)}
+    kpis:
+      pygas-hydrotreating-total-energy:
+        expression: (feed:POWER + feed:MPS + feed:FUEL) / product:HCUT
+        reference: bref-lvoc-pygas-units-energy
+        out_of_range_reason: "About 474 kWh/t against the BREF's 418 to 462: the MP steam (420 kWh/t) is above the BREF's 182 to 363 because the raw feed enters C-101 cold and no heat integration is designed (pygas-hydrotreating-1 D-009, open item I-02)."
+      pygas-hydrotreating-electricity:
+        expression: feed:POWER / product:HCUT
+        reference: bref-lvoc-pygas-units-electricity
+        out_of_range_reason: "14.97 kWh/t against the BREF's 15 to 54: the flowsheet counts the pumps, the make-up compressor and the recycle-gas compressor only; air coolers, the vacuum system, the heater's fans and instrument air are not counted (pygas-hydrotreating-1 D-008, D-009, lca/lca.yaml cut-offs)."

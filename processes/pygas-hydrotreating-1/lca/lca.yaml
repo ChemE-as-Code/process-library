@@ -1,0 +1,91 @@
+# Goal and scope of the pygas-hydrotreating-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the
+# hydrotreater with its amount per kg of heart cut from the design case of
+# process/flowsheet.yaml, with the C4/C5 cut, the C9+ cut and the off-gas as co-products. This
+# study links no background, so every purchased input carries `missing:` with the activity it
+# should connect to, never zero, and no values from licensed databases. In the Atlas LCI
+# (scripts/build_lci.py) lca/mappings.yaml links the make-up hydrogen to hydrogen-1, the MP steam
+# as heat and the fired heat as heat from natural gas; the shared lci/mappings.yaml links
+# electricity and cooling water. The raw pygas stays a gap: its producer (a naphtha cracker) is
+# not in the library yet (D-010, open item I-01).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of a hydrotreated C6-C8 pyrolysis gasoline heart
+  cut (aromatics extraction feed) from two-stage hydrotreating of steam-cracker pygas at the
+  concept stage: which inputs, co-products and utilities the unit exchanges per kg of heart cut,
+  as the link between a naphtha cracker and an aromatics extraction in the library.
+functional_unit: {product: HCUT, amount: 1, unit: kg, source: "1 kg of hydrotreated C6-C8 heart cut (78.9 wt% aromatics, below 1 ppm S) to the extraction unit, stream S25 (D-002, D-010)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links instead
+# of being mapped free (the schema's gate-to-gate maps every feed free), as hydrotreating-1.
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: RER
+technology: "Two-stage pyrolysis gasoline hydrotreating, 100 t/h raw pygas (800 kt/a): two-column C9+ predistillation (the second under vacuum), first-stage liquid-phase selective hydrogenation on palladium at 5.9 MPa and 140 degC with product recycle, second-stage vapour-phase NiMo/CoMo hydrotreating at 5.65 MPa and 285 degC inlet with recycle gas, feed/effluent exchanger and fired heater, depentaniser; make-up hydrogen from hydrogen-1; no heat integration beyond the feed/effluent exchanger (LVOC BREF 2017 4.2.2.1, US 4,098,683 A)"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA); the feed composition from Tan et al. 2024 (CC BY 4.0, NOTICE.md)"
+system_model: cutoff
+# D-010: the heart cut, the C4/C5 cut, the C9+ cut and the off-gas are fuel-range hydrocarbons
+# (two of them burnt), so energy content (LHV) is the physical relationship (hierarchy step 2),
+# as hydrotreating-1 and the library's other refining-type entries.
+allocation:
+  method: energy
+  coproducts: [HCUT, C5CUT, C9CUT, OFFGAS]
+  source: "DESIGN.md D-010: energy (LHV) allocation between the co-produced hydrocarbon streams, the library's rule for refinery-type products (docs/system-model.md section 2, step 2)"
+  deviation: >-
+    No curated rule of lci/mappings.yaml covers this split, and the WBCSD price ratio cannot be
+    used: no sourced prices exist at concept for the heart cut, the C5 cut, the C9+ cut and the
+    off-gas. All four are hydrocarbon fuel-grade streams of one fractionation, so energy (LHV) is
+    the physical basis that fits them (DESIGN.md D-010).
+  properties:
+    HCUT: {energy: 41558, source: "LHV of stream S25 from the ideal-gas formation enthalpies of process/materials.yaml (CO2 and H2O as gas), scripts/balance.py (D-010)"}
+    C5CUT: {energy: 45287, source: "LHV of stream S24 from the formation enthalpies, scripts/balance.py (D-010)"}
+    C9CUT: {energy: 41067, source: "LHV of stream S5 from the formation enthalpies, scripts/balance.py (D-010)"}
+    OFFGAS: {energy: 56088, source: "LHV of stream S23 (86 mol% H2, C4/C5), its H2S not counted, from the formation enthalpies, scripts/balance.py (D-010)"}
+flows:
+  # --- raw materials
+  - key: feed:PYG
+    missing: "not linked (an Atlas gap, D-010): the library's naphtha steam cracker (ethylene-naphtha-1) is not in the library yet, and ethylene-1's minor pygas is another feedstock and grade; connect to: raw pyrolysis gasoline of a naphtha steam cracker, per kg"
+    source: "flowsheet stream S1, 100 t/h of raw pygas, Rotterdam dataset node A1 composition (D-002, D-003)"
+  - key: feed:H2F
+    missing: "linked in the Atlas LCI to hydrogen-1 (SMR with PSA, 99.9 mol%) by lca/mappings.yaml; connect to: hydrogen, 99.9 mol%, at about 2.9 MPa, per kg"
+    source: "flowsheet stream S7, the make-up hydrogen at the Rotterdam node's ratio to pygas (D-006)"
+  # --- utilities
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "flowsheet energy streams Q1, Q3 and Q9 (reboilers of C-101, C-102, C-401) and Q5 (first-stage feed heater E-201), from scripts/balance.py (D-008)"
+  - key: feed:FUEL
+    missing: "linked as heat from natural gas, counted as the heat absorbed (lca/mappings.yaml, as hda-1 and btx-1); connect to: heat from natural gas (or fuel gas) in an industrial furnace, per kWh absorbed, with its combustion emissions"
+    source: "flowsheet energy stream Q7, the second-stage heater H-301 (D-008)"
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) EU site country"
+    source: "flowsheet energy streams P1 to P5: pumps, the make-up compressor K-101 and the recycle compressor K-301 (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower, per kWh removed"
+    source: "flowsheet energy streams Q2, Q4 and Q10 (column condensers and rundown coolers) and Q8 (the effluent trim cooler E-303) (D-008)"
+  # product:HCUT, product:C5CUT, product:C9CUT and product:OFFGAS are the co-products (allocation above, D-010)
+emission_exclusions:
+  - {id: fugitive-voc, method: equipment-leaks, reason: "No P&ID yet: fugitive benzene, other hydrocarbons, hydrogen and H2S from flanges, seals and valves are not estimated at the concept stage (DESIGN.md L-3)."}
+  - {id: vents-and-flare, method: flare, reason: "Relief, depressuring and the vacuum system's vent go to the site flare or vapour recovery, ASSUMED; not quantified (L-3)."}
+  - {id: catalyst-regeneration, method: combustion, reason: "In situ regeneration of the first-stage catalyst with a steam-air mixture (LVOC BREF 4.2.2.1.2) is periodic and not modelled; its flue gas is not estimated (L-3)."}
+  - {id: effluent-organics, method: effluent, reason: "The water that enters dissolved in the pygas and from steaming is drained at the drum boots to the site wastewater treatment with dissolved hydrocarbons (LVOC BREF 4.3.2.1: 0.01 to 0.2 m3 per t of product for pygas units); neither the water (it comes with the feed, not counted in the model's dry pygas) nor its organic load is estimated (L-3)."}
+cutoff:
+  - {id: hydrogenation-catalysts, title: "First-stage palladium and second-stage NiMo/CoMo catalysts (replacement, averaged)", unit: kg, per_year: 42500, reason: "not modelled; the LVOC BREF (4.3.6.2) reports 0.0015 to 0.04 kg of spent first-stage and 0.009 to 0.12 kg of spent second-stage catalyst per t of product, midpoints 0.0208 + 0.0645 kg/t x 498 kt/a of heart cut = 42.5 t/a, fresh charge taken equal to spent; to metal recovery", source: "DESIGN.md L-3; LVOC BREF 2017 section 4.3.6.2"}
+  - {id: vacuum-system, title: "Motive steam or power of C-102's vacuum system", unit: kWh, per_year: 0, reason: "not sized at the concept stage (L-3)", source: "DESIGN.md L-3"}
+  - {id: amine-treating, title: "Amine treating of the off-gas H2S before the site fuel gas system", unit: kWh, per_year: 0, reason: "shared site infrastructure outside the boundary; the H2S leaves in the off-gas (0.6 mol%) (L-4)", source: "DESIGN.md L-4"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating time 8000 h/a (ASSUMED, D-002); 25 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals, as the family aromatics
+  modelling: {principle: attributional}
+  geography: {description: "Generic EU steam-cracker site, not chosen; feed composition of the Rotterdam cluster (Tan et al. 2024, node A1); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #1906, unreviewed"

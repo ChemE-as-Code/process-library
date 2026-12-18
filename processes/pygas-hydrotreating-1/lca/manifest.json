@@ -1,0 +1,204 @@
+{
+  "schema": "cheme/lca-manifest/v1",
+  "functional_unit": "1 kg HCUT",
+  "case": "design",
+  "boundary": "cradle-to-gate",
+  "allocation": "energy",
+  "inputs": {
+    "process.yaml": "sha256:40a4c836edcf548c63a6b5df7ae826088f9ae83a320d7204a961fbf065455039",
+    "process/materials.yaml": "sha256:f22fb3f21c3458fe7c22ebd8b91255c18726e378bc335ecc422bf0aa1721d2ca",
+    "process/flowsheet.yaml": "sha256:1aa014b2f0d61b0984325aa51b5912aa64c3495997c2a6b50af8531233061d4b",
+    "lca/lca.yaml": "sha256:1b502280c162eebb792d85ca983c1d79bcbb8ec748d389e9f0831ba456d5e13a",
+    "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847",
+    "process/simulation.yaml": "sha256:3f6f4a3fe0945a276159469c84cd9b1b72527e0ce0dc6f427d760c7cc40e8d00"
+  },
+  "results": "sha256:296dd91b5a1e77e975a44612e248ca93e9c4b6020f859d7e0d4ac677b2523703",
+  "mapping": "sha256:0024a46079fd782daf966267b653d93b741595f11e672a8ba9acd9f6e1f87e1d",
+  "background": {
+    "backend": "factors",
+    "profiles": [
+      {
+        "id": "desnz-ghg-2026",
+        "fingerprint": "sha256:6d7cd7e8f75e2e921a0952c7f815ee78cb4144f447530043c465e83f5b98b3b1"
+      }
+    ],
+    "sources": []
+  },
+  "categories": [
+    {
+      "id": "climate-change",
+      "unit": "kg CO2-eq",
+      "method": "GWP100"
+    }
+  ],
+  "settings": {
+    "scenarios": [
+      "baseline"
+    ],
+    "uncertainty": null
+  },
+  "software": {
+    "cheme-as-code": "1.17"
+  },
+  "result": {
+    "classification": "partial",
+    "label": "partial screening carbon footprint",
+    "gaps": 6,
+    "publication": "public",
+    "publishable": true,
+    "factors_published": false,
+    "factor_status": {
+      "feed:PYG": "gap",
+      "feed:H2F": "gap",
+      "feed:MPS": "gap",
+      "feed:FUEL": "gap",
+      "feed:POWER": "gap",
+      "product:HCUT": "none",
+      "product:C5CUT": "none",
+      "product:C9CUT": "none",
+      "product:OFFGAS": "none",
+      "product:CW": "gap"
+    }
+  },
+  "data_quality": {
+    "TeR": 3.0,
+    "GeR": 3.0,
+    "TiR": 1.0,
+    "dqr": 2.3333,
+    "P": 4.0,
+    "C": 4.0,
+    "dqr_pef": 2.75,
+    "primary_share": 0.0,
+    "weighted": false,
+    "basis": "unit process (unweighted)",
+    "weakest": "TeR",
+    "exchanges": 6
+  },
+  "balance": {
+    "dataset": "pyrolysis-gasoline-hydrotreating-to-a-c6-c8-heart-cut-two-stages-100-t-h-raw-pygas",
+    "basis": "1 h of operation",
+    "tolerance": 0.05,
+    "tolerance_basis": "design maturity concept (sourced screening)",
+    "status": {
+      "lci-mass-balance": "closed",
+      "lci-element-balance": "closed",
+      "lci-carbon-origin": "closed"
+    },
+    "problems": [],
+    "mass": {
+      "unit": "kg",
+      "in": 101057.38,
+      "out": 101057.45,
+      "residual": -0.07,
+      "relative": -1e-06,
+      "closed": true
+    },
+    "mass_unassessable": null,
+    "elements": {
+      "C": {
+        "in": 88850.10802,
+        "out": 88850.1677,
+        "residual": -0.059677187,
+        "relative": -1e-06,
+        "closed": true
+      },
+      "H": {
+        "in": 12132.69377,
+        "out": 12132.69802,
+        "residual": -0.004249316,
+        "relative": 0.0,
+        "closed": true
+      },
+      "N": {
+        "in": 14.56287813,
+        "out": 14.56278764,
+        "residual": 9.0494e-05,
+        "relative": 6e-06,
+        "closed": true
+      },
+      "S": {
+        "in": 60.01533232,
+        "out": 60.02144659,
+        "residual": -0.006114273,
+        "relative": -0.000102,
+        "closed": true
+      }
+    },
+    "no_composition": {},
+    "carbon": {
+      "unit": "kg C",
+      "inputs": {
+        "fossil": 88850.10802,
+        "biogenic": 0.0,
+        "atmospheric": 0.0
+      },
+      "outputs": {
+        "products": 88850.1677
+      },
+      "declared_outputs": {},
+      "in": 88850.10802,
+      "out": 88850.1677,
+      "residual": -0.059677187,
+      "relative": -1e-06,
+      "closed": true,
+      "mismatched": [],
+      "problems": []
+    },
+    "energy": {
+      "unit": "kWh",
+      "inputs": {
+        "steam": 26158.4,
+        "heat": 2448.3,
+        "electricity": 932.4,
+        "heat rejected": 36241.1
+      },
+      "outputs": {},
+      "closure": 0.0,
+      "unclassified": [],
+      "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
+    },
+    "excluded": {
+      "feed:FUEL": "energy: in the energy closure",
+      "feed:MPS": "energy: in the energy closure",
+      "feed:POWER": "energy: in the energy closure",
+      "product:CW": "energy: in the energy closure"
+    },
+    "cutoff": {
+      "cutoff:amine-treating": {
+        "direction": "input",
+        "amount": 0.0,
+        "unit": "kWh"
+      },
+      "cutoff:hydrogenation-catalysts": {
+        "direction": "input",
+        "amount": 5.3125,
+        "unit": "kg"
+      },
+      "cutoff:vacuum-system": {
+        "direction": "input",
+        "amount": 0.0,
+        "unit": "kWh"
+      },
+      "emission-excluded:catalyst-regeneration": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:effluent-organics": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:fugitive-voc": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      },
+      "emission-excluded:vents-and-flare": {
+        "direction": "output",
+        "amount": null,
+        "unit": "kg"
+      }
+    }
+  }
+}
