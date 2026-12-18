@@ -1,0 +1,77 @@
+# Goal and scope of the isobutene-tba-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant
+# with its amount per kg of high-purity isobutene from the design case of process/flowsheet.yaml.
+# This study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero. In the Atlas LCI (scripts/build_lci.py)
+# lca/mappings.yaml links the tert-butanol to tert-butanol-1's product, the LP and MP steam as
+# heat, the wastewater to wastewater treatment and the C8 purge to incineration; the shared
+# lci/mappings.yaml links electricity and cooling water through its proxies. Isobutene is the one
+# product and needs no allocation; the C8 purge and the process water are wastes.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of high-purity isobutene made by dehydrating
+  tert-butanol in the liquid phase over a strongly acidic ion-exchange resin, with an isobutene
+  column, a decanter and a drying column and an azeotrope column that recycles the unconverted
+  tert-butanol, at the concept stage: which raw materials, utilities and wastes the plant
+  exchanges per kg of isobutene, as the foreground for a cradle-to-gate study with the
+  library's tert-butanol, and as a second isobutene producer beside the MTBE cracking route.
+functional_unit: {product: IBP, amount: 1, unit: kg, source: "1 kg of high-purity isobutene (99.997 wt%, about 34 ppm(wt) water) as a liquid at 800 kPa(a) at the plant gate, stream S9 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Dehydration of tert-butanol in the liquid phase on a strongly acidic ion-exchange resin in one fixed bed at 393 K and 1950 kPa(a), heated by LP steam (US 7,235,704 B2 Example 2); 26.8 % of the tert-butanol converted per pass, 99.95 % selectivity to isobutene; isobutene column at 600 kPa(a), decanter and drying column for the isobutene, C8 column, azeotrope column near atmospheric pressure recycling tert-butanol with 16.4 wt% water and rejecting the water; about 100 kt/a in 8000 h; no heat integration"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:TBAF
+    missing: "linked to processes/tert-butanol-1 (lca/mappings.yaml): dry tert-butanol (99.96 wt%), per kg of its product"
+    source: "flowsheet stream S1, 1.324 kg/kg (D-003); the stoichiometric minimum is 1.321 kg/kg"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 to P3, the pumps only, 0.0068 kWh/kg (D-008; a lower bound, I-05)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q1 (E-101), Q2 (R-101), Q7 (C-901's reboiler) and Q9 (C-1601's reboiler), 1.477 kWh/kg (D-008)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "flowsheet energy streams Q3 (C-401's reboiler) and Q5 (C-601's reboiler), 0.545 kWh/kg (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q4, Q6, Q8 and Q10 (the condensers) and Q11 (the wastewater cooler), 1.842 kWh/kg (D-008)"
+  # --- wastes
+  - key: product:C8P
+    treatment: {kind: waste, route: "incineration of the C8 purge (C-601's distillate: about 68 wt% tert-butanol, 20 wt% C8 olefins, 12 wt% water) as a non-halogenated liquid organic waste"}
+    missing: "linked to the shared incineration entry (lca/mappings.yaml), per kg; connect to: incineration of a liquid organic waste with about 62 wt% fossil carbon"
+    source: "flowsheet stream S12, 0.0023 kg/kg (D-007)"
+  - key: product:WW
+    treatment: {kind: waste, route: "wastewater treatment: C-901's bottoms and the decanter's water phase with about 45 ppm(wt) tert-butanol, to the site's biological treatment"}
+    missing: "linked to the shared wastewater entry (lca/mappings.yaml), per kg; connect to: treatment of wastewater from chemical production in a biological plant"
+    source: "flowsheet stream S17, 0.321 kg/kg: the water of reaction (0.321 kg/kg) and the feed's water (D-007)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of isobutene and tert-butanol from flanges, seals and valves are not estimated at the concept stage (D-010)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The isobutene product is stored under pressure and the tert-butanol feed tank is blanketed (ASSUMED); their losses are not estimated (D-010)."}
+  - {id: column-vents, method: flare, reason: "The condensers' inert vents and the relief valves go to the site flare header (ASSUMED); no continuous vent is in the balance and the flare is not estimated (D-010)."}
+cutoff:
+  - {id: resin-replacement, title: "Acidic ion-exchange resin of the reactor R-101", unit: kg, per_year: 5000, reason: "Of the order of 10 m3 of resin (about 2 m3 at US 7,235,704 B2 Example 2's space-time yield of 5.8 kg isobutene per litre and hour, times a margin of about 5 for a plant bed and for ageing, ASSUMED) at about 0.5 t/m3 bulk (ASSUMED), replaced every year (ASSUMED: no open source read here gives its life): about 5 t/a, 0.05 g per kg of product, 30 ppm of the input mass (0.6 of 16 547 kg/h); its manufacture and the spent resin's disposal cut off with the amount", source: "D-010; the volume and life ASSUMED"}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011", cpc: "34110"}   # ISIC Rev.4 2011 Manufacture of basic chemicals; CPC 34110 hydrocarbons, as isobutene-1
+  modelling: {principle: attributional}
+  geography: {description: "Generic site beside the tert-butanol producer, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #1909, unreviewed"

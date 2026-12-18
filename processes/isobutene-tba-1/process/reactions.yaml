@@ -1,0 +1,36 @@
+# Reactions of isobutene-tba-1 (DESIGN.md D-004). Schema cheme/reactions/v1.
+# Model basis: a conversion specification, not kinetics. tert-Butanol is dehydrated to isobutene
+# and water in the homogeneous liquid (isobutene kept dissolved by the pressure) over a strongly
+# acidic sulfonic-acid ion-exchange resin in a fixed bed at 393 K and 1900 kPa(a), as in
+# US 7,235,704 B2 Example 2 (SRC-1) and US 4,423,271 A (SRC-2). The reaction is an equilibrium:
+# per pass about 27 % of the tert-butanol converts (the conversion of SRC-1's Example 2 across
+# its one reactor, derived from its Table 2, D-004), the rest is recycled. A trace of the
+# isobutene dimerises to C8 olefins (DIM); its rate per kmol of tert-butanol converted is
+# SRC-1 Example 2's C8 in the overhead of its C8 column (D-004). The rates are set on the
+# reactor step R101 (`selectivity:` in process/flowsheet.yaml), not here.
+# Heats of reaction on the liquid basis at 298.15 K: the ideal-gas formation enthalpies of
+# process/materials.yaml less thermo 0.6.1's heats of vaporization at 298.15 K (tert-butanol
+# 46.88 kJ/mol DIPPR_PERRY_8E, isobutene 20.14 HEOS_FIT, water 43.99 HEOS_FIT, diisobutene 34.98
+# MORGAN_KOBAYASHI, an estimate), DESIGN.md D-009. Negative = exothermic, kJ/kmol of extent.
+# tert-butanol-1 uses the same numbers for the reverse reaction (-35 830 kJ/kmol).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: DEH
+    title: Dehydration of tert-butanol to isobutene (acidic ion-exchange resin)
+    equation: C4H10O <=> C4H8 + H2O
+    stoichiometry: {TBA: -1, IB: 1, H2O: 1}
+    reversible: true
+    phase: liquid
+    catalyst: "strongly acidic sulfonated styrene-divinylbenzene cation-exchange resin in the H form (for example Amberlyst 15), 2 to 7 equiv H+/kg, beads 0.5 to 2 mm (US 7,235,704 B2)"
+    heat_of_reaction: {value: 35830, temperature: 298.15, provenance: calculated, source: "liquid formation enthalpies at 298.15 K: chemicals 1.5.2 ideal-gas values (tert-butanol CRC, isobutene and water ATcT) less thermo 0.6.1 heats of vaporization (DIPPR_PERRY_8E for tert-butanol, HEOS_FIT for isobutene and water): -37 736 - 285 809 + 359 376 kJ/kmol; endothermic (D-009)"}
+    sources: ["US 7,235,704 B2 (Oxeno Olefinchemie, 2007) Process for preparing isobutene from tert-butanol, https://patents.google.com/patent/US7235704B2/en", "US 4,423,271 A (Chemische Werke Huels, 1983) Process for producing high purity isobutene by dehydrating tertiary butanol, https://patents.google.com/patent/US4423271A/en"]
+  - id: DIM
+    title: Dimerisation of isobutene to C8 olefins (side reaction on the same resin)
+    equation: 2 C4H8 -> C8H16
+    stoichiometry: {IB: -2, DIB: 1}
+    reversible: false
+    phase: liquid
+    catalyst: "same acidic resin (side reaction)"
+    heat_of_reaction: {value: -70006, temperature: 298.15, provenance: calculated, source: "liquid formation enthalpies at 298.15 K: chemicals 1.5.2 ideal-gas values (diisobutene CRC, isobutene ATcT) less thermo 0.6.1 heats of vaporization (MORGAN_KOBAYASHI for diisobutene, an estimate; HEOS_FIT for isobutene): -145 478 + 2 x 37 736 kJ/kmol (D-009)"}
+    sources: ["US 7,235,704 B2: C8 hydrocarbons removed overhead in the C8 column of its Examples", "US 4,423,271 A: C8 olefins as the by-product, isobutene selectivity above 99.9 mol%"]

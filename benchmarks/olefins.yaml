@@ -17,6 +17,10 @@
 # Europe in 2000, recorded as a zero-width range and not widened; the IEA best-practice values
 # (Saygin et al. 2009) are recorded beside them. The recovery references are BASF's lower bound
 # for its NMP process and the conventional yield of US 7 994 378 B2.
+#
+# isobutene-tba-1:
+# No open plant figure of the tert-butanol dehydration route was found; both KPIs record
+# no_open_reference and are computed for the record (process-library#1909).
 schema: cheme-as-code/benchmarks/v1
 family: olefins
 
@@ -190,6 +194,25 @@ kpis:
       (2026-12-13); the dataset's value is the single-stage ethylene compression and recycle of the
       concept flowsheet (DESIGN.md D-010).
 
+  ib-tba-per-isobutene:
+    title: tert-Butanol per kg of isobutene by dehydration of tert-butanol
+    unit: kg/kg
+    no_open_reference: >-
+      No open source read with a plant's tert-butanol use per kg of isobutene (2026-12-17):
+      US 7,235,704 B2 and US 4,423,271 A give laboratory examples, which are the dataset's own
+      basis and not an independent reference, and the Rotterdam dataset of Tan et al. (2024, 4TU,
+      node M6) makes isobutene together with MTBE, so its feed cannot be split. The stoichiometric
+      floor is 1.321 kg/kg (74.12 over 56.11).
+  ib-tba-specific-steam:
+    title: Steam heat (LP and MP, condensing) per t of isobutene by dehydration of tert-butanol
+    unit: GJ/t
+    no_open_reference: >-
+      No open source read with a plant's steam per tonne of isobutene from tert-butanol
+      (2026-12-17): the patents above give no plant energy figures, and the Rotterdam node M6
+      (Tan et al. 2024) reports one steam balance for MTBE and isobutene together, with a
+      low-pressure steam export, which cannot be split to the isobutene route
+      (processes/isobutene-tba-1/DESIGN.md D-008).
+
 datasets:
   - process: mto-olefins-1
     dataset: ethylene-and-propylene-from-methanol-mto-1800-kt-a-methanol
@@ -241,3 +264,9 @@ datasets:
     kpis:
       lao-ethylene-per-olefins: {expression: feed:ETHYLENE / ( product:C4 + product:C6 + product:C8 + product:C10 + product:C12C14 + product:C16C18 + product:C20P )}
       lao-specific-power: {expression: feed:POWER / ( product:C4 + product:C6 + product:C8 + product:C10 + product:C12C14 + product:C16C18 + product:C20P )}
+  - process: isobutene-tba-1
+    dataset: high-purity-isobutene-by-dehydration-of-tert-butanol-over-acidic-resin-100-kt-a
+    conditions: {technology: "liquid-phase dehydration of dry tert-butanol over an acidic ion-exchange resin, distillative water and tert-butanol recycle, no heat integration", basis: "concept flowsheet, 100 kt/a, conversion of one patent example, ASSUMED column refluxes"}
+    kpis:
+      ib-tba-per-isobutene: {expression: feed:TBAF / product:IBP}
+      ib-tba-specific-steam: {expression: ( feed:LPS + feed:MPS ) / product:IBP, per: product:IBP}
