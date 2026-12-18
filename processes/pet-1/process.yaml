@@ -33,10 +33,11 @@ description: |
   liquid-basis duties are core's; the evaporation, condensers, pelletising, crystallisation and
   drives come from a balance script. Per kg of PET: 0.836 kg PTA, 22.4 g isophthalic acid, 0.332 kg
   glycol, 50 g demineralised water, 2.0 g nitrogen, 0.357 kWh of HTM heat, 0.054 kWh of MP steam,
-  0.072 kWh electricity, 0.388 kWh to cooling water; 0.239 kg of wastewater, 1.2 g fossil CO2 and
-  0.04 g acetaldehyde to air. The heat and power are the process duties only: the HTM system's
-  heat losses and the site utilities' power are left out (lca/lca.yaml system_boundary), so the
-  heat is about 56 % and the power about a third of a published site estimate (D-008). See DESIGN.md
+  0.194 kWh electricity, 0.388 kWh to cooling water; 0.239 kg of wastewater, 1.2 g fossil CO2 and
+  0.04 g acetaldehyde to air. The heat is the process duties only: the HTM system's
+  heat losses are left out (lca/lca.yaml system_boundary), so the heat is about 56 % of a
+  published site estimate and a lower bound; the power includes an ASSUMED site-services allowance
+  closing it to the IEA's best practice (D-008, D-013). See DESIGN.md
   for every assumption.
 families: [polymers]
 keywords: [polyethylene terephthalate, PET, polyester, bottle grade, PTA, terephthalic acid, isophthalic acid, ethylene glycol, MEG, direct esterification, polycondensation, melt polymerisation, finisher, disc-ring reactor, antimony, solid-state polycondensation, SSP, crystallisation, degree of polymerisation, intrinsic viscosity, acetaldehyde, diethylene glycol, design specification, recycle]
@@ -84,7 +85,7 @@ chemistry:
     - {chemical: acetaldehyde, role: emission, inventory_key: "emission:AA", note: "0.040 g/kg, the vacuum system's vent"}
     - {chemical: ethylene-glycol, role: emission, inventory_key: "emission:EG", note: "1 mg/kg after the SSP gas cleaning"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.072 kWh/kg: agitators, paste, melt and HTM pumps, vacuum pumps, pelletiser, nitrogen blowers, conveying"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.194 kWh/kg: agitators, paste, melt and HTM pumps, vacuum pumps, pelletiser, nitrogen blowers, conveying (0.072) and the site services (P6, 0.123, ASSUMED, D-013)"}
     - {chemical: methane, role: utility, inventory_key: "feed:HTM", note: "0.357 kWh/kg of heat from a natural-gas-fired heat-transfer-medium heater, counted as heat absorbed by the esterifiers (with the process column's reflux), prepolymerisers, finisher and the ejectors' motive glycol"}
     - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.054 kWh/kg of MP steam heat to the crystallisers' nitrogen heaters"}
     - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.388 kWh/kg removed: process column condenser, spray and after-condensers, cutter water, chip cooler, SSP loop cooler"}

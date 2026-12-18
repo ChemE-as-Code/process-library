@@ -51,6 +51,10 @@ flows:
   - key: feed:POWER
     missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-011; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
     source: "flowsheet energy streams P1 (recycle-gas compressor), P2 and P3 (refrigeration), P4 (pumps), 0.111 kWh/kg (D-008)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: MP steam 1800 kPa(a) from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy stream Q21, MP steam imported to C-402's reboiler, 0.049 kWh/kg (D-016)"
+    notes: "The duty by which DWSIM's C-402 reboiler (6534 kW, diagnostic run, D-015) exceeds the hand balance's (4689 kW): which enthalpies are right is not settled, so the larger duty is counted (ASSUMED). It is the plant's whole steam import, 0.18 GJ/t, still below the LVOC BREF's 0.3-1.7 GJ/t, because both reaction heats serve the columns with no losses counted (D-008). C-401's DWSIM excess (+621 kW) is not added: its shortcut column condenses the whole overhead where the design has a partial condenser (D-015)."
   - key: product:CW
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-011; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
     source: "flowsheet energy streams Q11 to Q20 (condensers, coolers, the quenches, the refrigeration's heat, R-101's rest), D-008"

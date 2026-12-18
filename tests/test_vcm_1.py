@@ -7,7 +7,7 @@ scripts/balance.py) are read as YAML and checked against what the folder states:
 - the product is 300 kt/a of 99.99+ wt% VCM;
 - the HCl balance closes: all the cracker's HCl goes to oxychlorination, 1 % of it is neutralised;
 - the specific consumptions and the chlorine balance are the ones DESIGN.md and process.yaml state;
-- R-201's and R-101's heat cover the columns without steam import;
+- R-201's and R-101's heat cover the columns; the only steam import is C-402's DWSIM excess (D-016);
 - the Tier 1 dataset is gone, pvc-1 links the Tier 2 dataset and the benchmark binds it by its keys.
 """
 
@@ -121,7 +121,10 @@ def test_steam_integration(streams):
     assert _duty(streams, "Q2") > 0 and _duty(streams, "Q20") > 0  # nothing imported, rest to CW
     assert _duty(streams, "Q1") + _duty(streams, "Q20") == pytest.approx(15062.7, rel=2e-3)
     sheet = _load("process/flowsheet.yaml")
-    assert not [f for f in sheet["feeds"] if f.get("utility", {}).get("kind") == "steam"]
+    # one steam import (D-016): the DWSIM diagnostic's C-402 reboiler (6534 kW) less Q5
+    steam = [f for f in sheet["feeds"] if f.get("utility", {}).get("kind") == "steam"]
+    assert [f["id"] for f in steam] == ["MPS"]
+    assert _duty(streams, "Q21") == pytest.approx(6534 - _duty(streams, "Q5"), abs=1.0)
 
 
 def test_tier1_dataset_removed_and_consumer_linked():

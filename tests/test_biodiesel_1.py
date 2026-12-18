@@ -179,13 +179,15 @@ def test_the_stated_specific_consumptions(streams, kg):
     assert lps / bd == pytest.approx(0.124, abs=0.0005)
     assert mps / bd == pytest.approx(0.032, abs=0.0005)
     assert power / bd == pytest.approx(0.0183, abs=0.00005)
+    # D-014: P7, the plant services, closes the total to SRC-2's 439 Btu/gal at 0.8739 kg/L
+    assert (power + _duty(streams, "P7")) / bd == pytest.approx(439 * 0.00029307107 / (3.785411784 * 0.8739), abs=0.00005)
     assert cw / bd == pytest.approx(0.096, abs=0.0005)
     readme = _text("README.md")
     for stated in (
         "1.005 kg of oil",
         "0.124 kWh of LP-steam heat",
         "0.032 kWh of MP-steam heat",
-        "0.018 kWh of power",
+        "0.039 kWh of power",
         "1.15 kg of wash water",
     ):
         assert stated in readme

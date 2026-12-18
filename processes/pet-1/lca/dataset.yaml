@@ -88,19 +88,20 @@ system_boundary:
     cleaning
   - the process duties of the heat-transfer medium, the MP steam and the cooling water, and the process
     drives
+  - the site services' power (chilled water, compressed air, tank farm, glycol and chip handling, buildings,
+    lighting) as one allowance, P6, closing the electricity to the IEA's best-practice 0.7 GJ/t (D-013)
+  - 'no steam export: the esterification vapours condense at about 375 K at the column''s 110 kPa(a),
+    too cold for a steam header (D-013)'
   excluded:
   - 'Heat losses of the heat-transfer-medium system, the vessels and the jacketed melt lines, and the
     start-up and cleaning heat: not estimated (no open figure). With them out, the process heat (HTM 1.28
     GJ/t absorbed and MP steam 0.20 GJ/t) is about 56 % of the PBL/TNO MIDDEN report''s estimate for one
     bottle-grade site (2.21 GJ/t fuel and 0.43 GJ/t steam); the heater''s efficiency is in the linked
-    background heat, not missing (D-008).'
+    background heat, not missing (D-008). The HTM and MP steam carry a lognormal uncertainty whose 95
+    % range reaches 1.8 times (D-013).'
   - The process column's reflux is an ASSUMED ratio of 0.5 (0.21 GJ/t boiled up in the esterifiers and
     condensed again); the column is not designed (D-006, L-5).
   - The dissolution heat of PTA in the paste and the heat of crystallisation of the chips (L-3).
-  - 'Site utilities'' own power: chilled water, compressed air, buildings and lighting (the cooling water''s
-    pumps and fans are in the linked cooling-water service, the nitrogen''s power in asu-1). The electricity
-    counted, 72 kWh/t of process drives as ASSUMED allowances, is about a third of the MIDDEN report''s
-    200 kWh/t for a site (D-008).'
   - 'Polymer waste (POL BREF: 0.14 to 18 kg/t for the melt phase, up to 0.67 kg/t for SSP), the HTM make-up
     and fugitive losses (D-010).'
   cutoff: the gas cleaning's catalyst and the dryer's sieve cut off with their amounts (below 0.001 %
@@ -266,7 +267,15 @@ exchanges:
       efficiency is in the linked background heat, so none is added here. The heat losses of the HTM system,
       the vessels and the jacketed melt lines are not counted: with the MP steam the process heat is 1.48
       GJ/t, about 56 % of the MIDDEN report''s 2.64 GJ/t of fuel and steam for one site (dataset system_boundary.excluded,
-      D-008).'
+      D-008). A lower bound (D-013): the MIDDEN site''s fuel at the heater''s 92 to 107 % LHV plus its
+      steam is 2.46 to 2.79 GJ/t of heat, 1.66 to 1.88 times the modelled 1.48; the uncertainty records
+      that range. No steam is raised from the esterification vapours: the process column runs at 110 kPa(a),
+      its water condenses at about 375 K and could raise only sub-atmospheric steam (below about 76 kPa(a)
+      at a 10 K approach), for which the plant has no user (D-013).'
+  uncertainty:
+    gsd2: 1.8
+    source: 'D-013: the modelled duties as the lower bound, the PBL/TNO MIDDEN site''s fuel and steam
+      as heat (1.66 to 1.88 times the modelled process heat) at the top of the 95 % range'
   streams:
   - Q1
   - Q2
@@ -295,6 +304,10 @@ exchanges:
     source: flowsheet energy stream Q12, the crystallisers' nitrogen heaters, 0.0543 kWh/kg (D-008)
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: MP steam 2500 kPa(a) from a natural-gas-fired
       site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat'
+    notes: 'A lower bound with the HTM heat (D-013): the nitrogen heaters'' duty, no losses.'
+  uncertainty:
+    gsd2: 1.8
+    source: 'D-013: as feed:HTM, the MIDDEN site''s heat at the top of the 95 % range'
   streams:
   - Q12
   source: flowsheet energy stream Q12, the crystallisers' nitrogen heaters, 0.0543 kWh/kg (D-008)
@@ -311,23 +324,29 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 3594.6
+  amount: 9722.2
   unit: kWh
   link:
-    source: flowsheet energy streams P1 to P5, 0.0719 kWh/kg (D-008)
+    source: flowsheet energy streams P1 to P5, the process drives (0.0719 kWh/kg, D-008), and P6, the
+      site services and drives they do not list, closing the total to the IEA's best-practice 0.7 GJ/t
+      (0.1944 kWh/kg, D-013)
     missing: 'linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage);
       connect to: electricity, medium voltage, grid mix of the (undecided) site country'
-    notes: 'Process drives only, as ASSUMED allowances: about a third of the PBL/TNO MIDDEN report''s
-      estimate for a bottle-grade site (0.20 kWh/kg) and of the IEA''s 0.19 to 0.22 kWh/kg; the site utilities''
-      own power (chilled water, compressed air, buildings, lighting) is not in it (dataset system_boundary.excluded,
-      D-008).'
+    notes: The process drives (P1 to P5, ASSUMED allowances) are 0.072 kWh/kg; P6 adds 0.123 kWh/kg of
+      site services (chilled water, compressed air, tank farm, glycol and chip handling, buildings, lighting)
+      not designed here, ASSUMED to make up the difference to the IEA's best practice (0.194 kWh/kg).
+      The MIDDEN report's site estimate is 0.200 and the NAPCOR US average of seven plants 0.230 kWh/kg;
+      the IEA's Western European average is 0.222 (D-013).
   streams:
   - P1
   - P2
   - P3
   - P4
   - P5
-  source: flowsheet energy streams P1 to P5, 0.0719 kWh/kg (D-008)
+  - P6
+  source: flowsheet energy streams P1 to P5, the process drives (0.0719 kWh/kg, D-008), and P6, the site
+    services and drives they do not list, closing the total to the IEA's best-practice 0.7 GJ/t (0.1944
+    kWh/kg, D-013)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -817,8 +836,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:852f9aef88c840dc8f2d5b6ac6cf5ac8db25e401e814815dcf2e6d4b69f45d99
-    lca/lca.yaml: sha256:bc92d522f729af479fceaf2bddabfe684275596ef38ff022b4a0e47599acfbbc
-    process.yaml: sha256:c1d52c10af108a253aa91253bbe892e32036154336fa72dc0b8328b2447f2348
-    process/flowsheet.yaml: sha256:4e571b3c9e867168cb2e8f087e4b0633f8a3e0d3b429f9326143380749b0e589
+    lca/lca.yaml: sha256:d1f7c25a5fc59723271d67b807e68a522191a4f5cde13c24e454d2dda9b8e541
+    process.yaml: sha256:48f538a09e7700c975e5c8c5ac32e69936e57cabb120aa2ad0be638e1a10caae
+    process/flowsheet.yaml: sha256:55c27b859bdd220902941d7db6b5f868df6d943c0db9b5e0dc5048bb413ae3ff
     process/materials.yaml: sha256:81ed48d44316990dc66fe16adb8f00332c535b41628ba0548a64da1063199600
     process/simulation.yaml: sha256:fc9013e2dbdcf4ca6e89dd448bcb7501eb62fa1a9e1ea60f2b3419889b6831d2

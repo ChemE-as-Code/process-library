@@ -211,10 +211,11 @@ Decision:
   follows its vapour's path (cooled to its dew point, condensed, subcooled), and each heater is
   the condenser's duty plus the net enthalpy change of the step's liquids, so that every step's
   energy balance closes on the entry's own heat capacities.
-- Power: 74 kW in all (agitators, pumps, vacuum pumps; ASSUMED), 0.018 kWh per kg; SRC-2's
-  model plant uses 439 Btu/gal, 0.039 kWh per kg (benchmark).
+- Power: 74 kW for the listed drives (agitators, pumps, vacuum pumps; ASSUMED), 0.018 kWh per
+  kg; SRC-2's model plant uses 439 Btu/gal, 0.039 kWh per kg (benchmark). Updated 2026-12-17:
+  P7 adds 83.6 kW of plant services so the total is 157.6 kW, 0.039 kWh per kg (D-014).
 - Steam: 502.2 kW of LP-steam heat (Q1, Q3, Q5, Q6) and 128.5 kW of MP-steam heat (Q10),
-  0.124 and 0.032 kWh per kg, 0.156 in all; 389.3 kW to cooling water, 0.096 kWh per kg. SRC-2's
+  0.124 and 0.032 kWh per kg, 0.156 in all (a lower bound, D-014); 389.3 kW to cooling water, 0.096 kWh per kg. SRC-2's
   model plant uses 3,550 Btu/gal of natural gas and steam (0.31 kWh per kg as fuel, 0.25 as
   steam at the boiler's 80 %, SRC-2 p. 9).
 - No heat integration (L-6): the dryer's feed heated from 333 to 368 K and its product cooled
@@ -271,6 +272,30 @@ lower bound: LUC depends on origin and accounting convention, and adds roughly +
 would exceed the rest of the footprint of the biodiesel. Energy or economic allocation (33 to 39 % to the oil)
 would raise the allocated burden by about 1.6 to 1.9 times. A library soybean-crushing process (#977) would
 replace the open activity.
+## D-014 Plant services power and the steam lower bound (2026-12-17)
+Issue #1904 found the dataset's power (18 kWh/t) at less than half of SRC-2's model plant (39 kWh/t)
+and its steam heat (0.56 GJ/t) at about 60 % of the model's (0.91 GJ/t as steam).
+Decision:
+- Power: a new energy stream P7, 83.6 kW from POWER to the mixer M101 (a step without a computed
+  duty, so it is not counted as heat), closes the plant's power to SRC-2's model plant of the
+  same route: 439 Btu/gal = 0.12866 kWh per gallon of 3.3081 kg (0.8739 kg/L, D-002) =
+  0.03889 kWh/kg, x 4052.51 kg/h = 157.6 kW, less P1 to P6 (74 kW). P7 stands for what the
+  flowsheet does not list: the tank farm, transfer and loading pumps, oil and glycerol handling,
+  compressed air, nitrogen, lighting, buildings and control room (ASSUMED to make up the
+  difference; SRC-2's plant also runs centrifuges where this one decants by gravity, so part of
+  its figure may not apply, and the allowance is an upper estimate of the services). Power goes
+  from 0.0183 to 0.0389 kWh per kg of biodiesel.
+- Steam: the 0.156 kWh/kg of steam heat (0.56 GJ/t) is kept and stated as a lower bound. The
+  separation duties are hand estimates at reflux 1 and without heat losses (L-4), and no tank
+  heating, tracing or building heat is counted. SRC-2's 3,550 Btu/gal at the boiler's 80 % is
+  0.252 kWh/kg as steam (0.91 GJ/t), 1.6 times ours. No consumer is identified for the
+  difference, so it is not booked as a stream; lca/lca.yaml carries it as an uncertainty on
+  feed:LPS and feed:MPS: lognormal with a squared geometric standard deviation of 1.6, so that
+  the 95 % range reaches SRC-2's figure (the only distribution the library exports; its lower
+  half is wider than a lower bound needs).
+- Rejected: scaling every duty to SRC-2 (its plant also differs in heat recovery, which the
+  source does not state); adding a centrifuge (the dataset decants by gravity, D-006).
+
 ## Method and dependency table
 
 | step | status | basis |

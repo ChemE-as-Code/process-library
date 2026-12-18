@@ -41,7 +41,8 @@ Headline numbers and their caveats (per kg of biodiesel, unallocated):
   FAME-glycerol-methanol is qualified in core (D-006, D-007, L-1).
 - 0.124 kWh of LP-steam heat (the wash water warmed from 298 K included), 0.032 kWh of MP-steam
   heat (the glycerol column's reboiler, whose bottoms boil at 405 K at 42 kPa(a)), 0.096 kWh to
-  cooling water and 0.018 kWh of power, without heat integration (D-008, D-009, L-6). The flash,
+  cooling water and 0.039 kWh of power (site services included, D-014), without heat integration
+  (D-008, D-009, L-6); the steam is a lower bound, up to 1.6 times higher on SRC-2's model plant (D-014). The flash,
   dryer and column duties are hand estimates (D-009, L-4).
 - 1.15 kg of wash water to treatment, one wash at the source's 1 gallon per gallon (D-007).
 - The preliminary LCI allocates by mass (89.3 % to the biodiesel); the soybean oil and the

@@ -184,7 +184,7 @@ duty and power from one enthalpy basis (liquids at constant heat capacity from 2
 through the heat of vaporization at 298.15 K and the ideal-gas heat capacity, SRC-6), the adiabatic
 mixers' temperatures, and the furnace's natural gas.
 
-**Heat integration, no steam import.**
+**Heat integration, no steam import (amended by D-016: 1.85 MW of MP steam imported to C-402).**
 - R-201 raises 17.3 MW of MP steam (about 1800 kPa(a), below the 483 K jacket): the feed preheater
   E-201 (4.0 MW), C-301 (1.6), C-402 (4.7), the stripper C-202 (0.3), C-401 (3.4), and the rest (Q2,
   3.3 MW) to C-302.
@@ -394,6 +394,41 @@ read); HCl at 246 K and 1.2 MPa is a weak regime of a cubic EOS, so C401 numbers
 values. Shortcut columns (Fenske-Underwood-Gilliland) give no profile and no azeotropes; the
 cracker is a conversion reactor (D-004). Status stays unreviewed.
 
+## D-016 MP steam import to C-402's reboiler (2026-12-17)
+
+**Decided.** The plant imports 1845 kW of MP steam (1800 kPa(a), 480 K) from the site header to
+C-402's reboiler (utility MPS, energy stream Q21): 0.049 kWh/kg, 0.18 GJ/t of VCM. Until now it
+imported none (D-008).
+
+**Why.** The Rotterdam comparison (process-library#1887, #1904) read this entry's own DWSIM
+diagnostic (D-015): C-402's reboiler is 6534 kW there against 4689 kW in the hand balance
+(+1845 kW, property data; the reflux does not move it). Which enthalpies are right is not
+settled, and R-201's 17.3 MW of steam is already fully used (D-008), so if DWSIM's duty holds the
+plant must import the difference. ADR 0113 sizes against the more demanding value; the LCI now
+does the same, which is the conservative side for the inventory. The value is ASSUMED: it is the
+difference of two models, not a design calculation, and stays open with D-015.
+
+**What is not added, and why.**
+- C-401's DWSIM excess (reboiler 4039 against 3418 kW, +621 kW): a model-choice difference. The
+  shortcut column condenses the whole overhead (total condenser) where the design has a partial
+  condenser with the HCl leaving as vapour (D-015), so the hand value is the right one for the
+  design.
+- R-101's spare 715 kW (Q20, from EDC boiling at 393 K) cannot serve C-402, whose bottoms boil at
+  423 K (hand) or 429 K (DWSIM); it stays on cooling water.
+- Heat losses of the steam system and the columns: not estimated. With them the import would
+  rise towards the LVOC BREF's 0.3-1.7 GJ/t; the 0.18 GJ/t is still below that range because both
+  reaction heats serve the columns in full (D-008).
+
+**The hand balance is not changed.** scripts/balance.py keeps Q5 (4689.2 kW) from its own
+enthalpies; Q21 is an import on top, booked on C-402 as a second steam inlet, so the column's hand
+energy balance does not carry it (it stands for the enthalpy difference D-015 leaves open). The
+condenser Q18 and the cooling water are not changed: DWSIM's condenser (4326 kW) is 5 % below the
+hand value, so the extra heat leaves with the bottoms in DWSIM's enthalpies, not to cooling water.
+
+**Effect.** Steam import 0 -> 0.18 GJ/t (0.049 kWh/kg of heat); nothing else in the inventory
+changes. Rejected: stating the import only as a bound in lca.yaml, which would leave the dataset
+at zero steam where its own simulation says otherwise; adding C-401's model-choice excess.
+
 ## Method and dependency table
 
 | quantity | method | depends on |
@@ -442,4 +477,4 @@ estimates, a consumable with disposal and cut-offs.
   furnace's real efficiency and decoking interval.
 - The incinerator's support fuel, its HCl recovery and its residual emissions (PCDD/F, Cl2).
 - Flammability of the DC vent and the oxychlorination feed; TD24 and MTT of R-201; relief cases.
-- Plant data for the steam balance (the BREF's import against our none).
+- Plant data for the steam balance (the BREF's 0.3-1.7 GJ/t import against our 0.18, D-016).

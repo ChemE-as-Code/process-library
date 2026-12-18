@@ -257,9 +257,12 @@ released in CR201 and the HTM system's and vessels' heat losses are not counted.
 | P3 | 250.0 | 18 | vacuum pumps, spray glycol pumps |
 | P4 | 350.0 | 25 | pelletiser, cutter water pumps, chip dryer |
 | P5 | 1353.5 | 97 | crystalliser and SSP nitrogen blowers, conveying |
+| P6 | 6127.6 | 441 | site services and drives not listed in P1 to P5 (allowance, D-013) |
 
 Totals per t of PET: HTM 1284 MJ (357 kWh) absorbed, MP steam 195 MJ (54 kWh), electricity
-71.9 kWh (259 MJ), cooling water 1395 MJ (388 kWh); 1.74 GJ/t of final energy in all.
+71.9 kWh (259 MJ), cooling water 1395 MJ (388 kWh); 1.74 GJ/t of final energy in all. Updated
+2026-12-17: P6 adds 122.6 kWh/t of site services, so the electricity is 194.4 kWh (700 MJ) and
+the final energy 2.18 GJ/t (D-013).
 
 **The gap to published figures, and what it is.** Against SRC-3's 2208 MJ fuel, 430 MJ steam
 and 720 MJ electricity per t (author estimates for one site) the flowsheet's process heat
@@ -279,7 +282,8 @@ total is about 58 % of the bottom of the range; the SSP part (0.20 GJ/t of steam
   the drives counted are ASSUMED allowances.
 `lca/lca.yaml` states these in the dataset's `system_boundary.excluded` and in notes on
 `feed:HTM` and `feed:POWER`, so the gap travels with the LCI. No loss allowance is added: it
-would be a guess, not a correction.
+would be a guess, not a correction. Updated 2026-12-17 (D-013): the site services' power is now
+an allowance (P6), and the heat's gap an uncertainty in the LCI.
 
 ## D-009 Hazards and operability (2026-12-03)
 
@@ -351,7 +355,7 @@ Per t of PET:
 | PTA | 850.2 kg | 836.4 kg |
 | isophthalic acid | 22.7 kg | 22.4 kg |
 | glycol | 333.7 kg | 331.6 kg |
-| electricity | 230 kWh (NAPCOR) | 71.9 kWh (bottom-up drives) |
+| electricity | 230 kWh (NAPCOR) | 71.9 kWh (bottom-up drives); 194.4 kWh with the site services (P6, D-013) |
 | heat | 42.0 kg natural gas, 2.10 GJ (NAPCOR, fired in the HTM heater by our reading) | 357 kWh HTM heat absorbed (1.28 GJ) and 54 kWh MP steam (0.20 GJ) |
 | water | 730 kg consumed (NAPCOR) | 50 kg demineralised make-up; cooling water as a service (388 kWh rejected) |
 | nitrogen | not counted | 2.0 kg |
@@ -386,6 +390,39 @@ the larger one of an open pneumatic system. The size distribution is the ASSUMED
 polyethylene-1 (AP-42 Appendix B.2, mechanically generated dust after a fabric filter).
 
 The polymer waste and the oligomer caught in the filters remain not modelled (the `chip-dust` exclusion).
+
+## D-013 Site power, the heat as a lower bound, and no steam from the esterification vapours (2026-12-17)
+Issue #1904 found the electricity (72 kWh/t) at about a third of the published site figures and
+no steam raised from the esterification vapours.
+Decision:
+- Power: a new energy stream P6, 6127.6 kW from POWER to the paste mixer M101 (a mixing step
+  without a computed duty, so the work is not counted as heat), closes the plant's electricity to
+  the IEA's best-practice 0.7 GJ/t (SRC-7): 194.44 kWh/t x 50 t/h = 9722.2 kW, less the drives P1
+  to P5 (3594.6 kW). P6 holds what the flowsheet does not list: chilled water, compressed air, tank
+  farm and loading, glycol and chip handling, buildings, lighting and control room (ASSUMED to
+  make up the difference; no open breakdown was read). The best-practice value is the lowest of
+  the open figures (MIDDEN site 200 kWh/t, SRC-3; IEA Western European average 222 kWh/t, SRC-7;
+  NAPCOR US average 230 kWh/t, SRC-6), as a new plant would be. The linked cooling-water service
+  (about 0.8 kWh/t at processes/utility-cooling-tower's 0.0019 kWh per kWh rejected) and asu-1's
+  nitrogen (about 2 kg/t) carry their own power, a further 1 to 2 kWh/t, not subtracted.
+  Electricity goes from 0.072 to 0.194 kWh per kg of PET. The benchmark pet-specific-electricity
+  is now inside its range by construction, so it no longer tests the drives.
+- Heat: the 1.48 GJ/t of HTM heat and MP steam is kept and stated as a lower bound. The MIDDEN
+  site's 2.208 GJ/t of fuel at its heaters' 92 to 107 % LHV (D-008) plus 0.430 GJ/t of steam is
+  2.46 to 2.79 GJ/t of heat, 1.66 to 1.88 times ours. No consumer is identified for the
+  difference (heat losses, start-up, cleaning), so it is not booked as a stream; lca/lca.yaml
+  carries it as an uncertainty on feed:HTM and feed:MPS: lognormal with a squared geometric
+  standard deviation of 1.8, so that the 95 % range reaches the MIDDEN site (the only
+  distribution the library exports; its lower half is wider than a lower bound needs).
+- No steam from the esterification vapours: the process column runs at 110 kPa(a) (D-004, D-008), so its
+  water overhead condenses at 375.4 K (IAPWS saturation, as SRC-8). At a 10 K approach the
+  condenser could raise steam only at 365 K, 76 kPa(a), below atmospheric; the plant's only steam
+  user needs MP steam at 497 K (Q12), and no low-temperature user is designed. Q3 stays on cooling
+  water. A column at SRC-2's preferred 2 to 4 atm would condense at about 394 to 417 K and could
+  raise steam of about 150 to 300 kPa(a) for a site header (up to Q3's 9.8 MW, 0.70 GJ/t); that is an
+  alternative design with a site steam balance, not done here (open input).
+- Rejected: scaling the heat duties to the MIDDEN site (one site's author estimates, its losses
+  not broken down); a steam credit for the vapours at the present column pressure (no user).
 
 ## Method and dependency table
 

@@ -71,13 +71,23 @@ Rejected:
 
 ## D-002 Capacity, product and operating hours (2026-12-02)
 
-270 kt/a of nitrobenzene in 8000 h (33.75 t/h), ASSUMED: aniline-1 takes 33.22 t/h and
+283.5 kt/a of nitrobenzene in 8400 h (33.75 t/h), ASSUMED: aniline-1 takes 33.22 t/h and
 4-aminophenol-1 0.18 t/h (SRC-12), so one plant covers both with about 1 % to spare; of the order
 of a single world-scale train (SRC-3's Examples run 42 t/h). The design specification `rate`
-holds the nitrobenzene component of the product at 270 000 t/a; the product stream is 33.76 t/h
+holds the nitrobenzene component of the product at 283 500 t/a in 8400 h; the product stream is 33.76 t/h
 with 99.96 wt% nitrobenzene, 200 ppm dinitrobenzene, 100 ppm benzene and 63 ppm water. The
 dinitrobenzene stays in the product (no residue column is modelled): aniline-1 takes its feed as
 pure nitrobenzene (its D-002), which is the difference.
+
+Updated 2026-12-17 (process-library#1904, from the Rotterdam comparison #1887): the plant ran
+8000 h/a (270 kt/a) while its consumer aniline-1 runs 8400 h/a (33.22 t/h, 279.0 kt/a), so the
+two matched per hour but not per year: a year of aniline-1 needed more nitrobenzene than a year
+of this plant made. The operating hours are now 8400 h/a, aniline-1's, so the annual capacity is
+283.5 kt/a for the same 33.75 t/h. The annual demand is 279.0 kt/a (aniline-1) plus 1.4 kt/a
+(4-aminophenol-1, 0.18 t/h in its 7920 h) = 280.5 kt/a, 1.1 % below the capacity. Every per-kg
+value of the LCI is unchanged (the flowsheet is per hour); only the dataset's production volume
+moves from 270.1 to 283.6 kt/a. Rejected: raising the hourly rate to 35.1 t/h at 8000 h, which
+would change every stream for no gain, and editing aniline-1's hours (another entry's design).
 
 ## D-003 Feeds (2026-12-02)
 
@@ -105,7 +115,7 @@ the benzene end in the product.
 ## D-005 Nitration loop, separator and flash (2026-12-02)
 
 Three design specifications (`specs:`, core ADR 0070) set the loop, solved with the two tears:
-- `rate`: the nitric acid S2 for 270 kt/a (D-002);
+- `rate`: the nitric acid S2 for 283.5 kt/a in 8400 h (D-002);
 - `excess`: the fresh benzene S1 for 1.06 mol of benzene per mol of nitric acid into the
   nitrator, ASSUMED 6 % (SRC-4's examples; SRC-7 uses 7 %);
 - `acid`: the sulfuric acid make-up S3 for 3.2 wt% HNO3 in the mixed acid S4, as SRC-7's
