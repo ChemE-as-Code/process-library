@@ -301,6 +301,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 190 | `activated-alumina` | Activated alumina balls (flash dehydration of Bayer hydroxide) | aluminium | n/a, to be sourced | n/a | - | - | 2 | activated-alumina-1 (T2) |
 | 191 | `ethyl-acetate` | Ethyl acetate by Fischer esterification (reactive distillation) | oxygenates | n/a, to be sourced | medium | VOC emissions | - | 2 | ethyl-acetate-1 (T2) |
 | 192 | `cyclohexane` | Cyclohexane by catalytic hydrogenation of benzene | aromatics | n/a, to be sourced | low | benzene handling | - | 2 | cyclohexane-1 (T2) |
+| 192 | `diammonium-phosphate` | Diammonium phosphate (DAP) fertiliser from wet-process phosphoric acid and ammonia | fertilizers | n/a, to be sourced | medium | ammonia, fluoride and dust to air | - | 2 | diammonium-phosphate-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
