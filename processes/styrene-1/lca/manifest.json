@@ -8,12 +8,12 @@
     "process.yaml": "sha256:5f44fac7a9aec020577f6e669f441195faea093e8f84b33867d899f035d4b31d",
     "process/materials.yaml": "sha256:77ea0d40431b4d81b0e3bb0a784ce60d3e291a34c98a1a9c03770f9e1ee1e013",
     "process/flowsheet.yaml": "sha256:89a7cbb111d2c1fb86be6ad8b73836a6cc77b7f12bb7e39c1ff3196a2e583a15",
-    "lca/lca.yaml": "sha256:f70fd3ebf4e38902eafa5f682cb06a1fe84c1c3dfb449a34ab1c940616c035f4",
+    "lca/lca.yaml": "sha256:a12e7b8fa5ff7bed5fe1d1d70964e1e1f0fd4517cefdeae61f60c1ee155abc6b",
     "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847",
     "process/simulation.yaml": "sha256:e4d25c6d3d7d83824910933b1691cad187b42d9f53fcf570cc3f4de49118900a"
   },
   "results": "sha256:596c07cdf21568172ed554db79af236fef1c213ee4cfcb89b63be19674ae549f",
-  "mapping": "sha256:a27a97d4789f2492d4da221065d481329aab0f4350c7a64f752b9f36bdf2eaec",
+  "mapping": "sha256:b7721d4b6461e4c2bed99a72cb1b7aa5a94c85c463baf16ac4ecfe20ea35f467",
   "background": {
     "backend": "factors",
     "profiles": [
@@ -43,7 +43,7 @@
   "result": {
     "classification": "partial",
     "label": "partial screening carbon footprint",
-    "gaps": 11,
+    "gaps": 13,
     "publication": "public",
     "publishable": true,
     "factors_published": false,
@@ -78,7 +78,9 @@
       "emission:SO2": "none",
       "consumable:catalyst": "gap",
       "disposal:consumable.catalyst": "gap",
-      "consumable:inhibitor": "gap"
+      "consumable:inhibitor": "gap",
+      "consumable:small-machines-power": "gap",
+      "consumable:vacuum-systems-power": "gap"
     }
   },
   "data_quality": {
@@ -93,7 +95,7 @@
     "weighted": true,
     "basis": "climate-change",
     "weakest": "TeR",
-    "exchanges": 23
+    "exchanges": 25
   },
   "balance": {
     "dataset": "styrene-by-adiabatic-ethylbenzene-dehydrogenation-300-kt-a-concept",
@@ -185,10 +187,15 @@
       },
       "outputs": {},
       "closure": 0.0,
-      "unclassified": [],
+      "unclassified": [
+        "consumable:small-machines-power",
+        "consumable:vacuum-systems-power"
+      ],
       "basis": "electricity, heat and steam as delivered, fuels at their lower heating value (carrier lhv), heat rejected (cold duties), energy exported and the products' energy content (properties.energy); the sensible and latent enthalpy of material streams is not counted"
     },
     "excluded": {
+      "consumable:small-machines-power": "energy: in the energy closure",
+      "consumable:vacuum-systems-power": "energy: in the energy closure",
       "emission:CO": "estimated (emission_estimates ssh-pollutants): an emission-factor estimate, outside the flowsheet's mass balance",
       "emission:NOX": "estimated (emission_estimates ssh-pollutants): an emission-factor estimate, outside the flowsheet's mass balance",
       "emission:SO2": "estimated (emission_estimates ssh-pollutants): an emission-factor estimate, outside the flowsheet's mass balance",
@@ -198,16 +205,6 @@
       "product:STACK": "counted by its emission:* or resource:* exchanges"
     },
     "cutoff": {
-      "cutoff:small-machines-power": {
-        "direction": "input",
-        "amount": 500.0,
-        "unit": "kWh"
-      },
-      "cutoff:vacuum-systems-power": {
-        "direction": "input",
-        "amount": 500.0,
-        "unit": "kWh"
-      },
       "emission-excluded:fugitive-leaks": {
         "direction": "output",
         "amount": null,

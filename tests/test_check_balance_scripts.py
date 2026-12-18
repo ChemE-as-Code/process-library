@@ -164,7 +164,7 @@ def test_script_without_contract_is_not_migrated_and_not_run(tmp_path, cheme):
 
 
 def test_failing_script_is_an_error(tmp_path, cheme):
-    folder = _process(tmp_path, None, script="# BALANCE_OUTPUT\nraise SystemExit(3)\n")
+    folder = _process(tmp_path, None, script='import os\nos.environ.get("BALANCE_OUTPUT")\nraise SystemExit(3)\n')
     (res,) = cbs.check_process(folder, cheme)
     assert res.status == "error" and res.failed and "exit 3" in res.message
 

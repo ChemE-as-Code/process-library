@@ -41,8 +41,11 @@ HAZOP, layout or estimate yet (concept scope of issue #313).
   background is still a gap, so no impact result is claimed.
 - **Cross-check with the EU LVOC BREF (2017, chapter 5).** Benzene 0.737 t/t, steam 521 kWh/t and
   heat recovered as steam 742 kWh/t sit inside the BREF's ranges; ethylene 0.267 t/t is 0.7 %
-  above its range because of the flux-oil model compound; electricity 6.4 kWh/t is far below,
-  because only the feed pumps are modelled (D-015, `benchmarks/styrenics.yaml`).
+  above its range because of the flux-oil model compound; electricity 7.8 kWh/t (the three PFD
+  pumps, the implicit column pumps and the C-203 vacuum pump) is a lower bound, far below the
+  BREF's 25 to 32 kWh/t: the drying column, instrument air, buildings and the like are not in
+  the model (D-015, D-020, `benchmarks/styrenics.yaml`). The exported 200 kPa(a) steam (91 % of
+  the heat rejected) is an upper bound of any steam credit; this dataset gives it none (D-020).
 
 ## Linking
 

@@ -23,6 +23,14 @@ for:
   water) are left out, and the heat of absorption of ethylene oxide is taken as its heat of
   condensation.
 
+The EO stripper C-201 (step C102) has a short rectifying section above its feed and a reflux
+from the overhead condenser E-203 (DESIGN.md D-015): an activity coefficient of ethylene
+oxide in water of 6.5 (ASSUMED central value; the open measured source gives about 5.9, DESIGN.md
+D-015 item 1) sets its minimum reflux by Underwood's method on
+an adiabatic flash of the feed, with the vapour pressures of `thermo` (the property extra of
+cheme-as-code). The reflux adds its condensing duty to the reboiler (Q1 + Q5) and to E-203 (Q10);
+the drawn streams S26 and S30 stay the net overhead and condensate.
+
 Run: cheme run scripts/balance.py (prints the table; writes the balance-output JSON of the
 library's ADR 0027 when BALANCE_OUTPUT names a file).
 """
@@ -34,6 +42,7 @@ import os
 from pathlib import Path
 
 import yaml
+from thermo import VaporPressure
 
 ROOT = Path(__file__).resolve().parent.parent
 T0 = 298.15
@@ -60,10 +69,21 @@ LEAN_DENSITY = 1000.0  # kg/m3, the lean absorbent (water with about 9 wt% glyco
 CARBONATE_PUMPS_KW = 300.0  # solution pumps of A-101
 AUX_KW = 150.0  # EO column reflux and bottoms pumps, condensate, bleed and product pumps
 
+# EO stripper C-201 (step C102) with a rectifying section and reflux (DESIGN.md D-015)
+# ASSUMED central value for EO in water at the stripper's conditions; the open measured source
+# (Conway et al. 1983 via Sander 2023) gives about 5.8 to 5.9 at 384 to 388 K; DESIGN.md D-015 item 1
+GAMMA_EO = 6.5
+C102_FEED_STAGE_KPA = 260.0  # ASSUMED, between the 250 kPa(a) top and the 270 kPa(a) bottoms
+C102_REFLUX_FACTOR = 1.2  # reflux ratio over its minimum, ASSUMED (1.2 to 1.35 is the usual range)
+VLE_CAS = {"EO": "75-21-8", "H2O": "7732-18-5", "MEG": "107-21-1"}
+# ASSUMED: the dissolved gases as five times as volatile as EO (they leave overhead;
+# Rmin 0.760 at 1.01 times, 0.745 as the factor goes to infinity; Q5 within 0.1 MW)
+GAS_ALPHA_FACTOR = 5.0
 
-def load():
-    flowsheet = yaml.safe_load((ROOT / "process/flowsheet.yaml").read_text(encoding="utf-8"))
-    materials = yaml.safe_load((ROOT / "process/materials.yaml").read_text(encoding="utf-8"))
+
+def load(root=ROOT):
+    flowsheet = yaml.safe_load((root / "process/flowsheet.yaml").read_text(encoding="utf-8"))
+    materials = yaml.safe_load((root / "process/materials.yaml").read_text(encoding="utf-8"))
     comps = {c["id"]: c for c in materials["components"]}
     streams = {s["id"]: s for s in flowsheet["streams"] if s.get("kind") != "energy"}
     energy = {s["id"]: s for s in flowsheet["streams"] if s.get("kind") == "energy"}
@@ -138,8 +158,73 @@ def compress(flows, t_in, ratio, comps):
     return w, t_out
 
 
-def main() -> None:
-    comps, streams, energy = load()
+def bisect(f, lo, hi, n=200):
+    """The root of an increasing f on (lo, hi)."""
+    for _ in range(n):
+        mid = (lo + hi) / 2
+        if f(mid) > 0:
+            hi = mid
+        else:
+            lo = mid
+    return (lo + hi) / 2
+
+
+def stripper_reflux(feed, t_feed, distillate, comps):
+    """C-201's minimum reflux (Underwood, constant volatility) at the ASSUMED activity coefficient.
+
+    The feed (liquid at t_feed) is flashed adiabatically at the feed stage's pressure: K = gamma
+    psat / P with gamma 6.5 for EO and 1 for water and glycol (all ASSUMED), the dissolved gases all
+    to the vapour; the energy on this script's enthalpy basis. Its liquid fraction is Underwood's
+    q, its temperature sets the relative volatilities. Returns (Rmin, q, flash K, alpha EO/H2O).
+    """
+    vp = {c: VaporPressure(CASRN=cas) for c, cas in VLE_CAS.items()}
+    gamma = {"EO": GAMMA_EO, "H2O": 1.0, "MEG": 1.0}
+    p = C102_FEED_STAGE_KPA * 1e3
+    n_f = sum(feed.values())
+    gas = {c: n for c, n in feed.items() if c not in CONDENSABLE}
+    cond = {c: n for c, n in feed.items() if c in CONDENSABLE}
+
+    def split(t):
+        k = {c: gamma[c] * vp[c](t) / p for c in cond}
+        z = {c: n / n_f for c, n in cond.items()}
+        zg = sum(gas.values()) / n_f
+        # Rachford-Rice with the gases at infinite K; decreasing in the vapour fraction b
+        b = bisect(lambda b: -(sum(z[c] * (k[c] - 1) / (1 + b * (k[c] - 1)) for c in z) + zg / b),
+                   1e-9, 0.999)
+        vap = {c: n_f * b * z[c] * k[c] / (1 + b * (k[c] - 1)) for c in z}
+        vap.update(gas)
+        liq = {c: cond[c] - vap[c] for c in cond}
+        return vap, liq
+
+    h_feed = enthalpy(feed, t_feed, "liquid", comps)
+
+    def excess(t):  # the flash's outlets' enthalpy less the feed's: increases with t
+        vap, liq = split(t)
+        return enthalpy(vap, t, "vapor", comps) + enthalpy(liq, t, "liquid", comps) - h_feed
+
+    t_flash = bisect(excess, 300.0, t_feed)
+    vap, liq = split(t_flash)
+    q = sum(liq.values()) / n_f
+    alpha = {c: gamma[c] * vp[c](t_flash) / vp["H2O"](t_flash) for c in cond}
+    for c in gas:
+        alpha[c] = GAS_ALPHA_FACTOR * alpha["EO"]
+    zf = {c: n / n_f for c, n in feed.items()}
+    n_d = sum(distillate.values())
+    xd = {c: n / n_d for c, n in distillate.items()}
+    theta = bisect(lambda th: sum(alpha[c] * zf[c] / (alpha[c] - th) for c in zf) - (1 - q),
+                   1.0 + 1e-9, alpha["EO"] - 1e-9)
+    r_min = sum(alpha[c] * xd[c] / (alpha[c] - theta) for c in xd) - 1
+    return r_min, q, t_flash, alpha["EO"]
+
+
+def main(root: Path = ROOT, quiet: bool = False, strict: bool = True) -> dict:
+    """Solve and print the balance; return the duties and the key figures.
+
+    scripts/selectivity_sensitivity.py calls it on a copy of the plant (quiet, not strict: a
+    selectivity that raises more steam than the plant uses gives a negative Q5, a surplus).
+    """
+    comps, streams, energy = load(root)
+    say = (lambda *a, **k: None) if quiet else print
     temps: dict[str, float] = {}
 
     def t_of(sid):
@@ -209,10 +294,19 @@ def main() -> None:
     t22 = solve_t(h("S9") + h("S21") - h("S10"), kmol(streams["S22"], comps), "liquid", comps)
     temps["S22"] = t22
 
-    # ---- M201 and the stripper C-102: its reboiler closes the balance (Q1 R-101's steam,
-    # Q5 imported MP steam)
+    # ---- M201 and the stripper C-102 (equipment C-201, D-015): the reboiler closes the balance of
+    # the drawn streams and adds the condensing duty of the reflux (Q1 R-101's steam, Q5 imported
+    # MP steam). The reflux is condensate of S30's composition, from S26's temperature to S30's.
     mix("S24", ("S22", "S23"))
-    q_reb102 = h("S26") + h("S27") - h("S25")
+    f26 = kmol(streams["S26"], comps)
+    r_min, q_feed, t_flash, alpha_eo = stripper_reflux(kmol(streams["S25"], comps), t_of("S25"), f26, comps)
+    reflux_ratio = C102_REFLUX_FACTOR * r_min
+    f30 = kmol(streams["S30"], comps)
+    n30 = sum(f30.values())
+    reflux = {c: n / n30 * reflux_ratio * sum(f26.values()) for c, n in f30.items()}
+    q_reflux = enthalpy(reflux, t_of("S26"), "vapor", comps) - enthalpy(reflux, t_of("S30"), "liquid", comps)
+    q_closure = h("S26") + h("S27") - h("S25")
+    q_reb102 = q_closure + q_reflux
 
     # ---- E-103: lean absorbent from S29 to S21, the heat to the rich side (Q8, propagate) and
     # to cooling water (Q9); the pumps' work (P3) ends up in the absorbent
@@ -225,7 +319,7 @@ def main() -> None:
     out["Q9"] = {"duty": round(q9, 1)}
 
     # ---- C-103: the stripper overhead condensed to 313 K (Q10)
-    q10 = h("S26") - h("S13") - h("S30")
+    q10 = h("S26") - h("S13") - h("S30") + q_reflux
     out["Q10"] = {"duty": round(q10, 1)}
 
     # ---- C-104: condenser at the reflux ratio (Q11); the reboiler (Q3, R-101's steam) closes
@@ -269,15 +363,25 @@ def main() -> None:
 
     for sid, t in temps.items():
         out[sid] = {"temperature": round(t, 2)}
-    print("temperatures: " + ", ".join(f"{s} {t:.2f} K" for s, t in temps.items()))
-    print(f"R-101: {ext:.1f} kmol/h EO, {comb:.1f} kmol/h C2H4 burnt; reaction heat {q_rxn:.1f} kW, "
+    say("temperatures: " + ", ".join(f"{s} {t:.2f} K" for s, t in temps.items()))
+    say(f"R-101: {ext:.1f} kmol/h EO, {comb:.1f} kmol/h C2H4 burnt; reaction heat {q_rxn:.1f} kW, "
           f"gas heating {sensible:.1f} kW, to the shell {shell:.1f} kW (cross-check); "
           f"Q1 (propagate) {q1} + Q2 {q2:.1f} + Q3 {q3:.1f} + Q4 {q4:.1f} = {q1 + q2 + q3 + q4:.1f} kW")
-    print(f"C-102 reboiler {q_reb102:.1f} kW = Q1 {q1} + imported Q5 {q5:.1f}")
-    print(f"E-103: lean side {h('S29') + p3 - h('S21'):.1f} kW: Q8 {q8} to the rich side, Q9 {q9:.1f} to cooling water")
+    n25 = sum(kmol(streams["S25"], comps).values())
+    v_top = sum(f26.values()) * (1 + reflux_ratio)
+    v_strip = v_top - (1 - q_feed) * n25
+    k_eo = GAMMA_EO * VaporPressure(CASRN=VLE_CAS["EO"])(t_flash) / (C102_FEED_STAGE_KPA * 1e3)
+    say(f"C-201 (C102): feed flashes at {C102_FEED_STAGE_KPA:.0f} kPa(a) to {t_flash:.2f} K, q {q_feed:.5f};"
+          f" alpha(EO/H2O) {alpha_eo:.1f} at gamma {GAMMA_EO}; Underwood Rmin {r_min:.3f}, design R {reflux_ratio:.3f}"
+          f" ({C102_REFLUX_FACTOR} x Rmin), reflux {reflux_ratio * sum(f26.values()):.1f} kmol/h")
+    say(f"   top vapour {v_top:.1f} kmol/h; stripping-section vapour {v_strip:.1f} kmol/h against L'/K(EO)"
+          f" {(q_feed * n25 + reflux_ratio * sum(f26.values())) / k_eo:.1f} kmol/h at the feed stage (K {k_eo:.1f})")
+    say(f"C-102 reboiler {q_reb102:.1f} kW = balance of the drawn streams {q_closure:.1f} + reflux {q_reflux:.1f}"
+          f" = Q1 {q1} + imported Q5 {q5:.1f}")
+    say(f"E-103: lean side {h('S29') + p3 - h('S21'):.1f} kW: Q8 {q8} to the rich side, Q9 {q9:.1f} to cooling water")
     for k in sorted(out, key=lambda s: (s[0], int(s[1:]))):
-        print(k, out[k])
-    if q5 < 0:
+        say(k, out[k])
+    if q5 < 0 and strict:
         raise SystemExit("R-101's steam exceeds the stripper's reboiler: route the excess (D-008)")
 
     target = os.environ.get("BALANCE_OUTPUT")
@@ -285,6 +389,8 @@ def main() -> None:
         doc = {"contract": "balance-output/1", "script": f"scripts/{Path(__file__).name}",
                "cases": {"design": out}}
         Path(target).write_text(json.dumps(doc, indent=1, default=float), encoding="utf-8")
+    return {"out": out, "q_reb": q_reb102, "q_reflux": q_reflux, "r_min": r_min, "reflux_ratio": reflux_ratio,
+            "q1": q1, "q2": q2, "q3": q3, "q4": q4, "q5": q5, "shell": shell}
 
 
 if __name__ == "__main__":
