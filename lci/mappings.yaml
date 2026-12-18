@@ -443,15 +443,27 @@ technosphere:
   ferric-chloride:
     activity: {name: "market for iron(III) chloride, without water, in 40% solution state", reference_product: "iron(III) chloride, without water, in 40% solution state", unit: kilogram, location: GLO}
     open:
-      activity: ferric-chloride-scrap-iron-chlorine
+      dataset: {path: processes/ferric-chloride-1/lca/dataset.yaml, product: "product:FECL3"}
+      content: {component: FeCl3, fraction: 0.4}
       source: >-
-        The open profile (ADR 0052): Tier-0 estimate of FeCl3 (without water) from scrap
-        iron (cut-off, burden-free) and the chlorine of chlor-alkali-1; lci/open/chemicals-
-        tier0.yaml (#1756).
+        The open profile (ADR 0052): ferric-chloride-1's solution (40 wt-% FeCl3 in water, steel
+        scrap digested in hydrochloric acid and chlorinated, GLO, per kg of solution), pinned as
+        hydrochloric-acid is, counted as FeCl3 without water, the entry's basis: 1 kg of FeCl3
+        takes 1/0.4 kg of the solution (`content`, ADR 0043, checked against the product's stated
+        composition, 0.39999985). The water of the solution is part of the product, so it is
+        counted once. Replaces the Tier-0 estimate ferric-chloride-scrap-iron-chlorine of
+        lci/open/chemicals-tier0.yaml, which stays published (ADR 0063) (#1762, #1756).
     source: >-
       Ferric chloride counted as FeCl3 without water, the background's basis (utility-wwtp
-      feed:ferric-chloride, the phosphorus precipitant, by its link.factor). No library process
-      makes it; an ecoinvent proxy until one does. The names are ecoinvent 3.10's and later (3.9
+      feed:ferric-chloride, the phosphorus precipitant, by its link.factor; vcm-1, cocarboxylase-1,
+      cyanocobalamin-1). ferric-chloride-1 makes it as a 40 wt-% solution, the grade
+      ferric-chloride/solution-40 (the open target above, and the market
+      market:ferric-chloride/solution-40:GLO). cocarboxylase-1 and cyanocobalamin-1 pin that
+      dataset with the same content in their own mappings, in every build; utility-wwtp is
+      atlas: false, so only it keeps this background market in the default build (the open build
+      takes the open target). A consumer that names the bare substance would otherwise be linked
+      to the grade's market kg for kg, 2.5-fold low: every consumer that counts FeCl3 pins with
+      `content` or sets atlas: false (tests/test_lci_dataset_link_content.py; #1762). The names are ecoinvent 3.10's and later (3.9
       wrote the reference product "iron (III) chloride, ..."), as the default background 3.11 uses.
   sodium-sulfite:
     activity: {name: "market for sodium sulfite", reference_product: "sodium sulfite", unit: kilogram, location: GLO}
@@ -6529,7 +6541,11 @@ pass_through:
     decision: Atmospheric nitrogen returned to the atmosphere; no burden, not exported.
   O2:
     flow: {name: Oxygen, categories: [air]}
-    decision: Atmospheric oxygen returned to the atmosphere (the waste nitrogen's O2); no burden, not exported.
+    decision: >-
+      Atmospheric oxygen returned to the atmosphere (the waste nitrogen's O2); no burden, not exported.
+      Also free and not exported: ferric-chloride-1's column vent S13, the oxygen that comes with
+      chlor-alkali-1's chlorine and leaves C-201 unabsorbed (D-005); its production is in the
+      chlorine's inventory.
   AR:
     flow: {name: Argon-40, categories: [air]}
     decision: Atmospheric argon, not recovered (no argon column), returned; no burden, not exported.
@@ -6538,7 +6554,9 @@ pass_through:
     decision: >-
       Intake air humidity removed (ASU-1: in the TSA; utility-instrument-air: in the dryer, with
       its purge) and returned; no burden, not exported (biosphere3 counts water to air in m3, the
-      dataset in kg: another reason not to export it unconverted).
+      dataset in kg: another reason not to export it unconverted). Also free and not exported:
+      ferric-chloride-1's digester off-gas S7, the water of its own feeds that the hydrogen carries
+      off saturated at 40 C (D-004); the water is counted on the input side.
   CO2:
     flow: {name: "Carbon dioxide, in air", categories: [natural resource, in air]}
     decision: >-
@@ -6559,9 +6577,9 @@ pass_through:
   SCK:
     decision: "Declared zero (fcc-1: the sulfur in the coke burns to SO2 in the regenerator; its flue gas template lists it at 0 kg). Not exported; a release is an emission with its flow, not free."
   Cl2:
-    decision: "Declared zero (chlor-alkali-1: the brine is fully dechlorinated in R402); not exported. A chlorine release is an emission with its flow, not free."
+    decision: "Declared zero (chlor-alkali-1: the brine is fully dechlorinated in R402; ferric-chloride-1: 0 in the vents S7 and S13, the chlorine absorbed completely in C-201, D-005, breakthrough at upsets to the caustic vent scrubber excluded as non-routine); not exported. A chlorine release is an emission with its flow, not free."
   HCl:
-    decision: "Declared zero (chlor-alkali-1: effluents neutralised); not exported. A release is an emission with its flow, not free."
+    decision: "Declared zero (chlor-alkali-1: effluents neutralised); not exported. A release is an emission with its flow, not free. ferric-chloride-1: 0 kg in the vent S7 only because the HCl vapour over the dilute acid and the digester is not modelled (A-08, D-004, I-06): not a measured or calculated zero, the release is declared as the cut-off emission-excluded:hcl-vapour."
   NaOH:
     decision: "Declared zero (chlor-alkali-1: effluents neutralised in R402 and X201); not exported. A release is an emission with its flow, not free."
   Na2CO3:
@@ -6730,3 +6748,9 @@ pass_through:
     decision: "Declared zero (tris-hydrochloride-1: the ethanol it loses to air carries none, zero in the stream template; solid tris hydrochloride); not exported. A release is an emission with its flow, not free."
   HCL:
     decision: "Declared zero (tris-hydrochloride-1: the ethanol it loses to air carries none, zero in the stream template; the component id HCL, as HCl for chlor-alkali-1); not exported. A release is an emission with its flow, not free."
+  Fe:
+    decision: "Declared zero (ferric-chloride-1: the scrap iron dissolves completely in R-101, at 0 in the vents S7 and S13, whose templates list every component of the plant, D-004); not exported. A release is an emission with its flow, not free."
+  FeCl2:
+    decision: "Declared zero (ferric-chloride-1: iron(II) chloride, a dissolved salt, non-volatile, at 0 in the vents S7 and S13); not exported. A release is an emission with its flow, not free."
+  FeCl3:
+    decision: "Declared zero (ferric-chloride-1: iron(III) chloride, a dissolved salt, at 0 in the vents S7 and S13); not exported. A release is an emission with its flow, not free."
