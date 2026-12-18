@@ -309,8 +309,8 @@ selectivity, the separation and the utilities, so it is low by an unknown amount
 it changes the result negligibly. A library producer, once one exists, takes precedence.
 Gaps and cut-offs: the isomerisation catalyst and the adsorbent (not quantified, recorded as
 cut-offs), the clay and the rerun column (left out, D-002); the electricity besides the
-simulated machines is the consumable auxiliary-power, linked to electricity, and the gap to the
-BREF a cut-off with an upper-bound amount (D-016).
+simulated machines is the consumable auxiliary-power, linked to electricity, and what is left
+out a cut-off without an amount (D-016).
 Assumptions: the heater's combustion is inside the heat background; fugitive emissions not
 estimated.
 
@@ -347,33 +347,45 @@ Decision: the consumers DWSIM does not give are calculated by scripts/auxiliary_
 simulated streams and carried in lca/lca.yaml as the consumable `auxiliary-power` (172 kW,
 1.376 GWh/a, 10.4 kWh per t of p- and o-xylene), linked to electricity in lca/mappings.yaml as
 feed:POWER is. With the simulated machines (876 kW, 52.9 kWh/t) the plant draws 1048 kW,
-63 kWh/t. The rest of the distance to the LVOC BREF's BB3 minimum (292 kWh/t, Table 4.3) is
-the cut-off other-power with an upper-bound amount (3.79 MW, 30.3 GWh/a), not a consumer.
-Calculated (efficiencies and pressure rises ASSUMED, as D-010):
+63 kWh/t. The rest of the distance to the LVOC BREF's BB3 minimum (292 kWh/t, Table 4.3),
+3.79 MW or 30.3 GWh/a, is explained below, not added: the consumers left out are the cut-off
+other-power without an amount.
+Calculated (efficiencies and pressure rises ASSUMED, as D-010; the bed-circulation scaling
+ASSUMED):
 - the simulated moving bed's bed circulation, 87 kW: the prior-art unit of US 8,722,955 B2
   (IFP Energies nouvelles), Example 1, pumps four zone flows of 22.6 to 32.7 m3/min through
   24 beds of 7 m diameter at 0.0252 MPa per bed; with the bed pressure drop in proportion to
-  the flow (Darcy), its friction power is about 290 kW for a feed of 6.79 m3/min (the step
-  between zones 2 and 3); scaled by the feed volume (S11, x 0.195) and pump efficiency 0.65.
-  The bed count, cycle and zone ratios are the patent's, not designed here;
+  the flow (Darcy, ASSUMED; the patent's Background calls the viscous term of the Ergun
+  equation predominant in such beds), its friction power is about 290 kW (our arithmetic) for a
+  feed of 6.79 m3/min (the step between zones 2 and 3: the patent gives no feed flow, so the
+  usual port order is ASSUMED); scaled linearly by the feed volume (S11, x 0.195) and pump
+  efficiency 0.65. The scaling holds the patent's bed count, bed height, per-bed pressure drop
+  (0.0252 MPa applied to all 24 beds) and zone-to-feed ratios for this plant's Tosoh faujasite
+  and p-diethylbenzene system (ASSUMED): they are the patent's, not designed here;
 - the reflux pumps of seven columns, 65 kW: R x D, or (R + 1) x D where no simulated pump takes
   the distillate, at 300 kPa (reflux drum to column top through the control valve, as btx-1);
   C-401's partial condenser returns under 0.1 kW of liquid and is left out;
 - the bottoms, isomerate and C-103 feed pumps, 16 kW (300 kPa; 440 kPa from the feed drum to
   the pressurised splitter);
-- H-301's combustion-air fan, 4.5 kW (fuel at a furnace efficiency of 0.90, 15 % excess air,
-  2.5 kPa, as btx-1 D-014).
+- H-301's forced-draft (combustion-air) fan, 4.5 kW (fuel at a furnace efficiency of 0.90 with
+  an air preheater, 15 % excess air, 2.5 kPa, as btx-1 D-014). A heater with an air preheater
+  normally also has an induced-draft fan for the flue gas; it is not counted (in the cut-off),
+  of the same order as the forced-draft fan.
 Why the rest is not added as a consumer: the BREF's BB3 row comes from a few operators (data
 collection 2012, section 4.3.4) and gives neither the configuration nor the drives. Part of it
 is outside this boundary or already counted:
 - the cooling tower's fans and pumps for the 42.6 MW rejected to cooling water, about 0.83 MW
   (50 kWh/t) at processes/utility-cooling-tower's 19.4 kWh per MWh, come in through the
   cooling-water link; a plant with air-cooled condensers counts that power on site;
-- BREF 4.2.2.3.2 names crystallisation as the other p-xylene recovery; its refrigeration is
-  electric and large, and an operator using it would report it in this row;
+- BREF 4.2.2.3.2 names crystallisation as the other p-xylene recovery, its feed cooled by an
+  external low-temperature refrigeration system; that this refrigeration is electrically driven
+  and a large load, which an operator using it would report in this row, is our assumption
+  (ASSUMED);
 - compressors on electric drives at some sites, steam turbines at others, change the split
   between the steam and electricity rows, not the total.
-Not quantified (in the cut-off): the rotary valve, instrument air, lighting and buildings.
+Not quantified (the cut-off other-power, without an amount: the 3.79 MW is a distance to a
+benchmark, not a cut flow): the rotary valve, H-301's induced-draft fan, instrument air,
+lighting and buildings.
 Rejected:
 - adding the 3.79 MW as a consumer: it would put a number without a consumer behind it into
   every downstream dataset (terephthalic-acid-1, phthalic-anhydride-1);

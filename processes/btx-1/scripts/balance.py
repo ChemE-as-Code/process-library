@@ -17,8 +17,10 @@ reacts, so core writes no duty. This script reads the propagated streams and giv
 - the clay treater feed heater E-301 (Q5), the rundown coolers (air coolers down to T_AIR_CW,
   Q16 to Q19, and cooling-water trims, Q8, Q11, Q14, Q15) and the pumps (P1);
 - the fans (DESIGN.md D-014), from the air flow each needs: at C-101 the furnace's
-  combustion-air fan and the condenser's air-cooler fans (P2); in the fractionation the fans of
-  the condensers (Q7, Q10, Q13) and of the rundown air coolers (Q16 to Q19) (P3).
+  forced-draft (combustion-air) fan and the condenser's air-cooler fans (P2; the furnace's
+  induced-draft fan is not counted, it is in the lca/lca.yaml cut-off other-power); in the
+  fractionation the fans of the condensers (Q7, Q10, Q13) and of the rundown air coolers (Q16
+  to Q19) (P3).
 
 Phase equilibrium: Raoult's law with thermo's vapour pressures (thermo 0.6.1); the aromatics
 and the lumped non-aromatics are taken as an ideal liquid (an estimate, DESIGN.md L-2), water
@@ -73,7 +75,7 @@ FURNACE_EFF = 0.90  # C-101 furnace: absorbed duty per fuel LHV, with an air pre
 CH4_LHV = 802.3 / 16.043  # MJ/kg: methane, standing for natural gas (heat of combustion, gas water)
 AIR_PER_CH4 = 2.0 / 0.2095 * 28.96 / 16.043  # kg of stoichiometric air per kg of methane
 EXCESS_AIR = 0.15  # fraction of excess combustion air
-FD_DP = 2500.0  # Pa: forced-draft fan, burners, air preheater and ducts
+FD_DP = 2500.0  # Pa: forced-draft fan, burners, air preheater and ducts (no induced-draft fan, D-014)
 CP_AIR = 1.006  # kJ/(kg K)
 RHO_AIR = 101325.0 * 28.96e-3 / (8.314 * AIR_T_IN)  # kg/m3, ideal gas at the fan inlet
 

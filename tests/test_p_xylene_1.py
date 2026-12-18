@@ -185,8 +185,8 @@ def test_lci_energy_allocation_and_links():
 
 def test_auxiliary_electricity(streams):
     """D-016 (#1892): the consumers DWSIM does not give are a consumable linked to electricity;
-    with the simulated machines 63 kWh per t of p- and o-xylene; the gap to the BREF's 292 is a
-    cut-off with its amount, not a consumer."""
+    with the simulated machines 63 kWh per t of p- and o-xylene; the consumers left out are a
+    cut-off without an amount, the gap to the BREF's 292 is stated in its reason, not added."""
     lca = _load("lca/lca.yaml")
     aux = next(c for c in lca["consumables"] if c["id"] == "auxiliary-power")
     assert aux["unit"] == "kWh"
@@ -198,8 +198,11 @@ def test_auxiliary_electricity(streams):
     assert per_t(aux["per_year"] / 8000.0) == pytest.approx(10.4, abs=0.1)
     total = machines + aux["per_year"] / 8000.0
     assert per_t(total) == pytest.approx(63.3, abs=0.1)
-    gap = next(c for c in lca["cutoff"] if c["id"] == "other-power")
-    assert gap["per_year"] / 8000.0 == pytest.approx(292.0 * product / 1000.0 - total, rel=1e-3)
+    # the consumers left out are a cut-off without an amount; the gap to the BREF is context
+    other = next(c for c in lca["cutoff"] if c["id"] == "other-power")
+    assert "per_year" not in other
+    gap_mw = (292.0 * product / 1000.0 - total) / 1000.0
+    assert f"{gap_mw:.2f} MW" in other["reason"]
     keys = {e["key"] for e in _load("lca/dataset.yaml")["exchanges"]}
     assert "consumable:auxiliary-power" in keys
 

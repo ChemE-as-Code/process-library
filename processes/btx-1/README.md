@@ -90,8 +90,8 @@ and no heat integration (DESIGN.md D-014).
   feed, not a model; the column duties rest on ideal-liquid volatilities and an assumed reflux
   factor. No heat is integrated, so the steam is an upper estimate for this layout.
 - **Electricity is pumps and fans** (11.2 kWh/t, from assumed efficiencies, fan pressures and
-  air temperature rise); instrument air, lighting and heat tracing are a cut-off without an
-  amount in `lca/lca.yaml`, and the vacuum ejectors' steam one with an assumed amount.
+  air temperature rise); the furnace's induced-draft fan, instrument air, lighting and heat
+  tracing are a cut-off without an amount in `lca/lca.yaml`, and the vacuum ejectors' steam one with an assumed amount.
 - **Not counted:** fugitive and vent VOC including benzene, SO2 from sulfolane degradation,
   organics in the effluents, storage (LCI exclusions); sulfolane, clay and the regenerator
   residue are LCI gaps.

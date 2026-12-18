@@ -80,7 +80,7 @@ kpis:
       - id: bref-lvoc-btx-extraction-electricity
         range: [11, 72]
         basis: unallocated
-        note: Independent of btx-1 since its Tier 2 upgrade (2026-12-03); btx-1 counts its pumps only and cuts off the other consumers with an assumed amount.
+        note: Independent of btx-1 since its Tier 2 upgrade (2026-12-03); btx-1 counts its pumps, the furnace's forced-draft fan and the air-cooler fans (D-014, #1892); the furnace's induced-draft fan, instrument and plant air, lighting, buildings and heat tracing are a cut-off without an amount.
         conditions: {technology: "aromatics extraction and benzene/toluene fractionation (BB2)", region: EU, year: 2012}
         source:
           citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
@@ -195,7 +195,7 @@ datasets:
         expression: (feed:POWER + feed:MPS) / (product:BENZENE + product:TOLUENE + product:XYLENES)
         reference: bref-lvoc-btx-extraction-energy
       btx-extraction-electricity:
-        # pumps, the furnace's combustion-air fan and the air-cooler fans: 11.2 kWh/t since
+        # pumps, the furnace's forced-draft fan and the air-cooler fans: 11.2 kWh/t since
         # #1892 (btx-1 D-014), at the low end of the BREF's 11 to 72
         expression: feed:POWER / (product:BENZENE + product:TOLUENE + product:XYLENES)
         reference: bref-lvoc-btx-extraction-electricity
@@ -224,4 +224,4 @@ datasets:
       xylene-loop-electricity:
         expression: (feed:POWER + consumable:auxiliary-power) / (product:PX + product:OX)
         reference: bref-lvoc-xylene-units-electricity
-        out_of_range_reason: "About 63 kWh/t against the BREF's 292 to 320: the simulated compressor and pumps (53) and the calculated bed circulation, reflux, bottoms and transfer pumps and heater fan (10). The cooling tower's fans and pumps (about 50 kWh/t) come in through the cooling-water link; the BREF's row is from a few operators, some likely with crystallisation (electric refrigeration); the rest of the gap is the cut-off other-power with an upper-bound amount (p-xylene-1 D-016)."
+        out_of_range_reason: "About 63 kWh/t against the BREF's 292 to 320: the simulated compressor and pumps (53) and the calculated bed circulation, reflux, bottoms and transfer pumps and heater fan (10). The cooling tower's fans and pumps (about 50 kWh/t) come in through the cooling-water link; the BREF's row is from a few operators, some possibly with crystallisation (BREF: external low-temperature refrigeration; that it is electric and large is ASSUMED); the consumers left out (rotary valve, the heater's induced-draft fan, instrument air, lighting) are the cut-off other-power without an amount (p-xylene-1 D-016)."

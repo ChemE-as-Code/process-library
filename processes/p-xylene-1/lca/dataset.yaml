@@ -36,19 +36,20 @@ cutoff:
     once sized, a consumable to link to a barium-exchanged X zeolite adsorbent, per kg (D-006, D-013)'
   source: D-006, D-013
 - key: cutoff:other-power
-  title: Electricity between the calculated consumers and the LVOC BREF's BB3 minimum
-  amount: 3785.625
+  title: Electrical consumers besides the simulated machines and the calculated auxiliaries
   unit: kWh
-  reason: 'the simulated machines (876 kW) and the calculated auxiliaries (172 kW, consumable auxiliary-power)
-    draw 63 kWh per t of p- and o-xylene against the LVOC BREF''s 292 to 320 kWh per t of product for
-    BB3 units (xylene fractionation, p-xylene recovery, isomerisation; Table 4.3); the gap to 292 is 3.79
-    MW, 30.3 GWh/a, the amount given here as an upper bound, not a consumer. Part of it is outside this
-    boundary: the cooling-tower fans and pumps for the 42.6 MW of cooling water, about 0.83 MW (50 kWh/t)
-    at processes/utility-cooling-tower''s 19.4 kWh per MWh, come with the cooling-water link. Not quantified:
-    the rotary valve, instrument air, lighting and buildings. The BREF''s BB3 row comes from a few operators
-    (data collection 2012) and does not say whether their p-xylene recovery is by crystallisation, whose
-    refrigeration is electric, or what drives their compressors; no open source read breaks the row down
-    (D-016)'
+  reason: 'the rotary valve, H-301''s induced-draft fan (flue gas through the air preheater), instrument
+    air, lighting and buildings: not sized at the concept stage, amount not known. The simulated machines
+    (876 kW) and the calculated auxiliaries (172 kW, consumable auxiliary-power) draw 63 kWh per t of
+    p- and o-xylene against the LVOC BREF''s 292 to 320 kWh per t of product for BB3 units (xylene fractionation,
+    p-xylene recovery, isomerisation; Table 4.3); the gap to 292, 3.79 MW (30.3 GWh/a), is context for
+    the benchmark, not the amount cut off. Part of it is outside this boundary: the cooling-tower fans
+    and pumps for the 42.6 MW of cooling water, about 0.83 MW (50 kWh/t) at processes/utility-cooling-tower''s
+    19.4 kWh per MWh, come with the cooling-water link. The BREF''s BB3 row comes from a few operators
+    (data collection 2012) and does not say whether their p-xylene recovery is by adsorption or by crystallisation
+    (which the BREF says cools its feed with an external low-temperature refrigeration system; that this
+    refrigeration is electric and a large load is our assumption, ASSUMED), or what drives their compressors;
+    no open source read breaks the row down. Cut off without an amount (D-016)'
   source: D-016
 - key: cutoff:isomerate-clay
   title: Clay treatment of the isomerate
@@ -622,17 +623,21 @@ exchanges:
   unit: kWh
   link:
     source: 'scripts/auxiliary_power.py (D-016): 172 kW x 8000 h/a, 10.4 kWh per t of p- and o-xylene.
-      Bed circulation 87 kW, scaled by the feed''s volume from US 8,722,955 B2 Example 1 (24 beds, four
-      zone flows, 0.0252 MPa per bed); reflux pumps 65 kW (R x D at 300 kPa, ASSUMED); bottoms, isomerate
-      and C-103 feed pumps 16 kW (300 and 440 kPa, ASSUMED); H-301 combustion-air fan 4.5 kW; efficiencies
-      0.65, ASSUMED'
+      Bed circulation 87 kW: the bed friction of US 8,722,955 B2 Example 1 (24 beds, four zone flows,
+      0.0252 MPa per bed; about 290 kW, our arithmetic) scaled linearly by the feed''s volume (x 0.195),
+      with the bed pressure drop in proportion to the flow (Darcy), the patent''s feed taken as the step
+      from zone 2 to zone 3, and its bed height, per-bed pressure drop and zone-to-feed ratios held (ASSUMED);
+      reflux pumps 65 kW (R x D at 300 kPa, ASSUMED); bottoms, isomerate and C-103 feed pumps 16 kW (300
+      and 440 kPa, ASSUMED); H-301 forced-draft fan 4.5 kW (2.5 kPa, ASSUMED); efficiencies 0.65, ASSUMED'
     missing: 'linked in the Atlas LCI to electricity (lca/mappings.yaml), as feed:POWER; connect to: electricity,
       medium voltage, grid mix of the (undecided) site country'
   source: 'scripts/auxiliary_power.py (D-016): 172 kW x 8000 h/a, 10.4 kWh per t of p- and o-xylene. Bed
-    circulation 87 kW, scaled by the feed''s volume from US 8,722,955 B2 Example 1 (24 beds, four zone
-    flows, 0.0252 MPa per bed); reflux pumps 65 kW (R x D at 300 kPa, ASSUMED); bottoms, isomerate and
-    C-103 feed pumps 16 kW (300 and 440 kPa, ASSUMED); H-301 combustion-air fan 4.5 kW; efficiencies 0.65,
-    ASSUMED'
+    circulation 87 kW: the bed friction of US 8,722,955 B2 Example 1 (24 beds, four zone flows, 0.0252
+    MPa per bed; about 290 kW, our arithmetic) scaled linearly by the feed''s volume (x 0.195), with the
+    bed pressure drop in proportion to the flow (Darcy), the patent''s feed taken as the step from zone
+    2 to zone 3, and its bed height, per-bed pressure drop and zone-to-feed ratios held (ASSUMED); reflux
+    pumps 65 kW (R x D at 300 kPa, ASSUMED); bottoms, isomerate and C-103 feed pumps 16 kW (300 and 440
+    kPa, ASSUMED); H-301 forced-draft fan 4.5 kW (2.5 kPa, ASSUMED); efficiencies 0.65, ASSUMED'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -688,8 +693,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:d1024c4940fd8131db6242ab4be7d9cef21c7de448a5b480735d6334df13daf1
-    lca/lca.yaml: sha256:38b9d5c2d570184ef48bbad170b25f68ed380e27725d84b5505120d16875e086
-    process.yaml: sha256:df5a3227b629c5d1dcb3853b24093331e59333ed3ab28f5c9113ef178882de41
+    lca/lca.yaml: sha256:c5c89dcfd6da7bf2e7f6aff1acca2533b5f4fe35956488eb71011f0b6d8e3e30
+    process.yaml: sha256:76d1c8a25aad8e6353de2f0046942e302ce374d65f4249900422d0553ef59460
     process/flowsheet.yaml: sha256:48b3ba2f2f1d7c0691087d11a99b444d0bc4cedc91838fdaf831c12e20b3c317
     process/materials.yaml: sha256:656a340c7c61f9529d7bfdf73fc76acad29adf4ad885b3d562bf51fbef63e4be
     process/simulation.yaml: sha256:68cf7111f5f22069395893aab533422af1beedd067b666361508348edf5c1065

@@ -220,9 +220,9 @@ reboiler stays (more C9+ aromatics at the bottom, less heart cut overhead).
 - **Pumps (P1):** V dP over 0.65 for the reformate, the heart cut, the lean solvent (840 kPa), the
   extract (1462 kPa), the refluxes (300 kPa) and the products: 188 kW, 134 kW of it in the
   extraction section. Since #1892 the fans are calculated too (D-014): the column condensers and
-  the rundown coolers above 328 K reject their heat to air, and the furnace's combustion-air fan
-  and the air-cooler fans take 342 kW (P2, P3). Instrument air, lighting and heat tracing are an
-  LCI cut-off without an amount (D-014); the vacuum ejectors' motive steam is another (about
+  the rundown coolers above 328 K reject their heat to air, and the furnace's forced-draft
+  (combustion-air) fan and the air-cooler fans take 342 kW (P2, P3). The furnace's induced-draft
+  fan, instrument air, lighting and heat tracing are an LCI cut-off without an amount (D-014); the vacuum ejectors' motive steam is another (about
   600 kW of steam, ASSUMED).
 - **No heat integration** between the columns, the extraction section and the reformer: the
   utilities are an upper estimate for this layout.
@@ -427,11 +427,16 @@ ASSUMED lump.
 - **C-101 furnace combustion-air fan**: 18.5 MW absorbed at 0.90 furnace efficiency with an air
   preheater (ASSUMED), fuel taken as methane (LHV 50.0 MJ/kg, 1484 kg/h), stoichiometric air with
   15 % excess (ASSUMED), 2.5 kPa across burners, preheater and ducts (ASSUMED), efficiency 0.65:
-  26.5 kW. With C-101's condenser fans it is P2 (162 kW).
+  26.5 kW. With C-101's condenser fans it is P2 (162 kW). Only the forced-draft fan is counted.
+  A furnace with an air preheater normally runs balanced draft, an induced-draft fan pulling the
+  flue gas through the preheater; it is left in the cut-off: about 25 kW, 0.5 kWh/t (our
+  estimate: 8.6 kg/s of flue gas at about 430 K, 1.5 kPa, efficiency 0.65, all ASSUMED; 0.4 to
+  0.7 kWh/t for 1 to 2 kPa).
 - Electricity 530 kW: 11.2 kWh per t of benzene, toluene and xylenes (pumps 4.0, furnace fan 0.6,
   air-cooler fans 6.7), at the low end of BB2's 11 to 72 kWh/t. Still left out (a cut-off without
-  an amount, lca/lca.yaml `other-power`): instrument and plant air, lighting, buildings, electric
-  heat tracing of the sulfolane lines; not sized at the concept stage. The cooling-tower fans and
+  an amount, lca/lca.yaml `other-power`): the furnace's induced-draft fan, instrument and plant
+  air, lighting, buildings, electric heat tracing of the sulfolane lines; not sized at the
+  concept stage. The cooling-tower fans and
   cooling-water pumps for Q4 and the trims are in the cooling-water link (the Atlas's cooling
   water entry), not here.
 
@@ -459,7 +464,12 @@ Rejected:
 
 Consequences: `feed:POWER` 188 to 530 kWh/h (P1 to P3), `product:CW` 50.8 to 18.3 MW, a new free
 `product:AIR` of 32.6 MW. Per kg of benzene in the LCI (D-010) 0.0019 to 0.0053 kWh of
-electricity. The consumers that link btx-1's benzene and toluene (D-011) take these through the
+electricity. On site the electricity rises by 342 kW, but 32.6 MW leaves the cooling-water link,
+and with it about 632 kW of cooling-tower pumps and fans (processes/utility-cooling-tower,
+19.4 kWh per MWh, which the cooling-water link takes by default): the electricity the Atlas LCI
+carries for btx-1 falls from about 24.9 to 18.8 kWh per t of benzene, toluene and xylenes (with
+the screening proxy for cooling water, 10 kWh per MWh, it rises slightly, from 14.8 to 15.1;
+our arithmetic). The comparison with the BREF's BB2 row counts the on-site electricity only. The consumers that link btx-1's benzene and toluene (D-011) take these through the
 Atlas; their own studies do not read the link, so their files do not change.
 
 ## Method and dependency table

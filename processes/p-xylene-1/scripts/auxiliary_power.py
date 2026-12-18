@@ -1,3 +1,4 @@
+# check-script: lca/lca.yaml consumable auxiliary-power and cutoff other-power; DESIGN.md D-016
 """The electricity DWSIM does not give for the xylene loop (DESIGN.md D-016, issue #1892).
 
 The simulation (process/simulation.yaml) gives the power of the five machines it models: the
@@ -7,17 +8,24 @@ flowsheet's POWER terminal). This script calculates, from the simulated streams,
 the flowsheet leaves out:
 
 - the simulated moving bed's bed-circulation pumping (the pump-around and the pressure drop
-  of the 24 beds), scaled from IFP Energies nouvelles' US 8,722,955 B2 Example 1 (24 beds of
-  7 m diameter, four zone flows, 0.0252 MPa per bed; process.yaml references, DESIGN.md D-016)
-  by the feed's volume flow;
+  of the 24 beds), from IFP Energies nouvelles' US 8,722,955 B2 Example 1 (24 beds of 7 m
+  diameter, four zone flows, 0.0252 MPa per ordinary bed; process.yaml references, DESIGN.md
+  D-016). The patent gives no feed flow and no pump power; the scaling is ours (ASSUMED): the
+  bed pressure drop in proportion to the flow (Darcy), the patent's feed taken as the step from
+  zone 2 to zone 3 (the usual port order), and the friction power scaled linearly by the feed's
+  volume flow at the patent's bed count, bed height, per-bed pressure drop and zone-to-feed
+  ratios;
 - the reflux pumps of seven columns (C-401's is under 0.1 kW), R x D (and the distillate with it where no simulated
   pump takes it), and the bottoms and transfer pumps (C-101 to C-102, the C-102 and C-403
   bottoms, the isomerate back to the splitters, the feed of the pressurised splitter C-103);
-- the combustion-air fan of the isomerisation charge heater H-301.
+- the forced-draft (combustion-air) fan of the isomerisation charge heater H-301. Its
+  induced-draft fan, which pulls the flue gas through the air preheater, is not counted: it
+  is in the cut-off other-power (DESIGN.md D-016).
 
 The result is the `auxiliary-power` consumable of lca/lca.yaml (kWh per year); the flowsheet
 does not cite this script (its energy streams are DWSIM's), so it writes no balance-output
-JSON. Liquid densities: thermo 0.6.1 pure-component liquid volumes, mixed ideally by volume.
+JSON. It is a declared check script (the comment on its first line, ADR 0069), which library CI
+runs. Liquid densities: thermo 0.6.1 pure-component liquid volumes, mixed ideally by volume.
 
 Run: cheme run scripts/auxiliary_power.py
 """
@@ -34,8 +42,8 @@ HOURS = 8000.0  # design basis operating hours per year
 # --- US 8,722,955 B2, Example 1 (the prior-art unit the patent improves on)
 SMB_ZONE_FLOW = (30.06, 25.87, 32.66, 22.58)  # m3/min in zones 1 to 4
 SMB_ZONE_BEDS = (5, 9, 7, 3)  # beds per zone
-SMB_DP_BED = 0.0252e6  # Pa per bed at the time-averaged zone flow
-SMB_FEED = 32.66 - 25.87  # m3/min: the feed enters between zones 2 and 3
+SMB_DP_BED = 0.0252e6  # Pa per ordinary bed, weighted over the four zone flows (applied to all 24, ASSUMED)
+SMB_FEED = 32.66 - 25.87  # m3/min: the feed taken to enter between zones 2 and 3 (ASSUMED, the usual port order)
 
 # --- pumps and fans, ASSUMED unless a source is named
 PUMP_EFF = 0.65  # as the simulated pumps (D-010)
@@ -46,7 +54,7 @@ FURNACE_EFF = 0.90  # H-301: absorbed duty per fuel LHV, with an air preheater
 CH4_LHV = 802.3 / 16.043  # MJ/kg: methane, standing for natural gas
 AIR_PER_CH4 = 2.0 / 0.2095 * 28.96 / 16.043  # kg of stoichiometric air per kg of methane
 EXCESS_AIR = 0.15
-FD_DP = 2500.0  # Pa: forced-draft fan, burners, air preheater and ducts
+FD_DP = 2500.0  # Pa: forced-draft fan, burners, air preheater and ducts (the induced-draft fan is not counted)
 FAN_EFF = 0.65
 RHO_AIR = 101325.0 * 28.96e-3 / (8.314 * 298.15)  # kg/m3 at the fan inlet
 
@@ -111,7 +119,9 @@ def main() -> None:
     rows: list[tuple[str, float]] = []
 
     # simulated moving bed: hydraulic power k * sum(n_i Q_i^2), k from the bed pressure drop at
-    # the time-averaged zone flow (Darcy flow: pressure drop in proportion to the flow)
+    # the time-averaged zone flow (Darcy flow: pressure drop in proportion to the flow, ASSUMED);
+    # scaled linearly by the feed's volume at the patent's bed geometry, per-bed pressure drop and
+    # zone-to-feed ratios (ASSUMED, DESIGN.md D-016)
     q_avg = sum(n * q for n, q in zip(SMB_ZONE_BEDS, SMB_ZONE_FLOW)) / sum(SMB_ZONE_BEDS)
     k = SMB_DP_BED / q_avg  # Pa per (m3/min)
     w_ref = k * sum(n * q * q for n, q in zip(SMB_ZONE_BEDS, SMB_ZONE_FLOW)) / 60.0 / 1000.0  # kW
@@ -139,7 +149,7 @@ def main() -> None:
     q302 = value(streams["Q302"], "duty")
     fuel = q302 / FURNACE_EFF / 1000.0 / CH4_LHV
     fd = fuel * AIR_PER_CH4 * (1.0 + EXCESS_AIR) / RHO_AIR * FD_DP / FAN_EFF / 1000.0
-    rows.append(("H-301 combustion-air fan", fd))
+    rows.append(("H-301 forced-draft (combustion-air) fan", fd))
 
     total = sum(kw for _, kw in rows)
     simulated = sum(value(streams[q], "duty") for q in ("Q108", "Q201", "Q208", "Q301", "Q304"))
