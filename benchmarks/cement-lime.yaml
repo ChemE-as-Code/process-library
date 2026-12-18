@@ -22,6 +22,14 @@
 # - Limestone is now from a sourced stone composition and the calcination degree, not stoichiometry
 #   on pure CaCO3; the BREF range spans all kilns and products. Electricity shares its source with
 #   the dataset (the kiln's 30 kWh/t is the range's midpoint, plus an ASSUMED 3 kWh/t for crushing).
+#
+# hydrated-lime-1 (Tier 2, flowsheet solved by core, water from the hydrator's energy balance in
+# scripts/balance.py): the hydration water per t of CaO is calculated by the energy balance, not
+# taken from the BREF's "about twice the stoichiometric amount", so that single value is an
+# independent check (recorded zero-width, our arithmetic, not widened). The electricity is not
+# independent: the dataset's hydrating, classifying and conveying electricity is the midpoint of the
+# BREF's 5 to 30 kWh/t quicklime (D-010); the ASSUMED milling electricity is subtracted as a
+# constant so the KPI matches the reference's scope.
 schema: cheme-as-code/benchmarks/v1
 family: cement-lime
 
@@ -215,6 +223,37 @@ kpis:
           kind: bref
           accessed: "2026-12-03"
 
+  hydrate-water-per-cao:
+    title: Hydration water fed per t of CaO in the quicklime
+    unit: t/t
+    references:
+      - id: bref-clm-hydrate-water-twice-stoichiometric
+        range: [0.6425, 0.6425]
+        basis: unallocated
+        note: "The source says the water added is about twice the stoichiometric amount for CaO + H2O -> Ca(OH)2, the excess evaporating to moderate the temperature. Our arithmetic: 2 x 18.015 / 56.077 = 0.6425 t of water per t of CaO. A single approximate value, recorded zero-width and not widened."
+        conditions: {technology: "atmospheric hydration of quicklime to dry hydrated lime", region: EU}
+        source:
+          citation: "Schorcht, F. et al. (2013) Best Available Techniques (BAT) Reference Document for the Production of Cement, Lime and Magnesium Oxide. JRC Reference Report EUR 26129 EN, doi:10.2788/12850"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/CLM_Published_def_0.pdf
+          locator: Section 2.2.6.4.1, p. 198
+          kind: bref
+          accessed: "2026-12-17"
+  hydrate-electricity:
+    title: Electricity of hydrators, air classifiers and conveying per t of quicklime
+    unit: kWh/t
+    references:
+      - id: bref-clm-hydrating-electricity
+        range: [5, 30]
+        basis: unallocated
+        note: Hydrators, air classifiers and conveying; lime grinding is given separately (4 to 10 kWh/t of quicklime for coarser grades, section 2.3.2.3). Not independent of hydrated-lime-1, whose value is this range's midpoint (D-010).
+        conditions: {technology: "lime hydrating plant (hydrator, air classifiers, conveying)", region: EU}
+        source:
+          citation: "Schorcht, F. et al. (2013) Best Available Techniques (BAT) Reference Document for the Production of Cement, Lime and Magnesium Oxide. JRC Reference Report EUR 26129 EN, doi:10.2788/12850"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/CLM_Published_def_0.pdf
+          locator: Section 2.3.2.2, p. 224
+          kind: bref
+          accessed: "2026-12-17"
+
 datasets:
   - process: cement-clinker-1
     dataset: grey-portland-cement-clinker-dry-kiln-with-five-stage-preheater-in-line-calciner-and-grate-cooler-3000-t-d
@@ -279,3 +318,25 @@ datasets:
         expression: feed:POWER / product:quicklime
         per: product:quicklime
         reference: bref-clm-lime-electricity-pfrk
+  - process: hydrated-lime-1
+    dataset: hydrated-lime-by-atmospheric-hydration-of-quicklime-10-t-h
+    conditions: {technology: "atmospheric hydration in a paddle hydrator at about 100 C, fabric filter on the vent, air classifier", product: "dry hydrated lime, 96.9 wt% Ca(OH)2, from lime-1's quicklime (93.6 wt% CaO)", basis: "concept balance solved by core, water from the hydrator's energy balance (hydrated-lime-1 DESIGN.md D-006, D-007)"}
+    constants:
+      cao-in-quicklime:
+        value: 0.936117
+        unit: kg/kg
+        provenance: calculated
+        source: "the CaO mass fraction of lime-1's quicklime product (lime-1 flowsheet stream S9), the composition of feed:QL (hydrated-lime-1 D-003)"
+      mill-electricity:
+        value: 7.0
+        unit: kWh/t
+        provenance: assumed
+        source: "hydrated-lime-1 D-010: milling of the quicklime feed, ASSUMED at the midpoint of the CLM BREF's 4 to 10 kWh/t of quicklime for coarser grades (section 2.3.2.3, p. 224)"
+    kpis:
+      hydrate-water-per-cao:
+        expression: feed:WATER / (feed:QL * const:cao-in-quicklime)
+        reference: bref-clm-hydrate-water-twice-stoichiometric
+        out_of_range_reason: "0.668 t/t, 2.08 times the stoichiometric water, 4 % above the source's approximate twice: the water is set by the hydrator's energy balance at a 100 C exit with an ASSUMED 5 % heat loss, 800 Nm3 of vent per t of hydrated lime and 0.5 % free moisture; the sensitivity spans about plus or minus 3.5 % (hydrated-lime-1 DESIGN.md D-006, D-007)."
+      hydrate-electricity:
+        expression: (feed:POWER - feed:QL * const:mill-electricity) / feed:QL
+        reference: bref-clm-hydrating-electricity

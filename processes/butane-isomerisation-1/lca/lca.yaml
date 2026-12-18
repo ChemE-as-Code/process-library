@@ -1,0 +1,124 @@
+# Goal and scope of the butane-isomerisation-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-010): every exchange of the plant per
+# kg of isobutane from the design case of process/flowsheet.yaml. This study links no background,
+# so every feed, utility and waste carries `missing:` with the activity it should connect to,
+# never zero. In the Atlas LCI (scripts/build_lci.py) lca/mappings.yaml links the field butane to
+# the shared n-butane entry (no library process makes n-butane), the hydrogen to the shared
+# hydrogen entry, the tetrachloroethylene, the 10 wt% caustic (atlas: false) and both steams as
+# heat; the shared lci/mappings.yaml links electricity, cooling water, chilled water and the spent
+# caustic's treatment.
+#
+# Multi-output: the isobutane, the C5 drag and the scrubbed fuel gas leave one plant as
+# hydrocarbon products and are allocated by mass (D-010): no prices are set, and an energy (LHV)
+# allocation, the rule for exported fuels, gives the same shares within 0.3 percentage points
+# (isobutane 94.87 % by LHV against 95.08 % by mass).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of isobutane made from field butane by
+  vapour-phase isomerisation of n-butane over chlorided platinum-alumina, with a deisobutaniser,
+  a stabiliser and a caustic scrubber, at the concept stage: which raw materials, utilities,
+  co-products and wastes the plant exchanges per kg of isobutane, as the foreground for a
+  cradle-to-gate study and as the library's producer of isobutane for its consumers (the PO/TBA
+  route, polyethylene diluent).
+functional_unit: {product: IC4P, amount: 1, unit: kg, source: "1 kg of isobutane (99.91 wt%, the rest n-butane) at the plant gate, liquid to the PO/TBA plant, stream S3 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: NL
+technology: "Vapour-phase isomerisation of n-butane over platinum on chlorided alumina in lead-lag fixed beds at 150-160 C and 31-32 bar(a), once-through hydrogen (2.7 mol% of the reactor feed) and tetrachloroethylene for 50 ppm(wt) chloride, 60 % isomerised per pass; deisobutaniser at 7 bar(a) ahead of the reactors (isobutane overhead, n-butane side draw to the reactors, C5 drag), stabiliser with the light ends and HCl overhead, caustic scrubber on the net gas to fuel gas; the n-butane recycled to extinction through the deisobutaniser; feed and product of node P11 of the TU Delft Port of Rotterdam model, about 549 kt/a in 8000 h; no heat integration beyond the feed-effluent exchanger; stabiliser condenser on chilled water"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA); the feed, product and capacity after Tan et al. 2024 (CC BY 4.0, NOTICE.md)"
+system_model: cutoff
+allocation:
+  # method: mass (D-010) is the default and is left unset on purpose, as butadiene-1 does: core
+  # does not write a default method into lca/dataset.yaml, and the strict library build
+  # (scripts/build_lci.py) would flag an explicit 'mass' here as differing from the dataset's None.
+  coproducts: [IC4P, C5D, FG]
+  source: >-
+    D-010: mass allocation among the isobutane, the C5 drag (the deisobutaniser bottoms, isopentane
+    with n-butane, to the refinery's gasoline pool) and the scrubbed net gas to the site's fuel
+    header. All three are hydrocarbon products of one plant; the isobutane is a chemical
+    feedstock, the other two exported fuels (an exported fuel is a co-product, never a credit,
+    ADR 0042).
+  deviation: >-
+    D-010: the WBCSD price-ratio test cannot be applied at the concept stage because no prices are
+    set; the two fuels would take an energy (LHV) allocation (docs/system-model.md section 2),
+    which gives the same shares within 0.3 percentage points (LHV from the formation enthalpies of
+    process/materials.yaml: isobutane 45.55, C5 drag 45.36, fuel gas 49.22 MJ/kg; shares 94.87,
+    2.06 and 3.07 % against 95.08, 2.07 and 2.85 % by mass), so mass is kept, to be re-tested once
+    prices exist.
+flows:
+  # --- raw materials
+  - key: feed:C4F
+    missing: "linked in the Atlas LCI to the shared n-butane entry (lca/mappings.yaml): no library process exports n-butane (natural-gas-processing-1 sells an ethane-propane NGL, refinery-distillation-1 an LPG without a butane split); connect to: field butane (n-butane from gas-plant or refinery LPG fractionation), per kg"
+    source: "flowsheet stream S1, 72.0 t/h of field butane with 95.02 wt% n-butane, 3.38 wt% isobutane and 1.60 wt% isopentane (node P11, Tan et al. 2024), 1.0501 kg/kg (D-002)"
+  - key: feed:H2F
+    missing: "linked in the Atlas LCI to the shared hydrogen entry (lca/mappings.yaml, atlas: false: the supplier is not decided, as polyethylene-1); connect to: hydrogen from the site's hydrogen unit (steam reforming with PSA), per kg"
+    source: "flowsheet stream S7, 111.7 kg/h of 99.93 wt% hydrogen (node P11, auxiliary FS-H2-1), 0.001629 kg/kg (D-004)"
+  - key: feed:PCE
+    missing: "linked in the Atlas LCI to the shared tetrachloroethylene entry (lca/mappings.yaml); connect to: tetrachloroethylene, per kg"
+    source: "flowsheet stream S11, 6.73 kg/h, solved for 50 ppm(wt) of chloride on the reactor feed (ASSUMED), 0.098 g/kg (D-004)"
+  - key: feed:NAOH
+    missing: "linked in the Atlas LCI to the shared sodium-hydroxide-10 entry (10 wt% solution by mass, lca/mappings.yaml, atlas: false: no market of sodium hydroxide exists and chlor-alkali-1 sells 50 wt% caustic); connect to: sodium hydroxide 50 % from chlor-alkali diluted to 10 %, per kg of solution"
+    source: "flowsheet stream S19, 129.8 kg/h of 10 wt% NaOH, solved for twice the HCl of the net gas (ASSUMED), 0.001894 kg/kg (D-007)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, Dutch grid mix"
+    source: "flowsheet energy streams P1 to P4 (C-101 reflux and side-draw pumps, hydrogen compressor K-201, caustic pumps, C-201 reflux pump), 0.00664 kWh/kg (D-008)"
+  - key: feed:LLPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 350 kPa(a), from the site's steam system, per kWh of condensing heat"
+    source: "flowsheet energy stream Q1 (C-101 reboiler), 1.0142 kWh/kg (D-005, D-008)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 2000 kPa(a), from the site's steam system, per kWh of condensing heat"
+    source: "flowsheet energy streams Q5 (reactor feed heater E-202, which vaporises the feed E-201 leaves partly liquid) and Q7 (C-201 reboiler), 0.1215 kWh/kg (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q2 (C-101 condenser), Q3 (C5 drag cooler), Q6 (reactor inter-cooler, core's conversion duty) and Q9 (stabiliser feed trim cooler E-203), 1.1516 kWh/kg (D-008)"
+  - key: product:CHW
+    missing: "linked in the Atlas LCI by the shared chilled-water entry (heat taken into chilled water at 7 C, served by the 6 C level of processes/utility-chiller); connect to: cold from a compression chiller, per kWh removed"
+    source: "flowsheet energy stream Q8 (C-201 partial condenser at the net gas's dew point, 298.7 K, too close to cooling water's 298.15 K supply), 0.01423 kWh/kg (D-006, D-008)"
+  # --- wastes
+  - key: product:SPC
+    treatment: {kind: waste, route: "biological treatment of the spent caustic (water with about 7 wt% NaCl and 5 wt% NaOH) in the site's wastewater treatment, as the REF BREF names for spent caustic of isomerisation units"}
+    missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy); connect to: treatment of industrial waste water, per kg (processes/utility-wwtp)"
+    source: "flowsheet stream S23, 135.8 kg/h, 0.00198 kg/kg (D-007)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive butane, hydrogen and HCl from flanges, seals, valves and K-201 are not estimated at the concept stage (D-010).", source: "D-010"}
+  - {id: storage-breathing, method: storage-tank, reason: "Butanes are stored in pressure spheres or bullets without working losses; the tetrachloroethylene and caustic tanks' breathing is not estimated (D-010).", source: "D-010"}
+  - {id: flare, method: flare, reason: "Relief, start-up and upset flaring and the catalyst change-out purges are non-routine and not quantified; the scrubbed net gas goes to the site's fuel header, where its combustion belongs to the user of the fuel (a co-product, D-010).", source: "D-010"}
+  - {id: driers-regeneration, method: non-routine, reason: "The feed and hydrogen driers (molecular sieve or alumina, which the chlorided catalyst requires) are regenerated with hot gas; their vent and the water removed are not in the concept balance (D-010, open item).", source: "D-010"}
+cutoff:
+  - {id: catalyst, title: "Platinum on chlorided alumina in R-201 A/B", unit: kg, reason: "No open source read gives the catalyst charge per tonne of product or its life for a butane unit (the REF BREF gives two to more than ten years for isomerisation catalysts; US 4 804 803 A's space velocity would give about 85 m3 for this unit, not a design value); its manufacture, the platinum recovery and the spent alumina are cut off with the amount unknown (D-010, open item).", source: "D-010; amount not known"}
+  - {id: drier-adsorbent, title: "Desiccant of the feed and hydrogen driers", unit: kg, reason: "Not in the concept flowsheet; charge and life unknown (D-010, open item).", source: "D-010; amount not known"}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (node P11's feed per year over 72.0 t/h, the hours ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "1920", cpc: "34110"}   # ISIC Rev.4 1920 Manufacture of refined petroleum products (the refining family); CPC 34110 hydrocarbons and their derivatives, as butadiene-1
+  modelling: {principle: attributional}
+  geography: {description: "Port of Rotterdam (NL), as node P11 of the TU Delft cluster model; one design case"}
+  system_model: cutoff
+  technology_level: current
+  system_boundary:
+    included:
+      - "deisobutaniser C-101 with its reboiler and condenser, the C5 drag cooler"
+      - "hydrogen compression, chloride injection, feed-effluent exchange, feed heating and the lead-lag reactors with their inter-cooler"
+      - "the stabiliser's feed trim cooler, stabiliser C-201 and the caustic scrubber C-301 on its net gas"
+      - "the process duties of LLP and MP steam, cooling water and chilled water, and the process drives (pumps and compressor)"
+    excluded:
+      - "Feed and hydrogen driers and their regeneration (not in the concept flowsheet, D-010)."
+      - "Catalyst and desiccant manufacture, replacement and disposal (cutoff, amounts unknown)."
+      - "Fugitive, storage and flare emissions (emission_exclusions)."
+    cutoff: "the catalyst and the driers' desiccant are cut off without an amount (no open figure); no flow is cut off by mass"
+    infrastructure: excluded
+    catalysts: excluded
+    non_routine: excluded
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #1889, unreviewed"

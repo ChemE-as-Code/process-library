@@ -1,0 +1,18 @@
+# n-methyl-2-pyrrolidone-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives a
+# library `dataset`, the exchange's `chemical` slug or `atlas: false`.
+#
+# The MMA links its Atlas producer methylamines-1 explicitly. The GBL has no library producer: it
+# links the shared estimate proxy of its registry slug (lci/mappings.yaml `proxies:`
+# gamma-butyrolactone, ADR 0039: 1,4-butanediol of 1-4-butanediol-1 by the dehydrogenation
+# stoichiometry), DESIGN.md D-003, D-010. The steam is counted as heat delivered; the residue goes
+# to incineration by its fossil carbon. The power, cooling water and wastewater link the shared
+# entries and site utilities by their registry slugs (process.yaml `chemistry:`).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:MMAF": {dataset: {path: processes/methylamines-1/lca/dataset.yaml, product: "product:MMAP"}, source: "the Atlas producer methylamines-1, anhydrous monomethylamine, the fresh MMA this plant takes (D-003)"}
+  "feed:GBLF": {chemical: gamma-butyrolactone, source: "no library producer: the shared estimate proxy gamma-butyrolactone from 1-4-butanediol-1's BDO (ADR 0039), D-003, D-010"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1500 kPa(a) to the reboiler of C-202, counted as heat delivered (kWh, condensate returned) (D-008)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the reboiler of C-203, counted as heat delivered (kWh, condensate returned) (D-008)"}
+  "product:RES": {use: incineration-c60, source: "hazardous-waste incineration of the C-203 residue; 54.1 wt% fossil carbon by the stream's stated composition (70 wt% NMH surrogate C5H11NO2 at 51.3 % C, 30 wt% NMP at 60.6 % C), the nearest level c60 (ADR 0054)"}

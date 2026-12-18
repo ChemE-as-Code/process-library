@@ -1,0 +1,132 @@
+# Components and templates of the n-butane isomerisation plant. Schema cheme/process/v1
+# (`cheme schema process-materials`). Every component has a stable id; molar_mass in kg/kmol,
+# normal_boiling_point in K at 101.325 kPa.
+# Ideal-gas and critical data: `cheme chemistry thermo 1333-74-0 7727-37-9 74-82-8 74-84-0
+# 74-98-6 75-28-5 106-97-8 78-78-4 127-18-4 7647-01-0 1310-73-2 7647-14-5 7732-18-5 --fit
+# 298.15,700` (cheme-as-code 1.17.0 with chemicals 1.5.2 and thermo 0.6.1: ATcT, CRC and NIST
+# WebBook formation enthalpies and entropies, heat capacities fitted to thermo's TRC ideal-gas,
+# HEOS or JANAF correlations, HEOS, IUPAC, PSRK or Yaws critical constants), single values with
+# the package named (library ADR 0037; DESIGN.md SRC-8). Normal boiling points: chemicals (Tb).
+# Exception: the standard entropies of n-butane and isobutane are the selected ideal-gas values
+# of Chen, Wilhoit and Zwolinski (1975, Table 8 and Table 14; SRC-5), because the Yaws values
+# chemicals picks by default (304.40 and 295.34 J/(mol K)) give an isomerisation entropy of -9.1
+# J/(mol K) against the -14.6 of that critical evaluation, and with it an equilibrium isobutane
+# share some 10 points too high (DESIGN.md D-004).
+# NaOH and NaCl are carried for the caustic scrubber's element balance only; they are in water,
+# not in a gas, and their ideal-gas data are not used for any duty (DESIGN.md D-007).
+schema: cheme/process/v1
+kind: materials
+components:
+  - id: H2
+    name: Hydrogen
+    formula: H2
+    cas: 1333-74-0
+    molar_mass: 2.016
+    normal_boiling_point: 20.37
+    critical: {Tc: 33.145, Pc: 1296.4, omega: -0.219, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 130.7, cp_R: [2.4108, 0.0080766, -2.2027e-05, 2.64233e-08, -1.16288e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.04%)"}
+  - id: N2
+    name: Nitrogen
+    formula: N2
+    cas: 7727-37-9
+    molar_mass: 28.013
+    normal_boiling_point: 77.36
+    critical: {Tc: 126.192, Pc: 3395.8, omega: 0.0372, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: 0.0, S_298: 191.6, cp_R: [3.48948, 0.000431083, -2.87544e-06, 6.40812e-09, -3.67187e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.01%)"}
+  - id: CH4
+    name: Methane
+    formula: CH4
+    cas: 74-82-8
+    molar_mass: 16.042
+    normal_boiling_point: 111.67
+    critical: {Tc: 190.564, Pc: 4599.2, omega: 0.01142, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -74534.0, S_298: 186.3, cp_R: [4.12594, -0.00675376, 3.38738e-05, -3.60327e-08, 1.40486e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.22%)"}
+  - id: C2
+    name: Ethane
+    formula: C2H6
+    cas: 74-84-0
+    molar_mass: 30.069
+    normal_boiling_point: 184.57
+    critical: {Tc: 305.322, Pc: 4872.2, omega: 0.0995, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -83780.0, S_298: 229.2, cp_R: [3.54792, -0.00131723, 5.44319e-05, -7.29771e-08, 3.1952e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.04%)"}
+  - id: C3
+    name: Propane
+    formula: C3H8
+    cas: 74-98-6
+    molar_mass: 44.096
+    normal_boiling_point: 231.04
+    critical: {Tc: 369.89, Pc: 4251.2, omega: 0.1521, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -104390.0, S_298: 270.3, cp_R: [3.701, 0.00316625, 7.62041e-05, -1.12413e-07, 5.19589e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.05%)"}
+  - id: IC4
+    name: Isobutane (2-methylpropane)
+    formula: C4H10
+    cas: 75-28-5
+    molar_mass: 58.122
+    normal_boiling_point: 261.40
+    critical: {Tc: 407.81, Pc: 3629, omega: 0.184, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -135360.0, S_298: 295.39, cp_R: [4.10962, 0.00749578, 9.82191e-05, -1.51543e-07, 7.14825e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.05%); S_298 70.60 cal/(mol K) = 295.39 J/(mol K), Chen, Wilhoit and Zwolinski (1975) Table 14 (SRC-5)"}
+  - id: NC4
+    name: n-Butane
+    formula: C4H10
+    cas: 106-97-8
+    molar_mass: 58.122
+    normal_boiling_point: 272.66
+    critical: {Tc: 425.125, Pc: 3796, omega: 0.201, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -125850.0, S_298: 309.95, cp_R: [5.79373, -0.000299729, 0.000109865, -1.58172e-07, 7.23081e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.04%); S_298 = isobutane's 70.60 plus the isomerisation entropy 3.48 cal/(mol K) = 309.95 J/(mol K), Chen, Wilhoit and Zwolinski (1975) Tables 14 and 15 (SRC-5)"}
+  - id: IC5
+    name: Isopentane (2-methylbutane)
+    formula: C5H12
+    cas: 78-78-4
+    molar_mass: 72.149
+    normal_boiling_point: 300.98
+    critical: {Tc: 460.35, Pc: 3378, omega: 0.2274, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -153600.0, S_298: 343.89, cp_R: [2.78619, 0.0295158, 5.59881e-05, -9.95137e-08, 4.70278e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 YAWS, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.02%)"}
+  - id: PCE
+    name: Tetrachloroethylene (perchloroethylene)
+    formula: C2Cl4
+    cas: 127-18-4
+    molar_mass: 165.83
+    normal_boiling_point: 394.40
+    critical: {Tc: 611, Pc: 4458.3, omega: 0.242, provenance: given, source: "chemicals 1.5.2: Tc IUPAC, Pc PSRK, omega PSRK"}
+    ideal_gas: {dHf_298: -10900.0, S_298: 343.42, cp_R: [3.50996, 0.0428617, -7.12282e-05, 6.14128e-08, -2.18533e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 WEBBOOK, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.01%)"}
+  - id: HCL
+    name: Hydrogen chloride
+    formula: HCl
+    cas: 7647-01-0
+    molar_mass: 36.461
+    normal_boiling_point: 188.15
+    critical: {Tc: 324.68, Pc: 8313.5, omega: 0.129, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -92173.0, S_298: 186.9, cp_R: [3.22071, 0.00277582, -9.79171e-06, 1.45082e-08, -7.22816e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo TRCIG 298.15-700 K (max deviation 0.03%)"}
+  - id: NAOH
+    name: Sodium hydroxide
+    formula: NaOH
+    cas: 1310-73-2
+    molar_mass: 39.997
+    critical: {Tc: 2820, Pc: 25000, omega: 0.477, provenance: given, source: "chemicals 1.5.2: Tc YAWS, Pc YAWS, omega YAWS"}
+    ideal_gas: {dHf_298: -191000.0, S_298: 229.0, cp_R: [2.82479, 0.019481, -4.37751e-05, 4.62337e-08, -1.86624e-11], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 CRC, S_298 CRC, cp_R fitted to thermo JANAF 298.15-700 K (max deviation 0.03%); the gas molecule, used for no duty (D-007)"}
+  - id: NACL
+    name: Sodium chloride
+    formula: NaCl
+    cas: 7647-14-5
+    molar_mass: 58.443
+    critical: {Tc: 3400, Pc: 35500, omega: 0.1894, provenance: given, source: "chemicals 1.5.2: Tc YAWS, Pc YAWS, omega YAWS"}
+    ideal_gas: {dHf_298: -181420.0, S_298: 229.79, cp_R: [3.29334, 0.00650455, -1.44556e-05, 1.53329e-08, -6.28804e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 WEBBOOK, S_298 WEBBOOK, cp_R fitted to thermo JANAF 298.15-700 K (max deviation 0.01%); the gas molecule, used for no duty (D-007)"}
+  - id: H2O
+    name: Water
+    formula: H2O
+    cas: 7732-18-5
+    molar_mass: 18.015
+    normal_boiling_point: 373.12
+    critical: {Tc: 647.096, Pc: 22064, omega: 0.3443, provenance: given, source: "chemicals 1.5.2: Tc HEOS, Pc HEOS, omega HEOS"}
+    ideal_gas: {dHf_298: -241822.0, S_298: 188.8, cp_R: [4.38266, -0.00362257, 1.14244e-05, -1.19492e-08, 4.84609e-12], temperature_range: [298.15, 700], provenance: given, source: "chemicals 1.5.2: dHf_298 ATCT_G, S_298 CRC, cp_R fitted to thermo HEOS_FIT 298.15-700 K (max deviation 0.00%)"}
+templates:
+  - {id: hc, title: "Butanes with hydrogen, light ends, isopentane, the chloride promoter and HCl", components: [H2, N2, CH4, C2, C3, IC4, NC4, IC5, PCE, HCL]}
+  - {id: caustic, title: "Caustic scrubber liquid", components: [NAOH, NACL, H2O]}
+  - {id: scrub, title: "Net gas and caustic in the scrubber", components: [H2, N2, CH4, C2, C3, IC4, NC4, IC5, PCE, HCL, NAOH, NACL, H2O]}
+# property_method is a placeholder: no benchmarked property package of core covers this
+# hydrocarbon system at the reactor's near-critical conditions; the duties, bubble and dew
+# points and the column shortcut come from scripts/balance.py on Peng-Robinson (thermo 0.6.1,
+# its ChemSep interaction parameters read at run time), DESIGN.md D-008, L-2.
+property_method:
+  adapter: thermo
+  status: placeholder

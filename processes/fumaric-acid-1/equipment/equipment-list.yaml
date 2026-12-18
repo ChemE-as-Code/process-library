@@ -1,0 +1,15 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps
+# with the duties of `cheme process propagate` (process/flowsheet.yaml, design case). Design
+# pressures, temperatures, sizes and materials are not set (basic engineering). Hot maleic and
+# fumaric acid solutions are corrosive to carbon steel: stainless steel (316L) or lined vessels,
+# to be chosen. All values ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - {id: r_101, TagName: R-101, type: Vessel, EquipmentDescription: "Hydrolyser: molten maleic anhydride into process water, stirred, 363 K, steam jacket", note: "Q1 about 51 kW of LP steam (core's conversion duty, D-004); agitated; the anhydride's vapour and dust vented to the site's scrubber (D-009)."}
+  - {id: r_102, TagName: R-102, type: Vessel, EquipmentDescription: "Isomerisers A/B: two stirred tanks in series, thiourea dosed into the first, 363 K, 3 h in total, cooling-water coils", note: "Coils sized for about 150 kW to cooling water: Q2, 60 kW of heat of isomerisation, plus about 90 kW of heat of crystallisation, since about 1120 kg/h of fumaric acid crystallises already at 363 K on the solubility curve (the model counts that heat in CR-201's Q3, D-005); agitation sized for a slurry of about 34 wt% solids."}
+  - {id: cr_201, TagName: CR-201, type: Vessel, EquipmentDescription: "Cooling crystallizer: slurry from 363 to 308 K on an external circulation cooler", note: "External cooler sized for about 161 kW to cooling water: 151 kW of sensible heat and about 10 kW of heat of crystallisation; the model's Q3 (252 kW) also holds the about 90 kW released in R-102 (D-005, D-006); slow cooling for coarse crystals (US 3,702,342 A)."}
+  - {id: f_201, TagName: F-201, type: Centrifuge, EquipmentDescription: "Pusher centrifuge with a water wash: cake to the dryer, mother liquor and wash filtrate to treatment", note: "0.10 kg of liquid per kg of crystals, wash efficiency 0.8, ASSUMED (D-006)."}
+  - {id: d_301, TagName: D-301, type: Dryer, EquipmentDescription: "Fluid-bed dryer with steam-heated air (bed 363 K), water-cooled discharge zone to 313 K and a bag filter", note: "Q4 about 200 kW of LP steam (core's dryer model, 55 % efficiency ASSUMED), Q5 about 21 kW to cooling water (D-006); the fan about 30 kW (P2, ASSUMED)."}

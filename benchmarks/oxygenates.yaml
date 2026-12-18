@@ -112,6 +112,27 @@
 # dependent; the sodium formate KPI is bound to one plant's cleared capacities, which the dataset
 # does not use. Steam and electricity have no open reference.
 #
+# fumaric-acid-1 (#1627; a dicarboxylic acid from maleic anhydride, filed among the oxygenates):
+# both KPIs record no_open_reference. The only route yield found in an open source (Roa Engel et
+# al. 2008, 112 % w/w) is cited there to the Ullmann's chapter, so it is not used.
+#
+# oxalic-acid-1 (#1618): the glycol KPI is bound to the two yields of US 3,691,232 A's continuous
+# Example 2 (one vessel and two in series), a sister patent of the same applicant to US 3,678,107 A,
+# whose Example 4 yield the dataset takes; partly dependent (same applicant and chemistry), and the
+# span of two stated values, not a range of plants. The N2O, nitric acid and steam KPIs record
+# no_open_reference: the patents state qualitatively that no nitric acid is consumed and that
+# unrecoverable nitrogen gases scarcely form, which is the basis of the dataset's N2O bound and
+# make-up, not a number to bind; the N2O factors of Japan's inventory and 40 CFR 98 Subpart YY are
+# for glyoxylic acid and glyoxal, another chemistry (a sensitivity case of the dataset).
+#
+#
+#
+# formaldehyde-silver-1 (#1907): both KPIs are bound to the LVOC BREF's Table 6.10 for the silver
+# process. The methanol KPI is partly dependent: the dataset's yield comes from US 4 072 717 A
+# Example 1 (88.7 % on methanol fed, 89.88 % on methanol converted) and was checked against the
+# same BREF table (DESIGN.md D-004), so it tests the balance's losses (off-gas, product methanol),
+# not new data. The electricity KPI is independent
+# of the dataset's own drive powers.
 schema: cheme-as-code/benchmarks/v1
 family: oxygenates
 
@@ -375,6 +396,73 @@ kpis:
       No open plant figure found (searched as for pg-specific-steam, 2026-12-03). The Argonne report
       ANL/ESD-14/9 Rev. (2015), Table 45, gives 0.01 MMBtu per ton from an Aspen simulation, a
       single simulated value with the ton not defined, not used as a range.
+  pgme-specific-propylene-oxide:
+    title: Propylene oxide per kg of propylene glycol methyl ether (PGME), base-catalysed methanol route, unallocated
+    unit: kg/kg
+    references:
+      - id: tan2024-p3-pgme-oxide
+        range: [0.7936, 0.7936]
+        basis: unallocated
+        note: "Our division of the node's propylene oxide input (71.425 kt/a) by its PGME product (89.999 kt/a). An Aspen Plus model of a plant with DPGME as co-product, not a measured consumption; a single value, recorded as a zero-width range and not widened."
+        conditions: {technology: "propylene oxide (from a PO/TBA plant) and methanol to PGME with DPGME as co-product; the node's catalyst and conditions are not given", capacity: "90 kt/a PGME, 11.3 kt/a DPGME", region: "Port of Rotterdam, NL", year: 2024}
+        source:
+          citation: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data, 4TU.ResearchData, CC BY 4.0, DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545"
+          url: https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545
+          locator: node P3 (propylene glycol methyl ether), inputs (from P1) and output PS-PGME
+          kind: other
+          accessed: "2026-12-17"
+      - id: fvo3206-pgme-oxide
+        range: [0.808, 0.808]
+        basis: unallocated
+        note: "Our division of the design's two propylene oxide feeds (7377 kg/h to the MP-2 reactor and 800 kg/h to the MDP reactor, Table 2.2 streams 3 and 4) by its PGME rate (85.024 kt/a over its 50 weeks on stream, 8400 h, 10.12 t/h). A student pre-design that makes 15 kt/a of DPGME as co-product from the second oxide feed; a single value, recorded as a zero-width range and not widened."
+        conditions: {technology: "sodium methylate catalysed reaction of propylene oxide with methanol, two reactor sections, near-atmospheric columns", capacity: "85 kt/a PGME, 15 kt/a DPGME", region: "Botlek, NL (design)", year: 1998}
+        source:
+          citation: "van den Eijnden, M.G., IJsebaert, J.C., Regenbogen, B.R., Wieland, F.A.M. (1998) The production of methoxy-propanol and methoxy-propoxy-propanol from propylene oxide and methanol, TU Delft preliminary plant design FVO 3206"
+          url: https://repository.tudelft.nl/file/File_0cbbb448-04a4-4c45-8c0a-b497b4fe9b58
+          locator: chapter 2 (capacity, on-stream period), Table 2.2 (streams 3 and 4), Table 7.10 (PGME production)
+          kind: other
+          accessed: "2026-12-17"
+  pgme-specific-steam:
+    title: Steam (as heat) per t of propylene glycol methyl ether (PGME), base-catalysed methanol route, unallocated
+    unit: kWh/t
+    references:
+      - id: tan2024-p3-pgme-steam
+        range: [1697.3, 1697.3]
+        basis: unallocated
+        note: "Our sum of the node's steam energy (LLPS 39.86, MPS 505.13 and HPS 4.93 TJ/a) over its PGME product (89.999 kt/a): 6110 MJ/t, converted at 3.6 MJ/kWh. An Aspen Plus model's duties, the column design not published; a single value, recorded as a zero-width range and not widened."
+        conditions: {technology: "propylene oxide and methanol to PGME with DPGME as co-product; steam at three levels", capacity: "90 kt/a PGME", region: "Port of Rotterdam, NL", year: 2024}
+        source:
+          citation: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data, 4TU.ResearchData, CC BY 4.0, DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545"
+          url: https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545
+          locator: node P3, energy consumption by steam level and output PS-PGME
+          kind: other
+          accessed: "2026-12-17"
+      - id: fvo3206-pgme-steam
+        range: [1331, 1331]
+        basis: unallocated
+        note: "Our reading of the design's list of utilities: 5.91 MW of LP and 7.56 MW of MP steam to the reboilers, over 85 kt/a of PGME in 8400 h (10.12 t/h). A student pre-design; a single value, recorded as a zero-width range and not widened."
+        conditions: {technology: "sodium methylate catalysed reaction of propylene oxide with methanol, methanol column and near-atmospheric product columns, no heat integration stated", capacity: "85 kt/a PGME, 15 kt/a DPGME", region: "Botlek, NL (design)", year: 1998}
+        source:
+          citation: "van den Eijnden, M.G., IJsebaert, J.C., Regenbogen, B.R., Wieland, F.A.M. (1998) The production of methoxy-propanol and methoxy-propoxy-propanol from propylene oxide and methanol, TU Delft preliminary plant design FVO 3206"
+          url: https://repository.tudelft.nl/file/File_0cbbb448-04a4-4c45-8c0a-b497b4fe9b58
+          locator: Appendix E4 (list of utilities) and chapter 2 (capacity, on-stream period)
+          kind: other
+          accessed: "2026-12-17"
+  pgme-specific-electricity:
+    title: Electricity per t of propylene glycol methyl ether (PGME), base-catalysed methanol route, unallocated
+    unit: kWh/t
+    references:
+      - id: tan2024-p3-pgme-electricity
+        range: [3.86, 3.86]
+        basis: unallocated
+        note: "Our division of the node's electricity (1.25 TJ/a) by its PGME product (89.999 kt/a), converted at 3.6 MJ/kWh. An Aspen Plus model; a single value, recorded as a zero-width range and not widened."
+        conditions: {technology: "propylene oxide and methanol to PGME with DPGME as co-product", capacity: "90 kt/a PGME", region: "Port of Rotterdam, NL", year: 2024}
+        source:
+          citation: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data, 4TU.ResearchData, CC BY 4.0, DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545"
+          url: https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545
+          locator: node P3, energy consumption (electricity) and output PS-PGME
+          kind: other
+          accessed: "2026-12-17"
   boc2o-specific-potassium-tert-butoxide:
     title: Potassium tert-butoxide consumption per kg of di-tert-butyl dicarbonate
     unit: kg/kg
@@ -1028,10 +1116,111 @@ kpis:
           locator: "US 4 280 010 A, Example 3 (yield); US 4 464 229 A, Examples 1 and 2 (overall acid yield)"
           kind: other
           accessed: "2026-12-13"
+  oxa-specific-glycol:
+    title: Ethylene glycol consumption per kg of oxalic acid dihydrate (nitric acid / oxygen oxidation)
+    unit: kg/kg
+    references:
+      - id: us3691232-glycol-yield
+        range: [0.5352, 0.6154]
+        basis: unallocated
+        note: >-
+          The patent's continuous Example 2 gives yields of oxalic acid on glycol of 92 % with two
+          reactors in series and 80 % with one; as glycol per kg of dihydrate, 62.068 / (126.065 x
+          yield). The span of two stated values of one pilot run, not a range of plants, and a
+          reactor yield that leaves out the losses of crystallisation and purge. Partly dependent:
+          the same applicant's US 3,678,107 A Example 4 (91.1 %) is the dataset's yield.
+        conditions: {technology: "ethylene glycol oxidised by nitric acid (at least 3 mol per mol) in a sulfuric acid medium, NO absorbed in the mother liquor; continuous, 3.1 h residence", region: JP, year: 1972}
+        source:
+          citation: "Mitsubishi Edogawa Kagaku (1972) Process for producing oxalic acid. US Patent 3,691,232 A"
+          url: https://patents.google.com/patent/US3691232A/en
+          locator: "Example 2 (continuous run, one and two reaction vessels)"
+          kind: other
+          accessed: "2026-12-17"
+  oxa-n2o-emission:
+    title: N2O emitted per t of oxalic acid dihydrate (glycol oxidation, no abatement)
+    unit: kg/t
+    no_open_reference: "No open source with a measured N2O emission of a glycol-to-oxalic-acid plant found (searched 2026-12-17). US 3,678,107 A reports for its Example 4 no nitrogen gas and no nitrogen oxide that cannot be recovered as nitric acid and all the nitric acid charged found again as nitric acid, and states that no nitric acid is consumed; US 3,691,232 A states that unrecoverable nitrogen gases scarcely form (none in its Examples 1 and 2), while its comparative examples with too little nitric acid and no oxygen (under helium) lost 19 % of the nitric acid as an unrecoverable nitrogen oxide and 5 % as N2. These are qualitative statements, or statements under other conditions, without a detection limit, so no range is bound; the patents' nitric acid balance bounds the dataset's N2O (oxalic-acid-1 DESIGN.md D-005). Japan's national GHG inventory methodology (2.B.4.c) gives 99 kg N2O per t of glyoxylic acid made by nitric acid oxidation of glyoxal, and US EPA 40 CFR Part 98 Subpart YY Table 1 gives 100 kg/t for glyoxylic acid and 520 kg/t for glyoxal, oxalic acid not listed: another chemistry, used by the dataset as a sensitivity case only, not bound here."
+  oxa-specific-nitric-acid:
+    title: Nitric acid make-up (60 wt% solution) per kg of oxalic acid dihydrate
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's nitric acid make-up per kg of oxalic acid found (searched 2026-12-17). US 3,678,107 A states that no nitric acid is consumed and none is substantially lost in the reaction, and its Example 4 found all the nitric acid charged again as nitric acid, so the reaction's own consumption is about zero; the patents recycle the mother liquor with small make-ups but give no make-up figure, and Japan's inventory methodology gives none. A qualitative statement, not a number, so it is recorded here and not bound. The dataset's make-up replaces the nitrogen lost with the purge (about 53 %), as the N2O of its ASSUMED bound (35 %), with the condensate and in the vents: it follows from those assumptions, not from an independent figure."
+  oxa-specific-steam:
+    title: Steam heat per kg of oxalic acid dihydrate (mother liquor concentration and drying)
+    unit: kWh/kg
+    no_open_reference: "No open source with a plant's steam use per kg of oxalic acid found (searched 2026-12-17: US 3,678,107 A and US 3,691,232 A describe no water removal or drying; the EU LVOC BREF 2017 has no oxalic acid chapter). The dataset's value is scripts/balance.py's concentrator and dryer duties on ASSUMED parameters (oxalic-acid-1 DESIGN.md D-007, D-009)."
   acrylate-ester-specific-lp-steam:
     title: Steam heat to the distillation train per kg of n-butyl acrylate
     unit: kWh/kg
     no_open_reference: "No open source with a plant's steam use per kg of acrylate ester found (searched 2026-12-13: Google Patents US 4 464 229 A, US 4 280 010 A, US 4 280 009 A and US 6 846 948 B2, which give column reflux ratios but no steam per kg; the EU LVOC BREF 2017 has no acrylate chapter; no IEA or open LCA report with a butyl acrylate steam figure found). The dataset's value is scripts/ester_balance.py's reboiler and preheater duties (DESIGN.md D-010)."
+  fumaric-specific-maleic-anhydride:
+    title: Maleic anhydride per kg of fumaric acid (hydrolysis and catalytic isomerisation)
+    unit: kg/kg
+    no_open_reference: "No open primary source with a plant's or a stated process's maleic anhydride use per kg of fumaric acid found (searched 2026-12-17: Google Patents US 2,548,687 A, US 2,454,387 A and DE 37 27 553 A1, which give isomerisation yields on maleic acid in laboratory examples, not a plant's anhydride per kg; CN 103204772 A, which starts from a wash water; the EU LVOC BREF 2017 has no fumaric acid chapter). Roa Engel et al. (2008, open access) give a chemical yield of 112 % w/w, but their Table 2 cites it to Lohbeck et al. (1990), the Ullmann's Encyclopedia chapter on maleic and fumaric acids, so it is an encyclopedia value relayed by an open source and is not used (fumaric-acid-1 DESIGN.md D-002, D-012). The stoichiometric floor is 0.845 kg/kg (98.06 / 116.07)."
+  fumaric-specific-steam:
+    title: Steam heat per kg of fumaric acid (hydrolysis, isomerisation and drying)
+    unit: kWh/kg
+    no_open_reference: "No open source with a plant's steam use per kg of fumaric acid from maleic anhydride found (searched 2026-12-17: Google Patents US 2,548,687 A, US 2,454,387 A, DE 37 27 553 A1, US 3,702,342 A and CN 103204772 A, which give reaction and drying temperatures but no steam per kg; the EU LVOC BREF 2017 has no fumaric acid chapter; Roa Engel et al. 2008 give yields and prices, no energy). The dataset's value is the hydrolyser's calculated duty and the dryer's duty from core's dryer model on ASSUMED parameters (fumaric-acid-1 DESIGN.md D-006, D-008)."
+  formaldehyde-specific-methanol:
+    title: Methanol fed per t of formaldehyde (100 %)
+    unit: kg/t
+    description: >-
+      All methanol fed to the plant per t of formaldehyde counted as 100 %, whatever the strength of
+      the formalin delivered; the methanol left in the product counts as consumed.
+    references:
+      - id: bref-lvoc-2017-fa-silver-methanol
+        range: [1185, 1226]
+        basis: unallocated
+        note: >-
+          The LVOC BREF's figure for both silver variants (high and partial methanol conversion),
+          which it relates to a conversion of methanol to formaldehyde of 87 to 90 %; taken over
+          from the 2003 BREF with industry's comments.
+        conditions: {technology: "silver catalyst process, high or partial methanol conversion", product: "formaldehyde, 100 % basis", region: EU, year: 2017}
+        source:
+          citation: "European Commission, Joint Research Centre (EIPPCB) (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals, EUR 28882 EN"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: "Section 6.3.4, Table 6.10, row methanol consumption (PDF p. 384, printed p. 347)"
+          kind: bref
+          accessed: "2026-12-17"
+      - id: bref-lvoc-2017-fa-oxide-methanol
+        range: [1135, 1151]
+        basis: unallocated
+        note: "The same table's figure for the metal oxide process (91 to 94 % conversion to formaldehyde)."
+        conditions: {technology: "metal oxide catalyst process", product: "formaldehyde, 100 % basis", region: EU, year: 2017}
+        source:
+          citation: "European Commission, Joint Research Centre (EIPPCB) (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals, EUR 28882 EN"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: "Section 6.3.4, Table 6.10, row methanol consumption (PDF p. 384, printed p. 347)"
+          kind: bref
+          accessed: "2026-12-17"
+  formaldehyde-specific-electricity:
+    title: Electricity per t of formaldehyde (100 %)
+    unit: kWh/t
+    description: >-
+      The plant's electricity per t of formaldehyde counted as 100 %, including the off-gas
+      treatment (combustion or catalytic oxidation).
+    references:
+      - id: bref-lvoc-2017-fa-silver-electricity
+        range: [50, 100]
+        basis: unallocated
+        note: "The LVOC BREF's figure for both silver variants, including the off-gas combustion."
+        conditions: {technology: "silver catalyst process, high or partial methanol conversion, off-gas combustion included", product: "formaldehyde, 100 % basis", region: EU, year: 2017}
+        source:
+          citation: "European Commission, Joint Research Centre (EIPPCB) (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals, EUR 28882 EN"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: "Section 6.3.4, Table 6.10, row electricity consumption (PDF p. 384, printed p. 347)"
+          kind: bref
+          accessed: "2026-12-17"
+      - id: bref-lvoc-2017-fa-oxide-electricity
+        range: [80, 190]
+        basis: unallocated
+        note: "The same table's figure for the metal oxide process, off-gas treatment included."
+        conditions: {technology: "metal oxide catalyst process, off-gas treatment included", product: "formaldehyde, 100 % basis", region: EU, year: 2017}
+        source:
+          citation: "European Commission, Joint Research Centre (EIPPCB) (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals, EUR 28882 EN"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: "Section 6.3.4, Table 6.10, row electricity consumption (PDF p. 384, printed p. 347)"
+          kind: bref
+          accessed: "2026-12-17"
 
 datasets:
   - process: terephthalic-acid-1
@@ -1088,6 +1277,41 @@ datasets:
       pg-specific-propylene-oxide: {expression: feed:POF / product:MPGP, per: product:MPGP, reference: us2623909-pg-oxide}
       pg-specific-steam: {expression: feed:MPS / product:MPGP, per: product:MPGP}
       pg-specific-electricity: {expression: feed:POWER / product:MPGP, per: product:MPGP}
+  - process: propylene-glycol-methyl-ether-1
+    dataset: propylene-glycol-methyl-ether-from-methanol-and-propylene-oxide-base-catalysed-90-kt-a-pgme
+    conditions: {technology: "propylene oxide and methanol (6.1 mol/mol) over dissolved sodium methoxide, feed-cooled reactor, methanol column with recycle, vacuum columns for PGME, an isomer cut and DPGME; 90 kt/a PGME", basis: "concept balance solved by core; product split derived from the Rotterdam node P3, the columns as component splits with the node's shares and FVO 3206's refluxes, ASSUMED vacuum pressures (DESIGN.md D-003 to D-007)", region: generic, year: 2026}
+    kpis:
+      pgme-specific-propylene-oxide:
+        expression: feed:POF / product:PGMEP
+        per: product:PGMEP
+        reference: fvo3206-pgme-oxide
+        out_of_range_reason: >-
+          1.7 % below FVO 3206 (0.7941 against 0.808 kg/kg), the independent reference: FVO
+          3206 deliberately makes 15 kt/a of DPGME from a second oxide feed (0.176 kg DPGME per
+          kg PGME against 0.126 here), so it uses more oxide per kg of PGME. The plant is 0.06 %
+          above the Rotterdam node (0.7936 kg/kg), but that check is not independent: the
+          product split of DESIGN.md D-004 in processes/propylene-glycol-methyl-ether-1 is
+          derived from the node's outputs and rounded to three decimals.
+      pgme-specific-steam:
+        expression: (feed:LPS + feed:MPS) / product:PGMEP
+        per: product:PGMEP
+        reference: tan2024-p3-pgme-steam
+        out_of_range_reason: >-
+          18 % below the node (1391 against 1697 kWh/t) and 5 % above FVO 3206 (1331 kWh/t):
+          DESIGN.md D-010 in processes/propylene-glycol-methyl-ether-1. The columns are component
+          splits with FVO 3206's refluxes on modified UNIFAC bubble points (D-006, D-007), the
+          node's column design is not published, and heat losses, tracing and start-up are not
+          counted; the steam is a concept estimate between the two open figures.
+      pgme-specific-electricity:
+        expression: feed:POWER / product:PGMEP
+        per: product:PGMEP
+        reference: tan2024-p3-pgme-electricity
+        out_of_range_reason: >-
+          2.4 times the node (9.28 against 3.86 kWh/t) and 0.6 times FVO 3206 (0.156 MW, 15.4
+          kWh/t): DESIGN.md D-007 in processes/propylene-glycol-methyl-ether-1. 29 % of it is
+          the three vacuum systems at an ASSUMED 10 kW each, which the node's near-atmospheric
+          or unstated column pressures may not need; the pumps are V dP at an ASSUMED
+          efficiency of 0.65.
   - process: di-tert-butyl-dicarbonate-1
     dataset: di-tert-butyl-dicarbonate-by-semi-batch-carbonation-and-phosgenation-of-potassium-tert-butoxide-in-hexane
     conditions: {technology: "potassium tert-butoxide carbonated with CO2 and phosgenated with DABCO in hexane at 278 K (one semi-batch, CO2 vent through a vent condenser), hexane strip and recycle, water wash of the melt, vacuum distillation from a paraffin heel", basis: "concept balance, ratios after the patents' examples and ASSUMED kinetics, side share, heats of solution and work-up (DESIGN.md D-004 to D-008, D-015)"}
@@ -1374,4 +1598,47 @@ datasets:
           n-butyraldehyde-1 (process-library#1764), not a validated advantage.
       butanols-specific-hydrogen:
         expression: feed:H2F / (product:NBOL + product:IBOL)
+  - process: fumaric-acid-1
+    dataset: fumaric-acid-from-maleic-anhydride-by-hydrolysis-and-thiourea-catalysed-isomerisation-10-kt-a
+    conditions: {technology: "molten maleic anhydride hydrolysed to 40 wt% maleic acid at 363 K, isomerised with thiourea (1.75 % of the maleic acid), cooling crystallisation at 308 K, centrifuge with a water wash, steam-heated dryer; mother liquor once through to wastewater treatment; 10 kt/a", basis: "concept balance, ASSUMED 97 % isomerisation inside US 2,548,687 A's yields, crystallizer on the pure-water solubility (DESIGN.md D-004 to D-007)", region: generic, year: 2026}
+    kpis:
+      fumaric-specific-maleic-anhydride:
+        expression: feed:MAF / product:FAP
+        per: product:FAP
+      fumaric-specific-steam:
+        expression: feed:LPS / product:FAP
+        per: product:FAP
+  - process: oxalic-acid-1
+    dataset: oxalic-acid-dihydrate-by-nitric-acid-oxygen-oxidation-of-ethylene-glycol-in-sulfuric-acid-10-kt-a
+    conditions: {technology: "ethylene glycol oxidised by nitric acid in a sulfuric / nitric acid liquor at 353 K and 4.9 bar(a) under oxygen, NO regenerated in the reactor and an absorber, cooling crystallisation of the dihydrate, cake wash, vacuum concentration of the mother liquor, no N2O abatement; 10 kt/a", basis: "concept balance, US 3,678,107 A Example 4's yield and Example 7's mother liquor, N2O bounded by Example 4's nitric acid closure (ASSUMED 6.7 kg per t of anhydrous acid), ASSUMED splits, regeneration and water removal (oxalic-acid-1 DESIGN.md D-004 to D-009)", region: generic, year: 2026}
+    kpis:
+      oxa-specific-glycol: {expression: feed:EGF / product:PROD, per: product:PROD, reference: us3691232-glycol-yield}
+      oxa-n2o-emission: {expression: emission:N2O / product:PROD, per: product:PROD}
+      oxa-specific-nitric-acid: {expression: feed:HNF / product:PROD, per: product:PROD}
+      oxa-specific-steam: {expression: feed:LPS / product:PROD, per: product:PROD}
+  - process: formaldehyde-silver-1
+    dataset: formaldehyde-silver-catalyst-methanol-oxidative-dehydrogenation-12.5-t-h-formalin-50-wt
+    conditions: {technology: "silver catalyst, high methanol conversion (98.6 %), single pass with steam ballast, adiabatic bed at 953 K, absorption to 50 wt% formalin without a methanol column, thermal oxidiser of the off-gas raising HP steam; 12.5 t/h formalin", basis: "concept balance by scripts/silver_balance.py, yield 0.887 on methanol fed (89.88 % on methanol converted) and conversion 0.986 from US 4 072 717 A Example 1 (formaldehyde-silver-1 DESIGN.md D-004 to D-008)", region: RER, year: 2026}
+    constants:
+      hcho-in-formalin:
+        value: 0.5
+        unit: kg/kg
+        provenance: calculated
+        source: "formaldehyde mass fraction of the product stream S11 (FORMALIN), the absorber water set by scripts/silver_balance.py for 50 wt% (processes/formaldehyde-silver-1/process/flowsheet.yaml, D-006)"
+    kpis:
+      formaldehyde-specific-methanol:
+        expression: feed:MEOH / (product:FORMALIN * const:hcho-in-formalin)
+        per: product:FORMALIN
+        reference: bref-lvoc-2017-fa-silver-methanol
+      formaldehyde-specific-electricity:
+        expression: feed:POWER / (product:FORMALIN * const:hcho-in-formalin)
+        per: product:FORMALIN
+        reference: bref-lvoc-2017-fa-silver-electricity
+        out_of_range_reason: >-
+          47 kWh/t, below the range: the air blower, the combustion air fan and an 80 kW pumps
+          lump, all at ASSUMED efficiencies, and no gas engine or other off-gas machine; the pumps
+          lump is the weakest number and was not tuned up to meet the range (D-007 in
+          processes/formaldehyde-silver-1/DESIGN.md). The Port of Rotterdam model's formaldehyde
+          node M7 (Tan et al. 2024, 4TU.ResearchData doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545,
+          CC BY 4.0) gives 54 kWh/t, inside the range.
 

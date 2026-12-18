@@ -1,0 +1,44 @@
+# Market of hydrated lime (calcium hydroxide): what a consumer of the registry slug
+# `calcium-hydroxide` links to in the Atlas LCI database. Schema: schemas/markets.schema.json;
+# rules: docs/markets.md.
+#
+# STATE: exported, with a single supplier at an ASSUMED share of 1.0. The Atlas producer,
+# hydrated-lime-1 (dry hydrated lime by atmospheric hydration of high-calcium quicklime), is added
+# in the same change as this file - a market naming a producer must land with that producer,
+# because a `process:` that does not resolve is a build error.
+#
+# No open statistic that splits Europe's calcium hydroxide by form or route was read, so the share
+# of 1.0 is an assumption, not a statistic. The CLM BREF (2013, section 2.2.6.4) names the forms
+# made from quicklime: dry hydrated lime (this route), milk of lime and lime putty (slaking with
+# excess water, sold as a suspension, a different state), and dolomitic hydrates (pressure
+# hydration of dolomitic lime, a different substance mix). None of the others has an Atlas
+# process; a consumer of a milk of lime takes this dry hydrate, which carries no burden of its own
+# slaking water. Replace the share by sourced route shares as soon as such a source is read.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: calcium-hydroxide
+    region: RER
+    layer: production-mix
+    title: Hydrated lime (calcium hydroxide), production mix of Europe (dry hydrate)
+    consumption:
+      equals_production: true
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), and hydrated lime is a bulk product mostly made near its
+        kilns and its users, so consumption is taken equal to production.
+    suppliers:
+      - process: hydrated-lime-1
+        technology: atmospheric-hydration-dry-hydrate
+        share:
+          value: 1.0
+          status: assumed
+          source: >-
+            ASSUMED: the market stands for the one route the library models, dry hydrated lime by
+            atmospheric hydration of high-calcium quicklime (CLM BREF 2013, section 2.2.6.4.1). The
+            BREF names milk of lime, lime putty and pressure-hydrated dolomitic lime as the other
+            products of lime slaking without any share of production; no open source read gives
+            their share of European calcium hydroxide, so a share of 1.0 overstates this route by
+            whatever they contribute.
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."
