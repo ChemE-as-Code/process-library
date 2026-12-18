@@ -44,7 +44,7 @@ history.
 | hydrogen peroxide 50 wt% | 1.358 kg (0.679 kg H2O2; hydrogen-peroxide-1) |
 | methanol make-up | 0.0196 kg (methanol-1) |
 | nitrogen, extraction water | 0.357 kg (asu-1), 0.272 kg |
-| MP steam | 1.762 kWh (6.34 GJ/t, heat-integrated; 5.13 kWh of LP steam before #1896) |
+| MP steam | 1.768 kWh (6.37 GJ/t, heat-integrated; 5.13 kWh of LP steam before #1896) |
 | electricity | 0.0804 kWh |
 | cooling water | 2.98 kWh removed |
 | brine -15 C | 0.0169 kWh removed (vent chillers) |

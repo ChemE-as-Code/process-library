@@ -29,7 +29,8 @@
 # - heat integration (D-011, after US 8,134,018 B2): C301 is two-pressure, C-301A at 600 and
 #   C-301B at 1200 kPa(a); MP steam heats C-301B only, C-301B's condenser reboils C-301A and
 #   C-301A's top vapour reboils C-101 (Q2) and C-102 (Q5); the vents are chilled on brine (Q15,
-#   Q16) and R-101's tempered-water pump is counted (P3).
+#   Q16), V-301's vent condenser is on cooling water (Q17) and R-101's tempered-water pump is
+#   counted (P3).
 schema: cheme/process/v1
 kind: flowsheet
 title: Propylene oxide by HPPO, propylene and hydrogen peroxide over TS-1 in methanol (100 kt/a)
@@ -78,7 +79,7 @@ specs:
     vary: {stream: S26, initial: 1700}
     target: {stream: S18, component: O2, quantity: fraction, basis: mole, value: 0.08}
     provenance: assumed
-    source: "D-007: nitrogen into V-301 for 8 mol% oxygen in its vent over the methanol solution, ASSUMED as for D-102; the methanol vapour is returned by a vent condenser, not modelled"
+    source: "D-007: nitrogen into V-301 for 8 mol% oxygen in its vent over the methanol solution, ASSUMED as for D-102; the methanol vapour is returned by a vent condenser (Q17) and the vent chiller E-306 (Q16), D-011"
   - id: extractant
     vary: {stream: S12, initial: 3400}
     target: {stream: S15, component: H2O, quantity: fraction, basis: mass, value: 0.15}
@@ -130,6 +131,7 @@ products:
       - {id: c301, direction: in, kind: energy}
       - {id: e301, direction: in, kind: energy}
       - {id: e302, direction: in, kind: energy}
+      - {id: v301, direction: in, kind: energy}
   - id: BRN
     title: Brine -15 C (refrigeration) return
     category: utility
@@ -157,7 +159,7 @@ blocks:
       - {id: cw, direction: out, kind: energy}
       - {id: pw, direction: in, kind: energy}
   - id: PSE
-    title: Pre-separation and propylene recovery (pre-evaporator, C3 compressor and condenser, vent)
+    title: Pre-separation and propylene recovery (pre-evaporator, C3 compressor, gas cooler and absorber, vent chiller)
     class: Separating
     ports:
       - {id: in, direction: in}
@@ -199,6 +201,7 @@ blocks:
       - {id: cw2, direction: out, kind: energy}
       - {id: cw3, direction: out, kind: energy}
       - {id: cw4, direction: out, kind: energy}
+      - {id: cw5, direction: out, kind: energy}
       - {id: td1, direction: out, kind: energy}
       - {id: td2, direction: out, kind: energy}
       - {id: chill, direction: out, kind: energy}
@@ -339,13 +342,14 @@ steps:
       outlets:
         gas: {O2: 1.0, N2: 1.0}
       provenance: assumed
-      source: "D-006, D-011: every oxygen of the decomposition released to the vent header with the dilution nitrogen, ASSUMED; the methanol carried with them returned by the vent condenser (cooling water, not modelled) and the vent chiller E-306 (268 K on brine)"
+      source: "D-006, D-011: every oxygen of the decomposition released to the vent header with the dilution nitrogen, ASSUMED; the methanol carried with them returned by the vent condenser (cooling water, Q17) and the vent chiller E-306 (268 K on brine, Q16)"
     links: [{target: equipment, ref: V-301}]
     ports:
       - {id: in, direction: in}
       - {id: nit, direction: in, delegates: nit}
       - {id: gas, direction: out, delegates: o2}
       - {id: liq, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw5}
       - {id: chill, direction: out, kind: energy, delegates: chill}
   - id: C301
     block: MRC
@@ -397,7 +401,7 @@ streams:
         pressure: {value: 2600, provenance: assumed, source: "D-003: pumped to the reactor"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {C3: 1.0}, provenance: assumed, source: "D-003: polymer-grade propylene taken as pure (propylene-pdh-1's product)"}
-        flow: {value: 9377.46, provenance: calculated, source: 'cheme process propagate: spec propylene (S6 C3 per S6 H2O2 (mole) 1.85)', fingerprint: 3e7e4c7b49d5ce61}
+        flow: {value: 9377.46, provenance: calculated, source: 'cheme process propagate: spec propylene (S6 C3 per S6 H2O2 (mole) 1.85)', fingerprint: d6ed7fa7d0142684}
   - id: S2
     title: Hydrogen peroxide 50 wt%
     from: HPF.out
@@ -409,7 +413,7 @@ streams:
         pressure: {value: 2600, provenance: assumed, source: "D-003: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {H2O2: 0.50, H2O: 0.50}, provenance: assumed, source: "D-003: hydrogen-peroxide-1's 50 wt% product (US 6,878,836 B2 uses 60 wt%, US 7,141,683 B2 40 wt%)"}
-        flow: {value: 16979.2, provenance: calculated, source: 'cheme process propagate: spec rate (S14 t/a 100000)', fingerprint: 3e7e4c7b49d5ce61}
+        flow: {value: 16979.2, provenance: calculated, source: 'cheme process propagate: spec rate (S14 t/a 100000)', fingerprint: d6ed7fa7d0142684}
   - id: S3
     title: Methanol make-up
     from: MEF.out
@@ -421,7 +425,7 @@ streams:
         pressure: {value: 2600, provenance: assumed, source: "D-003: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {MEOH: 1.0}, provenance: assumed, source: "D-003: Grade AA methanol (methanol-1) taken as pure"}
-        flow: {value: 245.432, provenance: calculated, source: 'cheme process propagate: spec methanol (S6 MEOH mass fraction 0.57)', fingerprint: 3e7e4c7b49d5ce61}
+        flow: {value: 245.432, provenance: calculated, source: 'cheme process propagate: spec methanol (S6 MEOH mass fraction 0.57)', fingerprint: d6ed7fa7d0142684}
   - id: S4
     title: Propylene recycle (liquid, from D-102)
     from: D102.liq
@@ -429,11 +433,11 @@ streams:
     template: mixture
     state:
       design:
-        temperature: {value: 313.15, provenance: assumed, source: "D-007: condensed on cooling water"}
+        temperature: {value: 313.15, provenance: assumed, source: "D-007, D-011: the propylene absorbed into the methanol recycle at 313.15 K in D-102 (the cooling-water temperature)"}
         pressure: {value: 2600, provenance: assumed, source: "D-007: pumped to the reactor"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 10064.8, provenance: calculated, source: 'cheme process propagate: recycle D102 from S25 S9 (tear, broyden)', fingerprint: b03f35ab570a1235}
-        composition: {basis: mole_fraction, values: {C3: 0.999096, PO: 0.000903625, MEOH: 0.0, H2O: 0.0, H2O2: 0.0, O2: 0.0, MP: 0.0, PG: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle D102 from S25 S9 (tear, broyden)', fingerprint: b03f35ab570a1235}
+        flow: {value: 10064.8, provenance: calculated, source: 'cheme process propagate: recycle D102 from S25 S9 (tear, broyden)', fingerprint: df8c549ef0811dc1}
+        composition: {basis: mole_fraction, values: {C3: 0.999096, PO: 0.000903625, MEOH: 0.0, H2O: 0.0, H2O2: 0.0, O2: 0.0, MP: 0.0, PG: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle D102 from S25 S9 (tear, broyden)', fingerprint: df8c549ef0811dc1}
   - id: S5
     title: Methanol recycle to the reactor
     from: E301.out
@@ -444,8 +448,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-005: cooled to 40 degC, ASSUMED"}
         pressure: {value: 2600, provenance: assumed, source: "D-005: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-005"}
-        flow: {value: 51427.1, provenance: calculated, source: 'cheme process propagate: recycle E301 from S20 (tear, broyden)', fingerprint: b03f35ab570a1235}
-        composition: {basis: mole_fraction, values: {C3: 0.0, PO: 0.000395069, MEOH: 0.951467, H2O: 0.048138, H2O2: 0.0, O2: 0.0, MP: 0.0, PG: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle E301 from S20 (tear, broyden)', fingerprint: b03f35ab570a1235}
+        flow: {value: 51427.1, provenance: calculated, source: 'cheme process propagate: recycle E301 from S20 (tear, broyden)', fingerprint: df8c549ef0811dc1}
+        composition: {basis: mole_fraction, values: {C3: 0.0, PO: 0.000395069, MEOH: 0.951467, H2O: 0.048138, H2O2: 0.0, O2: 0.0, MP: 0.0, PG: 0.0, N2: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle E301 from S20 (tear, broyden)', fingerprint: df8c549ef0811dc1}
   - id: S6
     title: Reactor feed
     from: M101.out
@@ -529,7 +533,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-006: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
         composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006: demineralised water, as US 7,141,683 B2 prefers water as the extractant"}
-        flow: {value: 3395.78, provenance: calculated, source: 'cheme process propagate: spec extractant (S15 H2O mass fraction 0.15)', fingerprint: 3e7e4c7b49d5ce61}
+        flow: {value: 3395.78, provenance: calculated, source: 'cheme process propagate: spec extractant (S15 H2O mass fraction 0.15)', fingerprint: d6ed7fa7d0142684}
   - id: S13
     title: Propylene oxide (C-102 distillate) to the product cooler
     from: C102.top
@@ -609,7 +613,7 @@ streams:
     template: mixture
     state:
       design:
-        temperature: {value: 372.18, provenance: assumed, source: "scripts/balance.py: as S16 (D-006)"}
+        temperature: {value: 369.62, provenance: assumed, source: "scripts/balance.py: V301's energy balance: S17 less the methanol evaporated into the vent and the dilution nitrogen's heating, the condensate of the vent condenser (Q17) and E-306 (Q16) returned (D-006, D-011)"}
         pressure: {value: 230, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
         flow: {value: 68427.5, provenance: calculated, source: 'cheme process propagate: separator V301 from S17 S26', fingerprint: 0223bf2819685913}
@@ -621,7 +625,7 @@ streams:
     template: mixture
     state:
       design:
-        temperature: {value: 406.19, provenance: assumed, source: "scripts/balance.py: C-301A's distillate (at its bubble point, 600 kPa(a)) pumped and mixed with C-301B's (at its bubble point, 1200 kPa(a)), adiabatic (D-011)"}
+        temperature: {value: 406.25, provenance: assumed, source: "scripts/balance.py: C-301A's distillate (at its bubble point, 600 kPa(a)) pumped and mixed with C-301B's (at its bubble point, 1200 kPa(a)), adiabatic (D-011)"}
         pressure: {value: 1220, provenance: assumed, source: "D-011: C-301A's distillate pumped to C-301B's pressure, the two joined as liquid"}
         phase: {value: liquid, provenance: assumed, source: "D-006: total condenser"}
         flow: {value: 51427.1, provenance: calculated, source: 'cheme process propagate: separator C301 from S19', fingerprint: 4aa71a9d34434bfa}
@@ -633,7 +637,7 @@ streams:
     template: mixture
     state:
       design:
-        temperature: {value: 412.52, provenance: assumed, source: "scripts/balance.py: C-301B's bottoms from their bubble point at 1220 kPa(a), cooled in E-304 against C-301A's bottoms (D-011)"}
+        temperature: {value: 412.5, provenance: assumed, source: "scripts/balance.py: C-301B's bottoms from their bubble point at 1220 kPa(a), cooled in E-304 against C-301A's bottoms (D-011)"}
         pressure: {value: 1220, provenance: assumed, source: "D-011: C-301B's bottom"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
         flow: {value: 17000.4, provenance: calculated, source: 'cheme process propagate: separator C301 from S19', fingerprint: 4aa71a9d34434bfa}
@@ -685,7 +689,7 @@ streams:
         pressure: {value: 1900, provenance: assumed, source: "D-007: asu-1's 900 kPa(a) nitrogen boosted, ASSUMED (its power in P1)"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
         composition: {basis: mole_fraction, values: {N2: 1.0}, provenance: assumed, source: "D-007: site nitrogen taken as pure"}
-        flow: {value: 2777.69, provenance: calculated, source: 'cheme process propagate: spec nitrogen-d102 (S22 O2 mole fraction 0.08)', fingerprint: 3e7e4c7b49d5ce61}
+        flow: {value: 2777.69, provenance: calculated, source: 'cheme process propagate: spec nitrogen-d102 (S22 O2 mole fraction 0.08)', fingerprint: d6ed7fa7d0142684}
   - id: S26
     title: Dilution nitrogen to V-301
     from: NIT.v301
@@ -697,24 +701,25 @@ streams:
         pressure: {value: 600, provenance: assumed, source: "D-007"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
         composition: {basis: mole_fraction, values: {N2: 1.0}, provenance: assumed, source: "D-007: site nitrogen taken as pure"}
-        flow: {value: 1688.48, provenance: calculated, source: 'cheme process propagate: spec nitrogen-v301 (S18 O2 mole fraction 0.08)', fingerprint: 3e7e4c7b49d5ce61}
+        flow: {value: 1688.48, provenance: calculated, source: 'cheme process propagate: spec nitrogen-v301 (S18 O2 mole fraction 0.08)', fingerprint: d6ed7fa7d0142684}
   # energy streams: Q1 and Q8 are core's conversion-step duties; the rest from scripts/balance.py
   # (D-008)
   - {id: Q1, title: "R-101 coolant (tempered water loop on cooling water)", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 13723.7, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S6 S7', fingerprint: f18bb2318ad3034e}}}}
   - {id: Q2, title: "C-101 reboiler E-103 (C-301A's top vapour)", kind: energy, from: C301.td1, to: C101.stm, state: {design: {duty: {value: 11532.6, provenance: assumed, source: "scripts/balance.py: C-101's energy balance, the top vapour at its dew point and the bottoms at their bubble point, no reflux (D-006); heated by C-301A's top vapour condensing at 391.6 K (D-011)"}}}}
   - {id: Q3, title: "C-101 partial condenser", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 8659.1, provenance: assumed, source: "scripts/balance.py: the top vapour from its dew point to the C3 gas and the crude propylene oxide at 313.15 K"}}}}
   - {id: P1, title: "C3 gas compressor K-101 and nitrogen booster", kind: energy, from: POWER.k101, to: K101.pw, state: {design: {duty: {value: 619.0, provenance: assumed, source: "scripts/balance.py: one ideal-gas stage from 300 to 1800 kPa(a), isentropic efficiency 0.75, ASSUMED, and the dilution nitrogen boosted from the 900 kPa(a) network to 1900 kPa(a) (D-007)"}}}}
-  - {id: Q4, title: "D-102 gas cooler and absorber (cooling water)", kind: energy, from: D102.cw, to: CW.d102, state: {design: {duty: {value: 1417.1, provenance: assumed, source: "scripts/balance.py: S9 and the dilution nitrogen cooled to 313.15 K and the propylene absorbed into the methanol recycle, the vent leaving the absorber as gas at 313.15 K (D-007, D-011)"}}}}
+  - {id: Q4, title: "D-102 gas cooler and absorber (cooling water)", kind: energy, from: D102.cw, to: CW.d102, state: {design: {duty: {value: 1394.5, provenance: assumed, source: "scripts/balance.py: D102's energy balance less Q15: S9 and the dilution nitrogen cooled to 313.15 K and the propylene absorbed into the methanol recycle; the methanol the vent takes up from the solvent is evaporated in the absorber, taking the heat E-105 removes on returning it (D-007, D-011)"}}}}
   - {id: Q5, title: "C-102 reboiler E-104 (C-301A's top vapour)", kind: energy, from: C301.td2, to: C102.stm, state: {design: {duty: {value: 5843.4, provenance: assumed, source: "scripts/balance.py: C-102's energy balance with its condenser Q6 and the extraction water; heated by C-301A's top vapour (D-011)"}}}}
   - {id: Q6, title: "C-102 overhead condenser", kind: energy, from: C102.cw, to: CW.c102, state: {design: {duty: {value: 4778.6, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 2, ASSUMED inside US 7,141,683 B2's 1 to 4, condensed at its bubble point"}}}}
   - {id: Q7, title: "Product cooler E-201", kind: energy, from: E201.cw, to: CW.e201, state: {design: {duty: {value: 154.8, provenance: assumed, source: "scripts/balance.py: S13 cooled to S14"}}}}
   - {id: Q8, title: "R-301 cooling (decomposition heat)", kind: energy, from: R301.cw, to: CW.r301, state: {design: {duty: {value: 285.256, provenance: calculated, source: 'cheme process propagate: conversion duty R301 from S16 S17', fingerprint: b6e8923a015dcab8}}}}
-  - {id: Q9, title: "C-301B reboiler (MP steam)", kind: energy, from: MPS.c301, to: C301.stm, state: {design: {duty: {value: 22022.4, provenance: assumed, source: "scripts/balance.py: C-301B's energy balance at 1200 kPa(a) and reflux 2, ASSUMED, its condenser being C-301A's reboiler E-303 and its feed C-301A's bottoms preheated in E-304 (D-011)"}}}}
-  - {id: Q10, title: "C-301A trim condenser (cooling water)", kind: energy, from: C301.cw, to: CW.c301, state: {design: {duty: {value: 2206.7, provenance: assumed, source: "scripts/balance.py: C-301A's top vapour at 600 kPa(a) and reflux 2, ASSUMED, less what E-103 and E-104 take (D-011)"}}}}
-  - {id: Q11, title: "Methanol recycle cooler E-301", kind: energy, from: E301.cw, to: CW.e301, state: {design: {duty: {value: 4100.5, provenance: assumed, source: "scripts/balance.py: S20 cooled to S5"}}}}
-  - {id: Q12, title: "Effluent cooler E-302", kind: energy, from: E302.cw, to: CW.e302, state: {design: {duty: {value: 1945.1, provenance: assumed, source: "scripts/balance.py: S21 cooled to S24"}}}}
-  - {id: P2, title: "Pumps: feeds and recycles to the reactor, column feeds and refluxes, product and effluent", kind: energy, from: POWER.pumps, to: C301.pw, state: {design: {duty: {value: 130.9, provenance: assumed, source: "scripts/balance.py: V dP / efficiency 0.65, ASSUMED, for S1 to S5, S12, S14, S19, C-301A's bottoms and distillate and the refluxes of C-102, C-301A and C-301B (D-011)"}}}}
+  - {id: Q9, title: "C-301B reboiler (MP steam)", kind: energy, from: MPS.c301, to: C301.stm, state: {design: {duty: {value: 22103.8, provenance: assumed, source: "scripts/balance.py: C-301B's energy balance at 1200 kPa(a) and reflux 2, ASSUMED, its condenser being C-301A's reboiler E-303 and its feed C-301A's bottoms preheated in E-304 (D-011)"}}}}
+  - {id: Q10, title: "C-301A trim condenser (cooling water)", kind: energy, from: C301.cw, to: CW.c301, state: {design: {duty: {value: 2119.8, provenance: assumed, source: "scripts/balance.py: C-301A's top vapour at 600 kPa(a) and reflux 2, ASSUMED, less what E-103 and E-104 take (D-011)"}}}}
+  - {id: Q11, title: "Methanol recycle cooler E-301", kind: energy, from: E301.cw, to: CW.e301, state: {design: {duty: {value: 4103.2, provenance: assumed, source: "scripts/balance.py: S20 cooled to S5"}}}}
+  - {id: Q12, title: "Effluent cooler E-302", kind: energy, from: E302.cw, to: CW.e302, state: {design: {duty: {value: 1944.7, provenance: assumed, source: "scripts/balance.py: S21 cooled to S24"}}}}
+  - {id: P2, title: "Pumps: feeds and recycles to the reactor, column feeds and refluxes, product", kind: energy, from: POWER.pumps, to: C301.pw, state: {design: {duty: {value: 130.8, provenance: assumed, source: "scripts/balance.py: V dP / efficiency 0.65, ASSUMED, for S1 to S5, S12, S14, S19, C-301A's bottoms and distillate and the refluxes of C-102, C-301A and C-301B (D-011)"}}}}
   - {id: P3, title: "R-101 tempered-water circulation pump", kind: energy, from: POWER.r101, to: R101.pw, state: {design: {duty: {value: 255.0, provenance: assumed, source: "scripts/balance.py: Q1 (with the pump's own heat) carried by tempered water at a 5 K rise and 250 kPa head, both ASSUMED, efficiency 0.65 (D-011)"}}}}
   - {id: Q15, title: "D-102 vent chiller E-105 (brine)", kind: energy, from: D102.chill, to: BRN.d102, state: {design: {duty: {value: 62.9, provenance: assumed, source: "scripts/balance.py: D-102's vent from 313.15 K to 268.15 K, methanol condensed to saturation (D-011)"}}}}
   - {id: Q16, title: "V-301 vent chiller E-306 (brine)", kind: energy, from: V301.chill, to: BRN.v301, state: {design: {duty: {value: 148.6, provenance: assumed, source: "scripts/balance.py: V-301's vent from its cooling-water vent condenser at 313.15 K to 268.15 K, methanol condensed to saturation (D-011)"}}}}
+  - {id: Q17, title: "V-301 vent condenser (cooling water)", kind: energy, from: V301.cw, to: CW.v301, state: {design: {duty: {value: 36.6, provenance: assumed, source: "scripts/balance.py: V-301's vent (oxygen, nitrogen and its saturation methanol at 313.15 K) from the drum's 372.18 K to 313.15 K; the methanol the condenser returns beyond that depends on the drum's flash and is open (D-007, D-011)"}}}}
 layout: {bfd: {}, pfd: {}}

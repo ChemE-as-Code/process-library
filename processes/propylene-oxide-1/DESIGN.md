@@ -31,7 +31,7 @@ in this work.
 | SRC-6 | processes/hydrogen-peroxide-1, methanol-1, propylene-pdh-1, asu-1, tert-butanol-1, vinyl-acetate-1 (this library) | hydrogen-peroxide-1 makes 50 wt% H2O2 (anthraquinone); methanol-1 Grade AA methanol; propylene-pdh-1 polymer-grade propylene; asu-1 gaseous nitrogen at 9 bar(a); tert-butanol-1's D-001 on a future PO/TBA entry; vinyl-acetate-1's vent to thermal treatment as a gap | library, internal | D-001, D-003, D-007, D-010 |
 | SRC-7 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (core's environment, C. Bell, MIT) | ideal-gas data of process/materials.yaml (`cheme chemistry thermo`); liquid formation enthalpies (CRC, WebBook, ATcT) and the Joback estimate for 1-methoxy-2-propanol; liquid heat capacities (HeatCapacityLiquid: HEOS_FIT, the 2023 fit for H2O2, ZABRANSKY_SPLINE_C for propylene glycol, DADGOSTAR_SHAW for 1-methoxy-2-propanol); heats of vaporization (EnthalpyVaporization: HEOS_FIT, DIPPR_PERRY_8E for propylene glycol, MORGAN_KOBAYASHI for 1-methoxy-2-propanol); ideal-gas heat capacities; vapour pressures; liquid volumes; modified UNIFAC (Dortmund) groups and the DOUFIP2016 interaction parameters | open-source packages queried 2026-12-03; single values, facts only, with their source; not open data (library ADR 0037); the underlying works (ATcT, CRC, NIST WebBook, Yaws, the TRC tables, Zabransky et al., the HEOS correlations, Perry's 8th ed. drawing on DIPPR 801, the Dortmund UNIFAC tables) were not read here | materials, reactions, scripts/balance.py, D-004, D-008 |
 | SRC-8 | Russo, V. et al. (2013) Chemical and technical aspects of propene oxide production via hydrogen peroxide (HPPO process), Ind. Eng. Chem. Res. 52, 1168-1178; Ghanta, M. et al. (2013) ACS Sustainable Chem. Eng. 1, 268-277 (H2O2- and TBHP-based PO compared); S&P Global PEP reports on propylene oxide | - | not read (licensed, or not found open); named for the next stage (kinetics, plant consumptions) | leads only |
-| SRC-9 | US 8,134,018 B2, BASF SE and The Dow Chemical Company (priority 2005-01-18, granted 2012-03-13): Process for the epoxidation of an olefin with improved energy balance, https://patents.google.com/patent/US8134018B2/en | description and claims: the methanol of an HPPO work-up separated in two columns at two pressures, the first at 2 to 8 (preferably 2.5 to 6) bar, the second, a dividing-wall column, at 8 to 14 (preferably 9 to 13) bar heated by 16 bar steam; the second column's condenser is the first's reboiler; the first column's bottoms (40 to 70 wt% methanol, 110 to 130 degC) are heated by the second's bottoms to 130 to 175 (preferably 140 to 170) degC before the second column; the first column's top vapour heats the evaporators and reboilers of the other work-up stages; the second column's reflux 1 to 5 (preferably 2 to 4); a saving of 40 to 70 (preferably 50 to 60) % of the energy against a one-pressure distillation. Examples: per t/h of methanol separated, 428 or 383 kW integrated against 904 or 1068 kW without the coupling | read (Google Patents, via a fetch summary of the full text, 2026-12-17); patent, facts only | D-011, benchmarks |
+| SRC-9 | US 8,134,018 B2, BASF SE and The Dow Chemical Company (priority 2005-01-18, granted 2012-03-13): Process for the epoxidation of an olefin with improved energy balance, https://patents.google.com/patent/US8134018B2/en | description and claims: the methanol of an HPPO work-up separated in two columns at two pressures, the first at 2 to 8 (preferably 2.5 to 6) bar, the second, a dividing-wall column, at 8 to 14 (preferably 9 to 13) bar heated by 16 bar steam; the second column's condenser is the first's reboiler; the first column's bottoms (40 to 70 wt% methanol, preferably 100 to 140, more preferably 110 to 130 degC) are heated by the second's bottoms to 110 to 180 degC (more preferably 130 to 175, still more preferably 140 to 170) before the second column; the first column's top vapour heats the evaporators and reboilers of the other work-up stages; the second column's reflux 1 to 5 (preferably 2 to 4); a saving of 40 to 70 (preferably 50 to 60) % of the energy against a one-pressure distillation. Examples, in kW per t/h of methanol (the patent does not say which methanol flow): the coupled column pair alone about 676; 428 or 383 for the whole work-up when the first column's top vapour also heats the other stages, 904 or 1068 when those stages take grid steam instead (the same coupled column pair in all four) | read (Google Patents, via a fetch summary of the full text, 2026-12-17); patent, facts only | D-011, benchmarks |
 
 ## D-001 Route and boundary (2026-12-03)
 
@@ -149,6 +149,8 @@ SRC-1 Example 4 (after regeneration with methanol at 150 degC):
   of 41 to 50 degC and its bed maximum of 60 degC. One liquid phase at that pressure.
 - **Reactor.** A multitubular fixed bed cooled on the shell by a tempered-water loop at 40 degC
   or more (SRC-1: coolant at least 40 degC), which rejects 13.5 MW (Q1) to cooling water.
+  **Updated on 2026-12-17 (D-011):** 13.7 MW, with the heat of the tempered-water pump P3
+  (255 kW).
   Catalyst about 23 m3 at an LHSV of 5 1/h, ASSUMED in SRC-1's 1 to 20. The catalyst is
   regenerated in place with hot methanol every 300 h or more (SRC-1); a spare reactor or a
   second train carries the plant meanwhile (not modelled).
@@ -232,8 +234,10 @@ shares inside SRC-2's ranges, its duties from scripts/balance.py (D-008, L-1).
   C-301's feed; its duty and the methanol that passes it are not modelled, and the methanol's
   vapour counts toward the flammable mixture that the nitrogen must keep below the LOC.
   **Updated on 2026-12-17 (D-011):** both vents now pass a brine-cooled vent chiller to 268 K
-  (E-105 on D-102's, E-306 after V-301's cooling-water vent condenser); the methanol left at
-  saturation (about 2.6 g/kg of product) is estimated and goes to the flare.
+  (E-105 on D-102's, E-306 after V-301's cooling-water vent condenser, Q17); the methanol left
+  at saturation (about 33 kg/h, 2.6 g/kg of product) is estimated and goes to the flare. The
+  methanol the vent condenser itself returns is still open: it depends on V-301's flash (open
+  inputs).
 - **Vent.** The two vents join (S23, 0.397 kg/kg: 90 wt% nitrogen, 9 wt% oxygen, 1.0 wt%
   propylene, at 268 K after the vent chillers) and go to the site's flare (a gap in the LCI,
   D-010).
@@ -243,7 +247,7 @@ shares inside SRC-2's ranges, its duties from scripts/balance.py (D-008, L-1).
 R101's duty (Q1) and R-301's (Q8) are core's conversion-step duties on the liquid basis (core
 ADR 0059): the declared heats of reaction times the extents and the sensible heat of the streams
 on the components' `liquid_heat_capacity` at 320 K (the gases' at their ideal-gas value, L-4).
-`scripts/balance.py` checks Q1 with temperature-dependent heat capacities (13 729.5 kW against
+`scripts/balance.py` checks Q1 with temperature-dependent heat capacities (13 729.6 kW against
 core's 13 723.7 kW, 0.04 % apart; both hold the coolant pump's own 255 kW, P3, since 2026-12-17).
 Every other duty comes from `scripts/balance.py` (balance-output contract, library ADR 0027).
 Updated on 2026-12-17 for the heat integration and the added consumers of D-011:
@@ -254,19 +258,20 @@ Updated on 2026-12-17 for the heat integration and the added consumers of D-011:
 | Q2 | 11532.6 | C-101's reboiler E-103: the top vapour at its dew point (354.0 K) and the bottoms at 378.2 K against the feed at 323.15 K; heated by C-301A's top vapour at 391.6 K (D-011) |
 | Q3 | 8659.1 | C-101's partial condenser: the top vapour to the C3 gas and the condensate at 313.15 K |
 | P1 | 619.0 | K-101, one ideal-gas stage 300 to 1800 kPa(a) at 75 % (543.1 kW, discharge 419.9 K), and the nitrogen booster 900 to 1900 kPa(a) |
-| Q4 | 1417.1 | D-102: the compressed gas and the dilution nitrogen cooled to 313.15 K and the propylene absorbed into the methanol recycle, the vent leaving the absorber at 313.15 K (D-007, D-011) |
+| Q4 | 1394.5 | D-102: the compressed gas and the dilution nitrogen cooled to 313.15 K and the propylene absorbed into the methanol recycle (1417.1 kW), less the heat the methanol evaporated into the vent takes from the absorber (E-105 returns it, Q15), so that D102 closes on its streams (D-007, D-011) |
 | Q5 | 5843.4 | C-102's reboiler E-104, from the column's balance with its condenser and the extraction water; heated by C-301A's top vapour (D-011) |
 | Q6 | 4778.6 | C-102's condenser, reflux 2, the distillate condensed at 324.1 K |
 | Q7 | 154.8 | E-201: the product from 324.1 to 303.15 K |
 | Q8 | 285.256 | R-301's cooling, core: the decomposition of 10.5 kmol/h of H2O2 at 372.2 K |
-| Q9 | 22022.4 | C-301B's reboiler on MP steam (1600 kPa(a), 474.5 K), at 1200 kPa(a) and reflux 2, its feed C-301A's bottoms preheated in E-304 (D-011) |
-| Q10 | 2206.7 | C-301A's trim condenser: its top vapour (19 582.6 kW at reflux 2, 391.6 K) less Q2 and Q5 (D-011) |
-| Q11 | 4100.5 | E-301: the joined distillates of C-301A and C-301B from 406.2 to 313.15 K |
-| Q12 | 1945.1 | E-302: the effluent from 412.5 K (after E-304) to 313.15 K |
-| P2 | 130.9 | pumps of the feeds, the recycles, C-301A's bottoms and distillate, the refluxes of C-102, C-301A and C-301B, the product and the effluent, efficiency 0.65 (ASSUMED) |
+| Q9 | 22103.8 | C-301B's reboiler on MP steam (1600 kPa(a), 474.5 K), at 1200 kPa(a) and reflux 2, its feed C-301A's bottoms preheated in E-304 (D-011) |
+| Q10 | 2119.8 | C-301A's trim condenser: its top vapour (19 495.7 kW at reflux 2, 391.6 K) less Q2 and Q5 (D-011) |
+| Q11 | 4103.2 | E-301: the joined distillates of C-301A and C-301B from 406.3 to 313.15 K |
+| Q12 | 1944.7 | E-302: the effluent from 412.5 K (after E-304) to 313.15 K |
+| P2 | 130.8 | pumps of the feeds, the recycles, C-301A's bottoms and distillate, the refluxes of C-102, C-301A and C-301B and the product (the effluent leaves under C-301B's pressure), efficiency 0.65 (ASSUMED) |
 | P3 | 255.0 | R-101's tempered-water circulation: Q1 at a 5 K rise and 250 kPa head (both ASSUMED), efficiency 0.65 (D-011) |
 | Q15 | 62.9 | E-105, D-102's vent chiller: the vent from 313.15 to 268.15 K on brine, the methanol condensed to saturation (D-011) |
 | Q16 | 148.6 | E-306, V-301's vent chiller: the vent from its cooling-water vent condenser at 313.15 K to 268.15 K on brine (D-011) |
+| Q17 | 36.6 | V-301's vent condenser on cooling water: the vent (oxygen, nitrogen and its saturation methanol at 313.15 K) from 372.18 to 313.15 K; what more it condenses depends on V-301's flash (open). S19 leaves V-301 at 369.6 K: the methanol evaporated into the vent and the nitrogen's heating cool it, so V301 closes on its streams (D-011) |
 
 The enthalpy basis: every component as a liquid at 298.15 K; liquids with thermo's liquid heat
 capacity, condensable vapours with their heat of vaporization at their temperature, propylene
@@ -274,7 +279,11 @@ in a gas and oxygen and nitrogen on the gas path; no heats of mixing (SRC-7, L-2
 and dew points (modified UNIFAC, H2O2 and the gases left out) and the adiabatic mixing
 temperatures of S6, S16 and S23 are the script's too (core#399 asks for the mixers'). The whole
 plant's energy balance (steam, power, heats of reaction, feeds and products against the cooling
-duties and the vent chillers' gas cooling) closes to 0.48 % in the script.
+and brine duties) closes to 0.56 % (213 kW) in the script; most of the rest is the pumps' work
+(P2, 131 kW), which the script does not add to the liquids it pumps. **Corrected on 2026-12-18
+(review of #1896):** the first D-011 version gave 0.48 %, with D102 and V301 not closing on their
+own streams (the vent chillers' methanol is not in the material balance); Q4 and S19's
+temperature now close both steps, which the script asserts.
 
 The electricity counts the plant's drives: K-101 with the nitrogen booster (49.5 kWh/t), the
 pumps (10.5 kWh/t) and, since D-011, R-101's tempered-water pump (20.4 kWh/t). The brine of the
@@ -283,7 +292,7 @@ background datasets (the chiller's compressor, the cooling tower's pumps and fan
 nitrogen from asu-1. The IEA's propylene oxide figures (222 to 278 kWh/t, route not named) stay
 about three times higher (benchmark out of range with that reason, D-011).
 
-Per kg of propylene oxide (since D-011): **1.762 kWh MP steam** (6.34 GJ/t, all on C-301B),
+Per kg of propylene oxide (since D-011): **1.768 kWh MP steam** (6.37 GJ/t, all on C-301B),
 2.98 kWh to cooling water (1.10 of it the reactor), 0.0169 kWh to brine, **0.0804 kWh
 electricity**. Before D-011 (2026-12-03 to 2026-12-17): 5.13 kWh LP steam (18.5 GJ/t, C-301
 alone 73 % of it), 6.33 kWh to cooling water and 0.0589 kWh electricity, with no heat
@@ -318,7 +327,7 @@ integration.
   under nitrogen and cooled (D-002).
 - **Pressurised propylene** in the reactor loop (2.6 MPa) and D-102 (1.8 MPa): relief on fire
   and loss of cooling (13.7 MW at R-101; at C-301B, whose condenser E-303 is C-301A's reboiler,
-  a loss of C-301A's boil-up is a loss of C-301B's cooling, 21.4 MW, D-011) are the next
+  a loss of C-301A's boil-up is a loss of C-301B's cooling, 21.5 MW, D-011) are the next
   stage's cases.
 
 ## D-010 Preliminary gate-to-gate LCI (2026-12-03)
@@ -337,7 +346,9 @@ in the effluent to treatment, so there is no allocation.
   (as vinyl-acetate-1's purge); its 4.0 g of propylene per kg would burn to about 12.5 g of CO2
   (stoichiometry), recorded as an emission exclusion. The methanol that passes the vent
   condensers and chillers at saturation, about 2.6 g per kg since D-011, is recorded as an
-  emission exclusion with that amount.
+  emission exclusion with that amount; it would burn to about 3.6 g of CO2 more. It is not in
+  the material balance, so the methanol make-up (feed:MEF, 19.6 g/kg) is understated by the
+  same 2.6 g/kg (about 33 kg/h, 13 % of S3), under the 1 % mass cut-off.
 - **Cut off with amounts:** the TS-1 catalyst (about 4.6 t/a, ASSUMED volume and a three-year
   life), the ammonia for the H2O2's pH (about 150 t/a, 1.5 g/kg, SRC-1's dosing), R-301's
   catalyst (ASSUMED 1 t/a); the regeneration methanol stays inside the loop. Fugitive and
@@ -352,59 +363,68 @@ routes, so the comparison shows what the entry now says, not an error in the old
 | oxidant | 1.315 t chlorine (chlor-alkali-1), 1.09 t quicklime (lime-1) | 1.358 t of 50 wt% H2O2 (hydrogen-peroxide-1) |
 | solvent, nitrogen, water | process water (ASSUMED to close the balance) | 0.020 t methanol, 0.357 t nitrogen, 0.272 t demineralised water |
 | electricity | 278 kWh (IEA average, route not named) | 80.4 kWh (58.9 kWh before D-011) |
-| steam | 5000 kWh (IEA average, route not named) | 1762 kWh MP steam, heat-integrated (5126 kWh LP steam before D-011) |
+| steam | 5000 kWh (IEA average, route not named) | 1768 kWh MP steam, heat-integrated (5126 kWh LP steam before D-011) |
 | effluent | about 40 t with 1.91 t CaCl2 and 0.15 t dichloropropane | 1.36 t with 44 kg glycol ethers and glycol |
 
 ## D-011 Heat integration and the missing consumers (2026-12-17)
 
 Issue #1896: the dataset used 5.13 kWh of LP steam per kg (18.5 GJ/t) with no heat integration,
-C-301 alone 73 % of it, 1.6 times the Rotterdam PO/SM figure and above the IEA's 18.0 GJ/t
+C-301 alone 73 % of it, 1.6 times the mass-allocated PO/SM figure of the Port of Rotterdam
+comparison (as the issue reports it from tracker #1887; a different route, and the data set not
+read or registered here, so a pointer, not a value of this entry) and above the IEA's 18.0 GJ/t
 (SRC-4); 6.33 kWh/kg to cooling water; 58.9 kWh/t of electricity against the IEA's 222 to 278,
 with the vent refrigeration left out. Decided:
 
 - **Two-pressure methanol distillation (SRC-9).** C301 becomes C-301A at 600 kPa(a) and C-301B
   at 1200 kPa(a), both at reflux 2 (ASSUMED; SRC-2's example column, and the low end of SRC-9's
   2 to 4 for the high-pressure column). The split of the old column is kept: both make the same
-  distillate, C-301A's bottoms (60.7 wt% methanol at 402.5 K, inside SRC-9's 40 to 70 wt%)
+  distillate, C-301A's bottoms (60.8 wt% methanol at 402.5 K, inside SRC-9's 40 to 70 wt%)
   feed C-301B, whose bottoms are the effluent. The script finds the share of the distillate made
-  in C-301A (45.5 %) at which C-301B's condenser (its top at 417.8 K) exactly reboils C-301A
-  (E-303, 21.4 MW, approach 15.3 K). E-304 heats C-301A's bottoms against the effluent to 422.6
+  in C-301A (45.3 %) at which C-301B's condenser (its top at 417.8 K) exactly reboils C-301A
+  (E-303, 21.5 MW, approach 15.3 K). E-304 heats C-301A's bottoms against the effluent to 422.6
   K (149 degC, inside SRC-9's preferred 140 to 170 degC; 0.98 MW, the effluent from 460.8 to
   412.5 K). C-301B is the only steam user: MP steam at 1600 kPa(a) (474.5 K, SRC-9's 16 bar;
-  approach 13.7 K), 22.0 MW. The pressures sit at the upper end of SRC-9's preferred 2.5 to 6
+  approach 13.7 K), 22.1 MW. The pressures sit at the upper end of SRC-9's preferred 2.5 to 6
   bar for the first column and inside its 9 to 13 bar for the second, chosen so that C-301A's
   top vapour (391.6 K) can do the next step.
 - **C-301A's top vapour reboils C-101 and C-102** (E-103, 11.5 MW against C-101's bottoms at
   378.2 K, approach 13.3 K; E-104, 5.8 MW against C-102's at 359.8 K), as SRC-9 heats the other
-  stages' evaporators with its first column's top vapour. What is left, 2.2 MW, goes to cooling
+  stages' evaporators with its first column's top vapour. What is left, 2.1 MW, goes to cooling
   water (Q10). All approaches are asserted at 10 K or more in the script.
 - **Rejected:** (a) a first variant at 390/1080 kPa(a) with C-101's feed preheated by the
   methanol and the effluent: 2.53 kWh/kg of steam, since C-301A's top vapour was too cold for
   C-101's reboiler; (b) a feed/effluent preheat of C-101 in the chosen variant: C-301A's vapour
-  is in surplus (2.2 MW to cooling water), so it would only move cooling; (c) vapour
+  is in surplus (2.1 MW to cooling water), so it would only move cooling; (c) vapour
   recompression of C-301's top: it trades steam for about the same electricity the IEA figure
   lacks here and is not what the open HPPO source describes; (d) a lower reflux (1.5) alone,
   which saves a sixth of one column.
-- **Result, per kg of propylene oxide:** steam 5.13 to **1.762 kWh** (18.5 to 6.34 GJ/t; now
+- **Result, per kg of propylene oxide:** steam 5.13 to **1.768 kWh** (18.5 to 6.37 GJ/t; now
   MP steam, LP steam no longer used), 34 % of the non-integrated figure. SRC-9 claims a 40 to
-  70 % saving; its examples need 383 to 428 kW per t/h of methanol integrated against 904 to
-  1068 kW without the coupling. Here C-301 alone took 935 kW per t/h (49.97 t/h methanol)
-  before and C-301B takes 441 kW per t/h now while also reboiling C-101 and C-102. Cooling
+  70 % saving against a one-pressure distillation, the like-for-like comparison. Its examples
+  are not that comparison: all four use the coupled two-pressure pair (about 676 kW per t/h of
+  methanol for the methanol stage), at 383 to 428 kW per t/h for the whole work-up when the
+  first column's top vapour also heats the other stages and 904 to 1068 kW when grid steam does.
+  Per t/h of the 49.97 t/h of methanol in the distillate (the patent does not define its
+  basis, so this reading is ASSUMED), C-301 alone took 935 kW before and C-301B takes 442 kW now
+  while also reboiling C-101 and C-102. Cooling
   water 6.33 to 2.98 kWh/kg (22.8 to 10.7 GJ/t). E-301 now cools the joined distillate from
-  406.2 K (4.1 MW, up from 1.8 MW): a further heat source left open.
+  406.3 K (4.1 MW, up from 1.8 MW): a further heat source left open.
 - **D-102 checked: absorption, not condensation.** With the dilution nitrogen upstream (D-007)
   the propylene's dew point in D-102's gas at 1.8 MPa is 301.1 K, below cooling water; at 313 K
   nothing condenses. D-102 is an absorber on the cold methanol recycle (S5, 313 K): an
   isothermal equilibrium-stage calculation (8 stages, modified UNIFAC, SRC-7) leaves 0.27
   kmol/h, 0.11 % of the propylene, in the gas. The 0.5 % split (D-007) is kept as conservative;
   no refrigeration is needed to recover propylene. Q4 is the gas cooled to 313 K and the
-  propylene's heat of absorption taken as its condensation.
+  propylene's heat of absorption taken as its condensation, less the heat of the methanol the
+  vent takes up from the solvent (returned by E-105, Q15).
 - **Vent refrigeration** (the consumer #1896 names): both vents leave at 313 K saturated with
-  methanol. E-105 (D-102's vent) and E-306 (after V-301's cooling-water vent condenser, whose
-  duty stays open) chill them to 268.15 K on -15 degC brine (ASSUMED level; 10 K approach):
+  methanol (ASSUMED, over nearly pure methanol: an upper bound). E-105 (D-102's vent) and E-306
+  (after V-301's cooling-water vent condenser, Q17, 36.6 kW for the gas and its saturation
+  methanol from 372 K; what more it condenses stays open) chill them to 268.15 K on -15 degC brine (ASSUMED level; 10 K approach):
   62.9 and 148.6 kW, 16.9 kWh of cold per t. Methanol left in the gas at saturation: 0.18 and
   0.85 kmol/h, about 33 kg/h or 2.6 g per kg of product, to the flare (emission exclusion with
-  that amount, D-010). The chillers' electricity is in the brine's background dataset
+  that amount, D-010; the methanol make-up is understated by the same amount, D-010). The
+  chillers' electricity is in the brine's background dataset
   (processes/utility-brine-minus-15), not in feed:POWER.
 - **Electricity added:** R-101's tempered-water circulation, P3, 255 kW (20.4 kWh/t): core's Q1
   at a 5 K rise and 250 kPa head (both ASSUMED), efficiency 0.65; its heat leaves in Q1, which
@@ -425,7 +445,7 @@ with the vent refrigeration left out. Decided:
 |---|---|---|
 | S1, S2, S3, S12, S25, S26 and every flow and composition but the feeds' | propagate: six specs, R101, R301, separators, tears S4 and S5 | reactions.yaml, the splits, the targets |
 | Q1, Q8 | propagate: conversion-step duties | the heats of reaction, the liquid heat capacities, the temperatures of S6, S7, S16, S17 |
-| Q2 to Q7, Q9 to Q12, Q15, Q16, P1 to P3, the temperatures of S6, S9, S11, S13, S15 to S21, S23 | scripts/balance.py | any stream (rerun the script after propagate, write its values, then propagate again for Q1 and Q8; P3 and Q1 hold each other, so twice, D-011) |
+| Q2 to Q7, Q9 to Q12, Q15 to Q17, P1 to P3, the temperatures of S6, S9, S11, S13, S15 to S17, S19 to S21, S23 | scripts/balance.py | any stream (rerun the script after propagate, write its values, then propagate again for Q1 and Q8; P3 and Q1 hold each other, so twice, D-011) |
 | LCA outputs | cheme assess lca --write | the flowsheet or lca.yaml |
 
 ## Core features used (core 1.13.0)
@@ -465,7 +485,13 @@ with the vent refrigeration left out. Decided:
 - D-102's absorber as a column (stages, the methanol it takes from S5) against the
   equilibrium-stage check of D-011, which leaves 0.11 % of the propylene (D-007).
 - The vents' oxygen target from the LOC at 1.8 MPa and 372 K, and with it the nitrogen; the
-  duty of V-301's cooling-water vent condenser (D-007, D-011).
+  methanol V-301's cooling-water vent condenser returns (D-007, D-011). V-301 runs at 230 kPa(a)
+  and 372 K, above its liquid's bubble point (366.6 K at that pressure, modified UNIFAC): the
+  drum would flash methanol and water into the vent, so the vent condenser's load (Q17 counts
+  only the gas and its saturation methanol) is understated. Found in the review of #1896, the
+  same before it: run V-301 at about 300 kPa(a) or more, or flash S17, and size the condenser.
+- The methanol of both vents in the material balance (about 33 kg/h, D-010), with a condensate
+  return from the vent chillers, instead of the step-closing Q4 and S19 of D-011.
 - C-301A and C-301B as rigorous columns (stages, refluxes, the dividing wall SRC-9 uses for the
   high-pressure column); the joined distillate's 4.1 MW in E-301 and the effluent's 1.9 MW in
   E-302 as further heat sources (D-011).

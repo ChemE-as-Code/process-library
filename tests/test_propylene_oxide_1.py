@@ -120,13 +120,13 @@ def test_specific_consumptions_as_stated(streams, sheet):
     ends = {s["id"]: s["from"] for s in sheet["streams"] if s.get("kind") == "energy"}
     assert ends["Q2"] == "C301.td1" and ends["Q5"] == "C301.td2" and ends["Q9"] == "MPS.c301"
     assert not any(e.startswith("LPS.") for e in ends.values())
-    assert _duty(streams, "Q9") / p == pytest.approx(1.762, abs=5e-4)
-    cw = sum(_duty(streams, q) for q in ("Q1", "Q3", "Q4", "Q6", "Q7", "Q8", "Q10", "Q11", "Q12")) / p
+    assert _duty(streams, "Q9") / p == pytest.approx(1.768, abs=5e-4)
+    cw = sum(_duty(streams, q) for q in ("Q1", "Q3", "Q4", "Q6", "Q7", "Q8", "Q10", "Q11", "Q12", "Q17")) / p
     assert cw == pytest.approx(2.98, abs=5e-3)
     assert (_duty(streams, "Q15") + _duty(streams, "Q16")) / p == pytest.approx(0.0169, abs=5e-5)
     power = sum(_duty(streams, q) for q in ("P1", "P2", "P3")) / p
     assert power == pytest.approx(0.0804, abs=5e-5)
-    for text in ("0.750 kg", "1.358 kg", "1.762 kWh", "0.0804 kWh"):
+    for text in ("0.750 kg", "1.358 kg", "1.768 kWh", "0.0804 kWh"):
         assert text in _text("process.yaml") or text.replace(" kg", " kg/kg") in _text("process.yaml"), text
         assert text in _text("README.md"), text
 

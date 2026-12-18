@@ -8,29 +8,33 @@ and S5). It also writes the duties of R101 (Q1) and R301 (Q8), core's conversion
 the liquid basis. This script reads the propagated streams and gives what core has no model for:
 
 - the temperatures of the reactor feed (S6, adiabatic mixing), of the column products (S11,
-  S13, S15: bubble points at the column pressures), of the joined bottoms (S16 to S19,
-  adiabatic mixing; R-301 is held at that temperature), of the methanol recycle and the
-  effluent leaving the two-pressure methanol column (S20, S21), of K-101's discharge (S9) and
-  of the joined vents (S23, adiabatic mixing);
+  S13, S15: bubble points at the column pressures), of the joined bottoms (S16, S17, adiabatic
+  mixing; R-301 is held at that temperature), of the degassed bottoms (S19, from V301's energy
+  balance), of the methanol recycle and the effluent leaving the two-pressure methanol column
+  (S20, S21), of K-101's discharge (S9) and of the joined vents (S23, adiabatic mixing);
 - the reboiler and condenser duties of the pre-evaporator C-101 (Q2, Q3), the extractive
   distillation C-102 (Q5, Q6) and the methanol column pair C-301A/C-301B (Q9, Q10); the
-  propylene condenser and absorber D-102 (Q4); the coolers E-201, E-301 and E-302 (Q7, Q11,
-  Q12); the compressor K-101 (P1), the pumps (P2) and R-101's coolant circulation (P3);
+  propylene cooler and absorber D-102 (Q4); the coolers E-201, E-301 and E-302 (Q7, Q11,
+  Q12); V-301's vent condenser (Q17); the compressor K-101 (P1), the pumps (P2) and R-101's
+  coolant circulation (P3);
 - the heat integration of D-011: the methanol column split into two columns at two pressures
-  (C-301A at 390 kPa(a), C-301B at 1080 kPa(a), after US 8,134,018 B2), C-301B's condenser
-  reboiling C-301A (E-303) and its bottoms preheating C-301A's bottoms on their way to C-301B
-  (E-304); C-301A's top vapour reboiling C-102 (E-104, Q5); the effluent (E-102, Q13) and the
-  methanol recycle (E-101, Q14) preheating C-101's feed; the split between the two columns is
-  solved so that C-301B's condenser duty equals C-301A's reboiler duty;
+  (C-301A at 600 kPa(a), C-301B at 1200 kPa(a), after US 8,134,018 B2), C-301B's condenser
+  reboiling C-301A (E-303) and C-301B's bottoms preheating C-301A's bottoms on their way to
+  C-301B (E-304); C-301A's top vapour reboiling C-101 (E-103, Q2) and C-102 (E-104, Q5), the
+  rest of it to cooling water (Q10); the split between the two columns is solved so that
+  C-301B's condenser duty equals C-301A's reboiler duty;
 - the brine duties of the two vent chillers (Q15 on D-102's vent, Q16 on V-301's vent) that
-  return the methanol vapour the vents carry.
+  return the methanol vapour the vents carry. The vents carry no methanol in the material
+  balance, so the steps D102 and V301 are closed on their own streams: the methanol the vent
+  takes up is evaporated in the step and the chiller returns it, so Q4 is D102's balance less
+  Q15, and S19's temperature is V301's balance with Q16 and Q17.
 
-Checks printed, not flowsheet values: every heat-integration match keeps DT_MIN; D-102 recovers
-the propylene by absorption in the methanol recycle at 313 K (an equilibrium-stage absorber,
-since with the dilution nitrogen the propylene's dew point at 1.8 MPa is below cooling water);
-C-101's boil-up after the feed preheat still strips the propylene oxide (Kremser, at most five
-theoretical stages as US 7,141,683 B2 allows); R101's duty on the script's heat capacities
-against core's Q1; the plant's energy closure.
+Checks printed, not flowsheet values: every heat-integration match keeps DT_MIN (E-303, E-103,
+E-104 and the MP steam on C-301B); D-102 recovers the propylene by absorption in the methanol
+recycle at 313 K (an equilibrium-stage absorber, since with the dilution nitrogen the
+propylene's dew point at 1.8 MPa is below cooling water); the vent chillers' methanol in and
+out; R-101's coolant circulation; R101's duty on the script's heat capacities against core's
+Q1; the energy balances of the steps D102 and V301; the plant's energy closure.
 
 Phase equilibrium: modified UNIFAC (Dortmund) activity coefficients with thermo's vapour
 pressures, ideal vapour (thermo 0.6.1; an estimate, DESIGN.md SRC-7, L-2). Hydrogen peroxide
@@ -65,7 +69,6 @@ GAS = ("O2", "N2")  # always on the gas path
 # design choices (DESIGN.md D-006 to D-008, D-011), ASSUMED unless a source is named
 C101_TOP_KPA, C101_BOT_KPA = 300.0, 320.0  # US 7,141,683 B2: 1.5 to 8 bar
 C101_COND_K = 313.15  # partial condenser outlet on cooling water
-C101_STAGES = 5  # US 7,141,683 B2: a pre-evaporator of at most 5 theoretical stages
 C102_TOP_KPA, C102_BOT_KPA = 180.0, 200.0
 C102_REFLUX = 2.0  # US 7,141,683 B2: reflux 1 to 4
 # D-011: the methanol column as two columns at two pressures (US 8,134,018 B2: K1 at 2 to 8,
@@ -307,6 +310,19 @@ def main() -> None:
     t6 = mix_t([(n[s], temp[s]) for s in ("S1", "S2", "S3", "S4", "S5")], n["S6"])
     t16 = mix_t([(n["S11"], t11), (n["S15"], t15)], n["S16"])
 
+    # ---- V-301: degassing drum, its vent condenser (Q17) and vent chiller E-306 (Q16) ------
+    # The vent leaves the drum at t16 and is cooled on cooling water to V301_VENT_COND_K (Q17),
+    # saturated with methanol there; E-306 chills it on brine to VENT_CHILL_K (Q16), the
+    # condensate back to the drum. Q17 counts the inerts and that saturation methanol only: what
+    # the vent condenser itself condenses depends on the drum's flash (DESIGN.md open inputs). The
+    # methanol the vent takes up is evaporated from the drum's liquid, so S19 leaves colder than
+    # S17: its temperature closes V301 (in S17, S26; out S18, S19, Q16, Q17)
+    p18 = streams["S18"]["state"]["design"]["pressure"]["value"]
+    q16, m18_in, m18_out = vent_chiller(n["S18"], p18, V301_VENT_COND_K, VENT_CHILL_K)
+    q17 = (h_vap(n["S18"], t16) - h_vap(n["S18"], V301_VENT_COND_K)
+           + m18_in * (h_comp("MEOH", t16, True) - h_comp("MEOH", V301_VENT_COND_K, True)) / 3600.0)
+    t19 = t_of(n["S19"], h_liq(n["S17"], t16) + h_vap(n["S26"], temp["S26"]) - h_vap(n["S18"], VENT_CHILL_K) - q16 - q17)
+
     # ---- C-301A/C-301B, the two-pressure methanol column (D-011, US 8,134,018 B2) ----------
     # C-301A takes the degassed bottoms S19 and gives part of the methanol overhead (D1); its
     # bottoms B1 go to C-301B, which gives the rest (D2) and the effluent S21 (B). C-301B's
@@ -321,7 +337,7 @@ def main() -> None:
         b1 = minus(feed, d1)
         tb1 = bubble(b1, C301A_BOT_KPA)
         qc_a = (C301A_REFLUX + 1.0) * latent(d1, td_a)
-        qr_a = qc_a + h_liq(d1, td_a) + h_liq(b1, tb1) - h_liq(feed, t16)
+        qr_a = qc_a + h_liq(d1, td_a) + h_liq(b1, tb1) - h_liq(feed, t19)
         return d1, b1, tb1, qc_a, qr_a
 
     def qc_b(f: float) -> float:
@@ -358,7 +374,7 @@ def main() -> None:
     q12 = h_liq(eff, t21) - h_liq(n["S24"], temp["S24"])
 
     for sid, t in (("S6", t6), ("S11", t11), ("S13", t13), ("S15", t15), ("S16", t16), ("S17", t16),
-                   ("S19", t16), ("S20", t20), ("S21", t21)):
+                   ("S19", t19), ("S20", t20), ("S21", t21)):
         out[sid] = {"temperature": round(t, 2)}
 
     # ---- K-101 and D-102 ------------------------------------------------------------------
@@ -376,16 +392,17 @@ def main() -> None:
     k25 = 1.4
     r25 = streams["S25"]["state"]["design"]["pressure"]["value"] / N2_NETWORK_KPA
     p1 += n25 * chem("N2").HeatCapacityGas(temp["S25"]) * temp["S25"] * (r25 ** ((k25 - 1.0) / k25) - 1.0) / K101_EFF / 3600.0
-    # D-102: S9 cooled and its propylene condensed or absorbed in the methanol recycle at ABS_K
-    # (no heat of mixing: the same duty), the vent leaving at ABS_K with the dilution nitrogen;
-    # the vent chiller on top (Q15) takes it on to VENT_CHILL_K
-    q4 = h_vap(n8, t9) + h_vap(n["S25"], temp["S25"]) - h_liq(n["S4"], temp["S4"]) - h_vap(n["S22"], ABS_K)
+    # D-102: S9 cooled and its propylene absorbed in the methanol recycle at ABS_K (no heat of
+    # mixing: its condensation), the vent leaving the absorber at ABS_K with the dilution
+    # nitrogen, saturated with methanol from the solvent; the vent chiller E-105 (Q15) takes it
+    # on to VENT_CHILL_K and returns that methanol. The methanol's evaporation in the absorber
+    # takes the heat Q15 removes on condensing it, so Q4 is D102's balance less Q15 (the step
+    # closes on its streams: in S9, S25; out S4, S22, Q4, Q15)
     p22 = streams["S22"]["state"]["design"]["pressure"]["value"]
     q15, m22_in, m22_out = vent_chiller(n["S22"], p22, ABS_K, VENT_CHILL_K)
-    # V-301: its vent leaves the vent condenser (D-007) saturated at V301_VENT_COND_K and is
-    # chilled (Q16) to VENT_CHILL_K
-    p18 = streams["S18"]["state"]["design"]["pressure"]["value"]
-    q16, m18_in, m18_out = vent_chiller(n["S18"], p18, V301_VENT_COND_K, VENT_CHILL_K)
+    q4_gas = h_vap(n8, t9) + h_vap(n["S25"], temp["S25"]) - h_liq(n["S4"], temp["S4"]) - h_vap(n["S22"], ABS_K)
+    q4 = (h_vap(n8, t9) + h_vap(n["S25"], temp["S25"]) - h_liq(n["S4"], temp["S4"])
+          - h_vap(n["S22"], VENT_CHILL_K) - q15)
     # M102: the two chilled vents mixed adiabatically as gases -> S23
     h_vents = h_vap(n["S22"], temp["S22"]) + h_vap(n["S18"], temp["S18"])
     t23 = brentq(lambda t: h_vap(n["S23"], t) - h_vents, 200.0, 450.0)
@@ -399,7 +416,7 @@ def main() -> None:
         return sum(v * comps[c]["molar_mass"] for c, v in nn.items())
 
     p2 = (sum(pump(n[s], mass[s], temp[s], DP[s]) for s in ("S1", "S2", "S3", "S4", "S5", "S12", "S14"))
-          + pump(feed, mass["S19"], t16, DP["S19"])
+          + pump(feed, mass["S19"], t19, DP["S19"])
           + pump(b1, kg(b1), tb1, DP["B1"]) + pump(d1, kg(d1), td_a, DP["D1"])
           + pump(n["S13"], C102_REFLUX * mass["S13"], t13, 200.0)
           + pump(d1, C301A_REFLUX * kg(d1), td_a, 200.0) + pump(d2, C301B_REFLUX * kg(d2), td_b, 200.0))
@@ -413,14 +430,14 @@ def main() -> None:
 
     for key, value in (("Q2", q2), ("Q3", q3), ("P1", p1), ("Q4", q4), ("Q5", q5), ("Q6", q6), ("Q7", q7),
                        ("Q9", q9), ("Q10", q10), ("Q11", q11), ("Q12", q12), ("P2", p2), ("P3", p3),
-                       ("Q15", q15), ("Q16", q16)):
+                       ("Q15", q15), ("Q16", q16), ("Q17", q17)):
         out[key] = {"duty": round(float(value), 1)}
 
     for key, value in out.items():
         print(key, value)
     product = mass["S14"]
     mps = q9
-    cooling = q3 + q4 + q6 + q7 + q10 + q11 + q12
+    cooling = q3 + q4 + q6 + q7 + q10 + q11 + q12 + q17
     power = p1 + p2 + p3
     print(f"C-101 top vapour dew point {t_top:.2f} K at {C101_TOP_KPA} kPa(a); K-101 k {k:.3f}, ratio {ratio:.1f}")
     print(f"C-301A/B: {f_a:.4f} of the distillate in C-301A; D1 at {td_a:.2f} K, B1 at {tb1:.2f} K "
@@ -444,7 +461,17 @@ def main() -> None:
           f"({left_c3 / gas['C3'] * 100:.2f} % of the propylene; the split allows 0.5 %)")
     assert left_c3 <= 0.005 * gas["C3"]
     print(f"vent chillers: D-102 {q15:.1f} kW (methanol {m22_in:.2f} -> {m22_out:.3f} kmol/h), "
-          f"V-301 {q16:.1f} kW (methanol {m18_in:.2f} -> {m18_out:.3f} kmol/h), to brine at 258 K")
+          f"V-301 {q16:.1f} kW (methanol {m18_in:.2f} -> {m18_out:.3f} kmol/h), to brine at 258 K; "
+          f"methanol to the flare {(m22_out + m18_out) * comps['MEOH']['molar_mass']:.1f} kg/h")
+    print(f"D-102: gas to {ABS_K} K {q4_gas:.1f} kW, less the methanol evaporated into the vent: Q4 {q4:.1f} kW; "
+          f"V-301: vent condenser {q17:.1f} kW, S19 {t16:.2f} -> {t19:.2f} K")
+    # the step balances of D102 and V301 on the flowsheet's streams and these duties
+    d102 = (h_vap(n["S9"], t9) + h_vap(n["S25"], temp["S25"]) - h_liq(n["S4"], temp["S4"])
+            - h_vap(n["S22"], VENT_CHILL_K) - q4 - q15)
+    v301 = (h_liq(n["S17"], t16) + h_vap(n["S26"], temp["S26"]) - h_liq(n["S19"], t19)
+            - h_vap(n["S18"], VENT_CHILL_K) - q16 - q17)
+    print(f"step balances: D102 {d102:.2f} kW, V301 {v301:.2f} kW")
+    assert abs(d102) < 0.5 and abs(v301) < 0.5
     print(f"R-101 coolant circulation: {tw_m3s:.3f} m3/s at {TW_DT} K rise, {TW_DP} kPa head -> {p3:.1f} kW")
     print(f"per kg of product: MP steam to C-301B {mps / product:.4f} kWh, cooling water without the reactors {cooling / product:.4f} kWh, "
           f"brine {(q15 + q16) / product:.5f} kWh, power {power / product:.5f} kWh "
@@ -462,16 +489,15 @@ def main() -> None:
 
     # cross-check, not a flowsheet value: the plant's energy closure with this script's duties,
     # core's Q1 and Q8 and the heats of reaction (feeds and products on the same enthalpy basis).
-    # P3 enters as power and leaves in Q1. Outside it: the methanol vapour the vent chillers
-    # condense (not in the material balance: only their gas part is counted)
+    # P3 enters as power and leaves in Q1; the vent chillers' and V-301's vent condenser's duties
+    # as written (D102 and V301 close on their streams, above)
     q8 = next(s["state"]["design"]["duty"]["value"] for s in fs["streams"] if s["id"] == "Q8")
     decomposed = n["S16"].get("H2O2", 0.0) / 2.0 * -rx["DEC"]["heat_of_reaction"]["value"] / 3600.0
     h_feeds = (sum(h_liq(n[s], temp[s]) for s in ("S1", "S2", "S3", "S12"))
                + sum(h_vap(n[s], temp[s]) for s in ("S25", "S26")))
     h_products = h_liq(n["S14"], temp["S14"]) + h_liq(n["S24"], temp["S24"]) + h_vap(n["S23"], t23)
-    chill_gas = (h_vap(n["S22"], ABS_K) - h_vap(n["S22"], VENT_CHILL_K)) + (h_vap(n["S18"], t16) - h_vap(n["S18"], VENT_CHILL_K))
     e_in = mps + p1 + p2 + p3 + released + decomposed + h_feeds
-    e_out = q1 + q3 + q4 + q6 + q7 + q8 + q10 + q11 + q12 + chill_gas + h_products
+    e_out = q1 + q3 + q4 + q6 + q7 + q8 + q10 + q11 + q12 + q15 + q16 + q17 + h_products
     print(f"energy closure: in {e_in:.1f} kW, out {e_out:.1f} kW, difference {(e_in - e_out) / e_in * 100:.2f} %")
 
     target = os.environ.get("BALANCE_OUTPUT")
