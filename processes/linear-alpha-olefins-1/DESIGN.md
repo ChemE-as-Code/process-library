@@ -144,6 +144,18 @@ fractionation train: no subdivision, and exergy or energy do not separate liquid
 of similar exergy and heating value. The WBCSD price rule needs prices; none were sourced
 (`deviation` in `lca/lca.yaml`). 1-Hexene takes 11.2 % of the burden.
 
+## D-015 The Aspen Plus cross-check (2026-12-19)
+An Aspen Plus V14 model of the whole flowsheet (`process/aspen/linear-alpha-olefins-1.inp`, `.bkp`, mapping `process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input`, built with the batch engine and compared with DWSIM's run (`process/simulation-run.aspen-plus.md`, ADR 0110, 0113). It holds the compressors K-101, K-102 and K-103, the mixers, the coolers and heater, the conversion reactor R-101 (nine oligomerisation reactions, conversions as fractions of the inlet ethylene, as in D-004) with its adiabatic flash, the valves, the flashes V-101 and V-102, the pump P-201 and the six DSTWU columns C-201 to C-206 with the D-007 recoveries (design specs restate the key mole fractions); the ethylene recycle S3 is the tear stream. Peng-Robinson (PENG-ROB) on both sides.
+
+Hand edits to the draft: the alias of each olefin. The draft wrote the bare formulas (`C4H8` ... `C20H40`), which the databank does not know (the first run failed with MW missing for every olefin, and core#578 warns that isomer formulas can resolve to the wrong compound). They are now `1-BUTENE`, `1-HEXENE`, `1-OCTENE`, `1-DECENE`, `1-DODECENE`, `1-TETRADECENE`, `1-HEXADECENE`, `1-OCTADECENE` and `1-EICOSENE`: the linear alpha-olefins of `process/materials.yaml`. The model ends with no error and no warning in the input; the run has 1 block message (C-201, below).
+
+Temperatures and pressures are authored by the case, so the check tests the reactor-effluent split, the recycle, the columns and the energy balance. Of 369 values compared, 4 duties are beyond the listing threshold; temperatures agree within 1.8 K, flows within 1.8 % and fractions within 0.004 (the C-205 and C-206 key fractions within 1e-4). Listed differences (ADR 0113); none is a **convention**:
+- Q4 (E-102, S6 to S7 at 8.2 MPa(a), 363.15 to 340 K): 2 563 against 603 kW (-76.5 %). **Property data**, cause not found. A hand calculation with thermo 0.6.1 (Peng-Robinson, single phase at both ends, same composition and flow) gives 601 kW, which agrees with Aspen, so DWSIM's value is the suspect one. Critical (E-102 is sized from it). Sizing takes DWSIM's 2 563 kW, the more demanding, which may oversize the cooler about four-fold. Open item, issue #1956.
+- Q10 (C-201 condenser): 479 against 389 kW (+23.3 %), and Q9 (C-201 reboiler) 3 060 against 3 014 kW (+1.5 %). **Model choice**: Aspen's DSTWU gives a minimum reflux ratio of 0.386 for the D-007 recoveries (top 294.5 K, bottom 498.9 K, 10.7 minimum stages) and the design reflux ratio is 0.30, below it. Aspen then runs at 2 times the minimum (0.77), which is the whole of the condenser difference. **Critical finding**: the D-007 reflux "about 1.3 times the minimum" is below the minimum in Aspen. The cause (the ethylene dissolved in the C4 cut, D-008, as a non-key component, is the candidate) is not found. Sizing takes Aspen's C-201 duties (the more demanding). Open item, issue #1955.
+- Q11 (C-202 reboiler): 301 against 226 kW (+33.0 %). **Model choice** with **property data**: a small net duty (the feed S18 arrives 1.8 K cooler from C-201) between two large terms (condenser 791 against 753 kW, +5.1 %); cause not traced further. C-202's reflux ratio 2.02 is above Aspen's minimum (1.42). Critical (reboiler); sizing takes Aspen's 301 kW, the more demanding.
+- The other columns' duties (Q13 to Q20) agree within 5 % (-4.8 % to +4.5 %), the compressors and the other exchangers within 4 %, and the key fractions of C-201 to C-206 within 1e-4. The recycle S3 differs by -0.6 % in flow and +0.003 in ethylene fraction.
+
+Open: Q4 (#1956) and the C-201 reflux (#1955). The tracker is #1942.
 ## Open items
 - Partial condenser or deethenizer on C-201 (D-008).
 - Intercooled compression and heat integration of the column bottoms (D-007, D-010).
@@ -151,4 +163,6 @@ of similar exergy and heating value. The WBCSD price rule needs prices; none wer
 - A distribution fit to a published plant, not an assumed K (D-004).
 - A qualified property method for the reactor and flash section (D-011).
 - Sourced prices to test the allocation (D-014); sourced catalyst and solvent make-up (D-009).
+- C-201 design reflux 0.30 is below Aspen's minimum 0.386 (D-015, #1955).
+- E-102 duty 2.56 MW in DWSIM against 0.60 MW in Aspen and by hand (D-015, #1956).
 - Hazard decision (hazards, safety) and P&IDs: not started.
