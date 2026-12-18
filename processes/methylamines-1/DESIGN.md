@@ -503,6 +503,25 @@ stage count (O-3) and binary data first; it is a limit of the inputs, not of the
 Product composition: the cross-check changes no product value; the LCI `content:` fractions of
 lci/open were checked against lca/dataset.yaml (unchanged).
 
+## D-019 The Aspen Plus cross-check (2026-12-18)
+
+An Aspen Plus V14 model of the simulated part (`process/aspen/methylamines-1.inp`, `.bkp`, mapping `process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input`, built with the batch engine and compared with DWSIM's run and the balance (`process/simulation-run.aspen-plus.md`, ADR 0110, 0113). It holds the same parts as D-015: P-101, E-101, E-102 (both sides), E-103, the shortcut columns C-101, C-103, C-104 and C-105 (DSTWU, the key specifications of `process/simulation.yaml`, design specs on the key fractions) and the two splitters; the converter R-101 and C-102 stay outside. Peng-Robinson (PENG-ROB) on both sides.
+
+Hand edits to the draft: dimethylamine is `DIMETHYLAMINE` (`C2H7N-2`, 279.8 K; the formula is shared with ethylamine, `-1`, 289.3 K, and the bare formula is not in the databank) and trimethylamine `C3H9N-3` (276.5 K; `-1` is propylamine, 319.6 K, `-2` isopropylamine, 304.3 K; the bare formula is not in the databank); ammonia `H3N`, methanol `CH4O` (337.2 K) and methylamine `CH5N` (265.9 K) are the intended compounds. The design-spec limits are narrowed to 0.99 (0.9 for C-105) to 0.9999999999 for the light-key recovery and 1E-10 to 0.5 for the heavy-key recovery: with the drafted limits the secant iteration stepped to extreme recoveries and the bubble-point flashes of the bottoms or distillate failed (temperature driven to 120 K). The model ends with no severe error and 13 errors, all one message: C-101 and C-105 are run at a reflux ratio below Aspen's minimum (a finding of the model, not a defect of the input; Aspen then uses twice the minimum, see below).
+
+The check lists no difference: it compares the flows and compositions of S9, S16, S17, S22 and S23 (within 1.5 %: S16 and S17 -0.6 %, S22 and S23 -1.5 %, largest mole fraction MMA -0.0001), since the temperatures, pressures and duties are authored or not mapped. The duties and minimum reflux ratios below are read from Aspen's report by hand and set against the balance's (Q2, Q3, Q4, Q8, Q10, Q12) and D-018's DWSIM values.
+
+Classification (ADR 0113):
+- C-101 (Q4, Q5): Aspen's minimum reflux ratio is 9.93 against DWSIM's 0.889 (design 1.0), so the column is infeasible at the design ratio; Aspen runs it at 2 x Rmin and the reboiler 97.6 MW and condenser 95.7 MW are not comparable with the balance's 11.3 and 9.0 MW. Aspen puts all the trimethylamine into the distillate (TMA 8.3 mol% in S10, the balance 5.55, DWSIM 1.5e-7, D-016). **Property data** (binary parameters of the NH3, MMA, TMA pairs: DWSIM has none for the amine pairs; Aspen's databank parameters were not inspected) and **model choice** (the shortcut non-key distribution); cause not settled. Critical; stays open as D-018 and D-016 have it; sizing keeps the balance's 11 282 kW; issue #1953.
+- C-103 (Q8, Q9): Rmin 0.52 (DWSIM 0.33, NRTL 0.56); at R = 1.0, reboiler 2 258 against the balance's 4 192 kW (-46 %) and DWSIM's 1 963 kW (+15 %), condenser 3 748 against 3 237 kW (+16 %): **model choice**, the balance's ideal-gas enthalpies against an equation of state (D-018); Aspen sides with DWSIM. Critical; sizing keeps the balance's 4 192 kW, the more demanding.
+- C-104 (Q10, Q11): Rmin 3.20 (DWSIM 3.83), reboiler 4 980 against 5 041 kW (-1.2 %), condenser 4 950 against 5 007 kW (-1.1 %): within the threshold (still conditional on the assumed keys, D-017).
+- C-105 (Q12, Q13): Rmin 94 against DWSIM's 15.77 and 11.97 (NRTL); the run's R = 20.5 and the design's 1.5 are infeasible, Aspen runs it at 188 (reboiler 8.04 MW, condenser 8.99 MW against the balance's 1.43 and 2.77 MW): **property data** (methanol-water in Peng-Robinson at 100 ppm methanol) and **model choice**. The finding of D-017 (C-105 infeasible at the design reflux) is confirmed with a third result; the sizing stays at D-018's 3 248 kW (not changed by this run; Aspen's 8.04 MW at 2 x Rmin is an upper bound, not a design). Critical; issue #1953.
+- E-102 (cold side, 453 to 625 K): 4 087 against 3 837 kW (+6.5 %), DWSIM +5.9 %: **model choice** (equation-of-state enthalpies against ideal-gas polynomials), as D-018; Aspen and DWSIM agree within 1 %. Critical (equipment list); sizing takes Aspen's 4 087 kW.
+- E-101 12 492 against 12 305 kW (+1.5 %) and E-103 15 787 against 15 750 kW (+0.2 %): within the threshold.
+- P-101: 22.5 against 26 kW (-13.4 %; DWSIM 23.4): **convention** (D-018: the script lumps the feed and recycle pumps from each stream's own pressure); not critical.
+
+Open: O-11 (issue #1953, `needs:human`); the tracker is #1942.
+
 ## 4. Open inputs
 
 - O-1 Equilibrium data: sourced equilibrium distributions over 350-450 C and N/C 1-4 (Ullmann,
@@ -521,6 +540,7 @@ lci/open were checked against lca/dataset.yaml (unchanged).
   (15.77 Peng-Robinson, 11.97 NRTL). Either the ratios are restated (and the duties recomputed from
   a feasible reflux) or the duties are recomputed; until then the C-102 and C-105 duties, the
   equipment-list notes and the LCI steam figures carry this caveat.
+- O-11 Minimum reflux ratios of C-101 and C-105 under the three packages (D-019, issue #1953): Aspen's Peng-Robinson gives 9.93 and 94 against DWSIM's 0.889 and 15.77; which is right needs sourced binary data (O-9) and rigorous columns.
 
 ## 5. Method and dependency table
 
