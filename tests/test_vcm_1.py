@@ -118,7 +118,7 @@ def test_chlorine_balance(streams, materials):
 def test_steam_integration(streams):
     r201 = sum(_duty(streams, q) for q in ("Q2", "Q3", "Q4", "Q5", "Q6", "Q8"))
     assert r201 == pytest.approx(17269, rel=2e-3)
-    assert _duty(streams, "Q2") > 0 and _duty(streams, "Q20") > 0  # nothing imported, rest to CW
+    assert _duty(streams, "Q2") > 0 and _duty(streams, "Q20") > 0  # R-201's steam fully used, rest to CW
     assert _duty(streams, "Q1") + _duty(streams, "Q20") == pytest.approx(15062.7, rel=2e-3)
     sheet = _load("process/flowsheet.yaml")
     # one steam import (D-016): the DWSIM diagnostic's C-402 reboiler (6534 kW) less Q5

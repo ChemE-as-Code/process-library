@@ -274,8 +274,10 @@ exchanges:
     source: flowsheet energy stream Q21, MP steam imported to C-402's reboiler, 0.049 kWh/kg (D-016)
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: MP steam 1800 kPa(a) from a natural-gas-fired
       site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat'
-    notes: 'The duty by which DWSIM''s C-402 reboiler (6534 kW, diagnostic run, D-015) exceeds the hand
-      balance''s (4689 kW): which enthalpies are right is not settled, so the larger duty is counted (ASSUMED).
+    notes: 'The duty by which DWSIM''s C-402 reboiler (6534 kW) exceeds the hand balance''s (4689 kW):
+      which enthalpies are right is not settled, so the larger duty is counted (ASSUMED). The 6534 kW
+      comes from D-015''s diagnostic run on an uncommitted scratch copy of the flowsheet (C301 water recovery
+      1.0), recorded only in D-015''s table; C-402''s hand energy balance is open by this duty (D-016).
       It is the plant''s whole steam import, 0.18 GJ/t, still below the LVOC BREF''s 0.3-1.7 GJ/t, because
       both reaction heats serve the columns with no losses counted (D-008). C-401''s DWSIM excess (+621
       kW) is not added: its shortcut column condenses the whole overhead where the design has a partial
@@ -1041,8 +1043,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:07ab706c9e65668d07eb3c1d71e63aea514ad1ae6c45bd12a4fc4f5090dd8f56
-    lca/lca.yaml: sha256:674be9eb9d492fc27c52b0fbb861c25a63dbfac9b3edc0a9bc2a55c9cf43554d
+    lca/lca.yaml: sha256:7955f014d4d09c57406d13d90bcae4b4e1dfef4e22b5986dcb0db41faf89496c
     process.yaml: sha256:d24f5da11594e221fd33bc25fc4b60af34d166e6d68dcf65b1e67d71c85b6e4a
-    process/flowsheet.yaml: sha256:1d755e29203ecdc68dc5fac4bd5c165e2742c9c904b8709588fe99c62082d868
+    process/flowsheet.yaml: sha256:ab676377217562f2315e8bf0188fd7baff00de724d3101a431fb50ca3d4c199a
     process/materials.yaml: sha256:0eb7b67a1398cbf324be82526441c6390ba78cda85aa8bd5fad8357d440256f6
     process/simulation.yaml: sha256:1919c463d8a29353d5f41d55ae4b6eef93f5b2091b16d3be39cb09bd8f32d4ce

@@ -6044,3 +6044,28 @@ Decision: each difference of the cross-check (D-119) is classified by its source
 Decision: the Aspen model now carries D-066's Ar/O2 kij (0.0143): core's draft writes a plant's `interaction_parameters` as Aspen `PRKBV` data (ADR 0113). The model was redrafted and rebuilt on Aspen Plus V14 (no errors or warnings) and the cross-check recorded again. Argon in the liquid oxygen S15 went from 1.15 % to 0.65 % (DWSIM 0.29 %), O2 from 98.85 % to 99.35 % (DWSIM 99.71 %, specification 99.5 %); argon in S10 and S11 moved likewise and is still listed.
 - The remainder is not D-066's pair. Against the Lemmon-Jacobsen reference mixture model (CoolProp 8), Peng-Robinson with the ChemSep N2/O2 kij (-0.0159) is within about 1 % in bubble pressure at 80-95 K, and N2/Ar (kij -0.0004) hardly depends on its kij. **Model choice**, critical (the double column): the draft solves C-3101 and C-3102 as two RADFRAC blocks on their own specs, not linked through the condenser-reboiler as in DWSIM (the draft's own review note). Settle: link them in the draft (core#574) and record again. The plant's values stay DWSIM's; the O2 product specification is met there, and the Aspen draft's shortfall is not a reason to resize.
 - S1C (+81.5 % pressure) stays the convention difference of D-120.
+
+## D-122 The electricity is the design point's, an upper bound for the year (2026-12-18)
+Decision: the inventory keeps the design-point power, 10 465 kW (E1 to E5) at the design air of
+30 C and 80 % RH (3.35 mol% H2O, D-058), counted for 8400 h/a, and states it as an upper bound
+for the annual mean. No ambient correction is applied. The issue process-library#1904 (the
+Rotterdam comparison) asked whether a design-point power overstates the year.
+- Inputs (ASSUMED where marked): annual-mean air 10 to 15 C at 80 % RH for the undecided
+  north-west European site (ASSUMED); the dry air rate, the 6.02 bara discharge and the 40 C
+  intercooler outlets held; the MAC (7288 kW) as three stages of equal ratio 1.81 with inlets
+  303, 313 and 313 K, so the first stage, the only one that sees the ambient, carries
+  303/929 = 0.33 of its power; the water's saturation pressure 1.71 and 1.23 kPa at 15 and 10 C
+  (IAPWS-95); stage 3's design inlet 2.24 mol% H2O (40 C, 3.3 bara).
+- Calculation: the first stage's work scales with its inlet temperature, -4.9 % (15 C) to -6.6 %
+  (10 C). The water carried falls from 3.35 to 1.35 and 0.97 mol%, so the wet molar flow at the
+  same dry air falls by 2.0 and 2.4 % through stages 1 and 2 and by 0.9 and 1.3 % through stage 3.
+  Weighted, the MAC falls by 3.2 to 4.1 % (235 to 300 kW), the plant by 2.3 to 2.9 %: 487 to 490
+  instead of 501.7 kWh per t GOX unallocated, about 342 to 344 instead of 352.1 kWh per t GOX
+  after the exergy allocation.
+- Not counted, each lowering the power further: colder cooling water in winter (lower
+  interstage temperatures), the smaller chilled-water and regeneration duties.
+- Why not applied: the site and its climate are not decided (D-092), and the correction is
+  smaller than the inventory's other uncertainties; the design point is the conservative side.
+  The calculation travels with the `feed:POWER` note in lca/lca.yaml.
+- Rejected: correcting the inventory to an assumed climate (it would tie the dataset to a site
+  that is not chosen).

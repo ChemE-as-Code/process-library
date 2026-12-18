@@ -288,11 +288,13 @@ Decision:
 - Steam: the 0.156 kWh/kg of steam heat (0.56 GJ/t) is kept and stated as a lower bound. The
   separation duties are hand estimates at reflux 1 and without heat losses (L-4), and no tank
   heating, tracing or building heat is counted. SRC-2's 3,550 Btu/gal at the boiler's 80 % is
-  0.252 kWh/kg as steam (0.91 GJ/t), 1.6 times ours. No consumer is identified for the
-  difference, so it is not booked as a stream; lca/lca.yaml carries it as an uncertainty on
-  feed:LPS and feed:MPS: lognormal with a squared geometric standard deviation of 1.6, so that
-  the 95 % range reaches SRC-2's figure (the only distribution the library exports; its lower
-  half is wider than a lower bound needs).
+  0.252 kWh/kg as steam (0.91 GJ/t), 1.62 times ours. No consumer is identified for the
+  difference, so it is not booked as a stream. The LCI's uncertainty of feed:LPS and feed:MPS
+  already covers it: their pedigree scores [4, 4, 1, 3, 3] on a basic 1.05 give a lognormal gsd2
+  of 2.09, whose 97.5th percentile is 2.06 times the modelled value, above SRC-2's 1.62. No
+  explicit gsd2 is set (amended 2026-12-18: a first version set gsd2 1.6, which replaces the
+  pedigree's 2.09 and so narrowed the range; the lognormal's lower half is in any case wider than
+  a lower bound needs).
 - Rejected: scaling every duty to SRC-2 (its plant also differs in heat recovery, which the
   source does not state); adding a centrifuge (the dataset decants by gravity, D-006).
 

@@ -30,7 +30,7 @@ in this work.
 | SRC-4 | US 7 244 806 B2, Lurgi Zimmer (2007): Method and device for the continuous production of polyesters, https://patents.google.com/patent/US7244806B2/en | conventional plants: first prepolycondensation stage at 50 mbar or more against foaming, prepolycondensate IV 0.20-0.24, horizontal cascade finishers at 284-288 (or 277-283) degC; the invention at 268-275 degC and 7-18 mbar; the glycol's equilibrium pressure over the melt p = 4 p_sat / (DP^2 - 1) | read (Google Patents, via a fetch summary, 2026-12-03; the examples not read); patent, facts only | D-004, D-005, L-1 |
 | SRC-5 | US 6 500 890 B2, Wellman (2002): Polyester bottle resins having reduced frictional properties, https://patents.google.com/patent/US6500890B2/en | melt phase to about 0.6 dl/g, then crystallisation and SSP; IV about 0.45 dl/g roughly 13 000 g/mol; esterification at 240-290 degC and 5-85 psia for 1-5 h; low and high polymerisers at 250-305 degC and 0-70 and 0-40 torr; terephthalate to diol 1.0:1.0 to 1:1.6 | read (Google Patents, via a fetch summary of the first 100 000 characters, 2026-12-03); patent, facts only | D-005 |
 | SRC-6 | Franklin Associates (2020) Cradle-to-resin LCA of PET resin for NAPCOR, revised 3.2.20, https://napcor.com/wp-content/uploads/2020/05/Final-Revised-Virgin-PET-Resin-LCA.pdf | Table 36 (US average of seven plants, 2015): 838 kg PTA and 22.4 kg PIA per t, 345 kg glycol (MEG and DEG), 230 kWh electricity, 62 m3 natural gas, 730 l water consumed | read by the Tier 1 entry (2026-11-05), not re-read | D-003, D-011, benchmarks |
-| SRC-7 | Saygin, D. et al. (2009) Chemical and Petrochemical Sector, IEA Information Paper | PET: 0.7 GJ/t electricity and 4.1 GJ/t fuel at best practice (Table 1), 0.8 and 4.9 GJ/t Western European average (Table 13) | read by the Tier 1 entry, not re-read; benchmarks only | benchmarks |
+| SRC-7 | Saygin, D., Patel, M.K., Tam, C., Gielen, D.J. (2009) Chemical and Petrochemical Sector: Potential of best practice technology and other measures for improving energy efficiency, IEA Information Paper, OECD/IEA, https://iea.blob.core.windows.net/assets/c2d071e4-4142-44f1-8a41-88ece29be439/ChemicalandPetrochemicalSector.pdf | Table 1 (printed p. 16, PDF p. 18): PET best practice 0.7 GJ/t electricity and 4.1 GJ/t fuel, after Boustead 2008; the boundary (printed p. 18, PDF p. 20): the best-practice values are for the core of the process, without heat cascading or material integration across the plants of a site and without CHP, factory gate to factory gate; Table 13 (printed p. 52, PDF p. 54): 0.8 GJ/t electricity and 4.9 GJ/t fuel for PET in Western Europe, with no source, so by the table's footnote 1 assumed to be best practice plus 20 %, not a survey | read (the PDF's text, 2026-12-18; the Tier 1 entry read it 2026-11-05); IEA information paper, facts only | D-013 and flowsheet P6, benchmarks |
 | SRC-8 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (core's environment, C. Bell, MIT) | ideal-gas data of N2, O2, CO2, water, glycol and acetaldehyde (formation enthalpies ATCT_G, entropies CRC, cp fitted to HEOS_FIT/TRCIG); condensed formation enthalpies (acetic acid, ethanol, ethyl acetate, water, ethylene glycol, diethylene glycol, acetaldehyde: CRC, ATcT); liquid heat capacities at 440 K (HEOS_FIT, DADGOSTAR_SHAW), solid ones (LASTOVKA_S); heats of vaporization and vapour pressures of water, glycol and acetaldehyde; the saturation temperature of steam (IAPWS-95) | open-source packages queried 2026-12-03; single values, facts only, with their source (library ADR 0037); the underlying works were not read here | materials, reactions, scripts/balance.py |
 | SRC-9 | Wikipedia, Polyethylene terephthalate and Terephthalic acid (accessed 2026-12-03) | PET density 1.370 g/cm3 amorphous, melting point about 260 degC, heat capacity 1.0 kJ/(kg K), IV of carbonated-drink bottle grades 0.78-0.85 and general-purpose bottles 0.70-0.78 dl/g; PTA density 1.522 g/cm3 | read (fetch summary); CC BY-SA text, facts only | materials, D-002, D-005 |
 | SRC-10 | processes/terephthalic-acid-1, ethylene-glycol-1, demineralised-water-1, asu-1, bhet-pet-glycolysis-1, polyamide-66-1, polystyrene-1 (this library) | the producers linked (PTA 99.99 wt%, MEG 99.90 wt%, demineralised water, gaseous nitrogen); bhet-pet-glycolysis-1 takes post-consumer flake, not this resin; the polymer rule | library, internal | D-003, D-005, D-010 |
@@ -326,9 +326,11 @@ dataset.
   glycol to air have no factor in the packaged GWP100 (they have none in IPCC AR6's direct GWP
   either); the template components declared not a flow.
 - **Energy as stated in the dataset:** `system_boundary.excluded` names the HTM and jacket heat
-  losses, the assumed column reflux, the PTA dissolution and crystallisation heats and the site
-  utilities' power, with the size of the gap (heat about 56 %, power about a third of SRC-3's
-  site estimate); `feed:HTM` and `feed:POWER` carry notes saying so (D-008).
+  losses, the assumed column reflux and the PTA dissolution and crystallisation heats, with the
+  size of the heat gap (about 56 % of SRC-3's site estimate); `feed:HTM` carries a note saying so
+  (D-008). Updated 2026-12-18 (D-013): the site services' power is no longer excluded but
+  included as the allowance P6, named in `system_boundary.included` and the `feed:POWER` note;
+  the HTM and MP steam are stated as lower bounds.
 - **Emissions to air:** 1.2 g fossil CO2 per kg from the glycol and acetaldehyde burnt in the
   gas cleaning, 0.040 g acetaldehyde, 1 mg glycol. The combustion of the natural gas for the HTM
   heater and the steam belongs to the linked background heat.
@@ -400,20 +402,31 @@ Decision:
   the IEA's best-practice 0.7 GJ/t (SRC-7): 194.44 kWh/t x 50 t/h = 9722.2 kW, less the drives P1
   to P5 (3594.6 kW). P6 holds what the flowsheet does not list: chilled water, compressed air, tank
   farm and loading, glycol and chip handling, buildings, lighting and control room (ASSUMED to
-  make up the difference; no open breakdown was read). The best-practice value is the lowest of
-  the open figures (MIDDEN site 200 kWh/t, SRC-3; IEA Western European average 222 kWh/t, SRC-7;
-  NAPCOR US average 230 kWh/t, SRC-6), as a new plant would be. The linked cooling-water service
-  (about 0.8 kWh/t at processes/utility-cooling-tower's 0.0019 kWh per kWh rejected) and asu-1's
-  nitrogen (about 2 kg/t) carry their own power, a further 1 to 2 kWh/t, not subtracted.
-  Electricity goes from 0.072 to 0.194 kWh per kg of PET. The benchmark pet-specific-electricity
-  is now inside its range by construction, so it no longer tests the drives.
+  make up the difference; no open breakdown was read). The IEA gives its best-practice values
+  factory gate to factory gate for the core of the process, without heat cascading or material
+  integration across the plants of a site and without CHP (SRC-7, printed p. 18); it does not say
+  whether the PET figure covers site services such as buildings, lighting or the tank farm, so
+  treating P6's content as inside it is ASSUMED. The best-practice value is the lowest of the
+  open figures (MIDDEN site 200 kWh/t, SRC-3; NAPCOR US average of seven plants 230 kWh/t,
+  SRC-6), as a new plant would be; the IEA's 222 kWh/t for Western Europe is not a further
+  figure, being its best practice plus 20 % by the footnote of Table 13 (no source, not a
+  survey). The linked cooling-water service carries its own power: about 3.9 kWh/t at the shared
+  Atlas proxy's 0.01 kWh per kWh rejected, or 7.5 kWh/t at processes/utility-cooling-tower's
+  0.0194 kWh per kWh, for the 388 kWh/t rejected; asu-1's nitrogen (about 2 kg/t) a fraction of
+  a kWh/t more. These 4 to 8 kWh/t (2 to 4 % of the total) are counted twice, in P6 and in the
+  services, and not subtracted: P6's content is not designed, and the double count is smaller
+  than its uncertainty. Electricity goes from 0.072 to 0.194 kWh per kg of PET. The benchmark
+  pet-specific-electricity is now inside its range by construction, so it no longer tests the
+  drives; benchmarks/polymers.yaml says so in the reference's note and the file's header, and of
+  the 2.18 GJ/t bound to the total energy 0.70 GJ/t is set to the same IEA value.
 - Heat: the 1.48 GJ/t of HTM heat and MP steam is kept and stated as a lower bound. The MIDDEN
   site's 2.208 GJ/t of fuel at its heaters' 92 to 107 % LHV (D-008) plus 0.430 GJ/t of steam is
   2.46 to 2.79 GJ/t of heat, 1.66 to 1.88 times ours. No consumer is identified for the
-  difference (heat losses, start-up, cleaning), so it is not booked as a stream; lca/lca.yaml
-  carries it as an uncertainty on feed:HTM and feed:MPS: lognormal with a squared geometric
-  standard deviation of 1.8, so that the 95 % range reaches the MIDDEN site (the only
-  distribution the library exports; its lower half is wider than a lower bound needs).
+  difference (heat losses, start-up, cleaning), so it is not booked as a stream. The LCI's
+  uncertainty of feed:HTM and feed:MPS already covers it: their pedigree scores [4, 4, 1, 3, 3] on
+  a basic 1.05 give a lognormal gsd2 of 2.09, whose 97.5th percentile is 2.06 times the modelled
+  value, above the MIDDEN site's 1.88. No explicit gsd2 is set (amended 2026-12-18: a first
+  version set gsd2 1.8, which replaces the pedigree's 2.09 and so narrowed the range).
 - No steam from the esterification vapours: the process column runs at 110 kPa(a) (D-004, D-008), so its
   water overhead condenses at 375.4 K (IAPWS saturation, as SRC-8). At a 10 K approach the
   condenser could raise steam only at 365 K, 76 kPa(a), below atmospheric; the plant's only steam

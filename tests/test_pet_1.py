@@ -16,6 +16,7 @@ in DESIGN.md, README.md, process.yaml and lca/ are checked against them:
 
 from __future__ import annotations
 
+import math
 import re
 from pathlib import Path
 
@@ -167,8 +168,9 @@ def test_the_dataset_states_the_energy_gap():
     included = " ".join(lca["dataset"]["system_boundary"]["included"])
     assert "site services' power" in included and "no steam export" in included
     flows = {f["key"]: f for f in lca["flows"]}
+    # D-013: no explicit gsd2, which would replace the pedigree's wider one
     for key in ("feed:HTM", "feed:MPS"):
-        assert flows[key]["uncertainty"]["gsd2"] >= 1.66  # the 95 % range reaches the MIDDEN site
+        assert "uncertainty" not in flows[key], key
     assert "MIDDEN" in flows["feed:HTM"]["notes"] and "MIDDEN" in flows["feed:POWER"]["notes"]
     assert _load("lca/mappings.yaml")["exchanges"]["feed:HTM"]["use"] == "heat-natural-gas"
     dataset = _load("lca/dataset.yaml")
@@ -179,3 +181,16 @@ def test_requires_core_1_13_and_is_public():
     assert _load("plant.yaml")["requires"] == "cheme-as-code>=1.13"
     assert _load("process.yaml")["publication"] == {"status": "public", "license": "CC-BY-4.0"}
     assert "Needs cheme-as-code 1.13.0" in _text("README.md")
+
+
+def test_the_exported_heat_uncertainty_reaches_the_midden_site():
+    """D-013: the HTM heat and MP steam are lower bounds; the lognormal the LCI exports for them
+    (the exchange's own uncertainty, else its pedigree's) puts the MIDDEN site's heat, up to 1.88
+    times the modelled value, inside the 95 % range."""
+    import build_lci
+
+    exchanges = {e["key"]: e for e in _load("lca/dataset.yaml")["exchanges"]}
+    for key in ("feed:HTM", "feed:MPS"):
+        spec = build_lci._uncertainty(exchanges[key], exchanges[key]["amount"])
+        assert spec["uncertainty type"] == 2, key
+        assert math.exp(1.96 * spec["scale"]) >= 1.88, key

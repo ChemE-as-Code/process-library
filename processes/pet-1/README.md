@@ -46,8 +46,8 @@ Headline numbers and their caveats:
 - The process heat (1.48 GJ/t of HTM heat and steam) is about 56 % of the MIDDEN report's
   estimate for one site (2.21 GJ fuel, 0.43 GJ steam, 0.72 GJ electricity per t): the flowsheet
   counts only the process duties, absorbed, without the HTM system's heat losses; the heater's
-  efficiency is in the linked background heat. The heat is a lower bound, up to 1.8 times higher
-  in the LCI's uncertainty. The electricity is closed to the IEA's best-practice 0.7 GJ/t with an
+  efficiency is in the linked background heat. The heat is a lower bound; the LCI's pedigree
+  uncertainty (gsd2 2.09) reaches the MIDDEN site's 1.66 to 1.88 times. The electricity is closed to the IEA's best-practice 0.7 GJ/t with an
   ASSUMED site-services allowance (P6). No steam is raised from the esterification vapours: at
   the column's 110 kPa(a) they condense at about 375 K, too cold for a steam header (D-008, D-013).
 - 1.2 g of fossil CO2 per kg from the gas cleaning, 0.040 g acetaldehyde to air; 0.239 kg of
