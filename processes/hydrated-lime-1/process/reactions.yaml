@@ -1,0 +1,14 @@
+# Reactions of hydrated-lime-1 (DESIGN.md D-005). Schema: `cheme schema process-reactions`.
+# Atmospheric hydration of the quicklime's CaO with liquid water. The conversion is a design input
+# of a conversion reactor, not predicted: no kinetics, reactivity or residence time. The heat of
+# reaction is not given here: the hydrator's energy balance is scripts/balance.py on condensed-
+# phase NASA data (DESIGN.md D-006), which gives -65.18 kJ/mol at 298.15 K.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: HYD
+    title: Hydration (slaking) of calcium oxide with water
+    equation: CaO(s) + H2O(l) -> Ca(OH)2(s)
+    stoichiometry: {CAO: -1, H2O: -1, CAOH2: 1}
+    phase: mixed
+    conversion: {key: CAO, value: 0.995, provenance: assumed, source: "D-005: 99.5 % of the CaO hydrated in the premixer, the hydrator and its finishing chamber together (ASSUMED; the finishing stage is there to complete the reaction of less reactive quicklime, Cimprogetti hydration brochure p. 4); the 0.5 % left is unhydrated CaO in the product and the grit"}

@@ -3452,7 +3452,7 @@ technosphere:
       source: >-
         The open profile (ADR 0052): Tier-0 estimate, lime-1 quicklime slaked with water, counted by its CaO content (lci/open/chemicals-feeds-w7.yaml, #309). A screening figure; the energy is ASSUMED.
     source: >-
-      Hydrated lime Ca(OH)2 (bromine-1 and potassium-permanganate-1 feed:LIME), by mass.
+      Hydrated lime Ca(OH)2 by mass, for the open activity citric-acid-fermentation-glucose (lci/open/chemicals-organics-b3.yaml). bromine-1 and potassium-permanganate-1 no longer use it: their feed:LIME links the Atlas producer hydrated-lime-1 through their own lca/mappings.yaml at its Ca(OH)2 content (ADR 0043, #1617).
     notes: "not checked: no ecoinvent licence"
   zinc:
     activity: {name: "market for zinc", reference_product: "zinc", unit: kilogram, location: GLO}
@@ -6269,6 +6269,32 @@ biosphere:
       for shaft kilns (lime-1 is a PFRK), the rotary kiln's after the same filter type is taken
       (ASSUMED). Air; the sub-compartment the dataset states, else unspecified (names and UUIDs from
       biosphere3 as shipped with bw2io 0.9.17 (ecoinvent elementary flows 3.9)).
+  "dust.lime-hydrator-fabric-filter":
+    flow: {name: "Particulate Matter, < 2.5 um", categories: [air], uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498}
+    factor: 0.4615
+    subcompartments: {urban-close-to-ground: 230d8a0a-517c-43fe-8357-1818dd12997a, non-urban-high-stack: 66f50b33-fd62-4fdd-a373-c5b0de7de00d, lower-stratosphere: ddd99a3a-be86-423d-b36a-a9dc8af1b1f8}
+    with:
+      - flow: {name: "Particulate Matter, > 2.5 um and < 10um", categories: [air], uuid: b967e1bf-f09b-4c89-8740-ace21db47bba}
+        factor: 0.4231
+        subcompartments: {urban-close-to-ground: ccb169c3-8aae-4727-89bb-a7dd122946f3, non-urban-high-stack: 295c9740-6fdb-4676-9eb8-15e3786f713d, lower-stratosphere: 604f9273-f26b-46be-83a7-3a65280011d1}
+      - flow: {name: "Particulate Matter, > 10 um", categories: [air], uuid: 66020d27-7ae4-4e59-83a3-89214b72c40a}
+        factor: 0.1154
+        subcompartments: {urban-close-to-ground: 1eb1b94c-e9d8-47ab-969b-9cca920157d8, non-urban-high-stack: 7678cec7-b8e1-439d-8242-99cd452834b1, lower-stratosphere: e22e8f39-d8f2-4702-bed3-0b95babb7788}
+    basis: size
+    source: >-
+      Hydrated lime dust of an atmospheric hydrator's vent after its fabric filter (hydrated-lime-1:
+      CAOH2, CAO, CACO3, MGO, SIO2, AL2O3, FE2O3, stream S10). ASSUMED proxy: a distribution of AP-42
+      section 11.17's own for a hydrator, or Table B.2-1's category for it, was not read in this
+      session (hydrated-lime-1 DESIGN.md I-05), and the lime kiln's (dust.lime-kiln-fabric-filter) is
+      of a combustion source. US EPA AP-42, 5th ed., Vol. I, Appendix B.2, Table B.2-2 category 4
+      (mechanically generated, processed ores and nonmetallic minerals): 30 % at or below 2.5 um, 62 %
+      at or below 6 um, 85 % at or below 10 um; then Appendix B.2 (9/90, reformatted 1/95), section
+      B.2.3: the uncontrolled distribution's mass in 0-2.5, 2.5-6 and 6-10 um times (1 - the
+      collection efficiency of Table B.2-3), above 10 um at the 6-10 um efficiency (ASSUMED: B.2 gives
+      none) (fabric filter: 99, 99.5, 99.5 %): 0.0030, 0.00275 and 0.00075 of the uncontrolled mass,
+      the arithmetic of dust.sic-crushing-fabric-filter. Air; the sub-compartment the dataset states,
+      else unspecified (names and UUIDs from biosphere3 as shipped with bw2io 0.9.17 (ecoinvent
+      elementary flows 3.9)).
   "dust.aluminium-prebake-potline":
     flow: {name: "Particulate Matter, < 2.5 um", categories: [air], uuid: 21e46cb8-6233-4c99-bac3-c41d2ab99498}
     factor: 0.3631

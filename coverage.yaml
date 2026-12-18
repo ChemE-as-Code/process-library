@@ -636,7 +636,7 @@ entries:
     feeds: [soda-ash, iron-steel]
     open_sources: [bref-clm, ipcc-2006-v3]
     tier: 2
-    covered_by: [{process: lime-1, tier: 2, note: "high-calcium quicklime from one natural-gas-fired parallel flow regenerative kiln (46 % of EU lime, CLM BREF 2013), 500 t/d: EU limestone of a defined composition (CLM BREF Table 6.29: 97.3 % CaCO3, 1.9 % MgCO3, 2 wt% moisture), 98 % calcination to 1.5 wt% residual CO2, the kiln's energy balance by core's furnace model (3.61 GJ/t of quicklime, inside the BREF's 3.2-4.2), fabric filter, crushing and screening, 3 % by-product lime; process and fuel CO2 0.775 and 0.198 t/t; the product 93.6 wt% CaO; feeds alumina-1, bioethanol-1, hydrogen-fluoride-1, iron-steel-1, kraft-pulp-1, lactic-acid-1, titanium-dioxide-1, waste-incineration-1; other kilns, fuels, dolime and hydrated lime not covered; concept, unreviewed"}]
+    covered_by: [{process: lime-1, tier: 2, note: "high-calcium quicklime from one natural-gas-fired parallel flow regenerative kiln (46 % of EU lime, CLM BREF 2013), 500 t/d: EU limestone of a defined composition (CLM BREF Table 6.29: 97.3 % CaCO3, 1.9 % MgCO3, 2 wt% moisture), 98 % calcination to 1.5 wt% residual CO2, the kiln's energy balance by core's furnace model (3.61 GJ/t of quicklime, inside the BREF's 3.2-4.2), fabric filter, crushing and screening, 3 % by-product lime; process and fuel CO2 0.775 and 0.198 t/t; the product 93.6 wt% CaO; feeds alumina-1, bioethanol-1, hydrogen-fluoride-1, iron-steel-1, kraft-pulp-1, lactic-acid-1, titanium-dioxide-1, waste-incineration-1; other kilns, fuels and dolime not covered, hydrated lime is entry hydrated-lime (hydrated-lime-1); concept, unreviewed"}]
   # --- 41-50 ---------------------------------------------------------------------------------
   - rank: 41
     id: aluminium
@@ -2836,3 +2836,22 @@ entries:
       contiguous, tests/test_registry.py); whichever process branch merges next may renumber.
       Candidate issue #1674. Feeds the solvent make-up of acetylene-1 and butadiene-1. No open
       world production figure was read, so the band stays n/a.
+  - rank: 192
+    id: hydrated-lime
+    title: Hydrated lime (dry calcium hydroxide)
+    chemical: calcium-hydroxide
+    family: cement-lime
+    volume: {band: "n/a"}
+    relevance: {ghg: low, note: "the burden is the quicklime's calcination; hydration itself uses electricity only"}
+    feeds: []
+    open_sources: [bref-clm]
+    tier: 2
+    covered_by:
+      - {process: hydrated-lime-1, tier: 2, note: "dry hydrated lime by atmospheric hydration of lime-1's quicklime (93.6 wt% CaO), 10 t/h: mill, premixer, paddle hydrator and finishing chamber at about 100 C, the water (2.08 times stoichiometric per t of CaO, BREF about twice) from the hydrator's energy balance with the NASA Glenn data, a fabric filter on the vent returning the dust (5 mg/Nm3, BAT-AEL below 10), an air classifier rejecting 3.9 % of carbonate-rich grit to landfill; 96.9 wt% Ca(OH)2; electricity 19.5 kWh/t from BREF midpoints (ASSUMED); milk of lime, lime putty and dolomitic pressure hydrate not covered; concept, unreviewed"}
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (192,
+      contiguous, tests/test_registry.py). A separate entry and not a second covered_by of lime,
+      because lime's chemical is calcium-oxide and the catalog build checks that a covering process
+      makes the entry's chemical. If another process branch merges first and takes 192, whichever
+      merges second renumbers. Candidate issue #1617. No open world production figure for hydrated
+      lime alone was read, so the band stays n/a.
