@@ -35,8 +35,10 @@
 # The H2O2 KPI is bound to the conversion and selectivity of US 7,141,683 B2's example, a sister
 # patent of the same applicants that the dataset does not use (it takes US 6,878,836 B2 Example 4),
 # so the check is partly independent. The steam KPI is bound to the IEA paper's propylene oxide
-# figures (route not named), which the dataset does not use, and so is the electricity KPI (out of
-# range with its reason: the plant's own drives only). The propylene KPI records no_open_reference.
+# figures (route not named), which the dataset does not use, and so is the electricity KPI. Since
+# #1896 (DESIGN.md D-011) the steam is heat-integrated after US 8,134,018 B2 and falls below the
+# IEA range, and the electricity stays below it: both out of range with their reasons. The
+# propylene KPI records no_open_reference.
 #
 # Di-tert-butyl dicarbonate (di-tert-butyl-dicarbonate-1, #160; an organic dicarbonate, an
 # oxygenate): no open source gives a plant's specific consumptions. The stoichiometric floors are
@@ -1059,7 +1061,7 @@ datasets:
       aa-specific-nitric-acid: {expression: feed:HNF * 0.6 / product:PROD, per: product:PROD, reference: us2844626-aa-nitric-acid}
   - process: propylene-oxide-1
     dataset: propylene-oxide-by-hppo-propylene-and-hydrogen-peroxide-over-ts-1-in-methanol-100-kt-a
-    conditions: {technology: "HPPO: propylene and 50 wt% H2O2 over TS-1 in methanol, cooled fixed-bed tube reactor, pre-evaporator, extractive distillation with water, methanol column at reflux 2; 100 kt/a", basis: "concept balance solved by core; conversion and selectivity of US 6,878,836 B2 Example 4, ASSUMED splits inside US 7,141,683 B2's ranges, no heat integration (DESIGN.md D-004 to D-008)", region: generic, year: 2026}
+    conditions: {technology: "HPPO: propylene and 50 wt% H2O2 over TS-1 in methanol, cooled fixed-bed tube reactor, pre-evaporator, extractive distillation with water, two-pressure methanol columns (600 and 1200 kPa(a)) heat-integrated with the pre-evaporator and the extractive column; 100 kt/a", basis: "concept balance solved by core; conversion and selectivity of US 6,878,836 B2 Example 4, ASSUMED splits inside US 7,141,683 B2's ranges, heat integration after US 8,134,018 B2 with ASSUMED refluxes (DESIGN.md D-004 to D-008, D-011)", region: generic, year: 2026}
     kpis:
       po-hppo-specific-hydrogen-peroxide: {expression: feed:HPF * 0.5 / product:POP, per: product:POP, reference: us7141683-hppo-h2o2}
       po-hppo-specific-propylene: {expression: feed:PRF / product:POP, per: product:POP}
@@ -1067,12 +1069,12 @@ datasets:
         expression: feed:POWER / product:POP
         per: product:POP
         reference: iea-2009-po-electricity
-        out_of_range_reason: "The dataset's 58.9 kWh/t is a quarter of the IEA's best-practice figure for propylene oxide (route not named). It counts only the plant's own drives: the C3 gas compressor and nitrogen booster (49.5 kWh/t) and the pumps (9.4 kWh/t). Not in it: the chilled methanol of the vent absorber (no refrigeration modelled, D-007), the nitrogen's compression at asu-1 (in asu-1's dataset), the cooling-water pumps and fans (in the shared cooling-water proxy), and the site's other electric loads; the IEA averages cover other routes too (chlorohydrin with its brine handling, PO/SM and PO/TBA). An open input, not a validation (DESIGN.md D-008)."
+        out_of_range_reason: "The dataset's 80.4 kWh/t is about a third of the IEA's best-practice figure for propylene oxide (route not named). It counts the plant's own drives: the C3 gas compressor and nitrogen booster (49.5 kWh/t), the pumps (10.5 kWh/t) and the reactor's tempered-water pump (20.4 kWh/t, added in #1896). The vent chillers' refrigeration is counted as -15 C brine (16.9 kWh/t of cold) whose compressor electricity is in the brine utility's dataset; the nitrogen's compression is in asu-1's, the cooling-water pumps and fans in the cooling-water utility's; the site's other electric loads are not counted. The IEA averages cover other routes too (chlorohydrin with its brine handling, PO/SM and PO/TBA). Not a validation (DESIGN.md D-008, D-011)."
       po-hppo-specific-steam:
-        expression: feed:LPS / product:POP
+        expression: feed:MPS / product:POP
         per: product:POP
         reference: iea-2009-po-steam
-        out_of_range_reason: "The dataset's 5126 kWh/t (18.5 GJ/t) is 2.5 % above the IEA's Western European average for propylene oxide: 73 % of it is the methanol column at reflux 2 with no heat integration (DESIGN.md D-008); a two-pressure methanol column or vapour recompression, as integrated HPPO plants use, would bring it well inside the range. The IEA figures are not route-specific."
+        out_of_range_reason: "The dataset's 1762 kWh/t (6.34 GJ/t) is below the IEA's best-practice figure for propylene oxide (route not named, which covers the steam-hungry co-product routes): since #1896 the methanol is separated in two columns at 600 and 1200 kPa(a), the high-pressure column's condenser reboiling the low-pressure one, whose top vapour reboils the pre-evaporator and the extractive column, after US 8,134,018 B2 (DESIGN.md D-011). That is 34 % of the 5126 kWh/t the same flowsheet needed without heat integration; the patent claims a 40 to 70 % saving and its examples need 383 to 428 kW per t/h of methanol integrated against 904 to 1068 kW without, where the dataset's steam column takes 441 kW per t/h. The IEA figures are not route-specific."
   - process: propylene-glycol-1
     dataset: propylene-glycol-by-non-catalytic-hydration-of-propylene-oxide-80-kt-a-mpg
     conditions: {technology: "non-catalytic hydration of propylene oxide with 15 mol water per mol in an adiabatic tubular reactor, four-effect evaporator (steam economy 3.2), vacuum drying column, MPG, DPG and TPG vacuum columns; 80 kt/a MPG", basis: "concept balance solved by core; glycol split from a consecutive-reaction model fitted to EP 2 108 639 A1, ASSUMED splits and refluxes, the evaporator on the FDM BREF's steam economy (DESIGN.md D-004 to D-008)", region: generic, year: 2026}
