@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-17 | lca/lca.yaml, lca/mappings.yaml, lca/ outputs, DESIGN.md, README.md, process.yaml; library benchmarks/oxygenates.yaml | R-101's circulation pump (2.75 x the raffinate, US 7 179 948 B2) counted as an electricity consumable, 9.6 kW; electricity 3.3 -> 4.0 kWh/t, stated as a lower bound (D-011) | #1904 part A |
 | 2026-12-03 | DESIGN.md SRC-5, D-002, D-010 (text only) | issue #587 resolved in potassium-tert-butoxide-1 (its D-018): the consumer buys this dry product as delivered, its sieve unit and feed:TBAW removed, so the drying is counted once (here); no change to this entry's model or LCI | keep the consumer's description current |
 | 2026-12-03 | lca/mappings.yaml, ../../tests/test_tert_butanol_1.py | feed:IBC relinked from butadiene-1's removed Tier 1 dataset to its Tier 2 lca/dataset.yaml, product:RAF1 (raffinate-1 with 48.5 wt% isobutene, still allocated by mass, so the per-kg reading of D-010 holds) | butadiene-1 upgraded to Tier 2 (#615) |
 | 2026-12-02 | DESIGN.md D-004, D-010; coverage.yaml, docs/coverage.md (butadiene feeds) | review of PR #585: the size of the double drying in potassium-tert-butoxide-1 (C-201 0.37 kWh steam and 0.42 kWh cooling water per kg KOtBu, its sieve 0.22 kWh steam and 0.15 kWh electricity, about 24 % of its steam), follow-up issue #587; the 97.3 % selectivity case (0.778 kg/kg isobutene, +2.8 %); butadiene feeds methyl-tert-butyl-ether and tert-butanol | review findings S1 to S3 |

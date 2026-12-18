@@ -315,7 +315,9 @@ not usable, and they are NOT a sizing basis (core ADR 0113 settles a property-da
 "with measured or published data"; here the data was already in the model and the register).
 The design's reflux ratios of D-009 stay the flowsheet's; the plant is not final for the reason
 in the C-202 margin below (an overstated margin), not for DWSIM's numbers.
-- The independent calculation is committed: `scripts/column_shortcut.py` (cheme run; Underwood,
+- The independent calculation is committed: `scripts/column_shortcut.py` (cheme run, a declared
+  check script that library CI runs when this entry changes, which catches it failing but not its
+  numbers moving: library ADR 0069; Underwood,
   saturated-liquid feed, the flowsheet's own feed, distillate and bottoms of each column, every
   component distributed). It reports BOTH vapour-pressure bases, because the choice moves the
   result: PR (Peng-Robinson Psat from thermo 0.6.1's critical constants, the equation DWSIM

@@ -80,7 +80,7 @@ kpis:
       - id: bref-lvoc-btx-extraction-electricity
         range: [11, 72]
         basis: unallocated
-        note: Independent of btx-1 since its Tier 2 upgrade (2026-12-03); btx-1 counts its pumps only and cuts off the other consumers with an assumed amount.
+        note: Independent of btx-1 since its Tier 2 upgrade (2026-12-03); btx-1 counts its pumps, the furnace's forced-draft fan and the air-cooler fans (D-014, #1892); the furnace's induced-draft fan, instrument and plant air, lighting, buildings and heat tracing are a cut-off without an amount.
         conditions: {technology: "aromatics extraction and benzene/toluene fractionation (BB2)", region: EU, year: 2012}
         source:
           citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
@@ -189,13 +189,16 @@ datasets:
       btx-extraction-total-energy:
         # MP steam (extraction, clay treater heater, B/T/X reboilers) and pump power; the
         # reformate splitter's fired heat (feed:FUEL, 394 kWh/t since #648) is outside the BREF's BB2;
-        # on catalytic-reforming-1's reformate (#648) the expression gives 685 kWh/t (665 on the DOE slate)
+        # on catalytic-reforming-1's reformate (#648) the expression gives 692 kWh/t since the
+        # fans of #1892 (685 before); the MP steam alone, 681, is above the BREF's steam row and
+        # explained in btx-1 D-014
         expression: (feed:POWER + feed:MPS) / (product:BENZENE + product:TOLUENE + product:XYLENES)
         reference: bref-lvoc-btx-extraction-energy
       btx-extraction-electricity:
+        # pumps, the furnace's forced-draft fan and the air-cooler fans: 11.2 kWh/t since
+        # #1892 (btx-1 D-014), at the low end of the BREF's 11 to 72
         expression: feed:POWER / (product:BENZENE + product:TOLUENE + product:XYLENES)
         reference: bref-lvoc-btx-extraction-electricity
-        out_of_range_reason: "The flowsheet counts the pumps only (4.0 kWh/t on catalytic-reforming-1's reformate, #648); air coolers, vacuum pumps, instrument air and the reboiler furnace's fans are an lca.yaml cut-off of about 400 kW (8.5 kWh/t, ASSUMED), which would bring it to about 12.5 kWh/t, at the low end of the BREF's 11 to 72 (btx-1 D-007, D-010)."
   # processes/linear-alkylbenzene-1 DESIGN.md D-016: the flowsheet-derived dataset; the
   # references are one review's Detal column, not independent plant data.
   - process: linear-alkylbenzene-1
@@ -208,16 +211,17 @@ datasets:
   # processes/p-xylene-1 DESIGN.md D-012, D-013: the flowsheet-derived dataset (DWSIM balance).
   # The BREF's BB3 ranges cover the same three steps. Total energy: inside the range since the
   # heat integration of D-012 (a pressurised splitter reboils the raffinate column; about 3200
-  # kWh/t before it, 2550 after). Electricity: the design counts only the pumps and the recycle
-  # compressor, so it sits below.
+  # kWh/t before it, about 2560 after). Electricity: the simulated pumps and recycle compressor
+  # (feed:POWER) and the auxiliaries calculated outside the simulation (consumable:auxiliary-power,
+  # D-016, #1892); it still sits below, for the reasons D-016 gives.
   - process: p-xylene-1
     dataset: para-xylene-and-ortho-xylene-from-mixed-xylenes-xylene-loop-with-adsorptive-separation-and-isomerisation
     conditions: {technology: "atmospheric and pressurised xylene splitters (one condenser-reboiler with the raffinate column) and o-xylene column, simulated-moving-bed adsorption with p-diethylbenzene desorbent, isomerisation with ethylbenzene dealkylation", basis: conceptual design (flowsheet solved by DWSIM)}
     kpis:
       xylene-loop-total-energy:
-        expression: (feed:POWER + feed:FUEL + feed:HPS + feed:MPS + feed:LPS) / (product:PX + product:OX)
+        expression: (feed:POWER + consumable:auxiliary-power + feed:FUEL + feed:HPS + feed:MPS + feed:LPS) / (product:PX + product:OX)
         reference: bref-lvoc-xylene-units-energy
       xylene-loop-electricity:
-        expression: feed:POWER / (product:PX + product:OX)
+        expression: (feed:POWER + consumable:auxiliary-power) / (product:PX + product:OX)
         reference: bref-lvoc-xylene-units-electricity
-        out_of_range_reason: "About 53 kWh/t against the BREF's 292 to 320: the flowsheet counts the recycle compressor and four pumps only; the adsorber's pump-around and rotary valve, reflux and bottoms pumps, air coolers and the heater's fans are a cut-off without an amount (p-xylene-1 D-010, lca/lca.yaml)."
+        out_of_range_reason: "About 63 kWh/t against the BREF's 292 to 320: the simulated compressor and pumps (53) and the calculated bed circulation, reflux, bottoms and transfer pumps and heater fan (10). The cooling tower's fans and pumps (about 50 kWh/t) come in through the cooling-water link; the BREF's row is from a few operators, some possibly with crystallisation (BREF: external low-temperature refrigeration; that it is electric and large is ASSUMED); the consumers left out (rotary valve, the heater's induced-draft fan, instrument air, lighting) are the cut-off other-power without an amount (p-xylene-1 D-016)."

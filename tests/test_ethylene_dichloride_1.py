@@ -144,7 +144,8 @@ def test_specific_consumptions(streams, duties):
 
 def test_duty_table(sheet, duties):
     """D-008, D-009: the duties of DESIGN.md match the energy streams; the steam raised is exported, not credited."""
-    expected = {"Q1": 27389, "Q2": 2344, "Q3": 142, "Q4": 8063, "Q5": 8691, "Q6": 262, "Q7": 4.2, "Q8": 1282}
+    expected = {"Q1": 27389, "Q2": 2344, "Q3": 142, "Q4": 8063, "Q5": 8691, "Q6": 262, "Q7": 4.2, "Q8": 1282,
+                "Q9": 34.5, "Q10": 4.1, "Q11": 1.5, "Q12": 17.05, "Q13": 13.15}
     for q, kw in expected.items():
         assert duties[q] == pytest.approx(kw, rel=2e-3, abs=0.02), q
     text = _text("DESIGN.md")
@@ -152,6 +153,14 @@ def test_duty_table(sheet, duties):
         assert token in text, token
     stm = next(p for p in sheet["products"] if p["id"] == "STMX")
     assert stm["utility"]["kind"] == "steam"
+    # D-017: the steam raised has at least a 10 K approach to the reactor outlet
+    r101_out = next(s["state"]["design"]["temperature"]["value"] for s in sheet["streams"] if s["id"] == "S4")
+    assert r101_out - stm["utility"]["supply_temperature"]["value"] >= 10.0
+    # D-016: every drive is counted, 74.5 kW or about 1.5 kWh/t of EDC
+    power = sum(duties[q] for q in ("Q7", "Q9", "Q10", "Q11", "Q12", "Q13"))
+    assert power == pytest.approx(74.5, abs=0.3)
+    assert {s["from"].split(".")[0] for s in sheet["streams"] if s.get("kind") == "energy" and s["from"].startswith("POWER.")} == {"POWER"}
+    assert sum(1 for s in sheet["streams"] if s.get("kind") == "energy" and s["from"].startswith("POWER.")) == 6
     lca = _load("lca/lca.yaml")
     assert lca["allocation"]["shares"] == {"EDCP": 1.0, "STMX": 0.0}
     # reaction heat: the direct chlorination of the formation enthalpies, -182.65 kJ/mol, within 1.5 % of the BREF's -180
@@ -191,10 +200,11 @@ def test_incinerator_and_scrubber(streams, mw):
 
 
 def test_simulation_scope():
-    """D-012: the incinerator and the scrubber are outside DWSIM (electrolyte); the rest is simulated."""
+    """D-012: the incinerator and the scrubber are outside DWSIM (electrolyte); the rest is simulated.
+    D-016: the power-only steps of the drives are excluded too (their power comes from scripts/edc_balance.py)."""
     sim = _load("process/simulation.yaml")
     assert sim["simulator"] == "dwsim"
-    assert set(sim["exclude"]) == {"M501", "X501", "R501", "V501"}
+    assert set(sim["exclude"]) == {"M501", "X501", "R501", "V501", "P101", "P202", "K201"}
     assert {"R101", "E101", "V101", "E102", "C201", "E201", "P201"} <= set(sim["specs"])
     assert sim["method_selection"]["facts"]["is_electrolyte"] is False
     assert (PROCESS / "process" / "simulation-run.json").is_file()
