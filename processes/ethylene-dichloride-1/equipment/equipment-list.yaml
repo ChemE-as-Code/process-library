@@ -9,7 +9,12 @@ equipment:
     TagName: R-101
     type: Reactor
     EquipmentDescription: 'Direct chlorination reactor, high-temperature (HTC): ethylene and chlorine in boiling EDC with FeCl3, 386 K and 250 kPa(a), loop reactor with circulation'
-    note: 'Conversion reactor in the simulation (D-005). The reaction heat (27.4 MW) boils the EDC and is recovered as LP steam at 150 kPa(a) (D-009). Carbon steel is possible in the anhydrous HTC (LVOC BREF 11.2.2.1). The FeCl3 charge and its make-up are not sized (D-004).'
+    note: 'Conversion reactor in the simulation (D-005). The reaction heat (27.4 MW) boils the EDC and is recovered as LP steam at 110 kPa(a) in a steam generator condensing the EDC vapour of the loop (D-009, D-017). Carbon steel is possible in the anhydrous HTC (LVOC BREF 11.2.2.1). The FeCl3 charge and its make-up are not sized (D-004).'
+  - id: eq_p101
+    TagName: P-101
+    type: Pump
+    EquipmentDescription: 'Loop condensate pump: returns the EDC condensed in the steam generator of R-101 (about 321 t/h) to the downpipe of the natural-circulation loop, 300 kPa, 34.5 kW (Q9)'
+    note: 'D-016: flow from Q1 and the heat of vaporisation of EDC; pressure and efficiency ASSUMED; the pumped part stream that supports the natural circulation, as in US 7,182,840 B1.'
   - id: eq_e101
     TagName: E-101
     type: HeatExchanger
@@ -30,6 +35,21 @@ equipment:
     type: Column
     EquipmentDescription: 'Heavy-ends column at 60 kPa(a), EDC overhead, total condenser on cooling water, reboiler on LP steam (Q4, Q5)'
     note: 'A shortcut column in the simulation (D-007); the stage count of DWSIM (about 29) is not a design. Heavy ends (1,1,2-trichloroethane with 37 mol% EDC) to the incinerator. Vacuum so that LP steam can heat the reboiler.'
+  - id: eq_p202
+    TagName: P-202
+    type: Pump
+    EquipmentDescription: 'Reflux pump of C-201: 0.75 times the distillate (37.7 t/h) from the reflux drum at 60 kPa(a) to the column top, 300 kPa (with P-203 in Q10)'
+    note: 'D-016; pressure and efficiency ASSUMED.'
+  - id: eq_p203
+    TagName: P-203
+    type: Pump
+    EquipmentDescription: 'Heavy-ends pump of C-201 to the liquid burner of X-501, 75 to 600 kPa(a) (with P-202 in Q10)'
+    note: 'D-016; burner pressure and efficiency ASSUMED; under 0.1 kW.'
+  - id: eq_k201
+    TagName: K-201
+    type: Compressor
+    EquipmentDescription: 'Liquid-ring vacuum pump of C-201: holds the condenser at 60 kPa(a) against air in-leakage, discharges to the incinerator at 110 kPa(a), 1.5 kW (Q11)'
+    note: 'D-016; leakage, load and efficiency ASSUMED.'
   - id: eq_e201
     TagName: E-201
     type: HeatExchanger
@@ -44,11 +64,21 @@ equipment:
     type: Furnace
     EquipmentDescription: 'Vent and residue incinerator at 1373 K: the vent gas, the heavy ends, natural-gas support fuel, excess air for the temperature'
     note: 'D-010; Directive 2010/75/EU Article 50(2). The flue gas goes to the scrubber R-501. Not simulated in DWSIM; air from scripts/edc_balance.py.'
+  - id: eq_k501
+    TagName: K-501
+    type: Fan
+    EquipmentDescription: 'Combustion-air fan of X-501: 5.86 t/h of air from ambient to 110 kPa(a), 17 kW (Q12)'
+    note: 'D-016; efficiency ASSUMED.'
   - id: eq_r501
     TagName: R-501
     type: Column
     EquipmentDescription: 'Flue-gas quench and caustic scrubber: water quench to 343 K and neutralisation of the HCl with 50 wt% caustic soda in 5 % excess (Q8)'
-    note: 'D-010; the cooling duty from scripts/edc_balance.py. The recirculation loop, pump and cooler are not modelled.'
+    note: 'D-010; the cooling duty from scripts/edc_balance.py. The recirculation pump P-501 and the liquor cooler are counted by their power and duty (Q13, Q8), not as flowsheet streams.'
+  - id: eq_p501
+    TagName: P-501
+    type: Pump
+    EquipmentDescription: 'Quench and scrubber circulation pump: the liquor that carries Q8 through its cooler (38 kg/s, 8 K range), 250 kPa, 13 kW (Q13)'
+    note: 'D-016; range, pressure and efficiency ASSUMED.'
   - id: eq_v501
     TagName: V-501
     type: Vessel

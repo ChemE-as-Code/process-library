@@ -18,6 +18,11 @@
 # they leave in (product:RGAS). Isopropanol is the one product and needs no allocation; the
 # residual gas and the light ends go to the fuel system, cut off at the point of energy
 # recovery without credit (ADR 0054).
+#
+# Reviewed after the Port of Rotterdam comparison (#1901, D-012): the cyclohexane loop now has a
+# purge (the make-up is 6.34 g/kg, was 4.1 mg/kg); the ether selectivity keeps the patent's
+# 0.6 % with its open bound in feed:PRC's notes; the LP steam is a lower bound (feed:LPS notes,
+# dataset system_boundary.excluded).
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -34,33 +39,36 @@ boundary: cradle-to-gate
 case: design
 year: 2026
 location: GLO
-technology: "Direct hydration of the propylene of a C3 cut (92 mol% propylene, propane as the inert) with 10 kg of water per kg of cut on a strongly acidic ion-exchange resin in four reactors in counterflow at 423 K and 10 000 kPa(a) (US 4 760 203); 97.2 % of the propylene converted, 99.4 % of it to isopropanol, 0.6 % to diisopropyl ether; high-pressure separator with the residual gas to the fuel system, feed/effluent heat recovery, crude column at 150 kPa(a) with the water recycled to the reactors, azeotropic column with cyclohexane and a decanter dehydrating the near-azeotrope to 99.96 wt%; about 100 kt/a in 8000 h; no heat integration of the columns"
+technology: "Direct hydration of the propylene of a C3 cut (92 mol% propylene, propane as the inert) with 10 kg of water per kg of cut on a strongly acidic ion-exchange resin in four reactors in counterflow at 423 K and 10 000 kPa(a) (US 4 760 203); 97.2 % of the propylene converted, 99.4 % of it to isopropanol, 0.6 % to diisopropyl ether; high-pressure separator with the residual gas to the fuel system, feed/effluent heat recovery, crude column at 150 kPa(a) with the water recycled to the reactors, azeotropic column with cyclohexane and a decanter dehydrating the near-azeotrope to 99.96 wt%, a 0.155 % purge of the organic phase to the fuel system; about 100 kt/a in 8000 h; no heat integration of the columns"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 system_model: cutoff
 flows:
   # --- raw materials
   - key: feed:PRC
     missing: "linked to processes/propylene-pdh-1 (lca/mappings.yaml): the propylene of the C3 cut the reactors convert, by mass, polymer-grade propylene standing for the cut's propylene (D-003, D-010)"
-    source: "flowsheet stream S1, the cut's propylene converted to isopropanol and ether, 0.7061 kg/kg (D-003, D-004, D-010)"
+    source: "flowsheet stream S1, the cut's propylene converted to isopropanol and ether, 0.7065 kg/kg (D-003, D-004, D-010)"
+    notes: "At US 4 760 203 Example 6's 0.6 % ether selectivity. Bound (D-012): the patent's counterflow examples on the 92 mol% cut give 0.5 to 1.0 % (0.709 kg/kg at 1.0 %); its co-current comparisons give 7 to 8 % (0.763 kg/kg at 8 %, plus the ether to the fuel system), the order of the Port of Rotterdam model's 6 % (Tan et al. 2024, CC BY 4.0, NOTICE.md). The design follows the counterflow train."
   - key: feed:PRU
     free: true
-    source: "flowsheet stream S2: the cut's propylene that passes the reactors, 0.0203 kg/kg; it leaves in the residual gas (S8), outside the system by subdivision (D-010)"
+    source: "flowsheet stream S2: the cut's propylene that passes the reactors, 0.0204 kg/kg; it leaves in the residual gas (S8), outside the system by subdivision (D-010)"
   - key: feed:PRA
     free: true
     source: "flowsheet stream S3: the cut's propane, 0.0662 kg/kg; all of it leaves in the residual gas (S8), outside the system by subdivision (D-010)"
   - key: feed:DMW
     missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
-    source: "flowsheet stream S5, the make-up water, 0.3064 kg/kg: the water of reaction (0.3018 kg/kg) and what leaves with the residual gas, the light ends and the product (D-005)"
+    source: "flowsheet stream S5, the make-up water, 0.3066 kg/kg: the water of reaction (0.3018 kg/kg) and what leaves with the residual gas, the light ends, the entrainer purge and the product (D-005)"
   - key: feed:CYH
-    missing: "linked in the Atlas LCI to the shared generic organic chemical estimate (specialty-organic-additive, lca/mappings.yaml), ASSUMED; connect to: cyclohexane, by mass (no cyclohexane producer in the library)"
-    source: "flowsheet stream S25, the entrainer's make-up, 4.1 mg/kg: the losses in the product and the crude column's bottoms, ASSUMED trace losses (D-007, D-010)"
+    missing: "linked in the Atlas LCI by lca/mappings.yaml (the shared generic organic chemical estimate until a cyclohexane producer, cyclohexane-1 of #1739, supplies it); connect to: cyclohexane, by mass"
+    source: "flowsheet stream S25, the entrainer's make-up, 6.34 g/kg: the cyclohexane of the entrainer purge S27 (0.155 % of the organic phase, sized for an ASSUMED C6 rate of 0.05 % of the converted propylene, half of US 4 760 203's bound of below 0.1 mol% for isohexenes plus n-propanol, all of it ASSUMED to reach the loop, a worst case, at an ASSUMED 5 wt% limit in the loop) and 4 wppm in the product (D-007, D-012)"
+    notes: "Calculated from assumptions, not measured (D-012): it scales with the C6 rate (about 12.7 g/kg at the patent's full 0.1 %) and with the inverse of the assumed C6 limit (3.2 g/kg at 10 wt%, 15.8 g/kg at 2 wt%), and would be much smaller if most of the C6 left with the residual gas and the light ends, as the ether does. Open range: below 0.1 g/kg in the product and water streams of US 4 161 429's plant test (vents and purges not listed) to 16.9 g/kg in the Port of Rotterdam model (Tan et al. 2024, CC BY 4.0, NOTICE.md; per t of the isopropanol in its two product streams, a third of which is not dried)."
   # --- utilities
   - key: feed:POWER
     missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
     source: "flowsheet energy streams P1 (the 100 bar feed pumps, 0.0418 kWh/kg), P2 and P3, 0.0423 kWh/kg in all (D-008)"
   - key: feed:LPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
-    source: "flowsheet energy streams Q2 (C-101's reboiler) and Q4 (C-301's reboiler), 1.310 kWh/kg (D-008)"
+    source: "flowsheet energy streams Q2 (C-101's reboiler) and Q4 (C-301's reboiler), 1.311 kWh/kg (D-008)"
+    notes: "A lower bound (D-012): 4.72 GJ/t from component-split columns taken at or near their minimum energy (C-101 at 1.3 times a binary pinch's minimum reflux, C-301 with its top fixed at Chumjam's calculated top product and no reflux beyond the organic phase), no column model, no heat losses. C-301 alone takes 2.61 GJ/t against about 4.2 GJ/t of 175 psig steam in US 4 161 429's plant test of a pressurised azeotropic column (gross, before the steam it regenerates); the Port of Rotterdam model (Tan et al. 2024, CC BY 4.0, NOTICE.md) takes about 12.6 GJ/t of LP steam for the whole plant, per t of the isopropanol in its two product streams, of which it dries about two thirds."
   - key: feed:MPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
     source: "flowsheet energy stream Q1 (the water trim heater E-102), 0.0451 kWh/kg (D-008)"
@@ -73,9 +81,9 @@ flows:
     missing: "linked in the Atlas LCI to the shared energy-recovery exclusion (lca/mappings.yaml); connect to: combustion of the residual gas in a site boiler, per kg, with the CO2 of its propane, propylene and ether"
     source: "flowsheet stream S8: 0.0955 kg/kg, 69 wt% propane, 21 wt% propylene, 4 wt% water, 4 wt% ether (D-005, D-010)"
   - key: product:LTE
-    treatment: {kind: waste, route: "the light ends (ether, isopropanol, water) burnt in the site's fuel system; its heat not credited (D-010)"}
-    missing: "linked in the Atlas LCI to the shared energy-recovery exclusion (lca/mappings.yaml); connect to: combustion of the light ends in a site boiler or the incinerator, per kg"
-    source: "flowsheet stream S13: 0.0035 kg/kg, 30 wt% ether, 48 wt% isopropanol, 22 wt% water (D-006, D-010)"
+    treatment: {kind: waste, route: "the light ends (ether, isopropanol, water) and the entrainer purge (cyclohexane, isopropanol) burnt in the site's fuel system; its heat not credited (D-010, D-012)"}
+    missing: "linked in the Atlas LCI to the shared energy-recovery exclusion (lca/mappings.yaml); connect to: combustion of the light ends and the entrainer purge in a site boiler or the incinerator, per kg"
+    source: "flowsheet stream S28 (the light ends S13 and the entrainer purge S27): 0.0106 kg/kg, 60 wt% cyclohexane, 22 wt% isopropanol, 10 wt% ether, 8 wt% water (D-006, D-010, D-012)"
 emission_exclusions:
   - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of propylene, propane, isopropanol, ether and cyclohexane from flanges, seals and valves are not estimated at the concept stage (D-010)."}
   - {id: storage-breathing, method: storage-tank, reason: "The breathing of the isopropanol product tank and of the pressurised C3 cut and cyclohexane storage (blanketed, ASSUMED) is not estimated (D-010)."}
@@ -87,11 +95,25 @@ operation:
   life_years: 20
   source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
 dataset:
-  version: 0.2.0
+  version: 0.3.0
   classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
   modelling: {principle: attributional}
   geography: {description: "Generic site beside a refinery or steam cracker that supplies the C3 cut, not chosen (GLO); one design case"}
   system_model: cutoff
   technology_level: current
+  system_boundary:
+    included:
+      - "the C3 cut and water feed, the feed/effluent exchanger and trim heater, the resin reactor train and the high-pressure separator"
+      - "the crude column with its light-ends draw and the water recycle; the azeotropic column, the decanter, the entrainer purge and the product cooler"
+      - "the process duties of LP and MP steam and cooling water, and the process pumps"
+    excluded:
+      - "The LP steam is a lower bound (D-012). The balance gives 1311 kWh/t (4.72 GJ/t) from component-split columns at or near their minimum energy: C-101 at 1.3 times the minimum reflux of the isopropanol/water binary's pinch, C-301 with its top fixed at Chumjam's calculated top product and no reflux beyond the organic phase. Stages, feed conditions, heats of mixing, heat losses and tracing are not counted. C-301 alone takes 2.61 GJ/t, 0.62 of the gross 4.2 GJ/t of 175 psig steam in US 4 161 429's plant test of a pressurised azeotropic column on a like feed; the Port of Rotterdam model (Tan et al. 2024, CC BY 4.0, NOTICE.md) takes about 12.6 GJ/t of LP steam for its whole plant, per t of the isopropanol in its two product streams, of which it dries about two thirds. A rigorous ternary column model would replace the figure."
+      - "A purge of the water recycle for resin leachates and an aqueous waste water stream: the crude column's bottoms are all recycled to the reactors (D-006); no open source for the resin process gives such a purge (L-10)."
+      - "By-products other than the ether (C6 olefins, n-propanol, acetone): not in the balance; the entrainer purge is sized on an ASSUMED C6 rate (half of US 4 760 203's bound of below 0.1 mol% for isohexenes plus n-propanol), all of it ASSUMED to reach the entrainer loop, a worst case (D-012, L-3)."
+      - "Fugitive, storage and vent emissions and the flare (emission_exclusions)."
+    cutoff: "the ion-exchange resin's replacement (0.58 g/kg, cutoff); no other flow is cut off by mass"
+    infrastructure: excluded
+    catalysts: excluded
+    non_routine: excluded
   review: {type: none}
-  data_generator: "ChemE-as-Code agent session (Claude Sonnet 5.5) for issues #1129 and #1223, unreviewed"
+  data_generator: "ChemE-as-Code agent sessions (Claude Sonnet 5.5) for issues #1129 and #1223, revised (Claude Opus 5.5) for #1901, unreviewed"

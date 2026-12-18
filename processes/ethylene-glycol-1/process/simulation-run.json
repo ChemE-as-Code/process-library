@@ -4,7 +4,7 @@
   "cases": {
     "design": {
       "case": "design",
-      "run_at": "2026-12-16T16:56:24Z",
+      "run_at": "2026-12-16T21:03:55Z",
       "tool": "cheme-as-code 1.17.0",
       "simulator": {
         "name": "dwsim",
@@ -14,16 +14,15 @@
       "property_package": "NRTL",
       "model_fingerprint": "aeeef38bb1f1f347",
       "inputs": {
-        "commit": "d698b862d57264744ed80a6ee8d3345e455733af",
+        "commit": "b171e8e805afe80a75732f82a0cb87b11424ce11",
         "dirty": [
-          "process/flowsheet.yaml",
           "process/simulation.yaml"
         ],
         "fingerprints": {
-          "process/flowsheet.yaml": "sha256:831b1f0dc943ebf24947840099936f48c096c0d280b35cb91aee08e682499bd6",
+          "process/flowsheet.yaml": "sha256:e510c22e20bc1cf5e0c8ef03312f2c735e0339ce0ce7ca697c6b69087f936f49",
           "process/materials.yaml": "sha256:ca5b5c4de6e125e2e4bdd8dc733d1b8d0e609421c8390f40abbdb76303551b42",
           "process/reactions.yaml": "sha256:5758f0f507077b7128537dbdd9941468ab528297634fe3ff538dfb0c3f9eb88d",
-          "process/simulation.yaml": "sha256:efe7f183131c481c8458fadf615ff1c20499e0d72ea0a4e1e08eeead8446b763"
+          "process/simulation.yaml": "sha256:e8970ef9c9e96dcd9b9ab792d2d47681688f410b7f4b5bfac1000a32769f98c1"
         }
       },
       "converged": true,
@@ -765,6 +764,18 @@
         }
       ],
       "findings": [
+        {
+          "file": "process/simulation.yaml",
+          "line": 19,
+          "level": "info",
+          "rule": "cheme.process-sim-method-substituted",
+          "message": "property package 'NRTL' is neither recommended nor the table's substitute for a recommended model; accepted: With sourced interaction parameters absent for five of the six glycol and water pairs the tree recommends UNIFAC, which the DWSIM route does not run. NRTL is used instead, with the parameter sets DWSIM estimates for the missing pairs (D-013: water/MEG, water/TEG, MEG/DEG, DEG/TEG; printed `Estimated NRTL IP set`). Known weak spot: the estimated MEG/DEG set gives activity coefficients near 2.4 for a near-ideal pair, which halves the relative volatility of the MEG column (D-013). The units at 29-30 bar(a) and the EO loop gas are excluded.",
+          "ids": [
+            "NRTL"
+          ],
+          "hint": "the substitution stays visible; review it with the property method",
+          "id": "process/simulation.yaml#process-sim-method-substituted:NRTL"
+        },
         {
           "file": "process/flowsheet.yaml",
           "line": 594,

@@ -528,3 +528,8 @@ mixtures of the C4 hydrocarbons, no activity coefficients among themselves.
   washed gas to stay under SRC-6's 0.075 MPa vinylacetylene (D-009).
 - The residues' destination (fuel, flare or back to the cracker) and with it their LCI role.
 - A naphtha cracker entry for the crude C4 (D-010); product storage temperature (D-009).
+- The text on the crude C4's burden (D-010, lca/mappings.yaml, lca/lca.yaml `missing`, so also
+  the generated lca/ files) still says ethylene-1 allocates by mass among its hydrocarbons (its
+  D-016). ethylene-1 now allocates by exergy over its hydrocarbons and its exported steam (its
+  D-020, D-021): a kg of crude C4 carries about 0.96 of the burden of a kg of ethylene (46 537 vs
+  48 524 kJ/kg), not the same. Reword and regenerate (found in the review of #1893).

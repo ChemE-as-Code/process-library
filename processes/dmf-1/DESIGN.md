@@ -184,8 +184,10 @@ key, so the CO feed is not linked to hydrogen.
 
 ## D-013 Hand check of the published figures on open data (2026-12-16)
 Decision: `scripts/check_columns.py` and `scripts/check_energy.py` (run with `cheme run`, extra
-`props`: thermo and chemicals; they print, fill nothing and are not balance-output scripts) test the
-design's own numbers against arithmetic on open data and the flowsheet's streams. Three bases
+`props`: thermo and chemicals; they print, fill nothing and are not balance-output scripts; both are
+declared check scripts, which library CI runs when this entry changes and fails if one no longer
+runs, without comparing its numbers with this table: library ADR 0069) test the design's own
+numbers against arithmetic on open data and the flowsheet's streams. Three bases
 (`scripts/check_common.py`): A open vapour-pressure correlations of chemicals/thermo with an ideal
 liquid; B Peng-Robinson vapour pressures (what a PR package gives; DWSIM's PR is the same
 equation, so B is the package's own and no independent check); C basis A with UNIFAC (original,

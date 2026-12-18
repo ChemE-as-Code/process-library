@@ -19,7 +19,8 @@
 #   the wastewater stripper, the uncondensed vent to the vent treatment;
 # - the stripped slurry is cooled (E501), dewatered in a decanter centrifuge (CF501) and the wet
 #   cake dried in a fluid-bed dryer on LP steam (DR601) to the resin, which is sieved and stored
-#   in silos (the sieving is not modelled).
+#   in silos (the sieving is not modelled); the dryer's air (S27) takes up the evaporated water
+#   in M601 and leaves through the cyclones as the exhaust (S28).
 # The batch section's flows are the year averages of the recipe (process/recipe.yaml, `cheme
 # process recipe`, D-003): per-batch amounts over the cycle of 1.9145 h (7.658 h per autoclave,
 # four autoclaves).
@@ -35,7 +36,9 @@
 #   (`cheme process crystallizers`), entered as assumed; the heat-up (Q1, not the recipe's,
 #   L-6), the slurry cooler (Q4), the stripper's condenser (Q5), the recovery's condensers (Q6)
 #   and the motors' power by hand, ASSUMED, with the arithmetic in their sources (D-006 to
-#   D-009).
+#   D-009); the dryer's air (S27), its fans (P4) and the rest of the BREF's dryer and conveying
+#   share (P5) from scripts/dryer_air.py, the dryer's energy and humidity balance on its air
+#   (D-008, D-009).
 schema: cheme/process/v1
 kind: flowsheet
 title: Polyvinyl chloride by batch suspension polymerisation of vinyl chloride with VCM recovery, steam stripping, centrifuge and fluid-bed drying
@@ -61,6 +64,7 @@ feeds:
   - {id: PVAF, title: Suspending agent (partially hydrolysed polyvinyl alcohol; no library process), category: raw_material, ports: [{id: out, direction: out}]}
   - {id: INITF, title: "Initiator, di(2-ethylhexyl) peroxydicarbonate (no library process)", category: raw_material, ports: [{id: out, direction: out}]}
   - {id: STOPF, title: Short-stop antioxidant dispersion 30 wt% (no library process), category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Ambient air to the fluid-bed dryer (heated on LP steam)", category: raw_material, ports: [{id: out, direction: out}]}
   - id: LSTM
     title: LP steam 450 kPa(a), live steam to the slurry stripper
     category: utility
@@ -79,6 +83,7 @@ feeds:
       - {id: rec401, direction: out, kind: energy}
       - {id: cf501, direction: out, kind: energy}
       - {id: dr601, direction: out, kind: energy}
+      - {id: aux, direction: out, kind: energy}
   - id: LPS
     title: LP steam 450 kPa(a) (heat, condensate returned)
     category: utility
@@ -95,7 +100,7 @@ products:
   - {id: PVCP, title: "PVC resin (suspension grade) to sieving and silos", category: product, ports: [{id: in, direction: in}]}
   - {id: WW, title: Process wastewater to the wastewater stripper and the site's treatment, category: wastewater, ports: [{id: in, direction: in}]}
   - {id: VENT, title: Recovery vent (VCM traces) to the vent treatment (incinerator), category: off_gas, ports: [{id: in, direction: in}]}
-  - {id: DRYEX, title: "Dryer exhaust (water vapour, VCM traces) through the cyclones to air", category: emission, ports: [{id: in, direction: in}]}
+  - {id: DRYEX, title: "Dryer exhaust (air, water vapour, VCM traces) through the cyclones to air", category: emission, ports: [{id: in, direction: in}]}
   - id: CHW
     title: Chilled water return (293 K)
     category: utility
@@ -165,10 +170,12 @@ blocks:
       - {id: product, direction: out}
       - {id: centrate, direction: out}
       - {id: vapour, direction: out}
+      - {id: air, direction: in}
       - {id: heat, direction: in, kind: energy}
       - {id: q, direction: out, kind: energy}
       - {id: power_cf, direction: in, kind: energy}
       - {id: power_dr, direction: in, kind: energy}
+      - {id: power_aux, direction: in, kind: energy}
   - id: WATER
     title: Process wastewater collection
     class: Mixing
@@ -340,9 +347,19 @@ steps:
     ports:
       - {id: in, direction: in}
       - {id: product, direction: out, delegates: product}
-      - {id: vapour, direction: out, delegates: vapour}
+      - {id: vapour, direction: out}
       - {id: heat, direction: in, kind: energy, delegates: heat}
       - {id: power, direction: in, kind: energy, delegates: power_dr}
+      - {id: aux, direction: in, kind: energy, delegates: power_aux}
+  - id: M601
+    block: FINISH
+    title: Fluid-bed air and the evaporated water leaving the dryer (cyclones, exhaust fan)
+    class: Mixing
+    links: [{target: equipment, ref: DR-601}]
+    ports:
+      - {id: vap, direction: in}
+      - {id: air, direction: in, delegates: air}
+      - {id: out, direction: out, delegates: vapour}
   - id: M701
     block: WATER
     title: Wastewater collection (centrate, stripper condensate, recovery water) to the wastewater stripper
@@ -551,8 +568,8 @@ streams:
       design:
         temperature: {value: 298.15, provenance: assumed, source: "the recovered VCM tank (D-006)"}
         pressure: {value: 1000.0, provenance: assumed, source: "D-006"}
-        flow: {value: 2413.17, provenance: calculated, source: 'cheme process propagate: recycle REC401 from S16 (tear, wegstein)', fingerprint: 25c5d5d40b22ef11}
-        composition: {basis: mole_fraction, values: {VCM: 1.0, H2O: 0.0, PVC: 0.0, PVA: 0.0, INIT: 0.0, STOP: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle REC401 from S16 (tear, wegstein)', fingerprint: 25c5d5d40b22ef11}
+        flow: {value: 2413.17, provenance: calculated, source: 'cheme process propagate: recycle REC401 from S16 (tear, wegstein)', fingerprint: 6c11a8e989406473}
+        composition: {basis: mole_fraction, values: {VCM: 1.0, H2O: 0.0, PVC: 0.0, PVA: 0.0, INIT: 0.0, STOP: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle REC401 from S16 (tear, wegstein)', fingerprint: 6c11a8e989406473}
   - id: S18
     title: Water knocked out in the recovery
     from: REC401.water
@@ -620,9 +637,9 @@ streams:
         flow: {value: 21830.2, provenance: calculated, source: 'cheme process propagate: dryer DR601 from S21', fingerprint: 339d28df9c53e44a}
         composition: {basis: mole_fraction, values: {VCM: 1.6192e-09, H2O: 0.0103378, PVC: 0.989386, PVA: 0.000146352, INIT: 9.63606e-05, STOP: 3.39121e-05}, provenance: calculated, source: 'cheme process propagate: dryer DR601 from S21', fingerprint: 339d28df9c53e44a}
   - id: S24
-    title: Dryer exhaust (vapour)
+    title: Water and VCM driven off the cake (into the dryer's air)
     from: DR601.vapour
-    to: DRYEX.in
+    to: M601.vap
     template: vcm
     state:
       design:
@@ -630,6 +647,28 @@ streams:
         pressure: {value: 101.325, provenance: assumed, source: "D-009"}
         flow: {value: 6460.97, provenance: calculated, source: 'cheme process propagate: dryer DR601 from S21', fingerprint: 339d28df9c53e44a}
         composition: {basis: mole_fraction, values: {VCM: 1.56629e-07, H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: dryer DR601 from S21', fingerprint: 339d28df9c53e44a}
+  - id: S27
+    title: Ambient air to the dryer's supply fan and air heater
+    from: AIR.out
+    to: M601.air
+    template: air
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "design ambient (process/design-basis.yaml); heated to 386.8 K on LP steam (Q3) before the bed, scripts/dryer_air.py (D-009)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 311447.6, provenance: assumed, source: "scripts/dryer_air.py: the dryer's energy balance on its air (D-009): the 45 % of Q3 that does not reach the cake leaves as the exhaust's sensible heat from 298.15 K to the bed's 338.15 K (air 1.0126 kJ/(kg K), thermo 0.6.1); 14.27 t of dry air per t of resin"}
+        composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21, H2O: 0.0, VCM: 0.0}, provenance: assumed, source: "D-009: dry air as nitrogen and oxygen; the ambient humidity passes through and is not counted (ASSUMED)"}
+  - id: S28
+    title: Dryer exhaust through the cyclones and the exhaust fan to air
+    from: M601.out
+    to: DRYEX.in
+    template: air
+    state:
+      design:
+        temperature: {value: 338.15, provenance: assumed, source: "the bed's temperature, a well-mixed fluid bed (D-009); 13 % relative humidity, scripts/dryer_air.py"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-009"}
+        flow: {value: 317909.0, provenance: calculated, source: 'cheme process propagate: mixer M601 from S24 S27', fingerprint: 5e9c6c8594a52574}
+        composition: {basis: mole_fraction, values: {VCM: 5.03621e-09, H2O: 0.0321537, N2: 0.764599, O2: 0.203248}, provenance: calculated, source: 'cheme process propagate: mixer M601 from S24 S27', fingerprint: de7a56e827e4738a}
   - id: S26
     title: Process wastewater
     from: M701.out
@@ -650,4 +689,5 @@ streams:
   - {id: P1, title: "Autoclave agitators", kind: energy, from: POWER.r101, to: R101.power, state: {design: {duty: {value: 1062.0, provenance: assumed, source: "ASSUMED (D-008): 35 % of the plant's 139 kWh per t of PVC (the example S-PVC plant of the EU Polymers BREF 2007, Table 5.10, without off-site and utilities) x 21.83 t/h = 3034.4 kW; the share by usual motor sizes; its heat in the suspension is not added to Q2 (D-008)"}}}}
   - {id: P2, title: VCM recovery compressor, kind: energy, from: POWER.rec401, to: REC401.power, state: {design: {duty: {value: 303.4, provenance: assumed, source: "ASSUMED (D-008): 10 % of the 3034.4 kW (139 kWh/t, EU Polymers BREF 2007, Table 5.10), an allocation of the plant's power, not a compressor rating; rejected as heat in Q6 (D-006)"}}}}
   - {id: P3, title: Centrifuge, kind: energy, from: POWER.cf501, to: CF501.power, state: {design: {duty: {value: 455.2, provenance: assumed, source: "ASSUMED (D-008): 15 % of the 3034.4 kW (139 kWh/t, EU Polymers BREF 2007, Table 5.10)"}}}}
-  - {id: P4, title: "Dryer fans, pneumatic conveying and sieving", kind: energy, from: POWER.dr601, to: DR601.power, state: {design: {duty: {value: 1213.8, provenance: assumed, source: "ASSUMED (D-008): 40 % of the 3034.4 kW (139 kWh/t, EU Polymers BREF 2007, Table 5.10): the dryer's fans, pneumatic conveying, sieving, the slurry and water pumps"}}}}
+  - {id: P4, title: "Dryer supply and exhaust fans", kind: energy, from: POWER.dr601, to: DR601.power, state: {design: {duty: {value: 546.7, provenance: assumed, source: "scripts/dryer_air.py (D-008, D-009): the air S27 at ambient, 73.4 m3/s over 2.5 kPa (filter, air heater, distributor, bed), and the exhaust S28 at 338.15 K, 86.0 m3/s over 2.0 kPa (cyclones, ducts), each over a fan-and-motor efficiency of 0.65; pressure rises and efficiency ASSUMED; 25.0 kWh per t of resin"}}}}
+  - {id: P5, title: "Pneumatic conveying, sieving, slurry and water pumps", kind: energy, from: POWER.aux, to: DR601.aux, state: {design: {duty: {value: 667.1, provenance: assumed, source: "scripts/dryer_air.py (D-008): ASSUMED 40 % of the plant's 3034.4 kW (139 kWh/t, EU Polymers BREF 2007, Table 5.10) for the dryer's fans, conveying, sieving and pumps, less the calculated fans P4; an allocation, not a rating"}}}}

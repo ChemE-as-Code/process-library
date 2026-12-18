@@ -1,3 +1,4 @@
+# check-script: DESIGN.md D-013 (duty residuals, condensers, reactor cooler)
 """Hand check of the dmf-1 duties and a few published figures against open data (DESIGN.md D-013).
 
 For each unit with a duty in process/flowsheet.yaml (Q1 ... Q11): does the published

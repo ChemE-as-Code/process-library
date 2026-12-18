@@ -1,3 +1,4 @@
+# check-script: DESIGN.md D-013 to D-020 (distillation train)
 """Independent check of the distillation train of bioethanol-1 (DESIGN.md D-013 to D-020).
 
 Run: cheme run scripts/separation_train_check.py
