@@ -26,6 +26,10 @@
 # The yield references are that node's own ethylene and propylene per naphtha, one model value
 # each, recorded as zero-width ranges. The BREF's specific energy (26 GJ/t ethylene) is not a KPI:
 # the furnaces fire the cracker's own fuel gas, which is no exchange of the dataset.
+#
+# isobutene-tba-1:
+# No open plant figure of the tert-butanol dehydration route was found; both KPIs record
+# no_open_reference and are computed for the record (process-library#1909).
 schema: cheme-as-code/benchmarks/v1
 family: olefins
 
@@ -247,6 +251,25 @@ kpis:
       section 3.3.4) but no CO2 figure, and the Rotterdam node O1 flue gas (Tan et al. 2024) also
       carries the aromatics and C4 units' firing and is not comparable with the cracker alone.
 
+  ib-tba-per-isobutene:
+    title: tert-Butanol per kg of isobutene by dehydration of tert-butanol
+    unit: kg/kg
+    no_open_reference: >-
+      No open source read with a plant's tert-butanol use per kg of isobutene (2026-12-17):
+      US 7,235,704 B2 gives prophetic examples and US 4,423,271 A experimental ones; they are the
+      dataset's own basis and not an independent reference, and the Rotterdam dataset of Tan et al. (2024, 4TU,
+      node M6) makes isobutene together with MTBE, so its feed cannot be split. The stoichiometric
+      floor is 1.321 kg/kg (74.12 over 56.11).
+  ib-tba-specific-steam:
+    title: Steam heat (LP and MP, condensing) per t of isobutene by dehydration of tert-butanol
+    unit: GJ/t
+    no_open_reference: >-
+      No open source read with a plant's steam per tonne of isobutene from tert-butanol
+      (2026-12-17): the patents above give no plant energy figures, and the Rotterdam node M6
+      (Tan et al. 2024) reports one steam balance for MTBE and isobutene together, with a
+      low-pressure steam export, which cannot be split to the isobutene route
+      (processes/isobutene-tba-1/DESIGN.md D-008, D-012).
+
 datasets:
   - process: mto-olefins-1
     dataset: ethylene-and-propylene-from-methanol-mto-1800-kt-a-methanol
@@ -311,3 +334,9 @@ datasets:
         reference: tan-2024-rotterdam-o1-propylene
         out_of_range_reason: "0.170, 2.5 % above the Rotterdam model's 0.166: the BREF LVOC light-naphtha slate the dataset cracks (applied to the full-range feed, ASSUMED) gives 0.165 kg/kg once through, within 1 % of the Rotterdam value; the MAPD hydrogenation (ASSUMED 90 % to propylene) and the ethane coil add the rest (ethylene-naphtha-1 DESIGN.md D-005, D-011)."
       sc-naphtha-direct-co2: {expression: emission:CO2 / product:ETHYLENE, per: product:ETHYLENE}
+  - process: isobutene-tba-1
+    dataset: high-purity-isobutene-by-dehydration-of-tert-butanol-over-acidic-resin-100-kt-a
+    conditions: {technology: "liquid-phase dehydration of dry tert-butanol over an acidic ion-exchange resin, distillative water and tert-butanol recycle, no heat integration", basis: "concept flowsheet, 100 kt/a, conversion of one patent example, ASSUMED column refluxes"}
+    kpis:
+      ib-tba-per-isobutene: {expression: feed:TBAF / product:IBP}
+      ib-tba-specific-steam: {expression: ( feed:LPS + feed:MPS ) / product:IBP, per: product:IBP}

@@ -217,7 +217,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 106 | `di-tert-butyl-dicarbonate` | Di-tert-butyl dicarbonate | oxygenates | n/a, to be sourced | n/a | - | - | 2 | di-tert-butyl-dicarbonate-1 (T2) |
 | 107 | `hydrogen-iodide` | Hydrogen iodide | inorganic-chemicals | n/a, to be sourced | n/a | - | - | 2 | hydrogen-iodide-1 (T2) |
 | 108 | `benzyl-alcohol` | Benzyl alcohol (benzyl chloride hydrolysis) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | benzyl-alcohol-1 (T2) |
-| 109 | `tert-butanol` | tert-Butanol | oxygenates | n/a, to be sourced | n/a | isobutene-hydration, po-tba | potassium-tert-butoxide | 2 | tert-butanol-1 (T2) |
+| 109 | `tert-butanol` | tert-Butanol | oxygenates | n/a, to be sourced | n/a | isobutene-hydration, po-tba | potassium-tert-butoxide, isobutene-tba | 2 | tert-butanol-1 (T2) |
 | 110 | `phthalimide` | Phthalimide | nitrogen-organics | n/a, to be sourced | n/a | tube-reactor, countercurrent-column, urea | - | 2 | phthalimide-1 (T2) |
 | 111 | `potassium-tert-butoxide` | Potassium tert-butoxide | oxygenates | n/a, to be sourced | n/a | - | - | 2 | potassium-tert-butoxide-1 (T2) |
 | 112 | `lng-export-terminal` | LNG export terminal (storage, ship loading, boil-off gas) | fuels | n/a, to be sourced | n/a | - | - | 2 | lng-terminal-1 (T2) |
@@ -314,6 +314,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 203 | `chlorinated-residue-incineration` | Incineration of chlorinated EDC/VCM residues with HCl recovery | waste-treatment | n/a, to be sourced | low | - | - | 2 | chlorinated-residue-incineration-1 (T2) |
 | 204 | `dimethyl-ether` | Dimethyl ether by dehydration of methanol | oxygenates | n/a, to be sourced | n/a | - | - | 2 | dimethyl-ether-1 (T2) |
 | 205 | `acetone` | Acetone by dehydrogenation of isopropanol (hydrogen co-product) | oxygenates | n/a, to be sourced | low | VOC emissions | - | 2 | acetone-ipa-1 (T2) |
+| 206 | `isobutene-tba` | Isobutene, high purity (tert-butanol dehydration) | olefins | n/a, to be sourced | n/a | - | - | 2 | isobutene-tba-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
