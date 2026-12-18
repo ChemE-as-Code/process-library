@@ -309,6 +309,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 198 | `hydrated-lime` | Hydrated lime (dry calcium hydroxide) | cement-lime | n/a, to be sourced | low | - | - | 2 | hydrated-lime-1 (T2) |
 | 199 | `oxalic-acid` | Oxalic acid dihydrate (nitric acid / oxygen oxidation of ethylene glycol) | oxygenates | n/a, to be sourced | medium | N2O, NOx | oxalyl-chloride, tromethamine | 2 | oxalic-acid-1 (T2) |
 | 200 | `propylene-glycol-methyl-ether` | Propylene glycol methyl ether (PGME) from methanol and propylene oxide | oxygenates | n/a, to be sourced | n/a | VOC emissions | - | 2 | propylene-glycol-methyl-ether-1 (T2) |
+| 201 | `isobutane` | Isobutane by n-butane isomerisation | refining | n/a, to be sourced | n/a | - | - | 2 | butane-isomerisation-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
