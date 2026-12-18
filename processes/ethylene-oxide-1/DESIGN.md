@@ -564,9 +564,8 @@ recorded but no longer sizes anything).
    fixes the water force field and does not revise the EO Henry constants); a 1957 Shell isobaric
    point at 390.85 K, x(EO) 0.020 and 4.43 bar, almost the stripper's conditions, which closes
    the pressure balance at gamma of about 6.7 (taken from the review of this entry; the original
-   was not read here); and Gestrich and Kraus, *Ber. Bunsenges. Phys. Chem.* **78** (1974) 1334,
-   as cited in Ullmann's article on ethylene oxide, doi:10.1002/14356007.a10_117 (6.8 at 313 K,
-   7.5 at 333 K). Published parameter sets exist and are to be obtained, not copied:
+   was not read here). (A value earlier quoted here through a licensed encyclopedia was removed
+   2026-12-18: the library takes no numbers from such works.) Published parameter sets exist and are to be obtained, not copied:
    DECHEMA Chemistry Data Series Vol. I Part 1 (Gmehling and Onken, 1977), pp. 95-100, holds NRTL
    and UNIQUAC parameters for EO + water, and Gillespie, Cunningham and Wilson, *AIChE Symposium
    Series* **81** (1985) no. 244, 26-40, is the measured P-x and gamma-infinity source (neither
