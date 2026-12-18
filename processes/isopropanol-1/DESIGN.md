@@ -184,9 +184,9 @@ converted propylene (feed:PRC) is linked to the `product:propylene` of propylene
 passing propylene (PRU) and the propane (PRA) are free: they leave in the residual gas, which goes to the fuel system
 and is cut off at energy recovery without credit (ADR 0054). Demineralised water links the
 shared water entry; steam (LP, MP) the shared steam-heat entry; electricity and cooling water
-the shared proxies; cyclohexane the generic organic estimate (6.34 g/kg since D-012, L-6) until
-cyclohexane-1 (#1739) supplies it; the residual gas and the light ends with the entrainer purge
-the energy-recovery entry. The resin's replacement is cut off at
+the shared proxies; cyclohexane the library producer cyclohexane-1 (product:CYHP, kg for kg,
+6.34 g/kg since D-012; linked 2026-12-18, see L-6); the residual gas and the light ends with the
+entrainer purge the energy-recovery entry. The resin's replacement is cut off at
 58 t/a (0.58 g per kg of product, 0.007 % of the input mass). Fugitive losses, storage breathing and
 column vents are excluded as zero without an amount (an emission_exclusion). No values from
 ecoinvent, GaBi or Carbon Minds are used; the factors are the library's open ones.
@@ -311,9 +311,12 @@ It would replace the bound and is the open item of L-1.
   designed, an atmospheric azeotropic column is used.
 - L-5 Polymer-grade propylene (propylene-pdh-1) stands in for the propylene of a refinery or
   steam-cracker C3 cut; the cut's real supply chain is not modelled.
-- L-6 Cyclohexane is mapped to the generic organic estimate until cyclohexane-1 (#1739) supplies
-  it; its make-up (6.34 g/kg) rests on an ASSUMED C6 rate, an ASSUMED worst-case routing of the C6
-  to the loop and an ASSUMED limit of C6 hydrocarbons in the loop (D-012).
+- L-6 Link closed 2026-12-18: the cyclohexane make-up was mapped to the generic organic estimate
+  while no cyclohexane producer was in the library; since cyclohexane-1 (benzene hydrogenation,
+  99.86 wt%, #1739) joined, feed:CYH links to its product:CYHP kg for kg (lca/mappings.yaml).
+  The make-up itself (6.34 g/kg) still rests on an ASSUMED C6 rate, an ASSUMED worst-case routing
+  of the C6 to the loop and an ASSUMED limit of C6 hydrocarbons in the loop (D-012). The
+  producer's 0.12 wt% methylcyclohexane (about 8 mg/kg of isopropanol) is neglected.
 - L-7 DWSIM covers only the cold feed of the reactors (D-011): the material balance is core's, the
   energy balance is the balance script's (thermo packages), with no rigorous simulation behind the
   reactor, the separator or the splits.
