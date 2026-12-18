@@ -1,3 +1,4 @@
+# check-script: DESIGN.md D-004 (R-101 equilibrium and adiabatic outlet)
 """Equilibrium check of the dehydration reactor R-101 (DESIGN.md D-004).
 
 Reads the ideal-gas data of process/materials.yaml (chemicals 1.5.2 values) and the simulated
