@@ -77,9 +77,9 @@ exchanges:
   unit: kg
   link:
     source: stream S1 (scripts/eg_balance.py, D-006)
-    missing: 'no background linked yet. Connect: ethylene, polymer grade, from steam cracking of naphtha
-      or ethane (market for ethylene), per kg; no olefins process in the library yet (chemicals registry
-      has no ethylene entry)'
+    missing: 'linked to processes/ethylene-1 (lca/mappings.yaml): polymer-grade ethylene by ethane steam
+      cracking, kg for kg (D-014); a naphtha cracker or a market for ethylene, per kg, would be the alternative
+      background'
   streams:
   - S1
   source: stream S1 (scripts/eg_balance.py, D-006)
@@ -102,8 +102,8 @@ exchanges:
   unit: kg
   link:
     source: stream S2 (D-003, D-006)
-    missing: 'no background linked yet. Connect: the library''s asu-1 dataset (product GOXP, gaseous oxygen
-      99.5 mol% at 30 barg, by pipeline), or a market for oxygen, gaseous, per kg'
+    missing: 'linked to processes/asu-1 (lca/mappings.yaml): product GOXP, gaseous oxygen 99.5 mol% at
+      30 barg by pipeline, kg for kg (D-014)'
   streams:
   - S2
   source: stream S2 (D-003, D-006)
@@ -126,8 +126,9 @@ exchanges:
   unit: kg
   link:
     source: 'stream S3: methane lost with the purge and the CO2 vent (D-006)'
-    missing: 'no background linked yet. Connect: natural gas, high pressure, at the site (market for natural
-      gas), per kg, as the methane ballast make-up (counted as pure CH4, D-004)'
+    missing: 'linked in the Atlas LCI to the shared natural-gas entry by mass (lca/mappings.yaml); connect
+      to: natural gas, high pressure, at the site (market for natural gas), per kg, as the methane ballast
+      make-up (counted as pure CH4, D-004)'
   streams:
   - S3
   source: 'stream S3: methane lost with the purge and the CO2 vent (D-006)'
@@ -148,8 +149,8 @@ exchanges:
   unit: kg
   link:
     source: 'stream S22: hydration water and the bleed less the combustion water (D-006)'
-    missing: 'no background linked yet. Connect: water, deionised/demineralised, from the site''s water
-      treatment, per kg'
+    missing: 'linked in the Atlas LCI by the shared mapping (market for demineralised water); connect
+      to: water, deionised/demineralised, from the site''s water treatment, per kg'
   streams:
   - S22
   source: 'stream S22: hydration water and the bleed less the combustion water (D-006)'
@@ -171,10 +172,15 @@ exchanges:
   link:
     source: 'Q4-Q8 and Q23: MP steam import to the first evaporator effect (top-up), the glycol reactor
       feed heater and the drying and glycol column reboilers, net of the 66.3 MW steam raised in R-101
-      (reaction heat less the gas heating across the reactor) and used in the plant (D-008)'
-    missing: 'no background linked yet. Connect: heat from MP steam 2800 kPa(a) of the site''s boiler
-      or CHP plant (natural gas fired, condensate returned), per kWh of heat delivered; the library''s
-      utility-steam-ng-boiler is a candidate once its grade matches'
+      (reaction heat less the gas heating across the reactor) and used in the plant (D-008); column reboilers
+      from DWSIM (NRTL) at the ASSUMED refluxes (D-013). C-601 (26.7 MW) runs at the ASSUMED reflux 1.2,
+      4 to 6 times its minimum by measured MEG/DEG VLE, so that term is likely high by up to about 10
+      MW; E-401 (15.2 MW, hand balance) is open upward by up to 6.7 MW (21.9 MW in a first, unverified
+      DWSIM run); the net direction of the 57.5 MW is not settled (D-014)'
+    missing: 'linked in the Atlas LCI as heat from steam (lca/mappings.yaml, shared steam-heat); connect
+      to: heat from MP steam 2800 kPa(a) of the site''s boiler or CHP plant (natural gas fired, condensate
+      returned), per kWh of heat delivered; the library''s utility-steam-ng-boiler is a candidate once
+      its grade matches'
   streams:
   - Q4
   - Q5
@@ -184,7 +190,11 @@ exchanges:
   - Q23
   source: 'Q4-Q8 and Q23: MP steam import to the first evaporator effect (top-up), the glycol reactor
     feed heater and the drying and glycol column reboilers, net of the 66.3 MW steam raised in R-101 (reaction
-    heat less the gas heating across the reactor) and used in the plant (D-008)'
+    heat less the gas heating across the reactor) and used in the plant (D-008); column reboilers from
+    DWSIM (NRTL) at the ASSUMED refluxes (D-013). C-601 (26.7 MW) runs at the ASSUMED reflux 1.2, 4 to
+    6 times its minimum by measured MEG/DEG VLE, so that term is likely high by up to about 10 MW; E-401
+    (15.2 MW, hand balance) is open upward by up to 6.7 MW (21.9 MW in a first, unverified DWSIM run);
+    the net direction of the 57.5 MW is not settled (D-014)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -202,8 +212,9 @@ exchanges:
   unit: kWh
   link:
     source: Q9 (K-101) + Q10 (P-202) + Q11 (P-401) + Q12 (auxiliaries, ASSUMED 20 kWh/t), D-008
-    missing: 'no background linked yet. Connect: grid electricity, medium voltage, of the site''s country
-      (site not chosen, D-002), per kWh'
+    missing: 'linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage);
+      connect to: grid electricity, medium voltage, of the site''s country (site not chosen, D-002), per
+      kWh'
   streams:
   - Q9
   - Q10
@@ -319,8 +330,9 @@ exchanges:
   unit: kg
   link:
     source: stream S37 (D-006)
-    missing: 'no background linked yet. Connect: treatment of spent solvent/organic liquid residue, hazardous
-      waste incineration, per kg; composition in stream S37 (TEG and heavier glycols)'
+    missing: 'linked in the Atlas LCI to hazardous-waste incineration (lca/mappings.yaml, incineration-c45);
+      connect to: treatment of spent solvent/organic liquid residue, hazardous waste incineration, per
+      kg; composition in stream S37 (TEG and heavier glycols)'
   streams:
   - S37
   source: stream S37 (D-006)
@@ -347,10 +359,11 @@ exchanges:
   unit: kg
   link:
     source: 'stream S16: 0.15 % of the recycle gas (D-004)'
-    missing: 'no background linked yet. Connect: combustion of a hydrocarbon purge gas in an industrial
-      boiler (CO2 from its 35 wt% C2H4, 38 wt% CH4, 1.2 wt% C2H6 and 3.6 wt% CO2 as fossil emissions,
-      about 2.2 kg CO2 per kg purge by carbon balance (0.60 kg C/kg)), per kg; the heat it displaces is
-      a credit only under a crediting system model'
+    missing: 'cut off in the Atlas LCI at the point of energy recovery (lca/mappings.yaml, energy-recovery,
+      no credit); connect to: combustion of a hydrocarbon purge gas in an industrial boiler (CO2 from
+      its 35 wt% C2H4, 38 wt% CH4, 1.2 wt% C2H6 and 3.6 wt% CO2 as fossil emissions, about 2.2 kg CO2
+      per kg purge by carbon balance (0.60 kg C/kg)), per kg; the heat it displaces is a credit only under
+      a crediting system model'
   streams:
   - S16
   source: 'stream S16: 0.15 % of the recycle gas (D-004)'
@@ -411,8 +424,9 @@ exchanges:
   unit: kg
   link:
     source: 'stream S31: 0.5 % bleed of the recycle water (D-005)'
-    missing: 'no background linked yet. Connect: treatment of waste water from organic chemical production,
-      average, per kg (or per m3) of effluent with 0.1 wt% MEG (COD about 1.3 g/kg)'
+    missing: 'linked in the Atlas LCI by the shared mapping (waste water to treatment per kg, a unit proxy);
+      connect to: treatment of waste water from organic chemical production, average, per kg (or per m3)
+      of effluent with 0.1 wt% MEG (COD about 1.3 g/kg)'
   streams:
   - S31
   source: 'stream S31: 0.5 % bleed of the recycle water (D-005)'
@@ -438,9 +452,10 @@ exchanges:
   unit: kWh
   link:
     source: Q13-Q22 (D-008)
-    missing: 'no background linked yet. Connect: cooling water from a circulating evaporative cooling
-      tower (pumping, fans, make-up water and treatment chemicals), per kWh of heat rejected; the library''s
-      utility-cooling-tower is a candidate'
+    missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
+      screening proxy); connect to: cooling water from a circulating evaporative cooling tower (pumping,
+      fans, make-up water and treatment chemicals), per kWh of heat rejected; the library''s utility-cooling-tower
+      is a candidate'
   streams:
   - Q13
   - Q14
@@ -583,8 +598,9 @@ exchanges:
   link:
     source: DESIGN.md D-010; ASSUMED 0.2 kg/t EO inside BREF LVOC 2017 7.3.6.3 (0.12-0.8 kg/t EO spent
       catalyst)
-    missing: 'no background linked yet; silver content and support not sourced. Connect: silver catalyst
-      manufacture (silver and alpha-alumina support), per kg; the silver is reclaimed from the spent catalyst'
+    missing: 'linked in the Atlas LCI to a screening proxy (lca/mappings.yaml, silver-alumina-eo-catalyst);
+      silver content and support not sourced; connect to: silver catalyst manufacture (silver and alpha-alumina
+      support), per kg; the silver is reclaimed from the spent catalyst'
   source: DESIGN.md D-010; ASSUMED 0.2 kg/t EO inside BREF LVOC 2017 7.3.6.3 (0.12-0.8 kg/t EO spent catalyst)
   pedigree:
     scores: [4, 4, 1, 3, 3]
@@ -629,8 +645,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:071076ab002237dae3dcdcb20525d3db1bff602cd2b4ee7af8937e540e05769d
-    lca/lca.yaml: sha256:cc5cd3f296e21f25ff1f50709e3b32233c3423d90a207e61a674f4ac2a95ed17
-    process.yaml: sha256:4cdc02f8977acd7b1b858533071489a7ff882b66113be720434e7a2584cf3961
+    lca/lca.yaml: sha256:ad4719ba2d8c01d68a05bb1adcdcd5a4803dae6b562589f350166b8c68dc8dc7
+    process.yaml: sha256:827025dcdac0fc0363b7864dcb81c265ecd50d4796efb26e234dac87140ba743
     process/flowsheet.yaml: sha256:e510c22e20bc1cf5e0c8ef03312f2c735e0339ce0ce7ca697c6b69087f936f49
     process/materials.yaml: sha256:ca5b5c4de6e125e2e4bdd8dc733d1b8d0e609421c8390f40abbdb76303551b42
     process/simulation.yaml: sha256:efe7f183131c481c8458fadf615ff1c20499e0d72ea0a4e1e08eeead8446b763
