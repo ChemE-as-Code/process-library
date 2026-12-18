@@ -1,0 +1,47 @@
+# Markets of acetone. Schema: schemas/markets.schema.json; rules: docs/markets.md.
+#
+# STATE: the GLO market is exported. Its two Atlas producers are acetone-1 (cumene peroxidation
+# with phenol as co-product) and acetone-ipa-1 (dehydrogenation of isopropanol with a hydrogen
+# co-product), added in the same change as this file.
+#
+# Both shares are ASSUMPTIONS, not a statistic: no open source read splits world acetone
+# production between the cumene route and isopropanol dehydrogenation (or the minor routes:
+# propylene oxidation, fermentation, by-product acetone). The cumene route is generally described
+# as the dominant one; the split below only expresses that, it is not a number from a source.
+# Replace it by sourced route shares, with gaps for the minor routes, as soon as such a source is
+# read. The library's acetone consumers link acetone-1 directly and are not changed by this file.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: acetone
+    region: GLO
+    layer: production-mix
+    title: Acetone, production mix (world)
+    consumption:
+      equals_production: true
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so consumption is taken equal to production.
+    suppliers:
+      - process: acetone-1
+        technology: cumene-peroxidation
+        share:
+          value: 0.95
+          status: assumed
+          source: >-
+            ASSUMED: the cumene route, which makes acetone together with phenol, is taken as the
+            main supply; no open source read gives its share of world acetone production. The
+            minor routes (propylene oxidation, fermentation, by-product acetone) have no Atlas
+            process and are not represented, so this share also stands for them.
+      - process: acetone-ipa-1
+        technology: isopropanol-dehydrogenation
+        share:
+          value: 0.05
+          status: assumed
+          source: >-
+            ASSUMED: isopropanol dehydrogenation as a small on-purpose route beside the cumene
+            route (Tohaneanu et al. 2014, doi:10.3303/CET1439079, describe the cumene process as
+            the worldwide route and dehydrogenation as the alternative without a share); the
+            value 0.05 is a placeholder for a statistic, not a number from a source.
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."

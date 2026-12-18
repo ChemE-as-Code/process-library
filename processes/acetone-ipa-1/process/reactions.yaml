@@ -1,0 +1,47 @@
+# Reactions of acetone-ipa-1 (DESIGN.md D-004). Schema: `cheme schema process-reactions`.
+# Model basis: conversion specifications, not kinetics. Isopropanol vapour is dehydrogenated
+# over a copper- or zinc-based catalyst in heated tubes (US 4 472 593, Shell 1984, SRC-2: Cu-Zn-Cr
+# on alpha-alumina and a brass catalyst, 200 to 500 degC; US 2 586 694, Standard Oil
+# Development 1952, SRC-3: zinc oxide, 1 to 2 atm). R101 converts 90 % of the isopropanol fed
+# per pass, the single-pass conversion Tohaneanu et al. (2014, SRC-4) name as usual for the
+# process (their own reactor model reaches 80 %); the equilibrium at the reactor's outlet
+# (623 K, 235 kPa(a)) allows about 96 % (scripts/balance.py prints it from the formation data of
+# process/materials.yaml), so 90 % is below it. Of the isopropanol converted 99.4 % gives acetone
+# (the selectivity SRC-2 reports for its brass catalyst at 400 degC) and the other 0.6 % is lumped
+# as propylene and water (SRC-2 names propylene as the by-product of acidic supports; mesityl
+# oxide and other condensation products, SRC-3, are not modelled: DESIGN.md D-004).
+# Both reactions are keyed on isopropanol, so that their conversions are the fractions of the
+# isopropanol fed that end in each product: 0.90 x 0.994 = 0.8946 and 0.90 x 0.006 = 0.0054.
+# Heats of reaction on the ideal-gas basis at 298.15 K from the formation enthalpies of
+# process/materials.yaml (ATcT via chemicals 1.5.2), kJ/kmol of extent, positive = endothermic;
+# core's conversion duty of R101 uses the same data (flowsheet.yaml `enthalpy_reference`).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: DH
+    title: Dehydrogenation of isopropanol to acetone and hydrogen
+    equation: C3H8O <=> C3H6O + H2
+    stoichiometry: {IPA: -1, ACE: 1, H2: 1}
+    reversible: true
+    phase: vapor
+    catalyst: "copper or zinc based (Cu-Zn-Cr on alpha-alumina, brass, zinc oxide), fixed bed in heated tubes (SRC-2, SRC-3)"
+    conversion: {key: IPA, value: 0.8946, provenance: assumed, source: "D-004: 90 % of the isopropanol fed per pass (Tohaneanu et al. 2014, CET 39, 469: the usual single-pass conversion) times 99.4 % selectivity to acetone (US 4 472 593, brass catalyst at 400 degC)"}
+    heat_of_reaction: {value: 56730, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml (ATcT via chemicals 1.5.2): -216.07 + 0 + 272.80 kJ/mol; Tohaneanu et al. (2014) give 56 MJ/kmol"}
+    sources: ["US 4 472 593 A (Shell Oil, 1984) Conversion of isopropanol to acetone", "Tohaneanu M.C. et al. (2014) Chemical Engineering Transactions 39, 469-474, doi:10.3303/CET1439079"]
+  - id: DHY
+    title: Dehydration of isopropanol to propylene and water (side reaction, lumped by-products)
+    equation: C3H8O -> C3H6 + H2O
+    stoichiometry: {IPA: -1, C3H6: 1, H2O: 1}
+    reversible: false
+    phase: vapor
+    catalyst: "acidic sites of the support (SRC-2)"
+    conversion: {key: IPA, value: 0.0054, provenance: assumed, source: "D-004: the 0.6 % of the isopropanol converted that US 4 472 593 does not find as acetone with its brass catalyst, lumped as propylene and water, times 90 % conversion"}
+    heat_of_reaction: {value: 51348, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: 20.37 - 241.822 + 272.80 kJ/mol"}
+    sources: ["US 4 472 593 A (Shell Oil, 1984): propylene named as by-product over acidic alumina"]
+  # Heater firebox H101 (D-007): complete combustion of the natural gas.
+  - id: COMB_CH4
+    title: Combustion of the natural gas (as methane) in the heater H-101
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1, O2: -2, CO2: 1, H2O: 2}
+    phase: vapor
+    conversion: {key: CH4, value: 1.0, provenance: assumed, source: "D-007: complete combustion"}
