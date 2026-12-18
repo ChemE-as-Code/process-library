@@ -22,7 +22,7 @@ units:
   duty: kW
   enthalpy: kJ/kmol
 cases:
-- {id: design, description: "Design case: 3750 kg/h of NMP (30 kt/a in 8000 h, ASSUMED), MMA:GBL 1.2 mol/mol at the reactor inlet, 51 bar(a), selectivity 96.3 % on GBL (D-002, D-005, D-006)", default: true}
+- {id: design, description: "Design case: 3750 kg/h of NMP (30 kt/a in 8000 h, ASSUMED), MMA:GBL 1.2 mol/mol at the reactor inlet, 51 bar(a), selectivity 96.3 % on GBL (D-002, D-004 to D-006)", default: true}
 tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
 
 feeds:
@@ -227,10 +227,10 @@ streams:
   template: gbl
   state:
     design:
-      pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: GBL for 3750 kg/h of product at the selectivity and conversion of D-005, taken pure (D-003)"}
-      temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: GBL for 3750 kg/h of product at the selectivity and conversion of D-005, taken pure (D-003)"}
-      flow: {value: 3450.639, basis: mass, provenance: assumed, source: "scripts/balance.py: GBL for 3750 kg/h of product at the selectivity and conversion of D-005, taken pure (D-003)"}
-      composition: {basis: mass_fraction, values: {GBL: 1.0}, provenance: assumed, source: "scripts/balance.py: GBL for 3750 kg/h of product at the selectivity and conversion of D-005, taken pure (D-003)"}
+      pressure: {value: 101.325, provenance: assumed, source: "scripts/balance.py: GBL for 3750 kg/h of product at the selectivity of D-004 and the conversion of D-005, taken pure (D-003)"}
+      temperature: {value: 298.15, provenance: assumed, source: "scripts/balance.py: GBL for 3750 kg/h of product at the selectivity of D-004 and the conversion of D-005, taken pure (D-003)"}
+      flow: {value: 3450.639, basis: mass, provenance: assumed, source: "scripts/balance.py: GBL for 3750 kg/h of product at the selectivity of D-004 and the conversion of D-005, taken pure (D-003)"}
+      composition: {basis: mass_fraction, values: {GBL: 1.0}, provenance: assumed, source: "scripts/balance.py: GBL for 3750 kg/h of product at the selectivity of D-004 and the conversion of D-005, taken pure (D-003)"}
 - id: S5
   title: GBL to stage I (pumped)
   from: P101.out
@@ -315,10 +315,10 @@ streams:
   template: reaction
   state:
     design:
-      pressure: {value: 4950.0, provenance: assumed, source: "scripts/balance.py: 80 % of the NMH cyclised (ASSUMED, D-005), adiabatic temperature from the cyclisation heat (D-006)"}
-      temperature: {value: 600.28, provenance: assumed, source: "scripts/balance.py: 80 % of the NMH cyclised (ASSUMED, D-005), adiabatic temperature from the cyclisation heat (D-006)"}
-      flow: {value: 4945.711, basis: mass, provenance: assumed, source: "scripts/balance.py: 80 % of the NMH cyclised (ASSUMED, D-005), adiabatic temperature from the cyclisation heat (D-006)"}
-      composition: {basis: mass_fraction, values: {GBL: 0.000152, MMA: 0.050396, NMH: 0.18984, H2O: 0.117025, NMP: 0.642587}, provenance: assumed, source: "scripts/balance.py: 80 % of the NMH cyclised (ASSUMED, D-005), adiabatic temperature from the cyclisation heat (D-006)"}
+      pressure: {value: 4950.0, provenance: assumed, source: "scripts/balance.py: 55 % of the NMH cyclised (ASSUMED, D-005), adiabatic temperature from the cyclisation heat (D-006); subcritical bubble pressure 3.2 MPa, below the stage pressure (phase check, D-006)"}
+      temperature: {value: 579.07, provenance: assumed, source: "scripts/balance.py: 55 % of the NMH cyclised (ASSUMED, D-005), adiabatic temperature from the cyclisation heat (D-006); subcritical bubble pressure 3.2 MPa, below the stage pressure (phase check, D-006)"}
+      flow: {value: 4945.711, basis: mass, provenance: assumed, source: "scripts/balance.py: 55 % of the NMH cyclised (ASSUMED, D-005), adiabatic temperature from the cyclisation heat (D-006); subcritical bubble pressure 3.2 MPa, below the stage pressure (phase check, D-006)"}
+      composition: {basis: mass_fraction, values: {GBL: 0.000152, MMA: 0.050396, NMH: 0.427141, H2O: 0.080533, NMP: 0.441779}, provenance: assumed, source: "scripts/balance.py: 55 % of the NMH cyclised (ASSUMED, D-005), adiabatic temperature from the cyclisation heat (D-006); subcritical bubble pressure 3.2 MPa, below the stage pressure (phase check, D-006)"}
 - id: S10
   title: Stage III feed (cooled in E-101)
   from: E101.hot_out
@@ -326,10 +326,10 @@ streams:
   template: reaction
   state:
     design:
-      pressure: {value: 4900.0, provenance: assumed, source: "scripts/balance.py: the stage II effluent after giving E-101's duty (D-006)"}
-      temperature: {value: 551.23, provenance: assumed, source: "scripts/balance.py: the stage II effluent after giving E-101's duty (D-006)"}
-      flow: {value: 4945.711, basis: mass, provenance: assumed, source: "scripts/balance.py: the stage II effluent after giving E-101's duty (D-006)"}
-      composition: {basis: mass_fraction, values: {GBL: 0.000152, MMA: 0.050396, NMH: 0.18984, H2O: 0.117025, NMP: 0.642587}, provenance: assumed, source: "scripts/balance.py: the stage II effluent after giving E-101's duty (D-006)"}
+      pressure: {value: 4900.0, provenance: assumed, source: "scripts/balance.py: the stage II effluent after giving E-101's duty, inside the patent's 250 to 310 C stage III inlet range (D-006)"}
+      temperature: {value: 526.46, provenance: assumed, source: "scripts/balance.py: the stage II effluent after giving E-101's duty, inside the patent's 250 to 310 C stage III inlet range (D-006)"}
+      flow: {value: 4945.711, basis: mass, provenance: assumed, source: "scripts/balance.py: the stage II effluent after giving E-101's duty, inside the patent's 250 to 310 C stage III inlet range (D-006)"}
+      composition: {basis: mass_fraction, values: {GBL: 0.000152, MMA: 0.050396, NMH: 0.427141, H2O: 0.080533, NMP: 0.441779}, provenance: assumed, source: "scripts/balance.py: the stage II effluent after giving E-101's duty, inside the patent's 250 to 310 C stage III inlet range (D-006)"}
 - id: S11
   title: Stage III effluent
   from: R103.out
@@ -337,10 +337,10 @@ streams:
   template: reaction
   state:
     design:
-      pressure: {value: 4850.0, provenance: assumed, source: "scripts/balance.py: selectivity 0.96256 on the GBL converted (D-005), adiabatic (D-006)"}
-      temperature: {value: 566.07, provenance: assumed, source: "scripts/balance.py: selectivity 0.96256 on the GBL converted (D-005), adiabatic (D-006)"}
-      flow: {value: 4945.711, basis: mass, provenance: assumed, source: "scripts/balance.py: selectivity 0.96256 on the GBL converted (D-005), adiabatic (D-006)"}
-      composition: {basis: mass_fraction, values: {GBL: 0.000152, MMA: 0.050396, NMH: 0.035543, NMP: 0.773157, H2O: 0.140753}, provenance: assumed, source: "scripts/balance.py: selectivity 0.96256 on the GBL converted (D-005), adiabatic (D-006)"}
+      pressure: {value: 4850.0, provenance: assumed, source: "scripts/balance.py: selectivity 0.96256 on the GBL converted (D-004, ASSUMED reading), adiabatic (D-006)"}
+      temperature: {value: 566.07, provenance: assumed, source: "scripts/balance.py: selectivity 0.96256 on the GBL converted (D-004, ASSUMED reading), adiabatic (D-006)"}
+      flow: {value: 4945.711, basis: mass, provenance: assumed, source: "scripts/balance.py: selectivity 0.96256 on the GBL converted (D-004, ASSUMED reading), adiabatic (D-006)"}
+      composition: {basis: mass_fraction, values: {GBL: 0.000152, MMA: 0.050396, NMH: 0.035543, NMP: 0.773157, H2O: 0.140753}, provenance: assumed, source: "scripts/balance.py: selectivity 0.96256 on the GBL converted (D-004, ASSUMED reading), adiabatic (D-006)"}
 - id: S12
   title: Let-down reactor effluent (two-phase) to C-201
   from: V201.out
@@ -433,7 +433,7 @@ streams:
   to: C202.reb
   state:
     design:
-      duty: {value: 532.836, provenance: assumed, source: "scripts/balance.py: energy balance of C-202 at reflux 0.5 (ASSUMED floor; Underwood asks for none, D-008)"}
+      duty: {value: 532.836, provenance: assumed, source: "scripts/balance.py: energy balance of C-202 at reflux 0.5 (ASSUMED floor, about 4 times the ideal Underwood minimum of 0.12, D-008)"}
 - id: Q3
   title: C-202 condenser to cooling water
   kind: energy

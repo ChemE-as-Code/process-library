@@ -214,6 +214,13 @@ other exchange stays a reported gap. The library's `scripts/build_lci.py --stric
 whole library passes (exit 0), with acetylene-1's 10 mapping gaps (natural gas, support gas, oxygen, NMP, sludge and residue
 treatment; C2H2, C4H2, C6H6 and NMP to air without a biosphere identity) exported unlinked (unpublished
 process).
+Note 2026-12-17: feed:NMP links the shared background entry of `n-methyl-2-pyrrolidone`
+(lci/mappings.yaml), so the NMP make-up is no longer among the mapping gaps counted above. It is
+pinned there with `atlas: false` in lca/mappings.yaml: the Atlas producer n-methyl-2-pyrrolidone-1
+takes its GBL from the estimate proxy `gamma-butyrolactone`, which rests on 1-4-butanediol-1,
+whose Reppe route takes this process's acetylene; an Atlas link would close that loop, which the
+strict LCI build refuses (ADR 0039). A GBL producer that does not go through acetylene would lift
+the pin (n-methyl-2-pyrrolidone-1, DESIGN.md I-04).
 Note 2026-11-01: the owner has since marked all 50 processes public, so this one is no longer internal.
 The allocation records a `deviation`: no sourced prices yet for the library's
 price-ratio step.

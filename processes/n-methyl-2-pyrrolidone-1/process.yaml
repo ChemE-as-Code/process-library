@@ -14,9 +14,11 @@ description: |
   to about 51 bar(a) and react without catalyst and without added water in three adiabatic
   stages (US 6,248,902 B1): within minutes to the hydroxyamide (N-methyl-4-hydroxybutyramide,
   stage I, outlet 190 C), then in two stages of hours each, ring closure to NMP and water. An
-  interstage exchanger heats the stage I effluent to 250 C with the stage II effluent. Almost
-  all of the GBL is converted; 96.3 % of it goes to NMP, the rest to lights and heavies lumped in
-  this model as the hydroxyamide (the selectivity of the patent's effluent analysis). The
+  interstage exchanger heats the stage I effluent to 250 C with the stage II effluent (the patent
+  heats with hot oil instead). Almost all of the GBL is converted; 96.3 % of it goes to NMP, the
+  rest to lights and heavies lumped in this model as the hydroxyamide (the patent's effluent
+  analysis read with one GBL per by-product molecule, ASSUMED: it names neither the by-products
+  nor a selectivity). The
   effluent is let down to 6.2 bar(a): C-201 strips the excess MMA overhead for recycle (no
   reboiler: the hot feed brings the heat), C-202 takes the reaction water off under 30 kPa(a)
   to treatment, and C-203 distils NMP overhead under 5 kPa(a) from the heavy residue, which goes
@@ -28,13 +30,17 @@ description: |
   from scripts/balance.py on an ideal-solution model with thermo's pure-component data: none of
   the six binary pairs of GBL, MMA, NMP and water has open interaction parameters, and the
   hydroxyamide has no thermodynamic data, so DWSIM was not used. The reaction heat follows from
-  the open liquid formation enthalpies (NIST WebBook): about -83 kJ per mol NMP overall, which
-  makes the ring closure exothermic, against the patent's heaters between the stages; this
-  conflict is an open item. The steam figure rests on two ASSUMED reflux ratios.
+  the open liquid formation enthalpies (NIST WebBook): about -83 kJ per mol NMP overall, split
+  about evenly between the amide formation and the ring closure (inferred from the patent's
+  190 C stage I outlet). With an ASSUMED 55 % of the ring closure in stage II, stage II leaves at
+  579 K and stage III at 566 K; the script checks that water and NMP stay below their bubble
+  pressure at every reactor inlet and outlet. The steam figure rests on two ASSUMED reflux
+  ratios.
 
   Hazards: NMP is toxic for reproduction (Repr. 1B; REACH Annex XVII entry 71); MMA is an
-  extremely flammable, toxic and corrosive liquefied gas; the reactors hold hot liquid at about
-  50 bar and up to 600 K. No HAZOP at the concept stage.
+  extremely flammable gas under pressure, harmful if inhaled, and causes serious eye damage (ECHA
+  C&L notifications); the reactors hold hot liquid at about 50 bar and up to 579 K. No HAZOP at
+  the concept stage.
 families: [nitrogen-organics]
 keywords: [N-methyl-2-pyrrolidone, NMP, N-methylpyrrolidone, gamma-butyrolactone, GBL, monomethylamine, methylamine, lactam, aprotic solvent, battery solvent, adiabatic reactor, vacuum distillation]
 facets:
@@ -54,11 +60,16 @@ validation:
     pairs; NMP/water and MMA/water are non-ideal, so the column duties are screening values. The
     by-products are one surrogate (the hydroxyamide, no thermodynamic data; NMP's heat capacity
     used). ASSUMED: the capacity, the stage II conversion, the column splits, the refluxes of
-    C-202 (0.5, a floor: Underwood asks for none) and C-203 (1.0), the pressures. Taken from one
-    patent's example and effluent analysis: the MMA:GBL ratio, the stage temperatures and the
-    selectivity. The reaction heats from NIST liquid formation enthalpies give a stage II outlet
-    of 600 K, above the patent's 250 to 310 C stage III inlet range, and an exothermic ring
-    closure where the patent heats between stages: unresolved (DESIGN.md D-006). Preliminary
+    C-202 (0.5, a floor about 4 times the ideal Underwood minimum of 0.12) and C-203 (1.0), the
+    pressures, and the reading of the patent's effluent analysis as a selectivity (one GBL per
+    by-product molecule). Taken from one patent's example: the MMA:GBL ratio and the stage
+    temperatures. The reaction heats from NIST liquid formation enthalpies make both steps
+    exothermic; the split between them is inferred, so the stage II conversion (0.55) is set to
+    keep the stage temperatures inside the patent's and an interchanger replaces the patent's
+    hot-oil heaters (DESIGN.md D-006). The reactors are checked to stay liquid on the ideal model
+    (water and NMP below their bubble pressure; supercritical MMA only indicative). The GBL use
+    sits 2.6 points of yield above the BASF patent's NMP yield after distillation (above 97 %).
+    Preliminary
     gate-to-gate LCI with the MMA linked to methylamines-1 and the GBL to a stoichiometric
     estimate from 1-4-butanediol-1's BDO in the Atlas. Built from open sources only; not reviewed.
 chemistry:
@@ -84,7 +95,9 @@ basis:
 references:
   - {title: "ChemE-as-Code/process-library#1674: N-methyl-2-pyrrolidone (NMP) from gamma-butyrolactone and monomethylamine", url: "https://github.com/ChemE-as-Code/process-library/issues/1674"}
   - {title: "Pantochim S.A. (2001) US 6,248,902 B1, Process for the production of N-methyl pyrrolidone (three adiabatic stages without catalyst or added water; MMA:GBL 1.05 to 1.4, example 1.2; stage I outlet 150 to 220 C, example 190 C, about 15 min; stage II inlet 220 to 270 C, 1 to 3 h; stage III inlet 250 to 310 C, 0.5 to 2 h; 30 to 90 ATE; effluent analysis in mol%; MMA, water and NMP columns; product at least 99.5 wt%, water below 0.05 wt%)", url: "https://patents.google.com/patent/US6248902B1/en"}
-  - {title: "BASF AG (2007) US 7,227,029 B2, Method for the continuous production of N-methyl-2-pyrrolidone (NMP) (single reactor 320 to 380 C, 70 to 120 bar, GBL:MMA 1:1.08 to 1.3; GBL conversion above 99 %, selectivity above 97 %; product above 99.8 wt% with GBL below 0.05 wt%): the alternative not modelled and the product specification", url: "https://patents.google.com/patent/US7227029B2/en"}
+  - {title: "BASF AG (2007) US 7,227,029 B2, Method for the continuous production of N-methyl-2-pyrrolidone (NMP) (single reactor 320 to 380 C, 70 to 120 bar, GBL:MMA 1:1.08 to 1.3; GBL conversion above 99 %, selectivity above 97 %, NMP yield after distillation above 97 %; product above 99.8 wt% with GBL below 0.05 wt%): the alternative not modelled and the product specification", url: "https://patents.google.com/patent/US7227029B2/en"}
+  - {title: "Commission Regulation (EU) 2018/588 amending Annex XVII to REACH as regards 1-methyl-2-pyrrolidone (entry 71); with the harmonised CLP classification of NMP (CAS 872-50-4, Repr. 1B, Regulation (EC) No 1272/2008 Annex VI)", url: "https://eur-lex.europa.eu/eli/reg/2018/588/oj"}
+  - {title: "PubChem CID 6329, methylamine: GHS classification from the aggregated ECHA C&L Inventory notifications (H220, H280, H315, H318, H332, H335), read 2026-12-17", url: "https://pubchem.ncbi.nlm.nih.gov/compound/6329"}
   - {title: "NIST Chemistry WebBook, SRD 69: liquid enthalpies of formation of NMP (Steele et al. 1990), GBL (Leitao et al. 1990) and methylamine (Cox and Pilcher 1970), water (CODATA)", url: "https://webbook.nist.gov/chemistry/"}
   - {title: "PubChem CIDs 13387 (NMP), 7302 (gamma-butyrolactone), 6329 (methylamine), 169986 (N-methyl-4-hydroxybutanamide), 962 (water) (identities)", url: "https://pubchem.ncbi.nlm.nih.gov/"}
   - {title: "Caleb Bell and contributors: chemicals 1.5.2 and thermo 0.6.1, Python packages (MIT licence): vapour pressures, heats of vaporization, liquid heat capacities and densities of GBL, MMA, NMP and water (scripts/balance.py); none of the six binary pairs found in thermo's ChemSep NRTL set", url: "https://github.com/CalebBell/thermo"}

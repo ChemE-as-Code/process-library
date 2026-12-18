@@ -12,13 +12,14 @@ not repeated here except where a decision rests on them.
 | id | source | used for |
 |---|---|---|
 | S-1 | US 6,248,902 B1 (Pantochim S.A., filed 1998, granted 2001), Google Patents | route, three adiabatic stages, MMA:GBL ratio, stage temperatures and residence times, pressure range, effluent analysis (selectivity), separation sequence, product specification |
-| S-2 | US 7,227,029 B2 (BASF AG, 2007), Google Patents | the single-reactor alternative (not modelled), conversion and selectivity figures, product specification |
+| S-2 | US 7,227,029 B2 (BASF AG, 2007), Google Patents | the single-reactor alternative (not modelled), conversion and selectivity figures, NMP yield after distillation (the benchmark of D-012), product specification |
 | S-3 | NIST Chemistry WebBook, SRD 69 | liquid formation enthalpies: NMP -265.73 kJ/mol (Steele et al. 1990), GBL -420.9 kJ/mol (Leitao et al. 1990), methylamine -47.3 kJ/mol (Cox and Pilcher 1970); water -285.83 kJ/mol (CODATA) |
 | S-4 | PubChem (CIDs 13387 NMP, 7302 GBL, 6329 methylamine, 169986 N-methyl-4-hydroxybutanamide, 962 water) | identities, formulas, InChIKeys |
 | S-5 | chemicals 1.5.2 and thermo 0.6.1 (Caleb Bell and contributors, MIT licence), read at run time | vapour pressures, heats of vaporization, liquid heat capacities, liquid densities, critical constants; the ChemSep NRTL set searched for binary pairs |
 | S-6 | US 5,210,229 A (Tonen, 1993) and US 5,955,620 A (BASF, 1999), Google Patents | the BDO dehydrogenation route of the GBL estimate in the LCA (D-010) |
 | S-7 | Commission Regulation (EU) 2018/588 (REACH Annex XVII entry 71) and the harmonised CLP classification of NMP (Repr. 1B) | hazard statement (D-011) |
 | S-8 | methylamines-1 and 1-4-butanediol-1 of this library | MMA feed state; BDO product for the GBL estimate |
+| S-9 | PubChem CID 6329 (methylamine), GHS classification section: the aggregated notifications to the ECHA C&L Inventory, read 2026-12-17 | hazard statement of MMA (D-011) |
 
 Nothing in this folder copies text, tables or figures from these sources.
 
@@ -70,9 +71,14 @@ Assumptions: GBL impurities (such as methyl-GBL, which forms methyl-NMP, S-2) ar
 Decision: three reactions (process/reactions.yaml): AMID GBL + MMA -> NMH (stage I), CYC2 and
 CYC3 NMH -> NMP + H2O (stages II and III). The by-products (lights and heavies) are lumped as
 unconverted NMH, which leaves with the C-203 residue.
-Reason: S-1's effluent analysis (mol%: NMP 43.7, MMA 9.8, water 44.8, lights 0.7, heavies 1.0,
-NMH traces) gives the selectivity to NMP as 43.7 / (43.7 + 0.7 + 1.0) = 0.96256 on the GBL
-converted. Lumping the 3.7 % non-selective share as NMH keeps C, H, N and O balanced without
+Reason: S-1 gives one typical analysis of the last reactor's effluent (mol%: NMP 43.7, MMA 9.8,
+water 44.8, lights 0.7, heavies 1.0, NMH traces), but neither a selectivity nor the identity of
+the by-products. Read with one GBL per by-product molecule (ASSUMED), it gives a selectivity to
+NMP of 43.7 / (43.7 + 0.7 + 1.0) = 0.96256 on the GBL converted. Other readings move the GBL use:
+if the lights came from MMA and took no GBL, the selectivity would be 43.7 / 44.7 = 0.978 (about
+0.906 kg GBL per kg NMP instead of 0.920); if the heavies were dimers, it would be lower. S-1 also
+takes the lights overhead with the reaction water in its water column, where this model sends
+them, lumped as NMH, to the C-203 residue (I-03). Lumping the 3.7 % non-selective share as NMH keeps C, H, N and O balanced without
 inventing by-product structures; NMH is the heaviest well-defined species of the chemistry.
 Assumptions: ASSUMED surrogate: the heavies' real molar mass and composition are unknown, so the
 residue's carbon and mass are approximate. NMH has no open thermodynamic data: it is taken as
@@ -82,31 +88,60 @@ non-volatile and with NMP's heat capacity per kg (ASSUMED).
 
 Decision: MMA:GBL 1.2 mol/mol at the reactor inlet (S-1's example; the patent's range 1.05 to
 1.4). Stage I converts GBL to NMH with GBL conversion 0.99978 (set so that the product holds
-0.02 wt% GBL, D-002); stage II cyclises 80 % of the NMH (ASSUMED: S-1 gives no split between
-stages II and III); stage III finishes the cyclisation to the overall selectivity of D-004. The
+0.02 wt% GBL, D-002); stage II cyclises 55 % of the NMH (ASSUMED: S-1 gives no split between
+stages II and III; the value is set by the temperatures of D-006); stage III finishes the
+cyclisation to the overall selectivity of D-004. The
 plant is scaled so that 3750 kg/h of NMP leave as product, with the NMP lost to waste water and
 residue made in addition.
-Reason: these are the only open figures for the three-stage route. S-2 reports above 99 % GBL
-conversion and above 97 % selectivity for its single reactor, consistent in order of magnitude.
-Assumptions: the stage II conversion (only the outlet temperature of stage II and the E-101
-duty depend on it).
+Reason: these are the only open figures for the three-stage route. S-2 reports, for its
+single-reactor variant, above 99 % GBL conversion and an NMP yield after distillation above 97 %
+on the GBL (preferably above 98 %). The dataset's overall yield is 0.8684 / 0.920 = 94.4 %, 2.6
+points below that: about 2 points are the NMP lost in the C-203 residue at the ASSUMED 30 wt%
+(0.020 kg per kg of product, D-007), the rest is the selectivity read from S-1 (D-004). The
+benchmark of D-012 records this.
+Assumptions: the stage II conversion. With the interchanger E-101 of D-006, the stage II outlet
+stays at or below 310 C, the highest temperature S-1 names, and the stage III inlet stays inside
+S-1's 250 to 310 C only for a stage II conversion of 0.52 to 0.59 (scripts/balance.py); 0.55 is
+taken. The stage II and III temperatures depend on it; the stage III outlet, the feeds and every
+downstream stream do not.
 
-## D-006 Pressures, temperatures and reaction heat (2026-12-17)
+## D-006 Pressures, temperatures, reaction heat and phase (2026-12-17, revised in review)
 
 Decision: reactors at 5100 kPa(a) inlet with 50 kPa pressure drop per stage (ASSUMED, inside
 S-1's 40 to 60 ATE preferred range), stage I outlet 190 C (S-1 example), stage II inlet 250 C
 (S-1 example). An interstage feed/effluent exchanger E-101 heats the stage I effluent to 250 C
-with the stage II effluent; no fired heater or hot oil.
+with the stage II effluent; no fired heater or hot oil. This departs from S-1, which heats the
+stage I effluent to 250 C and the stage II effluent to 280 C with hot oil.
 Reason and finding: the reaction heats follow from the open liquid formation enthalpies (S-3):
-GBL + MMA -> NMP + H2O is -83.4 kJ/mol at 298 K. The NMH formation enthalpy is not open; the
-script infers it from the adiabatic stage I outlet of 190 C, which puts stage I at -40.3 kJ/mol
-and the ring closure at -43.1 kJ/mol. With an exothermic ring closure, stage II heats itself:
-its outlet is 600 K, which is enough to preheat the stage II feed and still enter stage III at
-551 K (inside S-1's 250 to 310 C stage III inlet range at its upper end), leaving at 566 K.
-S-1 instead heats between the stages, which implies a near-thermoneutral or endothermic ring
-closure. The two cannot both hold; the conflict is an open item (I-01). The design follows the
-open thermochemistry, because S-1 gives no heat figures.
-Assumptions: pressure drops; adiabatic reactors without heat loss; ideal mixing of the liquid.
+GBL + MMA -> NMP + H2O is -83.4 kJ/mol at 298 K, exothermic; other NIST values (GBL -419.07
+kJ/mol, Steele et al. 1989; an older NMP combustion value) keep it between about -77 and -85
+kJ/mol. The NMH formation enthalpy is not open; the script infers it from the adiabatic stage I
+outlet of 190 C, which puts stage I at -40.3 kJ/mol and the ring closure at -43.1 kJ/mol, so
+both steps are exothermic. How the heat divides between them rests on that inference (the 190 C
+outlet and MMA's heat capacity above its critical temperature, D-009), not on a measurement.
+S-1's interstage heating does not contradict an exothermic ring closure: S-1 gives no stage
+conversions, and a stage II that converts little (below about 30 % of the NMH by this model)
+leaves below S-1's 280 C reheat target, so it would still need heat. The model's stage II
+conversion (0.55, D-005) is ASSUMED; with it, stage II leaves at 579 K (306 C, at the top of the
+temperatures S-1 names) and E-101 cools that effluent to 526 K (253 C), inside S-1's 250 to
+310 C stage III inlet range; stage III leaves at 566 K (293 C).
+Phase: S-1 keeps the reactors at 30 to 90 ATE so that the reactants stay liquid. The script
+checks every reactor inlet and outlet: the Raoult bubble pressure of the components below their
+critical temperature (water, NMP, GBL) must stay below the stage pressure, or the script stops.
+At the design case the highest is 3.7 MPa at the stage III outlet against 4.85 MPa. MMA is above
+its critical temperature (430.8 K) in all three reactors; counted with its extrapolated vapour
+pressure the bubble pressure is 5 to 11 MPa, above the stage pressure everywhere from S-1's own
+250 C stage II inlet on, so that figure is reported as an indication only and not used to refuse
+a state. The real mixture deviates from Raoult (amine-water and NMP-water attract), which this
+model does not hold (D-009).
+Rejected: S-1's hot-oil heaters with no interchange. By the same model, at a stage II conversion
+of 0.30, the stage III outlet would reach 613 K with 197 kW of hot oil, and its subcritical
+bubble pressure (7.0 MPa) would exceed the stage pressure, so the phase check refuses it
+(scripts/balance.py prints this comparison); a pressure near the top of S-1's 30 to 90 ATE would
+be needed. The entry's first version, with a stage II conversion of 0.80 (outlet 600 K; water and
+NMP alone boiling above 5.3 MPa), failed the same check.
+Assumptions: pressure drops; adiabatic reactors without heat loss (process/simulation.yaml);
+ideal mixing of the liquid; the reactor temperatures rest on the inferred split of the heat.
 
 ## D-007 Separation train (2026-12-17)
 
@@ -131,8 +166,9 @@ C-203 reboiler, MP steam 1500 kPa(a) (471.4 K) to the C-202 reboiler (whose bott
 - C-201 has no reboiler: the flashed feed (478.6 K, 46 % vapour) brings more heat than the
   products carry; the condenser takes the balance (426.6 kW), which sets the reflux at 7.4, 1.79
   times the Underwood minimum (4.14): a calculated, feasible reflux.
-- C-202: Underwood gives no minimum reflux (negative, water and NMP far apart in volatility); a
-  reflux of 0.5 is ASSUMED as a floor for the rectifying section.
+- C-202: the ideal Underwood minimum reflux is 0.12 (water the light key, NMP the heavy key);
+  1.3 times that is 0.15, so the ASSUMED floor of 0.5 for the rectifying section applies, about
+  4 times the minimum. The NMP/water non-ideality, not modelled (D-009), could change the minimum.
 - C-203: reflux 1.0, ASSUMED (no relative volatility for the NMH surrogate, so no Underwood
   minimum can be computed).
 - E-301 cools the product from its bubble point at 5 kPa(a) to 40 C.
@@ -154,7 +190,9 @@ all pairs zero would be the same ideal model with more machinery and the false a
 rigorous result.
 Consequences: NMP/water and MMA/water are non-ideal; the column temperatures and duties are
 screening values, possibly off by tens of percent. MMA's liquid heat capacity correlation is
-capped at 400 K (ASSUMED), above which it extrapolates poorly.
+capped at 400 K (ASSUMED), above which it extrapolates poorly. MMA is supercritical in the three
+reactors (Tc 430.8 K), so its share of a reactor's ideal bubble pressure is only indicative; the
+phase check of D-006 counts the subcritical components alone.
 
 ## D-010 Preliminary LCI and the GBL estimate (2026-12-17)
 
@@ -176,17 +214,23 @@ substitution (no use for it is modelled).
 ## D-011 Hazardous substances (2026-12-17)
 
 NMP is classified toxic for reproduction (Repr. 1B, harmonised CLP) and its use is restricted
-under REACH Annex XVII entry 71 (S-7). MMA is an extremely flammable, toxic and corrosive
-liquefied gas; V-101, P-102, C-201 and the recycle hold it at about 6 bar. The reactors hold hot
-liquid at about 50 bar and up to 600 K, with an exothermic reaction (D-006): loss of MMA feed or
-an excess of it changes the stage temperatures. No HAZOP at the concept stage.
+under REACH Annex XVII entry 71 (S-7). MMA, as notified to the ECHA C&L Inventory (S-9), is an
+extremely flammable gas under pressure (H220, H280), harmful if inhaled (H332), causes serious eye
+damage (H318) and irritates the skin and the respiratory tract (H315, H335); V-101, P-102, C-201
+and the recycle hold it at about 6 bar. The reactors hold hot liquid at about 50 bar and up to
+579 K, with an exothermic reaction (D-006): loss of MMA feed or an excess of it, or a higher
+stage II conversion than assumed, changes the stage temperatures, and a hotter stage boils
+(D-006 phase check). No HAZOP at the concept stage.
 
 ## D-012 Family, benchmarks and consumers (2026-12-17)
 
-Family nitrogen-organics. Two KPIs in benchmarks/nitrogen-organics.yaml (nmp-specific-gbl,
-nmp-specific-mma), both `no_open_reference`: S-1 is the dataset's own basis and S-2 gives a
-single reactor's conversion and selectivity, not a plant's consumption. The stoichiometric floors
-(0.8684 kg GBL and 0.3133 kg MMA per kg) are limits; the dataset sits 6.0 % and 6.1 % above them.
+Family nitrogen-organics. Two KPIs in benchmarks/nitrogen-organics.yaml. nmp-specific-gbl is
+bound to S-2's NMP yield after distillation of above 97 % on GBL, that is 0.8684 to 0.8953 kg GBL
+per kg (97 to 100 % yield, the upper end of the yield being the stoichiometric limit); the
+dataset's 0.920 kg/kg lies above it with a reason (another variant, the selectivity read from
+S-1, the NMP in the residue; D-005). nmp-specific-mma records `no_open_reference`: S-1's MMA:GBL
+ratio is the reactor feed with the excess recycled, and S-2 gives none; the stoichiometric floor
+(0.3133 kg MMA per kg) is a limit, and the dataset sits 6.1 % above it.
 Market: markets/n-methyl-2-pyrrolidone.yaml, GLO, this process at an ASSUMED share of 1.0.
 Consumers: acetylene-1 (feed:NMP) and butadiene-1 (feed:NMPM) use NMP as solvent make-up.
 butadiene-1's make-up links the new Atlas market by its registry slug without a mapping change
@@ -200,9 +244,9 @@ acetylene would lift this (I-04).
 
 1. capacity 30 kt/a and 8000 h/a (D-002); 2. turndown 60 % (design basis); 3. product
 specification 99.95/0.03/0.02 wt% (D-002); 4. product delivery 40 C, 300 kPa(a) (D-002); 5. GBL
-pure (D-003); 6. GBL feed state 298.15 K, 101.325 kPa(a) (D-003); 7. by-products lumped as NMH
-(D-004); 8. NMH non-volatile, with NMP's heat capacity per kg (D-004); 9. stage II conversion 0.80
-(D-005); 10. reactor inlet pressure 5100 kPa(a) (D-006); 11. 50 kPa drop per stage (D-006);
+pure (D-003); 6. GBL feed state 298.15 K, 101.325 kPa(a) (D-003); 7. by-products lumped as NMH, and the selectivity read from S-1's effluent analysis with one GBL
+per by-product molecule (D-004); 8. NMH non-volatile, with NMP's heat capacity per kg (D-004); 9. stage II conversion 0.55
+(D-005, D-006); 10. reactor inlet pressure 5100 kPa(a) (D-006); 11. 50 kPa drop per stage (D-006);
 12. adiabatic reactors, ideal mixing (D-006); 13. let-down to 620 kPa(a), C-201 at 600 kPa(a)
 (D-007); 14. 99.5 wt% MMA in the recycle (D-007); 15. 500 ppm MMA in the C-201 bottoms (D-007);
 16. 500 ppm NMP in the waste water (D-007); 17. 30 wt% NMP in the residue (D-007); 18. C-202 at
@@ -218,13 +262,17 @@ duty.
 
 ## Open items
 
-- I-01: the reaction heat conflict of D-006 (exothermic ring closure by NIST data against the
-  interstage heating of S-1); a measured heat of the cyclisation or an open NMH formation
-  enthalpy would settle it. The stage II outlet (600 K) is above S-1's stage III inlet range.
+- I-01: the split of the reaction heat between amidation and ring closure (D-006) rests on the
+  190 C stage I outlet and MMA's heat capacity above its Tc; a measured heat of the cyclisation
+  or an open NMH formation enthalpy would fix it, and with it the stage temperatures and the
+  stage II conversion. The interchanger E-101 replaces S-1's hot-oil heaters; with S-1's heaters
+  the ideal model boils the stage III effluent at 50 bar (D-006). Measured VLE of the reactor
+  mixture (I-02) would show how much the non-ideality keeps it liquid.
 - I-02: interaction parameters for NMP/water, MMA/water and GBL/NMP (measured VLE) to replace the
   ideal model; then simulate in DWSIM.
-- I-03: the by-products' identity and amount (only one effluent analysis read); the residue's
-  NMP content and the C-203 reflux.
+- I-03: the by-products' identity and amount (only one effluent analysis read, D-004); S-1 takes
+  the lights overhead with the water, the model puts them in the residue; the residue's NMP
+  content and the C-203 reflux.
 - I-04: a library GBL producer (BDO dehydrogenation) to replace the estimate proxy.
 - I-05: vacuum systems, vents and their treatment; the product pump.
 - I-06: an open source for a plant's specific consumptions (benchmarks).

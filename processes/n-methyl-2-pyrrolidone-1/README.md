@@ -25,9 +25,11 @@ assumptions are in `DESIGN.md`; the balance in `process/flowsheet.yaml` (BFD and
 from it); the preliminary LCI in `lca/`.
 
 **Hazards.** NMP is toxic for reproduction (EU harmonised classification Repr. 1B; its use is
-restricted under REACH Annex XVII entry 71). Monomethylamine is an extremely flammable, toxic,
-corrosive liquefied gas, held here at 6 bar in V-101, C-201 and the recycle. The reactors hold
-hot liquid at about 50 bar and up to 600 K. No HAZOP at the concept stage (DESIGN.md D-011).
+restricted under REACH Annex XVII entry 71). Monomethylamine, as notified to the ECHA C&L
+Inventory, is an extremely flammable gas under pressure, harmful if inhaled, and causes serious
+eye damage and skin and respiratory irritation; it is held here at 6 bar in V-101, C-201 and the
+recycle. The reactors hold hot liquid at about 50 bar and up to 579 K. No HAZOP at the concept
+stage (DESIGN.md D-011).
 
 A plant design kept as plain files in git: P&IDs in DEXPI 2.0.1 (the open P&ID exchange
 standard) in `pid/`, engineering lists as YAML, decisions and progress as Markdown. Edited by

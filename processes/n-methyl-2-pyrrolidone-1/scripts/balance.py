@@ -20,7 +20,15 @@ What it does:
   (Underwood minimum reflux on ideal relative volatilities; C-201 without a reboiler, its reflux
   from its energy balance; C-202 at 1.3 times the minimum with an ASSUMED floor of 0.5, which
   applies; C-203 at an ASSUMED reflux of 1.0; condensers on the latent heat,
-  reboilers on the column's energy balance) and the product cooler E-301; the two feed pumps.
+  reboilers on the column's energy balance) and the product cooler E-301; the two feed pumps;
+- a phase check of every reactor inlet and outlet (D-006): the Raoult bubble pressure of the
+  components below their critical temperature (water, NMP, GBL) must stay below the stage
+  pressure, else the script stops; dissolved MMA above its Tc (430.8 K) is reported with its
+  extrapolated vapour pressure as an indication only (the patent's own stage II inlet would fail
+  a check that counted it);
+- for comparison, the patent's arrangement (hot oil heats the stage I effluent to 250 C and the
+  stage II effluent to 280 C, no interchange) at a low stage II conversion: its stage III outlet
+  and bubble pressure (D-006).
 
 Run: cheme run scripts/balance.py (prints the tables; writes the balance-output JSON of the
 library's ADR 0027 when BALANCE_OUTPUT names a file). Interaction parameters and property
@@ -48,8 +56,8 @@ DHF_L = {"GBL": -420900.0, "MMA": -47300.0, "NMP": -265730.0, "H2O": -285830.0}
 PRODUCT = 3750.0  # kg/h: 30 kt/a in 8000 h (D-002, ASSUMED capacity)
 W_PROD = {"NMP": 0.9995, "H2O": 0.0003, "GBL": 0.0002}  # product spec (D-002): >= 99.5 wt% NMP and < 0.05 wt% water (US 6,248,902 B1); GBL 0.02 wt% (US 7,227,029 B2 preferred limit), ASSUMED composition
 RATIO_IN = 1.2  # MMA:GBL molar at the reactor inlet (US 6,248,902 B1, example and preferred 1.1 to 1.2)
-SELECT = 43.7 / (43.7 + 0.7 + 1.0)  # NMP per GBL converted: the patent's effluent, 43.7 mol% NMP against 0.7 light and 1.0 heavy by-products, one GBL per by-product molecule (ASSUMED reading, D-005)
-CONV_II = 0.80  # share of the NMH cyclised in stage II (ASSUMED: the patent gives residence times, not conversions)
+SELECT = 43.7 / (43.7 + 0.7 + 1.0)  # NMP per GBL converted: the patent's effluent, 43.7 mol% NMP against 0.7 light and 1.0 heavy by-products, one GBL per by-product molecule (ASSUMED reading: the patent names neither the by-products nor a selectivity, D-004)
+CONV_II = 0.55  # share of the NMH cyclised in stage II (ASSUMED: the patent gives residence times, not conversions); chosen so that the stage II outlet stays at or below 310 C, the highest temperature the patent names, and the stage III inlet after E-101 inside its 250 to 310 C (window 0.52 to 0.59, D-005, D-006)
 W_MMA_RECYCLE = 0.995  # MMA in the C-201 distillate, wt (ASSUMED; the patent recycles MMA as anhydrous)
 W_MMA_B1 = 0.0005  # MMA left in the C-201 bottoms, wt (ASSUMED); it leaves with the waste water
 W_NMP_WW = 0.0005  # NMP in the C-202 distillate (waste water), wt (ASSUMED)
@@ -62,6 +70,7 @@ P_RX = 5100.0  # kPa(a), reactor inlet (US 6,248,902 B1: 40 to 60 ATE preferred;
 DP_RX = 50.0  # kPa per reactor and per heater (ASSUMED)
 T_I_OUT = 463.15  # K, stage I outlet (US 6,248,902 B1 example: about 190 C)
 T_II_IN = 523.15  # K, stage II inlet (the same example: 250 C)
+T_III_IN_PATENT = 553.15  # K, stage III inlet of the patent's example (280 C after its hot-oil heater); used only in the comparison case
 P_C201_TOP, P_C201_BOT = 600.0, 620.0  # kPa(a) (ASSUMED: MMA condensing on cooling water)
 P_C202_TOP, P_C202_BOT = 30.0, 40.0  # kPa(a) (ASSUMED: vacuum so that MP steam serves the reboiler)
 P_C203_TOP, P_C203_BOT = 5.0, 8.0  # kPa(a) (ASSUMED; US 7,227,029 B2 runs its NMP column bottom at 1 to 2 kPa)
@@ -130,6 +139,24 @@ def h_vap(n: dict, t: float, dhf: dict) -> float:
     return h_liq(n, t, dhf) + sum(v * hvap(c, t) for c, v in n.items() if v > 0) / 3600.0
 
 
+def bubble_p(n: dict, t: float) -> tuple[float, float]:
+    """kPa: Raoult bubble pressure at t of (a) the components below their critical temperature
+    and (b) all volatile components, with MMA's vapour pressure extrapolated above its Tc
+    (indicative only). NMH non-volatile (ASSUMED)."""
+    tot = sum(n.values())
+    sub = sum(v / tot * psat(c, t) for c, v in n.items() if v > 0 and c != "NMH" and t < chem(c).Tc) / 1000.0
+    allv = sum(v / tot * psat(c, t) for c, v in n.items() if v > 0 and c != "NMH") / 1000.0
+    return sub, allv
+
+
+def phase_check(name: str, n: dict, t: float, p_kpa: float) -> dict:
+    """Refuse an all-liquid reactor state whose subcritical components alone boil at p (D-006)."""
+    sub, allv = bubble_p(n, t)
+    if sub >= p_kpa:
+        raise SystemExit(f"{name}: subcritical bubble pressure {sub:.0f} kPa at {t:.1f} K is above the stage pressure {p_kpa:.0f} kPa; the all-liquid model does not hold (D-006)")
+    return {"stream": name, "T": t, "p": p_kpa, "p_bub_sub": sub, "p_bub_all": allv}
+
+
 def bubble_t(n: dict, p_kpa: float) -> float:
     from scipy.optimize import brentq
 
@@ -184,7 +211,9 @@ def underwood(feed: dict, q: float, d: dict, t_top: float, t_bot: float, hk: str
     tot = sum(feed.values())
     alpha = {c: (psat(c, t_top) / psat(hk, t_top) * psat(c, t_bot) / psat(hk, t_bot)) ** 0.5 for c in feed if c != "NMH"}
     alpha["NMH"] = 1e-6
-    lk = max((c for c in d if d[c] > 0 and c != hk), key=lambda c: alpha[c])
+    # the light key: the distillate component next above the heavy key in volatility (not the
+    # most volatile one, whose bracket would straddle the others' alphas)
+    lk = min((c for c in d if d[c] > 0 and c != hk and alpha[c] > alpha[hk]), key=lambda c: alpha[c])
     f = lambda th: sum(alpha[c] * feed[c] / tot / (alpha[c] - th) for c in feed) - (1 - q)  # noqa: E731
     theta = brentq(f, 1.0 + 1e-9, alpha[lk] - 1e-9)
     dtot = sum(d.values())
@@ -295,6 +324,23 @@ def energy(s: dict) -> dict:
     out_III = dict(s["eff"])
     t_III_out = brentq(lambda t: h_liq(out_III, t, dhf) - h_liq(out_II, t_III_in, dhf), 300.0, 900.0)
     conv_III = (s["nmp_made"] - ext2) / (s["nmh1"] - ext2)
+    # ---- phase check of the reactor states (D-006)
+    phase = [phase_check("S7 stage I out", out_I, T_I_OUT, P_RX - DP_RX),
+             phase_check("S8 stage II in", out_I, T_II_IN, P_RX - 2 * DP_RX),
+             phase_check("S9 stage II out", out_II, t_II_out, P_RX - 3 * DP_RX),
+             phase_check("S10 stage III in", out_II, t_III_in, P_RX - 4 * DP_RX),
+             phase_check("S11 stage III out", out_III, t_III_out, P_RX - 5 * DP_RX)]
+    # ---- comparison (not the design): the patent's hot-oil heaters instead of E-101, at a stage II
+    # conversion low enough that stage II leaves below the patent's 280 C reheat target
+    conv_oil = 0.30
+    out_II_oil = dict(out_I, NMH=out_I["NMH"] - conv_oil * s["nmh1"], NMP=conv_oil * s["nmh1"], H2O=out_I["H2O"] + conv_oil * s["nmh1"])
+    t_II_oil = brentq(lambda t: h_liq(out_II_oil, t, dhf) - h_in_II, 300.0, 900.0)
+    t_III_in_oil = max(t_II_oil, T_III_IN_PATENT)
+    h_III_oil = h_liq(out_II_oil, t_III_in_oil, dhf)
+    t_III_oil = brentq(lambda t: h_liq(out_III, t, dhf) - h_III_oil, 300.0, 900.0)
+    q_oil = q_e101 + h_III_oil - h_liq(out_II_oil, t_II_oil, dhf)
+    oil_cmp = {"conv_II": conv_oil, "t_II_out": t_II_oil, "t_III_in": t_III_in_oil, "t_III_out": t_III_oil, "q_oil": q_oil,
+               "p_bub_sub": bubble_p(out_III, t_III_oil)[0], "p": P_RX - 5 * DP_RX}
     # ---- V-201 let-down (adiabatic) to the C-201 feed
     h_eff = h_liq(out_III, t_III_out, dhf)
     t_f1, vf1, v1, l1 = flash(out_III, P_C201_BOT, h_eff, dhf)
@@ -333,7 +379,7 @@ def energy(s: dict) -> dict:
     h_out = h_liq(ww, t2_top, dhf) + h_liq(res, t3_bot, dhf) + h_liq(prod, T_PRODUCT, dhf) + q_c1 + q_c2 + q_c3 + q_e301
     return {"t_rec": t_rec, "t_drum": t_drum, "w_p101": w_p101, "w_p102": w_p102, "dhf_nmh": dhf_nmh, "dh_amid": dh_amid,
             "dh_all": dh_all, "dh_cyc": dh_cyc, "q_e101": q_e101, "t_II_out": t_II_out,
-            "t_III_in": t_III_in, "t_III_out": t_III_out, "conv_III": conv_III, "out_I": out_I, "out_II": out_II,
+            "t_III_in": t_III_in, "t_III_out": t_III_out, "conv_III": conv_III, "phase": phase, "oil_cmp": oil_cmp, "out_I": out_I, "out_II": out_II,
             "t_f1": t_f1, "vf1": vf1, "t1_top": t1_top, "t1_bot": t1_bot, "rmin1": rmin1, "r1": r1, "q_c1": q_c1,
             "t_f2": t_f2, "vf2": vf2, "t2_top": t2_top, "t2_bot": t2_bot, "rmin2": rmin2, "r2": r2, "q_c2": q_c2, "q_r2": q_r2,
             "t3_top": t3_top, "t3_bot": t3_bot, "q_c3": q_c3, "q_r3": q_r3, "q_e301": q_e301, "closure": h_in - h_out,
@@ -392,9 +438,14 @@ def main() -> None:
     print(f"  stage I (amide, from the 190 C outlet) {e['dh_amid'] / 1000:.2f}; cyclisation (the rest) {e['dh_cyc'] / 1000:.2f}")
     print(f"MMA drum {e['t_drum']:.2f} K; recycle at its bubble point {e['t_rec']:.2f} K")
     print(f"E-101 interchanger {e['q_e101']:.1f} kW (cold 463 -> 523 K); stage II out {e['t_II_out']:.2f} K; stage III in {e['t_III_in']:.2f}, out {e['t_III_out']:.2f} K; stage III conversion of NMH {e['conv_III']:.8f}")
+    print("phase check (Raoult bubble pressure, kPa(a)): subcritical components / with MMA extrapolated above its Tc (indicative) / stage pressure")
+    for ph in e["phase"]:
+        print(f"  {ph['stream']}: {ph['T']:.2f} K, {ph['p_bub_sub']:.0f} / {ph['p_bub_all']:.0f} / {ph['p']:.0f}")
+    oc = e["oil_cmp"]
+    print(f"comparison, the patent's hot-oil heaters at stage II conversion {oc['conv_II']}: stage II out {oc['t_II_out']:.2f} K, stage III in {oc['t_III_in']:.2f} K, out {oc['t_III_out']:.2f} K; hot oil {oc['q_oil']:.1f} kW; subcritical bubble pressure at the outlet {oc['p_bub_sub']:.0f} kPa against {oc['p']:.0f} (refused by the phase check)")
     print(f"V-201 to {P_C201_BOT} kPa: {e['t_f1']:.2f} K, vapour fraction {e['vf1']:.4f}")
     print(f"C-201: top {e['t1_top']:.2f} K, bottom {e['t1_bot']:.2f} K, Rmin {e['rmin1']:.3f}, R {e['r1']:.3f}, R/Rmin {e['r1'] / e['rmin1']:.2f}, condenser {e['q_c1']:.1f} kW, no reboiler")
-    print(f"C-202: feed {e['t_f2']:.2f} K vf {e['vf2']:.4f}, top {e['t2_top']:.2f} K, bottom {e['t2_bot']:.2f} K, Rmin {e['rmin2']:.3f}, R {e['r2']:.3f}, condenser {e['q_c2']:.1f} kW, reboiler {e['q_r2']:.1f} kW")
+    print(f"C-202: feed {e['t_f2']:.2f} K vf {e['vf2']:.4f}, top {e['t2_top']:.2f} K, bottom {e['t2_bot']:.2f} K, Rmin {e['rmin2']:.3f}, R {e['r2']:.3f} (R/Rmin {e['r2'] / e['rmin2']:.1f}), condenser {e['q_c2']:.1f} kW, reboiler {e['q_r2']:.1f} kW")
     print(f"C-203: top {e['t3_top']:.2f} K, bottom {e['t3_bot']:.2f} K, R {R_C203}, condenser {e['q_c3']:.1f} kW, reboiler {e['q_r3']:.1f} kW")
     print(f"E-301 {e['q_e301']:.1f} kW; pumps P-101 {e['w_p101']:.2f} kW, P-102 {e['w_p102']:.2f} kW shaft")
     steam = e["q_r2"] + e["q_r3"]

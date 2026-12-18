@@ -308,7 +308,12 @@ input as missing with the activity it should connect to. In the Atlas LCI, lca/m
   a naphtha cracker entry would replace it.
 - both steams as heat delivered (kWh), the wash water as deionised water; electricity and cooling
   water through the shared mappings;
-- NMP and TBC stay reported gaps (no library producer, no shared proxy).
+- the NMP make-up (feed:NMPM) links, by its registry slug, the Atlas market
+  market:n-methyl-2-pyrrolidone:GLO, made by n-methyl-2-pyrrolidone-1 since 2026-12-17 (a concept
+  entry whose GBL feed is an ADR 0039 estimate proxy on 1-4-butanediol-1's BDO, so its burden is a
+  lower bound); the TBC make-up links the shared lci/mappings.yaml entry of its registry slug (a
+  Tier-0 organic-chemical estimate; no library process makes TBC). Both replace the earlier
+  statement that NMP and TBC stay unlinked gaps.
 
 The raffinate-1 links its consumers: `mtbe-1` and `tert-butanol-1` take the isobutene of it
 (their feed:IBC), now from `processes/butadiene-1/lca/dataset.yaml`, `product:RAF1`, instead of
