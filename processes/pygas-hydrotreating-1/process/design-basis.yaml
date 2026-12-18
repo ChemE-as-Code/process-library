@@ -13,7 +13,7 @@ capacity:
   turndown: {value: 60, unit: "%", provenance: assumed}               # ASSUMED, not checked
 feeds:
   - name: Raw pyrolysis gasoline
-    composition: "the 18 lumps of feed FS-PYGAS of the Rotterdam dataset (Tan et al. 2024, 4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node A1), normalised, with 600 ppm(wt) sulfur added as thiophene (US 4,098,683 A); the pure component standing for each lump is ASSUMED (D-003, D-004)"
+    composition: "feed FS-PYGAS of the Rotterdam dataset (Tan et al. 2024, 4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node A1, the aromatics complex): of its 24 components, 18 lumps kept, its three sulfur species (thiophene, methylthiophene, dimethyl disulfide; 218 ppm(wt) S) lumped as thiophene, cyclopentadiene added to isoprene, pyridine and benzoic acid (0.15 wt%) dropped, renormalised; the pure component standing for each lump and the lumping are ASSUMED (D-003, D-004)"
     origin: "a naphtha steam cracker; no library producer yet (ethylene-naphtha-1 is in preparation), so the LCA keeps the feed a gap (D-010)"
     conditions: {pressure: {value: 102, unit: "kPa{a}", provenance: given, source: "Tan et al. 2024, 4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node A1, FS-PYGAS pressure"}, temperature: {value: 298.15, unit: K, provenance: given, source: "Tan et al. 2024, 4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node A1, FS-PYGAS temperature"}}
     rate: "100 t/h, ASSUMED (D-002)"
@@ -43,7 +43,8 @@ site:
   atmospheric_pressure_kPa: 101.325   # ASSUMED
 assumptions:
   - "The configuration is that of the LVOC BREF 2017, section 4.2.2.1: two-column predistillation of the C9+, first-stage liquid-phase selective hydrogenation, second-stage vapour-phase hydrotreating, depentaniser (D-001)."
-  - "The 18 lumps of the Rotterdam feed are pure components (D-003); sulfur is represented by thiophene alone (D-004)."
+  - "The 18 main lumps of the Rotterdam feed are pure components; its three sulfur species are lumped as thiophene of the same sulfur, cyclopentadiene with isoprene, and pyridine and benzoic acid are dropped (D-003, D-004)."
+  - "No DCPD or cyclopentadiene goes overhead in the predistillation; DCPD cracking in C-101's 467 K bottoms is not modelled (D-005, L-5)."
   - "Conversions are specified, not kinetic: 99 % of the dienes and 95 % of the styrene in the first stage, the rest and 99.8 % of the mono-olefins and 99.9 % of the thiophene in the second; no aromatics are hydrogenated (D-004)."
   - "Column splits are specified recoveries (D-005); the recycle-gas loop and the first-stage product recycle are inside the energy balance, not streams (D-007, L-1)."
   - "Temperatures and duties from scripts/balance.py with ideal-gas enthalpies, vaporisation enthalpies and Raoult's law; columns at 1.3 times the Underwood minimum reflux (D-008, L-2)."

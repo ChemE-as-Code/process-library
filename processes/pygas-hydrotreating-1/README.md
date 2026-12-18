@@ -23,9 +23,10 @@ aromatics extraction, concept stage. The plant has four sections:
 3. A vapour-phase NiMo/CoMo bed saturates the olefins and converts the sulfur to H2S.
 4. A depentaniser removes the C5- and dissolved gas.
 
-The feed composition and the hydrogen-to-pygas ratio are those of node A1 of the open Rotterdam
-industrial-cluster dataset (Tan et al. 2024, CC BY 4.0, see `NOTICE.md`). The reactor conditions
-come from US 4,098,683 A, and the configuration from the LVOC BREF (2017), section 4.2.2.1.
+The feed composition and the hydrogen-to-pygas ratio are those of the pygas feed of node A1, the
+aromatics complex, of the open Port of Rotterdam dataset (Tan et al. 2024, CC BY 4.0, see
+`NOTICE.md`). The reactor conditions come from US 4,098,683 A, and the configuration from the
+LVOC BREF (2017), section 4.2.2.1.
 
 Where to find what:
 - decisions, sources and assumptions: `DESIGN.md`;
@@ -40,7 +41,9 @@ Limits to read first:
 - The thermodynamics are ideal.
 - The recycles are not streams.
 - The steam use is above the BREF range because no heat integration is designed (D-009).
-- The second-stage bed temperature rise (74 K) is higher than the patent's (D-008).
+- The second-stage bed temperature rise (73 K) is higher than the patent's, for a reason not yet
+  found (D-008).
+- DCPD cracking in the hot predistillation bottoms is not modelled (L-5).
 - The pygas feed has no library producer yet, so it is a gap in the LCA (D-010).
 
 A plant design kept as plain files in git: P&IDs in DEXPI 2.0.1 (the open P&ID exchange

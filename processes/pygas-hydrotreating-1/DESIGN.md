@@ -8,9 +8,14 @@ choice of this concept study.
 Sources (open only):
 
 - **Rotterdam dataset.** Tan M., Ibarra-Gonzalez P., Nikolic I., Ramirez Ramirez A. (2024),
-  data of the Rotterdam industrial-cluster model, 4TU.ResearchData, DOI
-  10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, CC BY 4.0 (`NOTICE.md`); paper DOI
-  10.1007/s43615-024-00410-5. Node A1, pyrolysis gasoline hydrotreating. Library tracker #1887.
+  "Representative model of the Port of Rotterdam input data" (data of "Understanding the Level
+  of Integration in Existing Chemical Clusters: Case Study in the Port of Rotterdam"),
+  4TU.ResearchData, DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, CC BY 4.0 (`NOTICE.md`).
+  Paper: same authors and title, Circular Economy and Sustainability 5(1):125-146, DOI
+  10.1007/s43615-024-00410-5. Node A1 is the cluster's aromatics complex (pygas and reformate
+  to benzene and xylenes with sulfolane extraction); this entry models only the pygas
+  hydrotreating part of it and takes the node's pygas feed and one of its four hydrogen feeds
+  (D-003, D-006). Library tracker #1887.
 - **LVOC BREF.** Falcke H. et al. (2017), Best Available Techniques Reference Document for the
   Production of Large Volume Organic Chemicals, JRC, EUR 28882 EN, doi:10.2760/77304.
   Section 4.2.2.1 (process) and Table 4.3 (utilities of pygas units).
@@ -37,7 +42,6 @@ disproportionation, the other half, is a separate entry.
 **Reason.**
 - The issue asks for the two-stage route that makes an extraction feed.
 - The BREF and US 4,098,683 A describe it in the open literature.
-- It is the unit that the Rotterdam dataset's node A1 stands for.
 
 **Rejected.**
 - *Single-stage hydrogenation:* the dienes polymerise at the temperatures the HDS needs.
@@ -52,17 +56,18 @@ disproportionation, the other half, is a separate entry.
 
 **Reason.**
 - It is a round, world-scale figure.
-- The Rotterdam node A1 processes 2220.7 kt/a of pygas (FS-PYGAS), about 2.8 such trains. That
-  is a cluster total, not one unit.
+- The Rotterdam aromatics complex (node A1) takes 2220.7 kt/a of pygas (FS-PYGAS), about 2.8
+  such trains. That is a cluster total, not one unit.
 - The intensive results (per tonne) do not depend on the scale chosen.
 
 ## D-003 Feed: the Rotterdam node A1 composition as pure-component lumps (2026-12-17)
 
-**Decision.** S1 takes the mass fractions of the dataset's feed FS-PYGAS (node A1), normalised
-after thiophene is added (D-004), together with its temperature and pressure.
+**Decision.** S1 takes the mass fractions of the dataset's feed FS-PYGAS into node A1 (the link
+from the market to A1; a second, smaller FS-PYGAS link goes to node O1 and is not used),
+together with its temperature and pressure.
 
-The dataset names 18 lumps. The pure component standing for each one is ASSUMED
-(`process/materials.yaml`):
+The dataset gives 24 components for this stream. Eighteen are kept as they are, and the pure
+component standing for each one is ASSUMED (`process/materials.yaml`):
 
 - the C5 olefin lump (C5E) is 1-pentene;
 - DMP is 2,4-dimethylpentane;
@@ -70,14 +75,36 @@ The dataset names 18 lumps. The pure component standing for each one is ASSUMED
 - DCYPD is dicyclopentadiene;
 - the others are the named compounds.
 
-**How the dataset is used.** Only the feed composition, its temperature and pressure, and the
-hydrogen-to-pygas ratio (D-006) are taken. Each value is cited per field as "Tan et al. 2024,
-4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node A1, \<stream/field\>". The
-node's table is not reproduced: its product split is not used, and the cuts here follow the BREF
-configuration with their own ASSUMED splits (D-005).
+The other six, 0.22 wt% together, are handled as follows (ASSUMED):
+
+- thiophene (THIO, 375 ppm(wt)), methylthiophene (MTP, 219 ppm(wt); the identity follows from the
+  molar mass the dataset implies) and dimethyl disulfide (DMDS, 5 ppm(wt)) are lumped as one
+  thiophene component with the same sulfur: 218 ppm(wt) S in all, 573 ppm(wt) as thiophene
+  (D-004);
+- cyclopentadiene (CYPD, 90 ppm(wt)) is added to the isoprene lump, the other C5 diene;
+- pyridine (PY, 0.10 wt%) and benzoic acid (BZAC, 0.05 wt%) are dropped. The hydrogen their
+  denitrogenation and deoxygenation would take, about 0.015 wt% of the pygas (5 H2 per
+  pyridine, 3 per benzoic acid), and the ammonia and water they would make are not counted
+  (L-3).
+
+The fractions are then renormalised to 1 (factor 1.00153).
+
+**How the dataset is used.** Taken from node A1, each cited per field as "Tan et al. 2024, 4TU
+dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node A1, \<stream/field\>":
+
+- the FS-PYGAS composition, temperature and pressure (S1);
+- the FS-PYGAS flow (2220.7 kt/a) and the FS-H2-1 flow and purity (23.188 kt/a, 99.87 wt% H2),
+  which give the hydrogen-to-pygas ratio of S7 (D-006); the pygas flow is also quoted as scale
+  context (D-002);
+- the hydrogen in the node's outlets WS-PRG and WS-OFFGA, used only as a cross-check of the
+  hydrogen consumption (D-006).
+
+The node's table is not reproduced. Its product split and its other feeds (reformate, sulfolane,
+the other hydrogen feeds) are not used, and the cuts here follow the BREF configuration with their
+own ASSUMED splits (D-005).
 
 **Deviations from the dataset.**
-- Sulfur is added (D-004).
+- Six minor components are lumped or dropped, as above.
 - The lump identities are ASSUMED.
 - The 100 t/h scale differs (D-002).
 
@@ -99,8 +126,9 @@ configuration with their own ASSUMED splits (D-005).
 | Second (R-301) | each mono-olefin → its paraffin | 99.8 %, ASSUMED |
 | Second (R-301) | thiophene + 4 H2 → n-butane + H2S | 99.9 % |
 
-The thiophene conversion is set so that the heart cut stays below 1 ppm(wt) S; US 4,098,683 A
-reports below 1 ppm from 600 ppm in its feed. No aromatics are hydrogenated.
+The thiophene conversion is set so that the heart cut stays below 1 ppm(wt) S (0.35 ppm in the
+model); US 4,098,683 A reports below 1 ppm from 600 ppm in its feed. No aromatics are
+hydrogenated.
 
 **Reason.**
 - The BREF names the first stage's catalyst as palladium- or nickel-based and its purpose as
@@ -110,17 +138,23 @@ reports below 1 ppm from 600 ppm in its feed. No aromatics are hydrogenated.
 - The patent gives the product sulfur.
 - Kinetics are not needed at the concept stage, and none were sourced.
 
-**Deviation from the dataset.** The Rotterdam composition carries no sulfur. Real pygas does,
-and sulfur is what the second stage is for, so 600 ppm(wt) S as thiophene (0.1575 wt%) is added
-at the level of the patent's example feed. Without any sulfur the sulfided second-stage
-catalysts would need a sulfiding agent injected; the BREF names dimethyl disulfide for a feed
-that is short of sulfur.
+**Sulfur basis: the dataset's own.** The Rotterdam feed carries three sulfur species:
+thiophene, methylthiophene and a trace of dimethyl disulfide, 218 ppm(wt) S in all. The model
+keeps that level and lumps the three as thiophene of the same sulfur (D-003). It is about a third
+of the 600 ppm in the patent's example feed; the patent is used for the conditions and the
+product sulfur only. The DMDS in the feed fits the BREF's note that dimethyl disulfide is injected
+to keep the sulfided second-stage catalysts sulfided when the feed is short of sulfur.
 
 **Assumptions.**
-- Thiophene is the only sulfur species.
+- The three sulfur species react as thiophene does (lumped on equal sulfur).
 - Ring opening and aromatics saturation are nil.
-- The DCPD and naphthalene leave with the C9+ cut (D-005), so their hydrogen use is not counted.
-  This is one reason the model uses about 10 % less hydrogen than the dataset implies (D-006).
+- The DCPD and naphthalene leave with the C9+ cut (D-005), so their hydrogen use is not counted;
+  the cyclopentadiene that cracking of DCPD in C-101 would send to the reactors is not counted
+  either (L-5).
+- Pyridine and benzoic acid are dropped (D-003), so no hydrogen goes to denitrogenation or
+  deoxygenation.
+- These are reasons the model's hydrogen consumption lies at or below the range the dataset
+  implies (D-006).
 
 ## D-005 Separations: specified recoveries (2026-12-17)
 
@@ -135,6 +169,10 @@ recoveries (the `recovery:` of each step).
 
 **Reason.** The BREF names the purpose of each column. Recoveries of that order give a heart cut
 with about 79 wt% aromatics and recover about 99.7 % of the benzene.
+
+**DCPD.** No DCPD or cyclopentadiene goes overhead in either column (ASSUMED). C-101's bottoms,
+at 467 K with about 10 mol% DCPD, are hot enough for DCPD to crack back to cyclopentadiene, which
+would go overhead to the reactors; that is not modelled (L-5, I-06).
 
 **Rejected.** Rigorous columns. There is no DWSIM here, and the hand model (D-008) is a
 shortcut.
@@ -160,18 +198,28 @@ shortcut.
 
 *Hydrogen.*
 - Make-up hydrogen from hydrogen-1 (99.9 mol%, 2850 kPa(a)) at 0.0104 kg per kg of pygas. This
-  is the ratio of the Rotterdam node's hydrogen feed FS-H2-1 to FS-PYGAS.
-- Assigning FS-H2-1 to this unit is ASSUMED.
+  is the ratio of the Rotterdam node's first hydrogen feed FS-H2-1 to FS-PYGAS.
+- Node A1 is the whole aromatics complex: it also takes reformate and three more hydrogen
+  feeds (FS-H2-2 to -4, together about a fifth of FS-H2-1). Assigning FS-H2-1 to the pygas
+  hydrotreating is ASSUMED, so the ratio is indicative only.
 - 20 % of the make-up goes to the first stage, ASSUMED.
 
 **Cross-check.** In the model:
-- 0.491 wt% of the pygas is consumed as hydrogen;
-- 47 % of the make-up is used;
+- 0.482 wt% of the pygas is consumed as hydrogen;
+- 46 % of the make-up is used;
 - the rest leaves with the purge to fuel gas.
 
-The dataset sends about 0.49 wt% of the pygas as purge hydrogen, which implies a consumption near
-0.55 wt%. The model's lower figure is explained by the unhydrogenated DCPD and naphthalene
-(D-004). This is within the accuracy of a concept model and is kept as a known deviation.
+The dataset's consumption depends on which outlets of A1 are read as the hydrotreater's, which is
+ASSUMED either way:
+
+- FS-H2-1 minus the hydrogen in the purge WS-PRG (0.49 wt% of the pygas; the purge also carries
+  H2S and C4/C5) gives 0.55 wt%;
+- also subtracting the hydrogen dissolved in the sour off-gas WS-OFFGA (0.05 wt%) gives
+  0.50 wt%.
+
+The model's 0.482 wt% lies 3 to 12 % below that range of 0.50 to 0.55 wt%. The hydrogen not
+counted (DCPD, naphthalene and cracked cyclopentadiene, pyridine, benzoic acid; D-004) points the
+same way. This is within the accuracy of a concept model and is kept as a known deviation.
 
 ## D-007 Recycle loops inside the duties; cold separator split (2026-12-17)
 
@@ -218,9 +266,22 @@ cites them with provenance `assumed` and source `scripts/balance.py`; the balanc
 **What the script reports as checks.** Energy closure of the whole plant is within about 1 %.
 
 **Cross-checks against the sources.**
-- R-301's adiabatic rise is 74 K, against about 42 K in US 4,098,683 A. This feed has more
-  olefins than the patent's (the Rotterdam C5 olefins and isoamylenes), so the second stage would
-  need more recycle gas or a quench. That is an open item (I-03), not a fault of the balance.
+- R-301's adiabatic rise is 73 K, against about 42 K (545 to 620 °F) in US 4,098,683 A's
+  second zone. The feed does not explain the gap. The patent's pygas has a bromine number of 45
+  and a diene value of 25.5; this feed works out to a bromine number of about 42 (C=C counted
+  from S1's dienes, olefins, styrene and DCPD), and the olefin load left for the second stage
+  is about the same per kg in both. Both use 1500 scf of recycle gas per barrel. The cause is
+  left open. Candidates:
+  - the patent's liquid diluent recycle (2475 bbl/d), which passes both zones and is not in this
+    model;
+  - the heat capacity and composition of the recycle gas in `scripts/balance.py`, and its ideal
+    gas enthalpies;
+  - partly liquid-phase operation in the patent;
+  - the patent's example figures themselves, which do not agree with each other (33,000 bbl/d of
+    fresh feed against 40,120 lb/h, a factor of about 10).
+
+  The 73 K rise stays an open item (I-03): it would need more recycle gas, a quench or a split
+  bed. It is not a fault of the balance.
 - The Raoult flash finds the second-stage feed fully vaporised at E-301's outlet, while the BREF
   describes it as partly vaporised there. The ideal model overstates the volatility at 5.75 MPa
   (L-2).
@@ -233,16 +294,24 @@ cites them with provenance `assumed` and source `scripts/balance.py`; the balanc
 | Utility | Model, kWh/t heart cut | BREF Table 4.3 range, kWh/t | Comparison |
 |---|---|---|---|
 | Steam | 420 | 182 to 363 | above the range |
-| Fired heat | 39 | 40 to 226 | just below the range |
+| Fuel | 39 absorbed; 44 to 46 fired | 40 to 226 | fired: inside the range, at the low end |
 | Electricity | 15.0 | 15 to 54 | at the low end |
-| Total | 474 | 418 to 462 | above the range |
+| Total | 474 absorbed; 478 to 481 fired | 418 to 462 | above the range |
+
+**Basis of the fuel row.** The BREF gives the fuel consumed per tonne of product. The model's
+H-301 duty Q7 is the heat absorbed by the process (39.3 kWh/t), and the LCA counts it so
+(`lca/lca.yaml`, as hda-1 and btx-1). At an ASSUMED heater efficiency of 0.85 to 0.90 the fuel
+fired is 44 to 46 kWh/t, inside the BREF range. The KPIs in `benchmarks/aromatics.yaml` use the
+absorbed heat, so their total is about 5 kWh/t lower than on the BREF's basis. Only the steam,
+and with it the total, are out of range.
 
 **Why the steam is high.** C-101 vaporises the cold raw feed with no feed preheat and no heat
 integration: its reboiler is about half of all steam. The first-stage effluent, the depentaniser
 bottoms and the second-stage effluent after E-301 could all preheat that feed.
 
 **Pinch at C-101's reboiler.** The bottoms at 467 K are only 4 K below the steam's saturation
-temperature. A real plant would use a fired or HP-steam reboiler, or a lower column pressure.
+temperature. A real plant would use a fired or HP-steam reboiler, or a lower column pressure. The
+same temperature cracks DCPD (L-5, I-06), which also argues for a lower bottom temperature.
 
 **Status.** Kept as an honest result: no heat integration is designed at the concept stage
 (open item I-02).
@@ -305,8 +374,17 @@ belongs to btx-1's own review (open item I-04).
   - the vacuum system of C-102;
   - catalyst regeneration and spent catalyst (BREF 0.0015 to 0.04 kg/t and 0.009 to 0.12
     kg/t; not in the inventory);
-  - the green oil and gums formed in the first stage.
+  - the green oil and gums formed in the first stage;
+  - the pyridine and benzoic acid of the dataset's feed, their hydrogen use (about 0.015 wt%
+    of the pygas) and the ammonia and water they would form (D-003).
 - **L-4.** The off-gas H2S goes to amine treating and sulfur recovery outside the boundary.
+- **L-5.** DCPD cracking is not modelled. C-101 runs above atmospheric pressure, and its bottoms
+  hold about 10 mol% DCPD at 467 K (194 °C). That is well above the roughly 150 °C at which DCPD
+  splits back to cyclopentadiene at an appreciable rate. The cyclopentadiene would go overhead
+  to the reactors: it would take hydrogen and load the first stage, and it forms gum and polymer.
+  The LVOC BREF (4.2.2.1.1) asks for little DCPD overhead for this reason, because DCPD and
+  cyclopentadiene would be hydrogenated too. The model assumes none goes overhead (D-005), so
+  that hydrogen and first-stage load are not counted.
 
 ## Open items
 
@@ -314,8 +392,13 @@ belongs to btx-1's own review (open item I-04).
   main, and link the feed in the LCA.
 - **I-02.** Heat integration: feed preheat of C-101 from the hot product streams; a fired or HP
   reboiler at C-101 (D-009).
-- **I-03.** R-301's temperature rise of 74 K: more recycle gas, a quench, or a split bed (D-008).
+- **I-03.** R-301's temperature rise of 73 K, against the patent's 42 K with a feed of about the
+  same unsaturation. The cause is open (D-008). Fix the rise with more recycle gas, a quench or a
+  split bed.
 - **I-04.** A consumer of the heart cut (btx-1 or a pygas extraction entry), in that entry's own
   review (D-011).
-- **I-05.** Sulfur species other than thiophene, the green-oil make, and catalyst consumption
-  (L-3).
+- **I-05.** The sulfur species modelled apart rather than lumped as thiophene, the nitrogen and
+  oxygen species (pyridine, benzoic acid), the green-oil make, and catalyst consumption (L-3).
+- **I-06.** DCPD cracking in C-101 (L-5). Either lower the bottom temperature (C-101 at or below
+  atmospheric pressure, or more of the C8 tail left in its bottoms), or count the
+  cyclopentadiene sent to the reactors and its hydrogen.
