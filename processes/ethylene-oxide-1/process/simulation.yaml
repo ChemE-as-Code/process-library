@@ -1,0 +1,87 @@
+# DWSIM CROSS-CHECK of ethylene-oxide-1 (DESIGN.md D-012, core ADR 0110 and 0113). It fills no
+# plant value: run it as `cheme process simulate --check`, never `--fill`. Where DWSIM and the
+# published design differ, DESIGN.md records both values; neither replaces the other.
+#
+# TAGS: the flowsheet's step ids (C101, C102, ...) and the equipment tags (C-101, C-102, ...) overlap
+# but do not coincide. Step C102 is the EO stripper = equipment C-201; equipment C-102 is the
+# carbonate CO2 removal = step A101. C103 = E-203 + V-201 (stripper condenser and light-ends drum),
+# C104 = C-202 (EO column), C105 = C-203 (bleed concentrator), E104 = E-204 (product chiller),
+# E103 + R201 = E-201/E-202 (lean/rich exchanger). Steps below are named by step id first.
+#
+# This file covers what the flowsheet AS DRAWN lets DWSIM carry at one property package: the
+# aqueous side of the plant (NRTL, at most 4 bar(a)): the rich/bottoms mixer M201, the glycol
+# bleed split X102, the stripper overhead condenser and light-ends drum C103 (a flash) and the
+# glycol bleed concentrator C105. The gas loop with the reactor and the stripper, the EO column
+# and the product chiller need energy streams the flowsheet does not draw one per duty; they
+# are run from scripts/dwsim-crosscheck/ on a temporary copy (D-012), not here.
+#
+# EXCLUDED, with the reason (all keep the hand-balance values of scripts/balance.py):
+# - M101 M102 E101 E102 X101 K101 K102 M104 X103 M103: the methane-ballasted gas loop is a
+#   different property package (Peng-Robinson) from the aqueous liquids; run in
+#   scripts/dwsim-crosscheck/gas-loop.yaml.
+# - R101: four energy streams (Q1 to Q4) on one conversion reactor, which DWSIM refuses ("one
+#   energy stream per duty"). THE PLANT'S DOMINANT ENERGY TERM (43.2 MW of reaction heat, 26.7
+#   MW of it raised as steam) IS THEREFORE NOT CHECKED IN THIS FILE; scripts/dwsim-crosscheck/
+#   gas-loop.yaml checks it on a temporary copy with the reactor's steam streams merged.
+# - C101 (EO absorber, equipment C-101): as drawn (a component separator) two material streams in and two out, which
+#   no DWSIM unit takes. A rigorous column (distillation_column, condenser none, no reboiler, gas
+#   fed at the bottom stage, lean absorbent at stage 1, Peng-Robinson) WAS tried at 4, 8 and 12
+#   stages on the design's own feeds S9 and S21: it did not converge ("Solver reached the maximum
+#   number of iterations" at 4 and 8; "Failed to fulfill mass balance for Ethylene, relative
+#   error 0.71" at 12). Excluded for that reason, not because the route has no rigorous column
+#   (D-012). The stage count is not in the published design and would have been a tuning variable.
+# - A101 (hot potassium carbonate CO2 removal, equipment C-102): an electrolyte solution; DWSIM refuses
+#   electrolytes. Its 5.87 MW of regeneration steam (Q2) and 4.82 MW of cooling (Q12) are the
+#   hand balance's (3.0 GJ/t CO2, ASSUMED) and NOT CHECKED.
+# - R201, E103 (equipment E-201/E-202): the lean/rich exchanger is one energy stream (Q8) between two steps, and E103 has
+#   three energy streams (Q8, Q9, P3): DWSIM refuses both. NOT CHECKED here (the duty is the
+#   sensible heat of ~650 t/h of water through 71 K, a heat-capacity sum, D-012).
+# - C102 (EO stripper, equipment C-201), C104 (EO column, C-202), E104 (product chiller, E-204): a second energy stream each (Q5
+#   import steam, P6 and P5 auxiliary power) which DWSIM refuses on a column or heater; run in
+#   scripts/dwsim-crosscheck/columns.yaml on a temporary copy (as shortcut columns; a rigorous
+#   stripper, 8 to 12 stages with the reboiler at the published 15.4 MW, 60 MW, 30 MW or at 403 K,
+#   did not converge in NRTL, D-012).
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: NRTL
+method_selection:
+  facts:
+    pressure_value: 4            # the highest pressure of the simulated units: C103's condensate S30 and the rich absorbent S24 at 400 kPa(a)
+    pressure_unit: bar(a)
+    is_polar: true               # water, ethylene oxide, glycol: oxygenates
+    is_electrolyte: false        # the carbonate unit A101 is excluded; nothing simulated here is ionic
+    has_pseudocomponents: false  # pure compounds with CAS numbers
+    interaction_parameters_available: true   # UNCERTAIN: whether DWSIM's NRTL set holds fitted pairs for EO-water, EO-glycol and for the dissolved gases cannot be read from the databank (D-012); the dissolved gases (CO2, C2H4, CH4, O2, Ar, C2H6) are treated as ordinary NRTL components by vapour-pressure extension, which is a substitution, not a model of gas solubility
+    liquid_liquid_expected: false  # EO and water are miscible; glycol and water are miscible
+    vapor_association_expected: false  # no carboxylic acids or HF
+exclude: [M101, M102, E101, R101, E102, C101, X101, K102, M104, K101, X103, A101, M103, R201, C102, E103, C104, E104]
+specs:
+  M201: {}
+  X102:
+    split:
+      bleed: {value: 0.0047742, provenance: assumed, source: "flowsheet S28/S27: the bleed fraction core's spec `lean` solved (3118.02 / 653118 kg/h), D-006"}
+  C103:
+    unit: flash
+    temperature: {value: 313.15, provenance: assumed, source: "D-007: the stripper overhead condensed at 313 K (flowsheet S13, S30)"}
+    pressure: {value: 240, provenance: assumed, source: "D-007: flowsheet S13 at 240 kPa(a)"}
+    outlets: {lights: vapor, liq: liquid}
+  C105:
+    unit: shortcut_column
+    light_key: H2O
+    heavy_key: MEG
+    light_key_in_bottoms: 0.5753     # flowsheet S34: water mole fraction of the crude glycols, which core's 96 % water recovery gives (D-006)
+    # TUNING VARIABLE (ASSUMED): a small non-zero fraction standing in for the exact zero of the
+    # flowsheet's S33 (no glycol in the condensate). Any glycol purity of the condensate that
+    # follows from it is NOT a check.
+    heavy_key_in_distillate: 1.0e-6
+    # TUNING VARIABLE (ASSUMED): the real unit is a single-effect evaporator with no reflux, which
+    # a shortcut column cannot represent; the reflux ratio is set just above DWSIM's minimum
+    # (0.033) so that the duty is close to that of an evaporator. The duty is therefore an
+    # evaporator-like figure, not a column design.
+    reflux_ratio: 0.05
+    condenser: total
+    condenser_pressure: {value: 101.325, provenance: assumed, source: "D-006: atmospheric concentrator (the flowsheet's S33 and S34 are at 300 kPa(a): an open inconsistency, D-012 I-3)"}
+    reboiler_pressure: {value: 110, provenance: assumed, source: "ASSUMED: 10 kPa above the condenser"}
+    outlets: {top: distillate, bot: bottoms}
+

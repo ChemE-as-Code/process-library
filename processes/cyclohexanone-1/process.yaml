@@ -62,13 +62,19 @@ validation:
     298.15 K (no property package of core covers these liquids), and the mixers' and
     compressors' outlet temperatures; the column duties rest on ASSUMED reflux ratios. The
     result, 2.84 MJ of heat per kg of which R-101's steam covers 1.35 MJ, lies inside US
-    10,301,243 B2's claimed limit and near its Example 2. Preliminary gate-to-gate LCI; in the
+    10,301,243 B2's claimed limit and near its Example 2, with ASSUMED reflux ratios: on
+    measured vapour pressures C-202's reflux 2 is 1.45 times the minimum, not 1.6, and its
+    duty could be about 7 % higher (DESIGN.md D-013). A DWSIM cross-check (Peng-Robinson)
+    lists open questions and fills no value; its shortcut-column minimum refluxes are not
+    usable (D-013). Preliminary gate-to-gate LCI; in the
     Atlas build the phenol and hydrogen are linked to acetone-1 and hydrogen-1, the steam counted
     as heat, the process water as deionised water, and electricity, cooling water and the
     effluent through the shared proxies; the purge gas and the heavy residue are the gaps. The
     catalysts' replacement is an open input (no open rate). cheme maturity reaches no level
     (assumed splits); the claim `maturity: concept` is the lowest value of the schema, not an
-    evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.
+    evidenced level. Not reviewed. Needs cheme-as-code 1.13.0 for the balance and the first release after 1.17.0
+    for process/simulation.yaml (`simulator_compound: user-defined`, ADRs 0106, 0113, 0114 are in core's
+    Unreleased changelog; run with 1.17.0 at core 2a7f51fc).
 chemistry:
   inputs:
     - {chemical: phenol, role: feedstock, inventory_key: "feed:PHF", note: "Phenol (acetone-1, cumene route), 0.9625 kg/kg; 99.6 % of it ends in the product (the stoichiometric 0.9589 kg/kg)"}

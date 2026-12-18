@@ -479,3 +479,29 @@ Decision: the design case is solved a second time in Aspen Plus V14 as a cross-c
 - Model: `process/aspen/hydrogen-1.inp`, drafted by `cheme process aspen-input` from the same translated model DWSIM gets (core ADR 0109, ADR 0112), and `process/aspen/hydrogen-1.bkp`, written from it by Aspen's batch engine (`aspen hydrogen-1.inp /mmbackup`), with the user name removed from its header. Property method PENG-ROB with Aspen's own binary parameters (EOS-LIT). The pre-reformer and reformer as `REQUIL`, the PSA as `SEP`; tear S2. Drafted, not reviewed by an engineer: it is a check on the DWSIM model, and the record names it as such.
 - `process/simulation.aspen-plus.yaml` writes the feeds, leaves out the steps DWSIM leaves out (the same `exclude:`, whose outlets are boundary feeds with the plant's values), and reads back every value the design case does not author. `cheme process crosscheck aspen-plus --record` writes `process/simulation-run.aspen-plus.json` and `.md` (191 values).
 - Result: converged, and close to DWSIM throughout: temperatures within 2.4 K (S7), flows within 0.4 %, duties within 0.8 %, compositions within 0.0021. No value beyond the listing thresholds (5 %, 5 K, 0.01).
+
+## D-018 Classification of the Aspen cross-check differences (2026-12-16)
+Decision: the cross-check (D-017) listed nothing at its first thresholds. Core's cross-check now also lists a fraction of at least 0.001 that differs by more than 25 % of the plant's value (ADR 0113), which lists one value here. It is settled by data in DWSIM's favour.
+- Primary simulator: DWSIM 9.0.5 fills the plant's values. It reruns without a licence, in CI and for any reader, and the plant's specs and decisions were written for it. This is a choice of reproducibility, not a claim that DWSIM is the more accurate of the two (ADR 0113).
+- CO2 in the process condensate S15 (V-201 at 313.15 K, 2950 kPa(a), 0.164 CO2 in the gas): 0.00212 in DWSIM, 0.00007 in Aspen. **Property data**, settled: the Henry's-law constant of CO2 in water as commonly cited (Sander 2015, Atmos. Chem. Phys. 15, 4399: 3.3e-4 mol m-3 Pa-1 at 298.15 K, temperature coefficient 2400 K; recalled, not read in this run) gives 0.0020, 7 % below DWSIM and about 29 times Aspen's. Aspen's EOS-LIT set evidently holds no usable CO2-water parameter. DWSIM's value stands; not critical (the condensate goes to M-401).
+
+## D-019 Product flow of the simulated basis in the design basis and the LCA README (2026-12-17)
+Context: issue #1902 (Port of Rotterdam comparison, tracker #1887). `process/design-basis.yaml`
+still gave `product_kg_per_h: 9109.9` "from stream S17", and the inventory table, the CO2 split
+and the balance check of `lca/README.md` still used that product flow of the concept balance,
+although S17 has been 9077.69 kg/h since the DWSIM run (D-016, 0.35 % below the 100 000 Nm3/h of
+D-002, the feed not rescaled). The generated `lca/` files were already on the simulated basis.
+Decision: `product_kg_per_h` is 9077.69, with a comment naming S17, D-016 and the old value; the
+100 000 Nm3/h design capacity (D-002) and `product_kmol_per_h` (its ideal-gas conversion) stay
+as the requirement. `lca/README.md` takes its per-kg figures from the `plant` column of
+`inventory.csv` divided by 9077.69 kg/h (unallocated; the `quantity` column carries hydrogen's
+exergy share of 90.1 %). Per kg H2, before -> after: natural gas feedstock 3.217 -> 3.228 kg,
+trim fuel 0.617 -> 0.619 kg, demineralised water 15.66 -> 15.71 kg, air 30.89 -> 31.00 kg,
+export steam 10.55 -> 10.585 kg, blowdown 0.210 -> 0.211 kg, heat to cooling water 3.30 -> 3.42
+kWh, fossil CO2 10.10 (stack) -> 10.135 (stack 10.107 + deaerator vent 0.028), of which
+feedstock carbon 8.47 -> 8.51 and trim-fuel carbon 1.63 -> 1.63; mass balance 50.383 -> 50.551
+kg in and out. Text only: no stream, inventory or result changes (9.13771 kg CO2-eq per kg H2,
+exergy-allocated). The D-013 result paragraph keeps its 2026-10-27 numbers as the record of
+that date.
+Rejected: rescaling the natural gas feed to restore 100 000 Nm3/h exactly (a new simulation for a
+0.35 % difference, not asked by the issue).

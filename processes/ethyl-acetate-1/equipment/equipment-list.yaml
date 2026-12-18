@@ -1,0 +1,19 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps;
+# the duties are those of the simulation run (process/flowsheet.yaml, design case) and are not
+# repeated here. Design pressures, temperatures, sizes and materials are not set (basic
+# engineering). Acetic acid service: stainless steel (to be chosen). All values ASSUMED unless a
+# source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - {id: m_101, TagName: M-101, type: Vessel, EquipmentDescription: "Feed drum: fresh acid, fresh ethanol and the overhead of the finishing column C-102", note: "150 kPa(a) (D-008). Excluded from the DWSIM model: its outflow S3 is set by scripts/balance.py (D-009)."}
+  - {id: p_101, TagName: P-101, type: Pump, EquipmentDescription: "Reactor feed pump, 150 to 400 kPa(a)", note: "Efficiency 0.65 ASSUMED, electric drive (P1) (D-010)."}
+  - {id: e_101, TagName: E-101, type: HeatExchanger, EquipmentDescription: "Feed heater to 90 C with LP steam", note: "Q1 (D-006)."}
+  - {id: r_101, TagName: R-101, type: Reactor, EquipmentDescription: "Reaction zone of the reactive column: sulfonic acid resin, about 90 C, conversion of the acid 99.95 % (conversion reactor standing for the column's reaction zone)", note: "Adiabatic in DWSIM, 30 kPa drop; the resin catalyses the equilibrium reaction (K about 3.5), the column's water removal gives the conversion (D-004, L-1)."}
+  - {id: x_101, TagName: X-101, type: Column, EquipmentDescription: "Reactive distillation column with condenser and decanter (Type II, Lai et al. 2007): specified split of its overhead and bottoms", note: "Reboiler Q2 and condenser Q5 scaled from the published design (D-005); decanter at 40 C, a specified component split taken from the net recoveries of Lai et al. 2007 Table 4 and applied by scripts/balance.py (D-007); the acid goes entirely to the crude ester phase, which is what leaves the residual acid of D-012. No independent liquid-liquid calculation stands behind it (I-06). Not a rigorous column (D-004)."}
+  - {id: c_102, TagName: C-102, type: Column, EquipmentDescription: "Ethyl acetate finishing column: product as bottoms, ethanol, water and some ester overhead to the feed drum", note: "105/120 kPa(a), 25 stages, feed stage 13, reflux ratio 3.5, rigorous model, ASSUMED (D-008)."}
+  - {id: e_103, TagName: E-103, type: HeatExchanger, EquipmentDescription: "Product cooler to 40 C", note: "Cooling water Q8 (D-010)."}
+  - {id: p_103, TagName: P-103, type: Pump, EquipmentDescription: "Stripper feed pump, 105 to 140 kPa(a)", note: "Efficiency 0.65 ASSUMED, electric drive (P2) (D-010)."}
+  - {id: c_103, TagName: C-103, type: Column, EquipmentDescription: "Aqueous-phase stripper: ethanol and ethyl acetate overhead to X-101, process water at the bottom", note: "105/120 kPa(a), 10 stages, feed stage 4, reflux ratio 0.5, bottoms flow set to 145 kmol/h, rigorous model, ASSUMED (D-008)."}

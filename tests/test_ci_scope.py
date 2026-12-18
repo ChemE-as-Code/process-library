@@ -121,7 +121,11 @@ def test_what_a_plant_job_reads_still_checks_every_plant(tmp_path):
 
 def test_balance_checker_checks_every_process_but_no_plant(tmp_path):
     lib = _library(tmp_path)
-    for path in ("scripts/check_balance_scripts.py", "scripts/balance_known_deviations.yaml"):
+    for path in (
+        "scripts/check_balance_scripts.py",
+        "scripts/balance_known_deviations.yaml",
+        "scripts/run_check_scripts.py",
+    ):
         got = ci_scope.scope(lib, [path])
         assert got["full"] is False and got["plants"] == [] and got["engineering"] is False
         assert got["processes"] == ["a-1", "b-1", "no-plant", "pilot-1"], path
@@ -143,22 +147,23 @@ def _job_text(job: dict) -> str:
 
 def test_tooling_is_not_read_by_a_plant_job():
     """ADR 0051: no step of the validate or balance-scripts job names a script, schema or
-    package of the library tooling; they run only core's cheme and the balance checker. The
-    engineering job installs ./python for the tests, but its marked modules import no tooling."""
+    package of the library tooling; they run only core's cheme, the balance checker and the
+    check-script runner (ADR 0069). The engineering job installs ./python for the tests, but its
+    marked modules import no tooling."""
     import ast
 
     workflow = _workflow()
     scripts = {p.name for p in (KIT / "scripts").iterdir() if p.is_file()}
     listed = {f"{name}.py" for name in ci_scope.TOOLING_SCRIPTS}
     assert listed <= scripts, f"TOOLING_SCRIPTS names a script that is gone: {listed - scripts}"
-    assert not listed & {"ci_scope.py", "check_balance_scripts.py"}
+    assert not listed & {"ci_scope.py", "check_balance_scripts.py", "run_check_scripts.py"}
     for name in ("validate", "balance-scripts"):
         text = _job_text(workflow["jobs"][name])
         for script in listed:
             assert script not in text, (name, script)
         assert "schemas/" not in text and "./python" not in text and "cheme_as_code_lci" not in text, name
         used = set(re.findall(r"scripts/([\w.\-]+)", text))
-        assert used <= {"ci_scope.py", "check_balance_scripts.py"}, (name, used)
+        assert used <= {"ci_scope.py", "check_balance_scripts.py", "run_check_scripts.py"}, (name, used)
     # the balance job's checker reads its list of known deviations
     assert "balance_known_deviations.yaml" in (KIT / "scripts" / "check_balance_scripts.py").read_text()
     assert not any(rule.fullmatch("scripts/balance_known_deviations.yaml") for rule in ci_scope.TOOLING)

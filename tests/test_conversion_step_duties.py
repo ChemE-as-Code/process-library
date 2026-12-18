@@ -32,6 +32,7 @@ KIT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(KIT / "scripts"))
 
 import check_balance_scripts as cbs  # noqa: E402
+import run_check_scripts as rcs  # noqa: E402
 
 MISSING_MODULE = re.compile(r"ModuleNotFoundError: No module named '([\w.]+)'")
 
@@ -41,6 +42,19 @@ def _written_duties(flowsheet: dict) -> set[tuple[str, str]]:
     return set(cbs.conversion_duties(flowsheet))
 
 
+def balance_scripts(folder: Path) -> list[str]:
+    """The migrated balance scripts of a process folder: their code (not a docstring or a
+    comment) names BALANCE_OUTPUT (check_balance_scripts.follows_contract), and they are not a
+    declared check script (``# check-script:``, run_check_scripts.py, ADR 0069), which supplies
+    the flowsheet nothing and is therefore never cited (#1878)."""
+    out = []
+    for script in sorted((folder / "scripts").glob("*.py")):
+        text = script.read_text(encoding="utf-8")
+        if cbs.follows_contract(text) and rcs.check_marker(text) is None:
+            out.append(f"scripts/{script.name}")
+    return out
+
+
 def _cases() -> list[tuple[str, str, frozenset]]:
     cases = []
     for path in sorted((KIT / "processes").glob("*/process/flowsheet.yaml")):
@@ -48,13 +62,25 @@ def _cases() -> list[tuple[str, str, frozenset]]:
         if not written:
             continue
         folder = path.parents[1]
-        for script in sorted((folder / "scripts").glob("*.py")):
-            if "BALANCE_OUTPUT" in script.read_text(encoding="utf-8"):
-                cases.append((folder.name, f"scripts/{script.name}", frozenset(written)))
+        for script in balance_scripts(folder):
+            cases.append((folder.name, script, frozenset(written)))
     return cases
 
 
 CASES = _cases()
+
+
+def test_only_scripts_that_follow_the_contract_are_collected(tmp_path):
+    """#1878: a docstring that names the variable, or a declared check script that writes an
+    (empty) balance output, is not a balance script; one that calls the write is."""
+    scripts = tmp_path / "scripts"
+    scripts.mkdir()
+    write = 'import os\nTARGET = os.environ.get("BALANCE_OUTPUT")\n'
+    (scripts / "balance.py").write_text('"""The balance."""\n' + write)
+    (scripts / "docstring.py").write_text('"""Writes no BALANCE_OUTPUT file."""\nprint(1)\n')
+    (scripts / "comment.py").write_text("# not a BALANCE_OUTPUT script\nprint(1)\n")
+    (scripts / "check.py").write_text("# check-script: DESIGN.md D-001\n" + write)
+    assert balance_scripts(tmp_path) == ["scripts/balance.py"]
 
 
 def test_the_entries_of_396_are_covered():

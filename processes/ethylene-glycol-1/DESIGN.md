@@ -57,6 +57,9 @@ methane ballast as pure CH4 (natural gas impurities neglected); demineralised ma
 Reason: issue case notes: ethylene and oxygen are boundary feeds; asu-1 makes oxygen at that
 purity. No olefins (steam cracker) process exists in the library yet: ethylene is a plain
 boundary feed. BREF 7.2.2.1 requires very pure ethylene and oxygen.
+Update 2026-12-17 (D-014): the library now has ethylene-1 (ethane steam cracker), and the Atlas
+LCI links feed:ETH to its polymer-grade ethylene (lca/mappings.yaml); ethylene stays a boundary
+feed of this flowsheet.
 
 ## D-004 EO section: reactor, absorption, CO2 removal, purge (2026-10-28)
 Decision (all ASSUMED inside the cited ranges):
@@ -186,7 +189,7 @@ Decision: duties are a lumped estimate in scripts/eg_balance.py, all ASSUMED (ga
   **54.9 MW = 3.95 GJ/t MEG (1.10 kWh/kg)**, 2.4 times the first estimate (22.5 MW,
   1.62 GJ/t).
 - Evaporator economy 3.2 (four effects) with the hydration heat (23.4 MW) credited; reflux
-  ratios 0.3 (drying), 1.2 (MEG: ASSUMED; 1.7 times the DWSIM NRTL minimum and about 5 times a vapour-pressure estimate of the minimum, see D-013), 2.0 (DEG, TEG); latent heats MEG 52, DEG 57, TEG 61 kJ/mol. Power 6.76 MW = 0.135 kWh/kg MEG: recycle
+  ratios 0.3 (drying), 1.2 (MEG: ASSUMED; 1.7 times the DWSIM NRTL minimum and about 5 times a vapour-pressure estimate of the minimum, see D-013; measured MEG/DEG VLE gives a minimum of about 0.2-0.3, D-014), 2.0 (DEG, TEG); latent heats MEG 52, DEG 57, TEG 61 kJ/mol. Power 6.76 MW = 0.135 kWh/kg MEG: recycle
 compressor 4.36 MW (1950 -> 2200 kPa(a), isentropic 0.75), lean absorbent pump 1.0 MW, glycol
 feed pump 0.4 MW, auxiliaries 20 kWh/t MEG. Cooling water 170.9 MW = 3.42 kWh/kg MEG (the last
 evaporator effect and the lean absorbent cooler dominate; the last-effect vapour is not used as
@@ -255,6 +258,12 @@ technosphere: ethylene, the glycols as products, treatment of the glycol heavies
 combustion of a hydrocarbon purge gas; biosphere: ethylene to air (C2H4, fossil). Core: the
 `_reactor_rules` selectivity bug (D-006); a consumable composition in lca.yaml for the element
 balance (D-010).
+
+Update 2026-12-17 (D-014): ethylene, ethylene-oxide, ethylene-glycol, diethylene-glycol and
+triethylene-glycol are now in chemicals/chemicals.yaml (process.yaml chemistry uses the glycol
+entries); feed:ETH is linked to ethylene-1 in lca/mappings.yaml, the heavies to hazardous-waste
+incineration and the purge to energy recovery (cut off), and C2H4 to air is mapped as an
+elementary flow. The core items are not re-checked here.
 
 ## D-012 Review responses: concept gate scope and maturity claim (2026-10-28)
 Decision (review 2026-10-28-pfd-lci-review #6, #8):
@@ -338,6 +347,10 @@ reproducibility without a licence (ADR 0113); there is no Aspen cross-check of t
   lower requirement, not a higher one. Stage counts (26.5, 31.4, 11.2) are Gilliland estimates
   at the assumed refluxes and are not design data; the duties are the plant's current
   calculated, unreviewed values (what lca/ publishes).
+  **Confirmed by D-014 (2026-12-17)**: measured MEG/DEG VLE (Yang et al. 2014, J. Chem.
+  Eng. Data 59, 1273; ThermoML) gives relative volatilities of 4.4-5.9 at 10 kPa and a C-601
+  minimum reflux of about 0.2-0.3, so the vapour-pressure estimate above holds; D-014 also
+  withdraws the 75.0 MW and states the net direction of the published 57.5 MW (E-401 open).
 - **Product states**: the columns deliver MEG at 404.9 K, 10 kPa(a) and DEG at 418.6 K, 3 kPa(a).
   The earlier hand streams (313 K, 300 kPa) had no cooler or pump behind them and 3.7 MW of
   cooling was unbooked. E-601, P-601, E-602, P-602 are now steps (streams S40-S43, energy Q25-Q28);
@@ -364,7 +377,7 @@ reproducibility without a licence (ADR 0113); there is no Aspen cross-check of t
 | C-501 reboiler | 7.60 MW | 8.96 MW | model choice (constant latent heat and assumed reflux against shortcut with NRTL enthalpies) | yes (C-501) | open, DWSIM kept as the demanding value |
 | C-601 reboiler / condenser | 25.57 / 25.57 MW | 26.71 / 27.55 MW | model choice | yes (C-601, largest steam user) | open |
 | C-602 reboiler / condenser | 1.86 / 1.86 MW | 1.98 / 2.09 MW | model choice | no (2 % of the steam) | recorded |
-| C-601 minimum reflux, NRTL / UNIQUAC | n/a | 0.69 / 1.88 (vapour-pressure estimate 0.20-0.29) | property data (missing MEG/DEG pair in both models; UNIQUAC not a second opinion) | yes (stages and duty of C-601) | **open, not an upward exposure**: the vapour-pressure check favours the low value, so reflux 1.2 and the duty 26.7 MW are conservative; a measured MEG/DEG VLE would fix it |
+| C-601 minimum reflux, NRTL / UNIQUAC | n/a | 0.69 / 1.88 (vapour-pressure estimate 0.20-0.29) | property data (missing MEG/DEG pair in both models; UNIQUAC not a second opinion) | yes (stages and duty of C-601) | **open, not an upward exposure**: the vapour-pressure check favours the low value, so reflux 1.2 and the duty 26.7 MW are conservative; measured MEG/DEG VLE (Yang et al. 2014, D-014) gives about 0.2-0.3 |
 | bottoms temperatures S29 / S33 / S35 | 433.2 / 443.2 / 463.2 K | 428.5 / 457.3 / 460.5 K | property data (vapour pressures, activity coefficients) | no | recorded |
 | product coolers E-601 / E-602 | 0 (not booked) | 3.44 / 0.29 MW | missing unit, not physics | yes (E-601 3.4 MW) | closed by the new steps |
 | MEG product flow | 50 000 kg/h | 49 999 kg/h | convention (keys fix the split) | no | closed |
@@ -378,3 +391,89 @@ reproducibility without a licence (ADR 0113); there is no Aspen cross-check of t
   `pydexpi_composition_fractions` in BFD/PFD); core does not verify NRTL's enthalpy reference
   (reactor energy closure unsupported, moot while R401 is excluded); stage counts are Gilliland
   estimates; column reflux ratios are D-008's assumptions.
+
+## D-014 Steam figure kept, stale texts, EO section kept in place (2026-12-17)
+Issue #1895 (from the Port of Rotterdam comparison, #1887) raised four points.
+
+1. **The LCI's MP steam stays at 57.5 MW = 4.14 GJ/t MEG** (1.150 kWh/kg MEG unallocated,
+   1.058 kWh/kg mass-allocated in lca/inventory.csv). The issue asked whether it should move to
+   the 75.0 MW (5.40 GJ/t) of D-013's UNIQUAC run of C-601 at reflux 2.44. It should not: that run
+   is not a second opinion, because the MEG/DEG pair that governs the split has no fitted parameter
+   in DWSIM's NRTL or UNIQUAC set (DWSIM estimates a missing pair; found 2026-12-16 in the ChemSep
+   tables its sets derive from, recorded in D-013 by PR #1881). This decision does not rest on
+   that work; D-013's UNIQUAC paragraph and table row and D-008's reflux note point here.
+   Checked here, independently (calculated):
+   - Vapour pressures (`thermo`, Raoult's law): MEG/DEG relative volatility 6.1 at 405 K, 5.2 at
+     430 K and 4.5 at 457 K.
+   - Measured isobaric MEG + DEG VLE (Yang, Sun, Qin, Feng, Zhang and Feng 2014, J. Chem. Eng.
+     Data 59, 1273-1280, doi:10.1021/je401020e; open in NIST TRC's ThermoML archive): the
+     relative volatility we calculate from its x-y points is 4.4 to 5.9 at 10 kPa, C-601's
+     condenser pressure (one point near pure MEG gives 8.0, where the value turns on the third
+     decimal of y), 4.2 to 5.2 at 20 kPa and 4.0 to 4.5 at 40 kPa. The pair is close to ideal,
+     and the vapour-pressure estimate is confirmed.
+   - Binary Underwood for a saturated liquid feed with S29's glycols (MEG 0.952 mol in the
+     glycols) and a distillate of 0.99965 MEG: minimum reflux 0.20-0.29 at the vapour-pressure
+     ratios, 0.21-0.30 at the measured 10 kPa ones.
+   The assumed reflux 1.2 (D-008) is 4 to 6 times that minimum, so the published C-601 duty
+   (26.7 MW) is conservative, not short. That is shown for the C-601 term only, not for the
+   plant figure. As an indication (not published): at 1.3 times the minimum (reflux about 0.38)
+   the boil-up scales by (1 + 0.38)/(1 + 1.2) and C-601 would need about 16.7 MW (-10 MW), the
+   plant about 47.5 MW (3.4 GJ/t MEG) on that term alone. E-401 is open the other way (D-013):
+   15.2 MW in the hand balance (published) against 21.9 MW in a first DWSIM run (unverified; its
+   implied heat capacity of 4.9 kJ/(kg K) looks high), up to +6.7 MW. With both terms moved the
+   plant would need about 54.2 MW (3.9 GJ/t); with C-601 kept at reflux 1.2 and E-401 at the
+   DWSIM value, about 64.2 MW (4.6 GJ/t). So the published 57.5 MW is not shown to be
+   conservative while E-401 is open; its net direction is not settled. lca/lca.yaml's feed:MPS
+   says so. The reflux stays ASSUMED at 1.2 as a design choice (the measured VLE confirms it is
+   conservative); stage counts still need the water-glycol pairs, which have no measured fit
+   here. No inventory value changes.
+2. **process.yaml** `validation.notes` said the steam import "is 3.95 GJ/t MEG"; that was the hand
+   estimate after the 2026-10-28 review (D-008). It now states 4.14 GJ/t (D-013) with the history.
+   The 3.95 in D-005's sensitivity table and in D-008's first part are the hand estimate of that
+   date, as D-008's update says; the sensitivity was not rerun with the DWSIM columns.
+3. **feed:ETH** in lca/lca.yaml (and so lca/inventory.csv and lca/dataset.yaml) said there was no
+   olefins process in the library; lca/mappings.yaml has linked it to ethylene-1's
+   product:ETHYLENE since the mapping step of 2026-11-01. The text now names that link, as
+   ethylene-dichloride-1 and lldpe-1 do. feed:OXY had the same stale "no background linked yet"
+   against its asu-1 link and is corrected with it, and so are the other exchanges the Atlas
+   build links (checked in a build of 2026-12-18): feed:MET (natural gas by mass), feed:PW
+   (demineralised water market), feed:POWER (electricity, medium voltage), feed:MPS (heat from
+   steam), product:CW (cooling-water service), product:WW (waste water treatment), product:HVY
+   (hazardous-waste incineration), product:PURGE (cut off at energy recovery) and the silver
+   catalyst (a screening proxy); the lca.yaml and lca/mappings.yaml headers say so. Each stays
+   `missing:` for the cheme factors run, which connects no background.
+   process/design-basis.yaml's ethylene feed and D-003 are updated, and D-011's missing
+   registry entries and mappings have an update line. D-010's "6 gaps (ethylene, oxygen, ...)"
+   and "mappings.yaml only re-units the steam" describe the state before that mapping step (as
+   lca/mappings.yaml notes).
+4. **EO section: kept in this entry, not taken from ethylene-oxide-1.** Reasons:
+   - The plant is glycols-only (D-001): the stripper overhead (85 wt% EO, water) goes straight to
+     hydration. ethylene-oxide-1 makes 99.998 wt% EO with an EO column, chilled storage and its
+     own crude-glycol bleed; linking its product:EOP would charge MEG with a purification,
+     refrigeration and storage this plant does not have, and with its bleed's glycols.
+   - The two sections share heat: R-101's 66.3 MW of steam serves the EO stripper, the
+     carbonate regenerator and the first evaporator effect (D-008). With EO bought in, that
+     steam would sit in another dataset and this plant's import would rise by about the 18.2 MW
+     now credited to the evaporator; a purchased-EO case needs its own energy balance.
+   - ethylene-oxide-1's stripper and its steam import are under revision on this date (its
+     D-014; issue #1894); a link would carry whatever that entry's steam balance is into MEG.
+   - Removing the EO section is a rebuild of the flowsheet, the balance script, the BFD/PFD and
+     the DWSIM inputs, not a small change.
+   Drift is held by a comparison instead (both ASSUME 9 % per pass and 85 % selectivity, inside
+   BREF LVOC 2017 7.2.1.1.1's 8-10 % and 75-90 %). Basis: per kg EO formed in R-101, this entry's
+   extent 887.7 kmol/h = 39.1 t/h, ethylene-oxide-1's 458.6 kmol/h = 20.2 t/h (its D-004; its
+   product is 20.0 t/h, about 1 % less after its hydrolysis and bleed, so a per-kg-product basis
+   would show a 1 % gap that is not drift); flows from the two lca/inventory.csv files, this entry
+   first: ethylene 0.762 against 0.762 kg; oxygen 0.755 against 0.753 kg; methane make-up 0.0129
+   against 0.0144 kg; CO2 vented 0.351 against 0.348 kg; purge 0.0328 against 0.0350 kg; R-101
+   reaction heat 7.7 against 7.7 GJ/t EO; steam raised on R-101 6.1 against 4.8 GJ/t EO
+   (different feed temperatures, 483 against 473 K, and outlet, 523 against 530 K); C2H4 and
+   CH4 vented 0.50 and 0.50 against 1.06 and 0.64 g/kg; silver catalyst 0.20 against 0.30 g/kg
+   (both inside BREF 7.3.6.3's 0.12-0.8 kg/t EO); ethyl chloride moderator a cut-off here, 0.20
+   g/kg there (calculated). Ethylene, oxygen and CO2 agree within 0.9 %, the purge within 7 %
+   (6.4 % of ethylene-oxide-1's value, 6.8 % of this entry's) and the methane make-up within
+   13 % (10.9 % and 12.3 %); the differences that remain are recorded assumptions of each
+   entry, not errors. When either
+   entry changes its EO section, rerun this comparison. A glycols plant fed with purchased
+   high-purity EO would be a separate entry (ethylene-glycol-2), not a change of this one.
+Rejected: moving the LCI to 75.0 MW (point 1); linking ethylene-oxide-1 for the EO (point 4).

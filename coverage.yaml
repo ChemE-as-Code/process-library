@@ -549,15 +549,18 @@ entries:
     covered_by: [{process: adipic-acid-1, tier: 2, note: "nitric acid oxidation of cyclohexanone (cyclohexanone-1, the KA source) over Cu/V in a circulating mother liquor (EPA-450/3-91-026: 40:1 acid ratio, 92 to 96 % yield; US 5,210,297 mother liquor), NOx bleaching and absorption to acid (nitric-acid-1 make-up), catalytic N2O decomposition at the IPCC default destruction and availability, vacuum water removal, crystallisation with purge and nitric acid recovery, recrystallisation and drying; three design specifications and two tears; 100 kt/a; feeds polyamide-66-1; the cyclohexane (KA oil) route and thermal N2O destruction not covered; concept, unreviewed"}]
   - rank: 34
     id: acetic-acid
-    title: Acetic acid (methanol carbonylation)
+    title: Acetic acid
     chemical: acetic-acid
     family: oxygenates
     volume: {band: "n/a"}
     relevance: {ghg: low}
+    variants:
+      - {id: methanol-carbonylation, title: "Methanol carbonylation (iridium, low water)"}
+      - {id: acetaldehyde-oxidation, title: "Liquid-phase air oxidation of acetaldehyde (a separate route, issue 1414)"}
     feeds: [terephthalic-acid]
     open_sources: [bref-lvoc]
     tier: 1
-    covered_by: [{process: acetic-acid-1, tier: 2, note: "low-water iridium methanol carbonylation; concept, unreviewed"}]
+    covered_by: [{process: acetic-acid-1, tier: 2, note: "methanol-carbonylation variant: low-water iridium methanol carbonylation; concept, unreviewed"}, {process: acetic-acid-oxidation-1, tier: 2, note: "acetaldehyde-oxidation variant (second route): liquid-phase air oxidation of acetaldehyde over a Mn/Cu catalyst at 343 K and 800 kPa(a), vent scrubber, aldehyde, methyl acetate and finishing columns, 50 kt/a, assumed splits (no DWSIM); the butane/naphtha oxidation is not covered; concept, unreviewed"}]
   - rank: 35
     id: formaldehyde
     title: Formaldehyde
@@ -2647,3 +2650,84 @@ entries:
       ranks stay contiguous, tests/test_registry.py). No candidate issue named base oils (searched
       "base oil"); the issue linked is #858 (lubricants). No open world production figure was read,
       so the band stays n/a.
+  - rank: 187
+    id: penicillin-g
+    title: Penicillin G (benzylpenicillin potassium by submerged fed-batch fermentation)
+    chemical: benzylpenicillin-potassium
+    family: bio-based-chemicals
+    volume: {band: "n/a", note: "no open world production figure was read; the salt is mostly an intermediate, cleaved enzymatically to 6-aminopenicillanic acid for the semisynthetic penicillins, so traded volumes and captive use are not separated in open sources"}
+    relevance: {ghg: n/a, note: "not assessed: the entry carries no LCA. The burden per kg would be dominated by the aeration and agitation electricity (8600 kW for 248 kg/h of product) and by the medium"}
+    tier: 2
+    covered_by:
+      - {process: penicillin-g-1, tier: 2, note: "aerobic fed batch of Penicillium chrysogenum on glucose, soybean oil and a phenylacetic acid precursor in nine staggered fermenters of 242.5 m3 of broth (230 h, 32 kg/m3, four net glucose conversions with no kinetics, checked by core's fermenter model for oxygen uptake, kLa, air, power and heat), drum filtration of the mycelium, acidification to pH 2.5, extraction into n-butyl acetate in two countercurrent contactors, vacuum evaporation, metathesis crystallisation with potassium acetate in methanol, filter-dryer, two solvent recovery columns with a purge, batch recipe, 2000 t/a; a basic-stage drawing package (ten P&IDs, 3D layout, take-off) and a HAZOP of 22 nodes, all proposed and unrated; no estimate, no LCA; concept, unreviewed, three critical findings open on two defects (no interlocks anywhere, one relief device against six relief cases)"}
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (187,
+      which keeps the ranks contiguous, tests/test_registry.py). The library's first antibiotic;
+      filed under bio-based-chemicals with biopharmaceuticals in the process manifest, because
+      taxonomy/families.yaml has no antibiotics or pharmaceutical-fermentation family (as
+      cyanocobalamin-1).
+  - rank: 188
+    id: triethylaluminium
+    title: Triethylaluminium (two-step hydroalumination)
+    chemical: triethylaluminium
+    family: inorganic-chemicals
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    tier: 2
+    covered_by:
+      - {process: triethylaluminium-1, tier: 2, note: "about 1.8 kt/a TEA in a paraffin carrier: aluminium powder slurry hydrided with hydrogen at 132 C and 10 MPa, flash, ethylation with ethylene at about 85 C, flash, recycle of 71 percent of the solution to the hydrider; the article's example slurry sized, two tears and five design specifications on core's balance; not simulated in DWSIM (no vetted alkyl property data); aluminium and alkyl chloride, aluminoxane and other alkyls not covered; concept, unreviewed"}
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (188,
+      contiguous, tests/test_registry.py). These three were written at 187 to 189 and moved to 188
+      to 190 when penicillin-g took 187 on main while this branch was open; they renumber again
+      if another branch merges first. Candidate issue #1432. No open world production
+      figure was read, so the band stays n/a.
+  - rank: 189
+    id: l-lysine
+    title: L-Lysine (fermentation, feed-grade granulate)
+    chemical: l-lysine
+    family: bio-based-chemicals
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    tier: 2
+    covered_by:
+      - {process: l-lysine-1, tier: 2, note: "50 kt/a lysine as a 55 wt% feed-grade sulfate granulate: fed-batch Corynebacterium glutamicum on glucose syrup at 120 g/L (a laboratory strain result, taken as the design basis), acidification, evaporation and spray granulation; two reactions on stated yields, six design specifications; not simulated in DWSIM (fermentation); lysine hydrochloride route not covered; concept, unreviewed"}
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (189,
+      contiguous, tests/test_registry.py). Candidate issue #1442. No open world production
+      figure was read, so the band stays n/a.
+  - rank: 190
+    id: activated-alumina
+    title: Activated alumina balls (flash dehydration of Bayer hydroxide)
+    chemical: aluminium-oxide
+    family: aluminium
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    tier: 2
+    covered_by:
+      - {process: activated-alumina-1, tier: 2, note: "20 kt/a activated alumina balls: flash dehydration of Bayer hydroxide, grinding, pan agglomeration, cure, drying and reactivation at 725 K to 6 wt% loss on ignition; conversions and duties assumed; not simulated in DWSIM (solids route); gel, Ziegler boehmite and crust granule routes not covered; concept, unreviewed"}
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (190,
+      contiguous, tests/test_registry.py). Candidate issue #1433. No open world production
+      figure was read, so the band stays n/a.
+  - rank: 191
+    id: ethyl-acetate
+    title: Ethyl acetate by Fischer esterification (reactive distillation)
+    chemical: ethyl-acetate
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: medium, other: [VOC emissions]}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by:
+      - {process: ethyl-acetate-1, tier: 2, note: "Fischer esterification of acetic acid with ethanol in a Type II reactive-distillation column with a decanter, a finishing column and a water stripper; 100 kt/a. The finishing column, the conversion reactor, the product cooler and the stripper are simulated in DWSIM (NRTL with an ideal vapour as the NRTL-HOC substitute, so acetic acid vapour-phase dimerisation is NOT captured and the column duties and stage counts are affected by an unquantified amount); the reactive column and decanter are EXCLUDED from the simulation (DWSIM has no reactive column and no LLE flash) and are a specified split from the published net recoveries, computed by scripts/balance.py. The reactive column's duties are ASSUMED, scaled from the published design, and are 90.5 % of the plant's steam, so the 1.35 kWh/kg steam intensity is mostly an assumption. The modelled product is 99.93 wt% ester but carries about 340 ppm acetic acid against the below 100 ppm of the cited source: an open gap (D-012), not a design that meets the specification. Tishchenko and ethanol dehydrogenation are not covered. Concept, unreviewed"}
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (191,
+      contiguous, tests/test_registry.py). The rank moved twice while this branch was open: it was
+      188, then 191 once the eight concept entries of #1869 took 188 to 190 on main. A branch cannot
+      reserve a rank and leave a gap, so whichever process branch merges next renumbers again.
+      Candidate issue #1476. No open world production figure was read, so the band stays n/a.

@@ -178,7 +178,10 @@ beside the input's background link, and `install(prefer_atlas=True)` links to it
    pins a plant itself with `link.dataset`; in an install for a region such a pin yields to the
    region's market of its product unless its override keeps it with a technical reason
    (`regional: {fixed: ...}`, ADR 0059). A plant's exported electricity or steam is never an
-   automatic producer of the grid or site commodity; only a pin links it.
+   automatic producer of the grid or site commodity; only a pin links it. Likewise a process
+   that re-delivers a product it did not make (a storage or ship-loading terminal) declares
+   `atlas: false` on that product in its `lca/mappings.yaml` and is no automatic producer of it
+   either ([ADR 0068](adr/0068-a-process-that-re-delivers-a-product-is-not-its-producer.md)).
 4. **Without a market** of the grade, the link goes to the plant gate, and the build warns
    (`--strict` fails). A consumer of "nitrogen, liquid" must therefore find a market: the test
    `test_a_consumer_of_liquid_nitrogen_links_to_the_market` checks it for ASU-1's LIN. A site

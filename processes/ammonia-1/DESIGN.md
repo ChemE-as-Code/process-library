@@ -2146,7 +2146,10 @@ Decision: `control/loops.yaml` follows the D-040 design case: FIC-1006 setpoint 
 the flowsheet's unit) with the design case to its written precision (0.05 K, 0.01 % for flows and
 pressures) and every ratio link whose notes name `S<a>/S<b>` with the flow ratio to three
 decimals; it lists 19 comparisons, all equal now, and failed on exactly the three values above
-before the change.
+before the change. The script is also a declared check script (library ADR 0069): library CI's
+balance-scripts job runs it when this entry changes, and because it exits 1 on any loop-target
+or ratio-link difference, such a drift fails that job, deliberately, so a re-simulation cannot
+leave the loops behind.
 - **Why a gate**: `cheme.control-case` compares stream setpoints only within its general
   tolerance (the 0.3 % FIC-1006 difference passed) and does not read ratio links, so the D-040
   re-simulation left the ratios 6 % (steam) and 8 % (air) low without a finding (H-01 S76).
@@ -2221,6 +2224,11 @@ Decision: each difference D-057 lists is classified by its source (core ADR 0113
 - Loop exchangers E-502 (-5.1 %), E-503 (+18.4 %) and E-504 (-6.0 %). **Property data**, critical: they follow from the loop composition above and from how much ammonia condenses at each outlet. Settled with the first item. Sizing: E-503 8881 kW (Aspen), E-502 43071 kW and E-504 22516 kW (DWSIM); the K-701 refrigeration load on DWSIM's E-504.
 - V-701 product chilling Q26, 17.8 kW in DWSIM and -146 kW in Aspen. **Property data**, not critical: a small difference of the large enthalpies of a nearly balanced flash, under 0.1 % of K-701's load. DWSIM's value is the more demanding and stays; nothing further.
 - Dryer regeneration water S35 (-7.4 %). **Property data** (the water content of the dried syngas), not critical: a small condensate return to U-801. DWSIM's value stays.
+
+## D-059 Aspen cross-check: the process condensate and the newly listed fractions (2026-12-16)
+Decision: core's cross-check now also lists a fraction of at least 0.001 that differs by more than 25 % of the plant's value (ADR 0113), which lists 12 more values here. Each is classified; the CO2 in the process condensate is settled by data in DWSIM's favour.
+- CO2 in the process condensate S25 (V-201 at 313.15 K, 3100 kPa(a), 0.178 CO2 in the gas): 0.00240 in DWSIM, 0.00008 in Aspen. **Property data**, settled: the Henry's-law constant of CO2 in water as commonly cited (Sander 2015, Atmos. Chem. Phys. 15, 4399: 3.3e-4 mol m-3 Pa-1 at 298.15 K, temperature coefficient 2400 K; recalled, not read in this run) gives 0.0022, 6 % below DWSIM and about 29 times Aspen's. Aspen's EOS-LIT set evidently holds no usable CO2-water parameter. DWSIM's value stands; not critical (the condensate goes to U-801).
+- H2 and N2 in the product flash gas and its receiver (S88, S89, S91, S92: H2 -60 %, N2 +31 %), in the separator liquid S52 and its let-down S99 (H2 -44 %), and N2 in the inert vent S55 (+26 %). **Property data**: the gas solubility in liquid ammonia of D-058's first item, which they belong to and are settled with. No sizing changes beyond D-058's.
 
 ## 3. Results of this stage (design case)
 

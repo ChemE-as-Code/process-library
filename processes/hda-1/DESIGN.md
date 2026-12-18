@@ -1827,6 +1827,14 @@ Decision: each difference D-028 lists is classified by its source (core ADR 0113
 - Stabiliser off-gas S19 (+10.6 %, 0.084 more CH4). **Model choice**: a shortcut column with methane as the light key, where Aspen's Underwood minimum reflux is negative. Not critical: C-201 is sized from the script's duties (D-022) and the off-gas goes to fuel. Carried to I-12 (a rigorous stabiliser).
 - P-102 power (+9.4 %, 0.52 kW). Follows from the larger toluene recycle; immaterial.
 
+### D-030 Biphenyl equilibrium settled by the formation data; the newly listed fractions (2026-12-16)
+Decision: the biphenyl difference of D-029 is settled by data in DWSIM's favour. C-203 is sized on DWSIM's values again, and D-029's Aspen-based margin is withdrawn. Core's cross-check now also lists a fraction of at least 0.001 that differs by more than 25 % of the plant's value (ADR 0113), which lists 15 more values here; each is classified.
+- Biphenyl equilibrium (2 C6H6 = C12H10 + H2) at R-101B's 936.2 K. From the formation data of `process/materials.yaml` (benzene ATcT and CRC, biphenyl CRC and Yaws, hydrogen ATcT and CRC; ideal-gas heat capacities to 1100 K), the Gibbs energy of reaction is 20.73 kJ/mol and K = 0.0697. The R-101B outlet S8 gives K = 0.0685 in DWSIM (20.87 kJ/mol, within 2 %) and 0.118 in Aspen (16.63 kJ/mol). Aspen's databank would need the Gibbs energy of reaction 4.1 kJ/mol lower than the sourced data give. **Property data, settled**: DWSIM stands.
+- C-203 (reboiler +23.3 %, condenser +19.4 %, bottoms S24 +36.5 K, toluene recycle S23 +5.4 %) follows from Aspen's extra biphenyl under the fixed 352 kg/h bottoms (D-029). With the first item settled, DWSIM's values stand: reboiler 638.5 kW, condenser 782.3 kW, bottoms at 457.0 K. Still open, as a model choice: specifying C-203 by biphenyl purity (D-028).
+- Biphenyl in the effluent, the quench and the column feed (S8 to S11, S16 to S18, S20, S27: +64 %) and in the recycle gas (S2, S3: 0.0062 in Aspen, next to none in DWSIM) is the same item, settled with it.
+- H2 dissolved in the separator liquid (S16 to S18 and the quench S27, -49 %). **Property data** (the H2-aromatics parameters), not critical: the dissolved gas leaves with the stabiliser off-gas to fuel.
+- Toluene in the stabiliser off-gas S19 (0.0011 in DWSIM, none in Aspen). **Model choice**: the shortcut stabiliser of D-029, carried to I-12 with it.
+
 ## LCI summary (lca/inventory.csv, per kg benzene)
 
 Regenerated in S3a (D-024) from the inventory with the purge hydrogen PSA (`cheme assess lca --write`,
