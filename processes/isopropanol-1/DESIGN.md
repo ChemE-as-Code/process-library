@@ -16,16 +16,16 @@ process, so not a template for the reactor).
 
 | id | source | locator | access / terms | used for |
 |---|---|---|---|---|
-| SRC-1 | US 4,760,203 A (Deutsche Texaco AG, granted 1988): process for the production of isopropanol and tertiary alcohols, https://patents.google.com/patent/US4760203A/en | description and Table II: acidic cation-exchange resin in counterflow reactors, water in large excess (about 10 kg per kg of olefin feed), 150 degC mean, 100 bar, space velocity 0.2 to 3 1/h; C3 cut of 92 mol% propylene; Example 6: 97.2 % conversion of the propylene, 99.4 % selectivity to isopropanol, 0.6 % to diisopropyl ether, about 79 % of the ether in the gas phase of the high-pressure separator; Examples 1 to 4, 6, 7; the ether selectivity of all fourteen examples (counterflow Examples 1 to 8: 0.5 to 1.5 %; co-current comparisons 9 to 14: 7 to 12 %) | read (Google Patents full text, 2026-12); patent, facts only | D-001, D-003 to D-005, D-009, D-012 |
+| SRC-1 | US 4,760,203 A (Deutsche Texaco AG, granted 1988): process for the production of isopropanol and tertiary alcohols, https://patents.google.com/patent/US4760203A/en | description and Table II: acidic cation-exchange resin in counterflow reactors, water in large excess (about 10 kg per kg of olefin feed), 150 degC mean, 100 bar, space velocity 0.2 to 3 1/h; C3 cut of 92 mol% propylene; Example 6: 97.2 % conversion of the propylene, 99.4 % selectivity to isopropanol, 0.6 % to diisopropyl ether, about 79 % of the ether in the gas phase of the high-pressure separator; Examples 1 to 4, 6, 7; the ether selectivity of all fourteen examples (counterflow Examples 1 to 8: 0.5 to 1.5 %; co-current comparisons 9 to 14: 7 to 12 %); the row for isohexenes plus n-propanol in Tables I to IV: 0.1 mol% in Example 1, below 0.1 mol% in Examples 2 to 8 (Example 6 included), 0.6 to 1.0 mol% in the co-current Examples 9 to 14 | read (Google Patents full text, 2026-12); patent, facts only | D-001, D-003 to D-005, D-009, D-012 |
 | SRC-2 | Falcke, H. et al. (2017) LVOC BREF, EUR 28882 EN, doi 10.2760/77304, section on isopropanol | the routes to isopropanol (direct hydration, indirect sulfuric-acid hydration, acetone hydrogenation); no figures | routes only, open (EU) | D-001 |
 | SRC-3 | US 4,161,429 A (Exxon Research and Engineering, 1979): dehydration of isopropyl alcohol by azeotropic distillation with a hydrocarbon entrainer, https://patents.google.com/patent/US4161429A/en | the isopropanol/water azeotrope at about 88 wt% isopropanol; entrainer cyclohexane, a ternary heteroazeotrope overhead, a decanter returning the organic phase as reflux; product below about 500 wppm water and about 1 wppm cyclohexane; Example 1, Table I (plant test scaled to 100 lb/h of isopropanol in a feed of 88 wt%, column at 135 psig): 215 lb/h of 175 psig steam to the reboiler, 188 lb/h of 22 psig steam regenerated in the condenser, cyclohexane listed only in the overhead and the organic recycle (408 lb/h each), none in the product and water streams at the table's 0.01 lb/h resolution | read (Google Patents, 2026-12); patent, facts only | D-006, D-007, D-012 |
-| SRC-4 | Chumjam, V. (2001) M.Sc. thesis, Chulalongkorn University, https://digital.car.chula.ac.th/chulaetd/54956 | ternary liquid-liquid equilibrium isopropanol/water/cyclohexane at 26 and 30 degC (plait point at 26 degC: 27.1 wt% isopropanol, 47.0 % cyclohexane, 25.9 % water); calculated top product of the azeotropic column 12.13 wt% isopropanol, 84.16 % cyclohexane, 3.71 % water | read (open thesis, 2026-12); single values | D-007 |
+| SRC-4 | Chumjam, A. (2001) Purification of isopropyl alcohol by heterogeneous azeotropic distillation, M.Sc. thesis, Chulalongkorn University, https://digital.car.chula.ac.th/chulaetd/54956 | ternary liquid-liquid equilibrium isopropanol/water/cyclohexane at 26 and 30 degC (plait point at 26 degC: 27.1 wt% isopropanol, 47.0 % cyclohexane, 25.9 % water); calculated top product of the azeotropic column 12.13 wt% isopropanol, 84.16 % cyclohexane, 3.71 % water (by material balance at the thesis's chosen operating point, not the azeotrope itself) | read (open thesis, 2026-12); CC BY-NC-ND 4.0: single values cited in our own words only, no tables or figures | D-007, D-012 |
 | SRC-5 | processes/tert-butanol-1, propylene-pdh-1, ethanol-1 (this library) | tert-butanol-1: the structure of the balance script and of the subdivided feed; propylene-pdh-1: the producer of `product:propylene` the converted propylene links to; ethanol-1: a fermentation route, no hydration | library, internal | D-003, D-010 |
 | SRC-6 | Ullmann's Encyclopedia, Isopropanol; Kirk-Othmer, 2-Propanol | indirect and direct hydration, acetone hydrogenation, commercial grades | not read (licensed); named only as route leads | D-001 |
 | SRC-7 | US EPA AP-42, IPCC 2006 and other emission sources | - | not used: the plant's only emissions are the fuel-system streams, mapped as energy recovery | D-010 |
 | SRC-8 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (C. Bell, MIT) | ideal-gas data of process/materials.yaml (`cheme chemistry thermo`); liquid heat capacities (HeatCapacityLiquid), heats of vaporization, vapour pressures, modified UNIFAC (Dortmund) groups and interaction parameters for the bubble points and the isopropanol/water azeotrope (an estimate near 88 wt%, the patent's value) | open-source packages queried 2026-12; single values with the package named, not open data (library ADR 0037); the underlying works were not read | materials, reactions, scripts/balance.py, D-006 to D-008 |
-| SRC-9 | Tan, M.; Ibarra-Gonzalez, P.; Nikolic, I.; Ramirez Ramirez, A. (2024) Representative model of the petrochemical cluster in the Port of Rotterdam, TU Delft dataset, doi 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545 (article doi 10.1007/s43615-024-00410-5) | node P7 (isopropyl alcohol) of node_data.json and its material links: cyclohexane make-up 2.648 kt/a, LP steam 1973 TJ/a, the light ends (56.7 wt% ether) and the purge streams, on 160 kt/a of isopropanol in its outlets (our arithmetic: 16.9 kg/t cyclohexane, 12.6 GJ/t LP steam, about 6 % of the converted propylene to the ether) | CC BY 4.0, open; single values cited with attribution (NOTICE.md); an Aspen Plus model, not plant data, its route not stated to be the counterflow train | D-012 |
-| SRC-10 | US 4,340,769 A (Deutsche Texaco AG, 1982): continuous production of lower aliphatic alcohols over a sulfonated styrene-divinylbenzene resin, https://patents.google.com/patent/US4340769A/en | description of the prior art: DE 1 210 768's co-current resin process, at its best (135 degC, 22 % conversion) 69 mol% of the propylene to isopropanol, 28 mol% to the ether and 3 mol% to propylene polymers | read (Google Patents full text, 2026-12); patent, facts only | D-012 |
+| SRC-9 | Tan, M.; Ibarra-Gonzalez, P.; Nikolic, I.; Ramirez Ramirez, A. (2024) Data from: Understanding the Level of Integration in Existing Chemical Clusters: Case Study in the Port of Rotterdam (record title: Representative model of the Port of Rotterdam input data), 4TU.ResearchData, doi 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545 (related article doi 10.1007/s43615-024-00410-5) | node P7 (isopropyl alcohol) of node_data.json and its material links: cyclohexane make-up 2.648 kt/a, LP steam 1973 TJ/a, the light ends (56.7 wt% ether) and the purge streams, on about 156.5 kt/a of isopropanol in its two product streams (104.7 kt/a dried to 99.9 wt%, 51.8 kt/a sent on as about 87 wt% aqueous isopropanol to node P8; about 160 kt/a with the isopropanol in its light ends, purge and waste water) (our arithmetic: 16.9 kg/t cyclohexane, 12.6 GJ/t LP steam, about 6 % of the converted propylene to the ether) | CC BY 4.0, open; single values cited with attribution (NOTICE.md); an Aspen Plus model, not plant data, its route not stated to be the counterflow train | D-012 |
+| SRC-10 | US 4,340,769 A (Deutsche Texaco AG, 1982): continuous production of lower aliphatic alcohols over a sulfonated styrene-divinylbenzene resin, https://patents.google.com/patent/US4340769A/en | description of the prior art: an earlier resin process, DE 1 210 768 (flow mode not stated), at its best (135 degC, 22 % conversion) 69 mol% of the propylene to isopropanol, 28 mol% to the ether and 3 mol% to propylene polymers | read (Google Patents full text, 2026-12); patent, facts only | D-012 |
 
 ## D-001 Route: direct hydration of propylene over acidic resin
 
@@ -69,8 +69,8 @@ The feed is a C3 cut of 92 mol% propylene and 8 mol% propane (a two-component su
 patent's cut, SRC-1; ASSUMED to be the supplier's grade: refinery propylene of about this
 purity is the usual feed, but the library's propylene-pdh-1 makes polymer-grade propylene,
 L-5). The flowsheet books the one cut as three terminals, as tert-butanol-1 does with its
-raffinate: the propylene the reactors convert (PRC, 0.706 kg per kg of product), the propylene
-that passes the reactors unconverted (PRU, 0.0203 kg/kg, 2.8 % of the propylene) and the propane
+raffinate: the propylene the reactors convert (PRC, 0.7065 kg per kg of product, D-012), the propylene
+that passes the reactors unconverted (PRU, 0.0204 kg/kg, 2.8 % of the propylene) and the propane
 (PRA, 0.0662 kg/kg). PRU and PRA leave in the residual gas; they carry no burden in the LCI
 (D-010). The cut is liquid from storage at 1500 kPa(a) and 298 K and is pumped to the reactors
 (P1).
@@ -81,8 +81,10 @@ Two liquid-phase reactions: C3H6 + H2O <=> (CH3)2CHOH (heat of reaction -53.1 kJ
 formation enthalpies of SRC-8 for the liquid-phase reaction) and 2 C3H6 + H2O -> (CH3)2CH-O-CH(CH3)2
 (-106.2 kJ/mol). The train is one conversion step: 97.2 % of the propylene reacts, 99.4 % of
 that to isopropanol and 0.6 % to diisopropyl ether (SRC-1, Example 6; ASSUMED to carry over to
-this scale and this cut). No other by-product (hexenes, acetone, oligomers) is modelled; the
-patent's example reports none, a laboratory result (L-3). The equilibrium of the hydration is
+this scale and this cut). No other by-product (hexenes, n-propanol, acetone, oligomers) is modelled: the
+patent reports isohexenes plus n-propanol below 0.1 mol% of the converted propylene in Example 6
+(0.1 mol% in Example 1), a laboratory result; they enter only the sizing of the entrainer purge
+(D-012, L-3). The equilibrium of the hydration is
 not computed: the conversion is the patent's, and its consistency with the equilibrium at
 150 degC and 100 bar was not checked here. The ether selectivity is bounded from the same
 patent in D-012 (0.5 to 1.0 % in its counterflow examples on the 92 mol% cut, 7 to 8 % in its
@@ -210,36 +212,49 @@ Issue #1901, from the Port of Rotterdam comparison (tracker #1887), found three 
 optimistic. Before: cyclohexane make-up 4.1 mg/kg with a closed loop, ether selectivity 0.6 %
 from one example, LP steam 4.72 GJ/t from shortcut columns. Decided:
 
-**Entrainer purge (changed).** A closed hydrocarbon loop collects the reactors' hydrocarbon
-by-products that boil near the entrainer: propylene dimers (C6 olefins). The LVOC BREF names
-low-molecular-weight polymer among the by-products of direct hydration (SRC-2), and an early
-co-current resin process lost 3 mol% of its propylene to polymers (SRC-10). They go overhead
-with the azeotrope in C-101 and stay in the organic phase of the decanter, so the loop needs a
-purge. X301 now bleeds 0.155 % of the organic phase (S27, 88 kg/h, 90 wt% cyclohexane) to the
-fuel system with the light ends (M103, S28 to LTE). The size is calculated from a bound and an
-assumption:
+**Entrainer purge (changed).** A closed hydrocarbon loop would collect any hydrocarbon
+by-product of the reactors that boils near the entrainer and stays in the organic phase:
+propylene dimers (C6 olefins). SRC-1 reports isohexenes plus n-propanol at below 0.1 mol% of the
+converted propylene in Example 6 (0.1 mol% in Example 1, 0.6 to 1.0 mol% in its co-current
+comparisons), and an earlier resin process (DE 1 210 768, flow mode not stated) lost 3 mol% of
+its propylene to polymers (SRC-10). X301 now bleeds 0.155 % of the organic phase (S27, 88 kg/h,
+90 wt% cyclohexane) to the fuel system with the light ends (M103, S28 to LTE). C6 is not a
+component of the flowsheet, so the purge is sized by hand on three assumptions:
 
-- C6 formation: below 0.05 % of the converted propylene, 4.4 kg/h. SRC-1 Example 6 reports
-  99.4 % isopropanol and 0.6 % ether, which leaves any other product below the example's 0.1 %
-  resolution; we take the upper half of that as the bound.
+- C6 formation: 0.05 % of the converted propylene, 4.4 kg/h (ASSUMED: half of SRC-1's bound of
+  below 0.1 mol% for isohexenes plus n-propanol in Example 6, since that row counts the
+  n-propanol too). At the full 0.1 % the purge would be about 177 kg/h (a split of about 0.31 %)
+  and the make-up about 12.7 g/kg.
+- Where it goes: all of it overhead with the azeotrope in C-101 and into the decanter's organic
+  phase (ASSUMED, a worst case). The model's own splits point the other way: 79 % of the ether
+  (boiling at 68.4 degC) leaves V-101 with the residual gas and the rest leaves C-101 in the light
+  ends S13, none reaches the loop; the hexene isomers boil at 54 to 73 degC (SRC-8), so most of
+  them would likely leave the same way, and the n-propanol of the patent's row (97 degC) would
+  follow the isopropanol and the water. On this count the purge and the make-up are upper
+  estimates.
 - Its limit in the circulating organic phase: 5 wt% (ASSUMED, no source: low enough for the
   heteroazeotrope and the decanter split of D-007, set for cyclohexane, to stay valid).
 
 Result: the make-up is 6.34 g/kg (79 kg/h, calculated by the design specification `entrainer`),
 and the purge carries 8.5 kg/h of isopropanol, which raises the converted propylene by 0.07 % to
-0.7065 kg/kg. The make-up scales with the inverse of the assumed limit: 3.2 g/kg at 10 wt%,
-15.8 g/kg at 2 wt%. Open range: SRC-3's plant test lists cyclohexane only in the overhead and
+0.7065 kg/kg. The cyclohexane balance closes: the make-up S25 (79.19 kg/h) equals the cyclohexane
+in the purge (79.14 kg/h) and in the product (0.05 kg/h). The make-up scales with the C6 rate
+(about 12.7 g/kg at the full 0.1 %) and with the inverse of the assumed limit (3.2 g/kg at
+10 wt%, 15.8 g/kg at 2 wt%); it would be much smaller if most of the C6 left with the residual
+gas and the light ends. Open range: SRC-3's plant test lists cyclohexane only in the overhead and
 the organic recycle, none in the product and water streams at its 0.01 lb per 100 lb
 resolution (below 0.1 g/kg; vents and purges are not listed). The Port of Rotterdam model needs
-16.9 g/kg (SRC-9), most of it in a purge of 67 wt% cyclohexane, and puts 0.1 wt% cyclohexane in
+16.9 g/kg (SRC-9, per t of the isopropanol in its two product streams, a third of which leaves
+as about 87 wt% aqueous isopropanol without passing its dehydration), most of it in a purge of
+67 wt% cyclohexane, and puts 0.1 wt% cyclohexane in
 its product, a thousand times SRC-3's 1 wppm. Our value lies between the two.
 
 Rejected: a vent loss calculated from an inert flow, since no inert flow is sourced (the vents
 stay an emission exclusion, D-010). Also rejected: an aqueous purge. The crude column's bottoms
 are all recycled (D-006), and no open source for the resin process gives a purge of the water
 recycle; the Rotterdam model purges 0.114 t of water per t with 9 % isopropanol (L-10).
-cyclohexane-1 (#1739) will supply the entrainer once it is in the library; this PR does not
-change the mapping of feed:CYH (lca/mappings.yaml).
+cyclohexane-1 (#1739) will supply the entrainer once it is in the library; the mapping target
+of feed:CYH in lca/mappings.yaml is not changed (its text gives the new make-up).
 
 **Ether selectivity (kept, bounded).** The design keeps Example 6's 0.6 %: it is the
 counterflow trickle mode on the 92 mol% cut that D-005 follows. The same patent bounds it
@@ -263,16 +278,18 @@ columns are taken at or near their minimum energy:
 
 - C-101 runs at 1.3 times the minimum reflux of the isopropanol/water binary's pinch, without
   the cyclohexane, the ether and heats of mixing (D-006).
-- C-301's top sits exactly at the heteroazeotrope composition of SRC-4, a pinched top, with no
-  organic reflux beyond what the entrainer specification sets (D-007).
+- C-301's top is fixed at SRC-4's calculated top product (84.16 wt% cyclohexane), with no reflux
+  beyond the decanter's organic phase (D-007, L-4); stages and reflux are not computed.
 
 Stages, feed conditions, heat losses and tracing are not counted. Open comparisons:
 
 - SRC-3's plant test of a pressurised azeotropic column (135 psig) on a like feed (88 wt%)
   takes 2.15 kg of 175 psig steam per kg of isopropanol. That is about 4.2 GJ/t at the steam's
   condensing heat (1.97 MJ/kg at 1308 kPa(a), IAPWS, our arithmetic), gross, before the
-  0.87 kg of 22 psig steam the column regenerates per kg. Our C-301 takes 2.61 GJ/t, 0.62 of it.
-- The Rotterdam model takes about 12.6 GJ/t of LP steam for its whole plant (SRC-9).
+  22 psig steam the column regenerates in its condenser (1.88 kg per kg of isopropanol, 0.87 kg
+  per kg of the 175 psig steam). Our C-301 takes 2.61 GJ/t, 0.62 of it.
+- The Rotterdam model takes about 12.6 GJ/t of LP steam for its whole plant (SRC-9), per t of
+  the isopropanol in its two product streams, of which it dries only about two thirds.
 
 The figure stays in the flowsheet and the LCI, marked a lower bound in lca/lca.yaml (feed:LPS
 notes, dataset system_boundary.excluded) and in the flowsheet's reboiler duties. Not done here:
@@ -287,14 +304,16 @@ It would replace the bound and is the open item of L-1.
 - L-2 The bubble points and duties use modified UNIFAC (Dortmund) with an ideal vapour at
   150 to 200 kPa(a), not a fitted model; the isopropanol/water azeotrope is an estimate (SRC-8).
 - L-3 The decanter's split and the ternary have no liquid-liquid model; the splits are
-  ASSUMED on SRC-4's plait point. No by-product beyond the ether (hexenes, acetone) is modelled;
-  the entrainer purge is sized for an upper bound of the hexenes (D-012).
+  ASSUMED on SRC-4's plait point. No by-product beyond the ether (hexenes, n-propanol, acetone) is
+  modelled; the entrainer purge is sized on an ASSUMED C6 rate (half of SRC-1's bound), all of
+  it ASSUMED to reach the loop, a worst case (D-012).
 - L-4 C-301 has no reflux beyond the organic phase; the Exxon high-pressure design (SRC-3) was not
   designed, an atmospheric azeotropic column is used.
 - L-5 Polymer-grade propylene (propylene-pdh-1) stands in for the propylene of a refinery or
   steam-cracker C3 cut; the cut's real supply chain is not modelled.
 - L-6 Cyclohexane is mapped to the generic organic estimate until cyclohexane-1 (#1739) supplies
-  it; its make-up (6.34 g/kg) rests on an ASSUMED limit of C6 hydrocarbons in the loop (D-012).
+  it; its make-up (6.34 g/kg) rests on an ASSUMED C6 rate, an ASSUMED worst-case routing of the C6
+  to the loop and an ASSUMED limit of C6 hydrocarbons in the loop (D-012).
 - L-7 DWSIM covers only the cold feed of the reactors (D-011): the material balance is core's, the
   energy balance is the balance script's (thermo packages), with no rigorous simulation behind the
   reactor, the separator or the splits.

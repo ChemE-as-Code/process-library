@@ -39,7 +39,8 @@ Headline numbers and their caveats:
   of a pressurised azeotropic column alone (US 4,161,429) takes about 4.2 GJ/t (DESIGN.md D-012).
 - A purge of 0.155 % of the circulating organic phase keeps the reactors' C6 by-products from
   building up in the entrainer loop; it sets the cyclohexane make-up (6.34 g/kg, on an ASSUMED
-  5 wt% limit of C6 in the loop) and goes to the fuel system with the light ends (D-012). The
+  C6 rate of half the patent's bound, all of it ASSUMED to reach the loop, a worst case, and an
+  ASSUMED 5 wt% limit of C6 in the loop; about 12.7 g/kg at the full bound) and goes to the fuel system with the light ends (D-012). The
   ether selectivity (0.6 %) is bounded by the same patent at 0.5 to 1.0 % for the counterflow
   mode (0.709 kg/kg propylene at 1.0 %) and 7 to 8 % for co-current operation (0.763 kg/kg).
 - The columns and the decanter are component splits with ASSUMED shares; there is no column

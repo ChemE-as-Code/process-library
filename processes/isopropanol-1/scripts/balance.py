@@ -23,7 +23,8 @@ mixing left out. C-101's reflux is 1.3 times its minimum, found from the pinch o
 isopropanol/water binary at the feed's flash (the cyclohexane and ether traces left out). C-301
 has no reflux beyond the organic phase returned from the decanter (ASSUMED, DESIGN.md D-007).
 Both columns are taken at or near their minimum energy (C-101 near its minimum reflux, C-301 with
-its top at the heteroazeotrope), so the reboiler duties are lower bounds (DESIGN.md D-012).
+its top fixed at Chumjam's calculated top product and no reflux beyond the organic phase), so the
+reboiler duties are lower bounds (DESIGN.md D-012).
 The script also prints R101's heat balance on its own heat capacities, as a cross-check of core.
 
 Run: cheme run scripts/balance.py (prints the table; writes the balance-output JSON of the

@@ -124,9 +124,16 @@ def test_the_entrainer_loop_is_purged(sheet, streams, comps):
     assert s27 / s14 == pytest.approx(0.00155, rel=1e-3)
     p = streams["S24"]["flow"]["value"]
     assert streams["S25"]["flow"]["value"] / p == pytest.approx(0.00634, abs=5e-6)
-    cyh_out = sum(_kg(streams[s], comps).get("CYH", 0.0) for s in ("S27", "S24", "S2", "S13"))
-    assert cyh_out == pytest.approx(streams["S25"]["flow"]["value"], rel=2e-2)
-    assert "6.34 g/kg" in _text("process.yaml")
+    # the cyclohexane balance closes over the plant's outlets (residual gas, light ends with the
+    # purge, product), and the purge carries nearly all of it
+    cyh_out = sum(_kg(streams[s], comps).get("CYH", 0.0) for s in ("S8", "S28", "S24"))
+    assert cyh_out == pytest.approx(streams["S25"]["flow"]["value"], rel=1e-3)
+    assert _kg(streams["S27"], comps)["CYH"] / streams["S25"]["flow"]["value"] > 0.99
+    assert "6.34 g/kg" in _text("process.yaml") and "6.34 g/kg" in _text("lca/mappings.yaml")
+    assert "mg/kg" not in _text("lca/mappings.yaml")
+    # the C6 rate that sizes the purge is an assumption, not a bound (US 4,760,203 reports
+    # isohexenes plus n-propanol below 0.1 mol%)
+    assert "upper bound" not in _text("lca/lca.yaml")
     lca = _text("lca/lca.yaml")
     assert "lower bound" in lca and "lower bound" in _text("DESIGN.md")
 
