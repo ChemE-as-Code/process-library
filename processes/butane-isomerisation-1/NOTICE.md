@@ -1,11 +1,17 @@
 # Notice
 
-`process/flowsheet.yaml` (the fresh butane S1, the hydrogen S7, the isobutane product's and the
-C5 drag's conditions, the stabiliser net gas's temperature), `process/design-basis.yaml`,
-`scripts/balance.py` (the cross-check values of node P11), `DESIGN.md` (source SRC-1, decisions
-D-002 and D-011), `benchmarks/refining.yaml` (the references `rotterdam-p11-steam-heat` and
-`rotterdam-p11-electricity`), `process.yaml` and `README.md` use individual values of, or per-kg
-figures calculated from, the dataset
+The files of this folder that cite node P11 or SRC-1 use individual values of, or per-kg
+figures calculated from, the dataset below: `process/flowsheet.yaml` (the fresh butane S1, the
+hydrogen S7, the isobutane product's and the C5 drag's conditions, and the comparison with the
+fuel gas's temperature), `process/design-basis.yaml`, `process/reactions.yaml` (the cracking
+sized to the node's propane and ethane), `scripts/balance.py` (the cross-check values of node
+P11), `equipment/equipment-list.yaml` (the node's steam, C5+ and hydrogen conditions),
+`lca/lca.yaml`, `lca/mappings.yaml` and the generated `lca/dataset.yaml` (the feed's composition,
+the hydrogen grade, the capacity), `DESIGN.md` (source SRC-1, decisions D-002 to D-011),
+`plant.yaml`, `process.yaml`, `README.md` and `PROGRESS.md`. So do the library's shared rows for
+this entry: `benchmarks/refining.yaml` (the references `rotterdam-p11-steam-heat` and
+`rotterdam-p11-electricity`), `coverage.yaml` (capacity and grade) and `markets/isobutane.yaml`
+(the producer's description). All of them use values of the dataset
 
 > M. Tan, P. Ibarra-Gonzalez, I. Nikolic, A. Ramirez Ramirez, "Representative model of the Port of
 > Rotterdam input data", 4TU.ResearchData, version 1 (2024),

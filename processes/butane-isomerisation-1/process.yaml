@@ -24,22 +24,24 @@ description: |
   the fresh butane and the stabilised isomerate enter the deisobutaniser C-101, which sends the
   isobutane overhead, a C5 drag to the bottom and an n-butane side draw to the reactors. The side
   draw is pumped to 33 bar(a), mixed with the compressed make-up hydrogen (2.7 mol% of the reactor
-  feed, once through) and tetrachloroethylene for 50 ppm(wt) of chloride, heated against the
-  effluent and with MP steam to 150 C, and isomerised in lead and lag reactors (R-201 A/B, vapour
+  feed, 0.028 mol per mol of hydrocarbon, once through) and tetrachloroethylene for 50 ppm(wt) of
+  chloride, partly vaporised against the effluent (as far as a 10 K approach inside the exchanger
+  allows) and with MP steam to 150 C, and isomerised in lead and lag reactors (R-201 A/B, vapour
   phase, an inter-cooler between them): 60 % of the n-butane per pass, 84 % of the way to
-  equilibrium, with about 1 % of it cracked to methane, ethane and propane. The stabiliser C-201 takes
-  the hydrogen, light ends and HCl overhead; its net gas is scrubbed with 10 wt% caustic and goes
+  equilibrium, with about 1 % of it cracked to methane, ethane and propane. After a trim cooler, the
+  stabiliser C-201 takes the hydrogen, light ends and HCl overhead through a partial condenser on
+  chilled water; its net gas is scrubbed with 10 wt% caustic and goes
   to the site's fuel gas; its bottoms return to C-101, so the n-butane recycles to extinction.
 
   The material balance is solved by cheme-as-code (core ADRs 0060, 0070): the reactors are a
   conversion step, the columns component splits; two design specifications set the chloride and
   the caustic, with the stabiliser bottoms as tear. The duties, pumps, the hydrogen compressor and
-  seven temperatures come from a balance script on Peng-Robinson (thermo 0.6.1) with a shortcut
-  deisobutaniser (Underwood, Fenske, Gilliland): reflux 10.7 at 1.15 times the minimum, about 93
+  ten temperatures come from a balance script on Peng-Robinson (thermo 0.6.1) with a shortcut
+  deisobutaniser (Underwood, Fenske, Gilliland): reflux 10.6 at 1.15 times the minimum, about 92
   theoretical stages. Per kg of isobutane: 1.050 kg of field butane, 1.6 g hydrogen, 0.1 g
-  tetrachloroethylene, 1.9 g of 10 wt% caustic; 1.022 kWh LLP steam (C-101's reboiler, within
-  0.5 % of node P11's), 0.061 kWh MP steam, 0.0067 kWh electricity, 1.11 kWh to cooling water;
-  0.022 kg C5 drag and 0.030 kg fuel gas as co-products, 2.0 g spent caustic. See DESIGN.md for
+  tetrachloroethylene, 1.9 g of 10 wt% caustic; 1.014 kWh LLP steam (C-101's reboiler, within
+  0.5 % of node P11's), 0.122 kWh MP steam, 0.0066 kWh electricity, 1.15 kWh to cooling water and
+  0.014 kWh to chilled water; 0.022 kg C5 drag and 0.030 kg fuel gas as co-products, 2.0 g spent caustic. See DESIGN.md for
   every assumption and where the design deviates from node P11 (D-011).
 families: [refining]
 keywords: [isobutane, n-butane, butane isomerisation, butane isomerization, isomerization, Butamer, deisobutaniser, deisobutanizer, DIB, chlorided alumina, platinum catalyst, organic chloride, tetrachloroethylene, perchloroethylene, once-through hydrogen, lead-lag reactors, stabiliser, caustic scrubber, HCl, field butane, PO/TBA, propylene oxide, tert-butyl hydroperoxide, Port of Rotterdam, design specification, recycle]
@@ -56,16 +58,18 @@ validation:
   status: unreviewed
   notes: >-
     Concept continuous PFD with closed mass, component and element balances (cheme validate,
-    cheme process streams: 4 blocks and 13 steps within tolerance). cheme process propagate
+    cheme process streams: 4 blocks and 14 steps within tolerance). cheme process propagate
     solves the flows with two design specifications (50 ppm(wt) of chloride on the reactor feed
     and NaOH at twice the HCl of the net gas, both ASSUMED) together with the tear stream S18
     (the stabiliser bottoms back to the deisobutaniser), the conversion step R201 (60 % of the
     n-butane isomerised per pass, ASSUMED inside US 7 638 675 B2's 30-60 %; cracking sized to node
     P11's light ends) and two component separators with ASSUMED splits (C101, C201).
-    scripts/balance.py gives the duties, pumps, the compressor and seven temperatures on
+    scripts/balance.py gives the duties, pumps, the compressor and ten temperatures on
     Peng-Robinson (thermo 0.6.1, ChemSep interaction parameters read at run time) and a shortcut
     deisobutaniser; its C-101 reboiler is within 0.5 % of node P11's LLP steam, which was not used
-    to tune it (reflux 1.15 times the minimum, ASSUMED). The reactor outlet lies 84 % of the way to
+    to tune it (reflux 1.15 times the minimum, ASSUMED). The feed-effluent exchanger's duty is
+    limited by a temperature profile checked inside it (10 K minimum approach, ASSUMED), not only
+    at its ends. The reactor outlet lies 84 % of the way to
     the equilibrium of Chen, Wilhoit and Zwolinski (1975). Core's ideal-gas duty for R201's
     inter-cooler (2.63 MW) is kept; Peng-Robinson gives 2.11 MW (D-008). Preliminary gate-to-gate
     LCI, mass allocation among isobutane, C5 drag and fuel gas; field butane linked to the shared
@@ -85,10 +89,11 @@ chemistry:
     - {chemical: refinery-fuel-gas, role: co-product, note: "product:FG: the scrubbed stabiliser net gas (hydrogen, C1-C3, 14 mol% isobutane), 0.030 kg/kg, to the site's fuel-gas header; mass allocation (D-010; an exported fuel is a co-product, ADR 0042); no inventory_key, as hydrotreating-1's off-gas"}
     - {chemical: wastewater, role: waste, inventory_key: "product:SPC", note: "Spent caustic (water with NaCl and the NaOH excess) to wastewater treatment, 2.0 g/kg (D-007)"}
   utilities:
-    - {chemical: steam, role: utility, inventory_key: "feed:LLPS", note: "1.022 kWh/kg of LLP steam 350 kPa(a): C-101's reboiler (70.0 MW)"}
-    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.061 kWh/kg of MP steam 2000 kPa(a): the reactor feed heater E-202 and C-201's reboiler"}
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0067 kWh/kg: pumps and the hydrogen compressor"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.11 kWh/kg removed by cooling water: C-101's condenser, the C5 drag cooler, the reactor inter-cooler and C-201's condenser"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LLPS", note: "1.014 kWh/kg of LLP steam 350 kPa(a): C-101's reboiler (69.5 MW)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.122 kWh/kg of MP steam 2000 kPa(a): the reactor feed heater E-202 and C-201's reboiler"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0066 kWh/kg: pumps and the hydrogen compressor"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.15 kWh/kg removed by cooling water: C-101's condenser, the C5 drag cooler, the reactor inter-cooler and the stabiliser feed's trim cooler"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "0.014 kWh/kg removed by chilled water: C-201's partial condenser at 298.7 K"}
 basis:
   capacity: "about 549 kt/a of isobutane (68.57 t/h in 8000 h), node P11 of the TU Delft Port of Rotterdam model (DESIGN.md D-002)"
   operating_hours_per_year: 8000
@@ -98,10 +103,10 @@ references:
   - {title: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2025) Understanding the level of integration in existing chemical clusters: case study in the Port of Rotterdam. Circular Economy and Sustainability 5, 125-146 (the paper the dataset accompanies)", url: "https://doi.org/10.1007/s43615-024-00410-5"}
   - {title: "Shecterle, D.J., Shields, D.J. (UOP, 2009) US 7 638 675 B2: Processes for the isomerization of normal butane to isobutane (deisobutaniser with isobutane overhead, n-butane side draw and C5 bottoms; 100-200 C, 0.5-4 MPa, 30-60 % isomerised per pass, at least 70-75 % of equilibrium, effluent iC4:nC4 1.4-2)", url: "https://patents.google.com/patent/US7638675B2/en"}
   - {title: "Krupa, S.L., Shecterle, D.J. (UOP, 2020) US 10 815 166 B2: butane isomerisation with tetrachloroethylene as chloriding agent, fresh butane to the deisobutaniser, a C5 drag of about 1 wt% of the feed, lead-lag reactors", url: "https://patents.google.com/patent/US10815166B2/en"}
-  - {title: "UOP (1989) US 4 804 803 A: Isomerization with once-through hydrogen (hydrogen to hydrocarbon at the effluent at most 0.05, inlet 0.03-0.1; example: 160 C lead-reactor inlet, 31 barg, LHSV 2.4; stabiliser and caustic scrubber; 30-300 ppm chloride promoter)", url: "https://patents.google.com/patent/US4804803A/en"}
+  - {title: "UOP (1989) US 4 804 803 A: Isomerization with once-through hydrogen (hydrogen to hydrocarbon at the effluent below 0.05; 0.03-0.1 at the inlet as the stoichiometric need of low-unsaturate feeds; example: 160 C lead-reactor inlet, 31 barg, LHSV 2.4; stabiliser and caustic scrubber; 30-300 ppm chloride promoter)", url: "https://patents.google.com/patent/US4804803A/en"}
   - {title: "Schmidt, R.J. (UOP, 1989) US 4 877 919 A: Butane isomerization in the presence of C5 and C6 hydrocarbons (Pt 0.01-0.25 wt% and chloride 2-10 wt% on alumina, example 0.25 % Pt and 5.5 % Cl; 30-300 ppm of chloride promoter; stabiliser and caustic scrubber)", url: "https://patents.google.com/patent/US4877919A/en"}
   - {title: "Chen, S.S., Wilhoit, R.C., Zwolinski, B.J. (1975) Ideal gas thermodynamic properties and isomerization of n-butane and isobutane. J. Phys. Chem. Ref. Data 4, 859-869 (standard entropies, the enthalpy of isomerisation and the equilibrium constant with temperature)", url: "https://doi.org/10.1063/1.555526"}
-  - {title: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas, EUR 27140 EN, doi:10.2791/010758 (sections 2.16 and 3.16: isomerisation catalysts, chloride promoters, caustic treatment of the off-gas, spent caustic; utility example of an isomerisation unit, Table 3.71)", url: "https://aida.ineris.fr/sites/default/files/documents-bref/REF_BREF_2015.pdf"}
+  - {title: "Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) Best Available Techniques (BAT) Reference Document for the Refining of Mineral Oil and Gas, EUR 27140 EN, doi:10.2791/010758 (sections 2.16 and 3.16: isomerisation catalysts, chloride promoters, caustic treatment of the off-gas, spent caustic; an unspecified example of an isomerisation unit's utilities, Table 3.71, printed for information only)", url: "https://aida.ineris.fr/sites/default/files/documents-bref/REF_BREF_2015.pdf"}
   - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): formation enthalpies, ideal-gas heat capacities, Peng-Robinson with ChemSep interaction parameters read at run time (library ADR 0037)", url: "https://github.com/CalebBell/thermo"}
   - {title: "Issue ChemE-as-Code/process-library#1889 (isobutane by n-butane isomerisation)", url: "https://github.com/ChemE-as-Code/process-library/issues/1889"}
   - {title: "Issue ChemE-as-Code/process-library#1887 (processes of the TU Delft Port of Rotterdam dataset, tracker)", url: "https://github.com/ChemE-as-Code/process-library/issues/1887"}

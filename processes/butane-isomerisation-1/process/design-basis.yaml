@@ -46,8 +46,9 @@ products:
     use: "the caustic withdrawn from the scrubber, NaCl with the NaOH excess, to the site's wastewater treatment (REF BREF 2015 section 3.16, SRC-7; D-007)"
 utilities:
   - {name: Low-low-pressure steam, pressure: {value: 350, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 411.5, unit: K, provenance: assumed}, use: "C-101 reboiler (bottoms 363 K)", note: "level ASSUMED from node P11's LLPS condensing heat per kg (D-008)"}
-  - {name: Medium-pressure steam, pressure: {value: 2000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 485.5, unit: K, provenance: assumed}, use: "reactor feed heater E-202 (to 423 K) and C-201 reboiler (bottoms 379 K)", note: "level ASSUMED from node P11's MPS condensing heat per kg (D-008)"}
-  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-008); node P11 uses chilled water for most of its cooling, this design cooling water only (D-011)"}
+  - {name: Medium-pressure steam, pressure: {value: 2000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 485.5, unit: K, provenance: assumed}, use: "reactor feed heater E-202 (vaporises the feed, to 423 K) and C-201 reboiler (bottoms 379 K)", note: "level ASSUMED from node P11's MPS condensing heat per kg (D-008)"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-008); node P11 uses chilled water for most of its cooling, this design cooling water for all but the stabiliser condenser (D-011)"}
+  - {name: Chilled water, supply_temperature: {value: 280.15, unit: K, provenance: assumed}, return_temperature: {value: 288.15, unit: K, provenance: assumed}, use: "C-201 partial condenser at 298.7 K, the net gas's dew point (D-006)", note: ASSUMED}
   - {name: Electric power, use: "pumps and the hydrogen compressor K-201 (electric drives ASSUMED, D-008)"}
 site:
   location: "Port of Rotterdam industrial cluster (NL), as node P11 of the source; the plot is not chosen"
@@ -58,4 +59,4 @@ assumptions:
   - "60 % of the n-butane isomerised per pass, ASSUMED inside the 30-60 % of US 7 638 675 B2; 84 % of the way to the equilibrium at the lag reactor's outlet (SRC-2, SRC-5, D-004)."
   - "Cracking to C1-C3 ASSUMED so that the light ends match node P11's fuel gas and purge (D-004)."
   - "The deisobutaniser and the stabiliser are component splits with ASSUMED recoveries; the stabiliser's butane losses are node P11's (D-005, D-006, L-1)."
-  - "Duties, pumps, the compressor and seven temperatures from scripts/balance.py on Peng-Robinson; deisobutaniser reflux 1.15 times the minimum, stabiliser reflux 2 mol/mol of net gas, pump and compressor efficiencies, pressures and the 20 K approach of E-201 ASSUMED (D-008)."
+  - "Duties, pumps, the compressor and ten temperatures from scripts/balance.py on Peng-Robinson; deisobutaniser reflux 1.15 times the minimum, stabiliser reflux 2 mol/mol of net gas, pump and compressor efficiencies, pressures, the 10 K minimum approach inside E-201 and the trim cooler's 360 K outlet ASSUMED (D-006, D-008)."

@@ -19,7 +19,8 @@ technology: Vapour-phase isomerisation of n-butane over platinum on chlorided al
   (isobutane overhead, n-butane side draw to the reactors, C5 drag), stabiliser with the light ends and
   HCl overhead, caustic scrubber on the net gas to fuel gas; the n-butane recycled to extinction through
   the deisobutaniser; feed and product of node P11 of the TU Delft Port of Rotterdam model, about 549
-  kt/a in 8000 h; no heat integration beyond the feed-effluent exchanger
+  kt/a in 8000 h; no heat integration beyond the feed-effluent exchanger; stabiliser condenser on chilled
+  water
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA); the feed,
   product and capacity after Tan et al. 2024 (CC BY 4.0, NOTICE.md)'
 cutoff:
@@ -74,8 +75,9 @@ system_boundary:
   - deisobutaniser C-101 with its reboiler and condenser, the C5 drag cooler
   - hydrogen compression, chloride injection, feed-effluent exchange, feed heating and the lead-lag reactors
     with their inter-cooler
-  - stabiliser C-201 and the caustic scrubber C-301 on its net gas
-  - the process duties of LLP and MP steam and cooling water, and the process drives (pumps and compressor)
+  - the stabiliser's feed trim cooler, stabiliser C-201 and the caustic scrubber C-301 on its net gas
+  - the process duties of LLP and MP steam, cooling water and chilled water, and the process drives (pumps
+    and compressor)
   excluded:
   - Feed and hydrogen driers and their regeneration (not in the concept flowsheet, D-010).
   - Catalyst and desiccant manufacture, replacement and disposal (cutoff, amounts unknown).
@@ -195,8 +197,8 @@ exchanges:
     source: flowsheet stream S19, 129.8 kg/h of 10 wt% NaOH, solved for twice the HCl of the net gas (ASSUMED),
       0.001894 kg/kg (D-007)
     missing: 'linked in the Atlas LCI to the shared sodium-hydroxide-10 entry (10 wt% solution by mass,
-      lca/mappings.yaml); connect to: sodium hydroxide 50 % from chlor-alkali diluted to 10 %, per kg
-      of solution'
+      lca/mappings.yaml, atlas: false: no market of sodium hydroxide exists and chlor-alkali-1 sells 50
+      wt% caustic); connect to: sodium hydroxide 50 % from chlor-alkali diluted to 10 %, per kg of solution'
   streams:
   - S19
   source: flowsheet stream S19, 129.8 kg/h of 10 wt% NaOH, solved for twice the HCl of the net gas (ASSUMED),
@@ -216,15 +218,15 @@ exchanges:
 - key: feed:LLPS
   title: Low-low-pressure steam 350 kPa(a)
   type: input
-  amount: 70045.4
+  amount: 69541.5
   unit: kWh
   link:
-    source: flowsheet energy stream Q1 (C-101 reboiler), 1.0215 kWh/kg (D-005, D-008)
+    source: flowsheet energy stream Q1 (C-101 reboiler), 1.0142 kWh/kg (D-005, D-008)
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       350 kPa(a), from the site''s steam system, per kWh of condensing heat'
   streams:
   - Q1
-  source: flowsheet energy stream Q1 (C-101 reboiler), 1.0215 kWh/kg (D-005, D-008)
+  source: flowsheet energy stream Q1 (C-101 reboiler), 1.0142 kWh/kg (D-005, D-008)
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -238,18 +240,18 @@ exchanges:
 - key: feed:MPS
   title: Medium-pressure steam 2000 kPa(a)
   type: input
-  amount: 4191.6
+  amount: 8334.7
   unit: kWh
   link:
-    source: flowsheet energy streams Q5 (reactor feed heater E-202) and Q7 (C-201 reboiler), 0.0611 kWh/kg
-      (D-008)
+    source: flowsheet energy streams Q5 (reactor feed heater E-202, which vaporises the feed E-201 leaves
+      partly liquid) and Q7 (C-201 reboiler), 0.1215 kWh/kg (D-008)
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       2000 kPa(a), from the site''s steam system, per kWh of condensing heat'
   streams:
   - Q5
   - Q7
-  source: flowsheet energy streams Q5 (reactor feed heater E-202) and Q7 (C-201 reboiler), 0.0611 kWh/kg
-    (D-008)
+  source: flowsheet energy streams Q5 (reactor feed heater E-202, which vaporises the feed E-201 leaves
+    partly liquid) and Q7 (C-201 reboiler), 0.1215 kWh/kg (D-008)
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -263,11 +265,11 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 458.5
+  amount: 455.6
   unit: kWh
   link:
     source: flowsheet energy streams P1 to P4 (C-101 reflux and side-draw pumps, hydrogen compressor K-201,
-      caustic pumps, C-201 reflux pump), 0.00669 kWh/kg (D-008)
+      caustic pumps, C-201 reflux pump), 0.00664 kWh/kg (D-008)
     missing: 'linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage);
       connect to: electricity, medium voltage, Dutch grid mix'
   streams:
@@ -276,7 +278,7 @@ exchanges:
   - P3
   - P4
   source: flowsheet energy streams P1 to P4 (C-101 reflux and side-draw pumps, hydrogen compressor K-201,
-    caustic pumps, C-201 reflux pump), 0.00669 kWh/kg (D-008)
+    caustic pumps, C-201 reflux pump), 0.00664 kWh/kg (D-008)
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -394,8 +396,8 @@ exchanges:
   basic_uncertainty: 1.05
   treatment:
     kind: waste
-    route: biological treatment of the spent caustic (water with about 5 wt% NaCl and 3.5 wt% NaOH) in
-      the site's wastewater treatment, as the REF BREF names for spent caustic of isomerisation units
+    route: biological treatment of the spent caustic (water with about 7 wt% NaCl and 5 wt% NaOH) in the
+      site's wastewater treatment, as the REF BREF names for spent caustic of isomerisation units
   composition:
     fractions:
       NAOH: 0.047820641
@@ -409,11 +411,11 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 76303.2
+  amount: 78969.1
   unit: kWh
   link:
     source: flowsheet energy streams Q2 (C-101 condenser), Q3 (C5 drag cooler), Q6 (reactor inter-cooler,
-      core's conversion duty) and Q8 (C-201 condenser), 1.1128 kWh/kg (D-008)
+      core's conversion duty) and Q9 (stabiliser feed trim cooler E-203), 1.1516 kWh/kg (D-008)
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling
       tower (processes/utility-cooling-tower), per kWh removed'
@@ -421,9 +423,9 @@ exchanges:
   - Q2
   - Q3
   - Q6
-  - Q8
+  - Q9
   source: flowsheet energy streams Q2 (C-101 condenser), Q3 (C5 drag cooler), Q6 (reactor inter-cooler,
-    core's conversion duty) and Q8 (C-201 condenser), 1.1128 kWh/kg (D-008)
+    core's conversion duty) and Q9 (stabiliser feed trim cooler E-203), 1.1516 kWh/kg (D-008)
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -432,6 +434,29 @@ exchanges:
     kind: cold
     temperature: 25.0
     source: utility of CW in process/flowsheet.yaml
+- key: product:CHW
+  title: Chilled water return
+  type: output
+  amount: 975.5
+  unit: kWh
+  link:
+    source: flowsheet energy stream Q8 (C-201 partial condenser at the net gas's dew point, 298.7 K, too
+      close to cooling water's 298.15 K supply), 0.01423 kWh/kg (D-006, D-008)
+    missing: 'linked in the Atlas LCI by the shared chilled-water entry (heat taken into chilled water
+      at 7 C, served by the 6 C level of processes/utility-chiller); connect to: cold from a compression
+      chiller, per kWh removed'
+  streams:
+  - Q8
+  source: flowsheet energy stream Q8 (C-201 partial condenser at the net gas's dew point, 298.7 K, too
+    close to cooling water's 298.15 K supply), 0.01423 kWh/kg (D-006, D-008)
+  pedigree:
+    scores: [4, 4, 1, 1, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  carrier:
+    kind: cold
+    temperature: 7.0
+    source: utility of CHW in process/flowsheet.yaml
 allocation:
   coproducts:
   - IC4P
@@ -452,8 +477,8 @@ provenance:
     kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:4583daabc6739acb86a5fc9e046e3955098459afdb1d5b950a0ab6a75aeeb93b
-    lca/lca.yaml: sha256:08913ca1304458973373dfe502bd8c6b55bf8158afb709200b178a6df8a73f64
-    process.yaml: sha256:d1bd2951c3f2f9f6dd5763bc0f479cfa7556fedc9a93fe29b74568f9009ad3c8
-    process/flowsheet.yaml: sha256:b7c1848de5edf684823e2d9473b7a039d5c5281fff64c23eb1d10a4125e7cde2
+    equipment/equipment-list.yaml: sha256:cf95e5b464367de85fc09a06a332f8ec501b6d20a2284ccb0202ebb61f21b8d5
+    lca/lca.yaml: sha256:4bbff197ec96f903e5ea2289b26868427c5ea77d6ec9ae4a7fbc1c4f538a0d20
+    process.yaml: sha256:5e24bbc8c8ce567f67b9cd6b4d0771e4f9053cac6e5a76ef85192b6b8837c850
+    process/flowsheet.yaml: sha256:7966e3ace059879bd66c68053052ecdcd13ff0fdd03705c3e9752ad05a62903b
     process/materials.yaml: sha256:10db930175b574483bd6d418ee3622f3a0dd033473ece0085f0acc4ad6973601

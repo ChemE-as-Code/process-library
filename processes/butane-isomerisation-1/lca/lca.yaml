@@ -7,8 +7,9 @@
 # so every feed, utility and waste carries `missing:` with the activity it should connect to,
 # never zero. In the Atlas LCI (scripts/build_lci.py) lca/mappings.yaml links the field butane to
 # the shared n-butane entry (no library process makes n-butane), the hydrogen to the shared
-# hydrogen entry, the tetrachloroethylene, the 10 wt% caustic and both steams as heat; the shared
-# lci/mappings.yaml links electricity, cooling water and the spent caustic's treatment.
+# hydrogen entry, the tetrachloroethylene, the 10 wt% caustic (atlas: false) and both steams as
+# heat; the shared lci/mappings.yaml links electricity, cooling water, chilled water and the spent
+# caustic's treatment.
 #
 # Multi-output: the isobutane, the C5 drag and the scrubbed fuel gas leave one plant as
 # hydrocarbon products and are allocated by mass (D-010): no prices are set, and an energy (LHV)
@@ -30,7 +31,7 @@ boundary: cradle-to-gate
 case: design
 year: 2026
 location: NL
-technology: "Vapour-phase isomerisation of n-butane over platinum on chlorided alumina in lead-lag fixed beds at 150-160 C and 31-32 bar(a), once-through hydrogen (2.7 mol% of the reactor feed) and tetrachloroethylene for 50 ppm(wt) chloride, 60 % isomerised per pass; deisobutaniser at 7 bar(a) ahead of the reactors (isobutane overhead, n-butane side draw to the reactors, C5 drag), stabiliser with the light ends and HCl overhead, caustic scrubber on the net gas to fuel gas; the n-butane recycled to extinction through the deisobutaniser; feed and product of node P11 of the TU Delft Port of Rotterdam model, about 549 kt/a in 8000 h; no heat integration beyond the feed-effluent exchanger"
+technology: "Vapour-phase isomerisation of n-butane over platinum on chlorided alumina in lead-lag fixed beds at 150-160 C and 31-32 bar(a), once-through hydrogen (2.7 mol% of the reactor feed) and tetrachloroethylene for 50 ppm(wt) chloride, 60 % isomerised per pass; deisobutaniser at 7 bar(a) ahead of the reactors (isobutane overhead, n-butane side draw to the reactors, C5 drag), stabiliser with the light ends and HCl overhead, caustic scrubber on the net gas to fuel gas; the n-butane recycled to extinction through the deisobutaniser; feed and product of node P11 of the TU Delft Port of Rotterdam model, about 549 kt/a in 8000 h; no heat integration beyond the feed-effluent exchanger; stabiliser condenser on chilled water"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA); the feed, product and capacity after Tan et al. 2024 (CC BY 4.0, NOTICE.md)"
 system_model: cutoff
 allocation:
@@ -63,24 +64,27 @@ flows:
     missing: "linked in the Atlas LCI to the shared tetrachloroethylene entry (lca/mappings.yaml); connect to: tetrachloroethylene, per kg"
     source: "flowsheet stream S11, 6.73 kg/h, solved for 50 ppm(wt) of chloride on the reactor feed (ASSUMED), 0.098 g/kg (D-004)"
   - key: feed:NAOH
-    missing: "linked in the Atlas LCI to the shared sodium-hydroxide-10 entry (10 wt% solution by mass, lca/mappings.yaml); connect to: sodium hydroxide 50 % from chlor-alkali diluted to 10 %, per kg of solution"
+    missing: "linked in the Atlas LCI to the shared sodium-hydroxide-10 entry (10 wt% solution by mass, lca/mappings.yaml, atlas: false: no market of sodium hydroxide exists and chlor-alkali-1 sells 50 wt% caustic); connect to: sodium hydroxide 50 % from chlor-alkali diluted to 10 %, per kg of solution"
     source: "flowsheet stream S19, 129.8 kg/h of 10 wt% NaOH, solved for twice the HCl of the net gas (ASSUMED), 0.001894 kg/kg (D-007)"
   # --- utilities
   - key: feed:POWER
     missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, Dutch grid mix"
-    source: "flowsheet energy streams P1 to P4 (C-101 reflux and side-draw pumps, hydrogen compressor K-201, caustic pumps, C-201 reflux pump), 0.00669 kWh/kg (D-008)"
+    source: "flowsheet energy streams P1 to P4 (C-101 reflux and side-draw pumps, hydrogen compressor K-201, caustic pumps, C-201 reflux pump), 0.00664 kWh/kg (D-008)"
   - key: feed:LLPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 350 kPa(a), from the site's steam system, per kWh of condensing heat"
-    source: "flowsheet energy stream Q1 (C-101 reboiler), 1.0215 kWh/kg (D-005, D-008)"
+    source: "flowsheet energy stream Q1 (C-101 reboiler), 1.0142 kWh/kg (D-005, D-008)"
   - key: feed:MPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 2000 kPa(a), from the site's steam system, per kWh of condensing heat"
-    source: "flowsheet energy streams Q5 (reactor feed heater E-202) and Q7 (C-201 reboiler), 0.0611 kWh/kg (D-008)"
+    source: "flowsheet energy streams Q5 (reactor feed heater E-202, which vaporises the feed E-201 leaves partly liquid) and Q7 (C-201 reboiler), 0.1215 kWh/kg (D-008)"
   - key: product:CW
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
-    source: "flowsheet energy streams Q2 (C-101 condenser), Q3 (C5 drag cooler), Q6 (reactor inter-cooler, core's conversion duty) and Q8 (C-201 condenser), 1.1128 kWh/kg (D-008)"
+    source: "flowsheet energy streams Q2 (C-101 condenser), Q3 (C5 drag cooler), Q6 (reactor inter-cooler, core's conversion duty) and Q9 (stabiliser feed trim cooler E-203), 1.1516 kWh/kg (D-008)"
+  - key: product:CHW
+    missing: "linked in the Atlas LCI by the shared chilled-water entry (heat taken into chilled water at 7 C, served by the 6 C level of processes/utility-chiller); connect to: cold from a compression chiller, per kWh removed"
+    source: "flowsheet energy stream Q8 (C-201 partial condenser at the net gas's dew point, 298.7 K, too close to cooling water's 298.15 K supply), 0.01423 kWh/kg (D-006, D-008)"
   # --- wastes
   - key: product:SPC
-    treatment: {kind: waste, route: "biological treatment of the spent caustic (water with about 5 wt% NaCl and 3.5 wt% NaOH) in the site's wastewater treatment, as the REF BREF names for spent caustic of isomerisation units"}
+    treatment: {kind: waste, route: "biological treatment of the spent caustic (water with about 7 wt% NaCl and 5 wt% NaOH) in the site's wastewater treatment, as the REF BREF names for spent caustic of isomerisation units"}
     missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy); connect to: treatment of industrial waste water, per kg (processes/utility-wwtp)"
     source: "flowsheet stream S23, 135.8 kg/h, 0.00198 kg/kg (D-007)"
 emission_exclusions:
@@ -106,8 +110,8 @@ dataset:
     included:
       - "deisobutaniser C-101 with its reboiler and condenser, the C5 drag cooler"
       - "hydrogen compression, chloride injection, feed-effluent exchange, feed heating and the lead-lag reactors with their inter-cooler"
-      - "stabiliser C-201 and the caustic scrubber C-301 on its net gas"
-      - "the process duties of LLP and MP steam and cooling water, and the process drives (pumps and compressor)"
+      - "the stabiliser's feed trim cooler, stabiliser C-201 and the caustic scrubber C-301 on its net gas"
+      - "the process duties of LLP and MP steam, cooling water and chilled water, and the process drives (pumps and compressor)"
     excluded:
       - "Feed and hydrogen driers and their regeneration (not in the concept flowsheet, D-010)."
       - "Catalyst and desiccant manufacture, replacement and disposal (cutoff, amounts unknown)."

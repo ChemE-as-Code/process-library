@@ -127,9 +127,10 @@
 #   compressor, so the node's utilities are an independent check of them. Zero-width ranges, not
 #   widened.
 # - Not used, and not a reference: REF BREF Table 3.71 (20 to 30 kWh/t, 300 to 600 kg/t of steam)
-#   is one example of an isomerisation unit in a section written about light-naphtha units with a
-#   deisohexaniser, not a butane unit with a deisobutaniser (processes/butane-isomerisation-1
-#   DESIGN.md D-008).
+#   gives one unspecified example of an isomerisation unit; the BREF's text and Figure 2.23 around
+#   it describe C5/C6 units with a deisohexaniser or adsorption, so we read it as a light-naphtha
+#   unit (our reading, not the BREF's statement). A butane unit's deisobutaniser dominates its
+#   steam (processes/butane-isomerisation-1 DESIGN.md D-008).
 schema: cheme-as-code/benchmarks/v1
 family: refining
 
@@ -638,9 +639,9 @@ datasets:
         expression: (feed:LLPS + feed:MPS) / product:IC4P
         per: product:IC4P
         reference: rotterdam-p11-steam-heat
-        out_of_range_reason: "1082.6 kWh/t, 5 % below node P11's 1142.4: the deisobutaniser's LLP steam is within 0.5 % of the node's, the MP steam (61 against 126 kWh/t) heats only the reactor feed after a feed-effluent exchanger and the stabiliser reboiler; the node does not split its MP steam by consumer (processes/butane-isomerisation-1 DESIGN.md D-008, D-011)."
+        out_of_range_reason: "1135.7 kWh/t, 0.6 % below node P11's 1142.4, outside only because the node's figure is a zero-width range: the deisobutaniser's LLP steam is within 0.5 % of the node's and the MP steam 4 % below it (122 against 126 kWh/t; the reactor feed vaporised after a feed-effluent exchanger limited by a 10 K internal approach, and the stabiliser reboiler); the node does not split its MP steam by consumer (processes/butane-isomerisation-1 DESIGN.md D-008, D-011)."
       butane-isomerisation-electricity:
         expression: feed:POWER / product:IC4P
         per: product:IC4P
         reference: rotterdam-p11-electricity
-        out_of_range_reason: "6.69 kWh/t, above node P11's 3.77: the side draw is pumped from the deisobutaniser to 33 bar(a) for reactors at about 31 bar(a) (SRC-4's example) and the hydrogen compressed from the node's 15 bar, which the node's model may place at a lower pressure; drive efficiencies are ASSUMED (processes/butane-isomerisation-1 DESIGN.md D-008, D-011)."
+        out_of_range_reason: "6.64 kWh/t, above node P11's 3.77: the side draw is pumped from the deisobutaniser to 33 bar(a) for reactors at about 31 bar(a) (SRC-4's example) and the hydrogen compressed from the node's 15 bar, which the node's model may place at a lower pressure; drive efficiencies are ASSUMED (processes/butane-isomerisation-1 DESIGN.md D-008, D-011)."

@@ -8,18 +8,23 @@ streams and gives what core has no model for:
 
 - the temperatures of the deisobutaniser feed after the adiabatic let-down and mixing (S2), the
   side draw (S4) and the bottoms (S5) at their bubble points, the compressed hydrogen (S8), the
-  combined reactor feed (S12), the effluent after the feed-effluent exchanger and its let-down
-  (S16) and the stabiliser bottoms at their bubble point (S18);
+  combined reactor feed (S12), the two sides of the feed-effluent exchanger at its outlets (S13,
+  S24, both two-phase), the stabiliser feed after the trim cooler and its let-down (S16), the
+  stabiliser net gas at its dew point (S17) and the stabiliser bottoms at their bubble point
+  (S18);
 - the duties of the deisobutaniser (Q1 reboiler, Q2 condenser) from the Underwood minimum
-  reflux at an ASSUMED multiple, the C5 drag cooler (Q3), the feed-effluent exchanger (Q4), the
-  steam heater (Q5), the stabiliser (Q7 reboiler, Q8 partial condenser at an ASSUMED reflux),
-  the pumps (P1, P3, P4) and the hydrogen compressor (P2).
+  reflux at an ASSUMED multiple, the C5 drag cooler (Q3), the feed-effluent exchanger (Q4, the
+  largest duty whose hot and cold curves stay an ASSUMED 10 K apart everywhere inside it, found
+  by walking both sides through the exchanger), the steam heater (Q5), the stabiliser (Q7
+  reboiler, Q8 partial condenser on chilled water at an ASSUMED reflux), the stabiliser feed's
+  trim cooler (Q9), the pumps (P1, P3, P4) and the hydrogen compressor (P2).
 
 It also prints, as cross-checks that no flowsheet value depends on: the reactor outlet against
 the n-butane/isobutane equilibrium of Chen, Wilhoit and Zwolinski (1975, Table 15), the reactor
-heat on Peng-Robinson against core's ideal-gas duty, the Fenske and Gilliland stage counts of the
-deisobutaniser, and the plant's utilities against node P11 of the Port of Rotterdam model
-(Tan et al. 2024) and the isomerisation ranges of REF BREF 2015 (Table 3.71).
+heat on Peng-Robinson against core's ideal-gas duty, the Fenske and Gilliland stage counts and
+the reflux-to-feed ratio of the deisobutaniser, and the plant's utilities against node P11 of the
+Port of Rotterdam model (Tan et al. 2024). The REF BREF 2015 example of an isomerisation unit
+(Table 3.71) is printed for information only, not as a check (DESIGN.md D-008).
 
 Property basis: Peng-Robinson (thermo 0.6.1, PRMIX) with thermo's TRC ideal-gas heat capacities and
 the ChemSep PR binary interaction parameters that thermo ships (IPDB 'ChemSep PR'), read at run
@@ -49,14 +54,19 @@ CAS = {"H2": "1333-74-0", "N2": "7727-37-9", "CH4": "74-82-8", "C2": "74-84-0", 
        "IC4": "75-28-5", "NC4": "106-97-8", "IC5": "78-78-4", "HCL": "7647-01-0", "PCE": "127-18-4"}
 
 # design choices (DESIGN.md D-005, D-006, D-008), each ASSUMED unless marked
-C101_TOP_KPA = 700.0  # deisobutaniser top: isobutane condenses at about 323 K on cooling water
-C101_FEED_KPA = 760.0
-C101_SIDE_KPA = 745.0
-C101_BOT_KPA = 750.0
+C101_TOP_KPA = 700.0  # deisobutaniser top: isobutane condenses at about 324 K on cooling water
+# pressure rises down the column, top to feed tray to side draw to bottom: 80 kPa over about 93
+# theoretical stages (roughly 0.6 kPa per real tray)
+C101_FEED_KPA = 740.0
+C101_SIDE_KPA = 770.0
+C101_BOT_KPA = 780.0
 C101_R_FACTOR = 1.15  # operating reflux / Underwood minimum reflux
 C201_KPA = 2000.0  # stabiliser top (node P11's fuel gas leaves at 20 bar)
 C201_BOT_KPA = 2030.0
 C201_REFLUX = 2.0  # stabiliser reflux, mol per mol of net gas
+E201_DT_MIN = 10.0  # feed-effluent exchanger: minimum approach anywhere inside it, K
+E201_HOT_OUT_KPA = 3050.0  # the effluent leaving E-201 (S24)
+E203_OUT_K = 360.15  # trim cooler E-203: the effluent cooled on cooling water before the let-down
 K201_IN_KPA, K201_OUT_KPA = 1500.0, 3300.0
 K201_EFF = 0.75  # isentropic efficiency of the hydrogen compressor
 DRIVE_EFF = 0.95  # motor
@@ -246,42 +256,71 @@ def main() -> None:
     t12, _ = t_ph(n["S12"], h12, pres["S12"])
     out["S12"] = {"temperature": round(t12, 2)}
 
-    # ---- feed-effluent exchanger E-201 and heater E-202 (D-004, D-008)
-    h13 = h(n["S13"], temp["S13"], pres["S13"])
-    q4 = h13 - h12
+    # ---- feed-effluent exchanger E-201 and heater E-202 (D-004, D-008). Counter-current: the
+    # cold reactor feed (S12, 3300 to 3250 kPa(a)) boils at about 399-412 K, the effluent (S15,
+    # 3100 to 3050 kPa(a)) condenses at about 388-400 K, so the curves can cross inside the
+    # exchanger although both ends look wide. The profile is walked along the duty, both sides
+    # flashed at each point; Q4 is the largest duty with E201_DT_MIN everywhere
+    h15 = h(n["S15"], temp["S15"], pres["S15"])
+    p12, p13 = pres["S12"], pres["S13"]
+
+    def e201_profile(q4: float, steps: int = 40) -> tuple[float, float, float, float]:
+        """Smallest hot-minus-cold temperature inside E-201 at duty q4, with where it occurs."""
+        worst = (math.inf, 0.0, 0.0, 0.0)
+        for i in range(steps + 1):
+            q = q4 * i / steps  # heat given up by the effluent from its inlet (the hot end)
+            th, _ = t_ph(n["S15"], h15 - q, pres["S15"] + (E201_HOT_OUT_KPA - pres["S15"]) * i / steps)
+            tc, _ = t_ph(n["S12"], h12 + q4 - q, p13 + (p12 - p13) * i / steps)
+            if th - tc < worst[0]:
+                worst = (th - tc, q, th, tc)
+        return worst
+
+    q4 = brentq(lambda q: e201_profile(q)[0] - E201_DT_MIN, 2000.0, 12000.0, xtol=0.5)
+    dt_min, q_pinch, th_pinch, tc_pinch = e201_profile(q4)
+    h13 = h12 + q4
+    t13, vf13 = t_ph(n["S13"], h13, p13)
+    out["S13"] = {"temperature": round(t13, 2), "phase": "two-phase" if 0.0 < vf13 < 1.0 else ("vapor" if vf13 >= 1.0 else "liquid")}
     h14 = h(n["S14"], temp["S14"], pres["S14"])
     q5 = h14 - h13
-    h15 = h(n["S15"], temp["S15"], pres["S15"])
-    t16_hx, _ = t_ph(n["S15"], h15 - q4, pres["S15"])  # the effluent leaving E-201 before the let-down
-    t16, vf16 = t_ph(n["S16"], h15 - q4, pres["S16"])
+    h24 = h15 - q4  # the effluent leaving E-201
+    t24, vf24 = t_ph(n["S15"], h24, E201_HOT_OUT_KPA)
+    out["S24"] = {"temperature": round(t24, 2), "phase": "two-phase" if 0.0 < vf24 < 1.0 else ("vapor" if vf24 >= 1.0 else "liquid")}
+    # ---- trim cooler E-203 on cooling water, then the let-down to the stabiliser's feed tray (D-006)
+    h16 = h(n["S15"], E203_OUT_K, E201_HOT_OUT_KPA)
+    q9 = h24 - h16
+    t16, vf16 = t_ph(n["S16"], h16, pres["S16"])
     out["S16"] = {"temperature": round(t16, 2)}
 
-    # ---- stabiliser C-201: partial condenser at C201_REFLUX mol of reflux per mol of net gas;
-    # the reflux has the composition of the liquid in equilibrium with the net gas at its dew
-    # point, the top vapour (net gas and reflux) leaves the column at its own dew point; the
-    # reboiler closes the column's balance (feed S16, net gas S17, bottoms S18). The net gas's dew
-    # point at the top pressure checks the split of node P11's butane losses (D-006, D-008)
+    # ---- stabiliser C-201: partial condenser on chilled water at C201_REFLUX mol of reflux per
+    # mol of net gas. The net gas leaves the condenser in equilibrium with the reflux, so at its
+    # own dew point; the reflux is the liquid in equilibrium with it (its bubble point is the same
+    # temperature). The top vapour (net gas and reflux) leaves the column at its own dew point; the
+    # reboiler closes the column's balance (feed S16, net gas S17, bottoms S18) (D-006, D-008)
     n17 = n["S17"]
     z17, tot17 = zs(n17)
     dew17 = flasher().flash(P=C201_KPA * 1e3, VF=1, zs=z17)
+    t17 = dew17.T
+    out["S17"] = {"temperature": round(t17, 2)}
     x_ref = dict(zip(EOS_IDS, dew17.liquid0.zs))
     n_reflux = {c: C201_REFLUX * tot17 * v for c, v in x_ref.items() if v > 0}
     v201 = add(n17, n_reflux)
     t201_top = dew(v201, C201_KPA)
-    h17 = h(n17, temp["S17"], C201_KPA)
-    q8 = h(v201, t201_top, C201_KPA) - h17 - h(n_reflux, temp["S17"], C201_KPA)
-    q7 = q8 + h17 + h18 - (h15 - q4)
+    h17 = dew17.H() * tot17 / 3600.0
+    z_ref, tot_ref = zs(n_reflux)
+    h_ref = flasher().flash(P=C201_KPA * 1e3, VF=0, zs=z_ref).H() * tot_ref / 3600.0
+    q8 = h(v201, t201_top, C201_KPA) - h17 - h_ref
+    q7 = q8 + h17 + h18 - h16
     n18 = n["S18"]
     m_reflux201 = sum(v * mw[c] for c, v in n_reflux.items())
 
     # ---- pumps (D-008)
     m_reflux101 = r_op * mass["S3"]
     p1 = (m_reflux101 / 3600.0 / rho_liq(n3, temp["S3"], C101_TOP_KPA) * DP["c101_reflux"] / PUMP_EFF + w_side)
-    p4 = m_reflux201 / 3600.0 / rho_liq(n_reflux, temp["S17"], C201_KPA) * DP["c201_reflux"] / PUMP_EFF
+    p4 = m_reflux201 / 3600.0 / rho_liq(n_reflux, t17 - 0.5, C201_KPA) * DP["c201_reflux"] / PUMP_EFF
     p3 = (CAUSTIC_CIRC_M3H / 3600.0 * DP["caustic"] + mass["S19"] / 3600.0 / 1110.0 * 2000.0) / PUMP_EFF
 
     for key, value in (("Q1", q1), ("Q2", q2), ("Q3", q3), ("Q4", q4), ("Q5", q5), ("Q7", q7), ("Q8", q8),
-                       ("P1", p1), ("P2", p2), ("P3", p3), ("P4", p4)):
+                       ("Q9", q9), ("P1", p1), ("P2", p2), ("P3", p3), ("P4", p4)):
         out[key] = {"duty": round(value, 1)}
     for k, v in out.items():
         print(k, v)
@@ -292,11 +331,15 @@ def main() -> None:
           f"vapour fraction {vf2:.3f}, q {q:.3f}); Rmin {r_min:.2f}, R {r_op:.2f} (mol/mol distillate); "
           f"Nmin {n_min:.1f}, N {n_th:.0f} theoretical stages (Gilliland-Molokanov); top {t_top_bub:.1f}-{t_top_dew:.1f} K at "
           f"{C101_TOP_KPA:.0f} kPa(a); side draw {t4b:.1f} K, bottoms {t5:.1f} K")
-    print(f"C-101 reflux {m_reflux101 / 1000:.0f} t/h; reboiler {q1 / 1000:.2f} MW, condenser {q2 / 1000:.2f} MW")
-    print(f"E-201: effluent leaves at {t16_hx:.1f} K before the let-down (cold end approach {t16_hx - t12:.1f} K), "
-          f"S16 {t16:.1f} K vapour fraction {vf16:.3f} at {pres['S16']:.0f} kPa(a)")
-    print(f"C-201: net gas dew point {dew17.T:.1f} K at {C201_KPA:.0f} kPa(a) against the condenser's {temp['S17']:.2f} K "
-          f"(node P11's butane losses checked), top {t201_top:.1f} K, reflux {m_reflux201 / 1000:.1f} t/h, bottoms {t18:.1f} K, "
+    print(f"C-101 reflux {m_reflux101 / 1000:.0f} t/h, {m_reflux101 / mass['S2']:.2f} kg per kg of feed (US 7 638 675 B2: "
+          f"2.5-4 reflux to feed for conventional deisobutanisers); reboiler {q1 / 1000:.2f} MW, condenser {q2 / 1000:.2f} MW")
+    print(f"E-201: {q4:.0f} kW, minimum approach {dt_min:.1f} K inside (at {q_pinch:.0f} kW from the hot end: effluent "
+          f"{th_pinch:.1f} K, feed {tc_pinch:.1f} K); feed leaves at {t13:.1f} K vapour fraction {vf13:.3f}, effluent at "
+          f"{t24:.1f} K vapour fraction {vf24:.3f} (end approaches {temp['S15'] - t13:.1f} and {t24 - t12:.1f} K)")
+    print(f"E-203: {q9:.0f} kW to cooling water, effluent to {E203_OUT_K:.2f} K; S16 {t16:.1f} K vapour fraction {vf16:.3f} "
+          f"at {pres['S16']:.0f} kPa(a)")
+    print(f"C-201: net gas at its dew point {t17:.2f} K at {C201_KPA:.0f} kPa(a) ({t17 - 298.15:.2f} K above cooling water's "
+          f"298.15 K supply: chilled water), top {t201_top:.1f} K, reflux {m_reflux201 / 1000:.1f} t/h, bottoms {t18:.1f} K, "
           f"reboiler {q7:.0f} kW, condenser {q8:.0f} kW")
     # equilibrium of the isomerisation at the lag reactor's outlet: Chen et al. 1975 Table 15,
     # log10 K at 400 and 500 K interpolated linearly in 1/T
@@ -324,15 +367,18 @@ def main() -> None:
     steam_llp = q1
     steam_mp = q5 + q7
     power = p1 + p2 + p3 + p4
-    cooling = q2 + q3 + q8 + q_pr
+    q6 = next(e["state"]["design"]["duty"]["value"] for e in fs["streams"] if e["id"] == "Q6")
+    cooling = q2 + q3 + q6 + q9
     tj = 3600.0 * HOURS / 1e9  # kW -> TJ/a
     print(f"per kg of isobutane: LLP steam {steam_llp / product:.4f} kWh/kg ({steam_llp * tj:.0f} TJ/a; node P11 "
           f"{P11['LLPS_TJ']:.0f}), MP steam {steam_mp / product:.4f} kWh/kg ({steam_mp * tj:.0f} TJ/a; P11 {P11['MPS_TJ']:.0f}), "
-          f"power {power / product:.5f} kWh/kg ({power * tj:.1f} TJ/a; P11 {P11['EL_TJ']:.1f}), cooling "
-          f"{cooling / product:.4f} kWh/kg ({cooling * tj:.0f} TJ/a; P11 cooling water and chilled water "
-          f"{P11['CW_TJ'] + P11['CHW_TJ']:.0f})")
+          f"power {power / product:.5f} kWh/kg ({power * tj:.1f} TJ/a; P11 {P11['EL_TJ']:.1f}), cooling water "
+          f"{cooling / product:.4f} kWh/kg with core's Q6 ({cooling * tj:.0f} TJ/a; {(cooling - q6 + q_pr) / product:.4f} with "
+          f"the Peng-Robinson inter-cooler), chilled water {q8 / product:.4f} kWh/kg ({q8 * tj:.1f} TJ/a); together "
+          f"{(cooling + q8) * tj:.0f} TJ/a against node P11's cooling and chilled water {P11['CW_TJ'] + P11['CHW_TJ']:.0f}")
     feed = mass["S1"]
-    print(f"per t of fresh feed (REF BREF 2015 Table 3.71: 20-30 kWh electricity, 300-600 kg steam): power "
+    print(f"per t of fresh feed (for information, not a check, D-008: REF BREF 2015 Table 3.71, an unspecified example "
+          f"of an isomerisation unit, 20-30 kWh electricity, 300-600 kg steam): power "
           f"{power / feed * 1000:.1f} kWh/t; steam as condensing heat {(steam_llp + steam_mp) / feed * 1000:.0f} kWh/t, "
           f"about {(steam_llp / 2135.0 * 3600 + steam_mp / 1878.0 * 3600) / feed * 1000:.0f} kg/t at node P11's "
           f"condensing heats; node P11 {(940.59 + 132.74) / P11['feed_kt'] * 1000:.0f} kg/t")

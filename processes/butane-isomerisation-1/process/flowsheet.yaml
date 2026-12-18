@@ -23,8 +23,11 @@
 #   D-004) and the caustic for twice the HCl (ASSUMED, D-007); `cheme process propagate --fill`
 #   writes every other flow and composition;
 # - every duty, the pumps, the hydrogen compressor and the temperatures marked
-#   scripts/balance.py come from that script (Peng-Robinson in thermo 0.6.1, D-008); node P11's
-#   utility use is the script's cross-check, not a flowsheet value.
+#   scripts/balance.py come from that script (Peng-Robinson in thermo 0.6.1, D-008): the
+#   feed-effluent exchanger's duty is the largest whose curves stay 10 K apart inside it (ASSUMED),
+#   a trim cooler E-203 takes the rest of the effluent's heat before the stabiliser, and the
+#   stabiliser's partial condenser runs on chilled water at the net gas's dew point (D-006);
+#   node P11's utility use is the script's cross-check, not a flowsheet value.
 schema: cheme/process/v1
 kind: flowsheet
 title: Isobutane by n-butane isomerisation over chlorided platinum-alumina with a deisobutaniser (549 kt/a)
@@ -109,6 +112,15 @@ products:
       - {id: c101, direction: in, kind: energy}
       - {id: e101, direction: in, kind: energy}
       - {id: r201, direction: in, kind: energy}
+      - {id: e203, direction: in, kind: energy}
+  - id: CHW
+    title: Chilled water return
+    category: utility
+    utility:
+      kind: refrigerant
+      supply_temperature: {value: 280.15, provenance: assumed, source: "design basis, D-006: chilled water at 7 C, 18.6 K below the stabiliser net gas's dew point (298.7 K); node P11 also uses chilled water (Tan et al. 2024)"}
+      return_temperature: {value: 288.15, provenance: assumed, source: "design basis, D-006"}
+    ports:
       - {id: c201, direction: in, kind: energy}
 
 blocks:
@@ -137,7 +149,7 @@ blocks:
       - {id: pw, direction: in, kind: energy}
       - {id: cw, direction: out, kind: energy}
   - id: STB
-    title: Stabiliser (light ends and HCl overhead, C4 isomerate at the bottom)
+    title: Stabiliser (feed trim cooler; light ends and HCl overhead, C4 isomerate at the bottom)
     class: Distilling
     ports:
       - {id: in, direction: in}
@@ -146,6 +158,7 @@ blocks:
       - {id: stm, direction: in, kind: energy}
       - {id: pw, direction: in, kind: energy}
       - {id: cw, direction: out, kind: energy}
+      - {id: chw, direction: out, kind: energy}
   - id: SCR
     title: Net-gas caustic scrubber (HCl neutralised, fuel gas and spent caustic)
     class: Absorbing
@@ -253,9 +266,18 @@ steps:
       - {id: out, direction: out, delegates: out}
       - {id: q, direction: out, kind: energy}
   # ---------------------------------------------------------------- stabiliser (D-006)
+  - id: E203
+    block: STB
+    title: Stabiliser feed trim cooler E-203 (cooling water) and let-down to the feed tray
+    class: Cooling
+    links: [{target: equipment, ref: E-203}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
   - id: C201
     block: STB
-    title: Stabiliser C-201 (partial condenser; net gas with the light ends and HCl, C4 isomerate at the bottom)
+    title: Stabiliser C-201 (partial condenser on chilled water; net gas with the light ends and HCl, C4 isomerate at the bottom)
     class: Distilling
     recovery:
       outlets:
@@ -264,12 +286,12 @@ steps:
       source: "D-006: ASSUMED split. Light ends and HCl all overhead (US 4 804 803 A, SRC-4); the isobutane and n-butane leaving with the net gas sized to node P11's fuel gas and purge together (762 kg/h isobutane, 62 kg/h n-butane; Tan et al. 2024); no C5 or tetrachloroethylene overhead"
     links: [{target: equipment, ref: C-201}]
     ports:
-      - {id: in, direction: in, delegates: in}
+      - {id: in, direction: in}
       - {id: top, direction: out, delegates: gas}
       - {id: bot, direction: out, delegates: bot}
       - {id: stm, direction: in, kind: energy, delegates: stm}
       - {id: pw, direction: in, kind: energy, delegates: pw}
-      - {id: cw, direction: out, kind: energy, delegates: cw}
+      - {id: chw, direction: out, kind: energy, delegates: chw}
   # ---------------------------------------------------------------- caustic scrubber (D-007)
   - id: M301
     block: SCR
@@ -326,8 +348,8 @@ streams:
     template: hc
     state:
       design:
-        temperature: {value: 335.32, provenance: assumed, source: "scripts/balance.py: S1 and S18 let down and mixed adiabatically at the feed tray's 760 kPa(a), vapour fraction 0.12 (D-008)"}
-        pressure: {value: 760, provenance: assumed, source: "D-005: the deisobutaniser's feed tray"}
+        temperature: {value: 334.2, provenance: assumed, source: "scripts/balance.py: S1 and S18 let down and mixed adiabatically at the feed tray's 740 kPa(a), vapour fraction 0.13 (D-008)"}
+        pressure: {value: 740, provenance: assumed, source: "D-005: the deisobutaniser's feed tray, the pressure rising from 700 kPa(a) at the top to 780 at the bottom"}
         phase: {value: two-phase, provenance: assumed, source: "scripts/balance.py: the hot stabiliser bottoms flash partly at the feed tray"}
         flow: {value: 185045.0, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S18', fingerprint: bf8546aadece75f4}
         composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, CH4: 0.0, C2: 0.0, C3: 0.0, IC4: 0.390375, NC4: 0.604492, IC5: 0.00513318, PCE: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S18', fingerprint: 574b85eb5026320e}
@@ -350,7 +372,7 @@ streams:
     template: hc
     state:
       design:
-        temperature: {value: 341.15, provenance: assumed, source: "scripts/balance.py: the side draw at its bubble point at 745 kPa(a) (339.2 K), pumped to 3300 kPa(a) (D-005, D-008)"}
+        temperature: {value: 342.58, provenance: assumed, source: "scripts/balance.py: the side draw at its bubble point at 770 kPa(a) (340.6 K), pumped to 3300 kPa(a) (D-005, D-008)"}
         pressure: {value: 3300, provenance: assumed, source: "D-004: pumped by P-102 to the reactor section"}
         phase: {value: liquid, provenance: assumed, source: "D-005"}
         flow: {value: 114980.0, provenance: calculated, source: 'cheme process propagate: separator C101 from S2', fingerprint: f71426a4e7c60c29}
@@ -362,8 +384,8 @@ streams:
     template: hc
     state:
       design:
-        temperature: {value: 363.45, provenance: assumed, source: "scripts/balance.py: the bottoms' bubble point at 750 kPa(a) (D-005, D-008)"}
-        pressure: {value: 750, provenance: assumed, source: "D-005: the deisobutaniser's bottom, 50 kPa above its top"}
+        temperature: {value: 365.26, provenance: assumed, source: "scripts/balance.py: the bottoms' bubble point at 780 kPa(a) (D-005, D-008)"}
+        pressure: {value: 780, provenance: assumed, source: "D-005: the deisobutaniser's bottom, 80 kPa above its top (below the side draw at 770)"}
         phase: {value: liquid, provenance: assumed, source: "D-005"}
         flow: {value: 1494.84, provenance: calculated, source: 'cheme process propagate: separator C101 from S2', fingerprint: f71426a4e7c60c29}
         composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, CH4: 0.0, C2: 0.0, C3: 0.0, IC4: 0.0, NC4: 0.268205, IC5: 0.731795, PCE: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C101 from S2', fingerprint: f71426a4e7c60c29}
@@ -414,7 +436,7 @@ streams:
         pressure: {value: 3300, provenance: assumed, source: "D-004"}
         phase: {value: liquid, provenance: assumed, source: "D-004"}
         composition: {basis: mass_fraction, values: {PCE: 1.0}, provenance: assumed, source: "D-004: tetrachloroethylene, the chloriding agent US 10 815 166 B2 names (SRC-3)"}
-        flow: {value: 6.72954, provenance: calculated, source: 'cheme process propagate: spec chloride (S11 per S12 (mass) 5.8468e-05)', fingerprint: 0bb42ae8313d2a3a}
+        flow: {value: 6.72954, provenance: calculated, source: 'cheme process propagate: spec chloride (S11 per S12 (mass) 5.8468e-05)', fingerprint: 041ab2fc70b9ff1b}
   - id: S12
     title: Combined reactor feed
     from: M201.out
@@ -422,7 +444,7 @@ streams:
     template: hc
     state:
       design:
-        temperature: {value: 340.65, provenance: assumed, source: "scripts/balance.py: S4, S8 and S11 mixed adiabatically (D-008)"}
+        temperature: {value: 342.05, provenance: assumed, source: "scripts/balance.py: S4, S8 and S11 mixed adiabatically (D-008)"}
         pressure: {value: 3300, provenance: assumed, source: "D-004"}
         phase: {value: liquid, provenance: assumed, source: "D-004: the hydrogen dissolved in the liquid butane"}
         flow: {value: 115098.0, provenance: calculated, source: 'cheme process propagate: mixer M201 from S4 S8 S11', fingerprint: eedc23ccd10dc134}
@@ -434,9 +456,9 @@ streams:
     template: hc
     state:
       design:
-        temperature: {value: 413.15, provenance: assumed, source: "D-008: 20 K below the reactor effluent at the hot end of E-201, ASSUMED"}
+        temperature: {value: 406.64, provenance: assumed, source: "scripts/balance.py: S12 heated by E-201's duty, the largest whose hot and cold curves stay 10 K apart inside the exchanger (ASSUMED; the feed boils at 399-412 K, the effluent condenses at 388-400 K), vapour fraction 0.23 (D-008)"}
         pressure: {value: 3250, provenance: assumed, source: "D-004"}
-        phase: {value: vapor, provenance: assumed, source: "D-008: vapour by a Peng-Robinson flash (thermo 0.6.1, ChemSep kij), its dew pressure at 413.15 K 3356 kPa(a), just above the 3250 kPa(a) here: a dense vapour close to its dew point"}
+        phase: {value: two-phase, provenance: assumed, source: "scripts/balance.py: partly vaporised; E-202 vaporises the rest (D-008)"}
         flow: {value: 115098.0, provenance: calculated, source: 'cheme process propagate: pass-through E201C from S12', fingerprint: 2a4f48106559a43c}
         composition: {basis: mole_fraction, values: {H2: 0.0272284, N2: 1.37264e-06, CH4: 0.0, C2: 0.0, C3: 0.0, IC4: 0.0307645, NC4: 0.941825, IC5: 0.000160529, PCE: 1.99553e-05, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E201C from S12', fingerprint: 2a4f48106559a43c}
   - id: S14
@@ -463,18 +485,30 @@ streams:
         phase: {value: vapor, provenance: assumed, source: "D-004"}
         flow: {value: 115098.0, provenance: calculated, source: 'cheme process propagate: reactor R201 from S14', fingerprint: aa7ba1c3250c6307}
         composition: {basis: mole_fraction, values: {H2: 0.0172116, N2: 1.37267e-06, CH4: 0.00507654, C2: 0.00970211, C3: 0.00507654, IC4: 0.595872, NC4: 0.36682, IC5: 0.000160532, PCE: 0.0, HCL: 7.98228e-05}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S14', fingerprint: 95d44062111f645b}
+  - id: S24
+    title: Effluent after the feed-effluent exchanger
+    from: E201H.out
+    to: E203.in
+    template: hc
+    state:
+      design:
+        temperature: {value: 392.28, provenance: assumed, source: "scripts/balance.py: S15 after giving E-201's duty to the reactor feed (D-008)"}
+        pressure: {value: 3050, provenance: assumed, source: "D-006: 50 kPa through E-201"}
+        phase: {value: two-phase, provenance: assumed, source: "scripts/balance.py: partly condensed"}
+        flow: {value: 115098.0, provenance: calculated, source: 'cheme process propagate: pass-through E201H from S15', fingerprint: 479f877af11650fd}
+        composition: {basis: mole_fraction, values: {H2: 0.0172116, N2: 1.37267e-06, CH4: 0.00507654, C2: 0.00970211, C3: 0.00507654, IC4: 0.595872, NC4: 0.36682, IC5: 0.000160532, PCE: 0.0, HCL: 7.98228e-05}, provenance: calculated, source: 'cheme process propagate: pass-through E201H from S15', fingerprint: 479f877af11650fd}
   - id: S16
     title: Cooled effluent to the stabiliser
-    from: E201H.out
+    from: E203.out
     to: C201.in
     template: hc
     state:
       design:
-        temperature: {value: 358.06, provenance: assumed, source: "scripts/balance.py: S15 after giving E-201's duty to the reactor feed (359.9 K), let down to 2050 kPa(a), vapour fraction 0.02 (D-008)"}
+        temperature: {value: 358.27, provenance: assumed, source: "scripts/balance.py: S24 cooled in E-203 to 360.15 K (ASSUMED, D-006) and let down to 2050 kPa(a), vapour fraction 0.02 (D-008)"}
         pressure: {value: 2050, provenance: assumed, source: "D-006: the stabiliser's feed tray"}
         phase: {value: two-phase, provenance: assumed, source: "D-006"}
-        flow: {value: 115098.0, provenance: calculated, source: 'cheme process propagate: pass-through E201H from S15', fingerprint: 479f877af11650fd}
-        composition: {basis: mole_fraction, values: {H2: 0.0172116, N2: 1.37267e-06, CH4: 0.00507654, C2: 0.00970211, C3: 0.00507654, IC4: 0.595872, NC4: 0.36682, IC5: 0.000160532, PCE: 0.0, HCL: 7.98228e-05}, provenance: calculated, source: 'cheme process propagate: pass-through E201H from S15', fingerprint: 479f877af11650fd}
+        flow: {value: 115098.0, provenance: calculated, source: 'cheme process propagate: pass-through E203 from S24', fingerprint: 193810cbf39d971c}
+        composition: {basis: mole_fraction, values: {H2: 0.0172116, N2: 1.37267e-06, CH4: 0.00507654, C2: 0.00970211, C3: 0.00507654, IC4: 0.595872, NC4: 0.36682, IC5: 0.000160532, PCE: 0.0, HCL: 7.98228e-05}, provenance: calculated, source: 'cheme process propagate: pass-through E203 from S24', fingerprint: 193810cbf39d971c}
   - id: S17
     title: Stabiliser net gas (light ends, HCl, some isobutane)
     from: C201.top
@@ -482,7 +516,7 @@ streams:
     template: hc
     state:
       design:
-        temperature: {value: 301.02, provenance: given, source: "Tan et al. 2024, node P11, output WS-FUEL: 27.87 C (SRC-1); the partial condenser on cooling water with a 3 K approach to its supply, tight (D-006, open item)"}
+        temperature: {value: 298.71, provenance: assumed, source: "scripts/balance.py: the net gas leaves the partial condenser at its own dew point at 2000 kPa(a), in equilibrium with the reflux; 0.56 K above cooling water's supply, so the condenser runs on chilled water (D-006). Node P11's fuel gas leaves at 27.87 C (Tan et al. 2024, WS-FUEL), 1.3 K warmer"}
         pressure: {value: 2000, provenance: assumed, source: "D-006: as node P11's fuel gas at 20 bar (Tan et al. 2024)"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
         flow: {value: 2058.32, provenance: calculated, source: 'cheme process propagate: separator C201 from S16', fingerprint: 041989ace00ed997}
@@ -497,8 +531,8 @@ streams:
         temperature: {value: 379.24, provenance: assumed, source: "scripts/balance.py: the bottoms' bubble point at 2030 kPa(a) (D-006, D-008)"}
         pressure: {value: 2030, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 113040.0, provenance: calculated, source: 'cheme process propagate: recycle C201 from S16 (tear, broyden)', fingerprint: bd7709e30b7f26e3}
-        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, CH4: 0.0, C2: 0.0, C3: 0.0, IC4: 0.616771, NC4: 0.383061, IC5: 0.000167858, PCE: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C201 from S16 (tear, broyden)', fingerprint: bd7709e30b7f26e3}
+        flow: {value: 113040.0, provenance: calculated, source: 'cheme process propagate: recycle C201 from S16 (tear, broyden)', fingerprint: 3f6adc3fa3a8dd14}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, CH4: 0.0, C2: 0.0, C3: 0.0, IC4: 0.616771, NC4: 0.383061, IC5: 0.000167858, PCE: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C201 from S16 (tear, broyden)', fingerprint: 3f6adc3fa3a8dd14}
   - id: S19
     title: Fresh caustic, 10 wt% NaOH
     from: NAOH.out
@@ -510,7 +544,7 @@ streams:
         pressure: {value: 2100, provenance: assumed, source: "D-007: pumped into the scrubber loop"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
         composition: {basis: mass_fraction, values: {NAOH: 0.10, H2O: 0.90}, provenance: assumed, source: "D-007: 10 wt% NaOH, ASSUMED"}
-        flow: {value: 129.849, provenance: calculated, source: 'cheme process propagate: spec caustic (S19 NAOH per S17 HCL (mole) 2)', fingerprint: 0bb42ae8313d2a3a}
+        flow: {value: 129.849, provenance: calculated, source: 'cheme process propagate: spec caustic (S19 NAOH per S17 HCL (mole) 2)', fingerprint: 041ab2fc70b9ff1b}
   - id: S20
     title: Net gas with the caustic in the scrubber
     from: M301.out
@@ -561,16 +595,17 @@ streams:
         composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, CH4: 0.0, C2: 0.0, C3: 0.0, IC4: 0.0, NC4: 0.0, IC5: 0.0, PCE: 0.0, HCL: 0.0, NAOH: 0.0232756, NACL: 0.0232754, H2O: 0.953449}, provenance: calculated, source: 'cheme process propagate: separator V301 from S21', fingerprint: fea9ab9218b7b5ae}
   # energy streams: every duty but Q6 from scripts/balance.py on Peng-Robinson (D-008); Q6 is
   # core's conversion duty. Node P11's utility use is the script's cross-check, not a value here
-  - {id: Q1, title: "C-101 reboiler (LLP steam)", kind: energy, from: LLPS.c101, to: C101.stm, state: {design: {duty: {value: 70045.4, provenance: assumed, source: "scripts/balance.py: C-101's energy balance with its condenser Q2 at 1.15 times the Underwood minimum reflux (ASSUMED, D-005); node P11 uses 69.74 MW of LLP steam (Tan et al. 2024), 0.4 % less"}}}}
-  - {id: Q2, title: "C-101 overhead condenser", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 72665.2, provenance: assumed, source: "scripts/balance.py: the top vapour at reflux 10.7 condensed at its dew point (324.2 K at 700 kPa(a)) and subcooled to the product's 314.25 K"}}}}
-  - {id: Q3, title: "C5 drag cooler E-101", kind: energy, from: E101.cw, to: CW.e101, state: {design: {duty: {value: 53.4, provenance: assumed, source: "scripts/balance.py: S5 cooled to S6"}}}}
-  - {id: Q4, title: "Feed-effluent exchanger E-201 (effluent to feed)", kind: energy, from: E201H.q, to: E201C.q, state: {design: {duty: {value: 12370.3, provenance: assumed, source: "scripts/balance.py: S12 heated to S13 (20 K hot-end approach, ASSUMED); the effluent leaves at 359.9 K"}}}}
-  - {id: Q5, title: "Reactor feed heater E-202 (MP steam)", kind: energy, from: MPS.h201, to: H201.stm, state: {design: {duty: {value: 1186.5, provenance: assumed, source: "scripts/balance.py: S13 heated to the lead reactor's 423.15 K"}}}}
-  - {id: Q6, title: "Inter-cooler between R-201 A and B", kind: energy, from: R201.cw, to: CW.r201, state: {design: {duty: {value: 2627.3, provenance: calculated, source: 'cheme process propagate: conversion duty R201 from S14 S15', fingerprint: 3b88e5ffeae0ceed}}}}
-  - {id: Q7, title: "C-201 reboiler (MP steam)", kind: energy, from: MPS.c201, to: C201.stm, state: {design: {duty: {value: 3005.1, provenance: assumed, source: "scripts/balance.py: C-201's energy balance (feed S16, net gas S17, bottoms S18 at their bubble point) with its condenser Q8"}}}}
-  - {id: Q8, title: "C-201 partial condenser", kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 957.3, provenance: assumed, source: "scripts/balance.py: reflux 2 mol per mol of net gas (ASSUMED, D-006), the top vapour from its dew point to the net gas and reflux at 301.02 K"}}}}
-  - {id: P1, title: "Pumps of the deisobutaniser: reflux and the side draw to the reactors", kind: energy, from: POWER.dib, to: C101.pw, state: {design: {duty: {value: 403.9, provenance: assumed, source: "scripts/balance.py: V dP / efficiency on Peng-Robinson liquid densities, ASSUMED pressure rises (reflux 300 kPa, side draw 745 to 3300 kPa(a)) and efficiency 0.65"}}}}
+  - {id: Q1, title: "C-101 reboiler (LLP steam)", kind: energy, from: LLPS.c101, to: C101.stm, state: {design: {duty: {value: 69541.5, provenance: assumed, source: "scripts/balance.py: C-101's energy balance with its condenser Q2 at 1.15 times the Underwood minimum reflux (ASSUMED, D-005); node P11 uses 69.74 MW of LLP steam (Tan et al. 2024), 0.3 % more"}}}}
+  - {id: Q2, title: "C-101 overhead condenser", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 72034.0, provenance: assumed, source: "scripts/balance.py: the top vapour at reflux 10.6 condensed at its dew point (324.2 K at 700 kPa(a)) and subcooled to the product's 314.25 K"}}}}
+  - {id: Q3, title: "C5 drag cooler E-101", kind: energy, from: E101.cw, to: CW.e101, state: {design: {duty: {value: 55.5, provenance: assumed, source: "scripts/balance.py: S5 cooled to S6"}}}}
+  - {id: Q4, title: "Feed-effluent exchanger E-201 (effluent to feed)", kind: energy, from: E201H.q, to: E201C.q, state: {design: {duty: {value: 8091.8, provenance: assumed, source: "scripts/balance.py: the largest duty with a minimum approach of 10 K (ASSUMED) anywhere inside E-201, both sides flashed along the exchanger; the pinch lies inside, where the effluent starts to condense (about 400 K) and the feed boils (D-008)"}}}}
+  - {id: Q5, title: "Reactor feed heater E-202 (MP steam)", kind: energy, from: MPS.h201, to: H201.stm, state: {design: {duty: {value: 5340.6, provenance: assumed, source: "scripts/balance.py: S13 vaporised and heated to the lead reactor's 423.15 K"}}}}
+  - {id: Q6, title: "Inter-cooler between R-201 A and B", kind: energy, from: R201.cw, to: CW.r201, state: {design: {duty: {value: 2627.3, provenance: calculated, source: 'cheme process propagate: conversion duty R201 from S14 S15', fingerprint: e10ebe6b32cf4a4b}}}}
+  - {id: Q7, title: "C-201 reboiler (MP steam)", kind: energy, from: MPS.c201, to: C201.stm, state: {design: {duty: {value: 2994.1, provenance: assumed, source: "scripts/balance.py: C-201's energy balance (feed S16, net gas S17 at its dew point, bottoms S18 at their bubble point) with its condenser Q8"}}}}
+  - {id: Q8, title: "C-201 partial condenser (chilled water)", kind: energy, from: C201.chw, to: CHW.c201, state: {design: {duty: {value: 975.5, provenance: assumed, source: "scripts/balance.py: reflux 2 mol per mol of net gas (ASSUMED, D-006), the top vapour from its dew point to the net gas at its dew point (298.71 K) and the reflux in equilibrium with it"}}}}
+  - {id: Q9, title: "Stabiliser feed trim cooler E-203", kind: energy, from: E203.cw, to: CW.e203, state: {design: {duty: {value: 4252.3, provenance: assumed, source: "scripts/balance.py: S24 cooled to 360.15 K (ASSUMED, D-006): the effluent's heat that E-201 cannot pass to the feed"}}}}
+  - {id: P1, title: "Pumps of the deisobutaniser: reflux and the side draw to the reactors", kind: energy, from: POWER.dib, to: C101.pw, state: {design: {duty: {value: 401.1, provenance: assumed, source: "scripts/balance.py: V dP / efficiency on Peng-Robinson liquid densities, ASSUMED pressure rises (reflux 300 kPa, side draw 770 to 3300 kPa(a)) and efficiency 0.65"}}}}
   - {id: P2, title: "Hydrogen compressor K-201", kind: energy, from: POWER.rxn, to: K201.pw, state: {design: {duty: {value: 50.1, provenance: assumed, source: "scripts/balance.py: one stage 1500 to 3300 kPa(a) on Peng-Robinson, isentropic efficiency 0.75 and motor 0.95, ASSUMED"}}}}
   - {id: P3, title: "Caustic circulation and make-up pumps", kind: energy, from: POWER.scr, to: R301.pw, state: {design: {duty: {value: 2.7, provenance: assumed, source: "scripts/balance.py: 20 m3/h circulated at 300 kPa and the make-up to 2100 kPa(a), efficiency 0.65, ASSUMED"}}}}
-  - {id: P4, title: "Stabiliser reflux pump", kind: energy, from: POWER.stb, to: C201.pw, state: {design: {duty: {value: 1.8, provenance: assumed, source: "scripts/balance.py: the reflux at 250 kPa, efficiency 0.65, ASSUMED"}}}}
+  - {id: P4, title: "Stabiliser reflux pump", kind: energy, from: POWER.stb, to: C201.pw, state: {design: {duty: {value: 1.7, provenance: assumed, source: "scripts/balance.py: the reflux at 250 kPa, efficiency 0.65, ASSUMED"}}}}
 layout: {bfd: {}, pfd: {}}

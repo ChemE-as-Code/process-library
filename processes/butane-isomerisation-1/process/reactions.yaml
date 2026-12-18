@@ -4,8 +4,9 @@
 # chloride promoter. The per-pass conversion (ISO) is ASSUMED inside the 30-60 % of the n-butane
 # that US 7 638 675 B2 isomerises per pass (SRC-2); scripts/balance.py checks the outlet against
 # the equilibrium of Chen, Wilhoit and Zwolinski (1975, Table 15; SRC-5). The hydrocracking to
-# C1-C3 (HC1, HC2) is sized so that the plant's light ends match the propane and ethane of node
-# P11's fuel gas and purge (Tan et al. 2024; SRC-1). The tetrachloroethylene is hydrogenolysed
+# C1-C3 (HC1, HC2) is sized to the propane and ethane of node P11's fuel gas and purge (Tan et
+# al. 2024; SRC-1): the converged flowsheet makes 2.5 % more of each, its light ends in total
+# within 0.7 % of the node's. The tetrachloroethylene is hydrogenolysed
 # to ethane and HCl (CLX): US 10 815 166 B2 reports 99.83 % of it converted in the reactors
 # (SRC-3), taken here as complete. Core counts each conversion on the n-butane (or
 # tetrachloroethylene) entering the step, so ISO, HC1 and HC2 add up to 61.05 % of the n-butane
@@ -36,7 +37,7 @@ reactions:
     reversible: false
     phase: vapor
     catalyst: "the same catalyst (metal and acid sites)"
-    conversion: {key: NC4, value: 0.00539, provenance: assumed, source: "D-004: sized so that the propane made matches node P11's propane in its fuel gas and purge together (3.55 kt/a, 10.07 kmol/h; Tan et al. 2024, outputs WS-FUEL and WS-PRG1; SRC-1); a fraction of the n-butane fed to the reactors (core counts each conversion on the step's inlet)"}
+    conversion: {key: NC4, value: 0.00539, provenance: assumed, source: "D-004: sized to node P11's propane in its fuel gas and purge together (3.55 kt/a, 10.07 kmol/h; Tan et al. 2024, outputs WS-FUEL and WS-PRG1; SRC-1); the converged flowsheet makes 10.32 kmol/h (3.64 kt/a), 2.5 % more, the total light ends within 0.7 % of the node's (D-004); a fraction of the n-butane fed to the reactors (core counts each conversion on the step's inlet)"}
     heat_of_reaction: {value: -53074, temperature: 298.15, provenance: calculated, source: "ideal gas: formation enthalpies of process/materials.yaml"}
     sources: ["Tan et al. 2024, node P11 (light ends in the fuel gas and purge)"]
   - id: HC2
@@ -46,7 +47,7 @@ reactions:
     reversible: false
     phase: vapor
     catalyst: "the same catalyst"
-    conversion: {key: NC4, value: 0.00514, provenance: assumed, source: "D-004: sized so that the ethane made, with the ethane from the tetrachloroethylene, matches node P11's ethane in its fuel gas and purge together (4.63 kt/a, 19.26 kmol/h; Tan et al. 2024; SRC-1); a fraction of the n-butane fed to the reactors"}
+    conversion: {key: NC4, value: 0.00514, provenance: assumed, source: "D-004: sized so that the ethane made, with the ethane from the tetrachloroethylene, comes to node P11's ethane in its fuel gas and purge together (4.63 kt/a, 19.26 kmol/h; Tan et al. 2024; SRC-1); the converged flowsheet makes 19.73 kmol/h (4.75 kt/a), 2.5 % more; a fraction of the n-butane fed to the reactors"}
     heat_of_reaction: {value: -41710, temperature: 298.15, provenance: calculated, source: "ideal gas: formation enthalpies of process/materials.yaml"}
     sources: ["Tan et al. 2024, node P11 (light ends in the fuel gas and purge)"]
   - id: CLX

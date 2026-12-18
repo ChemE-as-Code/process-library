@@ -17,12 +17,12 @@ Numbers quoted below come from `process/flowsheet.yaml` (design case) and the pr
 | id | source | what was taken | how read | used in |
 |---|---|---|---|---|
 | SRC-1 | Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data, 4TU.ResearchData, https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545 (CC BY 4.0, NOTICE.md); paper doi:10.1007/s43615-024-00410-5 | node P11 (Isobutane): feed FS-C4 576.039 kt/a with 95.02 wt% n-butane, 3.38 wt% isobutane, 1.60 wt% isopentane at 15 C and 31 bar; hydrogen FS-H2-1 0.894 kt/a, 99.93 wt% H2 and 0.07 wt% N2 at 15 bar and 40 C; product to P1 549.0 kt/a of 99.91 wt% isobutane at 5.5 bar and 41.1 C; WS-C5+ 11.398 kt/a (68.8 wt% isopentane, 24.4 % n-butane, 6.7 % n-pentane) at 40 C; WS-FUEL 15.653 kt/a at 27.9 C and the purge WS-PRG1 0.882 kt/a to the stack, with their compositions; energy use 2008.51 TJ/a LLP steam (940.59 kt/a), 249.27 TJ/a MP steam (132.74 kt/a), 7.45 TJ/a electricity, 597.48 TJ/a cooling water and 1519.75 TJ/a chilled water | read (the 4TU files node_data.json, material_links.json and the summary built from them); individual values cited per stream, not the table copied; an Aspen Plus V12 model, not plant data | D-002, D-004 to D-006, D-008, D-011, benchmarks |
-| SRC-2 | Shecterle, D.J., Shields, D.J. (UOP) US 7 638 675 B2 (2009): Processes for the isomerization of normal butane to isobutane, https://patents.google.com/patent/US7638675B2/en | the deisobutaniser with isobutane overhead, an n-butane side draw to the isomerisation and a C5 bottoms; isomerisation at 100-200 C and 0.5-4 MPa over chlorided alumina; 30-60 % of the n-butane isomerised per pass, at least 70-75 % of the way to equilibrium; effluent iC4:nC4 preferably 1.4 to 2 by mass; conventional deisobutaniser reflux 2.5-4 for its low-reflux scheme; the equilibrium near 60/40 by mass at its conditions | read (Google Patents full text); facts only | D-001, D-003 to D-005 |
+| SRC-2 | Shecterle, D.J., Shields, D.J. (UOP) US 7 638 675 B2 (2009): Processes for the isomerization of normal butane to isobutane, https://patents.google.com/patent/US7638675B2/en | the deisobutaniser with isobutane overhead, an n-butane side draw to the isomerisation and a C5 bottoms; isomerisation at 100-200 C and 0.5-4 MPa over chlorided alumina; 30-60 % of the n-butane isomerised per pass, at least 70-75 % of the way to equilibrium; effluent iC4:nC4 preferably 1.4 to 2 by mass; a reflux-to-feed ratio of 2.5-4 for conventional deisobutanisers and 0.5-3 (mole basis) in its own low-reflux scheme; the equilibrium near 60/40 by mass at its conditions | read (Google Patents full text); facts only | D-001, D-003 to D-005 |
 | SRC-3 | Krupa, S.L., Shecterle, D.J. (UOP) US 10 815 166 B2 (2020), https://patents.google.com/patent/US10815166B2/en | tetrachloroethylene as the chloriding agent; the fresh butane fed to the deisobutaniser; a C5 drag of about 1 wt% of the feed with 20-100 wppm of the chloriding agent; lead and lag reactors | read (Google Patents full text); facts only | D-003, D-004 |
-| SRC-4 | UOP US 4 804 803 A (1989): Isomerization with once-through hydrogen, https://patents.google.com/patent/US4804803A/en | once-through hydrogen, hydrogen to hydrocarbon at most 0.05 mol/mol in the effluent and 0.03-0.1 at the inlet; the example's lead reactor at 160 C inlet, 31 barg and a liquid hourly space velocity of 2.4; 30-300 ppm of chloride promoter in the reaction zone; stabiliser and caustic scrubber on its gas | read (Google Patents full text); facts only | D-004, D-006, D-007 |
+| SRC-4 | UOP US 4 804 803 A (1989): Isomerization with once-through hydrogen, https://patents.google.com/patent/US4804803A/en | once-through hydrogen, hydrogen to hydrocarbon below 0.05 mol/mol in the effluent (its claim 1); 0.03-0.1 at the inlet, which the patent gives as what the stoichiometric hydrogen need of feeds low in unsaturates demands; the example's lead reactor at 160 C inlet, 31 barg and a liquid hourly space velocity of 2.4; 30-300 ppm of chloride promoter in the reaction zone; stabiliser and caustic scrubber on its gas | read (Google Patents full text); facts only | D-004, D-006, D-007 |
 | SRC-5 | Chen, S.S., Wilhoit, R.C., Zwolinski, B.J. (1975) Ideal gas thermodynamic properties and isomerization of n-butane and isobutane. J. Phys. Chem. Ref. Data 4, 859-869, doi:10.1063/1.555526 | standard entropies at 298.15 K (n-butane 309.95, isobutane 295.39 J/(mol K)); the enthalpy and entropy of isomerisation; the equilibrium constant at 400 and 500 K (log K 0.51 and 0.29, n-butane 23.6 and 34.1 mol% of the butanes), interpolated in 1/T | read (the NIST-hosted reprint); facts only | materials, D-004 |
 | SRC-6 | Schmidt, R.J. (UOP) US 4 877 919 A (1989): Butane isomerization in the presence of C5 and C6 hydrocarbons, https://patents.google.com/patent/US4877919A/en | platinum 0.01-0.25 wt% and chloride 2-10 wt% on alumina (example 0.25 % Pt, 5.5 % Cl); 30-300 ppm of chloride promoter (carbon tetrachloride preferred there); stabiliser and caustic scrubber | read (Google Patents full text); facts only | D-004, D-007 |
-| SRC-7 | Barthe, P. et al. (2015) BAT Reference Document for the Refining of Mineral Oil and Gas (REF BREF), EUR 27140 EN, doi:10.2791/010758 | section 2.16: chlorided Pt catalysts at 130-180 C and about 30 barg, organic chloride make-up, HCl in the off-gas, caustic-treated fuel gas; section 3.16: the energy use depends on the design, hydrocarbon recycle 2-2.5 times the once-through energy; Table 3.71, an example of an isomerisation unit, 20-30 kWh/t electricity, 300-600 kg/t steam, 10-15 m3/t cooling water (the section is written about light naphtha units); spent caustic to wastewater | read (open PDF, text extracted); facts only | D-001, D-004, D-007, D-008, benchmarks |
+| SRC-7 | Barthe, P. et al. (2015) BAT Reference Document for the Refining of Mineral Oil and Gas (REF BREF), EUR 27140 EN, doi:10.2791/010758 | section 2.16: chlorided Pt catalysts at 130-180 C and about 30 barg, organic chloride make-up, HCl in the off-gas, caustic-treated fuel gas; section 3.16: the energy use depends on the design, hydrocarbon recycle 2-2.5 times the once-through energy; Table 3.71, an unspecified example of an isomerisation unit's utilities, 20-30 kWh/t electricity, 300-600 kg/t steam, 10-15 m3/t cooling water (printed for information only, D-008); spent caustic to wastewater | read (open PDF, text extracted); facts only | D-001, D-004, D-007, D-008 |
 | SRC-8 | `chemicals` 1.5.2 and `thermo` 0.6.1 (C. Bell, MIT) | ideal-gas data of process/materials.yaml (`cheme chemistry thermo`, ATcT formation enthalpies); in scripts/balance.py the Peng-Robinson flash with the ChemSep interaction parameters, read at run time and written into no file | open-source packages queried 2026-12-17; single values with their source (library ADR 0037) | materials, reactions, D-008 |
 
 Not used: encyclopedias and handbooks (Ullmann's, Kirk-Othmer), licensed LCI databases,
@@ -87,17 +87,22 @@ each counted on the inlet n-butane or tetrachloroethylene:
   SRC-5 interpolated), inside SRC-2's at least 70-75 %; the effluent's iC4/nC4 is 1.62 by mass,
   inside SRC-2's 1.4-2.
 - HC1 (n-butane + H2 to methane and propane) and HC2 (n-butane + H2 to two ethane), 0.00539 and
-  0.00514 of the n-butane, ASSUMED so that the plant's light ends match node P11's fuel gas and
-  purge together (2052 against 2067 kg/h; the hydrogen in them 70.6 against 72.7 kg/h). No open
-  source read gives the cracking selectivity of a butane unit.
+  0.00514 of the n-butane, ASSUMED, sized to the propane and ethane of node P11's fuel gas and
+  purge together. The converged flowsheet makes 2.5 % more of each (propane 10.32 against 10.07
+  kmol/h, ethane 19.73 against 19.26 kmol/h); the light ends in total come within 0.7 % of the
+  node's (2052 against 2067 kg/h; the hydrogen in them 70.6 against 72.7 kg/h). No open source
+  read gives the cracking selectivity of a butane unit.
 - CLX, tetrachloroethylene + 5 H2 to ethane and 4 HCl, complete: the organic chloride is
   hydrogenolysed on the catalyst and its chlorine leaves as HCl (SRC-7).
 
 The reactors run in the vapour phase at 3200 to 3100 kPa(a), inlet 423 K and outlet 433 K
 (ASSUMED inside SRC-7's 130-180 C and near SRC-4's 160 C lead-reactor inlet and 31 barg), with an
 inter-cooler between lead and lag reactor (the heat leaves to cooling water, Q6). The hydrogen
-is node P11's make-up, once through (SRC-4): 2.7 mol% of the reactor feed, inside SRC-4's
-0.03-0.1 at the inlet; 1.7 mol% leaves in the effluent. The chloride is set by the design
+is node P11's make-up, once through (SRC-4): 2.7 mol% of the reactor feed, a hydrogen to
+hydrocarbon ratio of 0.028 mol/mol at the inlet. That is just below the 0.03-0.1 that SRC-4 gives
+as the stoichiometric need of feeds low in unsaturates; node P11's hydrogen is kept as given and
+the shortfall is an open item. In the effluent the ratio is 0.0175 (1.7 mol%), within SRC-4's
+below 0.05. The chloride is set by the design
 specification `chloride`: 50 ppm(wt) of chlorine on the reactor feed as tetrachloroethylene
 (ASSUMED near the low end of SRC-4's and SRC-6's 30-300 ppm; the chlorine fraction 0.8551 of
 C2Cl4), 6.73 kg/h. Heats of reaction from the ATcT formation enthalpies of materials.yaml (SRC-8);
@@ -115,17 +120,21 @@ n-butane overhead, so that the product has node P11's grade (99.91 wt%); 98 % of
 and 0.305 % of the n-butane to the bottoms, so that the C5 drag carries about node P11's n-butane
 (348 kg/h); everything else to the side draw, which then holds 3.2 mol% isobutane (a clean
 conventional split; SRC-2's low-reflux scheme leaves at least 10 wt%). Top 700 kPa(a), so that
-cooling water at 298 K condenses the isobutane at 324 K; feed tray 760, side draw 745, bottom 750
-kPa(a) (ASSUMED).
+cooling water at 298 K condenses the isobutane at 324 K; the pressure rises down the column to
+the feed tray at 740, the side draw (below the feed) at 770 and the bottom at 780 kPa(a)
+(ASSUMED: 80 kPa over about 92 theoretical stages, roughly 0.6 kPa per real tray).
 
 The script sizes it by the shortcut method on Peng-Robinson: relative volatility iC4/nC4 1.28 at
-the feed tray (335 K, vapour fraction 0.12), Underwood minimum reflux 9.31 mol per mol of
-distillate, reflux 10.71 (1.15 times the minimum, ASSUMED), 734 t/h of reflux; Fenske minimum
-43 stages, Gilliland (Molokanov) about 93 theoretical stages. Reboiler 70.0 MW on LLP steam,
-condenser 72.7 MW. Node P11's LLP steam is 69.7 MW (2008.51 TJ/a in 8000 h): the script's
-reboiler is 0.4 % above it, with no parameter tuned to it. SRC-2's conventional reflux of 2.5-4
-is quoted per unit of a different basis (its text does not state whether per feed or per
-distillate) and is not used. Diameter and the number of shells are not sized (open item).
+the feed tray (334 K, vapour fraction 0.13), Underwood minimum reflux 9.22 mol per mol of
+distillate, reflux 10.61 (1.15 times the minimum, ASSUMED), 727 t/h of reflux; Fenske minimum
+42 stages, Gilliland (Molokanov) about 92 theoretical stages. Reboiler 69.5 MW on LLP steam,
+condenser 72.0 MW. Node P11's LLP steam is 69.7 MW (2008.51 TJ/a in 8000 h): the script's
+reboiler is 0.3 % below it, with no parameter tuned to it. A second, independent check: SRC-2
+gives a reflux-to-feed ratio of 2.5-4 for conventional deisobutanisers (0.5-3 on a mole basis in
+its own low-reflux scheme); C-101's 727 t/h of reflux on 185 t/h of feed is 3.93 by mass, about
+the same by moles (both streams are butanes), at the top of the conventional range and above the
+low-reflux one; nothing was tuned to it. Diameter and the number of shells are not sized (open
+item).
 
 ## D-006 Stabiliser C-201 (2026-12-17)
 
@@ -133,13 +142,23 @@ Decision: a component split, ASSUMED: hydrogen, nitrogen, C1-C3 and HCl all over
 and 1.01 % of the isobutane and 0.13 % of the n-butane with them, so that the net gas (about 710 kg/h
 of isobutane and 56 kg/h of n-butane in it) comes to node P11's fuel gas and purge together
 (2052 against 2067 kg/h). The
-effluent is let down to 2050 kPa(a) at the feed tray; top 2000, bottom 2030 kPa(a) (ASSUMED). A
-partial condenser at 301.02 K, the temperature of node P11's fuel gas (27.87 C); reflux 2 mol
-per mol of net gas (ASSUMED), its composition the liquid in equilibrium with the net gas at its
-dew point. The net gas's dew point at 2000 kPa(a) is 298.7 K, so its butanes can just stay in the
-vapour at 301 K: the condenser has a 3 K approach to the cooling water supply, tight (open item;
-node P11 does not state its condenser's medium). Reboiler 3.0 MW on MP steam (by the column's
-balance), condenser 0.96 MW, bottoms 379 K.
+effluent leaves the feed-effluent exchanger partly condensed at 392 K (D-008); a trim cooler
+E-203 on cooling water takes it to 360 K (ASSUMED) before it is let down to 2050 kPa(a) at the
+feed tray, so that the feed enters almost liquid (vapour fraction 0.02) and the reboiler strips
+it. Without E-203 the feed would carry 4.3 MW more than the column needs, and its balance would
+call for a negative reboiler duty. Top 2000, bottom 2030 kPa(a) (ASSUMED).
+
+The partial condenser's net gas leaves in equilibrium with the reflux, so at its own dew point:
+298.7 K at 2000 kPa(a) for this net gas (the butane losses above). That is 0.6 K above the
+cooling water's 298.15 K supply, which cooling water cannot reach, so the condenser runs on
+chilled water at 280-288 K (ASSUMED; node P11 also uses chilled water, 1519.75 TJ/a, though not
+split by consumer). The alternative, a higher stabiliser pressure that lifts the dew point to a
+cooling-water temperature (about 309 K at 2800 kPa(a)), was not taken: it would move the
+column's pressures away from node P11's 20 bar fuel gas for 1 MW of condenser duty. Node P11's
+fuel gas leaves at 27.87 C (301.0 K), 2.3 K warmer than this net gas's dew point. Reflux 2 mol
+per mol of net gas (ASSUMED), its composition and enthalpy those of the liquid in equilibrium
+with the net gas at 298.7 K. Reboiler 3.0 MW on MP steam (by the column's balance), condenser
+0.98 MW, bottoms 379 K.
 
 ## D-007 Caustic scrubber C-301 (2026-12-17)
 
@@ -160,37 +179,52 @@ water stay out of the flash, the scrubber is isothermal), written to the flowshe
 
 | stream | what | kW | basis |
 |---|---|---|---|
-| Q1 | C-101 reboiler, LLP steam 350 kPa(a) | 70 045 | C-101's energy balance at reflux 10.71 (D-005) |
-| Q2 | C-101 condenser | 72 665 | the top vapour at its dew point to liquid at 314.25 K (node P11's product temperature) |
-| Q3 | E-101 C5 drag cooler | 53 | 363 to 313 K |
-| Q4 | E-201 feed-effluent exchanger (internal) | 12 370 | the feed from 341 to 413 K, 20 K below the effluent (ASSUMED hot-end approach); cold-end approach 19 K |
-| Q5 | E-202 feed heater, MP steam 2000 kPa(a) | 1 187 | 413 to 423 K |
+| Q1 | C-101 reboiler, LLP steam 350 kPa(a) | 69 542 | C-101's energy balance at reflux 10.61 (D-005) |
+| Q2 | C-101 condenser | 72 034 | the top vapour at its dew point to liquid at 314.25 K (node P11's product temperature) |
+| Q3 | E-101 C5 drag cooler | 56 | 365 to 313 K |
+| Q4 | E-201 feed-effluent exchanger (internal) | 8 092 | the largest duty with a 10 K minimum approach (ASSUMED) anywhere inside the exchanger; the feed from 342 to 407 K (vapour fraction 0.23), the effluent from 433 to 392 K (vapour fraction 0.12) |
+| Q5 | E-202 feed heater, MP steam 2000 kPa(a) | 5 341 | the rest of the feed vaporised, 407 to 423 K |
 | Q6 | R-201 inter-cooler | 2 627 | core's conversion duty (ideal gas, `cheme process propagate`); the script's Peng-Robinson value is 2 112 kW, printed only |
-| Q7 | C-201 reboiler, MP steam | 3 005 | C-201's balance at reflux 2 (D-006) |
-| Q8 | C-201 partial condenser | 957 | the top vapour to the net gas and reflux at 301 K |
-| P1 | C-101 reflux pump and side-draw pump to 3300 kPa(a) | 404 | V dP / 0.65 (efficiency ASSUMED) |
+| Q7 | C-201 reboiler, MP steam | 2 994 | C-201's balance at reflux 2 (D-006) |
+| Q8 | C-201 partial condenser, chilled water | 976 | the top vapour to the net gas at its dew point (298.7 K) and the reflux in equilibrium with it (D-006) |
+| Q9 | E-203 stabiliser feed trim cooler | 4 252 | the effluent from 392 to 360 K (ASSUMED outlet, D-006) |
+| P1 | C-101 reflux pump and side-draw pump to 3300 kPa(a) | 401 | V dP / 0.65 (efficiency ASSUMED) |
 | P2 | K-201 hydrogen compressor | 50 | 1500 to 3300 kPa(a), isentropic efficiency 0.75, drive 0.95 (ASSUMED); discharge 419 K |
 | P3 | caustic circulation and make-up pumps | 2.7 | 20 m3/h circulation (ASSUMED) |
-| P4 | C-201 reflux pump | 1.8 | V dP / 0.65 |
+| P4 | C-201 reflux pump | 1.7 | V dP / 0.65 |
+
+The feed-effluent exchanger is checked inside, not only at its ends. The cold reactor feed (94
+mol% n-butane at 3300-3250 kPa(a)) boils at about 399-412 K and the effluent (60 mol% isobutane at
+3100-3050 kPa(a)) condenses at about 388-400 K, below the feed's boiling range. The script walks
+the duty from the hot end, flashes both sides at each point and takes the largest duty whose
+curves stay 10 K apart everywhere (ASSUMED minimum approach): 8.1 MW, with the pinch inside the
+exchanger where the effluent starts to condense (about 400 K against the feed's 390 K). The two
+end approaches (26.5 and 50 K) would allow far more: a duty set from them alone (12.4 MW, a 20 K
+hot-end approach) crosses the curves by about 9 K inside. The feed therefore leaves E-201 partly
+vaporised, E-202 vaporises the rest on MP steam, and the effluent's remaining heat goes to cooling
+water in E-203 (D-006).
 
 The steam levels are ASSUMED from node P11's condensing heat per kg (2.135 GJ/t LLP steam, the
-latent heat at about 3.5 bar(a); 1.878 GJ/t MP steam, about 20 bar(a)). Cooling water 298-308 K
-(ASSUMED). The script also writes seven temperatures (S2, S4, S5, S8, S12, S16, S18) and the
-phase of S2; S13 to S15 are vapour by a Peng-Robinson flash; S13 is close to its dew point (dew pressure
-3356 kPa(a) at 413 K against its 3250 kPa(a)), so a lower E-201 outlet or a higher pressure
-would leave liquid in the reactor feed (open item).
+latent heat at about 3.5 bar(a); 1.878 GJ/t MP steam, about 20 bar(a)). Cooling water 298-308 K,
+chilled water 280-288 K (ASSUMED). The script also writes ten temperatures (S2, S4, S5, S8, S12,
+S13, S16, S17, S18, S24) and the phases of S2, S13 and S24; S14 and S15 are vapour by a
+Peng-Robinson flash.
 
-Totals per kg of isobutane: LLP steam 1.0215 kWh (2017 TJ/a against node P11's 2009), MP steam
-0.0611 kWh (121 against 249 TJ/a), electricity 0.0067 kWh (13.2 against 7.5 TJ/a), cooling 1.105
-kWh (2183 TJ/a against node P11's cooling and chilled water together, 2117). Per t of fresh feed:
-6.4 kWh of electricity and about 1750 kg of steam at node P11's condensing heats (node P11: 1863
-kg/t). SRC-7's example of an isomerisation unit (20-30 kWh/t, 300-600 kg/t) is for light-naphtha
-units with a deisohexaniser and does not fit a butane unit, whose deisobutaniser at a relative
-volatility of 1.28 dominates the steam: not used as a check.
+Totals per kg of isobutane: LLP steam 1.0142 kWh (2003 TJ/a against node P11's 2009), MP steam
+0.1215 kWh (240 against 249 TJ/a), electricity 0.0066 kWh (13.1 against 7.5 TJ/a), cooling water
+1.1516 kWh with core's inter-cooler duty Q6 (2274 TJ/a; 1.1441 kWh with the script's
+Peng-Robinson inter-cooler), chilled water 0.0142 kWh (28 TJ/a); cooling and chilled water
+together 2302 TJ/a against node P11's 2117. Per t of fresh feed: 6.3 kWh of electricity and about
+1850 kg of steam at node P11's condensing heats (node P11: 1863 kg/t). SRC-7's Table 3.71 (20-30
+kWh/t, 300-600 kg/t) is one unspecified example of an isomerisation unit; the section's text and
+its Figure 2.23 describe C5/C6 units with a deisohexaniser or adsorption, so we read it as a
+light-naphtha unit (our reading, not the source's statement). A butane unit's deisobutaniser at a
+relative volatility of 1.28 dominates the steam (node P11: 1863 kg/t), so the script prints the
+range for information only and it is not a check or a benchmark.
 
-Share resting on assumptions: of the 151 MW of external energy flows (Q4 is internal), only Q6
+Share resting on assumptions: of the 158 MW of external energy flows (Q4 is internal), only Q6
 (2.6 MW, 1.7 %) is calculated by core; the rest are script values with ASSUMED parameters. The
-deisobutaniser alone (Q1, Q2: 94.5 % of the total) rests on one ASSUMED ratio, reflux 1.15 times
+deisobutaniser alone (Q1, Q2: 89.4 % of the total) rests on one ASSUMED ratio, reflux 1.15 times
 the minimum, and lands within 0.5 % of node P11's steam.
 
 ## D-009 Hazards and operability (2026-12-17)
@@ -217,8 +251,10 @@ background entry: no library process exports n-butane (natural-gas-processing-1 
 ethane-propane NGL; refinery-distillation-1 an undivided LPG), an honest gap in the library's own
 supply chain. Hydrogen goes to the shared hydrogen entry with `atlas: false`, as polyethylene-1
 does, because the site's supplier is not decided. Tetrachloroethylene and the 10 wt% caustic link
-to their shared entries, both steams as heat delivered, electricity, cooling water and the spent
-caustic's treatment through the shared mappings. Catalyst and drier adsorbent are cut off with
+to their shared entries (the caustic with `atlas: false`: no market of sodium hydroxide exists,
+and chlor-alkali-1's plant gate sells 50 wt% caustic, not the 10 wt% solution), both steams as
+heat delivered, electricity, cooling water, chilled water and the spent caustic's treatment
+through the shared mappings. Catalyst and drier adsorbent are cut off with
 their amounts unknown; fugitive, storage, flare and drier-regeneration emissions are excluded
 with reasons. Every gap stays a gap, never zero.
 
@@ -229,7 +265,8 @@ with reasons. Every gap stays a gap, never zero.
   cracking was sized to both together, D-004).
 - **Cooling water instead of chilled water** for the deisobutaniser's condenser: node P11 uses
   1519.75 TJ/a of chilled water; here C-101's top runs at 700 kPa(a) so that cooling water
-  condenses it (D-005).
+  condenses it (D-005). Only the stabiliser's partial condenser is on chilled water (28 TJ/a,
+  D-006).
 - **A chloride and caustic system** that node P11 does not have: tetrachloroethylene, the HCl
   in the net gas, the caustic scrubber and the spent caustic (D-004, D-007). The node models no
   catalyst promoter.
@@ -238,10 +275,15 @@ with reasons. Every gap stays a gap, never zero.
   unchanged (the C5 drag is 1495 kg/h against the node's 1425).
 - **Hydrogen compression.** Node P11 supplies hydrogen at 15 bar; here the reactors run at
   31-32 bar(a) (SRC-4), so K-201 compresses it (50 kW); the node's electricity is 259 kW, this
-  design's 458 kW (the side-draw pump to 33 bar(a) is the largest, D-008).
-- **MP steam** 4.2 MW against node P11's 8.7 MW: the node's MP steam use is not split by
-  consumer in the dataset; here it heats the reactor feed after the feed-effluent exchanger and
-  the stabiliser's reboiler only.
+  design's 456 kW (the side-draw pump to 33 bar(a) is the largest, D-008).
+- **MP steam** 8.3 MW against node P11's 8.7 MW (240 against 249 TJ/a): the node's MP steam use
+  is not split by consumer in the dataset; here it vaporises and heats the reactor feed after
+  the feed-effluent exchanger (5.3 MW, the exchanger limited by its internal approach, D-008) and
+  reboils the stabiliser (3.0 MW).
+- **A trim cooler** E-203 (4.3 MW to cooling water) on the stabiliser feed, which the node's
+  balance does not show separately (D-006).
+- **Hydrogen at 0.028 mol per mol of hydrocarbon** at the reactor inlet, node P11's make-up as
+  given, just below SRC-4's 0.03-0.1 (D-004, open item).
 
 ## Method and dependency table
 
@@ -249,7 +291,7 @@ with reasons. Every gap stays a gap, never zero.
 |---|---|---|
 | flows and compositions | core propagate: conversion steps, component splits, two design specifications, one tear | process/flowsheet.yaml |
 | element balances | core validate | process/flowsheet.yaml |
-| temperatures of S2, S4, S5, S8, S12, S16, S18, phase of S2 | script: adiabatic mixing, bubble points, compression on Peng-Robinson | scripts/balance.py |
+| temperatures of S2, S4, S5, S8, S12, S13, S16, S17, S18, S24, phases of S2, S13, S24 | script: adiabatic mixing, bubble and dew points, compression, the exchanger's temperature profile on Peng-Robinson | scripts/balance.py |
 | duties, pumps, compressor | script, D-008; Q6 by core | scripts/balance.py |
 | equilibrium cross-check | script, SRC-5 | scripts/balance.py |
 | LCI | core assess lca, library build_lci | lca/ |
@@ -260,7 +302,8 @@ with reasons. Every gap stays a gap, never zero.
   second for the neutralisation, component separators (`recovery:`) with a side draw, mixers;
   a tear stream (ADR 0060) and two design specifications (ADR 0070), one of them a component
   ratio, solved by `cheme process propagate --fill`; core's conversion duty for R201.
-- An internal energy stream between the two sides of the feed-effluent exchanger.
+- An internal energy stream between the two sides of the feed-effluent exchanger (its internal
+  temperature profile checked by the script, not by core).
 - Balance-output contract (library ADR 0027) for the script's values.
 - BFD and PFD by `cheme process build`; LCI by `cheme assess lca --write`.
 
@@ -279,7 +322,12 @@ with reasons. Every gap stays a gap, never zero.
 - Feed and hydrogen driers (molecular sieve), their regeneration and adsorbent (D-001, D-010).
 - Catalyst volume, charge and life; platinum recovery (D-004, D-010).
 - C-101 hydraulics: diameter, two shells, a heat pump on its condenser and reboiler (the 1.28
-  relative volatility and a 39 K lift make it a classic candidate), not studied.
-- C-201's condenser at 301 K on cooling water at 298 K (D-006): a lower pressure or a trim cooler.
+  relative volatility and a 41 K lift make it a classic candidate), not studied.
+- Hydrogen at 0.028 mol per mol of hydrocarbon at the reactor inlet, just below the 0.03 that
+  SRC-4 gives as the stoichiometric need (D-004): raise the make-up above node P11's, or show the
+  side reactions need less.
+- C-201's condenser on chilled water (D-006): a higher stabiliser pressure would allow cooling
+  water; the trade-off with the fuel-gas pressure and the reboiler temperature is not studied.
 - The cracking selectivity (D-004): fitted to node P11's light ends, no open measurement.
-- Heat integration beyond E-201.
+- Heat integration beyond E-201: E-203 rejects 4.3 MW at 392-360 K that could reboil part of
+  C-101 (bottoms 365 K, a small approach) or preheat its feed; E-202 then still needs MP steam.
