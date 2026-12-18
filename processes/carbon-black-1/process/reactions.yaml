@@ -1,0 +1,123 @@
+# Reactions of carbon-black-1. Schema: `cheme schema process-reactions`. Heats of reaction from
+# the ideal-gas formation enthalpies of materials.yaml at 298.15 K; the black as graphite and the
+# kept sulphur as rhombic sulphur (0 kJ/kmol); the liquid oil's formation enthalpy
+# (+806 092 kJ/kmol of the pseudo-component) from its lower heating value 38.90 MJ/kg (D-004).
+#
+# Furnace reactor R101 (DESIGN.md D-005, D-006): an OUTLET-COMPOSITION model, not kinetics. The
+# natural gas burns completely with the preheated air in the combustion chamber; the oil is then
+# cracked and partly oxidised. Its fate is lumped into six overall reactions run in parallel by a
+# conversion reactor, keyed on the inlet oil (their conversions sum to 1: all oil is converted),
+# and one hydrogen combustion keyed on the inlet oxygen. The conversions are not free choices:
+# scripts/balance.py fixes them so that the black holds the carbon of the Rotterdam node CB1 per
+# kg of oil (Tan et al. 2024), 35 % of the feed sulphur stays in the black (D-006), the CO2, CH4,
+# C2H2 and H2 of the reactor gas stand to its CO as the midpoints of the typical tail-gas ranges
+# of the LVIC-S BREF (Table 4.8), and 0.1 vol% O2 is left (ASSUMED). The process air is the
+# result of the oxygen balance (D-005).
+#
+# Dryer furnace F301 and tail-gas boiler B401 (D-009, D-010): combustion of the tail gas with
+# excess air; 99.8 % of the CO (and, ASSUMED alike, of the CH4 and C2H2) and 99.6 % of the H2S
+# burn, the efficiencies measured on a carbon black plant's flare (BREF LVIC-S 4.3.2.3, AP-42
+# 6.1.2.1), ASSUMED for these combustors; H2 burns completely (ASSUMED).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # ---- R101: combustion zone (natural gas, complete) ----------------------------------------
+  - id: NG_CH4
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1.0, O2: -2.0, CO2: 1.0, H2O: 2.0}
+    reversible: false
+    conversion: {key: CH4, value: 1.0, provenance: assumed, source: "the secondary feedstock burns with the air in excess (BREF LVIC-S 4.2.3.1), D-005"}
+    heat_of_reaction: {value: -802584.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+  - id: NG_C2H6
+    equation: C2H6 + 3.5 O2 -> 2 CO2 + 3 H2O
+    stoichiometry: {C2H6: -1.0, O2: -3.5, CO2: 2.0, H2O: 3.0}
+    reversible: false
+    conversion: {key: C2H6, value: 1.0, provenance: assumed, source: "D-005"}
+    heat_of_reaction: {value: -1428634.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+  - id: NG_C3H8
+    equation: C3H8 + 5 O2 -> 3 CO2 + 4 H2O
+    stoichiometry: {C3H8: -1.0, O2: -5.0, CO2: 3.0, H2O: 4.0}
+    reversible: false
+    conversion: {key: C3H8, value: 1.0, provenance: assumed, source: "D-005"}
+    heat_of_reaction: {value: -2043320.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+  - id: NG_NC4
+    equation: C4H10 + 6.5 O2 -> 4 CO2 + 5 H2O
+    stoichiometry: {NC4: -1.0, O2: -6.5, CO2: 4.0, H2O: 5.0}
+    reversible: false
+    conversion: {key: NC4, value: 1.0, provenance: assumed, source: "D-005"}
+    heat_of_reaction: {value: -2657156.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+  # ---- R101: oil cracking and partial oxidation (keyed on the inlet oil) ----------------------
+  - id: BLACK_S
+    equation: C524H528NS5 -> 524 C + 5 S + 264 H2 + 0.5 N2
+    stoichiometry: {OIL: -1.0, C: 524.0, S: 5.0, H2: 264.0, N2: 0.5}
+    reversible: false
+    conversion: {key: OIL, value: 0.35, provenance: assumed, source: "scripts/balance.py: the sulphur kept in the black, 35 % of the feed sulphur, the low end of the 35-50 % of BREF LVIC-S 4.4.2 (D-006)"}
+    heat_of_reaction: {value: -806092.0, provenance: calculated, source: "oil formation enthalpy from its LHV (D-004); graphite and sulphur 0"}
+    sources: ["Tan et al. (2024) 4TU.ResearchData doi 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node CB1, PS-CB", "BREF LVIC-S (2007) section 4.4.2"]
+  - id: BLACK
+    equation: C524H528NS5 -> 524 C + 5 H2S + 259 H2 + 0.5 N2
+    stoichiometry: {OIL: -1.0, C: 524.0, H2S: 5.0, H2: 259.0, N2: 0.5}
+    reversible: false
+    conversion: {key: OIL, value: 0.2748269, provenance: assumed, source: "scripts/balance.py: the rest of the black's carbon, 0.5618 kg per kg of oil (Tan et al. 2024, node CB1: PS-CB carbon black 82.24 kt/a from FS-CCOIL 146.4 kt/a), D-005"}
+    heat_of_reaction: {value: -909092.0, provenance: calculated, source: "formation enthalpies of materials.yaml and of the oil (D-004)"}
+  - id: OIL_CO
+    equation: C524H528NS5 + 262 O2 -> 524 CO + 5 H2S + 259 H2 + 0.5 N2
+    stoichiometry: {OIL: -1.0, O2: -262.0, CO: 524.0, H2S: 5.0, H2: 259.0, N2: 0.5}
+    reversible: false
+    conversion: {key: OIL, value: 0.3269559, provenance: assumed, source: "scripts/balance.py: the oil carbon not in the black, split by the BREF Table 4.8 midpoint ratios (CO 8.9 vol%), D-005"}
+    heat_of_reaction: {value: -58824192.0, provenance: calculated, source: "formation enthalpies of materials.yaml and of the oil (D-004)"}
+  - id: OIL_CO2
+    equation: C524H528NS5 + 524 O2 -> 524 CO2 + 5 H2S + 259 H2 + 0.5 N2
+    stoichiometry: {OIL: -1.0, O2: -524.0, CO2: 524.0, H2S: 5.0, H2: 259.0, N2: 0.5}
+    reversible: false
+    conversion: {key: OIL, value: 0.0057864, provenance: assumed, source: "scripts/balance.py: CO2/CO 2.7/8.9 (BREF Table 4.8 midpoints) less the natural gas's CO2, D-005"}
+    heat_of_reaction: {value: -207089468.0, provenance: calculated, source: "formation enthalpies of materials.yaml and of the oil (D-004)"}
+  - id: OIL_CH4
+    equation: C524H528NS5 + 789 H2 -> 524 CH4 + 5 H2S + 0.5 N2
+    stoichiometry: {OIL: -1.0, H2: -789.0, CH4: 524.0, H2S: 5.0, N2: 0.5}
+    reversible: false
+    conversion: {key: OIL, value: 0.0156131, provenance: assumed, source: "scripts/balance.py: CH4/CO 0.425/8.9 (BREF Table 4.8 midpoints), D-005"}
+    heat_of_reaction: {value: -39964908.0, provenance: calculated, source: "formation enthalpies of materials.yaml and of the oil (D-004)"}
+  - id: OIL_C2H2
+    equation: C524H528NS5 + 3 H2 -> 262 C2H2 + 5 H2S + 0.5 N2
+    stoichiometry: {OIL: -1.0, H2: -3.0, C2H2: 262.0, H2S: 5.0, N2: 0.5}
+    reversible: false
+    conversion: {key: OIL, value: 0.0268177, provenance: assumed, source: "scripts/balance.py: C2H2/CO 0.365/8.9 (BREF Table 4.8 midpoints), D-005"}
+    heat_of_reaction: {value: 58910748.0, provenance: calculated, source: "formation enthalpies of materials.yaml and of the oil (D-004)"}
+  - id: H2_COMB
+    equation: 2 H2 + O2 -> 2 H2O
+    stoichiometry: {H2: -2.0, O2: -1.0, H2O: 2.0}
+    reversible: false
+    conversion: {key: O2, value: 0.095988, provenance: assumed, source: "scripts/balance.py: the hydrogen burnt to water that leaves H2/CO 10.3/8.9 (BREF Table 4.8 midpoints) and 0.1 vol% O2 (ASSUMED), D-005"}
+    heat_of_reaction: {value: -483644.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+  # ---- F301 and B401: tail-gas combustion --------------------------------------------------
+  - id: TG_CO
+    equation: CO + 0.5 O2 -> CO2
+    stoichiometry: {CO: -1.0, O2: -0.5, CO2: 1.0}
+    reversible: false
+    conversion: {key: CO, value: 0.998, provenance: assumed, source: "99.8 % CO measured on a carbon black plant's flare (BREF LVIC-S 4.3.2.3; AP-42 6.1.2.1), ASSUMED for the dryer furnace and the boiler (D-010)"}
+    heat_of_reaction: {value: -282949.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+  - id: TG_H2
+    equation: H2 + 0.5 O2 -> H2O
+    stoichiometry: {H2: -1.0, O2: -0.5, H2O: 1.0}
+    reversible: false
+    conversion: {key: H2, value: 1.0, provenance: assumed, source: "complete, ASSUMED (D-010)"}
+    heat_of_reaction: {value: -241822.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+  - id: TG_CH4
+    equation: CH4 + 2 O2 -> CO2 + 2 H2O
+    stoichiometry: {CH4: -1.0, O2: -2.0, CO2: 1.0, H2O: 2.0}
+    reversible: false
+    conversion: {key: CH4, value: 0.998, provenance: assumed, source: "as the CO, ASSUMED (D-010)"}
+    heat_of_reaction: {value: -802584.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+  - id: TG_C2H2
+    equation: C2H2 + 2.5 O2 -> 2 CO2 + H2O
+    stoichiometry: {C2H2: -1.0, O2: -2.5, CO2: 2.0, H2O: 1.0}
+    reversible: false
+    conversion: {key: C2H2, value: 0.998, provenance: assumed, source: "as the CO, ASSUMED (D-010)"}
+    heat_of_reaction: {value: -1257090.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
+  - id: TG_H2S
+    equation: H2S + 1.5 O2 -> SO2 + H2O
+    stoichiometry: {H2S: -1.0, O2: -1.5, SO2: 1.0, H2O: 1.0}
+    reversible: false
+    conversion: {key: H2S, value: 0.996, provenance: assumed, source: "99.6 % H2S measured on a carbon black plant's flare (BREF LVIC-S 4.3.2.3; AP-42 6.1.2.1), ASSUMED for the dryer furnace and the boiler (D-010)"}
+    heat_of_reaction: {value: -518022.0, provenance: calculated, source: "ideal-gas formation enthalpies of materials.yaml, 298.15 K"}
