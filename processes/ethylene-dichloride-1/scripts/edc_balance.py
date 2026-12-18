@@ -214,6 +214,8 @@ def drives(streams: dict, duties: dict) -> dict[str, float]:
     rho_air = P_AMB * 28.96 / (R * s31["temperature"]["value"])
     out["Q12"] = s31["flow"]["value"] / 3600.0 / rho_air * (s31["pressure"]["value"] - P_AMB) / ETA_FAN
     # P-501: the liquor that takes the quench duty Q8 through its cooler
+    # ASSUMED: the cp of water for the 17 wt% NaCl liquor (whose density RHO_BRINE is used); the liquor's own cp is
+    # roughly 3.5 to 3.6 kJ/(kg K), so the flow and Q13 are about 15 to 18 % low (about 2.4 kW), inside the ASSUMED head and efficiency (D-016)
     m_scrub = duties["Q8"] / (CP_H2O_L / 18.015 * DT_SCRUB)
     out["Q13"] = m_scrub / RHO_BRINE * DP_SCRUB / ETA_PUMP_SMALL
     return out

@@ -255,15 +255,17 @@ scripts/edc_balance.py from a flow of the solved flowsheet and an ASSUMED pressu
 | P-202 reflux pump and P-203 heavy-ends pump (Q10) | reflux 0.75 x S17 = 37.7 t/h at 1202 kg/m3; heavy ends S16 247 kg/h from 75 kPa(a) | 300 kPa for the reflux (a 29-stage column), 600 kPa(a) at the liquid burner, efficiencies 0.65 and 0.40 | 4.1 |
 | K-201 vacuum pump of C-201 (Q11) | isothermal compression at 313 K from the condenser's 60 kPa(a) to 110 kPa(a) | 15 kg/h of air in-leakage, the molar load doubled for the vapour it carries, liquid-ring isothermal efficiency 0.30 | 1.5 |
 | K-501 combustion-air fan (Q12) | S31, 5 862 kg/h at 298 K (1.38 m3/s), from 101.3 kPa to its 110 kPa(a) | efficiency 0.70 | 17.1 |
-| P-501 quench and scrubber circulation pump (Q13) | the liquor that carries Q8 (1 282 kW) through its cooler: 38.3 kg/s at the cp of water | 8 K cooling range, 250 kPa (about 10 m of tower, the spray nozzles, the cooler), 1120 kg/m3, efficiency 0.65 | 13.2 |
+| P-501 quench and scrubber circulation pump (Q13) | the liquor that carries Q8 (1 282 kW) through its cooler: 38.3 kg/s at the cp of water (ASSUMED, see below) | 8 K cooling range, 250 kPa (about 10 m of tower, the spray nozzles, the cooler), 1120 kg/m3, efficiency 0.65 | 13.2 |
 | P-201 product pump (Q7, DWSIM, unchanged) | 50.3 t/h from 60 to 300 kPa(a) | efficiency 0.65 | 4.2 |
+
+P-501's flow uses the heat capacity of water (4.19 kJ/(kg K), SRC-8) with the density of the 17 wt% NaCl liquor; both are used on purpose, the cp as an ASSUMED simplification. The liquor's own cp is lower, roughly 3.5 to 3.6 kJ/(kg K) (ASSUMED, no open value checked), so its flow and Q13 are about 15 to 18 % low, about 2.4 kW or 0.05 kWh/t, inside the spread of the ASSUMED head and efficiency.
 
 Total 74.5 kW, 1.48 kWh per t of EDC (before: 0.084). The loop is a natural-circulation loop (SRC-10), so no pump circulates the reactor's liquid; the heat leaves as
 vapour, as in SRC-10 where the reactor vapour heats an evaporator. If the heat were instead taken by forced circulation of the reactor's liquid through the steam generator
 (1.41 kJ/(kg K), 10 K range, 1 945 kg/s, 150 kPa, efficiency 0.75, all ASSUMED), the loop pump would need about 350 kW more, about 7 kWh/t: an upper bound of the choice, recorded and not used.
 
 Not in feed:POWER, and why:
-- The 258 K brine chiller's compressor: E-102's 142 kW of cold is bought as product:BRINE and linked to the library's brine plant, whose own electricity (0.532 kWh per kWh of cold,
+- The brine chiller's compressor (brine supplied at 253 K and returned at 258 K, served by the -30 degC brine plant, ADR 0049): E-102's 142 kW of cold is bought as product:BRINE and linked to the library's brine plant, whose own electricity (0.532 kWh per kWh of cold,
   SRC-12) is counted there, about 75 kW or 1.5 kWh/t. Counting it here as well would count it twice.
 - The cooling-water pumps and tower fans, and the boiler-feed-water pumps of the raised steam: in the site's utility systems (D-001), the cooling water through its linked utility.
 - Lighting, instruments, control room, trace heating: not estimated (no open source for a merchant EDC plant); declared here.
