@@ -103,7 +103,7 @@ caustic goes to treatment outside the boundary. H2S, red oil and dissolved hydro
 modelled. NaOH comes from the library's chlor-alkali-1 (boundary feed).
 The 3:1 ratio has no source: it is an ASSUMED excess (one third of the NaOH leaves unused), and
 the feed CO2 (0.2 mol%, D-003) is ASSUMED too. Together they set about 9 kg NaOH and 95 kg spent
-caustic per t ethylene with mass allocation (10 kg and 104 kg unallocated; 8.3 kg and 86 kg with the exergy allocation of D-020, lca/inventory.csv), so both LCI exchanges (feed:CAUSTIC, product:SPENTCAUSTIC) are flagged
+caustic per t ethylene with mass allocation (10 kg and 104 kg unallocated; 8.5 kg and 88 kg with the exergy allocation of D-020 and D-021, lca/inventory.csv), so both LCI exchanges (feed:CAUSTIC, product:SPENTCAUSTIC) are flagged
 in `lca/lca.yaml` as upper-bound assumptions (review #9).
 
 ## D-010 Separation sequence and splits (ASSUMED)
