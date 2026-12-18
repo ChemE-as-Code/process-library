@@ -452,7 +452,8 @@ kpis:
       (Universitas Muhammadiyah Surakarta, eprints.ums.ac.id/47175, 80 kt/a, bubble reactor) states 321.62 kW
       of electricity, about 32 kWh/t at 330 d/a; its isobutylene use is below stoichiometry and the route
       differs, so it is not a reference. The Tier 2 dataset's value is its pumps' power from its own
-      balance (tert-butanol-1 DESIGN.md D-008); the Tier 0 dataset used core's default.
+      balance with R-101's circulation pump, a lower bound (tert-butanol-1 DESIGN.md D-008, D-011); the
+      Tier 0 dataset used core's default.
   tba-specific-heat:
     title: Heat per t of tert-butanol
     unit: kWh/t
@@ -1115,7 +1116,7 @@ datasets:
         expression: product:TBAP * 0.99961 * 56.106 / 74.122 / feed:IBC
         reference: us4307257-tba-selectivity
         out_of_range_reason: "The dataset forms no by-product: its reactor train follows US 7,179,948 B2, which reports the olefins' oligomerisation practically suppressed in its homogeneous operation at 38-70 degC, and the only losses are the 140 ppm(wt) of tert-butanol in the raffinate-2, so 99.98 %. Sumitomo's laboratory examples at 70 degC (97.3 to 99.8 %) say some by-product forms; at Nippon Oil's plant-scale dimer rate (6.9 g/kg, US 4,180,688 A, 85-91 degC), which the Tier 0 dataset used, the selectivity would be 99.1 %, inside the range (tert-butanol-1 DESIGN.md D-004). 0.99961 is the product's tert-butanol mass fraction."
-      tba-specific-electricity: {expression: feed:POWER / product:TBAP, per: product:TBAP}
+      tba-specific-electricity: {expression: (feed:POWER + consumable:r101-circulation-power) / product:TBAP, per: product:TBAP}
       tba-specific-heat: {expression: feed:LPS / product:TBAP, per: product:TBAP}
   - process: potassium-tert-butoxide-1
     dataset: potassium-tert-butoxide-from-potassium-and-dry-tert-butanol-by-semi-batch-alcohol-strip-and-vacuum-drying

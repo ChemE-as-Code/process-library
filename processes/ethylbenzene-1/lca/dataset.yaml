@@ -17,20 +17,6 @@ technology: liquid-phase alkylation of benzene with ethylene on a fixed-bed zeol
   heat raised as 200 kPa(a) steam; 400 kt/a EB, concept design
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
-- key: cutoff:column-pumps-power
-  title: Reflux and distillate pumps of C-201, C-202, C-203
-  amount: 40.0
-  unit: kWh
-  reason: 'implicit pumps (not PFD steps): about 40 kW in all for some 300 t/h of reflux and distillate
-    over 200 to 400 kPa (ASSUMED order of magnitude, D-008, D-010); not in the flowsheet''s power feed'
-  source: D-008, D-010
-- key: cutoff:c203-vacuum-power
-  title: C-203 vacuum system power
-  amount: 20.0
-  unit: kWh
-  reason: dry vacuum pump on the C-203 overhead, about 20 kW x 8000 h/a (ASSUMED order of magnitude, not
-    sized; D-008, D-013)
-  source: D-008
 - key: cutoff:zeolite-catalyst
   title: Zeolite catalyst of R-101 and R-102, make-up and spent
   amount: 0.375
@@ -159,6 +145,13 @@ exchanges:
     source: pumps P-101, P-102, P-103 (Q1 to Q3, D-010)
     missing: 'no background chosen yet: electricity, medium voltage, market for the site''s grid (site
       not chosen)'
+    notes: 'A lower bound of the plant''s power. With the implicit column pumps and the C-203 vacuum pump
+      (consumables column-pumps-power and c203-vacuum-power, D-020) the dataset counts 7.8 kWh/t EB, against
+      the LVOC BREF''s 25 to 32 kWh/t (5.3.5): 17 to 24 kWh/t are not in it. Not counted: the benzene
+      drying column and guard beds (outside the boundary, D-003), feed compression where ethylene arrives
+      below reactor pressure, instrument air, lighting, buildings and tracing. The cooling water''s pumps
+      and fans (about 0.7 kWh/t at the Atlas cooling-water proxy''s 0.01 kWh per kWh rejected) sit in
+      the product:cw service (D-020).'
   streams:
   - Q1
   - Q2
@@ -313,6 +306,44 @@ exchanges:
     kind: cold
     temperature: 25.0
     source: utility of cw in process/flowsheet.yaml
+- key: consumable:column-pumps-power
+  title: Reflux and distillate pumps of C-201, C-202, C-203 and the flux oil pump (electricity)
+  type: input
+  amount: 51.6625
+  unit: kWh
+  link:
+    source: 'D-020: calculated from the flowsheet''s flows: the reflux of C-201 (0.66 x S19), C-202 (0.97
+      x S21) and C-203 (0.3 x S24), the distillates S19 and S21 and the flux oil S25, 300.7 t/h at thermo''s
+      liquid densities (734 to 759 kg/m3), over 300 kPa (ASSUMED: static head to the column top plus control
+      valve, the middle of the 200 to 400 kPa order of magnitude the former cut-off assumed) at efficiency
+      0.65 (D-010): 51.7 kW x 8000 h/a'
+    missing: 'no background chosen yet: electricity, medium voltage, market for the site''s grid (site
+      not chosen), as feed:electricity'
+  source: 'D-020: calculated from the flowsheet''s flows: the reflux of C-201 (0.66 x S19), C-202 (0.97
+    x S21) and C-203 (0.3 x S24), the distillates S19 and S21 and the flux oil S25, 300.7 t/h at thermo''s
+    liquid densities (734 to 759 kg/m3), over 300 kPa (ASSUMED: static head to the column top plus control
+    valve, the middle of the 200 to 400 kPa order of magnitude the former cut-off assumed) at efficiency
+    0.65 (D-010): 51.7 kW x 8000 h/a'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+- key: consumable:c203-vacuum-power
+  title: C-203 vacuum system (electricity)
+  type: input
+  amount: 20.0
+  unit: kWh
+  link:
+    source: 'D-020: dry vacuum pump on the C-203 overhead, about 20 kW x 8000 h/a (ASSUMED order of magnitude:
+      not sized, the air in-leakage needs the column''s volume; D-008, D-013)'
+    missing: 'no background chosen yet: electricity, medium voltage, market for the site''s grid (site
+      not chosen), as feed:electricity'
+  source: 'D-020: dry vacuum pump on the C-203 overhead, about 20 kW x 8000 h/a (ASSUMED order of magnitude:
+    not sized, the air in-leakage needs the column''s volume; D-008, D-013)'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
 allocation:
   method: shares
   coproducts:
@@ -328,6 +359,11 @@ allocation:
       source: steam raised in R-101 and the C-201 and C-202 condensers, Q4, Q7, Q9 (D-009)
       missing: 'no background chosen yet: heat from low-pressure steam (200 kPa(a)) of the site steam
         system it displaces, e.g. a natural-gas boiler, per kWh of heat'
+      notes: 'An upper bound of any credit: the design raises 742 kWh/t of 200 kPa(a) steam, 91 % of the
+        heat it rejects (the rest, 73 kWh/t, goes to cooling water), and the credit assumes a site user
+        takes all of it all year. Where no user takes it, the C-201 and C-202 condensers (568 kWh/t) reject
+        to cooling water or air instead and only the reaction heat (174 kWh/t) stays as a credit. Under
+        the shares 1/0/0 of this dataset it carries no burden and earns no credit (D-020).'
     flux_oil:
       source: PEB column bottoms S25 (D-009)
       missing: 'no background chosen yet: heavy fuel oil burned instead, per MJ LHV, or the flux oil it
@@ -347,9 +383,9 @@ provenance:
   plant: Ethylbenzene by liquid-phase zeolite alkylation (400 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:b5ffe2f709784caa8173f39fdcd26c839956126f1b530b914957b0a19343d944
-    lca/lca.yaml: sha256:cce067a3f7dba2011ca9a5f126b90ec716087d03654eaa96b5f4268d936c12cd
-    process.yaml: sha256:0d45f50fae2adb200eb3d00ce23eee5ae6d98d0de5e8a9c1ee3dfef7d195530b
+    equipment/equipment-list.yaml: sha256:59aa4bffacf1ad125bc6c62238782d8219d26a6320ce3168e4537329faddd3cc
+    lca/lca.yaml: sha256:f92dfb0aee2689cf65245aca0069f266a24d911e00220b09c825191246d837d4
+    process.yaml: sha256:68195c883e3ae66999f4d4b5a4696ea9496c2f52bd4ab8b2d50a0c0dea80f6a6
     process/flowsheet.yaml: sha256:2d6aef49c61d2234c5c0d704502a6b4905a62c92275718515cfbf4edb9304947
     process/materials.yaml: sha256:b5e8878db9d4b455c514f5f975822c89a383c0615b14f861db9e64353ae27335
     process/simulation.yaml: sha256:080a160e24eced5c491a711352c7865fce0815d101386b662277bd29f1f4f7f4
