@@ -19,8 +19,10 @@
 # for its NMP process and the conventional yield of US 7 994 378 B2.
 #
 # ethylene-naphtha-1:
-# The dataset cracks the BREF LVOC (2017) once-through light-naphtha slate and recycles its ethane;
-# it takes only the feed rate and cut distribution from the Rotterdam node O1 (Tan et al. 2024).
+# The dataset cracks the BREF LVOC (2017) once-through light-naphtha slate (applied to a full-range
+# feed, ASSUMED) and recycles its ethane; its ethylene and propylene yields do not come from the
+# Rotterdam node O1 (Tan et al. 2024), from which it takes the feed rate and cuts, the steam ratio
+# and pressure, the caustic dose, the annual hours and the aromatics split.
 # The yield references are that node's own ethylene and propylene per naphtha, one model value
 # each, recorded as zero-width ranges. The BREF's specific energy (26 GJ/t ethylene) is not a KPI:
 # the furnaces fire the cracker's own fuel gas, which is no exchange of the dataset.
@@ -209,7 +211,8 @@ kpis:
           CL5 and E1, FS-ETHYL to E2, PS-C2) over the 3000 kt/a naphtha feed (FS-NAP). One value
           of a representative model of one site, recorded as a zero-width range and not widened.
           The model is independent of the dataset's yields (BREF LVOC Table 3.3 slate); the
-          dataset takes only its feed rate and cut distribution from it.
+          dataset takes its feed rate and cuts, steam ratio and pressure, caustic dose, annual
+          hours and aromatics split from it, not its ethylene or propylene yields.
         conditions: {technology: "naphtha steam cracking with ethylene, propylene, C4 and aromatics recovery, Port of Rotterdam", year: 2024}
         source:
           citation: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, CC BY 4.0"
@@ -302,9 +305,9 @@ datasets:
       sc-naphtha-ethylene-yield:
         expression: product:ETHYLENE / feed:NAPHTHA
         reference: tan-2024-rotterdam-o1-ethylene
-        out_of_range_reason: "0.321, 10 % above the Rotterdam model's 0.293: the dataset cracks the BREF LVOC light-naphtha once-through slate (0.284 kg/kg, 3 % below the Rotterdam value) and recycles its ethane to extinction in a separate coil, which adds 0.032 kg/kg, and its acetylene is hydrogenated to ethylene (ethylene-naphtha-1 DESIGN.md D-005, D-010, D-011); the Rotterdam node's own cracker model has its own slate and conditions."
+        out_of_range_reason: "0.321, 10 % above the Rotterdam model's 0.293: the dataset cracks the BREF LVOC light-naphtha once-through slate (0.284 kg/kg, 3 % below the Rotterdam value; applied to the full-range Rotterdam feed, ASSUMED, as no open full-range slate was read) and recycles its ethane to extinction in a separate coil, which adds 0.032 kg/kg, and its acetylene is hydrogenated to ethylene (ethylene-naphtha-1 DESIGN.md D-005, D-010, D-011); the Rotterdam node's own cracker model has its own slate and conditions."
       sc-naphtha-propylene-yield:
         expression: product:PROPYLENE / feed:NAPHTHA
         reference: tan-2024-rotterdam-o1-propylene
-        out_of_range_reason: "0.170, 2.5 % above the Rotterdam model's 0.166: the BREF LVOC light-naphtha slate the dataset cracks gives 0.165 kg/kg once through, within 1 % of the Rotterdam value; the MAPD hydrogenation (ASSUMED 90 % to propylene) and the ethane coil add the rest (ethylene-naphtha-1 DESIGN.md D-005, D-011)."
+        out_of_range_reason: "0.170, 2.5 % above the Rotterdam model's 0.166: the BREF LVOC light-naphtha slate the dataset cracks (applied to the full-range feed, ASSUMED) gives 0.165 kg/kg once through, within 1 % of the Rotterdam value; the MAPD hydrogenation (ASSUMED 90 % to propylene) and the ethane coil add the rest (ethylene-naphtha-1 DESIGN.md D-005, D-011)."
       sc-naphtha-direct-co2: {expression: emission:CO2 / product:ETHYLENE, per: product:ETHYLENE}

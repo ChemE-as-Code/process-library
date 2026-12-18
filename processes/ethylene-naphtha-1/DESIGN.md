@@ -17,8 +17,8 @@ attributed in `NOTICE.md`.
 
 | id | source | what is used | kind |
 |---|---|---|---|
-| BREF | European Commission JRC (2017) Best Available Techniques Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF), JRC109279, doi:10.2760/77304 | Table 3.3 once-through yields of light naphtha and ethane; Table 3.2 sulfur of naphtha (average); section 3.3.4 specific energy (12 GJ/t HVC, 26 GJ/t ethylene, the split between cracker, compression and separation); Tables 3.4 and 13.1 flue gas NOx, CO and dust of cracking furnaces | EU BREF (reuse with attribution) |
-| ROT | Tan, Ibarra-Gonzalez, Nikolic, Ramirez Ramirez (2024) Representative model of the Port of Rotterdam input data, 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, CC BY 4.0 | node O1: feed rate and pseudo-cuts, steam, caustic, aromatics outputs, ethylene and propylene outputs (comparison only), annual basis; see NOTICE.md | open dataset |
+| BREF | European Commission JRC (2017) Best Available Techniques Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF), JRC109279, doi:10.2760/77304 | Table 3.3 once-through yields of light naphtha and ethane (its gas-oil column only to show the trend with heavier feed); Table 3.2 sulfur of naphtha (average); section 3.3.4 specific energy (12 GJ/t HVC with its HVC definition, 26 GJ/t ethylene, the split between cracker, compression and separation); section 3.3.4.2 dilution steam ratio of liquid feeds (up to 0.85 kg/kg); Tables 3.4 and 13.1 flue gas NOx, CO and dust of cracking furnaces | EU BREF (reuse with attribution) |
+| ROT | Tan, Ibarra-Gonzalez, Nikolic, Ramirez Ramirez (2024) Representative model of the Port of Rotterdam input data, 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, CC BY 4.0 | node O1: feed rate and pseudo-cuts, steam, caustic, aromatics outputs, annual basis; for comparison only: ethylene and propylene outputs, feed carbon content, electricity supply, flue gas CO2, the Na2S of the spent caustic outputs, the C3 purge to fuel; see NOTICE.md | open dataset |
 | ROT-P | Tan et al. (2024) Circular Economy and Sustainability, doi:10.1007/s43615-024-00410-5 | cited as the dataset's paper; not read beyond its metadata | peer-reviewed |
 | IPCC | IPCC (2006) Guidelines for National Greenhouse Gas Inventories, Vol. 2 ch. 2, Table 2.3 (gaseous fuels, stationary combustion in manufacturing) | CH4 1 g/GJ and N2O 0.1 g/GJ of gas firing (default factors, used as a proxy for the fuel gas) | agency |
 | AP42 | US EPA AP-42 section 1.4 (natural gas combustion), Table 1.4-2 note c | all particulate matter of gas firing is below 1 um (PM2.5 mapping) | agency |
@@ -58,8 +58,13 @@ naphtha, the node does not split PONA); the naphthene share (21.3 wt%) is fitted
 feed's H/C ratio equals that of the BREF light-naphtha yield slate, which makes the lumped
 reaction of D-005 close on the elements. Sulfur 0.018 wt% (BREF Table 3.2 average), carried as
 methanethiol and cracked to H2S.
-Reason: the tools need defined components; the H/C fit makes the sourced yields and the feed
-consistent without inventing a PONA analysis.
+Reason: the tools need defined components; the H/C fit makes the yields and the feed consistent
+without inventing a PONA analysis. Because the light-naphtha slate stands in for this full-range
+feed (ASSUMED, D-005), the feed is fitted to the yields, not the yields to the feed.
+Deviation from ROT: the node states the feed's carbon content, 83.9 wt% C (about 16 wt% H, an
+essentially paraffinic feed, 2516 kt/a of carbon). The fitted surrogate has 84.9 wt% C and 15.1
+wt% H (2547 kt/a of carbon, 1.2 % more): the naphthene and aromatics shares follow the BREF
+slate's H/C, not the node's elemental data (D-021).
 Rejected: ROT's pseudo-components as such (no properties in the library's component set).
 Assumptions: aromatics 10 wt% ASSUMED; the naphthene share is a fit, not data.
 
@@ -67,7 +72,8 @@ Assumptions: aromatics 10 wt% ASSUMED; the naphthene share is a fit, not data.
 Decision: dilution steam 0.5 kg/kg naphtha (ROT FS-STEAM 1500 kt/a over FS-NAP), coil outlet
 840 C and 200 kPa(a) (ASSUMED: a high-severity choice consistent with an ethylene-rich slate;
 the BREF yield table states no conditions), crossover 600 C (ASSUMED), ethane recycle coil with
-0.3 kg/kg steam (ASSUMED: lighter feeds take less steam).
+0.3 kg/kg steam (ASSUMED: lighter feeds take less steam; the BREF, section 3.3.4.2, says the
+ratio can be lower for ethane than the up to 0.85 kg/kg of liquid feeds).
 Reason: the coil outlet state sets the coil duty (sensible heat plus reaction enthalpy).
 Assumptions: the number of furnaces, coil design and run length are not chosen; decoking is not
 modelled.
@@ -83,14 +89,20 @@ chrysene for the fuel oil cuts. The BREF's 10.5 wt% aromatics are split into ben
 and C8 aromatics (as p-xylene) in the proportions ROT node O1 makes them (233.65, 99.41 and
 90.47 kt/a, derived from its outputs less its pygas and reformate imports). Ethane is recycled
 to extinction; propane goes to fuel.
-Reason: an open, sourced yield set; a kinetic model would need data and validation the entry
-does not have.
+The light-naphtha column is applied to the full-range Rotterdam feed (ROT FS-NAP has pseudo-cuts
+up to about 195 C, 46 wt% from the 86 C cut up): ASSUMED, because no open full-range slate was
+read. Support: the node's own ethylene and propylene per naphtha on this feed are within 3 % of
+the light-naphtha slate (D-021). Sensitivity: the BREF's own columns show that heavier feeds give
+less ethylene and more heavy liquids (gas oil 20.6 wt% ethylene against 28.4 for light naphtha);
+the node data do not show such a shift for this feed, so no direction of error is claimed.
+Reason: a sourced light-naphtha slate applied to a full-range feed (ASSUMED); a kinetic model
+would need data and validation the entry does not have.
 Deviation from ROT: the result is 32.1 wt% ethylene (ROT 29.3 wt%) and 17.0 wt% propylene (ROT
 16.6 wt%). The BREF slate alone gives 28.4 and 16.5 wt% once through; the ethane recycle adds
 3.2 wt% of ethylene and the acetylene hydrogenation 0.6 wt% (D-011). The node's own cracker
 model has its own slate; we did not reproduce it (benchmarks/olefins.yaml records both values).
-Assumptions: the lump choices; ethane recycle to extinction; propane to fuel (ROT also burns its
-C3 purge, WS-FG).
+Assumptions: the light-naphtha slate for a full-range feed (ASSUMED, above); the lump choices;
+ethane recycle to extinction; propane to fuel (ROT also burns its C3 purge, WS-FG).
 
 ## D-006 Balance script (2026-12-17)
 Decision: `scripts/balance.py` (run with `cheme run`) solves the surrogate, the lumped
@@ -159,9 +171,20 @@ Assumptions: as marked.
 Decision: column condenser duties from (reflux ratio + 1) times the overhead's vaporisation
 enthalpy; reflux ratios ASSUMED (demethaniser 0.5, deethaniser 1, C2 splitter 4, depropaniser 1,
 C3 splitter 15, debutaniser 1); condensers at -100, -15, -30, 45, 45 and 45 C (ASSUMED);
-reboilers equal to the condensers. Refrigeration power from a COP of 60 % of Carnot (ASSUMED)
-with condensing at 40 C (ASSUMED); 70 % of the chilling duty at the propylene level (ASSUMED).
+the deethaniser, depropaniser, C3 splitter and debutaniser reboilers equal their condensers and
+take LP steam. Refrigeration power from a COP of 60 % of Carnot (ASSUMED) with condensing at
+40 C (ASSUMED); 70 % of the chilling duty at the propylene level (ASSUMED).
 LP steam 450 kPa(a), MP steam 1800 kPa(a), cooling water 25/35 C (ASSUMED levels).
+Left out: the reboilers of the C2 splitter (about 54.8 MW, equal to its condenser Q503) and the
+demethaniser (about 3.2 MW) are not modelled. They work below ambient; on a cracker they are
+usually heated by condensing propylene refrigerant and by chilling the feed, so the heat their
+condensers take is pumped back into the column rather than rejected. As modelled, all of it goes
+to cooling water (Q403) and the refrigeration lifts it to 40 C. Modelled as refrigerant
+condensing, cooling water would fall by about 58 MW (Q403 from 226 to about 168 MW) and
+refrigeration power by roughly 16 MW (88 to about 72 MW; an estimate with the same COP rule and
+the heat delivered at 5 C instead of 40 C). Power and cooling water are therefore upper
+estimates, and this is part of why the refrigeration power is 2.1 times the cracked-gas
+compressor's (I-02).
 Reason: no column or refrigeration cycle model at concept stage.
 Assumptions: as marked. The power, LP steam and cooling water rest entirely on these.
 
@@ -195,9 +218,16 @@ fuel are burnt, not emitted; the demethaniser and vent losses are burnt too.
 Assumptions: the IPCC proxy (ASSUMED); the BREF concentrations stand for this plant's furnaces.
 
 ## D-018 Energy check against the BREF (2026-12-17)
-Result: fired duty 25.9 GJ/t ethylene and 12.9 GJ/t HVC (BREF world averages 26 GJ/t ethylene
-and 12 GJ/t HVC, feedstock excluded, for the whole plant; the cracker section alone 13.5 to
-16.2 GJ/t). Shaft power 3.88 GJ/t ethylene (BREF compression 3.5 to 5.2 GJ/t). The firing is
+Result: fired duty 25.9 GJ/t ethylene and 11.9 GJ/t HVC on the BREF's HVC definition
+(ethylene, propylene, butadiene, butylenes and aromatics; the small C5 non-aromatics left out,
+which would lower it a little), 12.9 GJ/t on the narrower ethylene, propylene, butadiene and BTX
+(scripts/balance.py prints both). BREF world averages: 26 GJ/t ethylene and 12 GJ/t HVC,
+feedstock excluded, for the whole plant; the cracker section alone 13.5 to 16.2 GJ/t. Shaft
+power 3.88 GJ/t ethylene: the cracked-gas compressor 1.25 GJ/t and the refrigeration 2.63 GJ/t.
+The BREF's bands are not like for like with shaft power alone: its 3.5 to 5.2 GJ/t for the
+fractionation and compression of the cracker gases and its 6.3 to 7.3 GJ/t for the separation of
+products are whole-section energy uses. The refrigeration figure is an upper estimate (D-014,
+reboilers of the C2 splitter and demethaniser left out). The firing is
 high against the cracker-section range because the plant burns all its methane and hydrogen
 and exports 454 MW of SHP steam (13.6 GJ/t); net of the export, the energy use (fired, power,
 MP and LP steam) is about 21.5 GJ/t ethylene.
@@ -214,10 +244,14 @@ Decision: exergy over ethylene, propylene, crude C4, pyrolysis gasoline, pyrolys
 the exported SHP steam (the library's rule for exported steam, ADR 0056). Standard chemical
 exergies from the stream compositions: 48524, 47581, 46927, 43761 and 40802 kJ/kg (ideal-gas
 formation enthalpies and entropies of THERMO, element exergies of SZARGUT, 298.15 K, mixing and
-condensation neglected, about 1 %); the steam's exergy is core's Carnot factor at 520 C.
-Shares: ethylene 37.1 %, propylene 19.2 %, crude C4 12.5 %, pyrolysis gasoline 16.3 %, fuel oil
-8.3 %, steam 6.5 %. Climate change 0.459 kg CO2-eq per kg ethylene allocated (1.237
-unallocated, direct emissions only in the foreground).
+condensation neglected, about 1 %). The steam's exergy is core's (its ADR 0105): the Carnot
+factor at the mean temperature Tm = dh/ds of raising the 520 C steam from the BFW at 115 C
+(D-007, the HPS utility's return_temperature), Tm 570 K, 0.477 kWh or 1717 kJ per kWh.
+Shares (lca/results.md): ethylene 37.6 %, propylene 19.5 %, crude C4 12.7 %, pyrolysis gasoline
+16.6 %, fuel oil 8.5 %, steam 5.0 %. Climate change 0.466 kg CO2-eq per kg ethylene allocated
+(1.237 unallocated, direct emissions only in the foreground). The curated entry in the library's
+lci/mappings.yaml `allocation:` records the method as the library's rule (physical-exergy, ADR
+0056), as for ethylene-1.
 Rejected: mass (cannot include the steam in kWh); price (no sourced prices).
 
 ## D-021 Use of the Rotterdam node O1 and deviations (2026-12-17)
@@ -225,19 +259,27 @@ Used from ROT (each value cited where used, NOTICE.md): feed rate, cut distribut
 steam ratio and pressure, caustic dose, annual hours, aromatics split. Cross-checked against
 the BREF: the node's ethylene and propylene per naphtha (0.293, 0.166) are within 3 % of the
 BREF once-through slate (0.284, 0.165); the node's sulfur, implied by its caustic, is above the
-BREF average (D-009). The BREF read gives no steam ratio to check the node's 0.5 against.
-Deviations: (1) yields from the BREF, not the node (D-005), with ethane recycle; (2) no
+BREF average (D-009); the node's 0.5 kg steam per kg naphtha is within the BREF's "up to 0.85"
+for liquid feeds (section 3.3.4.2). Used for comparison only (NOTICE.md): the node's electricity
+supply (about 47 MW, D-015), its flue gas CO2 (WS-FLUE, about 1840 kt/a), the Na2S of its spent
+caustic outputs (WS-EFF, WS-WW2; the implied sulfur of D-009), its C3 purge to fuel (WS-FG,
+D-005) and its feed carbon content (D-003).
+Deviations: (1) yields from the BREF light-naphtha slate, not the node (D-005, ASSUMED for a
+full-range feed), with ethane recycle; (2) no
 butadiene extraction (crude C4 leaves; butadiene-1 takes it), no aromatics extraction or
 pygas hydrotreating (issue #1906), no pygas and reformate imports, no C9+ and cyclopentadiene
 products; (3) electric drives instead of the node's turbines (D-015); (4) sulfur from the BREF
 (D-009); (5) the node's flue gas (about 1840 kt/a CO2) includes its aromatics and C4 units, ours
-(1191 kt/a) the cracker only.
+(1191 kt/a) the cracker only; (6) the surrogate feed is poorer in hydrogen than the node's
+(84.9 against 83.9 wt% C; 2547 against 2516 kt/a of carbon), because its naphthene and aromatics
+shares are fitted to the BREF slate's H/C (D-003).
 
 ## ASSUMED values (summary)
 
-45 values or choices are ASSUMED, each with its reason above: aromatics 10 wt% (D-003);
+46 values or choices are ASSUMED, each with its reason above: aromatics 10 wt% (D-003);
 coil outlet temperature, coil pressure, crossover temperature, ethane-coil steam ratio (D-004);
-lump choices, ethane recycle to extinction (D-005); polymer-grade impurities of ethylene and
+the BREF light-naphtha slate for the full-range feed, lump choices, ethane recycle to extinction
+(D-005); polymer-grade impurities of ethylene and
 propylene (D-002); TLE outlet, SHP pressure and temperature, BFW temperature, quench oil end
 temperature, fractionator overhead, quench tower temperature and pressure, process water
 temperature, blowdown fraction, MP steam level (D-007); CGC pressure, stage count, efficiency
@@ -249,13 +291,15 @@ steam and cooling water levels (D-014); electric drives and steam export (D-015)
 proxy (D-017).
 
 Of the about 1175 MW of energy input, the fired duty (868 MW, 74 %) follows from the sourced
-yields and feed with ASSUMED coil, quench and firebox conditions; the power, MP and LP steam
+light-naphtha yields (ASSUMED for this feed) and feed with ASSUMED coil, quench and firebox conditions; the power, MP and LP steam
 (about 306 MW, 26 %) rest entirely on ASSUMED efficiencies, reflux ratios and COP.
 
 ## Open items
 
-- I-01 A kinetic or licensor-independent check of the yields at the chosen severity (D-005).
-- I-02 Rigorous columns and refrigeration cycles with a qualified property package (D-012, D-014).
+- I-01 A kinetic or licensor-independent check of the yields at the chosen severity, and an open
+  full-range naphtha slate in place of the light-naphtha one (D-005).
+- I-02 Rigorous columns and refrigeration cycles with a qualified property package, including
+  the C2 splitter and demethaniser reboilers heated by refrigerant and feed (D-012, D-014).
 - I-03 Turbine-driven variant and the steam balance of a real cracker (D-015).
 - I-04 Decoking, fugitive and flare emissions, and the effluents after treatment (D-016).
 - I-05 A pyrolysis gasoline hydrotreater (issue #1906) and butadiene and aromatics extraction

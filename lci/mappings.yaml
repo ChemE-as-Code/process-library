@@ -2685,9 +2685,14 @@ technosphere:
   pyrolysis-gasoline:
     activity: {name: "pyrolysis gasoline", reference_product: "pyrolysis gasoline", unit: kilogram, location: RER}
     open:
-      atlas: pyrolysis-gasoline
+      dataset: {path: processes/ethylene-naphtha-1/lca/dataset.yaml, product: "product:PYGAS"}
       source: >-
-        The open profile (ADR 0052): the allocated pyrolysis-gasoline co-product (PYGAS, C5 to C9) of ethylene-1, exergy allocation of ADR 0056 (its exergy taken as benzene), at the plant (no market exists).
+        The open profile (ADR 0052): the allocated raw pyrolysis-gasoline co-product (PYGAS, C5 dienes,
+        benzene, toluene, xylenes and C7 non-aromatics) of the naphtha cracker ethylene-naphtha-1, exergy
+        allocation of ADR 0056, at the plant. Pinned because two Atlas processes make it (ethylene-1 and
+        ethylene-naphtha-1) and no market exists, so `atlas: pyrolysis-gasoline` would be ambiguous; naphtha
+        crackers make most pyrolysis gasoline, and ethylene-1's ethane-cracker cut is small and taken as
+        benzene (#1905).
     source: >-
       Pyrolysis gasoline, counted by mass.
     notes: "not checked: no licensed background has a counterpart of this name; the default build links the Atlas producer (prefer_atlas)"
@@ -5472,6 +5477,17 @@ allocation:
       8.1 % to the steam, whose exergy is the Carnot factor of the mean temperature of raising it
       from the 115 C BFW (0.477 kWh per kWh, core); among the hydrocarbons alone exergy is within a
       few per cent of mass.
+  ethylene-naphtha-1:
+    method: exergy
+    rule: physical-exergy
+    reason: >-
+      Ethylene, propylene, crude C4, pyrolysis gasoline and pyrolysis fuel oil with the SHP steam
+      (520 C) the TLEs and the convection sections raise: exported steam is a co-product allocated by
+      exergy and never credited (step 2a, ADR 0056), as for ethylene-1. No sourced prices, and the
+      steam is in kWh, so the WBCSD price ratio does not apply. Same method as the study
+      (ethylene-naphtha-1 DESIGN.md D-020): about 37.6 % to ethylene and 5.0 % to the steam, whose
+      exergy is the Carnot factor of the mean temperature of raising it from the 115 C BFW (0.477
+      kWh per kWh, core); among the hydrocarbons alone exergy is within 17 % of mass.
   mto-olefins-1:
     method: exergy
     rule: physical-exergy

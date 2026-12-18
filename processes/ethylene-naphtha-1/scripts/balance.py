@@ -101,7 +101,11 @@ def atoms(k):
 def surrogate():
     """Feed mass fractions: paraffins by carbon number from the ROT cuts, aromatics as toluene
     (AROM_FEED), naphthenes as methylcyclohexane with their share chosen so that the feed's H/C
-    atom ratio equals that of the BREF light-naphtha slate (the lumped reaction then closes)."""
+    atom ratio equals that of the BREF light-naphtha slate (the lumped reaction then closes).
+
+    The light-naphtha slate stands in for this full-range feed (ASSUMED, D-005), so the feed is
+    fitted to the yields: the surrogate has 84.9 wt% C and 15.1 wt% H, while ROT's FS-NAP states
+    83.9 wt% C (about 16 wt% H), D-003 and D-021."""
     par = {}
     tot = sum(CUTS.values())
     for cut, w in CUTS.items():
@@ -484,6 +488,9 @@ def duties(st, r, fb):
 
     q["Q501"] = column(st["S501"], "C2H6", "T501")
     q["Q502"] = q["Q501"]
+    # the C2 splitter's and the demethaniser's reboilers (equal to their condensers, about 54.8 and
+    # 3.2 MW, sub-ambient) are not modelled: on a cracker they condense propylene refrigerant or
+    # chill the feed, which would lower Q403 and Q402; both stay upper estimates (D-014)
     q["Q503"] = column(st["S505"], "C2H4", "T502")
     q["Q601"] = column(st["S601"], "C3H6", "T601")
     q["Q602"] = q["Q601"]
@@ -548,15 +555,22 @@ def main():
            + mass(pick(st["S608"], {"C6H6", "C7H8", "C8H10"}))) / 1000.0
     print(f"ethylene {eth:.3f} t/h = {eth * HOURS / 1000:.1f} kt/a; yield {eth / NAPHTHA * 1e5:.2f} wt% of naphtha")
     print(f"propylene {mass(st['S605']) / 1000:.3f} t/h ({mass(st['S605']) / NAPHTHA * 100:.2f} wt%)")
-    print(f"HVC (ethylene, propylene, butadiene, BTX) {hvc:.2f} t/h")
+    # the BREF's HVC (LVOC 2017 section 3.3.4) also counts the butylenes (and a small amount of
+    # C5+, left out here): D-018
+    hvc_bref = hvc + mass(pick(st["S606"], {"C4H8"})) / 1000.0
+    print(f"HVC (ethylene, propylene, butadiene, BTX) {hvc:.2f} t/h; with the butylenes "
+          f"(BREF definition) {hvc_bref:.2f} t/h")
     print(f"fired duty (LHV) {fb['fired'] / 3.6e6:.2f} MW; coils {fb['q_coil'] / 3.6e6:.2f} + "
           f"{fb['q_coil2'] / 3.6e6:.2f} MW; TLE {fb['q_tle'] / 3.6e6:.2f} MW; convection to SHP "
           f"{fb['q_conv'] / 3.6e6:.2f} MW; SHP steam {fb['m_shp'] / 1000:.2f} t/h")
-    print(f"fired GJ/t ethylene {fb['fired'] / 1e6 / eth:.2f}; per t HVC {fb['fired'] / 1e6 / hvc:.2f}")
+    print(f"fired GJ/t ethylene {fb['fired'] / 1e6 / eth:.2f}; per t HVC {fb['fired'] / 1e6 / hvc:.2f}"
+          f" (BREF definition {fb['fired'] / 1e6 / hvc_bref:.2f})")
     for k in sorted(q):
         print(f"  {k}: {q[k]:.1f}")
     pw = q["Q301"] + q["Q303"] + q["Q402"]
-    print(f"shaft power {pw / 1000:.2f} MW = {pw * 3.6 / 1000 / eth:.3f} GJ/t ethylene")
+    print(f"shaft power {pw / 1000:.2f} MW = {pw * 3.6 / 1000 / eth:.3f} GJ/t ethylene (cracked gas "
+          f"compressor {(q['Q301'] + q['Q303']) * 3.6 / 1000 / eth:.3f}, refrigeration "
+          f"{q['Q402'] * 3.6 / 1000 / eth:.3f})")
     co2 = st["S804"].get("CO2", 0) * MW["CO2"]
     print(f"flue CO2 {co2 / 1000:.2f} t/h = {co2 / 1000 / eth:.3f} t/t ethylene = "
           f"{co2 / 1000 * HOURS / 1000:.0f} kt/a")

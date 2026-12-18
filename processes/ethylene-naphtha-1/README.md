@@ -23,8 +23,9 @@ stages to 36 bar with a caustic wash, dried and separated in a front-end demetha
 C2 and C3 hydrogenation and splitters. Products per year: 963 kt of polymer-grade ethylene,
 510 kt of polymer-grade propylene, 336 kt of crude C4, 471 kt of raw pyrolysis gasoline and
 258 kt of pyrolysis fuel oil; the ethane is recycled to extinction in its own coil and the
-methane and hydrogen fire the furnaces. Yields are the once-through slate of the EU BREF for
-large-volume organic chemicals (2017); quench, compression, cold box and fractionation are
+methane and hydrogen fire the furnaces. Yields are the once-through light-naphtha slate of the EU
+BREF for large-volume organic chemicals (2017), applied to the full-range feed (ASSUMED: no open
+full-range slate was read); quench, compression, cold box and fractionation are
 lumped with calculated energy. `DESIGN.md` gives every decision and every ASSUMED value.
 
 **Hazards (not a safety study).** Extremely flammable gases and liquids under pressure and at

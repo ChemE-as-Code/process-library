@@ -22,7 +22,9 @@ rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICE
 case: design
 allocation:
   # D-020 (library ADR 0056): exergy over the hydrocarbon products and the exported SHP steam;
-  # the steam's exergy per kWh is core's Carnot factor of its carrier (520 C).
+  # the steam's exergy per kWh is core's (its ADR 0105): the Carnot factor at the mean
+  # temperature Tm = dh/ds of raising the 520 C steam from the BFW at 115 C (the HPS utility's
+  # return_temperature in process/flowsheet.yaml), 1717 kJ per kWh.
   method: exergy
   coproducts: [ETHYLENE, PROPYLENE, CRUDEC4, PYGAS, PFO, HPS]
   properties:
@@ -39,13 +41,10 @@ allocation:
     component (thermo 0.6.1 / chemicals package data) with the element exergies of Szargut,
     Morris and Steward (1988), reference environment model II, 298.15 K; gas-phase basis, mixing
     and condensation terms neglected (about 1 %). Among the hydrocarbons exergy is within 17 %
-    of mass (40.8 to 48.5 MJ/kg).
-  deviation: >-
-    The exported SHP steam is counted in kWh, not kg, so a mass rule cannot include it, and the
-    WBCSD price ratio is not available (no sourced prices of the five hydrocarbon products and
-    the steam at concept). Exergy is chosen because the library allocates exported steam by
-    energy or exergy (ADR 0056) and steam has no heating value; among the hydrocarbon products
-    alone it stays close to a mass split (D-020).
+    of mass (40.8 to 48.5 MJ/kg). About 37.6 % to ethylene and 5.0 % to the steam (lca/results.md).
+    Mass cannot include the steam (counted in kWh), and the WBCSD price ratio is not available (no
+    sourced prices of the products at concept); the curated lci/mappings.yaml allocation entry
+    records this as the library's rule (physical-exergy), not a deviation.
 flows:
   # --- raw materials
   - key: feed:NAPHTHA

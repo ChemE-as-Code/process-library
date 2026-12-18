@@ -105,3 +105,19 @@ live in a local Brightway project. Give each factor its registry entry (`source_
 `sources:` with provider, exact version, licence, attribution and `publication: public |
 restricted | local`). The registry records terms; it does not grant rights: free access alone
 does not make results publishable.
+
+<!-- allocation-note: begin -->
+## Allocation in inventory.csv
+
+<!-- written by scripts/lca_allocation_notes.py from lca/results.md, lca/lca.yaml and
+lca/inventory.csv; after cheme assess lca --write run it again, do not edit by hand -->
+
+This plant has co-products. The burdens are allocated by **exergy** (`lca.yaml`, `results.md`): ETHYLENE 37.6 %, PROPYLENE 19.5 %, CRUDEC4 12.7 %, PYGAS 16.6 %, PFO 8.5 %, HPS 5.0 %. The functional unit, 1 kg ETHYLENE, carries **37.6 %** (factor 0.3764 in `inventory.csv`).
+
+The `quantity` column of `inventory.csv` (per 1 kg ETHYLENE) holds two bases:
+
+- **allocated**: every row whose `mapping` is not `coproduct` (feeds, utilities, emissions, wastes and, where present, construction, maintenance, transport and end-of-life) is the plant's physical flow per 1 kg ETHYLENE times 0.3764. Divide it by 0.3764 for the physical flow.
+- **unallocated**: the co-product rows (ETHYLENE, PROPYLENE, CRUDEC4, PYGAS, PFO, HPS) are the physical amounts that leave the plant with 1 kg ETHYLENE.
+
+The `plant` column (the plant's flow per hour, or over its life) and `dataset.yaml` (per hour of operation) are unallocated.
+<!-- allocation-note: end -->

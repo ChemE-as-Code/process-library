@@ -113,6 +113,8 @@ deethaniser and C2 splitter condenser duties (D-010, D-014).
 **Modes.** Not described at concept stage.
 
 **Assumptions and open points.** Refrigeration power from a Carnot fraction, not a cycle model
+(D-014). The demethaniser and C2 splitter reboilers, which on a cracker take refrigerant and
+feed heat, are not modelled, so the refrigeration power and cooling water are upper estimates
 (D-014).
 
 ## FRAC C2 and C3 fractionation and gasoline collection

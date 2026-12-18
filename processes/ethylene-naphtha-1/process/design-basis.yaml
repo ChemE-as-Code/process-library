@@ -2,7 +2,8 @@
 # Naphtha steam cracker, issue ChemE-as-Code/process-library#1905 (tracker #1887). The feed rate,
 # feed cut distribution, dilution steam ratio and caustic rate are those of node O1 of the open
 # Port of Rotterdam cluster model (Tan et al. 2024, 4TU.ResearchData, CC BY 4.0, see NOTICE.md);
-# the yields are the open EU BREF LVOC 2017 light-naphtha yields (DESIGN.md D-005). Values marked
+# the yields are the open EU BREF LVOC 2017 light-naphtha yields, applied to this full-range feed
+# (ASSUMED, DESIGN.md D-005). Values marked
 # ASSUMED are choices of this concept study, not client, licensor or vendor data.
 provenance: specified  # the owner's requirements; a value marked otherwise says so
 capacity:
@@ -45,7 +46,7 @@ site:
   location: "generic; the feed basis is that of a Port of Rotterdam cracker in the open cluster model, the plant is not tied to that site"
   atmospheric_pressure_kPa: 101.325
 assumptions:
-  - "Furnace: one lumped conversion step to the BREF LVOC 2017 Table 3.3 light-naphtha once-through yields, aromatics split as the Rotterdam node makes them; coil outlet 840 C, 200 kPa(a), 0.5 kg steam/kg naphtha (D-004, D-005). Sourced yields, not kinetics."
+  - "Furnace: one lumped conversion step to the BREF LVOC 2017 Table 3.3 light-naphtha once-through yields, aromatics split as the Rotterdam node makes them; coil outlet 840 C, 200 kPa(a), 0.5 kg steam/kg naphtha (D-004, D-005). A sourced light-naphtha slate applied to a full-range feed (ASSUMED: no open full-range slate read), not kinetics."
   - "Ethane is recycled to extinction in its own coil (BREF ethane yields at 70 % conversion); propane goes to fuel (D-010)."
   - "Separations are specified splits (recoveries, purities) in scripts/balance.py, not rigorous columns (D-006, D-010)."
   - "Firebox: complete combustion of the plant's own fuel gas, 15 % excess air, stack 120 C, casing loss 1.5 % of the LHV (D-013)."
