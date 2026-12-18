@@ -157,6 +157,23 @@ What would close it: a conversion of the acid of at least 99.985 % in the reacti
 short column on the finishing column's bottoms, or a wash of the product; more stages in the
 finishing column would not help.
 
+## D-013 The Aspen Plus cross-check (2026-12-18)
+
+An Aspen Plus V14 model of the whole simulated flowsheet (`process/aspen/ethyl-acetate-1.inp`, `.bkp`, mapping `process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input`, built with the batch engine and compared with DWSIM's run (`process/simulation-run.aspen-plus.md`, ADR 0110, 0113). The two pumps, the heater E-101, the adiabatic conversion reactor R-101 (RSTOIC, conversion 99.95 %), C-102 and C-103 (RadFrac, same stages, feeds, pressures, reflux ratios and bottoms or product rates as DWSIM) and the cooler E-103 are modelled; M-101 and X-101 stay outside, as in D-009.
+
+Hand edits to the draft: aliases for the three components whose bare formula Aspen does not find (ethanol `C2H6O-2`, acetic acid `C2H4O2-1`, ethyl acetate `C4H8O2-3`, each checked by its normal boiling point), and the databank `APV140 VLE-IG` added to the databank list so that Aspen retrieves its NRTL binary parameters (without it the batch engine warned that all NRTL pairs were zero). With both edits Aspen ends with no error and no warning. The pumps' driver efficiency is not carried (a draft note): the compared duty is the shaft power on both sides.
+
+Property data compared: NRTL with an ideal vapour on both sides (Hayden-O'Connell is not available in DWSIM, D-006), but the binary parameters are Aspen's own retrieved set, not DWSIM's, and neither is Lai et al.'s Table 1 (D-006). Acetic acid's vapour association is in neither model.
+
+Listed differences, all classified **property data** (ADR 0113), none **model choice** (the unit models, specs and stage counts are the same) and the heat of reaction also **convention** (enthalpy basis):
+- S13 (C-103 distillate): 103 kg/h in Aspen against 302 kg/h, ester mole fraction 0.05 against 0.64, water 0.93 against 0.28, 372.3 K against 344.6 K; S14 (bottoms) leaves 1.9 mol% ester in the process water in Aspen against 3e-6: the same bottoms rate is specified, so the stripping of the ester differs with the ester/water and ethanol/water parameters. Critical (ester loss to waste water, recycle composition); sizing keeps DWSIM's value.
+- S10 (product): ester 0.9989 against 0.985 mole fraction, water 2e-7 against 0.0068, ethanol 0.0011 against 0.0083, about 99.9 wt% against 99.4 wt%: DWSIM misses the product specification of D-002 and Aspen meets it. Critical (product specification): D-012's finding stays on DWSIM's side until the parameters are settled.
+- S6 (R-101 outlet): 402.7 K against 382.1 K for the adiabatic reactor: the heat of reaction and liquid enthalpies differ (D-004 takes DWSIM's from ideal-gas formation enthalpies, L-3). Critical for the resin's temperature margin, whose limit this design does not record (I-05); use Aspen's 402.7 K as the more demanding outlet.
+- Q1 (E-101): 543 kW against 748 kW (-27.5 %): liquid heat capacity of the feed mixture. A hand estimate from the liquid heat capacities of `process/materials.yaml` gives about 580 kW, nearer Aspen. Critical for sizing: use DWSIM's 748 kW (more demanding) until settled.
+- Q7 (C-103 condenser) +15.9 % (78 against 67 kW) and Q4 (C-103 reboiler) -5.3 %: follow from the S13 split, small in absolute terms, not critical. Q6, Q3, Q8, P1, P2 agree within 4 %; temperatures and flows of the other streams within 1.3 K and 1 %.
+
+Open: the four critical items are one open item, I-07 (issue #1944, `needs:human`), because which parameter set is right needs an independent source (the library's rule on tables, ADR 0037, applies). The tracker is #1942.
+
 ## Limitations
 
 - L-1 The reactive column is a conversion zone plus a specified split, not a rigorous reactive column; internal profiles,
@@ -184,3 +201,4 @@ finishing column would not help.
 - I-05 Resin life and replacement figure for the LCI; the vent, the safety concept (flammable solvent) and the HAZOP.
 - I-06 The decanter split rests on SRC-1 Table 4 alone. An independent liquid-liquid calculation is wanted, built on
   interaction parameters read at run time from an open package's database, never transcribed into a file (D-007).
+- I-07 The Aspen and DWSIM models disagree on the C-103 split (S13, S14), the product purity (S10), the R-101 outlet temperature and the E-101 duty (D-013): which NRTL parameter set is right needs an independent source. Issue #1944.
