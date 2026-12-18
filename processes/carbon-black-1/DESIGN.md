@@ -50,10 +50,13 @@ capacity 2.0 kJ/(kg K) ASSUMED. The supplier is processes/fcc-1's heavy cycle oi
 (product:HCO, registry slug heavy-cycle-oil), linked kg for kg (lca/mappings.yaml).
 Reason: carbon black feedstock is a highly aromatic heavy oil, mainly FCC decant (slurry) oil,
 coal tar and steam-cracker residue (BREF 4.2.2); its sulfur ranges 1 to 6 wt% for decant oils
-(BREF Table 4.14, Europe about 2 %). The analysis sits between the two oils of US 5,190,739 A
-(C 92.1 / H 7.19 / S 0.3 / N 0.41 and C 90.6 / H 7.59 / S 1.7 wt%, BMCI 133 to 135) with the
+(BREF Table 4.14, Europe about 2 %). The analysis is ASSUMED: it takes the hydrogen of the
+higher-hydrogen oil of US 5,190,739 A (Examples 41 to 45: C 90.6 / H 7.59 / S 1.7 wt%; the
+other oil, Examples 1 to 40, is C 92.1 / H 7.19 / S 0.3 / N 0.41 wt%; BMCI 133 to 135) with the
 sulfur of the fcc-1 bottoms (about 2.35 wt%), so the link to fcc-1 is consistent in sulfur. The
-dataset's oil carbon fraction (0.8509) is lower than any aromatic oil and is not used.
+higher sulfur lowers the carbon: 89.9 wt% C is below both patent oils, so the H:C (1.008
+atomic) is at the edge of the patent's oils, not bracketed by them. The dataset's oil carbon
+fraction (0.8509) is lower than any aromatic oil and is not used.
 Rejected: a gap for the oil (fcc-1 makes exactly this stream); coal tar (no library producer).
 Assumptions: fcc-1's bottoms are not clarified there: the catalyst fines a carbon black plant
 needs removed are not counted (open item O-4). 1.746 t oil per t black, 78.4 kg HCO per t of
@@ -71,8 +74,12 @@ the process air: 73.1 t/h (585 kt/a).
 Reason: no open kinetic model predicts black yield and tail gas; the BREF's composition ranges
 and the dataset's yield are the open facts. The result checks against independent sources: the
 overall combustion is 27 % of the stoichiometric air for oil and gas (US 5,190,739 A: 21 to
-35 %), the adiabatic outlet 1942 K = 1669 C (BREF 1200 to 1900 C; AP-42 1320 to 1540 C before
-quench), the tail-gas LHV 2.05 MJ/Nm3 (BREF 1.7 to 3.8) and 28.3 GJ/t (BREF 17 to 38).
+35 %), the adiabatic outlet 1941 K = 1668 C (BREF 1200 to 1900 C; AP-42 1320 to 1540 C before
+quench), the tail-gas LHV 2.05 MJ/Nm3 (BREF 1.7 to 3.8) and 28.3 GJ/t (BREF 17 to 38). The
+tail gas's water and nitrogen fall just outside the BREF's typical ranges (Table 4.8, wet
+basis): H2O 51.0 vol% (BREF at most 50) and N2 31.1 vol% (BREF at least 32.7), because the
+smoke is cooled to 250 C by a water-only secondary quench where the BREF (4.2.3.1) cools it in
+exchangers against combustion air (open item O-2).
 Rejected: the dataset's process air FS-AIR-1 (400 kt/a): with it the oxygen balance gives a tail
 gas far below the BREF's H2 and CO (D-014).
 Assumptions: the reactor is adiabatic (refractory; process/simulation.yaml mode adiabatic); the
@@ -84,10 +91,11 @@ Decision: 35 % of the feed sulfur stays in the black (1.41 wt% S in the product)
 H2S in the tail gas and burns to SO2 in the dryer furnace and the boiler (99.6 % burnout, D-010).
 H2S stands for the COS, CS2 and mercaptans of the tail gas (BREF Table 4.8). No flue-gas
 desulfurisation.
-Reason: BREF 4.4.2 states that a share of the feed sulfur is retained in the black and the rest
-leaves with the tail gas; 35 % is ASSUMED from the BREF's figures (Table 4.9's SO2 per t against
-the feed sulfur, our reading), not a measured value. DeSOx is not BAT for the sector (BREF 4.4.6
-and 4.5).
+Reason: BREF 4.4.2 states that the sulfur retained in the black is normally 35 to 50 % of the
+feed sulfur and the rest leaves with the tail gas; its high-emission case (Figure 4.7) takes
+35 %. The low end of the range is chosen, the conservative case for SO2 (51.7 kg/t); a sourced
+choice inside the range, not a measured value for this oil. DeSOx is not BAT for the sector
+(BREF 4.4.6 and 4.5).
 Assumptions: the stack carries 51.7 kg SO2 per t of black, above the BAT level of 10 to 50 kg/t,
 which is tied to a feed with 0.5 to 1.5 % S (BREF 4.5, BAT 1); this oil has 2.29 % S, like the
 fcc-1 bottoms (open item O-3).
@@ -97,8 +105,10 @@ Decision: process air from a blower (to 150 kPa(a), isentropic efficiency 0.75, 
 preheated to 650 C in E-101 and oil to 200 C in E-102 on the smoke (BREF 4.2.3.1: 500 to 700 C
 air, 150 to 250 C oil); primary water quench to 800 C (BREF 500 to 800 C, below about 900 C
 the surface reactions stop), a secondary quench (V-103) to 250 C before the filter. Potassium
-acetate as a 5 wt% solution (ASSUMED) at 26.9 g per m3 of oil (US 5,190,739 A, Examples 20 to
-25; its range 0.74 to 43.8 g/m3), carried unchanged into the black.
+at 26.9 g of potassium (K+) per m3 of oil (US 5,190,739 A, Examples 20 to 25; the patent's
+examples span 0.74 to 43.8 g K+/m3), dosed as potassium acetate: 26.93 x 98.142/39.098 = 67.6 g
+KAc per m3 of oil, 1.13 kg/h, as a 5 wt% solution (ASSUMED), carried unchanged into the black
+(about 108 ppm).
 Reason: the open ranges; the quench water follows from the energy balance (53.0 t/h).
 Rejected: the dataset's potassium acetate FS-POTAC 7.9 kt/a (8.8 % of its product, PS-CB KAC
 0.0876): potassium is a structure modifier dosed in ppm, so 8.8 % is not plausible (D-014).
@@ -155,9 +165,10 @@ templates list every component the reactions can carry (most at zero), because p
 writes the full component set downstream of a reactor.
 
 ## D-013 LCA: allocation, emissions, links (2026-12-17)
-Decision: exergy allocation between the black (33 773 kJ/kg: 0.981 C as graphite at 410.26
+Decision: exergy allocation between the black (33 771 kJ/kg: 0.981 C as graphite at 410.26
 kJ/mol and 0.014 S at 609.6 kJ/mol, Szargut, Morris and Steward 1988, model II) and the exported
-steam (core's Carnot factor): 78.4 % to the black, 21.6 % to the steam (ADR 0056); the library
+steam (core's Carnot factor at the mean temperature of raising it, Tm = dh/ds, about 473 K from
+feed water at 105 C): 79.1 % to the black, 20.9 % to the steam (ADR 0056); the library
 rule `carbon-black-1` in lci/mappings.yaml. Stack CO2, CO, CH4, C2H2, H2S and SO2 come from the
 flowsheet. NOx is estimated at 10.5 kg/t (BREF Table 4.9, 6 to 15 kg/t from tail-gas
 combustion): the flowsheet carries the oil's nitrogen as N2, so NOx is not balanced. Dust at
@@ -169,8 +180,9 @@ electricity to the shared entries; potassium acetate is a reported gap. Downstre
 links in the open build to this plant through markets/carbon-black.yaml (GLO, share 1.0
 ASSUMED) instead of the Tier-0 open profile. The template components KAC and OIL, at 0 kg in the
 stack, are declared zeros in lci/mappings.yaml pass_through.
-Reason: the steam is a third of the plant's useful energy output; energy allocation would give
-it a share close to its heat content, exergy weighs its lower quality.
+Reason: the steam is about 43 % of the plant's useful energy output (70.3 MW against about
+94 MW of combustion energy in the black), so energy allocation would give it about 43 % of the
+burdens; exergy weighs its lower quality (20.9 %).
 Assumptions: energy closure of the dataset is not meaningful (the oil and gas are raw materials
 without a carrier LHV in the inventory, so only electricity counts as input).
 
@@ -185,7 +197,7 @@ dataset does not close a balance or conflicts with an open source:
 |---|---|---|---|
 | process air | FS-AIR-1 400 kt/a | 585 kt/a | oxygen balance at the BREF tail gas (D-005); 27 % overall combustion is inside the patent's 21-35 % |
 | other air | FS-AIR-2 5063 kt/a | dryer 101, boiler 839 kt/a | combustion air at 15 % excess and 3 % O2 (D-009, D-010); the dataset's figure is not reproducible |
-| potassium acetate | FS-POTAC 7.9 kt/a, 8.8 % of the product | 3.6 t/a | ppm dosing of US 5,190,739 A (D-007) |
+| potassium acetate | FS-POTAC 7.9 kt/a, 8.8 % of the product | 9.0 t/a | ppm dosing of US 5,190,739 A (D-007) |
 | product | PS-CB 90.168 kt/a (CABB 0.9121, KAC 0.0876) | 83.8 kt/a (C 98.1, S 1.4 wt%) | same carbon; no KAc mass, sulfur and moisture kept (D-005 to D-008) |
 | quench water | FS-WATQ 128.2 kt/a | 424 kt/a | energy balance of the quench to 250 C (D-007, O-2) |
 | tail gas | WS-FUEL 182.7 kt/a, H2 3.0, CO 12.1 mol% | 1089 kt/a, H2 8.0, CO 7.0 vol% | element balance on the BREF ranges (D-005); the dataset's H2 is below the BREF's 6.6-14 % |
@@ -193,11 +205,11 @@ dataset does not close a balance or conflicts with an open source:
 | electricity | CB1 1.27 TJ/a (44 kW); U8-PL 13.67 TJ/a | 36 GWh/a (4.5 MW) | BREF Table 4.10 (D-011) |
 
 The steam difference matters most for the LCI: the dataset's CB1 is a steam consumer, this
-design a steam exporter that hands 21.6 % of its burdens to the steam (D-013).
+design a steam exporter that hands 20.9 % of its burdens to the steam (D-013).
 
 ## ASSUMED items
 Operating time 8000 h/a; one reactor line; oil analysis, heat capacity and heating value (from
-a correlation); 35 % of the sulfur kept; residual O2 0.1 vol%; air and oil preheat, quench and
+a correlation); 35 % of the sulfur kept (the low end of the BREF's 35 to 50 %); residual O2 0.1 vol%; air and oil preheat, quench and
 filter temperatures (inside BREF ranges); blower pressure and efficiency; potassium acetate
 solution strength; pellets of 50 wt% water, 0.5 wt% product moisture; dryer losses 10 %, excess
 air 15 %, flue 400 C; boiler O2 3 %, losses left out; burnout efficiencies; steam level; boiler
@@ -210,12 +222,17 @@ core's conversion duties (dryer furnace, boiler), which rest on the script's rea
 ## Open items
 - O-1 Several reactor lines in parallel and their turndown; not drawn.
 - O-2 Quench water 3.3 times the dataset's and the tail gas about 38 % above the BREF's
-  approximate 10 000 Nm3/t: plants may cool the smoke further in exchangers or raise waste-heat
-  steam before the filter, which would cut both; not modelled.
-- O-3 SO2 above the BAT level with a 2.3 % S oil: a lower-sulfur oil (hydrotreated slurry, BREF
-  Table 4.15) or deSOx would be needed in the EU; the LCI states the emission as modelled.
+  approximate 10 000 Nm3/t, with H2O 51.0 and N2 31.1 vol% just outside the BREF Table 4.8
+  ranges (at most 50, at least 32.7): plants cool the smoke to 250 to 350 C in exchangers against
+  combustion air (BREF 4.2.3.1) or raise waste-heat steam before the filter, which would cut all
+  three; not modelled (water-only secondary quench).
+- O-3 SO2 above the BAT level with a 2.3 % S oil: a desulphurised or hydrotreated FCC residue
+  (BREF 9.4.1, emerging techniques, and the cross-media effects of 4.4.2) or deSOx would be
+  needed in the EU; European plants report annual average feedstock sulfur of 0.3 to 0.7 %
+  (BREF Table 4.15). The LCI states the emission as modelled.
 - O-4 fcc-1's slurry is not clarified (catalyst fines); a clarifier or a decant-oil grade of the
   registry would make the link exact.
-- O-5 Potassium acetate has no background (a gap of 0.43 g/kg).
+- O-5 Potassium acetate has no background (a gap of about 0.11 g KAc per kg of black, 2.2 g of
+  5 wt% solution).
 - O-6 Kinetics, product grades (surface area), reactor size and refractory: not covered.
 - O-7 No P&IDs (concept stage).

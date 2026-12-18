@@ -15,7 +15,7 @@ capacity:
   turndown: {value: 60, unit: "%", provenance: assumed}          # ASSUMED, not checked
 feeds:
   - name: Carbon black feedstock oil (heavy aromatic oil; FCC slurry / heavy cycle oil type)
-    source_of_values: "Flow and 90 C from Tan et al. 2024, node CB1, FS-CCOIL; elemental analysis ASSUMED C 89.9, H 7.6, S 2.3, N 0.2 wt% (D-004), between the feedstocks of US 5,190,739 A and the sulfur of the fcc-1 heavy cycle oil (about 2.35 wt%); BREF LVIC-S 2007 Table 4.14 gives 1 to 6 % S for decant oils"
+    source_of_values: "Flow and 90 C from Tan et al. 2024, node CB1, FS-CCOIL; elemental analysis ASSUMED C 89.9, H 7.6, S 2.3, N 0.2 wt% (D-004): the hydrogen of the US 5,190,739 A Examples 41-45 oil (H 7.6 wt%) with the sulfur of the fcc-1 heavy cycle oil (about 2.35 wt%), so its carbon is below both patent oils (92.1 and 90.6 wt%); BREF LVIC-S 2007 Table 4.14 gives 1 to 6 % S for decant oils"
     composition: "pseudo-component C524H528NS5 (an elemental formula, not a molecule; D-004)"
     conditions: {pressure: {value: 1500, unit: "kPa{a}", provenance: assumed}, temperature: {value: 363.15, unit: K, provenance: given}}
     flow: "18 300 kg/h (stream S1)"
@@ -25,14 +25,14 @@ feeds:
   - name: Process air
     source_of_values: "Flow calculated by scripts/balance.py from the oxygen balance at the BREF tail-gas H2/CO ratio (D-005); the dataset's FS-AIR-1 (400 kt/a) cannot close it"
   - name: Potassium acetate solution 5 wt% (structure additive)
-    source_of_values: "Dosing 26.9 g KAc per m3 of oil, inside the 0.74 to 43.8 g/m3 of US 5,190,739 A, ASSUMED (D-007); the dataset's FS-POTAC 7.9 kt/a is not used (D-007)"
+    source_of_values: "Dosing 26.9 g potassium (K+) per m3 of oil (US 5,190,739 A, Examples 20-25; its examples span 0.74 to 43.8 g K+/m3), given as potassium acetate, 67.6 g KAc per m3 (26.93 x 98.142/39.098), ASSUMED (D-007); the dataset's FS-POTAC 7.9 kt/a is not used (D-007)"
   - name: Quench and pelletising water
     source_of_values: "Calculated by scripts/balance.py (D-007, D-008); ASSUMED process water quality"
   - name: Combustion air of the dryer furnace and of the tail-gas boiler
     source_of_values: "15 % excess air in the dryer furnace, 3 vol% O2 in the wet boiler flue gas, both ASSUMED (D-009, D-010)"
 products:
   - name: Carbon black, wet-pelletised and dried
-    purity: "C 98.1, S 1.40, H2O 0.50 wt%, K acetate 43 ppm by the model (D-005 to D-007); the dataset's PS-CB gives 91.2 wt% carbon and 8.8 wt% KAc, which is not reproduced (D-007)"
+    purity: "C 98.1, S 1.40, H2O 0.50 wt%, K acetate about 108 ppm by the model (D-005 to D-007); the dataset's PS-CB gives 91.2 wt% carbon and 8.8 wt% KAc, which is not reproduced (D-007)"
     delivery: {pressure: {value: 101.325, unit: "kPa{a}"}, temperature: {value: 473.15, unit: K}, battery_limit: "product silos (outside the boundary)"}
   - name: Stack gas (dryer furnace flue, dryer vapour, boiler flue gas)
     use: "to atmosphere; SO2 51.7 kg/t, CO 2.4 kg/t, NOx and dust estimated in lca/lca.yaml (D-013)"
@@ -51,8 +51,8 @@ assumptions:
   - "ASSUMED operating time 8000 h/a to turn the dataset's annual flows into hourly ones (D-002)."
   - "ASSUMED oil elemental analysis C 89.9, H 7.6, S 2.3, N 0.2 wt% and lower heating value 38.9 MJ/kg (Channiwala-Parikh correlation) (D-004)."
   - "ASSUMED carbon yield 91.21 % of the product mass from the dataset's PS-CB carbon fraction applied to its product flow, giving 0.562 kg black carbon per kg oil (BREF: 40 to 65 % yield) (D-005)."
-  - "ASSUMED tail-gas composition: the BREF LVIC-S Table 4.8 midpoints for H2, CO, CO2, CH4 and C2H2 on a dry basis, the water from the balance (D-005)."
-  - "ASSUMED 35 % of the oil sulfur stays in the black, the rest leaves as H2S (D-006)."
+  - "ASSUMED tail-gas composition: the ratios of H2, CO2, CH4 and C2H2 to CO at the midpoints of the BREF LVIC-S Table 4.8 typical ranges (wet basis), residual O2 0.1 vol% (ASSUMED; BREF 0 to 1.85 %); CO, water, nitrogen and the process air from the element and oxygen balances (D-005). H2O (51.0 vol%) and N2 (31.1 vol%) fall just outside the Table 4.8 ranges because of the water-only secondary quench (D-005, O-2)."
+  - "35 % of the oil sulfur stays in the black, the low end of the 35 to 50 % of BREF LVIC-S 4.4.2 (its high-emission case), chosen as conservative for SO2; the rest leaves as H2S (D-006)."
   - "ASSUMED air preheat 923 K, oil preheat 473 K, primary quench to 1073 K, filter at 523 K (BREF ranges) (D-007, D-008)."
   - "ASSUMED pellets of 50 wt% water, product 0.5 wt% moisture, dryer losses 10 % of the net heat (D-008, D-009)."
   - "ASSUMED combustion efficiencies of the tail gas: CO, CH4, C2H2 99.8 %, H2 100 %, H2S 99.6 % (BREF LVIC-S 4.3.2.3 flare efficiencies applied to the combustors) (D-009, D-010)."

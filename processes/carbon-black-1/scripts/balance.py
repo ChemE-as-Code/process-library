@@ -19,7 +19,7 @@ What core cannot do for this plant, and this script does:
 Run: cheme run scripts/balance.py (prints the tables; writes the balance-output JSON of the
 library's ADR 0027 when BALANCE_OUTPUT names a file).
 
-Left out (ASSUMED zero, D-012): the enthalpy of the potassium acetate (0.45 kg/h) and of the
+Left out (ASSUMED zero, D-012): the enthalpy of the potassium acetate (1.13 kg/h) and of the
 sulphur kept in the black; reactor wall heat losses (the reactor is taken as adiabatic); the
 water-gas shift in the quench (the composition is frozen at the primary quench); HCN, NH3, COS,
 CS2 and the C2+ hydrocarbons of the tail gas (BREF Table 4.8 lists them in ppm): their carbon,
@@ -54,12 +54,15 @@ NG_KG = 16.8e6 / HOURS          # node CB1, FS-NG-1 16.8 kt/a
 # close at 1 (D-004)
 NG_W = {"CH4": 0.8002, "C2H6": 0.0883, "C3H8": 0.0418, "NC4": 0.0203, "CO2": 0.0411, "N2": 0.0083}
 BLACK_C_KG = 0.9121 * 90.168e6 / HOURS  # node CB1, PS-CB: carbon black (CABB) 0.9121 of 90.168 kt/a
-S_KEPT = 0.35                   # share of the feed sulphur kept in the black, derived from BREF Table 4.9 (D-006)
+S_KEPT = 0.35                   # share of the feed sulphur kept in the black: low end of the 35-50 % of BREF LVIC-S 4.4.2 (its high-emission case), D-006
 # BREF LVIC-S Table 4.8, midpoints of the typical tail-gas ranges, vol% wet
 TG_MID = {"H2": (6.6 + 14) / 2, "CO": (6.1 + 11.7) / 2, "CO2": (1.5 + 3.9) / 2,
           "CH4": (0.07 + 0.78) / 2, "C2H2": (0.03 + 0.7) / 2}
 Y_O2_RESID = 0.001              # residual O2 in the reactor gas, ASSUMED (BREF Table 4.8: 0 to 1.85 vol%)
-KAC_G_PER_M3 = 26.93            # potassium acetate per m3 of oil, US 5,190,739 A Examples 20-25
+K_G_PER_M3 = 26.93              # g of potassium (K+) per m3 of oil, US 5,190,739 A Examples 20-25 (table row "gK+/m3 oil")
+M_K = 39.098                    # g/mol, potassium
+# dosed as potassium acetate: 26.93 g K+/m3 x 98.142/39.098 = 67.6 g KAc per m3 of oil
+KAC_G_PER_M3 = K_G_PER_M3 * MW["KAC"] / M_K
 OIL_RHO = 1095.0                # kg/m3 at 288.6 K, US 5,190,739 A Table 2 (Examples 41-45 oil)
 KAC_SOLN_W = 0.05               # potassium acetate solution, 5 wt%, ASSUMED
 OIL_LHV = 38.90e3               # kJ/kg, Channiwala-Parikh correlation on the oil's analysis (D-004)
