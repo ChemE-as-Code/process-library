@@ -15,8 +15,10 @@ centrifuged, washed and dried, and the mother liquor returns through a vacuum co
 material balance is solved by `cheme process propagate` with four design specifications and one
 tear stream; the duties core cannot model are in `scripts/balance.py`. The decisions, sources and
 assumptions are in `DESIGN.md`; the balance in `process/flowsheet.yaml` (BFD and PFD generated
-from it); the preliminary LCI in `lca/`. The unabated N2O, an analogue factor of 99 kg per t of
-anhydrous acid (DESIGN.md D-005), dominates the footprint.
+from it); the preliminary LCI in `lca/`. The unabated N2O, 6.7 kg per t of anhydrous acid, is
+bounded by the patent's nitric acid balance (all the nitric acid recovered; DESIGN.md D-005) and
+gives 1.37 kg CO2-eq per kg of dihydrate gate to gate; at the analogue of the Japanese
+inventory's glyoxylic acid factor (81 to 99 kg/t) it would be 15.9 to 19.3.
 
 **Hazards.** Hot nitric / sulfuric acid liquor under oxygen at about 5 bar(a) with an organic
 feed: an oxidiser-fuel and runaway hazard, so glycol is dosed into an excess of acid. NOx and

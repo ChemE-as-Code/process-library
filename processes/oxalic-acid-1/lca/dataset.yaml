@@ -53,7 +53,7 @@ valid_until: 2031
 system_model: cutoff
 technology_level: current
 production_volume:
-  amount: 10000080.0
+  amount: 10000000.0
   unit: kg/a
   source: product:PROD per hour x operation.hours_per_year (8000 h/a)
 classification:
@@ -67,7 +67,7 @@ exchanges:
 - key: feed:EGF
   title: Ethylene glycol (ethylene-glycol-1, 99.8 mol% MEG)
   type: input
-  amount: 677.371
+  amount: 677.58
   unit: kg
   link:
     source: flowsheet stream S01, 0.542 kg/kg (D-002, D-004)
@@ -91,15 +91,17 @@ exchanges:
 - key: feed:HNF
   title: Weak nitric acid 60 wt% (nitric-acid-1), make-up
   type: input
-  amount: 471.585
+  amount: 81.7177
   unit: kg
   link:
-    source: flowsheet stream S02, 0.377 kg/kg of 60 wt% acid (D-002, D-005)
+    source: 'flowsheet stream S02, 0.065 kg/kg of 60 wt% acid: the nitrogen lost with the purge, the N2O,
+      the condensate and the vents (D-002, D-005)'
     missing: 'linked to processes/nitric-acid-1 (lca/mappings.yaml): weak nitric acid 60 wt% by mass of
       solution; connect otherwise to: nitric acid, 60 wt%, at the plant gate'
   streams:
   - S02
-  source: flowsheet stream S02, 0.377 kg/kg of 60 wt% acid (D-002, D-005)
+  source: 'flowsheet stream S02, 0.065 kg/kg of 60 wt% acid: the nitrogen lost with the purge, the N2O,
+    the condensate and the vents (D-002, D-005)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -115,15 +117,15 @@ exchanges:
 - key: feed:SAF
   title: Sulfuric acid 98.5 wt% (sulfuric-acid-1), make-up
   type: input
-  amount: 38.3769
+  amount: 41.8849
   unit: kg
   link:
-    source: flowsheet stream S03, 0.031 kg/kg (D-002, D-008)
+    source: flowsheet stream S03, 0.034 kg/kg (D-002, D-008)
     missing: 'linked to processes/sulfuric-acid-1 (lca/mappings.yaml): sulfuric acid 98.5 wt% by mass
       of solution; connect otherwise to: sulfuric acid, 98 wt%, at the plant gate'
   streams:
   - S03
-  source: flowsheet stream S03, 0.031 kg/kg (D-002, D-008)
+  source: flowsheet stream S03, 0.034 kg/kg (D-002, D-008)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -139,15 +141,15 @@ exchanges:
 - key: feed:OXF
   title: Gaseous oxygen 99.7 mol% (asu-1), let down from 31 bar(a)
   type: input
-  amount: 651.377
+  amount: 784.87
   unit: kg
   link:
-    source: flowsheet stream S04, 0.521 kg/kg (D-002, D-005)
+    source: flowsheet stream S04, 0.628 kg/kg (D-002, D-005)
     missing: 'linked to processes/asu-1 (lca/mappings.yaml): gaseous oxygen at 31 bar(a), per kg; connect
       otherwise to: oxygen, gaseous, from cryogenic air separation'
   streams:
   - S04
-  source: flowsheet stream S04, 0.521 kg/kg (D-002, D-005)
+  source: flowsheet stream S04, 0.628 kg/kg (D-002, D-005)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -163,7 +165,7 @@ exchanges:
 - key: feed:DMW
   title: Demineralised water to the cake wash
   type: input
-  amount: 372.554
+  amount: 372.669
   unit: kg
   link:
     source: flowsheet stream S15, the cake wash water (D-006)
@@ -185,7 +187,7 @@ exchanges:
 - key: feed:LPS
   title: LP steam 450 kPa(a)
   type: input
-  amount: 998.0
+  amount: 765.9
   unit: kWh
   link:
     source: flowsheet energy streams Q5 (mother liquor concentrator) and Q7 (dryer), D-009
@@ -208,7 +210,7 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 91.3
+  amount: 93.2
   unit: kWh
   link:
     source: flowsheet energy streams P1 (reactor agitator and liquor pumps), P2 (centrifuge), P3 (vacuum
@@ -232,7 +234,7 @@ exchanges:
 - key: product:PROD
   title: Oxalic acid dihydrate, dried crystals, to storage
   type: product
-  amount: 1250.01
+  amount: 1250.0
   unit: kg
   provenance: calculated
   streams:
@@ -245,15 +247,15 @@ exchanges:
     phase: liquid
     pressure: 1.01325
     temperature: 40.0
-    purity: 0.667251
+    purity: 0.667227
     basis: mole
     component: H2O
   composition:
     fractions:
       EG: 0.0
-      OXA: 0.713418965
-      H2SO4: 0.000241968
-      H2O: 0.286339066
+      OXA: 0.713419746
+      H2SO4: 0.000264084
+      H2O: 0.28631617
     formulas:
       EG: C2H6O2
       OXA: C2H2O4
@@ -263,7 +265,7 @@ exchanges:
 - key: product:TAIL
   title: Absorber tail gas to the stack (N2O, CO2, O2, Ar, trace NO)
   type: output
-  amount: 242.468
+  amount: 174.232
   unit: kg
   provenance: calculated
   streams:
@@ -275,11 +277,11 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      'NO': 0.006036212
-      N2O: 0.364163201
-      CO2: 0.352455421
-      O2: 0.267676337
-      AR: 0.009668828
+      'NO': 0.010121779
+      N2O: 0.034182064
+      CO2: 0.490643016
+      O2: 0.448840097
+      AR: 0.016213044
     formulas:
       'NO': 'NO'
       N2O: N2O
@@ -290,7 +292,7 @@ exchanges:
 - key: product:PURGE
   title: Mother liquor purge (spent sulfuric / nitric acid with oxalic acid) to neutralisation
   type: output
-  amount: 100.015
+  amount: 109.156
   unit: kg
   provenance: calculated
   link:
@@ -312,10 +314,10 @@ exchanges:
   composition:
     fractions:
       EG: 0.0
-      OXA: 0.030003445
-      HNO3: 0.24002977
-      H2SO4: 0.374998453
-      H2O: 0.354968332
+      OXA: 0.030000015
+      HNO3: 0.240000096
+      H2SO4: 0.375001178
+      H2O: 0.354998711
     formulas:
       EG: C2H6O2
       OXA: C2H2O4
@@ -326,7 +328,7 @@ exchanges:
 - key: product:WW
   title: Concentrator condensate (weak nitric acid) to effluent treatment
   type: output
-  amount: 567.842
+  amount: 374.094
   unit: kg
   provenance: calculated
   link:
@@ -346,8 +348,8 @@ exchanges:
     route: neutralisation and biological treatment of the concentrator condensate (0.5 wt% nitric acid)
   composition:
     fractions:
-      HNO3: 0.005022506
-      H2O: 0.994977494
+      HNO3: 0.004998578
+      H2O: 0.995001422
     formulas:
       HNO3: HNO3
       H2O: H2O
@@ -355,7 +357,7 @@ exchanges:
 - key: product:DRV
   title: Dryer vent (water vapour, traces of nitric acid)
   type: output
-  amount: 50.9428
+  amount: 51.2396
   unit: kg
   provenance: calculated
   streams:
@@ -367,8 +369,8 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      HNO3: 0.003800378
-      H2O: 0.996199622
+      HNO3: 0.004123176
+      H2O: 0.995876824
     formulas:
       HNO3: HNO3
       H2O: H2O
@@ -376,7 +378,7 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 3857.148
+  amount: 3703.197
   unit: kWh
   link:
     source: flowsheet energy streams Q1 and Q2 (reactor), Q3 (absorber), Q4 (crystalliser) and Q6 (concentrator
@@ -403,7 +405,7 @@ exchanges:
 - key: emission:AR
   title: AR to the environment
   type: emission
-  amount: 2.344381479
+  amount: 2.82483112
   unit: kg
   provenance: calculated
   free: true
@@ -425,7 +427,7 @@ exchanges:
 - key: emission:CO2
   title: CO2 to the environment
   type: emission
-  amount: 85.459161
+  amount: 85.48571396
   unit: kg
   provenance: calculated
   link:
@@ -484,7 +486,7 @@ exchanges:
 - key: emission:H2O
   title: H2O to the environment
   type: emission
-  amount: 50.74919812
+  amount: 51.02833013
   unit: kg
   provenance: calculated
   free: true
@@ -531,7 +533,7 @@ exchanges:
 - key: emission:HNO3
   title: HNO3 to the environment
   type: emission
-  amount: 0.1936018792
+  amount: 0.2112698655
   unit: kg
   provenance: calculated
   link:
@@ -558,14 +560,17 @@ exchanges:
 - key: emission:N2O
   title: N2O to the environment
   type: emission
-  amount: 88.29792309
+  amount: 5.955609372
   unit: kg
   provenance: calculated
   link:
     elementary:
       subcompartment: non-urban-high-stack
-    source: N2O of the oxidation, 99 kg per t of anhydrous oxalic acid in the product (the Japanese inventory's
-      factor for nitric acid oxidation of glyoxylic acid, an analogue, D-005); no abatement
+    source: 'N2O of the oxidation, 6.7 kg per t of anhydrous oxalic acid in the product, set by the ASSUMED
+      OXN2O split: the upper end of what the nitric acid closure of US 3,678,107 A Example 4 allows (all
+      the nitric acid charged recovered as nitric acid, no unrecoverable nitrogen gas; D-005); no abatement.
+      Sensitivity (D-005): the Japanese inventory''s 99 kg N2O per t of glyoxylic acid (glyoxal oxidised
+      by nitric acid) moved to oxalic acid gives 81 (per mol) to 99 (per kg) kg/t'
   cas: 10024-97-2
   flow:
   - list: ef-3.1
@@ -579,8 +584,11 @@ exchanges:
   streams:
   - S12
   - S23
-  source: N2O of the oxidation, 99 kg per t of anhydrous oxalic acid in the product (the Japanese inventory's
-    factor for nitric acid oxidation of glyoxylic acid, an analogue, D-005); no abatement
+  source: 'N2O of the oxidation, 6.7 kg per t of anhydrous oxalic acid in the product, set by the ASSUMED
+    OXN2O split: the upper end of what the nitric acid closure of US 3,678,107 A Example 4 allows (all
+    the nitric acid charged recovered as nitric acid, no unrecoverable nitrogen gas; D-005); no abatement.
+    Sensitivity (D-005): the Japanese inventory''s 99 kg N2O per t of glyoxylic acid (glyoxal oxidised
+    by nitric acid) moved to oxalic acid gives 81 (per mol) to 99 (per kg) kg/t'
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -594,7 +602,7 @@ exchanges:
 - key: emission:NO
   title: NO to the environment
   type: emission
-  amount: 1.463588282
+  amount: 1.763537743
   unit: kg
   provenance: calculated
   link:
@@ -621,7 +629,7 @@ exchanges:
 - key: emission:O2
   title: O2 to the environment
   type: emission
-  amount: 64.90294615
+  amount: 78.2023078
   unit: kg
   provenance: calculated
   free: true
@@ -675,7 +683,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:b40ec7b9a8afa4370f5400bcc697126d53f9e06aa93d5906c2f94c8fca62a2f0
-    lca/lca.yaml: sha256:6832ee2099709d41150328f84baed7efcda62a709c5065f1ed5646e5db832023
-    process.yaml: sha256:e314b27f1107c7a22bd9b1c255a6b9f23c94843b0b4840d50335c2aee82cff06
-    process/flowsheet.yaml: sha256:827a523cee6c7964355865b40fbe201b81ba5a6b3b7cbeb7b4293650e606880c
+    lca/lca.yaml: sha256:86be4627b529c83b98f3c5ce2885e89f934f9bd332f779a8f288272513d5d877
+    process.yaml: sha256:0997e7835cfd431d1445ce797b579a6fef3e9723b81f988cabf51f54a52771b3
+    process/flowsheet.yaml: sha256:f2753b40af8c989bb2d57146d90def344428dd644a64ff0edfa9a67d90cf77b7
     process/materials.yaml: sha256:3633885b31150a2b987fd87d6120459bd64d4b350aa0d271a267dc3604ff2291

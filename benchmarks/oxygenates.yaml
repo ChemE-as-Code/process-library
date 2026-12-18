@@ -114,8 +114,10 @@
 # Example 2 (one vessel and two in series), a sister patent of the same applicant to US 3,678,107 A,
 # whose Example 4 yield the dataset takes; partly dependent (same applicant and chemistry), and the
 # span of two stated values, not a range of plants. The N2O, nitric acid and steam KPIs record
-# no_open_reference: the dataset's N2O is itself an analogue factor (Japan's inventory, glyoxylic
-# acid), so binding it to that factor would check nothing.
+# no_open_reference: the patents state qualitatively that no nitric acid is consumed and that
+# unrecoverable nitrogen gases scarcely form, which is the basis of the dataset's N2O bound and
+# make-up, not a number to bind; the N2O factors of Japan's inventory and 40 CFR 98 Subpart YY are
+# for glyoxylic acid and glyoxal, another chemistry (a sensitivity case of the dataset).
 #
 schema: cheme-as-code/benchmarks/v1
 family: oxygenates
@@ -1050,11 +1052,11 @@ kpis:
   oxa-n2o-emission:
     title: N2O emitted per t of oxalic acid dihydrate (glycol oxidation, no abatement)
     unit: kg/t
-    no_open_reference: "No open source with a measured N2O emission of a glycol-to-oxalic-acid plant found (searched 2026-12-17: US 3,678,107 A and US 3,691,232 A give no N2O analysis; Japan's national GHG inventory methodology, category 2.B.4.c, gives 99 kg N2O per t for glyoxylic acid production, which is the dataset's own basis as an analogue (oxalic-acid-1 DESIGN.md D-005) and another technology, so it is not bound here; the IPCC guidance page on glyoxal and glyoxylic acid could not be read)."
+    no_open_reference: "No open source with a measured N2O emission of a glycol-to-oxalic-acid plant found (searched 2026-12-17). US 3,678,107 A reports for its Example 4 no nitrogen gas and no nitrogen oxide that cannot be recovered as nitric acid and all the nitric acid charged found again as nitric acid, and states that no nitric acid is consumed; US 3,691,232 A states that unrecoverable nitrogen gases scarcely form (none in its Examples 1 and 2), while its comparative examples with too little nitric acid and no oxygen (under helium) lost 19 % of the nitric acid as an unrecoverable nitrogen oxide and 5 % as N2. These are qualitative statements, or statements under other conditions, without a detection limit, so no range is bound; the patents' nitric acid balance bounds the dataset's N2O (oxalic-acid-1 DESIGN.md D-005). Japan's national GHG inventory methodology (2.B.4.c) gives 99 kg N2O per t of glyoxylic acid made by nitric acid oxidation of glyoxal, and US EPA 40 CFR Part 98 Subpart YY Table 1 gives 100 kg/t for glyoxylic acid and 520 kg/t for glyoxal, oxalic acid not listed: another chemistry, used by the dataset as a sensitivity case only, not bound here."
   oxa-specific-nitric-acid:
     title: Nitric acid make-up (60 wt% solution) per kg of oxalic acid dihydrate
     unit: kg/kg
-    no_open_reference: "No open source with a plant's nitric acid make-up per kg of oxalic acid found (searched 2026-12-17: US 3,678,107 A and US 3,691,232 A state that the mother liquor is recycled with small make-ups but give no consumption; Japan's inventory methodology gives none). With full regeneration the stoichiometric floor is zero: the make-up replaces the nitrogen lost as N2O, in the purge, the condensate and the vents."
+    no_open_reference: "No open source with a plant's nitric acid make-up per kg of oxalic acid found (searched 2026-12-17). US 3,678,107 A states that no nitric acid is consumed and none is substantially lost in the reaction, and its Example 4 found all the nitric acid charged again as nitric acid, so the reaction's own consumption is about zero; the patents recycle the mother liquor with small make-ups but give no make-up figure, and Japan's inventory methodology gives none. A qualitative statement, not a number, so it is recorded here and not bound. The dataset's make-up replaces the nitrogen lost with the purge (about 53 %), as the N2O of its ASSUMED bound (35 %), with the condensate and in the vents: it follows from those assumptions, not from an independent figure."
   oxa-specific-steam:
     title: Steam heat per kg of oxalic acid dihydrate (mother liquor concentration and drying)
     unit: kWh/kg
@@ -1407,7 +1409,7 @@ datasets:
         expression: feed:H2F / (product:NBOL + product:IBOL)
   - process: oxalic-acid-1
     dataset: oxalic-acid-dihydrate-by-nitric-acid-oxygen-oxidation-of-ethylene-glycol-in-sulfuric-acid-10-kt-a
-    conditions: {technology: "ethylene glycol oxidised by nitric acid in a sulfuric / nitric acid liquor at 353 K and 4.9 bar(a) under oxygen, NO regenerated in the reactor and an absorber, cooling crystallisation of the dihydrate, cake wash, vacuum concentration of the mother liquor, no N2O abatement; 10 kt/a", basis: "concept balance, US 3,678,107 A Example 4's yield and Example 7's mother liquor, N2O by an analogue factor, ASSUMED splits, regeneration and water removal (oxalic-acid-1 DESIGN.md D-004 to D-009)", region: generic, year: 2026}
+    conditions: {technology: "ethylene glycol oxidised by nitric acid in a sulfuric / nitric acid liquor at 353 K and 4.9 bar(a) under oxygen, NO regenerated in the reactor and an absorber, cooling crystallisation of the dihydrate, cake wash, vacuum concentration of the mother liquor, no N2O abatement; 10 kt/a", basis: "concept balance, US 3,678,107 A Example 4's yield and Example 7's mother liquor, N2O bounded by Example 4's nitric acid closure (ASSUMED 6.7 kg per t of anhydrous acid), ASSUMED splits, regeneration and water removal (oxalic-acid-1 DESIGN.md D-004 to D-009)", region: generic, year: 2026}
     kpis:
       oxa-specific-glycol: {expression: feed:EGF / product:PROD, per: product:PROD, reference: us3691232-glycol-yield}
       oxa-n2o-emission: {expression: emission:N2O / product:PROD, per: product:PROD}

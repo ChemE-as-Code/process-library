@@ -10,24 +10,25 @@ keeps the reasons. Run of 2026-12-17.
 
 **Open sources only.** Everything here comes from patents read on Google Patents, a Japanese
 government inventory report, PubChem, the open `chemicals`/`thermo` packages and the library's
-own entries. No encyclopedia (Ullmann's, Kirk-Othmer), no licensed database and no value from a
-non-public source was used. Facts are restated in our own words; no table, figure or text is
+own entries, and one US federal regulation (public domain). No encyclopedia (Ullmann's,
+Kirk-Othmer), no licensed database and no value from a non-public source was used. Facts are restated in our own words; no table, figure or text is
 copied.
 
 ## Source register
 
 | id | source | locator | read | used for |
 |---|---|---|---|---|
-| SRC-1 | Yonemitsu, E. et al. (Mitsubishi Edogawa Kagaku), US 3,678,107 A (1972), process for the production of oxalic acid, https://patents.google.com/patent/US3678107A/en | claims; Examples 4, 5 and 7 (Google Patents prints no column numbers) | full text | glycol oxidised by nitric acid in sulfuric acid with oxygen; Example 4: liquor 36.5 / 23.4 / 40.1 wt% H2SO4 / HNO3 / H2O, 80 C, 4 kg/cm2 gauge, 91.1 % yield, about 6 % of the carbon to CO2; Example 5: 94.4 % at 10 kg/cm2 gauge; Example 7: recycled mother liquor 37.5 wt% H2SO4, 24.0 wt% HNO3, 3.0 wt% oxalic acid; water 20 to 50 wt% in the claims; crystallisation by cooling, separation by filtration or centrifuge, mother liquor recycled with small make-ups (D-001, D-004, D-006) |
-| SRC-2 | Mitsubishi Edogawa Kagaku, US 3,691,232 A (1972), process for producing oxalic acid, https://patents.google.com/patent/US3691232A/en | claims; Example 2 | full text | at least 3 mol nitric acid per mol glycol; 60 to 100 C; no metal catalyst needed; continuous Example 2: 3.1 h residence, 80 % yield in one vessel and 92 % with two vessels in series; NO absorbed in the filtration mother liquor (D-004, D-005) |
-| SRC-3 | Ministry of the Environment, Japan: National GHG Inventory methodology, category 2.B.4.c (glyoxylic acid production, N2O), https://www.env.go.jp/content/000429700.pdf | section on 2.B.4.c | read | a country-specific emission factor of 99 kg N2O per t of product, from measured off-gas concentrations (Tier 3), for the nitric acid oxidation of glyoxal / glyoxylic acid; used as an analogue for the N2O (D-005) |
+| SRC-1 | Yonemitsu, E. et al. (Mitsubishi Edogawa Kagaku), US 3,678,107 A (1972), process for the production of oxalic acid, https://patents.google.com/patent/US3678107A/en | claims; Examples 4, 5 and 7 (Google Patents prints no column numbers) | full text | glycol oxidised by nitric acid in sulfuric acid with oxygen; Example 4: liquor 36.5 / 23.4 / 40.1 wt% H2SO4 / HNO3 / H2O, 80 C, 4 kg/cm2 gauge, 91.1 % yield, about 6 % of the carbon to CO2; Example 5: 94.4 % at 10 kg/cm2 gauge; Example 7: recycled mother liquor 37.5 wt% H2SO4, 24.0 wt% HNO3, 3.0 wt% oxalic acid; water 20 to 50 wt% in the claims; crystallisation by cooling, separation by filtration or centrifuge, mother liquor recycled with small make-ups; the description states that no nitric acid is consumed and none is substantially lost; Example 4 (41.4 g glycol fed over 7 h into 89.5 g of liquor holding 0.332 mol HNO3) found no nitrogen gas and no nitrogen oxide that cannot be recovered as nitric acid, found all the nitric acid charged again as nitric acid, and consumed 31 l of oxygen; Example 7 makes the same statement (D-001, D-004, D-005, D-006) |
+| SRC-2 | Mitsubishi Edogawa Kagaku, US 3,691,232 A (1972), process for producing oxalic acid, https://patents.google.com/patent/US3691232A/en | claims; Example 2 | full text | at least 3 mol nitric acid per mol glycol; 60 to 100 C; no metal catalyst needed; continuous Example 2: 3.1 h residence, 80 % yield in one vessel and 92 % with two vessels in series; NO absorbed in the filtration mother liquor; unrecoverable nitrogen gases scarcely form in the claimed mode (none in Examples 1 and 2); the comparative examples with too little nitric acid and no oxygen (under helium) lost 19 % of the nitric acid as an unrecoverable nitrogen oxide and 5 % as N2 (D-004, D-005) |
+| SRC-3 | Ministry of the Environment, Japan: National GHG Inventory methodology, category 2.B.4.c (glyoxylic acid production, N2O), https://www.env.go.jp/content/000429700.pdf | section on 2.B.4.c | read | glyoxylic acid made by nitric acid oxidation of glyoxal, the N2O formed where glyoxylic acid over-oxidises to oxalic acid; a country-specific emission factor of 99 kg N2O per t of glyoxylic acid produced, from one producer's measured off-gas flow and N2O concentration (no Japanese production since 2012); a sensitivity case for the N2O, not the base (D-005) |
 | SRC-4 | the library's entries ethylene-glycol-1, nitric-acid-1, sulfuric-acid-1, asu-1 | their `process/flowsheet.yaml` product streams | used | feed compositions and conditions (D-002) |
 | SRC-5 | PubChem, oxalic acid (CID 971) and its dihydrate | compound pages | read | formula, dihydrate CAS 6153-56-6, melting point of the dihydrate about 101 C, hazards (D-006, D-011) |
 | SRC-6 | `chemicals` 1.5.2 and `thermo` 0.6.1 (Caleb Bell and contributors, MIT), Python API | formation enthalpies, heat capacities, heats of vaporization and of fusion | used | reactions.yaml, materials.yaml, scripts/balance.py (D-009) |
 | SRC-7 | ChemE-as-Code/process-library#1618 | issue text | read | product, consumers (oxalyl-chloride-1, tris-1) |
+| SRC-8 | US EPA, 40 CFR Part 98 Subpart YY (caprolactam, glyoxal and glyoxylic acid production), Table 1 (N2O generation factors), eCFR, https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-98/subpart-YY | Table 1 | read (version of 2025-06-01) | US federal regulation, public domain: N2O generation factors per t of product, 9.0 kg/t for caprolactam, 520 kg/t for glyoxal and 100 kg/t for glyoxylic acid; oxalic acid not listed; confirms SRC-3's basis (per t of glyoxylic acid) (D-005) |
 
-An IPCC guidance page on N2O from glyoxal / glyoxylic acid production was refused to the
-automated reader (HTTP 403) and is not cited; no value of it is used.
+The IPCC 2006 guidance page on glyoxal and glyoxylic acid was refused to the automated reader
+(HTTP 403); its text was not read, and SRC-8 is cited for the per-tonne factors instead.
 
 ## D-001 Route and boundary (2026-12-17)
 Decision: oxalic acid from ethylene glycol oxidised by nitric acid in a circulating sulfuric /
@@ -44,7 +45,11 @@ carrier rather than a consumable.
 Rejected: nitric acid oxidation of carbohydrates (sugar, starch): the feed is undefined, the open
 examples read give lower yields and the library has no glucose or starch producer; the CO /
 dialkyl oxalate route (carbonylation then hydrolysis): no library producer of dimethyl oxalate
-and no open process data read; sodium formate fusion: no open data read.
+and no open process data read; sodium formate fusion: no open process data read. The library's
+open background holds a Tier-0 stoichiometric estimate of the sodium formate route
+(lci/open/chemicals-feeds-b.yaml, `oxalic-acid-sodium-formate-route`, about 2.1 kg CO2-eq per kg
+of anhydrous acid in the open build), a screening value, not a design; it was the consumers'
+fallback before this entry (D-014).
 Assumes: the patents' laboratory and pilot results scale to a continuous plant (I-03).
 
 ## D-002 Feeds and their producers (2026-12-17)
@@ -73,7 +78,7 @@ of the loss is not accounted for there and is counted as CO2, ASSUMED). Reaction
 - OXN: 3 C2H6O2 + 8 HNO3 -> 3 C2H2O4 + 8 NO + 10 H2O
 - OXN2O: C2H6O2 + 2 HNO3 -> C2H2O4 + N2O + 3 H2O (the share that forms N2O, D-005)
 - BURN: 3 C2H6O2 + 10 HNO3 -> 6 CO2 + 10 NO + 14 H2O
-The split 0.7271 / 0.1839 between OXN and OXN2O follows from the N2O target of D-005; their sum is
+The split 0.8986 / 0.0124 between OXN and OXN2O follows from the N2O bound of D-005; their sum is
 the 91.1 % yield.
 Reason: the example gives the combination of conditions with a stated yield; the higher pressure
 of Example 5 (94.4 %) and the two-vessel 92 % of SRC-2 show the range.
@@ -81,24 +86,55 @@ Rejected: Example 5's 10 kg/cm2 gauge (no other data at that pressure).
 Assumes: the yield of one laboratory example holds at scale with recycled mother liquor (I-03);
 no glycolic or glyoxylic acid intermediates leave the reactor.
 
-## D-005 Nitrogen chemistry: NO regeneration and N2O (2026-12-17)
+## D-005 Nitrogen chemistry: NO regeneration and N2O (2026-12-17; revised after review)
 Decision: NO is re-oxidised and absorbed as nitric acid (REG / ABS: 4 NO + 3 O2 + 2 H2O ->
 4 HNO3): 95 % in the reactor liquor (R102) and 96 % of the remaining NO in the absorber C-201
 (R201) fed with the concentrated mother liquor. Both ASSUMED. Oxygen 10 % above consumption
-(design specification SP-OXY on the tail gas's oxygen, ASSUMED). N2O is not re-oxidised and
-leaves with the tail gas: 99 kg per t of anhydrous oxalic acid (88.3 kg/h), the measured
-country-specific factor of SRC-3 for the nitric acid oxidation of glyoxylic acid to oxalic acid
-in Japan, used here as an analogue (ASSUMED). The tail gas holds no nitrogen (pure-oxygen
-oxidant), so no N2 is formed in the model. No N2O abatement in the base case.
-Reason: the patents state that NO is absorbed in the liquor (SRC-2) but give neither an
-absorption efficiency nor any N2O figure; the only open, measured N2O factor found for a nitric
-acid oxidation to an organic acid of this kind is SRC-3. The N2O dominates the carbon footprint
-(D-010), so it is stated openly rather than left out.
-Rejected: zero N2O (not credible for a nitric acid oxidation); the adipic acid factor of the
-IPCC guidance (a different substrate, not read here); a catalytic or thermal N2O abatement (no
-open data for this plant; the obvious first improvement, I-02).
-Assumes: the N2O per t of product of a glyoxal / glyoxylic acid oxidation applies to glycol
-oxidation (I-02); NO2 is not modelled separately (NO stands for NOx).
+(design specification SP-OXY on the tail gas's oxygen, ASSUMED). N2O: 0.0124 mol per mol of
+glycol (reaction OXN2O), 6.7 kg per t of anhydrous oxalic acid (4.8 g per kg of dihydrate,
+5.96 kg/h), ASSUMED, bounded by SRC-1's nitric acid balance: Example 4, whose yield and conditions
+this design takes, found no nitrogen gas and no nitrogen oxide that cannot be recovered as nitric
+acid and found all the nitric acid charged (0.332 mol for 0.668 mol of glycol fed) again as
+nitric acid, and the description states that no nitric acid is consumed (SRC-2: such gases
+scarcely form, none in its Examples 1 and 2). Every mole of N2O destroys two moles of nitric acid,
+so the N2O is limited by how exactly that recovery was measured; the patent states no detection
+limit. Taking 0 to 5 % of the charge as the closure's uncertainty bounds the N2O at 0 to 6.7 kg/t;
+the base case takes the upper end. N2O is not re-oxidised and leaves with the tail gas. The tail
+gas holds no nitrogen (pure-oxygen oxidant), so no N2 is formed in the model. No N2O abatement.
+Check against SRC-1's oxygen: Example 4 consumed 31 l of oxygen for 0.668 mol of glycol, 1.90
+(at 25 C) to 2.07 (at 0 C) mol per mol; the model consumes 2.02 mol per mol (0.563 kg per kg of
+dihydrate). An N2O-forming share replaces oxygen by nitric acid as the oxidant: the earlier
+base case of 99 kg/t consumed only 1.68 mol per mol, below the measured range.
+Reason: the patents' own nitrogen and oxygen balances are the only open, process-specific
+evidence on the N2O of this route; the analogue factor contradicts them (at 99 kg/t, Example 4
+would have destroyed 74 % of its nitric acid charge).
+Sensitivity (gate-to-gate climate change per kg of dihydrate, N2O and CO2 only; CO2 0.068 kg):
+
+| N2O case | kg N2O per t anhydrous acid | kg CO2-eq per kg dihydrate |
+|---|---|---|
+| none | 0 | 0.07 |
+| base: 5 % slack of SRC-1's nitric acid closure (ASSUMED) | 6.7 | 1.37 |
+| SRC-3 moved to oxalic acid per mol of product (0.167 mol N2O per mol) | 81 | 15.9 |
+| SRC-3 moved per kg of product (the earlier base case) | 99 | 19.3 |
+| SRC-3 moved per oxidation electron (2 e per glyoxylic acid, 9.0 e per oxalic acid here) | about 330 to 370 | about 64 to 72 |
+| ceiling: every electron of the oxidation to N2O | about 550 | about 107 |
+
+SRC-3 is 99 kg N2O per t of glyoxylic acid produced by nitric acid oxidation of glyoxal, measured
+at one Japanese plant until 2011; SRC-8 gives 100 kg/t for glyoxylic acid and 520 kg/t for
+glyoxal. Moving it to a t of oxalic acid from glycol needs a basis, and none is common to the two
+chemistries: the three bases above give 81 to about 370 kg/t. All the cases above the base
+contradict SRC-1's nitric acid closure and are kept as a stated sensitivity only. Each kg of N2O
+also takes 2.86 kg of nitric acid (4.77 kg of 60 wt% acid) out of the loop, which the make-up
+replaces, and lowers the oxygen use (D-012); the cradle-to-gate results rise further by that
+nitric acid's own burden.
+Rejected: the SRC-3 analogue as the base case (it contradicts SRC-1's nitric acid and oxygen
+balances, and its transfer basis is arbitrary); zero N2O (a laboratory closure without a stated
+detection limit does not prove zero, so the 5 % slack is counted); the adipic acid factor of the
+IPCC guidance (another substrate and process, not read here); a catalytic
+or thermal N2O abatement (no open data for this plant; at the base case's 4.8 g per kg it would
+save at most 1.3 kg CO2-eq per kg, I-02).
+Assumes: SRC-1's laboratory nitric acid closure holds at scale with recycled mother liquor (I-02,
+I-03); NO2 is not modelled separately (NO stands for NOx).
 
 ## D-006 Crystallisation, wash, drying and product (2026-12-17)
 Decision: the reactor liquor is cooled to 313 K in K-301 (ASSUMED; SRC-1 gives no temperature)
@@ -148,7 +184,7 @@ open source): agitation 1 kW per m3 of liquor at 3.1 h residence and 1400 kg/m3,
 dryer fan and solids handling 15 kW, drives 0.95.
 Reason: no property package of core covers concentrated sulfuric / nitric acid liquors with a
 crystallising solid; a constant-heat-capacity balance is the honest level for a concept.
-Assumes: all of the steam (0.80 kWh/kg) and power (0.073 kWh/kg) rest on these assumptions; the
+Assumes: all of the steam (0.61 kWh/kg) and power (0.075 kWh/kg) rest on these assumptions; the
 heats of solution and dilution, of the order of the duties at stake, are open (I-04).
 
 ## D-010 Preliminary LCI (2026-12-17)
@@ -157,9 +193,14 @@ assess lca --write`). In the Atlas the glycol links ethylene-glycol-1 (product:M
 acid nitric-acid-1 (product:ACID, per kg of 60 wt% solution), the sulfuric acid sulfuric-acid-1,
 the oxygen asu-1 (product:GOXP); the steam is counted as heat, the wash water as deionised water,
 the purge and the condensate as wastewater by mass. One product, no allocation. The
-gate-to-gate screening footprint is about 19 kg CO2-eq per kg, 99.6 % of it from the N2O of
-D-005; the Atlas build with the open background gives about 21 kg CO2-eq per kg cradle to gate
-(IPCC AR6 GWP100, build of 2026-12-17). Exclusions are listed in lca.yaml (fugitive losses, tank
+gate-to-gate screening footprint is 1.37 kg CO2-eq per kg, 95 % of it from the N2O of D-005
+(1.30) and the rest the CO2 of the over-oxidation; D-005 gives it at the other N2O cases. The
+Atlas build with the open background gives about 2.71 kg CO2-eq per kg of dihydrate cradle to gate (3.81 per kg of the anhydrous acid it contains)
+(IPCC AR6 GWP100, build of 2026-12-17 after the review). The emission:N2O exchange keeps the default pedigree
+lognormal (basic 1.5) of a calculated flow, which understates its range: SRC-1's closure allows
+0 to the base value, and the analogue cases of D-005 lie far above it. A per-flow uniform range
+was not used because the Atlas export carries only lognormal uncertainties (scripts/build_lci.py
+--strict refuses it); the range is stated in D-005. Exclusions are listed in lca.yaml (fugitive losses, tank
 breathing, dust); the neutralisation of the purge is outside the boundary (D-008).
 Assumes: NO is reported as NO (characterised only where the profile covers it); the oxalic acid
 in the purge and condensate is not characterised.
@@ -175,34 +216,50 @@ ECHA at the next stage; no HAZOP at the concept stage.
 ## D-012 Balance and key figures (2026-12-17)
 Closed mass balance per block and step and the element balances of the reactions (`cheme process
 streams`, `cheme validate`). Per kg of dihydrate: glycol 0.542 kg (stoichiometric floor 0.492),
-60 wt% nitric acid 0.377 kg, sulfuric acid 0.031 kg, oxygen 0.521 kg, wash water 0.298 kg; N2O
-70.6 g, CO2 68.4 g; LP steam 0.80 kWh, power 0.073 kWh, cooling water 3.09 kWh. Mother liquor
-circulation about 10 t/h. `scripts/balance.py` is checked by CI (ADR 0027).
+60 wt% nitric acid 0.065 kg (0.039 kg HNO3), sulfuric acid 0.034 kg, oxygen 0.628 kg (0.563 kg
+consumed, 2.02 mol per mol of glycol), wash water 0.298 kg; N2O 4.8 g, CO2 68.4 g; LP steam
+0.61 kWh, power 0.075 kWh, cooling water 2.96 kWh. Mother liquor circulation about 11 t/h. The
+nitric acid make-up replaces the nitrogen that leaves the loop: about 53 % with the purge, 35 %
+as the N2O of D-005, the rest with the condensate, the NO in the tail gas and the dryer vent; so
+it follows from the N2O assumption and the purge, not from an independent figure (at the SRC-3
+analogue of 99 kg/t it would be 0.38 kg of 60 wt% acid per kg, with 0.52 kg of oxygen).
+`scripts/balance.py` is checked by CI (ADR 0027).
 
 ## D-013 Family and benchmarks (2026-12-17)
 Family oxygenates. Four KPIs in benchmarks/oxygenates.yaml: the specific glycol consumption has
 an open reference (SRC-2's continuous Example 2: 80 % and 92 % yield give 0.615 and 0.535 kg
 glycol per kg dihydrate; this entry's 0.542 kg lies inside); the specific N2O, nitric acid and
-steam are `no_open_reference` (SRC-3's factor is this dataset's own basis and another
-technology, not an independent check; the patents give no nitric acid or steam consumption).
+steam are `no_open_reference`: the patents state qualitatively that no nitric acid is consumed
+and that unrecoverable nitrogen gases scarcely form (SRC-1, SRC-2), which this dataset's N2O
+bound is built on, so they are no independent numeric check; SRC-3 and SRC-8 cover another
+chemistry; no open source gives a plant's nitric acid make-up or steam use.
 
 ## D-014 Consumer links (2026-12-17)
 oxalyl-chloride-1 (feed:OXAF) and tris-1 (consumable:oxalic-acid) count anhydrous oxalic acid;
 their mappings link this dataset with `content:` (ADR 0043) at the product's OXA mass fraction
-0.713419, so that 1 kg of their anhydrous acid draws 1.402 kg of dihydrate.
+0.713419, so that 1 kg of their anhydrous acid draws 1.402 kg of dihydrate. oxalyl-chloride-1
+needs the anhydrous acid (its route runs dry in POCl3); the energy to dehydrate the dihydrate is
+not counted in either entry (an open gap, recorded in oxalyl-chloride-1's lca.yaml). Effect on the
+consumers in the open Atlas build: before this entry they fell back on the open Tier-0 sodium
+formate estimate (about 2.1 kg CO2-eq per kg of anhydrous acid, D-001); this dataset gives about
+3.81 kg CO2-eq per kg of anhydrous acid cradle to gate, so oxalyl-chloride-1's product moves
+from 6.01 to about 6.91 kg CO2-eq per kg (0.53 kg of anhydrous acid per kg); tris-1's stays at
+8.57 (2.7 g of acid per kg, a change of 0.005) (open build of 2026-12-17; with the earlier 99 kg/t
+base the oxalyl chloride was 20.4).
 
 ## Calculated and ASSUMED (summary)
 Stream values of the design case: 44 calculated by propagate (flows, compositions of every
 internal stream, Q1 to Q3), 4 given (reactor temperature and pressure, SRC-1), the rest assumed
 (feed and outlet conditions, the 11 values of scripts/balance.py on assumed parameters). Of the
-energy streams (about 4.9 MW in all), Q1 to Q3 (2.74 MW of cooling) are calculated from
-formation enthalpies on assumed conversions; the remaining 2.2 MW, including all steam and power,
-rest on the assumed parameters of D-009.
+energy streams (about 4.6 MW in all), Q1 to Q3 (2.82 MW of cooling) are calculated from
+formation enthalpies on assumed conversions; the remaining 1.74 MW, including all steam and
+power, rest on the assumed parameters of D-009. No open figure for the steam or power of an
+oxalic acid plant was found (benchmark oxa-specific-steam, no_open_reference).
 - 10 kt/a, 8000 h/a (D-003).
 - 4 mol HNO3 per mol glycol; 8.9 % of the glycol to CO2 (2.9 points of it unaccounted in the
   source) (D-004).
-- NO re-oxidation 95 % in the reactor and 96 % in the absorber; 10 % oxygen excess; N2O 99 kg/t
-  as an analogue (D-005).
+- NO re-oxidation 95 % in the reactor and 96 % in the absorber; 10 % oxygen excess; N2O 6.7 kg/t,
+  the upper end of what SRC-1's nitric acid closure allows (D-005).
 - Crystallisation at 313 K; 0.8 % adhering liquor; wash 0.55 kg/kg glycol with 99 % acid removal
   and 3 % oxalic acid dissolved; dryer at 323 K to 0.1 % free water (D-006).
 - Concentrator at 15 kPa(a), reflux 1.0, 0.5 wt% HNO3 in the condensate (D-007).
@@ -213,9 +270,10 @@ rest on the assumed parameters of D-009.
 ## Open items
 - I-01: the water removal (D-007): the nitric acid's volatility over the sulfuric acid liquor is
   not modelled; a VLE model of H2SO4-HNO3-H2O would fix the condensate's acid and the reflux.
-- I-02: the N2O (D-005): an analogue factor; measure it or find a glycol-specific open value, and
-  study N2O abatement (catalytic decomposition), which would cut the footprint by most of its 19
-  kg CO2-eq/kg.
+- I-02: the N2O (D-005): bounded by a laboratory nitric acid closure without a stated detection
+  limit; measure it at scale. If a plant's N2O came near the SRC-3 analogue cases (81 to 99 kg/t,
+  15.9 to 19.3 kg CO2-eq per kg gate to gate), N2O abatement (catalytic decomposition) would be
+  the first improvement.
 - I-03: the yield comes from one laboratory example; the two-vessel continuous result (92 %) and
   the higher pressure (94.4 %) are not modelled as cases.
 - I-04: heats of solution, dilution and crystallisation of the acids and the dihydrate.

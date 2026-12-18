@@ -298,10 +298,11 @@ design, proxies for several geographies.
   material except the pipeline hydrogen (0.19 kg per kg of tris); the methanol make-up (methanol-1); the syngas of
   methanol-1, which the first chain counted as methane upstream only, by an estimate with the reformer's CO2
   (syngas-smr-kg, 0.46 kg CO2-eq per kg of syngas: the same as the earlier 0.47 within the estimate's accuracy, so the
-  formalin was not materially understated). Still gaps (never 0): KOH, triethylamine, oxalic acid, activated carbon,
+  formalin was not materially understated). Still gaps (never 0): KOH, triethylamine, activated carbon,
   Raney nickel and the spent-catalyst treatment, the incinerator's own inputs (support fuel, power); the methanol lost
   to air is an NMVOC outside the IPCC list (its carbon would add about 0.34 kg CO2 per kg of tris if counted as
-  oxidised in the air, not done).
+  oxidised in the air, not done). The oxalic acid is no longer a gap: since #1618 the Atlas LCI links it to
+  oxalic-acid-1's dihydrate at its oxalic acid content (lca/mappings.yaml, ADR 0043).
 - *The nitromethane basis.* The committed study leaves the nitromethane missing; the screening chain's base case still
   uses a Tier 0 stoichiometric placeholder (2.09 kg CO2-eq per kg). Nitromethane-1's reported 3.21 kg CO2-eq per kg (mass allocation)
   is *foreground only* (its nitric acid 1.56 kg, propane 0.79 kg and steam 2.46 kWh per kg are gaps there), so a tris
