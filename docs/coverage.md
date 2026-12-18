@@ -305,6 +305,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 192 | `ferric-chloride` | Iron(III) chloride, 40 wt% solution (steel scrap, hydrochloric acid and chlorine) | inorganic-chemicals | n/a, to be sourced | low | - | wastewater-treatment, vcm | 2 | ferric-chloride-1 (T2) |
 | 192 | `fumaric-acid` | Fumaric acid (hydrolysis of maleic anhydride and catalytic isomerisation) | oxygenates | <1 (roa-engel-2008-fumaric) | n/a | - | - | 2 | fumaric-acid-1 (T2) |
 | 192 | `oleum` | Oleum and liquid sulfur trioxide | sulfuric-acid | n/a, to be sourced | low | SO3 and acid mist | caprolactam, hydrogen-fluoride | 2 | oleum-1 (T2) |
+| 192 | `n-methyl-2-pyrrolidone` | N-Methyl-2-pyrrolidone (NMP) from gamma-butyrolactone and monomethylamine | nitrogen-organics | n/a, to be sourced | n/a | reproductive toxicity (REACH Annex XVII entry 71) | acetylene, butadiene | 2 | n-methyl-2-pyrrolidone-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
