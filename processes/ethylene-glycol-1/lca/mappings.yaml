@@ -3,13 +3,11 @@
 # (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
 # exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
 #
-# The process's preliminary gate-to-gate inventory links no background of its
-# own choosing (reported gaps, ADR 0022; lca/lca.yaml says for each exchange which background
-# activity it should connect to). The one override below only fixes the unit: the registry slug
-# `steam` of process.yaml is counted by mass, this exchange in kWh of heat (as soda-ash-1's
-# feed:HPS). The shared vocabulary lacks entries for ethylene, the glycols (MEG, DEG, TEG), the
-# heavy glycols residue, the hydrocarbon purge gas and ethylene as an air emission; DESIGN.md
-# D-011 lists them for the consolidated PR.
+# lca/lca.yaml says for each exchange which background activity it should connect to; the cheme
+# factors run reports them as gaps (ADR 0022). The first override fixes the unit: the registry
+# slug `steam` of process.yaml is counted by mass, this exchange in kWh of heat (as soda-ash-1's
+# feed:HPS). The entries after it, from the mapping step of 2026-11-01 on, link the ethylene,
+# the oxygen, the methane make-up, the wastes and the catalyst (DESIGN.md D-011 update, D-014).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:MPS": {use: steam-heat, source: "MP steam 2800 kPa(a) to the reboilers, counted as heat delivered (kWh, condensate returned), net of the steam raised in R-101; the slug steam is counted by mass"}
