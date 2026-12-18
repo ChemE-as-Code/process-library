@@ -106,6 +106,7 @@ NO_REGISTRY_IDENTITY = {
     "cocarboxylase-1/consumable:strong-acid-resin": SORBENT,
     "cocarboxylase-1/consumable:weak-base-resin": SORBENT,
     "cumene-1/product:HEAVY": FUEL_RESIDUE,
+    "dimethyl-ether-1/consumable:dehydration-catalyst": CATALYST,
     "ethanol-1/consumable:hydration-catalyst": CATALYST,
     "ethanol-1/consumable:molecular-sieve": SORBENT,
     "ethylbenzene-1/product:flux_oil": FUEL_RESIDUE,

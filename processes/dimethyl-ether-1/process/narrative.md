@@ -26,8 +26,8 @@ to dimethyl ether and water.
 **Normal operation.** The feed drum V-101 collects both methanol streams; P-101 pumps them to
 the reactor pressure. E-101 vaporises the feed with MP steam; E-102 superheats it to the bed
 inlet temperature against the reactor effluent. R-101 is an adiabatic fixed bed: the exothermic
-dehydration heats the gas as it converts, and the bed is sized for the assumed conversion, which
-stays below the equilibrium at the outlet temperature (D-004). The effluent leaves E-102 and is
+dehydration heats the gas as it converts. The bed is not sized at the concept stage; its
+conversion is assumed and stays below the equilibrium at the outlet temperature (D-004). The effluent leaves E-102 and is
 cooled and partly condensed in E-103 with cooling water.
 
 **Modes.** Start-up and catalyst conditioning are not designed. A cold bed would condense
@@ -53,6 +53,8 @@ water leaves at the bottom with methanol traces and is cooled in E-202 before tr
 
 **Modes.** Not designed at the concept stage.
 
-**Assumptions and open points.** Stage counts, reflux ratios and pressures are assumed (D-006).
-The purge of light ends from the DME column's condenser (the vent of a real plant) and the side
-draws that patents use to keep traces out of the product are not modelled (D-006, open items).
+**Assumptions and open points.** Stage counts, pressures and the C-202 reflux ratio (1.5) are
+assumed; the C-201 reflux ratio (2.0) is from US 4,560,807 A (D-006). The purge of light ends from
+the DME column's condenser (the vent of a real plant, D-004) and the methanol side stream of
+US 4,560,807 A's methanol column, whose overhead takes methyl formate out of the recycle, are not
+modelled (D-006, open items 4 and 9).

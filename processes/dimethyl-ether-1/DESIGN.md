@@ -21,22 +21,25 @@ in this work.
 
 | id | source | locator | access / terms | used for |
 |---|---|---|---|---|
-| SRC-1 | Tan, M.; Ibarra-Gonzalez, P.; Nikolic, I.; Ramirez Ramirez, A. (2024) Data from: Understanding the level of integration in existing chemical clusters, case study in the Port of Rotterdam. 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545; paper in Circular Economy and Sustainability, doi:10.1007/s43615-024-00410-5 | node M4 (Dimethyl ether): input link from M1 (90.086 kt/a, vapour at 1 bar and 64.3 C, mass fractions methanol 0.998072, water 0.001452, ethanol 0.000475); product PS-DME (64.546 kt/a, 10 bar, 40 C, DME 0.999911, methanol 8.93e-5 by mass); WS-PRG1 purge 0.128 kt/a; WS-WATER 25.412 kt/a at 40 C with 0.000453 methanol by mass; energy flows in TJ/a: MP steam 775.76, LP steam -20.09, LLP steam -11.43, electricity 24.78, cooling water 753.38, chilled water 130.23 | read (open data, CC BY 4.0, NOTICE.md); individual values only, Aspen Plus results of the authors, not plant data | D-002, D-003, D-006, D-010, benchmarks |
-| SRC-2 | DCMR Milieudienst Rijnmond (2022) draft decision on the environmental permit of the DME plant at Rotterdam-Europoort (Nouryon Performance Formulations B.V.), ter inzage legging til-2022-1030, bijlage 1033682, https://repository.officiele-overheidspublicaties.nl/Bijlagen/TerInzageLegging/2022/til-2022-1030/1/bijlage/1033682.pdf | description of the installation: permitted capacity 50 kt/a of DME from methanol, methanol by pipeline, wastewater treatment on site; no process furnaces, steam from the neighbouring refinery, only an emergency flare, about 20 kt/a of wastewater with methanol and DME traces; section on the BAT conclusions for energy efficiency (end of p. 9): average heat demand 3.2 MW as steam, energy use 1,400,000 kWh electricity, 9,000 Nm3 gas, 72,000 GJ heat, 93 % of it heat | read (public government document); facts only | D-002, D-007, D-010, benchmarks |
-| SRC-3 | Toyo Engineering (2012) TOYO DME Technology brochure, https://toyo-eng.com/wordpress/wp-content/uploads/2022/12/TOYO_DME.pdf | p. 2: adiabatic fixed bed, 1.0 to 2.0 MPa(g), inlet 220 to 250 C, outlet 300 to 350 C, methanol conversion to DME 75 to 80 % per pass; DME and methanol columns | read (licensor brochure, public); facts only | D-001, D-004, D-005 |
-| SRC-4 | US 4,560,807 A (Mitsubishi Chemical, 1985): Process for the production of dimethyl ether useful as a propellant, https://patents.google.com/patent/US4560807A/en | gamma-alumina catalyst, 2 to 50 kg/cm2(G), example at 11 kg/cm2(G); effluent partly condensed (10 to 90 wt%) ahead of the first column; DME column at 10 kg/cm2(G) with reflux ratio 2.0; methanol column at atmospheric pressure | read (Google Patents); facts only | D-001, D-005, D-006 |
-| SRC-5 | EP 0 270 852 B1 (RWE-DEA, 1992): Process for the preparation of pure dimethyl ether, https://patents.google.com/patent/EP0270852B1/en | gamma-alumina with 0.0001 to 0.5 wt% SiO2; 140 to 500 C and 1 to 50 bar, examples at 270 to 290 C and 10 bar; DME column at 5 to 10 bar; below 10 ppm methanol for an odourless aerosol-grade product; light ends and methyl formate as traces | read (Google Patents); facts only | D-004, D-005, D-006 |
+| SRC-1 | Tan, M.; Ibarra-Gonzalez, P.; Nikolic, I.; Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, CC BY 4.0. The dataset of the paper Tan, M. et al. Understanding the level of integration in existing chemical clusters: case study in the Port of Rotterdam. Circular Economy and Sustainability 5(1):125-146 (online 2024), doi:10.1007/s43615-024-00410-5 | node M4 (Dimethyl ether): input link from M1 (90.086 kt/a, vapour at 1 bar and 64.3 C, mass fractions methanol 0.998072, water 0.001452, ethanol 0.000475); product PS-DME (64.546 kt/a, 10 bar, 40 C, DME 0.999911, methanol 8.93e-5 by mass); WS-PRG1 purge 0.128 kt/a; WS-WATER 25.412 kt/a at 40 C with 0.000453 methanol by mass; energy flows in TJ/a: MP steam 775.76, LP steam -20.09, LLP steam -11.43, electricity 24.78, cooling water 753.38, chilled water 130.23 | read (open data, CC BY 4.0, NOTICE.md); individual values only, Aspen Plus results of the authors, not plant data | D-002, D-003, D-006, D-010, benchmarks |
+| SRC-2 | DCMR Milieudienst Rijnmond (2022) draft decision on the environmental permit of the DME plant at Rotterdam-Europoort (Nouryon Performance Formulations B.V.), ter inzage legging til-2022-1030, bijlage 1033682, https://repository.officiele-overheidspublicaties.nl/Bijlagen/TerInzageLegging/2022/til-2022-1030/1/bijlage/1033682.pdf | Blad 10 (sheet 10 of 18): the 2012 revision permit expanded production to 50 kt/a, a methanol pipeline (2013) and wastewater treatment (2014) were permitted; Blad 14: the plant produces 50 kt/a of DME from methanol; Blad 15: no process furnaces, heating with steam from the neighbouring Exxon system, only an emergency flare, about 20 kt/a of wastewater with methanol and DME traces treated on site, and the section on the BAT conclusions for energy efficiency: average heat demand 3.2 MW as steam supplied by Exxon, energy use 1,400,000 kWh electricity, 9,000 Nm3 gas, 72,000 GJ heat, 93 % of it heat (no year given for these figures) | read (public government document); facts only | D-002, D-007, D-010, benchmarks |
+| SRC-3 | Toyo Engineering (2012) TOYO DME Technology brochure, https://toyo-eng.com/wordpress/wp-content/uploads/2022/12/TOYO_DME.pdf | p. 2: alumina-based catalyst, vaporised methanol feed, 1.0 to 2.0 MPa(g), inlet 220 to 250 C, outlet 300 to 350 C, methanol conversion to DME 75 to 80 % in the reactor; DME and methanol columns, methanol recycled; p. 2: four licensed dehydration plants in China, 10 to 210 kt/a, started 2003 to 2008 (the brochure does not say adiabatic or fixed bed: that is our reading of its inlet and outlet temperatures, D-001) | read (licensor brochure, public); facts only | D-001, D-004, D-005 |
+| SRC-4 | US 4,560,807 A (Mitsubishi Chemical, 1985): Process for the production of dimethyl ether useful as a propellant, https://patents.google.com/patent/US4560807A/en | gamma-alumina catalyst, 2 to 50 kg/cm2(G), example at 11 kg/cm2(G); effluent partly condensed (10 to 90 wt%) ahead of the first column; DME column at 10 kg/cm2(G) with reflux ratio 2.0, methane and ethane in its overhead; methanol column at atmospheric pressure with reflux ratio 2.0, methanol taken as a side stream and methyl formate overhead; ethyl methyl ether, methyl formate and formal named as impurities that build up | read (Google Patents); facts only | D-001, D-005, D-006 |
+| SRC-5 | EP 0 270 852 B1 (RWE-DEA, 1992): Process for the preparation of pure dimethyl ether, https://patents.google.com/patent/EP0270852B1/en | gamma-alumina with 0.0001 to 0.5 wt% SiO2; 140 to 500 C and 1 to 50 bar, examples at 270 to 290 C and 10 bar; DME column at 5 to 10 bar; reports its odourless product at below 10 ppm methanol (basis not stated; a reported property, not a limit); CO2, N2 and light hydrocarbons in the overhead gas; methyl formate, hydrocarbons and other traces in the crude DME | read (Google Patents); facts only | D-004, D-005, D-006 |
 | SRC-6 | Nouryon (2025) Dimethyl ether technical bulletin (personal care), https://www.nouryon.com/globalassets/inriver/resources/technical-bulletin-personalcare-dimethyl-ether-global-en.pdf | purity at least 99.99 wt%; vapour pressure 4.1 bar(g) at 20 C | read (producer's public bulletin); facts only | design basis, D-006 |
 | SRC-7 | Cabrera-Gallardo et al. (2026) A narrative review of dimethyl ether production technologies with a focus on landfill biogas potential as feedstock. Methane 5, 16, doi:10.3390/methane5020016 | route comparison: indirect route (through methanol) at 220 to 400 C and 1 to 30 bar; direct route from synthesis gas at 250 to 300 C and 2 to 20 bar with a bifunctional catalyst | read (open access, CC BY 4.0); facts only | D-001 |
-| SRC-8 | PubChem, dimethyl ether (CID 8254) and methanol (CID 887); the `chemicals` 1.5.2 package (ideal-gas heat capacities, formation enthalpies and Gibbs energies) | compound identity, CAS 115-10-6 and 67-56-1; ideal-gas data for the equilibrium script | open data / MIT-licensed package | D-004, D-008 |
+| SRC-8 | PubChem, dimethyl ether (CID 8254) and methanol (CID 887); the `chemicals` 1.5.2 package (ideal-gas heat capacities, formation enthalpies and Gibbs energies) | compound identity, CAS 115-10-6 and 67-56-1; GHS classification of DME (CID 8254: H220 extremely flammable gas, H280 gas under pressure); ideal-gas data for the equilibrium script | open data / MIT-licensed package | D-004, D-008, D-009 |
 | SRC-9 | processes/methanol-1 of this library | product grade AA methanol (99.95 wt% methanol, 0.05 wt% water) and its LCI dataset | library data, CC BY 4.0 | D-003, D-011 |
+| SRC-10 | Ohno et al. (2006) New direct synthesis technology for DME (dimethyl ether) and its application technology. JFE Technical Report No. 8, pp. 34-40, https://www.jfe-steel.co.jp/en/research/report/008/pdf/008-06.pdf | p. 34: a 100 t/d demonstration plant for direct synthesis from synthesis gas, built by Nov. 2003, run Dec. 2003 to Jan. 2004 and June to Aug. 2004, product purity 99.6 %; p. 35: slurry-bed reactor at 260 C and 5 MPa | read (company technical report, public); facts only | D-001 |
 
 ## D-001 Route and boundary (2026-12-17)
 
 Decision: methanol dehydration in the gas phase over gamma-alumina in one adiabatic fixed bed
-(2 CH3OH = CH3OCH3 + H2O), followed by a DME column under pressure that takes DME overhead and a
-methanol column near atmospheric pressure whose overhead methanol is recycled and whose bottoms
-water leaves to treatment. Boundary: from liquid methanol at the battery limit to liquid DME to
+(2 CH3OH = CH3OCH3 + H2O; the adiabatic fixed bed is our reading of SRC-3's inlet and outlet
+temperatures, a rise of about 80 K with no cooling named, not a statement of the brochure),
+followed by a DME column under pressure that takes DME overhead and a methanol column near
+atmospheric pressure whose overhead methanol is recycled and whose bottoms water leaves to
+treatment. Boundary: from liquid methanol at the battery limit to liquid DME to
 storage and process water to the site's treatment; storage, loading, flare and the wastewater
 treatment are outside.
 
@@ -45,10 +48,17 @@ patents (SRC-4, SRC-5), the Rotterdam permit (SRC-2: DME from methanol) and the 
 (SRC-1: node M4 fed by node M1) describe. It needs methanol only, which the library has
 (methanol-1).
 
+Demonstrated scale of the routes (issue #951 asks for it before the reference case is chosen):
+methanol dehydration is commercial, at 50 kt/a in Rotterdam (SRC-2, Blad 10 and 14) and in four
+licensed plants of 10 to 210 kt/a in China started 2003 to 2008 (SRC-3, p. 2); direct synthesis
+from synthesis gas reached a 100 t/d demonstration plant (slurry bed, 260 C, 5 MPa) run in 2003 and
+2004 (SRC-10, pp. 34-35). Bio-DME pilots and renewable-DME units named on the issue were not read
+for this entry.
+
 Rejected: direct synthesis from synthesis gas over a bifunctional catalyst (SRC-7: 250 to 300 C,
-2 to 20 bar) is the variant of a future entry: it replaces the methanol plant and this plant
-together and needs syngas, CO2 removal and a different separation (DME / CO2 / methanol), so it
-is a different process, not an option of this one. Liquid-phase dehydration with sulfuric acid
+2 to 20 bar; demonstrated at 100 t/d, SRC-10) is the variant of a future entry: it replaces the
+methanol plant and this plant together and needs syngas, CO2 removal and a different separation
+(DME / CO2 / methanol), so it is a different process, not an option of this one. Liquid-phase dehydration with sulfuric acid
 (historic) and catalytic distillation are not modelled.
 
 Assumptions: one product grade (aerosol grade, D-006); no fuel-grade variant.
@@ -57,7 +67,8 @@ Assumptions: one product grade (aerosol grade, D-006); no fuel-grade variant.
 
 Decision: 50 kt/a of DME in 8000 h/a, 6250 kg/h at the plant gate (ASSUMED capacity).
 
-Reason: the Rotterdam plant's permitted capacity is 50 kt/a (SRC-2). The Rotterdam model's node M4
+Reason: the Rotterdam plant's permitted capacity is 50 kt/a (SRC-2: Blad 10, the 2012 permit
+expanding production to 50 kt/a; Blad 14, it produces 50 kt/a). The Rotterdam model's node M4
 makes 64.546 kt/a (SRC-1), a modelled output, not a nameplate; the permit is the real plant's
 figure, so it sets the size. 8000 h is the library's usual concept-stage figure (ASSUMED).
 
@@ -91,7 +102,8 @@ at 623 K. With the simulated inlet (339.2 kmol/h methanol at 493 K), the bed's a
 616.0 K in DWSIM and 628.7 K on the ideal-gas data of SRC-8; the equilibrium conversion there is
 0.848 and 0.842, so 80 % approaches it to 94 to 95 %. Both outlet temperatures sit inside the
 300 to 350 C of SRC-3. The difference between them comes from the two enthalpy data sets; it is not
-resolved (core reports R-101's energy closure as not evaluated for NRTL).
+resolved (core reports R-101's energy closure as not evaluated for NRTL). It is worth about
+80 kW of the plant-level energy gap stated in D-008.
 
 Reason: no catalyst volume is sized at the concept stage, so a kinetic bed model would change no
 balance figure. Published rate laws for gamma-alumina exist, but none was read and checked for
@@ -99,8 +111,11 @@ this entry; a kinetic model is an open item.
 
 Rejected: an equilibrium reactor (it would give 84 to 85 %, above the licensor's figure).
 
-Assumptions: no methanol decomposition, hydrocarbons, CO, hydrogen or methyl formate (named as
-traces in SRC-5, no open selectivity), so there is no light-ends vent and no purge. The Rotterdam
+Assumptions: no side reactions. The patents name traces without an open selectivity: methane and
+ethane in the DME column overhead and methyl formate, ethyl methyl ether and formal as impurities
+(SRC-4); CO2 and light hydrocarbons in the overhead gas and methyl formate in the crude DME
+(SRC-5). CO and hydrogen from methanol decomposition are our own expectation (ASSUMED), not named
+in either patent. None is modelled, so there is no light-ends vent and no purge. The Rotterdam
 model has a small purge (0.128 kt/a, SRC-1).
 
 ## D-005 Reactor section and heat exchange (2026-12-17)
@@ -127,14 +142,19 @@ Decision:
 
 - C-201, DME column, 880 kPa(a) condenser and 900 kPa(a) reboiler (ASSUMED, inside SRC-5's 5 to
   10 bar; DME condenses at about 312 K against cooling water). Light key DME, heavy key methanol;
-  methanol in the distillate 1.44e-5 mol (10 ppm by mass, SRC-5's limit for an odourless product;
-  the product, 99.999 wt% DME, meets SRC-6's 99.99 wt%); DME in the bottoms 1e-4 mol (ASSUMED: it
-  returns with the recycle); reflux ratio 2.0 (SRC-4's example).
+  methanol in the distillate 1.44e-5 mol (10 ppm by mass, ASSUMED as the design specification:
+  SRC-5 reports its odourless product at below 10 ppm methanol, basis not stated, and sets no
+  limit; the product, 99.999 wt% DME, meets SRC-6's 99.99 wt%); DME in the bottoms 1e-4 mol
+  (ASSUMED: it returns with the recycle); reflux ratio 2.0 (SRC-4's example).
 - V-201 lets the bottoms down to 160 kPa(a) (ASSUMED).
 - C-202, methanol column, 120/150 kPa(a) (ASSUMED, near atmospheric as in SRC-4). Light key
   methanol, heavy key water; methanol in the bottoms 2.5e-4 mol, about 450 ppm by mass, the
   methanol of node M4's process water (SRC-1); water in the distillate 0.005 mol (ASSUMED);
-  reflux ratio 1.5 (ASSUMED).
+  reflux ratio 1.5 (ASSUMED). SRC-4's atmospheric methanol column runs at reflux 2.0, but it also
+  takes the methanol as a side stream and methyl formate overhead, which this column, with no side
+  reactions modelled, does not; 1.5 is 1.6 times the Underwood minimum of 0.94 below. Taking 2.0
+  would raise the boil-up by the factor 3.0/2.5, so the C-202 reboiler and condenser by about
+  350 kW each (our scaling, about +0.06 kWh of LP steam per kg of DME, +5 % on dme-specific-heat).
 - E-202 cools the process water to 313 K (40 C, as node M4's water leaves, SRC-1).
 
 Both columns are DWSIM shortcut (Fenske-Underwood-Gilliland) columns. Results: C-201 minimum
@@ -149,10 +169,23 @@ product compositions for a concept balance.
 Rejected: tuning the rigorous column further (stage count, feed stage, initial profiles); kept as
 an open item.
 
-Known defect: the shortcut model does not close the compositions of C-202's products exactly: the
-mole fractions of S12 sum to 1.000023 and those of S13 and S14 to 0.999988. `cheme validate` warns
-(`pydexpi_composition_fractions`) on the BFD/PFD; the mass balance of C-202 closes to 0.05 kg/h
-of 4629 kg/h. Left as is; a rigorous C-202 removes it.
+Compositions of C-202's products: DWSIM's shortcut column returns the key specifications but
+does not renormalise the other components, so its S12 summed to 1.000023 and S13/S14 to 0.999988.
+They were closed by hand on the non-key majority component (S12 methanol 0.994724 to 0.994700543,
+S13/S14 water 0.999738 to 0.99975), keeping the key specifications and the flows; the change is at
+most 2.3e-5 and the C-202 component balance still closes (process/flowsheet.yaml, comment at S12).
+A re-run of `cheme process simulate --fill` writes DWSIM's values again and needs the same step.
+
+Known limitation, C-201 bottoms temperature: the shortcut column gives S10 at 394.1 K, but the
+bubble point of its composition at 900 kPa(a) is about 421 K (our independent flash with the
+`thermo` package and DO-UNIFAC, which reproduces DWSIM's other saturated outlets S9, S12 and S13
+within 0.2 K). The bottoms are therefore about 27 K subcooled, and their enthalpy is low by about
+110 to 190 kW (depending on the liquid enthalpy basis). The C-201 reboiler Q3 (MP steam) is
+understated and the C-202 reboiler Q6 (LP steam) overstated by about that amount, since the
+hotter S11 would flash more (vapour fraction about 0.17 instead of 0.09) ahead of C-202. The total
+steam is about unchanged; the split moves to about 0.89 to 0.90 kWh/kg of MP and 0.22 to 0.23
+kWh/kg of LP steam (D-007). The flowsheet keeps DWSIM's values; rigorous columns (open item 2)
+remove the discrepancy.
 
 ## D-007 Utilities and energy (2026-12-17)
 
@@ -163,10 +196,14 @@ efficiencies ASSUMED. Steam is counted as heat delivered (condensate returned).
 
 Result (DWSIM, design case), per kg of DME: MP steam 0.870 kWh, LP steam 0.251 kWh, together
 1.120 kWh (4.03 GJ/t); cooling water 1.153 kWh; electricity 0.0009 kWh. E-101 takes 58 % of the
-steam, the reboiler of C-202 22 % and that of C-201 20 %.
+steam, the reboiler of C-202 22 % and that of C-201 20 %. With the C-201 bottoms at their bubble
+point (D-006) the total stays, but the split becomes about 0.89 to 0.90 kWh/kg of MP and 0.22 to
+0.23 kWh/kg of LP steam, and the reboilers about 22 to 23 % (C-201) and 20 to 21 % (C-202).
 
 What rests on assumptions: every duty is calculated, but from ASSUMED specifications. The C-202
-reboiler (22 % of the steam) rests on a reflux ratio and a distillate water that no source gives;
+reboiler (22 % of the steam) rests on a distillate water that no source gives and on a reflux
+ratio of 1.5 that departs from the 2.0 of SRC-4's methanol column (D-006: 2.0 would add about
+350 kW);
 the vaporiser (58 %) rests on the ASSUMED choice of no further heat recovery (D-010) and on the
 sourced 80 % conversion, which sets the recycle; the C-201 reboiler (20 %) on the patent's reflux
 ratio.
@@ -186,10 +223,22 @@ verified; the results are a concept balance, not a validated model. DME and wate
 miscible; the column liquids hold enough methanol to stay one phase, and no liquid-liquid split
 was checked (ASSUMED).
 
+Plant-level energy balance: the utilities remove about 196 kW net (core's record,
+process/simulation-run.json: heat in -200.8 kW, work 5.3 kW), but the reaction heat of the
+materials.yaml formation data, with the vaporisation enthalpies, needs about 400 to 445 kW removed
+for the same feed S1 and products S9 and S14 (our check). The gap of about 200 to 250 kW, about 3 %
+of the utility duties, comes from DWSIM's NRTL enthalpy reference, which core does not verify
+(it reports the plant closure as unsupported); about 80 kW of it is the R-101 outlet difference of
+D-004. S13 leaves C-202 at or just above its bubble point, so E-202's 268 kW includes some latent
+heat (about 60 kW over the about 204 kW of liquid cooling): part of the LP steam of C-202 is
+rejected again in E-202. A cross-check of the reactor section with Peng-Robinson, whose reference
+core verifies, is an open item (5).
+
 ## D-009 Safety notes (2026-12-17)
 
-Not studied at the concept stage. DME is an extremely flammable liquefied gas stored under its own
-vapour pressure (SRC-6); methanol is flammable and toxic. The relief, flare and vent systems,
+Not studied at the concept stage. DME is an extremely flammable gas held liquid under pressure (GHS
+H220 and H280, SRC-8), stored under its own vapour pressure of 4.1 bar(g) at 20 C (SRC-6);
+methanol is flammable and toxic. The relief, flare and vent systems,
 area classification and a HAZOP are open items.
 
 ## D-010 Comparison with the Rotterdam node M4 and the permit (2026-12-17)
@@ -211,7 +260,9 @@ node M4) and SRC-2 (permit), per kg of DME (our conversions):
 Deviations and why:
 
 - Methanol: 0.3 % below node M4. The feed here carries no ethanol and the plant has no purge; only
-  the methanol in the water and the product is lost (the stoichiometric floor is 1.3910 kg/kg).
+  the methanol in the water and the product is lost (the stoichiometric floor is 1.3910 kg/kg;
+  the feed figure counts the 0.05 wt% water of the grade AA methanol, which is most of the 0.06 %
+  above the floor).
 - Steam: this entry sits between the two references, 2.8 times the permit's figure and a third of
   the model's. The plant recovers heat only in E-102; E-101 vaporises the liquid feed with steam
   while E-103 rejects 3.2 MW of effluent heat to cooling water and the C-201 condenser rejects
@@ -223,8 +274,8 @@ Deviations and why:
 - Electricity: only P-101 is in the flowsheet (D-007). No chilled water is used: at 880 kPa(a),
   inside the column pressures of SRC-4 and SRC-5, the DME condenses against cooling water. Node
   M4 uses chilled water; the dataset does not say for which unit.
-- Product purity: 10 ppm methanol (SRC-5's aerosol limit) against node M4's 89 ppm; both meet
-  99.99 wt%.
+- Product purity: 10 ppm methanol (ASSUMED design specification; SRC-5 reports its odourless
+  product at below 10 ppm) against node M4's 89 ppm; both meet 99.99 wt%.
 
 The KPIs of benchmarks/oxygenates.yaml (dme-specific-methanol, -heat, -electricity) are bound to
 these references; all three are outside the single-value references with the reasons above.
@@ -250,20 +301,27 @@ conversion 80 % (upper end of SRC-3); P-101 outlet 1000 kPa(a), efficiencies 0.6
 E-101 outlet 418 K; E-102 cold outlet 493 K (lower end of SRC-3) and approach 10 K; pressure drops
 10 kPa per exchanger side and 30 kPa over the bed; E-103 outlet 363 K; C-201 pressures 880/900
 kPa(a) and DME in its bottoms 1e-4; V-201 160 kPa(a); C-202 pressures 120/150 kPa(a), water in its
-distillate 0.005 and reflux 1.5; utility levels (MP 1100, LP 450 kPa(a), cooling water 298 to
-305 K); ambient 303 K; no side reactions; no liquid-liquid split; the tear-stream start values.
-Taken from sources (not ASSUMED): C-201 reflux 2.0 (SRC-4), methanol in the DME (SRC-5), methanol
-in the process water and its 313 K (SRC-1), the feed grade (SRC-9).
+distillate 0.005 and reflux 1.5 (SRC-4's methanol column: 2.0, D-006); 10 ppm(wt) methanol in the
+DME as the design specification (SRC-5 reports below 10 ppm); CO and hydrogen as expected
+decomposition traces (not named in the patents); utility levels (MP 1100, LP 450 kPa(a),
+cooling water 298 to 305 K); ambient 303 K; no side reactions; no liquid-liquid split; the tear-stream start values.
+Taken from sources (not ASSUMED): C-201 reflux 2.0 (SRC-4), methanol in the process water and its
+313 K (SRC-1), the feed grade (SRC-9).
 
 ## Open items
 
 1. Heat integration (D-010): vaporise the feed against the effluent and the DME condenser; the
    main lever on the steam figure.
-2. Rigorous columns (D-006), stage counts and feed stages; removes the composition-sum warnings.
+2. Rigorous columns (D-006), stage counts and feed stages; removes the hand closure of C-202's
+   compositions and the subcooled C-201 bottoms (about 110 to 190 kW shifted from the MP to the
+   LP steam).
 3. Kinetic bed model and catalyst volume, life and charge (D-004, D-011).
 4. Side reactions, light-ends vent and purge (D-004).
-5. The difference between DWSIM's and the ideal-gas adiabatic outlet (D-004); NRTL parameters
-   for DME-water (D-008).
+5. The difference between DWSIM's and the ideal-gas adiabatic outlet (D-004) and the plant-level
+   energy gap of about 200 to 250 kW (D-008); a Peng-Robinson cross-check of the reactor section;
+   NRTL parameters for DME-water (D-008).
 6. Pumps, refrigeration and the other electricity users (D-007).
 7. Safety studies (D-009).
 8. Direct synthesis from synthesis gas as a separate entry (D-001).
+9. The side stream and methyl-formate draw of SRC-4's methanol column, and the reflux ratio of
+   C-202 against it (D-006).

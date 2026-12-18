@@ -311,6 +311,11 @@ streams:
         pressure: {value: 160.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
         flow: {value: 4629.23, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
         composition: {basis: mole_fraction, values: {MEOH: 0.332343, DME: 0.0001, H2O: 0.667557}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+  # S12, S13 and S14: DWSIM's shortcut column C-202 returns its products with the key specs
+  # (water 0.005 in the distillate, methanol 2.5e-4 in the bottoms) but does not renormalise the
+  # rest; its compositions summed to 1.000023 (S12) and 0.999988 (S13, S14). They are closed here
+  # by hand on the non-key majority component (S12 methanol 0.994724 -> 0.994700543, S13/S14 water
+  # 0.999738 -> 0.99975), the flows unchanged; at most 2.3e-5, inside the balance tolerance (D-006).
   - id: S12
     title: Recycled methanol (methanol column distillate)
     from: C202.top
@@ -321,7 +326,7 @@ streams:
         temperature: {value: 342.008, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
         pressure: {value: 120.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
         flow: {value: 2179.62, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
-        composition: {basis: mole_fraction, values: {MEOH: 0.994724, H2O: 0.005, DME: 0.000299457}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.994700543, H2O: 0.005, DME: 0.000299457}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
   - id: S13
     title: Methanol column bottoms (process water)
     from: C202.bot
@@ -332,7 +337,7 @@ streams:
         temperature: {value: 384.473, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
         pressure: {value: 150.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
         flow: {value: 2449.66, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
-        composition: {basis: mole_fraction, values: {MEOH: 0.00025, DME: 1.08428e-18, H2O: 0.999738}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.00025, DME: 1.08428e-18, H2O: 0.99975}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
   - id: S14
     title: Process water to treatment
     from: E202.out
@@ -343,7 +348,7 @@ streams:
         temperature: {value: 313.15, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
         pressure: {value: 140.0, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
         flow: {value: 2449.66, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
-        composition: {basis: mole_fraction, values: {MEOH: 0.00025, DME: 1.08428e-18, H2O: 0.999738}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
+        composition: {basis: mole_fraction, values: {MEOH: 0.00025, DME: 1.08428e-18, H2O: 0.99975}, provenance: calculated, source: 'cheme process simulate: DWSIM 9.0.5.0, NRTL', fingerprint: 9f99fd4060bd20a1, origin: simulated}
   # Energy streams: duties calculated by cheme process simulate (DWSIM, D-008)
   - id: Q1
     title: P-101 power

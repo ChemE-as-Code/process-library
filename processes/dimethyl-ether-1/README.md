@@ -24,14 +24,18 @@ Headline numbers and their caveats:
 - 6250 kg/h of DME, 10 ppm(wt) methanol; per kg: 1.392 kg methanol (stoichiometric floor 1.391),
   0.392 kg process water with about 450 ppm(wt) methanol.
 - Per kg: 0.870 kWh MP steam, 0.251 kWh LP steam (4.0 GJ/t together), 1.153 kWh to cooling
-  water, 0.0009 kWh electricity (the feed pump only).
+  water, 0.0009 kWh electricity (the feed pump only). The methanol column's reflux of 1.5 is
+  ASSUMED; the patent's 2.0 would add about 0.06 kWh/kg of LP steam (D-006).
 - Heat recovery is one feed / effluent exchanger. The Rotterdam plant's permit implies about
   1.4 to 2 GJ/t of steam, the TU Delft Rotterdam model (Tan et al. 2024, node M4) 12 GJ/t; the
   integration a real plant has is the main open item (DESIGN.md D-010).
 - The reactor is a conversion step at an ASSUMED 80 %, checked below the gas-phase equilibrium
   (84 to 85 % at the outlet, `scripts/equilibrium.py`); no side reactions, so no light-ends vent.
 - Both columns are shortcut models (DWSIM's rigorous column did not converge for the DME column);
-  the methanol column's product compositions close only to 2e-5 (D-006).
+  the methanol column's compositions were closed by hand to sum 1, and the DME column's bottoms
+  come out about 27 K below their bubble point, which understates the MP and overstates the LP
+  steam by about 110 to 190 kW (total unchanged; D-006). The plant-level energy balance closes
+  only to about 3 % of the utility duties (NRTL enthalpy reference, D-008).
 - The LCI is gate-to-gate; the methanol links methanol-1's dataset in the Atlas build; the
   catalyst, fugitive and flare emissions are gaps (D-011).
 
