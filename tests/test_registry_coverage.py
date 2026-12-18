@@ -120,6 +120,8 @@ NO_REGISTRY_IDENTITY = {
     "formaldehyde-1/consumable:ecs-catalyst": CATALYST,
     "formaldehyde-1/consumable:femo-catalyst": CATALYST,
     "formaldehyde-1/consumable:oil-filters": ARTICLE,
+    "formaldehyde-silver-1/consumable:oil-filters": ARTICLE,
+    "formaldehyde-silver-1/consumable:silver-makeup": PRECIOUS_METAL_LOSS,
     "hydrocracking-1/consumable:hydrocracking-catalyst": CATALYST,
     "lube-base-oils-1/consumable:hydrocracking-catalyst": CATALYST,
     "lube-base-oils-1/consumable:dewaxing-finishing-catalyst": CATALYST,
