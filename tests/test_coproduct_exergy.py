@@ -1,6 +1,7 @@
 """Exported steam allocated by exergy (ADR 0056): the stated exergies against the compositions.
 
-The four processes that export steam (ethylene-1, mto-olefins-1, acrylonitrile-1, formaldehyde-1)
+The processes that export steam (ethylene-1, ethylene-naphtha-1, mto-olefins-1, acrylonitrile-1,
+formaldehyde-1)
 allocate by exergy over their products and the steam. lca/lca.yaml states each material
 product's standard chemical exergy in kJ/kg. This test recomputes it from the product's
 composition in the regenerated lca/dataset.yaml: the ideal-gas formation enthalpy and absolute
@@ -34,6 +35,7 @@ LIQUID_WATER = 0.9 / 18.01528 * 1000  # kJ/kg, Szargut's H2O(l)
 
 STEAM = {
     "ethylene-1": ("HPS", set()),
+    "ethylene-naphtha-1": ("HPS", set()),
     "mto-olefins-1": ("HPS", set()),
     "acrylonitrile-1": ("HPS", set()),
     "formaldehyde-1": ("MPS", {"FORMALIN"}),  # products whose water is liquid

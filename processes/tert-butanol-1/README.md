@@ -43,7 +43,7 @@ Headline numbers and their caveats:
   `isobutene-1`'s high-purity isobutene (DESIGN.md D-010).
 - The LCI subdivides the raffinate: only the isobutene converted carries a burden (linked to
   `butadiene-1`'s raffinate-1), the passing isobutene, the inert C4 and the raffinate-2 are
-  outside the system (D-010). `potassium-tert-butoxide-1` links this product.
+  outside the system (D-010). `potassium-tert-butoxide-1` and `isobutene-tba-1` link this product.
 
 | path | what |
 |---|---|

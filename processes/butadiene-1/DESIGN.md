@@ -34,7 +34,7 @@ in this work.
 | SRC-11 | BASF SE, Butadiene extraction technology (manufacturer web page), https://www.basf.com/cn/en/products/chemicals/Intermediates/solutions/butadiene-extraction | yield above 98 %, purity above 99.7 %, about a third of the world's extraction plants on its NMP process, four to eight years between turnarounds, NMP consumption cut by up to 90 % or more against competing technologies | read by the Tier 1 entry (2026-11-05), not re-read; manufacturer's claims | D-001, D-005, benchmarks |
 | SRC-12 | American Chemistry Council: Overview - 1,3-Butadiene Physical and Chemical Properties (about 2024), https://americanchemistry.com/content/download/17025/file/Overview-1-3-Butadiene-Physical-and-Chemical-Properties.pdf; NIOSH Pocket Guide, 1,3-butadiene, https://www.cdc.gov/niosh/npg/npgd0067.html; ASTM D1157-23 (public summary), https://store.astm.org/d1157-23.html | ACC: steam cracking over 96 % of world butadiene in 2022, extraction processes in use (aqueous NMP, DMF, acetonitrile, methoxypropionitrile/furfural), TBC added against peroxides, pressurised spheres without working losses, flash point -76 degC, autoignition 420 degC; NIOSH: LEL 2.0 %, UEL 12.0 %, potential occupational carcinogen, explosive peroxides on exposure to air, inhibitor against self-polymerisation; ASTM: TBC commonly added to commercial butadiene at 50 to 250 mg/kg | read (2026-12-03); public documents, facts only | D-001, D-007, D-009 |
 | SRC-13 | Commission Regulation (EU) 2018/588 (REACH Annex XVII, entry 71, NMP), https://eur-lex.europa.eu/eli/reg/2018/588/oj; ECHA guidance on entry 71 | NMP restricted at 0.3 % or more unless the conditions (exposure below the RAC's DNELs) are met; ECHA: NMP is toxic for reproduction, category 1B, and irritates the respiratory system, skin and eyes | read in search summaries (2026-12-03); the DNEL values were not read | D-009 |
-| SRC-14 | processes/ethylene-1, mtbe-1, tert-butanol-1 (this library) | ethylene-1's crude C4 (an ethane cracker's cut) and its mass allocation (its D-016); mtbe-1 and tert-butanol-1 link this entry's raffinate-1 by mass | library, internal | D-010, D-011 |
+| SRC-14 | processes/ethylene-naphtha-1, mtbe-1, tert-butanol-1 (this library); before #1905 processes/ethylene-1 | ethylene-naphtha-1's crude C4 (a naphtha cracker's cut) and its exergy allocation (its D-020); until #1905 ethylene-1's crude C4 (an ethane cracker's cut); mtbe-1 and tert-butanol-1 link this entry's raffinate-1 by mass | library, internal | D-010, D-011 |
 | SRC-15 | Mantingh, J., Kiss, A.A. (2021) Enhanced process for energy efficient extraction of 1,3-butadiene from a crude C4 cut. Sep. Purif. Technol. 267:118656, doi 10.1016/j.seppur.2021.118656 (CC BY) | an open simulation study of the NMP process | not read: the publisher's and the repository's pages refused automated access; named for the next stage | open input |
 | SRC-16 | thermo 0.6.1 (C. Bell, MIT): original UNIFAC group data and interaction parameters, PR equation of state and flasher; DWSIM 9.0.5 | activity coefficients of the C4 hydrocarbons in NMP and aqueous NMP (an estimate; the NMP subgroup is in the original set, the Dortmund set gives unusable values), Peng-Robinson enthalpies of the hydrocarbon streams (scripts/hand_checks.py) | open-source packages queried 2026-12-16; computed at run time, no value transcribed (library ADR 0037) | D-014 |
 
@@ -299,13 +299,18 @@ for the hydrocarbons. On this basis the plant's energy balance closes within 0.7
 --write`, `lca/dataset.yaml`). The core study links no background, so lca/gaps.csv lists every
 input as missing with the activity it should connect to. In the Atlas LCI, lca/mappings.yaml:
 
-- **feed:CC4 to ethylene-1's crude C4 cut by mass** (`product:CRUDEC4`). The Tier 1 entry left it
-  unlinked because ethylene-1's cut is an ethane cracker's (about 80 mol% butadiene), another
-  grade. ethylene-1 allocates by mass among its hydrocarbon products (its D-016), so a kg of its C4
-  cut carries the cracker's average burden per kg whatever the cut's composition: the link stands
-  for a steam cracker's burden per kg of product, with an ethane cracker standing in for the
-  naphtha cracker this cut comes from. That representativeness is the caveat, not the feed mass;
-  a naphtha cracker entry would replace it.
+- **feed:CC4 to ethylene-naphtha-1's crude C4 cut, kg for kg** (`product:CRUDEC4`, since #1905).
+  The naphtha cracker's cut (about 46 mol% butadiene) is the grade this feed is (a naphtha
+  cracker's, SRC-1's typical cut of 39.3 wt% butadiene). ethylene-naphtha-1 allocates by exergy
+  over its five hydrocarbon products and its exported steam (its D-020, 12.7 % to the crude C4), so
+  a kg of the cut carries its own exergy share, about 0.97 of the burden of a kg of ethylene
+  (46 927 vs 48 524 kJ/kg), not a mass-average burden. Before #1905 the feed was linked to the
+  ethane cracker ethylene-1's cut (about 80 mol% butadiene), standing in for the naphtha cracker;
+  the Tier 1 entry had left it unlinked. Effect of the relink in the open Atlas build (IPCC AR6
+  GWP100, 2026-12-18): the crude C4 from about 2.03 to 1.31 kg CO2-eq/kg, this entry's products
+  (mass allocation, D-011) from 2.20 to 1.47 kg CO2-eq/kg; its consumers inherit it (mtbe-1 1.87
+  to 1.41, tert-butanol-1 1.93 to 1.38, polybutadiene-1 3.02 to 2.30 kg CO2-eq/kg). The cut's
+  burden is the naphtha cracker's concept-stage foreground (ethylene-naphtha-1 is unreviewed).
 - both steams as heat delivered (kWh), the wash water as deionised water; electricity and cooling
   water through the shared mappings;
 - the NMP make-up (feed:NMPM) links, by its registry slug, the Atlas market
@@ -331,8 +336,9 @@ declared too, and the solvent regeneration and inhibitors are cut off without an
 
 Five products leave one separation of the crude C4: the butadiene (37.8 % of the product mass),
 the raffinate-1 (59.4 %), the diluted acetylenes (0.6 %), the propyne overhead (1.9 %) and the
-heavies (0.3 %). Mass allocation among all five, the Tier 1 entry's method and ethylene-1's for
-its hydrocarbon products (its D-016). The hierarchy of docs/system-model.md: the price-ratio test
+heavies (0.3 %). Mass allocation among all five, the Tier 1 entry's method (the crude C4's
+supplier, ethylene-naphtha-1, allocates by exergy over its products and exported steam, its
+D-020, which is its own choice and does not bear on this plant's five C4 products). The hierarchy of docs/system-model.md: the price-ratio test
 cannot run without prices (a recorded deviation), and the three residues are exported fuels,
 which take an energy (LHV) allocation; by LHV (chemicals 1.5.2: 44.5 MJ/kg butadiene, 45.2
 raffinate-1, 44.4 to 45.1 the residues) the butadiene's share is 37.45 % against 37.76 % by mass,
@@ -355,7 +361,7 @@ sources stay here: SRC-1, SRC-10, SRC-11, and in process.yaml). Per t of butadie
 | NMP, water, TBC | not counted | 7 g, 1.2 kg, 100 g | D-005 to D-007 |
 | butadiene to air | 0.48 kg (EPA 1984 vents and wastewater) | declared exclusion | D-010 |
 | allocation | mass, three products | mass, five products | D-011 |
-| crude C4 link | a gap | ethylene-1's C4 cut by mass | D-010 |
+| crude C4 link | a gap | ethylene-naphtha-1's C4 cut, kg for kg, exergy-allocated there (ethylene-1's until #1905) | D-010 |
 
 ## D-013 Benchmarks (2026-12-03)
 
@@ -532,9 +538,7 @@ mixtures of the C4 hydrocarbons, no activity coefficients among themselves.
 - C-104's operating pressure and the line to the fuel header: below about 440 kPa(a) for the
   washed gas to stay under SRC-6's 0.075 MPa vinylacetylene (D-009).
 - The residues' destination (fuel, flare or back to the cracker) and with it their LCI role.
-- A naphtha cracker entry for the crude C4 (D-010); product storage temperature (D-009).
-- The text on the crude C4's burden (D-010, lca/mappings.yaml, lca/lca.yaml `missing`, so also
-  the generated lca/ files) still says ethylene-1 allocates by mass among its hydrocarbons (its
-  D-016). ethylene-1 now allocates by exergy over its hydrocarbons and its exported steam (its
-  D-020, D-021): a kg of crude C4 carries about 0.96 of the burden of a kg of ethylene (46 537 vs
-  48 524 kJ/kg), not the same. Reword and regenerate (found in the review of #1893).
+- Product storage temperature (D-009). Closed: the naphtha cracker entry for the crude C4
+  (ethylene-naphtha-1, #1905, D-010), and with it the stale text that the crude C4's supplier
+  allocates by mass (found in the review of #1893; D-010, lca/lca.yaml and the generated lca/
+  files now name ethylene-naphtha-1's exergy allocation).

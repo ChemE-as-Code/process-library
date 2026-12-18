@@ -130,12 +130,14 @@ entries:
     feeds: [ethylene-oxide, polyethylene, vcm, styrene, propylene-oxide, polypropylene, butadiene, btx]
     open_sources: [bref-lvoc, plasticseurope-eco]
     tier: 1
-    covered_by: [{process: ethylene-1, tier: 2, note: "ethane variant, 1000 kt/a ethylene; concept, unreviewed"}, {process: bio-ethylene-1, tier: 2, note: "bio-ethanol variant, the same route and process as entry bio-ethylene; concept, unreviewed"}]
+    covered_by: [{process: ethylene-1, tier: 2, note: "ethane variant, 1000 kt/a ethylene; concept, unreviewed"}, {process: ethylene-naphtha-1, tier: 2, note: "naphtha variant, 3000 kt/a naphtha (Rotterdam node O1), 963 kt/a ethylene; concept, unreviewed"}, {process: bio-ethylene-1, tier: 2, note: "bio-ethanol variant, the same route and process as entry bio-ethylene; concept, unreviewed"}]
     note: >-
-      Pyrolysis gasoline is a co-product of ethylene-1 (PYGAS, exergy allocation, ADR 0056) and is
-      reached in the open build by the mapping key pyrolysis-gasoline of lci/mappings.yaml (#858,
-      #1755). The ethane variant makes little of it (about 2 % of the burden); naphtha and gas oil
-      crackers are not covered.
+      Pyrolysis gasoline is a co-product of ethylene-1 and ethylene-naphtha-1 (PYGAS, exergy
+      allocation, ADR 0056). The ethane variant makes little of it (about 2 % of the burden); the
+      naphtha variant ethylene-naphtha-1 (#1905) makes 0.49 kg per kg of ethylene with crude C4 and
+      pyrolysis fuel oil, also by exergy allocation. The mapping key pyrolysis-gasoline of
+      lci/mappings.yaml (#858, #1755) is pinned to ethylene-naphtha-1's cut in the open build, as two
+      plants make it and no market exists. Gas oil and LPG crackers are not covered.
   - rank: 5
     id: methanol
     title: Methanol
@@ -601,7 +603,7 @@ entries:
     feeds: [methyl-tert-butyl-ether, tert-butanol]
     open_sources: [bref-lvoc]
     tier: 2
-    covered_by: [{process: butadiene-1, tier: 2, note: "extractive distillation of a naphtha-cracker crude C4 cut (US EPA 1996 typical cut) with NMP of 8.3 wt% water in the BASF arrangement: main washer and rectifier with raffinate-1 overhead, after-washer, degasser with recycle-gas compressor and a washed C4 acetylenes side draw, propyne and butadiene columns, TBC; 100 kt/a, five design specifications and two tears solved by core, the solvent loop's duties from US 9 744 475 B2's conventional design; raffinate-1 (to mtbe-1 and tert-butanol-1) and three C3/C4 residues to fuel are co-products by mass; crude C4 linked to ethylene-1; DMF, acetonitrile and dehydrogenation routes not covered; concept, unreviewed"}]
+    covered_by: [{process: butadiene-1, tier: 2, note: "extractive distillation of a naphtha-cracker crude C4 cut (US EPA 1996 typical cut) with NMP of 8.3 wt% water in the BASF arrangement: main washer and rectifier with raffinate-1 overhead, after-washer, degasser with recycle-gas compressor and a washed C4 acetylenes side draw, propyne and butadiene columns, TBC; 100 kt/a, five design specifications and two tears solved by core, the solvent loop's duties from US 9 744 475 B2's conventional design; raffinate-1 (to mtbe-1 and tert-butanol-1) and three C3/C4 residues to fuel are co-products by mass; crude C4 linked to the naphtha cracker ethylene-naphtha-1's cut (exergy allocated there, since #1905; before, ethylene-1's); DMF, acetonitrile and dehydrogenation routes not covered; concept, unreviewed"}]
   - rank: 38
     id: cumene-phenol
     title: Cumene, phenol and acetone
@@ -1422,10 +1424,10 @@ entries:
     variants:
       - {id: isobutene-hydration, title: Direct hydration of isobutene over an acidic ion-exchange resin}
       - {id: po-tba, title: Co-product of propylene oxide by isobutane peroxidation (PO/TBA)}
-    feeds: [potassium-tert-butoxide]
+    feeds: [potassium-tert-butoxide, isobutene-tba]
     open_sources: [bref-lvoc]
     tier: 2
-    covered_by: [{process: tert-butanol-1, tier: 2, note: "isobutene-hydration variant after US 7 179 948 B2: the isobutene of a C4 raffinate (45 wt%) hydrated in four fixed beds of acidic resin in series with water between them and recycled tert-butanol as solubiliser, 80 % conversion (ASSUMED in the patent's 70-90 %), C4 column with raffinate-2 overhead and crude recycle, tert-butanol column with the near-azeotrope recycled, dry product; three design specifications, two tears; consumes butadiene-1's raffinate-1 (subdivided), feeds potassium-tert-butoxide-1; 100 kt/a; PO/TBA not covered; concept, unreviewed"}]
+    covered_by: [{process: tert-butanol-1, tier: 2, note: "isobutene-hydration variant after US 7 179 948 B2: the isobutene of a C4 raffinate (45 wt%) hydrated in four fixed beds of acidic resin in series with water between them and recycled tert-butanol as solubiliser, 80 % conversion (ASSUMED in the patent's 70-90 %), C4 column with raffinate-2 overhead and crude recycle, tert-butanol column with the near-azeotrope recycled, dry product; three design specifications, two tears; consumes butadiene-1's raffinate-1 (subdivided), feeds potassium-tert-butoxide-1 and isobutene-tba-1; 100 kt/a; PO/TBA not covered; concept, unreviewed"}]
     note: "Rank provisional: hub candidate (#155) appended with its covering folder, not yet ranked on the criteria."
   - rank: 110
     id: phthalimide
@@ -2939,3 +2941,53 @@ entries:
       contiguous, tests/test_registry.py). Issue #1486, Port of Rotterdam tracker #1887. No open
       figure of the residues incinerated was read, so the band stays n/a. The residues come from
       EDC/VCM plants (vcm); the entry supplies none of them, so feeds is empty.
+  - rank: 204
+    id: dimethyl-ether
+    title: Dimethyl ether by dehydration of methanol
+    chemical: dimethyl-ether
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by:
+      - {process: dimethyl-ether-1, tier: 2, note: "Gas-phase dehydration of methanol (from methanol-1) over gamma-alumina in an adiabatic fixed bed at about 10 bar(a), 80 % conversion per pass (ASSUMED, below the equilibrium checked by scripts/equilibrium.py), DME column at about 9 bar(a) and methanol column near atmospheric pressure, methanol recycled; 50 kt/a. Simulated in DWSIM (NRTL, DWSIM's own parameters). No side reactions, no vent; heat recovery limited to one feed / effluent exchanger, so the steam use sits between the Rotterdam permit's figure and the TU Delft Port of Rotterdam model's node M4 (DESIGN.md D-010). Direct synthesis from synthesis gas not covered. Concept, unreviewed"}
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (204,
+      contiguous, tests/test_registry.py). Candidate issue #951; cross-checked against the Port of
+      Rotterdam dataset (#1887). No open world production figure was read, so the band stays n/a.
+  - rank: 205
+    id: acetone
+    title: Acetone by dehydrogenation of isopropanol (hydrogen co-product)
+    chemical: acetone
+    family: oxygenates
+    volume: {band: "n/a"}
+    relevance: {ghg: low, other: [VOC emissions]}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by:
+      - {process: acetone-ipa-1, tier: 2, note: "gas-phase dehydrogenation of dry isopropanol (isopropanol-1) in catalyst tubes of a natural-gas fired heater (the library's choice; stack 603 K), 598 to 623 K (Tohaneanu et al. 2014) and 260 to 235 kPa(a), 90 % per pass (Tohaneanu et al. 2014) and 99.4 % to acetone (US 4 472 593 at 70 wt% conversion, ASSUMED at 90 %); effluent condensed and chilled, flash drum and chilled-water scrubber, hydrogen co-product (98.5 mol%) not compressed; acetone column and azeotrope recycle column; 50 kt/a, cross-checked against node P8 of the Port of Rotterdam model (Tan et al. 2024, CC BY 4.0); three design specifications and two tears solved by core, duties from scripts/balance.py (modified UNIFAC, pinch-based reflux), column splits ASSUMED; energy allocation to the hydrogen; the cumene route is cumene-phenol (acetone-1); concept, unreviewed"}
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (205,
+      contiguous, tests/test_registry.py); whichever process branch merges next renumbers. Issue
+      #1908. The acetone of the cumene route is covered under cumene-phenol (rank 38). No open
+      world production figure was read, so the band stays n/a.
+  - rank: 206
+    id: isobutene-tba
+    title: Isobutene, high purity (tert-butanol dehydration)
+    chemical: isobutene
+    family: olefins
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: []
+    open_sources: []
+    tier: 2
+    covered_by:
+      - {process: isobutene-tba-1, tier: 2, note: "liquid-phase dehydration of dry tert-butanol (tert-butanol-1's product) over an acidic ion-exchange resin at 120 C and 19.5 bar(a), 26.8 % conversion per pass from one patent example (US 7,235,704 B2), isobutene column, decanter, water stripper, C8 purge column and tert-butanol recovery column with the wet tert-butanol recycled; 100 kt/a of 99.997 wt% isobutene; core balance with design specification and two tears, column duties from scripts/balance.py on UNIFAC Dortmund with ASSUMED refluxes, no heat integration; cross-checked against the Rotterdam dataset of Tan et al. 2024 (node M6, MTBE and isobutene together); concept, unreviewed"}
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (206,
+      contiguous, tests/test_registry.py). The second isobutene route after rank 79 (MTBE
+      cracking, isobutene-1). Candidate issue #1909, tracker #1887. No open world production
+      figure was read, so the band stays n/a.
