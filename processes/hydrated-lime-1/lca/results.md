@@ -85,6 +85,6 @@ It does not check:
 - construction (infrastructure, equipment) not included
 - end of life of the plant not included
 - transport of supplies not included
-- cut off by the study's criteria: emission-excluded:silo-venting (The quicklime bin and the hydrate silo hold dry solids, no volatile liquid: their displaced air is dedusted by bin-vent filters (CLM BREF section 2.2.8.1.2: bulk hydrate silos vented through a filter); that dust is not estimated (D-011))
+- cut off by the study's criteria: emission-excluded:silo-venting (The quicklime bin, the hydrate silo and the grit bin hold dry solids, no volatile liquid: their displaced air is dedusted by bin-vent filters (CLM BREF section 2.2.8.1.2: bulk hydrate silos vented through a filter); that dust is not estimated (D-011))
 - cut off by the study's criteria: emission-excluded:mill-aspiration (The quicklime mill's aspiration filter and its dust: not estimated (its dust returns to the feed, ASSUMED; the CLM BREF gives no flow per t for it) (D-011))
 - cut off by the study's criteria: emission-excluded:diffuse-dust (Diffuse dust from conveying, loading and bagging of the hydrate: not estimated; the CLM BREF (section 2.3.3.1.2) gives no flow per t (D-011))
