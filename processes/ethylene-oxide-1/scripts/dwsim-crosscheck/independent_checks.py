@@ -33,9 +33,8 @@ P_BOTTOM, P_FEED = 270.0, 300.0
 # Activity coefficient of EO in water at the stripper's conditions, 6 to 7: R. Sander, Atmos. Chem. Phys.
 # 23 (2023) 10901, doi:10.5194/acp-23-10901-2023 (compiling Conway et al., Environ. Sci. Technol. 17 (1983)
 # 107, doi:10.1021/es00108a009: 5.5 at 298 K, 5.9 at 388 K); Huang et al., Ind. Eng. Chem. Res. 51 (2012)
-# 7428, doi:10.1021/ie300248z (about 6.8 at 388 K); Gestrich and Kraus, Ber. Bunsenges. Phys. Chem. 78
-# (1974) 1334, via Ullmann's, doi:10.1002/14356007.a10_117 (6.8 at 313 K, 7.5 at 333 K); and a 1957 Shell
-# isobaric point at 390.85 K, x(EO) 0.020, 4.43 bar that closes at about 6.7.
+# 7428, doi:10.1021/ie300248z (about 6.8 at 388 K); and a 1957 Shell isobaric point at 390.85 K,
+# x(EO) 0.020, 4.43 bar that closes at about 6.7.
 GAMMAS = (6.0, 6.5, 7.0)
 MW = {"H2O": 18.015, "EO": 44.053, "MEG": 62.068, "C2H4": 28.054, "CH4": 16.043, "CO2": 44.009,
       "O2": 31.998, "AR": 39.95, "C2H6": 30.07}

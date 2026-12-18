@@ -153,24 +153,30 @@ exchanges:
 - key: feed:MPS
   title: MP steam import 1500 kPa(a)
   type: input
-  amount: 2725.3
+  amount: 7898.5
   unit: kWh
   link:
     source: 'flowsheet energy stream Q5: the part of the EO stripper''s reboiler that R-101''s steam does
-      not cover, 0.136 kWh/kg (0.49 GJ/t); R-101''s 26.7 MW cover the regenerator, the EO column, the
-      bleed concentrator and the rest of the stripper (D-008). OPEN: a DWSIM cross-check shows the stripper''s
-      reboiler (and so Q5) is understated by at least about 4 MW, not replaced here (DESIGN.md D-014,
-      I-1, I-6)'
+      not cover, 0.395 kWh/kg (1.42 GJ/t); the stripper (20.6 MW) has a rectifying section and a reflux
+      at 1.2 times its Underwood minimum at an EO activity coefficient of 6.5 (ASSUMED central value;
+      the open measured source gives about 5.9, which raises the import to 0.412 kWh/kg) (DESIGN.md D-015,
+      which replaces the 0.136 kWh/kg of a reboiler below its minimum); R-101''s 26.7 MW cover the regenerator,
+      the EO column, the bleed concentrator and 12.7 MW of the stripper (D-008). Selectivity decides the
+      sign: about steam-neutral at 80 %, a surplus of 0.45 kWh/kg at 75 %, an import of 0.73 kWh/kg at
+      90 % (D-016)'
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       1500 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per
       kWh of condensing heat'
   streams:
   - Q5
   source: 'flowsheet energy stream Q5: the part of the EO stripper''s reboiler that R-101''s steam does
-    not cover, 0.136 kWh/kg (0.49 GJ/t); R-101''s 26.7 MW cover the regenerator, the EO column, the bleed
-    concentrator and the rest of the stripper (D-008). OPEN: a DWSIM cross-check shows the stripper''s
-    reboiler (and so Q5) is understated by at least about 4 MW, not replaced here (DESIGN.md D-014, I-1,
-    I-6)'
+    not cover, 0.395 kWh/kg (1.42 GJ/t); the stripper (20.6 MW) has a rectifying section and a reflux
+    at 1.2 times its Underwood minimum at an EO activity coefficient of 6.5 (ASSUMED central value; the
+    open measured source gives about 5.9, which raises the import to 0.412 kWh/kg) (DESIGN.md D-015, which
+    replaces the 0.136 kWh/kg of a reboiler below its minimum); R-101''s 26.7 MW cover the regenerator,
+    the EO column, the bleed concentrator and 12.7 MW of the stripper (D-008). Selectivity decides the
+    sign: about steam-neutral at 80 %, a surplus of 0.45 kWh/kg at 75 %, an import of 0.73 kWh/kg at 90
+    % (D-016)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -367,12 +373,13 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 54871.7
+  amount: 60044.9
   unit: kWh
   link:
     source: 'flowsheet energy streams Q7, Q9 to Q15: the effluent trim cooler, the lean absorbent cooler,
       the stripper overhead condenser, the EO column''s condenser, the regenerator''s condenser, the bleed
-      concentrator''s condenser, the chiller and K-102''s coolers, 2.74 kWh/kg (D-008)'
+      concentrator''s condenser, the chiller and K-102''s coolers, 3.00 kWh/kg with the stripper''s reflux
+      condensed in E-203 (D-008, D-015)'
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with
       cooling tower (processes/utility-cooling-tower), per kWh removed'
@@ -387,7 +394,8 @@ exchanges:
   - Q15
   source: 'flowsheet energy streams Q7, Q9 to Q15: the effluent trim cooler, the lean absorbent cooler,
     the stripper overhead condenser, the EO column''s condenser, the regenerator''s condenser, the bleed
-    concentrator''s condenser, the chiller and K-102''s coolers, 2.74 kWh/kg (D-008)'
+    concentrator''s condenser, the chiller and K-102''s coolers, 3.00 kWh/kg with the stripper''s reflux
+    condensed in E-203 (D-008, D-015)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -697,9 +705,9 @@ provenance:
   plant: Ethylene oxide (high purity) by direct oxidation of ethylene with oxygen over silver (160 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:edb99ba44647d33a365740737fac69a0dda5014f6de7061fb63f506c1ef8a1d5
-    lca/lca.yaml: sha256:717faf18108a704f031665a216fcc1ff6535471307ec08476734872161eb9c21
-    process.yaml: sha256:9ba867d7c09df3ba502bc0a592cecdb02762dbddf20c8976f3861f0fe115c9b2
-    process/flowsheet.yaml: sha256:5bcbca38b9ff880960ec3c0d2ff90771352e11a5daba57ebdbaf27f2d6399674
+    equipment/equipment-list.yaml: sha256:0fbeb94aac3fade1fc1add7e5c1e9166b9a8c097c5318a0825dd321023ffc79f
+    lca/lca.yaml: sha256:3c0ebfca00b22e2a991711e68858805f70566e5609c0131ff996cada02134342
+    process.yaml: sha256:f5966e2e97979ad4a0b943c2cac92fdbfd2e18cd1b650a3b60db2857ea929854
+    process/flowsheet.yaml: sha256:d1bf81e9fb068cc2c34b7b58e74d32e8ce261f868b4ab61282db15d7ee4556a9
     process/materials.yaml: sha256:faed74a40b266332eab3ac99c37c59eb3970dc81d184e86abc502847aab4f81e
     process/simulation.yaml: sha256:e7dc034c243c91132a43ae39eb5b085f3e80b26b4744b5b712b717171ceb371a
