@@ -14,8 +14,9 @@ the library's own.
 - **Licence:** Creative Commons Attribution 4.0 International (CC BY 4.0),
   <https://creativecommons.org/licenses/by/4.0/>
 - **What is used:** single values of node P8 (the acetone plant of the model): its acetone,
-  hydrogen, flue-gas and isopropanol-feed flows and compositions, the stack temperature, and its
-  LP steam and electricity use, as a cross-check of capacity, product purity and utilities and as
+  hydrogen, flue-gas and isopropanol-feed flows and compositions, its stack temperature (as a
+  comparison only: the design's own stack is set by its coils, DESIGN.md D-007), and its LP
+  steam (gross use and net of the LP steam it raises) and electricity use, as a cross-check of capacity, product purity and utilities and as
   benchmark reference points. The design deviates from the node where DESIGN.md says so.
 - **Changes:** values converted to per-kg and per-hour units by us; nothing else taken.
 

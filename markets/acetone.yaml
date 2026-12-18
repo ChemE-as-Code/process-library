@@ -9,7 +9,15 @@
 # propylene oxidation, fermentation, by-product acetone). The cumene route is generally described
 # as the dominant one; the split below only expresses that, it is not a number from a source.
 # Replace it by sourced route shares, with gaps for the minor routes, as soon as such a source is
-# read. The library's acetone consumers link acetone-1 directly and are not changed by this file.
+# read.
+#
+# Effect on existing consumers: bisphenol-a-1, isophorone-1, methyl-methacrylate-1,
+# carbon-tetrabromide-1 and cyanocobalamin-1 pin acetone-1 (`dataset:` in their lca/mappings.yaml)
+# and are not edited here. In the default build (no location) they keep acetone-1. In an install
+# for a region their pins yield to market:acetone:GLO (ADR 0059 decision 5; GLO ends every region
+# chain), so about 5 % of their acetone then comes from acetone-ipa-1 at the ASSUMED share below.
+# None of the pins is fixed; a consumer that needs the cumene plant's acetone (for example an
+# integrated phenol/acetone supply) would need `regional: {fixed: ...}` with a sourced reason.
 schema: cheme-as-code/markets/v1
 
 markets:

@@ -18,7 +18,7 @@
 # - the natural-gas heater H101 is a conversion step (complete combustion, 3 mol% oxygen in the
 #   flue gas by the design specification `air`); its fuel S30 is set by scripts/balance.py so
 #   that the casing loss, the residual that core writes on its energy port (Q5), is 1.5 % of the
-#   fired heat (D-007);
+#   fired heat with the stack S32 at 603 K, 30 K above the coldest coil inlet S4 (D-007);
 # - the effluent is cooled with cooling water and chilled water to 288 K (E-104, E-105); the
 #   flash V101 and the water absorber T101 are component splits from the script's flash and
 #   Kremser calculation (`recovery:`, D-006); the hydrogen leaves T101 as the co-product;
@@ -70,7 +70,7 @@ specs:
     vary: {stream: S31, initial: 3300}
     target: {stream: S32, component: O2, quantity: fraction, basis: mole, value: 0.03}
     provenance: assumed
-    source: "D-007: 3 mol% oxygen in the wet flue gas, ASSUMED (about 15 % excess air, the usual figure for a gas-fired process heater)"
+    source: "D-007: 3 mol% oxygen in the wet flue gas, ASSUMED (about 18 % excess air, 2.37 mol O2 per mol of methane; a usual level for a gas-fired process heater)"
 
 feeds:
   - {id: IPA, title: "Isopropanol (99.96 wt%) from storage", category: raw_material, ports: [{id: out, direction: out}]}
@@ -426,7 +426,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {IPA: 0.9996, H2O: 0.0004}, provenance: assumed, source: "D-003: the product of processes/isopropanol-1 (99.96 wt% isopropanol, 0.04 wt% water; its cyclohexane trace left out)"}
-        flow: {value: 6486.74, provenance: calculated, source: 'cheme process propagate: spec rate (S16 t/a 50000)', fingerprint: afdd2fd891d59b21}
+        flow: {value: 6486.74, provenance: calculated, source: 'cheme process propagate: spec rate (S16 t/a 50000)', fingerprint: f716efa59f155f7c}
   - id: S20
     title: Isopropanol/water azeotrope recycled from C-202
     from: C202.top
@@ -437,8 +437,8 @@ streams:
         temperature: {value: 355.38, provenance: assumed, source: "scripts/balance.py: the distillate's bubble point at C-202's top (D-008)"}
         pressure: {value: 110, provenance: assumed, source: "D-008"}
         phase: {value: liquid, provenance: assumed, source: "D-008"}
-        flow: {value: 848.718, provenance: calculated, source: 'cheme process propagate: recycle C202 from S17 (tear, broyden)', fingerprint: bb9962af9d4b1bae}
-        composition: {basis: mole_fraction, values: {IPA: 0.629309, ACE: 0.00565347, H2: 0.0, H2O: 0.365037, C3H6: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C202 from S17 (tear, broyden)', fingerprint: bb9962af9d4b1bae}
+        flow: {value: 848.718, provenance: calculated, source: 'cheme process propagate: recycle C202 from S17 (tear, broyden)', fingerprint: e15a60d8d4698ce3}
+        composition: {basis: mole_fraction, values: {IPA: 0.629309, ACE: 0.00565347, H2: 0.0, H2O: 0.365037, C3H6: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C202 from S17 (tear, broyden)', fingerprint: e15a60d8d4698ce3}
   - id: S2
     title: Reactor feed to the vaporiser
     from: M101.out
@@ -701,8 +701,8 @@ streams:
         temperature: {value: 308.15, provenance: assumed, source: "D-008"}
         pressure: {value: 280, provenance: assumed, source: "D-008"}
         phase: {value: liquid, provenance: assumed, source: "D-008"}
-        flow: {value: 2407.37, provenance: calculated, source: 'cheme process propagate: recycle SP201 from S22 (tear, broyden)', fingerprint: bb9962af9d4b1bae}
-        composition: {basis: mole_fraction, values: {IPA: 0.000427064, ACE: 0.0, H2: 0.0, H2O: 0.999573, C3H6: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle SP201 from S22 (tear, broyden)', fingerprint: bb9962af9d4b1bae}
+        flow: {value: 2407.37, provenance: calculated, source: 'cheme process propagate: recycle SP201 from S22 (tear, broyden)', fingerprint: e15a60d8d4698ce3}
+        composition: {basis: mole_fraction, values: {IPA: 0.000427064, ACE: 0.0, H2: 0.0, H2O: 0.999573, C3H6: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle SP201 from S22 (tear, broyden)', fingerprint: e15a60d8d4698ce3}
   - id: S24
     title: Demineralised make-up water
     from: DMW.out
@@ -714,7 +714,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006: demineralised water"}
-        flow: {value: 151.671, provenance: calculated, source: 'cheme process propagate: spec water (S26 H2O per S10 (mole) 1.2)', fingerprint: afdd2fd891d59b21}
+        flow: {value: 151.671, provenance: calculated, source: 'cheme process propagate: spec water (S26 H2O per S10 (mole) 1.2)', fingerprint: f716efa59f155f7c}
   - id: S25
     title: Lean water to the chiller
     from: M202.out
@@ -751,7 +751,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-007"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
         composition: {basis: mole_fraction, values: {CH4: 1.0}, provenance: assumed, source: "D-007: natural gas taken as methane"}
-        flow: {value: 159.26, provenance: assumed, source: "scripts/balance.py: the fuel whose heat (LHV) covers the reactor (Q4), the superheater (Q3) and the flue gas at 453 K with 1.5 % lost from the casing (D-007)"}
+        flow: {value: 173.21, provenance: assumed, source: "scripts/balance.py: the fuel whose heat (LHV) covers the reactor (Q4), the superheater (Q3) and the flue gas at the 603 K stack with 1.5 % lost from the casing (D-007)"}
   - id: S31
     title: Combustion air
     from: AIR.out
@@ -763,7 +763,7 @@ streams:
         pressure: {value: 101.325, provenance: assumed, source: "D-007"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
         composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: assumed, source: "D-007: dry air, argon counted as nitrogen"}
-        flow: {value: 3230.12, provenance: calculated, source: 'cheme process propagate: spec air (S32 O2 mole fraction 0.03)', fingerprint: afdd2fd891d59b21}
+        flow: {value: 3513.05, provenance: calculated, source: 'cheme process propagate: spec air (S32 O2 mole fraction 0.03)', fingerprint: f716efa59f155f7c}
   - id: S32
     title: Flue gas to the stack
     from: H101.out
@@ -771,18 +771,18 @@ streams:
     template: flue
     state:
       design:
-        temperature: {value: 453.15, provenance: assumed, source: "D-007: stack 180 degC, the flue gas temperature of node P8 (SRC-1, stream WS-FG1)"}
+        temperature: {value: 603.15, provenance: assumed, source: "scripts/balance.py, D-007: the convection coil E-103's feed inlet S4 (573.15 K), the heater's coldest flue-gas sink, plus a 30 K approach, ASSUMED; no steam raising or air preheat below it, so the 453 K of node P8 (SRC-1), which raises steam from its flue gas, is not reachable here"}
         pressure: {value: 101.325, provenance: assumed, source: "D-007"}
         phase: {value: vapor, provenance: assumed, source: "D-007"}
-        flow: {value: 3389.38, provenance: calculated, source: 'cheme process propagate: reactor H101 from S30 S31', fingerprint: 0e258512c4641c42}
-        composition: {basis: mole_fraction, values: {CH4: 0.0, N2: 0.725656, O2: 0.0300001, CO2: 0.0814479, H2O: 0.162896}, provenance: calculated, source: 'cheme process propagate: reactor H101 from S30 S31', fingerprint: 366a5e895dba58e8}
+        flow: {value: 3686.26, provenance: calculated, source: 'cheme process propagate: reactor H101 from S30 S31', fingerprint: bd48168b54becfbd}
+        composition: {basis: mole_fraction, values: {CH4: 0.0, N2: 0.725656, O2: 0.0299999, CO2: 0.081448, H2O: 0.162896}, provenance: calculated, source: 'cheme process propagate: reactor H101 from S30 S31', fingerprint: f032c4cf4252e33b}
   # energy streams: Q4 (R101) and Q5 (H101) are core's conversion-step duties; the rest from
   # scripts/balance.py (D-005 to D-009)
   - {id: Q1, title: "Feed / effluent exchanger E-101: effluent to feed vapour", kind: energy, from: E101H.q, to: E101C.q, state: {design: {duty: {value: 799.5, provenance: assumed, source: "scripts/balance.py: S3 heated to S4"}}}}
   - {id: Q2, title: "Feed vaporiser E-102 (LP steam)", kind: energy, from: LPS.e102, to: E102.stm, state: {design: {duty: {value: 1786.4, provenance: assumed, source: "scripts/balance.py: S2 heated and vaporised to S3"}}}}
   - {id: Q3, title: "Feed superheater E-103 in the heater's convection section", kind: energy, from: H101.sup, to: E103.q, state: {design: {duty: {value: 123.2, provenance: assumed, source: "scripts/balance.py: S4 heated to S5"}}}}
   - {id: Q4, title: "Heater H-101 to the reactor tubes: heat of reaction and the feed's heating to the outlet", kind: energy, from: H101.heat, to: R101.heat, state: {design: {duty: {value: 1894.5, provenance: assumed, source: "scripts/balance.py: ideal-gas enthalpy of S6 less S5 with the ATcT formation enthalpies of materials.yaml (the heat of reaction and the feed's heating from 598 to 623 K); core compares it with R101's conversion duty, and the heater's model needs it as a given duty (D-005)"}}}}
-  - {id: Q5, title: "Heater casing loss to the ambient air", kind: energy, from: H101.loss, to: AMBIENT.h101, state: {design: {duty: {value: 33.2018, provenance: calculated, source: 'cheme process propagate: conversion duty H101 from S30 S31 S32', fingerprint: dce4ba6a7176f475}}}}
+  - {id: Q5, title: "Heater casing loss to the ambient air", kind: energy, from: H101.loss, to: AMBIENT.h101, state: {design: {duty: {value: 36.0692, provenance: calculated, source: 'cheme process propagate: conversion duty H101 from S30 S31 S32', fingerprint: afea500b14d9eda9}}}}
   - {id: Q6, title: "Effluent condenser E-104 (cooling water)", kind: energy, from: E104.cw, to: CW.e104, state: {design: {duty: {value: 1412.2, provenance: assumed, source: "scripts/balance.py: S7 cooled and partly condensed to S8"}}}}
   - {id: Q7, title: "Effluent chiller E-105 (chilled water)", kind: energy, from: E105.chw, to: CHW.e105, state: {design: {duty: {value: 346.5, provenance: assumed, source: "scripts/balance.py: S8 cooled and partly condensed to S9"}}}}
   - {id: Q8, title: "C-201 reboiler (LP steam)", kind: energy, from: LPS.c201, to: C201.stm, state: {design: {duty: {value: 5709.2, provenance: assumed, source: "scripts/balance.py: C-201's energy balance with its condenser Q9"}}}}

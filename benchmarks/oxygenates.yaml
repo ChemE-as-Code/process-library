@@ -113,7 +113,7 @@
 # acetone-ipa-1 (#1908): the isopropanol, LP steam and electricity KPIs are bound to single values
 # of node P8 of the Port of Rotterdam model (Tan et al. 2024, CC BY 4.0), a modelled plant of the
 # same route and capacity. Independent of the dataset's numbers: acetone-ipa-1 takes only its
-# capacity, product purity and stack temperature from P8, not its yields or utilities. All three
+# capacity and product purity from P8, not its yields, utilities or stack temperature. All three
 # are out of range with the reasons of the design's deviations (dry feed, no hydrogen compression).
 #
 schema: cheme-as-code/benchmarks/v1
@@ -998,7 +998,7 @@ kpis:
           of acetone product (99.54 wt%), so 59.7 x 0.8673 / 50.23 = 1.0308 kg per kg of product
           (our arithmetic), about 99.9 % of the stoichiometric yield on contained acetone.
           Independent of acetone-ipa-1, which takes its selectivity from US 4 472 593 and only
-          its capacity, product purity and stack temperature from P8.
+          its capacity and product purity from P8.
         conditions: {technology: "isopropanol dehydrogenation with a natural-gas fired reactor heater, hydrogen recovered and compressed, isopropanol/water azeotrope feed (Aspen Plus model)", region: NL, year: 2024}
         source:
           citation: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, CC BY 4.0"
@@ -1011,17 +1011,19 @@ kpis:
     unit: kWh/kg
     references:
       - id: rotterdam-p8-lp-steam
-        range: [1.520, 1.520]
+        range: [1.767, 1.767]
         basis: unallocated
         note: >-
-          One modelled plant, not a range: node P8 uses 274.88 TJ/y of LP steam for 50.23 kt/y of
-          acetone product, 1.520 kWh per kg (our arithmetic). The node also exports MP and HP steam
-          (30.38 and 80.51 TJ/y), raised from its fired heater, which this KPI does not net out.
+          One modelled plant, not a range: node P8 uses 319.53 TJ/y of LP steam (gross) for 50.23
+          kt/y of acetone product, 1.767 kWh per kg (our arithmetic). The node raises 44.65 TJ/y of
+          LP steam itself, so its net LP steam is 274.88 TJ/y (1.520 kWh/kg); it also exports MP and
+          HP steam (30.38 and 80.51 TJ/y) raised from its fired heater. Neither is netted out here:
+          the KPI is gross use, as acetone-ipa-1 raises no steam.
         conditions: {technology: "isopropanol dehydrogenation with a natural-gas fired reactor heater, isopropanol/water azeotrope feed (Aspen Plus model)", region: NL, year: 2024}
         source:
           citation: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, CC BY 4.0"
           url: https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545
-          locator: "node P8 (Acetone): energy consumption, LPS; output PS-ACE (flow)"
+          locator: "node P8 (Acetone): energy use, LPS (gross; energy production LPS-GEN for the net); output PS-ACE (flow)"
           kind: other
           accessed: "2026-12-17"
   acetone-ipa-specific-electricity:
@@ -1418,7 +1420,7 @@ datasets:
       ipa-specific-electricity: {expression: feed:POWER / product:IPAP, per: product:IPAP}
   - process: acetone-ipa-1
     dataset: acetone-by-gas-phase-dehydrogenation-of-isopropanol-hydrogen-co-product-50-kt-a
-    conditions: {technology: "gas-phase dehydrogenation of dry isopropanol in catalyst tubes of a natural-gas fired heater, 598 to 623 K, 260 to 235 kPa(a), 90 % conversion per pass, 99.4 % selectivity, water scrubbing of the hydrogen (not compressed), acetone column and azeotrope recycle column", basis: "concept balance after Tohaneanu et al. 2014 and US 4 472 593, column and scrubber splits ASSUMED, duties on modified UNIFAC (acetone-ipa-1 DESIGN.md D-004 to D-009)", region: generic, year: 2026}
+    conditions: {technology: "gas-phase dehydrogenation of dry isopropanol in catalyst tubes of a natural-gas fired heater (stack 603 K), 598 to 623 K, 260 to 235 kPa(a), 90 % conversion per pass, 99.4 % selectivity (ASSUMED at that conversion), water scrubbing of the hydrogen (not compressed), acetone column and azeotrope recycle column", basis: "concept balance with the reactor temperatures, outlet pressure and conversion of Tohaneanu et al. 2014 and the selectivity of US 4 472 593, fired-tube heating the library's choice (D-005), column and scrubber splits ASSUMED, duties on modified UNIFAC (acetone-ipa-1 DESIGN.md D-004 to D-009)", region: generic, year: 2026}
     kpis:
       acetone-ipa-specific-isopropanol:
         expression: feed:IPA * 0.9996 / product:ACEP
@@ -1429,13 +1431,17 @@ datasets:
           acetone from US 4 472 593's brass catalyst (the rest lumped as propylene and water,
           DESIGN.md D-004) and loses a little isopropanol in the purge water and the hydrogen, while
           P8's model converts the isopropanol almost stoichiometrically. 0.9996 is the feed's
-          isopropanol mass fraction. Not tuned to P8.
+          isopropanol mass fraction. Not tuned to P8. The patent measured the 99.4 wt% at only 70 wt%
+          conversion; at the 90 % used here it is ASSUMED and optimistic: the patent's Cu-Zn-Cr
+          examples give 93.3 to 99.1 wt% at 88 to 97 % conversion, which would raise the use by
+          about 0.3 to 6 % and widen the gap to P8.
       acetone-ipa-specific-lp-steam:
         expression: feed:LPS / product:ACEP
         per: product:ACEP
         reference: rotterdam-p8-lp-steam
         out_of_range_reason: >-
-          1.261 kWh/kg against P8's 1.520 (17 % below): P8 takes the 87 wt% azeotrope from its
+          1.261 kWh/kg against P8's gross 1.767 (29 % below; both gross LP steam use, P8's net
+          use after the LP steam it raises itself is 1.520): P8 takes the 87 wt% azeotrope from its
           isopropanol plant and vaporises its water too, while acetone-ipa-1 takes dry isopropanol
           from isopropanol-1, which has already spent steam on the drying (DESIGN.md D-003); the
           two designs also split the heat between steam and the fired heater differently (P8

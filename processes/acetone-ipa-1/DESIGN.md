@@ -8,12 +8,12 @@ in our own words with the source named; estimates are marked ASSUMED.
 
 | id | source | locator | access | used for |
 |---|---|---|---|---|
-| SRC-1 | Tan M., Ibarra-Gonzalez P., Nikolic I., Ramirez Ramirez A. (2024): Representative model of the Port of Rotterdam input data, 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545 (CC BY 4.0; paper doi:10.1007/s43615-024-00410-5); tracker #1887 | node P8 (acetone from isopropanol): its summary of inputs, outputs and utilities | open, CC BY 4.0 (`NOTICE.md`) | capacity, product grade, stack temperature, the per-kg cross-check of feed, steam and power (D-002, D-007, D-010) |
-| SRC-2 | US 4,472,593 A (Shell Oil, 1984), conversion of isopropanol to acetone | description and examples (copper and brass catalysts, 200 to 500 degC, selectivities) | Google Patents | catalyst family, temperature window, 99.4 % selectivity, propylene as the by-product (D-004, D-005) |
-| SRC-3 | US 2,586,694 A (Standard Oil Development, 1952), vapour-phase dehydrogenation of isopropanol over zinc oxide | description (pressure near 1 to 2 atm, condensation by-products) | Google Patents | low reactor pressure, heavies named as an open item (D-004, D-005) |
+| SRC-1 | Tan M., Ibarra-Gonzalez P., Nikolic I., Ramirez Ramirez A. (2024): Representative model of the Port of Rotterdam input data, 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545 (CC BY 4.0; paper doi:10.1007/s43615-024-00410-5); tracker #1887 | node P8 (acetone from isopropanol): its summary of inputs, outputs and utilities | open, CC BY 4.0 (`NOTICE.md`) | capacity, product grade, the per-kg cross-check of feed, steam and power (D-002, D-010); its firing and flue gas as a comparison only (D-007) |
+| SRC-2 | US 4,472,593 A (Shell Oil, 1984), conversion of isopropanol to acetone | description and examples (copper and brass catalysts, 200 to 500 degC, selectivities; test conditions: 85/15 wt isopropanol/water feed, hydrogen co-fed, about 80 psi) | Google Patents | catalyst family, temperature window, the 99.4 wt% selectivity of its brass catalyst at 70 wt% conversion and 400 degC, the Table I range of its Cu-Zn-Cr catalysts, propylene as the by-product (D-004, D-005) |
+| SRC-3 | US 2,586,694 A (Standard Oil Development, 1952), vapour-phase dehydrogenation of isopropanol over zinc oxide | description (pressure near 1 to 2 atm, mesityl oxide as the main condensation by-product over zinc oxide) | Google Patents | low reactor pressure, heavies named as an open item, the selectivity caveat for zinc oxide (D-004, D-005) |
 | SRC-4 | Tohaneanu M.C., Plesu V., Iancu P., Bumbac G., Ruiz A.E.B., Bonet Ruiz J. (2014): Simulation and process integration of clean acetone plant, Chem. Eng. Trans. 39, 469-474, doi:10.3303/CET1439079 | sections 2 to 6 | open access (AIDIC) | reactor 598 to 623 K at 235 kPa, single-pass conversion 90 % as usual, flash at 288 K, water absorber, direct column sequence with the azeotrope recycled and the bottoms water returned to the absorber, cumene route as the main route (D-001, D-005, D-006, D-008, D-010) |
 | SRC-5 | library processes `isopropanol-1` (feed, its product grade) and `acetone-1` (cumene route) | their process.yaml, flowsheet.yaml, lca dataset | this repository | feed grade, consumer and market context (D-003, D-010) |
-| SRC-6 | Bell C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT) | ATcT formation enthalpies, ideal-gas heat capacities, heats of vaporisation, vapour pressures, modified UNIFAC (Dortmund), IAPWS steam | open Python packages | heats of reaction, equilibrium conversion, all duties and temperatures of `scripts/balance.py` (D-004 to D-009) |
+| SRC-6 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (C. Bell, MIT) | methods queried: formation enthalpies ATCT_G (Active Thermochemical Tables); standard entropies CRC (CRC Handbook of Chemistry and Physics) and YAWS for propylene (Yaws' handbook); ideal-gas heat capacities fitted to thermo's TRCIG (TRC tables: isopropanol, acetone, propylene, methane) and HEOS_FIT (hydrogen, water, nitrogen, oxygen, CO2); heat of vaporisation DIPPR_PERRY_8E for isopropanol (Perry's Chemical Engineers' Handbook, 8th ed., drawing on DIPPR 801) and HEOS_FIT for acetone and water; vapour pressures WAGNER_MCGARRY (isopropanol), HEOS_FIT (acetone) and IAPWS_PSAT (water); modified UNIFAC (Dortmund) groups and DOUFIP2016 interaction parameters; IAPWS steam. Values per component in `process/materials.yaml`; the rest called at run time by `scripts/balance.py` | open-source packages queried 2026-12; single values, facts only, not open data (library ADR 0037); the underlying works (ATcT, CRC Handbook, Yaws, TRC, Perry's 8th ed. / DIPPR 801, the Wagner/McGarry correlations, the UNIFAC Dortmund publications) were not read here | heats of reaction, equilibrium conversion, all duties and temperatures of `scripts/balance.py` (D-004 to D-009) |
 
 Not used: Ullmann's, Kirk-Othmer and other licensed encyclopedias or databases; no ecoinvent or
 other licensed LCI values.
@@ -54,25 +54,38 @@ which is not touched here.
 
 ## D-004 Reactions, conversion and selectivity (2026-12-17)
 Decision: conversion specifications keyed on isopropanol: 90 % converted per pass, 99.4 % of it
-to acetone (DH, 0.8946) and 0.6 % to propylene and water (DHY, 0.0054). Heats of reaction from
+to acetone (DH, 0.8946) and 0.6 % to propylene and water (DHY, 0.0054); the selectivity is
+ASSUMED at this conversion (see below). Heats of reaction from
 ATcT formation enthalpies (SRC-6) on the ideal-gas basis at 298.15 K: DH +56.73 kJ/mol
 (SRC-4 gives 56 MJ/kmol, agreement), DHY +51.35 kJ/mol.
 Reason: 90 % is the single-pass conversion SRC-4 names as usual (their own model reaches 80 %);
 the equilibrium at 623 K and 235 kPa(a), computed in `scripts/balance.py` from the same formation
-data, allows 96 %, so 90 % is feasible. 99.4 % is the selectivity SRC-2 reports for brass at
-400 degC; propylene is the by-product SRC-2 names.
+data, allows 96 %, so 90 % is feasible. 99.4 % is the selectivity SRC-2 reports for a conventional
+brass catalyst, measured at only 70 wt% conversion, 400 degC and LHSV 4.4, with an 85/15 wt
+isopropanol/water feed, hydrogen co-fed and about 80 psi, and given on a weight basis; the
+flowsheet uses it as a molar split of the isopropanol converted. Propylene is the by-product
+SRC-2 names.
 Rejected: a kinetic model (the LHHW rate of SRC-4 cites a 1970 thesis we did not read).
-Assumptions: SRC-2's selectivity carries over to the unchosen catalyst (ASSUMED); mesityl oxide,
-diacetone alcohol and other condensation products (SRC-3) are not modelled (O-2).
+Assumptions: SRC-2's 99.4 % carries over to 90 % conversion, 325 to 350 degC, a dry feed
+without hydrogen co-feed and the unchosen catalyst (ASSUMED). Selectivity usually falls as the
+conversion rises: SRC-2's own Cu-Zn-Cr examples (Table I) give 93.3 to 99.1 wt% at 88 to 97 wt%
+conversion (for example 99.1 wt% at 90.1 % and 420 degC, 96.8 wt% at 91.7 % and 400 degC), so
+99.4 % is the optimistic end: at 99.1 wt% the isopropanol use would be about 0.3 % higher, at
+96.8 wt% about 3 % and at 93.3 wt% about 6 %. Over zinc
+oxide SRC-3 names mesityl oxide as the main by-product, so 99.4 % is more optimistic still if
+zinc oxide were chosen. Mesityl oxide, diacetone alcohol and other condensation products are not
+modelled (O-2).
 
 ## D-005 Reactor and its heat (2026-12-17)
 Decision: R-101 is a multitubular fixed-bed reactor in the radiant section of the fired heater
 H-101: inlet 598 K, outlet 623 K, 260 to 235 kPa(a). The endothermic duty Q4 = 1894.5 kW is
 calculated by `scripts/balance.py` from the stream enthalpies (ideal gas, formation enthalpies
 included) and compared by core's conversion-step duty on the same data.
-Reason: temperatures and pressure from SRC-4, inside the 250 to 450 degC window of SRC-2 and near
-the low pressure SRC-3 favours. Direct firing replaces the heating oil of SRC-4 (fewer loops;
-P8 also burns natural gas).
+Reason: the 598/623 K temperatures and the 235 kPa(a) outlet from SRC-4, inside the 250 to 450
+degC window of SRC-2 and near the low pressure SRC-3 favours; the 260 kPa(a) inlet is the outlet
+plus the ASSUMED bed drop. The heat supply is the library's own choice: direct firing (catalyst
+tubes in the radiant section) replaces the heating oil of SRC-4 (fewer loops; P8 also burns
+natural gas).
 Rejected: a hot-oil loop (one more fluid and heater, no change to the fuel balance).
 Assumptions: pressure drops (ASSUMED: 25 kPa over the bed, 10 to 30 kPa per exchanger).
 
@@ -91,14 +104,21 @@ Assumptions: hydrogen and propylene insoluble in the liquids; the hydrogen user 
 
 ## D-007 Fired heater H-101 (2026-12-17)
 Decision: natural gas, taken as methane, burnt with dry air at 3 mol% O2 in the wet flue gas
-(about 15 % excess air, ASSUMED, a usual heater figure); no air preheat; stack 453 K, the flue
-gas temperature of P8 (SRC-1); casing loss 1.5 % of the fired heat (ASSUMED). The radiant
-section supplies Q4, the convection coil E-103 the feed superheat (123 kW); the fuel (159 kg/h,
-2213 kW LHV) follows from the heater's energy balance, the loss Q5 is core's residual (33 kW).
-Reason: a closed energy balance on the fuel with open data only.
-Rejected: P8's firing (about 11 MW with large excess air, 12.3 wt% O2 in its flue gas, and MP/HP
-steam export, SRC-1): a deviation, P8 recovers flue gas heat as steam we do not model; our
-heater fires about 5 times less.
+(about 18 % excess air, 2.37 mol O2 per mol of methane, ASSUMED, a usual heater level); no air
+preheat; casing loss 1.5 % of the fired heat (ASSUMED). The radiant section supplies Q4 (the
+flue gas leaves it at about 704 K, above the 623 K reactor outlet), the convection coil E-103 the
+feed superheat (123 kW, feed 573 to 598 K). E-103 is the coldest flue-gas sink, so the stack is
+its feed inlet plus a 30 K approach: 603 K (ASSUMED approach; `scripts/balance.py` sets it). The
+fuel (173 kg/h, 2407 kW LHV, heater efficiency 83.8 % on LHV) follows from the heater's energy
+balance, the loss Q5 is core's residual (36 kW).
+Reason: a closed energy balance on the fuel with open data only, with a stack temperature the
+modelled coils can reach.
+Rejected: P8's stack at 453 K (SRC-1, stream WS-FG1): P8 reaches it by raising MP and HP steam
+from its flue gas, which this design does not model; without such a coil the flue gas cannot be
+cooled below the feed entering E-103. P8's firing (about 11 MW with large excess air, 12.3 wt%
+O2 in its flue gas, and MP/HP steam export, SRC-1) is a deviation for the same reason; our
+heater fires about 4.6 times less. A steam-raising or air-preheat coil would recover about 190
+kW and save about 8 % of the fuel (O-7).
 Assumptions: NOx, CO and fugitive emissions not estimated (excluded in `lca/lca.yaml`).
 
 ## D-008 Purification: two columns, interchanger, purge (2026-12-17)
@@ -119,8 +139,7 @@ Assumptions: the splits and the reflux factor; C-201 takes 5.7 MW of steam, 72 %
 ## D-009 Utilities and drivers (2026-12-17)
 Decision: LP steam 450 kPa(a) (421 K saturation, IAPWS); cooling water 298/308 K; chilled water
 279/285 K; electric pumps P-101, P-201, P-202 and the reflux pumps at 0.65 efficiency (ASSUMED,
-all levels ASSUMED). Per kg of acetone: 1.261 kWh LP steam, 0.0255 kg natural gas (0.354 kWh
-LHV), 1.172 kWh to cooling water, 0.076 kWh to chilled water, 0.0007 kWh electricity.
+all levels ASSUMED). Per kg of acetone: 1.261 kWh LP steam, 0.0277 kg natural gas (0.385 kWh LHV), 1.172 kWh to cooling water, 0.076 kWh to chilled water, 0.0007 kWh electricity.
 Reason: usual site utility levels; the reboilers at 364 and 380 K need no more than LP steam.
 Assumptions: the chilled-water plant and the cooling tower are outside the battery limit (their
 power is in the utilities' own datasets); no heat integration beyond E-101 and E-202.
@@ -136,26 +155,27 @@ recorded as a comparison). The curated entry is in `lci/mappings.yaml`. The feed
 this route is a second supplier with an ASSUMED 5 % share against 95 % for `acetone-1`, because
 SRC-4 names the cumene route as the main one; no production statistic by route was found.
 Cross-check with P8 (SRC-1) in `benchmarks/oxygenates.yaml`: isopropanol 1.0375 vs 1.0308 kg/kg
-(P8's higher selectivity), LP steam 1.261 vs 1.520 kWh/kg (dry feed; P8 splits steam levels),
+(P8's higher selectivity), LP steam 1.261 vs 1.767 kWh/kg of gross LP steam use (dry feed; P8 splits steam levels;
+1.520 net of the LP steam P8 raises itself),
 electricity 0.0007 vs 0.0456 kWh/kg (no hydrogen compressor, no own refrigeration here).
 Assumptions: the 5 % share (O-5); allocation by LHV is a choice, mass is shown alongside.
 
 ## Deviations from the Rotterdam node P8 (SRC-1)
 
-Same: capacity (50 kt/a), product grade (99.5 to 99.6 wt%), stack temperature (453 K), natural
-gas as fuel. Different: dry isopropanol instead of 87 wt% aqueous feed (D-003); hydrogen not
-compressed (D-006); no MP/HP steam export and about 5 times less fuel (D-007); chilled water
-instead of an R134a refrigeration duty (D-006, D-009); per-kg results above (D-010).
+Same: capacity (50 kt/a), product grade (99.5 to 99.6 wt%), natural gas as fuel. Different:
+dry isopropanol instead of 87 wt% aqueous feed (D-003); hydrogen not compressed (D-006); no
+MP/HP steam export, stack at 603 K instead of 453 K and about 4.6 times less fuel
+(D-007); chilled water instead of an R134a refrigeration duty (D-006, D-009); per-kg results
+above (D-010).
 
 ## ASSUMED values (summary)
 
 Operating time 8000 h; feed temperature and grade; feed/effluent approach 50 K; pressure drops;
-selectivity carried over to the catalyst; flash and absorber temperatures (sourced 288 K),
+selectivity carried over to 90 % conversion, the conditions and the catalyst; flash and absorber temperatures (sourced 288 K),
 absorber water ratio, stages and intercooler; hydrogen delivery pressure; 3 mol% O2, casing loss
-1.5 %, no air preheat, methane as fuel; C-201 and C-202 splits; reflux factor 1.3; E-202 and
+1.5 %, no air preheat, 30 K stack approach over E-103's inlet, methane as fuel; C-201 and C-202 splits; reflux factor 1.3; E-202 and
 E-203 approaches; purge 5 %; utility levels; pump efficiency; market share 5 %. Heat demand
-resting on ASSUMED splits and the reflux factor: the two reboilers, 6.1 MW of the 10.1 MW of
-steam and fired heat (about 60 %); vaporiser, reactor and superheat duties are calculated from
+resting on ASSUMED splits and the reflux factor: the two reboilers, 6.1 MW of the 10.3 MW of steam and fired heat (about 60 %); vaporiser, reactor and superheat duties are calculated from
 SRC-6 data with sourced conditions.
 
 ## Open items
@@ -165,8 +185,17 @@ SRC-6 data with sourced conditions.
 - O-3 No rigorous column or absorber model (DWSIM): splits and reflux are ASSUMED.
 - O-4 Hydrogen user, pressure and purity requirement unknown; no compressor or PSA.
 - O-5 Market share of the route ASSUMED (5 %); a sourced statistic would replace it.
-- O-6 Consumers (bisphenol-a-1, isophorone-1, methyl-methacrylate-1, others) link to
-  `acetone-1` directly; they were not relinked to the market.
+- O-6 The acetone consumers bisphenol-a-1, isophorone-1, methyl-methacrylate-1,
+  carbon-tetrabromide-1 and cyanocobalamin-1 pin `acetone-1` (`dataset:` in their
+  lca/mappings.yaml) and were not edited. In the default build (no location) they keep
+  acetone-1. In an install for a region their pins yield to `market:acetone:GLO` (ADR 0059
+  decision 5; GLO ends every region chain), so about 5 % of their acetone then comes from this
+  route at the ASSUMED share (O-5). None of the pins is marked `regional: {fixed: ...}`; a
+  consumer that needs the cumene plant's acetone (for example an integrated phenol/acetone
+  supply) would need that, with a reason from its own sources.
+- O-7 No flue-gas heat recovery below E-103 (no steam raising, no air preheat): the stack stays
+  at 603 K (D-007). A coil would save about 8 % of the fuel; if it raised steam, the steam would
+  be a third co-product to allocate.
 
 ## Limits
 

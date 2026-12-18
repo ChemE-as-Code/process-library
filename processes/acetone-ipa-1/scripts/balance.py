@@ -16,7 +16,11 @@ streams and gives what core has no model for:
   the effluent condenser and chiller (Q6, Q7), the columns' condensers and reboilers (Q8, Q9,
   Q11, Q12), the interchanger E-202 (Q13), the coolers (Q10, Q14, Q15) and the pumps (P1 to P5);
 - the natural gas S30 that the heater burns: its heat (LHV, from the same formation enthalpies)
-  covers Q3, Q4 and the flue gas at 453 K, with 1.5 % of it lost from the casing (D-007).
+  covers Q3, Q4 and the flue gas at the stack, with 1.5 % of it lost from the casing (D-007).
+  The stack temperature S32 is the coldest flue-gas heat sink, the convection coil E-103's feed
+  inlet S4, plus a 30 K approach (ASSUMED): the heater has no colder coil (no steam raising, no
+  air preheat), so it cannot cool its flue gas further. The script also prints the flue gas
+  temperature leaving the radiant section, which must stay above the reactor outlet.
 
 It also checks the ASSUMED splits of V101 and T101 against a flash and a Kremser calculation and
 prints the reaction equilibrium at the reactor's outlet (both printed only).
@@ -26,7 +30,7 @@ process/materials.yaml (reference ideal gas at 298.15 K, as the flowsheet's
 `enthalpy_reference`); a liquid is the ideal gas less thermo 0.6.1's heat of vaporization at its
 temperature (heats of mixing left out). Phase equilibrium: modified UNIFAC (Dortmund) activity
 coefficients with thermo's vapour pressures, ideal vapour; hydrogen, propylene and the flue-gas
-components are not condensed (an estimate, DESIGN.md SRC-7, L-1). Minimum reflux: the pinch of
+components are not condensed (an estimate, DESIGN.md SRC-6, L-1). Minimum reflux: the pinch of
 the acetone/water binary (C-201, isopropanol counted as water) and of the isopropanol/water
 binary (C-202), saturated liquid feeds; reflux 1.3 times the minimum (ASSUMED, D-008).
 
@@ -58,6 +62,7 @@ E202_APPROACH = 10.0  # K, hot inlet to cold outlet (D-008)
 CW_RETURN_K = 308.15  # K, cooling-water return (flowsheet CW terminal)
 E203_APPROACH = 5.0  # K, E-203 hot inlet to cooling-water return (ASSUMED, D-008)
 CASING_LOSS = 0.015  # of the fired heat, LHV (D-007)
+STACK_APPROACH = 30.0  # K, stack over E-103's cold inlet S4, the coldest flue-gas sink (D-007)
 KREMSER_STAGES = 10  # theoretical stages of T-101 (D-006)
 PUMP_EFF = 0.65  # pump and motor
 RHO = {"IPA": 770.0, "ACE": 780.0, "H2O": 990.0}  # kg/m3 near 300-330 K, rounded (thermo 0.6.1)
@@ -277,7 +282,8 @@ def main() -> None:
     a = (2.0 + y_o2) / (1.0 - y_o2 / 0.21)  # kmol O2 in the air per kmol CH4
     o2_per_ch4 = a
     lhv = h_ig("CH4", T0) + 2 * 0.0 - (h_ig("CO2", T0) + 2 * h_ig("H2O", T0))  # kJ/kmol, water as vapour
-    t_flue = temp["S32"]
+    t_flue = temp["S4"] + STACK_APPROACH
+    put_t("S32", t_flue)
     flue = {"CO2": 1.0, "H2O": 2.0, "O2": a - 2.0, "N2": a * 0.79 / 0.21}
     flue_sens = sum(v * h_ig(c, t_flue, False) for c, v in flue.items())  # per kmol CH4
     air_sens = (a * h_ig("O2", temp["S31"], False) + a * 0.79 / 0.21 * h_ig("N2", temp["S31"], False))
@@ -286,6 +292,10 @@ def main() -> None:
     n_ch4 = (q3 + q4) * 3600.0 / per_kmol
     out["S30"] = {"flow": round(n_ch4 * comps["CH4"]["molar_mass"], 2)}
     fired = n_ch4 * lhv / 3600.0
+    # flue gas leaving the radiant section (entering E-103): the stack's enthalpy plus Q3
+    h_bw = n_ch4 * flue_sens / 3600.0 + q3
+    t_bridgewall = solve_t(lambda t: n_ch4 * sum(v * h_ig(c, t, False) for c, v in flue.items()) / 3600.0 - h_bw,
+                           t_flue, 2500.0)
     # ---- E-104, E-105: condensation of the effluent
     v8, l8 = flash(n["S8"], temp["S8"], pres["S8"])
     v9, l9 = flash(n["S9"], temp["S9"], pres["S9"])
@@ -385,7 +395,9 @@ def main() -> None:
     print(f"C-201: Rmin {r201min:.3f} (pinch x {x201:.4f}), reflux {r201:.3f}; C-202: Rmin {r202min:.3f} "
           f"(pinch x {x202:.4f}), reflux {r202:.3f}")
     print(f"H-101: air O2 {o2_per_ch4:.4f} kmol per kmol CH4, fuel {n_ch4:.3f} kmol/h, fired {fired:.1f} kW (LHV), "
-          f"casing loss {CASING_LOSS * fired:.1f} kW, to the process {q3 + q4:.1f} kW")
+          f"casing loss {CASING_LOSS * fired:.1f} kW, to the process {q3 + q4:.1f} kW; stack {t_flue:.2f} K, "
+          f"flue gas leaving the radiant section {t_bridgewall:.1f} K (reactor outlet {temp['S6']} K), "
+          f"efficiency {(q3 + q4) / fired:.3f}")
     steam = q2 + q8 + q11
     cw = q6 + q9 + q10 + q12 + q14
     chw = q7 + q15 + q16

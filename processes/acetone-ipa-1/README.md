@@ -13,7 +13,8 @@ Markdown. Edited by people and by coding agents (Claude Code), checked by
 A continuous 50 kt/a plant for acetone from isopropanol (issue
 ChemE-as-Code/process-library#1908): (CH3)2CHOH -> (CH3)2CO + H2, endothermic (+56.7 kJ/mol
 from ATcT formation enthalpies), in the vapour phase over a copper- or zinc-based catalyst in
-tubes heated by a natural-gas fired heater, 598 to 623 K and 260 to 235 kPa(a). The effluent is
+tubes heated by a natural-gas fired heater (the library's choice), 598 to 623 K and 260 to
+235 kPa(a). The effluent is
 chilled and flashed; a water absorber washes the acetone out of the hydrogen, which leaves as a
 co-product (98.5 mol%). Two columns take acetone overhead and then the isopropanol/water azeotrope
 back to the reactor; their bottoms water returns to the absorber with a 5 % purge. The cumene
@@ -24,9 +25,10 @@ Headline numbers and their caveats:
   open Port of Rotterdam dataset (Tan et al. 2024, CC BY 4.0, `NOTICE.md`), with 262 kg/h of
   hydrogen co-product gas.
 - 90 % of the isopropanol converted per pass (equilibrium allows 96 %), 99.4 % of it to acetone
-  (US 4,472,593), the rest lumped as propylene and water.
+  (US 4,472,593 measured it at 70 wt% conversion; ASSUMED to hold at 90 %, D-004), the rest
+  lumped as propylene and water.
 - Per kg of acetone: 1.0375 kg isopropanol (from `isopropanol-1`), 1.261 kWh LP steam,
-  0.0255 kg natural gas, 0.0007 kWh electricity, 1.172 kWh to cooling water and 0.076 kWh to
+  0.0277 kg natural gas (stack at 603 K, D-007), 0.0007 kWh electricity, 1.172 kWh to cooling water and 0.076 kWh to
   chilled water.
 - The reactor duty (1.89 MW) is calculated from formation enthalpies and checked by core; the
   column reboilers (6.1 MW, about 60 % of the heat input) rest on ASSUMED splits and a reflux of

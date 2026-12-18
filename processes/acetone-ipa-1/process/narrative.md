@@ -38,7 +38,8 @@ the feed / effluent exchanger (S7), flue gas (S32) out.
 **Normal operation.** The mixed feed is pumped, vaporised with LP steam, superheated first by the
 hot effluent and then in the heater's convection section, and passes through catalyst-filled
 tubes in the heater's radiant section. The burners hold the reactor outlet temperature; the
-combustion air is trimmed to the flue-gas oxygen.
+combustion air is trimmed to the flue-gas oxygen. The convection coil is the coldest heat sink,
+so the flue gas leaves at about 603 K (no steam raising or air preheat, D-007).
 **Assumptions and open points.** Conversion and selectivity are conversion specifications, not a
 kinetic model; the catalyst, its volume, life and regeneration are not chosen (D-004, D-005,
 D-007, open items in DESIGN.md).

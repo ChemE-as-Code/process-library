@@ -7,8 +7,11 @@
 # process (their own reactor model reaches 80 %); the equilibrium at the reactor's outlet
 # (623 K, 235 kPa(a)) allows about 96 % (scripts/balance.py prints it from the formation data of
 # process/materials.yaml), so 90 % is below it. Of the isopropanol converted 99.4 % gives acetone
-# (the selectivity SRC-2 reports for its brass catalyst at 400 degC) and the other 0.6 % is lumped
-# as propylene and water (SRC-2 names propylene as the by-product of acidic supports; mesityl
+# and the other 0.6 % is lumped as propylene and water. 99.4 % is the selectivity SRC-2 reports
+# for a conventional brass catalyst at only 70 wt% conversion (400 degC, LHSV 4.4, 85/15 wt
+# isopropanol/water feed with hydrogen co-fed, about 80 psi), on a weight basis; it is used here as
+# a molar split at 90 % conversion, which is ASSUMED: SRC-2's Cu-Zn-Cr examples (Table I) give
+# 93.3 to 99.1 wt% at 88 to 97 wt% conversion, so 99.4 % is the optimistic end (DESIGN.md D-004) (SRC-2 names propylene as the by-product of acidic supports; mesityl
 # oxide and other condensation products, SRC-3, are not modelled: DESIGN.md D-004).
 # Both reactions are keyed on isopropanol, so that their conversions are the fractions of the
 # isopropanol fed that end in each product: 0.90 x 0.994 = 0.8946 and 0.90 x 0.006 = 0.0054.
@@ -25,7 +28,7 @@ reactions:
     reversible: true
     phase: vapor
     catalyst: "copper or zinc based (Cu-Zn-Cr on alpha-alumina, brass, zinc oxide), fixed bed in heated tubes (SRC-2, SRC-3)"
-    conversion: {key: IPA, value: 0.8946, provenance: assumed, source: "D-004: 90 % of the isopropanol fed per pass (Tohaneanu et al. 2014, CET 39, 469: the usual single-pass conversion) times 99.4 % selectivity to acetone (US 4 472 593, brass catalyst at 400 degC)"}
+    conversion: {key: IPA, value: 0.8946, provenance: assumed, source: "D-004: 90 % of the isopropanol fed per pass (Tohaneanu et al. 2014, CET 39, 469: the usual single-pass conversion) times 99.4 % selectivity to acetone, ASSUMED at this conversion: US 4 472 593 reports 99.4 wt% for its brass catalyst at 70 wt% conversion, 400 degC, LHSV 4.4 (its Table I: 93.3 to 99.1 wt% at 88 to 97 wt% conversion)"}
     heat_of_reaction: {value: 56730, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml (ATcT via chemicals 1.5.2): -216.07 + 0 + 272.80 kJ/mol; Tohaneanu et al. (2014) give 56 MJ/kmol"}
     sources: ["US 4 472 593 A (Shell Oil, 1984) Conversion of isopropanol to acetone", "Tohaneanu M.C. et al. (2014) Chemical Engineering Transactions 39, 469-474, doi:10.3303/CET1439079"]
   - id: DHY
@@ -35,7 +38,7 @@ reactions:
     reversible: false
     phase: vapor
     catalyst: "acidic sites of the support (SRC-2)"
-    conversion: {key: IPA, value: 0.0054, provenance: assumed, source: "D-004: the 0.6 % of the isopropanol converted that US 4 472 593 does not find as acetone with its brass catalyst, lumped as propylene and water, times 90 % conversion"}
+    conversion: {key: IPA, value: 0.0054, provenance: assumed, source: "D-004: the 0.6 % of the isopropanol converted that US 4 472 593 does not find as acetone with its brass catalyst (at 70 wt% conversion, weight basis), lumped as propylene and water, times 90 % conversion; ASSUMED at 90 % conversion (D-004)"}
     heat_of_reaction: {value: 51348, temperature: 298.15, provenance: calculated, source: "ideal-gas formation enthalpies of process/materials.yaml: 20.37 - 241.822 + 272.80 kJ/mol"}
     sources: ["US 4 472 593 A (Shell Oil, 1984): propylene named as by-product over acidic alumina"]
   # Heater firebox H101 (D-007): complete combustion of the natural gas.

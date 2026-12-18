@@ -13,12 +13,13 @@ location: GLO
 year: 2026
 boundary: gate-to-gate foreground of the plant
 technology: Gas-phase dehydrogenation of isopropanol on a solid catalyst (zinc oxide or copper type, not
-  chosen) in tubes in the radiant section of a natural-gas fired heater, 598 K in, 623 K out, 260 to 235
-  kPa(a) (Tohaneanu et al. 2014); 90 % of the isopropanol converted per pass, 99.4 % of it to acetone
-  (US 4 472 593); feed / effluent heat recovery, LP steam vaporiser, convection superheater; effluent
-  condensed with cooling water and chilled water to 288 K, flash drum and chilled-water scrubber for the
-  hydrogen; acetone column and isopropanol/water azeotrope column with the azeotrope recycled to the reactor;
-  dry isopropanol feed; 50 kt/a in 8000 h
+  chosen) in tubes in the radiant section of a natural-gas fired heater (the library's choice in place
+  of a heating-oil loop), 598 K in, 623 K out and 235 kPa(a) at the outlet (Tohaneanu et al. 2014), 260
+  kPa(a) at the inlet with an ASSUMED bed drop; 90 % of the isopropanol converted per pass (Tohaneanu
+  et al. 2014), 99.4 % of it to acetone (US 4 472 593 at 70 wt% conversion, ASSUMED at 90 %); feed / effluent
+  heat recovery, LP steam vaporiser, convection superheater; effluent condensed with cooling water and
+  chilled water to 288 K, flash drum and chilled-water scrubber for the hydrogen; acetone column and isopropanol/water
+  azeotrope column with the azeotrope recycled to the reactor; dry isopropanol feed; 50 kt/a in 8000 h
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
 - key: cutoff:dehydrogenation-catalyst
@@ -126,16 +127,18 @@ exchanges:
 - key: feed:NG
   title: Natural gas to the heater burners
   type: input
-  amount: 159.26
+  amount: 173.21
   unit: kg
   link:
-    source: flowsheet stream S30, fuel of the heater H-101, 0.0255 kg/kg (scripts/balance.py, D-007)
+    source: flowsheet stream S30, fuel of the heater H-101, 0.0277 kg/kg, stack at 603 K (scripts/balance.py,
+      D-007)
     missing: 'linked in the Atlas LCI to the shared natural-gas entry by mass, taken as methane (lca/mappings.yaml);
       connect to: natural gas, high pressure, at the consumer, market mix of the site region, including
       extraction, processing, transport and methane leakage'
   streams:
   - S30
-  source: flowsheet stream S30, fuel of the heater H-101, 0.0255 kg/kg (scripts/balance.py, D-007)
+  source: flowsheet stream S30, fuel of the heater H-101, 0.0277 kg/kg, stack at 603 K (scripts/balance.py,
+    D-007)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -149,7 +152,7 @@ exchanges:
 - key: feed:AIR
   title: Combustion air
   type: input
-  amount: 3230.12
+  amount: 3513.05
   unit: kg
   free: true
   streams:
@@ -311,7 +314,7 @@ exchanges:
 - key: product:FLUE
   title: Flue gas of the heater to the stack
   type: output
-  amount: 3389.38
+  amount: 3686.26
   unit: kg
   provenance: calculated
   streams:
@@ -323,10 +326,10 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      N2: 0.731035273
-      O2: 0.034522881
-      H2O: 0.105534051
-      CO2: 0.128907795
+      N2: 0.731035326
+      O2: 0.034522653
+      H2O: 0.105534058
+      CO2: 0.128907963
     formulas:
       N2: N2
       O2: O2
@@ -336,7 +339,7 @@ exchanges:
 - key: product:AMBIENT
   title: Heat lost from the heater's casing to the ambient air
   type: output
-  amount: 33.2018
+  amount: 36.0692
   unit: kWh
   provenance: calculated
   free: true
@@ -435,13 +438,13 @@ exchanges:
 - key: emission:CO2
   title: CO2 to the environment
   type: emission
-  amount: 436.9175031
+  amount: 475.188267
   unit: kg
   provenance: calculated
   link:
     elementary:
       subcompartment: non-urban-high-stack
-    source: fossil CO2 of the natural gas burnt in H-101 (S32, 0.0699 kg/kg), D-007
+    source: fossil CO2 of the natural gas burnt in H-101 (S32, 0.0760 kg/kg), D-007
   cas: 124-38-9
   flow:
   - list: ef-3.1
@@ -454,7 +457,7 @@ exchanges:
     unit: kg
   streams:
   - S32
-  source: fossil CO2 of the natural gas burnt in H-101 (S32, 0.0699 kg/kg), D-007
+  source: fossil CO2 of the natural gas burnt in H-101 (S32, 0.0760 kg/kg), D-007
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
@@ -468,7 +471,7 @@ exchanges:
 - key: emission:H2O
   title: H2O to the environment
   type: emission
-  amount: 357.6950003
+  amount: 389.0259772
   unit: kg
   provenance: calculated
   free: true
@@ -489,7 +492,7 @@ exchanges:
 - key: emission:N2
   title: N2 to the environment
   type: emission
-  amount: 2477.756335
+  amount: 2694.78628
   unit: kg
   provenance: calculated
   free: true
@@ -510,7 +513,7 @@ exchanges:
 - key: emission:O2
   title: O2 to the environment
   type: emission
-  amount: 117.011162
+  amount: 127.2594756
   unit: kg
   provenance: calculated
   free: true
@@ -558,8 +561,8 @@ provenance:
   plant: Acetone by gas-phase dehydrogenation of isopropanol, hydrogen co-product (50 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:1012360463da0bdc83b8abee687cbff4bfade4e962dba72efb1ce1d52d754320
-    lca/lca.yaml: sha256:eb1ff69b5f7de42aa8078945167a38e1b7ce782981759b1f43bdfbe9f73b8987
-    process.yaml: sha256:366ac54cdacc773ee0ebc6e1fe24837594481ba31f40668b36e884546124befb
-    process/flowsheet.yaml: sha256:9801cb0fbcf37fa68851cb6f960e2a4ef87413b22eaeedc21dc0334076b49db7
+    equipment/equipment-list.yaml: sha256:13658b627b76790a404916f9c1016f8e88c75893e4841f3a5db0d5eb6c59f889
+    lca/lca.yaml: sha256:bee9b7200f7e19f471a48a06d8754f14383f7951357e738599294d6e9d977806
+    process.yaml: sha256:a597993cf23746213f83b6cac593fa947fb1d1942dc0f3285a7aa6010bcc3afe
+    process/flowsheet.yaml: sha256:9fc2c9fed4e8f8dddf1f8b7cd106fb062c1495309c745ea41b061ee91b48e69f
     process/materials.yaml: sha256:a2178a2a23bde6c2efc62cd7f4f625b803000bd5783f0f33fde738d2b8cc3a71

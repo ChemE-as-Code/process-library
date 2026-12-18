@@ -30,7 +30,7 @@ boundary: cradle-to-gate
 case: design
 year: 2026
 location: GLO
-technology: "Gas-phase dehydrogenation of isopropanol on a solid catalyst (zinc oxide or copper type, not chosen) in tubes in the radiant section of a natural-gas fired heater, 598 K in, 623 K out, 260 to 235 kPa(a) (Tohaneanu et al. 2014); 90 % of the isopropanol converted per pass, 99.4 % of it to acetone (US 4 472 593); feed / effluent heat recovery, LP steam vaporiser, convection superheater; effluent condensed with cooling water and chilled water to 288 K, flash drum and chilled-water scrubber for the hydrogen; acetone column and isopropanol/water azeotrope column with the azeotrope recycled to the reactor; dry isopropanol feed; 50 kt/a in 8000 h"
+technology: "Gas-phase dehydrogenation of isopropanol on a solid catalyst (zinc oxide or copper type, not chosen) in tubes in the radiant section of a natural-gas fired heater (the library's choice in place of a heating-oil loop), 598 K in, 623 K out and 235 kPa(a) at the outlet (Tohaneanu et al. 2014), 260 kPa(a) at the inlet with an ASSUMED bed drop; 90 % of the isopropanol converted per pass (Tohaneanu et al. 2014), 99.4 % of it to acetone (US 4 472 593 at 70 wt% conversion, ASSUMED at 90 %); feed / effluent heat recovery, LP steam vaporiser, convection superheater; effluent condensed with cooling water and chilled water to 288 K, flash drum and chilled-water scrubber for the hydrogen; acetone column and isopropanol/water azeotrope column with the azeotrope recycled to the reactor; dry isopropanol feed; 50 kt/a in 8000 h"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 system_model: cutoff
 allocation:
@@ -59,7 +59,7 @@ flows:
     source: "flowsheet stream S24, the scrubber loop's make-up, 0.0243 kg/kg (D-006)"
   - key: feed:NG
     missing: "linked in the Atlas LCI to the shared natural-gas entry by mass, taken as methane (lca/mappings.yaml); connect to: natural gas, high pressure, at the consumer, market mix of the site region, including extraction, processing, transport and methane leakage"
-    source: "flowsheet stream S30, fuel of the heater H-101, 0.0255 kg/kg (scripts/balance.py, D-007)"
+    source: "flowsheet stream S30, fuel of the heater H-101, 0.0277 kg/kg, stack at 603 K (scripts/balance.py, D-007)"
   - key: feed:AIR
     free: true
     source: "combustion air of H-101, flowsheet stream S31 (D-007): ambient air carries no burden"
@@ -86,8 +86,8 @@ flows:
     source: "flowsheet stream S19, 0.0203 kg/kg (D-008)"
   - key: product:FLUE
     emission: true
-    source: "flue gas S32 of the heater H-101 to the stack at 453 K (D-007)"
-  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "fossil CO2 of the natural gas burnt in H-101 (S32, 0.0699 kg/kg), D-007"}
+    source: "flue gas S32 of the heater H-101 to the stack at 603 K (D-007)"
+  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "fossil CO2 of the natural gas burnt in H-101 (S32, 0.0760 kg/kg), D-007"}
   - {key: emission:N2, free: true, source: "atmospheric nitrogen of the combustion air returned"}
   - {key: emission:O2, free: true, source: "excess oxygen of the combustion air returned"}
   - {key: emission:H2O, free: true, source: "water vapour from combustion"}
