@@ -18,7 +18,7 @@ description: |
   yield and conversion of US 4,072,717 A (BASF) and the EU BREF on large volume organic
   chemicals (2017), with the air rate that holds the bed at 680 C; it is not kinetics. A boiler
   under the bed raises MP steam, a multistage absorber makes 50 wt% formalin, and the off-gas
-  (about 22 vol% hydrogen) burns without support fuel in a thermal oxidiser with an HP steam
+  (about 23 vol% hydrogen) burns without support fuel in a thermal oxidiser with an HP steam
   boiler (BAT 45 c). The absorber, the liquid-side heats and all duties come from an independent
   balance script; core has no qualified property method for aqueous formaldehyde. Capacity and
   boundary conditions follow the formaldehyde node of the open Rotterdam industrial cluster
@@ -40,12 +40,13 @@ validation:
     selectivities and conversions. The air rate, the absorber outlets and every duty come from
     scripts/silver_balance.py with ideal-gas enthalpies and assumed liquid-side heats (heat of
     solution of formaldehyde ASSUMED); core cannot evaluate the energy balance (no property
-    package covers aqueous formaldehyde). Checked against open ranges: methanol 1187 kg/t HCHO
-    (BREF Table 6.10: 1185-1226), off-gas 1657 Nm3/t with 22 vol% H2 (Table 6.3: 1500-1700, 18-27
-    %); electricity 46 kWh/t is below the BREF's 50-100 kWh/t (DESIGN.md D-007). Not reviewed.
+    package covers aqueous formaldehyde). Checked against open ranges: methanol 1204 kg/t HCHO
+    (BREF Table 6.10: 1185-1226), off-gas 1711 Nm3/t with 23 vol% H2 (Table 6.3: 1500-1700, 18-27
+    %; the volume just above); electricity 47 kWh/t is below the BREF's 50-100 kWh/t (DESIGN.md
+    D-007). Not reviewed.
 chemistry:
   inputs:
-    - {chemical: methanol, role: feedstock, note: "feed:MEOH: methanol from storage (e.g. methanol-1), 0.594 kg/kg formalin"}
+    - {chemical: methanol, role: feedstock, note: "feed:MEOH: methanol from storage (e.g. methanol-1), 0.602 kg/kg formalin"}
     - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Process air, 0.44 mol% water (Rotterdam node M7); the oxidant"}
     - {chemical: air, role: feedstock, inventory_key: "feed:CAIR", note: "Combustion air to the thermal oxidiser"}
     - {chemical: water, role: feedstock, inventory_key: "feed:PWV", note: "Demineralised water to the vaporiser (steam ballast)"}

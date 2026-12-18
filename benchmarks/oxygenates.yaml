@@ -113,8 +113,9 @@
 #
 # formaldehyde-silver-1 (#1907): both KPIs are bound to the LVOC BREF's Table 6.10 for the silver
 # process. The methanol KPI is partly dependent: the dataset's yield comes from US 4 072 717 A
-# Example 1 and was checked against the same BREF table (DESIGN.md D-004), so it tests the
-# balance's losses (off-gas, product methanol), not new data. The electricity KPI is independent
+# Example 1 (88.7 % on methanol fed, 89.88 % on methanol converted) and was checked against the
+# same BREF table (DESIGN.md D-004), so it tests the balance's losses (off-gas, product methanol),
+# not new data. The electricity KPI is independent
 # of the dataset's own drive powers.
 schema: cheme-as-code/benchmarks/v1
 family: oxygenates
@@ -1435,7 +1436,7 @@ datasets:
         expression: feed:H2F / (product:NBOL + product:IBOL)
   - process: formaldehyde-silver-1
     dataset: formaldehyde-silver-catalyst-methanol-oxidative-dehydrogenation-12.5-t-h-formalin-50-wt
-    conditions: {technology: "silver catalyst, high methanol conversion (98.6 %), single pass with steam ballast, adiabatic bed at 953 K, absorption to 50 wt% formalin without a methanol column, thermal oxidiser of the off-gas raising HP steam; 12.5 t/h formalin", basis: "concept balance by scripts/silver_balance.py, yield 0.899 and conversion from US 4 072 717 A Example 1 (formaldehyde-silver-1 DESIGN.md D-004 to D-008)", region: RER, year: 2026}
+    conditions: {technology: "silver catalyst, high methanol conversion (98.6 %), single pass with steam ballast, adiabatic bed at 953 K, absorption to 50 wt% formalin without a methanol column, thermal oxidiser of the off-gas raising HP steam; 12.5 t/h formalin", basis: "concept balance by scripts/silver_balance.py, yield 0.887 on methanol fed (89.88 % on methanol converted) and conversion 0.986 from US 4 072 717 A Example 1 (formaldehyde-silver-1 DESIGN.md D-004 to D-008)", region: RER, year: 2026}
     constants:
       hcho-in-formalin:
         value: 0.5
@@ -1452,8 +1453,10 @@ datasets:
         per: product:FORMALIN
         reference: bref-lvoc-2017-fa-silver-electricity
         out_of_range_reason: >-
-          46 kWh/t, below the range: the air blower, the combustion air fan and an 80 kW pumps
+          47 kWh/t, below the range: the air blower, the combustion air fan and an 80 kW pumps
           lump, all at ASSUMED efficiencies, and no gas engine or other off-gas machine; the pumps
           lump is the weakest number and was not tuned up to meet the range (D-007 in
-          processes/formaldehyde-silver-1/DESIGN.md). ROT M7's 54 kWh/t lies inside.
+          processes/formaldehyde-silver-1/DESIGN.md). The Port of Rotterdam model's formaldehyde
+          node M7 (Tan et al. 2024, 4TU.ResearchData doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545,
+          CC BY 4.0) gives 54 kWh/t, inside the range.
 

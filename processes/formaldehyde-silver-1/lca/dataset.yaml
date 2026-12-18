@@ -72,7 +72,8 @@ modelling:
   multifunctionality: 'unallocated multi-output dataset; default allocation exergy: D-010 (library ADR
     0056): exergy allocation between the formalin and the exported MP and HP steam (product:MPS, product:HPS),
     the library''s rule for exported steam (docs/system-model.md section 2). The steam''s exergy per kWh
-    is core''s Carnot factor of its carrier.'
+    is core''s Carnot factor at the mean temperature of raising the steam from 105 C feed water (Tm =
+    dh/ds, IAPWS-IF97).'
   sampling: one concept design case; process data from US 4,072,717 A and the EU BREF LVOC 2017 (chapter
     6), boundary values from Tan et al. 2024 node M7; no plant measurements
 review:
@@ -83,7 +84,7 @@ exchanges:
 - key: feed:AIR
   title: Process air (humid)
   type: input
-  amount: 11350.9
+  amount: 11483.6
   unit: kg
   free: true
   streams:
@@ -108,16 +109,16 @@ exchanges:
 - key: feed:MEOH
   title: Methanol from storage (boundary feed; made by processes/methanol-1)
   type: input
-  amount: 7418.9
+  amount: 7522.0
   unit: kg
   link:
-    source: stream S3, 7418.9 kg/h (D-003, D-004)
+    source: stream S3, 7522.0 kg/h (D-003, D-004)
     missing: methanol at the plant gate; linked in the Atlas build to the LCI dataset of processes/methanol-1
       (lca/mappings.yaml), otherwise a market activity for methanol of the site's region (e.g. 'market
       for methanol', RER/GLO).
   streams:
   - S3
-  source: stream S3, 7418.9 kg/h (D-003, D-004)
+  source: stream S3, 7522.0 kg/h (D-003, D-004)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -131,15 +132,15 @@ exchanges:
 - key: feed:PWV
   title: Process water (demineralised) to the vaporiser (steam ballast)
   type: input
-  amount: 1854.7
+  amount: 1880.5
   unit: kg
   link:
-    source: stream S4, 1854.7 kg/h (D-003)
+    source: stream S4, 1880.5 kg/h (D-003)
     missing: demineralised (deionised) water production from the site water supply, e.g. 'market for water,
       deionised' (RER/Europe without Switzerland)
   streams:
   - S4
-  source: stream S4, 1854.7 kg/h (D-003)
+  source: stream S4, 1880.5 kg/h (D-003)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -153,15 +154,15 @@ exchanges:
 - key: feed:PWA
   title: Process water (demineralised) to the absorber top
   type: input
-  amount: 2187.9
+  amount: 2195.1
   unit: kg
   link:
-    source: stream S9, 2187.9 kg/h (D-006)
+    source: stream S9, 2195.1 kg/h (D-006)
     missing: demineralised (deionised) water production from the site water supply, e.g. 'market for water,
       deionised' (RER/Europe without Switzerland)
   streams:
   - S9
-  source: stream S9, 2187.9 kg/h (D-006)
+  source: stream S9, 2195.1 kg/h (D-006)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -175,7 +176,7 @@ exchanges:
 - key: feed:CAIR
   title: Combustion air to the thermal oxidiser
   type: input
-  amount: 15099.9
+  amount: 15974.2
   unit: kg
   free: true
   streams:
@@ -200,17 +201,17 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 290.2
+  amount: 294.6
   unit: kWh
   link:
-    source: streams Q1 (blower 168.9 kW), Q2 (pumps 80 kW ASSUMED) and Q3 (fan 41.3 kW) (D-007)
+    source: streams Q1 (blower 170.9 kW), Q2 (pumps 80 kW ASSUMED) and Q3 (fan 43.7 kW) (D-007)
     missing: grid electricity at medium voltage of the site's country (site not chosen), e.g. 'market
       for electricity, medium voltage' of that country
   streams:
   - Q1
   - Q2
   - Q3
-  source: streams Q1 (blower 168.9 kW), Q2 (pumps 80 kW ASSUMED) and Q3 (fan 41.3 kW) (D-007)
+  source: streams Q1 (blower 170.9 kW), Q2 (pumps 80 kW ASSUMED) and Q3 (fan 43.7 kW) (D-007)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -221,15 +222,15 @@ exchanges:
 - key: feed:LPS
   title: LP steam 350 kPa(a) to the vaporiser and feed superheater
   type: input
-  amount: 4094.7
+  amount: 4151.4
   unit: kWh
   link:
-    source: stream Q4, 4094.7 kW (D-006, D-007)
+    source: stream Q4, 4151.4 kW (D-006, D-007)
     missing: heat from LP steam of the site, e.g. 'market for heat, from steam, in chemical industry'
       (RER); linked in the Atlas build as steam heat (lca/mappings.yaml)
   streams:
   - Q4
-  source: stream Q4, 4094.7 kW (D-006, D-007)
+  source: stream Q4, 4151.4 kW (D-006, D-007)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -254,14 +255,14 @@ exchanges:
   state:
     pressure: 3.0
     temperature: 60.0
-    purity: 0.61856273
+    purity: 0.61849408
     basis: mole
     component: H2O
   composition:
     fractions:
-      HCHO: 0.5
-      CH3OH: 0.007066341
-      H2O: 0.492933659
+      HCHO: 0.500000002
+      CH3OH: 0.007141351
+      H2O: 0.492858648
     formulas:
       HCHO: CH2O
       CH3OH: CH4O
@@ -270,7 +271,7 @@ exchanges:
 - key: product:STACK
   title: Thermal oxidiser flue gas to stack (atmosphere)
   type: output
-  amount: 25412.4
+  amount: 26555.5
   unit: kg
   provenance: calculated
   streams:
@@ -282,15 +283,15 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      N2: 0.784308194
-      O2: 0.07044167
-      AR: 0.013378284
-      H2O: 0.096133604
-      CH3OH: 1.223e-06
-      HCHO: 2.45e-07
-      H2: 1.6279e-05
-      CO: 4.508e-06
-      CO2: 0.035715993
+      N2: 0.779120906
+      O2: 0.070409954
+      AR: 0.013289824
+      H2O: 0.097694122
+      CH3OH: 1.208e-06
+      HCHO: 2.42e-07
+      H2: 1.6683e-05
+      CO: 4.996e-06
+      CO2: 0.039462065
     formulas:
       N2: N2
       O2: O2
@@ -305,11 +306,13 @@ exchanges:
 - key: product:MPS
   title: MP steam export 1000 kPa(a) (waste-heat boiler under the silver bed)
   type: product
-  amount: 4541.1
+  amount: 4607.7
   unit: kWh
   properties:
-    exergy: 1230.596026
-    source: Carnot factor at 179.85 °C, T0 = 298.15 K
+    exergy: 1200.628376
+    source: Carnot factor at the mean temperature Tm = Δh/Δs = 447.34 K of raising saturated (179.89 °C)
+      steam at 10 bar(a) from feed water at 105 °C (ASSUMED, a deaerator outlet), IAPWS-IF97, T0 = 298.15
+      K
   streams:
   - Q5
   pedigree:
@@ -325,11 +328,13 @@ exchanges:
 - key: product:HPS
   title: HP steam export 4000 kPa(a) (thermal oxidiser boiler)
   type: product
-  amount: 6206.9
+  amount: 6680.0
   unit: kWh
   properties:
-    exergy: 1549.684814
-    source: Carnot factor at 250.35 °C, T0 = 298.15 K
+    exergy: 1456.025139
+    source: Carnot factor at the mean temperature Tm = Δh/Δs = 500.63 K of raising saturated (250.36 °C)
+      steam at 40 bar(a) from feed water at 105 °C (ASSUMED, a deaerator outlet), IAPWS-IF97, T0 = 298.15
+      K
   streams:
   - Q7
   pedigree:
@@ -345,15 +350,15 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 7289.4
+  amount: 7304.7
   unit: kWh
   link:
-    source: stream Q6, 7289.4 kW (D-006)
+    source: stream Q6, 7304.7 kW (D-006)
     missing: heat rejected to the site cooling-water system (circulation pumping, cooling-tower fans,
       make-up water and blowdown), e.g. a cooling-tower utility dataset per MJ rejected
   streams:
   - Q6
-  source: stream Q6, 7289.4 kW (D-006)
+  source: stream Q6, 7304.7 kW (D-006)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -365,7 +370,7 @@ exchanges:
 - key: emission:AR
   title: AR to the environment
   type: emission
-  amount: 339.9743104
+  amount: 352.9179157
   unit: kg
   provenance: calculated
   free: true
@@ -386,7 +391,7 @@ exchanges:
 - key: emission:CH3OH
   title: CH3OH to the environment
   type: emission
-  amount: 0.03107140278
+  amount: 0.03208351629
   unit: kg
   provenance: calculated
   link:
@@ -409,7 +414,7 @@ exchanges:
 - key: emission:CO
   title: CO to the environment
   type: emission
-  amount: 0.1145579809
+  amount: 0.1326765028
   unit: kg
   provenance: calculated
   link:
@@ -440,7 +445,7 @@ exchanges:
 - key: emission:CO2
   title: CO2 to the environment
   type: emission
-  amount: 907.6290913
+  amount: 1047.934875
   unit: kg
   provenance: calculated
   link:
@@ -473,7 +478,7 @@ exchanges:
 - key: emission:H2
   title: H2 to the environment
   type: emission
-  amount: 0.413697785
+  amount: 0.4430310629
   unit: kg
   provenance: calculated
   link:
@@ -496,7 +501,7 @@ exchanges:
 - key: emission:H2O
   title: H2O to the environment
   type: emission
-  amount: 2442.985605
+  amount: 2594.316256
   unit: kg
   provenance: calculated
   free: true
@@ -517,7 +522,7 @@ exchanges:
 - key: emission:HCHO
   title: HCHO to the environment
   type: emission
-  amount: 0.006214410988
+  amount: 0.006416800177
   unit: kg
   provenance: calculated
   link:
@@ -540,7 +545,7 @@ exchanges:
 - key: emission:N2
   title: N2 to the environment
   type: emission
-  amount: 19931.15355
+  amount: 20689.94522
   unit: kg
   provenance: calculated
   free: true
@@ -561,7 +566,7 @@ exchanges:
 - key: emission:O2
   title: O2 to the environment
   type: emission
-  amount: 1790.091904
+  amount: 1869.77153
   unit: kg
   provenance: calculated
   free: true
@@ -582,7 +587,7 @@ exchanges:
 - key: emission:NOX
   title: NOX to the environment (estimated)
   type: emission
-  amount: 0.41796
+  amount: 0.43658
   unit: kg
   provenance: estimated
   link:
@@ -607,7 +612,7 @@ exchanges:
     note: NOx arises from the combustion process); concentration-based estimate on the stack gas volume,
     expressed as NO2; NOX 20 mg/Nm3 (BREF LVOC 2017 Table 6.4: thermal oxidisers of silver plants report
     < 2 to 65.7 mg/Nm3 NOx at about 3 % O2; 30 mg/Nm3 ASSUMED as a central value, corrected to the stack''s
-    7.0 vol% O2 dry and to the wet volume (14.5 vol% water): 20 mg/Nm3 wet)'
+    7.0 vol% O2 dry and to the wet volume (14.8 vol% water): 20 mg/Nm3 wet)'
   pedigree:
     scores: [3, 4, 3, 3, 3]
     rule: cheme default pedigree v1 (estimated, design maturity concept)
@@ -683,7 +688,7 @@ allocation:
   - HPS
   properties:
     FORMALIN:
-      exergy: 9263.0
+      exergy: 9265.0
       source: 'standard chemical exergy of the stream composition, kJ/kg (D-010): 0.5 HCHO and 0.0071
         methanol on the gas-phase basis (18 158 and 22 547 kJ/kg from the ideal-gas formation enthalpy
         and entropy of process/materials.yaml with the element exergies of Szargut, Morris and Steward
@@ -691,15 +696,16 @@ allocation:
         exergy allocation decision), whose 9166 kJ/kg it reproduces'
   source: 'D-010 (library ADR 0056): exergy allocation between the formalin and the exported MP and HP
     steam (product:MPS, product:HPS), the library''s rule for exported steam (docs/system-model.md section
-    2). The steam''s exergy per kWh is core''s Carnot factor of its carrier.'
+    2). The steam''s exergy per kWh is core''s Carnot factor at the mean temperature of raising the steam
+    from 105 C feed water (Tm = dh/ds, IAPWS-IF97).'
 provenance:
   generator: cheme assess lca
   plant: Formaldehyde (silver catalyst, methanol oxidative dehydrogenation), 12.5 t/h formalin 50 wt%
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:60ef01ede35f10f3a7ef1489194762228346127987511d779a8536fe6afe0c7e
-    lca/lca.yaml: sha256:6760a5ea5f444cfee8e66f592fa520e91cf465e7fedd95af7b2c8d8784a30441
-    process.yaml: sha256:522aec985e99590847bf03f67e4ad1e6ad3dcc1d5a082deb53ee3948b7b8f39b
-    process/flowsheet.yaml: sha256:4a7c203253d939fab138cc44c119f1aa393b6d01706c428cedfbbb45164b6211
+    equipment/equipment-list.yaml: sha256:19d5a618a85d115eee9f1715c90225eca527344372cf1c980a0ba8ccd41da9d4
+    lca/lca.yaml: sha256:b006566c076eca907bd0f47f433bea0d656fd4caa78ebadc8c6f4d13f33f26ea
+    process.yaml: sha256:ed16b0c9154f18ed4f7afd9bcd1564279326e7a0f7326241f0df3b5d7adc1ab9
+    process/flowsheet.yaml: sha256:2e7da60d1a8d10675cee44fb13072c57d52b142b2dbc3ed73fe22fb41477c49e
     process/materials.yaml: sha256:eeaf8dada40e341c9f1864354dd6747305fac05a73421950d5fc72b202120781
     process/simulation.yaml: sha256:808b6804229268a651077939ddd80347c48823f756919d20bd8ee7df89ecf9c6

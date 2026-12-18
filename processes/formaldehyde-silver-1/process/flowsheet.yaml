@@ -26,7 +26,7 @@ units:
   enthalpy: kJ/kmol
   enthalpy_reference: {state: ideal_gas, temperature: 298.15}
 cases:
-  - {id: design, description: "Design case: 12.5 t/h formalin 50 wt% HCHO (6.25 t/h HCHO, 50 kt/a at 8000 h/a), yield 89.9 % on methanol, conversion 98.6 %, single pass (D-002, D-004)", default: true}
+  - {id: design, description: "Design case: 12.5 t/h formalin 50 wt% HCHO (6.25 t/h HCHO, 50 kt/a at 8000 h/a), yield 88.7 % on methanol fed (89.9 % on methanol converted), conversion 98.6 %, single pass (D-002, D-004)", default: true}
 tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
 
 feeds:
@@ -164,9 +164,9 @@ steps:
     selectivity:
       key: CH3OH
       conversion: 0.986
-      products: {HCHO: 0.912217985, CO: 0.008957348, H2: 0.449457427}
+      products: {HCHO: 0.899727878, CO: 0.010231849, H2: 0.474725212}
       provenance: assumed
-      source: "scripts/silver_balance.py: plant yield 0.899 and conversion 0.986 (US 4,072,717 A Example 1; BREF LVOC 2017 Table 6.2: 89.5-90.5 %, 97.5-99.5 %), CO/CO2 0.5/4.4 (patent off-gas), O2 slip 0.05 % ASSUMED, adiabatic at 953.15 K (D-004); CO2 0.078824667 follows"
+      source: "scripts/silver_balance.py: yield 0.887 HCHO per methanol fed (5.218 t/h HCHO from 6.28 t/h methanol; the patent's 89.88 % of theory is on methanol converted) and conversion 0.986 (US 4,072,717 A Example 1; BREF LVOC 2017 Table 6.2: 89.5-90.5 %, 97.5-99.5 %), CO/CO2 0.5/4.4 (patent off-gas), O2 slip 0.05 % ASSUMED, adiabatic at 953.15 K (D-004); CO2 0.090040273 follows"
     catalyst: AG
     links: [{target: equipment, ref: R-101}]
     ports:
@@ -235,7 +235,7 @@ streams:
       design:
         pressure: {value: 101.325, provenance: assumed, source: "design basis, D-005"}
         temperature: {value: 293.15, provenance: given, source: "Tan et al. 2024, 4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node M7, FS-AIR-1 temperature (D-005)"}
-        flow: {value: 11350.9, basis: mass, provenance: assumed, source: "scripts/silver_balance.py: air that holds the adiabatic bed at 953.15 K (D-004, D-005)"}
+        flow: {value: 11483.6, basis: mass, provenance: assumed, source: "scripts/silver_balance.py: air that holds the adiabatic bed at 953.15 K (D-004, D-005)"}
         composition: {basis: mole_fraction, values: {N2: 0.77768427, O2: 0.20861348, AR: 0.00930225, H2O: 0.0044}, provenance: assumed, source: "dry air N2/O2/Ar (CO2 neglected) with 0.44 mol% water as Tan et al. 2024 node M7 FS-AIR-1, D-005"}
   - id: S2
     title: Process air to the vaporiser
@@ -246,8 +246,8 @@ streams:
       design:
         pressure: {value: 155.0, provenance: assumed, source: "D-005 (US 4,072,717 A: 1.2-1.55 bar during the runs)"}
         temperature: {value: 343.65, provenance: assumed, source: "scripts/silver_balance.py, eta 0.75 (D-007)"}
-        flow: {value: 11350.9, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S1', fingerprint: abc28285aa8f73e9}
-        composition: {basis: mole_fraction, values: {N2: 0.77768427, O2: 0.20861348, AR: 0.00930225, H2O: 0.0044}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S1', fingerprint: abc28285aa8f73e9}
+        flow: {value: 11483.6, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S1', fingerprint: 3587a93ecd5742f3}
+        composition: {basis: mole_fraction, values: {N2: 0.77768427, O2: 0.20861348, AR: 0.00930225, H2O: 0.0044}, provenance: calculated, source: 'cheme process propagate: pass-through K101 from S1', fingerprint: 3587a93ecd5742f3}
   - id: S3
     title: Liquid methanol feed
     from: MEOH.out
@@ -257,7 +257,7 @@ streams:
       design:
         pressure: {value: 400.0, provenance: assumed, source: "design basis, D-003"}
         temperature: {value: 298.15, provenance: assumed, source: "design basis, D-003"}
-        flow: {value: 7418.9, basis: mass, provenance: assumed, source: "scripts/silver_balance.py: 6.25 t/h HCHO at 89.9 % yield (D-002, D-004)"}
+        flow: {value: 7522.0, basis: mass, provenance: assumed, source: "scripts/silver_balance.py: 6.25 t/h HCHO at 88.7 % yield on methanol fed (D-002, D-004)"}
         composition: {basis: mole_fraction, values: {CH3OH: 1.0}, provenance: assumed, source: "design basis, D-003 (Grade AA, water <= 0.1 wt% neglected)"}
   - id: S4
     title: Ballast water to the vaporiser
@@ -268,7 +268,7 @@ streams:
       design:
         pressure: {value: 400.0, provenance: assumed, source: D-003}
         temperature: {value: 298.15, provenance: assumed, source: D-003}
-        flow: {value: 1854.7, basis: mass, provenance: assumed, source: "scripts/silver_balance.py: 0.25 kg water per kg methanol (US 4,072,717 A Example 1: 1.57 steam per 6.28 methanol), D-003"}
+        flow: {value: 1880.5, basis: mass, provenance: assumed, source: "scripts/silver_balance.py: 0.25 kg water per kg methanol (US 4,072,717 A Example 1: 1.57 steam per 6.28 methanol), D-003"}
         composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: D-003}
   - id: S5
     title: Methanol, water and air leaving the vaporiser column
@@ -278,8 +278,9 @@ streams:
     state:
       design:
         pressure: {value: 152.0, provenance: assumed, source: D-005}
-        flow: {value: 20624.5, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S3 S4', fingerprint: 52c113d735ffca7f}
-        composition: {basis: mole_fraction, values: {N2: 0.419922, O2: 0.112644, AR: 0.00502288, H2O: 0.143969, CH3OH: 0.318443, HCHO: 0.0, H2: 0.0, CO: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S3 S4', fingerprint: 32b77cbaa91d3a06}
+        flow: {value: 20886.1, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S3 S4', fingerprint: 25614e563a8e8cb5}
+        composition: {basis: mole_fraction, values: {N2: 0.4195, O2: 0.112531, AR: 0.00501784, H2O: 0.144135, CH3OH: 0.318817, HCHO: 0.0, H2: 0.0, CO: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S3 S4', fingerprint: 2fd07808cdb10cbb}
+        temperature: {value: 318.715, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S3 S4', fingerprint: cb924568ec94030b}
   - id: S6
     title: Superheated reactor feed (methanol-rich, above the upper explosion limit)
     from: E101.out
@@ -289,8 +290,8 @@ streams:
       design:
         pressure: {value: 150.0, provenance: assumed, source: D-005}
         temperature: {value: 378.15, provenance: assumed, source: "D-005: superheated by LP steam against condensation on the bed (BREF LVOC 2017 s. 6.2.2.1)"}
-        flow: {value: 20624.5, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S5', fingerprint: bc14b81fce9d35ca}
-        composition: {basis: mole_fraction, values: {N2: 0.419922, O2: 0.112644, AR: 0.00502288, H2O: 0.143969, CH3OH: 0.318443, HCHO: 0.0, H2: 0.0, CO: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S5', fingerprint: bc14b81fce9d35ca}
+        flow: {value: 20886.1, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S5', fingerprint: 61fc4179321769bc}
+        composition: {basis: mole_fraction, values: {N2: 0.4195, O2: 0.112531, AR: 0.00501784, H2O: 0.144135, CH3OH: 0.318817, HCHO: 0.0, H2: 0.0, CO: 0.0, CO2: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S5', fingerprint: 61fc4179321769bc}
   - id: S7
     title: Reaction gas leaving the silver bed
     from: R101.out
@@ -300,8 +301,8 @@ streams:
       design:
         pressure: {value: 140.0, provenance: assumed, source: D-005}
         temperature: {value: 953.15, provenance: assumed, source: "D-004: 680 C (BREF LVOC 2017 s. 6.2.2.1: 650-700 C; Table 6.2: 580-680 C)"}
-        flow: {value: 20624.5, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: f2ac7f22340fdeaf}
-        composition: {basis: mole_fraction, values: {N2: 0.341689, O2: 4.63953e-05, AR: 0.00408709, H2O: 0.280231, CH3OH: 0.00362762, HCHO: 0.233061, H2: 0.114831, CO: 0.0022885, CO2: 0.0201388}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 021b6330b19b7ebc}
+        flow: {value: 20886.1, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: f4d0540b43522e68}
+        composition: {basis: mole_fraction, values: {N2: 0.340116, O2: 4.6465e-05, AR: 0.00406829, H2O: 0.276291, CH3OH: 0.0036188, HCHO: 0.229311, H2: 0.120992, CO: 0.00260776, CO2: 0.0229483}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S6', fingerprint: 0fbdc62eba27c9b4}
   - id: S8
     title: Quenched reaction gas to the absorber
     from: E102.out
@@ -311,8 +312,8 @@ streams:
       design:
         pressure: {value: 135.0, provenance: assumed, source: D-006}
         temperature: {value: 473.15, provenance: assumed, source: "D-006: MP steam saturation 453 K + 20 K"}
-        flow: {value: 20624.5, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S7', fingerprint: e303530fe4b4f246}
-        composition: {basis: mole_fraction, values: {N2: 0.341689, O2: 4.63953e-05, AR: 0.00408709, H2O: 0.280231, CH3OH: 0.00362762, HCHO: 0.233061, H2: 0.114831, CO: 0.0022885, CO2: 0.0201388}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S7', fingerprint: e303530fe4b4f246}
+        flow: {value: 20886.1, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S7', fingerprint: ad778357b8ce4081}
+        composition: {basis: mole_fraction, values: {N2: 0.340116, O2: 4.6465e-05, AR: 0.00406829, H2O: 0.276291, CH3OH: 0.0036188, HCHO: 0.229311, H2: 0.120992, CO: 0.00260776, CO2: 0.0229483}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S7', fingerprint: ad778357b8ce4081}
   - id: S9
     title: Process water to the absorber
     from: PWA.out
@@ -322,10 +323,10 @@ streams:
       design:
         pressure: {value: 400.0, provenance: assumed, source: D-006}
         temperature: {value: 298.15, provenance: assumed, source: D-006}
-        flow: {value: 2187.9, basis: mass, provenance: assumed, source: "scripts/silver_balance.py: water balance of the absorber for 50 wt% formalin (D-006)"}
+        flow: {value: 2195.1, basis: mass, provenance: assumed, source: "scripts/silver_balance.py: water balance of the absorber for 50 wt% formalin (D-006)"}
         composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: D-006}
   - id: S10
-    title: Absorber off-gas (about 22 vol% H2)
+    title: Absorber off-gas (about 23 vol% H2)
     from: C201.top
     to: M301.offgas
     template: gas
@@ -333,8 +334,8 @@ streams:
       design:
         pressure: {value: 115.0, provenance: assumed, source: D-006}
         temperature: {value: 313.15, provenance: assumed, source: D-006}
-        flow: {value: 10312.5, basis: mass, provenance: assumed, source: "scripts/silver_balance.py (D-006)"}
-        composition: {basis: mole_fraction, values: {N2: 0.66074723, O2: 0.00008862, AR: 0.00790351, H2: 0.22205789, CO: 0.00442545, CO2: 0.03894393, H2O: 0.06456015, CH3OH: 0.00104928, HCHO: 0.00022395}, provenance: assumed, source: "scripts/silver_balance.py: HCHO 300 and CH3OH 1500 mg/Nm3 (BREF LVOC 2017 Table 6.3: 25-1000 and 300-5000), water saturated at 313 K (D-006)"}
+        flow: {value: 10581.3, basis: mass, provenance: assumed, source: "scripts/silver_balance.py (D-006)"}
+        composition: {basis: mole_fraction, values: {N2: 0.64738961, O2: 0.00008683, AR: 0.00774374, H2: 0.23030179, CO: 0.00496374, CO2: 0.04368092, H2O: 0.06456015, CH3OH: 0.00104928, HCHO: 0.00022395}, provenance: assumed, source: "scripts/silver_balance.py: HCHO 300 and CH3OH 1500 mg/Nm3 (BREF LVOC 2017 Table 6.3: 25-1000 and 300-5000), water saturated at 313 K (D-006)"}
   - id: S11
     title: Formalin 50 wt% product
     from: C201.bot
@@ -345,7 +346,7 @@ streams:
         pressure: {value: 300.0, provenance: assumed, source: "design basis, D-002"}
         temperature: {value: 333.15, provenance: assumed, source: "design basis, D-002 (kept warm against paraformaldehyde)"}
         flow: {value: 12500.0, basis: mass, provenance: assumed, source: "design basis, D-002"}
-        composition: {basis: mole_fraction, values: {HCHO: 0.37645173, CH3OH: 0.00498555, H2O: 0.61856273}, provenance: assumed, source: "scripts/silver_balance.py: 50.0 wt% HCHO, 0.71 wt% CH3OH (D-002, D-004)"}
+        composition: {basis: mole_fraction, values: {HCHO: 0.37646724, CH3OH: 0.00503868, H2O: 0.61849408}, provenance: assumed, source: "scripts/silver_balance.py: 50.0 wt% HCHO, 0.71 wt% CH3OH (D-002, D-004)"}
   - id: S12
     title: Combustion air
     from: CAIR.out
@@ -355,8 +356,8 @@ streams:
       design:
         pressure: {value: 101.325, provenance: assumed, source: "design basis, D-008"}
         temperature: {value: 293.15, provenance: given, source: "Tan et al. 2024, 4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node M7, FS-AIR-2 temperature (D-008)"}
-        flow: {value: 15099.9, basis: mass, provenance: assumed, source: "scripts/silver_balance.py: 6.0 mol% O2 in the wet flue gas (D-008)"}
-        composition: {basis: mole_fraction, values: {N2: 0.77768427, O2: 0.20861348, AR: 0.00930225, H2O: 0.0044}, provenance: assumed, source: "as S1, D-005"}
+        flow: {value: 15974.2, basis: mass, provenance: assumed, source: "scripts/silver_balance.py: 6.0 mol% O2 in the wet flue gas (D-008)"}
+        composition: {basis: mole_fraction, values: {N2: 0.77768427, O2: 0.20861348, AR: 0.00930225, H2O: 0.0044}, provenance: assumed, source: "ASSUMED as S1 (0.44 mol% water): Tan et al. 2024 node M7 gives its combustion air FS-AIR-2 dry, D-005"}
   - id: S13
     title: Combustion air to the burner
     from: K301.out
@@ -366,8 +367,8 @@ streams:
       design:
         pressure: {value: 110.0, provenance: assumed, source: D-008}
         temperature: {value: 302.44, provenance: assumed, source: "scripts/silver_balance.py, eta 0.75 (D-007)"}
-        flow: {value: 15099.9, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through K301 from S12', fingerprint: 8deb4e2110857269}
-        composition: {basis: mole_fraction, values: {N2: 0.77768427, O2: 0.20861348, AR: 0.00930225, H2O: 0.0044}, provenance: calculated, source: 'cheme process propagate: pass-through K301 from S12', fingerprint: 8deb4e2110857269}
+        flow: {value: 15974.2, basis: mass, provenance: calculated, source: 'cheme process propagate: pass-through K301 from S12', fingerprint: c2228e39872e5f4c}
+        composition: {basis: mole_fraction, values: {N2: 0.77768427, O2: 0.20861348, AR: 0.00930225, H2O: 0.0044}, provenance: calculated, source: 'cheme process propagate: pass-through K301 from S12', fingerprint: c2228e39872e5f4c}
   - id: S14
     title: Off-gas and air to the combustion chamber
     from: M301.out
@@ -376,9 +377,9 @@ streams:
     state:
       design:
         pressure: {value: 108.0, provenance: assumed, source: D-008}
-        temperature: {value: 307.52, provenance: assumed, source: "scripts/silver_balance.py, adiabatic mixing (D-008)"}
-        flow: {value: 25412.4, provenance: calculated, source: 'cheme process propagate: mixer M301 from S10 S13', fingerprint: 297d2d9a59f7bf85}
-        composition: {basis: mole_fraction, values: {N2: 0.722791, O2: 0.110726, AR: 0.00864564, H2O: 0.0326409, CH3OH: 0.000492561, HCHO: 0.000105128, H2: 0.10424, CO: 0.00207743, CO2: 0.0182814}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S10 S13', fingerprint: 18db89f12e6e5bff}
+        temperature: {value: 307.46, provenance: assumed, source: "scripts/silver_balance.py, adiabatic mixing (D-008)"}
+        flow: {value: 26555.5, provenance: calculated, source: 'cheme process propagate: mixer M301 from S10 S13', fingerprint: 2feacd397d3850d8}
+        composition: {basis: mole_fraction, values: {N2: 0.717306, O2: 0.111983, AR: 0.00858004, H2O: 0.0322779, CH3OH: 0.000486231, HCHO: 0.000103777, H2: 0.106721, CO: 0.00230017, CO2: 0.0202415}, provenance: calculated, source: 'cheme process propagate: mixer M301 from S10 S13', fingerprint: dda651da0467c109}
   - id: S15
     title: Flue gas to stack
     from: R301.out
@@ -388,13 +389,13 @@ streams:
       design:
         pressure: {value: 101.8, provenance: assumed, source: D-008}
         temperature: {value: 428.15, provenance: given, source: "Tan et al. 2024, 4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node M7, WS-FG temperature (D-008)"}
-        flow: {value: 25412.4, provenance: calculated, source: 'cheme process propagate: reactor R301 from S14', fingerprint: 464f43442c4ba74f}
-        composition: {basis: mole_fraction, values: {N2: 0.763087, O2: 0.0599997, AR: 0.00912764, H2O: 0.145441, CH3OH: 1.04004e-06, HCHO: 2.21978e-07, H2: 0.000220103, CO: 4.3865e-06, CO2: 0.0221192}, provenance: calculated, source: 'cheme process propagate: reactor R301 from S14', fingerprint: 570b0418bc344050}
-  - {id: Q1, title: K-101 air blower motor power, kind: energy, from: POWER.k101, to: K101.power, state: {design: {duty: {value: 168.9, provenance: assumed, source: "scripts/silver_balance.py, eta 0.75, motor 0.95 (D-007)"}}}}
+        flow: {value: 26555.5, provenance: calculated, source: 'cheme process propagate: reactor R301 from S14', fingerprint: 723d5da77594b821}
+        composition: {basis: mole_fraction, values: {N2: 0.758379, O2: 0.0599995, AR: 0.00907134, H2O: 0.147868, CH3OH: 1.02815e-06, HCHO: 2.19439e-07, H2: 0.000225664, CO: 4.86376e-06, CO2: 0.0244501}, provenance: calculated, source: 'cheme process propagate: reactor R301 from S14', fingerprint: 3325b1158336d7e9}
+  - {id: Q1, title: K-101 air blower motor power, kind: energy, from: POWER.k101, to: K101.power, state: {design: {duty: {value: 170.9, provenance: assumed, source: "scripts/silver_balance.py, eta 0.75, motor 0.95 (D-007)"}}}}
   - {id: Q2, title: "Vaporiser circulation, absorber pump-around, water and product pumps power", kind: energy, from: POWER.c201, to: C201.power, state: {design: {duty: {value: 80.0, provenance: assumed, source: "D-007: ASSUMED lump"}}}}
-  - {id: Q3, title: K-301 combustion air fan motor power, kind: energy, from: POWER.k301, to: K301.power, state: {design: {duty: {value: 41.3, provenance: assumed, source: "scripts/silver_balance.py, eta 0.75, motor 0.95 (D-007)"}}}}
-  - {id: Q4, title: E-101 vaporiser and superheater LP steam, kind: energy, from: LPS.e101, to: E101.heat, state: {design: {duty: {value: 4094.7, provenance: assumed, source: "scripts/silver_balance.py, liquid feeds at 298 K to vapour at 378 K (D-006)"}}}}
-  - {id: Q5, title: E-102 waste-heat boiler to MP steam, kind: energy, from: E102.heat, to: MPS.e102, state: {design: {duty: {value: 4541.1, provenance: assumed, source: "scripts/silver_balance.py, ideal-gas enthalpies 953 -> 473 K (D-006)"}}}}
-  - {id: Q6, title: C-201 absorber cooling, kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 7289.4, provenance: assumed, source: "scripts/silver_balance.py, heat of solution of HCHO ASSUMED (D-006)"}}}}
-  - {id: Q7, title: Thermal oxidiser heat to HP steam, kind: energy, from: R301.heat, to: HPS.r301, state: {design: {duty: {value: 6206.9, provenance: assumed, source: "scripts/silver_balance.py, stack 428 K (D-008)"}}}}
+  - {id: Q3, title: K-301 combustion air fan motor power, kind: energy, from: POWER.k301, to: K301.power, state: {design: {duty: {value: 43.7, provenance: assumed, source: "scripts/silver_balance.py, eta 0.75, motor 0.95 (D-007)"}}}}
+  - {id: Q4, title: E-101 vaporiser and superheater LP steam, kind: energy, from: LPS.e101, to: E101.heat, state: {design: {duty: {value: 4151.4, provenance: assumed, source: "scripts/silver_balance.py, liquid feeds at 298 K to vapour at 378 K (D-006)"}}}}
+  - {id: Q5, title: E-102 waste-heat boiler to MP steam, kind: energy, from: E102.heat, to: MPS.e102, state: {design: {duty: {value: 4607.7, provenance: assumed, source: "scripts/silver_balance.py, ideal-gas enthalpies 953 -> 473 K (D-006)"}}}}
+  - {id: Q6, title: C-201 absorber cooling, kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 7304.7, provenance: assumed, source: "scripts/silver_balance.py, heat of solution of HCHO ASSUMED (D-006)"}}}}
+  - {id: Q7, title: Thermal oxidiser heat to HP steam, kind: energy, from: R301.heat, to: HPS.r301, state: {design: {duty: {value: 6680.0, provenance: assumed, source: "scripts/silver_balance.py, stack 428 K (D-008)"}}}}
 layout: {bfd: {}, pfd: {}}

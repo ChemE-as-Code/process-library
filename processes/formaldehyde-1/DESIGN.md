@@ -117,7 +117,13 @@ glycol and oligomers), so the absorber cannot be simulated (D-009). The heat of 
 largest single term (about 5.7 MW). A web search (2026-10-28) found the same figure, about
 -62 kJ/mol and nearly independent of concentration, attributed to the Ullmann chapter (ULL,
 section on aqueous solutions); the publisher version was not read, so the value stays
-ASSUMED until it is checked there or in another primary source.
+ASSUMED until it is checked there or in another primary source. Open dilute-limit reference
+(added 2026-12-18, #1907 review): Sander (2023), Compilation of Henry's law constants v5.0.0,
+Atmos. Chem. Phys. 23, 10901-12440, doi:10.5194/acp-23-10901-2023 (CC BY 4.0;
+henrys-law.org, CAS 50-00-0), gives the effective temperature dependence of formaldehyde,
+hydration included, as 6800-7200 K (7100 K recommended), i.e. 56.5-59.9 kJ/mol at infinite
+dilution; 62 kJ/mol lies 4-10 % above it, plausibly because 50 wt% formalin is not dilute. The
+integral heat at 50 wt% is not sourced; at 59 kJ/mol the cooling duty would fall by about 0.3 MW.
 Assumptions: rinse and ion-exchange regeneration waters (BREF s. 6.3.2: discontinuous) are not
 in the design case.
 
@@ -223,8 +229,9 @@ steam on the override.
 - **Energy closure in core** (gated): no property package for the O2-containing
   gas with water and organics or for aqueous formaldehyde (D-009); the duties rest on the
   script's ideal-gas enthalpies and the ASSUMED heat of solution.
-- **Heat of solution of formaldehyde in water** (open input, D-006): source it (largest term of
-  the cooling duty).
+- **Heat of solution of formaldehyde in water** (open input, D-006): the dilute-limit value
+  is now cited (Sander 2023, 56.5-59.9 kJ/mol); the integral heat at 50 wt% (largest term of the
+  cooling duty) is still to be sourced.
 - **Yield and by-product split** (open input, D-004): a plant- or licensor-specific yield and
   CO/CO2/DME split; the BREF text range 88-91 % against the table's 91-94 % is the main
   sensitivity of the methanol use (+2 to +6 %).

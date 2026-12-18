@@ -37,7 +37,10 @@ CP = {"CH3OH": [4.714, -0.006986, 4.211e-05, -4.443e-08, 1.535e-11],
 INPUTS = {
     "product_kg_h": 12500.0,        # D-002 formalin 50 wt%: 6.25 t/h HCHO = 50 kt/a at 8000 h/a (Tan et al. 2024 node M7: 49.95 kt/a)
     "w_hcho": 0.50,                 # D-002 (US 4,072,717 A Examples 1-3: 50.2-50.5 wt%; BREF LVOC 2017 s. 6.2.2.1: 40-60 wt%)
-    "yield": 0.899,                 # D-004 HCHO in product per methanol fed (US 4,072,717 A Ex. 1: 89.88 %; BREF Table 6.2: 89.5-90.5 mol%)
+    # D-004 HCHO in product per methanol FED, from US 4,072,717 A Ex. 1 steady state: 5.218 t/h HCHO
+    # from 6.28 t/h methanol = 0.8867 mol/mol. The patent's "89.88 % of theory" is the yield on
+    # methanol CONVERTED (0.8867 / 0.986 = 0.899); BREF Table 6.2: 89.5-90.5 mol%, basis not stated
+    "yield": (5.218 / 30.026) / (6.28 / 32.0419),
     "conversion": 0.986,            # D-004 methanol (US 4,072,717 A Ex. 1: 98.6 %; BREF Table 6.2: 97.5-99.5 %)
     "co_share_of_loss": 0.5 / (0.5 + 4.4),  # D-004 CO / (CO + CO2) of the carbon lost (US 4,072,717 A Ex. 1 off-gas: CO 0.5, CO2 4.4 vol%)
     "water_per_meoh": 1.57 / 6.28,  # D-003 steam ballast, kg per kg methanol (US 4,072,717 A Examples: 1.57 steam per 6.28 methanol)
@@ -54,7 +57,10 @@ INPUTS = {
     "meoh_offgas_mg_nm3": 1500.0,   # D-006 (BREF Table 6.3: 300-5000 mg/Nm3)
     "t_product": 333.15,            # D-006 ASSUMED, kept warm against paraformaldehyde
     # D-006 liquid-side heats (kJ/kmol): vaporisation of water and methanol at 298 K (NIST
-    # WebBook), heat of solution of gaseous HCHO in water ASSUMED (as formaldehyde-1, to source)
+    # WebBook). Heat of solution of gaseous HCHO in water ASSUMED 62 kJ/mol (as formaldehyde-1):
+    # the open reference is the dilute limit only, 56.5-59.9 kJ/mol including hydration (Sander
+    # 2023, Atmos. Chem. Phys. 23, 10901, CC BY 4.0: d ln H/d(1/T) = 6800-7200 K, 7100 K
+    # recommended); the integral heat at 50 wt% (oligomers) is unsourced (DESIGN.md open item)
     "dhvap_h2o": 43990.0, "dhvap_meoh": 37430.0, "dhsol_hcho": 62000.0,
     "cp_liq_kj_kgk": 3.3,           # ASSUMED formalin 50 wt% (as formaldehyde-1)
     "to_conv": 0.998,               # D-008 thermal oxidation efficiency (BREF s. 6.4.1.1.1: 99.8 %)
