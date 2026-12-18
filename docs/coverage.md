@@ -313,6 +313,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 202 | `carbon-black` | Carbon black by the oil-furnace process (with tail-gas boiler) | inorganic-chemicals | n/a, to be sourced | medium | SO2 emissions, particulate matter | - | 2 | carbon-black-1 (T2) |
 | 203 | `chlorinated-residue-incineration` | Incineration of chlorinated EDC/VCM residues with HCl recovery | waste-treatment | n/a, to be sourced | low | - | - | 2 | chlorinated-residue-incineration-1 (T2) |
 | 204 | `dimethyl-ether` | Dimethyl ether by dehydration of methanol | oxygenates | n/a, to be sourced | n/a | - | - | 2 | dimethyl-ether-1 (T2) |
+| 205 | `acetone` | Acetone by dehydrogenation of isopropanol (hydrogen co-product) | oxygenates | n/a, to be sourced | low | VOC emissions | - | 2 | acetone-ipa-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
