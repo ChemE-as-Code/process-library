@@ -1,0 +1,81 @@
+# Process Atlas manifest of dimethyl-ether-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest.
+schema: cheme-as-code/process/v1
+id: dimethyl-ether-1
+title: Dimethyl ether by gas-phase dehydration of methanol over gamma-alumina (50 kt/a, concept)
+summary: >-
+  Methanol from methanol-1 vaporised, dehydrated over gamma-alumina in an adiabatic fixed bed at
+  about 10 bar(a) (80 % per pass), DME taken overhead in a DME column at 99.99 wt%, unconverted
+  methanol recovered in a second column and recycled, water to treatment. 50 kt/a, concept, DWSIM
+  (NRTL); cross-checked against the Port of Rotterdam node M4 (Tan et al. 2024).
+description: |
+  Fresh methanol (grade AA, from methanol-1) and the recycled methanol are pumped to about
+  10 bar(a), vaporised with MP steam, superheated to 220 C against the reactor effluent and passed
+  over a fixed bed of gamma-alumina, where 2 CH3OH = CH3OCH3 + H2O runs adiabatically to about
+  80 % methanol conversion per pass (equilibrium allows about 84 % at the outlet temperature). The
+  effluent is cooled and partly condensed with cooling water and fed to the DME column, which
+  takes dimethyl ether overhead at about 880 kPa(a) against cooling water. Its bottoms, methanol
+  and water, are let down to a methanol column near atmospheric pressure, whose overhead
+  methanol returns to the feed drum and whose bottoms leave as process water to treatment.
+
+  The flowsheet is solved in DWSIM 9.0.5 with NRTL (ideal vapour). The reactor is a conversion
+  reactor at an assumed 80 % conversion, checked against the gas-phase equilibrium computed from
+  open ideal-gas data (scripts/equilibrium.py); it is adiabatic, its outlet about 616 K. The two
+  columns are shortcut (Fenske-Underwood-Gilliland) models. Side reactions (hydrocarbons, methyl formate, light gases) are not modelled. The
+  plant's material and energy figures are compared with the Port of Rotterdam industrial cluster
+  dataset of Tan et al. (2024), node M4, and with the site's environmental permit, in DESIGN.md.
+families: [oxygenates]
+keywords: [dimethyl ether, DME, methanol dehydration, gamma-alumina, fixed bed, distillation, aerosol propellant, fuel, Port of Rotterdam]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals, fuels]
+  unit_operations: [reaction, distillation, heat-exchange]
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept design from open sources; not reviewed by a person. The per-pass conversion (80 %),
+    the reflux ratios, column specifications and pressures are assumed (DESIGN.md); the columns are
+    shortcut models; the reactor's adiabatic outlet (616 K in DWSIM, 629 K on ideal-gas data) is
+    checked against the equilibrium outside DWSIM; side reactions are left out; the NRTL parameters are DWSIM's own and not checked against data for the
+    DME-water pair. Heat integration is limited to one feed / effluent exchanger, so the steam
+    use is well above what the Rotterdam site's permit implies (DESIGN.md D-010).
+chemistry:
+  inputs:
+    - {chemical: methanol, role: feedstock, inventory_key: "feed:MEOHF", note: "Methanol grade AA, the product of methanol-1"}
+  outputs:
+    - {chemical: dimethyl-ether, role: main-product, inventory_key: "product:DMEP", note: "Liquid DME, 99.99 wt% (aerosol grade), to pressurised storage"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Methanol column bottoms: the reaction water with methanol traces"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "Reactor feed pump"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam 1100 kPa(a): methanol vaporiser and DME column reboiler"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "LP steam 450 kPa(a): methanol column reboiler"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "Effluent cooler, both condensers and the water cooler"}
+basis:
+  capacity: "6.25 t/h dimethyl ether (50 kt/a in 8000 h), ASSUMED after the permitted capacity of the Rotterdam plant (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with a methanol supply, a steam header and wastewater treatment; the Port of Rotterdam plant is the reference, not the chosen site
+references:
+  - {title: "ChemE-as-Code/process-library issue 951 (request for this process)", url: "https://github.com/ChemE-as-Code/process-library/issues/951"}
+  - {title: "ChemE-as-Code/process-library issue 1887 (Port of Rotterdam dataset as a cross-check)", url: "https://github.com/ChemE-as-Code/process-library/issues/1887"}
+  - {title: "Tan, Ibarra-Gonzalez, Nikolic, Ramirez Ramirez (2024) Data from: Understanding the level of integration in existing chemical clusters, case study in the Port of Rotterdam. 4TU.ResearchData, CC BY 4.0 (node M4, dimethyl ether; NOTICE.md)", doi: 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545}
+  - {title: "Tan et al. (2024) Understanding the level of integration in existing chemical clusters: case study in the Port of Rotterdam. Circular Economy and Sustainability", doi: 10.1007/s43615-024-00410-5}
+  - {title: "Mitsubishi Chemical, US 4,560,807 A: Process for the production of dimethyl ether useful as a propellant", url: "https://patents.google.com/patent/US4560807A/en"}
+  - {title: "RWE-DEA, EP 0 270 852 B1: Process for the preparation of pure dimethyl ether", url: "https://patents.google.com/patent/EP0270852B1/en"}
+  - {title: "Toyo Engineering, DME production technology brochure (2012)", url: "https://toyo-eng.com/wordpress/wp-content/uploads/2022/12/TOYO_DME.pdf"}
+  - {title: "Nouryon, dimethyl ether technical bulletin (2025): product purity and properties", url: "https://www.nouryon.com/globalassets/inriver/resources/technical-bulletin-personalcare-dimethyl-ether-global-en.pdf"}
+  - {title: "DCMR / Provincie Zuid-Holland (2022) draft decision, environmental permit of the dimethyl ether plant at Europoort (capacity, energy use)", url: "https://repository.officiele-overheidspublicaties.nl/Bijlagen/TerInzageLegging/2022/til-2022-1030/1/bijlage/1033682.pdf"}
+  - {title: "Cabrera-Gallardo et al. (2026) A narrative review of dimethyl ether production technologies, Methane 5, 16 (CC BY)", doi: 10.3390/methane5020016}
+  - {title: "PubChem: dimethyl ether (CID 8254), methanol (CID 887)", url: "https://pubchem.ncbi.nlm.nih.gov/"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/dimethyl-ether-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

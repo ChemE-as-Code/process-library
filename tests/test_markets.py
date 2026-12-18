@@ -88,7 +88,7 @@ def test_library_markets_load_without_problems() -> None:
         "market:crude-steel:DE", "market:crude-steel:EG", "market:crude-steel:ES", "market:crude-steel:FR", "market:crude-steel:GLO",
         "market:crude-steel:IN", "market:crude-steel:IR", "market:crude-steel:IT", "market:crude-steel:JP", "market:crude-steel:KR",
         "market:crude-steel:MX", "market:crude-steel:RER", "market:crude-steel:RU", "market:crude-steel:SA", "market:crude-steel:TR",
-        "market:crude-steel:TW", "market:crude-steel:UA", "market:crude-steel:US", "market:ethanol:AR", "market:ethanol:BR", "market:ethanol:IN",
+        "market:crude-steel:TW", "market:crude-steel:UA", "market:crude-steel:US", "market:dimethyl-ether:GLO", "market:ethanol:AR", "market:ethanol:BR", "market:ethanol:IN",
         "market:ethanol:RER", "market:ethanol:TH", "market:ethanol:US", "market:ethyl-acetate:CN", "market:ethyl-acetate:GLO", "market:ethylene:CN",
         "market:hydrogen:CN", "market:hydrogen:GLO", "market:hydrogen:RAF", "market:hydrogen:RER",
         "market:hydrogen:US", "market:methanol:CN", "market:methanol:EG", "market:methanol:GLO", "market:methanol:RER", "market:methanol:ZA",
