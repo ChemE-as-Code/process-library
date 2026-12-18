@@ -301,14 +301,14 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 190 | `activated-alumina` | Activated alumina balls (flash dehydration of Bayer hydroxide) | aluminium | n/a, to be sourced | n/a | - | - | 2 | activated-alumina-1 (T2) |
 | 191 | `ethyl-acetate` | Ethyl acetate by Fischer esterification (reactive distillation) | oxygenates | n/a, to be sourced | medium | VOC emissions | - | 2 | ethyl-acetate-1 (T2) |
 | 192 | `cyclohexane` | Cyclohexane by catalytic hydrogenation of benzene | aromatics | n/a, to be sourced | low | benzene handling | - | 2 | cyclohexane-1 (T2) |
-| 192 | `diammonium-phosphate` | Diammonium phosphate (DAP) fertiliser from wet-process phosphoric acid and ammonia | fertilizers | n/a, to be sourced | medium | ammonia, fluoride and dust to air | - | 2 | diammonium-phosphate-1 (T2) |
-| 192 | `ferric-chloride` | Iron(III) chloride, 40 wt% solution (steel scrap, hydrochloric acid and chlorine) | inorganic-chemicals | n/a, to be sourced | low | - | wastewater-treatment, vcm | 2 | ferric-chloride-1 (T2) |
-| 192 | `fumaric-acid` | Fumaric acid (hydrolysis of maleic anhydride and catalytic isomerisation) | oxygenates | <1 (roa-engel-2008-fumaric) | n/a | - | - | 2 | fumaric-acid-1 (T2) |
-| 192 | `oleum` | Oleum and liquid sulfur trioxide | sulfuric-acid | n/a, to be sourced | low | SO3 and acid mist | caprolactam, hydrogen-fluoride | 2 | oleum-1 (T2) |
-| 192 | `n-methyl-2-pyrrolidone` | N-Methyl-2-pyrrolidone (NMP) from gamma-butyrolactone and monomethylamine | nitrogen-organics | n/a, to be sourced | n/a | reproductive toxicity (REACH Annex XVII entry 71) | acetylene, butadiene | 2 | n-methyl-2-pyrrolidone-1 (T2) |
-| 192 | `hydrated-lime` | Hydrated lime (dry calcium hydroxide) | cement-lime | n/a, to be sourced | low | - | - | 2 | hydrated-lime-1 (T2) |
-| 192 | `oxalic-acid` | Oxalic acid dihydrate (nitric acid / oxygen oxidation of ethylene glycol) | oxygenates | n/a, to be sourced | medium | N2O, NOx | oxalyl-chloride, tromethamine | 2 | oxalic-acid-1 (T2) |
-| 192 | `propylene-glycol-methyl-ether` | Propylene glycol methyl ether (PGME) from methanol and propylene oxide | oxygenates | n/a, to be sourced | n/a | VOC emissions | - | 2 | propylene-glycol-methyl-ether-1 (T2) |
+| 193 | `diammonium-phosphate` | Diammonium phosphate (DAP) fertiliser from wet-process phosphoric acid and ammonia | fertilizers | n/a, to be sourced | medium | ammonia, fluoride and dust to air | - | 2 | diammonium-phosphate-1 (T2) |
+| 194 | `ferric-chloride` | Iron(III) chloride, 40 wt% solution (steel scrap, hydrochloric acid and chlorine) | inorganic-chemicals | n/a, to be sourced | low | - | wastewater-treatment, vcm | 2 | ferric-chloride-1 (T2) |
+| 195 | `fumaric-acid` | Fumaric acid (hydrolysis of maleic anhydride and catalytic isomerisation) | oxygenates | <1 (roa-engel-2008-fumaric) | n/a | - | - | 2 | fumaric-acid-1 (T2) |
+| 196 | `oleum` | Oleum and liquid sulfur trioxide | sulfuric-acid | n/a, to be sourced | low | SO3 and acid mist | caprolactam, hydrogen-fluoride | 2 | oleum-1 (T2) |
+| 197 | `n-methyl-2-pyrrolidone` | N-Methyl-2-pyrrolidone (NMP) from gamma-butyrolactone and monomethylamine | nitrogen-organics | n/a, to be sourced | n/a | reproductive toxicity (REACH Annex XVII entry 71) | acetylene, butadiene | 2 | n-methyl-2-pyrrolidone-1 (T2) |
+| 198 | `hydrated-lime` | Hydrated lime (dry calcium hydroxide) | cement-lime | n/a, to be sourced | low | - | - | 2 | hydrated-lime-1 (T2) |
+| 199 | `oxalic-acid` | Oxalic acid dihydrate (nitric acid / oxygen oxidation of ethylene glycol) | oxygenates | n/a, to be sourced | medium | N2O, NOx | oxalyl-chloride, tromethamine | 2 | oxalic-acid-1 (T2) |
+| 200 | `propylene-glycol-methyl-ether` | Propylene glycol methyl ether (PGME) from methanol and propylene oxide | oxygenates | n/a, to be sourced | n/a | VOC emissions | - | 2 | propylene-glycol-methyl-ether-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);
