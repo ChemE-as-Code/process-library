@@ -329,6 +329,21 @@ Amendment (2026-12-12, open points of the oxo chain):
   aqueous process. SRC-10 and
   SRC-11 stay the secondary sources of the upper bound.
 
+## D-010 The Aspen Plus cross-check (2026-12-18)
+
+An Aspen Plus V14 model of the simulated part (`process/aspen/n-butyraldehyde-1.inp`, `.bkp`, mapping `process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input`, built with the batch engine and compared with DWSIM's run (`process/simulation-run.aspen-plus.md`, ADR 0110, 0113): the shortcut column C-102 (DSTWU, keys isobutanal and n-butanal, the recoveries varied by design specifications to the product purities of D-005, reflux 70, 100/170 kPa(a)) and the coolers E-102 and E-103. The oxo section, C102V and M501 stay outside, as in D-008.
+
+Hand edits to the draft: the aliases of three components whose bare formula is shared or names another compound, each found by its normal boiling point in a one-component flash: n-butanal `C4H8O-1` (348.0 K), isobutanal `C4H8O-2` (337.0 K) and n-butyl butyrate `C8H16O2-D1` (438.0 K; the bare `C8H16O2` boils at 558 K); and the databank `APV140 VLE-IG` added to the databank list so that Aspen retrieves its NRTL binary parameters (without it the batch engine warned that all NRTL pairs were zero). The model has no warning. Aspen reports one message, UDL01.18, that is the result below: the specified reflux is less than its minimum.
+
+Property data compared: NRTL on both sides, but Aspen's retrieved binary parameters against DWSIM's own where it has them and Raoult's law otherwise (D-008); the n-butanal/isobutanal pair is not checked against measured VLE on either side.
+
+Listed differences (ADR 0113):
+- **Minimum reflux 70.55 against 63.6 (+11 %) and minimum stages 40.4 against 36.5; Q1 reboiler 4500.7 against 4829.8 kW (-6.8 %); Q5 condenser 6410.8 against 6564.8 kW (-2.3 %).** Classified **property data**: the two simulators have a different relative volatility of the two butanals over 337 to 366 K (Aspen's is lower). Critical: it changes the reflux and both column duties, because the design reflux of 70 is 0.8 % below Aspen's minimum, not 1.1 times above it (D-005). The duties of Aspen's shortcut at the specified reflux of 70 are not the duties of a column that works, as Aspen takes 2 x its minimum for the stages. Sizing value to use: the more demanding one: R = 1.1 x 70.55 = 77.6 and, scaled with (R+1), about 5350 kW (Q1) and 7270 kW (Q5); the flowsheet keeps 70 and DWSIM's duties until decided.
+- **Q6 (E-102, isobutanal cooler) 12.2 against 35.0 kW (-65 %).** **Property data** (liquid and saturation enthalpy of the distillate), not critical: 23 kW of a 6.5 MW column. Q7 (E-103) -2.3 %.
+- **Temperatures and flows:** S18 336.77 against 336.85 K and S20 365.24 against 365.56 K; flows and compositions agree (largest +9.5e-08 in a mole fraction), because the specs are the same product purities.
+
+Nothing is a **model choice** (both are shortcut columns with the same keys and specs) or a **convention** difference. Open: the reflux question is issue #1945 (`needs:human`, `needs:aspen`; tracker #1942): it concerns 2-ethylhexanol-1 D-013 too, which has the same column at reflux 50.
+
 ## Core features used and limits
 
 Used: design specifications with component separators and tear streams (core ADRs 0060, 0070),

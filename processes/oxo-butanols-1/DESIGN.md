@@ -142,6 +142,19 @@ Propylene 0.660 kg, synthesis gas 0.464 kg, make-up hydrogen 0.041 kg; co-produc
 (96.6 % including the aldehyde lights and heavies as C4 units). The numbers come from
 process/flowsheet.yaml (calculated) and are not a second source.
 
+## D-011 The Aspen Plus cross-check (2026-12-18)
+
+An Aspen Plus V14 model of the simulated part (`process/aspen/oxo-butanols-1.inp`, `.bkp`, mapping `process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input`, built with the batch engine and compared with DWSIM's run (`process/simulation-run.aspen-plus.md`, ADR 0110, 0113): the three shortcut columns C-201 to C-203 (DSTWU, the recoveries varied by design specifications to DWSIM's key mole fractions, the reflux ratios of D-006) and the coolers E-202 and E-203. The oxo and hydrogenation steps, the mixers and compressors stay outside, as in D-006.
+
+Hand edits to the draft: aliases for five components, each found by its normal boiling point in a one-component flash (n-butanal `C4H8O-1`, isobutanal `C4H8O-2`, n-butanol `C4H10O-1`, isobutanol `C4H10O-3`, n-butyl butyrate `C8H16O2-D1` at 438.0 K; the bare `C8H16O2` boils at 558 K), and the databank `APV140 VLE-IG` added to the databank list so that Aspen retrieves its NRTL binary parameters (without it the batch engine warned that all NRTL pairs were zero). The model has no warning; Aspen's two block messages are results, below. The heavies are n-butyl butyrate in Aspen and n-hexyl acetate in DWSIM (D-006): a **property data** difference (a stand-in, boiling about 438 K against 444 K), recorded once, and the likely reason S32 (C-203 bottoms) is 6.6 K warmer in Aspen (414.8 against 408.3 K).
+
+Listed differences (ADR 0113), all in columns of the same type (shortcut against shortcut), so none is a **model choice** between shortcut and rigorous; the formulations of the two shortcut methods differ, which may add to the first item:
+- **Minimum reflux:** C-201 2.885 against DWSIM's 0.207, C-202 29.91 against 24.73 (+21 %), C-203 below zero (Aspen resets to 0.1) against 0.549. The design refluxes (1.1 x DWSIM's minimum: 0.23, 27.2, 0.604) are therefore below Aspen's minimum in C-201 and C-202 (Aspen's messages UDL01.18; it uses 2 x minimum for the stage count) and above it in C-203. **Property data** (relative volatility of the pairs, Aspen's retrieved NRTL set against DWSIM's own); the size of C-201's gap (a factor of 14) is not explained by the volatility of the pair alone and is not isolated. **Critical** (reflux, stages, duties): sizing value the more demanding, C-202 R = 1.1 x 29.91 = 32.9; C-201 open.
+- **Duties:** Q7 C-201 reboiler 1143.5 against 934.4 kW (+22 %), Q8 C-201 condenser 104.7 against 19.6 kW (+434 %, small), Q9 5458.3 against 5152.5 (+5.9 %), Q10 5421.6 against 5064.9 (+7.0 %), Q11 77.2 against 71.6 (+7.8 %), Q12 3169.1 against 2898.7 (+9.3 %), Q13 3289.8 against 3024.6 (+8.8 %), Q14 867.4 against 796.1 kW (+8.9 %). **Property data** (heats of vaporization and liquid enthalpies of the C4 alcohols, which Aspen computes with its own correlations at the same specified reflux). **Critical** for the reboilers and condensers (steam and cooling-water duty); sizing value: Aspen's, the larger of each pair.
+- Temperatures (largest +0.4 K apart apart from S32), flows (-1.5 % at most) and compositions otherwise agree, except S25 (C-201 distillate), whose n-butanol mole fraction is 0.0145 lower in Aspen: a consequence of the minimum-reflux question above.
+
+Open: the reflux and duty questions are issue #1946 (`needs:human`, `needs:aspen`; tracker #1942), with a rigorous Aspen column for C-201 as the first step.
+
 ## Limitations
 
 - **L-1** The oxo loop is sensitive. The CO partial pressure in the reactor feed (about 15

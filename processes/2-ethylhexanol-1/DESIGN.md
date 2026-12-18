@@ -639,6 +639,18 @@ and the plant is not final.**
   minimum under this package (D-011), so their feasibility is unchecked, not confirmed. Their duties also
   rest on the liquid heat capacity of D-012 item 1, which is open for them.
 
+## D-014 The Aspen Plus cross-check (2026-12-18)
+
+An Aspen Plus V14 model of the same flowsheet (`process/aspen/2-ethylhexanol-1.inp`, `.bkp`, mapping `process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input` and solved in the batch engine; `cheme process crosscheck aspen-plus --record` compares it with DWSIM's run (ADR 0110, 0113). It covers what DWSIM models: the S25 to S26/S27 mixer and heater (M-301, E-301), E-302, K-301, M-302, M-402 and E-401. Every reactor, decanter and column is outside it, as in D-011 (their outlets are the model's feeds).
+
+Hand edits to the draft: the aliases of six components, each found by its normal boiling point in a one-component flash in Aspen, because the bare formula either is shared by isomers or names another compound: the C4 isomers NBAL C4H8O-1, IBAL C4H8O-2, NBOL C4H10O-1, IBOL C4H10O-3, 2-ethylhexanol C8H18O-3 (457.6 K; the bare C8H18O is a 379.8 K ether) and n-butyl butyrate C8H16O2-D1 (438.0 K; the bare C8H16O2 boils at 558 K). NaOH's alias HNAO (not in any databank) became NAOH, and the databank APV140 VLE-IG was added to the databank list so that Aspen retrieves its NRTL binary parameters (without it the batch engine warned that all NRTL pairs were zero). EPA C8H14O kept its drafted formula name (448.4 K, as in the plant).
+
+Property method and parameters: NRTL on both sides, and the comparison uses Aspen's own retrieved binary parameters (databanks `PURE40`, `AQUEOUS`, `SOLIDS`, `INORGANIC`), not DWSIM's set; the plant has no `interaction_parameters` to write. Aspen ends with one warning, understood: NaOH's Antoine parameters give an unreasonable vapour pressure at its normal boiling point, which does not matter, as no stream of the modelled steps holds NaOH (it is in the model only because every material of the plant is a component). NRTL has no parameters for permanent gases such as the hydrogen/nitrogen of S32, S35 and S38 (D-011 records that DWSIM's NRTL set has none for such pairs either and uses Raoult's law).
+
+Result: 105 values compared (7 stream flows, 98 fractions), largest differences +0.0 % in flow and 1.2e-05 in a mole fraction (S36 H2). No difference is listed beyond the thresholds. The modelled steps are mixers, heaters and one compressor with their outlet temperatures and pressures authored, so the check shows that the two simulators agree on mass balance and composition; it says little about property data.
+
+Classification (ADR 0113): the NaOH warning and the gas pairs are **convention** (a dissolved salt treated as a molecular component and an NRTL limit for permanent gases; neither changes a value). There is **no property-data or model-choice difference** to settle, and none is critical: nothing here changes sizing or a product specification, and the more demanding value for sizing stays the plant's. The open question of this plant, C-102's reflux (D-013), is not answered by this cross-check, because the columns are outside the model; it stays open as D-013 records it.
+
 ## Core features used and limits
 
 Used: design specifications with component separators and tear streams (core ADRs 0060, 0070:
