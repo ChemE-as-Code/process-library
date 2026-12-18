@@ -442,6 +442,20 @@ hand value, so the extra heat leaves with the bottoms in DWSIM's enthalpies, not
 changes. Rejected: stating the import only as a bound in lca.yaml, which would leave the dataset
 at zero steam where its own simulation says otherwise; adding C-401's model-choice excess.
 
+## D-017 The Aspen Plus cross-check (2026-12-18)
+
+An Aspen Plus V14 model of the simulated part (`process/aspen/vcm-1.inp`, `.bkp`, mapping `process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input`, built with the batch engine and compared with DWSIM's run (`process/simulation-run.aspen-plus.md`, ADR 0110, 0113). The simulated part is E401 alone (D-015), a heater from S34 (EDC at 353.15 K, 2.9 MPa) to S36 at 533.15 K and 2.8 MPa; the rest stays outside as in D-015. Peng-Robinson (PENG-ROB) on both sides.
+
+Hand edits to the draft: EDC is `C2H4CL2-2` (the bare formula `C2H4CL2` is not in the databank; `-2` is 1,2-dichloroethane, 359 K in Peng-Robinson against 356.6 K measured, `-1` the 1,1-isomer at 330 K); chloral (CHLR) is `TRICHLOROACETALDEHYDE` (370.8 K) because the bare formula `C2HCL3O` resolves silently to dichloroacetyl chloride (380 K): CHLR is not in S34 or S36, so it affects no value; `HCL`, `NACL`, `NAOH` instead of the drafted `CLH`, `CLNA`, `HNAO`. Chloroprene (`C4H5CL`, 332.7 K), trichloroethane (`C2H3CL3`, 386.8 K, the 1,1,2- isomer) and chloroethane (`C2H5CL`, 285 K) were checked by boiling point and are the intended compounds. The model ends with no error and 1 warning (NaOH's vapour pressure at its normal boiling point looks unreasonable; NaOH carries no flow).
+
+The case authors the outlet T and P, so the cross-check only tests mixing: flow and composition of S36 equal S34's (no listed difference). E401's duty is not mapped; read from Aspen's report it is 14 380 kW (the stream leaves fully vapour at 533.15 K), against DWSIM's 14 214 kW (+1.2 %) and the hand balance's 15 242 kW (D-015).
+
+Classification (ADR 0113):
+- Q10, Aspen 14 380 against DWSIM 14 214 kW (+1.2 %, below the listing threshold): **property data** (the pure-component constants and ideal-gas heat capacity of the two databanks under the same Peng-Robinson). An independent Peng-Robinson evaluation (thermo 0.6.1 with chemicals' constants, EDC from 353.15 K at 2.9 MPa to 533.15 K at 2.8 MPa) gives 13 959 kW, so three Peng-Robinson evaluations span 13.96 to 14.38 MW (3 %). Not critical in itself.
+- The difference to the hand balance of D-015 (15 242 kW, constant liquid heat capacity and heat of vaporization of the script) is 6 to 9 % above all three Peng-Robinson values: the Aspen run supports the reading of D-015 that it comes from the script's constant heat capacity and heat of vaporization against Peng-Robinson's enthalpy near EDC's critical region, but does not decide which side is right (Peng-Robinson's liquid enthalpies near the critical point are themselves not validated here). It stays open as D-015 says; critical (convection section, furnace fuel); sizing keeps the more demanding 15 242 kW.
+
+Open: D-015's Q10 item, unchanged. The tracker is #1942.
+
 ## Method and dependency table
 
 | quantity | method | depends on |

@@ -1,0 +1,83 @@
+ ASPEN "40.0" DATETIME "12/18/2026  23:39:29:99" MACHINE "WIN-X64" SITEID ""    
+ USER ""                                                                        
+ ? SETUP GLOBAL ? \ IN-UNITS INSET = SI \ ? SETUP MAIN ? ; SI ; \ COMMENTS      
+ COMMENTS = (                                                                   
+ "; cyclohexylamine-1, case design: drafted by cheme process aspen-input from"  
+ "; process/flowsheet.yaml and process/simulation.yaml (simulator model b622ab" 
+ "; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109)."  
+ "; REVIEW DCHA: the alias is the formula, which isomers share"                 
+ "; REVIEW P101 (pump): drive_efficiency is not carried; the mapped duty is th" 
+ "; REVIEW R101 (conversion reactor): RSTOIC applies the conversions in parall" 
+ "; C201: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the m" 
+ ) \ \ TITLE TITLE = "CYCLOHEXYLAMINE-1 CASE DESIGN" \ ? %M FLOWSHEET GLOBAL ?  
+ ; SI ; \ BLOCK BLKID = M101 IN = (S1 X S18 X) OUT = (S3 X) \ \ BLOCK BLKID =   
+ P101 IN = (S3 X) OUT = (S4 X) \ \ BLOCK BLKID = K102 IN = (S2 X) OUT = (S5 X)  
+ \ \ BLOCK BLKID = M102 IN = (S4 X S5 X S15 X) OUT = (S6 X) \ \ BLOCK BLKID =   
+ E101 IN = (S6 X) OUT = (S7 X) \ \ BLOCK BLKID = R101 IN = (S7 X) OUT = (S8 X)  
+ \ \ BLOCK BLKID = E102 IN = (S8 X) OUT = (S9 X) \ \ BLOCK BLKID = V101 IN =    
+ (S9 X) OUT = (S10 X S11 X) \ \ BLOCK BLKID = SP101 IN = (S10 X) OUT = (S12 X   
+ S13 X) \ \ BLOCK BLKID = K101 IN = (S12 X) OUT = (S15 X) \ \ BLOCK BLKID =     
+ VLV101 IN = (S11 X) OUT = (S14 X) \ \ BLOCK BLKID = V102 IN = (S14 X) OUT =    
+ (S20 X S21 X) \ \ BLOCK BLKID = C201 IN = (S21 X) OUT = (S16 X S17 X) \ \      
+ BLOCK BLKID = C202 IN = (S17 X) OUT = (S18 X S19 X) \ ? COMPONENTS MAIN ? ; SI 
+ ; \ COMPONENTS CID = ANI ANAME = "ANILINE" / CID = CHA ANAME =                 
+ "CYCLOHEXYLAMINE" / CID = DCHA ANAME = "C12H23N" / CID = H2 ANAME = "H2" / CID 
+ = NH3 ANAME = "H3N" \ ? %M PROPERTIES MAIN ? \ GPROPERTIES GOPSETNAME =        
+ PENG-ROB \ ? %M DATABANKS ? \ DATABANKS FILE-SYM-NAM = ( "APV140 PURE40"       
+ "APV140 AQUEOUS" "APV140 SOLIDS" "APV140 INORGANIC" "APV140 VLE-IG" NOASPENP ) 
+ \ ? SETUP GLOBAL ? \ STREAM-CLASS SCLASS = CONVEN \ ? STREAM MATERIAL S1 ? ;   
+ SI ; \ SUBSTREAM SSID = MIXED TEMP = 303.150 <22> <1> PRES = 300000.0 <20> <1> 
+ FLOWBASE = MASS TOTFLOW = .67509138890 <-80> <1> BASIS = MOLE-FRAC \ \         
+ MOLE-FLOW SSID1 = MIXED CID = ANI FLOW = 1.0 <-4> <0> \ ? STREAM MATERIAL S2 ? 
+ ; SI ; \ SUBSTREAM SSID = MIXED TEMP = 303.150 <22> <1> PRES = 3000000.0 <20>  
+ <1> FLOWBASE = MASS TOTFLOW = .04839911111 <-80> <1> BASIS = MOLE-FRAC \ \     
+ MOLE-FLOW SSID1 = MIXED CID = H2 FLOW = 1.0 <-4> <0> \ ? STREAM MATERIAL S15 ? 
+ ; SI ; \ SUBSTREAM SSID = MIXED TEMP = 320.0 <22> <1> PRES = 6300000.0 <20>    
+ <1> FLOWBASE = MASS TOTFLOW = .05388888889 <-80> <1> BASIS = MOLE-FRAC \ \     
+ MOLE-FLOW SSID1 = MIXED CID = H2 FLOW = .96460 <-4> <0> / SSID1 = MIXED CID =  
+ NH3 FLOW = .03540 <-4> <0> \ ? STREAM MATERIAL S18 ? ; SI ; \ SUBSTREAM SSID = 
+ MIXED TEMP = 303.150 <22> <1> PRES = 250000.0 <20> <1> FLOWBASE = MASS TOTFLOW 
+ = .01444444444 <-80> <1> BASIS = MOLE-FRAC \ \ MOLE-FLOW SSID1 = MIXED CID =   
+ ANI FLOW = .95060 <-4> <0> / SSID1 = MIXED CID = CHA FLOW = .04530 <-4> <0> /  
+ SSID1 = MIXED CID = DCHA FLOW = .00410 <-4> <0> \ ? BLOCK MIXER M101 ? ; SI ;  
+ ? BLOCK PUMP P101 ? ; SI ; \ PARAM PRES = 6300000.0 <20> <1> EFF =             
+ .650 <0> <0> \ ? BLOCK COMPR K102 ? ; SI ; \ PARAM TYPE = ISENTROPIC PRES =    
+ 6300000.0 <20> <1> SEFF = .750 <0> <0> MEFF = .950 <0> <0> \ ? BLOCK MIXER     
+ M102 ? ; SI ; ? BLOCK HEATER E101 ? ; SI ; \ PARAM TEMP = 503.150 <22> <1>     
+ PRES = -200000.0 <20> <1> \ ? BLOCK RSTOIC R101 ? ; SI ; \ PARAM TEMP =        
+ 503.150 <22> <1> PRES = -100000.0 <20> <1> \ \ STOIC REACNO = 1 STOIC-CID =    
+ ANI STOIC-SSID = MIXED COEF = -1.0 <0> <0> \ \ STOIC REACNO = 1 STOIC-CID = H2 
+ STOIC-SSID = MIXED COEF = -3.0 <0> <0> \ \ STOIC REACNO = 2 STOIC-CID = ANI    
+ STOIC-SSID = MIXED COEF = -2.0 <0> <0> \ \ STOIC REACNO = 2 STOIC-CID = H2     
+ STOIC-SSID = MIXED COEF = -6.0 <0> <0> \ \ STOIC1 REACNO1 = 1 STOIC-CID1 = CHA 
+ STOIC-SSID1 = MIXED COEF1 = 1.0 <0> <0> \ \ STOIC1 REACNO1 = 2 STOIC-CID1 =    
+ DCHA STOIC-SSID1 = MIXED COEF1 = 1.0 <0> <0> \ \ STOIC1 REACNO1 = 2 STOIC-CID1 
+ = NH3 STOIC-SSID1 = MIXED COEF1 = 1.0 <0> <0> \ \ CONVEX EXT-REACNO = 1        
+ KEY-SSID = MIXED KEY-CID = ANI CONV = .94570 <0> <0> / EXT-REACNO = 2 KEY-SSID 
+ = MIXED KEY-CID = ANI CONV = .03430 <0> <0> \ ? BLOCK HEATER E102 ? ; SI ; \   
+ PARAM TEMP = 313.150 <22> <1> PRES = -100000.0 <20> <1> \ ? BLOCK FLASH2 V101  
+ ? ; SI ; \ PARAM PRES = 0.0 <20> <1> DUTY = 0.0 <13> <1> \ ? BLOCK FSPLIT      
+ SP101 ? ; SI ; \ PARAM SID = S12 FRAC = .90 <0> <0> \ ? BLOCK COMPR K101 ? ;   
+ SI ; \ PARAM TYPE = ISENTROPIC PRES = 6300000.0 <20> <1> SEFF = .750 <0> <0>   
+ MEFF = .950 <0> <0> \ ? BLOCK VALVE VLV101 ? ; SI ; \ PARAM P-OUT =            
+ 110000.0 <20> <1> \ ? BLOCK FLASH2 V102 ? ; SI ; \ PARAM PRES = 0.0 <20> <1>   
+ DUTY = 0.0 <13> <1> \ ? BLOCK DSTWU C201 ? ; SI ; \ PARAM HEAVYKEY = ANI       
+ RECOVH = .00100411646 <0> <0> LIGHTKEY = CHA RECOVL = .99900049330 <0> <0>     
+ PTOP = 110000.0 <20> <1> PBOT = 120000.0 <20> <1> RR = -1.30 <0> <0> RDV =     
+ 1.0 <0> <0> \ ? BLOCK RADFRAC C202 ? ; SI ; \ PARAM NSTAGE = 16 \ \ COL-SPECS  
+ RR-BASIS = MOLE BASIS-RR = .50 <-1> <0> B-BASIS = MASS BASIS-B = .02305555556  
+ <-80> <1> \ \ FEEDS FEED-SID = S17 FEED-STAGE = 8 FEED-CONVEN = ON-STAGE \ \   
+ P-SPEC PRES-STAGE = 1 STAGE-PRES = 8000.0 <20> <1> / PRES-STAGE = 16           
+ STAGE-PRES = 12000.0 <20> <1> \ \ PRODUCTS PROD-STREAM = S18 PROD-STAGE = 1    
+ PROD-PHASE = L / PROD-STREAM = S19 PROD-STAGE = 16 PROD-PHASE = L \ \          
+ COL-CONFIG CONDENSER = TOTAL \ ? DESIGN-SPEC C201L ? ; SI ; \ DEFINE FVN = X   
+ FVN-VARTYPE = MOLE-FRAC FVN-STREAM = S17 FVN-SUBS = MIXED FVN-COMPONEN = CHA \ 
+ \ SPEC EXPR1 = "X" EXPR2 = "0.0248" \ \ TOL-SPEC TOL = "0.000248" \ \ VARY 1   
+ VARY-VARTYPE = BLOCK-VAR VARYBLOCK = C201 VARYSENTENCE = PARAM VARYVARIABLE =  
+ RECOVL \ \ LIMITS LOWER = "0.9" UPPER = "0.99999999" \ ? DESIGN-SPEC C201H ? ; 
+ SI ; \ DEFINE FVN = X FVN-VARTYPE = MOLE-FRAC FVN-STREAM = S16 FVN-SUBS =      
+ MIXED FVN-COMPONEN = ANI \ \ SPEC EXPR1 = "X" EXPR2 = "2.1E-05" \ \ TOL-SPEC   
+ TOL = "2.1E-07" \ \ VARY 1 VARY-VARTYPE = BLOCK-VAR VARYBLOCK = C201           
+ VARYSENTENCE = PARAM VARYVARIABLE = RECOVH \ \ LIMITS LOWER = "1E-6" UPPER =   
+ "0.1" \ ? CONVERGENCE BROYDEN TEARS ? ; SI ; \ TEAR SID = S15 / SID = S18 \ \  
+ PARAM MAXIT = 200 \ "\@"                                                       
