@@ -4,7 +4,8 @@
 # exchange's `chemical` slug, a `dataset` (an Atlas producer), `atlas: false`, or a
 # `properties_reason`.
 #
-# Linked here: the crude C4 to ethylene-1's C4 cut by mass (DESIGN.md D-010), both steams as heat
+# Linked here: the crude C4 kg for kg to the naphtha cracker ethylene-naphtha-1's C4 cut (since
+# #1905; before, ethylene-1's cut, DESIGN.md D-010), both steams as heat
 # delivered (kWh) and the acetylene wash water to deionised water. Electricity and cooling water
 # are linked by the shared lci/mappings.yaml. The NMP make-up (feed:NMPM) links by its registry
 # slug (process.yaml chemistry) to the Atlas market of n-methyl-2-pyrrolidone, made by
@@ -14,12 +15,15 @@
 # never linked: an output never links to a supply (ADR 0042).
 #
 # Changed from the Tier 1 entry: its feed:crude-c4 was left unlinked because ethylene-1's cut is
-# another grade (an ethane cracker's, about 80 mol% butadiene). ethylene-1 allocates by mass, so a
-# kg of its C4 cut carries the same burden as a kg of any of its hydrocarbon products whatever its
-# composition; the link stands for the cracker's burden per kg, not for the cut (D-010).
+# another grade (an ethane cracker's, about 80 mol% butadiene); the later link to it stood for a
+# steam cracker's burden per kg, not for the cut (D-010). Since #1905 the naphtha cracker
+# ethylene-naphtha-1 makes the cut this feed is (a naphtha cracker's), so the link moved to it.
+# That cracker allocates by exergy over its products and exported steam (its DESIGN.md, exergy
+# allocation), so a kg of its C4 cut carries its own exergy share (about 0.97 of a kg of
+# ethylene's burden). Effect in the open build: crude C4 about 2.03 -> 1.31 kg CO2-eq/kg.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
-  "feed:CC4": {chemical: crude-c4, dataset: {path: processes/ethylene-1/lca/dataset.yaml, product: "product:CRUDEC4"}, source: "the Atlas producer ethylene-1, its crude C4 cut by mass: ethylene-1 allocates by mass among its hydrocarbon products (its D-016), so every kg of its C4 cut carries the cracker's average burden per kg; an ethane cracker standing in for the naphtha cracker this cut comes from (D-010)"}
+  "feed:CC4": {chemical: crude-c4, dataset: {path: processes/ethylene-naphtha-1/lca/dataset.yaml, product: "product:CRUDEC4"}, source: "the Atlas producer ethylene-naphtha-1, the naphtha cracker's crude C4 cut (about 45 wt% butadiene, near EPA's typical naphtha-cracker cut of 39.3 wt% this feed takes), kg for kg; the cracker allocates by exergy (its DESIGN.md, exergy allocation). Replaces the ethane cracker ethylene-1 that stood in for it (D-010, the open item for a naphtha cracker entry now closed)"}
   "feed:DMW": {use: water, source: "demineralised wash water by mass: the shared entry is water, deionised (D-006)"}
   "feed:LPS": {use: steam-heat, source: "LP steam 500 kPa(a) to the degasser feed heater and the propyne column reboiler (Q3, Q8), counted as the heat it delivers (kWh), D-008"}
   "feed:MPS": {use: steam-heat, source: "MP steam 1100 kPa(a) to the degasser reboiler (Q4), counted as the heat it delivers (kWh), D-008"}

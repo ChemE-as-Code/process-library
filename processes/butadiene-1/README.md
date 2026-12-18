@@ -64,8 +64,10 @@ Headline numbers and their caveats:
   the IEA's 7.3 GJ/t steam and 0.7 GJ/t electricity): crude C4 per t is 1.9 % and raffinate 2.3 % higher,
   the residues 74.9 kg instead of 59 kg, the steam 27 % and the electricity 48 % lower (D-012).
 - The LCI allocates by mass among the butadiene, the raffinate-1 and the three residues (D-011;
-  energy allocation gives the same shares within 1 %). The crude C4 links `ethylene-1`'s C4 cut
-  (an ethane cracker's cut standing in for the naphtha cracker's, by mass, D-010); `mtbe-1` and
+  energy allocation gives the same shares within 1 %). The crude C4 links the naphtha cracker
+  `ethylene-naphtha-1`'s C4 cut kg for kg, which carries that cracker's exergy share (D-010; until
+  #1905 the ethane cracker `ethylene-1`'s cut stood in, and the butadiene's open-build footprint fell
+  from about 2.20 to 1.47 kg CO2-eq/kg with the relink); `mtbe-1` and
   `tert-butanol-1` link this raffinate-1 (D-010).
 
 | path | what |

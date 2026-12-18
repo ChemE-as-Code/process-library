@@ -1,5 +1,5 @@
-# Benchmarks of olefins: propane dehydrogenation, butadiene by C4 extraction and
-# methanol-to-olefins. Schema:
+# Benchmarks of olefins: naphtha steam cracking, propane dehydrogenation, butadiene by C4
+# extraction and methanol-to-olefins. Schema:
 # schemas/benchmarks.schema.json; rules: docs/benchmarks.md. Ranges are facts from the cited
 # source, in our own form.
 #
@@ -17,6 +17,15 @@
 # Europe in 2000, recorded as a zero-width range and not widened; the IEA best-practice values
 # (Saygin et al. 2009) are recorded beside them. The recovery references are BASF's lower bound
 # for its NMP process and the conventional yield of US 7 994 378 B2.
+#
+# ethylene-naphtha-1:
+# The dataset cracks the BREF LVOC (2017) once-through light-naphtha slate (applied to a full-range
+# feed, ASSUMED) and recycles its ethane; its ethylene and propylene yields do not come from the
+# Rotterdam node O1 (Tan et al. 2024), from which it takes the feed rate and cuts, the steam ratio
+# and pressure, the caustic dose, the annual hours and the aromatics split.
+# The yield references are that node's own ethylene and propylene per naphtha, one model value
+# each, recorded as zero-width ranges. The BREF's specific energy (26 GJ/t ethylene) is not a KPI:
+# the furnaces fire the cracker's own fuel gas, which is no exchange of the dataset.
 schema: cheme-as-code/benchmarks/v1
 family: olefins
 
@@ -189,6 +198,54 @@ kpis:
       No open source read with a plant's electricity per tonne of linear alpha-olefins
       (2026-12-13); the dataset's value is the single-stage ethylene compression and recycle of the
       concept flowsheet (DESIGN.md D-010).
+  sc-naphtha-ethylene-yield:
+    title: Ethylene per mass of naphtha fed to a steam cracker
+    unit: kg/kg
+    references:
+      - id: tan-2024-rotterdam-o1-ethylene
+        range: [0.2927, 0.2927]
+        basis: unallocated
+        note: >-
+          Our ratio of node O1 (the Port of Rotterdam naphtha cracker with its aromatics and C4
+          units) of the dataset: 878.2 kt/a of ethylene in its four ethylene streams (FS-ETHY to
+          CL5 and E1, FS-ETHYL to E2, PS-C2) over the 3000 kt/a naphtha feed (FS-NAP). One value
+          of a representative model of one site, recorded as a zero-width range and not widened.
+          The model is independent of the dataset's yields (BREF LVOC Table 3.3 slate); the
+          dataset takes its feed rate and cuts, steam ratio and pressure, caustic dose, annual
+          hours and aromatics split from it, not its ethylene or propylene yields.
+        conditions: {technology: "naphtha steam cracking with ethylene, propylene, C4 and aromatics recovery, Port of Rotterdam", year: 2024}
+        source:
+          citation: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, CC BY 4.0"
+          url: https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545
+          locator: material links of node O1 (FS-NAP, FS-ETHY, FS-ETHYL, PS-C2)
+          kind: other
+          accessed: "2026-12-17"
+  sc-naphtha-propylene-yield:
+    title: Propylene per mass of naphtha fed to a steam cracker
+    unit: kg/kg
+    references:
+      - id: tan-2024-rotterdam-o1-propylene
+        range: [0.1658, 0.1658]
+        basis: unallocated
+        note: >-
+          Our ratio of node O1 of the dataset: 497.4 kt/a of propylene in its three PS-C3 streams
+          (to P1, P6 and P7) over the 3000 kt/a naphtha feed (FS-NAP). One value of a representative
+          model of one site, recorded as a zero-width range and not widened.
+        conditions: {technology: "naphtha steam cracking with ethylene, propylene, C4 and aromatics recovery, Port of Rotterdam", year: 2024}
+        source:
+          citation: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, CC BY 4.0"
+          url: https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545
+          locator: material links of node O1 (FS-NAP, PS-C3)
+          kind: other
+          accessed: "2026-12-17"
+  sc-naphtha-direct-co2:
+    title: Direct CO2 (furnace flue gas) per t of ethylene by naphtha steam cracking
+    unit: t/t
+    no_open_reference: >-
+      No open source read with a cracker's direct CO2 per tonne of ethylene on a stated basis
+      (2026-12-17): the LVOC BREF (2017) gives specific energy (26 GJ/t ethylene, 12 GJ/t HVC,
+      section 3.3.4) but no CO2 figure, and the Rotterdam node O1 flue gas (Tan et al. 2024) also
+      carries the aromatics and C4 units' firing and is not comparable with the cracker alone.
 
 datasets:
   - process: mto-olefins-1
@@ -241,3 +298,16 @@ datasets:
     kpis:
       lao-ethylene-per-olefins: {expression: feed:ETHYLENE / ( product:C4 + product:C6 + product:C8 + product:C10 + product:C12C14 + product:C16C18 + product:C20P )}
       lao-specific-power: {expression: feed:POWER / ( product:C4 + product:C6 + product:C8 + product:C10 + product:C12C14 + product:C16C18 + product:C20P )}
+  - process: ethylene-naphtha-1
+    dataset: ethylene-and-propylene-by-naphtha-steam-cracking-3000-kt-a-naphtha
+    conditions: {technology: "naphtha steam cracking, ethane recycled to extinction, front-end caustic wash, C2 and C3 splitters with hydrogenation, no butadiene or aromatics extraction, electric drives", basis: "concept flowsheet, 3000 kt/a naphtha (Rotterdam node O1 feed), BREF LVOC once-through yield slate"}
+    kpis:
+      sc-naphtha-ethylene-yield:
+        expression: product:ETHYLENE / feed:NAPHTHA
+        reference: tan-2024-rotterdam-o1-ethylene
+        out_of_range_reason: "0.321, 10 % above the Rotterdam model's 0.293: the dataset cracks the BREF LVOC light-naphtha once-through slate (0.284 kg/kg, 3 % below the Rotterdam value; applied to the full-range Rotterdam feed, ASSUMED, as no open full-range slate was read) and recycles its ethane to extinction in a separate coil, which adds 0.032 kg/kg, and its acetylene is hydrogenated to ethylene (ethylene-naphtha-1 DESIGN.md D-005, D-010, D-011); the Rotterdam node's own cracker model has its own slate and conditions."
+      sc-naphtha-propylene-yield:
+        expression: product:PROPYLENE / feed:NAPHTHA
+        reference: tan-2024-rotterdam-o1-propylene
+        out_of_range_reason: "0.170, 2.5 % above the Rotterdam model's 0.166: the BREF LVOC light-naphtha slate the dataset cracks (applied to the full-range feed, ASSUMED) gives 0.165 kg/kg once through, within 1 % of the Rotterdam value; the MAPD hydrogenation (ASSUMED 90 % to propylene) and the ethane coil add the rest (ethylene-naphtha-1 DESIGN.md D-005, D-011)."
+      sc-naphtha-direct-co2: {expression: emission:CO2 / product:ETHYLENE, per: product:ETHYLENE}
