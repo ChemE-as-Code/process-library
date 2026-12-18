@@ -451,6 +451,52 @@ its kij were not checked against data. Critical: the drum D101, K-101 (power 86.
 differs by 0.5 %); the water in the recycle gas is 0.7 mol% not 0.1 mol%, no effect on the
 reactor modelled. The flowsheet keeps the design's split.
 
+## D-016 The Aspen Plus cross-check (2026-12-18)
+An Aspen Plus V14 model of the simulated part (`process/aspen/cyclohexanone-1.inp`, `.bkp`,
+mapping `process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input`, built
+with the batch engine and compared with the flowsheet's design values (`process/simulation-run.aspen-plus.md`,
+ADR 0110, 0113); DWSIM's run of D-012 to D-015 is the comparison to keep in mind. It carries
+the mixers, the cooler E-102, the loop-gas separator D-101 (FLASH2), the purge split X-101, the
+recycle compressor K-101, C-203 and C-204 as DSTWU columns (design specs on the key recoveries
+that restate the flowsheet's splits), the cyclohexanol dehydrogenation R-301 (RSTOIC, 58 %
+conversion at 513.15 K), E-301, E-302, the flash D-301 and K-301; C-201, C-202, V-101 and R-101
+stay outside, as in D-012. Peng-Robinson (PENG-ROB) on both sides.
+Hand edits to the draft: cyclohexanol's alias `C6H12O-1` (bare `C6H12O` resolves to a compound
+that boils at 396.7 K; `-1` is cyclohexanol, 431.9 K); phenol `C6H6O` (455.3 K), cyclohexanone
+`C6H10O` (429.7 K) and 2-cyclohexylcyclohexanone `C12H20O` (537.0 K against 537.15 K in
+`materials.yaml`) were checked and are the intended compounds. The pure feeds S01 (phenol) and
+S02 (water) are written as mass fractions, as the case gives them (the draft converts them to
+mole fractions, which the cross-check rejects: core#579). Aspen ends with no error and no
+warning; the four design specs converge.
+Property data compared: standard Peng-Robinson, Aspen's pure-component constants against
+DWSIM's; no phenol/cyclohexanone parameter on either side, so neither can show phenol's
+maximum-boiling azeotrope (D-014). I did not check whether Aspen retrieved any binary
+parameter of its own for these pairs.
+Listed differences against the design's flowsheet values (ADR 0113), the same as DWSIM's in D-014
+and D-015 within 0.3 %, so their classification and cause are D-014's and D-015's:
+- C-203's cyclohexanone cut: S21 1514 against 1371 kg/h (+10.5 %, DWSIM 1517), x(CHOL) 0.834
+  against 0.917, x(CHN) 0.151 against 0.068; S22 x(CHN) 0.004 against 0.116, S28 +10.6 %, S24 to
+  S26 +10.5 %, S03 (phenol recycle) 978 against 1121 kg/h (-12.8 %, DWSIM 975), x(CHN) 0.004
+  against 0.119, S04 -1.2 %. **Model choice** (the shortcut column holds the key specs and the
+  lighter cyclohexanone follows the cyclohexanol overhead) with **property data** (kij zero
+  cannot represent the azeotrope the design assumes, D-006 ASSUMED, no VLE read). Critical (S21
+  sizes E-301, R-301, E-302 and K-301). The sizing value stays D-014's, the more demanding
+  1517 kg/h of cut (Aspen: 1514). Open, issue #1950.
+- The loop gas and recycle: S06, S12, S14, S15 flow +0.9 %, x(H2O) 0.0073 against 0.0010 in the
+  gas, S13 x(H2O) 0.0257 against 0.0457, S16 -0.018: the water carried by the gas at D-101,
+  DWSIM's 0.00743 and 0.0254 (D-015). **Model choice** (an equation of state with its water
+  and organic constants against the flowsheet's Raoult flash at gamma 1) with a **property
+  data** part, as in D-015; not critical on the sizing, the design being the more demanding for
+  E-102 (D-015).
+- Q13 (R-301 heat): 127.8 against 129.4 kW (-1.2 %), **convention** (enthalpy basis; the
+  cyclohexanol feed to R-301 is the same in moles). Not critical.
+Not a listed difference but of note: Aspen's DSTWU minimum reflux ratios are 1.00 for C-203 and
+0.62 for C-204 (14.2 minimum and 18.3 actual stages), against DWSIM's 1.128 and 1.669 and the
+committed Underwood script's 0.87 (PR basis) and 0.128 of D-013. They do not settle D-013's
+finding that DWSIM's C-204 value is not usable: Aspen's lies between the two and I did not find
+the cause of the spread; it is not a sizing basis either.
+Open: the cyclohexanone cut (issue #1950, `needs:human`, O-1); the tracker is #1942.
+
 ## Method and dependency table
 
 | step | status | basis |
@@ -514,7 +560,7 @@ simulation.yaml` does not validate.
 
 | id | what | why it matters |
 |---|---|---|
-| O-1 | VLE of phenol/cyclohexanone/cyclohexanol/water (UNIFAC or measured), column stages and reflux | the columns' splits and duties, the phenol recycle's cyclohexanone |
+| O-1 | VLE of phenol/cyclohexanone/cyclohexanol/water (UNIFAC or measured), column stages and reflux | the columns' splits and duties, the phenol recycle's cyclohexanone (D-014, D-016, issue #1950) |
 | O-2 | the examples' temperatures, pressures and hydrogen ratio of SRC-1, a kinetic model of the hydrogenation | the per-pass figures, R-101's size and its runaway screening |
 | O-3 | catalyst life, palladium loss and regeneration (SRC-2's air/hydrogen treatment) | the LCI's catalyst input |
 | O-4 | heat integration: a feed/effluent exchanger on R-101, E-102's heat to the lights column | steam import (SRC-1's plant integrates its heat; its examples, 0.7 and 1.6 MJ/kg, differ by catalyst age) |
