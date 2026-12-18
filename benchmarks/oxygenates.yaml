@@ -125,14 +125,22 @@
 # make-up, not a number to bind; the N2O factors of Japan's inventory and 40 CFR 98 Subpart YY are
 # for glyoxylic acid and glyoxal, another chemistry (a sensitivity case of the dataset).
 #
-#
-#
 # formaldehyde-silver-1 (#1907): both KPIs are bound to the LVOC BREF's Table 6.10 for the silver
 # process. The methanol KPI is partly dependent: the dataset's yield comes from US 4 072 717 A
 # Example 1 (88.7 % on methanol fed, 89.88 % on methanol converted) and was checked against the
 # same BREF table (DESIGN.md D-004), so it tests the balance's losses (off-gas, product methanol),
 # not new data. The electricity KPI is independent
 # of the dataset's own drive powers.
+#
+# dimethyl-ether-1 (#951): the three KPIs are bound to Tan et al.'s Rotterdam cluster model (node
+# M4) and, for heat and electricity, also to the energy use stated in the 2022 environmental permit
+# of the 50 kt/a Rotterdam DME plant. The methanol KPI is partly dependent: the dataset takes the
+# methanol left in its process water from the same node. The heat and electricity KPIs are
+# independent of the dataset (its duties come from its own DWSIM balance). For heat the two
+# references differ by a factor of eight and the dataset sits between them; for electricity they
+# differ by a factor of about four and the dataset, which counts only the feed pump P-101, sits far
+# below both (dimethyl-ether-1 DESIGN.md D-007).
+#
 schema: cheme-as-code/benchmarks/v1
 family: oxygenates
 
@@ -854,6 +862,58 @@ kpis:
     title: Methanol consumed per kg of MTBE
     unit: kg/kg
     no_open_reference: "No open source with a plant's methanol use per kg of MTBE found (searched 2026-11-19: Murat et al. 2003 and Svandova et al. 2007 read, which model the column with its methanol feed but not the recovery; US 4 918 243 A and US 5 336 841 A read, which recover the excess methanol and give no consumption). The stoichiometric floor is 0.3635 kg/kg (32.042 / 88.148), a limit, not a range of real plants."
+  dme-specific-methanol:
+    title: Methanol feed per kg of dimethyl ether (gas-phase dehydration over gamma-alumina)
+    unit: kg/kg
+    references:
+      - id: tan-2024-rotterdam-m4-methanol
+        range: [1.3957, 1.3957]
+        basis: unallocated
+        note: "Node M4 (dimethyl ether) of the Rotterdam cluster model: 90.086 kt/a of methanol stream from node M1 for 64.546 kt/a of the DME product stream, 1.3957 kg/kg (our division of the two stream totals). A single modelled value, recorded as a zero-width range. The stoichiometric floor is 1.3910 kg/kg (2 x 32.042 / 46.069)."
+        conditions: {technology: "methanol dehydration to DME, Aspen Plus model of the authors; DME product at 10 bar and 99.99 wt%, process water and a small purge leave; methanol feed with 0.05 wt% ethanol", region: NL, year: 2024}
+        source: &tan-2024-m4
+          citation: "Tan, M.; Ibarra-Gonzalez, P.; Nikolic, I.; Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, CC BY 4.0. Dataset of the paper: Tan, M. et al. Understanding the level of integration in existing chemical clusters: case study in the Port of Rotterdam. Circular Economy and Sustainability 5(1):125-146 (online 2024), doi:10.1007/s43615-024-00410-5"
+          url: https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545
+          locator: "node M4 (Dimethyl ether): input stream from M1, product stream PS-DME, energy flows"
+          kind: peer-reviewed
+          accessed: "2026-12-16"
+  dme-specific-heat:
+    title: Steam heat bought per kg of dimethyl ether (gas-phase dehydration over gamma-alumina)
+    unit: kWh/kg
+    references:
+      - id: dcmr-2022-rotterdam-dme-heat
+        range: [0.40, 0.40]
+        basis: unallocated
+        note: "The 2022 environmental permit of the Rotterdam DME plant (50 kt/a of DME from methanol, steam from the neighbouring Exxon site, no furnaces) states a yearly heat use of 72,000 GJ; at the permitted 50 kt/a that is 1.44 GJ/t, 0.40 kWh/kg (our conversion). The production of the year the figure stands for is not given; below capacity the specific heat is higher, so the value is a lower bound. The same text also gives an average heat demand of 3.2 MW, about 2 GJ/t at 50 kt/a over 8760 h. A single value, recorded as a zero-width range."
+        conditions: {technology: "methanol dehydration to DME, one plant, steam bought from a neighbour", region: NL, year: 2022}
+        source: &dcmr-2022-dme
+          citation: "DCMR Milieudienst Rijnmond (2022) Draft decision on the environmental permit of the dimethyl ether plant of Nouryon Performance Formulations B.V., Rotterdam-Europoort (published for inspection, til-2022-1030, annex 1033682)"
+          url: https://repository.officiele-overheidspublicaties.nl/Bijlagen/TerInzageLegging/2022/til-2022-1030/1/bijlage/1033682.pdf
+          locator: "pp. 14-15 (Blad 14 and 15 of 18): production of 50 kt/a of DME from methanol (Blad 14; the 2012 permit expanding production to 50 kt/a is listed on Blad 10); section on the BAT conclusions for energy efficiency, heat demand and yearly energy use (Blad 15)"
+          kind: government
+          accessed: "2026-12-16"
+      - id: tan-2024-rotterdam-m4-heat
+        range: [3.34, 3.34]
+        basis: unallocated
+        note: "Node M4 of the Rotterdam cluster model: 775.76 TJ/a of MP steam for 64.546 kt/a of DME, 12.02 GJ/t, 3.34 kWh/kg (our conversion; the model also exports some LP and LLP steam, 31.5 TJ/a together, which this gross figure does not subtract). A single modelled value, recorded as a zero-width range."
+        conditions: {technology: "methanol dehydration to DME, Aspen Plus model of the authors", region: NL, year: 2024}
+        source: *tan-2024-m4
+  dme-specific-electricity:
+    title: Electricity per kg of dimethyl ether (gas-phase dehydration over gamma-alumina)
+    unit: kWh/kg
+    references:
+      - id: dcmr-2022-rotterdam-dme-electricity
+        range: [0.028, 0.028]
+        basis: unallocated
+        note: "The 2022 permit of the Rotterdam DME plant states 1,400,000 kWh of electricity a year; at the permitted 50 kt/a that is 0.028 kWh/kg (our conversion), a lower bound for the same reason as dcmr-2022-rotterdam-dme-heat. It covers the whole site, buildings and lighting included. A single value, recorded as a zero-width range."
+        conditions: {technology: "methanol dehydration to DME, one plant, whole site", region: NL, year: 2022}
+        source: *dcmr-2022-dme
+      - id: tan-2024-rotterdam-m4-electricity
+        range: [0.1066, 0.1066]
+        basis: unallocated
+        note: "Node M4 of the Rotterdam cluster model: 24.78 TJ/a of electricity for 64.546 kt/a of DME, 0.1066 kWh/kg (our conversion). The model also uses chilled water (130.23 TJ/a), which a plant would make with electric chillers but which this figure does not include. A single modelled value, recorded as a zero-width range."
+        conditions: {technology: "gas-phase methanol dehydration, modelled", region: NL, year: 2024}
+        source: *tan-2024-m4
   bpa-specific-phenol:
     title: Fresh phenol consumption per kg of bisphenol A (resin route, adduct crystallization)
     unit: kg/kg
@@ -1456,6 +1516,25 @@ datasets:
         reference: bao-2002-isobutene-conversion
         out_of_range_reason: "The KPI is per kg of the product, 99.10 wt% MTBE with 0.90 wt% C4 (Murat et al.'s bottoms, 1.4 mol% C4): 0.634 kg/kg. Per kg of the MTBE it holds, 0.6397 kg/kg, at the dataset's 99.5 % conversion (Murat et al.'s own model), inside the range. The reference's source is also the dataset's, for its own model's conversion; the bound figures are the other two columns it reports."
       mtbe-specific-methanol: {expression: feed:MEOH / product:MTBEP, per: product:MTBEP}
+  - process: dimethyl-ether-1
+    dataset: dimethyl-ether-by-dehydration-of-methanol-over-gamma-alumina-50-kt-a
+    conditions: {technology: "gas-phase dehydration of 99.95 wt% methanol over gamma-alumina in an adiabatic fixed bed (inlet 493 K, 980 kPa(a), 80 % conversion per pass), one feed/effluent exchanger, DME column at 880 kPa(a) (10 ppm methanol), methanol column at 120 kPa(a) with the methanol recycled; 50 kt/a", basis: "DWSIM balance on NRTL, shortcut columns; conversion and column specifications from Toyo, US 4 560 807 A and EP 0 270 852 B1, the process water's methanol from Tan et al. node M4, the rest ASSUMED (dimethyl-ether-1 DESIGN.md D-004 to D-008)", region: generic, year: 2026}
+    kpis:
+      dme-specific-methanol:
+        expression: feed:MEOHF / product:DMEP
+        per: product:DMEP
+        reference: tan-2024-rotterdam-m4-methanol
+        out_of_range_reason: "0.3 % below the single modelled value (1.392 against 1.3957 kg/kg). The dataset's feed carries no ethanol and it has no purge: only the methanol dissolved in the process water (250 ppm mol, the node's figure) and the trace in the product are lost. The dataset is 0.06 % above the stoichiometric floor of 1.3910: about 0.05 % is the 0.05 wt% water of the grade AA feed, which feed:MEOHF counts as feed mass, and about 0.01 % the methanol lost in the process water and the product. Tan et al.'s node also loses the feed's ethanol and a 0.13 kt/a purge stream. Partly dependent: the process water's methanol is taken from the same node."
+      dme-specific-heat:
+        expression: (feed:MPS + feed:LPS) / product:DMEP
+        per: product:DMEP
+        reference: dcmr-2022-rotterdam-dme-heat
+        out_of_range_reason: "1.12 kWh/kg (4.0 GJ/t), between the plant's permit figure (0.40 kWh/kg, a lower bound) and Tan et al.'s model (3.34 kWh/kg). The dataset recovers heat only in the feed superheater E-102: the methanol vaporiser takes 4.0 MW of MP steam and the effluent cooler rejects 3.2 MW to cooling water, while a real plant can vaporise the feed and boil the methanol column against the reactor effluent and the DME column's overhead. That integration is an open item (DESIGN.md D-010), not modelled; the permit's figure shows how far it goes."
+      dme-specific-electricity:
+        expression: feed:POWER / product:DMEP
+        per: product:DMEP
+        reference: dcmr-2022-rotterdam-dme-electricity
+        out_of_range_reason: "0.0009 kWh/kg, far below both references: the dataset counts only the reactor feed pump P-101. Reflux, bottoms and product pumps, the cooling-water circulation (counted in the cooling-water utility), instruments, buildings and any refrigeration are not in the flowsheet; the permit's figure covers the whole site (DESIGN.md D-007)."
   - process: bisphenol-a-1
     dataset: bisphenol-a-from-phenol-and-acetone-over-a-promoted-sulfonated-resin-8.75-t-h-70-kt-a
     conditions: {technology: "phenol and acetone (10 mol/mol) over a mercaptoamine-promoted sulfonated resin in three adiabatic fixed beds, adduct crystallization without distillation by vacuum-evaporative cooling, phenol displacement wash, melting and vacuum phenol stripping, mother liquor isomerised and recycled with a purge to a phenol-recovery still", basis: "concept balance, the laboratory conversion and selectivities of US 4 391 997 A and the crystallizer's yield, recoveries and splits ASSUMED (DESIGN.md D-005 to D-009)"}
