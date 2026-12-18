@@ -97,6 +97,7 @@ P_ABS = 93.0  # kPa(a) at the absorber top, ASSUMED (D-009)
 W_ACID = 0.30  # mass fraction HCl in the product acid, ASSUMED from the node's PS-HCL (0.2989) and LVOC 25-35 % (D-006)
 X_ABS = 0.999  # fraction of the HCl absorbed to the acid, ASSUMED (D-006)
 DH_SOL_HCL = -74840.0  # kJ/kmol, HCl(g) to infinite dilution, Parker 1965 NSRDS-NBS 2 (D-006)
+CP_ACID = 2.8  # kJ/kg K, heat capacity of the 30 wt% acid, ASSUMED (D-006, A-14)
 NAOH_EXCESS = 1.10  # caustic over the stoichiometric need of the scrubber, ASSUMED (D-008)
 W_SALT = 0.10  # dissolved NaCl + NaOCl + NaOH in the scrubber bleed, ASSUMED (D-008)
 # stack targets, LVOC BREF (2017) Table 11.4 medians, mg/Nm3 dry at 11 % O2 (D-007)
@@ -328,9 +329,11 @@ def balance(mode: str = "T") -> dict:
         w_abs = n_w_acid + n_w_gas - g_q["H2O"]  # kmol/h of water fed to the absorber
         split_w = n_w_acid / (g_q["H2O"] + w_abs)
         # absorber cooling duty: gas in + water in = gas out + acid (HCl dissolved, water liquid)
-        h_acid = hcl_abs * (HFG["HCL"] + DH_SOL_HCL) + n_w_acid * h_liq_water(T_ABS)
-        h_acid += m_acid * 2.8 * (T_ABS - T0)  # sensible heat of the acid above 298 K, cp ASSUMED 2.8 kJ/kg K (minor)
-        h_acid -= hcl_abs * 0.0  # (the HCl's own sensible part is inside the 2.8 kJ/kg K)
+        # the acid at T0 (HCl dissolved, water liquid), then one sensible term for the whole acid
+        # (HCl and water) from T0 to T_ABS with the acid's cp; the water is taken at T0 so that its
+        # sensible heat is not counted twice (review of #1486)
+        h_acid = hcl_abs * (HFG["HCL"] + DH_SOL_HCL) + n_w_acid * h_liq_water(T0)
+        h_acid += m_acid * CP_ACID * (T_ABS - T0)
         q_abs = (h_gas(g_q, t_q) + w_abs * hw - h_gas(gas_out, T_ABS) - h_acid) / 3600.0
         # scrubber (isothermal at T_ABS; the gas's water unchanged)
         v11 = v_ref(gas_out)

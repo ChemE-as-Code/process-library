@@ -15,8 +15,10 @@ script, and a preliminary gate-to-gate LCI per kg of acid. Needs cheme-as-code 1
 
 ## Route
 
-The arrangement the LVOC BREF (2017, sections 11.2.2.6 and 11.4.3.5) describes for EU EDC/VCM
-sites:
+The steps the LVOC BREF (2017, sections 11.2.2.6 and 11.4.3.5) describes for EU EDC/VCM sites
+(complete combustion, a quench against PCDD/F, heat recovered as steam, HCl absorbed to acid,
+caustic polishing). The BREF describes the quench as typically directly after the chamber; putting
+the waste-heat boiler ahead of the quench is this design's choice (ASSUMED, DESIGN.md D-006):
 
 1. **Incinerator** (F-101, with the FD fan K-101): 3.2 t/h of residues (mostly 1,2-dichloroethane
    and 1,1,2-trichloroethane) burn on air at 1200 C at the exit, with a natural-gas pilot. The
@@ -24,12 +26,13 @@ sites:
    equilibrium).
 2. **Waste-heat boiler** (H-101): cools the gas to 500 C, above the PCDD/F de novo window, and
    raises 8.16 t/h of saturated steam at 1500 kPa(a).
-3. **Quench** (Q-101): water takes the gas to saturation at 339 K within a fraction of a second.
+3. **Quench** (Q-101): water takes the gas to saturation at 339 K, through the de novo window in
+   under about 1 s (ASSUMED; the quench is not sized, D-006).
 4. **HCl absorber** (C-101): a cooled falling-film absorber with a tails tower absorbs 99.9 % of
    the HCl into 6.8 t/h of 30 wt% hydrochloric acid.
 5. **Caustic scrubber** (C-201) and **ID fan** (K-201): the rest of the HCl and the Cl2 go to NaCl
-   and NaOCl in a bleed to wastewater treatment; the gas leaves at the LVOC BREF's medians for
-   EDC/VCM incinerators.
+   and NaOCl in a bleed to wastewater treatment; the gas leaves at the medians of the LVOC BREF's
+   combined EDC/VCM end-of-pipe data (Table 11.4).
 
 ## Key numbers (per kg of 30 wt% acid)
 
@@ -44,7 +47,7 @@ sites:
 | fossil CO2 to air | 0.375 kg |
 | chlorine fed recovered in the acid | 96.3 % |
 
-The LCI allocates by exergy: about 41 % of the burdens to the acid and 59 % to the steam; the
+The LCI allocates by exergy: about 42 % of the burdens to the acid and 58 % to the steam; the
 residues are burden-free under the library's cut-off model (DESIGN.md D-003).
 
 ## Where it departs from node CL8

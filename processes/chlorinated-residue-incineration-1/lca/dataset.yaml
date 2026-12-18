@@ -68,10 +68,12 @@ modelling:
   multifunctionality: 'unallocated multi-output dataset; default allocation exergy: D-003 (library ADR
     0056): exergy allocation between the 30 wt% acid and the exported MP steam (product:MPS), the library''s
     rule for exported steam (docs/system-model.md section 2). The steam''s exergy per kWh is core''s Carnot
-    factor of its carrier (saturated at 1500 kPa(a), 471.4 K: about 1323 kJ/kWh). About 41 % of the burdens
-    go to the acid and 59 % to the steam: the plant''s main recovered quantity by exergy is its heat,
-    its main purpose the destruction of the residues and the recovery of their chlorine. As the shared
-    lci/mappings.yaml allocation.chlorinated-residue-incineration-1 decides for the Atlas database.'
+    factor at the mean temperature of raising it (Tm = 462.5 K for saturated steam at 1500 kPa(a) from
+    feed water at 105 C, the feed-water temperature ASSUMED in core: about 1279 kJ/kWh). About 42 % of
+    the burdens go to the acid and 58 % to the steam (the steam''s size rests on the boiler ahead of the
+    quench, ASSUMED, D-006): the plant''s main recovered quantity by exergy is its heat, its main purpose
+    the destruction of the residues and the recovery of their chlorine. As the shared lci/mappings.yaml
+    allocation.chlorinated-residue-incineration-1 decides for the Atlas database.'
 review:
 - type: none
 data_generator: 'ChemE-as-Code agent session (Claude Opus 5.5) for issue #1486, unreviewed'
@@ -354,8 +356,10 @@ exchanges:
   amount: 5324.3
   unit: kWh
   properties:
-    exergy: 1323.080187
-    source: Carnot factor at 198.25 °C, T0 = 298.15 K
+    exergy: 1279.078127
+    source: Carnot factor at the mean temperature Tm = Δh/Δs = 462.46 K of raising saturated (198.30 °C)
+      steam at 15 bar(a) from feed water at 105 °C (ASSUMED, a deaerator outlet), IAPWS-IF97, T0 = 298.15
+      K
   streams:
   - Q2
   pedigree:
@@ -448,16 +452,16 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 3807.6
+  amount: 3890.5
   unit: kWh
   link:
-    source: 'energy stream Q3, 3807.6 kW: the absorber''s heat of absorption, condensation and gas cooling
+    source: 'energy stream Q3, 3890.5 kW: the absorber''s heat of absorption, condensation and gas cooling
       (D-006)'
     missing: heat rejected to the site cooling-water system, per MJ (linked in the Atlas LCI to the shared
       cooling-water entry)
   streams:
   - Q3
-  source: 'energy stream Q3, 3807.6 kW: the absorber''s heat of absorption, condensation and gas cooling
+  source: 'energy stream Q3, 3890.5 kW: the absorber''s heat of absorption, condensation and gas cooling
     (D-006)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
@@ -1076,19 +1080,20 @@ allocation:
         the acid''s exergy and its share.'
   source: 'D-003 (library ADR 0056): exergy allocation between the 30 wt% acid and the exported MP steam
     (product:MPS), the library''s rule for exported steam (docs/system-model.md section 2). The steam''s
-    exergy per kWh is core''s Carnot factor of its carrier (saturated at 1500 kPa(a), 471.4 K: about 1323
-    kJ/kWh). About 41 % of the burdens go to the acid and 59 % to the steam: the plant''s main recovered
-    quantity by exergy is its heat, its main purpose the destruction of the residues and the recovery
-    of their chlorine. As the shared lci/mappings.yaml allocation.chlorinated-residue-incineration-1 decides
-    for the Atlas database.'
+    exergy per kWh is core''s Carnot factor at the mean temperature of raising it (Tm = 462.5 K for saturated
+    steam at 1500 kPa(a) from feed water at 105 C, the feed-water temperature ASSUMED in core: about 1279
+    kJ/kWh). About 42 % of the burdens go to the acid and 58 % to the steam (the steam''s size rests on
+    the boiler ahead of the quench, ASSUMED, D-006): the plant''s main recovered quantity by exergy is
+    its heat, its main purpose the destruction of the residues and the recovery of their chlorine. As
+    the shared lci/mappings.yaml allocation.chlorinated-residue-incineration-1 decides for the Atlas database.'
 provenance:
   generator: cheme assess lca
   plant: Incineration of chlorinated EDC/VCM residues with hydrochloric acid recovery (3.2 t/h of residues)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:3aebca05fd730495634ee46e4257d8c86c530f81e796169cf0a5ffa877fc059b
-    lca/lca.yaml: sha256:74ddd139ef5af2af3e4f5681a9badab32eecdb9a698c37e9b7bb111c20cffa8f
-    process.yaml: sha256:b83835ae22942c74655fabd538e0cebf748125887f6d3889496136158858bf4c
-    process/flowsheet.yaml: sha256:fb76c99293ae5607bc90d002b143ef8fd678b42e0328037b8a740648ee99a2f0
+    equipment/equipment-list.yaml: sha256:e66e1f24c13312446d72b50f3aabd8bee8cf899aae8f0f570c2e9d49dc47c824
+    lca/lca.yaml: sha256:9a8c76b8531a399fe2b937297d88bae69d9b41120dc1b8aec2cb532e3696f85b
+    process.yaml: sha256:364b203ffd6df807ecb088b7dc25e7a0f068776c2f5283eca11341863d0559f4
+    process/flowsheet.yaml: sha256:2cd47523b48dc336c49a6dc5649819e1c2292603f83ea91f07b213ef13954839
     process/materials.yaml: sha256:98ccc52e6028cbb32e06296188e3618bdcb76bb8ab6917fcb95629bc40765fc0
     process/simulation.yaml: sha256:37386698ff331e247f8abf1bf49137bc9ea2c91f4b18a8453add78d6218544b4

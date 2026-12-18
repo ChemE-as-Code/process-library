@@ -47,8 +47,10 @@ allocation:
   source: >-
     D-003 (library ADR 0056): exergy allocation between the 30 wt% acid and the exported MP steam
     (product:MPS), the library's rule for exported steam (docs/system-model.md section 2). The
-    steam's exergy per kWh is core's Carnot factor of its carrier (saturated at 1500 kPa(a), 471.4
-    K: about 1323 kJ/kWh). About 41 % of the burdens go to the acid and 59 % to the steam: the
+    steam's exergy per kWh is core's Carnot factor at the mean temperature of raising it
+    (Tm = 462.5 K for saturated steam at 1500 kPa(a) from feed water at 105 C, the feed-water
+    temperature ASSUMED in core: about 1279 kJ/kWh). About 42 % of the burdens go to the acid and
+    58 % to the steam (the steam's size rests on the boiler ahead of the quench, ASSUMED, D-006): the
     plant's main recovered quantity by exergy is its heat, its main purpose the destruction of the
     residues and the recovery of their chlorine. As the shared lci/mappings.yaml
     allocation.chlorinated-residue-incineration-1 decides for the Atlas database.
@@ -84,7 +86,7 @@ flows:
   # --- utilities and effluent
   - key: product:CW
     missing: "heat rejected to the site cooling-water system, per MJ (linked in the Atlas LCI to the shared cooling-water entry)"
-    source: "energy stream Q3, 3807.6 kW: the absorber's heat of absorption, condensation and gas cooling (D-006)"
+    source: "energy stream Q3, 3890.5 kW: the absorber's heat of absorption, condensation and gas cooling (D-006)"
   - key: product:EFF
     treatment: {kind: waste, route: "the site's wastewater treatment: the scrubber bleed (NaCl, NaOCl and excess NaOH, 10 wt% salts), the hypochlorite reduced before biological treatment"}
     missing: "linked in the Atlas LCI to the shared wastewater-treatment entry by mass (lca/mappings.yaml)"

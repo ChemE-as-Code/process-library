@@ -24,11 +24,12 @@ description: |
   Every organic burns out to CO2, water and HCl; the HCl/Cl2 split is the Deacon equilibrium at the
   furnace exit (3.6 % of the chlorine as Cl2), taken as frozen on cooling. A fire-tube waste-heat
   boiler cools the gas to 773 K and raises 8.16 t/h of saturated steam at 1500 kPa(a); a water
-  quench takes it to 339 K, through the PCDD/F de novo window in well under a second. A cooled
+  quench takes it to 339 K, through the PCDD/F de novo window (the time through it ASSUMED under
+  about 1 s, the quench not sized, D-006). A cooled
   falling-film absorber with a tails tower takes 99.9 % of the HCl into 30 wt% hydrochloric acid
   (6.80 t/h); a caustic scrubber neutralises the remaining HCl and the chlorine, its bleed going to
-  wastewater treatment, and an induced-draught fan sends the gas to the stack at the medians the
-  LVOC BREF reports for EDC/VCM incinerators.
+  wastewater treatment, and an induced-draught fan sends the gas to the stack at the medians of
+  the LVOC BREF's combined EDC/VCM end-of-pipe data (Table 11.4).
 
   The material balance is solved by cheme-as-code: conversion steps for the furnace, the Deacon
   equilibrium and the scrubber, component separators for the absorber and the scrubber's bleed.
@@ -58,7 +59,7 @@ validation:
     scripts/balance.py (re-checked by the library's scripts/check_balance_scripts.py).
 chemistry:
   inputs:
-    - {chemical: ethylene-dichloride, role: feedstock, inventory_key: "feed:LE", note: "feed:LE: light ends and vents of EDC purification, vapour, 2354 kg/h (67 mol% EDC, nitrogen, chloroethane, chloromethane, CCl4, VCM; node CL8 stream WS-LE), burden-free under the library's cut-off (D-002, D-003)"}
+    - {chemical: ethylene-dichloride, role: feedstock, inventory_key: "feed:LE", note: "feed:LE: light ends and vents of EDC purification, vapour, 2354 kg/h (67 wt% EDC, nitrogen, chloroethane, chloromethane, CCl4, VCM; node CL8 stream WS-LE), burden-free under the library's cut-off (D-002, D-003)"}
     - {chemical: 1-1-2-trichloroethane, role: feedstock, inventory_key: "feed:HE", note: "feed:HE: heavy ends of EDC purification, liquid, 870 kg/h (78 wt% 1,1,2-trichloroethane, the rest EDC; node CL8 stream WS-HE), burden-free under the library's cut-off (D-002, D-003)"}
     - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "feed:AIR: combustion air, free; its N2, O2 and argon leave with the flue gas"}
     - {chemical: methane, role: feedstock, note: "feed:NG: pilot and support natural gas, 25 kg/h as a year average (ASSUMED, D-004), linked by mass to the shared natural-gas entry (no inventory_key, as waste-incineration-1)"}
@@ -75,15 +76,15 @@ chemistry:
     - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "water vapour in the flue gas"}
   utilities:
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "forced- and induced-draught fans, 122 kW; pumps not modelled (D-009)"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "298/308 K (ASSUMED), the HCl absorber's heat of absorption, 3.81 MW (D-006)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "298/308 K (ASSUMED), the HCl absorber's heat of absorption, 3.89 MW (D-006)"}
 basis: {capacity: "3224 kg/h of EDC/VCM light and heavy ends (25.8 kt/a in 8000 h), node CL8 of the Port of Rotterdam dataset; the LCI per kg of 30 wt% hydrochloric acid (0.474 kg of residue per kg)"}
 publication: {status: public, license: CC-BY-4.0}
 references:
   - {title: "ChemE-as-Code/process-library#1486: incineration of chlorinated organic residues with HCl recovery (this entry)", url: "https://github.com/ChemE-as-Code/process-library/issues/1486"}
   - {title: "ChemE-as-Code/process-library#1887: Port of Rotterdam dataset (Tan et al. 2024) tracker", url: "https://github.com/ChemE-as-Code/process-library/issues/1887"}
-  - {title: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Data underlying the publication: Understanding the Synergies and Trade-offs of the Port of Rotterdam's Industrial Cluster Decarbonisation (process nodes). 4TU.ResearchData, CC BY 4.0 (node CL8, Chlorine recovery; NOTICE.md)", doi: 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545}
-  - {title: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Circular Economy and Sustainability (the paper the dataset underlies)", doi: 10.1007/s43615-024-00410-5}
-  - {title: "Falcke, H., Holbrook, S., Clenahan, I., López Carretero, A., Sanalan, T., Brinkmann, T., Roth, J., Zerger, B., Roudier, S., Delgado Sancho, L. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (sections 11.2.2.6, 11.4.1.3, 11.4.3.5, Table 11.4, BAT 76 and 77)", doi: 10.2760/77304}
+  - {title: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, CC BY 4.0 (node CL8, Chlorine recovery; NOTICE.md)", doi: 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545}
+  - {title: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Understanding the Level of Integration in Existing Chemical Clusters: Case Study in the Port of Rotterdam. Circular Economy and Sustainability (the paper the dataset underlies)", doi: 10.1007/s43615-024-00410-5}
+  - {title: "Falcke, H., Holbrook, S., Clenahan, I., López Carretero, A., Sanalan, T., Brinkmann, T., Roth, J., Zerger, B., Roudier, S., Delgado Sancho, L. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN (sections 11.2.2.6, 11.4.1.3, 11.4.3.5, Tables 11.4 and 11.19, BAT 76 and 77)", doi: 10.2760/77304}
   - {title: "Neuwahl, F., Cusano, G., Gómez Benavides, J., Holbrook, S., Roudier, S. (2019) Best Available Techniques (BAT) Reference Document for Waste Incineration. JRC Science for Policy Report EUR 29971 EN (section 2.5.8, the PCDD/F de novo window)", doi: 10.2760/761437}
   - {title: "Directive 2010/75/EU on industrial emissions (IED), Chapter IV, Article 50(2): 1100 C for two seconds for hazardous waste with more than 1 % halogenated organic substances, as chlorine", url: "https://eur-lex.europa.eu/eli/dir/2010/75/oj"}
   - {title: "UNEP (2013) Toolkit for Identification and Quantification of Releases of Dioxins, Furans and Other Unintentional POPs under Article 5 of the Stockholm Convention, Part II, section 1.2 Hazardous waste incineration (emission factors by class)", url: "https://toolkit.pops.int/"}
