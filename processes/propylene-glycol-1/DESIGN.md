@@ -427,6 +427,18 @@ only), so the run is a concept cross-check of the hand balance, not a validated 
   evaporator model (three-effect flash train) and a user-defined or UNIFAC-based water-glycol
   check once core supports it.
 
+## D-014 C-201, C-301 and C-302 rigorous in DWSIM (2026-12-19)
+
+ADR 0118: `cheme process rigorous-spec` seeded the three columns from the shortcut run (D-005, D-006, D-013); each was tried with the others kept as shortcut columns, then all together. The ends are the reflux ratio and the shortcut run's bottoms flow; the key fractions of D-005 and D-006 are results, checked against the flowsheet's values. TPG is tetraethylene glycol in DWSIM (D-013). The flowsheet's hand-balance values are unchanged (`simulate` fills no calculated value); the simulation-deviation warnings list the differences (flows up to 1 %).
+
+**C-201 (drying column, 20 / 25 kPa(a)):** seed 8 stages, feed stage 5, reflux 0.5, bottoms 139.357 kmol/h; converges and is kept. Water in the bottoms (S11) 1.6e-4 (limit 0.0023), MPG in the distillate (S10) 5.4e-4 (limit 0.0037). Condenser 2 039.4 kW, reboiler 2 670.8 kW (shortcut 2 047.3 / 2 673.7 kW, -0.4 % / -0.1 %).
+
+**C-301 (MPG column, 10 / 14 kPa(a)):** seed 27 stages, feed stage 15, reflux 1.0, bottoms 7.75733 kmol/h: fails "mass balance for DiPropylene Glycol" (0.11 %); bottoms 7.7 and 7.82 reach the maximum iterations. Reflux raises it into convergence: 1.1 (29 stages), 1.2 (27, 31 and 35 stages), 1.5 (27 and 35 stages) all converge with both keys met by orders of magnitude. Final: **27 stages (the seed), feed stage 15, reflux ratio 1.2 (1.2 x the shortcut's, 2.0 x its minimum 0.59), bottoms 7.75733 kmol/h**. MPG in the bottoms (S15) 1.1e-5 (limit 0.0085), DPG in the distillate (S14) 4.8e-6 (limit 0.0005). Condenser 5 442.9 kW, reboiler 5 233.7 kW (shortcut 4 975.8 / 4 766.7 kW, +9.4 % / +9.8 %).
+
+**C-302 (DPG column, 3 / 5 kPa(a)):** seed 7 stages, feed stage 6, reflux 1.0, bottoms 0.302299 kmol/h converges but misses D-006's DPG in the bottoms (S18): 0.02492 against 0.0247. The bottoms flow is the lever: **0.2995 kmol/h** gives 0.0158; 0.298 reaches the maximum iterations, and 8 stages, or 12 and 20 stages at reflux 1.5 and 2, do not converge. Final: **7 stages, feed stage 6, reflux ratio 1.0 (the shortcut's, 45 x its minimum 0.022), bottoms 0.2995 kmol/h** (seed 0.302299). TPG in the distillate (S17) 7.8e-7 (limit 0.0004). Condenser 308.6 kW, reboiler 297.3 kW (shortcut 311.0 / 287.2 kW, -0.8 % / +3.5 %); the bottoms leave at 492.8 K, above the 471 K of the MP steam (cheme.process-sim-utility-level, as with the shortcut's 489.4 K: the tetraethylene glycol surrogate boils 66 K above the lump it stands for, D-013).
+
+The rigorous duties differ from the shortcut's by model choice (stage-by-stage balance against the Underwood minimum and Gilliland correlation) and by the 20 % higher reflux of C-301; sizing takes the more demanding value (ADR 0113): C-201 the shortcut's reboiler 2 673.7 kW and the rigorous condenser 2 039.4 kW (within 0.4 %), C-301 the rigorous 5 433 / 5 234 kW, C-302 the rigorous reboiler 297.3 kW and the shortcut's condenser 311.0 kW. The flowsheet's duties Q4 to Q10 (hand balance, D-008) stay as they are: they are 7 to 23 % below DWSIM's, as they were below the shortcut run's before this change. **VAC301 is added to `exclude`:** since the vacuum power moved onto its own step (D-008), `simulate` refused the flowsheet (VAC301 has no material stream, core#581); the step keeps the hand balance's 125 kW. **No Aspen model exists for this plant** (core#581: the same VAC301 stops `aspen-input`), so the rigorous columns are DWSIM's only.
+
 ## Method and dependency table
 
 | value | from | changes when |
