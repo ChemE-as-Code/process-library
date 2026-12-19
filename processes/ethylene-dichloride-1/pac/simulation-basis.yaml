@@ -1,8 +1,8 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:58e12c6c7c584f43f382068f9e08655e0b978ac0be2e6285e5c877bf68c0ec7f
-# cheme-derived-from: process/flowsheet.yaml sha256:b97dc9c063e7937e91aa403b74f7421f91e5806016dc6af228190cb48feec3b6
+# cheme-derived-from: process/simulation.yaml sha256:f9c2314453aa350e2a130e7475d2669f14cd4140616d448bbbc14d7e88e40b10
+# cheme-derived-from: process/flowsheet.yaml sha256:ef762e8485ccb9b1e1ff2dc293ecb72db97ead81ec9ae10d0814684cae8ed34c
 # cheme-derived-from: process/materials.yaml sha256:10cc25760d3e484e233631dcdc96b7ca86aaf6d0f72e1e242257e37fa4e6cf27
 #
 # The header of process/simulation.yaml:
@@ -57,11 +57,13 @@ specs:
     pressure_drop: {value: 10, unit: kPa, source: D-005}
   # ---- EDP (D-006, D-007)
   C201:
-    unit: shortcut_column
-    # light_key_in_bottoms (not carried): D-006: heavy-ends purge with about 37 mol% EDC; the value at which DWSIM's shortcut bottoms fractions close to 1 (the shortcut does not re-close its outlet; found by scanning)
-    # heavy_key_in_distillate (not carried): D-006: 1,1,2-trichloroethane in the product, 1500 ppm mol (merchant EDC is at least 99.5 wt%)
-    reflux_ratio: {value: 0.75, unit: "1"}  # D-006: about 1.07 x the Underwood minimum DWSIM finds (0.70); the key splits fix the mass balance
+    unit: distillation_column  # D-019: rigorous (ADR 0118), seeded by the shortcut run
+    stages: 23  # ASSUMED, D-019: the seed of cheme process rigorous-spec (23)
+    feed_stage: 13  # ASSUMED, D-019: Kirkbride, rigorous-spec (13)
     condenser: total
+    reflux_ratio: {value: 0.75, unit: "1"}  # ASSUMED, D-019: the shortcut's reflux, kept
+    reboiler_spec:
+      flow: {value: 2.04794, unit: kmol/h, source: 'D-019: the bottoms of the shortcut run (2.04794 kmol/h)'}
     condenser_pressure: {value: 60, unit: "kPa{a}", source: 'D-006: vacuum so that LP steam heats the reboiler'}
     reboiler_pressure: {value: 75, unit: "kPa{a}", source: D-006}
   E201:

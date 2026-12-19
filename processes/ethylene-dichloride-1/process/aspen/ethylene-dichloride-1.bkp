@@ -1,4 +1,4 @@
- ASPEN "40.0" DATETIME "12/18/2026  23:29:14:99" MACHINE "WIN-X64" SITEID ""    
+ ASPEN "40.0" DATETIME "12/19/2026  17:26:38:99" MACHINE "WIN-X64" SITEID ""    
  USER ""                                                                        
  ? SETUP GLOBAL ? \ IN-UNITS INSET = SI \ ? SETUP MAIN ? ; SI ; \ COMMENTS      
  COMMENTS = (                                                                   
@@ -7,7 +7,6 @@
  "; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109)."  
  "; REVIEW R101 (conversion reactor): RSTOIC applies the conversions in parall" 
  "; R101: RSTOIC R101, its product R101P split into vapour and liquid by the a" 
- "; C201: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the m" 
  ) \ \ TITLE TITLE = "ETHYLENE-DICHLORIDE-1 CASE DESIGN" \ ? %M FLOWSHEET       
  GLOBAL ? ; SI ; \ BLOCK BLKID = M101 IN = (S1 X S2 X) OUT = (S3 X) \ \ BLOCK   
  BLKID = R101 IN = (S3 X) OUT = (R101P X) \ \ BLOCK BLKID = R101-F IN = (R101P  
@@ -56,18 +55,13 @@
  ? BLOCK VALVE VLV101 ? ; SI ; \ PARAM P-OUT = 150000.0 <20> <1> \ ? BLOCK      
  FLASH2 V101 ? ; SI ; \ PARAM PRES = 0.0 <20> <1> DUTY = 0.0 <13> <1> \ ? BLOCK 
  MIXER M103 ? ; SI ; ? BLOCK FLASH2 E102 ? ; SI ; \ PARAM TEMP = 263.150 <22>   
- <1> PRES = -10000.0 <20> <1> \ ? BLOCK MIXER M104 ? ; SI ; ? BLOCK DSTWU C201  
- ? ; SI ; \ PARAM HEAVYKEY = TCE RECOVH = .37283990420 <0> <0> LIGHTKEY = EDC   
- RECOVL = .99849615960 <0> <0> PTOP = 60000.0 <20> <1> PBOT = 75000.0 <20> <1>  
- RR = .750 <0> <0> \ ? BLOCK HEATER E201 ? ; SI ; \ PARAM TEMP = 313.150 <22>   
- <1> PRES = 0.0 <20> <1> \ ? BLOCK PUMP P201 ? ; SI ; \ PARAM PRES =            
- 300000.0 <20> <1> EFF = .650 <0> <0> \ ? DESIGN-SPEC C201L ? ; SI ; \ DEFINE   
- FVN = X FVN-VARTYPE = MOLE-FRAC FVN-STREAM = S16 FVN-SUBS = MIXED FVN-COMPONEN 
- = EDC \ \ SPEC EXPR1 = "X" EXPR2 = "0.372845" \ \ TOL-SPEC TOL = "0.00372845"  
- \ \ VARY 1 VARY-VARTYPE = BLOCK-VAR VARYBLOCK = C201 VARYSENTENCE = PARAM      
- VARYVARIABLE = RECOVL \ \ LIMITS LOWER = "1E-10" UPPER = "0.9999999999" \ ?    
- DESIGN-SPEC C201H ? ; SI ; \ DEFINE FVN = X FVN-VARTYPE = MOLE-FRAC FVN-STREAM 
- = S17 FVN-SUBS = MIXED FVN-COMPONEN = TCE \ \ SPEC EXPR1 = "X" EXPR2 =         
- "0.0015" \ \ TOL-SPEC TOL = "1.5E-05" \ \ VARY 1 VARY-VARTYPE = BLOCK-VAR      
- VARYBLOCK = C201 VARYSENTENCE = PARAM VARYVARIABLE = RECOVH \ \ LIMITS LOWER = 
- "1E-10" UPPER = "0.9999999999" \ "\@"                                          
+ <1> PRES = -10000.0 <20> <1> \ ? BLOCK MIXER M104 ? ; SI ; ? BLOCK RADFRAC     
+ C201 ? ; SI ; \ PARAM NSTAGE = 23 \ \ COL-SPECS RR-BASIS = MOLE BASIS-RR =     
+ .750 <-1> <0> B-BASIS = MOLE BASIS-B = .00056887222 <-89> <1> \ \ FEEDS        
+ FEED-SID = S15 FEED-STAGE = 13 FEED-CONVEN = ON-STAGE \ \ P-SPEC PRES-STAGE =  
+ 1 STAGE-PRES = 60000.0 <20> <1> / PRES-STAGE = 23 STAGE-PRES = 75000.0 <20>    
+ <1> \ \ PRODUCTS PROD-STREAM = S17 PROD-STAGE = 1 PROD-PHASE = L / PROD-STREAM 
+ = S16 PROD-STAGE = 23 PROD-PHASE = L \ \ COL-CONFIG CONDENSER = TOTAL \ ?      
+ BLOCK HEATER E201 ? ; SI ; \ PARAM TEMP = 313.150 <22> <1> PRES = 0.0 <20> <1> 
+ \ ? BLOCK PUMP P201 ? ; SI ; \ PARAM PRES = 300000.0 <20> <1> EFF =            
+ .650 <0> <0> \ "\@"                                                            
