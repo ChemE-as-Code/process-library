@@ -344,6 +344,14 @@ Listed differences (ADR 0113):
 
 Nothing is a **model choice** (both are shortcut columns with the same keys and specs) or a **convention** difference. Open: the reflux question is issue #1945 (`needs:human`, `needs:aspen`; tracker #1942): it concerns 2-ethylhexanol-1 D-013 too, which has the same column at reflux 50.
 
+## D-011 C-102 stays a shortcut column: DWSIM's rigorous column does not converge (2026-12-19)
+
+ADR 0118 asks for a rigorous C-102. The shortcut seed from `cheme process rigorous-spec` (run of D-008, reflux 70, minimum 63.61): 94 stages (1.1 x Gilliland's 83.89, plus the condenser), feed stage 78 (Kirkbride, 4.48 stages above per stage below), reflux ratio 70, bottoms 209.572 kmol/h (distillate 10.77 kmol/h); the command warns that 70 is within 10 % of DWSIM's minimum, and Aspen's minimum (70.55, D-010) is above it. The rigorous column was set with the reflux at 1.25 x Aspen's minimum (88) and the same stages and feed stage.
+
+DWSIM's `DistillationColumn` does not converge for it. Every attempt stops with DWSIM's "Failed to fulfill mass balance" for n-butanal or isobutanal (relative error 0.2 to 2 %, tolerance 0.1 %): 94/78 at reflux 20, 45, 60, 70, 88, 100 and 300; 110/92, 120/100, 94/40, 94/60, 70/60, 60/50 and 50/40 at 88; 50/40 at 150. Only a 40-stage column at reflux 5 converges, and that is far below the minimum reflux (the purities are not met there). The separation needs a minimum reflux above 60 and about 40 minimum stages, so the column runs a reflux of about 950 kmol/h for a distillate of 11 kmol/h; the column's solver (the model schema has no setting for it) does not close the component balances at that ratio.
+
+Recorded as ADR 0118's exception ("does not converge rigorously in a reasonable setup"): C-102 stays the shortcut column of D-005 and D-008, unchanged (reflux 70, DWSIM's minimum 63.6). The open reflux question of #1945 (Aspen's minimum 70.55 above the design reflux) is therefore NOT settled by a rigorous run; its decision stays with the owner, with the sizing value of D-010 (R = 1.1 x 70.55 = 77.6, or 1.25 x as tried here, 88) meanwhile.
+
 ## Core features used and limits
 
 Used: design specifications with component separators and tear streams (core ADRs 0060, 0070),
