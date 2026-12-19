@@ -67,21 +67,12 @@ specs:
     pressure: {value: 240, provenance: assumed, source: "D-007: flowsheet S13 at 240 kPa(a)"}
     outlets: {lights: vapor, liq: liquid}
   C105:
-    unit: shortcut_column
-    light_key: H2O
-    heavy_key: MEG
-    light_key_in_bottoms: 0.5753     # flowsheet S34: water mole fraction of the crude glycols, which core's 96 % water recovery gives (D-006)
-    # TUNING VARIABLE (ASSUMED): a small non-zero fraction standing in for the exact zero of the
-    # flowsheet's S33 (no glycol in the condensate). Any glycol purity of the condensate that
-    # follows from it is NOT a check.
-    heavy_key_in_distillate: 1.0e-6
-    # TUNING VARIABLE (ASSUMED): the real unit is a single-effect evaporator with no reflux, which
-    # a shortcut column cannot represent; the reflux ratio is set just above DWSIM's minimum
-    # (0.033) so that the duty is close to that of an evaporator. The duty is therefore an
-    # evaporator-like figure, not a column design.
-    reflux_ratio: 0.05
+    unit: distillation_column         # D-017: rigorous (ADR 0118), seeded by the shortcut run; the evaporator it stands for is a few stages of a rigorous column
+    stages: 17                        # ASSUMED, D-017: the seed (rigorous-spec); 3 and 2 stages give the same fractions to 6 digits
+    feed_stage: 16                    # ASSUMED, D-017: Kirkbride (rigorous-spec)
     condenser: total
+    condenser_spec: {reflux_ratio: 0.05}  # ASSUMED, D-017: just above the shortcut's minimum (0.033), the reflux of an evaporator's condenser wash
+    reboiler_spec: {flow: {value: 10.923, unit: kmol/h, provenance: assumed, source: "D-017: the shortcut run's bottoms (10.8981 kmol/h), raised to 10.923 so that the bottoms water fraction is the flowsheet's S34 value 0.5753"}}
     condenser_pressure: {value: 101.325, provenance: assumed, source: "D-006: atmospheric concentrator (the flowsheet's S33 and S34 are at 300 kPa(a): an open inconsistency, D-012 I-3)"}
     reboiler_pressure: {value: 110, provenance: assumed, source: "ASSUMED: 10 kPa above the condenser"}
     outlets: {top: distillate, bot: bottoms}
-

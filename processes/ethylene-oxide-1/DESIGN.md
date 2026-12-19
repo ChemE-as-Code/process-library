@@ -750,6 +750,14 @@ or on the loop's oxygen and CO2 targets (the specifications hold them fixed); th
 conversion (held at 9 %); the stream temperatures scripts/balance.py writes for the mixers and
 K-101 (kept at the design case's in the copy, a small error next to the reaction heat).
 
+## D-017 C-203 (step C105, the bleed concentrator) rigorous in DWSIM (2026-12-19)
+
+ADR 0118: `cheme process rigorous-spec` seeded the column from the DWSIM cross-check's shortcut run of D-012 (the first run record of this plant, `process/simulation-run.json`). The shortcut stood in for a single-effect evaporator with no reflux (D-006, D-012; its reflux 0.05 sits just above DWSIM's minimum 0.033). The rigorous column converges at the seed: **17 stages, feed stage 16, reflux ratio 0.05, total condenser, 101.325 / 110 kPa(a)**, bottoms 10.8981 kmol/h (the shortcut run's). It gives the same fractions with 3 stages and with 2 (to six digits): for this evaporator-like split the stage count does not matter. The bottoms flow is raised to **10.923 kmol/h**, because at the shortcut's flow the crude glycols' water fraction (S34) is 0.5743 against the flowsheet's 0.5753; at 10.923 it is 0.57528. The condensate (S33) holds 2.3e-9 glycol; the flowsheet's S33 has none, and the shortcut's 1e-6 was a tuning variable, not a purity to check.
+
+Duties against the shortcut (same feed and pressures): condenser 1 874.0 kW (shortcut 1 873.9 kW, +0.0 %), reboiler 1 752.1 kW (shortcut 2 198.3 kW, -20.3 %); the flowsheet's hand balance has 1 615.6 kW (Q4), which the rigorous reboiler exceeds by 8.4 % and the shortcut by 36 %. The reboiler difference is **model choice** (shortcut against stage-by-stage energy balance); the cause within the shortcut's balance was not traced. This file is a cross-check and fills no plant value (D-012), so no flowsheet value changes; the rigorous duties are for sizing screens only.
+
+The other shortcut columns of the plant (the EO stripper C102 and the EO column C104) are not in this model (D-012); they stay in the cross-check script (`scripts/dwsim-crosscheck/columns.yaml`). No Aspen model exists for this plant.
+
 ## Method and dependency table
 
 | value | from | changes when |
