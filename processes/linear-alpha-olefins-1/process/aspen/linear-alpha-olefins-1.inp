@@ -1,5 +1,5 @@
 ; linear-alpha-olefins-1, case design: drafted by cheme process aspen-input from
-; process/flowsheet.yaml and process/simulation.yaml (simulator model d80f7793389bc1f9).
+; process/flowsheet.yaml and process/simulation.yaml (simulator model 193163941349628a).
 ; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109).
 ; REVIEW C4, C6, C8, C10, C12, C14, C16, C18, C20: the alias is the formula, which isomers share
 ; REVIEW R101 (conversion reactor): RSTOIC applies the conversions in parallel on the inlet unless SERIES=YES
@@ -9,7 +9,6 @@
 ; C202: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the model's key mole fractions
 ; C203: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the model's key mole fractions
 ; C204: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the model's key mole fractions
-; C205: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the model's key mole fractions
 ; C206: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the model's key mole fractions
 
 TITLE 'linear-alpha-olefins-1 case design'
@@ -113,8 +112,13 @@ BLOCK C203 DSTWU
     PARAM LIGHTKEY=C8 RECOVL=0.9983874599 HEAVYKEY=C10 RECOVH=0.003998004541 PTOP=100000. PBOT=130000. RR=1.6
 BLOCK C204 DSTWU
     PARAM LIGHTKEY=C10 RECOVL=0.9983516913 HEAVYKEY=C12 RECOVH=0.00399799895 PTOP=40000. PBOT=60000. RR=1.9
-BLOCK C205 DSTWU
-    PARAM LIGHTKEY=C14 RECOVL=0.9650562716 HEAVYKEY=C16 RECOVH=0.06247622393 PTOP=10000. PBOT=20000. RR=0.81
+BLOCK C205 RADFRAC
+    PARAM NSTAGE=24
+    COL-CONFIG CONDENSER=TOTAL
+    FEEDS S24 12 ON-STAGE
+    PRODUCTS S25 1 L / S26 24 L
+    P-SPEC 1 10000. / 24 20000.
+    COL-SPECS MOLE-RR=1.2 MOLE-B=0.010203
 BLOCK C206 DSTWU
     PARAM LIGHTKEY=C18 RECOVL=0.9610658286 HEAVYKEY=C20 RECOVH=0.01189497547 PTOP=3000. PBOT=10000. RR=2.08
 DESIGN-SPEC C201L
@@ -164,18 +168,6 @@ DESIGN-SPEC C204H
     SPEC "X" TO "0.003"
     TOL-SPEC "3E-05"
     VARY BLOCK-VAR BLOCK=C204 VARIABLE=RECOVH SENTENCE=PARAM
-    LIMITS "1E-10" "0.9999999999"
-DESIGN-SPEC C205L
-    DEFINE X MOLE-FRAC STREAM=S26 SUBSTREAM=MIXED COMPONENT=C14
-    SPEC "X" TO "0.01"
-    TOL-SPEC "0.0001"
-    VARY BLOCK-VAR BLOCK=C205 VARIABLE=RECOVL SENTENCE=PARAM
-    LIMITS "1E-10" "0.9999999999"
-DESIGN-SPEC C205H
-    DEFINE X MOLE-FRAC STREAM=S25 SUBSTREAM=MIXED COMPONENT=C16
-    SPEC "X" TO "0.02"
-    TOL-SPEC "0.0002"
-    VARY BLOCK-VAR BLOCK=C205 VARIABLE=RECOVH SENTENCE=PARAM
     LIMITS "1E-10" "0.9999999999"
 DESIGN-SPEC C206L
     DEFINE X MOLE-FRAC STREAM=S28 SUBSTREAM=MIXED COMPONENT=C18
