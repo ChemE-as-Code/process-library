@@ -1,11 +1,10 @@
- ASPEN "40.0" DATETIME "12/19/2026  11:05:13:99" MACHINE "WIN-X64" SITEID ""    
+ ASPEN "40.0" DATETIME "12/19/2026  16:06:49:99" MACHINE "WIN-X64" SITEID ""    
  USER ""                                                                        
  ? SETUP GLOBAL ? \ IN-UNITS INSET = SI \ ? SETUP MAIN ? ; SI ; \ COMMENTS      
  COMMENTS = (                                                                   
  "; oxo-butanols-1, case design: drafted by cheme process aspen-input from"     
  "; process/flowsheet.yaml and process/simulation.yaml (simulator model 704f60" 
  "; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109)."  
- "; C202: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the m" 
  ) \ \ TITLE TITLE = "OXO-BUTANOLS-1 CASE DESIGN" \ ? %M FLOWSHEET GLOBAL ? ;   
  SI ; \ BLOCK BLKID = C201 IN = (S22 X) OUT = (S25 X S26 X) \ \ BLOCK BLKID =   
  C202 IN = (S26 X) OUT = (S27 X S29 X) \ \ BLOCK BLKID = E202 IN = (S27 X) OUT  
@@ -30,24 +29,21 @@
  FEED-CONVEN = ON-STAGE \ \ P-SPEC PRES-STAGE = 1 STAGE-PRES = 110000.0 <20>    
  <1> / PRES-STAGE = 36 STAGE-PRES = 125000.0 <20> <1> \ \ PRODUCTS PROD-STREAM  
  = S25 PROD-STAGE = 1 PROD-PHASE = L / PROD-STREAM = S26 PROD-STAGE = 36        
- PROD-PHASE = L \ \ COL-CONFIG CONDENSER = TOTAL \ ? BLOCK DSTWU C202 ? ; SI ;  
- \ PARAM HEAVYKEY = NBOL RECOVH = .00049148565 <0> <0> LIGHTKEY = IBOL RECOVL = 
- .9700088740 <0> <0> PTOP = 100000.0 <20> <1> PBOT = 140000.0 <20> <1> RR =     
- 27.20 <0> <0> \ ? BLOCK HEATER E202 ? ; SI ; \ PARAM TEMP = 313.150 <22> <1>   
- PRES = 0.0 <20> <1> \ ? BLOCK RADFRAC C203 ? ; SI ; \ PARAM NSTAGE = 34 \ \    
- COL-SPECS RR-BASIS = MOLE BASIS-RR = 1.50 <-1> <0> B-BASIS = MOLE BASIS-B =    
- .00024509722 <-89> <1> \ \ FEEDS FEED-SID = S29 FEED-STAGE = 19 FEED-CONVEN =  
- ON-STAGE \ \ P-SPEC PRES-STAGE = 1 STAGE-PRES = 100000.0 <20> <1> / PRES-STAGE 
- = 34 STAGE-PRES = 120000.0 <20> <1> \ \ PRODUCTS PROD-STREAM = S30 PROD-STAGE  
- = 1 PROD-PHASE = L / PROD-STREAM = S32 PROD-STAGE = 34 PROD-PHASE = L \ \      
- COL-CONFIG CONDENSER = TOTAL \ ? BLOCK HEATER E203 ? ; SI ; \ PARAM TEMP =     
- 313.150 <22> <1> PRES = 0.0 <20> <1> \ ? DESIGN-SPEC C202L ? ; SI ; \ DEFINE   
- FVN = X FVN-VARTYPE = MOLE-FRAC FVN-STREAM = S29 FVN-SUBS = MIXED FVN-COMPONEN 
- = IBOL \ \ SPEC EXPR1 = "X" EXPR2 = "0.003" \ \ TOL-SPEC TOL = "3E-05" \ \     
- VARY 1 VARY-VARTYPE = BLOCK-VAR VARYBLOCK = C202 VARYSENTENCE = PARAM          
- VARYVARIABLE = RECOVL \ \ LIMITS LOWER = "1E-10" UPPER = "0.9999999999" \ ?    
- DESIGN-SPEC C202H ? ; SI ; \ DEFINE FVN = X FVN-VARTYPE = MOLE-FRAC FVN-STREAM 
- = S27 FVN-SUBS = MIXED FVN-COMPONEN = NBOL \ \ SPEC EXPR1 = "X" EXPR2 =        
- "0.005" \ \ TOL-SPEC TOL = "5E-05" \ \ VARY 1 VARY-VARTYPE = BLOCK-VAR         
- VARYBLOCK = C202 VARYSENTENCE = PARAM VARYVARIABLE = RECOVH \ \ LIMITS LOWER = 
- "1E-10" UPPER = "0.9999999999" \ "\@"                                          
+ PROD-PHASE = L \ \ COL-CONFIG CONDENSER = TOTAL \ ? BLOCK RADFRAC C202 ? ; SI  
+ ; \ COMMENTS COMMENTS = (                                                      
+ "; C202: RADFRAC (ADR 0118, 0119) rigorous column; DWSIM keeps the shortcut (" 
+ ) \ \ PARAM NSTAGE = 120 \ \ COL-SPECS RR-BASIS = MOLE BASIS-RR = 45.0 <-1>    
+ <0> B-BASIS = MOLE BASIS-B = .04720583333 <-89> <1> \ \ FEEDS FEED-SID = S26   
+ FEED-STAGE = 84 FEED-CONVEN = ON-STAGE \ \ P-SPEC PRES-STAGE = 1 STAGE-PRES =  
+ 100000.0 <20> <1> / PRES-STAGE = 120 STAGE-PRES = 140000.0 <20> <1> \ \        
+ PRODUCTS PROD-STREAM = S27 PROD-STAGE = 1 PROD-PHASE = L / PROD-STREAM = S29   
+ PROD-STAGE = 120 PROD-PHASE = L \ \ COL-CONFIG CONDENSER = TOTAL \ ? BLOCK     
+ HEATER E202 ? ; SI ; \ PARAM TEMP = 313.150 <22> <1> PRES = 0.0 <20> <1> \ ?   
+ BLOCK RADFRAC C203 ? ; SI ; \ PARAM NSTAGE = 34 \ \ COL-SPECS RR-BASIS = MOLE  
+ BASIS-RR = 1.50 <-1> <0> B-BASIS = MOLE BASIS-B = .00024509722 <-89> <1> \ \   
+ FEEDS FEED-SID = S29 FEED-STAGE = 19 FEED-CONVEN = ON-STAGE \ \ P-SPEC         
+ PRES-STAGE = 1 STAGE-PRES = 100000.0 <20> <1> / PRES-STAGE = 34 STAGE-PRES =   
+ 120000.0 <20> <1> \ \ PRODUCTS PROD-STREAM = S30 PROD-STAGE = 1 PROD-PHASE = L 
+ / PROD-STREAM = S32 PROD-STAGE = 34 PROD-PHASE = L \ \ COL-CONFIG CONDENSER =  
+ TOTAL \ ? BLOCK HEATER E203 ? ; SI ; \ PARAM TEMP = 313.150 <22> <1> PRES =    
+ 0.0 <20> <1> \ "\@"                                                            
