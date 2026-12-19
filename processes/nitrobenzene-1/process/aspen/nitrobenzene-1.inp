@@ -1,12 +1,12 @@
 ; nitrobenzene-1, case design: drafted by cheme process aspen-input from
 ; process/flowsheet.yaml and process/simulation.yaml (simulator model 22fe6d24b918e57f).
 ; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109).
+; C101: RADFRAC (ADR 0118, 0119): 8 stages, feed on 4, reflux ratio 1.5, bottoms 274.227 kmol/h; DWSIM's rigorous column does not converge
 ; renamed block E104B+E104A -> E104B-E1
 ; renamed block E104B+E104A-C -> E104B-E3
 ; renamed block E104B+E104A-H -> E104B-E2
 ; renamed stream QE104B+E104A -> QE104B-E
 ; REVIEW NB, DNP, PA: the alias is the formula, which isomers share
-; C101: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the model's key mole fractions
 ; REVIEW P102 (pump): drive_efficiency is not carried; the mapped duty is the shaft power
 ; E104B+E104A: two-stream exchanger as E104B-E2 (hot, S34) and E104B-E3 (cold, S24) joined by heat stream QE104B-E; no approach check
 
@@ -41,8 +41,13 @@ STREAM S24
 STREAM S26
     SUBSTREAM MIXED TEMP=411.91 PRES=200000. MASS-FLOW=9.798888889
     MOLE-FRAC BZ 0.05926408388 / NB 0.9208717495 / DNB 0.0001348719633 / H2O 0.01972929463
-BLOCK C101 DSTWU
-    PARAM LIGHTKEY=BZ RECOVL=0.9975000033 HEAVYKEY=NB RECOVH=0.0009999993307 PTOP=35000. PBOT=40000. RR=1.
+BLOCK C101 RADFRAC
+    PARAM NSTAGE=8
+    COL-CONFIG CONDENSER=TOTAL
+    FEEDS S26 4 ON-STAGE
+    PRODUCTS S27 1 L / S28 8 L
+    P-SPEC 1 35000. / 8 40000.
+    COL-SPECS MOLE-RR=1.5 MOLE-B=0.07617416667
 BLOCK V103 SEP
     FRAC STREAM=S30 SUBSTREAM=MIXED COMPS=BZ NB DNB H2O DNP PA HNO3 H2SO4 NOX NAOH FRACS=1. 1. 1. 0. 0. 0. 0. 0. 0. 0.
 BLOCK P102 PUMP
@@ -53,18 +58,6 @@ BLOCK E104B-E3 HEATER
     PARAM PRES=-50000.
 BLOCK E105 HEATER
     PARAM TEMP=313.15 PRES=0.
-DESIGN-SPEC C101L
-    DEFINE X MOLE-FRAC STREAM=S28 SUBSTREAM=MIXED COMPONENT=BZ
-    SPEC "X" TO "0.00016"
-    TOL-SPEC "1.6E-06"
-    VARY BLOCK-VAR BLOCK=C101 VARIABLE=RECOVL SENTENCE=PARAM
-    LIMITS "1E-10" "0.9999999999"
-DESIGN-SPEC C101H
-    DEFINE X MOLE-FRAC STREAM=S27 SUBSTREAM=MIXED COMPONENT=NB
-    SPEC "X" TO "0.0116"
-    TOL-SPEC "0.000116"
-    VARY BLOCK-VAR BLOCK=C101 VARIABLE=RECOVH SENTENCE=PARAM
-    LIMITS "1E-10" "0.9999999999"
 CONVERGENCE TEARS BROYDEN
     TEAR S26
     PARAM MAXIT=200
