@@ -1,11 +1,10 @@
- ASPEN "40.0" DATETIME "12/18/2026  22:41:09:99" MACHINE "WIN-X64" SITEID ""    
+ ASPEN "40.0" DATETIME "12/19/2026  15:59:59:99" MACHINE "WIN-X64" SITEID ""    
  USER ""                                                                        
  ? SETUP GLOBAL ? \ IN-UNITS INSET = SI \ ? SETUP MAIN ? ; SI ; \ COMMENTS      
  COMMENTS = (                                                                   
  "; n-butyraldehyde-1, case design: drafted by cheme process aspen-input from"  
  "; process/flowsheet.yaml and process/simulation.yaml (simulator model 26017e" 
  "; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109)."  
- "; C102: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the m" 
  ) \ \ TITLE TITLE = "N-BUTYRALDEHYDE-1 CASE DESIGN" \ ? %M FLOWSHEET GLOBAL ?  
  ; SI ; \ BLOCK BLKID = C102 IN = (S17 X) OUT = (S18 X S20 X) \ \ BLOCK BLKID = 
  E102 IN = (S18 X) OUT = (S19 X) \ \ BLOCK BLKID = E103 IN = (S20 X) OUT = (S21 
@@ -21,17 +20,14 @@
  TOTFLOW = 4.4363333330 <-80> <1> BASIS = MOLE-FRAC \ \ MOLE-FLOW SSID1 = MIXED 
  CID = NBAL FLOW = .94407444370 <-4> <0> / SSID1 = MIXED CID = IBAL FLOW =      
  .05074782385 <-4> <0> / SSID1 = MIXED CID = BUBU FLOW = .00517773243 <-4> <0>  
- \ ? BLOCK DSTWU C102 ? ; SI ; \ PARAM HEAVYKEY = NBAL RECOVH = .00005179107    
- <0> <0> LIGHTKEY = IBAL RECOVL = .96251648910 <0> <0> PTOP = 100000.0 <20> <1> 
- PBOT = 170000.0 <20> <1> RR = 70.0 <0> <0> \ ? BLOCK HEATER E102 ? ; SI ; \    
- PARAM TEMP = 313.150 <22> <1> PRES = 0.0 <20> <1> \ ? BLOCK HEATER E103 ? ; SI 
- ; \ PARAM TEMP = 313.150 <22> <1> PRES = 0.0 <20> <1> \ ? DESIGN-SPEC C102L ?  
- ; SI ; \ DEFINE FVN = X FVN-VARTYPE = MOLE-FRAC FVN-STREAM = S20 FVN-SUBS =    
- MIXED FVN-COMPONEN = IBAL \ \ SPEC EXPR1 = "X" EXPR2 = "0.002" \ \ TOL-SPEC    
- TOL = "2E-05" \ \ VARY 1 VARY-VARTYPE = BLOCK-VAR VARYBLOCK = C102             
- VARYSENTENCE = PARAM VARYVARIABLE = RECOVL \ \ LIMITS LOWER = "1E-10" UPPER =  
- "0.9999999999" \ ? DESIGN-SPEC C102H ? ; SI ; \ DEFINE FVN = X FVN-VARTYPE =   
- MOLE-FRAC FVN-STREAM = S18 FVN-SUBS = MIXED FVN-COMPONEN = NBAL \ \ SPEC EXPR1 
- = "X" EXPR2 = "0.001" \ \ TOL-SPEC TOL = "1E-05" \ \ VARY 1 VARY-VARTYPE =     
- BLOCK-VAR VARYBLOCK = C102 VARYSENTENCE = PARAM VARYVARIABLE = RECOVH \ \      
- LIMITS LOWER = "1E-10" UPPER = "0.9999999999" \ "\@"                           
+ \ ? BLOCK RADFRAC C102 ? ; SI ; \ COMMENTS COMMENTS = (                        
+ "; C102: RADFRAC (ADR 0118, 0119) rigorous column; DWSIM keeps the shortcut (" 
+ ) \ \ PARAM NSTAGE = 94 \ \ COL-SPECS RR-BASIS = MOLE BASIS-RR = 110.0 <-1>    
+ <0> B-BASIS = MOLE BASIS-B = .05821444444 <-89> <1> \ \ FEEDS FEED-SID = S17   
+ FEED-STAGE = 78 FEED-CONVEN = ON-STAGE \ \ P-SPEC PRES-STAGE = 1 STAGE-PRES =  
+ 100000.0 <20> <1> / PRES-STAGE = 94 STAGE-PRES = 170000.0 <20> <1> \ \         
+ PRODUCTS PROD-STREAM = S18 PROD-STAGE = 1 PROD-PHASE = L / PROD-STREAM = S20   
+ PROD-STAGE = 94 PROD-PHASE = L \ \ COL-CONFIG CONDENSER = TOTAL \ ? BLOCK      
+ HEATER E102 ? ; SI ; \ PARAM TEMP = 313.150 <22> <1> PRES = 0.0 <20> <1> \ ?   
+ BLOCK HEATER E103 ? ; SI ; \ PARAM TEMP = 313.150 <22> <1> PRES = 0.0 <20> <1> 
+ \ "\@"                                                                         
