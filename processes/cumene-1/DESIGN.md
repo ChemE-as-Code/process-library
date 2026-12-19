@@ -314,6 +314,20 @@ Decision: C-202's difference (D-016) is settled by data in DWSIM's favour. Core'
 - TIPB in the DIPB recycle S13 and S14 (+470 %), the C-202 bottoms S23 (+36 %) and the C-204 feed S26 (+36 %). **Property data**: the heavy-end component of D-016's second item, which they belong to.
 - Cumene in the LPG product S20 (0.0024 in DWSIM, none in Aspen). **Model choice**: how the two shortcut methods distribute a non-key component in C-201. Not critical: 0.24 % of a fuel product.
 
+### D-018 C-203 as a rigorous column; C-201 and C-202 stay shortcut columns (2026-12-19)
+
+ADR 0118: the design models every column stage by stage. `cheme process rigorous-spec` seeded C-201, C-202 and C-203 from the shortcut run (D-008, D-011); each was tried alone, the others kept as shortcut columns. The ends are the reflux ratio and the shortcut run's bottoms flow; the key fractions are results checked against D-008's.
+
+**C-203 is rigorous.** Seed: 26 stages (1.1 x Gilliland's 22.24 stages, plus the condenser), feed stage 21 (Kirkbride), reflux ratio 0.65, bottoms 41.6632 kmol/h. The seed does not converge (maximum iterations at reflux 0.65 and 1.5, 26 stages). Final: **32 stages, feed stage 16, reflux ratio 0.65** (the shortcut's design reflux, 1.55 x its minimum 0.42), bottoms 41.6632 kmol/h; pressures 120/150 kPa(a) unchanged. Purities reached: cumene in the bottoms 0.0078 (limit 0.01), DIPB in the cumene 2.6e-05 (limit 1e-04). Tried before: 20 to 40 stages and feed stages 10 to 30 at reflux 1 to 3 end in "maximum iterations" or in a DIPB mass-balance error of 0.15 to 0.5 % (tolerance 0.1 %); 32/16 converged from reflux 1.2 down to 0.65 (0.6 did not return). Duties, DWSIM rigorous against the shortcut: condenser 4 746 against 4 737 kW (+0.2 %), reboiler 4 485 against 4 518 kW (-0.7 %). The shortcut duties were sound for this column.
+
+**C-204** (rigorous since D-011) gets its feed from the rigorous C-203 bottoms, which carries a trace of benzene the shortcut's did not; with feed stage 12 DWSIM fails the trace benzene balance (relative error 0.00125 against 0.001). Feed stage 14 converges at the same 24 stages, reflux 0.5 and heavy-ends flow 0.498831 kmol/h (duties 812 / 526 kW before, 812 / 526 kW now).
+
+**C-201 stays a shortcut column (ADR 0118's exception).** The rigorous column (seed 36 stages, feed 17, reflux 1.94, bottoms 345.579 kmol/h) never converges: DWSIM stops with a propane mass-balance error of 0.67 to 1.0 and a column that is benzene from top to bottom (top 475 K at 1 500 kPa(a)), i.e. the 4 % propane is lost. About 25 attempts: stages 12, 20, 30, 36, 40, 45, 50, 60; feed stage 3, 6, 10, 17, 19, 22, 25, 29, 30; reflux 0.5, 1, 1.94, 2, 3, 8, 10, 20; distillate flow with reboiler duty, reflux with reboiler duty, and a mole-fraction reboiler spec (propane 0.0005), which end in "convergence error". C-201 is the depropaniser of a 15 kmol/h overhead out of 361 kmol/h.
+
+**C-202 stays a shortcut column.** Seed 25 stages, feed 8, reflux 0.5, bottoms 324.531 kmol/h: maximum iterations in every set-up, about 25 attempts: 20 to 60 stages, feed stages 4 to 30, reflux 0.5 to 10, bottoms 200 to 350 kmol/h, and a reboiler duty spec (19 342 kW) in place of the flow. The feed (S22, 1 520 kPa(a)) holds 4 mol% propane and flashes into a 150 kPa(a) column; the distillate carries the propane. D-017's classification (property data for C-202's condenser) stands.
+
+**Aspen.** C-203 is RADFRAC at the DWSIM design (32 stages, feed 16, MOLE-RR 0.65, bottoms 41.6632 kmol/h): condenser 4 752 kW (DWSIM 4 746, +0.1 %), reboiler 4 497 kW (4 485, +0.3 %), bottoms and distillate temperatures within 1.5 K; **convention**: none left, the difference of D-016's DSTWU is gone. The two DSTWU columns remain; their differences stay as classified in D-016 and D-017 (C-202 duties -10.6 % / -9.4 %: property data; sizing keeps the DWSIM values, the more demanding ones). Sizing takes the more demanding value, Aspen's 4 752 / 4 497 kW for C-203 (0.1 to 0.3 % above DWSIM's, within the datasheet rounding); the C-202 sizing stays DWSIM's (D-017).
+
 ## Open inputs
 
 | id | what | why it matters | status |
