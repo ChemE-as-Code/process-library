@@ -1,13 +1,12 @@
- ASPEN "40.0" DATETIME "12/19/2026  00:31:37:22" MACHINE "WIN-X64" SITEID ""    
+ ASPEN "40.0" DATETIME "12/19/2026  10:16:29:99" MACHINE "WIN-X64" SITEID ""    
  USER ""                                                                        
  ? SETUP GLOBAL ? \ IN-UNITS INSET = SI \ ? SETUP MAIN ? ; SI ; \ COMMENTS      
  COMMENTS = (                                                                   
  "; polybutadiene-1, case design: drafted by cheme process aspen-input from"    
- "; process/flowsheet.yaml and process/simulation.yaml (simulator model 974e7e" 
+ "; process/flowsheet.yaml and process/simulation.yaml (simulator model 5e1009" 
  "; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109)."  
  "; REVIEW P101 (pump): drive_efficiency is not carried; the mapped duty is th" 
  "; REVIEW P201 (pump): drive_efficiency is not carried; the mapped duty is th" 
- "; C301: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the m" 
  ) \ \ TITLE TITLE = "POLYBUTADIENE-1 CASE DESIGN" \ ? %M FLOWSHEET GLOBAL ? ;  
  SI ; \ BLOCK BLKID = M101 IN = (S1 X S2 X S3 X S4 X) OUT = (S5 X) \ \ BLOCK    
  BLKID = P101 IN = (S5 X) OUT = (S7 X) \ \ BLOCK BLKID = E201 IN = (S13 X) OUT  
@@ -43,22 +42,16 @@
  <0> <0> / PARAM-STREAM = S16 SUBSTREAM = MIXED COMPS = AO FRACS = 0.0 <0> <0>  
  \ ? BLOCK PUMP P201 ? ; SI ; \ PARAM PRES = 520000.0 <20> <1> EFF =            
  .650 <0> <0> \ ? BLOCK HEATER E202 ? ; SI ; \ PARAM TEMP = 373.150 <22> <1>    
- PRES = -20000.0 <20> <1> \ ? BLOCK DSTWU C301 ? ; SI ; \ PARAM HEAVYKEY = HEX  
- RECOVH = .00060300037 <0> <0> LIGHTKEY = BD RECOVL = .96445011160 <0> <0> PTOP 
- = 450000.0 <20> <1> PBOT = 470000.0 <20> <1> RR = 5.60 <0> <0> \ ? BLOCK SEP   
- V302 ? ; SI ; \ PARAM PARAM-STREAM = S23 SUBSTREAM = MIXED COMPS = BD FRACS =  
- 0.0 <0> <0> / PARAM-STREAM = S23 SUBSTREAM = MIXED COMPS = HEX FRACS =         
- .00010 <0> <0> / PARAM-STREAM = S23 SUBSTREAM = MIXED COMPS = H2O FRACS =      
- .99950 <0> <0> / PARAM-STREAM = S23 SUBSTREAM = MIXED COMPS = BR FRACS = 0.0   
- <0> <0> / PARAM-STREAM = S23 SUBSTREAM = MIXED COMPS = AO FRACS = 0.0 <0> <0>  
- \ ? BLOCK HEATER E301 ? ; SI ; \ PARAM TEMP = 313.150 <22> <1> PRES =          
- -20000.0 <20> <1> \ ? DESIGN-SPEC C301L ? ; SI ; \ DEFINE FVN = X FVN-VARTYPE  
- = MOLE-FRAC FVN-STREAM = S21 FVN-SUBS = MIXED FVN-COMPONEN = BD \ \ SPEC EXPR1 
- = "X" EXPR2 = "0.0002" \ \ TOL-SPEC TOL = "2E-06" \ \ VARY 1 VARY-VARTYPE =    
- BLOCK-VAR VARYBLOCK = C301 VARYSENTENCE = PARAM VARYVARIABLE = RECOVL \ \      
- LIMITS LOWER = "1E-10" UPPER = "0.9999999999" \ ? DESIGN-SPEC C301H ? ; SI ; \ 
- DEFINE FVN = X FVN-VARTYPE = MOLE-FRAC FVN-STREAM = S3 FVN-SUBS = MIXED        
- FVN-COMPONEN = HEX \ \ SPEC EXPR1 = "X" EXPR2 = "0.1" \ \ TOL-SPEC TOL =       
- "0.001" \ \ VARY 1 VARY-VARTYPE = BLOCK-VAR VARYBLOCK = C301 VARYSENTENCE =    
- PARAM VARYVARIABLE = RECOVH \ \ LIMITS LOWER = "1E-10" UPPER = "0.9999999999"  
- \ "\@"                                                                         
+ PRES = -20000.0 <20> <1> \ ? BLOCK RADFRAC C301 ? ; SI ; \ PARAM NSTAGE = 24 \ 
+ \ COL-SPECS RR-BASIS = MOLE BASIS-RR = 32.0 <-1> <0> B-BASIS = MOLE BASIS-B =  
+ .13907027780 <-89> <1> \ \ FEEDS FEED-SID = S20 FEED-STAGE = 12 FEED-CONVEN =  
+ ON-STAGE \ \ P-SPEC PRES-STAGE = 1 STAGE-PRES = 450000.0 <20> <1> / PRES-STAGE 
+ = 24 STAGE-PRES = 470000.0 <20> <1> \ \ PRODUCTS PROD-STREAM = S3 PROD-STAGE = 
+ 1 PROD-PHASE = L / PROD-STREAM = S21 PROD-STAGE = 24 PROD-PHASE = L \ \        
+ COL-CONFIG CONDENSER = TOTAL \ ? BLOCK SEP V302 ? ; SI ; \ PARAM PARAM-STREAM  
+ = S23 SUBSTREAM = MIXED COMPS = BD FRACS = 0.0 <0> <0> / PARAM-STREAM = S23    
+ SUBSTREAM = MIXED COMPS = HEX FRACS = .00010 <0> <0> / PARAM-STREAM = S23      
+ SUBSTREAM = MIXED COMPS = H2O FRACS = .99950 <0> <0> / PARAM-STREAM = S23      
+ SUBSTREAM = MIXED COMPS = BR FRACS = 0.0 <0> <0> / PARAM-STREAM = S23          
+ SUBSTREAM = MIXED COMPS = AO FRACS = 0.0 <0> <0> \ ? BLOCK HEATER E301 ? ; SI  
+ ; \ PARAM TEMP = 313.150 <22> <1> PRES = -20000.0 <20> <1> \ "\@"              

@@ -1,9 +1,8 @@
 ; polybutadiene-1, case design: drafted by cheme process aspen-input from
-; process/flowsheet.yaml and process/simulation.yaml (simulator model 974e7e0280fcc099).
+; process/flowsheet.yaml and process/simulation.yaml (simulator model 5e10093dbe944d61).
 ; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109).
 ; REVIEW P101 (pump): drive_efficiency is not carried; the mapped duty is the shaft power
 ; REVIEW P201 (pump): drive_efficiency is not carried; the mapped duty is the shaft power
-; C301: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the model's key mole fractions
 
 TITLE 'polybutadiene-1 case design'
 IN-UNITS SI
@@ -51,21 +50,14 @@ BLOCK P201 PUMP
     PARAM PRES=520000. EFF=0.65
 BLOCK E202 HEATER
     PARAM TEMP=373.15 PRES=-20000.
-BLOCK C301 DSTWU
-    PARAM LIGHTKEY=BD RECOVL=0.9644501116 HEAVYKEY=HEX RECOVH=0.0006030003797 PTOP=450000. PBOT=470000. RR=5.6
+BLOCK C301 RADFRAC
+    PARAM NSTAGE=24
+    COL-CONFIG CONDENSER=TOTAL
+    FEEDS S20 12 ON-STAGE
+    PRODUCTS S3 1 L / S21 24 L
+    P-SPEC 1 450000. / 24 470000.
+    COL-SPECS MOLE-RR=32. MOLE-B=0.1390702778
 BLOCK V302 SEP
     FRAC STREAM=S23 SUBSTREAM=MIXED COMPS=BD HEX H2O BR AO FRACS=0. 0.0001 0.9995 0. 0.
 BLOCK E301 HEATER
     PARAM TEMP=313.15 PRES=-20000.
-DESIGN-SPEC C301L
-    DEFINE X MOLE-FRAC STREAM=S21 SUBSTREAM=MIXED COMPONENT=BD
-    SPEC "X" TO "0.0002"
-    TOL-SPEC "2E-06"
-    VARY BLOCK-VAR BLOCK=C301 VARIABLE=RECOVL SENTENCE=PARAM
-    LIMITS "1E-10" "0.9999999999"
-DESIGN-SPEC C301H
-    DEFINE X MOLE-FRAC STREAM=S3 SUBSTREAM=MIXED COMPONENT=HEX
-    SPEC "X" TO "0.1"
-    TOL-SPEC "0.001"
-    VARY BLOCK-VAR BLOCK=C301 VARIABLE=RECOVH SENTENCE=PARAM
-    LIMITS "1E-10" "0.9999999999"
