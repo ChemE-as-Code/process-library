@@ -1,0 +1,180 @@
+# The Aspen Plus cross-check of ethylene-glycol-1 (ADR 0110): cheme process crosscheck aspen-plus.
+# It solves the design case in Aspen Plus in a copy of the plant and compares each value with
+# the plant's (process/simulation-run.aspen-plus.json and .md). It fills no plant value: those
+# come from dwsim (process/simulation.yaml).
+#
+# The model process/aspen/ethylene-glycol-1.bkp is the input file process/aspen/ethylene-glycol-1.inp, drafted by
+# cheme process aspen-input from the plant's flowsheet and turned into a backup file by Aspen
+# Plus V14's batch engine (aspen ethylene-glycol-1.inp /mmbackup), with the user name removed from its
+# header. It is a drafted model, not reviewed by an engineer: a cross-check, not the plant's
+# simulator (ADR 0110). The section below is the drafted mapping: the feeds are written, every
+# value the design case does not author is read back.
+schema: cheme/simulation/v1
+kind: simulation
+simulator: aspen-plus
+# The steps dwsim leaves out (process/simulation.yaml): their outlets are this model's
+# boundary feeds, and the cross-check keeps their values (ADR 0112).
+exclude: [M101, E100, R101, E101, C201, C202, C203, M102, K101, SP101, SP102, C301, M103, M401, E401, R401, EV501, M501, SP501, C603, P600]
+aspen:
+  release: V14
+  timeout_s: 1800                       # the licence checkout alone took over 10 min on some runs
+  model: ethylene-glycol-1 Aspen Plus V14 NRTL (drafted by cheme process aspen-input, ADR 0109)
+  input: process/aspen/ethylene-glycol-1.bkp
+  files:
+  - process/aspen/ethylene-glycol-1.bkp
+  components:
+    H2O: H2O
+    MEG: MEG
+    DEG: DEG
+    TEG: TEG
+    TTEG: TTEG
+    C2H4: C2H4
+    O2: O2
+    CH4: CH4
+    CO2: CO2
+    AR: AR
+    C2H6: C2H6
+    EO: EO
+  writes:
+  - path: \Data\Streams\S27\Input\TEMP\MIXED
+    unit: K
+    from:
+      stream: S27
+      quantity: temperature
+  - path: \Data\Streams\S27\Input\PRES\MIXED
+    unit: N/sqm
+    from:
+      stream: S27
+      quantity: pressure
+  - path: \Data\Streams\S27\Input\TOTFLOW\MIXED
+    unit: kg/sec
+    require:
+    - path: \Data\Streams\S27\Input\FLOWBASE\MIXED
+      token: MASS
+    from:
+      stream: S27
+      quantity: flow
+  - path: \Data\Streams\S27\Input\FLOW\MIXED\{component}
+    basis: mass_fraction
+    require:
+    - path: \Data\Streams\S27\Input\BASIS\MIXED
+      token: MASS-FRAC
+    from:
+      stream: S27
+      quantity: composition
+  outputs:
+  - path: \Data\Streams\{stream}\Output\RES_TEMP
+    unit: K
+    to:
+      streams:
+      - S28
+      - S29
+      - S32
+      - S33
+      - S34
+      - S35
+      - S40
+      - S41
+      - S42
+      - S43
+      quantity: temperature
+  - path: \Data\Streams\{stream}\Output\RES_PRES
+    unit: N/sqm
+    to:
+      streams:
+      - S28
+      - S29
+      - S32
+      - S33
+      - S34
+      - S35
+      - S40
+      - S41
+      - S42
+      - S43
+      quantity: pressure
+  - path: \Data\Streams\{stream}\Output\RES_MASSFLOW
+    unit: kg/sec
+    to:
+      streams:
+      - S28
+      - S29
+      - S32
+      - S33
+      - S34
+      - S35
+      - S40
+      - S41
+      - S42
+      - S43
+      quantity: flow
+  - path: \Data\Streams\{stream}\Output\MOLEFRAC\MIXED\{component}
+    basis: mole_fraction
+    to:
+      streams:
+      - S28
+      - S29
+      - S32
+      - S33
+      - S34
+      - S35
+      - S40
+      - S41
+      - S42
+      - S43
+      quantity: composition
+  - path: \Data\Blocks\C501\Output\REB_DUTY
+    unit: Watt
+    to:
+      stream: Q6
+      quantity: duty
+  - path: \Data\Blocks\C501\Output\COND_DUTY
+    unit: Watt
+    sign: -1
+    to:
+      stream: Q19
+      quantity: duty
+  - path: \Data\Blocks\C601\Output\REB_DUTY
+    unit: Watt
+    to:
+      stream: Q5
+      quantity: duty
+  - path: \Data\Blocks\C601\Output\COND_DUTY
+    unit: Watt
+    sign: -1
+    to:
+      stream: Q20
+      quantity: duty
+  - path: \Data\Blocks\C602\Output\REB_DUTY
+    unit: Watt
+    to:
+      stream: Q7
+      quantity: duty
+  - path: \Data\Blocks\C602\Output\COND_DUTY
+    unit: Watt
+    sign: -1
+    to:
+      stream: Q21
+      quantity: duty
+  - path: \Data\Blocks\E601\Output\QCALC
+    unit: Watt
+    sign: -1
+    to:
+      stream: Q25
+      quantity: duty
+  - path: \Data\Blocks\P601\Output\BRAKE_POWER
+    unit: Watt
+    to:
+      stream: Q26
+      quantity: duty
+  - path: \Data\Blocks\E602\Output\QCALC
+    unit: Watt
+    sign: -1
+    to:
+      stream: Q27
+      quantity: duty
+  - path: \Data\Blocks\P602\Output\BRAKE_POWER
+    unit: Watt
+    to:
+      stream: Q28
+      quantity: duty
