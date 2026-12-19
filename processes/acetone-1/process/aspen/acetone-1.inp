@@ -1,8 +1,7 @@
 ; acetone-1, case design: drafted by cheme process aspen-input from
-; process/flowsheet.yaml and process/simulation.yaml (simulator model 9c57968e6cd0ba84).
+; process/flowsheet.yaml and process/simulation.yaml (simulator model 92a817941cb4be4f).
 ; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109).
 ; REVIEW ACP, PHEN, AMS, CUMPH, CHP, DMBA: the alias is the formula, which isomers share
-; C401: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the model's key mole fractions
 ; REVIEW C402 (component separator): its energy imbalance is not mapped (its sign is not established)
 ; C403: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the model's key mole fractions
 ; REVIEW C404 (component separator): its energy imbalance is not mapped (its sign is not established)
@@ -42,8 +41,13 @@ FLOWSHEET
 STREAM S17
     SUBSTREAM MIXED TEMP=333.15 PRES=250000. MASS-FLOW=14.26205556
     MASS-FRAC CUM 0.153506 / PHEN 0.488053 / ACET 0.305237 / AMS 0.024798 / ACP 0.006723 / CUMPH 0.014849 / MEOH 0.001793 / H2O 0.005041
-BLOCK C401 DSTWU
-    PARAM LIGHTKEY=H2O RECOVL=0.997570249 HEAVYKEY=CUM RECOVH=0.0004377736358 PTOP=150000. PBOT=180000. RR=0.5
+BLOCK C401 RADFRAC
+    PARAM NSTAGE=30
+    COL-CONFIG CONDENSER=TOTAL
+    FEEDS S17 19 ON-STAGE
+    PRODUCTS S18 1 L / S19 30 L
+    P-SPEC 1 150000. / 30 180000.
+    COL-SPECS MOLE-RR=2. MOLE-B=0.09696583333
 BLOCK C402 SEP
     FRAC STREAM=S31 SUBSTREAM=MIXED COMPS=CUM ACP MEOH PHEN ACET AMS H2O CUMPH O2 N2 CHP DMBA H2 H2SO4 NAOH NA2SO4 FRACS=0. 0. 0. 0. 0.999903 0. 0.1822 0. 0. 0. 0. 0. 0. 0. 0. 0.
 BLOCK C403 DSTWU
@@ -58,18 +62,6 @@ BLOCK P405 PUMP
     PARAM PRES=300000. EFF=0.65
 BLOCK E405 HEATER
     PARAM TEMP=333.15 PRES=0.
-DESIGN-SPEC C401L
-    DEFINE X MOLE-FRAC STREAM=S19 SUBSTREAM=MIXED COMPONENT=H2O
-    SPEC "X" TO "0.0001"
-    TOL-SPEC "1E-06"
-    VARY BLOCK-VAR BLOCK=C401 VARIABLE=RECOVL SENTENCE=PARAM
-    LIMITS "1E-10" "0.9999999999"
-DESIGN-SPEC C401H
-    DEFINE X MOLE-FRAC STREAM=S18 SUBSTREAM=MIXED COMPONENT=CUM
-    SPEC "X" TO "0.0001"
-    TOL-SPEC "1E-06"
-    VARY BLOCK-VAR BLOCK=C401 VARIABLE=RECOVH SENTENCE=PARAM
-    LIMITS "1E-10" "0.9999999999"
 DESIGN-SPEC C403L
     DEFINE X MOLE-FRAC STREAM=S23 SUBSTREAM=MIXED COMPONENT=AMS
     SPEC "X" TO "0.0001"
