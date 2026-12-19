@@ -1,7 +1,7 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:2faa6ec479d5d3f174598e830ab1dab2b8d830a70c2546bb1a1356e49ffb0834
+# cheme-derived-from: process/simulation.yaml sha256:e5078ada339c6b45ac1ab65ff669ccf391a86e6b5603868d67a9e704217010e8
 # cheme-derived-from: process/flowsheet.yaml sha256:95f7bc1b69cd2284b07c9222d9f93c2b746c492280bcc809e2affb3cf2da47e4
 # cheme-derived-from: process/materials.yaml sha256:3c544e632bf457294046155d901714c80b199eef705dcb248c00f1dcdb2fff5e
 #
@@ -98,11 +98,13 @@ specs:
     condenser_pressure: {value: 600, unit: "kPa{a}", source: 'D-008: flowsheet S14'}
     reboiler_pressure: {value: 650, unit: "kPa{a}", source: 'D-008: flowsheet S19'}
   C104:
-    unit: shortcut_column
-    # light_key_in_bottoms (not carried): ASSUMED, D-015: the balance has none; at 1e-3 the reboiler moves from 4,839 to 4,172 kW (D-017)
-    # heavy_key_in_distillate (not carried): ASSUMED, D-015: the balance has none; the results of this column are conditional on it
-    reflux_ratio: {value: 4.0, unit: "1"}  # ASSUMED, D-008: design reflux ratio of C-104
+    unit: distillation_column  # D-020: rigorous (ADR 0118); the shortcut run seeded it
+    stages: 110  # D-020: rigorous-spec, the seed (rigorous-spec) or as tuned there, ASSUMED
+    feed_stage: 51  # D-020: ASSUMED; Kirkbride's seed 64 of 138, scaled with the stages
     condenser: total
+    reflux_ratio: {value: 5, unit: "1"}  # D-020: ASSUMED; the shortcut's 4 is 4 % above DWSIM's minimum 3.83; 5 = 1.3 x (Aspen's minimum 3.20)
+    reboiler_spec:
+      flow: {value: 101.386, unit: kmol/h, source: 'D-020: the bottoms of the shortcut run (cheme process rigorous-spec)'}
     condenser_pressure: {value: 600, unit: "kPa{a}", source: 'D-008: flowsheet S15'}
     reboiler_pressure: {value: 650, unit: "kPa{a}", source: 'D-008: flowsheet S18'}
   SPM:

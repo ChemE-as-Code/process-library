@@ -1,11 +1,10 @@
 ; methylamines-1, case design: drafted by cheme process aspen-input from
-; process/flowsheet.yaml and process/simulation.yaml (simulator model 441d7fd544ba173c).
+; process/flowsheet.yaml and process/simulation.yaml (simulator model ca96f6e88bc2dc83).
 ; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109).
 ; REVIEW P101 (pump): drive_efficiency is not carried; the mapped duty is the shaft power
 ; E102: two-stream exchanger as E102-H (hot, S7) and E102-C (cold, S5) joined by heat stream QE102; no approach check
 ; C101: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the model's key mole fractions
 ; C103: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the model's key mole fractions
-; C104: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the model's key mole fractions
 ; C105: DSTWU takes recoveries; design specs vary RECOVL and RECOVH to the model's key mole fractions
 
 TITLE 'methylamines-1 case design'
@@ -57,8 +56,13 @@ BLOCK C101 DSTWU
     PARAM LIGHTKEY=NH3 RECOVL=0.999999999 HEAVYKEY=MMA RECOVH=1E-09 PTOP=1900000. PBOT=1950000. RR=1.
 BLOCK C103 DSTWU
     PARAM LIGHTKEY=DMA RECOVL=0.999999999 HEAVYKEY=CH3OH RECOVH=1E-09 PTOP=600000. PBOT=650000. RR=1.
-BLOCK C104 DSTWU
-    PARAM LIGHTKEY=MMA RECOVL=0.999999999 HEAVYKEY=DMA RECOVH=1E-09 PTOP=600000. PBOT=650000. RR=4.
+BLOCK C104 RADFRAC
+    PARAM NSTAGE=110
+    COL-CONFIG CONDENSER=TOTAL
+    FEEDS S14 51 ON-STAGE
+    PRODUCTS S15 1 L / S18 110 L
+    P-SPEC 1 600000. / 110 650000.
+    COL-SPECS MOLE-RR=5. MOLE-B=0.02816277778
 BLOCK SPM FSPLIT
     FRAC S16 0.404593537
 BLOCK C105 DSTWU
@@ -88,18 +92,6 @@ DESIGN-SPEC C103H
     SPEC "X" TO "0.001"
     TOL-SPEC "1E-05"
     VARY BLOCK-VAR BLOCK=C103 VARIABLE=RECOVH SENTENCE=PARAM
-    LIMITS "1E-10" "0.5"
-DESIGN-SPEC C104L
-    DEFINE X MOLE-FRAC STREAM=S18 SUBSTREAM=MIXED COMPONENT=MMA
-    SPEC "X" TO "0.0001"
-    TOL-SPEC "1E-06"
-    VARY BLOCK-VAR BLOCK=C104 VARIABLE=RECOVL SENTENCE=PARAM
-    LIMITS "0.99" "0.9999999999"
-DESIGN-SPEC C104H
-    DEFINE X MOLE-FRAC STREAM=S15 SUBSTREAM=MIXED COMPONENT=DMA
-    SPEC "X" TO "0.0001"
-    TOL-SPEC "1E-06"
-    VARY BLOCK-VAR BLOCK=C104 VARIABLE=RECOVH SENTENCE=PARAM
     LIMITS "1E-10" "0.5"
 DESIGN-SPEC C105L
     DEFINE X MOLE-FRAC STREAM=S21 SUBSTREAM=MIXED COMPONENT=CH3OH

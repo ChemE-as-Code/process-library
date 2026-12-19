@@ -68,13 +68,12 @@ specs:
     outlet_temperature: {value: 373.15, provenance: assumed, source: "D-009: column feed at 100 C (below its bubble point at 400 kPa(a)), LP steam"}
     pressure_drop: {value: 20, unit: kPa, provenance: assumed, source: "D-009"}
   C301:
-    unit: shortcut_column
-    light_key: BD
-    heavy_key: HEX
-    light_key_in_bottoms: 0.0002      # D-009: butadiene left in the recycle solvent (it is recycled in any case)
-    heavy_key_in_distillate: 0.10     # D-009: up to 10 mol% hexane in the butadiene-rich recycle, ASSUMED
-    reflux_ratio: 5.6                 # D-009: 1.3 x the Underwood minimum DWSIM finds at 450 kPa(a) (4.31)
+    unit: distillation_column         # D-014: rigorous (ADR 0118); the shortcut run seeded it
+    stages: 24                        # D-014: ASSUMED; the seed was 16 (1.1 x Gilliland + condenser), raised for the purities
+    feed_stage: 12                    # D-014: ASSUMED; Kirkbride's seed 8, scaled with the stages
     condenser: total
+    condenser_spec: {reflux_ratio: 32}  # D-014: ASSUMED; the shortcut's 5.6 (1.3 x DWSIM's minimum 4.31) misses the purities, 32 meets them
+    reboiler_spec: {flow: {value: 500.653, unit: kmol/h, provenance: assumed, source: "D-014: the bottoms of the shortcut run (cheme process rigorous-spec)"}}
     condenser_pressure: {value: 450, provenance: assumed, source: "D-009: butadiene-rich distillate condensed against cooling water (return 35 C), about 49 C at 450 kPa(a)"}
     reboiler_pressure: {value: 470, provenance: assumed, source: "D-009"}
     outlets: {top: distillate, bot: bottoms}

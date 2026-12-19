@@ -156,6 +156,24 @@ Temperatures and pressures are authored by the case, so the check tests the reac
 - The other columns' duties (Q13 to Q20) agree within 5 % (-4.8 % to +4.5 %), the compressors and the other exchangers within 4 %, and the key fractions of C-201 to C-206 within 1e-4. The recycle S3 differs by -0.6 % in flow and +0.003 in ethylene fraction.
 
 Open: Q4 (#1956) and the C-201 reflux (#1955). The tracker is #1942.
+
+Update (2026-12-19, D-016): C-205 is a rigorous column now (its -4.8 % and -2.9 % above are gone); C-201 to C-204 and C-206 stay shortcut columns.
+## D-016 C-205 as a rigorous column; C-201 to C-204 and C-206 stay shortcut columns (2026-12-19)
+
+ADR 0118: the six shortcut columns of D-007 seeded rigorous ones (`cheme process rigorous-spec`). One is converted; DWSIM's rigorous column does not converge for the others, so they stay shortcut columns (the ADR's exception).
+
+**C-205 (C12-C14/C16+ cut), converted.** Seed: 22 stages (1.1 x Gilliland's 18.19, plus the condenser), feed stage 11 (Kirkbride), reflux ratio 0.81 (the shortcut's, 1.3 x DWSIM's minimum 0.623) and the bottoms 36.7308 kmol/h (distillate 24.627 kmol/h). The keys (C14 in the bottoms 0.01, C16 in the distillate 0.02, D-007) are results; the seed misses them: C14 in the bottoms (S26) 0.049, C16 in the distillate (S25) 0.078. With 30 stages, feed stage 15 and reflux 1.2 they are 0.0017 and 0.0076; 26/13 and 28/14 at reflux 1.0 do not converge. Final: **24 stages, feed stage 12, reflux ratio 1.2 (1.9 x DWSIM's minimum), bottoms 36.7308 kmol/h**: C14 in the bottoms 0.0036 (limit 0.01), C16 in the distillate 0.0105 (limit 0.02). Duties against the shortcut run: condenser (Q18) 862 against 707 kW (+22 %), reboiler (Q17) 646 against 486 kW (+33 %). The shortcut's design reflux 0.81 is therefore too low for the specified split at a fixed product flow; the rigorous column needs 1.2.
+
+**C-201 (C4/C6), C-202, C-203, C-204 and C-206 stay shortcut columns.** DWSIM's `DistillationColumn` does not converge in any set-up tried:
+- **C-201** (seed 22/8 at reflux 0.3, DWSIM's minimum 0.231; Aspen's DSTWU minimum 0.386, issue #1955; bottoms 138.085 kmol/h): 22/8 at 0.5 (1.3 x Aspen's minimum) and 0.3; 30/11 at 0.6 and 1; 14/5 at 0.5; 40/14 at 2: "Solver reached the maximum number of iterations without converging". The feed carries about 10 mol% dissolved ethylene (D-008), which a total condenser at 700 kPa(a) cannot hold as liquid; as for cyclohexylamine-1 C-201, a partial condenser with a vapour product (a flowsheet change) is the probable remedy; not tried here.
+- **C-202** (seed 36/15 at 2.02, minimum 1.574; bottoms 104.939 kmol/h): 36/15 at 2.02: maximum iterations; 42/17 at 2.5: "Failed to fulfill mass balance for Ethylene" at a relative error of 0.39 (ethylene is a trace in this feed).
+- **C-203** (seed 32/13 at 1.6, minimum 1.253; bottoms 80.0351 kmol/h): 32/13 at 1.6 and 2.5; 40/16 at 2; 45/18 at 2: maximum iterations.
+- **C-204** (seed 35/14 at 1.9, minimum 1.483; bottoms 61.3575 kmol/h): 35/14 at 1.9 and 1.4; 26/11 at 1.9; 40/16 at 2.5; 45/18 at 3; 50/20 at 2: maximum iterations (also with the rigorous C-205 behind it).
+- **C-206** (seed 24/14 at 2.08, minimum 1.602; bottoms 23.0176 kmol/h): 24/14 at 2.08 and 1.5; 24/8 at 2.08; 30/17 at 3; 40/22 at 3: mass-balance failures for trace components (1-octene 1 to 2 %, 1-decene 0.25 to 14 %).
+They stay the shortcut columns of D-007, unchanged. The reflux question of #1955 (C-201: design 0.30 below Aspen's minimum 0.386) is therefore not settled by a rigorous run; the shortcut duties of D-015 stand.
+
+**Aspen Plus.** C-205 is a RADFRAC with the same stages, feed stage, reflux ratio and bottoms flow (`process/aspen/linear-alpha-olefins-1.inp`: the DSTWU block and its two design specifications replaced by the drafted RADFRAC block; the other five stay DSTWU; `.bkp` rebuilt; the mapping `process/simulation.aspen-plus.yaml` unchanged). The model's one error message is C-201's DSTWU (reflux below the minimum) of D-015. Aspen and DWSIM agree on the rigorous column: reboiler (Q17) 643 against 646 kW (-0.4 %), condenser (Q18) 863 against 862 kW (+0.1 %); the keys are met in both (C14 in the bottoms 0.0041 against 0.0036, C16 in the distillate 0.0116 against 0.0105; limits 0.01 and 0.02). D-015's -4.8 % and -2.9 % for this column (Aspen's DSTWU against DWSIM's shortcut, **model choice**) are gone. Everything else is as in D-015: C-201 (Q10 +23 %, Q11 +33 %, the open item #1955), C-202 to C-204 and C-206 within +5.1 % and -2.7 %, and Q4 (-76.5 %, as in D-015).
+
 ## Open items
 - Partial condenser or deethenizer on C-201 (D-008).
 - Intercooled compression and heat integration of the column bottoms (D-007, D-010).
