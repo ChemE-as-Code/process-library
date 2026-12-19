@@ -1,0 +1,57 @@
+ ASPEN "40.0" DATETIME "12/19/2026  20:28:54:99" MACHINE "WIN-X64" SITEID ""    
+ USER ""                                                                        
+ ? SETUP GLOBAL ? \ IN-UNITS INSET = SI \ ? SETUP MAIN ? ; SI ; \ COMMENTS      
+ COMMENTS = (                                                                   
+ "; propylene-glycol-1, case design: drafted by cheme process aspen-input from" 
+ "; process/flowsheet.yaml and process/simulation.yaml (simulator model d965f4" 
+ "; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109)."  
+ ) \ \ TITLE TITLE = "PROPYLENE-GLYCOL-1 CASE DESIGN" \ ? %M FLOWSHEET GLOBAL ? 
+ ; SI ; \ BLOCK BLKID = C201 IN = (S9 X) OUT = (S10 X S11 X) \ \ BLOCK BLKID =  
+ C301 IN = (S11 X) OUT = (S14 X S15 X) \ \ BLOCK BLKID = E301 IN = (S14 X) OUT  
+ = (S16 X) \ \ BLOCK BLKID = C302 IN = (S15 X) OUT = (S17 X S18 X) \ \ BLOCK    
+ BLKID = E302 IN = (S17 X) OUT = (S19 X) \ ? COMPONENTS MAIN ? ; SI ; \         
+ COMPONENTS CID = H2O ANAME = "H2O" / CID = PG ANAME = "C3H8O2-2" / CID = DPG   
+ ANAME = "C6H14O3-D2" / CID = TPG ANAME = "C9H20O4" / CID = PO ANAME =          
+ "C3H6O-4" \ ? %M PROPERTIES MAIN ? \ GPROPERTIES GOPSETNAME = NRTL \ ? %M      
+ DATABANKS ? \ DATABANKS FILE-SYM-NAM = ( "APV140 PURE40" "APV140 AQUEOUS"      
+ "APV140 SOLIDS" "APV140 INORGANIC" NOASPENP ) \ ? %M PROPERTIES PROP-DATA      
+ BI-CORRS NRTL-1 ? ; SI ; \ PROP-LIST PARAMNAME = NRTL \ \ BPVAL PARAMNAME2 =   
+ NRTL CID1 = H2O CID2 = PG UVAL1 = .00230 <0> <0> UVAL2 = -.00270 <0> <0>       
+ UVAL3 = -299.270 <0> <0> UVAL4 = 466.260 <0> <0> UVAL5 = .30270 <0> <0>        
+ UVAL6 = 0.0 <0> <0> UVAL7 = 0.0 <0> <0> UVAL8 = 0.0 <0> <0> UVAL9 = 0.0 <0>    
+ <0> UVAL10 = 0.0 <0> <0> UVAL11 = 0.0 <0> <0> UVAL12 = 1000.0 <0> <0> \ ?      
+ SETUP GLOBAL ? \ STREAM-CLASS SCLASS = CONVEN \ ? STREAM MATERIAL S9 ? ; SI ;  
+ \ SUBSTREAM SSID = MIXED TEMP = 355.650 <22> <1> PRES = 40000.0 <20> <1>       
+ FLOWBASE = MASS TOTFLOW = 3.6181666670 <-80> <1> BASIS = MOLE-FRAC \ \         
+ MOLE-FLOW SSID1 = MIXED CID = H2O FLOW = .43675289950 <-4> <0> / SSID1 = MIXED 
+ CID = PG FLOW = .53192887770 <-4> <0> / SSID1 = MIXED CID = DPG FLOW =         
+ .03012809307 <-4> <0> / SSID1 = MIXED CID = TPG FLOW = .00119012972 <-4> <0> \ 
+ ? BLOCK RADFRAC C201 ? ; SI ; \ COMMENTS COMMENTS = (                          
+ "; C201 drying column: DWSIM's design (8 stages, feed 5, reflux 0.5, bottoms"  
+ ) \ \ PARAM NSTAGE = 8 MAXOL = 200 \ \ COL-SPECS RR-BASIS = MOLE BASIS-RR =    
+ .50 <-1> <0> B-BASIS = MOLE BASIS-B = .03871027778 <-89> <1> \ \ FEEDS         
+ FEED-SID = S9 FEED-STAGE = 5 FEED-CONVEN = ON-STAGE \ \ P-SPEC PRES-STAGE = 1  
+ STAGE-PRES = 20000.0 <20> <1> / PRES-STAGE = 8 STAGE-PRES = 25000.0 <20> <1> \ 
+ \ PRODUCTS PROD-STREAM = S10 PROD-STAGE = 1 PROD-PHASE = L / PROD-STREAM = S11 
+ PROD-STAGE = 8 PROD-PHASE = L \ \ COL-CONFIG CONDENSER = TOTAL \ ? BLOCK       
+ RADFRAC C301 ? ; SI ; \ COMMENTS COMMENTS = (                                  
+ "; C301 MPG column: DWSIM's design (27 stages, feed 15, reflux 1.2, bottoms 7" 
+ ) \ \ PARAM NSTAGE = 27 MAXOL = 200 \ \ COL-SPECS RR-BASIS = MOLE BASIS-RR =   
+ 1.20 <-1> <0> B-BASIS = MOLE BASIS-B = .00215481388 <-89> <1> \ \ FEEDS        
+ FEED-SID = S11 FEED-STAGE = 15 FEED-CONVEN = ON-STAGE \ \ P-SPEC PRES-STAGE =  
+ 1 STAGE-PRES = 10000.0 <20> <1> / PRES-STAGE = 27 STAGE-PRES = 14000.0 <20>    
+ <1> \ \ PRODUCTS PROD-STREAM = S14 PROD-STAGE = 1 PROD-PHASE = L / PROD-STREAM 
+ = S15 PROD-STAGE = 27 PROD-PHASE = L \ \ COL-CONFIG CONDENSER = TOTAL \ ?      
+ BLOCK HEATER E301 ? ; SI ; \ PARAM TEMP = 313.150 <22> <1> PRES = 0.0 <20> <1> 
+ \ ? BLOCK RADFRAC C302 ? ; SI ; \ COMMENTS COMMENTS = (                        
+ "; C302 DPG column: 14 stages, feed 10, reflux 1.5 (DWSIM: 7 / 6 / 1.0 does n" 
+ ) \ \ PARAM NSTAGE = 14 MAXOL = 200 \ \ COL-SPECS RR-BASIS = MOLE BASIS-RR =   
+ 1.50 <-1> <0> B-BASIS = MOLE BASIS-B = .0000830 <-89> <1> \ \ FEEDS FEED-SID = 
+ S15 FEED-STAGE = 10 FEED-CONVEN = ON-STAGE \ \ P-SPEC PRES-STAGE = 1           
+ STAGE-PRES = 3000.0 <20> <1> / PRES-STAGE = 14 STAGE-PRES = 5000.0 <20> <1> \  
+ \ PRODUCTS PROD-STREAM = S17 PROD-STAGE = 1 PROD-PHASE = L / PROD-STREAM = S18 
+ PROD-STAGE = 14 PROD-PHASE = L \ \ COL-CONFIG CONDENSER = TOTAL \ \ SPEC       
+ SPEC-NO = 1 SPEC-TYPE = MOLE-FRAC VALUE = .02470 <0> <0> SPEC-COMPS = (DPG)    
+ SPEC-STREAMS = (S18) \ \ VARY VARY-NO = 1 VARTYPE = B LB = .000070 <0> <0> UB  
+ = .00010 <0> <0> \ ? BLOCK HEATER E302 ? ; SI ; \ PARAM TEMP = 313.150 <22>    
+ <1> PRES = 0.0 <20> <1> \ "\@"                                                 
