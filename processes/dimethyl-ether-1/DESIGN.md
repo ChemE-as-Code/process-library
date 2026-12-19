@@ -294,6 +294,14 @@ emissions (no P&ID component count), non-routine releases to the flare, and the 
 that a real plant has (no side reactions modelled, D-004). Storage losses are outside the
 boundary.
 
+## D-012 C-201 and C-202 stay shortcut columns: DWSIM does not converge them, no Aspen model yet (2026-12-19)
+
+ADR 0118 and 0119, process-library tracker #1963: `cheme process rigorous-spec` seeded both columns from the shortcut run of D-006 (C-201: 12 stages, feed stage 9, reflux 2, bottoms 204.114 kmol/h; C-202: 20 stages, feed stage 7, reflux 1.5, bottoms 135.954 kmol/h). Neither column converges in DWSIM's `DistillationColumn` inside the flowsheet's recycle (S12). D-006 recorded the same for C-201 earlier (30 stages, reflux 2, with a purity and then a flow spec).
+
+Attempts, 13 set-ups (stages / feed stage / reflux, the seed's bottoms flows): 10 with both columns rigorous and 3 with C-201 alone (C-202 kept as the shortcut). **C-201** (DME against methanol and water, 880 / 900 kPa(a)): 12 / 9 / 2 (the seed), 20 / 14 / 2, 30 / 20 / 3, 20 / 12 / 4, and alone 30 / 20 / 3, 40 / 25 / 3, 30 / 22 / 5: "Solver reached the maximum number of iterations without converging" whenever C-201 is the column that is reported; in the runs where the report names C-202 instead, C-201 is not shown to have converged (the run stops at the first failing column). **C-202** (methanol against water, 120 / 150 kPa(a)): 20 / 7 / 1.5 (the seed), 25 / 12 / 2, 30 / 15 / 2, 30 / 14 / 2: maximum iterations; 40 / 20 / 2.5 and 45 / 25 / 3 stop at "Failed to fulfill mass balance for Methanol" (relative error 0.17 to 0.18 %, against the 0.1 % tolerance), the mode of core#591 that no solver or tolerance setting closes. Purities were not relaxed.
+
+Both columns therefore stay shortcut columns in `process/simulation.yaml` (unchanged: C-201 with 10 ppm(wt) methanol in the DME and 1e-4 DME in the bottoms, C-202 with 2.5e-4 methanol in the process water and 0.005 water in the recycle, D-006). **No Aspen model exists for this plant yet**, so ADR 0119's route (RADFRAC where DWSIM fails) is not open either: the rigorous design waits for an Aspen cross-check of dimethyl-ether-1 (tracker #1942), where C-201 and C-202 enter as RADFRAC with the seeds above as the start. Until then the duties of D-006 (C-201 reboiler 1 408 kW and condenser 1 972 kW, C-202 reboiler 1 566 kW and condenser 1 757 kW) are screening values: under ADR 0118 a shortcut column is a screening model.
+
 ## ASSUMED values (register)
 
 Capacity 50 kt/a (after SRC-2) and 8000 h/a; turndown 60 %; fresh methanol rate 8700 kg/h;
