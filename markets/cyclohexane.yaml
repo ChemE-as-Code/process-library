@@ -1,0 +1,40 @@
+# Markets of cyclohexane. Schema: schemas/markets.schema.json; rules: docs/markets.md.
+#
+# STATE: the GLO market is exported. The Atlas producer of the benzene-hydrogenation route is
+# cyclohexane-1, added in the same change as this file - a market naming a producer must land with
+# that producer, because a `process:` that does not resolve is a build error.
+#
+# The GLO market's single supplier at a share of 1.0 is an ASSUMPTION, not a statistic. The open
+# sources read name two routes: catalytic hydrogenation of benzene, which the LVOC BREF and the
+# US EPA benzene report (EPA-454/R-98-011, section 5.2) describe as the commercial route, and the
+# separation of the cyclohexane present in petroleum fractions, which the EPA report mentions as
+# the other source. Neither gives a split of world or regional production, so no share is cited.
+# Replace the assumed share by a sourced split, with the petroleum-fraction route as a gap, as
+# soon as such a source is read.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: cyclohexane
+    region: GLO
+    layer: production-mix
+    title: Cyclohexane, production mix (world)
+    consumption:
+      equals_production: true
+      reason: >-
+        A world market: world consumption is world production, apart from stock changes, so no
+        trade data is needed.
+    suppliers:
+      - process: cyclohexane-1
+        technology: benzene-hydrogenation
+        share:
+          value: 1.0
+          status: assumed
+          source: >-
+            ASSUMED: the market stands for the single route the library models, the catalytic
+            hydrogenation of benzene, which the LVOC BREF (chapter 4) and the US EPA benzene report
+            (EPA-454/R-98-011, section 5.2) describe as the commercial route. The recovery of
+            cyclohexane from petroleum fractions has no Atlas process and no open source read gives
+            its share of world production, so it is not represented here; a share of 1.0
+            overstates the hydrogenation route by however much that recovery contributes.
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."

@@ -1,0 +1,87 @@
+# Process Atlas manifest of carbon-black-1. Schema: schemas/process.schema.json (cheme-as-code/process/v1).
+# plant.yaml stays the engineering manifest; sheets and results are derived from the
+# ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: carbon-black-1
+title: Carbon black by the oil-furnace process with tail-gas boiler (83.8 kt/a, Port of Rotterdam node CB1 basis)
+summary: >-
+  Heavy aromatic oil cracked in natural gas flames with preheated air; the black is quenched,
+  filtered, wet-pelletised and dried with tail gas, and the rest of the tail gas fires a boiler
+  exporting MP steam. Sized on Port of Rotterdam node CB1. Concept stage, preliminary inventory.
+description: |
+  Natural gas burns with process air preheated to 650 C; the feedstock oil, preheated to 200 C,
+  is atomised into the hot gas and turned into black, hydrogen and carbon monoxide. Water quenches
+  the smoke to 800 C, it heats the air and the oil, a second water quench brings it to 250 C, and
+  bag filters separate the black from the tail gas. The black is wet-pelletised and dried in an
+  indirectly heated drum whose furnace burns 14 % of the tail gas; the other 86 % fires a boiler
+  raising 2000 kPa(a) steam for export. The reactor is not a kinetic model: its outlet follows from
+  element balances on the open tail-gas ranges of the EU BREF LVIC-S 2007 and the black yield of
+  the Rotterdam node CB1 (Tan et al. 2024, 4TU.ResearchData, CC BY 4.0), and every energy figure
+  comes from an ideal-gas balance script. The feedstock links the heavy cycle oil and slurry of
+  processes/fcc-1. The design departs from the dataset where it does not close (air, potassium
+  acetate, steam use; DESIGN.md D-014).
+families: [inorganic-chemicals]
+keywords: [carbon black, furnace black, oil-furnace process, tail gas, tail-gas boiler, pelletising, decant oil, slurry oil, Port of Rotterdam]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals, materials]
+  unit_operations: [compression, combustion, reaction, heat-exchange, quench, filtration, pelletising, drying, steam-generation]
+  region: NL
+# Honest claim: concept is the lowest level of the manifest (see validation.notes and DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances (cheme validate, cheme process
+    streams). The reactor outlet is core's conversion reactor on extents fixed by
+    scripts/balance.py from element balances on the BREF LVIC-S tail-gas midpoints and the
+    Rotterdam node CB1's black yield; everything downstream is propagated by core, and core's
+    conversion duties of the dryer furnace (8.75 MW) and the boiler (70.3 MW) reproduce the
+    script's. The quench water, the air preheat, the oil preheat, the adiabatic reactor
+    temperature (1942 K) and the combustion air rest on the script's ideal-gas enthalpies with an
+    assumed oil heat capacity and an oil formation enthalpy from a correlated heating value; core
+    cannot evaluate them (no property package covers the smoke or the oil). The tail gas is 38 %
+    wetter than the BREF's approximate 10 000 Nm3/t and the steam export 56 % above the dataset's
+    boiler U8-PL (D-014). Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: heavy-cycle-oil, role: feedstock, inventory_key: "feed:OIL", note: "carbon black feedstock oil (decant / slurry oil type, about 2.3 wt% S), 1.746 kg/kg black; linked to processes/fcc-1 product:HCO (lca/mappings.yaml, D-004)"}
+    - {chemical: methane, role: feedstock, inventory_key: "feed:NG", note: "natural gas, the reactor's combustion fuel, 0.200 kg/kg black (node CB1 FS-NG-1, D-003)"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "process air to the reactor; the combustion air of the dryer furnace (feed:DAIR) and the boiler (feed:BAIR) is ambient air too"}
+    - {chemical: potassium-acetate, role: feedstock, inventory_key: "feed:KAC", note: "structure additive, about 0.11 g potassium acetate per kg black (26.9 g K+ per m3 of oil) as a 5 wt% solution (D-007); a reported gap"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:QW", note: "quench water, 5.06 kg/kg black (D-007); pelletising water feed:PW 0.99 kg/kg"}
+  outputs:
+    - {chemical: carbon-black, role: main-product, inventory_key: "product:CB", note: "wet-pelletised and dried furnace black, 98.1 wt% C, 1.4 wt% S, 0.5 wt% moisture"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "product:STACK", note: "fossil CO2 of the reactor and the tail-gas combustion, 2.69 kg/kg black"}
+    - {chemical: sulfur-dioxide, role: emission, inventory_key: "product:STACK", note: "SO2 from the burnt H2S of the tail gas, 51.7 kg/t black, no flue-gas desulfurisation (D-006)"}
+    - {chemical: carbon-monoxide, role: emission, inventory_key: "product:STACK", note: "CO slip of the combustors, 2.4 kg/t black (D-010)"}
+    - {chemical: hydrogen-sulfide, role: emission, inventory_key: "product:STACK", note: "H2S slip of the combustors, 0.11 kg/t black (D-010)"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "430 kWh/t black (BREF LVIC-S Table 4.10, plants above 75 kt/a; D-011)"}
+    - {chemical: steam, role: co-product, note: "MP steam 2000 kPa(a) saturated exported from the tail-gas boiler, lca key product:MPS, 24.2 GJ/t black; a co-product of the exergy allocation, about 21 % of the burdens (DESIGN.md D-013); no inventory_key on purpose: with the slug steam the export would become an Atlas supplier of steam to other plants (library ADR 0056)"}
+basis:
+  capacity: "83.8 kt/a carbon black from 146.4 kt/a oil (the Rotterdam node CB1) at 8000 h/a (ASSUMED)"
+  operating_hours_per_year: 8000
+  location: "Port of Rotterdam, NL (the dataset's node CB1; LCI labelled RER)"
+references:
+  - {title: "Issue ChemE-as-Code/process-library#1111 (carbon black by the oil-furnace process)", url: "https://github.com/ChemE-as-Code/process-library/issues/1111"}
+  - {title: "Issue ChemE-as-Code/process-library#1887 (Port of Rotterdam dataset tracker)", url: "https://github.com/ChemE-as-Code/process-library/issues/1887"}
+  - {title: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data, 4TU.ResearchData, CC BY 4.0 (nodes CB1 and U8-PL)", doi: 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545}
+  - {title: "Tan, M. et al. (2024) the paper describing the Port of Rotterdam model, Circular Economy and Sustainability", doi: 10.1007/s43615-024-00410-5}
+  - {title: "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry, chapter 4 Carbon black", url: "https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf"}
+  - {title: "US EPA (1983, reformatted 1995) AP-42, Fifth Edition, Volume I, section 6.1 Carbon Black", url: "https://www.epa.gov/sites/default/files/2020-09/documents/6.1_carbon_black.pdf"}
+  - {title: "Cabot Corporation (1993) US 5,190,739 A: Production of carbon blacks (feedstocks, overall combustion, potassium additive)", url: "https://patents.google.com/patent/US5190739A/en"}
+  - {title: "Channiwala, S. A., Parikh, P. P. (2002) A unified correlation for estimating HHV of solid, liquid and gaseous fuels. Fuel 81, 1051-1063", doi: 10.1016/S0016-2361(01)00131-4}
+  - {title: "Szargut, J., Morris, D. R., Steward, F. R. (1988) Exergy analysis of thermal, chemical, and metallurgical processes (standard chemical exergies, reference environment model II)"}
+  - {title: "Bell, C. et al. thermo and chemicals (Python packages, MIT licence): ideal-gas heat capacities and formation enthalpies", url: "https://github.com/CalebBell/thermo"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/carbon-black-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

@@ -113,8 +113,8 @@ modelling:
     among the butadiene, the raffinate-1 and the three C3/C4 residues sent to the site''s fuel system
     (the diluted C4 acetylenes, the propyne column overhead and the butadiene column bottoms). All five
     leave one separation of the crude C4 as C3/C4 hydrocarbons; the raffinate-1 is a chemical feedstock
-    (mtbe-1, tert-butanol-1), the residues are exported fuels. As ethylene-1 (D-016) allocates its crude
-    C4, mass is the physical basis.'
+    (mtbe-1, tert-butanol-1), the residues are exported fuels; mass is the physical basis of one separation
+    of C3/C4 hydrocarbons.'
 review:
 - type: none
 data_generator: 'ChemE-as-Code agent session (Claude Opus 5.5) for issue #615, unreviewed'
@@ -127,10 +127,11 @@ exchanges:
   provenance: calculated
   link:
     source: flowsheet stream S1, the crude C4 (US EPA 1996, Table 4-3), 2.647 kg/kg (D-003)
-    missing: 'linked in the Atlas LCI to ethylene-1''s crude C4 cut by mass (lca/mappings.yaml; an ethane
-      cracker''s cut standing in for a naphtha cracker''s, which ethylene-1 allocates by mass so that
-      every kg of its C4 cut carries the same burden, D-010); connect to: crude C4 of a naphtha steam
-      cracker, per kg'
+    missing: 'linked in the Atlas LCI kg for kg to the naphtha cracker ethylene-naphtha-1''s crude C4
+      cut (lca/mappings.yaml, since #1905; that cracker allocates by exergy over its products and exported
+      steam, see its DESIGN.md on exergy allocation, so the cut carries its own exergy share; before,
+      ethylene-1''s ethane-cracker cut stood in, D-010); connect to: crude C4 of a naphtha steam cracker,
+      per kg'
   streams:
   - S1
   source: flowsheet stream S1, the crude C4 (US EPA 1996, Table 4-3), 2.647 kg/kg (D-003)
@@ -565,8 +566,8 @@ allocation:
   source: 'D-011: mass allocation among the butadiene, the raffinate-1 and the three C3/C4 residues sent
     to the site''s fuel system (the diluted C4 acetylenes, the propyne column overhead and the butadiene
     column bottoms). All five leave one separation of the crude C4 as C3/C4 hydrocarbons; the raffinate-1
-    is a chemical feedstock (mtbe-1, tert-butanol-1), the residues are exported fuels. As ethylene-1 (D-016)
-    allocates its crude C4, mass is the physical basis.'
+    is a chemical feedstock (mtbe-1, tert-butanol-1), the residues are exported fuels; mass is the physical
+    basis of one separation of C3/C4 hydrocarbons.'
   deviation: 'D-011: the WBCSD price-ratio test cannot be applied at the concept stage because no co-product
     prices are set; and the residues, as exported fuels, would take an energy (LHV) allocation (docs/system-model.md
     section 2), which here gives the same shares within 1 % (LHV 44.5 MJ/kg butadiene, 45.2 raffinate-1,
@@ -577,8 +578,9 @@ provenance:
   plant: 1,3-Butadiene by extractive distillation of a crude C4 cut with aqueous NMP (100 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:94e3bfc8a15ce833fbc0f4a8fb23da2bafd75b6916091f013c7131885e3b9e16
-    lca/lca.yaml: sha256:332e73369f2635096b5e07067314483fd3f47840e56155dcec64da6ce1ad009d
-    process.yaml: sha256:59c1292d7c725d56f3aaa8b63ae9066d1da2ba0f56b9e70daeaa26149b6f9dc1
+    equipment/equipment-list.yaml: sha256:1696a80ec9ea032bf7263aa2a63854e155b9f08c60be20f5eacc2ed10a7397c8
+    lca/lca.yaml: sha256:d0fb252241b5dfa5602a28865b93fb225b645ab326c9184bbde099222d6e5690
+    process.yaml: sha256:bfa31093c676bcd286c7c4dab8cb414c4fc5f4f2495ec53f1b739c62c76bd249
     process/flowsheet.yaml: sha256:f3c5701527edf1030935213a65b8bab874f77ecfb0221d4e9e26f38869fba87c
     process/materials.yaml: sha256:eda65d9b9fe476fa3405461e517d2fa7278dbd713e25fde0f09f9cb6922ff2d3
+    process/simulation.yaml: sha256:03aaf80852801d2185bd5ea08695ff1287562e11031c8223c30c7a050f355132

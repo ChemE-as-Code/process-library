@@ -90,6 +90,14 @@
 # acrolein or HCN use per kg of methionine was read (clean-room build, the licensed encyclopedia
 # chapter not read). The stoichiometric floors (0.3757 kg acrolein and 0.1811 kg HCN per kg) are
 # limits, not ranges.
+#
+# N-Methyl-2-pyrrolidone (n-methyl-2-pyrrolidone-1, #1674): the dataset takes its feed ratio from
+# US 6,248,902 B1 and reads its selectivity from that patent's effluent analysis (one GBL per
+# by-product molecule, ASSUMED), so these are not bound. US 7,227,029 B2, independent of the
+# dataset, states an NMP yield after distillation above 97 % on GBL for its single-reactor
+# variant; the GBL KPI is bound to it (0.8684 to 0.8953 kg/kg for 97 to 100 % yield), and the
+# dataset sits above it with a reason. No open figure for a plant's MMA use per kg of NMP was
+# read; the stoichiometric floor (0.3133 kg/kg) is a limit, not a range.
 schema: cheme-as-code/benchmarks/v1
 family: nitrogen-organics
 
@@ -437,6 +445,25 @@ kpis:
     title: Hydrogen cyanide consumption per kg of DL-methionine
     unit: kg/kg
     no_open_reference: "No open source independent of the dataset with a plant's HCN use per kg of methionine found (searched 2026-12-10 as for methionine-specific-acrolein). US 5,770,769 A's HCN/MMP ratio of 1.005-1.05 is the dataset's own basis; the stoichiometric floor is 0.1811 kg/kg."
+  nmp-specific-gbl:
+    title: gamma-Butyrolactone consumption per kg of N-methyl-2-pyrrolidone
+    unit: kg/kg
+    references:
+      - id: us7227029-yield-after-distillation
+        range: [0.8684, 0.8953]
+        basis: unallocated
+        note: "Derived from US 7,227,029 B2: NMP yields after distillation above 97 % (in particular above 97.5 %, very particularly preferably above 98 %) on the GBL used. GBL per kg of NMP is 86.090 / 99.133 / yield: 0.8953 kg/kg at 97 %; the low end, 0.8684 kg/kg, is the stoichiometric limit at 100 % yield, not a stated figure (the patent bounds the yield from below only). The patent's yield in the crude reactor output is above 99 %. Independent of the dataset, whose ratio and selectivity come from US 6,248,902 B1."
+        conditions: {technology: "single upright tube reactor without catalyst, 340 to 380 C, 70 to 120 bar(a), GBL:MMA 1:1.08 to 1:1.3, MMA/water and NMP distillation columns", year: 2007}
+        source:
+          citation: "US 7,227,029 B2, Method for the continuous production of N-methyl-2-pyrrolidone (NMP) (BASF AG, 2007)"
+          url: https://patents.google.com/patent/US7227029B2/en
+          locator: "description, yields after distillation; claim 1"
+          kind: other
+          accessed: "2026-12-17"
+  nmp-specific-mma:
+    title: Monomethylamine consumption per kg of N-methyl-2-pyrrolidone
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's MMA use per kg of NMP found (searched 2026-12-17: Google Patents US 6,248,902 B1 and US 7,227,029 B2 read; neither gives a net MMA use). The MMA:GBL ratio of 1.05 to 1.4 in US 6,248,902 B1 is the reactor feed with the excess recycled, not a consumption. The stoichiometric floor is 31.058 / 99.133 = 0.3133 kg/kg, a limit, not a range of plants."
 
 datasets:
   - process: caprolactam-1
@@ -536,7 +563,7 @@ datasets:
           (processes/adiponitrile-1/DESIGN.md D-007), which puts it 1.4 % above the range.
       adn-specific-electricity: {expression: feed:POWER / product:ADNP, per: product:ADNP}
   - process: nitrobenzene-1
-    dataset: nitrobenzene-by-adiabatic-mixed-acid-nitration-of-benzene-270-kt-a
+    dataset: nitrobenzene-by-adiabatic-mixed-acid-nitration-of-benzene-283.5-kt-a
     conditions: {technology: "continuous adiabatic nitration in a pipe nitrator with mixed acid (3.2 wt% HNO3, 67.1 wt% H2SO4) from 60 wt% nitric acid, 6 % benzene excess, vacuum flash reconcentration of the acid, acid/alkaline/neutral washes, vacuum benzene stripping", basis: "concept balance, conversions and by-products after US 7 763 759 B2 and ASSUMED splits (DESIGN.md D-004 to D-008)"}
     kpis:
       nb-specific-benzene: {expression: feed:BZF / product:NBP, per: product:NBP}
@@ -598,3 +625,13 @@ datasets:
     kpis:
       methionine-specific-acrolein: {expression: feed:ACRF / product:METP, per: product:METP}
       methionine-specific-hcn: {expression: feed:HCNF / product:METP, per: product:METP}
+  - process: n-methyl-2-pyrrolidone-1
+    dataset: n-methyl-2-pyrrolidone-from-gamma-butyrolactone-and-monomethylamine-30-kt-a
+    conditions: {technology: "gamma-butyrolactone and anhydrous monomethylamine (1:1.2) in three adiabatic liquid-phase stages without catalyst at about 50 bar, MMA recycle, vacuum dewatering and NMP distillation", basis: "concept balance, a selectivity read from the effluent analysis of US 6,248,902 B1 with one GBL per by-product molecule (ASSUMED), ASSUMED column splits and refluxes (DESIGN.md D-004 to D-009)"}
+    kpis:
+      nmp-specific-gbl:
+        expression: feed:GBLF / product:NMPP
+        per: product:NMPP
+        reference: us7227029-yield-after-distillation
+        out_of_range_reason: "Another variant: the dataset's 0.920 kg/kg (94.4 % yield on GBL) follows US 6,248,902 B1's three uncatalysed stages with a selectivity of 0.9626 read from its effluent analysis, and loses 0.020 kg NMP per kg in the C-203 residue at an ASSUMED 30 wt% NMP (processes/n-methyl-2-pyrrolidone-1/DESIGN.md D-004, D-005, D-007)."
+      nmp-specific-mma: {expression: feed:MMAF / product:NMPP, per: product:NMPP}

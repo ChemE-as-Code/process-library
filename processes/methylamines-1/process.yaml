@@ -11,8 +11,12 @@ description: |
   Concept design covering issues #171 (methylamine) and #166 (dimethylamine) as one
   co-production plant. Methanol (methanol-1) and ammonia (ammonia-1) are boundary feeds. The
   converter is modelled as an ideal-gas chemical equilibrium (no kinetics); separations are
-  sharp splits; duties are concept estimates. Preliminary gate-to-gate LCI with unmapped
-  background datasets. See DESIGN.md.
+  sharp splits; duties are concept estimates. A DWSIM shortcut-column cross-check
+  (Peng-Robinson, with an NRTL sensitivity; fills no value) finds the ammonia-TMA azeotrope
+  missed (DWSIM holds no parameters for that pair, D-016) and the C-105 design reflux
+  infeasible (D-017); the two DWSIM runs disagree with each other about as much as with the
+  balance, so the duties of the separation train are not settled; open questions in D-018.
+  Preliminary gate-to-gate LCI with unmapped background datasets. See DESIGN.md.
 families: [nitrogen-organics]
 keywords: [methylamine, monomethylamine, dimethylamine, trimethylamine, methanol amination, silica-alumina, extractive distillation]
 facets:
@@ -53,4 +57,6 @@ references:
   - {title: "US 7,435,855 B2 (2008) Process for the continuous synthesis of methylamines (conditions, conversion, coke regeneration)", url: "https://patents.google.com/patent/US7435855"}
   - {title: "US 7,309,403 B2 (2007) Method for avoiding corrosion (ammonia column, TMA extractive distillation with water, MMA/DMA columns)", url: "https://patents.justia.com/patent/7309403"}
   - {title: "US 2,206,584 A (1940) ammonia-trimethylamine constant-boiling mixture and its recycle", url: "https://patents.google.com/patent/US2206584A/en"}
+  - {title: "US 2,091,630 A Process of separating a mixture of trimethylamine and ammonia (constant-boiling mixture composition, D-016)", url: "https://patents.google.com/patent/US2091630A/en"}
+  - {title: "US 2,999,053 A (1961) Recovery of trimethylamine by extractive distillation with water (D-016, D-017)", url: "https://patents.google.com/patent/US2999053A/en"}
 repository: {url: "https://github.com/ChemE-as-Code/process-library", path: processes/methylamines-1, access: public}

@@ -1,8 +1,8 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:e4d25c6d3d7d83824910933b1691cad187b42d9f53fcf570cc3f4de49118900a
-# cheme-derived-from: process/flowsheet.yaml sha256:89a7cbb111d2c1fb86be6ad8b73836a6cc77b7f12bb7e39c1ff3196a2e583a15
+# cheme-derived-from: process/simulation.yaml sha256:2497164b58b9f733341b6bfb2e727615e2b82e7284fc8983d6d0bc6e3be06585
+# cheme-derived-from: process/flowsheet.yaml sha256:9bb1f8695adb66b47617755d0eefbaea50ea38abada3737e88e7976549125bb2
 # cheme-derived-from: process/materials.yaml sha256:77ea0d40431b4d81b0e3bb0a784ce60d3e291a34c98a1a9c03770f9e1ee1e013
 #
 # The header of process/simulation.yaml:
@@ -113,15 +113,23 @@ specs:
     outlet_pressure: {value: 150, unit: "kPa{a}", source: 'D-010: P-201 discharge'}
     efficiency: {value: 0.65, unit: "1", source: 'D-010: pump efficiency'}
   C301:
-    unit: shortcut_column
-    reflux_ratio: {value: 29.86, unit: "1"}
+    unit: distillation_column  # D-018: rigorous (ADR 0118); the shortcut run seeded it
+    stages: 24  # D-018: rigorous-spec, the seed (rigorous-spec) or as tuned there, ASSUMED
+    feed_stage: 18  # D-018: Kirkbride (rigorous-spec) or as tuned there, ASSUMED
     condenser: total
+    reflux_ratio: {value: 29.86, unit: "1"}  # D-018: ASSUMED, see there
+    reboiler_spec:
+      flow: {value: 579.986, unit: kmol/h, source: 'D-018: the bottoms of the shortcut run (cheme process rigorous-spec)'}
     condenser_pressure: {value: 50, unit: "kPa{a}", source: D-008}
     reboiler_pressure: {value: 65, unit: "kPa{a}", source: D-008}
   C304:
-    unit: shortcut_column
-    reflux_ratio: {value: 2.91, unit: "1"}
+    unit: distillation_column  # D-018: rigorous (ADR 0118); the shortcut run seeded it
+    stages: 25  # D-018: rigorous-spec, the seed (rigorous-spec) or as tuned there, ASSUMED
+    feed_stage: 18  # D-018: Kirkbride (rigorous-spec) or as tuned there, ASSUMED
     condenser: total
+    reflux_ratio: {value: 4.5, unit: "1"}  # D-018: ASSUMED, see there
+    reboiler_spec:
+      flow: {value: 10.45, unit: kmol/h, source: 'D-018: the bottoms of the shortcut run (cheme process rigorous-spec)'}
     condenser_pressure: {value: 45, unit: "kPa{a}", source: D-008}
     reboiler_pressure: {value: 60, unit: "kPa{a}", source: D-008}
   C302:

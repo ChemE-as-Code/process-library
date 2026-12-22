@@ -140,7 +140,8 @@ inside the BREF's 1.1 to 1.7 bar for the EB column, also condensing above 420 K;
 vacuum so that its bottoms stay below 300 C (5.2.2.1.4: about 494 K here). All three reboilers
 take HP steam (526 K saturation).
 Assumptions: ASSUMED values; stage counts are DWSIM's shortcut estimates where usable (D-014);
-the reflux and distillate pumps are implicit (not PFD steps, their power is a cut-off, D-013).
+the reflux and distillate pumps are implicit (not PFD steps, their power was a cut-off, D-013;
+counted as electricity consumables since D-020).
 The BREF's benzene drag (lights) column is not needed with pure feeds.
 
 ### D-009 By-product and heat dispositions (2026-11-03)
@@ -197,7 +198,7 @@ or exergy allocation is not used. Omissions declared: fugitive leaks (the BREF's
 10 g benzene and 50 g VOC per t are quoted, not counted), storage, no process effluent (drying
 column outside the boundary; the BREF's 0.117 to 0.144 m3/t is quoted), no combustion, catalyst
 regeneration; cut-offs: implicit column pumps (about 0.8 kWh/t) and the vacuum system (about
-0.4 kWh/t), and the zeolite (7.5 g/t, the BREF midpoint, with no background yet).
+0.4 kWh/t) (both counted as electricity consumables since D-020), and the zeolite (7.5 g/t, the BREF midpoint, with no background yet).
 Results: see the LCI summary below. `cheme assess lca --balance`: mass, C and H closed; the
 energy closure reads 123.6 % because the reaction heat (and the feeds' and products' heating
 values) are not in its basis: the exported steam exceeds the steam bought by the alkylation heat.
@@ -275,10 +276,10 @@ the flowsheet-derived LCI; each is a KPI in `benchmarks/styrenics.yaml`, with an
 | benzene | 0.7374 t/t (0.7374) | 0.735 to 0.746 (5.3.4.1) | inside | near stoichiometry (0.7358) plus the flux oil's benzene; not independent |
 | ethylene | 0.2669 t/t (0.2669) | 0.254 to 0.265 (5.3.4.1) | 0.7 % above | the flux oil is modelled as pentaethylbenzene (5 ethylenes per benzene); the Tier 1 model's diphenylethane gave 0.2649 |
 | flux oil (tar) | 4.30 kg/t | 3 to 5.6 (5.3.6.1.2) | midpoint by design | an input (D-005) |
-| electricity | 6.4 kWh/t (6.0) | 25 to 32 (5.3.5) | far below | only the three feed pumps are steps; reflux and vacuum pumps are cut-offs (about 1.2 kWh/t), cooling-water and drying-column duties and feed compression are outside the model (ethylene arrives at pressure, D-003) |
+| electricity | 6.4 kWh/t (6.0); 7.8 with the consumables of D-020 | 25 to 32 (5.3.5) | far below, a lower bound | only the three feed pumps are steps; the reflux, distillate and flux oil pumps (1.0 kWh/t) and the C-203 vacuum pump (0.4 kWh/t) are consumables since D-020 (cut-offs before); cooling-water and drying-column duties and feed compression are outside the model (ethylene arrives at pressure, D-003) |
 | steam used | 521 kWh/t (492 at the script's own C-202 reflux, 519 at DWSIM's) | 100 to 2600 (5.3.5) | inside, low third | three columns at 1.3 x minimum reflux, the hot alkylator effluent preheats the C-201 feed |
 | heat recovered (steam raised) | 742 kWh/t (717; 744 at DWSIM's C-202 reflux) | 700 to 2600 (5.3.5) | inside, low end | reaction heat 174 kWh/t, C-201 condenser 388 kWh/t, C-202 condenser 180 kWh/t, all at 200 kPa(a) |
-| electricity + steam | 527 kWh/t | total 760 to 2600 (5.3.5) | below | follows from the two rows above; how the BREF nets recovery in its total is not stated |
+| electricity + steam | 527 kWh/t; 528 with the consumables of D-020 | total 760 to 2600 (5.3.5) | below | follows from the two rows above; how the BREF nets recovery in its total is not stated |
 | zeolite spent | 7.5 g/t (cut-off) | 3 to 12 (5.3.4.2) | midpoint by choice | not a design result |
 | wastewater | none in the model | 0.117 to 0.144 m3/t (5.3.3.1) | excluded | drying column outside the boundary (D-013) |
 
@@ -308,6 +309,56 @@ Decision: C-203's difference (D-017's second item) is **property data**: the hea
 - Settle: a measured heat of vaporisation (or vapour pressures over a range, through Clapeyron) of 1,4-diethylbenzene; then, if the programs still differ, the rigorous C-203 of I-06.
 - The share rule (ADR 0113) lists no further value on this plant.
 
+### D-019 C-203 settled by measured vapour pressures; the cause of the mixer difference found (2026-12-18)
+Decision: C-203's difference (D-018) is settled in DWSIM's favour by measured data, and C-203 goes back to DWSIM's values: reboiler 352 kW, condenser 604 kW (the margin of D-017 and D-018 is withdrawn). The mixer difference (D-017's first item, I-07) has a found cause in DWSIM's C-201 distillate; it stays open until the DWSIM run is repeated with the fix, so ethylbenzene-1 is still not called final.
+- C-203, **property data, settled**. Forziati, Norris and Rossini (J. Res. Natl. Bur. Stand. 43 (1949) 555, doi:10.6028/jres.043.050) measured the vapour pressure of 1,4-diethylbenzene from 370 to 458 K: log10(P/bar) = 4.12544 - 1589.273/(T/K - 71.131), as the NIST Chemistry WebBook lists it (read in this run). At C-203's condenser, 400 K, it gives 19.6 kPa(a) (the column runs at 20 kPa(a)) and, through Clapeyron with the vapour's second virial coefficient (Tsonopoulos, -2756 cm3/mol) and the liquid volume, a heat of vaporisation of **44.2 kJ/mol** (45.0 kJ/mol as an ideal gas). DWSIM's condenser implies 44.2 kJ/mol, Aspen's 46.7 kJ/mol (+5.6 %). Check: the same calculation at 384 K gives 45.3 kJ/mol, against the 45.8 kJ/mol the WebBook lists there (Stephenson and Malanowski 1987, from the same data).
+- The mixers M-101 and M-103, **model choice, cause found**. Both inlets of M-101 are nearly pure benzene, so no heat of mixing can make 16 K. An energy balance with Peng-Robinson (thermo, ChemSep kij) of DWSIM's mixer outlets gives the cause: DWSIM's distillate of C-201 (S19, split into S2 and S11) carries vapour. M-101's outlet at 403.3 K needs 12.2 % of S2 as vapour (1.33 MW), M-103's at 419.0 K needs 12.3 % of S11 (0.11 MW): one vapour fraction closes both, since S2 and S11 are the same stream. S19 leaves at 411.13 K and 450 kPa(a), the bubble point of 99.9 % benzene, from a total condenser (`TotalCond` is set). The vapour condenses in the mixers, which is why M-103 ends above both of its inlets. The fix belongs to core's DWSIM worker (a shortcut column's total-condenser distillate as a saturated liquid, core#573); then the plant's DWSIM run is repeated (process-library#1924). Until then E-102 stays sized on 841 kW and E-101 on 7463 kW (D-017).
+### D-020 Implicit machines into the inventory; electricity a lower bound, exported steam an upper bound (2026-12-17)
+Decision (issue #1904, from the Port of Rotterdam comparison #1887): the machines that are not
+PFD steps move from `cutoff:` into the inventory as `consumables:` in kWh, linked like
+`feed:electricity` (lca/mappings.yaml `use: electricity`), and lca.yaml states the plant's
+electricity as a lower bound and the exported steam as an upper bound of any credit.
+- **Implicit pumps, calculated** (replaces the ASSUMED 40 kW of D-013): reflux of C-201 (0.66 x
+  S19, 79.7 t/h), C-202 (0.97 x S21, 48.5 t/h) and C-203 (0.3 x S24, 1.5 t/h); the distillates
+  S19 (120.7 t/h, to M-101) and S21 (50.0 t/h, the product to storage); the flux oil S25 out of
+  the vacuum (0.2 t/h). C-203's distillate is P-103's (a PFD step) and the bottoms of C-201 and
+  C-202 flow on their own pressure. 300.7 t/h at thermo 0.6.1's liquid densities at each
+  stream's temperature (734 to 759 kg/m3), over 300 kPa (ASSUMED: static head to the column top plus control
+  valve, the middle of the 200 to 400 kPa order of magnitude the former cut-off assumed), efficiency 0.65 (D-010): 51.7 kW,
+  413 300 kWh/a, 1.03 kWh/t.
+- **C-203 vacuum pump, ASSUMED**: 20 kW as before (0.40 kWh/t). Its load is the air leaking into
+  a 20 kPa(a) column, which needs the column's volume (not sized); the feeds carry no
+  non-condensables (D-003).
+- **Electricity a lower bound.** The dataset now counts 6.37 + 1.03 + 0.40 = 7.8 kWh/t, against
+  the LVOC BREF's 25 to 32 kWh/t (5.3.5): 17 to 24 kWh/t are not in it. Not modelled: the
+  benzene drying column and guard beds (outside the boundary, D-003), ethylene compression where
+  the pipeline delivers below 4000 kPa(a), instrument air, lighting, buildings and tracing. The
+  cooling water's pumps and fans are not missing but sit in the `product:cw` service: 73 kWh/t
+  rejected at the Atlas cooling-water proxy's 0.01 kWh per kWh is about 0.7 kWh/t. No open
+  source splits the BREF's figure by consumer, so the gap is stated (feed:electricity `notes`)
+  rather than filled with a number by difference.
+- **Exported steam an upper bound of a credit.** The design raises 742 kWh/t of 200 kPa(a) steam
+  from R-101 (174), C-201's condenser (388) and C-202's condenser (180), 91 % of the 815 kWh/t it
+  rejects; only 73 kWh/t go to cooling water. Raising it is feasible (C-201 condenses at about
+  411 K and C-202 above 420 K against 393 K steam, D-008), but a credit needs a site user for
+  all of it all year. Without one, the two condensers (568 kWh/t) reject to cooling water and
+  only the reaction heat remains exportable. The dataset's shares 1/0/0 give the steam no burden
+  and no credit, so its result does not change; the `substitution.steam_export.notes` say so
+  for a substitution variant.
+Results per t EB: electricity 6.37 kWh (feed) + 1.03 + 0.40 kWh (consumables) = 7.8 kWh (was
+6.4 in the inventory with 1.2 cut off); every other exchange unchanged. Benchmarks
+`eb-electricity` and `eb-total-energy` add the two consumables (7.8 and 528 kWh/t).
+
+### D-021 C-202 rigorous in DWSIM; C-201 and C-203 rigorous in Aspen RADFRAC (2026-12-19)
+
+ADR 0118 and 0119: the design models every column stage by stage. `cheme process rigorous-spec` seeded the three columns from the shortcut run (D-008, D-011); each was tried alone in DWSIM, the others kept as shortcut columns. The ends are the reflux ratio and the shortcut run's bottoms flow; the key fractions are results checked against D-008's.
+
+**C-202 (EB column) is rigorous in DWSIM.** Seed: 45 stages (1.1 x Gilliland's 39.15, plus the condenser), feed stage 36, reflux 0.97, bottoms 38.8301 kmol/h. The seed stops at a DEB mass-balance error of 0.11 % (tolerance 0.1 %), and so does every reflux from 0.97 to 7.8 at 45 stages (0.12 to 0.15 %). More stages converge: 68 stages, feed stage 54, reflux 0.97 gives EB in the bottoms 0.0052 (limit 0.005); 90 stages 0.0051; the bottoms flow is the lever, as the bottoms hold DEB, PETB and the EB slip: 38.82 kmol/h 0.00504, 38.80 **0.00466**, 38.78 0.00430, while 38.70 and 38.60 fail DEB's balance. Final: **68 stages (1.5 x the seed), feed stage 54, reflux ratio 0.97 (the shortcut's, 1.31 x its minimum 0.74), bottoms 38.80 kmol/h** (seed 38.8301); pressures 150/170 kPa(a) unchanged. Purities: EB in the bottoms 0.00466 (limit 0.005), DEB in the distillate 9e-13 (limit 2e-05). DWSIM condenser 8 966 kW, reboiler 7 095 kW (shortcut 8 980 / 7 234 kW, -0.2 % / -1.9 %).
+
+**C-201 (benzene column) and C-203 (DEB column) do not converge in DWSIM (ADR 0119's exception) and stay shortcut columns in the DWSIM model.** C-201: the rigorous-spec seed is 461 stages (the shortcut's minimum reflux is negative, -153.8, for the benzene/EB keys: the Gilliland count is not usable), so 40 to 60 stages were tried at reflux 0.66 to 3.96 and bottoms 508.5 to 512 kmol/h (18 attempts): maximum iterations, or an ethylbenzene (or, once, ethylene) mass-balance error of 0.1 to 0.3 %; the relative error changes sign between 510.5 (+0.0013) and 512 (-0.0016) kmol/h, and from 511.0 to 511.4 the run does not finish (150 s; once 918 s). C-203: seed 16 stages, feed 12, reflux 0.3, bottoms 0.992872 kmol/h (2.6 % of the feed): maximum iterations in every one of 22 set-ups (12 to 48 stages, feed stages 6 to 36, reflux 0.3 to 1.2, bottoms 0.8 to 1.2 kmol/h; one hung worker, killed).
+
+**Aspen RADFRAC designs** (same keys, flowsheet's pressures; the whole loop runs in the cross-check). C-201: **50 stages, feed stage 25, reflux 0.7, distillate 1 547.44 kmol/h** (the benzene recycle of the DWSIM solution). The recycle is a neutral loop (the fresh benzene is balanced by consumption and the benzene lost to the bottoms, so only a fixed flow pins it; with the bottoms flow fixed instead, the recycle drifted to half). Benzene in the bottoms 4.9e-04 (limit 5e-04), EB in the distillate 2.4e-05 (limit 1e-03). In a standalone check at the DWSIM feed: 40 stages need reflux 1.32, 45 to 60 stages 0.7 to 0.66, 40 stages at 0.66 miss both keys. Condenser 19 994 kW, reboiler 18 162 kW (shortcut 19 446 / 17 734, +2.8 % / +2.4 %). C-202: the DWSIM design, bottoms flow varied by a RADFRAC spec to hold EB at 0.005 (a fixed bottoms flow of 38.8 does not converge the loop): EB 0.0050, DEB in the distillate 8e-13; condenser 8 977 kW, reboiler 7 125 kW (DWSIM rigorous 8 966 / 7 095, +0.1 % / +0.4 %). C-203: the seed, 16 stages, feed 12, reflux 0.3, bottoms by spec to hold DEB at 0.02: PETB in the distillate 1.7e-10 (limit 1e-04); condenser 607 kW (shortcut 603, +0.6 %), reboiler 353 kW (shortcut 423 in the DWSIM run with the rigorous C-202 feed, -16.6 %). The remaining differences of the cross-check are those of D-017 to D-019 (E-102 +14.9 %, temperatures of the C-202 bottoms +20 K: property data); the column differences above are **model choice** (the DWSIM shortcut against the stage-by-stage column). Sizing takes the more demanding value: C-201 19 994 / 18 162 kW (Aspen), C-202 8 977 / 7 125 kW (Aspen), C-203 607 kW condenser (Aspen) and 423 kW reboiler (DWSIM). The rigorous design of C-201 and C-203 needs an Aspen Plus licence to rerun; the DWSIM model alone reproduces their shortcut.
+
 ## LCI summary (lca/inventory.csv, per kg ethylbenzene)
 
 | exchange | amount | unit | provenance (flowsheet) | background to link later |
@@ -320,9 +371,11 @@ Decision: C-203's difference (D-017's second item) is **property data**: the hea
 | product:flux_oil | 0.004300 | kg | S25 (DWSIM) | co-product, share 0 |
 | product:steam_export | 0.742063 | kWh | Q4, Q7, Q9 (DWSIM) | co-product, share 0 (substitution: LP steam) |
 | product:cw | 0.073243 | kWh | Q11, Q12 (DWSIM) | cooling water circulation |
+| consumable:column-pumps-power | 0.001033 | kWh | reflux, distillate and flux oil pumps, calculated (D-020) | electricity, medium voltage |
+| consumable:c203-vacuum-power | 0.000400 | kWh | C-203 vacuum pump, ASSUMED (D-020) | electricity, medium voltage |
 
 Checks: `cheme assess lca --balance` mass 50215 kg/h in and out, C 45442.4 and H 4772.6 kg/h
-closed. `--coverage`: partial screening carbon footprint, 5 gaps, no total; DQR 2.33.
+closed. `--coverage`: partial screening carbon footprint, 7 gaps, no total; DQR 2.33.
 
 ## Reaction and model evidence
 
@@ -364,7 +417,8 @@ No DWSIM or FOSSEE flowsheet file and no licensed database value is used.
 - I-05 Steam levels: the reaction heat could raise MP steam; where the exported steam is used.
 - I-06 Stage counts and a rigorous model of C-201 and C-203 (DWSIM's shortcut is unusable for
   C-201's stage count; rigorous runs failed, D-014).
-- I-07 The DWSIM mixer temperatures M101 and M103 (16 and 13 K above the script, M103 above both
-  inlets): find whether DWSIM's PR liquid enthalpy or the mixer is at fault (D-014).
+- I-07 The DWSIM mixer temperatures M101 and M103 (16 and 13 K above the script and Aspen): the cause is
+  the vapour in DWSIM's C-201 distillate (D-019); repeat the DWSIM run once core's worker delivers a
+  total condenser's distillate as saturated liquid (core#573, process-library#1924).
 - I-08 Concept economics and plot plan (gate `layout-plot-plan`, class 5 estimate, screening TEA):
   not in this run's scope.

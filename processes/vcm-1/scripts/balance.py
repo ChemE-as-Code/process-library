@@ -278,7 +278,8 @@ def main() -> None:
     # ---------------------------------------------------------------- R-201's steam, R-101's heat and C-302
     # R-201's steam serves E-201, C-301, C-402, C-202 and C-401; propagate writes the rest (Q2) to
     # C-302's reboiler. R-101's heat covers the rest of that reboiler (Q1); propagate writes what
-    # R-101 has beyond it to its own condenser on cooling water (Q20). No steam is imported.
+    # R-101 has beyond it to its own condenser on cooling water (Q20). The only steam import, Q21 to
+    # C-402 (D-016), is a flowsheet stream on top of this balance, not computed here.
     q2 = duty("Q2")
     out["Q1"] = reb302 - q2
     r101 = duty("Q1") + duty("Q20")  # R-101's conversion duty, as propagate split it

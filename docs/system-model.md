@@ -71,12 +71,13 @@ them:
 Exported steam, heat and fuels are co-products: in the cut-off build they are allocated by
 energy or exergy (documented per process), never credited. Credits for them belong to the
 substitution variant. **Exported steam is allocated by exergy** from ADR 0056 on (ethylene-1,
-mto-olefins-1, acrylonitrile-1, formaldehyde-1); the earlier curated rules that allocate a small
+ethylene-naphtha-1, mto-olefins-1, acrylonitrile-1, formaldehyde-1); the earlier curated rules that allocate a small
 steam export by energy (fcc-1 1.6 %, propylene-pdh-1 2.1 %) stand until those processes are
 revised
 ([ADR 0056](adr/0056-exported-steam-by-exergy-and-outputs-that-are-not-products.md),
 `rule: physical-exergy`): the steam's exergy per kWh is the Carnot factor of its carrier
-(core computes it), each material product's is its standard chemical exergy from its stream
+(core computes it; for steam with a pressure at the mean temperature dh/ds of raising it from
+feed water, the utility's `return_temperature` or else 105 C, ASSUMED, core ADR 0105), each material product's is its standard chemical exergy from its stream
 composition (`allocation.properties` in the study, with its source). Energy content would weigh a
 kWh of steam like a kWh of chemical energy. The steam carries no `inventory_key`, so it never
 becomes an Atlas supplier of `steam`. No credit for it is curated yet, so the substitution

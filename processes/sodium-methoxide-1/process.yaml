@@ -1,0 +1,101 @@
+# Process Atlas manifest of sodium-methoxide-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: sodium-methoxide-1
+title: Sodium methoxide from caustic soda and methanol (30 wt% solution, 50 kt/a, concept)
+summary: >-
+  Caustic soda (50 wt%) and methanol in a reaction column that strips the water overhead with
+  methanol vapour, a rectifier recycling the dry methanol; 30 wt% sodium methoxide in methanol,
+  50 kt/a of solution. Concept, open patents; methanol/water part in DWSIM, reaction column a
+  balance-script split; preliminary LCI.
+description: |
+  Aqueous caustic soda (50 wt%, 75 C) is fed near the top of a reaction column and methanol vapour
+  rises from the bottom (US 6,759,560 B2, BASF; the one-column variant is US 2,877,274 A). The
+  caustic soda reacts to sodium methoxide and water, the water leaves overhead with the methanol
+  (3.93 wt% water in the overhead of the patent's example), and the bottoms are a 30 wt% solution
+  of sodium methoxide in methanol with about 410 ppm caustic soda and 60 ppm water. The column
+  runs without reflux. The overhead goes as vapour to a methanol/water rectifier (reflux 1.3);
+  its distillate (about 30 ppm water) returns, with the fresh methanol, to the vaporiser at the
+  column bottom, and its bottoms (1 wt% methanol) are the reaction water to treatment.
+
+  The plant's material balance closes on the stoichiometry: per kg of product 0.445 kg of 50 wt%
+  caustic soda, 0.881 kg of methanol and 0.326 kg of waste water. The reaction column holds a
+  salt in water and methanol, which no simulator route of this toolchain covers, so it is a
+  specified split (scripts/balance.py, checked in CI). The methanol vaporiser, the rectifier
+  and the subcooler are simulated in DWSIM 9.0.5 (NRTL, a rigorous 30-stage column), with the
+  vaporiser and the reboiler on LP steam: about 5.7 kWh of steam per kg of product, with no heat
+  integration (the patent's higher-pressure operation, not modelled, would save heat). The
+  reflux ratio 1.3 is 1.8 times the minimum of the model. The metallic-sodium route is not
+  covered. The reaction heat and the heats of mixing are not in the model. The steam figure is
+  that of the balance script on tabulated methanol data (5.68 kWh/kg); DWSIM's duties, 8 % higher,
+  are kept as the sizing basis.
+
+  Hazards: about 55 t/h of methanol circulates, boiling (338 K) at atmospheric pressure in two
+  columns, a flammable and toxic inventory whose flame is hard to see; sodium methoxide reacts
+  violently with water and, dry, self-heats; the product and the 50 wt% caustic soda are
+  corrosive. Dry inert gas on every vessel (DESIGN.md D-011); no HAZOP at the concept stage.
+families: [inorganic-chemicals]
+keywords: [sodium methoxide, sodium methylate, NaOMe, caustic soda, sodium hydroxide, methanol, reactive distillation, alkoxide, biodiesel catalyst, methanol/water, NRTL]
+facets:
+  feedstock_basis: [mineral, fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, evaporation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest; see validation.notes.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD: the methanol/water part (vaporiser, rectifier C-201 with 30 rigorous stages,
+    subcooler, pump) solved by DWSIM 9.0.5 (cheme process simulate, NRTL), energy closure within
+    tolerance; the reaction column R-101 and the product cooler hold sodium methoxide and caustic
+    soda with water or methanol and are outside the DWSIM route, so R-101 is a specified split on
+    one laboratory example of US 6,759,560 B2 (product 30 wt% with 410 ppm NaOH and 60 ppm water,
+    overhead 3.93 wt% water), balanced by scripts/balance.py. The plant's mass and its Na, C,
+    H and O close. The capacity, the reflux ratio (the example's 1.3, against a model minimum of
+    0.72), the water in the recycled methanol, the methanol in the waste water, all pressures,
+    the 5 K subcooling and the complete vaporisation of the methanol feed are ASSUMED or taken
+    from that one example. The heat of reaction and of mixing of the caustic soda in methanol
+    are left out (no open value read). DWSIM and the balance script differ by 6 to 9 % on the
+    duties of C-201 and E-101, from the heat of vaporization of methanol (property data,
+    DESIGN.md D-009). Preliminary gate-to-gate LCI, with the caustic soda linked to chlor-alkali-1
+    and the methanol to methanol-1 in the Atlas. The inventory's steam (5.68 kWh/kg) is that
+    of the balance script on tabulated methanol data (lci case of the flowsheet); DWSIM's duties
+    run about 5.5 % high on the heat of vaporization of methanol (6.15 kWh/kg, kept for sizing). The energy closure of the simulation (3e-5 kW) is an
+    identity of DWSIM's own enthalpies over the simulated subset and leaves out the reaction and
+    mixing heats of R-101 (about 0.4 MW); it is no validation. Built from open sources only; not reviewed.
+chemistry:
+  inputs:
+    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:CAUS", note: "Caustic soda 50 wt% in water, 0.445 kg/kg, counted by mass of the solution as chlor-alkali-1's product:NAOH is (chlor-alkali-1)"}
+    - {chemical: methanol, role: feedstock, inventory_key: "feed:MEOHF", note: "Methanol grade AA, 0.881 kg/kg: the methanol of the product, the methanol consumed and the 1 wt% of the waste water; the recycle of 7.9 kg/kg is internal (methanol-1)"}
+  outputs:
+    - {chemical: sodium-methoxide, role: main-product, inventory_key: "product:NAOMEP", note: "Sodium methoxide, 30 wt% in methanol (410 ppm NaOH, 60 ppm water), 313 K, 120 kPa(a), counted by mass of the solution"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Reaction water of C-201, 0.326 kg/kg with 1 wt% methanol, to biological treatment"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.00022 kWh/kg: the methanol feed pump (electric drive ASSUMED)"}
+    # Steam without inventory_key: the inventory counts it as heat delivered (kWh), the registry
+    # slug by mass (kg); lca/mappings.yaml links feed:LPS to steam-heat.
+    - {chemical: steam, role: utility, note: "LP steam 450 kPa(a), 5.7 kWh/kg, the vaporiser E-101 and the reboiler of C-201 (feed:LPS); heat delivered"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "6.0 kWh/kg removed, 25/35 C (ASSUMED): the condenser of C-201, the distillate subcooler and the product cooler"}
+basis:
+  capacity: "50 kt/a of 30 wt% solution (6.25 t/h), ASSUMED: no open plant capacity read"
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+  - {title: "ChemE-as-Code/process-library#1737: [candidate] Sodium methoxide: source the production route and process boundary", url: "https://github.com/ChemE-as-Code/process-library/issues/1737"}
+  - {title: "BASF AG (2004) US 6,759,560 B2, Method for producing alkali methylates (reaction column without reflux, 30 % methoxide from the bottom, methanol/water rectifier with recycle; Example 1: 50 % caustic soda at 75 C, 20 ppm water in the methanol, overhead 3.93 wt% water, product 30 wt% with 410 ppm NaOH and 60 ppm water, reflux 1.3, 29 theoretical plates, 1 wt% methanol in the water)", url: "https://patents.google.com/patent/US6759560B2/en"}
+  - {title: "E. I. du Pont de Nemours (1959) US 2,877,274 A, Production of sodium methoxide (aqueous caustic and gaseous methanol in one distillation column at atmospheric pressure, at least 10 theoretical plates, 20 to 30 wt% product, distillate 5 to 10 wt% water)", url: "https://patents.google.com/patent/US2877274A/en"}
+  - {title: "PubChem CIDs 10942334 (sodium methoxide), 14798 (sodium hydroxide), 887 (methanol), 962 (water) (identities)", url: "https://pubchem.ncbi.nlm.nih.gov/"}
+  - {title: "Caleb Bell and contributors: chemicals 1.5.2 and thermo 0.6.1, Python packages (MIT licence): ChemSep NRTL parameters for methanol/water, vapour pressures, heats of vaporization and liquid heat capacities of methanol and water (scripts/balance.py)", url: "https://github.com/CalebBell/thermo"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/sodium-methoxide-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

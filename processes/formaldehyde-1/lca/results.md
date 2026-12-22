@@ -52,7 +52,7 @@ Sensitivity, Climate change (kg CO2-eq) (Spearman rank correlation with the tota
 | flow | phase | per functional unit | provenance | background |
 |---|---|---|---|---|
 | feed:AIR (input) | operation | 1.62248 kg | assumed | free |
-| feed:MEOH (input) | operation | 0.532057 kg | assumed | missing: methanol at the plant gate; link the LCI dataset of processes/methanol-1 (Grade AA from natural-gas syngas) once it exists, otherwise a market activity for methanol of the site's region (e.g. 'market for methanol', RER/GLO). Not linked: methanol-1 has no dataset yet. |
+| feed:MEOH (input) | operation | 0.532057 kg | assumed | missing: methanol at the plant gate, Grade AA from natural-gas syngas: the library's Atlas build links it to the LCI dataset of processes/methanol-1 (product:MEOH, lca/mappings.yaml); this project's own assessment has no Brightway background, so here it stays a gap (else a market activity for methanol of the site's region, e.g. 'market for methanol', RER/GLO). |
 | feed:PW (input) | operation | 0.172073 kg | assumed | missing: demineralised (deionised) water production from the site water supply, e.g. 'market for water, deionised' (RER/Europe without Switzerland) |
 | feed:POWER (input) | operation | 0.0783577 kWh | assumed | missing: grid electricity at medium voltage of the site's country (site not chosen), e.g. 'market for electricity, medium voltage' of that country |
 | product:FORMALIN (output) | operation | 1 kg | assumed | coproduct |
@@ -85,7 +85,7 @@ These exchanges have no burden in the category: the totals exclude them (they ar
 
 | category | flow | quantity | why |
 |---|---|---|---|
-| climate-change | feed:MEOH | 0.532057 kg | declared missing: no background available (methanol at the plant gate; link the LCI dataset of processes/methanol-1 (Grade AA from natural-gas syngas) once it exists, otherwise a market activity for methanol of the site's region (e.g. 'market for methanol', RER/GLO). Not linked: methanol-1 has no dataset yet.) |
+| climate-change | feed:MEOH | 0.532057 kg | declared missing: no background available (methanol at the plant gate, Grade AA from natural-gas syngas: the library's Atlas build links it to the LCI dataset of processes/methanol-1 (product:MEOH, lca/mappings.yaml); this project's own assessment has no Brightway background, so here it stays a gap (else a market activity for methanol of the site's region, e.g. 'market for methanol', RER/GLO).) |
 | climate-change | feed:PW | 0.172073 kg | declared missing: no background available (demineralised (deionised) water production from the site water supply, e.g. 'market for water, deionised' (RER/Europe without Switzerland)) |
 | climate-change | feed:POWER | 0.0783577 kWh | declared missing: no background available (grid electricity at medium voltage of the site's country (site not chosen), e.g. 'market for electricity, medium voltage' of that country) |
 | climate-change | product:CW | 0.607387 kWh | declared missing: no background available (heat rejected to the site cooling-water system (circulation pumping, cooling-tower fans, make-up water and blowdown), e.g. a cooling-tower utility dataset per MJ rejected) |

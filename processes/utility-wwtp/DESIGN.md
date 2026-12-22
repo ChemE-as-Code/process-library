@@ -155,7 +155,12 @@ water. The
 ferric chloride links through `link.factor: ferric-chloride` to the background entry of
 lci/mappings.yaml (market for iron(III) chloride, without water, in 40% solution state, GLO: the
 name of ecoinvent 3.10 and later, which the library's default background 3.11 uses; 3.9 wrote
-the product "iron (III) chloride"; no library process makes it). The CO2 the iron releases from
+the product "iron (III) chloride"). Since 2026-12-17 the library makes it: ferric-chloride-1's
+40 wt% solution (the grade `ferric-chloride/solution-40`, #1762). This exchange counts FeCl3
+without water, so lca/mappings.yaml marks it `atlas: false`: no automatic Atlas link, which would
+be kg for kg and 2.5-fold low. The default build keeps the background market; the open build
+links ferric-chloride-1 at its FeCl3 content (1/0.4 kg per kg) through the shared entry's open
+target (ADR 0043, 0052). The CO2 the iron releases from
 the influent's bicarbonate is counted (D-012). Not counted, and stated in the dataset's
 `system_boundary.excluded`: the solution's water (0.14 kg/m3), dosing pumps and storage, and the
 extra sludge's dewatering (D-009).

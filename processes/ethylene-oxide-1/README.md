@@ -33,12 +33,16 @@ shell. Needs cheme-as-code 1.13.0. DESIGN.md lists the core features used and th
 Headline numbers and their caveats:
 - Capacity 160 kt/a of ethylene oxide (20 t/h), ASSUMED.
 - Per kg of ethylene oxide: 0.770 kg ethylene, 0.761 kg oxygen (inside the BREF's 0.70-0.85 and
-  0.60-1.10 kg/kg), 0.015 kg methane; 0.136 kWh of imported MP steam, 0.212 kWh of electricity,
-  2.74 kWh to cooling water; 0.352 kg of CO2 vented (inside the BREF's 0.22-0.86 kg/kg); 35 g of
+  0.60-1.10 kg/kg), 0.015 kg methane; 0.395 kWh (1.42 GJ/t) of imported MP steam, 0.212 kWh of electricity,
+  3.00 kWh to cooling water; 0.352 kg of CO2 vented (inside the BREF's 0.22-0.86 kg/kg); 35 g of
   purge to fuel gas, 20 g of crude glycols to incineration, 0.14 kg of condensate to treatment.
 - The reactor's steam (4.8 GJ/t) covers the CO2 regenerator, the EO column, the bleed concentrator
-  and most of the stripper; the plant is near steam-neutral, and the sign of the small import
-  depends on the ASSUMED exchanger approach and the selectivity (D-008).
+  and 12.7 MW of the EO stripper's 20.6 MW reboiler; the rest, 7.9 MW, is imported. The stripper
+  has a rectifying section and a reflux at 1.2 times the minimum that an activity coefficient of
+  ethylene oxide in water of 6.5 gives (ASSUMED central value; the open measured 5.9 gives 0.41
+  instead of 0.40 kWh/kg imported; D-015, which replaced a reboiler below its minimum
+  and an import of 0.136 kWh/kg). The steam balance depends on the selectivity: steam-neutral at
+  about 80 %, a surplus below it, 0.73 kWh/kg imported at 90 % (D-016, the BREF's 75-90 % range).
 - The separators' splits, the purge, the hydrolysis share, the reflux ratio and the regeneration
   heat are ASSUMED (D-005 to D-008); no property package of core covers the loop gas or the
   ethylene oxide-water-glycol liquids, so every duty but R-101's and the lean/rich exchanger's
@@ -60,6 +64,7 @@ Headline numbers and their caveats:
 | `checks/checks.yaml` | engineering-step gates |
 | `DESIGN.md`, `PROGRESS.md`, `STAGES.md` | decisions, change log, stage definitions |
 | `scripts/balance.py` | the duties and powers core does not calculate, and the mixers', compressor's and absorber's outlet temperatures (D-008) |
+| `scripts/selectivity_sensitivity.py` | the D-016 selectivity sensitivity (re-solves the plant on a temporary copy for 75-90 % selectivity) |
 | `.claude/skills/` | how an agent works here (not in git: run `cheme skills update` once after cloning) |
 
 ## How this repository works
@@ -84,6 +89,7 @@ cheme process build             # BFD and PFD from process/*.yaml
 cheme process streams           # stream table with provenance, block balances
 cheme process propagate --fill  # the feeds, the loops, R-101's and the lean/rich exchanger's duties
 cheme run scripts/balance.py    # the other duties and powers (then propagate again: Q1 follows Q2 to Q4)
+cheme run scripts/selectivity_sensitivity.py  # D-016 selectivity sensitivity (temporary copy; changes no file)
 cheme process reactors          # R-101's extents and duty
 cheme assess lca --write        # the preliminary LCI
 ```

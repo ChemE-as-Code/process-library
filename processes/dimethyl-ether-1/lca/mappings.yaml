@@ -1,0 +1,14 @@
+# dimethyl-ether-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives a
+# library `dataset`, the exchange's `chemical` slug or `atlas: false`.
+#
+# The methanol links its Atlas producer explicitly (DESIGN.md D-003, D-011): methanol-1, whose
+# product grade the feed takes. The MP and LP steam link as heat from steam; the power, cooling
+# water and wastewater link the shared entries by their registry slugs (process.yaml
+# `chemistry:`). Reported gap: the gamma-alumina catalyst (lca/lca.yaml `consumables:`).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:MEOHF": {dataset: {path: processes/methanol-1/lca/dataset.yaml, product: "product:MEOH"}, source: "the Atlas producer methanol-1, grade AA methanol, the fresh methanol this plant takes (D-003); its transport is not counted"}
+  "feed:MPS": {use: steam-heat, source: "MP steam 1100 kPa(a) to the vaporiser E-101 and the reboiler of C-201, counted as heat delivered (kWh, condensate returned) (D-007)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the reboiler of C-202, counted as heat delivered (kWh, condensate returned) (D-007)"}

@@ -1,0 +1,125 @@
+# The DWSIM model of butadiene-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-014 in DESIGN.md.
+#
+# SCOPE, read this before the file's name suggests more than it is. Six of the flowsheet's 17
+# steps are simulated (35 %): the crude C4 vaporiser E101 with its heat source E106 (one joined
+# exchanger), the rectifier-reboiler exchanger E104, the trim cooler E107, the recycle compressor
+# K101 and the butadiene column C202. Of the 16 energy streams (64.6 MW) 35.0 MW (54 %) have a
+# simulated end; of the 39.3 MW the plant takes from or gives to utilities (steam 18.6 MW, cooling
+# water 19.4 MW, power 1.3 MW) 9.7 MW (25 %), and NONE of the 18.6 MW of steam is simulated.
+# The three extractive columns (C101, C102, C103), the acetylene wash (C104, M103), the propyne
+# column C201 and the exchanger E105 are not: the reasons are below, each a result of this
+# simulation or a refusal of cheme's translation, not an opinion. THE MODEL FILLS NO VALUE: no
+# `--fill` has been or may be run against this file, the flowsheet keeps propagate's and
+# scripts/balance.py's numbers, and the differences are recorded in DESIGN.md D-014 and
+# process/design-basis.yaml (ADR 0113). This is the plant's primary simulation file, not ADR
+# 0110's labelled cross-check (process/simulation.<label>.yaml); `cheme process crosscheck` does
+# not exist in the pinned core and no run record (process/simulation-run.json) is committed.
+#
+# Left out, with the reason (D-014 has the numbers):
+# - C101 main washer, C102 rectifier with after-washer: rigorous columns were tried (stage by stage,
+#   C101 with and without a condenser, 8 to 30 stages; C102 with three feeds). C101: "Solver reached
+#   the maximum number of iterations without converging" (30 stages, reflux 0.25; 8 stages without
+#   condenser) and "A convergence error was found while trying to solve the column. Possible
+#   reasons are: unfeasible specs, initial estimates far from solution and/or very non-ideal
+#   (wide-boiling or azeotropic) mixtures being fed to the column." (a distillate-flow spec; 20
+#   stages without condenser). C102: "Failed to fulfill mass balance for 1,3-butadiene: Relative
+#   Error = 0.9969281313303363 [Tolerance = 0.001]". Peng-Robinson here has no NMP-hydrocarbon
+#   interaction (kij 0), so it carries none of the solvent's selectivity, which is the whole of an
+#   extractive distillation (scripts/hand_checks.py section E puts the activity coefficients of the
+#   C4 hydrocarbons in NMP at 1.5 to 5 where PR has 1). C102 would also be refused if E104 stays
+#   in: its reboiler duty QX1 joins it to E104 (the QX2 refusal below applies the same way).
+# - C103 degasser: refused by the translation, "C103 (distillation_column) has more than one
+#   reboiler energy stream (Q3, Q4)" and "(Q3, P2)": it has LP steam, MP steam and a pump-power
+#   stream. Changing the flowsheet's energy streams is out of this change's scope.
+# - C201 propyne column: refused, "C201 (distillation_column) has more than one reboiler energy
+#   stream (Q8, P3)" (steam and pump power). A partial condenser with only a vapour product is
+#   not accepted either ("outlets must name each connected outlet port once as vapor and
+#   distillate and bottoms"). S26, C202's feed, is therefore a boundary stream (below).
+# - E105: its duty QX2 goes straight to C202's reboiler, and "energy stream QX2 connects two units
+#   (E105, C202) -- give each unit its own energy stream"; C202 is kept, E105 is not.
+# - M103 (mixer of the acetylene side draw and the diluting raffinate) and C104 (the water wash,
+#   run as a VLE flash at 313.15 K and 160 kPa(a)): M103 warned "enthalpy out minus in (16.71 kW)
+#   differs from heat plus work in (0 kW) ... (tolerance 0.102 kW)" and C104's flash gave 32.6 kg/h
+#   of washed gas against propagate's 212.4 kg/h (S14) and a liquid of 275.8 kg/h with 62 mol %
+#   water against 96.0 kg/h with 99 mol % (S15); the cause was not traced, so the pair is left
+#   out rather than shipped. DWSIM's flash is VLE only, so the wash's water-hydrocarbon liquid
+#   split is not predicted either way.
+# - X102 (splitter), M102 (mixer), X101 (splitter) of the raffinate and the solvent loop: they
+#   apply the flowsheet's own split fractions and carry no prediction; a mixer takes the lowest
+#   inlet pressure, so the implicit pumps would show as pressure deviations (S22 to S24 at
+#   400 kPa(a) against 520 and 500). None carries a duty. M201 (TBC dosing): TBC has no
+#   ideal-gas data in process/materials.yaml.
+#
+# What is simulated and what it shows (D-014): the energies on Peng-Robinson against scripts/
+# balance.py's (E101 with E106 -0.55 %, E104 -7.2 %, E107 -16.2 %, K101 -10.8 %, C202's condenser
+# +1.0 %), and C202 stage by stage at the design reflux 1.9 and 45 stages (SRC-3's column 170),
+# where the bottoms hold 39.6 mol % butadiene, not 25.1 %: the design reflux sits below the
+# column's minimum (scripts/hand_checks.py section A). C202's reboiler duty is not comparable: its
+# feed S26 is labelled at 332.61 K and 720 kPa(a), the Raoult bubble point, which on Peng-Robinson
+# is a 58 mol % vapour (bubble point 332.58 K, dew point 332.65 K), so DWSIM's reboiler (2.37 MW)
+# is lower than the 3.55 MW both scripts/balance.py and a saturated-liquid Peng-Robinson balance
+# give.
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 7                       # C202's feed S26 at 720 kPa(a), the highest pressure of the simulated units
+    pressure_unit: bar(a)
+    is_polar: true                          # NMP and water are polar (the lean solvent through E104, E106, E107)
+    is_electrolyte: false
+    has_pseudocomponents: false             # pure compounds with CAS numbers (process/materials.yaml)
+    interaction_parameters_available: false # DWSIM's PR kij for NMP with the C4 hydrocarbons and water were not checked: kij 0 is assumed
+    liquid_liquid_expected: false           # in the simulated units: the hydrocarbon units hold no water, the lean solvent no hydrocarbon. The water-hydrocarbon units (C104, C201's overhead) are left out
+    vapor_association_expected: false
+  substitution: >-
+    Peng-Robinson with kij = 0 for every pair. The selection recommends an activity-coefficient
+    model (UNIFAC family) for a polar mixture without known interaction parameters; the DWSIM
+    route here runs none of them, so Peng-Robinson is a substitution and loses the solvent's
+    selectivity (NMP and water against the C4 hydrocarbons), the non-ideal liquid enthalpy of
+    NMP with water and the water-hydrocarbon liquid-liquid split. For the units simulated it is
+    adequate or the best available: the C4 hydrocarbon units (E101, C202, K101) are non-polar
+    mixtures at 1.6 to 7.2 bar(a), where a cubic equation of state is the textbook choice; the
+    lean-solvent exchangers E104, E106 and E107 carry NMP and water as liquids only (no phase
+    change, no hydrocarbons), so only the heat capacity of the liquid matters and its
+    Peng-Robinson value (from the critical data and the ideal-gas fit of process/materials.yaml,
+    ADR 0106) is the weak point: E104 is 7.2 % and E107 16.2 % below scripts/balance.py's thermo
+    correlation. Proposed by the agent; not reviewed. The extractive columns, which need the
+    activity coefficients, are left out for that reason (D-014).
+exclude: [C101, X102, C102, C103, M103, C104, E105, M102, X101, C201, M201]
+specs:
+  # Crude C4 vaporiser E101, heated by the lean solvent through E106 (QX3): the two steps are one
+  # heat exchanger in DWSIM, specified on the cold side; DWSIM then gives the lean solvent's outlet
+  # (S19, 329.26 K against scripts/balance.py's 330.63 K).
+  E101:
+    outlet_temperature: {value: 318.34, provenance: assumed, source: "scripts/balance.py: the crude C4's dew point at 500 kPa(a), Raoult's law (D-004, D-008)"}
+    pressure_drop: {value: 200, unit: kPa, provenance: assumed, source: "flowsheet: S1 700 kPa(a) to S2 500 kPa(a), the pump and the let-down are implicit"}
+  E106:
+    pressure_drop: {value: 20, unit: kPa, provenance: assumed, source: "flowsheet: S18 560 kPa(a) to S19 540 kPa(a)"}
+  # Rectifier-reboiler exchanger: the lean solvent from 423.15 K to the temperature scripts/balance.py
+  # derives from QX1 (its balance of C102 and the thermo heat capacity); DWSIM gives the duty.
+  E104:
+    outlet_temperature: {value: 358.14, provenance: assumed, source: "scripts/balance.py: S17 from QX1 (18 120 kW) and the lean solvent's thermo heat capacity, D-008"}
+    pressure_drop: {value: 20, unit: kPa, provenance: assumed, source: "flowsheet: S16 600 kPa(a) to S17 580 kPa(a)"}
+  # Trim cooler on cooling water.
+  E107:
+    outlet_temperature: {value: 311.15, provenance: assumed, source: "D-008: 38 degC, the lean solvent's temperature at the washers (US 6 337 429 B1's example)"}
+    pressure_drop: {value: 20, unit: kPa, provenance: assumed, source: "flowsheet: S19 540 kPa(a) to S20 520 kPa(a)"}
+  # Recycle-gas compressor, the degasser's gas back to the rectifier.
+  K101:
+    outlet_pressure: {value: 580, provenance: assumed, source: "D-005: the rectifier's bottom, ratio 3.42 (US 9 744 475 B2's conventional design)"}
+    efficiency: {value: 0.76, provenance: assumed, source: "scripts/balance.py REF_COMPRESSOR_EFF: the isentropic efficiency of its ideal-gas cross-check, D-008"}
+  # Butadiene column, stage by stage at the design reflux. 45 stages are US 6 337 429 B1's column 170
+  # (45 plates, 4.2 bar); the feed stage is ASSUMED mid-column. The bottoms flow is propagate's S30
+  # (104.334 kg/h, 25 wt% butadiene), so the bottoms composition is the result.
+  C202:
+    stages: 45
+    feed_stage: 22
+    condenser: total
+    condenser_pressure: {value: 420, provenance: assumed, source: "D-007: US 6 337 429 B1's column 170 at 4.2 bar"}
+    reboiler_pressure: {value: 450, provenance: assumed, source: "flowsheet: S30 at 450 kPa(a), D-007"}
+    condenser_spec: {reflux_ratio: 1.9}   # D-007, D-008: scripts/balance.py C202_REFLUX, US 6 337 429 B1's 11 197 kg/h on 5.9 t/h
+    reboiler_spec: {flow: {value: 104.334, unit: kg/h, provenance: assumed, source: "propagate: S30, D-007"}}
+    outlets: {top: distillate, bot: bottoms}

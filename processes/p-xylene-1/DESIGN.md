@@ -195,8 +195,9 @@ recycle compressor at 0.75 isentropic; electric drives. All ASSUMED.
 Reason: the library's usual concept utility levels (hda-1, btx-1).
 Assumptions: p-xylene melts at 286.15 K (chemicals 1.5.2), below the cooling-water supply, so
 the p-xylene condenser and cooler cannot freeze it at design (a minimum cooling-water
-temperature control would be needed in winter, not designed). Only the pumps and the
-compressor are counted as power; other consumers are a cut-off (lca/lca.yaml).
+temperature control would be needed in winter, not designed). The flowsheet's power is the
+four simulated pumps and the compressor; since #1892 the consumers DWSIM does not give are
+calculated outside it (D-016).
 
 ## D-011 Simulation model (2026-12-12)
 Decision: the flowsheet is solved by DWSIM 9.0.5 (cheme process simulate) on Peng-Robinson.
@@ -271,7 +272,9 @@ the benchmark's expression, 16.54 t/h):
   simulate`). The fired heat and the compressor power rose with the lower hydrogen purge (D-004),
   not with the integration.
 - Electricity stays below the BREF's range (about 53 against 292 to 320 kWh/t): only the pumps
-  and the recycle compressor are counted (D-010, the lca.yaml cut-off other-power).
+  and the recycle compressor are counted (D-010). Since #1892 the auxiliaries are calculated,
+  63 kWh/t with them, and the rest of the gap is explained (D-016); the total moves from about
+  2550 to 2560 kWh/t.
 Remaining potential, not taken: `cheme process pinch --dt-min 10` on this run gives a minimum
 hot utility of 37.2 MW against 41.2 MW used (a theoretical 4.0 MW, about 240 kWh/t; pinch at
 417 K shifted). Above the pinch, the desorbent cooler E-203 (1.3 MW, 480 to 450 K) and the trim
@@ -305,7 +308,9 @@ modified ZSM-5 (US 4,086,287 A; US 5,530,170 A, both Mobil). The proxy leaves ou
 selectivity, the separation and the utilities, so it is low by an unknown amount; at 0.10 g/kg
 it changes the result negligibly. A library producer, once one exists, takes precedence.
 Gaps and cut-offs: the isomerisation catalyst and the adsorbent (not quantified, recorded as
-cut-offs), the clay and the rerun column (left out, D-002).
+cut-offs), the clay and the rerun column (left out, D-002); the electricity besides the
+simulated machines is the consumable auxiliary-power, linked to electricity, and what is left
+out a cut-off without an amount (D-016).
 Assumptions: the heater's combustion is inside the heat background; fugitive emissions not
 estimated.
 
@@ -336,3 +341,85 @@ worked around (review of 2026-12-12).
 Reason: both are below the accuracy of a concept balance on an unqualified property package
 (Peng-Robinson for aromatics with hydrogen, D-011).
 Revisit: in basic engineering, with a qualified property package and a rigorous splitter.
+
+## D-016 Electricity besides the simulated machines, against the BREF's BB3 row (2026-12-17, #1892)
+Decision: the consumers DWSIM does not give are calculated by scripts/auxiliary_power.py from the
+simulated streams and carried in lca/lca.yaml as the consumable `auxiliary-power` (172 kW,
+1.376 GWh/a, 10.4 kWh per t of p- and o-xylene), linked to electricity in lca/mappings.yaml as
+feed:POWER is. With the simulated machines (876 kW, 52.9 kWh/t) the plant draws 1048 kW,
+63 kWh/t. The rest of the distance to the LVOC BREF's BB3 minimum (292 kWh/t, Table 4.3),
+3.79 MW or 30.3 GWh/a, is explained below, not added: the consumers left out are the cut-off
+other-power without an amount.
+Calculated (efficiencies and pressure rises ASSUMED, as D-010; the bed-circulation scaling
+ASSUMED):
+- the simulated moving bed's bed circulation, 87 kW: the prior-art unit of US 8,722,955 B2
+  (IFP Energies nouvelles), Example 1, pumps four zone flows of 22.6 to 32.7 m3/min through
+  24 beds of 7 m diameter at 0.0252 MPa per bed; with the bed pressure drop in proportion to
+  the flow (Darcy, ASSUMED; the patent's Background calls the viscous term of the Ergun
+  equation predominant in such beds), its friction power is about 290 kW (our arithmetic) for a
+  feed of 6.79 m3/min (the step between zones 2 and 3: the patent gives no feed flow, so the
+  usual port order is ASSUMED); scaled linearly by the feed volume (S11, x 0.195) and pump
+  efficiency 0.65. The scaling holds the patent's bed count, bed height, per-bed pressure drop
+  (0.0252 MPa applied to all 24 beds) and zone-to-feed ratios for this plant's Tosoh faujasite
+  and p-diethylbenzene system (ASSUMED): they are the patent's, not designed here;
+- the reflux pumps of seven columns, 65 kW: R x D, or (R + 1) x D where no simulated pump takes
+  the distillate, at 300 kPa (reflux drum to column top through the control valve, as btx-1);
+  C-401's partial condenser returns under 0.1 kW of liquid and is left out;
+- the bottoms, isomerate and C-103 feed pumps, 16 kW (300 kPa; 440 kPa from the feed drum to
+  the pressurised splitter);
+- H-301's forced-draft (combustion-air) fan, 4.5 kW (fuel at a furnace efficiency of 0.90 with
+  an air preheater, 15 % excess air, 2.5 kPa, as btx-1 D-014). A heater with an air preheater
+  normally also has an induced-draft fan for the flue gas; it is not counted (in the cut-off),
+  of the same order as the forced-draft fan.
+Why the rest is not added as a consumer: the BREF's BB3 row comes from a few operators (data
+collection 2012, section 4.3.4) and gives neither the configuration nor the drives. Part of it
+is outside this boundary or already counted:
+- the cooling tower's fans and pumps for the 42.6 MW rejected to cooling water, about 0.83 MW
+  (50 kWh/t) at processes/utility-cooling-tower's 19.4 kWh per MWh, come in through the
+  cooling-water link; a plant with air-cooled condensers counts that power on site;
+- BREF 4.2.2.3.2 names crystallisation as the other p-xylene recovery, its feed cooled by an
+  external low-temperature refrigeration system; that this refrigeration is electrically driven
+  and a large load, which an operator using it would report in this row, is our assumption
+  (ASSUMED);
+- compressors on electric drives at some sites, steam turbines at others, change the split
+  between the steam and electricity rows, not the total.
+Not quantified (the cut-off other-power, without an amount: the 3.79 MW is a distance to a
+benchmark, not a cut flow): the rotary valve, H-301's induced-draft fan, instrument air,
+lighting and buildings.
+Rejected:
+- adding the 3.79 MW as a consumer: it would put a number without a consumer behind it into
+  every downstream dataset (terephthalic-acid-1, phthalic-anhydride-1);
+- air-cooled condensers in the flowsheet, as btx-1 has since #1892: the energy streams are
+  DWSIM's, and DWSIM cannot be rerun on this machine, so the flowsheet is not edited; left for
+  the next simulation (about 10 kW of fans per MW moved to air, as btx-1 finds, against the
+  cooling tower's 19 kW per MW now in the cooling-water link).
+Consequence: electricity per t of p- and o-xylene 52.9 -> 63.3 kWh (still below the BREF row,
+now with a stated reason); total energy about 2550 -> 2560 kWh/t, inside the BREF's
+1757 to 2854. Per kg p-xylene the electricity goes from 0.0368 to 0.0440 kWh.
+Revisit: with a sized adsorber (bed count, cycle, valve) and when the flowsheet is resimulated.
+
+## D-017 The Aspen Plus cross-check (2026-12-19)
+An Aspen Plus V14 model of the simulated part (`process/aspen/p-xylene-1.inp`, `.bkp`, mapping `process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input`, built with the batch engine and compared with DWSIM's run (`process/simulation-run.aspen-plus.md`, ADR 0110, 0113). It holds 27 units: the feed mixer, the atmospheric splitter C-101 (DSTWU with the D-006 recoveries, design specs on the key fractions), the pressurised splitter C-103 and the columns C-102, C-201 and C-202 (RADFRAC with the specs of D-011 and D-012; C-202's reboiler is C-103's condenser, solved on each column's own spec), the pumps, coolers and heaters, the isomerisation train (H-301, R-301 conversion reactor, R-301B equilibrium reactor, flash), the stabiliser C-401, the deheptaniser C-402 and the benzene column C-403 (DSTWU), and the recycle tears S53 and S32; Peng-Robinson (PENG-ROB) on both sides.
+
+Hand edits to the draft: the C8 isomers are `P-XYLENE`, `M-XYLENE` and `O-XYLENE` (the draft refused the shared formula `C8H10`; EB is `C8H10-4` and p-diethylbenzene `C10H14-8`, both from core's known aliases). `C9A` (1,2,4-trimethylbenzene) is `C9H12-7`: probed with a flash at 101.3 kPa, `C9H12-D2` is not in the databank, `C9H12-6` boils at 449.4 K (1,2,3-trimethylbenzene), `C9H12-8` at 437.8 K (1,3,5-) and `C9H12-7` at 442.7 K, 1,2,4-trimethylbenzene (442.5 K measured). The feed S1 is written as mass fractions as the case gives them (the draft wrote mole fractions that the cross-check rejects: core#579), with the mapping's basis and token changed to match. The model has 0 input errors; the run reports 2 block messages, below.
+
+Temperatures, pressures and the heater and cooler duties are authored by the case; what the check tests is the splitters and columns, the isomerisation equilibrium, the loops and the energy balance. Of 652 values compared, 64 compositions, 6 flows, 9 duties and 1 temperature are listed (largest: o-xylene -0.044 mole fraction in S53). Listed differences (ADR 0113):
+- The isomerisation equilibrium (S37, R-301B outlet, 680.4 K): o-xylene 0.0207 against 0.0254 mole fraction (-19 %), p-xylene 0.0257 against 0.0233 (+10 %), m-xylene 0.0549 against 0.0529 (+4 %): o-xylene to p-xylene 0.81 in Aspen against 1.09 in DWSIM. **Property data**, cause found: DWSIM's R-301B uses ln K = a + b/T fitted to ideal-gas Gibbs energies and reproducing published equilibrium distributions to about 2 % (D-005), while Aspen's REQUIL takes the equilibrium from the Gibbs energies of formation of its databank (the draft's review note). The loop (S53 recycled to C-101) amplifies it: S53 o-xylene 0.1927 against 0.2364 (-0.044), p-xylene +0.023, m-xylene +0.021; the feed S2 o-xylene -0.027. The data settle it (ADR 0113): DWSIM's correlation is the one fitted to published data.
+- Because of it, the o-xylene side is smaller in Aspen: S4 (C-101 bottoms) 1 528 against 2 421 kg/h (-36.9 %), S4B (C-102 feed) -16.6 %, S5 (o-xylene overhead) -18.0 %; Q103 and Q104 (C-102 reboiler and condenser) 863 against 1 079 kW (-20.1 %) and 1 033 against 1 258 kW (-17.9 %), Q105 (E-104) -18.5 %, Q202 (E-201 trim cooler) -15.2 %, S3 (C-101 overhead) +3.6 %, Q203, Q204 and Q205 (C-201 reboiler and condenser, E-202 p-xylene cooler) +6.9 %, +7.8 % and +7.1 %, S16 and S56 (+7.7 % and +1.5 % in flow, toluene +0.012 in S56). **Property data** (the same cause), critical for C-102, E-104 and E-201 (sized from them). Sizing takes DWSIM's duties for C-102, E-104 and E-201 and Aspen's for C-201 (the more demanding in each); no open item, since the cause is found and the sizing value set.
+- Q401 and Q402 (C-401 reboiler, +17.9 %, 4 312 against 5 082 kW; condenser 19.7 against 785 kW, +3 893 %) and S50 (stabiliser off-gas) at 284.1 K in DWSIM against 302.9 K in Aspen (+18.8 K): **model choice** (shortcut column with a partial condenser and a vapour distillate; Aspen's Underwood minimum reflux is negative, "reset to 0.1", and its actual reflux is 0.5), the cause of the 770 kW that both duties differ by **not found**. A Peng-Robinson dew-point calculation (thermo 0.6.1) on S50's composition gives 314 K at 600 kPa, which matches neither. Critical (C-401 is sized from the reboiler; HPS). Sizing takes Aspen's 5.08 MW reboiler and 0.785 MW condenser, the more demanding. Open item, issue #1957.
+- C-103's warning (feed pressure 180 kPa below the stage pressure of 606 kPa): **convention**: the case authors the feed pressure (S2A at 180 kPa) and Aspen flashes the feed at the column's stage pressure; whether that changes C-103's result was not tested.
+- Everything else (the other columns' duties, the compressors, the adsorber streams S18 to S23, the reactor section other than the equilibrium above) agrees within 5 % in duty, 1 % in flow and 0.01 in fraction. The key fractions the design specs set (C-101, C-401 to C-403) are met in Aspen.
+
+Open: C-401's condenser and reboiler (#1957). The tracker is #1942.
+
+## D-018 C-101, C-401, C-402 and C-403 rigorous in Aspen RADFRAC; DWSIM keeps the shortcuts (2026-12-19)
+
+ADR 0118 and 0119: the design models every column stage by stage. `cheme process rigorous-spec` seeded C-101, C-402 and C-403 from the shortcut run (D-009, D-011); C-401 (a partial condenser with a vapour distillate) it refuses and names the hand conversion. Each column was tried alone in DWSIM; none converges, so DWSIM keeps the shortcut and the Aspen model (D-017) carries the rigorous column. The key fractions are checked against D-009's.
+
+**DWSIM attempts.** C-101: seed 72 stages, feed 10, reflux 3.0, bottoms 22.6257 kmol/h, and 108 stages, each at reflux 3, 4.5 and 7.5: 6 attempts, all end in a toluene mass-balance error of 0.066 (a trace component, core#591). C-402: seed 31/25/12, bottoms 369.148 kmol/h, and 47/38, at reflux 12, 18 and 24: 6 attempts (maximum iterations, a hydrogen balance error of 0.0034, a hung worker). C-403: seed 35/20/0.97, bottoms 3.80501 kmol/h, and 53/30, at reflux 0.97 and 1.455: 4 attempts (hung workers, maximum iterations). C-401: DWSIM's rigorous partial condenser needs a vapour, a liquid-distillate and a bottoms outlet; the flowsheet has the vapour off-gas and the bottoms only, so the column cannot be run rigorously without adding a liquid outlet to the flowsheet; not done. The shortcuts stay (C-101 condenser 9 672 kW, reboiler 10 149 kW; C-401 19.7 / 4 311 kW; C-402 6 411 / 4 908 kW; C-403 895 / 899 kW).
+
+**Aspen RADFRAC designs** (the whole plant loop; the columns' ends are internal mole-fraction specifications that vary the bottoms flow, because the loops of this plant are neutral and a pinned flow drifts to another steady state). C-101: **72 stages, feed 10, reflux 3** (seed): m-xylene in the bottoms 0.0047 (limit 0.005), o-xylene in the distillate 0.131 (0.155); condenser 9 402 kW, reboiler 9 839 kW (shortcut 9 672 / 10 149, -2.8 % / -3.0 %). C-402: the seed misses the ethylbenzene key in Aspen at the shortcut's bottoms flow; **40 stages, feed 30, reflux 12**: toluene in the bottoms 0.0018 (0.002), ethylbenzene in the distillate 1e-08 (0.0005); condenser 6 360 kW, reboiler 4 942 kW (shortcut 6 411 / 4 908, -0.8 % / +0.7 %). C-403: seed 35/20/0.97 holds the keys only in a narrow window; **45 stages, feed 25, reflux 1.0, bottoms 3.5 kmol/h**: benzene in the bottoms 0.0043 (0.01), toluene in the distillate 1e-04 (0.0005); condenser 912 kW, reboiler 908 kW (shortcut 895 / 899, +1.4 % / +1.5 %). The feed is at 150 kPa(a) and the stage pressure at the feed stage 161 kPa(a): Aspen warns (convention: the case authors the feed pressure; the same warning as C-103's).
+
+**C-401, the stabiliser, with its partial condenser (PARTIAL-V)**, 600/620 kPa(a): **10 stages, feed stage 5, reflux 0.5**, the vapour distillate is varied until benzene in it is 0.02 (limit 0.03; the shortcut's value is 0.03); ethane in the bottoms 1e-07 (limit 0.0001). Condenser **173 kW against the shortcut's 19.7 kW**, reboiler 4 218 kW (shortcut 4 311, -2.2 %). The shortcut condenses 19.7 kW at 284 K; the rigorous partial condenser cools the 600 kPa(a) vapour that carries benzene and the xylenes and returns a liquid reflux of 0.5, which the shortcut's energy balance does not count. This settles #1957: the condenser duty is 173 kW; the rest of the C-401 difference of D-017 (reboiler +17.9 %, off-gas 18.8 K) belonged to the shortcut-in-Aspen model and is gone. The off-gas temperature (S50) differs from DWSIM's 284 K because DWSIM's shortcut fixes the distillate at the condenser temperature of its model: **model choice**.
+
+**The difference to DWSIM is model choice** for all four columns (DWSIM shortcut, Aspen rigorous). Sizing takes the more demanding value: C-101, C-402 and C-403 from DWSIM's duties (higher by 0 to 3 %) except C-403 (Aspen's 912 / 908 kW), and C-401's condenser from Aspen's 173 kW. Rerunning the rigorous design needs an AspenTech licence; the DWSIM model alone reproduces the shortcuts.

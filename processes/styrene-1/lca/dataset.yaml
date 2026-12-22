@@ -17,21 +17,6 @@ technology: adiabatic dehydrogenation of ethylbenzene over iron oxide in two rad
   condensation and decanting, vacuum fractionation with EB recycle; 300 kt/a, concept design
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
-- key: cutoff:vacuum-systems-power
-  title: Column vacuum systems power
-  amount: 500.0
-  unit: kWh
-  reason: dry vacuum pumps or ejector systems of C-301 to C-304, about 500 kW x 8000 h/a (ASSUMED order
-    of magnitude, not sized; the BREF's electricity of 50-170 kWh/t SM includes them, D-010); not in the
-    flowsheet's power feed
-  source: D-010
-- key: cutoff:small-machines-power
-  title: Combustion air fan, reflux, product and condensate pumps power
-  amount: 500.0
-  unit: kWh
-  reason: about 500 kW x 8000 h/a together (ASSUMED upper estimate, D-010); not in the flowsheet's power
-    feed
-  source: D-010
 - key: emission-excluded:fugitive-leaks
   title: equipment-leaks emissions of the plant
   direction: output
@@ -67,7 +52,7 @@ valid_until: 2031
 system_model: cutoff
 technology_level: current
 production_volume:
-  amount: 299986400.0
+  amount: 300020000.0
   unit: kg/a
   source: product:STYRENE per hour x operation.hours_per_year (8000 h/a)
 classification:
@@ -113,6 +98,10 @@ exchanges:
     source: dilution steam S3 (D-003, D-004)
     missing: 'background: steam, MP 11 bar(a), from a natural gas boiler at the site, per kg (the library''s
       utility-steam-ng-boiler or heat from steam in the chemical industry)'
+    notes: 'A material feed counted in kg, not an energy carrier: 2.19 kg of saturated 1100 kPa(a) steam
+      per kg of styrene (unallocated) is about 1650 kWh (5.9 GJ) per t as heat above 15 C water. An energy
+      reading of this dataset that takes feed:LPS (1096 kWh/t) alone sees 3.9 GJ/t of steam; with the
+      dilution steam it is 2746 kWh/t (9.9 GJ/t), inside the LVOC BREF''s 1850 to 2900 kWh/t (D-014, D-017).'
   streams:
   - S3
   source: dilution steam S3 (D-003, D-004)
@@ -172,12 +161,18 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 1091.28439
+  amount: 1091.28377
   unit: kWh
   link:
     source: K-101, P-201, P-302 (Q1-Q3; D-010)
     missing: 'background: electricity, medium voltage, market for the site''s grid (site not chosen),
       per kWh'
+    notes: 'A lower bound of the plant''s power. With the machines that are not PFD steps (consumables
+      small-machines-power, calculated, and vacuum-systems-power, ASSUMED, D-017) the dataset counts 46
+      kWh per t of styrene (unallocated), below the LVOC BREF''s 50 to 170 kWh/t (5.3.5). Not counted:
+      instrument air, lighting, buildings, tracing and the condensate stripper; the cooling water''s pumps
+      and fans (about 31 kWh/t at the Atlas cooling-water proxy''s 0.01 kWh per kWh rejected) sit in the
+      product:CW service (D-017).'
   streams:
   - Q1
   - Q2
@@ -193,7 +188,7 @@ exchanges:
 - key: feed:LPS
   title: LP steam 450 kPa(a)
   type: input
-  amount: 41088.193
+  amount: 41123.635
   unit: kWh
   provenance: calculated
   origin: simulated
@@ -220,7 +215,7 @@ exchanges:
 - key: product:STYRENE
   title: Styrene monomer to storage
   type: product
-  amount: 37498.3
+  amount: 37502.5
   unit: kg
   provenance: calculated
   origin: simulated
@@ -253,7 +248,7 @@ exchanges:
 - key: product:BENZENE
   title: Benzene by-product
   type: product
-  amount: 283.997
+  amount: 287.53
   unit: kg
   provenance: calculated
   origin: simulated
@@ -265,15 +260,15 @@ exchanges:
   basic_uncertainty: 1.05
   state:
     pressure: 0.45
-    temperature: 55.048
-    purity: 0.994995
+    temperature: 55.043
+    purity: 0.995277
     basis: mole
     component: BZ
   composition:
     fractions:
-      BZ: 0.994107367
-      TOL: 0.005892593
-      EB: 4.1e-08
+      BZ: 0.994434018
+      TOL: 0.005565982
+      EB: 0.0
       SM: 0.0
       BIPH: 0.0
     formulas:
@@ -286,7 +281,7 @@ exchanges:
 - key: product:TOLUENE
   title: Toluene by-product
   type: product
-  amount: 972.701
+  amount: 965.717
   unit: kg
   provenance: calculated
   origin: simulated
@@ -298,16 +293,16 @@ exchanges:
   basic_uncertainty: 1.05
   state:
     pressure: 0.6
-    temperature: 93.117
-    purity: 0.961223
+    temperature: 93.261
+    purity: 0.969337
     basis: mole
     component: TOL
   composition:
     fractions:
-      BZ: 0.008454603
-      TOL: 0.958608783
-      EB: 0.030911488
-      SM: 0.002025126
+      BZ: 0.004663335
+      TOL: 0.966456291
+      EB: 0.028508978
+      SM: 0.000371396
       BIPH: 0.0
     formulas:
       BZ: C6H6
@@ -342,9 +337,9 @@ exchanges:
     fractions:
       BZ: 0.0
       TOL: 0.0
-      EB: 5.6656e-05
-      SM: 0.298253557
-      BIPH: 0.701689787
+      EB: 5.6646e-05
+      SM: 0.298203234
+      BIPH: 0.70174012
     formulas:
       BZ: C6H6
       TOL: C7H8
@@ -355,7 +350,7 @@ exchanges:
 - key: product:PCOND
   title: Process condensate to the condensate stripper
   type: output
-  amount: 81816.6
+  amount: 81816.5
   unit: kg
   provenance: calculated
   origin: simulated
@@ -376,11 +371,11 @@ exchanges:
       pp. 276-277); one BREF plant reuses it as boiler feed water
   composition:
     fractions:
-      H2O: 0.999733742
-      BZ: 1.1236e-05
-      TOL: 1.0517e-05
-      EB: 6.0346e-05
-      SM: 0.000184159
+      H2O: 0.999733782
+      BZ: 1.1243e-05
+      TOL: 1.0455e-05
+      EB: 6.035e-05
+      SM: 0.00018417
     formulas:
       H2O: H2O
       BZ: C6H6
@@ -417,7 +412,7 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 116408.66
+  amount: 116445.701
   unit: kWh
   link:
     source: E-103, E-104 and the column condensers (Q4, Q5, Q7, Q9, Q11, Q13; D-010)
@@ -887,6 +882,44 @@ exchanges:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
+- key: consumable:small-machines-power
+  title: Reflux, column outlet and process condensate pumps and the combustion air fan (electricity)
+  type: input
+  amount: 131.7
+  unit: kWh
+  link:
+    source: 'D-017: calculated from the flowsheet''s flows: the reflux of C-301 (29.86 x S27), C-304 (2.91
+      x S29), C-302 (11.55 x S31) and C-303 (0.5 x S34), every liquid out of the vacuum columns not pumped
+      by P-201 or P-302 (S27, S28, S29, S30, S33, S34, S35) and the process condensate S24, 82.4 kW over
+      300 kPa (ASSUMED) at efficiency 0.65 (D-010); the combustion air S37 from 101.3 to 105 kPa(a) at
+      efficiency 0.75, 49.3 kW; 131.7 kW x 8000 h/a'
+    missing: 'background: electricity, medium voltage, market for the site''s grid (site not chosen),
+      per kWh, as feed:POWER'
+  source: 'D-017: calculated from the flowsheet''s flows: the reflux of C-301 (29.86 x S27), C-304 (2.91
+    x S29), C-302 (11.55 x S31) and C-303 (0.5 x S34), every liquid out of the vacuum columns not pumped
+    by P-201 or P-302 (S27, S28, S29, S30, S33, S34, S35) and the process condensate S24, 82.4 kW over
+    300 kPa (ASSUMED) at efficiency 0.65 (D-010); the combustion air S37 from 101.3 to 105 kPa(a) at efficiency
+    0.75, 49.3 kW; 131.7 kW x 8000 h/a'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+- key: consumable:vacuum-systems-power
+  title: Column vacuum systems of C-301 to C-304 (electricity)
+  type: input
+  amount: 500.0
+  unit: kWh
+  link:
+    source: 'D-017: dry vacuum pumps of C-301 to C-304, about 500 kW x 8000 h/a (ASSUMED order of magnitude,
+      not sized: the load is the air leaking into the columns, which needs their volumes; D-010)'
+    missing: 'background: electricity, medium voltage, market for the site''s grid (site not chosen),
+      per kWh, as feed:POWER'
+  source: 'D-017: dry vacuum pumps of C-301 to C-304, about 500 kW x 8000 h/a (ASSUMED order of magnitude,
+    not sized: the load is the air leaking into the columns, which needs their volumes; D-010)'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
 allocation:
   coproducts:
   - STYRENE
@@ -903,8 +936,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:4c706a69eca1b68d0eed74ccbc026387836ec6961300da35a5dc06c5b7914607
-    lca/lca.yaml: sha256:f70fd3ebf4e38902eafa5f682cb06a1fe84c1c3dfb449a34ab1c940616c035f4
+    lca/lca.yaml: sha256:a12e7b8fa5ff7bed5fe1d1d70964e1e1f0fd4517cefdeae61f60c1ee155abc6b
     process.yaml: sha256:5f44fac7a9aec020577f6e669f441195faea093e8f84b33867d899f035d4b31d
-    process/flowsheet.yaml: sha256:89a7cbb111d2c1fb86be6ad8b73836a6cc77b7f12bb7e39c1ff3196a2e583a15
+    process/flowsheet.yaml: sha256:6acdd5cdf40d1d6b80fdad960e7a37a2f3db809d4670ae57d6e497faffb3fb8b
     process/materials.yaml: sha256:77ea0d40431b4d81b0e3bb0a784ce60d3e291a34c98a1a9c03770f9e1ee1e013
-    process/simulation.yaml: sha256:e4d25c6d3d7d83824910933b1691cad187b42d9f53fcf570cc3f4de49118900a
+    process/simulation.yaml: sha256:2497164b58b9f733341b6bfb2e727615e2b82e7284fc8983d6d0bc6e3be06585

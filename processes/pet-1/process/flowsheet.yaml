@@ -115,6 +115,7 @@ feeds:
       - {id: v105, direction: out, kind: energy}
       - {id: p101, direction: out, kind: energy}
       - {id: cr201, direction: out, kind: energy}
+      - {id: site, direction: out, kind: energy}
 products:
   - {id: PET, title: "Bottle-grade PET chips to the silos", category: product, ports: [{id: in, direction: in}]}
   - {id: WW, title: "Wastewater to treatment (process column water, vacuum condensate, cutter water blowdown)", category: wastewater, ports: [{id: col, direction: in}, {id: vac, direction: in}, {id: cut, direction: in}]}
@@ -150,6 +151,7 @@ blocks:
       - {id: htm2, direction: in, kind: energy}
       - {id: cw, direction: out, kind: energy}
       - {id: pw, direction: in, kind: energy}
+      - {id: site, direction: in, kind: energy}
   - id: PCN
     title: Melt polycondensation (prepolymerisers, finisher, spray condensers, vacuum system)
     class: ReactingChemicals
@@ -200,6 +202,7 @@ steps:
       - {id: rec, direction: in}
       - {id: out, direction: out}
       - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: site, direction: in, kind: energy, delegates: site}
   - id: R101
     block: EST
     title: Esterifiers R-101A and R-101B (lumped; 538 K, 110 kPa(a) at the outlet)
@@ -454,7 +457,7 @@ streams:
         pressure: {value: 101.325, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "a solid, written as liquid: core has no solid phase on a stream (L-3);D-003: powder"}
         composition: {basis: mole_fraction, values: {PTA: 1.0}, provenance: assumed, source: "D-003: PTA taken as pure (terephthalic-acid-1 makes 99.99 wt%)"}
-        flow: {value: 41822.0, provenance: calculated, source: 'cheme process propagate: spec rate (S30 t/a 400000)', fingerprint: 0efed04efac33ae0}
+        flow: {value: 41822.0, provenance: calculated, source: 'cheme process propagate: spec rate (S30 t/a 400000)', fingerprint: 29ce23f60542005e}
   - id: S2
     title: Purified isophthalic acid
     from: IPA.out
@@ -466,7 +469,7 @@ streams:
         pressure: {value: 101.325, provenance: assumed, source: "D-003"}
         phase: {value: liquid, provenance: assumed, source: "a solid, written as liquid: core has no solid phase on a stream (L-3);D-003: powder"}
         composition: {basis: mole_fraction, values: {IPA: 1.0}, provenance: assumed, source: "D-003"}
-        flow: {value: 1117.9, provenance: calculated, source: 'cheme process propagate: spec rate (0.02673 x S1)', fingerprint: 0efed04efac33ae0}
+        flow: {value: 1117.9, provenance: calculated, source: 'cheme process propagate: spec rate (0.02673 x S1)', fingerprint: 29ce23f60542005e}
   - id: S3
     title: Fresh monoethylene glycol
     from: MEG.out
@@ -478,7 +481,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-003: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mole_fraction, values: {EG: 1.0, H2O: 0.0, AA: 0.0}, provenance: assumed, source: "D-003: fibre-grade MEG taken as pure (ethylene-glycol-1 makes 99.90 wt%)"}
-        flow: {value: 16580.5, provenance: calculated, source: 'cheme process propagate: spec paste (S5 EG per S5 PTA (mole) 1.1807)', fingerprint: 0efed04efac33ae0}
+        flow: {value: 16580.5, provenance: calculated, source: 'cheme process propagate: spec paste (S5 EG per S5 PTA (mole) 1.1807)', fingerprint: 29ce23f60542005e}
   - id: S4
     title: Recovered glycol to the paste (tear)
     from: M103.out
@@ -489,8 +492,8 @@ streams:
         temperature: {value: 323.15, provenance: assumed, source: "D-006: the column bottoms cooled with the spray condensate in the recovered glycol tank, ASSUMED"}
         pressure: {value: 300, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 2047.15, provenance: calculated, source: 'cheme process propagate: recycle M103 from S10 S11 (tear, broyden)', fingerprint: d15b9557b09905dc}
-        composition: {basis: mole_fraction, values: {H2O: 0.248484, EG: 0.751516, AA: 0.0, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M103 from S10 S11 (tear, broyden)', fingerprint: d15b9557b09905dc}
+        flow: {value: 2047.15, provenance: calculated, source: 'cheme process propagate: recycle M103 from S10 S11 (tear, broyden)', fingerprint: 08c6618acdf31b92}
+        composition: {basis: mole_fraction, values: {H2O: 0.248484, EG: 0.751516, AA: 0.0, PTA: 0.0, IPA: 0.0, PETU: 0.0, PEIU: 0.0, DEGU: 0.0, EGE: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M103 from S10 S11 (tear, broyden)', fingerprint: 08c6618acdf31b92}
   - id: S5
     title: Paste to the esterifiers
     from: M101.out
@@ -720,7 +723,7 @@ streams:
         pressure: {value: 400, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
         composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006: demineralised water"}
-        flow: {value: 2488.41, provenance: calculated, source: 'cheme process propagate: spec rate (0.0595 x S1)', fingerprint: 0efed04efac33ae0}
+        flow: {value: 2488.41, provenance: calculated, source: 'cheme process propagate: spec rate (0.0595 x S1)', fingerprint: 29ce23f60542005e}
   - id: S23
     title: Cutter water blowdown to wastewater treatment
     from: P101.ww
@@ -828,7 +831,7 @@ streams:
         pressure: {value: 600, provenance: assumed, source: "D-006: site nitrogen"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
         composition: {basis: mole_fraction, values: {N2: 1.0}, provenance: assumed, source: "D-006"}
-        flow: {value: 99.5364, provenance: calculated, source: 'cheme process propagate: spec rate (0.00238 x S1)', fingerprint: 0efed04efac33ae0}
+        flow: {value: 99.5364, provenance: calculated, source: 'cheme process propagate: spec rate (0.00238 x S1)', fingerprint: 29ce23f60542005e}
   - id: S32
     title: Air to the gas cleaning
     from: AIR.out
@@ -840,7 +843,7 @@ streams:
         pressure: {value: 150, provenance: assumed, source: "D-006"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
         composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: assumed, source: "dry air, argon counted as nitrogen"}
-        flow: {value: 242.802, provenance: calculated, source: 'cheme process propagate: spec oxygen (S34 O2 mole fraction 0.005)', fingerprint: 0efed04efac33ae0}
+        flow: {value: 242.802, provenance: calculated, source: 'cheme process propagate: spec oxygen (S34 O2 mole fraction 0.005)', fingerprint: 29ce23f60542005e}
   - id: S33
     title: Loop gas to the catalytic oxidiser
     from: M201.out
@@ -886,4 +889,5 @@ streams:
   - {id: P3, title: "Liquid-ring vacuum pumps and spray glycol pumps", kind: energy, from: POWER.v105, to: V105.pw, state: {design: {duty: {value: 250.0, provenance: assumed, source: "scripts/balance.py: an allowance, ASSUMED"}}}}
   - {id: P4, title: "Pelletiser, cutter water pumps and chip dryer", kind: energy, from: POWER.p101, to: P101.pw, state: {design: {duty: {value: 350.0, provenance: assumed, source: "scripts/balance.py: an allowance, ASSUMED"}}}}
   - {id: P5, title: "Crystalliser and SSP nitrogen blowers, chip conveying", kind: energy, from: POWER.cr201, to: CR201.pw, state: {design: {duty: {value: 1353.5, provenance: assumed, source: "scripts/balance.py: the crystallisers' nitrogen for Q12 at 80 K across the chips and 10 kPa, 0.8 kg nitrogen per kg chips through the SSP reactor at 30 kPa (blower efficiency 0.7), conveying 5 kWh/t (all ASSUMED)"}}}}
+  - {id: P6, title: "Site services and drives not listed in P1 to P5 (chilled water, compressed air, tank farm and loading, glycol and chip handling, buildings, lighting, control room)", kind: energy, from: POWER.site, to: M101.site, state: {design: {duty: {value: 6127.6, provenance: assumed, source: "D-013: closes the plant's electricity to the IEA's best-practice 0.7 GJ/t of PET (SRC-7) = 194.44 kWh/t x 50 t/h = 9722.2 kW, less P1 to P5 (3594.6 kW, scripts/balance.py); the PBL/TNO MIDDEN site estimate is 200 kWh/t (SRC-3) and the NAPCOR US average 230 kWh/t (SRC-6). What it holds is not listed, ASSUMED to make up the difference; booked on the paste mixer, a step without a computed duty, so not counted as heat"}}}}
 layout: {bfd: {}, pfd: {}}

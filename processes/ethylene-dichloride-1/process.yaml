@@ -16,17 +16,18 @@ description: |
   (the high-temperature direct chlorination of the EU LVOC BREF, 2017, chapter 11). The
   reactor is a conversion reactor in the simulation: 99.2 % of the chlorine to EDC, 0.6 % to
   1,1,2-trichloroethane (substitution) and 0.2 % to light and heavy by-products (ASSUMED splits
-  inside the BREF's "more than 99 % EDC"). The reaction heat, 27.4 MW, boils the EDC and is
-  raised as 150 kPa(a) steam, exported and not credited. The vapour is condensed on cooling water
+  inside the BREF's "more than 99 % EDC"). The reaction heat, 27.4 MW, boils the EDC; the vapour condenses
+  in a steam generator raising 110 kPa(a) steam (10.7 K approach to the reactor), exported and not credited. The vapour is condensed on cooling water
   to 343 K, the crude of the condenser and the reactor's liquid bleed is degassed at 150 kPa(a),
   the gases are condensed to 263 K on chilled brine, and the crude is rectified in a vacuum
-  heavy-ends column (60 kPa(a), an LP-steam reboiler of 8.1 MW) to 99.6 mol% EDC with 0.15 mol%
-  1,1,2-trichloroethane and 0.09 mol% chloroethane. The vent gas and the heavy ends (37 mol% EDC)
+  heavy-ends column (60 kPa(a), an LP-steam reboiler of 8.1 MW) to 99.7 mol% EDC with 0.02 mol%
+  1,1,2-trichloroethane and 0.09 mol% chloroethane. The vent gas and the heavy ends (5 mol% EDC)
   are burnt at 1373 K with excess air (1100 C, Directive 2010/75/EU for waste with more than 1 %
   halogenated organics) and a pilot fuel, and the flue gas is quenched with water and scrubbed
   with 50 wt% caustic soda from chlor-alkali-1 into a brine. Per kg of EDC: 0.287 kg ethylene,
-  0.727 kg chlorine gas (0.721 kg Cl2; stoichiometry 0.717), 0.0116 kg caustic soda 50 wt%, 0.160 kWh LP steam,
-  0.250 kWh to cooling water, 0.0114 kg CO2 from the stack.
+  0.727 kg chlorine gas (0.721 kg Cl2; stoichiometry 0.717), 0.0127 kg caustic soda 50 wt%, 0.160 kWh LP steam,
+  0.250 kWh to cooling water, 0.00148 kWh electricity (the pumps, vacuum pump
+  and fan, calculated by scripts/edc_balance.py), 0.0114 kg CO2 from the stack.
 
   The reactor and the purification train (condenser, degassing, vent condenser, heavy-ends
   column, product cooler and pump) are simulated in DWSIM with Peng-Robinson, an unqualified
@@ -62,8 +63,8 @@ validation:
     the product keeps 0.09 mol% chloroethane and 0.15 mol% dissolved ethylene, ethane, oxygen and
     HCl, which a real plant strips). The incinerator and the caustic scrubber (HCl with water, an
     electrolyte the DWSIM route refuses) are solved by cheme process propagate (material balance,
-    one design specification for the caustic) and scripts/edc_balance.py (the air for 1373 K and
-    the scrubber's duty; checked by scripts/check_balance_scripts.py). The direct chlorination
+    one design specification for the caustic) and scripts/edc_balance.py (the air for 1373 K, the
+    scrubber's duty and the power of the drives DWSIM does not model; checked by scripts/check_balance_scripts.py). The direct chlorination
     heat (-182.7 kJ/mol from the formation enthalpies of chemicals 1.5.2) is within 1.5 % of the
     BREF's -180. Preliminary gate-to-gate LCI; in the Atlas build ethylene, chlorine and caustic
     are linked to ethylene-1 and chlor-alkali-1, natural gas, LP steam, electricity, cooling
@@ -73,20 +74,20 @@ chemistry:
   inputs:
     - {chemical: ethylene, role: feedstock, inventory_key: "feed:ETH", note: "Polymer-grade ethylene (ethylene-1), 0.287 kg/kg (stoichiometry 0.2835); 1.005 mol per mol of chlorine"}
     - {chemical: chlorine, role: feedstock, inventory_key: "feed:CL2", note: "Dry chlorine gas (chlor-alkali-1, 0.81 wt% O2), 0.727 kg/kg of gas, 0.721 kg Cl2 (stoichiometry 0.717)"}
-    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOH", note: "Caustic soda 50 wt% (chlor-alkali-1), 0.0116 kg/kg: the scrubber takes the incinerator's HCl at 5 % excess"}
+    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOH", note: "Caustic soda 50 wt% (chlor-alkali-1), 0.0127 kg/kg: the scrubber takes the incinerator's HCl at 5 % excess"}
     - {chemical: methane, role: feedstock, inventory_key: "feed:NG", note: "Natural gas (as methane), the incinerator's pilot fuel, 0.0004 kg/kg (ASSUMED 20 kg/h)"}
-    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Combustion air of the incinerator, 0.116 kg/kg, free"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Combustion air of the incinerator, 0.115 kg/kg, free"}
     - {chemical: water, role: feedstock, inventory_key: "feed:QW", note: "Quench water of the flue-gas scrubber, 0.061 kg/kg, a water resource"}
   outputs:
-    - {chemical: ethylene-dichloride, role: main-product, inventory_key: "product:EDCP", note: "EDC, modelled 99.6 mol% (99.8 wt%) with 0.15 mol% 1,1,2-trichloroethane, 0.09 mol% chloroethane and 0.15 mol% dissolved gases, liquid at 300 kPa(a), 313 K, to storage"}
-    - {chemical: steam, role: co-product, inventory_key: "product:STMX", note: "LP steam at 150 kPa(a) raised from the reaction heat, 0.544 kWh/kg (27.4 MW), allocation share 0, exported, not credited (D-009, D-011)"}
+    - {chemical: ethylene-dichloride, role: main-product, inventory_key: "product:EDCP", note: "EDC, modelled 99.7 mol% (99.9 wt%) with 0.02 mol% 1,1,2-trichloroethane, 0.09 mol% chloroethane and 0.15 mol% dissolved gases, liquid at 300 kPa(a), 313 K, to storage"}
+    - {chemical: steam, role: co-product, inventory_key: "product:STMX", note: "LP steam at 110 kPa(a) raised from the reaction heat, 0.544 kWh/kg (27.4 MW), allocation share 0, exported, not credited (D-009, D-011, D-017)"}
     - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "0.0114 kg/kg from the incinerator's stack: the vent's ethylene and ethane, the heavy ends and the pilot fuel"}
-    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Scrubber brine to biological treatment, 0.049 kg/kg, about 17 wt% NaCl"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Scrubber brine to biological treatment, 0.050 kg/kg, about 17.5 wt% NaCl"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.00008 kWh/kg: the product pump only; the incinerator's fan and the scrubber's pump are not modelled"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.00148 kWh/kg (74.3 kW): the product pump, the loop condensate pump, the reflux, heavy-ends and vacuum pumps, the combustion-air fan and the scrubber pump, from flows and ASSUMED pressure rises (D-016); the brine chiller's compressor is in the brine utility"}
     - {chemical: steam, role: utility, inventory_key: "feed:STEAM", note: "0.160 kWh/kg of LP steam 300 kPa(a) to the heavy-ends column's reboiler (8.1 MW); the reactor's own steam is not used for it (not integrated, D-009)"}
     - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.250 kWh/kg removed: the overhead condenser, the column condenser, the product cooler and the quench"}
-    - {chemical: chilled-water, role: utility, inventory_key: "product:BRINE", note: "0.0028 kWh/kg of heat removed by brine at 258 K at the vent condenser (the registry has chilled water, not brine: closest entry)"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:BRINE", note: "0.0028 kWh/kg of heat removed at the vent condenser by brine supplied at 253 K (-20 degC) and returned at 258 K; the registry has chilled water, not brine, and the LCI links it to the -30 degC brine level (ADR 0049)"}
 basis:
   capacity: "400 kt/a EDC (50.3 t/h in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)"
   operating_hours_per_year: 8000

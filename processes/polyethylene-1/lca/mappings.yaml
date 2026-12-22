@@ -1,11 +1,11 @@
 # polyethylene-1's own exchange overrides for the Atlas LCI build (ADR 0022).
 # Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
 # (lca/dataset.yaml, written from the flowsheet, DESIGN.md D-010).
-# Linked here: the ethylene, the nitrogen and the pellet water to their Atlas producers, the
-# hydrogen to the shared background, the LP steam to the shared steam heat. Electricity, cooling
-# water and the wastewater link through the shared lci/mappings.yaml by their chemical slugs in
-# process.yaml. 1-butene and the isobutane diluent stay reported gaps: no Atlas process makes
-# them and the shared vocabulary has no entry; so does the polymer waste's incineration.
+# Linked here: the ethylene, the nitrogen, the pellet water and the isobutane diluent to their
+# Atlas producers, the hydrogen to the shared background, the LP steam to the shared steam heat.
+# Electricity, cooling water and the wastewater link through the shared lci/mappings.yaml by their
+# chemical slugs in process.yaml. 1-butene stays a reported gap: no Atlas process makes it and the
+# shared vocabulary has no entry; so does the polymer waste's incineration.
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   "feed:ETH": {dataset: {path: processes/ethylene-1/lca/dataset.yaml, product: "product:ETHYLENE"}, source: "the Atlas producer ethylene-1, polymer-grade ethylene (99.95 mol%) by ethane steam cracking, kg for kg, the feed this flowsheet's S1 takes (its composition and pressure, D-003), as acetaldehyde-1, ethanol-1 and ethylene-glycol-1 link it. The other producer of the slug, bio-ethylene-1, makes biogenic ethylene from bio-ethanol, which a fossil HDPE plant next to a cracker does not use, so ethylene-1 is chosen rather than left open as in ethylbenzene-1", regional: {fixed: "integration: the HDPE plant sits next to the ethane cracker whose ethylene it takes"}}
@@ -18,9 +18,7 @@ exchanges:
   "feed:C4E":
     atlas: false
     source: "No Atlas producer of 1-butene and no shared vocabulary entry; a reported gap (D-010). Link one explicitly once it exists."
-  "feed:IC4":
-    atlas: false
-    source: "No Atlas producer of isobutane and no shared vocabulary entry; a reported gap (D-010). Link one explicitly once it exists."
+  "feed:IC4": {dataset: {path: processes/butane-isomerisation-1/lca/dataset.yaml, product: "product:IC4P"}, source: "the Atlas producer butane-isomerisation-1, 99.91 wt% isobutane by n-butane isomerisation (node P11 of the Port of Rotterdam dataset), kg for kg, the diluent make-up; its 0.09 wt% n-butane counted as isobutane"}
   # Wave 7A (#309): consumables, catalysts and factor ids, each by an screening proxy or shared entry of lci/mappings.yaml;
   # every composition or amount guessed is marked ASSUMED in the entry it uses.
   "consumable:zn-catalyst": {use: ziegler-natta-catalyst, source: "Ziegler-Natta catalyst as titanium (ASSUMED 3 wt%) and a chloride support by analogy"}

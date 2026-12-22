@@ -1,0 +1,90 @@
+# Process Atlas manifest of pygas-hydrotreating-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest.
+schema: cheme-as-code/process/v1
+id: pygas-hydrotreating-1
+title: Pyrolysis gasoline hydrotreating to a C6-C8 heart cut (two stages, 100 t/h raw pygas, concept)
+summary: >-
+  Raw pyrolysis gasoline (100 t/h) to a hydrotreated C6-C8 heart cut for aromatics extraction:
+  C9+ predistillation, selective diene hydrogenation, vapour-phase olefin and sulfur
+  hydrogenation, depentaniser. Feed and hydrogen ratio from the Rotterdam dataset (Tan et al.
+  2024, the pygas feed of its aromatics complex, node A1); splits, conversions and energy are
+  scripted and ASSUMED. Concept.
+description: |
+  Raw pyrolysis gasoline (C5 to C10+, about 60 wt% aromatics, with dienes, styrene, olefins and
+  some sulfur) is split in two predistillation columns, the second under vacuum: the C9+ with
+  the dicyclopentadiene and naphthalene leaves as a by-product, the C5-C8 goes on. In the first
+  stage the dienes and styrene are hydrogenated selectively in a liquid-phase trickle bed at
+  about 140 C and 6 MPa, so that the second stage does not foul with gums. In the second stage
+  the stream is vaporised in a feed/effluent exchanger and a fired heater and passes a
+  vapour-phase bed at about 285 C, where the mono-olefins are saturated and the sulfur species
+  are hydrogenated to H2S. A cold separator returns the hydrogen-rich gas to the reactors (the
+  recycle is inside the duty calculation, not a stream) and a depentaniser takes off the C4/C5
+  cut and the dissolved gas, leaving the C6-C8 heart cut for aromatics extraction. This is the
+  configuration the LVOC BREF (2017) describes in section 4.2.2.1.
+
+  The feed composition (with its sulfur, 218 ppm(wt)) and the hydrogen used per tonne of pygas
+  are those of the pygas feed of the aromatics complex, node A1, of the open Port of Rotterdam
+  dataset of Tan et al. (2024, CC BY 4.0, NOTICE.md); the conditions of the two reactors and the
+  product sulfur are from US 4,098,683 A. The splits of the columns and the conversions are
+  ASSUMED; temperatures, duties and powers come from a short script (scripts/balance.py:
+  ideal-gas enthalpies with vaporisation, Raoult flashes, Underwood minimum reflux). The model's
+  hydrogen consumption (0.48 wt% of the pygas) is 3 to 12 % below the 0.50 to 0.55 wt% the
+  dataset implies, depending on which of the node's outlets are counted; its steam use is above
+  the BREF range because the columns are not heat-integrated (DESIGN.md).
+families: [aromatics]
+keywords: [pyrolysis gasoline, pygas, hydrotreating, selective hydrogenation, diene hydrogenation, hydrodesulfurisation, styrene, dicyclopentadiene, heart cut, benzene, toluene, xylenes, aromatics extraction feed, depentaniser, steam cracker, Rotterdam cluster]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals, fuels]
+  unit_operations: [distillation, reaction, hydrogenation, compression, heat-exchange]
+  region: EU
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept design from open sources; not reviewed by a person. The feed composition and the
+    hydrogen ratio are those of one node of an open industrial-cluster dataset (Tan et al. 2024,
+    node A1, the aromatics complex), with the identities of its lumps ASSUMED, its three sulfur
+    species lumped as thiophene and three minor components lumped or dropped (D-003, D-004).
+    DCPD cracking in the hot predistillation bottoms is not modelled (L-5). Column splits,
+    conversions, the recycle-gas rate
+    and the exchanger approach are ASSUMED; the recycle loops are not streams (L-1); the
+    thermodynamics are ideal (Raoult, ideal gas, L-2). The steam use (420 kWh/t of heart cut) is
+    above the LVOC BREF range for pygas units (182 to 363 kWh/t) because no heat integration is
+    modelled (D-009).
+chemistry:
+  inputs:
+    - {chemical: pyrolysis-gasoline, role: feedstock, note: "feed:PYG, raw pyrolysis gasoline of a naphtha steam cracker, 100 t/h: composition of the Rotterdam dataset's FS-PYGAS (node A1), with its 218 ppm(wt) S lumped as thiophene (D-003, D-004). No producer linked: ethylene-naphtha-1, which will make it, is not in the library yet, so the LCA keeps it a gap (D-010)"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Make-up hydrogen 99.9 mol% at 2850 kPa(a) from hydrogen-1, 1057 kg/h, the Rotterdam node's ratio to pygas (D-006)"}
+  outputs:
+    - {chemical: hydrotreated-pyrolysis-gasoline, role: main-product, inventory_key: "product:HCUT", note: "C6-C8 heart cut, 62.3 t/h: 78.9 wt% aromatics (40.0 wt% benzene), below 1 ppm(wt) S, to aromatics extraction"}
+    - {chemical: hydrogenated-pyrolysis-c5-cut, role: co-product, inventory_key: "product:C5CUT", note: "Hydrogenated C4/C5 cut from the depentaniser, 22.7 t/h, mostly isopentane and n-pentane, back to the cracker as feed (ASSUMED use, D-005)"}
+    - {chemical: pyrolysis-c9-plus-cut, role: co-product, inventory_key: "product:C9CUT", note: "C9+ cut of the vacuum rerun column, 12.6 t/h, with the dicyclopentadiene and naphthalene, to fuel oil blending or resin feed (D-005)"}
+    - {chemical: refinery-fuel-gas, role: co-product, inventory_key: "product:OFFGAS", note: "Recycle-gas purge and depentaniser vent, 3.4 t/h, 86 mol% H2 with C4/C5 and 0.2 mol% H2S, to the site fuel gas system after amine treating outside the boundary (D-007)"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam 1500 kPa(a), 26.2 MW: the reboilers of C-101, C-102 and C-401 and the first-stage feed heater E-201"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "Pumps and the make-up and recycle compressors, 0.93 MW"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "36.2 MW removed: the column condensers and the effluent trim cooler"}
+basis:
+  capacity: "100 t/h raw pyrolysis gasoline (800 kt/a in 8000 h), 62.3 t/h heart cut, ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic EU steam-cracker site with a hydrogen supply, fuel gas system and amine treating (not chosen)
+references:
+  - {title: "ChemE-as-Code/process-library issue 1906 (request: pygas hydrotreating and toluene disproportionation)", url: "https://github.com/ChemE-as-Code/process-library/issues/1906"}
+  - {title: "ChemE-as-Code/process-library issue 1887 (tracker: processes from the Rotterdam industrial-cluster dataset)", url: "https://github.com/ChemE-as-Code/process-library/issues/1887"}
+  - {title: "Tan, Ibarra-Gonzalez, Nikolic, Ramirez Ramirez (2024) Understanding the Level of Integration in Existing Chemical Clusters: Case Study in the Port of Rotterdam. Circular Economy and Sustainability 5(1):125-146", doi: 10.1007/s43615-024-00410-5}
+  - {title: "Tan, Ibarra-Gonzalez, Nikolic, Ramirez Ramirez (2024) Representative model of the Port of Rotterdam input data, 4TU.ResearchData, CC BY 4.0 (node A1, the aromatics complex: its pygas feed FS-PYGAS and hydrogen feed FS-H2-1)", doi: 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545}
+  - {title: "Falcke et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals, JRC EUR 28882 EN, section 4.2.2.1 and Table 4.3", doi: 10.2760/77304}
+  - {title: "US 4,098,683 A (Google Patents): two-stage hydrotreating of pyrolysis gasoline, reactor conditions and product sulfur", url: "https://patents.google.com/patent/US4098683A/en"}
+  - {title: "PubChem compound records of the model components (benzene CID 241, toluene 1140, styrene 7501, thiophene 8030, dicyclopentadiene 6492)", url: "https://pubchem.ncbi.nlm.nih.gov/"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/pygas-hydrotreating-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

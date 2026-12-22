@@ -92,6 +92,7 @@ feeds:
       - {id: est, direction: out, kind: energy}
       - {id: gly, direction: out, kind: energy}
       - {id: gly2, direction: out, kind: energy}
+      - {id: site, direction: out, kind: energy}
 products:
   - {id: BD, title: "Biodiesel (FAME) to storage", category: product, ports: [{id: in, direction: in}]}
   - {id: CGLY, title: "Crude glycerol (about 87 wt%) to sale or refining (glycerol-1)", category: by_product, ports: [{id: in, direction: in}]}
@@ -128,6 +129,7 @@ blocks:
       - {id: r1, direction: out}
       - {id: r2, direction: out}
       - {id: power, direction: in, kind: energy}
+      - {id: site, direction: in, kind: energy}
   - id: RXN
     title: Transesterification (two CSTRs with glycerol decanters)
     class: ReactingChemicals
@@ -198,6 +200,7 @@ steps:
       - {id: rec, direction: in}
       - {id: out, direction: out}
       - {id: power, direction: in, kind: energy, delegates: power}
+      - {id: site, direction: in, kind: energy, delegates: site}
   - id: SP101
     block: MET
     title: Methanol and catalyst split to the two reactors
@@ -394,7 +397,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: design basis}
         pressure: {value: 300, provenance: assumed, source: design basis}
         composition: {basis: mass_fraction, values: {TG: 1.0}, provenance: assumed, source: "D-004: refined, dry soybean oil as one triglyceride lump; free fatty acids below 0.05 % in refined oils (Van Gerpen et al. 2004, p. 52) not carried"}
-        flow: {value: 4071.78, provenance: calculated, source: 'cheme process propagate: spec rate (S27 t/a 32420)', fingerprint: 98fd4302510fe48a}
+        flow: {value: 4071.78, provenance: calculated, source: 'cheme process propagate: spec rate (S27 t/a 32420)', fingerprint: 0187f0052e41de2a}
   - id: S3
     title: Fresh methanol
     from: MEOHF.out
@@ -405,7 +408,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: design basis}
         pressure: {value: 300, provenance: assumed, source: design basis}
         composition: {basis: mass_fraction, values: {MEOH: 1.0}, provenance: assumed, source: "D-005: anhydrous methanol (Van Gerpen et al. 2004, p. 32), from methanol-1"}
-        flow: {value: 422.689, provenance: calculated, source: 'cheme process propagate: spec methanol-ratio (S5 MEOH per S1 TG (mole) 6)', fingerprint: 98fd4302510fe48a}
+        flow: {value: 422.689, provenance: calculated, source: 'cheme process propagate: spec methanol-ratio (S5 MEOH per S1 TG (mole) 6)', fingerprint: 0187f0052e41de2a}
   - id: S4
     title: Sodium methoxide solution 25 wt% in methanol
     from: CATF.out
@@ -416,7 +419,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: design basis}
         pressure: {value: 300, provenance: assumed, source: design basis}
         composition: {basis: mass_fraction, values: {NAOME: 0.25, MEOH: 0.75}, provenance: given, source: "D-005: sodium methoxide usually as a 25 % solution in methanol (Van Gerpen et al. 2004, p. 33)"}
-        flow: {value: 40.7178, provenance: calculated, source: 'cheme process propagate: spec rate (0.01 x S1)', fingerprint: 98fd4302510fe48a}
+        flow: {value: 40.7178, provenance: calculated, source: 'cheme process propagate: spec rate (0.01 x S1)', fingerprint: 0187f0052e41de2a}
   - id: S23
     title: Wash water (softened, warm)
     from: PW.out
@@ -427,7 +430,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "D-007: softened water at the design ambient; warmed to the wash's 333 K (120 to 140 F, Van Gerpen et al. 2004, p. 68) inside the wash step, by the hot esters and LP steam (Q5)"}
         pressure: {value: 300, provenance: assumed, source: design basis}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: D-007}
-        flow: {value: 4641.83, provenance: calculated, source: 'cheme process propagate: spec rate (1.14 x S1)', fingerprint: 98fd4302510fe48a}
+        flow: {value: 4641.83, provenance: calculated, source: 'cheme process propagate: spec rate (1.14 x S1)', fingerprint: 0187f0052e41de2a}
   - id: S24
     title: Hydrochloric acid 33 wt% to the wash
     from: HCLW.out
@@ -438,7 +441,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: design basis}
         pressure: {value: 300, provenance: assumed, source: design basis}
         composition: {basis: mass_fraction, values: {HCL: 0.33, H2O: 0.67}, provenance: assumed, source: "D-007: the 33 wt% acid of hydrogen-chloride-1"}
-        flow: {value: 0.611989, provenance: calculated, source: 'cheme process propagate: spec rate (0.0001503 x S1)', fingerprint: 98fd4302510fe48a}
+        flow: {value: 0.611989, provenance: calculated, source: 'cheme process propagate: spec rate (0.0001503 x S1)', fingerprint: 0187f0052e41de2a}
   - id: S29
     title: Hydrochloric acid 33 wt% to the glycerol neutraliser
     from: HCLG.out
@@ -449,7 +452,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: design basis}
         pressure: {value: 300, provenance: assumed, source: design basis}
         composition: {basis: mass_fraction, values: {HCL: 0.33, H2O: 0.67}, provenance: assumed, source: "D-008: the 33 wt% acid of hydrogen-chloride-1, dosed equal to the methoxide (pH control)"}
-        flow: {value: 20.2367, provenance: calculated, source: 'cheme process propagate: spec rate (0.00497 x S1)', fingerprint: 98fd4302510fe48a}
+        flow: {value: 20.2367, provenance: calculated, source: 'cheme process propagate: spec rate (0.00497 x S1)', fingerprint: 0187f0052e41de2a}
   # methanol loop
   - id: S20
     title: Recovered methanol
@@ -460,8 +463,8 @@ streams:
       design:
         temperature: {value: 308.15, provenance: assumed, source: "D-006: condensed against cooling water"}
         pressure: {value: 300, provenance: assumed, source: design basis}
-        flow: {value: 430.849, provenance: calculated, source: 'cheme process propagate: recycle M501 from S15 S17 (tear, broyden)', fingerprint: 6b3423113ab115f4}
-        composition: {basis: mole_fraction, values: {TG: 0.0, MEOH: 1.0, FAME: 0.0, GLY: 0.0, NAOME: 0.0, HCL: 0.0, NACL: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M501 from S15 S17 (tear, broyden)', fingerprint: 6b3423113ab115f4}
+        flow: {value: 430.849, provenance: calculated, source: 'cheme process propagate: recycle M501 from S15 S17 (tear, broyden)', fingerprint: 4c41193d7ae50f09}
+        composition: {basis: mole_fraction, values: {TG: 0.0, MEOH: 1.0, FAME: 0.0, GLY: 0.0, NAOME: 0.0, HCL: 0.0, NACL: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M501 from S15 S17 (tear, broyden)', fingerprint: 4c41193d7ae50f09}
   - id: S5
     title: Methanol and catalyst to the reactors
     from: M101.out
@@ -720,6 +723,12 @@ streams:
   - {id: Q10, title: Glycerol column reboiler, kind: energy, from: MPS.c301, to: C301.reb, state: {design: {duty: {value: 128.5, provenance: assumed, source: "D-009 hand estimate, closing the column's balance on the condenser's path: Q10 = Q11 + S31 heated 333.15 to 405.15 K at 1237 kJ/(h K) = 24.7 kW, less the distillate S17 cooled as liquid from 333.15 to 308.15 K at 466 kJ/(h K) = 3.2 kW: 107.0 + 24.7 - 3.2 = 128.5 kW, on MP steam (the bottoms boil at 405 K, above what LP steam reaches, D-008)"}}}}
   - {id: Q11, title: Glycerol column condenser, kind: energy, from: C301.cond, to: CW.c301, state: {design: {duty: {value: 107.0, provenance: assumed, source: "D-009 hand estimate: at reflux 1 (ASSUMED, D-008) twice the 5.220 kmol/h of methanol overhead (S17) condensed at 40 kPa(a) (315.73 K) at 36.55 kJ/mol (thermo 0.6.1 HEOS_FIT) = 106.0 kW, the distillate subcooled to 308.15 K = 1.0 kW"}}}}
   - {id: Q12, title: Crude glycerol cooler, kind: energy, from: E301.cw, to: CW.e301, state: {design: {duty: {value: 31.6, provenance: assumed, source: "D-009 hand estimate: S31 cooled 405.15 to 313.15 K at 1237 kJ/(h K) = 31.6 kW"}}}}
+  - id: P7
+    title: Plant services and drives not listed in P1 to P6
+    kind: energy
+    from: POWER.site
+    to: M101.site
+    state: {design: {duty: {value: 83.6, provenance: assumed, source: "D-014: closes the plant's power to SRC-2's model plant of the same capacity, 439 Btu/gal = 0.12866 kWh per gallon of 3.3081 kg (0.8739 kg/L, D-002) = 0.03889 kWh/kg, x 4052.51 kg/h = 157.6 kW, less P1 to P6 (74 kW): the tank farm, transfer and loading pumps, the oil and glycerol handling, compressed air, nitrogen, lighting, buildings and control room the flowsheet does not list, ASSUMED to make up the difference"}}}
   - id: P1
     title: Methanol pumps
     kind: energy

@@ -1,0 +1,67 @@
+ ASPEN "40.0" DATETIME "12/19/2026  17:26:38:99" MACHINE "WIN-X64" SITEID ""    
+ USER ""                                                                        
+ ? SETUP GLOBAL ? \ IN-UNITS INSET = SI \ ? SETUP MAIN ? ; SI ; \ COMMENTS      
+ COMMENTS = (                                                                   
+ "; ethylene-dichloride-1, case design: drafted by cheme process aspen-input f" 
+ "; process/flowsheet.yaml and process/simulation.yaml (simulator model 840d41" 
+ "; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109)."  
+ "; REVIEW R101 (conversion reactor): RSTOIC applies the conversions in parall" 
+ "; R101: RSTOIC R101, its product R101P split into vapour and liquid by the a" 
+ ) \ \ TITLE TITLE = "ETHYLENE-DICHLORIDE-1 CASE DESIGN" \ ? %M FLOWSHEET       
+ GLOBAL ? ; SI ; \ BLOCK BLKID = M101 IN = (S1 X S2 X) OUT = (S3 X) \ \ BLOCK   
+ BLKID = R101 IN = (S3 X) OUT = (R101P X) \ \ BLOCK BLKID = R101-F IN = (R101P  
+ X) OUT = (S4 X S5 X) \ \ BLOCK BLKID = E101 IN = (S4 X) OUT = (S6 X S7 X) \ \  
+ BLOCK BLKID = M102 IN = (S5 X S7 X) OUT = (S8 X) \ \ BLOCK BLKID = VLV101 IN = 
+ (S8 X) OUT = (S9 X) \ \ BLOCK BLKID = V101 IN = (S9 X) OUT = (S10 X S11 X) \ \ 
+ BLOCK BLKID = M103 IN = (S6 X S10 X) OUT = (S12 X) \ \ BLOCK BLKID = E102 IN = 
+ (S12 X) OUT = (S13 X S14 X) \ \ BLOCK BLKID = M104 IN = (S11 X S14 X) OUT =    
+ (S15 X) \ \ BLOCK BLKID = C201 IN = (S15 X) OUT = (S17 X S16 X) \ \ BLOCK      
+ BLKID = E201 IN = (S17 X) OUT = (S18 X) \ \ BLOCK BLKID = P201 IN = (S18 X)    
+ OUT = (S19 X) \ ? COMPONENTS MAIN ? ; SI ; \ COMPONENTS CID = C2H4 ANAME =     
+ "C2H4" / CID = C2H6 ANAME = "C2H6" / CID = CL2 ANAME = "CL2" / CID = HCL ANAME 
+ = "HCL" / CID = O2 ANAME = "O2" / CID = EDC ANAME = "C2H4CL2-2" / CID = TCE    
+ ANAME = "C2H3CL3" / CID = ETCL ANAME = "C2H5CL" / CID = N2 ANAME = "N2" / CID  
+ = CO2 ANAME = "CO2" / CID = H2O ANAME = "H2O" / CID = CH4 ANAME = "CH4" / CID  
+ = NAOH ANAME = "NAOH" / CID = NACL ANAME = "NACL" \ ? %M PROPERTIES MAIN ? \   
+ GPROPERTIES GOPSETNAME = PENG-ROB \ ? %M DATABANKS ? \ DATABANKS FILE-SYM-NAM  
+ = ( "APV140 PURE40" "APV140 AQUEOUS" "APV140 SOLIDS" "APV140 INORGANIC"        
+ "APV140 VLE-IG" "APV140 VLE-IG" NOASPENP ) \ ? SETUP GLOBAL ? \ STREAM-CLASS   
+ SCLASS = CONVEN \ ? STREAM MATERIAL S1 ? ; SI ; \ SUBSTREAM SSID = MIXED TEMP  
+ = 313.150 <22> <1> PRES = 400000.0 <20> <1> FLOWBASE = MASS TOTFLOW =          
+ 4.0097416670 <-80> <1> BASIS = MOLE-FRAC \ \ MOLE-FLOW SSID1 = MIXED CID =     
+ C2H4 FLOW = .99950 <-4> <0> / SSID1 = MIXED CID = C2H6 FLOW = .00050 <-4> <0>  
+ \ ? STREAM MATERIAL S2 ? ; SI ; \ SUBSTREAM SSID = MIXED TEMP = 313.150 <22>   
+ <1> PRES = 400000.0 <20> <1> FLOWBASE = MASS TOTFLOW = 10.166666670 <-80> <1>  
+ BASIS = MASS-FRAC \ \ MOLE-FLOW SSID1 = MIXED CID = CL2 FLOW = .99188150 <-3>  
+ <0> / SSID1 = MIXED CID = O2 FLOW = .00811850 <-3> <0> \ ? BLOCK MIXER M101 ?  
+ ; SI ; ? BLOCK RSTOIC R101 ? ; SI ; \ PARAM TEMP = 386.150 <22> <1> PRES =     
+ -150000.0 <20> <1> \ \ STOIC REACNO = 1 STOIC-CID = C2H4 STOIC-SSID = MIXED    
+ COEF = -1.0 <0> <0> \ \ STOIC REACNO = 1 STOIC-CID = CL2 STOIC-SSID = MIXED    
+ COEF = -1.0 <0> <0> \ \ STOIC REACNO = 2 STOIC-CID = C2H4 STOIC-SSID = MIXED   
+ COEF = -1.0 <0> <0> \ \ STOIC REACNO = 2 STOIC-CID = CL2 STOIC-SSID = MIXED    
+ COEF = -2.0 <0> <0> \ \ STOIC REACNO = 3 STOIC-CID = C2H4 STOIC-SSID = MIXED   
+ COEF = -2.0 <0> <0> \ \ STOIC REACNO = 3 STOIC-CID = CL2 STOIC-SSID = MIXED    
+ COEF = -2.0 <0> <0> \ \ STOIC1 REACNO1 = 1 STOIC-CID1 = EDC STOIC-SSID1 =      
+ MIXED COEF1 = 1.0 <0> <0> \ \ STOIC1 REACNO1 = 2 STOIC-CID1 = TCE STOIC-SSID1  
+ = MIXED COEF1 = 1.0 <0> <0> \ \ STOIC1 REACNO1 = 2 STOIC-CID1 = HCL            
+ STOIC-SSID1 = MIXED COEF1 = 1.0 <0> <0> \ \ STOIC1 REACNO1 = 3 STOIC-CID1 =    
+ TCE STOIC-SSID1 = MIXED COEF1 = 1.0 <0> <0> \ \ STOIC1 REACNO1 = 3 STOIC-CID1  
+ = ETCL STOIC-SSID1 = MIXED COEF1 = 1.0 <0> <0> \ \ CONVEX EXT-REACNO = 1       
+ KEY-SSID = MIXED KEY-CID = CL2 CONV = .9920 <0> <0> / EXT-REACNO = 2 KEY-SSID  
+ = MIXED KEY-CID = CL2 CONV = .0060 <0> <0> / EXT-REACNO = 3 KEY-SSID = MIXED   
+ KEY-CID = CL2 CONV = .0020 <0> <0> \ ? BLOCK FLASH2 R101-F ? ; SI ; \ PARAM    
+ PRES = 0.0 <20> <1> DUTY = 0.0 <13> <1> \ ? BLOCK FLASH2 E101 ? ; SI ; \ PARAM 
+ TEMP = 343.150 <22> <1> PRES = -20000.0 <20> <1> \ ? BLOCK MIXER M102 ? ; SI ; 
+ ? BLOCK VALVE VLV101 ? ; SI ; \ PARAM P-OUT = 150000.0 <20> <1> \ ? BLOCK      
+ FLASH2 V101 ? ; SI ; \ PARAM PRES = 0.0 <20> <1> DUTY = 0.0 <13> <1> \ ? BLOCK 
+ MIXER M103 ? ; SI ; ? BLOCK FLASH2 E102 ? ; SI ; \ PARAM TEMP = 263.150 <22>   
+ <1> PRES = -10000.0 <20> <1> \ ? BLOCK MIXER M104 ? ; SI ; ? BLOCK RADFRAC     
+ C201 ? ; SI ; \ PARAM NSTAGE = 23 \ \ COL-SPECS RR-BASIS = MOLE BASIS-RR =     
+ .750 <-1> <0> B-BASIS = MOLE BASIS-B = .00056887222 <-89> <1> \ \ FEEDS        
+ FEED-SID = S15 FEED-STAGE = 13 FEED-CONVEN = ON-STAGE \ \ P-SPEC PRES-STAGE =  
+ 1 STAGE-PRES = 60000.0 <20> <1> / PRES-STAGE = 23 STAGE-PRES = 75000.0 <20>    
+ <1> \ \ PRODUCTS PROD-STREAM = S17 PROD-STAGE = 1 PROD-PHASE = L / PROD-STREAM 
+ = S16 PROD-STAGE = 23 PROD-PHASE = L \ \ COL-CONFIG CONDENSER = TOTAL \ ?      
+ BLOCK HEATER E201 ? ; SI ; \ PARAM TEMP = 313.150 <22> <1> PRES = 0.0 <20> <1> 
+ \ ? BLOCK PUMP P201 ? ; SI ; \ PARAM PRES = 300000.0 <20> <1> EFF =            
+ .650 <0> <0> \ "\@"                                                            

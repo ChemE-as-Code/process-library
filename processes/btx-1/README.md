@@ -49,8 +49,8 @@ No para-xylene recovery, isomerisation or toluene conversion: mixed xylenes are 
 | co-products | 528 kg raffinate (2.6 wt% aromatics), 594 kg C9+ aromatics |
 | MP steam | 681 kWh (extraction 344, clay heater 64, the three columns 273) |
 | fired heat | 394 kWh (the reformate splitter's reboiler) |
-| electricity | 4.0 kWh (pumps; about 8.5 kWh more cut off, see below) |
-| cooling water | 1078 kWh removed |
+| electricity | 11.2 kWh (pumps 4.0, the splitter furnace's fan 0.6, air-cooler fans 6.7) |
+| heat to air, cooling water | 691 kWh (column condensers, rundown air coolers), 388 kWh removed |
 | sulfolane, clay | 0.033 kg, 0.38 kg |
 | water drained, regenerator residue | 0.30 kg, 0.029 kg |
 
@@ -58,20 +58,23 @@ Per hour, 100 t of reformate give 0.89 t of benzene, 22.97 t of toluene, 23.27 t
 xylenes, 24.87 t of raffinate and 28.01 t of C9+ aromatics (on the DOE slate before #648: 8.46,
 26.18, 25.40, 26.41 and 13.55 t).
 
-The steam and electricity of the extraction and fractionation, 685 kWh/t, sit at the low end
+The steam and electricity of the extraction and fractionation, 692 kWh/t, sit at the low end
 of the LVOC BREF's 633 to 1564 kWh/t for BTX extraction units (Table 4.3); the BREF's figures
-do not include the reformate splitter, which is usually a refinery column. Row by row, the MP
-steam (681 kWh/t) is 9 % above the BREF's steam maximum of 622 kWh/t, while the design has
-none of the BREF's fuel row (149 to 875 kWh/t): its reboilers are all on steam.
+do not include the reformate splitter, which is usually a refinery column. Row by row, the
+electricity (11.2 kWh/t) is at the low end of the BREF's 11 to 72, and the MP steam (681 kWh/t)
+is 9 % above its steam maximum of 622 kWh/t, while the design has none of the BREF's fuel row
+(149 to 875 kWh/t): its reboilers are all on steam, the xylenes column included (often fired in
+the BREF's plants; fired, the steam would be 597 kWh/t), with the extraction's prior-art heat
+and no heat integration (DESIGN.md D-014).
 
 ## How it is built
 
 | path | what |
 |---|---|
 | `process/flowsheet.yaml`, `process/materials.yaml` | the flowsheet with two design specifications (sulfolane and water make-up) and the lean solvent recycle; `cheme process propagate` solves it, `cheme process build` draws the BFD and PFD |
-| `scripts/balance.py` | the column temperatures and duties (Raoult's law, reflux 1.3 x Underwood's minimum), the extraction section's heat from US 5,176,821, the coolers and pumps, with the plant's energy closure |
+| `scripts/balance.py` | the column temperatures and duties (Raoult's law, reflux 1.3 x Underwood's minimum), the extraction section's heat from US 5,176,821, the air and water coolers, pumps and fans, with the plant's energy closure |
 | `lca/lca.yaml`, `lca/mappings.yaml` | the preliminary gate-to-gate LCI and its links; `cheme assess lca --write` writes `lca/dataset.yaml` |
-| `DESIGN.md` | every decision, source and assumption (D-001 to D-013), the core limits (L-1 to L-4) and the open inputs |
+| `DESIGN.md` | every decision, source and assumption (D-001 to D-014), the core limits (L-1 to L-4) and the open inputs |
 | `equipment/equipment-list.yaml` | the items of the PFD with their duties |
 
 ## What is weak
@@ -86,8 +89,9 @@ none of the BREF's fuel row (149 to 875 kWh/t): its reboilers are all on steam.
 - **The extraction section's heat is a patent figure** (526 Btu per lb of extract) for another
   feed, not a model; the column duties rest on ideal-liquid volatilities and an assumed reflux
   factor. No heat is integrated, so the steam is an upper estimate for this layout.
-- **Electricity is pumps only** (4.0 kWh/t, below the BREF's 11 to 72); the rest is a cut-off
-  with an assumed amount in `lca/lca.yaml`, as is the vacuum ejectors' steam.
+- **Electricity is pumps and fans** (11.2 kWh/t, from assumed efficiencies, fan pressures and
+  air temperature rise); the furnace's induced-draft fan, instrument air, lighting and heat
+  tracing are a cut-off without an amount in `lca/lca.yaml`, and the vacuum ejectors' steam one with an assumed amount.
 - **Not counted:** fugitive and vent VOC including benzene, SO2 from sulfolane degradation,
   organics in the effluents, storage (LCI exclusions); sulfolane, clay and the regenerator
   residue are LCI gaps.
