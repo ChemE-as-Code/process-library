@@ -112,7 +112,7 @@ does not make results publishable.
 <!-- written by scripts/lca_allocation_notes.py from lca/results.md, lca/lca.yaml and
 lca/inventory.csv; after cheme assess lca --write run it again, do not edit by hand -->
 
-This plant has co-products. The burdens are allocated by **exergy** (`lca.yaml`, `results.md`): CUMENE 97.1 %, LPG 2.2 %, HEAVY 0.3 %, LPSX 0.4 %. The functional unit, 1 kg CUMENE, carries **97.1 %** (factor 0.9715 in `inventory.csv`).
+This plant has co-products. The burdens are allocated by **exergy** (`lca.yaml`, `results.md`): CUMENE 97.2 %, LPG 2.2 %, HEAVY 0.3 %, LPSX 0.4 %. The functional unit, 1 kg CUMENE, carries **97.2 %** (factor 0.9715 in `inventory.csv`).
 
 The `quantity` column of `inventory.csv` (per 1 kg CUMENE) holds two bases:
 
