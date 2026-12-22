@@ -111,10 +111,10 @@ def test_c4_cut_carries_ethylene(streams):
 
 
 def test_utilities_as_stated(streams, duties):
-    """D-010: power 1.92 MW, reboiler heat 5.5 MW, LP flash heater 0.71 MW, reactor heat 20.6 MW."""
+    """D-010, D-016: power 1.92 MW, reboiler heat 5.67 MW (C-205 rigorous), LP flash heater 0.71 MW, reactor heat 20.6 MW."""
     assert (duties["Q1"] + duties["Q6"] + duties["Q7"] + duties["Q8"]) / 1000 == pytest.approx(1.92, abs=0.01)
     reb = sum(duties[q] for q in ("Q9", "Q11", "Q13", "Q15", "Q17", "Q19"))
-    assert reb / 1000 == pytest.approx(5.5, abs=0.05)
+    assert reb / 1000 == pytest.approx(5.67, abs=0.05)
     assert duties["Q5"] / 1000 == pytest.approx(0.71, abs=0.01)
     assert duties["Q3"] / 1000 == pytest.approx(20.6, abs=0.1)
 
