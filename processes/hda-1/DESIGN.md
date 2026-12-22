@@ -1845,6 +1845,10 @@ ADR 0118 and 0119: the design models every column stage by stage. `cheme process
 
 **The difference to DWSIM is model choice** (DWSIM shortcut, Aspen rigorous). Sizing takes the more demanding value: C-202 from Aspen's 4 220 / 3 494 kW, C-201 from Aspen's 146 / 1 419 kW; the stabiliser's condenser and reboiler are small against the plant's. Rerunning the rigorous design needs an AspenTech licence; the DWSIM model alone reproduces the shortcuts. D-022's "stabiliser stays a shortcut column" is settled by this: the rigorous stabiliser exists in Aspen.
 
+### D-032 C-201's off-gas leaves DWSIM at its dew point (2026-12-22)
+
+core#596: DWSIM 9.0.5's shortcut column put the vapour distillate of a partial condenser at the bubble point of its composition and flashed it there, so the off-gas S19 came out as liquid at 189 to 205 K (D-022 and D-031 noted it; the dew point is about 313 K). The worker now flashes it as saturated vapour. Re-run (`simulate --fill`, `process/simulation-run.json`): S19 at 308.8 K (D-008 assumes 313.15 K, which the flowsheet keeps), C-201 reboiler 1 293 kW (was 1 277 kW; DWSIM closes it on the distillate's enthalpy), condenser 26.8 kW unchanged. S19 goes to the fuel-gas boundary, so no other unit changes, and the flowsheet's stream values, the duties Q5 and Q6 (the hand balance) and the sizing on Aspen's 146 / 1 419 kW (D-031) stand.
+
 ## LCI summary (lca/inventory.csv, per kg benzene)
 
 Regenerated in S3a (D-024) from the inventory with the purge hydrogen PSA (`cheme assess lca --write`,
