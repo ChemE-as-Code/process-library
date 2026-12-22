@@ -23,9 +23,20 @@ WHAT IT DOES
        alpha_i = Psat_i / Psat_HK at the column's own temperature: the dew point of the
        distillate at the top pressure and the bubble point of the bottoms, with the geometric
        mean used for Underwood and Fenske (both end values are printed).
-    5. Minimum reflux by Underwood (all components, the distillate composition read from the
-       product streams, the feed condition q from a Raoult flash of the feed at its stated T and
-       P); minimum stages by Fenske (total reflux, keys only).
+    5. Minimum reflux by Underwood (all components, those distributing between the keys included:
+       one root per interval between the key volatilities, the largest Rmin taken; the
+       distillate composition read from the product streams). The feed condition q is an
+       enthalpy balance at the column's mean pressure, with the feed's enthalpy taken at its own
+       T, P and vapour fraction, so a let-down through the feed valve conserves it (a subcooled
+       liquid gives 1 + Cp_L (T_bubble - T) / Hvap; Cp by Rowlinson-Poling on the ideal-gas Cp
+       of ``chemicals``' Poling table, Hvap from the slope of the vapour pressure; see
+       ``feed_q``). Minimum stages by Fenske
+       (total reflux, keys only). The bottoms bubble point is taken at the reboiler pressure
+       when the entry records one.
+    6. A column the entry solves stage by stage (``unit: distillation_column`` in
+       ``process/simulation.yaml``, ADR 0118) is reported with its stages and reflux; when the
+       screen flags it, its tier is R: the converged rigorous column outweighs this estimate, so
+       its simulation results are what to check.
 
 ALSO REPORTED
     alpha "needed": the alpha_LK/HK at which the Underwood minimum equals the recorded design
@@ -164,7 +175,9 @@ class Row:
     credibility_why: str = ""
     flags: list = field(default_factory=list)
     self_known: str = ""          # snippet where the entry itself discusses the minimum reflux
-    tier: int = 9
+    rigorous: str = ""            # the entry's stage-by-stage column (ADR 0118), if any
+    q_note: str = ""
+    tier: int = 99
     note: str = ""
 
 
@@ -310,17 +323,139 @@ def vapour_fraction(z: dict, T: float, P_pa: float, ps: dict):
 
 
 def underwood(alpha: dict, z: dict, xD: dict, q: float, lk: str, hk: str):
-    """Underwood minimum reflux; root of sum(alpha z/(alpha-theta)) = 1-q between the keys."""
+    """Underwood minimum reflux with every component, distributing ones included.
+
+    The roots of sum(alpha z/(alpha-theta)) = 1-q lie one in each interval between adjacent
+    relative volatilities from the heavy to the light key: one root for a pair of adjacent keys,
+    one more per component whose volatility lies between them. With the distillate composition
+    known (read from the flowsheet), each root gives an estimate of Rmin + 1 from
+    sum(alpha xD/(alpha-theta)); the largest is taken (Shiras, Hanson and Gibson's conservative
+    choice for a specified distribution of the intermediate components). Leaving the
+    intermediates out drops their share of the distillate and understates the minimum."""
     a_hk, a_lk = alpha[hk], alpha[lk]
-    comps = [c for c in z if z[c] > 0 and not (a_hk < alpha[c] < a_lk and c not in (lk, hk))]
+    comps = [c for c in z if z[c] > 0 or xD.get(c, 0.0) > 0]
     def f(th):
-        return sum(alpha[c] * z[c] / (alpha[c] - th) for c in comps) - (1.0 - q)
-    eps = 1e-9 * max(1.0, a_lk)
-    th = _bisect(f, a_hk + eps, a_lk - eps)
-    if th is None:
+        return sum(alpha[c] * z[c] / (alpha[c] - th) for c in comps if z[c] > 0) - (1.0 - q)
+    poles = sorted({alpha[c] for c in comps if z[c] > 0 and a_hk <= alpha[c] <= a_lk})
+    best, best_th = None, None
+    for lo, hi in zip(poles, poles[1:]):
+        eps = 1e-9 * max(1.0, hi)
+        th = _bisect(f, lo + eps, hi - eps)
+        if th is None:
+            continue
+        r = sum(alpha[c] * xD.get(c, 0.0) / (alpha[c] - th) for c in comps) - 1.0
+        if best is None or r > best:
+            best, best_th = r, th
+    if best is None:
         return None, None
-    rmin = sum(alpha[c] * xD.get(c, 0.0) / (alpha[c] - th) for c in comps) - 1.0
-    return max(rmin, 0.0), th
+    return max(best, 0.0), best_th
+
+
+def intermediates(alpha: dict, z: dict, lk: str, hk: str, zmin=1e-4):
+    """Components whose volatility lies between the keys, at a feed fraction of at least zmin."""
+    return sorted(c for c in z if c not in (lk, hk) and z[c] >= zmin and alpha[hk] < alpha[c] < alpha[lk])
+
+
+# ---------------------------------------------------------------------------------------------
+# Feed condition q from an enthalpy balance (ideal solution)
+_cp_cache: dict[str, tuple] = {}
+
+
+def _cp_data(cas):
+    """(Cp ideal gas J/mol/K as a function of T, Tc, omega) for a CAS, or None."""
+    if cas in _cp_cache:
+        return _cp_cache[cas]
+    out = None
+    try:
+        from chemicals import acentric, critical
+        from chemicals.heat_capacity import Cp_data_Poling
+        if cas in Cp_data_Poling.index:
+            r = Cp_data_Poling.loc[cas]
+            a = [float(r["a%d" % i]) for i in range(5)]
+            if all(math.isfinite(x) for x in a):
+                cpig = lambda T, a=a: R_GAS * (a[0] + a[1] * T + a[2] * T ** 2 + a[3] * T ** 3 + a[4] * T ** 4)
+                Tc, om = critical.Tc(cas), acentric.omega(cas)
+                out = (cpig, Tc, om)
+    except Exception:
+        out = None
+    _cp_cache[cas] = out
+    return out
+
+
+def cp_liquid(cas, T):
+    """Liquid heat capacity J/mol/K by Rowlinson-Poling (corresponding states on the ideal-gas
+    Cp of the Poling table); None without data or above Tr 0.95."""
+    d = _cp_data(cas)
+    if not d or not d[1] or d[2] is None or T >= 0.95 * d[1]:
+        return None
+    from chemicals.heat_capacity import Rowlinson_Poling
+    return Rowlinson_Poling(T, d[1], d[2], d[0](T))   # the liquid Cp itself, not a departure
+
+
+def cp_gas(cas, T):
+    d = _cp_data(cas)
+    return d[0](T) if d else None
+
+
+def hvap(ps, T):
+    """Heat of vaporisation J/mol from the slope of ln Psat against 1/T (Clausius-Clapeyron,
+    ideal gas, liquid volume neglected): an estimate that grows too large near the critical point."""
+    h = 1e-3 * T
+    p1, p2 = ps(T - h)[0], ps(T + h)[0]
+    return -R_GAS * (math.log(p2) - math.log(p1)) / (1.0 / (T + h) - 1.0 / (T - h))
+
+
+def _mean_cp(fn, zf, comps, T):
+    """Mole-weighted heat capacity; the species without data take the mean of those with data.
+    (value or None, mole fraction covered)."""
+    cpi = {c: fn(comps[c].cas, T) for c in zf if zf[c] > 0}
+    known = {c: v for c, v in cpi.items() if v is not None}
+    cover = sum(zf[c] for c in known) / sum(zf[c] for c in cpi) if cpi else 0.0
+    if not known:
+        return None, cover
+    return sum(zf[c] * v for c, v in known.items()) / sum(zf[c] for c in known), cover
+
+
+def feed_q(zf: dict, Tf: float, Pf_pa: float, Pcol_pa: float, ps: dict, comps: dict):
+    """(q, note): q = (H_V,sat - H_F) / (H_V,sat - H_L,sat) at the column pressure.
+
+    The feed's enthalpy is that of its own state (vapour fraction V_F of an isothermal Raoult
+    flash at its own T and P), so a let-down through the feed valve conserves it. One reference
+    state, the saturated liquid at the feed's bubble point T_b at the column pressure (the
+    vapour is the liquid vaporised at T_b, then heated as an ideal gas):
+        h_L(T) = Cp_L (T - T_b),   h_V(T) = Hvap(T_b) + Cp_V (T - T_b),
+        H_F = (1 - V_F) h_L(Tf) + V_F h_V(Tf),
+        q = (h_V(T_d) - H_F) / (h_V(T_d) - 0),   T_d the feed's dew point at the column pressure.
+    A saturated liquid gives 1, a saturated vapour 0, a subcooled liquid more than 1, a liquid
+    let down from above the column's bubble point less than 1. Without heat capacity data for
+    90 mol% of the feed, q = 1 - V_F at the feed's own pressure (flagged)."""
+    vol = {c: x for c, x in zf.items() if x > 0 and ps[c].ok}
+    Tb = bubble_T(vol, Pcol_pa, ps)
+    Td = dew_T(vol, Pcol_pa, ps)
+    if Tb is None or Td is None:
+        return 1.0, "q set to 1: no bubble or dew point of the feed at the column pressure"
+    VF = vapour_fraction(zf, Tf, Pf_pa, ps)
+    if VF != VF:
+        return 1.0, "q set to 1: the feed flash did not converge"
+    own = "liquid" if VF == 0.0 else "vapour" if VF == 1.0 else "%.0f %% vapour" % (100 * VF)
+    rel = ("%.0f K below the column's bubble point" % (Tb - Tf) if Tf < Tb - 1.0 else
+           "%.0f K above the column's dew point" % (Tf - Td) if Tf > Td + 1.0 else
+           "between the column's bubble and dew points")
+    if (VF == 0.0 and abs(Tf - Tb) <= 1.0) or (VF == 1.0 and abs(Tf - Td) <= 1.0):
+        return 1.0 - VF, ""                       # saturated within 1 K
+    state = "%s at its own %.0f kPa(a), %s" % (own, Pf_pa / 1000.0, rel)
+    H = sum(x / sum(vol.values()) * hvap(ps[c], Tb) for c, x in vol.items())
+    cpl, cov_l = _mean_cp(cp_liquid, zf, comps, 0.5 * (Tf + Tb))
+    cpv, cov_v = _mean_cp(cp_gas, zf, comps, 0.5 * (max(Tf, Td) + Tb))
+    need_l = VF < 1.0                              # the vapour Cp always enters h_V(T_d)
+    if H <= 0 or (need_l and (cpl is None or cov_l < 0.9)) or cpv is None or cov_v < 0.9:
+        q = 1.0 - VF
+        return q, "feed %s; q = %.2f from its own vapour fraction alone (heat capacity data for too few species)" % (state, q)
+    hL = (cpl or 0.0) * (Tf - Tb)
+    hV = H + cpv * (Tf - Tb)
+    HF = (1.0 - VF) * hL + VF * hV
+    HVsat = H + cpv * (Td - Tb)
+    return (HVsat - HF) / HVsat, "feed " + state
 
 
 # ---------------------------------------------------------------------------------------------
@@ -414,13 +549,15 @@ def num(v):
 
 def unit_scale(units: dict, kind: str):
     u = (units or {}).get(kind, "")
-    if kind == "pressure":
+    if kind == "pressure":   # to kPa (every flowsheet of the library uses kPa(a) today)
         if u.startswith("bar"):
             return 100.0, 0.0
         if u.startswith("MPa"):
             return 1000.0, 0.0
-        if u.startswith("Pa") and not u.startswith("Pa"):  # never
-            return 1.0, 0.0
+        if u.startswith("atm"):
+            return 101.325, 0.0
+        if u.startswith("Pa"):
+            return 0.001, 0.0
         return 1.0, 0.0
     if kind == "temperature":
         if "C" in u and "K" not in u:
@@ -571,12 +708,22 @@ class EntryInfo:
     # --- reflux ------------------------------------------------------------------------------
     def reflux(self, tag, sid):
         """(value, source, recorded_rmin, light_key, heavy_key, P_kPa, P_source, hits)"""
-        res = dict(R=None, Rsrc="", rmin=None, rmin_src="", lk=None, hk=None, P=None, Psrc="", others=[], known="")
+        res = dict(R=None, Rsrc="", rmin=None, rmin_src="", lk=None, hk=None, P=None, Psrc="", others=[], known="",
+                   Pbot=None, rigorous="")
         variants = tag_variants(tag, sid)
         # 1. structured simulation inputs / datasheets, keyed by the step id or the tag
         for path, y in self.sim:
             for key in variants:
                 for d in find_keyed(y, key):
+                    # ADR 0118: a stage-by-stage column the entry solves at its own reflux
+                    if not res["rigorous"] and (d.get("unit") == "distillation_column" or (
+                            d.get("unit") is None and "stages" in d and "condenser_spec" in d)):
+                        cs = d.get("condenser_spec") or {}
+                        res["rigorous"] = "%s %s: distillation_column, %s stages, feed stage %s, reflux %s" % (
+                            path, key, d.get("stages", "?"), d.get("feed_stage", "?"),
+                            cs.get("reflux_ratio", "?") if isinstance(cs, dict) else "?")
+                    if res["Pbot"] is None and "reboiler_pressure" in d:
+                        res["Pbot"] = num(d["reboiler_pressure"])
                     for sub in walk(d):
                         if res["R"] is None:
                             v = num(sub.get("reflux_ratio")) if "reflux_ratio" in sub else None
@@ -724,8 +871,7 @@ def pair_credibility(comps, feed_mol, lk, hk):
             why.append("key %s is polar/H-bonding" % c)
     hay = list(names.values())
     for a, b in AZEO_FRAGMENTS:
-        if any(a in n for n in hay) and any(b in n for n in hay if b not in a or True) and \
-                any(a in n for n in hay) and any(b in n for n in hay):
+        if any(a in n for n in hay) and any(b in n for n in hay):
             # fragments must hit two different species
             hits_a = {c for c, n in names.items() if a in n}
             hits_b = {c for c, n in names.items() if b in n}
@@ -885,9 +1031,12 @@ def analyse(pname, pdir, fs, comps, info: EntryInfo, rows, verbose=False):
             row.status, row.reason = "not-analysed", "no operating pressure found"
             continue
         row.P_top_kPa = Ptop
+        row.rigorous = look["rigorous"]
         Ppa = Ptop * 1000.0
+        Pbot = look["Pbot"] if look["Pbot"] and look["Pbot"] >= Ptop else Ptop   # reboiler pressure when recorded
+        Pcol = 0.5 * (Ptop + Pbot) * 1000.0                                       # the feed enters at about the mean
         Td = dew_T({c: xD[c] for c in vol if xD[c] > 0}, Ppa, ps)
-        Tb = bubble_T({c: xB[c] for c in vol if xB[c] > 0}, Ppa * 1.0, ps)
+        Tb = bubble_T({c: xB[c] for c in vol if xB[c] > 0}, Pbot * 1000.0, ps)
         if Td is None or Tb is None:
             row.status, row.reason = "not-analysed", "Raoult dew/bubble point not found (non-condensables?)"
             continue
@@ -936,23 +1085,34 @@ def analyse(pname, pdir, fs, comps, info: EntryInfo, rows, verbose=False):
         row.alpha_top, row.alpha_bot = a_top[lk], a_bot[lk]
         row.alpha_used = alpha[lk]
         # q of the feed (flow-weighted over the feed streams)
-        qs, wts = [], []
+        # (the feed as it enters the column, at the column's mean pressure, not the stream's own
+        # pressure upstream of the feed valve; subcooling and superheat by an enthalpy balance)
+        qs, wts, notes = [], [], []
         for s in fstreams:
             state = stream_state(s, units)
             mf = molar_flows(state, comps)
             if not mf:
                 continue
             zf = {c: v / sum(mf.values()) for c, v in mf.items()}
-            Pf = (state["P"] or Ptop) * 1000.0
             Tf = state["T"]
             if Tf is None:
                 qs.append(1.0)
+                notes.append("q set to 1: feed temperature not stated")
             else:
-                V = vapour_fraction({c: zf.get(c, 0.0) for c in zf}, Tf, Pf, ps)
-                qs.append(1.0 - V if V == V else 1.0)
+                Pf = state["P"] * 1000.0 if state["P"] else Pcol
+                qv, note = feed_q({c: zf.get(c, 0.0) for c in zf}, Tf, Pf, Pcol, ps, comps)
+                qs.append(qv)
+                if note:
+                    notes.append(note)
             wts.append(sum(mf.values()))
         q = sum(a * b for a, b in zip(qs, wts)) / sum(wts) if wts else 1.0
         row.q = q
+        row.q_note = "; ".join(notes)
+        if any("from the vapour fraction alone" in n or "q set to 1" in n for n in notes):
+            row.flags.append(row.q_note)
+        mids = intermediates(alpha, z, lk, hk)
+        if mids:
+            row.flags.append("distributing components between the keys: %s" % ",".join(mids))
         try:
             rmin, theta = underwood(alpha, z, xD, q, lk, hk)
         except Exception as e:  # pragma: no cover
@@ -1016,10 +1176,14 @@ def rank(row: Row):
     textR = row.design_R_source and not row.design_R_source.startswith(("process/simulation", "datasheets/", "equipment-list", "scripts/"))
     w = (1 if weak else 0) + (1 if textR else 0)
     if row.status == "inverted":
-        return (6 + cred, w, 0.0)
+        return ((9 if row.rigorous else 6 + cred), w, 0.0)
     if row.status != "analysed" or row.ratio is None:
         return (20 if row.status == "analysed" else 30, w, 0.0)
     r = row.ratio
+    if row.rigorous and r < 1.10:
+        # ADR 0118: the entry solves this column stage by stage at its reflux; a converged
+        # rigorous column that meets its keys outweighs an ideal-solution estimate
+        return (9, w, r)
     if r < 1.0:
         return (cred, w, r)
     if r < 1.10:
@@ -1032,7 +1196,8 @@ def tier_label(row):
     return {0: "A infeasible, near-ideal", 1: "B infeasible, moderately polar", 2: "C infeasible, non-ideal mixture (candidate only)",
             3: "D marginal <1.10x, near-ideal", 4: "D marginal <1.10x, moderately polar", 5: "D marginal <1.10x, non-ideal",
             6: "E split against Raoult order, near-ideal", 7: "E split against Raoult order, moderately polar",
-            8: "E split against Raoult order, non-ideal"}.get(t, "F passes ideal screen" if t < 20 else
+            8: "E split against Raoult order, non-ideal",
+            9: "R flagged, but the entry solves the column stage by stage (ADR 0118): check its simulation, not this estimate"}.get(t, "F passes ideal screen" if t < 20 else
                                                           ("G no design reflux recorded" if t == 20 else "H not analysed"))
 
 
@@ -1095,7 +1260,10 @@ def main(argv=None):
                 tier_label(r).split()[0], r.process, r.step, r.tag, fmt(r.design_R), fmt(r.rmin), fmt(r.ratio),
                 fmt(r.alpha_top, 3), fmt(r.alpha_bot, 3), fmt(r.alpha_used, 3), fmt(r.alpha_breakeven, 2), fmt(r.T_top, 0), fmt(r.T_bot, 0),
                 fmt(r.P_top_kPa, 0), fmt(r.q, 2), r.lk, r.hk, fmt(r.nmin, 1), r.credibility,
-                ("%s (%s)" % (fmt(r.rmin_recorded), r.rmin_recorded_origin)) if r.rmin_recorded is not None else "not recorded", "; ".join(r.flags + ([r.reason] if r.status == "inverted" else []))))
+                ("%s (%s)" % (fmt(r.rmin_recorded), r.rmin_recorded_origin)) if r.rmin_recorded is not None else "not recorded",
+                "; ".join(r.flags + ([r.reason] if r.status == "inverted" else [])
+                          + ([r.q_note] if r.q_note and r.q_note not in r.flags else [])
+                          + (["rigorous: " + r.rigorous] if r.rigorous else []))))
     out.append("\n## Not analysed\n")
     out.append("| process | step (tag) | reason |")
     out.append("|---|---|---|")
