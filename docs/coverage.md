@@ -316,6 +316,9 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 205 | `acetone` | Acetone by dehydrogenation of isopropanol (hydrogen co-product) | oxygenates | n/a, to be sourced | low | VOC emissions | - | 2 | acetone-ipa-1 (T2) |
 | 206 | `isobutene-tba` | Isobutene, high purity (tert-butanol dehydration) | olefins | n/a, to be sourced | n/a | - | - | 2 | isobutene-tba-1 (T2) |
 | 207 | `hydrotreated-pyrolysis-gasoline` | Hydrotreated pyrolysis gasoline (C6-C8 heart cut for aromatics extraction) | aromatics | n/a, to be sourced | low | - | btx | 2 | pygas-hydrotreating-1 (T2) |
+| 208 | `isobutylbenzene` | Isobutylbenzene (feed of ibuprofen) | aromatics | n/a, to be sourced | n/a | - | ibuprofen | 2 | isobutylbenzene-1 (T2) |
+| 209 | `bromomethane` | Bromomethane (methyl bromide) | chlorinated-organics | n/a, to be sourced | n/a | - | - | 2 | bromomethane-1 (T2) |
+| 210 | `sodium-methoxide` | Sodium methoxide (30 wt% solution in methanol) | inorganic-chemicals | n/a, to be sourced | low | - | biodiesel, dimethylformamide, formic-acid, thiamine | 2 | sodium-methoxide-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);

@@ -27,6 +27,21 @@ kpis:
           locator: Section 2.1.1.5, p. 10
           kind: bref
           accessed: "2026-11-01"
+  isobutylbenzene-toluene-consumption:
+    title: Toluene fed per kg of isobutylbenzene
+    unit: kg/kg
+    no_open_reference: >-
+      No open plant or licensor consumption figure for the toluene/propylene side-chain alkylation
+      found (2026-12-16). Read: US 4,952,546 A, US 3,291,847 A and US 12,312,290 B2 (selectivities
+      and conversions of batch runs, no plant consumption), US 2,995,610 A (search summary only).
+      The stoichiometric requirement is 0.686 kg/kg and is a floor, not a benchmark.
+  isobutylbenzene-propylene-consumption:
+    title: Propylene fed per kg of isobutylbenzene
+    unit: kg/kg
+    no_open_reference: >-
+      As for the toluene consumption: the open patents give selectivities per batch run, not a plant
+      consumption (2026-12-16). The stoichiometric requirement is 0.314 kg/kg and is a floor, not a
+      benchmark.
   cumene-specific-electricity:
     title: Electricity per t of cumene
     unit: kWh/t
@@ -362,3 +377,11 @@ datasets:
         expression: feed:POWER / product:HCUT
         reference: bref-lvoc-pygas-units-electricity
         out_of_range_reason: "14.96 kWh/t against the BREF's 15 to 54: the flowsheet counts the pumps, the make-up compressor and the recycle-gas compressor only; air coolers, the vacuum system, the heater's fans and instrument air are not counted (pygas-hydrotreating-1 D-008, D-009, lca/lca.yaml cut-offs)."
+  # processes/isobutylbenzene-1 DESIGN.md D-005, D-011: the flowsheet-derived dataset (DWSIM balance);
+  # no open consumption figure, so both KPIs record no_open_reference (the stoichiometric floors are in DESIGN.md D-011).
+  - process: isobutylbenzene-1
+    dataset: isobutylbenzene-from-toluene-and-propylene-side-chain-alkylation-over-na-k2co3-5-kt-a
+    conditions: {technology: "side-chain alkylation over sodium on potassium carbonate, light-ends, toluene and isomer columns", basis: conceptual design (simulated flowsheet)}
+    kpis:
+      isobutylbenzene-toluene-consumption: {expression: feed:TOLF / product:IBBP, per: product:IBBP}
+      isobutylbenzene-propylene-consumption: {expression: feed:PROPF / product:IBBP, per: product:IBBP}
