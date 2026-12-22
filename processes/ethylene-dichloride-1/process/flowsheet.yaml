@@ -319,7 +319,7 @@ steps:
     class: Separating
     recovery:
       outlets:
-        gas: {N2: 1.0, O2: 1.0, CO2: 1.0, H2O: 0.45}
+        gas: {N2: 1.0, O2: 1.0, CO2: 1.0, H2O: 0.44}
       provenance: assumed
       source: "D-010: split chosen so that the scrubbed flue gas leaves at 343 K saturated (water vapour pressure 31 kPa at 102 kPa, 0.31 mole fraction, checked in tests) and the brine holds about 17 wt% NaCl; the quench water S38 is set to match"
     ports:
@@ -600,7 +600,7 @@ streams:
     to: CW.r501
     state:
       design:
-        duty: {value: 1281.7, provenance: assumed, source: "scripts/edc_balance.py: enthalpy balance of the quench and scrubber on the formation basis (D-010)"}
+        duty: {value: 1283.5, provenance: assumed, source: "scripts/edc_balance.py: enthalpy balance of the quench and scrubber on the formation basis (D-010)"}
   - id: Q9
     title: P-101 loop condensate pump power
     kind: energy
@@ -616,7 +616,7 @@ streams:
     to: P202.power
     state:
       design:
-        duty: {value: 4.10, provenance: assumed, source: "scripts/edc_balance.py: the reflux (0.75 times S17) lifted 300 kPa and the heavy ends S16 to 600 kPa(a) at the liquid burner, pressures and efficiencies ASSUMED (D-016)"}
+        duty: {value: 4.11, provenance: assumed, source: "scripts/edc_balance.py: the reflux (0.75 times S17) lifted 300 kPa and the heavy ends S16 to 600 kPa(a) at the liquid burner, pressures and efficiencies ASSUMED (D-016)"}
   - id: Q11
     title: K-201 vacuum pump power
     kind: energy
@@ -632,7 +632,7 @@ streams:
     to: X501.fan
     state:
       design:
-        duty: {value: 17.05, provenance: assumed, source: "scripts/edc_balance.py: the air S31 from 101.3 kPa to its 110 kPa(a), efficiency 0.70 ASSUMED (D-016)"}
+        duty: {value: 16.77, provenance: assumed, source: "scripts/edc_balance.py: the air S31 from 101.3 kPa to its 110 kPa(a), efficiency 0.70 ASSUMED (D-016)"}
   - id: Q13
     title: P-501 quench and scrubber circulation pump power
     kind: energy
@@ -640,7 +640,7 @@ streams:
     to: R501.pump
     state:
       design:
-        duty: {value: 13.15, provenance: assumed, source: "scripts/edc_balance.py: the liquor that carries Q8 through its cooler with an 8 K range, 250 kPa, efficiency 0.65, all ASSUMED (D-016)"}
+        duty: {value: 13.16, provenance: assumed, source: "scripts/edc_balance.py: the liquor that carries Q8 through its cooler with an 8 K range, 250 kPa, efficiency 0.65, all ASSUMED (D-016)"}
 
   - id: S30
     title: Natural gas to the incinerator
@@ -662,7 +662,7 @@ streams:
       design:
         temperature: {value: 298.15, provenance: assumed, source: "D-010"}
         pressure: {value: 110, provenance: assumed, source: "D-010: fan discharge"}
-        flow: {value: 5861.6, basis: mass, provenance: assumed, source: "scripts/edc_balance.py: the air flow at which the adiabatic flue gas is at 1373 K, the 1100 C of Directive 2010/75/EU for waste with more than 1 % halogenated organics (D-010); the excess air holds the temperature, not a fuel"}
+        flow: {value: 5765.1, basis: mass, provenance: assumed, source: "scripts/edc_balance.py: the air flow at which the adiabatic flue gas is at 1373 K, the 1100 C of Directive 2010/75/EU for waste with more than 1 % halogenated organics (D-010); the excess air holds the temperature, not a fuel"}
         composition: {basis: mole_fraction, values: {N2: 0.79, O2: 0.21}, provenance: assumed, source: "D-010: dry air, argon counted as nitrogen"}
         calculated:
           molar_mass: {value: 28.8503, unit: kg/kmol, provenance: calculated, source: 'cheme process props: thermo 0.6.1, PR', fingerprint: 713451111b6138d6, origin: correlation}
@@ -678,8 +678,8 @@ streams:
     state:
       design:
         pressure: {value: 110, provenance: assumed, source: "D-010: lowest inlet of the mixer"}
-        flow: {value: 6610.54, provenance: calculated, source: 'cheme process propagate: mixer M501 from S13 S16 S30 S31', fingerprint: 329d2d4f25d634f7}
-        composition: {basis: mole_fraction, values: {C2H4: 0.0156328, C2H6: 0.000984931, CL2: 0.0, HCL: 0.00552626, O2: 0.235025, EDC: 0.00117379, TCE: 0.00877596, ETCL: 0.000148322, N2: 0.727086, CO2: 0.0, H2O: 0.0, CH4: 0.00564756, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M501 from S13 S16 S30 S31', fingerprint: 42d4f35bd6653cc6}
+        flow: {value: 6514.04, provenance: calculated, source: 'cheme process propagate: mixer M501 from S13 S16 S30 S31', fingerprint: c1c7d2aad5bea640}
+        composition: {basis: mole_fraction, values: {C2H4: 0.0158733, C2H6: 0.00100008, CL2: 0.0, HCL: 0.00561128, O2: 0.23541, EDC: 0.00119185, TCE: 0.00891098, ETCL: 0.000150604, N2: 0.726118, CO2: 0.0, H2O: 0.0, CH4: 0.00573445, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M501 from S13 S16 S30 S31', fingerprint: c6e88d7c391f3d65}
   - id: S33
     title: Incinerator flue gas
     from: X501.out
@@ -689,8 +689,8 @@ streams:
       design:
         temperature: {value: 1373.15, provenance: assumed, source: "D-010: 1100 C, Directive 2010/75/EU Article 50(2) for waste with more than 1 % halogenated organics; the air flow of S31 is set to reach it adiabatically (cheme run scripts/edc_balance.py)"}
         pressure: {value: 105, provenance: assumed, source: "D-010: incinerator and quench draught"}
-        flow: {value: 6610.54, provenance: calculated, source: 'cheme process propagate: reactor X501 from S32', fingerprint: f922e3bbf3a74a0f}
-        composition: {basis: mole_fraction, values: {C2H4: 0.0, C2H6: 0.0, CL2: 0.0, HCL: 0.033678, O2: 0.14947, N2: 0.712862, CO2: 0.0579234, H2O: 0.0460667, CH4: 0.0, EDC: 0.0, TCE: 0.0, ETCL: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor X501 from S32', fingerprint: ca8153fb41835f28}
+        flow: {value: 6514.04, provenance: calculated, source: 'cheme process propagate: reactor X501 from S32', fingerprint: fbe45476839965f1}
+        composition: {basis: mole_fraction, values: {C2H4: 0.0, C2H6: 0.0, CL2: 0.0, HCL: 0.0341859, O2: 0.148558, N2: 0.711698, CO2: 0.0587968, H2O: 0.0467614, CH4: 0.0, EDC: 0.0, TCE: 0.0, ETCL: 0.0, NAOH: 0.0, NACL: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor X501 from S32', fingerprint: 107988205d3162c6}
   - id: S34
     title: Caustic soda 50 wt%
     from: NAOH.out
@@ -701,7 +701,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "D-010"}
         pressure: {value: 200, provenance: assumed, source: "D-010"}
         composition: {basis: mass_fraction, values: {H2O: 0.5, NAOH: 0.5}, provenance: assumed, source: "D-010: chlor-alkali-1's 50 wt% caustic soda"}
-        flow: {value: 636.919, provenance: calculated, source: 'cheme process propagate: spec caustic (S34 NAOH per S33 HCL (mole) 1.05)', fingerprint: 9b3e4c3b900ca3c6}
+        flow: {value: 636.919, provenance: calculated, source: 'cheme process propagate: spec caustic (S34 NAOH per S33 HCL (mole) 1.05)', fingerprint: 1fa42556653b8472}
   - id: S38
     title: Quench water
     from: QW.out
@@ -722,8 +722,8 @@ streams:
       design:
         temperature: {value: 343.15, provenance: assumed, source: "D-010: quench and scrubber outlet"}
         pressure: {value: 105, provenance: assumed, source: "D-010"}
-        flow: {value: 10317.5, provenance: calculated, source: 'cheme process propagate: reactor R501 from S33 S34 S38', fingerprint: e54f2ded1a28d5b0}
-        composition: {basis: mole_fraction, values: {C2H4: 0.0, C2H6: 0.0, CL2: 0.0, HCL: 0.0, O2: 0.0798993, N2: 0.381061, CO2: 0.030963, H2O: 0.489174, CH4: 0.0, EDC: 0.0, TCE: 0.0, ETCL: 0.0, NAOH: 0.000900147, NACL: 0.0180026}, provenance: calculated, source: 'cheme process propagate: reactor R501 from S33 S34 S38', fingerprint: 42c2bb834c18b224}
+        flow: {value: 10221.0, provenance: calculated, source: 'cheme process propagate: reactor R501 from S33 S34 S38', fingerprint: d7313f2b4ddf70d8}
+        composition: {basis: mole_fraction, values: {C2H4: 0.0, C2H6: 0.0, CL2: 0.0, HCL: 0.0, O2: 0.0788583, N2: 0.377787, CO2: 0.0312108, H2O: 0.493089, CH4: 0.0, EDC: 0.0, TCE: 0.0, ETCL: 0.0, NAOH: 0.000907327, NACL: 0.0181467}, provenance: calculated, source: 'cheme process propagate: reactor R501 from S33 S34 S38', fingerprint: bb61a647b6085da1}
   - id: S36
     title: Stack gas
     from: V501.gas
@@ -733,8 +733,8 @@ streams:
       design:
         temperature: {value: 343.15, provenance: assumed, source: "D-010: leaves the separator at the scrubber's temperature"}
         pressure: {value: 102, provenance: assumed, source: "D-010"}
-        flow: {value: 7817.6, provenance: calculated, source: 'cheme process propagate: separator V501 from S35', fingerprint: 2b22925092440215}
-        composition: {basis: mole_fraction, values: {H2O: 0.309147, HCL: 0.0, NAOH: 0.0, NACL: 0.0, EDC: 0.0, TCE: 0.0, ETCL: 0.0, C2H4: 0.0, C2H6: 0.0, CL2: 0.0, O2: 0.11221, N2: 0.535159, CO2: 0.0434842, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V501 from S35', fingerprint: 2b22925092440215}
+        flow: {value: 7683.98, provenance: calculated, source: 'cheme process propagate: separator V501 from S35', fingerprint: fade08344c95e0b7}
+        composition: {basis: mole_fraction, values: {H2O: 0.307824, HCL: 0.0, NAOH: 0.0, NACL: 0.0, EDC: 0.0, TCE: 0.0, ETCL: 0.0, C2H4: 0.0, C2H6: 0.0, CL2: 0.0, O2: 0.111885, N2: 0.536009, CO2: 0.0442822, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V501 from S35', fingerprint: fade08344c95e0b7}
   - id: S37
     title: Scrubber brine
     from: V501.brine
@@ -744,6 +744,6 @@ streams:
       design:
         temperature: {value: 343.15, provenance: assumed, source: "D-010: leaves the separator at the scrubber's temperature"}
         pressure: {value: 150, provenance: assumed, source: "D-010"}
-        flow: {value: 2499.9, provenance: calculated, source: 'cheme process propagate: separator V501 from S35', fingerprint: 2b22925092440215}
-        composition: {basis: mole_fraction, values: {H2O: 0.934354, HCL: 0.0, NAOH: 0.00312607, NACL: 0.0625202, EDC: 0.0, TCE: 0.0, ETCL: 0.0, C2H4: 0.0, C2H6: 0.0, CL2: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V501 from S35', fingerprint: 2b22925092440215}
+        flow: {value: 2537.02, provenance: calculated, source: 'cheme process propagate: separator V501 from S35', fingerprint: fade08344c95e0b7}
+        composition: {basis: mole_fraction, values: {H2O: 0.93545, HCL: 0.0, NAOH: 0.00307377, NACL: 0.0614759, EDC: 0.0, TCE: 0.0, ETCL: 0.0, C2H4: 0.0, C2H6: 0.0, CL2: 0.0, O2: 0.0, N2: 0.0, CO2: 0.0, CH4: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V501 from S35', fingerprint: fade08344c95e0b7}
 layout: {bfd: {}, pfd: {}}

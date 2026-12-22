@@ -66,7 +66,7 @@ valid_until: 2031
 system_model: cutoff
 technology_level: current
 production_volume:
-  amount: 402628800.0
+  amount: 402448800.0
   unit: kg/a
   source: product:EDCP per hour x operation.hours_per_year (8000 h/a)
 classification:
@@ -152,7 +152,7 @@ exchanges:
 - key: feed:AIR
   title: Combustion air
   type: input
-  amount: 5861.6
+  amount: 5765.1
   unit: kg
   free: true
   streams:
@@ -174,14 +174,14 @@ exchanges:
 - key: feed:NAOH
   title: Caustic soda 50 wt% (chlor-alkali-1)
   type: input
-  amount: 582.069
+  amount: 636.919
   unit: kg
   link:
-    source: flowsheet stream S34, 0.0116 kg/kg of 50 wt% solution, 5 % over the incinerator's HCl (D-010)
+    source: flowsheet stream S34, 0.0127 kg/kg of 50 wt% solution, 5 % over the incinerator's HCl (D-010)
     missing: 'linked to processes/chlor-alkali-1 (lca/mappings.yaml): caustic soda 50 wt%'
   streams:
   - S34
-  source: flowsheet stream S34, 0.0116 kg/kg of 50 wt% solution, 5 % over the incinerator's HCl (D-010)
+  source: flowsheet stream S34, 0.0127 kg/kg of 50 wt% solution, 5 % over the incinerator's HCl (D-010)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -215,7 +215,7 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 74.54438
+  amount: 74.28321
   unit: kWh
   link:
     source: 'flowsheet energy streams Q7 and Q9 to Q13: the product pump P-201 (DWSIM), the loop condensate
@@ -245,7 +245,7 @@ exchanges:
 - key: feed:STEAM
   title: LP steam 300 kPa(a)
   type: input
-  amount: 8062.92
+  amount: 8068.56
   unit: kWh
   provenance: calculated
   origin: simulated
@@ -272,7 +272,7 @@ exchanges:
 - key: product:EDCP
   title: EDC product to storage
   type: product
-  amount: 50328.6
+  amount: 50306.1
   unit: kg
   provenance: calculated
   origin: simulated
@@ -285,18 +285,18 @@ exchanges:
   state:
     pressure: 3.0
     temperature: 40.137
-    purity: 0.995968
+    purity: 0.997252
     basis: mole
     component: EDC
   composition:
     fractions:
-      C2H4: 0.000214322
-      C2H6: 2.3798e-05
-      HCL: 0.000228894
-      O2: 4.4021e-05
-      EDC: 0.99685081
-      TCE: 0.002023842
-      ETCL: 0.000614313
+      C2H4: 0.000214418
+      C2H6: 2.3809e-05
+      HCL: 0.000228996
+      O2: 4.4041e-05
+      EDC: 0.998582213
+      TCE: 0.000291935
+      ETCL: 0.000614588
     formulas:
       C2H4: C2H4
       C2H6: C2H6
@@ -309,7 +309,7 @@ exchanges:
 - key: product:STK
   title: Incinerator flue gas after the caustic scrubber to atmosphere
   type: output
-  amount: 7794.77
+  amount: 7683.98
   unit: kg
   provenance: calculated
   streams:
@@ -321,10 +321,10 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      H2O: 0.212709937
-      O2: 0.136818838
-      N2: 0.576835603
-      CO2: 0.073635621
+      H2O: 0.212552902
+      O2: 0.137226684
+      N2: 0.575522091
+      CO2: 0.074698323
     formulas:
       H2O: H2O
       O2: O2
@@ -334,30 +334,30 @@ exchanges:
 - key: product:WW
   title: Scrubber brine to biological treatment
   type: output
-  amount: 2445.33
+  amount: 2537.02
   unit: kg
   provenance: calculated
   link:
-    source: flowsheet stream S37, 0.0486 kg/kg (D-010)
+    source: flowsheet stream S37, 0.0504 kg/kg (D-010)
     missing: 'linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy),
       D-011; connect to: treatment of industrial waste water in a biological plant, per kg, with its salt
       load (processes/utility-wwtp)'
   streams:
   - S37
-  source: flowsheet stream S37, 0.0486 kg/kg (D-010)
+  source: flowsheet stream S37, 0.0504 kg/kg (D-010)
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
   basic_uncertainty: 1.05
   treatment:
     kind: waste
-    route: biological treatment of the scrubber's brine (about 17 wt% NaCl, with the neutralised HCl)
+    route: biological treatment of the scrubber's brine (about 17.5 wt% NaCl, with the neutralised HCl)
       at the site's wastewater treatment (D-010)
   composition:
     fractions:
-      H2O: 0.828709107
-      NAOH: 0.005667334
-      NACL: 0.165623559
+      H2O: 0.819341016
+      NAOH: 0.005977349
+      NACL: 0.174681634
     formulas:
       H2O: H2O
       NAOH: NaOH
@@ -390,7 +390,7 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 12578.897
+  amount: 12585.463
   unit: kWh
   link:
     source: flowsheet energy streams Q2, Q5, Q6 and Q8 (condensers, product cooler, quench), 0.250 kWh/kg
@@ -545,7 +545,7 @@ exchanges:
 - key: emission:CO2
   title: CO2 to the environment
   type: emission
-  amount: 573.97273
+  amount: 573.9804213
   unit: kg
   provenance: calculated
   link:
@@ -630,7 +630,7 @@ exchanges:
 - key: emission:H2O
   title: H2O to the environment
   type: emission
-  amount: 1658.025039
+  amount: 1633.252249
   unit: kg
   provenance: calculated
   free: true
@@ -679,7 +679,7 @@ exchanges:
 - key: emission:N2
   title: N2 to the environment
   type: emission
-  amount: 4496.300857
+  amount: 4422.300237
   unit: kg
   provenance: calculated
   free: true
@@ -748,7 +748,7 @@ exchanges:
 - key: emission:O2
   title: O2 to the environment
   type: emission
-  amount: 1066.471374
+  amount: 1054.447093
   unit: kg
   provenance: calculated
   free: true
@@ -1140,9 +1140,9 @@ provenance:
   plant: 1,2-Dichloroethane (EDC) by high-temperature direct chlorination of ethylene (about 400 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:b39f85f1de640f53242c3bdb90378cb42743044c5a699d6e660039d54bb27c64
-    lca/lca.yaml: sha256:890c35e828ff16ad417374171aeb2f6f3ccc18d4ca6ad53541a8be0d56c38447
-    process.yaml: sha256:ae0f89a32171e38b9de45e332c05fb0618fa346e535057a4076e176273834409
-    process/flowsheet.yaml: sha256:b97dc9c063e7937e91aa403b74f7421f91e5806016dc6af228190cb48feec3b6
+    equipment/equipment-list.yaml: sha256:ca7831a6b25ebf06bbc8ed17e9f9ad5f16db9a5a96781a1837c21087e3f0ea5b
+    lca/lca.yaml: sha256:6e442134db4bf3cc60917eb6a514a47ab376b0d4518f542b870ea0eab79e16cc
+    process.yaml: sha256:b27c7ffc7a99e1abc234f4cbce022813f4566da7cc42704d7681644287a57eea
+    process/flowsheet.yaml: sha256:ff430df0536d11d15612805ff492582f675a601ee24d6695b32bc89ddfbd63d9
     process/materials.yaml: sha256:10cc25760d3e484e233631dcdc96b7ca86aaf6d0f72e1e242257e37fa4e6cf27
-    process/simulation.yaml: sha256:58e12c6c7c584f43f382068f9e08655e0b978ac0be2e6285e5c877bf68c0ec7f
+    process/simulation.yaml: sha256:f9c2314453aa350e2a130e7475d2669f14cd4140616d448bbbc14d7e88e40b10
