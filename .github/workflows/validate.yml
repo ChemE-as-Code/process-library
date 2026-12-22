@@ -265,7 +265,9 @@ jobs:
   # Balance scripts reproduce the flowsheet values that cite them (ADR 0027): every process
   # script that follows the balance-output contract is re-run with the pinned cheme and its
   # output compared with process/flowsheet.yaml; --strict: every cited script follows the contract.
-  # A change checks the processes it touches, a full check every process (scripts/ci_scope.py).
+  # Check scripts (a `# check-script:` comment, ADR 0069) are run with the same install and fail
+  # on a non-zero exit. A change checks the processes it touches, a full check every process
+  # (scripts/ci_scope.py).
   balance-scripts:
     needs: discover
     if: needs.discover.outputs.processes != ''
@@ -290,6 +292,22 @@ jobs:
           if [ "$FULL" != true ]; then for id in $PROCESSES; do only+=(--process "$id"); done; fi
           uv run --python 3.12 scripts/check_balance_scripts.py --library . --strict --jobs 4 \
             "${only[@]}" --markdown balance-check.md --json balance-check.json
+      # The scripts whose printed bounds DESIGN.md quotes (a minimum reflux, an energy-balance
+      # residual): no flowsheet cites them, so the step above never runs them (#1878). Only
+      # whether each still runs is checked, not its numbers (ADR 0069). Runs after a failed
+      # balance check too, so that one report covers both.
+      - name: check scripts still run
+        if: ${{ !cancelled() }}
+        env:
+          FULL: ${{ needs.discover.outputs.full }}
+          PROCESSES: ${{ needs.discover.outputs.processes }}
+        run: |
+          only=()
+          if [ "$FULL" != true ]; then for id in $PROCESSES; do only+=(--process "$id"); done; fi
+          uv run --python 3.12 scripts/run_check_scripts.py --library . --jobs 4 \
+            "${only[@]}" --markdown check-scripts.md --json check-scripts.json
       - name: summary
         if: always()
-        run: if [ -f balance-check.md ]; then cat balance-check.md >> "$GITHUB_STEP_SUMMARY"; fi
+        run: |
+          if [ -f balance-check.md ]; then cat balance-check.md >> "$GITHUB_STEP_SUMMARY"; fi
+          if [ -f check-scripts.md ]; then printf '\n### Check scripts\n\n' >> "$GITHUB_STEP_SUMMARY"; cat check-scripts.md >> "$GITHUB_STEP_SUMMARY"; fi

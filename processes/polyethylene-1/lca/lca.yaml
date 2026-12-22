@@ -6,10 +6,10 @@
 # with its amount per kg of HDPE pellets, from the balanced flowsheet. In core's screening the
 # backgrounds are left unmapped (`missing:` with the activity each should connect to): a gap,
 # never zero, and no values from licensed databases. The library's Atlas build links the
-# ethylene, the nitrogen and the pellet water to their library producers, the hydrogen to the
-# shared background, the LP steam to the shared steam heat, the electricity, cooling water and
-# wastewater through the shared vocabulary (lca/mappings.yaml); 1-butene, isobutane and the
-# polymer waste's incineration stay gaps.
+# ethylene, the nitrogen, the pellet water and the isobutane to their library producers, the
+# hydrogen to the shared background, the LP steam to the shared steam heat, the electricity,
+# cooling water and wastewater through the shared vocabulary (lca/mappings.yaml); 1-butene and
+# the polymer waste's incineration stay gaps.
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -41,7 +41,7 @@ flows:
     missing: "linked to the shared hydrogen background (lca/mappings.yaml, atlas: false): the supplier is not chosen"
     source: "flowsheet stream S3, 0.24 g/kg, the Plastics Europe eco-profile's HDPE average (D-003)"
   - key: feed:IC4
-    missing: "not mapped (an Atlas gap, D-010): no library process makes isobutane and the shared vocabulary has no entry; connect to: isobutane from a gas plant or refinery butane splitter, per kg"
+    missing: "linked to processes/butane-isomerisation-1 (lca/mappings.yaml): isobutane by n-butane isomerisation, kg for kg; its 0.09 wt% n-butane counted as isobutane; connect to: isobutane from a gas plant or refinery butane splitter, per kg"
     source: "flowsheet stream S4, the diluent make-up, 0.82 g/kg (D-006)"
   - key: feed:N2
     missing: "linked to processes/asu-1 (lca/mappings.yaml): gaseous nitrogen per kg; connect to: nitrogen from an air separation unit"

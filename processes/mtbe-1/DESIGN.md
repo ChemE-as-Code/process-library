@@ -20,12 +20,12 @@ in this work.
 
 | id | source | locator | access / terms | used for |
 |---|---|---|---|---|
-| SRC-1 | Murat, M.N.; Mohamed, A.R.; Bhatia, S. (2003) Modeling of a reactive distillation column: methyl tertiary butyl ether (MTBE) simulation studies. IIUM Engineering Journal 4(2), 13-30, https://journals.iium.edu.my/ejournal/index.php/iiumej/article/download/371/319/1573 | section 2 (equilibrium-stage model, liquid-phase reaction, UNIQUAC liquid, ideal vapour; the activity-based rate law of Rehfinger and Hoffmann with 4.9 equiv H+ per kg of resin, a forward rate constant 3.67e12 exp(-11110/T) mol/(s equiv) and an equilibrium constant 284 exp(f(T)), equations 7 to 11); section 3.1 and Table 1 (basis 197 mol/s of MTBE, 500 000 t/a; 17 stages numbered from the top with the total condenser 0 and the partial reboiler 16; reactive stages 3 to 10 with 800 kg of catalyst each, 6400 kg; 11 bar; reflux ratio 7; methanol 206 mol/s liquid at 320 K and butenes 549 mol/s vapour at 350 K with 0.356 isobutene and 0.644 1-butene, both on stage 10; bottoms 197 mol/s); section 3.2 (1-butene stands for every inert C4; by-products neglected); Table 2 (their model against Nijhuis et al. 1993: top 348.8 K, bottom 423.8 K; distillate 363.7 mol/s with 0.032 methanol, 0.003 isobutene, 0.965 1-butene; bottoms 0.986 MTBE, 0.014 1-butene; condenser 49.7 MW, reboiler 39.3 MW (35.1 MW in Nijhuis et al.); isobutene conversion 99.5 % (98.5 %); reflux 2.55 kmol/s); Figure 6 text (methanol activity coefficients up to 11.6); Tables 3 and 4 (Bao et al.'s 2002 industrial column: distillate 5494 kg/h with 4.61 wt% methanol, bottoms 5428 kg/h at 98.64 wt% MTBE, isobutene conversion 99.62 %; top 336 K, bottom 417 K; a pre-reactor upstream of the column) | read (open access PDF, text extracted); facts only | D-001, D-002, D-004, D-005, D-008, benchmarks |
+| SRC-1 | Murat, M.N.; Mohamed, A.R.; Bhatia, S. (2003) Modeling of a reactive distillation column: methyl tertiary butyl ether (MTBE) simulation studies. IIUM Engineering Journal 4(2), 13-30, https://journals.iium.edu.my/ejournal/index.php/iiumej/article/download/371/319/1573 | section 2 (equilibrium-stage model, liquid-phase reaction, UNIQUAC liquid, ideal vapour; the activity-based rate law of Rehfinger and Hoffmann with 4.9 equiv H+ per kg of resin, a forward rate constant 3.67e12 exp(-11110/T) mol/(s equiv) and an equilibrium constant 284 exp(f(T)), equations 7 to 11); section 3.1 and Table 1 (basis 197 mol/s of MTBE, 500 000 t/a; 17 stages numbered from the top with the total condenser 0 and the partial reboiler 16; reactive stages 3 to 10 with 800 kg of catalyst each, 6400 kg; 11 bar; reflux ratio 7; methanol 206 mol/s liquid at 320 K and butenes 549 mol/s vapour at 350 K with 0.356 isobutene and 0.644 1-butene, both on stage 10; bottoms 197 mol/s); section 3.2 (1-butene stands for every inert C4; by-products neglected); Table 2 (their model against Nijhuis et al. 1993: top 348.8 K, bottom 423.8 K; distillate 363.7 mol/s with 0.032 methanol, 0.003 isobutene, 0.965 1-butene; bottoms 0.986 MTBE, 0.014 1-butene; condenser 49.7 MW, reboiler 39.3 MW (35.1 MW in Nijhuis et al.); isobutene conversion 99.5 % (98.5 %); reflux 2.55 kmol/s); Figure 6 text (methanol activity coefficients up to 11.6); Tables 3 and 4 (Bao et al.'s 2002 industrial column: distillate 5494 kg/h with 4.61 wt% methanol, bottoms 5428 kg/h at 98.64 wt% MTBE, isobutene conversion 99.62 %; top 336 K, bottom 417 K; distillate 28.14 mol/s and reflux 14.13 mol/s (reflux ratio about 0.5); a pre-reactor upstream of the column) | read (open access PDF, text extracted); facts only | D-001, D-002, D-004, D-005, D-008, D-012, benchmarks |
 | SRC-2 | Svandova, Z.; Labovsky, J.; Markos, J.; Jelemensky, L. (2007) Impact of mathematical model selection on prediction of steady state and dynamic behaviour of a reactive distillation column. ESCAPE17, https://skoge.folk.ntnu.no/prost/proceedings/escape17/papers/T5-410.pdf | section 2.2 (MTBE from isobutene and methanol on strong ion-exchange resin, Rehfinger and Hoffmann kinetics, 1-butene as the inert, side reactions ignored, UNIQUAC); section 2.3 (Jacobs and Krishna's column: total condenser, 15 trays as 2 rectifying, 8 reactive with 1000 kg of catalyst each and 5 stripping, partial reboiler; 1110 kPa; methanol 775.8 kmol/h and butenes 1976.4 kmol/h on stage 10; reflux ratio 7; bottoms 675 kmol/h; 60 % stage efficiency); section 2.4 (three steady states at the operating feeds in both the equilibrium and the rate-based model; isolated branches of solutions; transitions between steady states after feed disturbances) | read (open PDF, text extracted); facts only | D-001, D-004, D-009 |
 | SRC-3 | US 4 918 243 A, L.A. Smith, E.M. Jones, D. Hearn (Chemical Research and Licensing Co.), priority 1988-10-28: Heat integration process, https://patents.google.com/patent/US4918243A/en | detailed description and claims: the worked example with a fixed-bed reactor (a mixed C4 feed with 11 wt% isobutene, methanol at a 38 % stoichiometric excess, 93 % of the isobutene converted, about 0.85 % isobutene left in the unreacted C4); C4 raffinate from the MTBE unit with about 3 wt% methanol washed with water at 0.21 kg/kg (preferably 0.1-0.4) in a mixer and decanter, the water leaving with about 15 wt% methanol; methanol/water column, 99.9+ wt% methanol overhead, the water back to the wash with make-up; the conventional column at about 5 psig with an overhead of about 74 C (the invention raises it to 40-60 psig for heat recovery); feed of 5-60 wt% isobutene, methanol 10 % below to 100 % above stoichiometric, acidic cation-exchange resin | read (Google Patents, via a fetch summary of the full text; title and worked example re-read in the page text 2026-11-20); patent, facts only | D-001, D-006, D-007 |
 | SRC-4 | US 5 336 841 A, J.R. Adams (Chemical Research and Licensing Co.), priority 1993-04-05: Oxygenate removal in MTBE process, https://patents.google.com/patent/US5336841A/en | background (water washing of the C4 raffinate leaves methanol, DME and MTBE traces); description of the figure (the washed C4, stream 27, with about 10 wppm methanol and 400 wppm water); claims 1 to 4 (the oxygenate-removal distillation column reactor downstream of the wash, at 200-300 psig, its liquid overhead cooled to 20-50 C: not the wash feed, for which the patent gives no temperature); MTBE units commercially at 85 %+ conversion | read (Google Patents, via a fetch summary of the full text; claims 1 to 4 re-read in the page text 2026-11-20); patent, facts only | D-001, D-006 |
 | SRC-5 | processes/methanol-1, butadiene-1, isobutene-1 (this library) | methanol-1's Grade AA product; butadiene-1's raffinate-1 co-product (mass allocation); isobutene-1 cracks MTBE back to isobutene | library, internal | D-003, D-010 |
-| SRC-6 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (core's environment, C. Bell, MIT) | ideal-gas data of process/materials.yaml (`cheme chemistry thermo`); liquid heat capacities (HeatCapacityLiquid: HEOS_FIT for methanol, water, isobutene and 1-butene; ZABRANSKY_SPLINE for MTBE) integrated over each stream's own temperature range in scripts/balance.py, for example 1-butene 138.8 and isobutene 143.0 kJ/(kmol K) as means over 298-350 K, methanol 87.2 (298-350 K), MTBE 215.4 (313-424 K); heats of vaporization (EnthalpyVaporization, HEOS_FIT): isobutene 16.23, 1-butene 16.37 kJ/mol at 350 K, methanol 34.79 and water 41.93 kJ/mol at 345.3 K, and at 298.15 K for the C-101 cross-check (MTBE there DIPPR_PERRY_8E); vapour pressures (VaporPressure): 1-butene boils at 349.3 K at 1100 kPa(a) and methanol at 345.3 K at 136 kPa(a) (HEOS_FIT), MTBE at 426.5 K at 1100 kPa(a) (DIPPR_PERRY_8E), water at 386.5 K at 160 kPa(a) (IAPWS_PSAT); liquid densities at 313 K (VolumeLiquid: HEOS_FIT for 1-butene, methanol and water; DIPPR_PERRY_8E for MTBE, 720.4 kg/m3); the bubble point of C-202's condensate, 336.6 K at 136 kPa(a), with thermo's modified UNIFAC (Dortmund) group parameters and the vapour pressures above, ideal vapour (an estimate) | open-source packages queried 2026-11-19 and 2026-11-20; single values, facts only, with their source; not open data (library ADR 0037); the underlying works (ATcT, CRC, NIST WebBook, Yaws, the TRC tables, Zabransky et al., the HEOS correlations, the IAPWS vapour-pressure equation, Perry's Chemical Engineers' Handbook 8th ed. drawing on DIPPR 801 for MTBE's DIPPR_PERRY_8E coefficients, the Dortmund UNIFAC parameter tables) were not read here | materials, scripts/balance.py, D-005, D-007, D-008 |
+| SRC-6 | The `chemicals` 1.5.2 and `thermo` 0.6.1 packages (core's environment, C. Bell, MIT) | ideal-gas data of process/materials.yaml (`cheme chemistry thermo`); liquid heat capacities (HeatCapacityLiquid: HEOS_FIT for methanol, water, isobutene and 1-butene; ZABRANSKY_SPLINE for MTBE) integrated over each stream's own temperature range in scripts/balance.py, for example 1-butene 138.8 and isobutene 143.0 kJ/(kmol K) as means over 298-350 K, methanol 87.2 (298-350 K), MTBE 215.4 (313-424 K); heats of vaporization (EnthalpyVaporization, HEOS_FIT): isobutene 16.23, 1-butene 16.37 kJ/mol at 350 K, methanol 34.79 and water 41.93 kJ/mol at 345.3 K, and at 298.15 K for the C-101 cross-check (MTBE there DIPPR_PERRY_8E); vapour pressures (VaporPressure): 1-butene boils at 349.3 K at 1100 kPa(a) and methanol at 345.3 K at 136 kPa(a) (HEOS_FIT), MTBE at 426.5 K at 1100 kPa(a) (DIPPR_PERRY_8E), water at 386.5 K at 160 kPa(a) (IAPWS_PSAT); liquid densities at 313 K (VolumeLiquid: HEOS_FIT for 1-butene, methanol and water; DIPPR_PERRY_8E for MTBE, 720.4 kg/m3); the bubble point of C-202's condensate, 336.6 K at 136 kPa(a), with thermo's modified UNIFAC (Dortmund) group parameters and the vapour pressures above, ideal vapour (an estimate) | open-source packages queried 2026-11-19 and 2026-11-20; single values, facts only, with their source; not open data (library ADR 0037); the underlying works (ATcT, CRC, NIST WebBook, Yaws, the TRC tables, Zabransky et al., the HEOS correlations, the IAPWS vapour-pressure equation, Perry's Chemical Engineers' Handbook 8th ed. drawing on DIPPR 801 for MTBE's DIPPR_PERRY_8E coefficients, the Dortmund UNIFAC parameter tables) were not read here | materials, scripts/balance.py, D-005, D-007, D-008, D-012 |
 | SRC-7 | Rehfinger and Hoffmann (1990) Chem. Eng. Sci. 45(6); Nijhuis, Kerkhof and Mak (1993) Ind. Eng. Chem. Res. 32; Bao et al. (2002) Chem. Eng. J. 90(3); Ullmann's, Methyl tert-butyl ether | - | not read (licensed); the primary works behind SRC-1 and SRC-2 | route lead only |
 
 ## D-001 Route and boundary (2026-11-19)
@@ -314,6 +314,85 @@ Open for the reviewer: a rigorous C-101 and C-202 need the pumps' power moved of
 distillate's methanol (3.2 mol% in SRC-1) and the columns' duties (D-008) can be predicted
 instead of taken from the source.
 
+## D-012 C-101's reflux against its minimum; the steam an upper estimate (2026-12-17)
+
+Issue #1904 asked whether SRC-1's reflux ratio 7, an academic simulation's setting, makes the
+MP steam (39.3 MW, 0.631 kWh/kg, 2.27 GJ/t) too high, whether the vapour C4 feed adds the LP
+vaporiser (0.75 GJ/t) on top, and whether the electricity is only the pumps.
+
+Minimum reflux, calculated (Underwood; K-values from modified UNIFAC, Dortmund 2016 parameters,
+and the pure vapour pressures of `thermo` 0.6.1, SRC-6; 1100 kPa(a); the column taken as a
+non-reactive split of its reacted feed into SRC-1's distillate and bottoms, D-005). The bubble
+points come out 348.2 K at the top and 425.1 K at the bottom (SRC-1: 348.8 and 423.8 K). The
+relative volatilities to MTBE (1-butene, isobutene, methanol) are 7.1, 7.3 and 10.8 at the top
+and 2.8, 3.2 and 3.2 at the bottom; their geometric means 4.45, 4.82 and 5.88. The feed's
+thermal state from D-008's enthalpies: the feed side (vapour C4 12.95 MW, methanol 0.38 MW, the
+reaction heat 7.39 MW) against the liquid products (7.77 MW) and one reflux unit's condensing
+duty (49.7 MW / 8 = 6.21 MW), q = -0.28. Then Rmin = 1.3 (1.15 with the top's volatilities,
+1.67 with the bottom's); with a liquid C4 feed (q = 1), Rmin = 0.44 (0.25 to 0.86). SRC-1's
+reflux of 7 is about 5 times the minimum.
+
+Reboiler at a lower reflux: at a fixed feed every unit of reflux less takes one unit of
+condensing duty (6.21 MW) off both the reboiler and the condenser. At 1.3 x Rmin = 1.7 the
+reboiler is about 6.4 MW (0.10 kWh/kg, 0.37 GJ/t; 5.1 to 9.3 MW over the volatility range) and
+the condenser 16.8 MW. The one open plant figure points the same way: Bao et al.'s column (with
+a pre-reactor upstream), as SRC-1's Table 4 gives it, has a distillate of 28.14 mol/s and a
+reflux of 14.13 mol/s, a reflux ratio of about 0.5.
+
+The vaporiser: at the source's fixed reflux, a liquid C4 feed would make the reboiler supply the
+heat the vaporiser gives now, so E-104 moves duty from MP to LP steam rather than adding it. At a
+reflux set from the separation it does add: a liquid feed lowers Rmin to 0.44, and C-101 at 1.3
+times that needs about 10 to 12 MW of MP steam (0.56 to 0.71 GJ/t, the range being D-008's 2.5
+MW enthalpy gap), against 6.4 MW plus the 12.95 MW vaporiser (1.12 GJ/t in all) with the vapour
+feed, and against 52.3 MW (3.02 GJ/t) in the design case.
+
+Decision: the design case keeps SRC-1's reflux 7 and its 39.3 and 49.7 MW. The minimum reflux
+above is for the separation only: in a reactive column the reflux also carries isobutene and
+methanol back through the catalyst, and the 99.5 % conversion is SRC-1's result at reflux 7;
+core has no stage-by-stage reactive-distillation model to find the reflux the reaction needs
+(L-1), and SRC-2 reports several steady states for this column at that reflux (D-009). So
+lca/lca.yaml states feed:MPS and product:CW as upper estimates and gives the lower bounds in
+their notes, and the LP steam's note explains the vaporiser. The LCI's numbers do not change.
+Electricity: P1 and P2 hold every pump of the stream table, C-101's reflux included (at ratio 7,
+so it too is an upper estimate of its part); nothing calculable is missing. 3.8 kWh/t is stated
+as a lower bound of a plant's power; the cooling water's pumps and fans (about 9.3 kWh/t at the
+Atlas proxy) sit in the product:CW service.
+Reason: the issue asked to compute the minimum reflux and decide; changing the reflux without a
+model of the reaction would trade a sourced conversion for an unsourced one.
+
+## D-013 The Aspen Plus cross-check (2026-12-18)
+
+An Aspen Plus V14 model of the simulated part (`process/aspen/mtbe-1.inp`, `.bkp`, mapping
+`process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input`, built with the
+batch engine and compared with DWSIM's run (`process/simulation-run.aspen-plus.md`, ADR 0110,
+0113). It is the scope of D-011: the feed mixers M100 and M101, the heaters E104 and E103 and the
+two product coolers E101 and E102; the reactive column, the two columns, the wash and the
+wash-water loop stay outside. Peng-Robinson (PENG-ROB) on both sides.
+
+Hand edits to the draft: the draft refused isobutene and 1-butene (both `C4H8`), so the aliases
+were given with `--alias`: isobutene `C4H8-5` (Aspen's `ISOBUTYLENE`, 266.2 K), 1-butene `C4H8-1`
+(`1-BUTENE`, 266.8 K); MTBE is the databank name `METHYL-TERT-BUTYL-ETHER` (327.7 K against 328.4 K
+measured), because the bare `C5H12O` resolves to a compound that boils at 332.3 K. With these
+Aspen ends with no error and no warning.
+
+Result of the recorded cross-check: no listed difference. The six compared streams agree in
+flow within 0.01 % and in mole fraction within 3e-7. The case authors every temperature and
+pressure and the four duties (D-011), so the cross-check cannot compare them and does not read
+them back; it tests the mixing arithmetic and the feed definition only.
+
+The duties, read by hand from Aspen's report (not recorded by `crosscheck`, which leaves
+authored values alone): Q1 13166 kW, Q2 455.7 kW, Q5 4613.6 kW, Q6 1848.8 kW, against DWSIM's
+13216.9, 461.1, 4492.0 and 1851.5 kW (-0.4 %, -1.2 %, +2.7 %, -0.1 %) and the script's 12954.5,
+337.9, 4686.8 and 1809.3 kW (D-011). Aspen therefore agrees with DWSIM within 3 % and repeats its
+differences from the script: **property data** (Peng-Robinson's liquid heat capacities of
+methanol and MTBE and the C4 heat of vaporisation near their critical region; both simulators
+use the same equation of state, so this is not an independent check of D-011's classification).
+Q2 in particular: Aspen's 455.7 kW against the script's 337.9 kW (+35 %) is the same PR methanol
+heat capacity (about 113 J/(mol K), thermo's measured fit 83.8) that D-011 identified; D-011's
+settlement stands (the script's value, the fit of measured data, is kept). None of the four
+changes the sizing basis of D-011; the more demanding values stay as D-011 lists them.
+No difference is open.
+
 ## Method and dependency table
 
 | value | from | changes when |
@@ -355,4 +434,7 @@ instead of taken from the source.
 - The resin's life and replacement (D-010), and its poisons in a real raffinate.
 - A real raffinate composition (butanes, 2-butenes) and the column's response to it.
 - Heat integration (D-008) and the pressurised methanol column of SRC-3 (D-007).
+- C-101's reflux: a reactive-distillation model (or a pre-reactor, as in Bao et al.'s plant) to
+  set the reflux from the conversion; at 1.3 times the separation's minimum the MP steam would
+  fall from 2.27 to about 0.37 GJ/t, and a liquid C4 feed would save the vaporiser (D-012).
 - The start-up path to the high-conversion steady state (D-009).

@@ -4,7 +4,7 @@
   "cases": {
     "design": {
       "case": "design",
-      "run_at": "2026-12-13T14:45:15Z",
+      "run_at": "2026-12-19T16:25:50Z",
       "tool": "cheme-as-code 1.17.0",
       "simulator": {
         "name": "dwsim",
@@ -12,20 +12,18 @@
         "method": "Peng-Robinson (PR)"
       },
       "property_package": "Peng-Robinson (PR)",
-      "model_fingerprint": "840d41c99d87684c",
+      "model_fingerprint": "5005355378a87ad9",
       "inputs": {
-        "commit": "806416b1d99c3f29d7c06ded5477cc2ccae0eaa3",
+        "commit": "4a315c372dd8eadce406d5e45f335995b83fcee1",
         "dirty": [
           "process/flowsheet.yaml",
-          "process/materials.yaml",
-          "process/reactions.yaml",
           "process/simulation.yaml"
         ],
         "fingerprints": {
-          "process/flowsheet.yaml": "sha256:ea6827f90d3984f690b026569deba79b819ef0afe225d3853fb349e22aeb322f",
+          "process/flowsheet.yaml": "sha256:ef762e8485ccb9b1e1ff2dc293ecb72db97ead81ec9ae10d0814684cae8ed34c",
           "process/materials.yaml": "sha256:10cc25760d3e484e233631dcdc96b7ca86aaf6d0f72e1e242257e37fa4e6cf27",
           "process/reactions.yaml": "sha256:f3e4c7dbc8c66ffb83117c654b1fb86e3a4be17a5e162ea509f651a3d211438f",
-          "process/simulation.yaml": "sha256:7535257f77c6967b433188e2a112c08353f26ee8f4e6f208d33cf3788c7b52aa"
+          "process/simulation.yaml": "sha256:9186c27eb9f402a3b27e14c6c95c553ec626125e669263d2be248f1f659e673c"
         }
       },
       "converged": true,
@@ -65,7 +63,7 @@
           },
           "messages": [],
           "warnings": [
-            "R101 (energy): STMX (steam, 384.50 -> 384.50 K) cannot cool it"
+            "R101 (energy): STMX (steam, 375.40 -> 375.40 K) cannot cool it"
           ],
           "coupling": "native"
         },
@@ -154,16 +152,16 @@
         },
         {
           "id": "C201",
-          "unit": "shortcut_column",
+          "unit": "distillation_column",
           "status": "simulated",
-          "basis": "shortcut",
+          "basis": "predictive",
           "converged": true,
           "results": {
-            "condenser_kW": 8690.942371126093,
-            "reboiler_kW": 8062.923294286766,
-            "min_reflux": 0.5970050011261698,
-            "min_stages": 8.197672628873812,
-            "stages": 19.97798639296174
+            "condenser_kW": 8696.150703148716,
+            "reboiler_kW": 8068.561149636026,
+            "reflux_ratio": 0.7499999999994696,
+            "top_temperature_K": 328.03662226642587,
+            "bottom_temperature_K": 374.05002464487285
           },
           "messages": [],
           "warnings": [],
@@ -176,7 +174,7 @@
           "basis": "predictive",
           "converged": true,
           "results": {
-            "duty_kW": -262.43688756282774
+            "duty_kW": -261.9931087712219
           },
           "messages": [],
           "warnings": [],
@@ -189,14 +187,29 @@
           "basis": "predictive",
           "converged": true,
           "results": {
-            "duty_kW": 4.214384709744663
+            "duty_kW": 4.213211888079497
           },
           "messages": [],
           "warnings": [],
           "coupling": "native"
         },
         {
+          "id": "K201",
+          "status": "excluded",
+          "reason": "exclude: in process/simulation.yaml"
+        },
+        {
           "id": "M501",
+          "status": "excluded",
+          "reason": "exclude: in process/simulation.yaml"
+        },
+        {
+          "id": "P101",
+          "status": "excluded",
+          "reason": "exclude: in process/simulation.yaml"
+        },
+        {
+          "id": "P202",
           "status": "excluded",
           "reason": "exclude: in process/simulation.yaml"
         },
@@ -715,7 +728,7 @@
           "id": "S16",
           "values": {
             "temperature": {
-              "value": 362.488,
+              "value": 374.05,
               "unit": "K"
             },
             "pressure": {
@@ -723,20 +736,20 @@
               "unit": "kPa(a)"
             },
             "flow": {
-              "value": 246.897,
+              "value": 269.39,
               "unit": "kg/h"
             },
             "composition": {
               "basis": "mole_fraction",
               "values": {
-                "C2H4": 1.49054e-21,
-                "C2H6": 2.0539e-21,
+                "C2H4": 3.39768e-29,
+                "C2H6": 1.28461e-28,
                 "CL2": 0.0,
-                "HCL": 7.28512e-20,
-                "O2": 7.34522e-28,
-                "EDC": 0.372845,
-                "TCE": 0.627155,
-                "ETCL": 2.19226e-11
+                "HCL": 6.51281e-27,
+                "O2": 1.21298e-37,
+                "EDC": 0.0540686,
+                "TCE": 0.945931,
+                "ETCL": 3.47954e-15
               }
             }
           },
@@ -753,7 +766,7 @@
           "id": "S17",
           "values": {
             "temperature": {
-              "value": 328.059,
+              "value": 328.037,
               "unit": "K"
             },
             "pressure": {
@@ -761,20 +774,20 @@
               "unit": "kPa(a)"
             },
             "flow": {
-              "value": 50328.6,
+              "value": 50306.1,
               "unit": "kg/h"
             },
             "composition": {
               "basis": "mole_fraction",
               "values": {
-                "C2H4": 0.000755368,
-                "C2H6": 7.82522e-05,
+                "C2H4": 0.000755369,
+                "C2H6": 7.82523e-05,
                 "CL2": 0.0,
-                "HCL": 0.000620691,
+                "HCL": 0.000620692,
                 "O2": 0.000136018,
-                "EDC": 0.995968,
-                "TCE": 0.0015,
-                "ETCL": 0.000941469
+                "EDC": 0.997252,
+                "TCE": 0.000216275,
+                "ETCL": 0.00094147
               }
             }
           },
@@ -799,20 +812,20 @@
               "unit": "kPa(a)"
             },
             "flow": {
-              "value": 50328.6,
+              "value": 50306.1,
               "unit": "kg/h"
             },
             "composition": {
               "basis": "mole_fraction",
               "values": {
-                "C2H4": 0.000755368,
-                "C2H6": 7.82522e-05,
+                "C2H4": 0.000755369,
+                "C2H6": 7.82523e-05,
                 "CL2": 0.0,
-                "HCL": 0.000620691,
+                "HCL": 0.000620692,
                 "O2": 0.000136018,
-                "EDC": 0.995968,
-                "TCE": 0.0015,
-                "ETCL": 0.000941469
+                "EDC": 0.997252,
+                "TCE": 0.000216275,
+                "ETCL": 0.00094147
               }
             }
           },
@@ -837,20 +850,20 @@
               "unit": "kPa(a)"
             },
             "flow": {
-              "value": 50328.6,
+              "value": 50306.1,
               "unit": "kg/h"
             },
             "composition": {
               "basis": "mole_fraction",
               "values": {
-                "C2H4": 0.000755368,
-                "C2H6": 7.82522e-05,
+                "C2H4": 0.000755369,
+                "C2H6": 7.82523e-05,
                 "CL2": 0.0,
-                "HCL": 0.000620691,
+                "HCL": 0.000620692,
                 "O2": 0.000136018,
-                "EDC": 0.995968,
-                "TCE": 0.0015,
-                "ETCL": 0.000941469
+                "EDC": 0.997252,
+                "TCE": 0.000216275,
+                "ETCL": 0.00094147
               }
             }
           },
@@ -906,7 +919,7 @@
           "id": "Q4",
           "values": {
             "duty": {
-              "value": 8062.92,
+              "value": 8068.56,
               "unit": "kW"
             }
           },
@@ -919,7 +932,7 @@
           "id": "Q5",
           "values": {
             "duty": {
-              "value": 8690.94,
+              "value": 8696.15,
               "unit": "kW"
             }
           },
@@ -932,7 +945,7 @@
           "id": "Q6",
           "values": {
             "duty": {
-              "value": 262.437,
+              "value": 261.993,
               "unit": "kW"
             }
           },
@@ -945,7 +958,7 @@
           "id": "Q7",
           "values": {
             "duty": {
-              "value": 4.21438,
+              "value": 4.21321,
               "unit": "kW"
             }
           },
@@ -961,7 +974,7 @@
           "line": 25,
           "level": "warning",
           "rule": "cheme.process-sim-utility-level",
-          "message": "R101 (energy): STMX (steam, 384.50 -> 384.50 K) cannot cool it",
+          "message": "R101 (energy): STMX (steam, 375.40 -> 375.40 K) cannot cool it",
           "ids": [
             "R101",
             "STMX"
@@ -1189,39 +1202,39 @@
             },
             {
               "id": "C201",
-              "unit": "shortcut_column",
-              "heat_in_kW": -628.0190768393277,
+              "unit": "distillation_column",
+              "heat_in_kW": -627.5895535126901,
               "work_in_kW": 0.0,
               "basis": "simulator",
               "status": "ok",
               "enthalpy_in_kW": -3876.531727693459,
-              "enthalpy_out_kW": -4504.550804532787,
-              "residual_kW": -4.547473508864641e-13,
-              "tolerance_kW": 6.830645848846555
+              "enthalpy_out_kW": -4504.121281206331,
+              "residual_kW": -1.823536877054721e-10,
+              "tolerance_kW": 6.826307663247534
             },
             {
               "id": "E201",
               "unit": "cooler",
-              "heat_in_kW": -262.43688756282774,
+              "heat_in_kW": -261.9931087712219,
               "work_in_kW": 0.0,
               "basis": "simulator",
               "status": "ok",
-              "enthalpy_in_kW": -4488.35003753217,
-              "enthalpy_out_kW": -4750.7869257425855,
-              "residual_kW": -6.475876830336347e-07,
-              "tolerance_kW": 3.1994475682025363
+              "enthalpy_in_kW": -4488.453412942628,
+              "enthalpy_out_kW": -4750.44652171385,
+              "residual_kW": -1.7053025658242404e-13,
+              "tolerance_kW": 3.194975739883604
             },
             {
               "id": "P201",
               "unit": "pump",
               "heat_in_kW": -0.0,
-              "work_in_kW": 4.214384709744663,
+              "work_in_kW": 4.213211888079497,
               "basis": "simulator",
               "status": "ok",
-              "enthalpy_in_kW": -4750.7869257425855,
-              "enthalpy_out_kW": -4746.5723189860355,
-              "residual_kW": 0.00022204680532045273,
-              "tolerance_kW": 0.6172225396717053
+              "enthalpy_in_kW": -4750.44652171385,
+              "enthalpy_out_kW": -4746.233087854308,
+              "residual_kW": 0.0002219714629223546,
+              "tolerance_kW": 0.61717677105218
             }
           ],
           "plant": {
@@ -1234,17 +1247,17 @@
               "S16",
               "S19"
             ],
-            "heat_in_kW": -30765.299946039988,
-            "work_in_kW": 4.214384709744663,
+            "heat_in_kW": -30764.426643921743,
+            "work_in_kW": 4.213211888079497,
             "basis": "formation",
             "reasons": [],
             "status": "ok",
             "enthalpy_in_kW": 101.15499426269719,
-            "enthalpy_out_kW": -4767.51077632917,
-            "residual_kW": -0.04481894360436822,
-            "tolerance_kW": 310.8611408460984,
-            "formation_kW": -25892.46460968198,
-            "project_formation_kW": -25946.965428115567
+            "enthalpy_out_kW": -4766.6386464605275,
+            "residual_kW": -0.04276046178664039,
+            "tolerance_kW": 310.85230867792154,
+            "formation_kW": -25892.462551772223,
+            "project_formation_kW": -25946.961900714086
           }
         },
         "formation": {
@@ -1326,9 +1339,9 @@
             "role": "energy",
             "terminal": "STMX",
             "utility": "steam",
-            "supply_K": 384.5,
-            "return_K": 384.5,
-            "min_approach_K": 5.0,
+            "supply_K": 375.4,
+            "return_K": 375.4,
+            "min_approach_K": 10.0,
             "status": "infeasible",
             "reason": "an exchanger needs a hot and a cold stream"
           },
@@ -1355,6 +1368,28 @@
             "status": "ok"
           },
           {
+            "id": "C201",
+            "role": "condenser",
+            "terminal": "CW",
+            "utility": "cooling_water",
+            "supply_K": 298.15,
+            "return_K": 308.15,
+            "min_approach_K": 5.0,
+            "approach_K": 19.886622,
+            "status": "ok"
+          },
+          {
+            "id": "C201",
+            "role": "reboiler",
+            "terminal": "STEAM",
+            "utility": "steam",
+            "supply_K": 406.7,
+            "return_K": 406.7,
+            "min_approach_K": 10.0,
+            "approach_K": 32.649975,
+            "status": "ok"
+          },
+          {
             "id": "E201",
             "role": "energy",
             "terminal": "CW",
@@ -1368,9 +1403,9 @@
         ],
         "utilities": {
           "totals_kW": {
-            "hot_utility": 8062.923294286766,
-            "cold_utility": 38828.223240326755,
-            "power_in": 4.214384709744663,
+            "hot_utility": 8068.561149636026,
+            "cold_utility": 38832.987793557775,
+            "power_in": 4.213211888079497,
             "power_out": 0.0,
             "recovered": 0.0
           },
@@ -1400,28 +1435,28 @@
               "id": "C201",
               "role": "reboiler",
               "class": "hot_utility",
-              "kW": 8062.923294286766,
+              "kW": 8068.561149636026,
               "terminal": "STEAM"
             },
             {
               "id": "C201",
               "role": "condenser",
               "class": "cold_utility",
-              "kW": 8690.942371126093,
+              "kW": 8696.150703148716,
               "terminal": "CW"
             },
             {
               "id": "E201",
               "role": "heat",
               "class": "cold_utility",
-              "kW": 262.43688756282774,
+              "kW": 261.9931087712219,
               "terminal": "CW"
             },
             {
               "id": "P201",
               "role": "power",
               "class": "power_in",
-              "kW": 4.214384709744663,
+              "kW": 4.213211888079497,
               "terminal": "POWER"
             }
           ]

@@ -1,0 +1,24 @@
+# acetone-ipa-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
+# exchange's `chemical` slug, a `dataset` (an Atlas producer), `atlas: false`, or a
+# `properties_reason`.
+#
+# Linked here: the isopropanol to isopropanol-1 (the library's isopropanol producer, the feed the
+# design takes, D-003), the LP steam as heat delivered (kWh), the make-up water to deionised
+# water and the natural gas to the shared natural-gas entry by mass. Electricity, cooling water,
+# chilled water and the purge water are linked by the shared lci/mappings.yaml. The hydrogen-rich
+# gas is a co-product (energy allocation, lca/lca.yaml) and links to nothing (ADR 0042).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:IPA": {dataset: {path: processes/isopropanol-1/lca/dataset.yaml, product: "product:IPAP"}, source: "the Atlas producer isopropanol-1, 99.96 wt% isopropanol by direct hydration of propylene, kg for kg (D-003, D-010)"}
+  "feed:DMW": {use: water, source: "demineralised make-up water of the scrubber loop by mass: the shared entry is water, deionised (D-006)"}
+  "feed:NG": {use: natural-gas, atlas: false, source: "natural gas by mass, taken as methane (the shared unit proxy); not linked to an Atlas producer of the slug methane, which is hda-1's fuel gas (D-007)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the vaporiser E-102 and the reboilers of C-201 and C-202 (Q2, Q8, Q11), counted as the heat it delivers (kWh), D-009"}
+  "product:H2P":
+    properties_reason: >-
+      The co-product gas is 98.5 mol% H2 with propylene, water vapour and a trace of acetone
+      (82.6 wt% H2, 10.4 wt% propylene, D-006), not pure hydrogen: its LHV is the study's
+      104 016 kJ/kg (lca/lca.yaml, computed from its composition), not hydrogen's 119 950 kJ/kg,
+      and its mass is the gas, not its hydrogen content. It takes the registry grade
+      hydrogen/isopropanol-dehydrogenation-gas.

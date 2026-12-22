@@ -375,6 +375,37 @@ Rejected: a shared treatment entry (none fits, above); recovering the acrylic ac
 burning the acid water in the regenerative oxidiser X-501 (a vapour-phase unit; atomising 4.2 t/h
 of water would need the same support fuel and a different oxidiser).
 
+## D-017 The Aspen Plus cross-check (2026-12-18)
+An Aspen Plus V14 model of the simulated gas section (`process/aspen/acrolein-1.inp`, `.bkp`,
+mapping `process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input`, built
+with the batch engine and compared with DWSIM's run (`process/simulation-run.aspen-plus.md`,
+ADR 0110, 0113). It carries the compressors K101, K102 and K501, the mixers, the reactor R101
+and the incinerator reactors X501 and X502 (RSTOIC with the conversions of the DWSIM model),
+the quench cooler E201, the specified splits V201 and C301, the off-gas split X301 and the
+recycle tear S12 (Broyden). The recovery section REC and the steam system stay outside, as in
+D-012. Peng-Robinson (PENG-ROB) on both sides, as in D-012.
+Hand edits to the draft: three aliases whose bare formula Aspen does not resolve or resolves
+to the wrong compound, each checked by its normal boiling point: acetaldehyde `C2H4O-1`
+(293.9 K), acetic acid `C2H4O2-1` (392.0 K) and acrylic acid `C3H4O2-1` (414.0 K; the bare
+`C3H4O2` is a compound that boils at 344.8 K). Acrolein (`C3H4O`, 327.4 K) and propylene
+(`C3H6-2`, 225.2 K) are the intended compounds. The draft's note on RSTOIC (conversions in
+parallel unless `SERIES=YES`) was reviewed: the parallel application reproduces DWSIM's
+reactor outlet to 1e-6, so it is left as drafted. With the three aliases Aspen ends with no
+error and one warning: the recycle compressor K102's feed (S12, saturated gas at 306 K) is
+below its dew point and Aspen flashes it in two phases, as DWSIM does.
+Property data compared: standard Peng-Robinson on both sides; Aspen's pure-component constants
+and binary parameters from its databank, DWSIM's from its own. Neither is qualified for this
+mixture (D-012).
+Result: the two models agree. All 17 material streams within 0.01 % in flow, 0.2 K in
+temperature (S31 -1.9 K) and 3e-6 in mole fraction; the energy streams Q1, Q2, Q13 within
+0.1 %, Q3 (R101) +0.2 %, Q4 (E201 quench cooler) +0.9 %. The only listed difference is S32
+(flue gas of the incinerator X502): 1120 against 1127 K (-7.1 K), **property data** (heat
+capacities and formation enthalpies of CO2, H2O and N2 at about 1100 K of the two packages
+in an adiabatic combustion), **convention** (enthalpy basis) in part; not critical (no
+sizing value of the plant depends on it beyond the oxidiser's material limit, for which the
+more demanding 1127 K stays). S7 and S8 (reactor and cooler outlets) have no plant value to
+compare. No difference is critical and none stays open.
+
 ## ASSUMED values (summary)
 1. Capacity 60 kt/a, 8000 h/a (D-002). 2. Feed grade and state (D-003). 3. Reactor inlet
 propylene 6 %, water 8 %, O2 ratio 1.8 inside the sources' ranges (D-004). 4. Pressures (D-004).

@@ -49,12 +49,25 @@ Headline numbers and their caveats:
 - The extractive columns are component splits with ASSUMED shares; core has no column model and
   no property package for C4 in aqueous NMP (L-1, L-2). The plant's energy balance closes within
   0.7 % on the script's enthalpy basis.
+- Checked by hand and by a partial DWSIM model, 2026-12-16 (DESIGN.md D-014): the butadiene column
+  C-202's reflux of 1.9 sits below its minimum (2.06 to 2.15 for cis-2-butene, 3.1 to 3.9 for
+  vinylacetylene on four vapour-pressure bases) and its 98 % vinylacetylene split needs a relative
+  volatility of 1.43 against the 1.25 to 1.32 the bases give, so the product's 3 ppm of C4 acetylenes
+  would be 20 to 41 ppm; the numbers are not changed here, both values are in `process/design-basis.yaml`.
+  The propyne column's reflux (21.4 against a minimum of 16 to 18) and every energy balance checked
+  (within 3 %) hold. **The DWSIM model `process/simulation.yaml` is partial: 6 of 17 steps and 35.0 of
+  64.6 MW of energy streams (54 %), 9.7 of 39.3 MW of utility duty (25 %) and none of the 18.6 MW of
+  steam; the extractive columns (C-101, C-102, C-103), the propyne column, the acetylene wash and
+  E-105 are not in it (no convergence, or refused by cheme's translation; reasons in DESIGN.md D-014).
+  It runs on Peng-Robinson, a recorded substitution, and fills no value.**
 - Upgraded from a Tier 1 hand-written inventory (the same EPA cut, BASF's 98 % recovery bound,
   the IEA's 7.3 GJ/t steam and 0.7 GJ/t electricity): crude C4 per t is 1.9 % and raffinate 2.3 % higher,
   the residues 74.9 kg instead of 59 kg, the steam 27 % and the electricity 48 % lower (D-012).
 - The LCI allocates by mass among the butadiene, the raffinate-1 and the three residues (D-011;
-  energy allocation gives the same shares within 1 %). The crude C4 links `ethylene-1`'s C4 cut
-  (an ethane cracker's cut standing in for the naphtha cracker's, by mass, D-010); `mtbe-1` and
+  energy allocation gives the same shares within 1 %). The crude C4 links the naphtha cracker
+  `ethylene-naphtha-1`'s C4 cut kg for kg, which carries that cracker's exergy share (D-010; until
+  #1905 the ethane cracker `ethylene-1`'s cut stood in, and the butadiene's open-build footprint fell
+  from about 2.20 to 1.47 kg CO2-eq/kg with the relink); `mtbe-1` and
   `tert-butanol-1` link this raffinate-1 (D-010).
 
 | path | what |
@@ -68,6 +81,8 @@ Headline numbers and their caveats:
 | `checks/checks.yaml` | engineering-step gates |
 | `DESIGN.md`, `PROGRESS.md`, `STAGES.md` | decisions, change log, stage definitions |
 | `scripts/balance.py` | the duties, temperatures and powers core does not calculate (D-008) |
+| `process/simulation.yaml` | a PARTIAL DWSIM model (6 of 17 steps, 54 % of the energy streams, 25 % of the utility duty, no steam; Peng-Robinson as a recorded substitution); it fills no value, never run `--fill` on it (D-014) |
+| `scripts/hand_checks.py` | independent checks of the published numbers: Underwood minimum reflux, volatility consistency of the splits, energy balances, the extractive section (D-014); prints, writes nothing |
 | `.claude/skills/` | how an agent works here (not in git: run `cheme skills update` once after cloning) |
 
 ## How this repository works
@@ -93,4 +108,6 @@ cheme process streams           # stream table with provenance, block balances
 cheme process propagate --fill  # the feeds, the recycles and the splits
 cheme run scripts/balance.py    # the duties and temperatures, then propagate again
 cheme assess lca --write        # the preliminary LCI
+cheme run scripts/hand_checks.py  # independent checks of the published numbers (D-014); reads the propagated streams
+cheme process simulate --check   # the PARTIAL DWSIM model (6 of 17 steps); never --fill: it must not write values (D-014)
 ```

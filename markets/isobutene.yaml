@@ -1,0 +1,35 @@
+# Markets of isobutene (docs/markets.md; schema: schemas/markets.schema.json).
+#
+# The library has two isobutene routes: isobutene-1 (cracking of MTBE) and isobutene-tba-1
+# (dehydration of tert-butanol over an acidic resin, process-library#1909). No open statistic of
+# isobutene production by route was read, so no production mix is given: a share between the two
+# routes would be a guess. Only the tert-butanol-dehydration route has a technology market so
+# far; a consumer chooses it explicitly, and it is never the default link. isobutene-1 (MTBE
+# cracking) has no technology market yet: its consumers link it directly. Add a production mix
+# once an open route statistic is read (ADR 0047).
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: isobutene
+    region: GLO
+    layer: technology
+    technology: tert-butanol-dehydration
+    title: Isobutene, high purity, from dehydration of tert-butanol (world, technology market)
+    consumption:
+      equals_production: true
+      reason: >-
+        A world technology market: its consumption is the route's production, so no trade data is
+        needed.
+    suppliers:
+      - process: isobutene-tba-1
+        technology: tert-butanol-dehydration
+        share:
+          value: 1
+          status: calculated
+          source: >-
+            Calculated: a technology market has one route, and isobutene-tba-1 is the library's only
+            process of it, so it takes the whole market. It says nothing about the route's share of
+            world isobutene production, which no open source read gives.
+    excluded:
+      - "Transport from the plant to the consumer: not counted, as no open source with a delivery distance was read."
+      - "Other routes to isobutene (MTBE cracking, C4 extraction, isobutane dehydrogenation): other technology markets or gaps."

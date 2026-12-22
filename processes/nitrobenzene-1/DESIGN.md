@@ -71,13 +71,23 @@ Rejected:
 
 ## D-002 Capacity, product and operating hours (2026-12-02)
 
-270 kt/a of nitrobenzene in 8000 h (33.75 t/h), ASSUMED: aniline-1 takes 33.22 t/h and
+283.5 kt/a of nitrobenzene in 8400 h (33.75 t/h), ASSUMED: aniline-1 takes 33.22 t/h and
 4-aminophenol-1 0.18 t/h (SRC-12), so one plant covers both with about 1 % to spare; of the order
 of a single world-scale train (SRC-3's Examples run 42 t/h). The design specification `rate`
-holds the nitrobenzene component of the product at 270 000 t/a; the product stream is 33.76 t/h
+holds the nitrobenzene component of the product at 283 500 t/a in 8400 h; the product stream is 33.76 t/h
 with 99.96 wt% nitrobenzene, 200 ppm dinitrobenzene, 100 ppm benzene and 63 ppm water. The
 dinitrobenzene stays in the product (no residue column is modelled): aniline-1 takes its feed as
 pure nitrobenzene (its D-002), which is the difference.
+
+Updated 2026-12-17 (process-library#1904, from the Rotterdam comparison #1887): the plant ran
+8000 h/a (270 kt/a) while its consumer aniline-1 runs 8400 h/a (33.22 t/h, 279.0 kt/a), so the
+two matched per hour but not per year: a year of aniline-1 needed more nitrobenzene than a year
+of this plant made. The operating hours are now 8400 h/a, aniline-1's, so the annual capacity is
+283.5 kt/a for the same 33.75 t/h. The annual demand is 279.0 kt/a (aniline-1) plus 1.4 kt/a
+(4-aminophenol-1, 0.18 t/h in its 7920 h) = 280.5 kt/a, 1.1 % below the capacity. Every per-kg
+value of the LCI is unchanged (the flowsheet is per hour); only the dataset's production volume
+moves from 270.1 to 283.6 kt/a. Rejected: raising the hourly rate to 35.1 t/h at 8000 h, which
+would change every stream for no gain, and editing aniline-1's hours (another entry's design).
 
 ## D-003 Feeds (2026-12-02)
 
@@ -105,7 +115,7 @@ the benzene end in the product.
 ## D-005 Nitration loop, separator and flash (2026-12-02)
 
 Three design specifications (`specs:`, core ADR 0070) set the loop, solved with the two tears:
-- `rate`: the nitric acid S2 for 270 kt/a (D-002);
+- `rate`: the nitric acid S2 for 283.5 kt/a in 8400 h (D-002);
 - `excess`: the fresh benzene S1 for 1.06 mol of benzene per mol of nitric acid into the
   nitrator, ASSUMED 6 % (SRC-4's examples; SRC-7 uses 7 %);
 - `acid`: the sulfuric acid make-up S3 for 3.2 wt% HNO3 in the mixed acid S4, as SRC-7's
@@ -417,6 +427,32 @@ information. DWSIM computes only 3.8 kW for the bottoms pump against the 50 kW a
 13-fold gap, so most of what P4 stands for is not that pump (the column's vacuum system, the
 reflux pump); a later reviewer should size the vacuum system separately. M-201 is a mixer: the wash pumps are not drawn as steps, so P3 hangs on it only to
 place the power in WASH.
+
+## D-013 The Aspen Plus cross-check (2026-12-18)
+
+An Aspen Plus V14 model of the simulated part (`process/aspen/nitrobenzene-1.inp`, `.bkp`, mapping `process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input`, built with the batch engine and compared with DWSIM's run (`process/simulation-run.aspen-plus.md`, ADR 0110, 0113). It holds the benzene-stripping block of D-012: the feed/bottoms exchanger E-104 (its cold side torn at S26), the shortcut column C-101 (DSTWU, 35/40 kPa(a), reflux 1.0, keys benzene and nitrobenzene with the D-008 end specifications as design specs), the decanter V-103 as a specified split (SEP), P-102 and the product cooler E-105; the nitration loop and the washes stay outside. Peng-Robinson (PENG-ROB) on both sides.
+
+Hand edits to the draft: 1,3-dinitrobenzene is `M-DINITROBENZENE` (572.8 K against 569.2 K in DWSIM; the bare formula `C6H4N2O4` is not in the databank), `H2SO4` instead of the drafted `H2O4S`, `NAOH` instead of `HNAO`. Nitrobenzene (bare `C6H5NO2`, 485.0 K, the same as `NITROBENZENE`), benzene, dinitrophenol (`C6H4N2O5`, 554.5 K) and picric acid (`C6H3N3O7`, 628.3 K, the same as `PICRIC-ACID`) are the intended compounds; the phenols, the acids and the nitrous gas carry no flow in the simulated part. The model ends with no error and 1 warning (NaOH's vapour pressure at its normal boiling point looks unreasonable; NaOH carries no flow).
+
+Temperatures, pressures and the specified split are authored by the case, so the check tests mixing and the column's split: it lists no difference (flows within 2.0 %: S29 +2.0 %, the others within 0.1 %; the largest mole-fraction difference is water in the column distillate S27, +0.0037). The duties are not mapped (they are `assumed` in the flowsheet); they and the column's minimum reflux are read from Aspen's report and set against the script's (scripts/balance.py) and DWSIM's values of D-012 by hand.
+
+Classification (ADR 0113):
+- C-101 reboiler (Q6): Aspen 898 kW, the script's 900 kW (-0.2 %), DWSIM's 1 092 kW (+21 % over the script). Aspen sides with the script: **property data**, and the cause named in D-012 is supported: DWSIM's reboiler excess came with the -180 kW residual of the specified-split V-103 (a VLE-only enthalpy of the benzene/water overhead), while Aspen's V-103 residual is -23 kW. Critical (reboiler and steam); sizing keeps DWSIM's 1 092 kW, the more demanding.
+- E-104 (Q4, hot side 451 to 339 K): Aspen 1 796 kW, DWSIM 1 810 kW (-0.8 %), the script 1 533 kW (+17 %): **property data**, the script's constant liquid heat capacity of nitrobenzene (185.8 J/(mol K), D-012) is the weaker side: two equation-of-state runs and the temperature-dependent estimate (1 805 kW) agree within 1 %. Critical (area); sizing keeps 1 810 kW (DWSIM), the more demanding; the feed leaves E-104 at 419.8 K (Aspen) against 419.6 K (DWSIM), the script's 411.9 K being the low one.
+- E-105 (Q7): Aspen 385 kW, DWSIM 391 kW, the script 372 kW (+3.6 %): within the threshold; sizing keeps 391 kW.
+- C-101 condenser (Q5): Aspen 460 kW, DWSIM 486 kW (-5.3 %), the script 472 kW (-2.5 %): **property data**, heat of vaporization of the overhead; not critical beyond D-012; sizing keeps 486 kW.
+- Minimum reflux: Aspen 0.206 (reflux 1.0 is 4.9 times it); DWSIM's value is in D-012's run. S28 bottoms nitrobenzene 0.99969 against 0.99926 (+0.0004): within the threshold.
+- S27 water +0.0037 and S29 flow +2.0 % (the decanter water phase): **model choice**, the shortcut column's distribution of the non-key water (D-012's weak spot: no liquid-liquid equilibrium) with **property data**; not critical.
+
+Open: D-012's critical items stay as they are, now with the Aspen values; no new issue. The tracker is #1942.
+
+## D-014 C-101 as a rigorous column in Aspen RADFRAC, a shortcut in DWSIM (2026-12-19)
+
+ADR 0118: `cheme process rigorous-spec C101` seeded the stripper from the shortcut run (D-008, D-012): **7 stages (1.1 x Gilliland's 5.293 stages, plus the condenser), feed stage 4 (Kirkbride), reflux ratio 1.0, bottoms 274.227 kmol/h**, total condenser, 35 / 40 kPa(a). **DWSIM does not solve it.** Fourteen set-ups end with "maximum number of iterations": 7 / 4 / 1.0 (the seed), 9 / 5 / 1.5, 10 / 5 / 2.0, 12 / 6 / 1.2, 15 / 7 / 1.0, 10 / 5 / 4.0, 10 / 3 / 0.5 (bottoms 274.5), 8 / 2 / 1.0, 20 / 10 / 2.0, 6 / 3 / 1.0, 7 / 3 / 2.0 and 6 / 2 / 3.0 (stages / feed stage / reflux ratio). Only 5 stages (feed 3, reflux 1.0) converged, and it misses both key fractions (benzene in the bottoms 0.0034 against 0.00016, nitrobenzene in the distillate 0.050 against 0.0116), so it is not a design. Water (a heteroazeotrope with benzene, no liquid-liquid split in DWSIM's flash, D-012) is the likely cause; not narrowed further. By ADR 0119 DWSIM keeps the shortcut column (D-012: the plant's stream values) and Aspen RADFRAC holds the rigorous design.
+
+**Aspen Plus:** C-101 is a RADFRAC (`process/aspen/nitrobenzene-1.inp`: the DSTWU block and its two design specifications replaced by the drafted RADFRAC block; `.bkp` rebuilt, user name removed; the mapping `process/simulation.aspen-plus.yaml` is unchanged). The ends are a reflux ratio and the bottoms flow of the shortcut run, 274.227 kmol/h. Aspen's runs of the stage count and reflux (stages / feed / reflux, key fractions benzene in S28 and nitrobenzene in S27, limits 1.6e-4 and 0.0116): 7 / 4 / 1.0 (the seed) 1.0e-3 and 0.021; 6 / 3 / 1.0 1.7e-3 and 0.030; 5 / 3 / 1.0 3.5e-3 and 0.051; 8 / 4 / 2.0 3.5e-5 and 0.0101; 9 / 4 / 1.2 3.8e-5 and 0.0101; 10 / 5 / 1.0 7.8e-5 and 0.0106; **8 / 4 / 1.5 7.9e-5 and 0.0106, the final design**: 8 stages (the seed's 7 plus one), feed stage 4, reflux ratio 1.5 (1.5 x the shortcut's), bottoms 274.227 kmol/h. The purities are not relaxed: the seed misses them. The model runs with the 1 warning of D-013 and no error. Condenser 576.1 kW, reboiler 1 014.3 kW, top 311.4 K, bottom 450.8 K.
+
+**Differences (ADR 0113).** Reboiler Q6: Aspen RADFRAC 1 014 kW against DWSIM's shortcut 1 092 kW (-7.1 %) and the script's 900 kW (+12.7 %); the stage-by-stage column needs 13 % more than D-013's DSTWU (898 kW, reflux 1.0) because it needs the 8th stage and reflux 1.5 for the keys: **model choice**, the reflux and the stage count of the design. Condenser Q5: 576 kW against DWSIM's shortcut 486 kW (+18.5 %), DSTWU 460 kW and the script's 472 kW (+22 %): **model choice** (reflux 1.5 against 1.0). Critical (reboiler and steam, condenser); sizing takes the more demanding value of each (ADR 0113): the reboiler stays at DWSIM's 1 092 kW, the condenser takes Aspen's 576 kW. S27 flow +0.1 %, water in S27 +0.0037, nitrobenzene in S28 +0.0005 and in S30 -0.0013, S29 +2.0 % (the decanter water phase): **model choice** (the rigorous column's distribution of the non-key water against the shortcut's, D-012's weak spot); not critical. The flowsheet's Q5 stays the script's value until DWSIM can hold this column (a rigorous DWSIM column would also need the water's liquid-liquid split). The Aspen run needs an AspenTech licence to repeat.
 
 ## Method and dependency table
 

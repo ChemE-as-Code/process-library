@@ -1,0 +1,45 @@
+# Market of isobutane: what a consumer of the registry slug `isobutane` links to in the Atlas LCI
+# database. Schema: schemas/markets.schema.json; rules: docs/markets.md.
+#
+# STATE: exported, with a single supplier at an ASSUMED share of 1.0. The Atlas producer,
+# butane-isomerisation-1 (n-butane isomerised over chlorided platinum-alumina with a
+# deisobutaniser, node P11 of the TU Delft Port of Rotterdam dataset), is added in the same change
+# as this file - a market naming a producer must land with that producer, because a `process:`
+# that does not resolve is a build error.
+#
+# No open source that splits the world's or any region's isobutane supply by route was read, so
+# the share of 1.0 is an assumption, not a statistic. The routes found in open sources:
+#   - isomerisation of n-butane over a chlorided platinum catalyst with a deisobutaniser (US 7 638
+#     675 B2, US 4 804 803 A; REF BREF 2015 section 2.16): butane-isomerisation-1.
+#   - fractionation of field butanes from natural gas liquids or of refinery LPG in a
+#     deisobutaniser, without a reactor: no Atlas process (natural-gas-processing-1 sells an
+#     undivided NGL, refinery-distillation-1 an undivided LPG).
+# The isomerisation route carries a reactor, hydrogen and a longer deisobutaniser recycle; a share
+# of 1.0 overstates its burden for isobutane that is only fractionated.
+#
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: isobutane
+    region: GLO
+    layer: production-mix
+    title: Isobutane, production mix (world)
+    consumption:
+      equals_production: true
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so consumption is taken equal to production.
+    suppliers:
+      - process: butane-isomerisation-1
+        technology: n-butane-isomerisation-chlorided-platinum
+        share:
+          value: 1.0
+          status: assumed
+          source: >-
+            ASSUMED: the market stands for the one route the library models, n-butane isomerised
+            over chlorided platinum-alumina with a deisobutaniser ahead of the reactors, as a
+            single supplier. No open statistic of the shares of isomerisation and plain
+            fractionation of field or refinery butanes was read; a share of 1.0 overstates this
+            route by whatever fractionated isobutane contributes.
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."

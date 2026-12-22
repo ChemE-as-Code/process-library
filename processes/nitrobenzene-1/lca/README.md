@@ -47,7 +47,7 @@ The construction phase counts the take-off (`estimate/mto.csv`) and the equipmen
 spread over the plant's life:
 
 ```yaml
-operation: {hours_per_year: 8000, life_years: 20, source: "design basis"}
+operation: {hours_per_year: 8400, life_years: 20, source: "design basis"}
 construction:
   - {id: steel, takeoff: mto, category: steel, factor: steel-sections, source: "rack and structure steel"}
   - {id: vessels, takeoff: equipment, equipment: {material: "*SS*"}, factor: stainless-steel, source: "empty weights"}

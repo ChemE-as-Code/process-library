@@ -12,7 +12,7 @@
 #   feed:CL2     -> a `chlorine` entry (liquid); with prefer_atlas the Atlas producer
 #                   chlor-alkali-1 (product CL2) plus liquefaction
 #   feed:H2SO4   -> `sulfuric-acid` (Atlas producer sulfuric-acid-1), if registered
-#   feed:LIME    -> a hydrated-lime / calcium-hydroxide entry
+#   feed:LIME    -> the Atlas producer hydrated-lime-1 at its Ca(OH)2 content (active below)
 #   feed:LPS     -> steam by mass (live steam, condensate lost); feed:LPH -> steam-heat
 #   feed:POWER   -> the library default (electricity, medium voltage)
 #   product:CW   -> cooling-water
@@ -41,6 +41,6 @@ exchanges:
   # states first, to a treatment entry or a cut-off exclusion of lci/mappings.yaml; thermal treatment
   # at the level of its fossil carbon.
   "product:SPACID": {use: wastewater, source: "spent acid neutralised (the first route named) and discharged; ASSUMED counted as its mass of wastewater, the lime not counted (ADR 0054)"}
-  "feed:LIME": {chemical: calcium-hydroxide, source: "hydrated lime, Ca(OH)2"}
+  "feed:LIME": {dataset: {path: processes/hydrated-lime-1/lca/dataset.yaml, product: "product:hydrated-lime"}, content: {component: CAOH2, fraction: 0.969028}, source: "the Atlas producer hydrated-lime-1 (Tier 2, EU atmospheric hydration of lime-1 quicklime), at its Ca(OH)2 content: this exchange counts pure Ca(OH)2 (dataset composition CaOH2 1.0), hydrated-lime-1's product is dry hydrated lime with 96.9 wt% Ca(OH)2 (CAOH2 0.969028 in its dataset's composition), so the build links 1/0.969028 = 1.032 kg of hydrated lime per kg of Ca(OH)2 (`content`, ADR 0043; process-library#1617, hydrated-lime-1 DESIGN.md D-013); an EU producer for a GLO consumer"}
   # Wave 8C (#309)
   "feed:BRINE": {use: brine-bromine-wellfield, source: "bromide brine as pumped from the wellfield, by the lifting power only (ASSUMED head 1000 m, efficiency 0.5); the brine, its bromide and salt are a natural resource, not an input row (as the rock salt of the open sodium chloride entry); wells and gathering are not counted (D-004)"}

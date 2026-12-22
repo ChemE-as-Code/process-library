@@ -2,9 +2,10 @@
 # schemas/markets.schema.json; rules: docs/markets.md.
 #
 # Routes: propane dehydrogenation is propylene-pdh-1 and methanol-to-olefins is mto-olefins-1.
-# Steam-cracker co-product propylene (naphtha and other liquid feeds) and refinery propylene
-# from fluid catalytic cracking are gaps: ethylene-1 cracks ethane, and fcc-1 exports its C3 cut
-# inside liquefied petroleum gas. Sources: Zhengzhou Commodity Exchange (China capacity), US EIA,
+# Steam-cracker co-product propylene (naphtha and other liquid feeds, not split by feed in any
+# source read) takes the naphtha cracker ethylene-naphtha-1 as a proxy where the market has an
+# Atlas supplier (China); in Europe it stays a gap. Refinery propylene from fluid catalytic
+# cracking is a gap: fcc-1 exports its C3 cut inside liquefied petroleum gas. Sources: Zhengzhou Commodity Exchange (China capacity), US EIA,
 # Clean Air Task Force (EU).
 schema: cheme-as-code/markets/v1
 
@@ -52,10 +53,12 @@ markets:
             dehydrogenation, catalytic cracking, coal and methanol)
           accessed: "2026-12-12"
       - technology: steam-cracking
-        gap: >-
-          Propylene co-produced by steam crackers on naphtha and other liquid feeds: no Atlas
-          process (ethylene-1 cracks ethane, a different feed and yield). Add one to cover this
-          route.
+        proxy:
+          process: ethylene-naphtha-1
+          reason: >-
+            Propylene co-produced by steam crackers on naphtha and other liquid feeds, not split by
+            feed in the source: the naphtha cracker ethylene-naphtha-1 stands for the whole route,
+            an estimate (ethylene-1 cracks ethane, a different feed and yield).
         share:
           value: 0.336871
           status: calculated
@@ -159,9 +162,10 @@ markets:
     suppliers:
       - technology: steam-cracking
         gap: >-
-          Propylene co-produced by steam crackers on naphtha and other liquid feeds: no Atlas
-          process (ethylene-1 cracks ethane, a different feed and yield). Add one to cover this
-          route.
+          Propylene co-produced by steam crackers on naphtha and other liquid feeds, not split by
+          feed in the source: the naphtha cracker ethylene-naphtha-1 could only stand in as a proxy,
+          and a market whose routes are gaps and proxies alone is not exported (docs/markets.md),
+          so the route stays a gap until an EU feed split is read.
         share:
           value: 0.67
           status: calculated

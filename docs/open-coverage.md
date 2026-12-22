@@ -30,7 +30,10 @@ products those are, which are already covered, and in which order the rest are w
    (by registry slug, from `processes/*/process.yaml`).
 4. **Coverage status**, from the library's own files at the date of this page:
    - `atlas-product`: an Atlas process lists it among its main products or co-products (`chemistry.outputs`),
-     directly or as a grade of the same registry substance;
+     directly or as a grade of the same registry substance. `covered_by` means "can supply the product": a
+     grade that the registry names as not a product grade of the substance (a cut that goes back to another
+     plant or to blending, such as p-xylene-1's `toluene/rich-cut`, #1875) does not make its process a
+     producer of the substance, and a row's optional `note` says why such a process is left out;
    - `open-activity`: an activity of `lci/open/*.yaml` is its open target (a `technosphere:` entry of
      `lci/mappings.yaml` with an `open:` activity, an activity id equal to the slug, or a named alias);
    - `uncovered`: neither.
@@ -308,7 +311,8 @@ Full citations with links are in the `sources:` block of the data file.
 
 ## 6. Using and updating the data file
 
-`lci/open/coverage/candidates.yaml` is a documentation data file: no schema, test or build reads it, and it sits in a
+`lci/open/coverage/candidates.yaml` is a documentation data file: no schema or build reads it (only
+`tests/test_open_coverage_report.py` does, to check the generated tables and the `covered_by` rule of #1875), and it sits in a
 subfolder so that the `lci/open/*.yaml` glob of the build is not affected. When a batch lands, change the `status` and
 `covered_by` of its products and re-read their volume and intensity from the source; counts in section 2 follow from the
 file. The ranking is repeated when a large batch lands or a tracker child (#1815 to #1825) adds products.
@@ -347,7 +351,8 @@ batches follow it. One worktree and branch per batch from `origin/main`, one PR 
    decision 3). Per-country versions only where the grid or fuel mix dominates (#1750, #1752); everything else is
    one `GLO` activity that reaches the country through its site inputs.
 5. **Verify** (core pin from `.github/workflows/validate.yml`): the default and the `--background open` build with
-   `--strict` (only the 2 known mapping gaps; the open build reports 0 exchanges without an open target and the
+   `--strict` (no mapping gaps beyond the known ones of the default build's `gaps.json`, 7 in 5 preliminary processes
+   on 2026-12-17; the open build reports 0 exchanges without an open target and the
    new count of open activities: every activity of `lci/open` is exported, ADR 0063); a climate result per new
    activity (IPCC AR6 GWP100) from the open build installed for one or two sites, compared with an open benchmark
    where one exists, outliers above a factor 2 listed in the PR; hand-checked cases in
@@ -636,7 +641,8 @@ Full citations with links are in the `sources:` block of the data file.
 
 ## 6. Using and updating the data file
 
-`lci/open/coverage/candidates.yaml` is a documentation data file: no schema, test or build reads it, and it sits in a
+`lci/open/coverage/candidates.yaml` is a documentation data file: no schema or build reads it (only
+`tests/test_open_coverage_report.py` does, to check the generated tables and the `covered_by` rule of #1875), and it sits in a
 subfolder so that the `lci/open/*.yaml` glob of the build is not affected. When a batch lands, change the `status` and
 `covered_by` of its products and re-read their volume and intensity from the source; counts in section 2 follow from the
 file. The ranking is repeated when a large batch lands or a tracker child (#1815 to #1825) adds products.
@@ -675,7 +681,8 @@ batches follow it. One worktree and branch per batch from `origin/main`, one PR 
    decision 3). Per-country versions only where the grid or fuel mix dominates (#1750, #1752); everything else is
    one `GLO` activity that reaches the country through its site inputs.
 5. **Verify** (core pin from `.github/workflows/validate.yml`): the default and the `--background open` build with
-   `--strict` (only the 2 known mapping gaps; the open build reports 0 exchanges without an open target and the
+   `--strict` (no mapping gaps beyond the known ones of the default build's `gaps.json`, 7 in 5 preliminary processes
+   on 2026-12-17; the open build reports 0 exchanges without an open target and the
    new count of open activities: every activity of `lci/open` is exported, ADR 0063); a climate result per new
    activity (IPCC AR6 GWP100) from the open build installed for one or two sites, compared with an open benchmark
    where one exists, outliers above a factor 2 listed in the PR; hand-checked cases in
@@ -912,7 +919,7 @@ Of the 45 products of batch 9, **28 are new open activities** (30 activities wit
 | group | activities | method and source |
 |---|---|---|
 | wood | `wood-roundwood-industrial`, `sawnwood`, `plywood`, `glulam-clt-engineered-timber` | machine diesel 1.7 L per m3 (Skogforsk 2006 survey, one figure, found by search and not re-read in the report) plus ASSUMED haul; sawnwood, plywood, glulam yields and energy ASSUMED |
-| panels | `particleboard`, `fibreboard-mdf`, `oriented-strand-board`, `resin-urea-formaldehyde` | EU Wood-based Panels BREF (2016) Table 3.2 site-level power and heat per m3 (midpoints), Table 1.1 densities, Table 3.1 composition; heat 80 % wood-residue boiler (ASSUMED); UF resin from Atlas urea-1 and formaldehyde-1 (stoichiometry); pMDI of OSB not modelled (UF stand-in) |
+| panels | `particleboard`, `fibreboard-mdf`, `oriented-strand-board`, `resin-urea-formaldehyde` | EU Wood-based Panels BREF (2016) Table 3.2 site-level power and heat per m3 (midpoints), Table 1.1 densities, Table 3.1 composition; heat 80 % wood-residue boiler (ASSUMED); UF resin solids as batch 3's 65 wt% UF solution from Atlas urea-1 and formaldehyde-1 (#1849); pMDI of OSB not modelled (UF stand-in) |
 | pulp | `pulp-mechanical`, `pulp-recycled-recovered-paper`, `pulp-dissolving`, `paper-recovered-collection` | EU Pulp, Paper and Board BREF (2015) Table 2.9 note 8 (TMP) and Table 6.1 (stock preparation); recovered paper burden-free with ASSUMED collection (cut-off); dissolving pulp as 1.35 times Atlas kraft pulp (ASSUMED) |
 | paper and board | `paper-newsprint`, `-uncoated-woodfree`, `-coated`, `-printing-writing`, `-specialty`, `-tissue`, `-kraft-sack`, `paperboard-containerboard`, `-folding-boxboard`, `cardboard-recycled`, `corrugated-board-box` | BREF Tables 2.9, 5.17 and 6.25 midpoints of power and heat per tonne; furnish ASSUMED; heat 50 % biomass boiler, 50 % site steam (ASSUMED) |
 | fibres and fabrics | `polyester-fibre`, `nylon-fibre`, `acrylic-fibre`, `viscose-fibre`, `polyester-fabric`, `nonwoven-polypropylene`, `textile-wet-processing-synthetic` | Atlas pet-1, polyamide-6-1, acrylonitrile-1, polypropylene-1 plus ASSUMED spinning and forming electricity; viscose recipe ASSUMED; wet processing from the 2003 EU Textiles BREF (3.5 to 17 kWh per kg, electricity 1.5 to 6) |
@@ -920,6 +927,12 @@ Of the 45 products of batch 9, **28 are new open activities** (30 activities wit
 Skipped, with the reason: `cotton-lint`, `cotton-fabric`, `wool-greasy`, `leather-bovine`, `jute-fibre`, `flax-linen-fibre`, `bamboo-products` (agricultural fibres: land use and farm inputs belong to batch 8 and #1815, #1816; cotton fabric needs cotton lint); `pulp-chemical-kraft-unbleached`, `pulp-semi-chemical` (no open energy and chemical figure read; the Atlas kraft pulp is bleached); `black-liquor-kraft`, `kraft-lignin`, `tall-oil-pitch` (co-products of kraft pulping: allocation belongs with kraft-pulp-1); `timber-treated`, `paper-labels-self-adhesive`, `paperboard-cartonboard-liquid-packaging`, `carpet-synthetic` (preservative, adhesive, polyethylene and backing chains without a source or a batch 7 product on main).
 
 Results (IPCC AR6 GWP100, kg CO2e per kg, open build installed for DE; CN in brackets): roundwood 0.019, sawnwood 0.083 (0.107), plywood 0.28, particleboard 0.31 (0.41), MDF 0.55 (0.77), OSB 0.19 (0.26), mechanical pulp 1.06 (1.68), recycled pulp 0.24 (0.38), newsprint 0.91, printing and writing paper 0.81, tissue 0.98, containerboard 0.42, folding boxboard 1.19, corrugated board 0.61, polyester fibre 2.07, nylon fibre 6.41, acrylic fibre 3.59, viscose fibre 3.86, polyester fabric 5.65, nonwoven PP 1.62. Outliers above 2x against the ranking figure (all lower): `sawnwood` 0.083 against 0.2 (2.4x), `oriented-strand-board` 0.19 against 0.5 (2.6x, no pMDI chain), `paper-tissue` 0.98 against 2.3 (2.4x), `polyester-fibre` 2.07 against 4.5 (2.2x; the Atlas PET is a concept process), `pulp-dissolving` 0.42 against 1.8 (4.3x). The low paper and pulp values trace to the Atlas kraft-pulp-1, whose fossil CO2 is the lime-kiln gas only (0.31 kg per kg of dissolving pulp divided by 1.35, against 0.9 in the ranking): an open question of the cut-off treatment of the black-liquor power and of biogenic carbon.
+
+With #1849 (2026-12-17; open build for DE, the figures before and after from the same core) the UF resin solids are
+batch 3's 65 wt% UF solution counted by its solids, which carries the steam and power of the resin reaction that the
+inline monomers left out, at a formaldehyde to urea ratio of 1.15 (1.1 before): UF resin 1.10 to 1.26 (+14.5 %), plywood 0.287 to 0.299, particleboard 0.320 to 0.331, MDF 0.560 to
+0.576, OSB 0.196 to 0.200, glulam 0.128 to 0.130. The results above are those of 2026-12-13. `urea-prilled` and
+`formalin-50`, the two batch 9 entries of `lci/mappings.yaml` that only the inline UF resin used, were removed.
 
 ### Batch 2: transport services and waste treatment (2026-12-13)
 
@@ -1047,16 +1060,21 @@ PTFE, PVDF, PPS, polyimide, PEEK, polysulfone and liquid crystal polymer (specia
 route figure and no Atlas monomer plant; the fluoropolymers need chlorodifluoromethane, the others multi-step
 aromatics), the PVC heat stabiliser and the nucleating additive (unspecified chemistry). The rubbers, UF, alkyd and
 liquid epoxy, phenol-formaldehyde and melamine-formaldehyde resins of the polymer family are rows of batch 3, written
-in parallel; the epoxy, phenolic and melamine activities here build their resin inline so that no activity is
-duplicated. The open database has 498 activities (455 before). Files: `lci/open/polymers.yaml` (29),
+in parallel; the epoxy, phenolic and melamine activities here first built their resin inline. Since #1849 the cured
+epoxy and the melamine laminate take batch 3's resin activities as inputs (`epoxy-resin-liquid`,
+`melamine-formaldehyde-resin`), so that each of those resins is modelled once. The phenolic moulding compound keeps its
+inline novolac (formaldehyde to phenol about 0.8): batch 3's phenol formaldehyde resin is a resol (ratio 1.5, about 20 %
+less phenol and 50 % more formaldehyde per kg), a different product, and the library has no novolac activity. The open database has 498 activities (455 before). Files: `lci/open/polymers.yaml` (29),
 `plastics-conversion.yaml` (14); 33 technosphere entries in `lci/mappings.yaml` (30 Atlas monomer and polymer plants
 with ids ending `-atlas`, so that no Atlas process exchange is relinked by its chemical slug, and 3 open activities).
+Since #1849, `epichlorohydrin-atlas` and `urea-atlas` had no consumer left and were removed from `lci/mappings.yaml`;
+`epoxy-resin-liquid` and `melamine-formaldehyde-resin` were added.
 
 | group | activities | method and source |
 |---|---|---|
 | commodity and engineering polymers | ABS, SAN, EPS beads, EVA, PE wax, EVOH, PBT, PBAT, PLA, POM, PHA, thermoplastic starch, SBS, TPO | the library's monomer plants by stoichiometry or an ASSUMED recipe; polymerisation energy from the EU Polymers BREF (Tables 3.10, 3.11, 4.10, 4.12, 4.14, 7.3: EPS 1.8 GJ, GPPS 1.08, HIPS 1.48, EVA 1250 kWh per tonne, ESBR steam and power), else ASSUMED |
 | polyurethanes | polyether polyol, flexible foam (TDI), rigid foam (polymeric MDI, pentane), TPU | ASSUMED recipes, CO2 of the water-isocyanate reaction as fossil CO2, foaming energy DOE Table 3-2 |
-| resins | cured epoxy, unsaturated polyester, melamine laminate, phenolic moulding compound, silicone rubber | inline stoichiometry from BPA and epichlorohydrin, maleic and phthalic anhydride and glycol (BREF Table 6.6 energy), melamine from urea, novolac, chlorosilane |
+| resins | cured epoxy, unsaturated polyester, melamine laminate, phenolic moulding compound, silicone rubber | batch 3's liquid epoxy and melamine formaldehyde resins plus ASSUMED hardener, paper and conversion energy (#1849); inline stoichiometry from phenol and formalin (novolac, with wood flour), maleic and phthalic anhydride and glycol (BREF Table 6.6 energy) and chlorosilane |
 | plasticisers, additives | DINP, ATBC citrate, TBBPA, ATH, white masterbatch | stoichiometry from phthalic anhydride, butanol, bromine (HBr recycled), aluminium hydroxide, TiO2; ASSUMED energies |
 | conversion | injection moulding, blown film, bag, extruded profile, blow moulding, thermoforming, BOPP and PET film, PET fibre, PVC flooring | polymer plus the on-site energy per lb of resin of the US DOE bandwidth study (Table 3-2, public domain), split ASSUMED 60 % electricity, 40 % gas heat, with an ASSUMED yield |
 | recycled pellets | HDPE, LDPE, PP, PET | burden-free bales (cut-off, ADR 0056), ASSUMED sorting and washing energy, DOE sheet-extrusion energy; PET from the library's washed flake |
@@ -1072,3 +1090,7 @@ against 1.8: the ranking's value is probably a biogenic-credit figure), PBT (1.8
 phenolic compound (0.83 against 3.0: wood flour and the allocated phenol), TBBPA (2.3 against 5.0: HBr recycled) and PVC
 flooring (1.3 against 2.8: 40 % limestone filler). The energies of the conversion steps are US averages including base
 load, which makes the conversion of a kg of plastic 1 to 1.5 kg CO2e on a grid of 0.4 to 0.5 kg per kWh.
+The results above are those of 2026-12-13. With #1849 (2026-12-17; open build for DE, the figures before and after
+from the same core): epoxy 3.69 to 3.70 (+0.3 %; the old inline recipe counted the caustic twice: the `sodium-hydroxide`
+entry is on a NaOH basis, and the recipe divided the NaOH by 0.5 for the solution), melamine laminate 1.94 to 1.85
+(-5.1 %); the phenolic compound is unchanged at 0.86.

@@ -22,7 +22,7 @@ and stripped of benzene and water under vacuum; the benzene is recycled. The pla
 nitrobenzene of the library's `aniline-1` and `4-aminophenol-1`.
 
 `cheme process propagate` solves the whole material balance: four design specifications
-(`specs:`, core ADR 0070) set the nitric acid for 270 kt/a, the benzene for 6 % excess, the
+(`specs:`, core ADR 0070) set the nitric acid for 283.5 kt/a, the benzene for 6 % excess, the
 sulfuric acid make-up for the mixed acid's 3.2 wt% nitric acid and the caustic for the alkaline
 wash, together with two tear streams (ADR 0060), the conversion reactor and seven component
 separators (`recovery:`). `scripts/balance.py` gives the energy balance, which core cannot

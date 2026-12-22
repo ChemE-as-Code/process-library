@@ -195,6 +195,12 @@ exchanges:
     source: flowsheet energy streams P1 and P2, the pumps, 0.0033 kWh/kg (D-008)
     missing: 'linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage);
       connect to: electricity, medium voltage, grid mix of the (undecided) site country'
+    notes: 'A lower bound of the plant''s power. With R-101''s circulation pump (consumable r101-circulation-power,
+      D-011) the dataset counts 4.0 kWh per t of tert-butanol. Not counted: instrument air, lighting,
+      buildings, tracing, tank farm and flare; the cooling and tempered water''s pumps and fans (about
+      10.4 kWh/t at the Atlas cooling-water proxy''s 0.01 kWh per kWh rejected) sit in the product:CW
+      and product:TW services. No open source with a plant''s metered power was found (benchmarks/oxygenates.yaml),
+      so the gap to a real plant is not known.'
   streams:
   - P1
   - P2
@@ -312,6 +318,27 @@ exchanges:
     kind: cold
     temperature: 30.0
     source: utility of TW in process/flowsheet.yaml
+- key: consumable:r101-circulation-power
+  title: R-101 product circulation pump (electricity)
+  type: input
+  amount: 9.6125
+  unit: kWh
+  link:
+    source: 'D-011: calculated: R-101 circulates 2.75 times the fresh feed (the middle of US 7 179 948
+      B2''s preferred 2 to 3.5), the fresh feed read as the raffinate S4 (26 277.5 kg/h), 72 263 kg/h
+      at 643 kg/m3 (S6''s composition, the liquid densities of scripts/balance.py) over 200 kPa (bed,
+      cooler and piping, ASSUMED) at efficiency 0.65 (D-008): 9.6 kW x 8000 h/a; 7.0 to 12.2 kW over the
+      patent''s 2 to 3.5'
+    missing: 'linked in the Atlas LCI to the shared electricity entry (lca/mappings.yaml); connect to:
+      electricity, medium voltage, grid mix of the (undecided) site country, as feed:POWER'
+  source: 'D-011: calculated: R-101 circulates 2.75 times the fresh feed (the middle of US 7 179 948 B2''s
+    preferred 2 to 3.5), the fresh feed read as the raffinate S4 (26 277.5 kg/h), 72 263 kg/h at 643 kg/m3
+    (S6''s composition, the liquid densities of scripts/balance.py) over 200 kPa (bed, cooler and piping,
+    ASSUMED) at efficiency 0.65 (D-008): 9.6 kW x 8000 h/a; 7.0 to 12.2 kW over the patent''s 2 to 3.5'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
 allocation: {}
 provenance:
   generator: cheme assess lca
@@ -319,7 +346,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:12787f9661b2b2b6ec9e41af292244662084afa6b71ab5e49146c113e493f4fd
-    lca/lca.yaml: sha256:4ef8ee6e6b581d3e2d6511dcecde071c271e221297eed9bf516ba65ef295521b
-    process.yaml: sha256:656d6d0fd72cd719488f4d11ab2b956402975c67b8db5f58dadfeddd63dbdb11
+    lca/lca.yaml: sha256:16373d105ef8e8957f786ceeefaea5ff8765d01775e5008552290056267181f7
+    process.yaml: sha256:d932b8c95ba04906f95960e7e964d9fb1f93562fe8e01d897144daca5b955be4
     process/flowsheet.yaml: sha256:bcba5add6f1207098ffd66ed19d60c82f3d85584d341ae35b2c89987975e21d7
     process/materials.yaml: sha256:8580c6829a89d1ff7b36b329a2731e4d8dd183366283fa5791eeefceac611cb7

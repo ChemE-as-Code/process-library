@@ -102,9 +102,10 @@ def test_specific_consumptions_stated_and_inside_the_bref() -> None:
     power = sum(_duty(p) for p in ("P1", "P2", "P3", "P4", "P5", "P6")) / product
     cw = sum(_duty(q) for q in ("Q7", "Q9", "Q10", "Q11", "Q12", "Q13", "Q14", "Q15")) / product
     mps = _duty("Q5") / product
-    assert (round(power, 3), round(cw, 2), round(mps, 3)) == (0.212, 2.74, 0.136)
+    # MP steam and cooling water with the EO stripper's reflux (DESIGN.md D-015, #1894)
+    assert (round(power, 3), round(cw, 2), round(mps, 3)) == (0.212, 3.00, 0.395)
     manifest = (PROCESS / "process.yaml").read_text(encoding="utf-8")
-    for stated in ("0.770 kg ethylene", "0.761 kg oxygen", "0.136 kWh", "0.212 kWh", "2.74 kWh", "0.352 kg CO2"):
+    for stated in ("0.770 kg ethylene", "0.761 kg oxygen", "0.395 kWh", "0.212 kWh", "3.00 kWh", "0.352 kg CO2"):
         assert stated in manifest, stated
 
 

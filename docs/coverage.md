@@ -112,7 +112,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 1 | `ammonia` **next** | Ammonia | ammonia | 100-1000 (iea-ammonia-2021) | high | smr, smr-ccs, coal-gasification, electrolytic | nitric-acid, urea, ammonium-nitrate, ammonium-sulfate, npk-fertilizers, acrylonitrile, caprolactam | 2 | ammonia-1 (T2) |
 | 2 | `hydrogen` **next** | Hydrogen | hydrogen | 10-100 (iea-ghr-2023) | high | smr, smr-ccs, atr-ccs, coal-gasification, pem, alkaline, soec, by-product | ammonia, methanol, hydrotreating, hydrocracking, e-fuels, iron-steel, toluene-hda | 2 | hydrogen-1 (T2) |
 | 3 | `air-separation` | Oxygen, nitrogen and argon by air separation | air-separation | n/a, to be sourced | medium | cryogenic, psa-vsa, membrane | ammonia, ethylene-oxide, iron-steel, e-fuels, methanol | 2 | asu-1 (T2) |
-| 4 | `ethylene` | Ethylene and propylene by steam cracking | olefins | 100-1000 (iea-petchem-2018) | high | naphtha, ethane, lpg, mto, bio-ethanol | ethylene-oxide, polyethylene, vcm, styrene, propylene-oxide, polypropylene, butadiene, btx | 1 | ethylene-1 (T2), bio-ethylene-1 (T2) |
+| 4 | `ethylene` | Ethylene and propylene by steam cracking | olefins | 100-1000 (iea-petchem-2018) | high | naphtha, ethane, lpg, mto, bio-ethanol | ethylene-oxide, polyethylene, vcm, styrene, propylene-oxide, polypropylene, butadiene, btx | 1 | ethylene-1 (T2), ethylene-naphtha-1 (T2), bio-ethylene-1 (T2) |
 | 5 | `methanol` **next** | Methanol | methanol | n/a, to be sourced | high | natural-gas, coal, e-methanol, biomass | formaldehyde, acetic-acid, mto-olefins, e-fuels | 2 | methanol-1 (T2) |
 | 6 | `nitric-acid` **next** | Nitric acid | nitric-acid | n/a, to be sourced | high | dual-pressure, mono-pressure, n2o-abatement | ammonium-nitrate, npk-fertilizers, adipic-acid | 2 | nitric-acid-1 (T2) |
 | 7 | `urea` **next** | Urea | fertilizers | n/a, to be sourced | medium | co2-stripping, nh3-stripping | - | 1 | urea-1 (T2) |
@@ -143,7 +143,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 32 | `bioethanol` | Bioethanol | bioethanol | n/a, to be sourced | medium | corn-dry-mill, sugarcane, lignocellulosic | bio-ethylene, carbon-capture | 1 | bioethanol-1 (T2) |
 | 33 | `adipic-acid` | Adipic acid | oxygenates | n/a, to be sourced | high | - | polyamide-66, 1-6-hexanediol | 2 | adipic-acid-1 (T2) |
 | 34 | `acetic-acid` | Acetic acid | oxygenates | n/a, to be sourced | low | - | terephthalic-acid | 1 | acetic-acid-1 (T2), acetic-acid-oxidation-1 (T2) |
-| 35 | `formaldehyde` | Formaldehyde | oxygenates | n/a, to be sourced | low | silver, metal-oxide | mdi-tdi | 1 | formaldehyde-1 (T2) |
+| 35 | `formaldehyde` | Formaldehyde | oxygenates | n/a, to be sourced | low | silver, metal-oxide | mdi-tdi | 1 | formaldehyde-1 (T2), formaldehyde-silver-1 (T2) |
 | 36 | `propylene-oxide` | Propylene oxide | oxygenates | n/a, to be sourced | medium | chlorohydrin, hppo, po-sm | propylene-glycol | 2 | propylene-oxide-1 (T2) |
 | 37 | `butadiene` | Butadiene (C4 extraction) | olefins | n/a, to be sourced | low | - | methyl-tert-butyl-ether, tert-butanol | 2 | butadiene-1 (T2) |
 | 38 | `cumene-phenol` | Cumene, phenol and acetone | oxygenates | n/a, to be sourced | low | - | bisphenol-a, polycarbonate, isophorone | 0 | acetone-1 (T2) |
@@ -217,7 +217,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 106 | `di-tert-butyl-dicarbonate` | Di-tert-butyl dicarbonate | oxygenates | n/a, to be sourced | n/a | - | - | 2 | di-tert-butyl-dicarbonate-1 (T2) |
 | 107 | `hydrogen-iodide` | Hydrogen iodide | inorganic-chemicals | n/a, to be sourced | n/a | - | - | 2 | hydrogen-iodide-1 (T2) |
 | 108 | `benzyl-alcohol` | Benzyl alcohol (benzyl chloride hydrolysis) | oxygenates | n/a, to be sourced | n/a | - | - | 2 | benzyl-alcohol-1 (T2) |
-| 109 | `tert-butanol` | tert-Butanol | oxygenates | n/a, to be sourced | n/a | isobutene-hydration, po-tba | potassium-tert-butoxide | 2 | tert-butanol-1 (T2) |
+| 109 | `tert-butanol` | tert-Butanol | oxygenates | n/a, to be sourced | n/a | isobutene-hydration, po-tba | potassium-tert-butoxide, isobutene-tba | 2 | tert-butanol-1 (T2) |
 | 110 | `phthalimide` | Phthalimide | nitrogen-organics | n/a, to be sourced | n/a | tube-reactor, countercurrent-column, urea | - | 2 | phthalimide-1 (T2) |
 | 111 | `potassium-tert-butoxide` | Potassium tert-butoxide | oxygenates | n/a, to be sourced | n/a | - | - | 2 | potassium-tert-butoxide-1 (T2) |
 | 112 | `lng-export-terminal` | LNG export terminal (storage, ship loading, boil-off gas) | fuels | n/a, to be sourced | n/a | - | - | 2 | lng-terminal-1 (T2) |
@@ -300,9 +300,25 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 189 | `l-lysine` | L-Lysine (fermentation, feed-grade granulate) | bio-based-chemicals | n/a, to be sourced | n/a | - | - | 2 | l-lysine-1 (T2) |
 | 190 | `activated-alumina` | Activated alumina balls (flash dehydration of Bayer hydroxide) | aluminium | n/a, to be sourced | n/a | - | - | 2 | activated-alumina-1 (T2) |
 | 191 | `ethyl-acetate` | Ethyl acetate by Fischer esterification (reactive distillation) | oxygenates | n/a, to be sourced | medium | VOC emissions | - | 2 | ethyl-acetate-1 (T2) |
-| 192 | `isobutylbenzene` | Isobutylbenzene (feed of ibuprofen) | aromatics | n/a, to be sourced | n/a | - | ibuprofen | 2 | isobutylbenzene-1 (T2) |
-| 193 | `bromomethane` | Bromomethane (methyl bromide) | chlorinated-organics | n/a, to be sourced | n/a | - | - | 2 | bromomethane-1 (T2) |
-| 194 | `sodium-methoxide` | Sodium methoxide (30 wt% solution in methanol) | inorganic-chemicals | n/a, to be sourced | low | - | biodiesel, dimethylformamide, formic-acid, thiamine | 2 | sodium-methoxide-1 (T2) |
+| 192 | `cyclohexane` | Cyclohexane by catalytic hydrogenation of benzene | aromatics | n/a, to be sourced | low | benzene handling | - | 2 | cyclohexane-1 (T2) |
+| 193 | `diammonium-phosphate` | Diammonium phosphate (DAP) fertiliser from wet-process phosphoric acid and ammonia | fertilizers | n/a, to be sourced | medium | ammonia, fluoride and dust to air | - | 2 | diammonium-phosphate-1 (T2) |
+| 194 | `ferric-chloride` | Iron(III) chloride, 40 wt% solution (steel scrap, hydrochloric acid and chlorine) | inorganic-chemicals | n/a, to be sourced | low | - | wastewater-treatment, vcm | 2 | ferric-chloride-1 (T2) |
+| 195 | `fumaric-acid` | Fumaric acid (hydrolysis of maleic anhydride and catalytic isomerisation) | oxygenates | <1 (roa-engel-2008-fumaric) | n/a | - | - | 2 | fumaric-acid-1 (T2) |
+| 196 | `oleum` | Oleum and liquid sulfur trioxide | sulfuric-acid | n/a, to be sourced | low | SO3 and acid mist | caprolactam, hydrogen-fluoride | 2 | oleum-1 (T2) |
+| 197 | `n-methyl-2-pyrrolidone` | N-Methyl-2-pyrrolidone (NMP) from gamma-butyrolactone and monomethylamine | nitrogen-organics | n/a, to be sourced | n/a | reproductive toxicity (REACH Annex XVII entry 71) | acetylene, butadiene | 2 | n-methyl-2-pyrrolidone-1 (T2) |
+| 198 | `hydrated-lime` | Hydrated lime (dry calcium hydroxide) | cement-lime | n/a, to be sourced | low | - | - | 2 | hydrated-lime-1 (T2) |
+| 199 | `oxalic-acid` | Oxalic acid dihydrate (nitric acid / oxygen oxidation of ethylene glycol) | oxygenates | n/a, to be sourced | medium | N2O, NOx | oxalyl-chloride, tromethamine | 2 | oxalic-acid-1 (T2) |
+| 200 | `propylene-glycol-methyl-ether` | Propylene glycol methyl ether (PGME) from methanol and propylene oxide | oxygenates | n/a, to be sourced | n/a | VOC emissions | - | 2 | propylene-glycol-methyl-ether-1 (T2) |
+| 201 | `isobutane` | Isobutane by n-butane isomerisation | refining | n/a, to be sourced | n/a | - | - | 2 | butane-isomerisation-1 (T2) |
+| 202 | `carbon-black` | Carbon black by the oil-furnace process (with tail-gas boiler) | inorganic-chemicals | n/a, to be sourced | medium | SO2 emissions, particulate matter | - | 2 | carbon-black-1 (T2) |
+| 203 | `chlorinated-residue-incineration` | Incineration of chlorinated EDC/VCM residues with HCl recovery | waste-treatment | n/a, to be sourced | low | - | - | 2 | chlorinated-residue-incineration-1 (T2) |
+| 204 | `dimethyl-ether` | Dimethyl ether by dehydration of methanol | oxygenates | n/a, to be sourced | n/a | - | - | 2 | dimethyl-ether-1 (T2) |
+| 205 | `acetone` | Acetone by dehydrogenation of isopropanol (hydrogen co-product) | oxygenates | n/a, to be sourced | low | VOC emissions | - | 2 | acetone-ipa-1 (T2) |
+| 206 | `isobutene-tba` | Isobutene, high purity (tert-butanol dehydration) | olefins | n/a, to be sourced | n/a | - | - | 2 | isobutene-tba-1 (T2) |
+| 207 | `hydrotreated-pyrolysis-gasoline` | Hydrotreated pyrolysis gasoline (C6-C8 heart cut for aromatics extraction) | aromatics | n/a, to be sourced | low | - | btx | 2 | pygas-hydrotreating-1 (T2) |
+| 208 | `isobutylbenzene` | Isobutylbenzene (feed of ibuprofen) | aromatics | n/a, to be sourced | n/a | - | ibuprofen | 2 | isobutylbenzene-1 (T2) |
+| 209 | `bromomethane` | Bromomethane (methyl bromide) | chlorinated-organics | n/a, to be sourced | n/a | - | - | 2 | bromomethane-1 (T2) |
+| 210 | `sodium-methoxide` | Sodium methoxide (30 wt% solution in methanol) | inorganic-chemicals | n/a, to be sourced | low | - | biodiesel, dimethylformamide, formic-acid, thiamine | 2 | sodium-methoxide-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);

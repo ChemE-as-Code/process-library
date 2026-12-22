@@ -22,7 +22,7 @@ goal: >-
   concept stage: which raw materials, utilities, wastes and emissions the plant exchanges per
   kg of n-butanol, as the foreground for a cradle-to-gate study with the library's propylene and
   hydrogen and as the n-butanol supply of its consumers.
-functional_unit: {product: NBOL, amount: 1, unit: kg, source: "1 kg of n-butanol (99.5 mol%, with 0.3 mol% isobutanol and 0.2 mol% heavies, the n-butanol column's overhead) at the plant gate to storage, stream S31 (D-002, D-006)"}
+functional_unit: {product: NBOL, amount: 1, unit: kg, source: "1 kg of n-butanol (99.7 mol%, with 0.3 mol% isobutanol and heavies below 0.01 mol%, the n-butanol column's overhead) at the plant gate to storage, stream S31 (D-002, D-006)"}
 # The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
 # instead of being mapped free (the schema's gate-to-gate maps every feed free).
 boundary: cradle-to-gate
@@ -93,7 +93,7 @@ flows:
   - key: product:HVY
     treatment: {kind: waste, route: "the heavy ends (heavies with n-butanol) burnt as liquid fuel on site"}
     missing: "not mapped (an Atlas gap, D-010); connect to: combustion of a heavy organic residue in the site's boiler or an incinerator with heat recovery, per kg"
-    source: "flowsheet stream S32, 0.0082 kg/kg (D-007)"
+    source: "flowsheet stream S32, 0.0101 kg/kg (D-007; the rigorous C-203 of D-012)"
 emission_exclusions:
   - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of propylene, CO, aldehydes and hydrogen from flanges, seals and valves are not estimated at the concept stage (D-010)."}
   - {id: storage-breathing, method: storage-tank, equipment: [R-101, V-201], reason: "R-101 is a closed pressure vessel at 1.8 MPa whose gas leaves only by the cycle gas and the purge the flowsheet carries; the breathing of the aldehyde and alcohol tanks and of V-201 (nitrogen-blanketed, vented to the fuel gas, ASSUMED) is not estimated (D-010)."}

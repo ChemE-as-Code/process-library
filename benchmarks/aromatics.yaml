@@ -1,4 +1,4 @@
-# Benchmarks of aromatics: cumene, BTX extraction, linear alkylbenzene and the xylene loop. Schema: schemas/benchmarks.schema.json;
+# Benchmarks of aromatics: cumene, BTX extraction, linear alkylbenzene, the xylene loop, cyclohexane and pygas hydrotreating. Schema: schemas/benchmarks.schema.json;
 # rules: docs/benchmarks.md. Ranges are facts from the cited source, in our own form.
 #
 # btx-1: since the Tier 2 upgrade (process-library#633) its energy is calculated from the
@@ -95,7 +95,7 @@ kpis:
       - id: bref-lvoc-btx-extraction-electricity
         range: [11, 72]
         basis: unallocated
-        note: Independent of btx-1 since its Tier 2 upgrade (2026-12-03); btx-1 counts its pumps only and cuts off the other consumers with an assumed amount.
+        note: Independent of btx-1 since its Tier 2 upgrade (2026-12-03); btx-1 counts its pumps, the furnace's forced-draft fan and the air-cooler fans (D-014, #1892); the furnace's induced-draft fan, instrument and plant air, lighting, buildings and heat tracing are a cut-off without an amount.
         conditions: {technology: "aromatics extraction and benzene/toluene fractionation (BB2)", region: EU, year: 2012}
         source:
           citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
@@ -180,6 +180,108 @@ kpis:
           locator: Table 4.3, p. 217
           kind: bref
           accessed: "2026-12-12"
+  cyclohexane-benzene-consumption:
+    title: Benzene fed per kg of cyclohexane
+    unit: kg/kg
+    # No open plant or licensor figure was found (2026-12-17): the LVOC BREF's cyclohexane section
+    # and the US EPA report EPA-454/R-98-011 section 5.2 give no consumption. Two open figures of a
+    # modelled plant and of a patent example are recorded instead. The stoichiometric requirement,
+    # 0.928 kg/kg, is a floor.
+    references:
+      - id: rotterdam-a2-benzene-consumption
+        range: [0.930, 0.930]
+        basis: unallocated
+        note: "Node A2 (Cyclohexane) of the TU Delft model of the Port of Rotterdam cluster: benzene in 254.15 kt/y (99.993 wt%) over the product 270.76 + 2.65 = 273.41 kt/y (99.907 wt% cyclohexane), calculated by us from material_links.json. One value of an Aspen Plus V12 model, not plant data; recorded as a zero-width range and not widened. CC BY 4.0, attribution in processes/cyclohexane-1/NOTICE.md."
+        conditions: {technology: "benzene hydrogenation, Aspen Plus V12 representative model of a plant of about 273 kt/a", region: "Port of Rotterdam (NL)", year: 2024}
+        source:
+          citation: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545 (CC BY 4.0); paper: Circular Economy and Sustainability 5 (2025) 125-146, doi:10.1007/s43615-024-00410-5"
+          url: https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545
+          locator: "node_data.json and material_links.json, node A2 (links A1 -> A2 PS-BENZ, A2 -> PROD and A2 -> P7 PS-CHEX)"
+          kind: other
+          accessed: "2026-12-17"
+      - id: us3387049-example-benzene
+        range: [0.931, 0.931]
+        basis: unallocated
+        note: "The patent's worked example feeds 363 mol of benzene per hour and recovers 362 mol of cyclohexane (with 3 mol methane); 363 x 78.11 / (362 x 84.16), calculated by us. One example of a patent (three adiabatic zones with liquid cyclohexane recycle, 530 psig), not plant data, so it is not bound."
+        conditions: {technology: "three adiabatic zones with liquid cyclohexane recycle, 530 psig (patent example)", region: US, year: 1968}
+        source:
+          citation: "Air Products and Chemicals (1968) Catalytic hydrogenation of aromatic hydrocarbons. US Patent 3,387,049 A"
+          url: https://patents.google.com/patent/US3387049A/en
+          locator: "Description, worked example (Figure 1)"
+          kind: other
+          accessed: "2026-12-17"
+  cyclohexane-hydrogen-consumption:
+    title: Hydrogen fed per kg of cyclohexane (as hydrogen, inerts of the make-up gas excluded)
+    unit: kg/kg
+    # As for the benzene: no open plant or licensor make-up found (2026-12-17); US 4,108,912 A
+    # gives only the excess at the reactor inlet (1.8 times the theoretical). The stoichiometric
+    # requirement, 0.0719 kg/kg, is a floor.
+    references:
+      - id: rotterdam-a2-hydrogen-consumption
+        range: [0.0734, 0.0734]
+        basis: unallocated
+        note: "Node A2 (Cyclohexane) of the TU Delft model of the Port of Rotterdam cluster: pure hydrogen supplied 20.06 kt/y (auxiliary material FS-H2-1, at 15 bar) over the product 273.41 kt/y, calculated by us from node_data.json and material_links.json. One value of an Aspen Plus V12 model, not plant data; recorded as a zero-width range and not widened. CC BY 4.0, attribution in processes/cyclohexane-1/NOTICE.md."
+        conditions: {technology: "benzene hydrogenation, Aspen Plus V12 representative model of a plant of about 273 kt/a, pure hydrogen make-up", region: "Port of Rotterdam (NL)", year: 2024}
+        source:
+          citation: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545 (CC BY 4.0); paper: Circular Economy and Sustainability 5 (2025) 125-146, doi:10.1007/s43615-024-00410-5"
+          url: https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545
+          locator: "node_data.json, node A2, auxiliary_materials H2 (FS-H2-1); material_links.json, A2 product links"
+          kind: other
+          accessed: "2026-12-17"
+      - id: us3387049-example-hydrogen-makeup
+        range: [0.0794, 0.0794]
+        basis: unallocated
+        note: "The patent's worked example adds a make-up gas of 1200 mol hydrogen (with 62 mol methane) per hour for 362 mol of cyclohexane recovered; 1200 x 2.016 / (362 x 84.16), calculated by us, hydrogen only. The hydrogen/benzene ratio of about 9 at its first zone is derived from the same example (3263 mol hydrogen over the 363 mol benzene fed); the patent states only a minimum hydrogen/hydrocarbon ratio. One patent example (adiabatic zones, 530 psig), not plant data, so it is not bound."
+        conditions: {technology: "three adiabatic zones with liquid cyclohexane recycle, 530 psig (patent example)", region: US, year: 1968}
+        source:
+          citation: "Air Products and Chemicals (1968) Catalytic hydrogenation of aromatic hydrocarbons. US Patent 3,387,049 A"
+          url: https://patents.google.com/patent/US3387049A/en
+          locator: "Description, worked example (Figure 1)"
+          kind: other
+          accessed: "2026-12-17"
+  cyclohexane-steam-export:
+    title: Steam heat exported per kg of cyclohexane
+    unit: kWh/kg
+    no_open_reference: >-
+      No open figure for the steam a cyclohexane plant exports found (2026-12-17): the LVOC BREF
+      and the US EPA report say the reaction heat raises steam, US 4,108,912 A that low-pressure
+      steam is recovered on the reactor shell, none gives an amount. The open TU Delft model of
+      the Port of Rotterdam cluster (doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node A2)
+      raises 0.0785 kWh/kg of low-level steam but uses 0.0876 kWh/kg of MP steam, so it is a net
+      importer and no reference for an export; it rejects most of the reaction heat to cooling
+      water (compared in processes/cyclohexane-1 DESIGN.md D-015). The heat of reaction (about
+      0.68 kWh per kg of cyclohexane at 298 K, ideal gas) is a ceiling, not a benchmark.
+
+  pygas-hydrotreating-total-energy:
+    title: Electricity, steam and fired heat per t of hydrotreated pyrolysis gasoline
+    unit: kWh/t
+    references:
+      - id: bref-lvoc-pygas-units-energy
+        range: [418, 462]
+        basis: unallocated
+        note: "The source's total for pygas hydrotreating units (BB1), per tonne of product; reading the product as the hydrotreated heart cut is ours. The BREF notes that only a few operators reported and that configurations differ widely. Independent of pygas-hydrotreating-1, whose energy is calculated from its flowsheet."
+        conditions: {technology: "steam-cracked naphtha hydrofining: predistillation, two-stage hydrogenation, stabilisation (BB1)", region: EU, year: 2012}
+        source:
+          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: Table 4.3, p. 217
+          kind: bref
+          accessed: "2026-12-17"
+  pygas-hydrotreating-electricity:
+    title: Electricity per t of hydrotreated pyrolysis gasoline
+    unit: kWh/t
+    references:
+      - id: bref-lvoc-pygas-units-electricity
+        range: [15, 54]
+        basis: unallocated
+        note: "The source's electrical energy for pygas hydrotreating units (BB1), per tonne of product; reading the product as the hydrotreated heart cut is ours. Independent of pygas-hydrotreating-1."
+        conditions: {technology: "steam-cracked naphtha hydrofining (BB1)", region: EU, year: 2012}
+        source:
+          citation: "Falcke, H. et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals. JRC Science for Policy Report EUR 28882 EN, doi:10.2760/77304"
+          url: https://bureau-industrial-transformation.jrc.ec.europa.eu/sites/default/files/2019-11/JRC109279_LVOC_Bref.pdf
+          locator: Table 4.3, p. 217
+          kind: bref
+          accessed: "2026-12-17"
 
 datasets:
   # The flowsheet-derived dataset since 2026-11-03 (processes/cumene-1 DESIGN.md D-013); it
@@ -204,13 +306,16 @@ datasets:
       btx-extraction-total-energy:
         # MP steam (extraction, clay treater heater, B/T/X reboilers) and pump power; the
         # reformate splitter's fired heat (feed:FUEL, 394 kWh/t since #648) is outside the BREF's BB2;
-        # on catalytic-reforming-1's reformate (#648) the expression gives 685 kWh/t (665 on the DOE slate)
+        # on catalytic-reforming-1's reformate (#648) the expression gives 692 kWh/t since the
+        # fans of #1892 (685 before); the MP steam alone, 681, is above the BREF's steam row and
+        # explained in btx-1 D-014
         expression: (feed:POWER + feed:MPS) / (product:BENZENE + product:TOLUENE + product:XYLENES)
         reference: bref-lvoc-btx-extraction-energy
       btx-extraction-electricity:
+        # pumps, the furnace's forced-draft fan and the air-cooler fans: 11.2 kWh/t since
+        # #1892 (btx-1 D-014), at the low end of the BREF's 11 to 72
         expression: feed:POWER / (product:BENZENE + product:TOLUENE + product:XYLENES)
         reference: bref-lvoc-btx-extraction-electricity
-        out_of_range_reason: "The flowsheet counts the pumps only (4.0 kWh/t on catalytic-reforming-1's reformate, #648); air coolers, vacuum pumps, instrument air and the reboiler furnace's fans are an lca.yaml cut-off of about 400 kW (8.5 kWh/t, ASSUMED), which would bring it to about 12.5 kWh/t, at the low end of the BREF's 11 to 72 (btx-1 D-007, D-010)."
   # processes/linear-alkylbenzene-1 DESIGN.md D-016: the flowsheet-derived dataset; the
   # references are one review's Detal column, not independent plant data.
   - process: linear-alkylbenzene-1
@@ -223,19 +328,55 @@ datasets:
   # processes/p-xylene-1 DESIGN.md D-012, D-013: the flowsheet-derived dataset (DWSIM balance).
   # The BREF's BB3 ranges cover the same three steps. Total energy: inside the range since the
   # heat integration of D-012 (a pressurised splitter reboils the raffinate column; about 3200
-  # kWh/t before it, 2550 after). Electricity: the design counts only the pumps and the recycle
-  # compressor, so it sits below.
+  # kWh/t before it, about 2560 after). Electricity: the simulated pumps and recycle compressor
+  # (feed:POWER) and the auxiliaries calculated outside the simulation (consumable:auxiliary-power,
+  # D-016, #1892); it still sits below, for the reasons D-016 gives.
   - process: p-xylene-1
     dataset: para-xylene-and-ortho-xylene-from-mixed-xylenes-xylene-loop-with-adsorptive-separation-and-isomerisation
     conditions: {technology: "atmospheric and pressurised xylene splitters (one condenser-reboiler with the raffinate column) and o-xylene column, simulated-moving-bed adsorption with p-diethylbenzene desorbent, isomerisation with ethylbenzene dealkylation", basis: conceptual design (flowsheet solved by DWSIM)}
     kpis:
       xylene-loop-total-energy:
-        expression: (feed:POWER + feed:FUEL + feed:HPS + feed:MPS + feed:LPS) / (product:PX + product:OX)
+        expression: (feed:POWER + consumable:auxiliary-power + feed:FUEL + feed:HPS + feed:MPS + feed:LPS) / (product:PX + product:OX)
         reference: bref-lvoc-xylene-units-energy
       xylene-loop-electricity:
-        expression: feed:POWER / (product:PX + product:OX)
+        expression: (feed:POWER + consumable:auxiliary-power) / (product:PX + product:OX)
         reference: bref-lvoc-xylene-units-electricity
-        out_of_range_reason: "About 53 kWh/t against the BREF's 292 to 320: the flowsheet counts the recycle compressor and four pumps only; the adsorber's pump-around and rotary valve, reflux and bottoms pumps, air coolers and the heater's fans are a cut-off without an amount (p-xylene-1 D-010, lca/lca.yaml)."
+        out_of_range_reason: "About 63 kWh/t against the BREF's 292 to 320: the simulated compressor and pumps (53) and the calculated bed circulation, reflux, bottoms and transfer pumps and heater fan (10). The cooling tower's fans and pumps (about 50 kWh/t) come in through the cooling-water link; the BREF's row is from a few operators, some possibly with crystallisation (BREF: external low-temperature refrigeration; that it is electric and large is ASSUMED); the consumers left out (rotary valve, the heater's induced-draft fan, instrument air, lighting) are the cut-off other-power without an amount (p-xylene-1 D-016)."
+  # processes/cyclohexane-1 DESIGN.md D-013 and D-015: the flowsheet-derived dataset (DWSIM
+  # balance); benzene and hydrogen bound to the Rotterdam cluster model (node A2), the steam
+  # export without an open reference.
+  - process: cyclohexane-1
+    dataset: cyclohexane-by-gas-phase-hydrogenation-of-benzene-100-kt-a-concept
+    conditions: {technology: "gas-phase hydrogenation over supported nickel in a steam-raising multitubular reactor, hydrogen recycle with purge, flash stabilisation", basis: conceptual design (simulated flowsheet)}
+    kpis:
+      cyclohexane-benzene-consumption:
+        expression: feed:BZF / product:CYHP
+        per: product:CYHP
+        reference: rotterdam-a2-benzene-consumption
+        out_of_range_reason: "0.931 against the model's 0.930 (0.1 % above): this entry loses about 0.25 % of its benzene as cyclohexane vapour in the purge and the off-gas (D-006, D-007) and feeds a 99.9 mol% benzene; it equals the 0.931 of the US 3,387,049 A example (D-013, D-015 in processes/cyclohexane-1/DESIGN.md)."
+      # feed:H2F is 99.9 mol% hydrogen with 0.1 mol% nitrogen: 0.98628 of its mass is hydrogen
+      # (0.999 x 2.01588 / (0.999 x 2.01588 + 0.001 x 28.0134)), so the KPI is on hydrogen alone
+      cyclohexane-hydrogen-consumption:
+        expression: feed:H2F * 0.98628 / product:CYHP
+        per: product:CYHP
+        reference: rotterdam-a2-hydrogen-consumption
+        out_of_range_reason: "0.0746 against the model's 0.0734 (1.7 % above): this entry purges 4 % of the loop gas to hold the nitrogen of its 99.9 mol% make-up, losing about 3.5 % of the make-up hydrogen with the off-gas, where the Rotterdam make-up is pure hydrogen; it lies below the 0.0794 of the US 3,387,049 A example (D-006, D-015 in processes/cyclohexane-1/DESIGN.md)."
+      cyclohexane-steam-export: {expression: product:STX / product:CYHP, per: product:CYHP}
+  # processes/pygas-hydrotreating-1 DESIGN.md D-009: the flowsheet-derived dataset (scripts/balance.py
+  # energy balance). Total energy above the BREF's BB1 range because the columns are not heat
+  # integrated; electricity at the bottom edge.
+  - process: pygas-hydrotreating-1
+    dataset: pyrolysis-gasoline-hydrotreating-to-a-c6-c8-heart-cut-two-stages-100-t-h-raw-pygas
+    conditions: {technology: "two-stage pygas hydrotreating with C9+ predistillation (vacuum rerun column), Pd first stage, NiMo/CoMo second stage with fired heater, depentaniser", basis: conceptual design (scripted energy balance)}
+    kpis:
+      pygas-hydrotreating-total-energy:
+        expression: (feed:POWER + feed:MPS + feed:FUEL) / product:HCUT
+        reference: bref-lvoc-pygas-units-energy
+        out_of_range_reason: "About 474 kWh/t against the BREF's 418 to 462 (478 to 481 kWh/t with the fired heat counted as fuel fired at an ASSUMED heater efficiency of 0.85 to 0.90, the BREF's basis; the expression counts it as the heat absorbed, 39 kWh/t, as the LCA does): the MP steam (420 kWh/t) is above the BREF's 182 to 363 because the raw feed enters C-101 cold and no heat integration is designed (pygas-hydrotreating-1 D-009, open item I-02). The fuel itself, 44 to 46 kWh/t fired, is inside the BREF's 40 to 226."
+      pygas-hydrotreating-electricity:
+        expression: feed:POWER / product:HCUT
+        reference: bref-lvoc-pygas-units-electricity
+        out_of_range_reason: "14.96 kWh/t against the BREF's 15 to 54: the flowsheet counts the pumps, the make-up compressor and the recycle-gas compressor only; air coolers, the vacuum system, the heater's fans and instrument air are not counted (pygas-hydrotreating-1 D-008, D-009, lca/lca.yaml cut-offs)."
   # processes/isobutylbenzene-1 DESIGN.md D-005, D-011: the flowsheet-derived dataset (DWSIM balance);
   # no open consumption figure, so both KPIs record no_open_reference (the stoichiometric floors are in DESIGN.md D-011).
   - process: isobutylbenzene-1

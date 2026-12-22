@@ -261,3 +261,61 @@ def test_the_library_cao_consumers_link_lime_at_its_cao_content(pid: str, key: s
     dataset = yaml.safe_load((KIT / "processes" / pid / "lca" / "dataset.yaml").read_text(encoding="utf-8"))
     feed = next(e for e in dataset["exchanges"] if e["key"] == key)
     assert set(feed["composition"]["formulas"].values()) == {"CaO"}  # the consumer counts pure CaO
+
+
+#: ferric-chloride-1's product: the grade ferric-chloride/solution-40, counted by mass of the solution
+FECL3_DATASET = {"path": "processes/ferric-chloride-1/lca/dataset.yaml", "product": "product:FECL3"}
+
+
+def _ferric_chloride_inputs() -> list[tuple[str, str]]:
+    """Every (process, inventory_key) of a process.yaml input that names ferric chloride (the
+    substance or a grade of it), read from the library so that a new consumer is caught."""
+    found = []
+    for path in sorted((KIT / "processes").glob("*/process.yaml")):
+        text = path.read_text(encoding="utf-8")
+        if "ferric-chloride" not in text:
+            continue
+        chemistry = (yaml.safe_load(text) or {}).get("chemistry") or {}
+        for flow in (chemistry.get("inputs") or []) + (chemistry.get("utilities") or []):
+            chemical = str(flow.get("chemical") or "")
+            if (chemical == "ferric-chloride" or chemical.startswith("ferric-chloride/")) and flow.get("inventory_key"):
+                found.append((path.parent.name, flow["inventory_key"]))
+    return found
+
+
+def _fecl3_fraction() -> float:
+    data = yaml.safe_load((KIT / FECL3_DATASET["path"]).read_text(encoding="utf-8"))
+    product = next(e for e in data["exchanges"] if e["key"] == FECL3_DATASET["product"])
+    return product["composition"]["fractions"]["FeCl3"]
+
+
+def test_the_library_has_ferric_chloride_consumers() -> None:
+    # the guard below is not vacuous: the three consumers of #1762 are found
+    assert {"cocarboxylase-1", "cyanocobalamin-1", "utility-wwtp"} <= {pid for pid, _ in _ferric_chloride_inputs()}
+
+
+@pytest.mark.parametrize("pid, key", _ferric_chloride_inputs())
+def test_the_library_ferric_chloride_consumers_link_at_the_fecl3_content(pid: str, key: str) -> None:
+    """ferric-chloride-1 and its market (the grade ferric-chloride/solution-40) deliver a 40 wt%
+    solution, while the library's consumers count FeCl3 without water. An input that names the
+    substance would be linked to that market kg for kg (docs/markets.md, Chaining Atlas
+    processes, step 2), 2.5-fold low, and the build only notes the grade. So each consumer either
+    pins ferric-chloride-1 with the FeCl3 content its dataset states (ADR 0043) or keeps
+    `atlas: false` (#1762)."""
+    mappings = KIT / "processes" / pid / "lca" / "mappings.yaml"
+    assert mappings.is_file(), f"{pid} {key}: no lca/mappings.yaml: pin ferric-chloride-1 with a content or set atlas: false"
+    entry = (yaml.safe_load(mappings.read_text(encoding="utf-8"))["exchanges"] or {}).get(key)
+    assert entry is not None, f"{pid} {key}: not in lca/mappings.yaml: pin ferric-chloride-1 with a content or set atlas: false"
+    if entry.get("atlas") is False:
+        return
+    assert entry.get("dataset") == FECL3_DATASET, entry
+    content = entry.get("content") or {}
+    assert content.get("component") == "FeCl3", entry
+    assert abs(content["fraction"] - _fecl3_fraction()) <= build_lci.CONTENT_TOLERANCE
+
+
+def test_the_shared_ferric_chloride_open_target_links_at_the_fecl3_content() -> None:
+    entry = yaml.safe_load((KIT / "lci" / "mappings.yaml").read_text(encoding="utf-8"))["technosphere"]["ferric-chloride"]
+    assert entry["open"]["dataset"] == FECL3_DATASET
+    assert entry["open"]["content"]["component"] == "FeCl3"
+    assert abs(entry["open"]["content"]["fraction"] - _fecl3_fraction()) <= build_lci.CONTENT_TOLERANCE

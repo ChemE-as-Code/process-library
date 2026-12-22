@@ -1,7 +1,7 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:efe7f183131c481c8458fadf615ff1c20499e0d72ea0a4e1e08eeead8446b763
+# cheme-derived-from: process/simulation.yaml sha256:e8970ef9c9e96dcd9b9ab792d2d47681688f410b7f4b5bfac1000a32769f98c1
 # cheme-derived-from: process/flowsheet.yaml sha256:e510c22e20bc1cf5e0c8ef03312f2c735e0339ce0ce7ca697c6b69087f936f49
 # cheme-derived-from: process/materials.yaml sha256:ca5b5c4de6e125e2e4bdd8dc733d1b8d0e609421c8390f40abbdb76303551b42
 #
@@ -24,10 +24,10 @@ property_method:
       is_polar: true
       is_electrolyte: false
       has_pseudocomponents: false
-      interaction_parameters_available: true
+      interaction_parameters_available: false
       liquid_liquid_expected: false
       vapor_association_expected: false
-    substitution: 'None needed for the simulated units: the drying, MEG and DEG columns and the product coolers and pumps run at 0.1-3 bar(a), where the tree recommends NRTL with an ideal-gas vapour. The units at 29-30 bar(a) (glycol feed heater and reactor) and the EO loop gas are excluded, so that the tree''s answer for them (a polar EOS) is not needed here (D-013).'
+    substitution: 'With sourced interaction parameters absent for five of the six glycol and water pairs the tree recommends UNIFAC, which the DWSIM route does not run. NRTL is used instead, with the parameter sets DWSIM estimates for the missing pairs (D-013: water/MEG, water/TEG, MEG/DEG, DEG/TEG; printed `Estimated NRTL IP set`). Known weak spot: the estimated MEG/DEG set gives activity coefficients near 2.4 for a near-ideal pair, which halves the relative volatility of the MEG column (D-013). The units at 29-30 bar(a) and the EO loop gas are excluded.'
 
 cases:
   - id: design

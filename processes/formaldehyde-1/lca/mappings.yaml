@@ -3,11 +3,11 @@
 # (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives the
 # exchange's `chemical` slug, `atlas: false`, or a `properties_reason`.
 #
-# There is no override. The exported MP steam (product:MPS) has none on purpose: a positive
+# The overrides below link the methanol feed to the Atlas producer methanol-1 and map the
+# catalysts, the oil and filters and their disposal to shared entries of lci/mappings.yaml (#309,
+# DESIGN.md D-013). The exported MP steam (product:MPS) has none on purpose: a positive
 # technosphere exchange is a consumption, so `use: steam-heat` would book the export as steam
-# bought in. It stays a reported gap until its credit or allocation is decided (DESIGN.md D-010).
-# The other gaps of this process in the Atlas build (methanol, the catalysts, oil and filters and
-# their disposal) need shared entries of lci/mappings.yaml, not overrides here: see D-010.
+# bought in. It is a co-product, allocated by exergy (DESIGN.md D-012).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
   # Waste, recovery and slug-less inputs (#309, ADR 0054): each waste or vent by the route its dataset
