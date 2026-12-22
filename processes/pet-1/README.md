@@ -36,17 +36,20 @@ Headline numbers and their caveats:
   1 ppm acetaldehyde.
 - Per kg of PET: 0.836 kg PTA, 22.4 g isophthalic acid (859 g of diacids, inside the POL BREF's
   825 to 870 g and next to NAPCOR's 860 g), 0.332 kg glycol (BREF 320 to 355 g), 50 g
-  demineralised water, 2.0 g nitrogen; 0.357 kWh of HTM heat, 0.054 kWh of MP steam, 0.072 kWh
-  electricity, 0.388 kWh to cooling water.
+  demineralised water, 2.0 g nitrogen; 0.357 kWh of HTM heat, 0.054 kWh of MP steam, 0.194 kWh
+  electricity (0.072 kWh of process drives and 0.123 kWh of site services, D-013), 0.388 kWh to
+  cooling water.
 - The degrees of polymerisation (7.7, 30, 101 and 157 units after the esterifiers,
   prepolymerisers, finisher and SSP, every chain end counted) are ASSUMED from the sources'
   intrinsic viscosities; the conversions that reach them are calculated by hand, because core has
   no polymer component (L-1, core#410).
-- The process heat (1.48 GJ/t of HTM heat and steam) is about 56 % and the electricity about a
-  third of the MIDDEN report's estimate for one site (2.21 GJ fuel, 0.43 GJ steam, 0.72 GJ
-  electricity per t): the flowsheet counts only the process duties, absorbed, without the HTM
-  system's heat losses or the site utilities' own power; the heater's efficiency is in the linked
-  background heat. The LCI dataset states what is left out (`system_boundary.excluded`, D-008).
+- The process heat (1.48 GJ/t of HTM heat and steam) is about 56 % of the MIDDEN report's
+  estimate for one site (2.21 GJ fuel, 0.43 GJ steam, 0.72 GJ electricity per t): the flowsheet
+  counts only the process duties, absorbed, without the HTM system's heat losses; the heater's
+  efficiency is in the linked background heat. The heat is a lower bound; the LCI's pedigree
+  uncertainty (gsd2 2.09) reaches the MIDDEN site's 1.66 to 1.88 times. The electricity is closed to the IEA's best-practice 0.7 GJ/t with an
+  ASSUMED site-services allowance (P6). No steam is raised from the esterification vapours: at
+  the column's 110 kPa(a) they condense at about 375 K, too cold for a steam header (D-008, D-013).
 - 1.2 g of fossil CO2 per kg from the gas cleaning, 0.040 g acetaldehyde to air; 0.239 kg of
   wastewater per kg (process column water, vacuum condensate, cutter blowdown).
 - Every separation is a component split with ASSUMED shares; core has no continuous column model,

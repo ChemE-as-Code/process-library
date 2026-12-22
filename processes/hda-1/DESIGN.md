@@ -1835,6 +1835,16 @@ Decision: the biphenyl difference of D-029 is settled by data in DWSIM's favour.
 - H2 dissolved in the separator liquid (S16 to S18 and the quench S27, -49 %). **Property data** (the H2-aromatics parameters), not critical: the dissolved gas leaves with the stabiliser off-gas to fuel.
 - Toluene in the stabiliser off-gas S19 (0.0011 in DWSIM, none in Aspen). **Model choice**: the shortcut stabiliser of D-029, carried to I-12 with it.
 
+### D-031 C-201 and C-202 rigorous in Aspen RADFRAC; DWSIM keeps the shortcuts (2026-12-19)
+
+ADR 0118 and 0119: the design models every column stage by stage. `cheme process rigorous-spec` seeded C-202 from the shortcut run (D-008, D-014); for C-201, a partial condenser with a vapour distillate, it names the hand conversion. Neither converges in DWSIM, so DWSIM keeps the shortcut and the Aspen model (D-028) carries the rigorous column. The key fractions are checked against D-008's and D-022's.
+
+**C-202 (benzene/toluene) in DWSIM**: seed 43 stages, feed 30, reflux 2.18, bottoms 55.465 kmol/h; also 61 stages (feed 42) at reflux 2.18, 3.27 and 5.45, 40/20 and 30/15 at reflux 2.5, 50/30 with bottoms 52 and 43/30 with bottoms 57: 10 attempts, all reach the maximum iterations (D-022's earlier trial ended in a hydrogen trace-balance error of 0.0029 against 0.001, core#591). The shortcut stays (condenser 4 203 kW, reboiler 3 485 kW). **C-201 (stabiliser) in DWSIM**: the rigorous partial condenser needs a vapour, a liquid-distillate and a bottoms outlet; the flowsheet has the off-gas S19 and the bottoms S20 only, so it cannot be run rigorously without a liquid outlet the plant does not have; not done. The shortcut stays (condenser 26.8 kW, reboiler 1 277 kW).
+
+**Aspen RADFRAC designs.** C-202: the seed holds both keys in Aspen: **43 stages, feed stage 30, reflux 2.18**, 150/170 kPa(a); the bottoms flow is varied until benzene in the bottoms is 0.013 (limit 0.01443; the loop is neutral, a pinned flow drifts); toluene in the distillate 6e-08 (0.001). Condenser 4 220 kW, reboiler 3 494 kW (shortcut 4 203 / 3 485, +0.4 % / +0.2 %). C-201 with its partial condenser (PARTIAL-V), 800 kPa(a): **6 stages, feed stage 3, reflux 1.0**; the vapour distillate is varied until benzene in the off-gas is 0.02 (limit 0.027); methane in the bottoms 6e-07 (1e-05). The column duty from the one-column test: condenser 146 kW, reboiler 1 419 kW (shortcut 26.8 / 1 277 kW, +445 % / +11 %): the shortcut's partial condenser has no rectifying stage to condense benzene back, the rigorous one does. The off-gas S19 is 7.4 % higher (188 against 175 kg/h) with 0.09 more methane and less hydrogen: **model choice** and **property data** (H2-aromatics parameters, D-029).
+
+**The difference to DWSIM is model choice** (DWSIM shortcut, Aspen rigorous). Sizing takes the more demanding value: C-202 from Aspen's 4 220 / 3 494 kW, C-201 from Aspen's 146 / 1 419 kW; the stabiliser's condenser and reboiler are small against the plant's. Rerunning the rigorous design needs an AspenTech licence; the DWSIM model alone reproduces the shortcuts. D-022's "stabiliser stays a shortcut column" is settled by this: the rigorous stabiliser exists in Aspen.
+
 ## LCI summary (lca/inventory.csv, per kg benzene)
 
 Regenerated in S3a (D-024) from the inventory with the purge hydrogen PSA (`cheme assess lca --write`,

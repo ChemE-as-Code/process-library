@@ -1,3 +1,4 @@
+# check-script: DESIGN.md D-013 (column reflux margins and stage counts)
 """Hand check of the two distillation columns of dmf-1 (DESIGN.md D-013).
 
 C-201 (methanol/DMA recovery, atmospheric) and C-202 (DMF finishing, 20 kPa(a) top) against

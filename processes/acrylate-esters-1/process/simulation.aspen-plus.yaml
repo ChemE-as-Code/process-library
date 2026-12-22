@@ -1,0 +1,68 @@
+# The Aspen Plus cross-check of acrylate-esters-1 (ADR 0110): cheme process crosscheck aspen-plus.
+# It solves the butyl case in Aspen Plus in a copy of the plant and compares each value with
+# the plant's (process/simulation-run.aspen-plus.json and .md). It fills no plant value: those
+# come from dwsim (process/simulation.yaml).
+#
+# The model process/aspen/acrylate-esters-1.bkp is the input file process/aspen/acrylate-esters-1.inp, drafted by
+# cheme process aspen-input from the plant's flowsheet and turned into a backup file by Aspen
+# Plus V14's batch engine (aspen acrylate-esters-1.inp /mmbackup), with the user name removed from its
+# header. It is a drafted model, not reviewed by an engineer: a cross-check, not the plant's
+# simulator (ADR 0110). The section below is the drafted mapping: the feeds are written, every
+# value the butyl case does not author is read back.
+# not read back (authored in case butyl): S4.temperature, S4.pressure
+# not written (calculated in case butyl, the input file's value): S3.flow, S3.composition
+schema: cheme/simulation/v1
+kind: simulation
+simulator: aspen-plus
+# The steps dwsim leaves out (process/simulation.yaml): their outlets are this model's
+# boundary feeds, and the cross-check keeps their values (ADR 0112).
+exclude: [M101, R101, C101, D101, SP101, C102, C103, C104, E102, P101, M105]
+aspen:
+  release: V14
+  timeout_s: 1800                       # the licence checkout alone took over 10 min on some runs
+  model: acrylate-esters-1 Aspen Plus V14 PENG-ROB (drafted by cheme process aspen-input, ADR 0109)
+  input: process/aspen/acrylate-esters-1.bkp
+  files:
+  - process/aspen/acrylate-esters-1.bkp
+  components:
+    AA: AA
+    H2O: H2O
+    BUOH: BUOH
+    BA: BA
+    DAA: DAA
+    MEHQ: MEHQ
+    MEOH: MEOH
+    ETOH: ETOH
+    EHOH: EHOH
+    MA: MA
+    EA: EA
+    EHA: EHA
+  writes:
+  - path: \Data\Streams\S3\Input\TEMP\MIXED
+    unit: K
+    from:
+      stream: S3
+      quantity: temperature
+  - path: \Data\Streams\S3\Input\PRES\MIXED
+    unit: N/sqm
+    from:
+      stream: S3
+      quantity: pressure
+  outputs:
+  - path: \Data\Streams\{stream}\Output\RES_MASSFLOW
+    unit: kg/sec
+    to:
+      streams:
+      - S4
+      quantity: flow
+  - path: \Data\Streams\{stream}\Output\MOLEFRAC\MIXED\{component}
+    basis: mole_fraction
+    to:
+      streams:
+      - S4
+      quantity: composition
+  - path: \Data\Blocks\E101\Output\QCALC
+    unit: Watt
+    to:
+      stream: Q2
+      quantity: duty

@@ -1,0 +1,62 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Isobutane by isomerisation of n-butane over a chlorided platinum-alumina catalyst, issue
+# ChemE-as-Code/process-library#1889. Feeds, product grade and capacity follow node P11
+# (Isobutane) of the TU Delft Port of Rotterdam model (Tan et al. 2024, CC BY 4.0, NOTICE.md;
+# DESIGN.md SRC-1); values marked ASSUMED are engineering choices of this concept study, not
+# owner, licensor or vendor data.
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: isobutane product from the top of the deisobutaniser C-101, liquid to the PO/TBA plant (node P1 of the source)
+  product: {value: 1645.7, unit: t/d}                 # 68.57 t/h
+  product_kg_per_h: 68570      # Tan et al. 2024, 4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node P11, output to P1: 549.0 kt/a of 99.91 wt% isobutane; the flowsheet's 68 570 kg/h is calculated (548.6 kt/a)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # node P11's 576.039 kt/a of feed is 72 004.9 kg/h in 8000 h; the hours are not stated in the source, ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Field butane
+    terminal: C4F
+    source_of_values: "Tan et al. 2024, 4TU dataset DOI 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545, node P11, input FS-C4 from the market: 576.039 kt/a at 15 C and 31 bar (SRC-1, D-002). No library process exports n-butane (natural-gas-processing-1 exports ethane-propane NGL only): bought, an LCI link to the shared n-butane background (D-010)"
+    composition_wt: {n-butane: {value: 95.02, unit: "%"}, isobutane: {value: 3.38, unit: "%"}, isopentane: {value: 1.60, unit: "%"}}
+    conditions: {pressure: {value: 3100, unit: "kPa{a}"}, temperature: {value: 288.15, unit: K}}
+  - name: Make-up hydrogen
+    terminal: H2F
+    source_of_values: "Tan et al. 2024, node P11, auxiliary FS-H2-1 from the site's hydrogen unit (U1): 0.894 kt/a, 99.93 wt% H2 and 0.07 wt% N2, at 15 bar and 40 C (SRC-1); once through, as US 4 804 803 A (SRC-4, D-004)"
+    composition_wt: {hydrogen: {value: 99.93, unit: "%"}, nitrogen: {value: 0.07, unit: "%"}}
+    conditions: {pressure: {value: 1500, unit: "kPa{a}"}, temperature: {value: 313.18, unit: K}}
+  - name: Organic chloride promoter (tetrachloroethylene)
+    terminal: PCE
+    source_of_values: "solved for 50 ppm(wt) of chloride on the reactor feed, ASSUMED near the low end of the 30-300 ppm that US 4 804 803 A and US 4 877 919 A keep in the reaction zone (SRC-4, SRC-6); tetrachloroethylene as US 10 815 166 B2 names it (SRC-3, D-004). Node P11 has no chloride system (D-011)"
+    composition_wt: {tetrachloroethylene: {value: 100, unit: "%", provenance: assumed}}
+  - name: Caustic soda solution
+    terminal: NAOH
+    source_of_values: "10 wt% NaOH, ASSUMED strength; fed at twice the HCl of the stabiliser net gas, ASSUMED (D-007)"
+    composition_wt: {sodium-hydroxide: {value: 10, unit: "%", provenance: assumed}, water: {value: 90, unit: "%", provenance: assumed}}
+products:
+  - name: Isobutane
+    terminal: IC4P
+    purity: "99.91 wt% isobutane, the rest n-butane (node P11's output to P1: 99.91 wt%, SRC-1); liquid at 5.5 bar and 41.1 C as the source's product stream. Feed of the PO/TBA plant (isobutane oxidation to tert-butyl hydroperoxide)"
+  - name: C5 drag
+    terminal: C5D
+    use: "the deisobutaniser bottoms, isopentane with about 22 wt% n-butane, to the refinery's gasoline pool (node P11 sends 11.4 kt/a of C5+ with n-butane to its HCT node; SRC-1, D-005); about 2 wt% of the fresh feed (US 10 815 166 B2 names a C5 drag of about 1 wt% of the feed, SRC-3)"
+  - name: Fuel gas
+    terminal: FG
+    use: "the stabiliser net gas (hydrogen, C1-C3 and some isobutane) after the caustic scrubber, to the site's fuel-gas header (node P11: WS-FUEL 15.65 kt/a plus the purge WS-PRG1 0.88 kt/a, SRC-1; D-006, D-007, D-011)"
+  - name: Spent caustic
+    terminal: SPC
+    use: "the caustic withdrawn from the scrubber, NaCl with the NaOH excess, to the site's wastewater treatment (REF BREF 2015 section 3.16, SRC-7; D-007)"
+utilities:
+  - {name: Low-low-pressure steam, pressure: {value: 350, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 411.5, unit: K, provenance: assumed}, use: "C-101 reboiler (bottoms 363 K)", note: "level ASSUMED from node P11's LLPS condensing heat per kg (D-008)"}
+  - {name: Medium-pressure steam, pressure: {value: 2000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 485.5, unit: K, provenance: assumed}, use: "reactor feed heater E-202 (vaporises the feed, to 423 K) and C-201 reboiler (bottoms 379 K)", note: "level ASSUMED from node P11's MPS condensing heat per kg (D-008)"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-008); node P11 uses chilled water for most of its cooling, this design cooling water for all but the stabiliser condenser (D-011)"}
+  - {name: Chilled water, supply_temperature: {value: 280.15, unit: K, provenance: assumed}, return_temperature: {value: 288.15, unit: K, provenance: assumed}, use: "C-201 partial condenser at 298.7 K, the net gas's dew point (D-006)", note: ASSUMED}
+  - {name: Electric power, use: "pumps and the hydrogen compressor K-201 (electric drives ASSUMED, D-008)"}
+site:
+  location: "Port of Rotterdam industrial cluster (NL), as node P11 of the source; the plot is not chosen"
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_temperature: {value: 288.15, unit: K}
+assumptions:
+  - "Route: vapour-phase isomerisation over chlorided platinum-alumina with once-through hydrogen in lead-lag reactors, deisobutaniser ahead of the reactors with an n-butane side draw, stabiliser and caustic scrubber (SRC-2 to SRC-4, D-001, D-003)."
+  - "60 % of the n-butane isomerised per pass, ASSUMED inside the 30-60 % of US 7 638 675 B2; 84 % of the way to the equilibrium at the lag reactor's outlet (SRC-2, SRC-5, D-004)."
+  - "Cracking to C1-C3 ASSUMED so that the light ends match node P11's fuel gas and purge (D-004)."
+  - "The deisobutaniser and the stabiliser are component splits with ASSUMED recoveries; the stabiliser's butane losses are node P11's (D-005, D-006, L-1)."
+  - "Duties, pumps, the compressor and ten temperatures from scripts/balance.py on Peng-Robinson; deisobutaniser reflux 1.15 times the minimum, stabiliser reflux 2 mol/mol of net gas, pump and compressor efficiencies, pressures, the 10 K minimum approach inside E-201 and the trim cooler's 360 K outlet ASSUMED (D-006, D-008)."

@@ -105,13 +105,12 @@ specs:
     reboiler_pressure: {value: 650, provenance: assumed, source: "D-008: flowsheet S19"}
     outlets: {top: distillate, bot: bottoms}
   C104:
-    unit: shortcut_column
-    light_key: MMA
-    heavy_key: DMA
-    light_key_in_bottoms: 0.0001      # ASSUMED, D-015: the balance has none; at 1e-3 the reboiler moves from 4,839 to 4,172 kW (D-017)
-    heavy_key_in_distillate: 0.0001   # ASSUMED, D-015: the balance has none; the results of this column are conditional on it
-    reflux_ratio: 4.0  # ASSUMED, D-008: design reflux ratio of C-104
+    unit: distillation_column         # D-020: rigorous (ADR 0118); the shortcut run seeded it
+    stages: 110                        # D-020: rigorous-spec, the seed (rigorous-spec) or as tuned there, ASSUMED
+    feed_stage: 51                    # D-020: ASSUMED; Kirkbride's seed 64 of 138, scaled with the stages
     condenser: total
+    condenser_spec: {reflux_ratio: 5}  # D-020: ASSUMED; the shortcut's 4 is 4 % above DWSIM's minimum 3.83; 5 = 1.3 x (Aspen's minimum 3.20)
+    reboiler_spec: {flow: {value: 101.386, unit: kmol/h, provenance: assumed, source: "D-020: the bottoms of the shortcut run (cheme process rigorous-spec)"}}
     condenser_pressure: {value: 600, provenance: assumed, source: "D-008: flowsheet S15"}
     reboiler_pressure: {value: 650, provenance: assumed, source: "D-008: flowsheet S18"}
     outlets: {top: distillate, bot: bottoms}

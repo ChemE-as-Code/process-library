@@ -352,6 +352,75 @@ the 1e-6 tolerance of the PFD export (S18 0.99997835, S19 1.00001787, S23 1.0000
 2.3e-5 off, kept as returned, never normalised), which gives `pydexpi_composition_fractions`
 warnings in `cheme validate` (3, on the PFD); the mass balances close within 1 kg/h.
 
+## D-019 The Aspen Plus cross-check (2026-12-18)
+An Aspen Plus V14 model of the simulated part (`process/aspen/acetone-1.inp`, `.bkp`, mapping
+`process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input`, built with
+the batch engine and compared with DWSIM's run (`process/simulation-run.aspen-plus.md`, ADR
+0110, 0113). C401 and C403 are DSTWU shortcut columns with the same keys, pressures and
+reflux ratios as in DWSIM (design specs on the recoveries restate the 100 ppm mole key
+specs), C402 and C404 are component separators with the D-009 recoveries, plus the two
+pumps and two coolers; OXI, CONC, CLV, HYD and VP404 stay outside, as in D-017. Peng-Robinson
+(PENG-ROB) on both sides.
+Hand edits to the draft: acetone's alias `C3H6O-1` (bare `C3H6O` is not in the databank;
+checked by its normal boiling point, 330 K), `H2SO4` instead of the drafted `H2O4S`, `NAOH`
+instead of `HNAO`, the databank `APV140 VLE-IG` added, and the feed S17 written as mass
+fractions as the case gives them (the draft converts them to mole fractions, which the
+cross-check rejects: core#579). The aliases of cumene (`C9H12-2`), alpha-methylstyrene,
+acetophenone, phenol, cumylphenol, cumene hydroperoxide and methanol were checked by boiling
+point and are the intended compounds. 2-Phenyl-2-propanol (DMBA, `C9H12O`) resolves to a
+compound that boils at 458 K against 475 K for the real one: wrong or an isomer, but DMBA is
+not in S17 or in any simulated stream, so it affects no value. The model ends with no error
+and 4 warnings, all for compounds that carry no flow (sodium sulfate is not in a databank, no
+molecular weight; the vapour pressure of NaOH at its normal boiling point looks unreasonable).
+Property data compared: standard Peng-Robinson on both sides; Aspen's pure-component
+constants and binary parameters from its databank, DWSIM's from its own. Neither is qualified
+for this mixture (D-012, D-017).
+Listed differences (ADR 0113). None is a **convention** except where stated; the unit models
+and specifications are the same.
+- Q05 (C401 reboiler): 6201 against 8515 kW (-27.2 %), **property data** or DWSIM's shortcut
+  duty definition, cause not established. The condensers agree (Q13 +4.1 %) and the products
+  and feed are the same within 1.5 %, so the difference is in the reboiler. A hand balance
+  (feed 51.3 t/h from 333 K, bottoms 35.5 t/h at 458 K, liquid heat capacity about 2.2 kJ/kg/K)
+  gives reboiler minus condenser of about 2.8 MW: Aspen's is 2.56 MW, DWSIM's 5.0 MW. Critical
+  (reboiler and steam sizing, D-011's 8.0 MW); sizing keeps DWSIM's 8.5 MW, the more
+  demanding.
+- Q07, Q15 (C403 reboiler and condenser): +8.3 % and +6.4 % (5314 against 4905 kW, 6657
+  against 6257 kW), **property data**; follow from the different relative volatility of the
+  cumene/AMS/phenol keys (Aspen's minimum reflux ratio is 3.22 against DWSIM's 4.81 at the same
+  specified 6.3, its minimum stages 17.6, 23.7 actual). Not listed, but also critical for the
+  height of C403, whose 59 stages (D-017) stay as the more demanding value.
+- S22 (C403 distillate, cumene/AMS cut): 354.0 against 372.4 K (-18.4 K), 4.9 mol% acetone
+  against about 0, cumene 0.816 against 0.859, AMS 0.134 against 0.141, flow +2.5 %; and S19
+  carries 1.1 mol% acetone in Aspen. **Model choice** (the shortcut column's distribution of
+  the non-key acetone: DWSIM sends all of it to the distillate, Aspen's DSTWU leaves about
+  0.2 t/h in the bottoms) with **property data** (acetone/water relative volatility, which
+  D-017 already finds unreliable under Peng-Robinson). S18 and S20 are 1.4 and 1.5 % lighter
+  for the same reason. Not critical: no product specification changes, S20's water stays
+  within 0.014 mol%; the acetone in the cumene recycle is to be watched (I-12).
+- S18, S21, S31, S32, S19 temperatures and the other streams agree within 6 K (S19: 457.8
+  against 463.5 K) and 3 % in flow; Q13 +4.1 %, Q19-Q22 within 1.4 %.
+Open: I-12 (issue #1948, `needs:human`). The tracker is #1942.
+
+Update (2026-12-19, D-020): C-401 is a rigorous column now; its reboiler difference above (Q05 -27 %) and the C-403 differences that came with the shortcut C-401's feed are gone (rigorous Aspen and DWSIM within 0.6 %); C-403 is still a shortcut (DWSIM's rigorous column does not meet its purities).
+
+## D-020 C-401 as a rigorous column; C-403 stays a shortcut column in DWSIM, rigorous in Aspen (D-021) (2026-12-19)
+
+ADR 0118: the shortcut columns C-401 and C-403 of D-017 seeded rigorous ones (`cheme process rigorous-spec`).
+
+**C-401 (crude acetone column), converted.** Seed: 18 stages (1.1 x Gilliland's 14.62, plus the condenser), feed stage 12 (Kirkbride), reflux ratio 0.5 (the shortcut's, above DWSIM's minimum 0.058 and Aspen's 0.119) and the bottoms 349.077 kmol/h (distillate 287.07 kmol/h). DWSIM's `DistillationColumn` does not converge for the seed (18/12 at 0.5, 1; 22/15 at 1.5; 14/9 at 0.8; 10/5 at 0.3). It converges at 40/25 with reflux 3 and at **30 stages, feed stage 19, reflux ratio 2** (24/15 at 1.5, 26/17 and 30/19 at 1 and 0.7 do not). Final: 30 stages (1.7 x the seed), feed stage 19, reflux ratio 2, bottoms 349.077 kmol/h. The key fractions are met by a wide margin: water in the bottoms (S19) 3.9e-14 against 1e-4, cumene in the distillate (S18) 8.0e-18 against 1e-4 (the product split is sharp between the water-acetone-methanol cut and cumene; the bottoms flow fixes it). Duties against the shortcut run: condenser (Q13) 7 038 against 3 500 kW, reboiler (Q05) 9 704 against 8 515 kW (+14 %). The condenser is twice the shortcut's because the shortcut's duty leaves out the distillate's own condensation (core#586); the reboiler is above the shortcut's because the reflux is 2, 4 x the design value of the shortcut and 17 x the minimum. Neither minimum is confirmed as limiting: the rigorous column needs a reflux far above both (0.058 and 0.119) to converge, a property of DWSIM's solver for this feed (acetone/water/methanol over cumene, Peng-Robinson, D-017), not of the separation. The reboiler duty is above the 8.0 MW of D-011's BREF allocation.
+
+**C-403 (cumene/AMS column), stays a shortcut column (ADR 0118's exception).** Seed: 66 stages (1.1 x 58.78 + 1), feed stage 49, reflux ratio 6.3 (1.3 x DWSIM's minimum 4.81; Aspen's is 3.22), bottoms 272.741 kmol/h (distillate 76.34 kmol/h). The purities cannot be met in a rigorous run that converges. Behind the shortcut C-401: 66/49 at 6.3 and 7, 72/53 at 6.3, 50/37 at 7, 66/40 at 12 and 80/58 at 7 do not converge; 66/49 and 80/58 at 7.5 and 8 do. Behind the rigorous C-401 (the feed changes slightly): 66/49 does not converge at 7.5 and does at 8, but phenol is then 5.7e-4 in the distillate (S22; limit 1e-4, D-009) and AMS in the bottoms 1.2e-10; more reflux does not help (10: 6.6e-4; 80/58 at 10: 4.5e-4). A larger bottoms flow moves the phenol back (80/58, reflux 8, bottoms 272.78 kmol/h: 2.6e-4) but the column stops converging at 272.80 kmol/h and beyond (the cumene balance misses its 0.1 % tolerance by 0.12 to 0.20 %), also with 90 and 100 stages. The two keys are 100 ppm each on both ends of a cut whose flow is a fixed specification; the solver does not hold that. Not relaxing the purity, C-403 stays the shortcut column of D-017 (reflux 6.3, minimum 4.81 DWSIM, 3.22 Aspen: the design reflux is above both), unchanged; its feed is C-401's rigorous bottoms and its reboiler and condenser are 4 894 and 6 241 kW (4 905 and 6 257 before).
+
+**Aspen Plus.** C-401 is a RADFRAC with the same 30 stages, feed stage 19, reflux ratio 2 and bottoms flow (`process/aspen/acetone-1.inp`: the DSTWU block and its two design specifications replaced by the drafted RADFRAC block; `.bkp` rebuilt; the mapping `process/simulation.aspen-plus.yaml` unchanged, the duty paths are the same); C-403 stays the DSTWU of D-019, as in DWSIM. The model runs with the 4 warnings of D-019 (compounds that carry no flow) and no error. Aspen and DWSIM agree on the column: reboiler (Q05) 9 746 against 9 704 kW (+0.4 %), condenser (Q13) 7 079 against 7 038 kW (+0.6 %), top 340.5 against 339.8 K, bottom 463.6 against 463.5 K; the keys are met in both (S19 water 1.1e-08 against 3.9e-14, S18 cumene 2.4e-22 against 8.0e-18; limit 1e-4). The -27 % reboiler difference of D-019 (Q05, the issue #1948) was DWSIM's and Aspen's shortcut methods: the rigorous columns in the two simulators agree within 0.6 %, and the property data of the acetone/cumene/phenol system do not separate them. The reboiler is the rigorous value (9.7 MW, above D-011's 8.0 MW allocation), so sizing takes 9.7 MW. Downstream of C-401, C-403 (shortcut in both) agrees as well now: reboiler (Q07) 4 877 against 4 894 kW (-0.3 %), condenser (Q15) 6 239 against 6 241 kW; D-019's +8.3 % and +6.4 % for it came with the feed of the shortcut C-401 (acetone and water passing into S19 and S22 in Aspen). The largest listed difference left is Q20 (+4.9 %, below the 5 % listing threshold), and temperatures agree within 0.73 K (S18). What remains of D-019 is the Aspen model of the shortcut C-403's minimum reflux (3.22 against DWSIM's 4.81 at the specified 6.3, **model choice**: neither is the design driver, which would need the rigorous C-403 that did not converge in DWSIM above) and the property-data items unrelated to the columns.
+
+## D-021 C-403 rigorous in Aspen RADFRAC; DWSIM keeps the shortcut (2026-12-19)
+
+ADR 0118 and 0119: C-403 takes its rigorous design from Aspen RADFRAC, because DWSIM's `DistillationColumn` cannot hold both 100 ppm keys (D-020: 66/49 to 100/72 at reflux 6.3 to 10, more than a dozen attempts; phenol in the distillate 2.6e-4 to 6.6e-4 against 1e-4, and no convergence at the larger bottoms flows). The DWSIM model keeps the shortcut column of D-017 and fills the plant's streams unchanged; sizing takes the more demanding value (ADR 0113).
+
+**Aspen RADFRAC design** (`process/aspen/acetone-1.inp`: the DSTWU block and its two design specifications replaced by RADFRAC; the mapping `process/simulation.aspen-plus.yaml` unchanged): **120 stages, feed stage 86, reflux ratio 7**, total condenser, 20 / 30 kPa(a). Seed of `cheme process rigorous-spec`: 66 stages, feed 49, reflux 6.3, bottoms 272.748 kmol/h. In Aspen the seed misses both keys (run on C-403's feed alone, bottoms fixed at the shortcut's 272.748 kmol/h: AMS in the bottoms 3.3e-4, phenol in the distillate 8.5e-4; reflux 8: 2.5e-4 and 5.7e-4). The two 100 ppm keys sit on both ends of one cut, so the bottoms flow is an internal specification (AMS in the bottoms 9.9e-5, varying the bottoms between 270 and 276 kmol/h), not a pinned flow; the stages then carry the phenol: 90 stages (reflux 9) leave phenol at 1.3e-4, 100 stages at reflux 8 at 1.0e-4, 100 at reflux 10 at 6.4e-5, 110 / 79 at reflux 8 at 6.2e-5 and 120 / 86 at reflux 6.3 at 8.1e-5. The design is 120 / 86 at reflux 7 (a margin on the keys at the shortcut's duty). Keys in the plant run: AMS in the bottoms (S23) 9.9e-5 (limit 1e-4), phenol in the distillate (S22) 5.7e-5 (limit 1e-4); the purities were not relaxed.
+
+**Duties against the shortcut (DWSIM).** Reboiler (Q07) 5 468 kW (shortcut 4 894 kW, +11.7 %), condenser (Q15) 6 830 kW (6 241 kW, +9.4 %). The difference is **model choice** (a shortcut at reflux 6.3 against a stage-by-stage column of 120 stages at reflux 7): it is not a property-data difference, because Aspen's own shortcut (D-019) agreed with DWSIM's within 0.3 % on the same feed. Sizing and costing take Aspen's duties (the more demanding) and the stages and feed stage of the RADFRAC design. The rigorous design needs an AspenTech licence to rerun; the DWSIM model alone reproduces the shortcut.
+
 ## Results (generated values are in the files)
 
 - Balances: `cheme process streams`: every block and step closes within 1 kg/h; the oxidiser,
@@ -396,3 +465,4 @@ warnings in `cheme validate` (3, on the PFD); the mass balances close within 1 k
 - I-11 Aqueous effluent (D-016): the water-use question is closed (audit 2026-11-19): S1
   8.3.5's 1-4 t/t is total water use including cooling-water make-up, not a waste water
   volume. Adding the missing effluent streams or a sourced allowance stays with I-05.
+- I-12 Aspen Plus cross-check (D-019, issue #1948): C401 reboiler duty 6.2 MW (Aspen) against 8.5 MW (DWSIM), and the minimum reflux of the shortcut columns differ; a hand balance sides with Aspen. Sizing keeps DWSIM's values until the cause is found.

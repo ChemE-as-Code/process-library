@@ -1,11 +1,11 @@
 # The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
 # never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
 #
-# Nitrobenzene by continuous adiabatic mixed-acid nitration of benzene, 270 kt/a (D-001, D-002).
+# Nitrobenzene by continuous adiabatic mixed-acid nitration of benzene, 283.5 kt/a (D-001, D-002).
 # Where the values come from:
 # - the feeds' compositions are the library producers' products (btx-1, nitric-acid-1,
 #   sulfuric-acid-1, chlor-alkali-1, D-003); their flows are solved by core's design
-#   specifications (`specs:`, core ADR 0070): the nitric acid for 270 kt/a of nitrobenzene, the
+#   specifications (`specs:`, core ADR 0070): the nitric acid for 283.5 kt/a of nitrobenzene, the
 #   fresh benzene for 6 % benzene excess, the sulfuric acid make-up for 2.8 wt% nitric acid in
 #   the mixed acid, the caustic for the alkaline wash water's NaOH;
 # - R101 converts the fractions of process/reactions.yaml (D-004); the separators' splits
@@ -21,7 +21,7 @@
 #   property package of core covers the acid (L-2).
 schema: cheme/process/v1
 kind: flowsheet
-title: Nitrobenzene by adiabatic mixed-acid nitration of benzene (270 kt/a)
+title: Nitrobenzene by adiabatic mixed-acid nitration of benzene (283.5 kt/a)
 units:
   pressure: kPa(a)
   temperature: K
@@ -30,7 +30,7 @@ units:
   enthalpy: kJ/kmol
 cases:
   - id: design
-    description: "Design case: 270 kt/a nitrobenzene (33.75 t/h in 8000 h), the nitrobenzene that aniline-1 (33.22 t/h) and 4-aminophenol-1 (0.18 t/h) take (D-002)"
+    description: "Design case: 283.5 kt/a nitrobenzene (33.75 t/h in 8400 h), the nitrobenzene that aniline-1 (33.22 t/h) and 4-aminophenol-1 (0.18 t/h) take (D-002)"
     default: true
     capacity: 33.75 t/h nitrobenzene
     provenance: assumed
@@ -45,9 +45,9 @@ convergence: {method: wegstein, max_iterations: 300, tolerance: {abs: 0.01, rel:
 specs:
   - id: rate
     vary: {stream: S2, initial: 28977}
-    target: {stream: S32, component: NB, quantity: annual, value: 270000, unit: t, hours: 8000}
+    target: {stream: S32, component: NB, quantity: annual, value: 283500, unit: t, hours: 8400}
     provenance: assumed
-    source: "D-002: 270 kt/a of nitrobenzene in 8000 h, ASSUMED to cover aniline-1 and 4-aminophenol-1"
+    source: "D-002: 283.5 kt/a of nitrobenzene in 8400 h, ASSUMED to cover aniline-1 and 4-aminophenol-1"
   - id: excess
     vary: {stream: S1, initial: 21490}
     target: {stream: S5, component: BZ, quantity: ratio, per: {stream: S4, component: HNO3}, basis: mole, value: 1.06}
@@ -407,7 +407,7 @@ streams:
         pressure: {value: 650, provenance: assumed, source: "D-005: pumped to the nitrator"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {BZ: 1.0}, provenance: assumed, source: "D-003: btx-1's benzene (99.8 % or more), taken as pure; its impurities not modelled"}
-        flow: {value: 21495.8, provenance: calculated, source: 'cheme process propagate: spec excess (S5 BZ per S4 HNO3 (mole) 1.06)', fingerprint: 8303b3144c048c9d}
+        flow: {value: 21495.8, provenance: calculated, source: 'cheme process propagate: spec excess (S5 BZ per S4 HNO3 (mole) 1.06)', fingerprint: 4d9b89c579276482}
   - id: S2
     title: Nitric acid 60 wt%
     from: NAF.out
@@ -419,7 +419,7 @@ streams:
         pressure: {value: 650, provenance: assumed, source: "D-005: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {HNO3: 0.6, H2O: 0.4}, provenance: assumed, source: "D-003: nitric-acid-1's weak acid, 60 wt%"}
-        flow: {value: 29009.5, provenance: calculated, source: 'cheme process propagate: spec rate (S32 NB t/a 270000)', fingerprint: 8303b3144c048c9d}
+        flow: {value: 29009.5, provenance: calculated, source: 'cheme process propagate: spec rate (S32 NB t/a 283500)', fingerprint: 4d9b89c579276482}
   - id: S3
     title: Sulfuric acid make-up 98.5 wt%
     from: SAF.out
@@ -431,7 +431,7 @@ streams:
         pressure: {value: 650, provenance: assumed, source: "D-005: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {H2SO4: 0.985, H2O: 0.015}, provenance: assumed, source: "D-003: sulfuric-acid-1's product, 98.5 wt%"}
-        flow: {value: 107.03, provenance: calculated, source: 'cheme process propagate: spec acid (S4 HNO3 mass fraction 0.032)', fingerprint: 8303b3144c048c9d}
+        flow: {value: 107.03, provenance: calculated, source: 'cheme process propagate: spec acid (S4 HNO3 mass fraction 0.032)', fingerprint: 4d9b89c579276482}
   # ---------------------------------------------------------------- nitration loop
   - id: S4
     title: Mixed acid to the nitrator
@@ -563,8 +563,8 @@ streams:
         temperature: {value: 373.15, provenance: assumed, source: "D-005: the flash temperature; US 7 763 759 B2: start temperature 100-102 C; US 5 313 009 A: nitrator inlet 97-120 C"}
         pressure: {value: 600, provenance: assumed, source: "D-005"}
         phase: {value: liquid, provenance: assumed, source: "D-005"}
-        flow: {value: 514812.0, provenance: calculated, source: 'cheme process propagate: recycle P101 from S12 (tear, broyden)', fingerprint: 1d75b93e19ae5d1e}
-        composition: {basis: mole_fraction, values: {BZ: 0.0, NB: 0.0, DNB: 0.0, DNP: 0.0, PA: 0.0, HNO3: 0.0, H2SO4: 0.308546, H2O: 0.691454, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle P101 from S12 (tear, broyden)', fingerprint: 1d75b93e19ae5d1e}
+        flow: {value: 514812.0, provenance: calculated, source: 'cheme process propagate: recycle P101 from S12 (tear, broyden)', fingerprint: c8de4adba279df41}
+        composition: {basis: mole_fraction, values: {BZ: 0.0, NB: 0.0, DNB: 0.0, DNP: 0.0, PA: 0.0, HNO3: 0.0, H2SO4: 0.308546, H2O: 0.691454, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle P101 from S12 (tear, broyden)', fingerprint: c8de4adba279df41}
   # ---------------------------------------------------------------- washing
   - id: S14
     title: Cooled crude to the acid wash
@@ -613,7 +613,7 @@ streams:
         pressure: {value: 300, provenance: assumed, source: "D-007: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {NAOH: 0.5, H2O: 0.5}, provenance: assumed, source: "D-003: chlor-alkali-1's caustic soda, 50 wt%"}
-        flow: {value: 130.362, provenance: calculated, source: 'cheme process propagate: spec caustic (S22 NAOH mass fraction 0.0125)', fingerprint: 8303b3144c048c9d}
+        flow: {value: 130.362, provenance: calculated, source: 'cheme process propagate: spec caustic (S22 NAOH mass fraction 0.0125)', fingerprint: 4d9b89c579276482}
   - id: S18
     title: Dilution water for the caustic
     from: DMW.alk
@@ -769,8 +769,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-008: the decanter"}
         pressure: {value: 650, provenance: assumed, source: "D-008: pumped to the nitrator"}
         phase: {value: liquid, provenance: assumed, source: "D-008"}
-        flow: {value: 1409.9, provenance: calculated, source: 'cheme process propagate: recycle V103 from S27 (tear, broyden)', fingerprint: 1d75b93e19ae5d1e}
-        composition: {basis: mole_fraction, values: {BZ: 0.984662, NB: 0.0153382, DNB: 0.0, DNP: 0.0, PA: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle V103 from S27 (tear, broyden)', fingerprint: 1d75b93e19ae5d1e}
+        flow: {value: 1409.9, provenance: calculated, source: 'cheme process propagate: recycle V103 from S27 (tear, broyden)', fingerprint: c8de4adba279df41}
+        composition: {basis: mole_fraction, values: {BZ: 0.984662, NB: 0.0153382, DNB: 0.0, DNP: 0.0, PA: 0.0, HNO3: 0.0, H2SO4: 0.0, H2O: 0.0, NOX: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle V103 from S27 (tear, broyden)', fingerprint: c8de4adba279df41}
   - id: S34
     title: Pumped column bottoms to the feed/bottoms exchanger
     from: P102.out

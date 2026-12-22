@@ -116,6 +116,21 @@
 #   hydrogen 106 MJ of fuel, 8.0 kWh and 50.0 lb of steam per bbl (716 MJ/t, 54 kWh/t, 153 kg/t); the
 #   dataset's make-up is about 1800 scf/bbl. The dataset's 856 MJ/t and 60 kWh/t lie between them; it
 #   exports no steam (lca/lca.yaml cut-off steam-export).
+#
+# Butane isomerisation (butane-isomerisation-1, concept; the KPIs are bound to the dataset written
+# from the flowsheet, lca/dataset.yaml, per kg of the isobutane product):
+# - Bound: steam heat and electricity per t of isobutane against node P11 (Isobutane) of the TU
+#   Delft Port of Rotterdam dataset (Tan et al. 2024, CC BY 4.0, an Aspen Plus V12 model, not plant
+#   data; attribution in processes/butane-isomerisation-1/NOTICE.md). The dataset takes its feed,
+#   hydrogen, product grade and capacity from that node, but not its energy: the column duties come
+#   from its own shortcut model at an ASSUMED reflux ratio and the power from its own pumps and
+#   compressor, so the node's utilities are an independent check of them. Zero-width ranges, not
+#   widened.
+# - Not used, and not a reference: REF BREF Table 3.71 (20 to 30 kWh/t, 300 to 600 kg/t of steam)
+#   gives one unspecified example of an isomerisation unit; the BREF's text and Figure 2.23 around
+#   it describe C5/C6 units with a deisohexaniser or adsorption, so we read it as a light-naphtha
+#   unit (our reading, not the BREF's statement). A butane unit's deisobutaniser dominates its
+#   steam (processes/butane-isomerisation-1 DESIGN.md D-008).
 schema: cheme-as-code/benchmarks/v1
 family: refining
 
@@ -422,6 +437,32 @@ kpis:
       the feed's wax content and the viscosity index target; the dataset's yield follows from ASSUMED
       conversions and cut recoveries (lube-base-oils-1 DESIGN.md D-005 to D-010).
 
+  butane-isomerisation-steam-heat:
+    title: Steam heat (LLP and MP steam) per t of isobutane, n-butane isomerisation with a deisobutaniser
+    unit: kWh/t
+    references:
+      - id: rotterdam-p11-steam-heat
+        range: [1142.4, 1142.4]
+        basis: unallocated
+        note: "Node P11 (Isobutane): 2008.51 TJ/a of LLP steam and 249.27 TJ/a of MP steam over 549.0 kt/a of isobutane to node P1, 1142.4 kWh/t (our arithmetic); a model's figure, a zero-width range, not widened."
+        conditions: {technology: "n-butane isomerisation with a deisobutaniser, field butane of 95 wt% n-butane", region: EU}
+        source: &rotterdam-p11
+          citation: "Tan, M., Ibarra-Gonzalez, P., Nikolic, I., Ramirez Ramirez, A. (2024) Representative model of the Port of Rotterdam input data. 4TU.ResearchData, doi:10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545 (CC BY 4.0)"
+          url: https://doi.org/10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545
+          locator: node P11 (Isobutane), energy consumption and outputs (the data set of the paper doi:10.1007/s43615-024-00410-5)
+          kind: other
+          accessed: "2026-12-17"
+  butane-isomerisation-electricity:
+    title: Electricity per t of isobutane, n-butane isomerisation with a deisobutaniser
+    unit: kWh/t
+    references:
+      - id: rotterdam-p11-electricity
+        range: [3.77, 3.77]
+        basis: unallocated
+        note: "Node P11 (Isobutane): 7.45 TJ/a of electricity over 549.0 kt/a of isobutane, 3.77 kWh/t (our arithmetic); a model's figure, a zero-width range, not widened."
+        conditions: {technology: "n-butane isomerisation with a deisobutaniser, hydrogen supplied at 15 bar", region: EU}
+        source:
+          <<: *rotterdam-p11
 datasets:
   - process: refinery-distillation-1
     dataset: crude-oil-atmospheric-and-vacuum-distillation-crude-and-high-vacuum-units-8-mt-a
@@ -590,3 +631,17 @@ datasets:
       hc-specific-fuel: {expression: feed:FUEL * const:ch4-lhv / feed:VGO, reference: bref-ref-hc-fuel}
       hc-sour-water: {expression: product:SW / feed:VGO}
       lube-base-oil-yield: {expression: (product:BO1 + product:BO2 + product:BO3) / feed:VGO}
+  - process: butane-isomerisation-1
+    dataset: isobutane-by-n-butane-isomerisation-over-chlorided-platinum-alumina-with-a-deisobutaniser-549-kt-a
+    conditions: {technology: "field butane (95 wt% n-butane) to a deisobutaniser ahead of the reactors, n-butane side draw isomerised over chlorided platinum-alumina at 150 to 160 C and about 31 bar(a) with once-through hydrogen and tetrachloroethylene as promoter, stabiliser, caustic scrubber on the net gas, unconverted n-butane recycled through the deisobutaniser; 549 kt/a of 99.91 wt% isobutane", basis: "concept balance solved by core on node P11's feed, hydrogen and product (Tan et al. 2024); ASSUMED conversion, column splits and reflux ratios, duties from a Peng-Robinson shortcut script (DESIGN.md D-004 to D-008)", region: EU}
+    kpis:
+      butane-isomerisation-steam-heat:
+        expression: (feed:LLPS + feed:MPS) / product:IC4P
+        per: product:IC4P
+        reference: rotterdam-p11-steam-heat
+        out_of_range_reason: "1135.7 kWh/t, 0.6 % below node P11's 1142.4, outside only because the node's figure is a zero-width range: the deisobutaniser's LLP steam is within 0.5 % of the node's and the MP steam 4 % below it (122 against 126 kWh/t; the reactor feed vaporised after a feed-effluent exchanger limited by a 10 K internal approach, and the stabiliser reboiler); the node does not split its MP steam by consumer (processes/butane-isomerisation-1 DESIGN.md D-008, D-011)."
+      butane-isomerisation-electricity:
+        expression: feed:POWER / product:IC4P
+        per: product:IC4P
+        reference: rotterdam-p11-electricity
+        out_of_range_reason: "6.64 kWh/t, above node P11's 3.77: the side draw is pumped from the deisobutaniser to 33 bar(a) for reactors at about 31 bar(a) (SRC-4's example) and the hydrogen compressed from the node's 15 bar, which the node's model may place at a lower pressure; drive efficiencies are ASSUMED (processes/butane-isomerisation-1 DESIGN.md D-008, D-011)."

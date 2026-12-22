@@ -16,6 +16,7 @@ in DESIGN.md, README.md, process.yaml and lca/ are checked against them:
 
 from __future__ import annotations
 
+import math
 import re
 from pathlib import Path
 
@@ -119,12 +120,14 @@ def test_specific_consumptions_as_stated(streams, comps):
     assert htm / p == pytest.approx(0.357, abs=5e-4)
     assert _duty(streams, "Q12") / p == pytest.approx(0.054, abs=5e-4)
     assert sum(_duty(streams, f"P{i}") for i in range(1, 6)) / p == pytest.approx(0.072, abs=5e-4)
+    # D-013: the site services close the electricity to the IEA's best-practice 0.7 GJ/t
+    assert sum(_duty(streams, f"P{i}") for i in range(1, 7)) / p == pytest.approx(0.7 / 3.6, abs=5e-4)
     cw = sum(_duty(streams, q) for q in ("Q3", "Q9", "Q10", "Q11", "Q13", "Q14"))
     assert cw / p == pytest.approx(0.388, abs=5e-4)
     co2 = _kg(streams["S34"], comps)["CO2"] / p
     assert co2 == pytest.approx(0.0012, abs=1e-4)
     for text in ("0.836 kg PTA", "0.332 kg glycol", "0.357 kWh of HTM heat", "0.054 kWh of MP steam",
-                 "0.072 kWh electricity", "0.388 kWh to cooling water"):
+                 "0.194 kWh electricity", "0.388 kWh to cooling water"):
         assert text in _text("process.yaml"), text
         assert text in _text("README.md"), text
 
@@ -155,13 +158,19 @@ def test_the_lci_links_its_producers():
 
 
 def test_the_dataset_states_the_energy_gap():
-    """D-008, D-010: the HTM heat stays heat absorbed (no foreground heater efficiency); the
-    dataset names what is left out and the HTM and power exchanges carry notes."""
+    """D-008, D-010, D-013: the HTM heat stays heat absorbed (no foreground heater efficiency) and
+    a lower bound with its uncertainty; the dataset names what is left out and what the site
+    services' allowance holds, and the HTM and power exchanges carry notes."""
     lca = _load("lca/lca.yaml")
     excluded = " ".join(lca["dataset"]["system_boundary"]["excluded"])
-    for text in ("Heat losses of the heat-transfer-medium system", "reflux", "Site utilities' own power"):
+    for text in ("Heat losses of the heat-transfer-medium system", "reflux"):
         assert text in excluded, text
+    included = " ".join(lca["dataset"]["system_boundary"]["included"])
+    assert "site services' power" in included and "no steam export" in included
     flows = {f["key"]: f for f in lca["flows"]}
+    # D-013: no explicit gsd2, which would replace the pedigree's wider one
+    for key in ("feed:HTM", "feed:MPS"):
+        assert "uncertainty" not in flows[key], key
     assert "MIDDEN" in flows["feed:HTM"]["notes"] and "MIDDEN" in flows["feed:POWER"]["notes"]
     assert _load("lca/mappings.yaml")["exchanges"]["feed:HTM"]["use"] == "heat-natural-gas"
     dataset = _load("lca/dataset.yaml")
@@ -172,3 +181,16 @@ def test_requires_core_1_13_and_is_public():
     assert _load("plant.yaml")["requires"] == "cheme-as-code>=1.13"
     assert _load("process.yaml")["publication"] == {"status": "public", "license": "CC-BY-4.0"}
     assert "Needs cheme-as-code 1.13.0" in _text("README.md")
+
+
+def test_the_exported_heat_uncertainty_reaches_the_midden_site():
+    """D-013: the HTM heat and MP steam are lower bounds; the lognormal the LCI exports for them
+    (the exchange's own uncertainty, else its pedigree's) puts the MIDDEN site's heat, up to 1.88
+    times the modelled value, inside the 95 % range."""
+    import build_lci
+
+    exchanges = {e["key"]: e for e in _load("lca/dataset.yaml")["exchanges"]}
+    for key in ("feed:HTM", "feed:MPS"):
+        spec = build_lci._uncertainty(exchanges[key], exchanges[key]["amount"])
+        assert spec["uncertainty type"] == 2, key
+        assert math.exp(1.96 * spec["scale"]) >= 1.88, key

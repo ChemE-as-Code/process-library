@@ -1,3 +1,4 @@
+# check-script: DESIGN.md D-008 (CR401 yield against the solubility table)
 """Cross-check of CR401's imposed yield with the solubility table of tris in water-methanol (DESIGN.md D-008).
 
 Run with `cheme run scripts/solubility_check.py`. CR401 is an imposed-yield crystalliser because the table

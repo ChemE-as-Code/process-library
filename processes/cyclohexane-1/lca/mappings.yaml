@@ -1,0 +1,19 @@
+# cyclohexane-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml, gives a
+# library `dataset`, the exchange's `chemical` slug or `atlas: false`.
+#
+# The benzene links hda-1 and the hydrogen hydrogen-1, the library producers whose product
+# grades the feed streams take (D-003). The LP steam is counted as heat delivered (steam-heat).
+# The power and cooling water link the shared entries by their registry slugs. The purge and the
+# stabiliser off-gas go to the site fuel gas: the cut-off exclusion energy-recovery (ADR 0054).
+# The nickel catalyst is counted as nickel metal and goes to metal recovery (D-012).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:BZF": {dataset: {path: processes/hda-1/lca/dataset.yaml, product: "product:BENZENE"}, source: "the Atlas producer hda-1, benzene 99.9 mol% with 0.1 mol% toluene, the grade stream S1 takes (D-003); btx-1's extracted benzene is the alternative, not chosen because the feed's toluene content and conditions are hda-1's"}
+  "feed:H2F": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1, PSA hydrogen 99.9 mol% at 2850 kPa(a), the grade and pressure stream S3 takes (D-003)"}
+  "feed:LPS": {use: steam-heat, source: "LP steam 450 kPa(a) to the stabiliser heater E-202, counted as heat delivered (kWh, condensate returned) (D-009)"}
+  "product:PURGE": {use: energy-recovery, source: "loop purge to the site fuel gas, burnt with heat recovery: cut-off at the point of energy recovery, no credit (ADR 0054)"}
+  "product:OFFGAS": {use: energy-recovery, source: "stabiliser off-gas to the site fuel gas, burnt with heat recovery: cut-off at the point of energy recovery, no credit (ADR 0054)"}
+  "consumable:hydrogenation-catalyst": {use: nickel, source: "nickel as the element, global production mix, the metal of the supported catalyst (ASSUMED proxy counting the whole charge as nickel, D-012)"}
+  "disposal:consumable.hydrogenation-catalyst": {use: material-recovery, source: "spent nickel catalyst to a metals reclaimer (LVOC BREF): cut-off at the point of recycling, no credit (ADR 0054)"}

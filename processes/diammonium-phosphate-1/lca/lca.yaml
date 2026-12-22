@@ -1,0 +1,74 @@
+# Goal and scope of the LCA of diammonium-phosphate-1. Schema: `cheme schema lca`. The foreground
+# is the design case of process/flowsheet.yaml (every stream from scripts/balance.py); the
+# background of each exchange is in lca/mappings.yaml (the library's LCI pipeline, ADR 0027 for
+# the balance). DESIGN.md D-011 records the choices.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of granular diammonium phosphate made from
+  wet-process phosphoric acid and liquid ammonia in a pre-neutraliser and a rotary
+  ammoniator-granulator, at the concept stage: which raw materials, utilities and emissions the
+  plant exchanges per kg of DAP, as the foreground for a cradle-to-gate study with the library's
+  phosphoric acid (phosphoric-acid-1) and ammonia (ammonia-1), and as the producer for consumers of
+  diammonium phosphate.
+functional_unit: {product: DAPP, amount: 1, unit: kg, source: "1 kg of granular DAP (20.3 % N, 50.3 % P2O5, 1.0 wt% water, uncoated) at 323 K to coating and storage, stream S25 (D-002, D-003)"}
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Tank pre-neutraliser and rotary ammoniator-granulator (TVA process) at 50 t/h: 54 % P2O5 wet-process acid and liquid ammonia to an NH4/P 1.45 slurry with 20 wt% water at 389 K, ammoniated to 1.92 on a 5:1 recycle, rotary dryer on natural-gas-fired hot gas at 593 K, screens, crusher, rotary cooler; venturi/packed acid scrubber and water tail-gas scrubber with all liquor back to the pre-neutraliser (US EPA AP-42 8.5.3, EFMA BAT booklet No. 8, US 4,619,684 A)"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  - key: feed:ACID
+    missing: "linked to processes/phosphoric-acid-1 (lca/mappings.yaml): merchant-grade wet-process acid 54 % P2O5, by mass of solution; connect otherwise to: phosphoric acid, wet process, 54 % P2O5, at the plant gate"
+    source: "flowsheet stream S01, 0.932 kg/kg (0.503 kg P2O5), D-003"
+  - key: feed:NH3L
+    missing: "linked to processes/ammonia-1 (lca/mappings.yaml): refrigerated liquid ammonia, kg for kg; connect otherwise to: liquid ammonia at the plant gate"
+    source: "flowsheet stream S04, 0.247 kg/kg, fed liquid to R-101 and R-201 without a vaporiser (D-003, D-005)"
+  - key: feed:WAT
+    missing: "linked to the shared water entry (lca/mappings.yaml): process water, by mass"
+    source: "flowsheet stream S27, 0.39 kg/kg, the tail-gas scrubber's make-up, all of it back to R-101 with the liquor (D-009)"
+  - key: feed:NG
+    missing: "linked to the shared natural-gas entry by mass (lca/mappings.yaml): pipeline natural gas taken as methane, burnt in the dryer's air heater; its CO2 is in the stack (emission:CO2)"
+    source: "flowsheet stream S13, 7.8 g/kg (0.39 GJ/t LHV; D-008)"
+  - {key: feed:AIR, free: true, source: "ambient air to the granulator, the air heater and the cooler, streams S10, S14 and S23, 2.9 kg/kg: a resource taken from nature without burden; its nitrogen and oxygen leave in the stack"}
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 to P5, 0.033 kWh/kg (D-010)"
+  - {key: product:STACK, emission: true, source: "scrubbed gases to atmosphere, stream S30 (D-009)"}
+  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "21 g/kg, the natural gas burnt in H-201 (D-008)"}
+  - {key: emission:NH3, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0.07 kg/t after the scrubbers, US EPA AP-42 Table 8.5.3-1, ammonium phosphates, total plant, controlled (D-009)"}
+  - {key: emission:HF, elementary: {compartment: air, subcompartment: non-urban-high-stack}, source: "0.0168 kg F/t (0.0177 kg HF/t) after the scrubbers: US EPA AP-42 Table 8.5.3-1's controlled 0.02 kg F/t (gaseous and particulate fluoride) less the 0.0032 kg F/t in the stack dust's fluorosilicate and NH4F (D-009)"}
+  - {key: emission:DAP, missing: "particulate matter (fertiliser dust) to air; mapped to the shared dust entry for an ammonium phosphate granulation plant with a wet scrubber (lca/mappings.yaml)", source: "part of the 0.34 kg/t of dust after the scrubbers, US EPA AP-42 Table 8.5.3-1, controlled; dust counted by the product's components (D-009)"}
+  - {key: emission:MAP, missing: "particulate matter (fertiliser dust) to air, as emission:DAP", source: "part of the 0.34 kg/t of dust (D-009)"}
+  - {key: emission:AS, missing: "particulate matter (fertiliser dust) to air, as emission:DAP", source: "part of the 0.34 kg/t of dust (D-009)"}
+  - {key: emission:ASF, missing: "particulate matter (fertiliser dust) to air, as emission:DAP; its fluorine, with the NH4F's 0.0032 kg F/t of the stack's 0.02, is counted as dust, not as a fluoride flow (D-009)", source: "part of the 0.34 kg/t of dust (D-009)"}
+  - {key: emission:NH4F, missing: "particulate matter (fertiliser dust) to air, as emission:DAP", source: "part of the 0.34 kg/t of dust (D-009)"}
+  - {key: emission:SIO2, missing: "particulate matter (fertiliser dust) to air, as emission:DAP", source: "part of the 0.34 kg/t of dust (D-009)"}
+  - {key: emission:N2, free: true, source: "nitrogen of the air, returned unchanged"}
+  - {key: emission:O2, free: true, source: "oxygen of the air less that burnt with the natural gas"}
+  - {key: emission:H2O, free: true, source: "water vapour of the scrubbed gases: the slurry's and the granules' water, combustion water and the saturation in the scrubbers"}
+emission_exclusions:
+  - {id: air-heater-combustion, method: combustion, equipment: [H-201], exchange: product:STACK, reason: "The air heater's CO2 and water are in the flowsheet (complete combustion of methane, D-008); its NOx, CO and unburnt methane are not estimated (no open factor for this burner read; AP-42 8.5.3 gives none)."}
+  - {id: sulfur-dioxide, method: non-routine, reason: "AP-42 Table 8.5.3-1 lists a controlled SO2 factor (0.04 kg per t) for ammonium phosphate plants; the flowsheet's natural gas carries no sulfur and the acid's sulfate stays in the product, so its origin (sulfur in fuel oil or in the acid's organics) is not in the model (D-009)."}
+  - {id: product-handling, method: non-routine, reason: "Dust from coating, storage and loading of the product is outside the flowsheet, which ends at the cooler (D-001)."}
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: ammonia from flanges, seals and valves and acid spills are not estimated at the concept stage (D-011)."}
+  - {id: storage-breathing, method: storage-tank, reason: "Ammonia and fluoride from the vents of the acid and ammonia storage are outside the flowsheet (D-011)."}
+cutoff:
+  - {id: coating-agent, title: "Anticaking coating oil or amine of the granules", unit: kg, reason: "the product is usually coated before storage; the agent and amount are proprietary and outside the flowsheet (D-001)"}
+  - {id: acid-impurities, title: "The real wet acid's Fe, Al, Mg, Ca and trace metals (Cd and others)", unit: kg, reason: "phosphoric-acid-1's flowsheet carries none of them; in a real plant they stay in the granules and lower the grade (D-003)"}
+  - {id: scrubber-packing, title: "Scrubber packing, demisters and drum linings", unit: kg, reason: "not sized at the concept stage; small masses replaced every few years (D-011)"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage (no take-off)"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2012"}   # ISIC Rev.4 2012 Manufacture of fertilizers and nitrogen compounds
+  modelling: {principle: attributional}
+  geography: {description: "Generic phosphate complex beside its phosphoric acid plant, not chosen (GLO)"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.5) for issue #1641, unreviewed"

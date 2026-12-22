@@ -4,7 +4,7 @@
   "cases": {
     "design": {
       "case": "design",
-      "run_at": "2026-12-16T19:26:56Z",
+      "run_at": "2026-12-19T10:14:37Z",
       "tool": "cheme-as-code 1.17.0",
       "simulator": {
         "name": "dwsim",
@@ -12,16 +12,18 @@
         "method": "Peng-Robinson (PR)"
       },
       "property_package": "Peng-Robinson (PR)",
-      "model_fingerprint": "441d7fd544ba173c",
+      "model_fingerprint": "ca96f6e88bc2dc83",
       "inputs": {
-        "commit": "8dcd70827dfee0ccdf243b2ff6b71287aa0c34c6",
-        "dirty": [],
+        "commit": "15b1097f865b5ce74e662963fac97d14de9ff059",
+        "dirty": [
+          "process/simulation.yaml"
+        ],
         "fingerprints": {
           "process/catalysts.yaml": "sha256:47d20a9a73397e434b7834387a099765d5790b592119e84204b76f9b1bb5c2e6",
           "process/flowsheet.yaml": "sha256:95f7bc1b69cd2284b07c9222d9f93c2b746c492280bcc809e2affb3cf2da47e4",
           "process/materials.yaml": "sha256:3c544e632bf457294046155d901714c80b199eef705dcb248c00f1dcdb2fff5e",
           "process/reactions.yaml": "sha256:35282c5633c6a8e312f05538f5c24f7876cee412935994b6544144e727bc6002",
-          "process/simulation.yaml": "sha256:2faa6ec479d5d3f174598e830ab1dab2b8d830a70c2546bb1a1356e49ffb0834"
+          "process/simulation.yaml": "sha256:e5078ada339c6b45ac1ab65ff669ccf391a86e6b5603868d67a9e704217010e8"
         }
       },
       "converged": true,
@@ -90,7 +92,7 @@
           "converged": true,
           "results": {
             "condenser_kW": 8860.285522688924,
-            "reboiler_kW": 13868.866716442351,
+            "reboiler_kW": 13868.86671644235,
             "min_reflux": 0.8886804988074524,
             "min_stages": 14.860991363435923,
             "stages": 39.06384767556325
@@ -109,8 +111,8 @@
           "basis": "shortcut",
           "converged": true,
           "results": {
-            "condenser_kW": 3163.3077747686557,
-            "reboiler_kW": 1962.5445930750375,
+            "condenser_kW": 3163.3077747685534,
+            "reboiler_kW": 1962.5445930734277,
             "min_reflux": 0.3290751313712163,
             "min_stages": 1.394935408070197,
             "stages": 2.662945159847989
@@ -124,22 +126,19 @@
         },
         {
           "id": "C104",
-          "unit": "shortcut_column",
+          "unit": "distillation_column",
           "status": "simulated",
-          "basis": "shortcut",
+          "basis": "predictive",
           "converged": true,
           "results": {
-            "condenser_kW": 4820.233625128608,
-            "reboiler_kW": 4839.239578099685,
-            "min_reflux": 3.827458461865419,
-            "min_stages": 44.35270411545499,
-            "stages": 124.53879883454576
+            "condenser_kW": 5784.145901411587,
+            "reboiler_kW": 4204.371232507843,
+            "reflux_ratio": 4.9999999999883045,
+            "top_temperature_K": 315.04511616196663,
+            "bottom_temperature_K": 335.86856851715197
           },
           "messages": [],
-          "warnings": [
-            "stream S15 (design): the mole fractions C104 returned sum to 1.0000341, not 1 within 1e-06 (kept as returned, not normalised)",
-            "stream S18 (design): the mole fractions C104 returned sum to 0.99999763, not 1 within 1e-06 (kept as returned, not normalised)"
-          ],
+          "warnings": [],
           "coupling": "native"
         },
         {
@@ -151,8 +150,7 @@
           "results": {},
           "messages": [],
           "warnings": [
-            "stream S16 (design): the mole fractions SPM returned sum to 1.0000341, not 1 within 1e-06 (kept as returned, not normalised)",
-            "stream S17 (design): the mole fractions SPM returned sum to 1.0000341, not 1 within 1e-06 (kept as returned, not normalised)"
+            "SPM: enthalpy out minus in (-8.853 kW) differs from heat plus work in (0 kW) by -8.853 kW (tolerance 0.196 kW)"
           ],
           "coupling": "native"
         },
@@ -499,18 +497,18 @@
               "unit": "kPa(a)"
             },
             "flow": {
-              "value": 4780.29,
+              "value": 4779.88,
               "unit": "kg/h"
             },
             "composition": {
               "basis": "mole_fraction",
               "values": {
                 "NH3": 0.0,
-                "CH3OH": 1.87739e-40,
-                "MMA": 0.999934,
-                "DMA": 0.0001,
+                "CH3OH": 6.4844e-49,
+                "MMA": 0.999947,
+                "DMA": 5.29257e-05,
                 "TMA": 0.0,
-                "H2O": 4.98366e-28
+                "H2O": 2.90819e-36
               }
             }
           },
@@ -526,7 +524,7 @@
           "id": "S16",
           "values": {
             "temperature": {
-              "value": 315.045,
+              "value": 313.066,
               "unit": "K"
             },
             "pressure": {
@@ -534,18 +532,18 @@
               "unit": "kPa(a)"
             },
             "flow": {
-              "value": 1934.08,
+              "value": 1933.91,
               "unit": "kg/h"
             },
             "composition": {
               "basis": "mole_fraction",
               "values": {
                 "NH3": 0.0,
-                "CH3OH": 1.87739e-40,
-                "MMA": 0.999934,
-                "DMA": 0.0001,
+                "CH3OH": 6.4844e-49,
+                "MMA": 0.999947,
+                "DMA": 5.29257e-05,
                 "TMA": 0.0,
-                "H2O": 4.98366e-28
+                "H2O": 2.90819e-36
               }
             }
           },
@@ -561,7 +559,7 @@
           "id": "S17",
           "values": {
             "temperature": {
-              "value": 315.045,
+              "value": 313.066,
               "unit": "K"
             },
             "pressure": {
@@ -569,18 +567,18 @@
               "unit": "kPa(a)"
             },
             "flow": {
-              "value": 2846.22,
+              "value": 2845.97,
               "unit": "kg/h"
             },
             "composition": {
               "basis": "mole_fraction",
               "values": {
                 "NH3": 0.0,
-                "CH3OH": 1.87739e-40,
-                "MMA": 0.999934,
-                "DMA": 0.0001,
+                "CH3OH": 6.4844e-49,
+                "MMA": 0.999947,
+                "DMA": 5.29257e-05,
                 "TMA": 0.0,
-                "H2O": 4.98366e-28
+                "H2O": 2.90819e-36
               }
             }
           },
@@ -596,7 +594,7 @@
           "id": "S18",
           "values": {
             "temperature": {
-              "value": 339.918,
+              "value": 335.869,
               "unit": "K"
             },
             "pressure": {
@@ -604,18 +602,18 @@
               "unit": "kPa(a)"
             },
             "flow": {
-              "value": 4468.06,
+              "value": 4468.19,
               "unit": "kg/h"
             },
             "composition": {
               "basis": "mole_fraction",
               "values": {
                 "NH3": 0.0,
-                "CH3OH": 0.00251797,
-                "MMA": 0.0001,
-                "DMA": 0.961183,
+                "CH3OH": 0.00251805,
+                "MMA": 6.01722e-09,
+                "DMA": 0.961285,
                 "TMA": 0.0,
-                "H2O": 0.0361963
+                "H2O": 0.0361974
               }
             }
           },
@@ -897,7 +895,7 @@
           "id": "Q10",
           "values": {
             "duty": {
-              "value": 4839.24,
+              "value": 4204.37,
               "unit": "kW"
             }
           },
@@ -910,7 +908,7 @@
           "id": "Q11",
           "values": {
             "duty": {
-              "value": 4820.23,
+              "value": 5784.15,
               "unit": "kW"
             }
           },
@@ -972,6 +970,18 @@
           "id": "process/simulation.yaml#process-sim-approach-undeclared:E102"
         },
         {
+          "file": "process/simulation.yaml",
+          "line": 118,
+          "level": "warning",
+          "rule": "cheme.process-sim-energy-unbalanced",
+          "message": "SPM: enthalpy out minus in (-8.853 kW) differs from heat plus work in (0 kW) by -8.853 kW (tolerance 0.196 kW)",
+          "ids": [
+            "SPM"
+          ],
+          "hint": "check the unit's specs and convergence (--save and open the flowsheet)",
+          "id": "process/simulation.yaml#process-sim-energy-unbalanced:SPM"
+        },
+        {
           "file": "process/flowsheet.yaml",
           "line": 384,
           "level": "warning",
@@ -1009,58 +1019,6 @@
           ],
           "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
           "id": "process/flowsheet.yaml#process-composition-sum:S14+C103"
-        },
-        {
-          "file": "process/flowsheet.yaml",
-          "line": 439,
-          "level": "warning",
-          "rule": "cheme.process-composition-sum",
-          "message": "stream S15 (design): the mole fractions C104 returned sum to 1.0000341, not 1 within 1e-06 (kept as returned, not normalised)",
-          "ids": [
-            "S15",
-            "C104"
-          ],
-          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
-          "id": "process/flowsheet.yaml#process-composition-sum:S15+C104"
-        },
-        {
-          "file": "process/flowsheet.yaml",
-          "line": 450,
-          "level": "warning",
-          "rule": "cheme.process-composition-sum",
-          "message": "stream S16 (design): the mole fractions SPM returned sum to 1.0000341, not 1 within 1e-06 (kept as returned, not normalised)",
-          "ids": [
-            "S16",
-            "SPM"
-          ],
-          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
-          "id": "process/flowsheet.yaml#process-composition-sum:S16+SPM"
-        },
-        {
-          "file": "process/flowsheet.yaml",
-          "line": 461,
-          "level": "warning",
-          "rule": "cheme.process-composition-sum",
-          "message": "stream S17 (design): the mole fractions SPM returned sum to 1.0000341, not 1 within 1e-06 (kept as returned, not normalised)",
-          "ids": [
-            "S17",
-            "SPM"
-          ],
-          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
-          "id": "process/flowsheet.yaml#process-composition-sum:S17+SPM"
-        },
-        {
-          "file": "process/flowsheet.yaml",
-          "line": 472,
-          "level": "warning",
-          "rule": "cheme.process-composition-sum",
-          "message": "stream S18 (design): the mole fractions C104 returned sum to 0.99999763, not 1 within 1e-06 (kept as returned, not normalised)",
-          "ids": [
-            "S18",
-            "C104"
-          ],
-          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
-          "id": "process/flowsheet.yaml#process-composition-sum:S18+C104"
         },
         {
           "file": "process/flowsheet.yaml",
@@ -1252,7 +1210,7 @@
           "line": 446,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
-          "message": "stream S15 (design): flow simulated 4780.29 kg/h, assumed 4943.2 kg/h",
+          "message": "stream S15 (design): flow simulated 4779.88 kg/h, assumed 4943.2 kg/h",
           "ids": [
             "S15"
           ],
@@ -1264,7 +1222,19 @@
           "line": 457,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
-          "message": "stream S16 (design): flow simulated 1934.08 kg/h, calculated 1999.99 kg/h",
+          "message": "stream S16 (design): temperature simulated 313.07 K, assumed 314.97 K",
+          "ids": [
+            "S16"
+          ],
+          "hint": "review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it",
+          "id": "process/flowsheet.yaml#process-sim-deviation:S16"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 457,
+          "level": "warning",
+          "rule": "cheme.process-sim-deviation",
+          "message": "stream S16 (design): flow simulated 1933.91 kg/h, calculated 1999.99 kg/h",
           "ids": [
             "S16"
           ],
@@ -1276,7 +1246,19 @@
           "line": 468,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
-          "message": "stream S17 (design): flow simulated 2846.22 kg/h, calculated 2943.21 kg/h",
+          "message": "stream S17 (design): temperature simulated 313.07 K, assumed 314.97 K",
+          "ids": [
+            "S17"
+          ],
+          "hint": "review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it",
+          "id": "process/flowsheet.yaml#process-sim-deviation:S17"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 468,
+          "level": "warning",
+          "rule": "cheme.process-sim-deviation",
+          "message": "stream S17 (design): flow simulated 2845.97 kg/h, calculated 2943.21 kg/h",
           "ids": [
             "S17"
           ],
@@ -1288,7 +1270,7 @@
           "line": 479,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
-          "message": "stream S18 (design): temperature simulated 339.92 K, assumed 335.42 K",
+          "message": "stream S18 (design): flow simulated 4468.19 kg/h, assumed 4400 kg/h",
           "ids": [
             "S18"
           ],
@@ -1300,19 +1282,7 @@
           "line": 479,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
-          "message": "stream S18 (design): flow simulated 4468.06 kg/h, assumed 4400 kg/h",
-          "ids": [
-            "S18"
-          ],
-          "hint": "review the assumed value against the simulation (or the specs in process/simulation.yaml); simulate never overwrites it",
-          "id": "process/flowsheet.yaml#process-sim-deviation:S18"
-        },
-        {
-          "file": "process/flowsheet.yaml",
-          "line": 479,
-          "level": "warning",
-          "rule": "cheme.process-sim-deviation",
-          "message": "stream S18 (design): composition simulated x(DMA) 0.9612, assumed 1 (mole fraction)",
+          "message": "stream S18 (design): composition simulated x(DMA) 0.9613, assumed 1 (mole fraction)",
           "ids": [
             "S18"
           ],
@@ -1504,7 +1474,7 @@
           "line": 548,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
-          "message": "stream Q10 (design): duty simulated 4839.24 kW, assumed 5041 kW",
+          "message": "stream Q10 (design): duty simulated 4204.37 kW, assumed 5041 kW",
           "ids": [
             "Q10"
           ],
@@ -1516,7 +1486,7 @@
           "line": 549,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
-          "message": "stream Q11 (design): duty simulated 4820.23 kW, assumed 5007 kW",
+          "message": "stream Q11 (design): duty simulated 5784.15 kW, assumed 5007 kW",
           "ids": [
             "Q11"
           ],
@@ -1613,38 +1583,38 @@
             {
               "id": "C101",
               "unit": "shortcut_column",
-              "heat_in_kW": 5008.581193753427,
+              "heat_in_kW": 5008.581193753425,
               "work_in_kW": 0.0,
               "basis": "simulator",
               "status": "ok",
               "enthalpy_in_kW": -11288.365679062,
-              "enthalpy_out_kW": -6279.7844853085735,
-              "residual_kW": 0.0,
-              "tolerance_kW": 51.31464850544047
+              "enthalpy_out_kW": -6279.784485308577,
+              "residual_kW": -1.8189894035458565e-12,
+              "tolerance_kW": 51.31464850544045
             },
             {
               "id": "C103",
               "unit": "shortcut_column",
-              "heat_in_kW": -1200.7631816936182,
+              "heat_in_kW": -1200.7631816951257,
               "work_in_kW": 0.0,
               "basis": "simulator",
               "status": "ok",
               "enthalpy_in_kW": -12698.911566648361,
-              "enthalpy_out_kW": -13899.674748341982,
-              "residual_kW": -2.7284841053187847e-12,
-              "tolerance_kW": 13.508458075451319
+              "enthalpy_out_kW": -13899.674748343488,
+              "residual_kW": -1.3642420526593924e-12,
+              "tolerance_kW": 13.508458075466244
             },
             {
               "id": "C104",
-              "unit": "shortcut_column",
-              "heat_in_kW": 19.005952971077022,
+              "unit": "distillation_column",
+              "heat_in_kW": -1579.774668903744,
               "work_in_kW": 0.0,
               "basis": "simulator",
               "status": "ok",
-              "enthalpy_in_kW": 54.293918404697806,
-              "enthalpy_out_kW": 73.29987137577481,
-              "residual_kW": -1.4210854715202004e-14,
-              "tolerance_kW": 0.2973895168483477
+              "enthalpy_in_kW": 54.29391840319168,
+              "enthalpy_out_kW": -1525.4807505005801,
+              "residual_kW": -2.773958840407431e-11,
+              "tolerance_kW": 16.050294764087496
             },
             {
               "id": "SPM",
@@ -1652,11 +1622,11 @@
               "heat_in_kW": 0.0,
               "work_in_kW": 0.0,
               "basis": "simulator",
-              "status": "ok",
-              "enthalpy_in_kW": 11.821932042281752,
-              "enthalpy_out_kW": 11.821932042281752,
-              "residual_kW": 0.0,
-              "tolerance_kW": 0.10118219320422818
+              "status": "imbalance",
+              "enthalpy_in_kW": -952.1618497853885,
+              "enthalpy_out_kW": -961.0144183873177,
+              "residual_kW": -8.852568601929192,
+              "tolerance_kW": 0.1961014418387318
             },
             {
               "id": "C105",
@@ -1700,15 +1670,15 @@
               "S23",
               "S6"
             ],
-            "heat_in_kW": 788.0093320784524,
+            "heat_in_kW": -810.7712897978779,
             "work_in_kW": 23.39432580198907,
             "basis": "simulator",
             "reasons": [],
             "status": "ok",
             "enthalpy_in_kW": -13653.753054664261,
-            "enthalpy_out_kW": -12842.34939332098,
-            "residual_kW": 3.4628402971748073e-06,
-            "tolerance_kW": 11.401761123986715
+            "enthalpy_out_kW": -14449.982583799265,
+            "residual_kW": -8.85256513911493,
+            "tolerance_kW": 11.62938070118097
           }
         },
         "formation": null,
@@ -1750,12 +1720,34 @@
             "min_approach_K": 5.0,
             "approach_K": 15.0,
             "status": "ok"
+          },
+          {
+            "id": "C104",
+            "role": "condenser",
+            "terminal": "CW",
+            "utility": "cooling_water",
+            "supply_K": 298.15,
+            "return_K": 308.15,
+            "min_approach_K": 5.0,
+            "approach_K": 6.895116,
+            "status": "ok"
+          },
+          {
+            "id": "C104",
+            "role": "reboiler",
+            "terminal": "LPS",
+            "utility": "steam",
+            "supply_K": 420.8,
+            "return_K": 420.8,
+            "min_approach_K": 10.0,
+            "approach_K": 84.931431,
+            "status": "ok"
           }
         ],
         "utilities": {
           "totals_kW": {
-            "hot_utility": 35749.340904958255,
-            "cold_utility": 34961.331572879804,
+            "hot_utility": 35114.4725593648,
+            "cold_utility": 35925.24384916268,
             "power_in": 23.39432580198907,
             "power_out": 0.0,
             "recovered": 4065.326677292917
@@ -1793,7 +1785,7 @@
               "id": "C101",
               "role": "reboiler",
               "class": "hot_utility",
-              "kW": 13868.866716442351,
+              "kW": 13868.86671644235,
               "terminal": "MPS"
             },
             {
@@ -1807,28 +1799,28 @@
               "id": "C103",
               "role": "reboiler",
               "class": "hot_utility",
-              "kW": 1962.5445930750375,
+              "kW": 1962.5445930734277,
               "terminal": "MPS"
             },
             {
               "id": "C103",
               "role": "condenser",
               "class": "cold_utility",
-              "kW": 3163.3077747686557,
+              "kW": 3163.3077747685534,
               "terminal": "CW"
             },
             {
               "id": "C104",
               "role": "reboiler",
               "class": "hot_utility",
-              "kW": 4839.239578099685,
+              "kW": 4204.371232507843,
               "terminal": "LPS"
             },
             {
               "id": "C104",
               "role": "condenser",
               "class": "cold_utility",
-              "kW": 4820.233625128608,
+              "kW": 5784.145901411587,
               "terminal": "CW"
             },
             {

@@ -152,6 +152,18 @@ or HCl (methods.yml qualifies PR for nitrogen, oxygen and argon only). E102's du
 steam-table hand value being the more accurate. A rigorous simulation of the remaining sections
 needs a property package for these mixtures first (L-2).
 
+## D-014 The Aspen Plus cross-check (2026-12-18)
+
+An Aspen Plus V14 model of the simulated part (`process/aspen/tdi-1.inp`, `.bkp`, mapping `process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input`, built with the batch engine and compared with DWSIM's run (`process/simulation-run.aspen-plus.md`, ADR 0110, 0113). The simulated part is the fresh wash-water heater E-102 only (D-013): 6.09 t/h of water from 298.15 K to 353.15 K at 300 kPa(a); everything else stays outside as in D-013. Peng-Robinson (PENG-ROB) on both sides.
+
+Hand edits to the draft: the draft lists all 21 components of the process template, so the aliases of the components that carry no flow in the simulated part were set by hand: p-nitrotoluene `P-NITROTOLUENE` (512.2 K), 2,4-dinitrotoluene `'2,4-DINITROTOLUENE'` (586.3 K), 3,4-dinitrotoluene `'3,4-DINITROTOLUENE'`, o-toluidine `O-TOLUIDINE` (473.7 K), o-dichlorobenzene `O-DICHLOROBENZENE` (451.7 K), TDI `C9H6N2O2` (522.6 K; one compound of that formula in the databank), phosgene `CCL2O` (281.0 K); the diaminotoluene `C7H10N2` is the one isomer the databank holds (556.3 K, which isomer was not established; the 2,4- and 3,4-isomers are not found by name), no flow. Four components are in no databank (4,6-dinitro-o-cresol `DNOC`, 3,4-diaminotoluene `OTDA`, the lumps `HB` and `TAR` of D-007, which have no CAS number): they carry their molecular weight only (a `PROP-DATA` block from the formulas of materials.yaml: 198.134, 122.171, 227.311, 348.318), because Aspen refuses a stream write of zero for a component without a molecular weight. The feed S18 is written as mass fractions as the case gives them (the draft converts them to mole fractions, which the cross-check rejects: core#579). The model ends with no error and 2 warnings (DNOC is not in a databank; NaOH's vapour pressure at its normal boiling point looks unreasonable), neither on a flowing component.
+
+The case authors the outlet temperature and pressure, so the cross-check tests flow and composition only (pure water, no listed difference). The duty is not mapped; read from Aspen's report it is 422.0 kW, against DWSIM's 420.4 kW (+0.4 %) and the hand estimate's 389 kW (4.18 kJ/(kg K) x 55 K x 1.69 kg/s).
+
+Classification (ADR 0113): Q6, Aspen 422.0 kW against the hand 389 kW (+8.5 %), DWSIM 420.4 kW (+0.4 % to Aspen): **property data**, liquid-water enthalpy in Peng-Robinson (both simulators), which is about 8 % above the steam-table value for 298 to 353 K (the hand estimate with the measured heat capacity agrees with the steam table, 230 kJ/kg). Not critical (a 0.4 MW heater); sizing takes Aspen's 422 kW, the more demanding, and the flowsheet keeps DWSIM's 420.4 kW.
+
+Open: none. The tracker is #1942.
+
 ## Limitations
 
 - L-1: the phosgenation's reaction heat is not credited: the formation enthalpies of TDI in chemicals

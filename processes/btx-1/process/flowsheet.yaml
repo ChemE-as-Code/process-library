@@ -85,7 +85,10 @@ feeds:
     title: Electric power
     category: utility
     utility: {kind: electricity}
-    ports: [{id: pumps, direction: out, kind: energy}]
+    ports:
+      - {id: pumps, direction: out, kind: energy}
+      - {id: c101, direction: out, kind: energy}
+      - {id: frc, direction: out, kind: energy}
 products:
   - {id: BENZENE, title: "Benzene to storage", category: product, ports: [{id: in, direction: in}]}
   - {id: TOLUENE, title: "Toluene to storage", category: product, ports: [{id: in, direction: in}]}
@@ -94,6 +97,21 @@ products:
   - {id: C9ARO, title: "C9+ aromatics to gasoline blending", category: product, ports: [{id: in, direction: in}]}
   - {id: WW, title: "Water drained from the benzene column's water boot to wastewater treatment", category: wastewater, ports: [{id: in, direction: in}]}
   - {id: SLUDGE, title: "Solvent regenerator residue (sludge) to disposal", category: solid_waste, ports: [{id: in, direction: in}]}
+  - id: AIR
+    title: Heat rejected to air (column condensers and rundown air coolers)
+    category: utility
+    utility:
+      kind: air_cooling
+      supply_temperature: {value: 298.15, provenance: assumed, source: "D-014: ambient air at the cooling water's supply temperature, ASSUMED"}
+    ports:
+      - {id: c101, direction: in, kind: energy}
+      - {id: c401, direction: in, kind: energy}
+      - {id: e401, direction: in, kind: energy}
+      - {id: c402, direction: in, kind: energy}
+      - {id: e402, direction: in, kind: energy}
+      - {id: c403, direction: in, kind: energy}
+      - {id: e403, direction: in, kind: energy}
+      - {id: e501, direction: in, kind: energy}
   - id: CW
     title: Cooling water return
     category: utility
@@ -102,13 +120,9 @@ products:
       supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-007"}
       return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-007"}
     ports:
-      - {id: c101, direction: in, kind: energy}
       - {id: c203, direction: in, kind: energy}
-      - {id: c401, direction: in, kind: energy}
       - {id: e401, direction: in, kind: energy}
-      - {id: c402, direction: in, kind: energy}
       - {id: e402, direction: in, kind: energy}
-      - {id: c403, direction: in, kind: energy}
       - {id: e403, direction: in, kind: energy}
       - {id: e501, direction: in, kind: energy}
 
@@ -121,7 +135,8 @@ blocks:
       - {id: cut, direction: out}
       - {id: bot, direction: out}
       - {id: fh, direction: in, kind: energy}
-      - {id: cw, direction: out, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: air, direction: out, kind: energy}
   - id: EXT
     title: Sulfolane extraction (extractor and stripper, raffinate wash, solvent recovery, regenerator)
     class: SeparatingByContact
@@ -156,13 +171,18 @@ blocks:
       - {id: stm1, direction: in, kind: energy}
       - {id: stm2, direction: in, kind: energy}
       - {id: stm3, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: air1, direction: out, kind: energy}
+      - {id: air2, direction: out, kind: energy}
+      - {id: air3, direction: out, kind: energy}
+      - {id: air4, direction: out, kind: energy}
+      - {id: air5, direction: out, kind: energy}
+      - {id: air6, direction: out, kind: energy}
+      - {id: air7, direction: out, kind: energy}
       - {id: cw1, direction: out, kind: energy}
       - {id: cw2, direction: out, kind: energy}
       - {id: cw3, direction: out, kind: energy}
       - {id: cw4, direction: out, kind: energy}
-      - {id: cw5, direction: out, kind: energy}
-      - {id: cw6, direction: out, kind: energy}
-      - {id: cw7, direction: out, kind: energy}
 
 steps:
   # ---------------------------------------------------------------- reformate splitter (D-005)
@@ -181,7 +201,8 @@ steps:
       - {id: top, direction: out, delegates: cut}
       - {id: bot, direction: out, delegates: bot}
       - {id: fh, direction: in, kind: energy, delegates: fh}
-      - {id: cw, direction: out, kind: energy, delegates: cw}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: air, direction: out, kind: energy, delegates: air}
   # ---------------------------------------------------------------- extraction (D-004)
   - id: M201
     block: EXT
@@ -311,7 +332,7 @@ steps:
       - {id: top, direction: out}
       - {id: bot, direction: out}
       - {id: stm, direction: in, kind: energy, delegates: stm1}
-      - {id: cw, direction: out, kind: energy, delegates: cw1}
+      - {id: air, direction: out, kind: energy, delegates: air1}
   - id: D401
     block: FRC
     title: Benzene column distillate receiver D-401 with water boot
@@ -328,13 +349,14 @@ steps:
       - {id: bz, direction: out}
   - id: E401
     block: FRC
-    title: Benzene rundown cooler E-401
+    title: Benzene rundown cooler E-401 (air cooler with a cooling-water trim)
     class: Cooling
     links: [{target: equipment, ref: E-401}]
     ports:
       - {id: in, direction: in}
       - {id: out, direction: out, delegates: bz}
-      - {id: cw, direction: out, kind: energy, delegates: cw2}
+      - {id: air, direction: out, kind: energy, delegates: air4}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
   - id: C402
     block: FRC
     title: Toluene column C-402 (toluene overhead, xylenes and heavier at the bottom)
@@ -350,16 +372,18 @@ steps:
       - {id: top, direction: out}
       - {id: bot, direction: out}
       - {id: stm, direction: in, kind: energy, delegates: stm2}
-      - {id: cw, direction: out, kind: energy, delegates: cw3}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: air, direction: out, kind: energy, delegates: air2}
   - id: E402
     block: FRC
-    title: Toluene rundown cooler E-402
+    title: Toluene rundown cooler E-402 (air cooler with a cooling-water trim)
     class: Cooling
     links: [{target: equipment, ref: E-402}]
     ports:
       - {id: in, direction: in}
       - {id: out, direction: out, delegates: tol}
-      - {id: cw, direction: out, kind: energy, delegates: cw4}
+      - {id: air, direction: out, kind: energy, delegates: air5}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
   - id: C403
     block: FRC
     title: Xylenes column C-403 under vacuum (mixed xylenes overhead, heavy aromatics at the bottom)
@@ -375,16 +399,17 @@ steps:
       - {id: top, direction: out}
       - {id: bot, direction: out}
       - {id: stm, direction: in, kind: energy, delegates: stm3}
-      - {id: cw, direction: out, kind: energy, delegates: cw5}
+      - {id: air, direction: out, kind: energy, delegates: air3}
   - id: E403
     block: FRC
-    title: Mixed xylenes rundown cooler E-403
+    title: Mixed xylenes rundown cooler E-403 (air cooler with a cooling-water trim)
     class: Cooling
     links: [{target: equipment, ref: E-403}]
     ports:
       - {id: in, direction: in}
       - {id: out, direction: out, delegates: xyl}
-      - {id: cw, direction: out, kind: energy, delegates: cw6}
+      - {id: air, direction: out, kind: energy, delegates: air6}
+      - {id: cw, direction: out, kind: energy, delegates: cw3}
   - id: M501
     block: FRC
     title: C9+ aromatics from the splitter and the xylenes column joined
@@ -395,13 +420,14 @@ steps:
       - {id: out, direction: out}
   - id: E501
     block: FRC
-    title: C9+ aromatics rundown cooler E-501
+    title: C9+ aromatics rundown cooler E-501 (air cooler with a cooling-water trim)
     class: Cooling
     links: [{target: equipment, ref: E-501}]
     ports:
       - {id: in, direction: in}
       - {id: out, direction: out, delegates: heavy}
-      - {id: cw, direction: out, kind: energy, delegates: cw7}
+      - {id: air, direction: out, kind: energy, delegates: air7}
+      - {id: cw, direction: out, kind: energy, delegates: cw4}
 
 streams:
   - id: S1
@@ -546,8 +572,8 @@ streams:
         temperature: {value: 358.15, provenance: assumed, source: "D-004: cooled by exchange with the rich solvent and the water stripper and trimmed to the extractor's temperature (inside the extraction section's duties, D-007)"}
         pressure: {value: 900, provenance: assumed, source: "D-004: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-004"}
-        flow: {value: 217801.0, provenance: calculated, source: 'cheme process propagate: recycle M205 from S14 S15 (tear, broyden)', fingerprint: d9184aa65b8bcbfb}
-        composition: {basis: mole_fraction, values: {BZ: 0.0, TOL: 0.0, XYL: 0.0, C9A: 0.0, NA: 0.0, SULF: 1.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M205 from S14 S15 (tear, broyden)', fingerprint: d9184aa65b8bcbfb}
+        flow: {value: 217801.0, provenance: calculated, source: 'cheme process propagate: recycle M205 from S14 S15 (tear, broyden)', fingerprint: fb17670e3e333522}
+        composition: {basis: mole_fraction, values: {BZ: 0.0, TOL: 0.0, XYL: 0.0, C9A: 0.0, NA: 0.0, SULF: 1.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle M205 from S14 S15 (tear, broyden)', fingerprint: fb17670e3e333522}
   - id: S13
     title: Lean solvent slipstream to the regenerator
     from: SP204.reg
@@ -631,7 +657,7 @@ streams:
         pressure: {value: 900, provenance: assumed, source: "D-004: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-004"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-004: demineralised water taken as pure"}
-        flow: {value: 14.3241, provenance: calculated, source: 'cheme process propagate: spec water (S10 H2O mass fraction 0.0003)', fingerprint: 62af958d3ea929a8}
+        flow: {value: 14.3241, provenance: calculated, source: 'cheme process propagate: spec water (S10 H2O mass fraction 0.0003)', fingerprint: 701b4c3c37a7e6cb}
   - id: S21
     title: Sulfolane make-up
     from: SLF.out
@@ -643,7 +669,7 @@ streams:
         pressure: {value: 900, provenance: assumed, source: "D-004: pumped"}
         phase: {value: liquid, provenance: assumed, source: "D-004"}
         composition: {basis: mass_fraction, values: {SULF: 1.0}, provenance: assumed, source: "D-004: commercial sulfolane taken as pure"}
-        flow: {value: 1.56818, provenance: calculated, source: 'cheme process propagate: spec solvent (S12 SULF per S2 (mass) 3)', fingerprint: 62af958d3ea929a8}
+        flow: {value: 1.56818, provenance: calculated, source: 'cheme process propagate: spec solvent (S12 SULF per S2 (mass) 3)', fingerprint: 701b4c3c37a7e6cb}
   - id: S22
     title: Benzene column distillate with water to the receiver
     from: C401.top
@@ -802,19 +828,25 @@ streams:
         composition: {basis: mole_fraction, values: {BZ: 0.0, TOL: 0.0, XYL: 0.00664639, C9A: 0.993354, NA: 0.0, SULF: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E501 from S33', fingerprint: 394a911b9f242474}
   # energy streams: every duty from scripts/balance.py (D-007)
   - {id: Q1, title: "C-101 reboiler furnace (fired heat)", kind: energy, from: FUEL.c101, to: C101.fh, state: {design: {duty: {value: 18547.7, provenance: assumed, source: "scripts/balance.py: C-101's energy balance with its condenser Q2"}}}}
-  - {id: Q2, title: "C-101 overhead condenser and heart-cut cooler", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 13939.9, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 0.78 (1.3 x the Underwood minimum, D-007), condensed and cooled to S2"}}}}
+  - {id: Q2, title: "C-101 overhead air condenser and heart-cut cooler (air, D-014)", kind: energy, from: C101.air, to: AIR.c101, state: {design: {duty: {value: 13939.9, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 0.78 (1.3 x the Underwood minimum, D-007), condensed and cooled to S2"}}}}
   - {id: Q3, title: "Extraction section heat (stripper, recovery column, water stripper, regenerator reboilers; MP steam)", kind: energy, from: MPS.c203, to: C203.stm, state: {design: {duty: {value: 16227.0, provenance: assumed, source: "scripts/balance.py: 526 Btu per lb of extract, US 5,176,821's conventional scheme (D-007)"}}}}
   - {id: Q4, title: "Extraction section heat rejected (condensers, lean solvent and raffinate trim coolers)", kind: energy, from: C203.cw, to: CW.c203, state: {design: {duty: {value: 17683.2, provenance: assumed, source: "scripts/balance.py: the extraction section's energy balance with Q3 and P1"}}}}
   - {id: Q5, title: "Clay treater feed heater E-301 (MP steam)", kind: energy, from: MPS.e301, to: E301.stm, state: {design: {duty: {value: 3035.5, provenance: assumed, source: "scripts/balance.py: S10 heated to S18"}}}}
   - {id: Q6, title: "C-401 reboiler (MP steam)", kind: energy, from: MPS.c401, to: C401.stm, state: {design: {duty: {value: 1729.1, provenance: assumed, source: "scripts/balance.py: C-401's energy balance with its condenser Q7"}}}}
-  - {id: Q7, title: "C-401 overhead condenser", kind: energy, from: C401.cw, to: CW.c401, state: {design: {duty: {value: 2797.2, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 28.3 (1.3 x the Underwood minimum, D-007)"}}}}
-  - {id: Q8, title: "Benzene rundown cooler E-401", kind: energy, from: E401.cw, to: CW.e401, state: {design: {duty: {value: 22.1, provenance: assumed, source: "scripts/balance.py: S25 cooled to S26"}}}}
+  - {id: Q7, title: "C-401 overhead condenser (air, D-014)", kind: energy, from: C401.air, to: AIR.c401, state: {design: {duty: {value: 2797.2, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 28.3 (1.3 x the Underwood minimum, D-007)"}}}}
+  - {id: Q8, title: "Benzene rundown cooler E-401, cooling-water trim", kind: energy, from: E401.cw, to: CW.e401, state: {design: {duty: {value: 6.6, provenance: assumed, source: "scripts/balance.py: S25 cooled from 328.15 K (the air cooler's outlet, D-014) to S26"}}}}
   - {id: Q9, title: "C-402 reboiler (MP steam)", kind: energy, from: MPS.c402, to: C402.stm, state: {design: {duty: {value: 7146.2, provenance: assumed, source: "scripts/balance.py: C-402's energy balance with its condenser Q10"}}}}
-  - {id: Q10, title: "C-402 overhead condenser", kind: energy, from: C402.cw, to: CW.c402, state: {design: {duty: {value: 7220.9, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 2.17 (1.3 x the Underwood minimum, D-007)"}}}}
-  - {id: Q11, title: "Toluene rundown cooler E-402", kind: energy, from: E402.cw, to: CW.e402, state: {design: {duty: {value: 922.2, provenance: assumed, source: "scripts/balance.py: S27 cooled to S29"}}}}
+  - {id: Q10, title: "C-402 overhead condenser (air, D-014)", kind: energy, from: C402.air, to: AIR.c402, state: {design: {duty: {value: 7220.9, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 2.17 (1.3 x the Underwood minimum, D-007)"}}}}
+  - {id: Q11, title: "Toluene rundown cooler E-402, cooling-water trim", kind: energy, from: E402.cw, to: CW.e402, state: {design: {duty: {value: 169.9, provenance: assumed, source: "scripts/balance.py: S27 cooled from 328.15 K (the air cooler's outlet, D-014) to S29"}}}}
   - {id: Q12, title: "C-403 reboiler (MP steam)", kind: energy, from: MPS.c403, to: C403.stm, state: {design: {duty: {value: 3961.0, provenance: assumed, source: "scripts/balance.py: C-403's energy balance with its condenser Q13"}}}}
-  - {id: Q13, title: "C-403 overhead condenser", kind: energy, from: C403.cw, to: CW.c403, state: {design: {duty: {value: 4428.3, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 0.95 (1.3 x the Underwood minimum, D-007)"}}}}
-  - {id: Q14, title: "Mixed xylenes rundown cooler E-403", kind: energy, from: E403.cw, to: CW.e403, state: {design: {duty: {value: 988.8, provenance: assumed, source: "scripts/balance.py: S30 cooled to S32"}}}}
-  - {id: Q15, title: "C9+ aromatics rundown cooler E-501", kind: energy, from: E501.cw, to: CW.e501, state: {design: {duty: {value: 2811.7, provenance: assumed, source: "scripts/balance.py: S33 cooled to S34"}}}}
+  - {id: Q13, title: "C-403 overhead condenser (air, D-014)", kind: energy, from: C403.air, to: AIR.c403, state: {design: {duty: {value: 4428.3, provenance: assumed, source: "scripts/balance.py: the distillate at reflux 0.95 (1.3 x the Underwood minimum, D-007)"}}}}
+  - {id: Q14, title: "Mixed xylenes rundown cooler E-403, cooling-water trim", kind: energy, from: E403.cw, to: CW.e403, state: {design: {duty: {value: 173.1, provenance: assumed, source: "scripts/balance.py: S30 cooled from 328.15 K (the air cooler's outlet, D-014) to S32"}}}}
+  - {id: Q15, title: "C9+ aromatics rundown cooler E-501, cooling-water trim", kind: energy, from: E501.cw, to: CW.e501, state: {design: {duty: {value: 227.5, provenance: assumed, source: "scripts/balance.py: S33 cooled from 328.15 K (the air cooler's outlet, D-014) to S34"}}}}
+  - {id: Q16, title: "Benzene rundown cooler E-401, air cooler", kind: energy, from: E401.air, to: AIR.e401, state: {design: {duty: {value: 15.4, provenance: assumed, source: "scripts/balance.py: S25 cooled from C-401's top to 328.15 K (D-014)"}}}}
+  - {id: Q17, title: "Toluene rundown cooler E-402, air cooler", kind: energy, from: E402.air, to: AIR.e402, state: {design: {duty: {value: 752.3, provenance: assumed, source: "scripts/balance.py: S27 cooled from C-402's top to 328.15 K (D-014)"}}}}
+  - {id: Q18, title: "Mixed xylenes rundown cooler E-403, air cooler", kind: energy, from: E403.air, to: AIR.e403, state: {design: {duty: {value: 815.7, provenance: assumed, source: "scripts/balance.py: S30 cooled from C-403's top to 328.15 K (D-014)"}}}}
+  - {id: Q19, title: "C9+ aromatics rundown cooler E-501, air cooler", kind: energy, from: E501.air, to: AIR.e501, state: {design: {duty: {value: 2584.3, provenance: assumed, source: "scripts/balance.py: S33 cooled to 328.15 K (D-014)"}}}}
   - {id: P1, title: "Pumps: feed, heart cut, lean solvent circulation, extract, refluxes, products", kind: energy, from: POWER.pumps, to: E201.pw, state: {design: {duty: {value: 187.9, provenance: assumed, source: "scripts/balance.py: V dP / efficiency 0.65, ASSUMED"}}}}
+  - {id: P2, title: "C-101 fans: furnace combustion-air fan and overhead air-condenser fans", kind: energy, from: POWER.c101, to: C101.pw, state: {design: {duty: {value: 161.6, provenance: assumed, source: "scripts/balance.py: the combustion air for Q1 at 2.5 kPa and the cooling air for Q2 at 20 K rise and 150 Pa, fan efficiency 0.65, ASSUMED (D-014)"}}}}
+  - {id: P3, title: "Fractionation air-cooler fans (C-401, C-402, C-403 condensers; E-401, E-402, E-403, E-501)", kind: energy, from: POWER.frc, to: C402.pw, state: {design: {duty: {value: 180.4, provenance: assumed, source: "scripts/balance.py: the cooling air for Q7, Q10, Q13 and Q16 to Q19 at 20 K rise and 150 Pa, fan efficiency 0.65, ASSUMED (D-014)"}}}}
 layout: {bfd: {}, pfd: {}}

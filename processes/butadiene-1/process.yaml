@@ -68,7 +68,10 @@ validation:
     capacities and heats of vaporization, Raoult bubble and dew points; no property package of
     core covers C4 in aqueous NMP, L-2). Preliminary gate-to-gate LCI with mass allocation among
     butadiene, raffinate-1 and three residues to the fuel system; the crude C4 linked to
-    ethylene-1's C4 cut, the steams as heat; NMP and TBC are gaps. cheme maturity reaches no level
+    the naphtha cracker ethylene-naphtha-1's C4 cut (exergy-allocated there; ethylene-1's ethane
+    cracker cut until #1905), the steams as heat; the NMP make-up links the Atlas NMP market
+    (n-methyl-2-pyrrolidone-1, an estimate chain through its GBL proxy, since 2026-12-17) and the
+    TBC make-up the shared entry of its slug. cheme maturity reaches no level
     (assumed splits); the claim `maturity: concept` is the lowest value of the schema, not an
     evidenced level. Not reviewed. Needs cheme-as-code 1.13.0.
     Hand checks and a partial DWSIM cross-check (DESIGN.md D-014, 2026-12-16): scripts/hand_checks.py
@@ -85,7 +88,7 @@ validation:
     the differences are recorded in process/design-basis.yaml (ADR 0113) and the design is unchanged.
 chemistry:
   inputs:
-    - {chemical: crude-c4, role: feedstock, inventory_key: "feed:CC4", note: "Naphtha-cracker crude C4, 39.3 wt% butadiene (US EPA 1996, Table 4-3), 2.647 kg/kg; linked to ethylene-1's C4 cut by mass (D-010)"}
+    - {chemical: crude-c4, role: feedstock, inventory_key: "feed:CC4", note: "Naphtha-cracker crude C4, 39.3 wt% butadiene (US EPA 1996, Table 4-3), 2.647 kg/kg; linked kg for kg to ethylene-naphtha-1's crude C4 cut, which that cracker allocates by exergy (D-010)"}
     - {chemical: n-methyl-2-pyrrolidone, role: feedstock, inventory_key: "feed:NMPM", note: "NMP make-up for the NMP leaving with the products, 7 g per t; the regeneration's losses are not counted (D-005)"}
     - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water to the acetylene wash, the solvent's water make-up, 1.23 g/kg"}
     - {chemical: 4-tert-butylcatechol, role: feedstock, inventory_key: "feed:TBCF", note: "TBC inhibitor, 100 mg per kg of product (D-007)"}

@@ -145,107 +145,29 @@ Assumptions: the simulated duties are an unqualified estimate (the package's met
 benchmarks DWSIM PR for N2, O2 and Ar only); energy closes within DWSIM's tolerance (the specified
 splits state -1.4 and -2.0 kW).
 
-## D-013 Check of the C-301 reflux and of a recovery cap: the reflux is short of the rigorous minimum (2026-12-16)
+## D-013 The Aspen Plus cross-check (2026-12-19)
+An Aspen Plus V14 model of the simulated part (`process/aspen/polybutadiene-1.inp`, `.bkp`, mapping `process/simulation.aspen-plus.yaml`) was drafted by `cheme process aspen-input`, built with the batch engine and compared with DWSIM's run (`process/simulation-run.aspen-plus.md`, ADR 0110, 0113). It holds what D-012 simulates and no polymer: the pumps P-101 and P-201, the overhead condenser E-201, the decanter V-202 and the sieve dryer V-302 (SEP blocks with the specified splits of the flowsheet), the preheater E-202, the shortcut column C-301 (DSTWU with the D-012 recoveries, design specs on the key fractions) and the cooler E-301; Peng-Robinson (PENG-ROB) on both sides. The overhead S13 is the boundary feed, as in DWSIM.
 
-**Decided.** Record only. No value of the flowsheet, the simulation or the equipment list is changed,
-`cheme process simulate --fill` was not run against the entry, and nothing is resized. Cause for the
-check: a library-wide screen with ideal-solution (Raoult) volatilities flagged C-301, design reflux
-5.6, as having a minimum of 24.5 (constant volatility 7.5, saturated-liquid feed). All figures below
-are ASSUMED estimates made for this record, with `thermo` 0.6.1 and `chemicals` 1.5.2 (MIT licence;
-vapour pressures, Peng-Robinson enthalpies and K-values queried at run time, no coefficient copied)
-and DWSIM 9.0.5 (the entry's own package) run on a scratch copy of the entry.
+Hand edits to the draft: aliases `C4H6-4` for butadiene (268.8 K probed at 101.3 kPa; 268.7 K measured; `C4H6-1` boils at 281 K, `-2` at 299.9 K, `-3` at 282.9 K: other isomers), `N-HEXANE` (342.0 K) and `C15H24O-D1` for BHT (538.8 K; 538 K measured; `C15H24O-D2` boils at 587 K). The polymer BR is in no databank and carries no flow in the simulated part, so it has a hand-written `PROP-DATA` of its molecular weight only (54.092, per repeat unit; core#584, as tdi-1). The feeds S1 and S2 are written as mass fractions as the case gives them (the draft converts them to mole fractions, which the cross-check rejects: core#579; both are pure, so the numbers are unchanged). The model ends with no error in the input; the run has 1 block message (C-301, below).
 
-**1. The recovery cap does not apply (a mixed-basis comparison).** The feed S20 is 43 315 kg/h at
-0.559 mol% butadiene, that is 2.817 kmol/h or 152.4 kg/h (0.352 wt%). The distillate S3 is
-172.98 kg/h at 90.0 mol% butadiene, that is 3.019 kmol/h, of which 2.717 kmol/h butadiene. The
-"0.4 %" is the distillate's mass fraction of the feed and the "0.56 %" a mole fraction. On one basis
-D/F is 0.60 mol% against z = 0.56 mol% (0.399 wt% against 0.352 wt%), so even a pure butadiene
-distillate could carry 107 % (mole) or 114 % (mass) of the butadiene fed. The entry claims 96.4 %
-(C301 recovery in process/flowsheet.yaml, from 0.02 mol% butadiene left in the bottoms); the
-bottoms carry 0.10 kmol/h. The claim is inside the cap. The recycle's mass balance is also
-insensitive to the column: the distillate S3 and the bottoms S4 both return to M101, so butadiene
-that C-301 fails to concentrate still goes back to the reactor feed. What a shortfall would defeat
-is the purpose given in D-009 (a butadiene-rich cut and a solvent loop held dry of butadiene) and
-the sizes of the column, the reboiler (1.06 MW) and the preheater E-202 (1.74 MW) that follow
-from it.
+Temperatures and pressures are authored by the case; what the check tests is the splits' energy balance, the heat duties and the column. Of 103 values compared, 5 duties are beyond the listing threshold; temperatures agree within 0.23 K, flows within 0.01 % and fractions within 3.4e-05. Listed differences (ADR 0113); none is a **convention**:
+- Q4 (E-201, S13 to S4): 6 813 against 8 051 kW (-15.4 %). **Property data**, cause not found. A hand calculation (thermo 0.6.1, Peng-Robinson without binary parameters, 348.15 K to 313.15 K, same composition and flow) gives 6 513 kW, 4.6 % below Aspen and 24 % below DWSIM, so DWSIM's value is the suspect one. Critical (E-201 is sized from it). Sizing takes DWSIM's 8.05 MW, the more demanding. Open item, issue #1959.
+- Q6 and Q7 (C-301 reboiler and condenser): 1 174 against 1 057 kW (+11.0 %) and 289 against 125 kW (+131.3 %). **Model choice**: Aspen's DSTWU gives a minimum reflux ratio of 7.40 for the D-012 recoveries (top 318.3 K, bottom 400.5 K, feed quality -0.237, i.e. a subcooled liquid) and the design reflux ratio is 5.6, below it; Aspen runs at 2 times the minimum (14.8). The extra 164 kW appears in both duties. **Critical finding**: the design reflux is below Aspen's minimum. A hand Underwood calculation (thermo 0.6.1, Peng-Robinson K-values at 350 and 370 K, q = 1.27) gives 1.8 to 3.2, below the design value, so the two minimums differ by a factor of 2 to 4; the cause is not found. Sizing takes Aspen's C-301 duties (the more demanding). Open item, issue #1958.
+- Q1 (P-101) -8.4 % (8.5 against 9.3 kW) and Q5 (P-201) -8.0 % (11.8 against 12.8 kW): **property data** (the pump work follows the liquid density of butadiene and hexane in each databank); not critical (the pumps are sized by flow and head; the power differs by 1 kW); sizing takes DWSIM's, the larger.
+- Everything else agrees: Q8 (E-301) -1.7 %, Q13 +0.1 %, the splits and the stream temperatures within 0.23 K.
 
-**2. Which package, and whether core#566 applies.** Peng-Robinson, a cubic equation of state
-(process/simulation.yaml, D-012). The silent NRTL parameter estimation of core#566 concerns
-activity-coefficient models and does not apply to this column. What I could not see is whether
-DWSIM's Peng-Robinson holds a stored interaction parameter for the pair or uses zero (the worker's
-stdout is not kept in the run record). I used zero and tested plus and minus 0.01 (below).
+Open: the C-301 reflux (#1958) and E-201's duty (#1959). The tracker is #1942.
 
-**3. The screen's 24.5 is an artefact of its feed state; the minimum is not 24.5.** The feed
-S20 is a liquid at 373.15 K, 500 kPa(a). Its bubble point at the column pressure of 450 kPa(a) is
-397.5 K (Peng-Robinson), so it is 24 K subcooled and q is about 1.225 (enthalpy basis, Peng-Robinson;
-1.276 at 500 kPa(a), the pressure of the stream as DWSIM's shortcut sees it). The feed is 170 times
-the distillate, so this heat condenses far more vapour in the column than the distillate amounts to
-and moves the pinch strongly. With the screen's ideal volatilities, my own McCabe-Thiele pinch at
-q = 1 gives 31 (volatility taken at the pinch temperature, about 6, not 7.5; the screen's 24.5 and
-a breakeven volatility of 29.2 are reproduced at 7.5), and at q = 1.225 gives 2.9, where 5.6 would be
-ample. Breakeven constant volatility for a minimum of 5.6 at q = 1.225 is 5.5. So Raoult's law with
-the true feed state does not flag the column. The sensitivity to q is steep (minimum 16 at q = 1.1,
-4.2 at q = 1.2, 1.6 at q = 1.276, Raoult), and the entry has no enthalpy basis for q.
+Update (2026-12-19, D-014): C-301 is now a rigorous column (24 stages, reflux ratio 32); the C-301 duties and the minimum-reflux question above are settled there, the DSTWU block is gone from the Aspen model, and Q6 and Q7 agree within 0.6 %.
+## D-014 C-301 as a rigorous column (2026-12-19)
 
-**4. Where DWSIM's 4.31 comes from.** It reproduces as Underwood's constant-volatility method with
-volatility 5.08 and q = 1.276 (4.28). The volatility 5.08 is what the shortcut's minimum stage
-count of 6.59 implies for the specified splits by Fenske's equation, which is Peng-Robinson near the
-feed temperature of 373 K (my Peng-Robinson value there: 5.5). The pinch is not there. At the
-column pressure the pinch lies at about 397 K and 2 mol% butadiene, where Peng-Robinson gives a
-volatility of 4.4 (against 8.8 at the top, 318 K and 90 mol% butadiene), because the butadiene is
-at 0.93 of its critical temperature at the column bottom and the mixture departs from Raoult's law
-there. A constant volatility of 5.1 describes neither end.
+ADR 0118: the design models every column stage by stage; the shortcut C-301 of D-009 and D-012 (DWSIM's Underwood minimum 4.31, design reflux 5.6 = 1.3 x; Aspen's DSTWU minimum 7.40, D-013) seeded it. `cheme process rigorous-spec` proposed 16 stages (1.1 x Gilliland's 12.86 stages, plus the condenser), the feed on stage 8 (Kirkbride, 5.9 of 15 stages above the feed), reflux ratio 5.6 and the bottoms flow 500.653 kmol/h (distillate 3.019 kmol/h). The ends are the reflux ratio and the bottoms flow of the shortcut run; the key fractions are results, checked against the flowsheet's (BD in the bottoms 0.0002, HEX in the distillate 0.10, D-009).
 
-**5. Peng-Robinson pinch and DWSIM's own rigorous column.** My pinch with Peng-Robinson K-values
-at 450 kPa(a), q = 1.225: minimum reflux 13.3 (10.6 and 16.4 for interaction parameters of +0.01
-and -0.01). Then the entry's own package, rigorous: a scratch copy of process/simulation.yaml with
-C-301 as a stage-by-stage `distillation_column` (condenser 450, reboiler 470 kPa(a), same feed,
-distillate fixed at 172.98 kg/h, bottoms 43 142.1 kg/h), stages and feed stage ASSUMED, run with
-`--fill` in the scratch copy only. Specification: 90 mol% butadiene in the distillate, 0.02 mol%
-in the bottoms.
+The seed misses the purities by a wide margin: at 16 stages and R = 5.6 the distillate holds 0.38 butadiene (flowsheet 0.90) and the bottoms 0.0033 (0.0002). More stages do not help at the shortcut's reflux (24 stages: 0.41; 40 stages at R = 8: 0.56), the reflux does: with 24 stages and the feed on stage 12, R = 15 gives 0.75, R = 25 0.87, R = 30 0.895, R = 31 0.898 and **R = 32 meets both**. Final: **24 stages (1.5 x the seed; condenser and reboiler included), feed stage 12, reflux ratio 32, bottoms 500.653 kmol/h**. The purities reached: distillate x(BD) 0.9012, x(HEX) 0.0988 (limit 0.10), bottoms x(BD) 1.6e-04 (limit 2e-04). The bottoms flow fixes the distillate at 3.019 kmol/h, so the butadiene recovery must be about complete and the purity exact; that is why the reflux has to be high. More stages with a lower reflux were tried (16 stages need R = 45 for the same result); stages are cheaper than reflux, so 24 stages at R = 32 is kept. Pressures 450/470 kPa(a) and the feed (S20, 373.15 K, subcooled) are unchanged.
 
-| stages | feed stage | reflux | butadiene in distillate (mol%) | in bottoms (mol%) |
-|---|---|---|---|---|
-| 13 | 7 | 5.6 (design) | 36.7 | 0.39 |
-| 30 | 25 | 5.6 | 35.3 | 0.40 |
-| 40 | 10 | 5.6 | 42.2 | 0.36 |
-| 60 | 50 | 5.6 | 41.7 | 0.36 |
-| 40 | 4 | 12 | 55.3 | 0.28 |
-| 40 | 10 | 14 | 80.7 | 0.10 |
-| 80 | 20 | 14 | 81.4 | 0.094 |
-| 80 | 20 | 16 | 87.9 | 0.039 |
-| 40 | 10 | 18 | 89.3 | 0.027 |
-| 80 | 20 | 18 | 91.8 | 0.0035 |
-| 40 | 10 | 20 | 90.9 | 0.012 |
-| 40 | 10 | 25 | 91.9 | 0.0019 |
+Duties, rigorous against the shortcut run (D-012): condenser (Q7) 626 against 125 kW (+402 %), reboiler (Q6) 1 500 against 1 057 kW (+42 %). Neither minimum is confirmed as the design driver: the stage-by-stage column needs R = 32, four times Aspen's minimum 7.40 and seven times DWSIM's 4.31, for the specified purities with the product flow fixed (the two shortcut minimums and the hand Underwood of D-013 are all far below it, so they cannot settle the reflux; the rigorous column does). The design reflux is above both minimums. The sizing values of D-013 (Aspen's DSTWU duties, 1 174 and 289 kW) are replaced by the rigorous duties above.
 
-At the design reflux of 5.6 the column delivers a bottoms about 18 to 20 times over its
-specification and a distillate of about 35 to 42 mol% butadiene, and more stages (up to 60) do not
-help. The specification is met at a reflux of about 17 (80 stages) to 19 (40 stages), 3.0 to 3.4
-times the design reflux; the minimum is between 12 and 14, which agrees with the pinch of step 5.
-Duties at those refluxes: condenser about 0.35 to 0.4 MW (design 0.12), reboiler about 1.2 to 1.3
-MW (design 1.06). Reflux 25 in a 40-stage column with the feed on stage 4 failed with "PR EOS:
-Unable to calculate compressility factor at given conditions."; feed stage 10 solved.
-
-**Verdict for C-301 (butadiene over hexane): infeasible as specified under the entry's own
-package, though not for the reason the screen gives.** Of the three explanations: not a flaw of
-the ideal-solution assumption alone (the Raoult minimum with the real feed state is 2.9, which would
-pass); not a silently estimated interaction parameter (none is estimated for a cubic equation of
-state; zero is assumed); the design reflux was set at 1.3 times a shortcut minimum that carries a
-constant volatility from the feed temperature and is unflagged in the output of `cheme process
-simulate`, which is the same family of risk as core#566 but a different mechanism. The column's
-real minimum depends on one open input: whether the butadiene volatility in hexane at about
-397 K and 450 kPa(a) is the Peng-Robinson 4.4 or the Raoult 6. Judgement, not data: Raoult's law
-ignores that butadiene is near its critical point at that temperature, so I expect the value to
-lie nearer Peng-Robinson. What would settle it is a measured isothermal vapour-liquid equilibrium of
-butadiene with n-hexane at 370 to 400 K (or the infinite-dilution K of butadiene in hexane at
-about 400 K), or a cheaper run: the same rigorous column with a second package whose butadiene-hexane
-parameters are fitted. Not done here. Consequences if confirmed, not applied: reflux, stage count
-and the duties of C-301 (equipment-list note, D-009 and D-010 figures) would change; the butadiene
-recycle would still close (step 1).
-Assumptions: all estimates ASSUMED; the McCabe-Thiele pinch assumes constant molar overflow (the
-heats of vaporisation differ by a fifth between the components), so the rigorous run is the figure
-to rely on; the stage and feed-stage choices of the scratch runs are mine.
+The Aspen Plus RADFRAC with the same stages, feed stage, reflux ratio and bottoms flow (`process/aspen/polybutadiene-1.inp`: the DSTWU block and its two design specifications of D-013 replaced by a RADFRAC block as drafted by `cheme process aspen-input`; `.bkp` rebuilt; the mapping `process/simulation.aspen-plus.yaml` unchanged, the column's duty paths are the same) runs without a message and agrees with DWSIM: reboiler (Q6) 1 509 against 1 500 kW (+0.6 %), condenser (Q7) 623 against 626 kW (-0.6 %), top 318.06 against 318.16 K, bottom 400.53 against 400.30 K, distillate x(HEX) 0.0950 against 0.0988 and x(BD) 0.9049 against 0.9012, bottoms x(BD) 1.58e-04 against 1.63e-04 (both inside the flowsheet's limits of 0.10 and 2e-04). Both simulators meet the purities with R = 32, so the open question of #1958 (which minimum reflux, DWSIM's 4.31 or Aspen's 7.40, holds) is settled the way ADR 0118 intends: neither limits the design, the rigorous column needs 32. Aspen's shortcut was Aspen's model choice (DSTWU takes 2 x its minimum for the stage count); D-013's C-301 differences (Q6 +11 %, Q7 +131 %) no longer exist. What remains of the cross-check, unchanged from D-013: Q4 (E-201) -15.4 %, property data, open item #1959, and the two pumps (Q1 -8.4 %, Q5 -8.0 %, property data, not critical).
 
 ## Limitations
 

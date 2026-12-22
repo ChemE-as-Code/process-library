@@ -52,6 +52,13 @@
 # stoichiometric floors are 0.630 kg NH3 and 0.594 kg CH4 per kg HCN (CH4 + NH3 + 1.5 O2 -> HCN +
 # 3 H2O); they are limits, not ranges of real plants, so they are not recorded as ranges
 # (docs/benchmarks.md: never invent a range).
+# Carbon black (carbon-black-1, #1111): the BREF LVIC-S 2007, chapter 4, gives the specific oil,
+# the emissions with all tail gas burnt, the BAT level for SO2 and the heat recoverable from the
+# tail gas. The dataset's oil per t follows from the Rotterdam node's yield (not from the BREF);
+# its CO from the BREF's destruction efficiency of tail-gas combustors applied to the modelled tail
+# gas (not from Table 4.9); its steam from its own boiler balance. Its NOx (10.5 kg/t) and dust
+# (0.3 kg/t) are Table 4.9 midpoints and its electricity (430 kWh/t) is Table 4.10's value, so
+# they are not bound: the check would only repeat the transcription.
 schema: cheme-as-code/benchmarks/v1
 family: inorganic-chemicals
 
@@ -454,6 +461,82 @@ kpis:
         source:
           <<: *unido-1991-alum
           locator: Table 4.1-4 Specific consumptions, ATH column (printed p. 305)
+  cb-specific-oil:
+    title: Primary feedstock (aromatic oil) per kg of furnace carbon black
+    unit: kg/kg
+    references:
+      - id: bref-lvics-2007-cb-oil
+        range: [1.55, 1.80]
+        basis: unallocated
+        note: "1.55-1.80 t of primary feedstock per t of rubber black, the basis of the rough energy balance of a rubber black furnace plant (at 37 MJ/kg)."
+        conditions: {technology: "oil-furnace process, rubber grades", region: EU, year: 2002}
+        source:
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+          locator: "Section 4.3.5, Table 4.11, note (*) (p. 223)"
+          kind: government
+          accessed: "2026-12-17"
+  cb-so2:
+    title: SOx (as SO2) emitted per t of rubber-grade carbon black
+    unit: kg/t
+    references:
+      - id: bref-lvics-2007-cb-so2-bat
+        range: [10, 50]
+        basis: unallocated
+        note: "The BAT-associated level, a yearly average, for a primary feedstock of 0.5-1.5 % sulfur with natural gas as secondary feedstock (BAT 1). Table 4.9 gives 6.5-22 kg/t for 0.3-1.0 wt% S."
+        conditions: {technology: "oil-furnace process, rubber grades, low-sulfur feedstock, natural gas secondary feedstock", region: EU, year: 2007}
+        source:
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+          locator: "Section 4.5, BAT 1 (p. 251)"
+          kind: government
+          accessed: "2026-12-17"
+  cb-co:
+    title: Carbon monoxide emitted per t of furnace carbon black, all tail gas burnt
+    unit: kg/t
+    references:
+      - id: bref-lvics-2007-cb-co
+        range: [2.0, 3.0]
+        basis: unallocated
+        note: "Indicative specific emission of furnace black plants from VDI 2580 (1992), assuming all tail gas is combusted."
+        conditions: {technology: "oil-furnace process, all tail gas combusted", region: EU, year: 1992}
+        source:
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+          locator: "Section 4.3.2, Table 4.9 (p. 221)"
+          kind: government
+          accessed: "2026-12-17"
+  cb-tail-gas-heat-recovery:
+    title: Energy recovered from the tail gas not used in the dryers, per t of carbon black
+    unit: GJ/t
+    references:
+      - id: bref-lvics-2007-cb-tail-gas-recovery
+        range: [9, 26]
+        basis: unallocated
+        note: "The potential recovery from the remaining tail gas in a combined heat and power plant at 80 % overall efficiency (heat and power together)."
+        conditions: {technology: "oil-furnace process, 15-35 % of the tail gas to the dryers, the rest to a CHP plant", region: EU, year: 2002}
+        source:
+          citation: "European Commission JRC (2007) Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals - Solids and Others industry"
+          url: https://eippcb.jrc.ec.europa.eu/sites/default/files/2019-11/lvic-s_bref_0907.pdf
+          locator: "Section 4.3.5 (p. 224)"
+          kind: government
+          accessed: "2026-12-17"
+
+  # Iron(III) chloride (ferric-chloride-1, #1762): no open source gives a plant's specific
+  # consumptions of the scrap route. The chlorine and acid of US 5,547,637 A Example 1 are the
+  # dataset's own basis (DESIGN.md D-005, D-006), so binding them would only check the
+  # transcription. A used-plant listing found (a 40 kt/a batch plant on red iron oxide, a little
+  # iron and chlorine) is a different route and a vendor page, so it is not recorded. The
+  # stoichiometric floors are 0.0874 kg Cl2 and 0.180 kg HCl per kg of 40 wt% product (2 HCl and
+  # 1/2 Cl2 per FeCl3); they are limits, not ranges of real plants.
+  fecl3-specific-chlorine:
+    title: Chlorine gas per kg of iron(III) chloride solution, 40 wt% FeCl3
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's chlorine use per t of 40 % FeCl3 by the scrap/HCl route found independent of the dataset (searched 2026-12-17: web searches for ferric chloride chlorine and hydrochloric acid consumption per tonne, environmental clearance and feasibility reports, and the patents US 5,547,637 A, US 5,422,091 A and US 4,066,748 A; the patents' examples are the dataset's own basis or a different route, the commercial project reports are paywalled). Only the stoichiometric floor, 0.0874 kg Cl2/kg of 40 % solution, is known."
+  fecl3-specific-hydrochloric-acid:
+    title: Hydrochloric acid (as HCl) per kg of iron(III) chloride solution, 40 wt% FeCl3
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's acid use per t of 40 % FeCl3 by the scrap/HCl route found independent of the dataset (searched 2026-12-17 as for fecl3-specific-chlorine; the US EPA's 2022 supply-chain profile gives no consumption). Only the stoichiometric floor, 0.180 kg HCl/kg of 40 % solution, is known."
 
 datasets:
   - process: phosphorus-tribromide-1
@@ -566,3 +649,24 @@ datasets:
         expression: feed:POWER / (product:PROD + product:LIQ * const:liquid-alum-equivalent)
         reference: unido-1991-alum-electricity
         out_of_range_reason: "7.57 kWh per t of 17.5 % equivalent: the solid takes UNIDO's 10 kWh/t, but the liquid alum's share of the melt takes only the digestion's half (5 kWh/t), as it is not solidified or crushed; the split is ASSUMED (aluminium-sulfate-1 DESIGN.md D-007)"
+  - process: ferric-chloride-1
+    dataset: iron-iii-chloride-40-wt-solution-from-steel-scrap-hydrochloric-acid-and-chlorine-50-kt-a-of-solution
+    conditions: {technology: "steel scrap digested in about 20 wt% HCl, FeCl2 liquor chlorinated in an adiabatic packed column with product recycle and a 20 kPa(a) flash", basis: "concept balance by core with US 5,547,637 A Example 1's conditions (ferric-chloride-1 DESIGN.md D-004 to D-006)"}
+    kpis:
+      fecl3-specific-chlorine: {expression: feed:CL2 / product:FECL3, per: product:FECL3}
+      fecl3-specific-hydrochloric-acid: {expression: feed:HCLA * 0.33 / product:FECL3, per: product:FECL3}
+  - process: carbon-black-1
+    dataset: carbon-black-by-the-oil-furnace-process-with-tail-gas-boiler-83.8-kt-a-rotterdam-node-cb1-basis
+    conditions: {technology: "oil furnace on a 2.29 wt% S aromatic oil (fcc-1 bottoms type) and natural gas, air preheated to 650 C, water quench, bag filter, wet pelletising, tail-gas fired dryer, the rest of the tail gas to an MP steam boiler", basis: "concept balance: yield and feeds of Rotterdam node CB1 (Tan et al. 2024), tail-gas ratios from BREF Table 4.8, element balances and energy by scripts/balance.py (carbon-black-1 DESIGN.md D-002 to D-011)"}
+    kpis:
+      cb-specific-oil: {expression: feed:OIL / product:CB, per: product:CB, reference: bref-lvics-2007-cb-oil}
+      cb-so2:
+        expression: emission:SO2 / product:CB
+        per: product:CB
+        reference: bref-lvics-2007-cb-so2-bat
+        out_of_range_reason: "51.7 kg/t, just above the BAT level of 10-50 kg/t, which is tied to an oil of 0.5-1.5 % S: the dataset's oil has 2.29 wt% S, like the fcc-1 bottoms it is linked to, 35 % of which is ASSUMED to stay in the black, and there is no flue-gas desulfurisation (carbon-black-1 DESIGN.md D-004, D-006, open item O-3)."
+      cb-co: {expression: emission:CO / product:CB, per: product:CB, reference: bref-lvics-2007-cb-co}
+      cb-tail-gas-heat-recovery:
+        expression: product:MPS / product:CB
+        per: product:CB
+        reference: bref-lvics-2007-cb-tail-gas-recovery

@@ -1,3 +1,4 @@
+# check-script: DESIGN.md D-006 (kLa of R201)
 """kLa and uptake check of the hydrogenation R201 (DESIGN.md D-006): how low may kLa fall before the gas-liquid
 transfer, not the catalyst's kinetics, limits the uptake?
 

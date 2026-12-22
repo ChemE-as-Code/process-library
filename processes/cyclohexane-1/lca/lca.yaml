@@ -1,0 +1,122 @@
+# Goal and scope of the cyclohexane-1 LCA. Schema: `cheme schema lca`.
+# Outputs: `cheme assess lca --write` (lca/inventory.csv, results.csv, results.md, gaps.csv,
+# dataset.yaml, manifest.json); never edit those by hand.
+#
+# A gate-to-gate foreground inventory (DESIGN.md D-013): every exchange comes from the solved
+# flowsheet (process/flowsheet.yaml, design case, DWSIM run of process/simulation-run.json).
+# Core's own study links no background: every feed, utility and treatment is `missing:` with the
+# activity it should connect to. The Atlas build links what the library holds through
+# lca/mappings.yaml and the shared lci/mappings.yaml (the benzene of hda-1, the hydrogen of
+# hydrogen-1, the site utilities); the rest stay gaps (never 0). No values from licensed
+# databases are used.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of cyclohexane by gas-phase hydrogenation of
+  benzene over supported nickel at the concept stage: the foreground exchanges per kg of
+  cyclohexane at the plant gate with their provenance, ready to be linked to the library's
+  benzene (hda-1) and hydrogen (hydrogen-1) datasets and the site utilities. The exported steam
+  is a co-product, allocated by exergy (docs/system-model.md section 2). Flows are concept
+  estimates on an assumed per-pass conversion, hydrogen ratio, purge and catalyst use
+  (D-004 to D-012). It is the library's own producer of cyclohexane, which isopropanol-1 takes as
+  its entrainer make-up (D-014).
+functional_unit: {product: CYHP, amount: 1, unit: kg, source: "1 kg of liquid cyclohexane (99.86 wt%) at the plant gate, stream S17 (D-002)"}
+boundary: gate-to-gate   # the foreground only; the Atlas build links the backgrounds it can (D-013)
+case: design
+location: GLO   # generic site, country not chosen
+year: 2026
+technology: "Gas-phase hydrogenation of benzene over supported nickel in a multitubular reactor cooled by boiling water (443-503 K, 2800 kPa(a), hydrogen about 1.75 times stoichiometric), feed/effluent exchange, hydrogen recycle with a 4 % purge, flash stabilisation, 600 kPa(a) steam export; 100 kt/a, concept design"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+# system_model unset (cut-off, the Atlas default): the exported dataset is allocated by exergy
+# between cyclohexane and the exported steam; no credit for the steam (docs/system-model.md
+# section 2, ADR 0056).
+allocation:
+  method: exergy
+  coproducts: [CYHP, STX]
+  properties:
+    CYHP:
+      exergy: 46413
+      source: >-
+        scripts/hand_balance.py: standard chemical exergy of liquid cyclohexane from the
+        ideal-gas formation data of process/materials.yaml and Szargut's standard element
+        exergies (Szargut, Morris and Steward 1988), less the Gibbs energy of condensation at
+        298.15 K; the 0.14 wt% impurities counted as cyclohexane, physical exergy neglected
+    STX:
+      exergy: 1098.1
+      source: >-
+        scripts/hand_balance.py: exergy added per kWh of heat raised on the R-101 shell,
+        saturated steam at 600 kPa(a) from boiler feed water at 378.15 K (ASSUMED), dead state
+        298.15 K, 101.325 kPa, IAPWS-95 (thermo)
+  compare: [none]
+  source: >-
+    D-013: the steam raised from the reaction heat and exported to the site is a co-product of
+    cyclohexane. The library allocates exported steam by energy or exergy, never by credit
+    (docs/system-model.md section 2); exergy weighs the steam by its work potential and the
+    cyclohexane by its chemical exergy on one basis (aniline-1 and cumene-1 are the precedents).
+    Cyclohexane carries 98.5 %, the steam 1.5 %. The unallocated result is kept in the
+    comparison; mass allocation does not apply (the steam is counted in kWh).
+  deviation: >-
+    The two products do not come from one separation of a joint product (the steam is raised by
+    the reactor's heat), and the WBCSD price ratio does not apply: no sourced prices at the
+    concept stage and the steam counted in kWh. Exergy is the library's rule for exported steam
+    (D-013).
+flows:
+  # ---- raw materials
+  - {key: feed:BZF, missing: "no background in core's study; the Atlas build links benzene to hda-1's product:BENZENE (lca/mappings.yaml); connect to: benzene, liquid, per kg", source: "stream S1, benzene 99.9 mol% (D-003)"}
+  - {key: feed:H2F, missing: "no background in core's study; the Atlas build links hydrogen to hydrogen-1's product:H2 (lca/mappings.yaml); connect to: hydrogen, 99.9 mol%, gaseous, per kg", source: "stream S3, make-up hydrogen (D-003)"}
+  # ---- utilities
+  - {key: feed:POWER, missing: "no background in core's study; the Atlas build links it as medium-voltage electricity through the shared lci/mappings.yaml; connect to: electricity, medium voltage, grid mix of the (undecided) site country, per kWh", source: "energy streams P1 (P-101) and P2 (K-101), D-010"}
+  - {key: feed:LPS, missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, LP 450 kPa(a), natural-gas-fired site boiler, per kWh of condensing heat", source: "energy stream Q3, the stabiliser heater E-202 (D-009)"}
+  - {key: product:CW, missing: "no background in core's study; the Atlas build links it to the cooling-water utility per kWh removed through the shared lci/mappings.yaml; connect to: heat rejected to a recirculating cooling-water system (processes/utility-cooling-tower), per kWh", source: "energy streams Q2 (E-102), Q4 (E-203) and Q5 (E-201), D-009"}
+  # ---- off-gases
+  - key: product:PURGE
+    treatment: {kind: waste, route: "loop purge (96 mol% hydrogen, 2.5 mol% nitrogen, 1.2 mol% cyclohexane) to the site fuel gas, burnt with heat recovery", hazardous: false}
+    missing: "no background in core's study; the Atlas build maps it to the cut-off exclusion energy-recovery (burden-free under cut-off, the user of the heat carries the combustion); connect to: a hydrogen recovery (PSA or membrane) if the purge is returned instead"
+    source: "stream S12 (D-006)"
+  - key: product:OFFGAS
+    treatment: {kind: waste, route: "stabiliser off-gas (87 mol% hydrogen, 9 mol% cyclohexane, 4 mol% nitrogen) to the site fuel gas, burnt with heat recovery", hazardous: false}
+    missing: "no background in core's study; the Atlas build maps it to the cut-off exclusion energy-recovery; connect to: a fuel gas route if a recovery burden is to be carried"
+    source: "stream S15 (D-007)"
+
+emission_exclusions:
+  - id: fugitive-leaks
+    method: equipment-leaks
+    reason: "fugitive benzene, cyclohexane and hydrogen from flanges, seals and valves are not estimated, not claimed negligible: an equipment-leak estimate needs P&ID component counts, which do not exist at the concept stage (DESIGN.md I-05)"
+    source: "DESIGN.md I-05"
+  - id: storage-tanks
+    method: storage-tank
+    reason: "the benzene and cyclohexane storages are outside the battery limit (design basis): their breathing losses belong to the storage, not to this boundary"
+    source: "design basis"
+  - id: non-routine-releases
+    method: non-routine
+    reason: "start-up, shutdown, catalyst reduction and change-out and relief releases of hydrogen and hydrocarbons to the flare are not estimated at the concept stage (no relief or flare study)"
+    source: "DESIGN.md I-05"
+
+consumables:
+  - id: hydrogenation-catalyst
+    title: Supported nickel hydrogenation catalyst in the R-101 tubes, replaced at the end of its life
+    unit: kg
+    per_year: 1000
+    catalyst: true
+    source: "ASSUMED (D-012): a charge of about 6 t (about 6.7 m3 at a liquid hourly space velocity of 2 on the benzene, bulk density about 0.9 t/m3) replaced every 6 years (LVOC BREF: 6 to 12 years); counted as nickel metal, an upper bound of its nickel content"
+    missing: "linked to the shared nickel entry of lci/mappings.yaml (global production-mix of nickel), per kg; the support (kieselguhr or alumina) and the catalyst manufacture are not counted (D-012)"
+    disposal:
+      kind: waste
+      route: "spent catalyst to a metals reclaimer (LVOC BREF)"
+      source: "as charged: the spent catalyst leaves with the mass of the charge"
+      missing: "linked in lca/mappings.yaml to material-recovery (cut-off at the point of recycling, no credit)"
+
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 25 a service life ASSUMED; no construction inventory at this stage"
+
+dataset:
+  version: 0.1.0
+  geography: {description: "One concept design for a generic, not chosen site; no regional background"}
+  system_model: cutoff
+  technology_level: current
+  classification: {isic: "2011", cpc: "34110"}   # ISIC Rev.4 2011 Manufacture of basic chemicals; CPC 2.1 34110 hydrocarbons and their derivatives (cumene-1 likewise)
+  modelling: {principle: attributional}
+  review: unreviewed
+  data_generator: "ChemE-as-Code process library, cyclohexane-1 concept run (agent-generated from open sources, unreviewed)"

@@ -1,0 +1,38 @@
+# Markets of N-methyl-2-pyrrolidone (NMP). Schema: schemas/markets.schema.json; rules: docs/markets.md.
+#
+# STATE: the GLO market is exported. The Atlas producer is n-methyl-2-pyrrolidone-1 (GBL and
+# monomethylamine), added in the same change as this file - a market naming a producer must land
+# with that producer, because a `process:` that does not resolve is a build error.
+#
+# The single supplier at a share of 1.0 is an ASSUMPTION, not a statistic: no open source read
+# gives the production split of NMP by route or region. Both open patents read for the library's
+# process (US 6,248,902 B1, US 7,227,029 B2) make NMP from gamma-butyrolactone and
+# monomethylamine; other routes (for example from maleic or succinic derivatives with
+# methylamine and hydrogen) were not read and have no Atlas process. Replace the share by a
+# sourced one as soon as such a source is read.
+schema: cheme-as-code/markets/v1
+
+markets:
+  - product: n-methyl-2-pyrrolidone
+    region: GLO
+    layer: production-mix
+    title: N-Methyl-2-pyrrolidone, production mix (world)
+    consumption:
+      equals_production: true
+      reason: >-
+        No trade data is packaged (the terms of UN Comtrade and CEPII BACI are not yet checked for
+        redistribution under CC BY 4.0), so consumption is taken equal to production.
+    suppliers:
+      - process: n-methyl-2-pyrrolidone-1
+        technology: gbl-methylamine-amination
+        share:
+          value: 1.0
+          status: assumed
+          source: >-
+            ASSUMED: the market stands for the single route the library models, gamma-butyrolactone
+            with monomethylamine in three adiabatic stages without catalyst (US 6,248,902 B1). No
+            open source read gives the share of this route or of the single-reactor variant
+            (US 7,227,029 B2, the same chemistry) in world production, nor of any other route; so a
+            share of 1.0 overstates this route by however much others contribute.
+    excluded:
+      - "Transport from the producer to the consumer: not counted, as no open source with a delivery distance was read."

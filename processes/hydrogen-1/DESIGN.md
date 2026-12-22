@@ -484,3 +484,24 @@ Decision: the design case is solved a second time in Aspen Plus V14 as a cross-c
 Decision: the cross-check (D-017) listed nothing at its first thresholds. Core's cross-check now also lists a fraction of at least 0.001 that differs by more than 25 % of the plant's value (ADR 0113), which lists one value here. It is settled by data in DWSIM's favour.
 - Primary simulator: DWSIM 9.0.5 fills the plant's values. It reruns without a licence, in CI and for any reader, and the plant's specs and decisions were written for it. This is a choice of reproducibility, not a claim that DWSIM is the more accurate of the two (ADR 0113).
 - CO2 in the process condensate S15 (V-201 at 313.15 K, 2950 kPa(a), 0.164 CO2 in the gas): 0.00212 in DWSIM, 0.00007 in Aspen. **Property data**, settled: the Henry's-law constant of CO2 in water as commonly cited (Sander 2015, Atmos. Chem. Phys. 15, 4399: 3.3e-4 mol m-3 Pa-1 at 298.15 K, temperature coefficient 2400 K; recalled, not read in this run) gives 0.0020, 7 % below DWSIM and about 29 times Aspen's. Aspen's EOS-LIT set evidently holds no usable CO2-water parameter. DWSIM's value stands; not critical (the condensate goes to M-401).
+
+## D-019 Product flow of the simulated basis in the design basis and the LCA README (2026-12-17)
+Context: issue #1902 (Port of Rotterdam comparison, tracker #1887). `process/design-basis.yaml`
+still gave `product_kg_per_h: 9109.9` "from stream S17", and the inventory table, the CO2 split
+and the balance check of `lca/README.md` still used that product flow of the concept balance,
+although S17 has been 9077.69 kg/h since the DWSIM run (D-016, 0.35 % below the 100 000 Nm3/h of
+D-002, the feed not rescaled). The generated `lca/` files were already on the simulated basis.
+Decision: `product_kg_per_h` is 9077.69, with a comment naming S17, D-016 and the old value; the
+100 000 Nm3/h design capacity (D-002) and `product_kmol_per_h` (its ideal-gas conversion) stay
+as the requirement. `lca/README.md` takes its per-kg figures from the `plant` column of
+`inventory.csv` divided by 9077.69 kg/h (unallocated; the `quantity` column carries hydrogen's
+exergy share of 90.1 %). Per kg H2, before -> after: natural gas feedstock 3.217 -> 3.228 kg,
+trim fuel 0.617 -> 0.619 kg, demineralised water 15.66 -> 15.71 kg, air 30.89 -> 31.00 kg,
+export steam 10.55 -> 10.585 kg, blowdown 0.210 -> 0.211 kg, heat to cooling water 3.30 -> 3.42
+kWh, fossil CO2 10.10 (stack) -> 10.135 (stack 10.107 + deaerator vent 0.028), of which
+feedstock carbon 8.47 -> 8.51 and trim-fuel carbon 1.63 -> 1.63; mass balance 50.383 -> 50.551
+kg in and out. Text only: no stream, inventory or result changes (9.13771 kg CO2-eq per kg H2,
+exergy-allocated). The D-013 result paragraph keeps its 2026-10-27 numbers as the record of
+that date.
+Rejected: rescaling the natural gas feed to restore 100 000 Nm3/h exactly (a new simulation for a
+0.35 % difference, not asked by the issue).

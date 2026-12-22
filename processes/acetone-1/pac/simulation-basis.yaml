@@ -1,8 +1,8 @@
 # Simulation basis, in pac/simulation-basis/0.2: derived by `cheme migrate --to plant-formats` from the
 # cheme-as-code file(s) below. Edit those, not this file, and run the migration again;
 # `cheme validate` reports this file once they change (cheme.pac-derived-outdated).
-# cheme-derived-from: process/simulation.yaml sha256:2b13e44082ce123a393351808df8d923e4d11ad1a1e9984a6dd6fc616689e938
-# cheme-derived-from: process/flowsheet.yaml sha256:ac729be0412817dde95dfec3543fcd450e66e7b0bfa8ae640307dcb18a13ce4f
+# cheme-derived-from: process/simulation.yaml sha256:e1c0c5ee9402548ae50824a1c88b9675f511013d9b30ec50dbbe48b6bc402a0a
+# cheme-derived-from: process/flowsheet.yaml sha256:8f8b723a22ac082711a56f26d4ee596de3cf1b79ef27318e773e7c8fab92bd37
 # cheme-derived-from: process/materials.yaml sha256:457013ba09c06fe3675295babed0abc88eb4207be622b639c0206ec8f7cc1741
 #
 # The header of process/simulation.yaml:
@@ -41,12 +41,13 @@ specs:
   # ---- FRAC (D-009, D-017). Keys and end specs restate the specified splits of
   # scripts/balance.py as mole fractions; pressures and the reflux ratios are ASSUMED (D-017).
   C401:
-    unit: shortcut_column
-    # light_key (not carried): acetone and methanol (lighter) go over with the water, as in the balance (S18); cumene is the heavy key, AMS, phenol, acetophenone and cumylphenol (heavier) go to the bottoms
-    # light_key_in_bottoms (not carried): D-009: no water in the bottoms of the balance (ASSUMED trace, 100 ppm mole)
-    # heavy_key_in_distillate (not carried): D-009: no cumene in the crude acetone of the balance (ASSUMED trace, 100 ppm mole)
-    reflux_ratio: {value: 0.5, unit: "1"}  # ASSUMED: practical floor, the Underwood minimum is about 0.05 (run of D-017)
+    unit: distillation_column  # D-020: rigorous (ADR 0118); the shortcut run seeded it
+    stages: 30  # D-020: ASSUMED; the seed was 18 (1.1 x Gilliland + condenser), raised until the column converged
+    feed_stage: 19  # D-020: ASSUMED; Kirkbride's seed 12, scaled with the stages
     condenser: total
+    reflux_ratio: {value: 2, unit: "1"}  # D-020: ASSUMED; the shortcut's 0.5 does not converge, 2 meets the key fractions (minimum 0.06 DWSIM, 0.12 Aspen)
+    reboiler_spec:
+      flow: {value: 349.077, unit: kmol/h, source: 'D-020: the bottoms of the shortcut run (cheme process rigorous-spec)'}
     condenser_pressure: {value: 150, unit: "kPa{a}", source: 'D-017: acetone condenses on cooling water (about 340 K at 150 kPa(a))'}
     reboiler_pressure: {value: 180, unit: "kPa{a}", source: 'D-017: 30 kPa across the column'}
   C402:

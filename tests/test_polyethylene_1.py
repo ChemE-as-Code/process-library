@@ -126,12 +126,14 @@ def test_every_carbon_is_placed(streams, comps):
 
 def test_lci_links_and_tier1_dataset_removed():
     """D-010: ethylene from ethylene-1, nitrogen from asu-1, the pellet water from
-    demineralised-water-1; 1-butene and isobutane stay gaps; the Tier 1 dataset is gone."""
+    demineralised-water-1, isobutane from butane-isomerisation-1; 1-butene stays a gap; the Tier 1
+    dataset is gone."""
     mappings = _load("lca/mappings.yaml")["exchanges"]
     assert mappings["feed:ETH"]["dataset"] == {"path": "processes/ethylene-1/lca/dataset.yaml", "product": "product:ETHYLENE"}
     assert mappings["feed:N2"]["dataset"]["path"] == "processes/asu-1/lca/dataset.yaml"
     assert mappings["feed:DMW"]["dataset"]["path"] == "processes/demineralised-water-1/lca/dataset.yaml"
-    assert mappings["feed:C4E"]["atlas"] is False and mappings["feed:IC4"]["atlas"] is False
+    assert mappings["feed:C4E"]["atlas"] is False
+    assert mappings["feed:IC4"]["dataset"] == {"path": "processes/butane-isomerisation-1/lca/dataset.yaml", "product": "product:IC4P"}
     assert not (PROCESS / "lca" / "datasets").exists()
     for rel in mappings.values():
         if "dataset" in rel:

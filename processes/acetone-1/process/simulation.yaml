@@ -41,13 +41,12 @@ specs:
   # ---- FRAC (D-009, D-017). Keys and end specs restate the specified splits of
   # scripts/balance.py as mole fractions; pressures and the reflux ratios are ASSUMED (D-017).
   C401:
-    unit: shortcut_column
-    light_key: H2O                    # acetone and methanol (lighter) go over with the water, as in the balance (S18); cumene is the heavy key, AMS, phenol, acetophenone and cumylphenol (heavier) go to the bottoms
-    heavy_key: CUM
-    light_key_in_bottoms: 0.0001      # D-009: no water in the bottoms of the balance (ASSUMED trace, 100 ppm mole)
-    heavy_key_in_distillate: 0.0001   # D-009: no cumene in the crude acetone of the balance (ASSUMED trace, 100 ppm mole)
-    reflux_ratio: 0.5                 # ASSUMED: practical floor, the Underwood minimum is about 0.05 (run of D-017)
+    unit: distillation_column         # D-020: rigorous (ADR 0118); the shortcut run seeded it
+    stages: 30                        # D-020: ASSUMED; the seed was 18 (1.1 x Gilliland + condenser), raised until the column converged
+    feed_stage: 19                    # D-020: ASSUMED; Kirkbride's seed 12, scaled with the stages
     condenser: total
+    condenser_spec: {reflux_ratio: 2}  # D-020: ASSUMED; the shortcut's 0.5 does not converge, 2 meets the key fractions (minimum 0.06 DWSIM, 0.12 Aspen)
+    reboiler_spec: {flow: {value: 349.077, unit: kmol/h, provenance: assumed, source: "D-020: the bottoms of the shortcut run (cheme process rigorous-spec)"}}
     condenser_pressure: {value: 150, provenance: assumed, source: "D-017: acetone condenses on cooling water (about 340 K at 150 kPa(a))"}
     reboiler_pressure: {value: 180, provenance: assumed, source: "D-017: 30 kPa across the column"}
     outlets: {top: distillate, bot: bottoms}

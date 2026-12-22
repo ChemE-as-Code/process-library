@@ -98,7 +98,7 @@ Counted as fossil (no biogenic fraction declared): feed:FORMALIN, feed:NMF, feed
 | emission:CO2 (output) | operation | 0.484609 kg | estimated | elementary:air/non-urban-high-stack, fossil |
 | consumable:potassium-hydroxide (input) | operation | 0.00335974 kg | assumed | missing: not mapped yet; connect to: potassium hydroxide from the chlor-alkali process |
 | consumable:triethylamine (input) | operation | 0.000725303 kg | assumed | missing: not mapped yet; connect to: triethylamine from ethanol and ammonia |
-| consumable:oxalic-acid (input) | operation | 0.00270947 kg | assumed | missing: not mapped yet; connect to: oxalic acid |
+| consumable:oxalic-acid (input) | operation | 0.00270947 kg | assumed | missing: linked in the Atlas LCI to processes/oxalic-acid-1 (lca/mappings.yaml): its dihydrate at the oxalic acid content 0.713419 (ADR 0043, #1618); connect otherwise to: oxalic acid |
 | consumable:activated-carbon (input) | operation | 0.0200084 kg | assumed | missing: not mapped yet; connect to: activated carbon from coal or coconut shell |
 | disposal:consumable.activated-carbon (output) | operation | 0.0200084 kg | assumed | missing: not mapped yet; connect to: incineration of spent activated carbon, per kg |
 | consumable:raney-nickel (input) | operation | 0.00154231 kg | assumed | missing: not mapped yet; connect to: Raney nickel catalyst (nickel-aluminium alloy leached with sodium hydroxide) |
@@ -125,7 +125,7 @@ These exchanges have no burden in the category: the totals exclude them (they ar
 | climate-change | product:MLINC | 0.254576 kg | declared missing: no background available (the incinerator's own inputs (support fuel, power, flue-gas treatment) have no background in this study; its direct CO2 is counted (emission_estimates)) |
 | climate-change | consumable:potassium-hydroxide | 0.00335974 kg | declared missing: no background available (not mapped yet; connect to: potassium hydroxide from the chlor-alkali process) |
 | climate-change | consumable:triethylamine | 0.000725303 kg | declared missing: no background available (not mapped yet; connect to: triethylamine from ethanol and ammonia) |
-| climate-change | consumable:oxalic-acid | 0.00270947 kg | declared missing: no background available (not mapped yet; connect to: oxalic acid) |
+| climate-change | consumable:oxalic-acid | 0.00270947 kg | declared missing: no background available (linked in the Atlas LCI to processes/oxalic-acid-1 (lca/mappings.yaml): its dihydrate at the oxalic acid content 0.713419 (ADR 0043, #1618); connect otherwise to: oxalic acid) |
 | climate-change | consumable:activated-carbon | 0.0200084 kg | declared missing: no background available (not mapped yet; connect to: activated carbon from coal or coconut shell) |
 | climate-change | disposal:consumable.activated-carbon | 0.0200084 kg | declared missing: no background available (not mapped yet; connect to: incineration of spent activated carbon, per kg) |
 | climate-change | consumable:raney-nickel | 0.00154231 kg | declared missing: no background available (not mapped yet; connect to: Raney nickel catalyst (nickel-aluminium alloy leached with sodium hydroxide)) |

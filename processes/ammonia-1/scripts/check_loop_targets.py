@@ -1,3 +1,4 @@
+# check-script: DESIGN.md D-055 (loop targets against the design case)
 """Check that the control loops follow the flowsheet's design case (D-055, HAZOP H-01 A50).
 
 `cheme validate` compares a loop target that names a stream with the stream's value, within its

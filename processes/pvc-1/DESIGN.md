@@ -33,6 +33,7 @@ in this work.
 | SRC-8 | EBI OLS (ChEBI) and PubChem PUG REST | CHEBI:53243 poly(vinyl chloride) with CAS 9002-86-2; CHEBI:17246 poly(vinyl alcohol) macromolecule with CAS 9002-89-5; CID 85963 for di(2-ethylhexyl) peroxydicarbonate's InChIKey; no CID for CAS 9002-86-2 | read (2026-11-19) | registry |
 | SRC-9 | Stoessel, F. (2008) Thermal Safety of Chemical Processes, Wiley-VCH, doi:10.1002/9783527621606 | MTSR, MTT and the criticality classes (method, implemented in core ADRs 0050, 0058) | method reference, no data taken | D-010 |
 | SRC-10 | processes/vcm-1 (this library) | vinyl chloride monomer by the balanced EDC process: its Tier 1 dataset until 2026-12-03, since then its Tier 2 dataset lca/dataset.yaml (product:VCMP) written from its flowsheet (process-library#603) | library, internal | D-004, D-011 |
+| SRC-11 | processes/utility-chiller and processes/utility-cooling-tower (this library), lca/inventory.csv of each, linked by the Atlas build (prefer_atlas, the default); the shared lci/mappings.yaml screening proxy chilled-water as the alternative | utility-chiller, a water-cooled R-134a screw chiller, chilled water 12/6 C, per kWh of cold: 0.20377 kWh of electricity (the compressor 0.18642 at a COP of 5.46, the chilled-water pump 0.01735) and 1.20377 kWh of condenser heat, which the Atlas build links to utility-cooling-tower at 0.019397 kWh of pump and fan electricity per kWh rejected: 0.2271 kWh/kWh in all. The screening proxy (used only without prefer_atlas) counts the condenser heat at the cooling-water proxy's 0.01 kWh/kWh (an ASU-1 estimate): 0.21580 kWh/kWh | library, internal (read 2026-12-18) | D-008, D-011, D-013 |
 
 Searched and not found openly (2026-11-19): a complete kinetic parameter set with gel-effect
 constants for an industrial recipe, a measured heat-release curve of a plant batch, a TD24 of
@@ -208,12 +209,18 @@ Decision:
 - Power: 139 kWh per t of resin, SRC-1's example plant (Table 5.10, without off-site and
   utilities), 3034.4 kW, split ASSUMED: agitators 35 % (P1), the recovery compressor 10 % (P2,
   an allocation, not a rating; its heat is in Q6, D-006), the centrifuge 15 % (P3), the dryer's
-  fans, conveying, sieving and pumps 40 % (P4).
+  fans, conveying, sieving and pumps 40 %. Since 2026-12-17 (D-013) the last share is split
+  into the dryer's fans, calculated from the dryer's air (P4, 546.7 kW, 25.0 kWh/t), and the
+  rest, conveying, sieving and pumps (P5, 667.1 kW, an allocation).
 - Cross-check: LP steam (Q1 + Q3, 9474 kW, about 16.1 t/h) and live steam (3.71 t/h) are 0.91 t
   per t of resin against SRC-1's example plant's 0.879 t/t (Table 5.10); thermal energy 2.03
   GJ/t against SRC-1's 2 to 3 GJ/t (Table 5.9). The electricity, 139 kWh/t, is below SRC-1's
-  194 to 306 kWh/t because the chiller's electricity is in the chilled-water exchange (about
-  90 to 110 kWh/t at a COP of 4 to 5). The wastewater (S26: the centrate, the stripper's
+  194 to 306 kWh/t because the chiller's electricity is in the chilled-water exchange: the
+  library's chiller (SRC-11) takes 0.204 kWh per kWh of cold (the compressor at a COP of 5.46,
+  0.186, and the chilled-water pump, 0.017) and its condenser heat adds 0.023 kWh/kWh at the
+  library's cooling tower, 0.227 kWh/kWh in all (about 4.4 overall), about 103 kWh/t on the
+  452 kWh/t of product:CHW; the cooling tower's pumps and fans add about 2 kWh/t on product:CW
+  (D-013); with them about 244 kWh/t, inside the range. The wastewater (S26: the centrate, the stripper's
   condensate and the recovery's water) is 1.28 t per t of resin, within the 1 to 4 m3/t of
   German S-PVC plants (SRC-1, 5.3.2.1), at its low end (the wastewater stripper and the site's
   treatment are outside the boundary, D-001).
@@ -226,7 +233,8 @@ fluid-bed dryer on LP steam (DR601, core's dryer, ADR 0057): the water and VCM d
 cake's heat capacity 1.66 kJ/(kg K), latent heats at 338 K from SRC-6, 55 % of the heat
 reaching the cake (ASSUMED, a convective dryer's exhaust losses). The model gives 6461 kg/h
 evaporated and 7786.9 kW. The exhaust goes through cyclones (SRC-1, BAT 6) to air; its dust
-(10 to 40 g/t associated with BAT, SRC-1, Table 13.9) is not in the balance.
+(10 to 40 g/t associated with BAT, SRC-1, Table 13.9) is not in the balance. Since 2026-12-17
+the dryer's air is in the flowsheet (S27 into the mixer M601, the exhaust S28; D-013).
 Reason: SRC-1, 5.2.5: centrifuge, then a fluid-bed, cyclone or flash dryer. The moisture and
 the efficiency are round values; no open plant figure was found.
 
@@ -259,12 +267,16 @@ the VCM to vcm-1 (SRC-10; since 2026-12-03 its Tier 2 dataset `lca/dataset.yaml`
 mass to the shared steam entry (11 bar(a), about 1 % more enthalpy than 450 kPa(a) steam), the LP
 steam as heat delivered; the electricity, the cooling water and the wastewater to the library
 defaults. Gaps with the activity each should connect to: the suspending agent, the initiator,
-the short-stop, the vent to the incinerator; and the dryer's VCM to air, which has no
-biosphere3 flow identity (vinyl chloride is not in lci/mappings.yaml biosphere): five gaps in
-all. The chilled water (heat removed at 283 K) was a sixth until 2026-12-12: the library's
+the short-stop, the vent to the incinerator: four gaps. The dryer's VCM to air has its
+biosphere3 identity through the shared lci/mappings.yaml biosphere entry (Chloroethylene, air)
+but no factor in the climate method (below). (Until 2026-12-17 this said it had no identity
+and counted it as a fifth gap; the shared mapping has carried it since 2026-12-13.) The chilled water (heat removed at 283 K) was a sixth until 2026-12-12: the library's
 shared treatment entry `chilled-water` (library ADR 0048) now links it to the Atlas
 utility-chiller, whose 6 C supply serves this 10 C need (the heat removed is an output, the
-chiller's service). Emissions: the dryer's water vapour
+chiller's service), and that chiller carries its electricity, with the library's cooling
+tower behind its condenser about 103 kWh per t of resin (its compressor at a COP of 5.46;
+SRC-11, D-013). The dryer's air (feed:AIR, 14.27 kg per kg, since 2026-12-17,
+D-013) is free. Emissions: the dryer's air (nitrogen and oxygen, free), its water vapour
 (free) and its VCM (0.16 mg per kg, 0.16 g per t; no characterisation factor in the climate
 method either, `cheme.lca-elementary-uncharacterised`). Declared exclusions: the fugitive VCM (SRC-1:
 18 to 45 g/t with BAT, all sources), the tanks' breathing, the autoclave openings, the dryer's
@@ -273,6 +285,66 @@ dust.
 ## D-012 Dedicated train (2026-11-19)
 One train of four autoclaves making one product family (library ADR 0035); grade changes are
 within the batch recipe, not campaigns of other products.
+
+## D-013 The dryer's air and fans, and the chiller's electricity stated (2026-12-17)
+Issue process-library#1900, from the Port of Rotterdam comparison (#1887): the fluid-bed dryer
+had no air (product:DRYEX was water vapour only, so the exhaust's volume, its VCM and dust
+concentrations and the fan power were missing); the chiller's electricity for Q2 and Q6 was
+outside the 139 kWh/t without a stated COP; the electricity is the BREF example's, not the
+flowsheet's.
+Decision:
+- The dryer's air from its energy and humidity balance (`scripts/dryer_air.py`, balance-output
+  contract, library ADR 0027): dry ambient air at 298.15 K (the design ambient; its humidity
+  passes through and is not counted, ASSUMED) heated on the LP steam Q3 and leaving at the
+  bed's 338.15 K (a well-mixed fluid bed, ASSUMED). The 45 % of Q3 that core's dryer model does
+  not deliver to the cake (D-009) is then the exhaust's sensible heat above ambient, which fixes
+  the air: 3504 kW over 1.0126 kJ/(kg K) x 40 K (air's heat capacity from thermo 0.6.1, SRC-6),
+  311 448 kg/h of dry air, 14.27 t per t of resin, heated to 386.8 K. The exhaust carries 0.0207
+  kg of water per kg of dry air, 3.26 kPa of water against 25.04 kPa saturation at 338.15 K
+  (IAPWS-95, SRC-6): 13 % relative humidity, so the air carries the water with margin. The
+  exhaust is about 250 000 Nm3/h: its 3.5 g/h of VCM is about 0.014 mg/Nm3, and the BAT dust of
+  10 to 40 g/t (SRC-1, Table 13.9) would be 0.9 to 3.5 mg/Nm3.
+  The supply fan's heat is not counted in this balance (ASSUMED): the fan sits at ambient ahead
+  of the air heater, so most of its 282 kW (about 270 kW of shaft power) ends in the air, about
+  3.5 % of Q3 and about 8 % of the 3504 kW exhaust loss. Counted with the cake's share of Q3
+  kept, it would raise the air (and P4) by about 8 %; counted with the air kept, it would save
+  about 270 kW of LP steam. Either is within the uncertainty of the ASSUMED 55 % efficiency
+  (D-009); an open input.
+- The air enters the flowsheet as the feed AIR (S27) and joins the evaporated water S24 in the
+  mixer M601 (part of DR-601) to the exhaust S28 (product DRYEX); the LCI counts the air free
+  (ambient) and its nitrogen and oxygen as free emissions, like ammonium-sulfate-1.
+- The fans calculated (P4): a supply fan at ambient, 73.4 m3/s over 2.5 kPa (inlet filter, the
+  steam air heater, the distributor plate and the fluidised bed), and an exhaust fan after the
+  cyclones, 86.0 m3/s at 338.15 K over 2.0 kPa (cyclones, ducts), each over a fan-and-motor
+  efficiency of 0.65: 546.7 kW, 25.0 kWh per t of resin. The pressure rises and the efficiency
+  are ASSUMED round values for a fluid bed with cyclones; no open plant figure was found.
+- The electricity's total stays SRC-1's 139 kWh/t (D-008): a sourced total beats a sum of
+  invented motor ratings while the agitators, the recovery compressor and the centrifuge have
+  no calculated power. The calculated fans fit inside its ASSUMED 40 % share for the dryer,
+  conveying, sieving and pumps (1213.8 kW); the rest, 667.1 kW (P5), stays an allocation. So the
+  BREF figure is the basis of P1 to P3 and P5 and the cross-check of P4, not a check of the
+  whole.
+- The chilled water (Q2 and Q6, 9870 kW, 0.452 kWh per kg of resin) stays at 283/293 K (SRC-2's
+  cold water from a refrigeration device) and links, as since 2026-12-12 (D-011), to the
+  library's chiller (SRC-11): 0.204 kWh of electricity per kWh of cold (the compressor 0.186
+  at a COP of 5.46 at 6 C, the chilled-water pump 0.017) plus 0.023 kWh for its 1.204 kWh of
+  condenser heat at the library's cooling tower (0.0194 kWh/kWh of pumps and fans), 0.227
+  kWh/kWh, about 103 kWh per t of resin that the LCI carries through product:CHW, not
+  feed:POWER. pvc-1's own cooling water (product:CW) adds about 2 kWh/t at the same cooling
+  tower. The plant's electricity with its refrigeration and cooling water is about 244 kWh/t,
+  inside SRC-1's 194 to 306 kWh/t (Table 5.9). (A build without prefer_atlas maps product:CHW
+  to the lci/mappings.yaml screening proxy, 0.216 kWh/kWh with a 0.01 kWh/kWh cooling-water
+  estimate: about 98 kWh/t, about 238 kWh/t in all, also inside the range.) `lca/lca.yaml` says that a study mapping product:CHW elsewhere
+  must count that electricity. A plant that rejects the polymerisation heat to cooling water
+  (a reflux condenser and a warmer jacket, L-3) would need much less; that is a design change
+  for the next stage, not made here.
+Rejected: summing assumed motor ratings for every consumer (the agitators' and the
+centrifuge's powers would be guesses, D-008's open inputs); moving the chiller's electricity
+into feed:POWER (it would be counted twice with the linked chiller); humid ambient air (it
+changes the air by about 2 %, below the efficiency's uncertainty); counting the supply fan's
+heat in the air's balance (below).
+Unchanged: Q3, the LP steam, the resin, the chilled and the cooling water, and the total
+electricity (139 kWh/t).
 
 ## Method and dependency table
 
@@ -287,6 +359,7 @@ within the batch recipe, not campaigns of other products.
 | heat-up time and its heat (Q1) | by hand (core L-6) | D-003, D-008 |
 | thermal screening | done in cheme, MTT given | D-010, core ADRs 0058, 0069 |
 | Q4, Q5, Q6 (with the compressor's power), the motors' power | by hand | D-006 to D-008 |
+| the dryer's air (S27), its fans (P4) and the rest of the dryer and conveying share (P5) | balance script `scripts/dryer_air.py` (ADR 0027), pressure rises and fan efficiency ASSUMED | D-013 |
 | time to the MTT at a cooling failure | by hand | D-010 |
 | LCI inventory | done, several backgrounds gaps | D-011 |
 
@@ -335,5 +408,5 @@ within the batch recipe, not campaigns of other products.
 The licensor's or a calorimetric rate and heat release with the reflux condenser's share; the
 TD24 of the suspension and of the initiator; the relief set pressure and the emergency vent
 sizing; the residual VCM after venting and the stripper's design; the cake moisture and the
-dryer's efficiency; the motors' powers; the autoclave's mass; a feed/bottoms exchanger on the
+dryer's efficiency (with it, the supply fan's heat in the dryer's air, D-013); the motors' powers; the autoclave's mass; a feed/bottoms exchanger on the
 stripper; prices for a TEA.

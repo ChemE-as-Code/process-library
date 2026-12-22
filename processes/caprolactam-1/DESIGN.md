@@ -34,7 +34,7 @@ values of the open-source packages queried).
 | SRC-11 | NIST Chemistry WebBook, SRD 69, caprolactam (C105602), phase change data | enthalpy of vaporization 62.3 +/- 0.2 kJ/mol at 440 K (Steele et al. 2002); boiling point 410.2 K at 0.013 bar | read | D-009 |
 | SRC-12 | PubChem CIDs 7768 (caprolactam), 7967 (cyclohexanone), 7517 (cyclohexanone oxime) | identity (formula, InChIKey, CAS, ChEBI) | read (PUG REST) | registry |
 | SRC-13 | Wikipedia, Caprolactam, https://en.wikipedia.org/wiki/Caprolactam | about 90 % made from cyclohexanone via the oxime and its acid-induced Beckmann rearrangement, the bisulfate neutralised with ammonia; the largest source of ammonium sulfate; about 10 % by a route that makes the oxime from cyclohexane with nitrosyl chloride (the article gives no conditions); melting point 69.2 C; N2O of 0 to 9 kg/t from production (a German-commissioned study) | read; CC BY-SA, facts only | D-001, D-012 |
-| SRC-14 | processes/hydroxylamine-1, ammonia-1, sulfuric-acid-1, ammonium-sulfate-1, cumene-1, ethylbenzene-1 (this library) | hydroxylammonium sulfate solution (S24: 36683.34 kg/h, 25.4 wt% HAS, 1.86 wt% AS, 1.30 wt% H2SO4, 0.26 wt% HNO3); liquid ammonia; 98.5 wt% acid (no oleum product); ammonium sulfate by neutralisation; the undecided benzene supplier | library, internal | D-002, D-003, D-012 |
+| SRC-14 | processes/hydroxylamine-1, ammonia-1, sulfuric-acid-1, ammonium-sulfate-1, cumene-1, ethylbenzene-1 (this library) | hydroxylammonium sulfate solution (S24: 36683.34 kg/h, 25.4 wt% HAS, 1.86 wt% AS, 1.30 wt% H2SO4, 0.26 wt% HNO3); liquid ammonia; 98.5 wt% acid (sulfuric-acid-1 makes no oleum; oleum-1 does, D-012); ammonium sulfate by neutralisation; the undecided benzene supplier | library, internal | D-002, D-003, D-012 |
 
 Searched and not found openly (2026-11-19): kinetics or calorimetry of the oximation, the
 rearrangement in oleum and the neutralisation; a heat of rearrangement measured in oleum; the
@@ -231,8 +231,9 @@ hydroxylammonium sulfate solution to hydroxylamine-1's product:PROD (same compos
 kg), the ammonia to ammonia-1's product:NH3, the LP and MP steam as heat (steam-heat). The benzene
 make-up is `atlas: false` (supplier undecided, as cumene-1). The cyclohexanone is linked to
 cyclohexanone-1 (phenol hydrogenation, SRC-9's route, sized on this feed; added 2026-12-02,
-issue #576). Gap with a recorded proxy: oleum (0.68 kg sulfuric acid of sulfuric-acid-1 and 0.32
-kg SO3 per kg; a shared estimate proxy, ADR 0039, is a separate change of lci/mappings.yaml).
+issue #576). The oleum is linked to oleum-1's product OLEUM, kg for kg (32 wt% free SO3, the
+strength of this feed; amended 2026-12-17, issue #1686: it supersedes the proxy of 0.68 kg
+sulfuric acid of sulfuric-acid-1 and 0.32 kg SO3 per kg recorded before oleum-1 existed).
 The rest are gaps.
 Allocation: economic between caprolactam and the ammonium sulfate crystals, written as shares
 0.8522 and 0.1478 at an ASSUMED relative price per kg of 1 : 0.07: no physical relationship of the

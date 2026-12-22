@@ -21,7 +21,8 @@ the stripper, flue gas to the stack. Inside: feed vaporisation, the steam superh
 its burners, two adiabatic beds with interstage reheat, effluent heat exchange and condensation,
 three-phase separation, off-gas compression, fractionation with EB recycle. Outside: EB
 production (ethylbenzene-1), steam and power generation, cooling tower, condensate stripping and
-wastewater treatment, storage, flare, vacuum systems (as cut-off flows, D-013).
+wastewater treatment, storage, flare; the vacuum systems and small machines are counted as
+electricity consumables (D-017).
 
 ```
  EB ──┐                    ┌─ steam superheater (off-gas + natural gas burners) ─> stack
@@ -167,7 +168,7 @@ Decision: cooling water 298.15/308.15 K; LP steam 450 kPa(a) (420.8 K) for all r
 bottoms is below 400 K); electric drives; compressor isentropic efficiency 0.75, pump efficiency
 0.65; P-201 (crude styrene, 45 -> 150 kPa(a)) and P-302 (EB recycle, 10 -> 300 kPa(a)) are the
 only pumps on the PFD; reflux, product and condensate pumps, the column vacuum systems and the
-combustion air fan are not in the flowsheet (cut-off flows of about 500 kW each, D-013); least
+combustion air fan are not in the flowsheet (counted as electricity consumables in the LCI, D-017); least
 exchanger approach checked 20 K. All ASSUMED.
 
 ### D-011 Inhibitor, lists and materials (2026-11-03)
@@ -257,13 +258,13 @@ no open background yet). The SSH is inside the boundary: its CO2 (73 kg/t) is a 
 emission; NOx, CO, SO2 and CH4 from the BREF's Plant #5 (5.3.1.2.1, pp. 269-270, midpoints)
 as an emission estimate; particulates and NMVOC (together about 2.5 g/t) are declared but not
 written (no single substance with a CAS number). Catalyst 140 t every two years (BREF
-5.2.3.1.1, p. 255) and inhibitor 22.5 t/a as consumables. Cut-off: column vacuum systems and
-small machines (about 500 kW each, ASSUMED). Excluded and declared: fugitive leaks (BREF 3-16
-g/t), storage tanks, vacuum vents.
+5.2.3.1.1, p. 255) and inhibitor 22.5 t/a as consumables. The column vacuum systems and small
+machines were cut off (about 500 kW each, ASSUMED) until D-017 counted them as electricity
+consumables. Excluded and declared: fugitive leaks (BREF 3-16 g/t), storage tanks, vacuum vents.
 Reason: the issue's target is an LCI derived from the flowsheet; the study is cradle-to-gate with
 the foreground only, so it claims no impact result of its own.
 Results per t styrene (unallocated): EB 1083 kg, dilution steam 2186 kg, LP steam 1096 kWh,
-natural gas 2.6 kg, power 29 kWh (plus about 27 kWh cut off), cooling water 3104 kWh, process
+natural gas 2.6 kg, power 29 kWh (46 kWh with the machines of D-017), cooling water 3104 kWh, process
 condensate 2182 kg, CO2 73 kg; co-products benzene 7.6 kg, toluene 25.9 kg; tar 8.9 kg.
 
 ### D-014 Cross-check against the pilot's sourced facts; the Tier 1 dataset (2026-11-03)
@@ -285,7 +286,7 @@ Comparison (per t styrene; the BREF ranges are 5.3.4.1, 5.3.5, 5.3.3.2, 5.3.6.2 
 | hydrogen formed | up to 50 kg | (burned) | 19.0 (burned) |
 | steam | 1850-2900 kWh | 2375 | 2746 (dilution steam 1650 as heat above 15 C water, reboilers 1096) |
 | fuel | 1100-2900 kWh | 2000 | 928 (off-gas 892 + natural gas 36, LHV) |
-| electricity | 50-170 kWh | 110 | 29 in the flowsheet, about 56 with the cut-off machines |
+| electricity | 50-170 kWh | 110 | 29 in the flowsheet, 46 with the machines of D-017 (a lower bound) |
 | total | 3200-4700 kWh | 4485 | 3703 (gross, no heat recovery credited) |
 | effluent | 2.0-2.3 m3 | 2.15 | 2.18 (process condensate) |
 | CO2 of the SSH | (not given) | 292 kg | 73 kg |
@@ -296,7 +297,7 @@ steam per kg EB and a 91 % efficient SSH, which the off-gas almost covers. The B
 at higher steam ratios, hotter SSH outlets, real furnace losses and some with more than two beds,
 and their fuel range may include site fuel gas for other duties; the design's fuel is therefore
 below the BREF's lower bound and its CO2 a quarter of the pilot's. Electricity is below the range
-because the vacuum systems, fans and small pumps are outside the flowsheet. Steam is above the
+because the flowsheet's machines are only part of a site's load (D-017). Steam is above the
 pilot and inside the range, mainly through C-302 (D-012). The EB, toluene, benzene and tar
 figures are inside the ranges by construction (D-005), not an independent check. There is no
 licensor brochure among styrene-1's sources (the accepted brochure of #317 belongs to cumene-1).
@@ -311,6 +312,48 @@ Decision: the design case is solved a second time in Aspen Plus V14 as a cross-c
 Decision: the one difference of the cross-check (D-015) is classified by its source (core ADR 0113). The share rule for small fractions lists nothing more here.
 - Primary simulator: DWSIM 9.0.5 fills the plant's values. It reruns without a licence, in CI and for any reader, and the plant's specs and decisions were written for it. This is a choice of reproducibility, not a claim that DWSIM is the more accurate of the two (ADR 0113).
 - Flue gas S39 leaving the firebox at 2302.8 K in DWSIM and 2287.6 K in Aspen (-15 K, 0.7 %). **Property data**: the ideal-gas heat capacities of the combustion products at 2300 K, beyond the range most correlations are fitted to. Not critical: the furnace duty agrees within 1 %, and the radiant section is not sized from the adiabatic temperature. DWSIM's value stands.
+
+### D-017 Small machines and vacuum systems into the inventory; electricity a lower bound (2026-12-17)
+Decision (#1904): the two cut-off entries of D-013 become electricity consumables of lca/lca.yaml
+(kWh, mapped to the same grid electricity as feed:POWER in lca/mappings.yaml), so that the
+dataset carries them:
+- `small-machines-power`, 131.7 kW, calculated from the flowsheet: the reflux pumps (reflux 37 525 kg/h
+  in C-301, 266 291 in C-302, 18 749 in C-303, 826 in C-304, from the reflux ratios of the
+  run) and the outlet and condensate pumps (S24 81 817 kg/h, S27, S28, S29, S30, S33, S34, S35), each lifting 300 kPa (ASSUMED) at
+  efficiency 0.65 (D-010) with the stream's liquid density, 82.4 kW in all; plus the
+  combustion air fan (air S37 from 101.3 to 105 kPa(a), efficiency 0.75), 49.3 kW.
+  1 053 600 kWh/a, 3.5 kWh/t styrene.
+- `vacuum-systems-power`, 500 kW ASSUMED as before (C-301 to C-304 run at 8 to 65 kPa(a), top/bottom per D-008: C-302 and C-303 at 8 to 25 kPa(a), the B/T columns C-301 and C-304 at 45 to 65; the
+  load of the vacuum pumps follows from leakage and non-condensables, which the flowsheet does
+  not give). 4 000 000 kWh/a, 13.3 kWh/t.
+Result: electricity 29.1 kWh/t in feed:POWER (Q1 to Q3) plus 3.5 plus 13.3 = 46 kWh/t styrene
+(unallocated), against 29.1 in the inventory and about 27 cut off before. The 26.7 kWh/t of the
+old cut-off were two 500 kW guesses; calculated, the small machines are 3.5 kWh/t. The total is
+still below the LVOC BREF's 50 to 170 kWh/t (5.3.5): it is stated as a lower bound in
+feed:POWER's notes. Not in it: the cooling water's pumps and fans (about 31 kWh/t, in the
+product:CW service by the Atlas proxy of 0.01 kWh per kWh rejected), instrument air, lighting,
+tank farm, flare and condensate stripper; a site's metered figure includes these.
+Dilution steam: feed:DSTEAM stays a kg feed (2.19 kg/kg styrene of 11 bar(a) steam from
+utility-steam-ng-boiler), because the steam enters the process stream and leaves as process
+condensate; it is not a heat duty the plant could take from another carrier. Its energy as heat
+above 15 C water is about 1650 kWh/t (5.9 GJ/t), with the reboilers' LP steam 1096 kWh/t a total
+of 2746 kWh/t (9.9 GJ/t), the figure D-014 compares with the BREF's 1850 to 2900 kWh/t. The note
+on feed:DSTEAM says so.
+Reason: issue #1904 found the cut-off quantities close to the modelled electricity and the total
+below the BREF; the pumps and fan can be calculated from the stream table, the vacuum systems
+cannot, and the remaining gap is plant-wide load a concept flowsheet does not have.
+
+### D-018 C-301 and C-304 rigorous in DWSIM; C-302 rigorous in Aspen RADFRAC (2026-12-19)
+
+ADR 0118 and 0119: the design models every column stage by stage. `cheme process rigorous-spec` seeded the three columns from the shortcut run (D-008, D-011); each was tried alone in DWSIM. The ends are the reflux ratio and the shortcut run's bottoms flow; the key fractions are results checked against D-008's.
+
+**C-301 (benzene/toluene off the EB/SM feed) is rigorous in DWSIM.** Seed: 12 stages (1.1 x Gilliland's count, plus the condenser), feed stage 9, reflux 29.86, bottoms 579.986 kmol/h. The seed misses both keys (toluene in the bottoms 0.0080, limit 0.003; EB in the distillate 0.094, limit 0.02); half the reflux is worse (0.0132 / 0.164), 1.5 times better but not enough (0.0063 / 0.070). Doubling the stages is what the keys need: **24 stages, feed stage 18, reflux 29.86 (the shortcut's, 14.7 x its minimum 2.03), bottoms 579.986 kmol/h**; pressures 50/65 kPa(a) unchanged. Toluene in the bottoms 0.00286 (0.003), EB in the distillate 0.0184 (0.02). Condenser 4 183 kW, reboiler 6 901 kW (shortcut 4 194 / 6 913 kW, -0.3 % / -0.2 %).
+
+**C-304 (benzene/toluene splitter) is rigorous in DWSIM.** Seed: 25 stages, feed 18, reflux 2.91, bottoms 10.5282 kmol/h: benzene in the bottoms 0.0238 (limit 0.01), toluene in the distillate 0.0367 (0.005). Reflux 5.82 fixes the toluene (1e-06) but not the benzene (0.0112); reflux 11.64 and 38 stages fail benzene's mass balance (0.12 to 0.21 %), 38 stages at reflux 2.9 and 5.8 reach the maximum iterations. The bottoms flow is the second lever: at reflux 5.82, 10.45 kmol/h fails benzene's balance, 10.4 meets benzene (0.0025) and misses toluene (0.0095). Final: **25 stages, feed stage 18, reflux 4.5, bottoms 10.45 kmol/h** (seed 2.91 / 10.5282): benzene in the bottoms 0.0055 (0.01), toluene in the distillate 0.00472 (0.005). Condenser 177 kW, reboiler 182 kW (shortcut 124 / 131 kW, +43 % / +39 %: the shortcut's reflux 2.91 does not make the purities).
+
+**C-302 (EB/styrene splitter) does not converge in DWSIM (ADR 0119): shortcut there.** The seed (81 stages, feed 26, reflux 11.55, bottoms 362.511 kmol/h) and 106 stages at reflux 11.55, 17.3 and 28.9 all end in a benzene mass-balance error of 0.38 (a trace component of the feed, core#591); 6 attempts, not extended. DWSIM keeps the shortcut column (condenser 29 774 kW, reboiler 28 529 kW).
+
+**Aspen RADFRAC designs** (the whole plant loop; the recycle of the EB column is a neutral loop, so each column's distillate flow is the DWSIM solution's, not its bottoms flow). C-302: the seed meets both keys in Aspen: **81 stages, feed stage 26, reflux 11.55, distillate 217.46 kmol/h**; EB in the bottoms 2.5e-05 (limit 0.0015), styrene in the distillate 0.0168 (0.02); condenser 29 807 kW, reboiler 28 528 kW (shortcut 29 774 / 28 529, +0.1 % / 0.0 %). C-301: DWSIM's 24 stages do not hold in Aspen (toluene 0.0035, EB 0.044: Aspen's volatilities are lower: **property data**); **30 stages, feed stage 22, reflux 29.86**, distillate 14.11 kmol/h: toluene 0.0026, EB 0.0142; condenser 4 180 kW, reboiler 6 874 kW (DWSIM 4 183 / 6 901, -0.1 % / -0.4 %). Reflux 40 would give EB 1e-05 at 8 265 kW; the extra stages cost nothing in energy, so 30 stages at 29.86 are kept. C-304: DWSIM's design: distillate 3.68 kmol/h; benzene 0.0045, toluene 5.9e-04; condenser 177 kW, reboiler 183 kW (DWSIM 177 / 182, +0.4 % / +0.5 %); Aspen warns that the feed pressure is lower than the stage pressure (a small mismatch of the feed at 45 kPa(a)). The C-302 difference to the DWSIM shortcut is **model choice**. Sizing takes the more demanding value: C-301 and C-304 from DWSIM's duties, C-302 from Aspen's 29 807 / 28 528 kW. The rigorous design of C-302 needs an AspenTech licence to rerun; the DWSIM model alone reproduces its shortcut.
 
 ## Open inputs
 
