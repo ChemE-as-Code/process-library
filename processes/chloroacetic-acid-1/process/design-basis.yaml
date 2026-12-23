@@ -1,0 +1,74 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Monochloroacetic acid from acetic acid and chlorine, issue ChemE-as-Code/process-library#911.
+# The reactors follow examples of open patents (DESIGN.md SRC-1 to SRC-6); values marked ASSUMED
+# are engineering choices of this concept study, not owner, licensor or vendor data.
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: monochloroacetic acid as a 75 wt% aqueous solution at the plant gate
+  product: {value: 120, unit: t/d}      # 5 t/h of solution, 3.75 t/h of 100 % acid
+  product_kg_per_h: 5000                # 40 kt/a of solution, 30 kt/a of 100 % acid, ASSUMED (D-002)
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Acetic acid
+    terminal: HACF
+    source_of_values: "the product of the library's acetic-acid-1 (D-003); flow solved for 30 kt/a of 100 % acid"
+    composition_wt: {acetic acid: {value: 99.931, unit: "%", provenance: given}, water: {value: 0.069, unit: "%", provenance: given}}
+    conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: given}, temperature: {value: 313.15, unit: K, provenance: given}}
+  - name: Acetic anhydride (catalyst make-up)
+    terminal: AANF
+    source_of_values: "the product of the library's acetic-anhydride-1 (D-003); flow solved for 4 mol% acid chlorides in the crude"
+    composition_wt: {acetic anhydride: {value: 99.5, unit: "%", provenance: given}, acetic acid: {value: 0.5, unit: "%", provenance: given}}
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: given}, temperature: {value: 313.15, unit: K, provenance: given}}
+  - name: Dry chlorine gas
+    terminal: CL2F
+    source_of_values: "the product of the library's chlor-alkali-1 (D-003); flow solved for 68 wt% monochloroacetic acid in the crude"
+    composition_wt: {chlorine: {value: 99.188, unit: "%", provenance: given}, oxygen: {value: 0.812, unit: "%", provenance: given}}
+    conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: given}, temperature: {value: 313.15, unit: K, provenance: given}}
+  - name: Hydrogen
+    terminal: H2F
+    source_of_values: "the product of the library's hydrogen-1 (99.9 mol%, 2850 kPa(a)), let down; its nitrogen left out (D-003)"
+    conditions: {pressure: {value: 400, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: given}}
+  - name: Demineralised water, hydrolysis of the anhydride and acid chlorides
+    terminal: DMW1
+    source_of_values: "298 K, taken as pure (D-003); flow solved for 0.10 wt% water after the hydrolysis"
+  - name: Demineralised water, hydrogen chloride absorber
+    terminal: DMW2
+    source_of_values: "298 K, taken as pure (D-003); flow solved for 32 wt% hydrochloric acid"
+  - name: Demineralised water, product dilution
+    terminal: DMW3
+    source_of_values: "298 K, taken as pure (D-003); flow solved for the 75 wt% solution"
+products:
+  - name: Monochloroacetic acid solution
+    terminal: MCAP
+    purity: "75 wt% monochloroacetic acid, 0.12 wt% dichloroacetic acid, 0.04 wt% acetic acid, the rest water; a technical grade: grades for most uses ask for 100 to 500 ppm of dichloroacetic acid in the acid (US 10,538,474 B2), which needs a higher conversion in R-201 or a melt crystallisation (D-007, I-02)"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 323.15, unit: K, provenance: assumed}}   # the state glycine-1 takes (D-002)
+  - name: Hydrochloric acid
+    terminal: HCLAQ
+    purity: "32 wt% HCl, 0.79 wt% acetic acid (ASSUMED grade, D-008)"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 313.15, unit: K, provenance: assumed}}
+  - name: Heavy ends
+    terminal: HEAVY
+    use: "residue of the product column (about 29 kg/h) to incineration with flue-gas scrubbing, D-009"
+  - name: Hydrogen purge
+    terminal: PURGE
+    use: "5 % of the scrubbed loop gas to the thermal oxidiser, D-007"
+  - name: Absorber tail gas
+    terminal: VENT
+    use: "oxygen with the unconverted chlorine and a little HCl to the caustic vent scrubber, D-008"
+utilities:
+  - {name: LP steam, pressure: {value: 450, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 421.0, unit: K, provenance: assumed}, use: "reboilers of C-102 (405 K), C-301 (403 K) and C-302 (402 K)", note: ASSUMED level}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-010); C-302's condenser through a tempered-water loop"}
+  - {name: Chilled water, supply_temperature: {value: 280.15, unit: K, provenance: assumed}, return_temperature: {value: 285.15, unit: K, provenance: assumed}, note: "ASSUMED (D-010); the off-gas scrubber's cooler E-102"}
+  - {name: Electric power, use: "hydrogen compressor, vacuum pumps, liquid pumps (D-010)"}
+site:
+  location: ASSUMED generic site with acetic acid, chlorine and hydrogen supply, not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_temperature: {value: 288.15, unit: K}
+assumptions:
+  - "Chlorination at 392 K and 130 kPa(a) to 68 wt% monochloroacetic acid in the crude, with the dichloroacetic acid of one patent example (US 10,538,474 B2 Example 1) (D-004)."
+  - "Every acid chloride counted as acetyl chloride, every heavy by-product as one ester; trichloroacetic acid not modelled (D-004, D-007)."
+  - "Hydrodechlorination: 97.5 % of the dichloroacetic acid converted (US 9,505,693 B2 Example 2); over-hydrogenation and heavies per kmol converted ASSUMED (D-007)."
+  - "All column splits ASSUMED; refluxes at 1.3 times Underwood's minimum, at least 0.3 (D-006, D-009)."
+  - "No heat integration but the feed/effluent exchanger of R-201; the chlorinator's 1.0 MW at 392 K goes to cooling water (I-04)."

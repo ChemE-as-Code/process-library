@@ -1,0 +1,105 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the conditions the balance and the sources give. Design pressures, temperatures and sizes
+# are not set yet (basic engineering). All values ASSUMED unless a source is named (DESIGN.md).
+# Materials: every part wetted by the chloroacetic acids or moist HCl needs a corrosion-resistant
+# lining or metal (glass-lined steel, tantalum, graphite, fluoropolymer), ASSUMED (D-013).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_c101
+    TagName: C-101
+    type: Column
+    EquipmentDescription: 'Off-gas scrubber: HCl gas washed with the cold fresh acetic acid; acetic anhydride converted to acetyl chloride'
+    note: '118 kPa(a), 293 K, packed, with a cooled pumparound (US 4,281,184 A: at most 35 degC, no acetyl chloride in the leaving gas) (D-005).'
+  - id: eq_e102
+    TagName: E-102
+    type: HeatExchanger
+    EquipmentDescription: Pumparound cooler of C-101 (chilled water)
+    note: '63 kW (Q3); the liquor must stay above the melting point of acetic acid, 289.9 K (D-005).'
+  - id: eq_v102
+    TagName: V-102
+    type: Vessel
+    EquipmentDescription: Feed drum of the chlorinator (scrub liquor, catalyst and light-ends recycles)
+    note: '4.3 t/h at 301 K; the water of the recycled acetic acid reacts with the acid chlorides here (D-005).'
+  - id: eq_r101
+    TagName: R-101
+    type: Reactor
+    EquipmentDescription: 'Chlorinator: boiling bubble column'
+    note: '392 K, 130 kPa(a), 68 wt% monochloroacetic acid (US 10,494,325 B2, US 10,538,474 B2); 1.0 MW removed by its boiling liquid in E-101 (Q1, core''s conversion-step duty). Volume not sized: no open kinetics read (D-004, I-01).'
+  - id: eq_e101
+    TagName: E-101
+    type: HeatExchanger
+    EquipmentDescription: Reflux condenser of R-101 (cooling water)
+    note: '1.02 MW (Q1 and Q2), the gas leaves at 308 K (D-004).'
+  - id: eq_v101
+    TagName: V-101
+    type: Vessel
+    EquipmentDescription: Gas disengagement of the crude
+    note: '1.8 t/h of HCl gas, 5.5 t/h of crude with 0.4 wt% HCl (D-004).'
+  - id: eq_c102
+    TagName: C-102
+    type: Column
+    EquipmentDescription: 'Catalyst column: acid chlorides with part of the acetic acid overhead'
+    note: 'Top 50 kPa(a), 332 K, bottom 55 kPa(a), 405 K; reflux 0.3 (ASSUMED floor, minimum 0.11); reboiler 84 kW (Q4), condenser 81 kW (Q5) (D-006).'
+  - id: eq_r102
+    TagName: R-102
+    type: Reactor
+    EquipmentDescription: 'Hydrolyser: the last acid chlorides and anhydrides destroyed with water'
+    note: '405 K; about 1 h of residence at 120 degC (US 10,538,474 B2), about 4 m3 at 5.0 t/h (D-006).'
+  - id: eq_e201
+    TagName: E-201
+    type: HeatExchanger
+    EquipmentDescription: Feed/effluent exchanger of R-201
+    note: '28 kW (Q6), approach 14 K at the hot end, 18 K at the cold end (D-010).'
+  - id: eq_r201
+    TagName: R-201
+    type: Reactor
+    EquipmentDescription: 'Hydrodechlorination: trickle bed of 1 wt% palladium on carbon extrudates, adiabatic'
+    note: 'Inlet 418 K, outlet 432 K, 370 to 340 kPa(a); 13.8 m3 of catalyst at the loading of US 9,505,693 B2 Example 2 (360 kg/h per m3), about 6.9 t at 0.5 t/m3 ASSUMED (D-007).'
+  - id: eq_e202
+    TagName: E-202
+    type: HeatExchanger
+    EquipmentDescription: Effluent cooler (cooling water)
+    note: '204 kW (Q7), 423 to 338 K, above the melting point of the acid (D-007).'
+  - id: eq_v201
+    TagName: V-201
+    type: Vessel
+    EquipmentDescription: Gas-liquid separator of the hydrogenated acid
+    note: '320 kPa(a), 338 K (D-007).'
+  - id: eq_a201
+    TagName: A-201
+    type: Column
+    EquipmentDescription: Hydrogen scrubber (HCl absorbed in the water of the hydrochloric acid)
+    note: '310 kPa(a); weak acid of 1.8 wt% HCl at 308 K to A-301 (D-007, D-008).'
+  - id: eq_k201
+    TagName: K-201
+    type: Compressor
+    EquipmentDescription: Hydrogen recycle compressor
+    note: '8.1 kg/h of hydrogen from 310 to 400 kPa(a), 1.2 kW at 60 % isentropic efficiency ASSUMED (P1, core''s compressor duty) (D-010).'
+  - id: eq_a301
+    TagName: A-301
+    type: Column
+    EquipmentDescription: Falling-film HCl absorber with tail tower
+    note: '5.2 t/h of 32 wt% hydrochloric acid; 730 kW to cooling water (Q8) (D-008).'
+  - id: eq_c301
+    TagName: C-301
+    type: Column
+    EquipmentDescription: 'Light-ends column: acetic acid, water and HCl overhead'
+    note: 'Top 10 kPa(a), 329 K, bottom 13 kPa(a), 403 K; reflux 0.3 (ASSUMED floor, minimum 0.11); reboiler 239 kW (Q9), condenser 168 kW (Q10) (D-009).'
+  - id: eq_c302
+    TagName: C-302
+    type: Column
+    EquipmentDescription: 'Product column: monochloroacetic acid overhead, heavy ends at the bottom'
+    note: 'Top 6 kPa(a), 385 K, bottom 8 kPa(a), 402 K; reflux 0.3 (ASSUMED floor, minimum near 0); reboiler 663 kW (Q11), condenser 731 kW on tempered water above the melting point of 335.7 K (Q12) (D-009).'
+  - id: eq_m301
+    TagName: M-301
+    type: Vessel
+    EquipmentDescription: Dilution of the molten acid to the 75 wt% solution
+    note: '3.76 t/h of acid at 353 K with 1.24 t/h of demineralised water, 325 K (D-009).'
+  - id: eq_e301
+    TagName: E-301
+    type: HeatExchanger
+    EquipmentDescription: Product cooler (cooling water)
+    note: '4.5 kW (Q13), to 323 K (D-009).'
