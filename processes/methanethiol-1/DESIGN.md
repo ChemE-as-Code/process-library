@@ -203,7 +203,8 @@ processes/utility-chiller (minimum approach 5 K); LP steam 450
 kPa(a), 420.8 K saturated (minimum approach 10 K); electric drives (compressors 0.75
 isentropic, pumps 0.65, drives 0.95); a process/process exchanger approach of at least 10 K.
 All ASSUMED. Per kg of product: 0.546 kWh LP steam, 0.022 kWh power, 0.863 kWh to cooling water,
-0.228 kWh to chilled water (with C-301 at 1000 kPa(a), D-008).
+0.228 kWh to chilled water (with C-301 at 1000 kPa(a), D-008). Revised by D-019 (2026-12-23):
+0.597 kWh LP steam, 0.0244 kWh power, 0.915 kWh to cooling water, 0.228 kWh to chilled water.
 Chilled water (revised 2026-12-12): linked in the Atlas build through the shared treatment entry
 `chilled-water` of `lci/mappings.yaml` (library ADR 0048), which links the Atlas utility-chiller
 (cold at 6 C or warmer; this plant's 6 C is inside its range) and, as the background
@@ -345,7 +346,7 @@ The plant's balance, utilities and LCA stay on DWSIM (ADR 0110: the cross-check 
 
 **Cause.** DWSIM 9.0.5's shortcut column with a partial condenser computes the distillate's temperature at vapour fraction 1 and then flashes the distillate at that temperature and pressure, which returned S20 as liquid at its bubble point (264.9 K, the "bubble point" of D-008). The liquid S20 carried its low enthalpy through the recycle gas S17 to S19, K-201 and the mixer M-201, so S6 came out 95 K below Aspen (I-09); and C-301's reboiler, which DWSIM closes from the overall balance, was low by the latent heat of the overhead. core#596 (cheme-as-code PR #597) gives a partial condenser's distillate to DWSIM at vapour fraction 1, and core#598 judges a trace key of R-201's conversion check against the resolution of the flows. The values were refilled with `cheme process simulate --fill` (the model inputs did not change, so the calculated values were marked stale by hand first: the fingerprint covers the model, not the worker).
 
-**What changed in the plant** (DWSIM, before -> now): S20 264.9 -> 292.8 K (the dew point of D-008's table, 292.7 K); S17 to S19 275.5 -> 295.6 K; S5 284.1 -> 318.3 K; S6 294.2 -> 391.0 K; S10 323.3 -> 336.6 K; S29 386.6 -> 394.7 K; K-201 (P2) 23.7 -> 39.4 kW; C-301 reboiler (Q6) 1 183 -> 1 504 kW (condenser Q7 unchanged, 802 kW); E-202 (Q4) 1 588 -> 1 914 kW. Flows and compositions are unchanged. LP steam 3.42 -> 3.74 MW (0.585 kWh/kg of product), power 137 -> 153 kW (0.024 kWh/kg), cooling water 5.73 MW, chilled water 1.43 MW; `lca/` was rewritten (`cheme assess lca --write`).
+**What changed in the plant** (DWSIM, before -> now): S20 264.9 -> 292.8 K (the dew point of D-008's table, 292.7 K); S17 to S19 275.5 -> 295.6 K; S5 284.1 -> 318.3 K; S6 294.2 -> 391.0 K; S10 323.3 -> 336.6 K; S29 386.6 -> 394.7 K; K-201 (P2) 23.7 -> 39.4 kW; C-301 reboiler (Q6) 1 183 -> 1 504 kW (condenser Q7 unchanged, 802 kW); E-202 (Q4) 1 588 -> 1 914 kW. Flows and compositions are unchanged. LP steam 3.42 -> 3.74 MW (0.597 kWh/kg of product; 0.585 in `lca/` after D-012's mass allocation), power 137 -> 153 kW (0.024 kWh/kg), cooling water 5.41 -> 5.73 MW (0.915 kWh/kg), chilled water 1.43 MW; `lca/` was rewritten (`cheme assess lca --write`).
 
 **Against Aspen** (the cross-check re-recorded, ADR 0113), replacing the corresponding points of D-018:
 - **Recycle gas and M-201: now agree.** S6 391.0 against 389.5 K, S5 -3.3 K, S17 to S19 -3.1 K, S10 -1.1 K, S29 +0.4 K; K-201 39.4 against 39.6 kW (+0.7 %). S20 is 7.4 K warmer and 13.4 % larger in DWSIM: model choice (shortcut against RADFRAC holding 5e-4 H2S in the bottoms, D-018).
