@@ -205,18 +205,19 @@ ASSUMED parameters named there.
   drawn streams and 5.2 MW condense its reflux (a rectifying section with a reflux at 1.2 times the
   Underwood minimum at the measured activity coefficient of EO in water); **7.90 MW of MP steam are
   imported** (Q5): **0.395 kWh/kg, 1.42 GJ/t EO** (before D-015: 2.73 MW, 0.136 kWh/kg, 0.49 GJ/t,
-  for a reboiler below its minimum, D-014 item 1); since D-019 (2026-12-23) **20.9 MW, of which
-  8.59 MW imported: 0.430 kWh/kg, 1.55 GJ/t** (the reabsorber's solvent and the EO it carries
-  back pass through the stripper again). The plant is not steam-neutral at 85 %
+  for a reboiler below its minimum, D-014 item 1); since D-019 (2026-12-23) **21.1 MW, of which
+  8.81 MW imported: 0.441 kWh/kg, 1.59 GJ/t** (the reabsorber's solvent and the EO it carries
+  back pass through the stripper again, and the reflux is drawn at 303 K with more water). The plant is not steam-neutral at 85 %
   selectivity; it is at about 80 %, and below that it exports steam (D-016; SRC-1 7.3.4: catalyst
   selectivity decides whether a plant imports or exports steam). No steam is exported in the design
   case, so no steam co-product is allocated;
-- E-101/E-102: 36.3 MW from the effluent to the feed, 19.2 MW trim cooling; E-201/E-202: 53.7 MW
-  from the lean to the rich absorbent (Q8, propagate), 16.6 MW lean cooling;
+- E-101/E-102: 36.3 MW from the effluent to the feed, 19.2 MW trim cooling; E-201/E-202: 54.0 MW
+  from the lean to the rich absorbent (Q8, propagate), 16.2 MW lean cooling (53.7 and 16.6 MW
+  before D-019 brought the reabsorber's cooler bottoms into the stripper feed);
 - power 4.68 MW = **0.234 kWh/kg** (0.212 before D-019): K-101 3.15 MW (67 %), absorbent pumps
   0.45 MW, the refrigeration of D-019's trim condenser and reabsorber solvent 0.45 MW, carbonate
   pumps 0.30 MW (ASSUMED), product chiller 0.13 MW, auxiliaries 0.15 MW (ASSUMED), K-102 0.05 MW;
-- cooling water 61.6 MW = 3.08 kWh/kg (2.74 kWh/kg before D-015, 3.00 before D-019); the lean
+- cooling water 61.4 MW = 3.07 kWh/kg (2.74 kWh/kg before D-015, 3.00 before D-019); the lean
   cooler, the trim cooler and the condensers, E-203 with the stripper's reflux, and the
   refrigeration units' heat.
 
@@ -224,24 +225,24 @@ Every energy stream of the design case (kW; C calculated by propagate, S scripts
 
 | stream | kW | what | from |
 |---|---|---|---|
-| Q1 | 12292.1 | R-101's steam to the stripper's reboiler | C |
-| Q2 | 5866.7 | R-101's steam to the carbonate regenerator | S |
-| Q3 | 6939.0 | R-101's steam to the EO column's reboiler | S |
-| Q4 | 1615.6 | R-101's steam to the bleed concentrator | S |
-| Q5 | 8592.9 | imported MP steam to the stripper's reboiler (with its reflux, D-015, D-019) | S |
-| Q6 | 36314.2 | feed/effluent exchanger E-101/E-102 | S |
-| Q7 | 19225.6 | effluent trim cooler | S |
-| Q8 | 53663.1 | lean/rich exchanger E-201/E-202 | C |
-| Q9 | 16611.4 | lean absorbent cooler | S |
-| Q10 | 10112.0 | stripper overhead condenser E-203 to 303 K, with the stripper's reflux (D-015, D-019) | S |
+| Q1 | 12290.9 | R-101's steam to the stripper's reboiler | C |
+| Q2 | 5868.9 | R-101's steam to the carbonate regenerator | S |
+| Q3 | 6939.1 | R-101's steam to the EO column's reboiler | S |
+| Q4 | 1614.5 | R-101's steam to the bleed concentrator | S |
+| Q5 | 8814.6 | imported MP steam to the stripper's reboiler (with its reflux, D-015, D-019) | S |
+| Q6 | 36323.7 | feed/effluent exchanger E-101/E-102 | S |
+| Q7 | 19230.7 | effluent trim cooler | S |
+| Q8 | 54010.7 | lean/rich exchanger E-201/E-202 | C |
+| Q9 | 16214.4 | lean absorbent cooler | S |
+| Q10 | 10332.5 | stripper overhead condenser E-203 to 303 K, with the stripper's reflux (D-015, D-019) | S |
 | Q11 | 6192.5 | EO column condenser | S |
-| Q12 | 4817.7 | carbonate regenerator condenser and solution cooler | S |
-| Q13 | 1885.9 | bleed concentrator condenser | S |
+| Q12 | 4819.6 | carbonate regenerator condenser and solution cooler | S |
+| Q13 | 1884.6 | bleed concentrator condenser | S |
 | Q14 | 519.6 | product chiller's refrigeration unit to cooling water | S |
 | Q15 | 41.0 | K-102's intercooler and aftercooler | S |
 | Q16 | 1700.5 | chilled-water trim condenser E-206's refrigeration unit to cooling water (D-019) | S |
-| Q17 | 495.8 | reabsorber solvent cooler E-205, cooling-water section and refrigeration unit (D-019) | S |
-| P1 | 3145.0 | cycle-gas compressor K-101 | S |
+| Q17 | 495.9 | reabsorber solvent cooler E-205, cooling-water section and refrigeration unit (D-019) | S |
+| P1 | 3146.1 | cycle-gas compressor K-101 | S |
 | P2 | 49.3 | light-ends compressor K-102 | S |
 | P3 | 447.4 | lean absorbent pumps | S |
 | P4 | 300.0 | carbonate solution pumps (ASSUMED) | S |
@@ -707,9 +708,9 @@ Sensitivity of the reboiler (each one changed alone; scripts/balance.py with the
 gamma 5.9 / 6.0 / 7.0: 20.9 / 20.9 / 20.4 MW (Q5 at 5.9: 8.24 MW, 0.412 kWh/kg); R/Rmin 1.0 / 1.35: 19.7 / 21.2 MW; feed stage 250 / 270 kPa(a):
 20.9 / 20.4 MW. **So Q5 lies between 7.0 and 8.5 MW (0.35 to 0.43 kWh/kg)** for the design's
 selectivity; C-201's reboiler sized at 22 MW (D-013) covers the range. (Rerun after D-019,
-2026-12-23: reboiler 20.9 MW, Q5 8.59 MW; gamma 5.9 / 6.0 / 7.0: 21.2 / 21.2 / 20.7 MW; R/Rmin
-1.0 / 1.35: 20.0 / 21.6 MW; feed stage 250 / 270 kPa(a): 21.2 / 20.6 MW; so Q5 now lies between
-7.7 and 9.3 MW, 0.38 to 0.46 kWh/kg, and 22 MW still covers it.)
+2026-12-23, with the reflux drawn at 303 K: reboiler 21.1 MW, Q5 8.81 MW; gamma 5.9 / 6.0 / 7.0:
+21.5 / 21.4 / 20.9 MW; R/Rmin 1.0 / 1.35: 20.2 / 21.8 MW; feed stage 250 / 270 kPa(a): 21.4 /
+20.8 MW; so Q5 now lies between 7.9 and 9.5 MW, 0.39 to 0.48 kWh/kg, and 22 MW still covers it.)
 
 What stays ASSUMED or open (honest bounds, not repaired here):
 - gamma(EO) 6.5, a central value above the open measured 5.8 to 5.9 (item 1), and the gases' volatility
@@ -748,13 +749,13 @@ reactor feed, the lean absorbent), then scripts/balance.py with D-015's stripper
 
 | selectivity | ethylene kg | oxygen kg | methane kg | CO2 vented kg | R-101 steam MW | steam users MW (stripper) | import (+) / surplus (-) MW | kWh/kg | power kWh | cooling kWh | direct GWP kg CO2-eq |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 75 % | 0.873 | 1.108 | 0.0166 | 0.668 | 51.0 | 42.7 (21.5) | -8.4 | -0.418 | 0.255 | 3.57 | 0.701 |
-| 80 % | 0.819 | 0.924 | 0.0156 | 0.500 | 38.1 | 38.8 (21.2) | +0.7 | +0.036 | 0.244 | 3.31 | 0.526 |
-| **85 % (design)** | 0.770 | 0.761 | 0.0146 | 0.352 | 26.7 | 35.3 (20.9) | +8.6 | +0.430 | 0.234 | 3.08 | 0.371 |
-| 90 % | 0.727 | 0.617 | 0.0137 | 0.221 | 16.6 | 31.9 (20.3) | +15.3 | +0.765 | 0.225 | 2.85 | 0.233 |
+| 75 % | 0.873 | 1.108 | 0.0166 | 0.668 | 51.0 | 42.9 (21.7) | -8.1 | -0.406 | 0.255 | 3.56 | 0.701 |
+| 80 % | 0.819 | 0.924 | 0.0156 | 0.500 | 38.1 | 39.1 (21.5) | +1.0 | +0.048 | 0.244 | 3.31 | 0.526 |
+| **85 % (design)** | 0.770 | 0.761 | 0.0146 | 0.352 | 26.7 | 35.5 (21.1) | +8.8 | +0.441 | 0.234 | 3.07 | 0.371 |
+| 90 % | 0.727 | 0.617 | 0.0137 | 0.221 | 16.6 | 32.1 (20.5) | +15.5 | +0.775 | 0.225 | 2.84 | 0.233 |
 
-(Rerun 2026-12-23 with D-019's chilled trim and reabsorber, which raise every row's steam import
-by about 0.7 MW and its power by about 0.45 MW; the 2026-12-17 table had 7.9 MW, 0.395 kWh/kg and
+(Rerun 2026-12-23 with D-019's chilled trim, reabsorber and reflux drawn at 303 K, which raise
+every row's steam import by about 0.9 MW and its power by about 0.45 MW; the 2026-12-17 table had 7.9 MW, 0.395 kWh/kg and
 0.212 kWh/kg in the design row. The reading below holds as written.)
 
 Read: every case except 75 % stays inside SRC-1's ranges (ethylene 0.70-0.85 t/t, 75 % needs 0.873;
@@ -789,7 +790,9 @@ An Aspen Plus V14 model of the DWSIM flowsheet of D-012 (M201, X102, the flash C
 
 Decision: the stripper's overhead S26 is condensed in two steps. E-203 runs on cooling water to
 303 K, and a new chilled-water trim condenser E-206 takes it to 288 K at 240 kPa(a), above the
-temperature where EO hydrate forms (about 284 K, ASSUMED margin). The drum V-201's vapour S13 is
+temperature where EO hydrate forms (about 284 K, ASSUMED margin). The chilled water is supplied at
+285 K (ASSUMED, a 3 K approach), so the tube walls also stay above the hydrate temperature; the
+refrigeration units chill that loop and are colder themselves. The drum V-201's vapour S13 is
 then scrubbed in a new light-ends reabsorber C-204 (10 stages, 230-235 kPa(a)). Its solvent is
 the EO column's bottoms S23 plus a 2.0 t/h slipstream of lean absorbent from P-201 (S38, split
 off in X104), both chilled to 288 K in a new solvent cooler E-205 (cooling water to 303 K, then
@@ -825,18 +828,24 @@ with provenance calculated):
   1 t/h slipstream, 88 %; with 2 t/h, 99.5 %. Water-only runs at 6 and 9 t/h did not converge in
   RadFrac.
 - Duties:
-  - E-203: 10.1 MW (4.72 MW net, of which 66 % of the EO condenses at 303 K, plus 5.40 MW of reflux,
-    now drawn at 303 K).
+  - E-203: 10.3 MW (4.72 MW net, of which 66 % of the EO condenses at 303 K, plus 5.62 MW of reflux,
+    now drawn at 303 K with that condensate's composition, x(EO) about 0.66).
   - E-206: 1.28 MW chilled; at a COP of 3.0 (ASSUMED, as the product chiller), 425 kW of power (P7)
     and 1.70 MW to cooling water (Q16).
   - E-205: 381 kW on cooling water and 86 kW chilled (P8 29 kW, Q17 0.50 MW in all).
   - K-102: 49 kW (61 before) and 41 kW of intercooling.
-- The stripper's reboiler rises from 20.6 to 20.9 MW (Rmin 0.738, R 0.886) and Q5 from 7.90 to
-  **8.59 MW (0.395 -> 0.430 kWh/kg, 1.55 GJ/t)**. About 22 kmol/h of EO recirculate through
-  C-204 and the stripper. The EO column's reboiler Q3 rises from 6.53 to 6.94 MW, because its feed
+- The stripper's reboiler rises from 20.6 to 21.1 MW (Rmin 0.738, R 0.886) and Q5 from 7.90 to
+  **8.81 MW (0.395 -> 0.441 kWh/kg, 1.59 GJ/t)**: the wetter reflux drawn at 303 K accounts for
+  0.22 MW, the recycled solvent for the rest. About 22 kmol/h of EO recirculate through
+  C-204 and the stripper. The reabsorber's bottoms make the stripper feed S24 0.46 K cooler, so
+  the lean/rich exchanger takes 54.0 MW instead of 53.7 MW (Q8) and the lean cooler 16.2 MW
+  instead of 16.6 MW (Q9). The EO column's reboiler Q3 rises from 6.53 to 6.94 MW, because its feed
   S30 now arrives at 288 K, not 313 K. Glycol by hydrolysis rises by about 11 kg/h.
-- Totals: power **0.234 kWh/kg** (0.212 before), cooling water 3.08 kWh/kg (3.00 before). D-015's
-  sensitivity rerun is noted there; D-016's table has been rerun.
+- Totals: power **0.234 kWh/kg** (0.212 before), cooling water 3.07 kWh/kg (3.00 before). D-015's
+  sensitivity rerun is noted there; D-016's table has been rerun. (Corrected 2026-12-23 after
+  review: the first version gave the reflux S30's composition and left the other duties at their
+  pre-D-019 values, 0.430 kWh/kg and 3.08 kWh/kg; balance.py and propagate are now iterated until
+  no value changes.)
 
 Rejected:
 
@@ -970,8 +979,8 @@ I-6 are closed by D-015 (2026-12-17), I-2 by D-019 (2026-12-23).
   --write`) with the corrected steam import (0.395 kWh/kg, 1.42 GJ/t EO) and cooling water (3.00
   kWh/kg); process.yaml, the README and lca.yaml say the same. It still uses the published
   light-ends flow, which I-2 questions (that changes K-102's power, not a feed or an emission).
-  Regenerated again 2026-12-23 after D-019: steam 0.430 kWh/kg, power 0.234 kWh/kg, cooling water
-  3.08 kWh/kg, the light ends as calculated.
+  Regenerated again 2026-12-23 after D-019: steam 0.441 kWh/kg, power 0.234 kWh/kg, cooling water
+  3.07 kWh/kg, the light ends as calculated.
   Was: the LCA used the published steam import (0.49 GJ/t EO, 0.136 kWh/kg), not regenerated.
 - **I-7 (not checked).** The EO absorber, the carbonate CO2 removal (Q2, Q12, P4), E-102's trim
   cooling (Q7), the lean/rich exchanger beyond its sensible-heat sum (which only verifies
