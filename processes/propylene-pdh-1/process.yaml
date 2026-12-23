@@ -33,7 +33,7 @@ description: |
   tears. Core writes the heaters' convection-section steam and the regenerator's duty; a balance
   script gives the dehydrogenation heat (core writes none for an equilibrium step), the
   exchangers, compressors, refrigeration and heat pump on ideal-gas enthalpies and Raoult's law.
-  Per kg of propylene: 1.188 kg propane, 0.040 kg hydrogen exported, 0.755 kWh electricity, 0.30
+  Per kg of propylene: 1.188 kg propane, 0.040 kg hydrogen exported, 0.809 kWh electricity, 0.30
   kWh of HP steam exported, 0.419 kg of fossil CO2 from the heaters and the regenerator (before
   allocation). Propylene, hydrogen and steam are allocated by energy content. See DESIGN.md for
   every assumption.
@@ -81,8 +81,8 @@ chemistry:
     - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "from the fired heaters (0.413 kg/kg) and the coke burn (0.006 kg/kg), before allocation"}
     - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "combustion water vapour"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.755 kWh/kg: effluent compressor 0.357, cold box refrigeration 0.228, splitter heat pump 0.156, pumps, fans, blower and the deethaniser's condenser 0.015"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.49 kWh/kg removed: effluent and compressor coolers, refrigeration and heat-pump condensers, regenerator vent cooler"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.809 kWh/kg: effluent compressor 0.357, cold box refrigeration 0.228, splitter heat pump 0.209 (reflux 20.5, D-014), pumps, fans, blower and the deethaniser's condenser 0.015"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.54 kWh/kg removed: effluent and compressor coolers, refrigeration and heat-pump condensers, regenerator vent cooler"}
 basis:
   capacity: "480 kt/a of polymer-grade propylene (60 t/h in 8000 h), ASSUMED (DESIGN.md D-002), the scale of the one open design read"
   operating_hours_per_year: 8000

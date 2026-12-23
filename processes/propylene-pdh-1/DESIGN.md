@@ -203,21 +203,21 @@ fines. Electricity for the regeneration air blower (to 300 kPa(a)) is in P3.
 - **Propane-propylene splitter C-402** with an open heat pump, a component split (ASSUMED): 98.5 %
   of the propylene and 0.16 % of the propane overhead, which gives 99.6 mol% propylene; the
   bottoms (99.4 mol% propane) return to the reactors. Top 1000 kPa(a) and 292.5 K, bottom 1100
-  kPa(a) and 303.9 K (Raoult). Reflux 15 (ASSUMED; no open figure read; a close-boiling
-  separation needs a high reflux, and SRC-8's 113 m splitter many stages): 92 MW of boil-up,
-  supplied by compressing the overhead vapour to 1601 kPa(a), where it condenses 8 K above the
-  bottoms (ASSUMED), efficiency 0.80, 9.3 MW (P4); the trim condenser takes 18.5 MW. SRC-1's
-  photo caption names a heat pump compressor shelter.
+  kPa(a) and 303.9 K (Raoult). The reflux of 15 first assumed here was below the minimum;
+  **reflux 20.5 on 175 stages, D-014**. The heat pump compresses the overhead vapour to 1601
+  kPa(a), where it condenses 8 K above the bottoms (ASSUMED), efficiency 0.80, 12.6 MW (P4);
+  the trim condenser takes 21.7 MW (Q12). SRC-1's photo caption names a heat pump compressor
+  shelter.
 - Pumps (S16 to the deethaniser, the product, the splitter's reflux, the feed) are in P3.
 
 ## D-010 Energy flows, utilities and the thermodynamics of the script (2026-12-03)
 
 | per t of propylene | kWh | from |
 |---|---|---|
-| electricity | 755 | K-201 357, cold box 228, heat pump 156, pumps, fans, blower and the deethaniser condenser 15 |
+| electricity | 809 | K-201 357, cold box 228, heat pump 209 (D-014), pumps, fans, blower and the deethaniser condenser 15 |
 | fired heat (LHV) | 2070 (7.45 GJ) | the plant's own fuel gas, no import |
 | HP steam exported | 300 | core's firebox duty Q6 |
-| cooling water | 1485 | E-102, E-103, the refrigeration and heat-pump condensers, the regenerator vent cooler |
+| cooling water | 1538 | E-102, E-103, the refrigeration and heat-pump condensers, the regenerator vent cooler |
 
 - Electric drives for every machine (ASSUMED). No heat integration beyond E-101 and the heat
   pump.
@@ -258,7 +258,7 @@ Tier 1 against Tier 2, per t of propylene:
 | | Tier 1 (one design, net gas burnt) | Tier 2 (this flowsheet) |
 |---|---|---|
 | propane | 1187.9 kg (midpoint of SRC-6's 1158.7 and 1217.1) | 1187.6 kg |
-| electricity | 846.8 kWh (SRC-6) | 754.7 kWh |
+| electricity | 846.8 kWh (SRC-6) | 808.7 kWh (754.7 before D-014) |
 | hydrogen exported | none (burnt) | 39.7 kg |
 | HP steam exported | none counted (the source's boiler steam unquantified) | 300 kWh |
 | fossil CO2 | 419.1 kg | 419.0 kg (heaters 413.4, regenerator 5.6) |
@@ -306,13 +306,77 @@ Plausibility:
   their midpoint), 0.008 below SRC-1's 85 %. The 90 % selectivity per pass is SRC-4's; C3s equal to 2.3 % of
   the product leave with the fuel gas (the cold box's 1 % slip into the net gas and the
   deethaniser's), ASSUMED splits.
-- **Electricity 755 kWh/t**, 11 % below SRC-6's 847 kWh/t: not counted are the cooling-water
+- **Electricity 809 kWh/t** (755 before D-014), 4.5 % below SRC-6's 847 kWh/t: not counted are the cooling-water
   pumps and fans (in the shared proxy), feed treatment, nitrogen and instrument air, buildings;
   the refrigeration and heat-pump powers rest on ASSUMED efficiencies.
 - **Hydrogen 39.7 kg/t** against 47.9 kg/t from stoichiometry: the hydrogenolysis consumes some,
   12 % stays in the PSA tail gas, the coke makes a little.
 - **Energy**: fired heat 7.45 GJ/t, of which 5.0 GJ/t go to the reactors (the dehydrogenation heat
   alone is 3.1 GJ/t at 873 K).
+
+## D-014 The C3 splitter's reflux was below its minimum: reflux 20.5 on 175 stages (2026-12-23)
+
+**Finding.** A library-wide screen (ideal solution, Underwood) put C-402's minimum reflux at
+about 15.8 against D-009's reflux of 15. Checked here independently with Peng-Robinson
+(thermo 0.6.1, SRC-7; propylene-propane kij 0.0078 from thermo's ChemSep PR table), the
+column's pressures (1000 kPa(a) top, 1100 kPa(a) bottom, D-009) and the real feed: S22 leaves
+the deethaniser as saturated liquid at 2700 kPa(a) and flashes when let down onto the feed
+stage, 41 % of it to vapour (q 0.59), not a saturated liquid. The relative volatility of
+propylene to propane from PR is not constant: 1.10 at the top (99.6 % propylene), 1.19 at
+the feed, 1.21 at the bottom. Underwood with q 0.59 gives 16.8 with the bottom's volatility,
+19.0 with the feed's and 33.7 with the top's; the pinch on the PR equilibrium curve with
+constant molar overflow is at the feed, 18.9. Stage by stage (scripts/c402_column.py, below)
+the reflux the split needs falls with the stages to 22.5 at 150, 20.3 at 175, 19.4 at 200 and
+18.7 at 300 stages (each with its best feed stage): **the minimum reflux is about 18.7**. At
+reflux 15 the column reaches 86 mol% propylene overhead and 85 % recovery whether it has 175
+or 300 stages, against 99.6 mol% and 98.5 % (D-009). The design could not make its product.
+
+**Model.** ADR 0118 models every column stage by stage. This entry has no simulation model
+(no process/simulation.yaml; its reactors, cold box and PSA are core's propagation with
+ASSUMED splits), so the column is our own script, as the heat pump is the balance script's:
+scripts/c402_column.py reads S22 and S23, solves the propylene-propane column with PR on N
+equilibrium stages (total condenser and partial reboiler included, pressure linear from top to
+bottom), the component balances by Newton's method and the vapour flows from each stage's
+energy balance, and writes nothing. The flowsheet keeps C402 a component separator with D-009's
+split; the script shows the split is reached and sets the reflux the heat pump is sized on.
+Limits: the feed's 15 ppm of C2s are left out (they go overhead); one kij, so the volatility
+near pure propylene (1.10), which sets the stages, carries PR's uncertainty: a few per cent in
+it moves the minimum reflux by several units; ideal stages.
+
+**Decided** (ASSUMED): reflux **20.5**, 1.1 x the stage-by-stage minimum, on **175 equilibrium
+stages** (173 trays and the condenser and reboiler), feed on stage 113, the best for 175. The
+script gives 99.657 mol% propylene on a C3 basis (the split's 99.614), 98.54 % recovery
+(98.5 %) and 0.61 mol% propylene in the bottoms; condenser 124.8 MW, reboiler 116.8 MW (the
+feed's flash vapour is why the reboiler needs less than the condenser removes). A heat-pumped
+splitter trades reflux for stages, its energy being the compressor's; 1.1 x the minimum is
+the usual order for close-boiling splitters, and 175 stages keep the tower in the range SRC-8's
+113.3 m splitter suggests (our arithmetic, not the source's: 173 trays at an ASSUMED 0.9 tray
+efficiency and 0.6 m spacing are about 115 m).
+
+**Consequences** (scripts/balance.py at C402_REFLUX 20.5, written into the flowsheet): the heat
+pump compressor P4 12.56 MW (9.34 before), the trim condenser Q12 21.73 MW (18.52), P3 902 kW
+(874; the reflux pump). The overhead vapour's latent heat (124 MW by thermo's heats of
+vaporization) covers the 117 MW the reboiler needs; the rest condenses in the trim condenser.
+Electricity 808.7 kWh/t (754.7), cooling water 1538 kWh/t (1485); the material balance, the
+steam export and the allocation shares do not change (the split is the same). The LCA is
+regenerated (`cheme assess lca --write`); the benchmark reason for the electricity (847 kWh/t,
+SRC-6) is updated.
+
+Rejected: more stages at reflux 15 (infeasible at any count); a lower purity or recovery (the
+product specification is D-002's); cooling the feed to a saturated liquid (it would lower the
+minimum by about one unit, but the bubble point at the feed stage, 299 K, is below the cooling
+water's return).
+
+**C-401 checked briefly, not changed.** The same screen flagged the deethaniser (reflux 1.5 on
+the condensables against a minimum of about 3). With PR at 2700 kPa(a): the feed S16 at 288 K
+is 48 K below its bubble point (q 1.62); D-009's reflux is 1.11 per mol of the vapour
+distillate (hydrogen and methane included); Underwood gives anything from 1.8 (the top's
+volatilities) to 21.6 (the bottom's), 6.4 with their geometric mean, so it settles nothing for
+this non-sharp split (propane and propylene both slip overhead). The tighter limit looks to be
+the stripping: with the balance script's reboiler (13.4 MW, about 5000 kmol/h of boil-up) the
+stripping factor of ethane at the reboiler is 0.92, below 1, so no number of stages leaves only
+0.1 % of the ethane in the bottoms as the split assumes; a stripping factor of 1 needs about
+16 MW. Open: a stage-by-stage deethaniser with the light ends (Open inputs).
 
 ## Method and dependency table
 
@@ -321,6 +385,7 @@ Plausibility:
 | S1, S31, S35, the recycle-gas share, every flow and composition but the feeds' | propagate: four specs, R101, R102 (equilibrium), H101, R201, separators, tears S17 and S24 | reactions.yaml, the splits, the targets, the temperature and pressure of S7, R102's approach |
 | Q6, Q8 | propagate: conversion-step duties | the fuel, the air, the temperatures, Q2 to Q5 |
 | Q1 to Q5, Q7, Q9 to Q12, P1 to P4, the temperatures of S4, S5, S12, S22, S24 | scripts/balance.py | any stream (rerun the script after propagate, write its values, then propagate again for Q6 and Q8) |
+| C402's reflux (balance.py's C402_REFLUX), stages and feed stage | scripts/c402_column.py (stage by stage, Peng-Robinson; writes nothing) | S22, S23, the splitter's pressures (D-014) |
 | LCA outputs | cheme assess lca --write | the flowsheet or lca.yaml |
 
 ## Core features used (core 1.13.0)
@@ -360,7 +425,10 @@ Plausibility:
 - The combined feed exchanger's profile and approach (D-005).
 - The cold box's splits and refrigeration against a property package (D-008); the PSA's recovery
   and purity.
-- The splitter's reflux and stages, the heat pump's temperature lift (D-009).
+- The splitter's stages and reflux against a measured propylene-propane VLE or a second
+  property package (D-014: Peng-Robinson with one kij), the heat pump's temperature lift (D-009).
+- The deethaniser C-401 stage by stage: its boil-up looks too small to strip the ethane to the
+  split's 0.1 % (D-014).
 - A depropaniser and the selective hydrogenation with a real C3 LPG feed (D-001, D-003).
 - The steam export against a turbine drive or fuel-gas export (D-007).
 - Heater emissions, the sulfur and chloride fates (D-012); a commercial product specification

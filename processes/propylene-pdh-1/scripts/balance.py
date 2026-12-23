@@ -62,7 +62,7 @@ REJECT_K = 318.15  # refrigerant condensing on cooling water at 45 degC
 C401_KPA = 2700.0
 C401_REFLUX = 1.5  # molar reflux on the overhead's condensables
 C402_TOP_KPA, C402_BOT_KPA = 1000.0, 1100.0
-C402_REFLUX = 15.0  # polymer-grade splitter, ASSUMED (no open figure read)
+C402_REFLUX = 20.5  # D-014: 1.1 x the stage-by-stage minimum 18.7 on 175 stages, ASSUMED (scripts/c402_column.py)
 HP_DT = 8.0  # heat-pump condensing temperature above the splitter bottoms, K
 HP_EFF = 0.80  # heat pump compressor, isentropic
 CASING_LOSS = 0.015  # of the fired heat (LHV)
@@ -346,7 +346,7 @@ def main() -> None:
           f"effluent after E-101 {t10:.2f} K")
     print(f"K-201 stage ratio {ratio:.3f}, discharge {t_dis:.1f} K; C-401 top {t_top401:.1f} K, bottom {t_bot401:.1f} K; "
           f"C-402 top {t_top402:.1f} K, bottom {t_bot402:.1f} K, heat pump to {psat_hp:.0f} kPa(a) ({t_hp:.1f} K), "
-          f"reboiler {(C402_REFLUX + 1) * sum(v * hvap(c, t_top402) for c, v in n['S23'].items()) / 3600 / 1000:.1f} MW")
+          f"overhead vapour's latent heat {(C402_REFLUX + 1) * sum(v * hvap(c, t_top402) for c, v in n['S23'].items()) / 3600 / 1000:.1f} MW")
     print(f"cold box: net refrigeration {refrig / 1000:.2f} MW (expander {w_exp / 1000:.2f} MW), COP {cop(COLD_BOX_EVAP_K):.2f}; "
           f"deethaniser condenser {q_c401 / 1000:.2f} MW, COP {cop(DEC_EVAP_K):.2f}")
     power = p1 + p2 + p3 + p4
