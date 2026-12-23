@@ -23,20 +23,21 @@ description: |
   The effluent is cooled against the feed and scrubbed with water; 0.15 % of the cycle gas is
   purged to fuel; the cycle-gas compressor sends 14 % of the gas through hot potassium carbonate,
   which removes the CO2 the combustion makes. The rich absorbent is heated against the lean and
-  stripped; the overhead is condensed, its light ends recompressed into the loop, and the
+  stripped; the overhead is condensed on cooling water and a chilled-water trim, its light ends
+  scrubbed of ethylene oxide in a small reabsorber and recompressed into the loop, and the
   ethylene oxide distilled to 99.998 wt% and chilled to storage. A little ethylene oxide
   hydrolyses to glycol in the hot absorbent; a bleed carries it and the combustion water out and
   is concentrated to crude glycols. The reaction heat (26.7 MW) raises steam on the reactor
-  shell that serves the stripper, the regenerator, the EO column and the concentrator; 7.9 MW of
+  shell that serves the stripper, the regenerator, the EO column and the concentrator; 8.6 MW of
   MP steam are imported for the stripper, which has a rectifying section and a reflux at 1.2 times
   its minimum at an ASSUMED activity coefficient of ethylene oxide in water of 6.5 (DESIGN.md D-015);
   the plant is steam-neutral only at about 80 % selectivity (D-016).
 
-  Core solves the material balance with three tears and five design specifications (the product
+  Core solves the material balance with four tears and five design specifications (the product
   rate, the reactor feed's ethylene, oxygen and CO2, and the lean absorbent rate); R-101's duty
   comes from propagate on the elements basis, the other duties from scripts/balance.py. Per kg of
-  ethylene oxide: 0.770 kg ethylene, 0.761 kg oxygen, 0.015 kg methane, 0.395 kWh MP steam (DESIGN.md D-015),
-  0.212 kWh electricity, 3.00 kWh to cooling water; 0.352 kg CO2 vented. See DESIGN.md for every
+  ethylene oxide: 0.770 kg ethylene, 0.761 kg oxygen, 0.015 kg methane, 0.430 kWh MP steam (DESIGN.md D-015, D-019),
+  0.234 kWh electricity, 3.08 kWh to cooling water; 0.352 kg CO2 vented. See DESIGN.md for every
   assumption.
 families: [oxygenates]
 keywords: [ethylene oxide, EO, oxirane, direct oxidation, epoxidation, silver catalyst, ethyl chloride moderator, methane ballast, recycle gas, cycle gas, hot potassium carbonate, CO2 removal, absorber, stripper, light ends, EO purification, steam raising, design specification, recycle]
@@ -80,12 +81,12 @@ chemistry:
     - {chemical: ethylene-oxide, role: main-product, inventory_key: "product:EOP", note: "High-purity ethylene oxide 99.998 wt%, 20.0 t/h, chilled to 283 K for nitrogen-blanketed storage"}
     - {chemical: carbon-dioxide, role: emission, inventory_key: "product:CO2V", note: "CO2 of the ethylene burnt in R-101, vented from the carbonate regenerator, 0.352 kg per kg"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Condensate of the glycol bleed concentrator to biological treatment, 0.136 kg per kg"}
-    - {chemical: ethylene-glycol, role: waste, inventory_key: "product:GLY", note: "Crude glycols (72 wt% MEG in water) to incineration (or glycol recovery), 0.020 kg per kg"}
+    - {chemical: ethylene-glycol, role: waste, inventory_key: "product:GLY", note: "Crude glycols (72 wt% MEG in water) to incineration (or glycol recovery), 0.021 kg per kg"}
     - {chemical: methane, role: waste, inventory_key: "product:PURGE", note: "Inerts purge to the site fuel gas, 0.035 kg per kg (39 wt% methane, 32 wt% ethylene, 12 wt% CO2, the argon)"}
   utilities:
-    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam 1500 kPa(a) import, 0.395 kWh per kg (1.42 GJ/t, DESIGN.md D-015): the rest of the EO stripper's reboiler with its reflux; R-101 raises 26.7 MW (4.8 GJ/t) for the plant's own users"}
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.212 kWh per kg: cycle-gas and light-ends compressors, absorbent and carbonate pumps, product chiller, auxiliaries"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "3.00 kWh per kg removed by cooling water"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam 1500 kPa(a) import, 0.430 kWh per kg (1.55 GJ/t, DESIGN.md D-015, D-019): the rest of the EO stripper's reboiler with its reflux; R-101 raises 26.7 MW (4.8 GJ/t) for the plant's own users"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.234 kWh per kg: cycle-gas and light-ends compressors, absorbent and carbonate pumps, product chiller, the overhead trim and reabsorber solvent chillers (D-019), auxiliaries"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "3.08 kWh per kg removed by cooling water"}
 basis:
   capacity: "160 kt/a of high-purity ethylene oxide (20 t/h in 8000 h), ASSUMED normalisation basis (DESIGN.md D-002)"
   operating_hours_per_year: 8000
