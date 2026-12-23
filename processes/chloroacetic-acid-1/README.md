@@ -26,7 +26,7 @@ tears. `scripts/balance.py` gives the temperatures and duties core does not calc
 Headline numbers and their caveats:
 - 30 kt/a of 100 % MCA (ASSUMED), 5 t/h of solution with 0.12 wt% dichloroacetic and 0.04 wt%
   acetic acid: a technical grade.
-- Per kg of 100 % MCA: 0.638 kg acetic acid, 0.0137 kg acetic anhydride, 0.811 kg chlorine,
+- Per kg of 100 % MCA: 0.638 kg acetic acid, 0.0136 kg acetic anhydride, 0.811 kg chlorine,
   1.6 g hydrogen, 0.263 kWh LP steam, 0.014 kWh electricity, 0.783 kWh to cooling water; 1.386 kg of
   32 wt% hydrochloric acid leaves as co-product.
 - The design is optimistic: published plant figures for the same route are 0.68 to 0.70 kg
@@ -36,8 +36,10 @@ Headline numbers and their caveats:
   and the catalyst life are ASSUMED.
 - All burdens are on the MCA; the hydrochloric acid takes none (DESIGN.md D-011).
 
-Not covered: melt crystallisation, the trichloroethylene route, and di- or trichloroacetic acid as
-products.
+The route is demonstrated industrially (25 kt/a and above); its section data here come from patent
+examples. Not covered: melt crystallisation (demonstrated at 10 kt/a), the trichloroethylene route
+(industrial use reported, scale unverified), and di- or trichloroacetic acid as products. DESIGN.md
+D-001 gives the scale of every candidate route with its source.
 
 | path | what |
 |---|---|

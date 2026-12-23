@@ -87,7 +87,8 @@ monochloroacetic acid.
 (S25) to the hydrogenated acid (S24), the weak hydrochloric acid (S26) and the purge (S28).
 
 **Normal operation.** The acid is heated by the reactor effluent in E-201 and trickles with
-hydrogen over the palladium catalyst in R-201, which runs adiabatically. After E-202 the gas is
+hydrogen over the palladium catalyst in R-201, which runs adiabatically. E-202 cools and
+partly condenses the effluent; the gas, hydrogen with part of the HCl and a little acid vapour, is
 separated in V-201, freed of HCl in A-201 with the water of the hydrochloric acid and recycled by
 K-201; a small purge keeps inerts from building up.
 

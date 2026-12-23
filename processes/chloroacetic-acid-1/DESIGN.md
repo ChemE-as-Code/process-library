@@ -7,8 +7,8 @@ acid.
 
 ## Source register
 
-Only open sources are used: patents (read on Google Patents, 2026-12-23), one trade-journal
-article, one contractor's web page, a public-domain table and open Python packages. The issue names an
+Only open sources are used: patents (read on Google Patents, 2026-12-23), four trade-press
+articles, one contractor's web page, a public-domain table and open Python packages. The issue names an
 Ullmann article; it was not read and nothing is taken from it. No licensed database was used.
 
 | id | source | used for |
@@ -23,9 +23,14 @@ Ullmann article; it was not read and nothing is taken from it. No licensed datab
 | SRC-8 | CN 104058947 A (2014), <https://patents.google.com/patent/CN104058947A/en> | light ends recycled to the chlorination; 2 to 5 % of the MCA over-hydrogenated (D-007, D-009) |
 | SRC-9 | Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT), <https://github.com/CalebBell/chemicals> | formation enthalpies, heat capacities, vapour pressures, heats of vaporization, single values with the package named (library ADR 0037) (D-010) |
 | SRC-10 | Wagman, D. D. et al. (1982), The NBS tables of chemical thermodynamic properties, J. Phys. Chem. Ref. Data 11 Suppl. 2, <https://srd.nist.gov/JPCRD/jpcrdS2Vol11.pdf> | heats of solution of HCl, as benzyl-chloride-1 uses them (D-008) |
-| SRC-11 | Luo Yan, China Chemical Industry News (weekly) 2018 no. 13, 2 July 2018, <https://www.chemnews.com.cn/c/2018-07-02/583614.shtml> (Chinese) | consumptions of the anhydride and the sulfur route per tonne, benchmark only (D-012) |
+| SRC-11 | Luo Yan, China Chemical Industry News (weekly) 2018 no. 13, 2 July 2018, <https://www.chemnews.com.cn/c/2018-07-02/583614.shtml> (Chinese) | consumptions of the anhydride and the sulfur route per tonne, benchmark only (D-012); which routes run industrially, plants and capacities in China (D-001) |
 | SRC-12 | Dalian Tianbang engineering, web page of its anhydride-route package, 2016, <http://www.xn--rss440k.cn/engineeringc.php?type=jstg&id=17> (Chinese) | consumptions and steam per tonne, cross-check only (D-012) |
 | SRC-13 | the library's acetic-acid-1, acetic-anhydride-1, chlor-alkali-1 and hydrogen-1 | feed compositions and states, LCI links (D-003, D-011) |
+| SRC-14 | CHEManager, 6 February 2012, <https://chemanager-online.com/en/news/akzonobel-strengthens-its-global-mca-position> | capacity of the Delfzijl plant (D-001) |
+| SRC-15 | Chemical Processing, 2020, <https://chemicalprocessing.com/industrynews/2020/nouryon-plans-mca-capacity-increase-in-the-netherlands> | that Nouryon reportedly hydrogenates in its plants (D-001) |
+| SRC-16 | CHEManager, 5 September 2018, <https://chemanager-online.com/en/news/pcc-hikes-mcaa-capacity-in-poland> | capacity of the Brzeg Dolny plant (D-001) |
+| SRC-17 | US 7,135,597 B2, <https://patents.google.com/patent/US7135597B2/en> | size of the reactive-distillation experiment (D-001) |
+| SRC-18 | US 4,172,957 A, <https://patents.google.com/patent/US4172957A/en> | feed rates of the hydration of trichloroethylene with iron chloride (D-001) |
 
 ## D-001 Route and boundary (2026-12-23)
 
@@ -40,7 +45,32 @@ its sections.
 
 Variants not covered: melt or solution crystallisation instead of the hydrogenation (the DCA
 then leaves with a mother liquor); the hydrolysis of trichloroethylene; sulfur as catalyst; the
-sale of DCA or trichloroacetic acid; reactive distillation (US 7,135,597 B2).
+sale of DCA or trichloroacetic acid; reactive distillation (SRC-17).
+
+### Demonstrated scale of the candidate routes
+
+"Demonstrated" means that an open source read here names an industrial plant or fleet with its
+capacity. "Unverified" means that none was found (searched 2026-12-23): it does not say that no
+plant exists. Capacities are kt/a of MCA as the source states them.
+
+| candidate | demonstrated scale | status |
+|---|---|---|
+| **Chosen:** acetic acid and chlorine, anhydride catalyst, hydrogenation on palladium, distillation | Taixing, China, 25 kt/a, on stream by 2006, Akzo Nobel joint venture; SRC-11 describes Akzo's process as this route. Delfzijl, Netherlands, above 100 kt/a in 2012 (SRC-14); its owner reportedly hydrogenates in its plants (SRC-15) | **demonstrated**, industrial, at about this design's 30 kt/a and above |
+| The same chlorination, melt crystallisation instead of the hydrogenation (VUCHT process) | SRC-11 counts it among the large continuous processes in industrial use; Fuxin, China, 10 kt/a, bought from Slovakia in 1999. That Fuxin runs the VUCHT process is our inference: the article names the country only | **demonstrated**, industrial, 10 kt/a; larger plants unverified |
+| Batch chlorination with sulfur as catalyst, usually crystallised | 215 kt/a in all in China in 2018, being phased out (SRC-11); no capacity of a single plant tied to it | **demonstrated**, industrial, as a fleet; plant size unverified |
+| Hydrolysis of trichloroethylene | SRC-11 reports industrial use in Japan and Europe, partly ended, without a plant or a capacity. The related hydration with iron chloride was run at 1.2 to 1.7 t/h of trichloroethylene (SRC-18, examples), mostly to chloroacetyl chloride | industrial use reported; **scale and present deployment unverified** |
+| Oxidation of 2-chloroethanol with nitric acid | SRC-11: used in very few countries, no plant or capacity | industrial use reported; **scale and present deployment unverified** |
+| Hydrolysis of chloroacetyl chloride | SRC-11 lists it as industrial, no plant or capacity | industrial use reported; **scale and present deployment unverified** |
+| Chlorination by reactive distillation | one laboratory column of 50 mm diameter, 0.85 kg of acetic acid charged (SRC-17) | laboratory only; **deployment unverified** |
+| Sale of DCA or trichloroacetic acid (a product variant, not another route to MCA) | no open source with a plant or a capacity read | **deployment unverified** |
+
+PCC's plant at Brzeg Dolny, Poland, 42 kt/a in 2018 (SRC-16), is not counted for a route: the
+article does not name the process. PCC's patents (SRC-1, SRC-2) describe the chosen one.
+
+What is demonstrated is the route, not this design. The chlorination data come from pilot
+examples (a few kg/h, SRC-1 and SRC-2). SRC-3's hydrogenation example feeds 1.62 t/h to a reactor of
+0.6 m by 16 m; R-201 takes about three times that. No open plant data were read for the
+combination of conditions used here.
 
 ## D-002 Capacity, product and operating hours (2026-12-23)
 
@@ -91,7 +121,7 @@ feed is set for 4 mol% acid chlorides in the crude.
 Reason: SRC-6 describes this column and finds no acetyl chloride in the gas after it. Chilled
 water replaces the brine other plants use; 293 K is 3 K above the melting point of acetic
 acid, a freezing risk the pumparound must manage (I-05). In V-102 the water of the acetic acid
-feed and of the light ends destroys acid chloride, which the anhydride make-up replaces: 0.0137 kg
+feed and of the light ends destroys acid chloride, which the anhydride make-up replaces: 0.0136 kg
 of anhydride per kg of MCA, inside the 0.01 to 0.03 t/t SRC-8 gives for plants with a catalyst column.
 
 Assumptions: complete reactions; HCl dissolved in the liquor left out. The model has two steps
@@ -120,8 +150,16 @@ heavies give a residue of 0.0077 kg per kg of MCA, between the 0.0055 and 0.01 o
 examples; both are ASSUMED.
 
 The outlet, 432 K, is the adiabatic temperature with the acids that evaporate into the hydrogen
-(scripts/balance.py); SRC-3's example ran at 444 K. The hydrogen loop: 60 % of the HCl flashed in V-201
-(ASSUMED), the gas scrubbed with the water of the hydrochloric acid, 5 % purged (ASSUMED).
+(scripts/balance.py); SRC-3's example ran at 444 K. The hydrogen loop: the gas of V-201 is scrubbed
+with the water of the hydrochloric acid, and 5 % of it purged (ASSUMED).
+
+E-202 and V-201 are one flash at 338 K and 320 kPa(a). 60 % of the HCl goes to the gas (ASSUMED: no
+open solubility in this liquid found), 40 % stays dissolved and dilutes the liquid. The hydrogen and
+that 60 % carry the vapours of acetic acid, water, MCA and DCA by Raoult's law: 0.48, 0.80, 0.014 and 0.012 % of
+each. V-201's `recovery:` holds these shares, scripts/balance.py checks each to 1 %, and Q7 is
+the enthalpy of S21 less that of the same gas and liquid (S23, S24). HCl's heat of solution in the
+acids is left out. (Before 2026-12-23's correction Q7 let all the HCl flash and V-201 only 60 %,
+with acetic acid as its only vapour; Q7 moved from 204.1 to 204.2 kW.)
 
 Catalyst: 13.8 m3 at 360 kg/h per m3 (SRC-3 Example 2), 0.5 t/m3 and a life of 2 years, both
 ASSUMED: no open catalyst life was read (I-02).
@@ -139,6 +177,7 @@ caustic vent scrubber outside the flowsheet; its caustic, 4.8 kg/h of NaOH with 
 
 The acid holds 0.79 wt% acetic acid, all that the gas carries at 293 K, 1.7 % of the acetyl fed.
 That is a loss and may be too much for some buyers; a colder condenser would halve it (I-05).
+The loop gas adds 0.01 wt% MCA (D-007).
 
 Check: 53.2 % of the chlorine fed leaves in the hydrochloric acid, 46.4 % in the product, 0.3 % in the
 heavies, 0.1 % in the tail gas. The stoichiometric 0.3859 kg of HCl per kg of MCA becomes 0.443
@@ -209,7 +248,7 @@ Consumptions, kg per kg of MCA:
 | | stoichiometry | this design | SRC-11 anhydride / sulfur | SRC-12 | Tier-0 estimate |
 |---|---|---|---|---|---|
 | acetic acid | 0.6355 | 0.638 | 0.7 / 0.8 | 0.680 | 0.6355 |
-| acetic anhydride | 0 | 0.0137 | 0.07 / 0 | 0.060 | 0 |
+| acetic anhydride | 0 | 0.0136 | 0.07 / 0 | 0.060 | 0 |
 | chlorine (Cl2) | 0.7503 | 0.811 | 0.9 / 1.0 | 0.900 | 0.7503 |
 
 - **Acetic acid** is only 0.4 % above stoichiometry because the anhydride brings acetyl groups
@@ -261,7 +300,8 @@ No thermal screening was run: there is no open rate for it (I-01).
 | recycles | core tears S13 and S18 (ADR 0060) | flowsheet `tears:` |
 | reactors | core conversion steps, patent examples | flowsheet, reactions.yaml |
 | Q1, P1, S18's temperature | core (conversion duty, compressor) | flowsheet |
-| separators | component splits, ASSUMED; four checked | flowsheet `recovery:`, scripts/balance.py |
+| separators | component splits, ASSUMED; eight checked (V-101, C-101, V-201) | flowsheet `recovery:`, scripts/balance.py |
+| V-201's vapour and E-202's duty | one flash, scripts/balance.py | D-007 |
 | other temperatures and duties | scripts/balance.py | D-006 to D-010 |
 
 ## Core limits hit
@@ -282,4 +322,6 @@ No thermal screening was run: there is no open rate for it (I-01).
 - I-04: heat of R-101 to C-301 and C-102.
 - I-05: colder off-gas condensation against the acetic acid in the hydrochloric acid.
 - I-06: open prices of MCA and hydrochloric acid for the allocation.
-- I-07: vapour-liquid data of acetic acid, MCA and DCA in place of Raoult's law.
+- I-07: vapour-liquid data of acetic acid, MCA and DCA in place of Raoult's law, and the solubility
+  of HCl in them (V-201's 60 %).
+- I-08: plants and capacities of the routes marked unverified in D-001.

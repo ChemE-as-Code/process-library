@@ -7,12 +7,15 @@ Fast and without core: the propagated flowsheet is read as YAML.
 - the acetic acid and the chlorine used lie above the stoichiometric minimum;
 - the crude, the product, the hydrochloric acid and the hydrogen ratio meet their specifications;
 - the consumptions the README states are the flowsheet's;
+- V-201's split and E-202's duty come from one flash (same HCl partition, same vapours);
+- DESIGN.md gives each candidate route a demonstrated scale or calls it unverified;
 - the feeds link to their library producers, and glycine-1 links its feed to this product, whose
   strength is the one glycine-1 takes.
 """
 
 from __future__ import annotations
 
+import importlib.util
 import re
 from pathlib import Path
 
@@ -132,6 +135,34 @@ def test_streams_meet_their_specifications(comps, kg):
     assert share("S38", "DCA") < 0.0015
     ratio = (kg("S19")["H2"] / comps["H2"]["molar_mass"]) / (kg("S16")["DCA"] / comps["DCA"]["molar_mass"])
     assert ratio == pytest.approx(3.72, abs=0.01)
+
+
+def test_effluent_cooler_and_separator_share_one_flash(flow):
+    spec = importlib.util.spec_from_file_location("mca_balance", PROC / "scripts" / "balance.py")
+    bal = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bal)
+    whole, gas, liquid = (bal.kmol(s) for s in ("S22", "S23", "S24"))
+    t, p = bal.val("S22", "temperature"), bal.val("S22", "pressure")
+    # the gas V-201 sends out is the flash of S22 with V-201's own HCl partition
+    partition = next(s for s in flow["steps"] if s["id"] == "V201")["recovery"]["outlets"]["gas"]["HCL"]
+    assert gas["HCL"] / whole["HCL"] == pytest.approx(partition, rel=1e-4)
+    vapour = bal.evaporated(whole, t, p, dissolved={"HCL": liquid["HCL"]})
+    for cid in ("HAC", "H2O", "MCA", "DCA"):
+        assert gas[cid] == pytest.approx(vapour[cid], rel=0.01), cid
+    # and E-202 cools S21 to exactly that gas and liquid
+    hot = bal.two_phase_enthalpy(bal.kmol("S21"), bal.val("S21", "temperature"), bal.val("S21", "pressure"))
+    cold = bal.enthalpy(gas, t, vapour=True) + bal.enthalpy(liquid, t)
+    duty = next(s for s in flow["streams"] if s["id"] == "Q7")["state"]["design"]["duty"]["value"]
+    assert (hot - cold) / 3600 == pytest.approx(duty, abs=0.2)
+
+
+def test_design_gives_every_route_its_scale():
+    text = (PROC / "DESIGN.md").read_text(encoding="utf-8")
+    table = text.split("### Demonstrated scale of the candidate routes")[1].split("\n## ")[0]
+    rows = [r.strip("|").split("|") for r in table.splitlines() if r.startswith("| ")][1:]
+    assert len(rows) == 8
+    for route, _, status in rows:
+        assert re.search(r"\*\*[^*]*(demonstrated|unverified)[^*]*\*\*", status), route
 
 
 def test_links_to_producers_and_from_glycine():

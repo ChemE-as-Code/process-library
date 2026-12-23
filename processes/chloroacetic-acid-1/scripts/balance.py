@@ -16,7 +16,9 @@ model for (DESIGN.md L-1 to L-4):
 
 Enthalpy basis: liquids from 298.15 K at the constant heat capacities of process/materials.yaml,
 vapours of the acids and the acid chloride as liquid plus heat of vaporization, HCl, Cl2, O2 and
-H2 as ideal gases (also where dissolved). No property package of core covers these mixtures.
+H2 as ideal gases (also where dissolved: the heat of solution of HCl in the organic acids is left
+out). In the hot effluent of R-201 (S20, S21) all HCl counts as gas; the energy balances from R-201 to
+E-202 do not depend on that but for S20's and S21's temperatures. No property package of core covers these mixtures.
 
 Run: cheme run scripts/balance.py (prints the table; writes the balance-output JSON of the
 library's ADR 0027 when BALANCE_OUTPUT names a file).
@@ -60,6 +62,7 @@ MIN_APPROACH = 10.0  # K, of the feed/effluent exchanger, ASSUMED
 GAS_ACCL, GAS_HAC = 0.0448, 0.0170
 CRUDE_HCL = 0.004  # mass fraction of HCl left in the crude: US 10,494,325 B2 (SRC-1)
 SPLIT_TOLERANCE = 0.05  # relative, of the checks
+FLASH_TOLERANCE = 0.01  # relative, of V-201's vapour, which also sets E-202's duty
 
 GASES = ("HCL", "CL2", "O2", "H2")
 MM = {"NAOH": 39.997}
@@ -139,14 +142,17 @@ def bubble(flows, p):
     return solve(lambda t: sum(n / total * psat(c, t) for c, n in liq.items() if c in PSAT) - p, 250, 520)
 
 
-def evaporated(flows, t, p):
-    """Vapour flows, kmol/h, of the condensables in equilibrium with the gases of a stream."""
-    gas = sum(n for c, n in flows.items() if c in GASES)
+def evaporated(flows, t, p, dissolved=None):
+    """Vapour flows, kmol/h, of the condensables in equilibrium with the gases of a stream.
+    ``dissolved``: kmol/h of each gas that stays in the liquid (none unless given); it leaves the
+    gas and dilutes the liquid."""
+    held = sum((dissolved or {}).values())
+    gas = sum(n for c, n in flows.items() if c in GASES) - held
     liq = {c: n for c, n in flows.items() if c not in GASES}
     vap = dict.fromkeys(liq, 0.0)
     for _ in range(200):
         left = {c: liq[c] - vap[c] for c in liq}
-        total = sum(left.values())
+        total = sum(left.values()) + held
         y = {c: left[c] / total * psat(c, t) / p if c in PSAT else 0.0 for c in liq}
         s = sum(y.values())
         if s >= 0.98:
@@ -210,8 +216,8 @@ def column(name, feed, top, bottom, p_top, p_bottom):
     return q_reb, q_cond, t_bot
 
 
-def check(what, stated, wanted):
-    ok = abs(stated - wanted) <= SPLIT_TOLERANCE * wanted
+def check(what, stated, wanted, tolerance=SPLIT_TOLERANCE):
+    ok = abs(stated - wanted) <= tolerance * wanted
     print(f"check {what}: flowsheet {stated:.5f}, wanted {wanted:.5f} {'ok' if ok else 'DIFFERS'}")
     return ok
 
@@ -275,20 +281,28 @@ def main() -> None:
     h21 = h20 - q6 * 3600.0
     t21 = solve(lambda t: two_phase_enthalpy(s20, t, val("S21", "pressure")) - h21, 330, 455)
     out["S21"] = {"temperature": round(t21, 2)}
-    t22 = val("S22", "temperature")
-    q7 = (h21 - two_phase_enthalpy(s20, t22, val("S22", "pressure"))) / 3600.0
+    # E-202 and V-201 are one flash: the duty takes the gas and the liquid V-201 sends out, and the
+    # condensables of that gas are checked against Raoult's law with the HCl partition of V-201's
+    # recovery (the undissolved HCl alone carries vapour, the dissolved HCl dilutes the liquid)
+    s22, s23, s24 = kmol("S22"), kmol("S23"), kmol("S24")
+    t22, p22 = val("S22", "temperature"), val("S22", "pressure")
+    if {val(s, "temperature") for s in ("S23", "S24")} != {t22} or {val(s, "pressure") for s in ("S23", "S24")} != {p22}:
+        raise SystemExit("V-201's outlets are not at the state of S22 (D-007)")
+    flashed = evaporated(s22, t22, p22, dissolved={c: n for c, n in s24.items() if c in GASES})
+    for c, n in flashed.items():
+        if c in PSAT and n:
+            ok.append(check(f"V-201 {c} in the gas, kmol/h", s23.get(c, 0.0), n, FLASH_TOLERANCE))
+    q7 = (h21 - enthalpy(s23, t22, vapour=True) - enthalpy(s24, t22)) / 3600.0
     out["Q7"] = {"duty": round(q7, 1)}
     print(f"R-201: heat of reaction {heat / 3600:.1f} kW, outlet {t20:.1f} K with {vap:.2f} kmol/h of acids "
           f"evaporated into the hydrogen ({dry:.1f} K without); E-201 approach {t20 - t16:.1f} K hot end, "
           f"{t21 - t15:.1f} K cold end")
     if min(t20 - t16, t21 - t15) < MIN_APPROACH:
         raise SystemExit("E-201's approach is below its minimum (D-007)")
-    s23, s24 = kmol("S23"), kmol("S24")
-    gas23 = sum(n for c, n in s23.items() if c in GASES)
-    p_hac = s24["HAC"] / sum(s24.values()) * psat("HAC", t22)
-    ok.append(check("V-201 acetic acid in the gas, kmol/h", s23["HAC"], gas23 * p_hac / (val("S23", "pressure") - p_hac)))
+    print(f"V-201: {s23['HCL'] / s22['HCL']:.3f} of the HCl in the gas; vapour to flowsheet split: "
+          + ", ".join(f"{c} {n / s22[c]:.4g}" for c, n in flashed.items() if n))
 
-    # A-201: HCl and acetic acid absorbed into all the water, adiabatic
+    # A-201: HCl and the acids' vapour absorbed into all the water, adiabatic
     s25, s26, s27 = kmol("S25"), kmol("S26"), kmol("S27")
     h26 = (enthalpy(s23, val("S23", "temperature"), vapour=True) + enthalpy(s25, val("S25", "temperature"))
            - enthalpy(s27, val("S27", "temperature")) - H_ABS_DILUTE * s26["HCL"])
