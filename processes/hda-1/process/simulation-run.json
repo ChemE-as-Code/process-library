@@ -4,8 +4,8 @@
   "cases": {
     "design": {
       "case": "design",
-      "run_at": "2026-11-03T23:15:57Z",
-      "tool": "cheme-as-code 1.4.1",
+      "run_at": "2026-12-22T22:05:38Z",
+      "tool": "cheme-as-code 1.17.0",
       "simulator": {
         "name": "dwsim",
         "version": "9.0.5.0",
@@ -14,16 +14,13 @@
       "property_package": "Peng-Robinson (PR)",
       "model_fingerprint": "ec2b3144d57c3ccc",
       "inputs": {
-        "commit": "45b79e1ac5c67186ff85bcefe03dd88b831b40b4",
-        "dirty": [
-          "process/flowsheet.yaml",
-          "process/simulation.yaml"
-        ],
+        "commit": "22c7fa8357829d202ee0675577c488af935a5508",
+        "dirty": [],
         "fingerprints": {
-          "process/flowsheet.yaml": "sha256:13ec7bebda6517c5d8183116708a5db507402f633a3ca2a5e42012deda8b2f8c",
+          "process/flowsheet.yaml": "sha256:8869c64bdfb2bd39c2a4238c9f16c489c1b736dc45cb5a75802718853fce23c5",
           "process/materials.yaml": "sha256:ec966479da5a421c8457b263acbffb87125349725c69d2073a1f027849a27a43",
           "process/reactions.yaml": "sha256:2ec0a79e29712a6b923899089ed2ea2c8741741f7f888adba1508f26824320df",
-          "process/simulation.yaml": "sha256:3d11cbfbef2c1e6059f4d02bbbc75cb95f667a8a298743a0c807f729ea56b87f"
+          "process/simulation.yaml": "sha256:e19a4504e205a1b5519fe6d98e4c7f8d0ee6a1b7b053fb5d9e1e4177f3e58efe"
         }
       },
       "converged": true,
@@ -298,13 +295,16 @@
           "converged": true,
           "results": {
             "condenser_kW": 26.773860626206293,
-            "reboiler_kW": 1276.8993091671805,
+            "reboiler_kW": 1293.3848712796903,
             "min_reflux": -0.017480041111345733,
             "min_stages": 2.061265164271448,
             "stages": 3.0209322145344033
           },
           "messages": [],
-          "warnings": [],
+          "warnings": [
+            "stream S19 (design): the mole fractions C201 returned sum to 1.0000217, not 1 within 1e-06 (kept as returned, not normalised)",
+            "stream S20 (design): the mole fractions C201 returned sum to 0.99999886, not 1 within 1e-06 (kept as returned, not normalised)"
+          ],
           "coupling": "native"
         },
         {
@@ -321,7 +321,10 @@
             "stages": 37.82864004315216
           },
           "messages": [],
-          "warnings": [],
+          "warnings": [
+            "stream S26 (design): the mole fractions C202 returned sum to 0.99993923, not 1 within 1e-06 (kept as returned, not normalised)",
+            "stream S22 (design): the mole fractions C202 returned sum to 1.0001709, not 1 within 1e-06 (kept as returned, not normalised)"
+          ],
           "coupling": "native"
         },
         {
@@ -334,7 +337,9 @@
             "duty_kW": -314.5632620378601
           },
           "messages": [],
-          "warnings": [],
+          "warnings": [
+            "stream S21 (design): the mole fractions E207 returned sum to 0.99993923, not 1 within 1e-06 (kept as returned, not normalised)"
+          ],
           "coupling": "native"
         },
         {
@@ -1230,7 +1235,7 @@
           "id": "S19",
           "values": {
             "temperature": {
-              "value": 189.018,
+              "value": 308.81,
               "unit": "K"
             },
             "pressure": {
@@ -1526,7 +1531,7 @@
           "id": "Q5",
           "values": {
             "duty": {
-              "value": 1276.9,
+              "value": 1293.38,
               "unit": "kW"
             }
           },
@@ -1656,7 +1661,7 @@
       "findings": [
         {
           "file": "process/flowsheet.yaml",
-          "line": 494,
+          "line": 504,
           "level": "info",
           "rule": "cheme.process-sim-recycle",
           "message": "recycle loop torn at stream S9: solved iteratively (DWSIM Recycle), chosen by cheme-as-code",
@@ -1668,7 +1673,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 605,
+          "line": 624,
           "level": "info",
           "rule": "cheme.process-sim-recycle",
           "message": "recycle loop torn at stream S31: solved iteratively (DWSIM Recycle), chosen by cheme-as-code",
@@ -1680,7 +1685,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 560,
+          "line": 576,
           "level": "info",
           "rule": "cheme.process-sim-recycle",
           "message": "recycle loop torn at stream S28: solved iteratively (DWSIM Recycle), chosen by cheme-as-code",
@@ -1692,7 +1697,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 748,
+          "line": 779,
           "level": "info",
           "rule": "cheme.process-sim-recycle",
           "message": "recycle loop torn at stream S23: solved iteratively (DWSIM Recycle), chosen by cheme-as-code",
@@ -1776,7 +1781,72 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 411,
+          "line": 719,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S19 (design): the mole fractions C201 returned sum to 1.0000217, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S19",
+            "C201"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S19+C201"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 731,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S20 (design): the mole fractions C201 returned sum to 0.99999886, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S20",
+            "C201"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S20+C201"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 743,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S26 (design): the mole fractions C202 returned sum to 0.99993923, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S26",
+            "C202"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S26+C202"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 755,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S21 (design): the mole fractions E207 returned sum to 0.99993923, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S21",
+            "E207"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S21+E207"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 767,
+          "level": "warning",
+          "rule": "cheme.process-composition-sum",
+          "message": "stream S22 (design): the mole fractions C202 returned sum to 1.0001709, not 1 within 1e-06 (kept as returned, not normalised)",
+          "ids": [
+            "S22",
+            "C202"
+          ],
+          "hint": "the simulator did not close this outlet (a shortcut column holds its key specs without re-closing the rest): review the unit's specs; the BFD/PFD export checks fractions to 1e-6",
+          "id": "process/flowsheet.yaml#process-composition-sum:S22+C202"
+        },
+        {
+          "file": "process/flowsheet.yaml",
+          "line": 415,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
           "message": "stream S2 (design): pressure simulated 30 kPa(a), assumed 150 kPa(a)",
@@ -1788,10 +1858,10 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 700,
+          "line": 727,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
-          "message": "stream S19 (design): temperature simulated 189.02 K, assumed 313.15 K",
+          "message": "stream S19 (design): temperature simulated 308.81 K, assumed 313.15 K",
           "ids": [
             "S19"
           ],
@@ -1800,7 +1870,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 755,
+          "line": 787,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
           "message": "stream S23 (design): pressure simulated 30 kPa(a), assumed 150 kPa(a)",
@@ -1812,10 +1882,10 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 812,
+          "line": 845,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
-          "message": "stream Q5 (design): duty simulated 1276.9 kW, assumed 1424.87 kW",
+          "message": "stream Q5 (design): duty simulated 1293.38 kW, assumed 1424.87 kW",
           "ids": [
             "Q5"
           ],
@@ -1824,7 +1894,7 @@
         },
         {
           "file": "process/flowsheet.yaml",
-          "line": 820,
+          "line": 853,
           "level": "warning",
           "rule": "cheme.process-sim-deviation",
           "message": "stream Q6 (design): duty simulated 26.7739 kW, assumed 157.8 kW",
@@ -2204,14 +2274,14 @@
             {
               "id": "C201",
               "unit": "shortcut_column",
-              "heat_in_kW": 1250.1254485409743,
+              "heat_in_kW": 1266.611010653484,
               "work_in_kW": 0.0,
               "basis": "simulator",
               "status": "ok",
               "enthalpy_in_kW": -1909.9691186850823,
-              "enthalpy_out_kW": -659.843670144108,
+              "enthalpy_out_kW": -643.3581080315982,
               "residual_kW": 0.0,
-              "tolerance_kW": 12.792251397278251
+              "tolerance_kW": 12.957107018403349
             },
             {
               "id": "C202",
@@ -2261,7 +2331,7 @@
               "S24",
               "S34"
             ],
-            "heat_in_kW": -2186.3950878018427,
+            "heat_in_kW": -2169.909525689333,
             "work_in_kW": 564.8236092903076,
             "basis": "formation",
             "reasons": [],
@@ -2271,9 +2341,9 @@
             },
             "status": "ok",
             "enthalpy_in_kW": -1671.6514084947082,
-            "enthalpy_out_kW": -1369.4731111796425,
+            "enthalpy_out_kW": -1352.9875490671327,
             "residual_kW": 0.8823557257018066,
-            "tolerance_kW": 28.020550601702993,
+            "tolerance_kW": 27.855694980577894,
             "formation_kW": -1927.257240580341,
             "project_formation_kW": -1925.920524008635
           }
@@ -2404,7 +2474,7 @@
         ],
         "utilities": {
           "totals_kW": {
-            "hot_utility": 8459.885466229707,
+            "hot_utility": 8476.371028342217,
             "cold_utility": 10646.28055403155,
             "power_in": 564.8236092903076,
             "power_out": 0.0,
@@ -2478,7 +2548,7 @@
               "id": "C201",
               "role": "reboiler",
               "class": "hot_utility",
-              "kW": 1276.8993091671805,
+              "kW": 1293.3848712796903,
               "terminal": "MPS"
             },
             {

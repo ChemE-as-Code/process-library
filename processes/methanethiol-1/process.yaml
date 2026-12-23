@@ -30,7 +30,7 @@ description: |
   The flowsheet is solved by DWSIM 9.0.5 (Peng-Robinson as the substitute for PR-MHV2, three
   tear streams, shortcut columns) with the H2S generator by cheme-as-code's conversion model:
   0.693 kg methanol, 0.700 kg sulfur and 0.044 kg hydrogen per kg of 99.8 wt% mercaptan, with
-  0.020 kg dimethyl sulfide, 0.55 kWh LP steam and 0.022 kWh power. The plant's mass and its C,
+  0.020 kg dimethyl sulfide, 0.60 kWh LP steam and 0.024 kWh power. The plant's mass and its C,
   H, O and S close. The fresh H2S is set by hand for the 1.8 ratio, the purge share and the
   column specifications are assumed, and the shortcut columns, the substitute property package
   and the missing liquid-liquid split limit the accuracy (DESIGN.md).
@@ -76,11 +76,11 @@ chemistry:
     - {chemical: hydrogen-sulfide, role: waste, inventory_key: "product:PURGE", note: "Loop purge, 0.028 kg/kg, about 70 mol% H2S with H2, mercaptan, DME and COS, to the site's sulfur recovery: the cut-off exclusion acid-gas-to-sulfur-recovery (D-007)"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Reaction water from C-303, 0.389 kg/kg with about 0.2 wt% methanol, to biological treatment"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.022 kWh/kg: H2S compressor, recycle compressor, methanol pump, stripper feed pump (electric drives ASSUMED)"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.024 kWh/kg: H2S compressor, recycle compressor, methanol pump, stripper feed pump (electric drives ASSUMED)"}
     # Steam without inventory_key: the inventory counts it as heat delivered (kWh), the registry
     # slug by mass (kg); lca/mappings.yaml links feed:LPS to steam-heat.
-    - {chemical: steam, role: utility, note: "LP steam 450 kPa(a), 0.546 kWh/kg, the four column reboilers (feed:LPS); heat delivered"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.863 kWh/kg removed, 25/35 C (ASSUMED): H2S generator, reactor salt circuit, effluent cooler, column condensers"}
+    - {chemical: steam, role: utility, note: "LP steam 450 kPa(a), 0.597 kWh/kg, the four column reboilers (feed:LPS); heat delivered"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.915 kWh/kg removed, 25/35 C (ASSUMED): H2S generator, reactor salt circuit, effluent cooler, column condensers"}
     - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "0.228 kWh/kg removed, 6/12 C (the level of utility-chiller): effluent chiller and H2S stripper condenser; the chiller power is carried by this background, not by feed:POWER"}
 basis:
   capacity: "50 kt/a methyl mercaptan (6.25 t/h), ASSUMED: about the 49 kt/a one 150 kt/a methionine plant (dl-methionine-1) takes"
