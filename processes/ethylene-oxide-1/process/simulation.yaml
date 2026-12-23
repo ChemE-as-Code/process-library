@@ -9,9 +9,9 @@
 # E103 + R201 = E-201/E-202 (lean/rich exchanger). Steps below are named by step id first.
 #
 # This file covers what the flowsheet AS DRAWN lets DWSIM carry at one property package: the
-# aqueous side of the plant (NRTL, at most 4 bar(a)): the rich/bottoms mixer M201, the glycol
-# bleed split X102, the stripper overhead condenser and light-ends drum C103 (a flash) and the
-# glycol bleed concentrator C105. The gas loop with the reactor and the stripper, the EO column
+# aqueous side of the plant (NRTL, at most 4 bar(a)): the mixer M201 of the rich absorbent and the
+# reabsorber's bottoms, the glycol bleed split X102 and the glycol bleed concentrator C105 (the
+# stripper overhead condenser C103 until D-019, see below). The gas loop with the reactor and the stripper, the EO column
 # and the product chiller need energy streams the flowsheet does not draw one per duty; they
 # are run from scripts/dwsim-crosscheck/ on a temporary copy (D-012), not here.
 #
@@ -47,7 +47,7 @@ simulator: dwsim
 property_package: NRTL
 method_selection:
   facts:
-    pressure_value: 4            # the highest pressure of the simulated units: C103's condensate S30 and the rich absorbent S24 at 400 kPa(a)
+    pressure_value: 4            # the highest pressure of the simulated units: the rich absorbent S24 at 400 kPa(a) (C103's condensate S30 until D-019)
     pressure_unit: bar(a)
     is_polar: true               # water, ethylene oxide, glycol: oxygenates
     is_electrolyte: false        # the carbonate unit A101 is excluded; nothing simulated here is ionic
@@ -55,24 +55,26 @@ method_selection:
     interaction_parameters_available: true   # UNCERTAIN: whether DWSIM's NRTL set holds fitted pairs for EO-water, EO-glycol and for the dissolved gases cannot be read from the databank (D-012); the dissolved gases (CO2, C2H4, CH4, O2, Ar, C2H6) are treated as ordinary NRTL components by vapour-pressure extension, which is a substitution, not a model of gas solubility
     liquid_liquid_expected: false  # EO and water are miscible; glycol and water are miscible
     vapor_association_expected: false  # no carboxylic acids or HF
-exclude: [M101, M102, E101, R101, E102, C101, X101, K102, M104, K101, X103, A101, M103, R201, C102, E103, C104, E104]
+# - C103, X104, C106 (D-019: the overhead condenser with its chilled-water trim E-206, the lean
+#   slipstream and the light-ends reabsorber C-204 with its solvent cooler E-205): C103 has three
+#   energy streams since D-019 (Q10, Q16, P7) and C106 two (Q17, P8), which DWSIM refuses ("one
+#   energy stream per duty"); X104 splits E103's outlet, which is excluded; and their gases need
+#   Henry's law, which DWSIM's NRTL here does not apply. Their splits come from Aspen Plus (a flash
+#   and a RadFrac with the gases as Henry components, process/aspen/c103-c106-design.inp); DWSIM's
+#   flash of C103 at the earlier 313 K is recorded in D-013 and D-014.
+exclude: [M101, M102, E101, R101, E102, C101, X101, K102, M104, K101, X103, A101, M103, R201, C102, E103, C103, C104, E104, X104, C106]
 specs:
   M201: {}
   X102:
     split:
-      bleed: {value: 0.0047742, provenance: assumed, source: "flowsheet S28/S27: the bleed fraction core's spec `lean` solved (3118.02 / 653118 kg/h), D-006"}
-  C103:
-    unit: flash
-    temperature: {value: 313.15, provenance: assumed, source: "D-007: the stripper overhead condensed at 313 K (flowsheet S13, S30)"}
-    pressure: {value: 240, provenance: assumed, source: "D-007: flowsheet S13 at 240 kPa(a)"}
-    outlets: {lights: vapor, liq: liquid}
+      bleed: {value: 0.0047871, provenance: assumed, source: "flowsheet S28/S27: the bleed fraction core's spec `lean` solved (3126.59 / 653127 kg/h), D-006, D-019"}
   C105:
     unit: distillation_column         # D-017: rigorous (ADR 0118), seeded by the shortcut run; the evaporator it stands for is a few stages of a rigorous column
     stages: 17                        # ASSUMED, D-017: the seed (rigorous-spec); 3 and 2 stages give the same fractions to 6 digits
     feed_stage: 16                    # ASSUMED, D-017: Kirkbride (rigorous-spec)
     condenser: total
     condenser_spec: {reflux_ratio: 0.05}  # ASSUMED, D-017: just above the shortcut's minimum (0.033), the reflux of an evaporator's condenser wash
-    reboiler_spec: {flow: {value: 10.923, unit: kmol/h, provenance: assumed, source: "D-017: the shortcut run's bottoms (10.8981 kmol/h), raised to 10.923 so that the bottoms water fraction is the flowsheet's S34 value 0.5753"}}
+    reboiler_spec: {flow: {value: 11.088, unit: kmol/h, provenance: assumed, source: "D-017, D-019: the flowsheet's S34 molar flow (411.589 kg/h at x(H2O) 0.5663 since D-019; was 10.923 kmol/h, tuned from the shortcut run's 10.8981 kmol/h to the earlier S34 water fraction 0.5753)"}}
     condenser_pressure: {value: 101.325, provenance: assumed, source: "D-006: atmospheric concentrator (the flowsheet's S33 and S34 are at 300 kPa(a): an open inconsistency, D-012 I-3)"}
     reboiler_pressure: {value: 110, provenance: assumed, source: "ASSUMED: 10 kPa above the condenser"}
     outlets: {top: distillate, bot: bottoms}
