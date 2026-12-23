@@ -1,0 +1,92 @@
+# Process Atlas manifest of propylene-oxide-sm-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest.
+schema: cheme-as-code/process/v1
+id: propylene-oxide-sm-1
+title: Propylene oxide and styrene by the ethylbenzene hydroperoxide route (PO/SM, 300 kt/a propylene oxide, concept)
+summary: >-
+  Propylene oxide (300 kt/a) and styrene (649 kt/a) from ethylbenzene, air and propylene: air
+  oxidation to ethylbenzene hydroperoxide, epoxidation over titanium on silica, dehydration of
+  1-phenylethanol to styrene, hydrogenation of the acetophenone. Conversions from patents, checked
+  against the LVOC BREF and the MIDDEN report. Concept.
+description: |
+  Ethylbenzene is oxidised with air in the liquid phase at about 140 C and 2.3 bar(a), at 10.8 %
+  conversion per pass, to ethylbenzene hydroperoxide. The unreacted ethylbenzene is distilled off
+  under vacuum until the hydroperoxide is 35 wt%, and the acids are washed out with caustic. The
+  hydroperoxide epoxidises propylene (11 mol per mol) over titanium on silica at 100 C and 40 bar.
+  The propylene is recycled from two columns, and the propylene oxide is purified in a step that
+  stands for the extractive columns of a real plant. The ethylbenzene is recovered and recycled, and
+  the 1-phenylethanol is dehydrated over alumina at 300 C to styrene. The acetophenone made in the
+  oxidation and the epoxidation is hydrogenated to 1-phenylethanol and returned.
+
+  The three recycles are solved in the flowsheet. The plant makes 2.16 t of styrene per t of
+  propylene oxide and uses 1.09 t of ethylbenzene per t of styrene. Its steam (2265 kWh/t of
+  styrene) and power (125 kWh/t) are below the ranges of the LVOC BREF 2017 (3100 to 3900 and 160 to
+  200 kWh/t): losses, stripping, the real extractive train and minor consumers are not modelled, so
+  they are a lower estimate (DESIGN.md D-011). The burdens are allocated between the two products by
+  mass (D-010).
+
+  The PO/TBA route and the cumene hydroperoxide route are not covered.
+families: [oxygenates, styrenics]
+keywords: [propylene oxide, styrene, PO/SM, SMPO, POSM, ethylbenzene hydroperoxide, epoxidation, titanium silica catalyst, 1-phenylethanol, methylbenzyl alcohol, dehydration, acetophenone hydrogenation, co-production]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, hydrogenation, compression, heat-exchange]
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept design from open sources; not reviewed by a person. Conversions and selectivities are
+    single patent examples combined with LVOC BREF ranges (L-2). Every separation is a specified
+    recovery, and one step stands for about six propylene oxide columns (L-1). Ideal
+    thermodynamics (L-3). Steam, power and ethylbenzene use are below the BREF ranges, a lower
+    estimate (D-011). Hydroperoxide decomposition and the flammability of the oxidiser off-gas and
+    of the propylene and oxygen vent are listed, not assessed (D-013). Neither Aspen Plus nor DWSIM
+    was run.
+chemistry:
+  inputs:
+    - {chemical: ethylbenzene, role: feedstock, inventory_key: "feed:EBF", note: "88.3 t/h, 2.355 kg per kg of propylene oxide, linked to ethylbenzene-1"}
+    - {chemical: propylene, role: feedstock, inventory_key: "feed:PRF", note: "Polymer grade, 29.2 t/h, 0.779 kg per kg of propylene oxide, linked to propylene-pdh-1"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "223 kg/h for the acetophenone hydrogenation, linked to hydrogen-1 (D-009)"}
+    - {chemical: sodium-hydroxide, role: utility, inventory_key: "feed:NAF", note: "0.74 t/h of 50 wt% caustic to neutralise the organic acids, linked to chlor-alkali-1 (D-004)"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "136 t/h of ambient air to the oxidation, a resource without burden (D-003)"}
+    - {chemical: water, role: utility, inventory_key: "feed:WAF", note: "21.3 t/h of wash water (D-004)"}
+  outputs:
+    - {chemical: propylene-oxide, role: main-product, inventory_key: "product:POP", note: "37.5 t/h, 99.99 wt%, an outcome of ASSUMED splits (D-007)"}
+    - {chemical: styrene, role: co-product, inventory_key: "product:STP", note: "81.1 t/h, 99.97 wt%, 2.16 kg per kg of propylene oxide (D-008)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:OXW", note: "0.82 t/h of water decanted from the oxidiser off-gas (D-003)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:SCW", note: "22.8 t/h of spent caustic and wash water with 5.3 wt% sodium benzoate (D-004)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:RXW", note: "14.2 t/h of dehydration water (D-008)"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam 1500 kPa(a), 82.7 MW"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "LP steam 450 kPa(a), 100.9 MW"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "10.1 MW: air and propylene compressors, pumps, vacuum systems"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "291 MW rejected"}
+basis:
+  capacity: "300 kt/a propylene oxide (37.5 t/h in 8000 h) with 649 kt/a styrene, ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site beside an ethylbenzene unit (not chosen)
+references:
+  - {title: "ChemE-as-Code/process-library issue 1520 (request: propylene oxide by hydroperoxide routes)", url: "https://github.com/ChemE-as-Code/process-library/issues/1520"}
+  - {title: "US 4,066,706 A (Google Patents): ethylbenzene oxidation to the hydroperoxide", url: "https://patents.google.com/patent/US4066706A/en"}
+  - {title: "US 5,883,268 A (Google Patents): work-up of the oxidation effluent", url: "https://patents.google.com/patent/US5883268A/en"}
+  - {title: "US 5,723,637 A (Google Patents): propylene oxide over a titanium catalyst", url: "https://patents.google.com/patent/US5723637A/en"}
+  - {title: "US 6,211,388 B1 (Google Patents): epoxidation with ethylbenzene hydroperoxide over Ti-MCM-41", url: "https://patents.google.com/patent/US6211388B1/en"}
+  - {title: "US 5,210,354 A (Google Patents): propylene oxide and styrene, stream data", url: "https://patents.google.com/patent/US5210354A/en"}
+  - {title: "US 6,437,207 B1 (Google Patents): dehydration of 1-phenylethanol over alumina", url: "https://patents.google.com/patent/US6437207B1/en"}
+  - {title: "US 5,663,458 A (Google Patents): hydrogenation of acetophenone", url: "https://patents.google.com/patent/US5663458A/en"}
+  - {title: "Falcke et al. (2017) Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals, JRC EUR 28882 EN, chapter 5", doi: 10.2760/77304}
+  - {title: "Yong and Keys (2021) Decarbonisation options for large volume organic chemicals production, LyondellBasell Rotterdam, MIDDEN, PBL and TNO", url: "https://publications.tno.nl/publication/34638347/XNBvJD/yong-2021-decarbonisation.pdf"}
+  - {title: "Tan, Ibarra-Gonzalez, Nikolic, Ramirez Ramirez (2024) Representative model of the Port of Rotterdam input data, 4TU.ResearchData, CC BY 4.0 (node P6, for comparison)", doi: 10.4121/2103f9fb-2030-44a9-96f3-93a46ba2d545}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/propylene-oxide-sm-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
