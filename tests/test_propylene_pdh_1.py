@@ -91,7 +91,7 @@ def test_the_stated_consumptions_follow_from_the_streams(streams, comps):
     assert _per_t(streams, "S1") == pytest.approx(1187.6, abs=0.5)
     assert _per_t(streams, "S19") == pytest.approx(39.7, abs=0.1)
     power = sum(streams[p]["duty"]["value"] for p in ("P1", "P2", "P3", "P4"))
-    assert power / streams["S23"]["flow"]["value"] * 1000 == pytest.approx(754.7, abs=0.5)
+    assert power / streams["S23"]["flow"]["value"] * 1000 == pytest.approx(808.7, abs=0.5)
     steam = streams["Q6"]["duty"]["value"] / streams["S23"]["flow"]["value"] * 1000
     assert steam == pytest.approx(300.1, abs=0.5)
     co2 = (_kmol(streams["S33"], comps)["CO2"] + _kmol(streams["S36"], comps)["CO2"]) * 44.009
@@ -101,6 +101,22 @@ def test_the_stated_consumptions_follow_from_the_streams(streams, comps):
     # the duty core writes for R101 matches the script's Q2 (core compares them)
     assert streams["Q2"]["duty"]["provenance"] == "assumed"
     assert streams["Q6"]["duty"]["provenance"] == "calculated"
+
+
+def test_the_splitter_reflux_is_the_stage_by_stage_design():
+    """D-014: the heat pump (scripts/balance.py) is sized on the reflux that scripts/c402_column.py
+    shows reaches the split, above the stage-by-stage minimum of about 18.7 (the former 15 was
+    below it)."""
+    import re
+
+    def const(script: str, name: str) -> float:
+        text = (PROCESS / "scripts" / script).read_text(encoding="utf-8")
+        return float(re.search(rf"^{name} = ([0-9.]+)", text, re.M).group(1))
+
+    reflux = const("balance.py", "C402_REFLUX")
+    assert reflux == const("c402_column.py", "R_DESIGN") == 20.5
+    assert reflux >= 1.05 * 18.7
+    assert const("c402_column.py", "N_DESIGN") == 175
 
 
 def test_the_product_key_stays_and_the_consumers_link_the_generated_dataset():

@@ -34,7 +34,8 @@ the hydrogen as a co-product (DESIGN.md D-001, D-011).
   and chilled in a cold box. Part of the hydrogen-rich gas returns to the reactors; a PSA
   recovers 88 % of the hydrogen in the rest for export.
 - **Fractionation.** A deethaniser sends the C2s to the fuel gas; a heat-pumped propane-propylene
-  splitter makes 99.6 mol% propylene and returns the propane to the reactors.
+  splitter (175 equilibrium stages, reflux 20.5, checked stage by stage) makes 99.6 mol%
+  propylene and returns the propane to the reactors.
 - **Heaters.** The PSA tail gas and the deethaniser off-gas fire the heaters. The reactors need 68
   % of that heat; the convection sections raise steam for the deethaniser and HP steam for export
   with the rest.
@@ -45,10 +46,10 @@ the hydrogen as a co-product (DESIGN.md D-001, D-011).
 |---|---|
 | propane | 1188 kg (yield 0.842 kg/kg; the Ceyhan design's two figures give 0.822 to 0.863, the licensor 0.85) |
 | hydrogen exported | 39.7 kg (PSA) |
-| electricity | 755 kWh (effluent compressor 357, cold box refrigeration 228, splitter heat pump 156); the Ceyhan design's PDH unit 847 kWh |
+| electricity | 809 kWh (effluent compressor 357, cold box refrigeration 228, splitter heat pump 209); the Ceyhan design's PDH unit 847 kWh |
 | fired heat | 7.45 GJ (LHV) of the plant's own fuel gas, no natural gas |
 | HP steam exported | 300 kWh |
-| cooling water | 1485 kWh removed |
+| cooling water | 1538 kWh removed |
 | fossil CO2 | 419 kg (heaters 413, regenerator 6), before allocation |
 | allocation by energy | propylene 88.7 %, hydrogen 9.2 %, steam 2.1 % |
 
