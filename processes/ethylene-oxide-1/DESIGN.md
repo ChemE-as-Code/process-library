@@ -418,7 +418,7 @@ and minimum-boil-up relations on the vapour pressures and heats of the `thermo` 
   duty; not simulated"), so the effluent's last 79 K, from about 397 K to the absorber's 318 K, and
   its 19.2 MW of cooling are NOT CHECKED. The flowsheet stream S9's simulated 397.10 K against
   318.15 K (a 79 K deviation) is an artefact of the dropped trim duty, not a difference.
-- **R201 and E103 (equipment E-201/E-202), the lean/rich exchanger (Q8 53.7 MW, Q9 16.6 MW).** One energy stream runs
+- **R201 and E103 (equipment E-201/E-202), the lean/rich exchanger (Q8 53.7 MW, Q9 16.6 MW at the time; 54.0 and 16.2 MW since D-019).** One energy stream runs
   between two steps and E103 carries three streams; DWSIM refuses both. Q8 is a sensible-heat
   sum: scripts/dwsim-crosscheck/independent_checks.py reproduces it from the `thermo` heat
   capacities (53.6 MW), which is no DWSIM result and is not an independent check of the duty
