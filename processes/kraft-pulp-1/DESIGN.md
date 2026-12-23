@@ -266,6 +266,10 @@ script (turbine balance), against BREF ranges (D-011) and by the kiln furnace ba
 Basis of chemicals (review #8): feed:CLO2 is per kg of 10 g/kg solution and feed:H2SO4 per kg
 of 93 wt% acid. lca.yaml and mappings.yaml state the conversion a background linked on a
 100 % basis needs.
+Revised 2026-12-23 (chlorine dioxide, #1567): `lca/mappings.yaml` links feed:CLO2 to the Atlas
+producer `chlorine-dioxide-1` (methanol-based vacuum generator, 10 g/kg), kg of solution for kg of
+solution, instead of the shared proxy `chlorine-dioxide-solution-1`. The flowsheet and the study
+in `lca/lca.yaml` are unchanged.
 Revised 2026-11-19 (process water): keeping feed:FW out of the deionised-water entry was never
 in effect. Its override said `atlas: false`, which only stops the link to an Atlas producer; the
 LCI build still linked the exchange by its slug `water` to the shared entry, the background

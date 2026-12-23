@@ -1,0 +1,64 @@
+# Goal and scope of the chlorine-dioxide-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-008). This study links no
+# background: every purchased input is `missing:` with the activity it should connect to, never
+# zero. The Atlas build links what the library holds through lca/mappings.yaml and the shared
+# lci/mappings.yaml. No values from licensed databases are used.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of chlorine dioxide water (10 g ClO2 per kg) made
+  at a kraft pulp mill from sodium chlorate and methanol in a vacuum generator, at the concept
+  stage: what the generator exchanges per kg of solution, as the chlorine dioxide feed of
+  kraft-pulp-1.
+functional_unit: {product: CLO2W, amount: 1, unit: kg, source: "1 kg of chlorine dioxide water with 10 g ClO2 at the pump discharge, stream S24 (D-002, D-008)"}
+# cradle-to-gate, so that the purchased inputs stay gaps or links (gate-to-gate maps every feed free)
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Sodium chlorate reduced with methanol in about 9 N sulfuric acid in a single vacuum generator-evaporator-crystalliser (74 C, 18 kPa(a)), sodium sesquisulfate filtered off, gas cooled and absorbed in chilled water; no salt metathesis"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  - {key: feed:CHLF, missing: "linked to sodium-chlorate-1 (lca/mappings.yaml); connect to: sodium chlorate crystal, per kg", source: "stream S1 (D-003, D-004)"}
+  - {key: feed:MEOHF, missing: "linked to methanol-1 (lca/mappings.yaml); connect to: methanol, per kg", source: "stream S4 (D-005)"}
+  - {key: feed:ACF, missing: "linked to sulfuric-acid-1 (lca/mappings.yaml); connect to: sulfuric acid 98.5 wt%, per kg of acid as delivered", source: "stream S7 (D-004)"}
+  - {key: feed:PW, missing: "linked to the shared water entry (lca/mappings.yaml); connect to: treated process water, per kg", source: "streams S2, S5, S11 and S15, nearly all absorption water"}
+  - {key: feed:AIR, free: true, source: "stream S8: ambient air bled into the generator (D-006)"}
+  - {key: feed:LPS, missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam 450 kPa(a), per kWh of condensing heat", source: "energy streams Q1 and Q2 (D-007)"}
+  - {key: feed:POWER, missing: "linked in the Atlas LCI by the shared mapping; connect to: electricity, medium voltage, grid mix of the (undecided) site country", source: "energy streams P1 to P4 (D-007)"}
+  - {key: product:CW, missing: "linked in the Atlas LCI by the shared mapping; connect to: heat rejected to a recirculating cooling-water system, per kWh", source: "energy stream Q3 (D-007)"}
+  - {key: product:ICW, missing: "linked to the shared chilled-water entry at its 1 C level (lca/mappings.yaml); connect to: ice water at 1 C from a compression chiller, per kWh of cold", source: "energy stream Q4 (D-007)"}
+  - key: product:SALT
+    treatment: {kind: waste, route: "sodium sesquisulfate cake to the kraft mill's chemical recovery as sodium and sulfur make-up (material recovery); a mill that cannot use it has to purge it"}
+    missing: "cut off at the point of material recovery in the Atlas LCI, no credit (lca/mappings.yaml, D-008)"
+    source: "stream S13 (D-004, D-008)"
+  - {key: product:VENT, emission: true, source: "stream S22, the tail gas after C-302 (D-006)"}
+  - {key: emission:CO2, elementary: {compartment: air, origin: fossil}, source: "CO2 of the methanol oxidised in R-201 (D-005); methanol from natural gas"}
+  - {key: emission:Cl2, elementary: {compartment: air, subcompartment: unspecified}, source: "stream S22, ASSUMED scrubber recovery (D-006, L-3)"}
+  - {key: emission:ClO2, elementary: {compartment: air, subcompartment: unspecified}, source: "stream S22, ASSUMED scrubber recovery (D-006, L-3)"}
+  - {key: emission:O2, free: true, source: "oxygen of the air bleed returned to the atmosphere"}
+  - {key: emission:N2, free: true, source: "nitrogen of the air bleed returned to the atmosphere"}
+  - {key: emission:CH3OH, free: true, source: "0 kg: all unreacted methanol ends in the product (ASSUMED, D-005)"}
+  - {key: emission:HCOOH, free: true, source: "0 kg: all formic acid ends in the product (ASSUMED, D-005)"}
+  - {key: emission:H2O, free: true, source: "water vapour of the tail gas"}
+emission_exclusions:
+  - {id: storage-vents, method: storage-tank, reason: "The storage of ClO2 water, methanol and chlorate and its vents belong to the mill, outside the boundary (DESIGN.md D-009, I-06)."}
+  - {id: fugitive-leaks, method: equipment-leaks, reason: "No P&ID yet: fugitive methanol, chlorine dioxide and chlorine are not estimated at the concept stage."}
+  - {id: decompositions, method: non-routine, reason: "Chlorine and oxygen released through explosion relief when ClO2 decomposes are upsets and not estimated."}
+operation:
+  hours_per_year: 8400
+  life_years: 25
+  source: "design basis operating time 8400 h/a (ASSUMED, D-002); 25 a service life ASSUMED; no construction inventory at this stage"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic bleached kraft pulp mill, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1567, unreviewed"

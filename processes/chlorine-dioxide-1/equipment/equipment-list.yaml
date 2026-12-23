@@ -1,0 +1,20 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services with the duties of
+# process/flowsheet.yaml. Nothing is sized. Materials are ASSUMED: titanium where wet ClO2 or the
+# generator liquor is present (the vendor's fact sheet names an all-titanium generator, DESIGN.md D-009).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - {id: t_101, TagName: T-101, type: Vessel, EquipmentDescription: "Chlorate dissolving tank, steam-heated, agitated", note: "69 kW LP steam (Q1); no organics or acid may enter (safety/hazards.md)."}
+  - {id: m_102, TagName: M-102, type: Mixer, EquipmentDescription: "In-line dilution of methanol to 50 wt%", note: "ASSUMED."}
+  - {id: r_201, TagName: R-201, type: Vessel, EquipmentDescription: "Chlorine dioxide generator, evaporator and crystalliser in one vessel, 18 kPa(a), 74 C", note: "Titanium, with explosion relief for ClO2 decomposition (D-006, D-009)."}
+  - {id: e_201, TagName: E-201, type: HeatExchanger, EquipmentDescription: "Generator reboiler in the circulation loop", note: "750 kW LP steam (Q2), 8 K rise of the liquor ASSUMED (D-007)."}
+  - {id: p_201, TagName: P-201, type: Pump, EquipmentDescription: "Generator circulation pump, about 75 m3/h of slurry", note: "2.4 kW at 5 m head (P1), ASSUMED (D-007)."}
+  - {id: f_201, TagName: F-201, type: Filter, EquipmentDescription: "Salt cake filter, rotary drum with cake wash", note: "0.57 t/h of dry sesquisulfate; 20 kW lump for the drives of the area (P2), ASSUMED."}
+  - {id: e_301, TagName: E-301, type: HeatExchanger, EquipmentDescription: "Generator gas cooler, 74 to 30 C, condensate and gas to C-301", note: "932 kW to cooling water (Q3)."}
+  - {id: e_302, TagName: E-302, type: HeatExchanger, EquipmentDescription: "Absorption water chiller, 15 to 5 C", note: "462 kW to ice water (Q4)."}
+  - {id: c_301, TagName: C-301, type: Column, EquipmentDescription: "Packed chlorine dioxide absorber under vacuum", note: "About 5 equilibrium stages for 99.5 % recovery (D-006)."}
+  - {id: k_301, TagName: K-301, type: Compressor, EquipmentDescription: "Liquid-ring vacuum pump, 14.5 to 105 kPa(a)", note: "10 kW (P3), 35 % isothermal efficiency ASSUMED (D-007)."}
+  - {id: c_302, TagName: C-302, type: Column, EquipmentDescription: "Tail-gas scrubber with chilled water", note: "Its liquid returns to C-301 (D-006)."}
+  - {id: p_301, TagName: P-301, type: Pump, EquipmentDescription: "Chlorine dioxide water pump to 300 kPa(a)", note: "5 kW (P4)."}
