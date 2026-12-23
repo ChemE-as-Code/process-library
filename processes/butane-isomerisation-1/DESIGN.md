@@ -155,10 +155,13 @@ chilled water at 280-288 K (ASSUMED; node P11 also uses chilled water, 1519.75 T
 split by consumer). The alternative, a higher stabiliser pressure that lifts the dew point to a
 cooling-water temperature (about 309 K at 2800 kPa(a)), was not taken: it would move the
 column's pressures away from node P11's 20 bar fuel gas for 1 MW of condenser duty. Node P11's
-fuel gas leaves at 27.87 C (301.0 K), 2.3 K warmer than this net gas's dew point. Reflux 2 mol
-per mol of net gas (ASSUMED), its composition and enthalpy those of the liquid in equilibrium
-with the net gas at 298.7 K. Reboiler 3.0 MW on MP steam (by the column's balance), condenser
-0.98 MW, bottoms 379 K.
+fuel gas leaves at 27.87 C (301.0 K), 2.3 K warmer than this net gas's dew point.
+
+Superseded in part by D-012 (2026-12-23): the reflux of 2 mol per mol of net gas first chosen
+here (reboiler 3.0 MW, condenser 0.98 MW) cannot do this split; the column is now modelled stage
+by stage with 60 stages and reflux 27, its overhead condensed on cooling water to 313 K and only
+the trim to the dew point on chilled water. The split, pressures, trim cooler and net-gas dew
+point above stand.
 
 ## D-007 Caustic scrubber C-301 (2026-12-17)
 
@@ -185,13 +188,14 @@ water stay out of the flash, the scrubber is isothermal), written to the flowshe
 | Q4 | E-201 feed-effluent exchanger (internal) | 8 092 | the largest duty with a 10 K minimum approach (ASSUMED) anywhere inside the exchanger; the feed from 342 to 407 K (vapour fraction 0.23), the effluent from 433 to 392 K (vapour fraction 0.12) |
 | Q5 | E-202 feed heater, MP steam 2000 kPa(a) | 5 341 | the rest of the feed vaporised, 407 to 423 K |
 | Q6 | R-201 inter-cooler | 2 627 | core's conversion duty (ideal gas, `cheme process propagate`); the script's Peng-Robinson value is 2 112 kW, printed only |
-| Q7 | C-201 reboiler, MP steam | 2 994 | C-201's balance at reflux 2 (D-006) |
-| Q8 | C-201 partial condenser, chilled water | 976 | the top vapour to the net gas at its dew point (298.7 K) and the reflux in equilibrium with it (D-006) |
+| Q7 | C-201 reboiler, MP steam | 15 224 | C-201's stage-by-stage model, 60 stages, reflux 27 (D-012) |
+| Q8 | C-201 partial trim condenser, chilled water | 1 514 | the top vapour from 313.15 K to the net gas at its dew point (298.7 K) and the reflux in equilibrium with it (D-006, D-012) |
 | Q9 | E-203 stabiliser feed trim cooler | 4 252 | the effluent from 392 to 360 K (ASSUMED outlet, D-006) |
+| Q10 | C-201 overhead condenser, cooling water | 11 691 | the top vapour (354 K) to 313.15 K (ASSUMED outlet, D-012) |
 | P1 | C-101 reflux pump and side-draw pump to 3300 kPa(a) | 401 | V dP / 0.65 (efficiency ASSUMED) |
 | P2 | K-201 hydrogen compressor | 50 | 1500 to 3300 kPa(a), isentropic efficiency 0.75, drive 0.95 (ASSUMED); discharge 419 K |
 | P3 | caustic circulation and make-up pumps | 2.7 | 20 m3/h circulation (ASSUMED) |
-| P4 | C-201 reflux pump | 1.7 | V dP / 0.65 |
+| P4 | C-201 reflux pump | 23.6 | V dP / 0.65, 119.6 t/h of reflux (D-012) |
 
 The feed-effluent exchanger is checked inside, not only at its ends. The cold reactor feed (94
 mol% n-butane at 3300-3250 kPa(a)) boils at about 399-412 K and the effluent (60 mol% isobutane at
@@ -210,22 +214,23 @@ chilled water 280-288 K (ASSUMED). The script also writes ten temperatures (S2, 
 S13, S16, S17, S18, S24) and the phases of S2, S13 and S24; S14 and S15 are vapour by a
 Peng-Robinson flash.
 
-Totals per kg of isobutane: LLP steam 1.0142 kWh (2003 TJ/a against node P11's 2009), MP steam
-0.1215 kWh (240 against 249 TJ/a), electricity 0.0066 kWh (13.1 against 7.5 TJ/a), cooling water
-1.1516 kWh with core's inter-cooler duty Q6 (2274 TJ/a; 1.1441 kWh with the script's
-Peng-Robinson inter-cooler), chilled water 0.0142 kWh (28 TJ/a); cooling and chilled water
-together 2302 TJ/a against node P11's 2117. Per t of fresh feed: 6.3 kWh of electricity and about
-1850 kg of steam at node P11's condensing heats (node P11: 1863 kg/t). SRC-7's Table 3.71 (20-30
+Totals per kg of isobutane (with D-012's stabiliser): LLP steam 1.0142 kWh (2003 TJ/a against
+node P11's 2009), MP steam 0.2999 kWh (592 against 249 TJ/a), electricity 0.00696 kWh (13.8
+against 7.5 TJ/a), cooling water 1.3221 kWh with core's inter-cooler duty Q6 (2611 TJ/a; 1.3146
+kWh with the script's Peng-Robinson inter-cooler), chilled water 0.0221 kWh (43.6 TJ/a); cooling
+and chilled water together 2655 TJ/a against node P11's 2117. Per t of fresh feed: 6.6 kWh of
+electricity and about 2176 kg of steam at node P11's condensing heats (node P11: 1863 kg/t). SRC-7's Table 3.71 (20-30
 kWh/t, 300-600 kg/t) is one unspecified example of an isomerisation unit; the section's text and
 its Figure 2.23 describe C5/C6 units with a deisohexaniser or adsorption, so we read it as a
 light-naphtha unit (our reading, not the source's statement). A butane unit's deisobutaniser at a
 relative volatility of 1.28 dominates the steam (node P11: 1863 kg/t), so the script prints the
 range for information only and it is not a check or a benchmark.
 
-Share resting on assumptions: of the 158 MW of external energy flows (Q4 is internal), only Q6
-(2.6 MW, 1.7 %) is calculated by core; the rest are script values with ASSUMED parameters. The
-deisobutaniser alone (Q1, Q2: 89.4 % of the total) rests on one ASSUMED ratio, reflux 1.15 times
-the minimum, and lands within 0.5 % of node P11's steam.
+Share resting on assumptions: of the 183 MW of external energy flows (Q4 is internal), only Q6
+(2.6 MW, 1.4 %) is calculated by core; the rest are script values with ASSUMED parameters. The
+deisobutaniser alone (Q1, Q2: 77.5 % of the total) rests on one ASSUMED ratio, reflux 1.15 times
+the minimum, and lands within 0.5 % of node P11's steam. The stabiliser (Q7, Q8, Q10: 15.6 %)
+rests on its stage count, reflux and propane recovery (D-012).
 
 ## D-009 Hazards and operability (2026-12-17)
 
@@ -265,8 +270,8 @@ with reasons. Every gap stays a gap, never zero.
   cracking was sized to both together, D-004).
 - **Cooling water instead of chilled water** for the deisobutaniser's condenser: node P11 uses
   1519.75 TJ/a of chilled water; here C-101's top runs at 700 kPa(a) so that cooling water
-  condenses it (D-005). Only the stabiliser's partial condenser is on chilled water (28 TJ/a,
-  D-006).
+  condenses it (D-005). Only the stabiliser's partial trim condenser is on chilled water (43.6
+  TJ/a, D-006, D-012).
 - **A chloride and caustic system** that node P11 does not have: tetrachloroethylene, the HCl
   in the net gas, the caustic scrubber and the spent caustic (D-004, D-007). The node models no
   catalyst promoter.
@@ -275,15 +280,67 @@ with reasons. Every gap stays a gap, never zero.
   unchanged (the C5 drag is 1495 kg/h against the node's 1425).
 - **Hydrogen compression.** Node P11 supplies hydrogen at 15 bar; here the reactors run at
   31-32 bar(a) (SRC-4), so K-201 compresses it (50 kW); the node's electricity is 259 kW, this
-  design's 456 kW (the side-draw pump to 33 bar(a) is the largest, D-008).
-- **MP steam** 8.3 MW against node P11's 8.7 MW (240 against 249 TJ/a): the node's MP steam use
+  design's 478 kW (the side-draw pump to 33 bar(a) is the largest, D-008).
+- **MP steam** 20.6 MW against node P11's 8.7 MW (592 against 249 TJ/a): the node's MP steam use
   is not split by consumer in the dataset; here it vaporises and heats the reactor feed after
   the feed-effluent exchanger (5.3 MW, the exchanger limited by its internal approach, D-008) and
-  reboils the stabiliser (3.0 MW).
+  reboils the stabiliser (15.2 MW). The stabiliser's reboiler is set by its propane / isobutane
+  split at 2000 kPa(a), which needs a reflux of about 21 at the least (D-012); how node P11's
+  model reaches its lower steam is not known from the dataset.
 - **A trim cooler** E-203 (4.3 MW to cooling water) on the stabiliser feed, which the node's
   balance does not show separately (D-006).
 - **Hydrogen at 0.028 mol per mol of hydrocarbon** at the reactor inlet, node P11's make-up as
   given, just below SRC-4's 0.03-0.1 (D-004, open item).
+
+## D-012 C-201 stage by stage: a reflux of 2 could not do the split (2026-12-23)
+
+Finding: a library-wide screen of minimum reflux (Underwood on ideal-solution K-values) flagged
+C-201: its design reflux of 2 lay far below the screened minimum (13.6 first, 19.9 once the feed's
+q came from an enthalpy balance). The reflux was stated per mol of net gas S17, the vapour
+distillate of the partial condenser and the column's only distillate (all condensate is
+refluxed), so the screen compared like with like.
+
+Our own checks, on the script's Peng-Robinson package (thermo 0.6.1, ChemSep kij):
+- Underwood with light key propane and heavy key isobutane, the flowsheet's split and q = 0.88
+  (the feed's enthalpy between its bubble point, 347.4 K, and dew point, 377.5 K): relative
+  volatility C3/iC4 1.55 at the feed's 358 K on Peng-Robinson, Rmin 36.6 (40.5 at the bottom's
+  volatility). On Raoult K-values the volatility is 2.31 and Rmin 16.3: propane at 358 K is close
+  to its critical temperature (369.8 K), where the ideal-solution K-values overstate it. Both
+  shortcuts put the minimum far above 2.
+- A stage-by-stage model (MESH equations on every stage, inside-out method: local models of ln K
+  and the enthalpies in T fitted to Peng-Robinson at each stage, a Newton inner loop; every stage
+  then rechecked on Peng-Robinson to 1e-6), written into scripts/balance.py. Specs: the reflux
+  and the bottoms flow of the flowsheet. At reflux 2 (30 or 60 stages) only 12 % of the propane,
+  46 % of the ethane and 60 % of the HCl go overhead; 9 kmol/h (about 400 kg/h) of propane would
+  stay in the bottoms and go to C-101 and the product. The model reproduces the old duties at
+  reflux 2 (reboiler 2.91 against 2.99 MW, condenser 0.97 against 0.98 MW): the energy basis was
+  right, the split was not.
+- The minimum reflux by the stage-by-stage model at many stages (90 and 120 stages): 97-98 % of
+  the propane overhead at reflux 20, 99.1-99.6 % at 22; so about 21 for 99.5 %, between the two
+  shortcuts.
+
+Decision: 60 equilibrium stages including the condenser and the reboiler, feed on stage 12,
+reflux 27 mol per mol of net gas (about 1.3 times the minimum), so that at least 99.5 % of the
+propane goes overhead (ASSUMED specification, checked by the script, which stops below it). The
+model gives 99.65 % of the propane overhead (0.04 kmol/h, 1.6 kg/h left in the bottoms, about 23
+ppm(wt) of the product if C-101 sends it all overhead), and 1.02 % of the isobutane and 0.12 %
+of the n-butane overhead, against the flowsheet's ASSUMED 1.01 and 0.13 %; the lights and the
+HCl are fully overhead. The flowsheet keeps its component split (D-006); the model checks it.
+Condenser stage 298.7 K (the net gas's dew point), top stage 354 K, feed stage 376 K, bottoms
+379 K. Reflux 119.6 t/h; reboiler 15.2 MW on MP steam (Q7); the top vapour is condensed on
+cooling water to 313.15 K (11.7 MW, Q10, outlet ASSUMED, a 5 K approach to the cooling water's
+return) and only the trim to the dew point is on chilled water (1.5 MW, Q8); reflux pump 24 kW.
+
+Rejected: fewer stages and more reflux (45 stages need more than reflux 30; 60 stages at reflux
+30 give 99.88 % for 16.7 MW of reboiler); more stages and less reflux (75 stages at reflux 25
+give 99.73 % for 14.2 MW, 90 stages at 24 give 99.79 % for 13.7 MW), a trade-off of shell height
+against steam not costed (open item). The feed stage matters little (stages 8, 12 and 18 at
+reflux 27: 99.53, 99.65 and 99.54 %). DWSIM was not used: no installation or simulation.yaml on
+this machine, so the model is the script's own (L-1).
+
+Consequences: MP steam 0.300 kWh/kg instead of 0.122 (2.4 times node P11's), cooling water 1.32
+instead of 1.15 kWh/kg, chilled water 0.022 instead of 0.014 kWh/kg, electricity 0.0070 instead
+of 0.0066 kWh/kg (D-008, D-011). The product (99.914 wt% isobutane, 548.6 kt/a) does not change.
 
 ## Method and dependency table
 
@@ -293,6 +350,7 @@ with reasons. Every gap stays a gap, never zero.
 | element balances | core validate | process/flowsheet.yaml |
 | temperatures of S2, S4, S5, S8, S12, S13, S16, S17, S18, S24, phases of S2, S13, S24 | script: adiabatic mixing, bubble and dew points, compression, the exchanger's temperature profile on Peng-Robinson | scripts/balance.py |
 | duties, pumps, compressor | script, D-008; Q6 by core | scripts/balance.py |
+| C-201 stages, reflux, duties and split check | script: stage-by-stage MESH model (inside-out) on Peng-Robinson, D-012 | scripts/balance.py |
 | equilibrium cross-check | script, SRC-5 | scripts/balance.py |
 | LCI | core assess lca, library build_lci | lca/ |
 
@@ -310,7 +368,8 @@ with reasons. Every gap stays a gap, never zero.
 ## Core limits hit (each a candidate core issue)
 
 - **L-1** No column model in core for C-101 and C-201 (DWSIM not installed here): component
-  splits with ASSUMED splits, sized by the script's shortcut.
+  splits with ASSUMED splits; C-101 sized by the script's shortcut, C-201 by the script's own
+  stage-by-stage model (D-012), which checks its split.
 - **L-2** `cheme process props` has no Peng-Robinson package for this mixture in its validated
   range; the script calls thermo directly, and core's conversion duty uses ideal-gas heat
   capacities (2.63 MW against Peng-Robinson's 2.11 MW for the inter-cooler).
@@ -326,8 +385,13 @@ with reasons. Every gap stays a gap, never zero.
 - Hydrogen at 0.028 mol per mol of hydrocarbon at the reactor inlet, just below the 0.03 that
   SRC-4 gives as the stoichiometric need (D-004): raise the make-up above node P11's, or show the
   side reactions need less.
-- C-201's condenser on chilled water (D-006): a higher stabiliser pressure would allow cooling
-  water; the trade-off with the fuel-gas pressure and the reboiler temperature is not studied.
+- C-201's trim condenser on chilled water (D-006): a higher stabiliser pressure would allow
+  cooling water; the trade-off with the fuel-gas pressure and the reboiler temperature is not
+  studied. A lower pressure, further from propane's critical point, would raise the volatility
+  and cut the 15.2 MW reboiler (D-012), but needs colder condensing; not studied.
+- C-201's stages against reflux (D-012): 60 stages at reflux 27 chosen, more stages save steam;
+  tray efficiency, diameter and shells not sized. Heat integration of its 11.7 MW overhead
+  condenser (354-313 K) and 15.2 MW reboiler (379 K) with the rest of the plant not studied.
 - The cracking selectivity (D-004): fitted to node P11's light ends, no open measurement.
 - Heat integration beyond E-201: E-203 rejects 4.3 MW at 392-360 K that could reboil part of
   C-101 (bottoms 365 K, a small approach) or preheat its feed; E-202 then still needs MP steam.

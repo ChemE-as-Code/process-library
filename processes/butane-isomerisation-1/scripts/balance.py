@@ -16,8 +16,10 @@ streams and gives what core has no model for:
   reflux at an ASSUMED multiple, the C5 drag cooler (Q3), the feed-effluent exchanger (Q4, the
   largest duty whose hot and cold curves stay an ASSUMED 10 K apart everywhere inside it, found
   by walking both sides through the exchanger), the steam heater (Q5), the stabiliser (Q7
-  reboiler, Q8 partial condenser on chilled water at an ASSUMED reflux), the stabiliser feed's
-  trim cooler (Q9), the pumps (P1, P3, P4) and the hydrogen compressor (P2).
+  reboiler; its overhead cooled on cooling water, Q10, and condensed to the net gas's dew point
+  on chilled water, Q8) from a stage-by-stage model of C-201 at its design stages and reflux
+  (D-012), the stabiliser feed's trim cooler (Q9), the pumps (P1, P3, P4) and the hydrogen
+  compressor (P2).
 
 It also prints, as cross-checks that no flowsheet value depends on: the reactor outlet against
 the n-butane/isobutane equilibrium of Chen, Wilhoit and Zwolinski (1975, Table 15), the reactor
@@ -63,7 +65,14 @@ C101_BOT_KPA = 780.0
 C101_R_FACTOR = 1.15  # operating reflux / Underwood minimum reflux
 C201_KPA = 2000.0  # stabiliser top (node P11's fuel gas leaves at 20 bar)
 C201_BOT_KPA = 2030.0
-C201_REFLUX = 2.0  # stabiliser reflux, mol per mol of net gas
+# stabiliser stage by stage (D-012): equilibrium stages counted from the partial condenser (stage
+# 1) to the reboiler (stage C201_STAGES), the feed on C201_FEED_STAGE; the reflux ratio (mol of
+# reflux per mol of net gas) and the bottoms flow of the flowsheet are the two specifications
+C201_STAGES = 60
+C201_FEED_STAGE = 12
+C201_REFLUX = 27.0
+C201_C3_RECOVERY = 0.995  # ASSUMED: the least share of the propane that must reach the net gas
+C201_CW_OUT_K = 313.15  # the top vapour on cooling water down to here, the rest on chilled water
 E201_DT_MIN = 10.0  # feed-effluent exchanger: minimum approach anywhere inside it, K
 E201_HOT_OUT_KPA = 3050.0  # the effluent leaving E-201 (S24)
 E203_OUT_K = 360.15  # trim cooler E-203: the effluent cooled on cooling water before the let-down
@@ -169,6 +178,219 @@ def add(*ns: dict[str, float]) -> dict[str, float]:
 
 def scale(n: dict[str, float], f: float) -> dict[str, float]:
     return {c: v * f for c, v in n.items()}
+
+
+# ---- the stabiliser stage by stage (D-012) ------------------------------------------------------
+# Equilibrium stages with the MESH equations (component balances, phase equilibrium, energy
+# balances) on Peng-Robinson, solved inside-out: an outer loop fits, at each stage's temperature
+# and phase compositions, ln K = a + b / T and liquid and vapour enthalpies linear in T to the
+# Peng-Robinson values; an inner Newton solves the MESH equations on those models; the outer loop
+# repeats until the models stop moving the temperatures. Stage 0 here is the partial condenser
+# (its vapour the net gas, its liquid the reflux), the last stage the reboiler; the specifications
+# replace their energy balances: the reflux ratio and the bottoms flow.
+
+def _pr_stage(comps: list[str], t: float, p_kpa: float, x, y):
+    """K-values and molar enthalpies (kJ/kmol) of a liquid x and a vapour y on Peng-Robinson."""
+    import numpy as np
+
+    f = flasher()
+    idx = [EOS_IDS.index(c) for c in comps]
+
+    def full(z):
+        out = [0.0] * len(EOS_IDS)
+        for k, i in enumerate(idx):
+            out[i] = float(z[k])
+        return out
+
+    liq = f.liquid.to(T=t, P=p_kpa * 1e3, zs=full(x))
+    gas = f.gas.to(T=t, P=p_kpa * 1e3, zs=full(y))
+    pl, pg = liq.phis(), gas.phis()
+    return np.array([pl[i] / pg[i] for i in idx]), liq.H(), gas.H()
+
+
+def _wilson_vapour(comps: list[str], t: float, p_kpa: float, x):
+    """A vapour in equilibrium with x by Wilson's K-values: only to start the first outer loop."""
+    import numpy as np
+
+    c = flasher().constants
+    idx = [EOS_IDS.index(k) for k in comps]
+    tc = np.array([c.Tcs[i] for i in idx])
+    pc = np.array([c.Pcs[i] for i in idx])
+    w = np.array([c.omegas[i] for i in idx])
+    y = pc / (p_kpa * 1e3) * np.exp(5.373 * (1 + w) * (1 - tc / t)) * x
+    return y / y.sum()
+
+
+def stabiliser(feed: dict[str, float], h_feed_kw: float, bottoms_kmol: float, n_stages: int, feed_stage: int,
+               reflux: float, p_top: float, p_bot: float) -> dict:
+    """C-201 stage by stage; feed_stage counts from 1 at the condenser. Returns profiles and duties."""
+    import numpy as np
+
+    comps = [c for c in EOS_IDS if feed.get(c, 0.0) > 0.0]
+    nc, n = len(comps), n_stages
+    nv = 2 * nc + 1
+    nf = feed_stage - 1
+    fv = np.array([feed[c] for c in comps])
+    d_kmol = fv.sum() - bottoms_kmol
+    p = np.linspace(p_top, p_bot, n)
+    spec = {"reflux": reflux}
+
+    def residuals(x, m):
+        s = x.reshape(n, nv)
+        l, v, t = s[:, :nc], s[:, nc:2 * nc], s[:, 2 * nc]
+        ll, vv = l.sum(1), v.sum(1)
+        k = np.exp(m["a"] + m["b"] / t[:, None])
+        hl = m["hl0"] + m["hl1"] * (t - m["t0"])
+        hv = m["hv0"] + m["hv1"] * (t - m["t0"])
+        r = np.zeros((n, nv))
+        fj = np.zeros((n, nc))
+        fj[nf] = fv
+        r[:, :nc] = (np.vstack([np.zeros(nc), l[:-1]]) + np.vstack([v[1:], np.zeros(nc)]) + fj - l - v) / 100.0
+        r[:, nc:2 * nc] = (k * l * (vv / ll)[:, None] - v) / 100.0
+        hf = np.zeros(n)
+        hf[nf] = h_feed_kw * 3600.0
+        e_in = np.concatenate([[0.0], ll[:-1] * hl[:-1]]) + np.concatenate([vv[1:] * hv[1:], [0.0]]) + hf
+        r[:, 2 * nc] = (e_in - ll * hl - vv * hv) / 3.6e6  # MW
+        r[0, 2 * nc] = (ll[0] - spec["reflux"] * vv[0]) / 100.0
+        r[-1, 2 * nc] = (ll[-1] - bottoms_kmol) / 100.0
+        return r.ravel()
+
+    def jacobian(x, m):
+        """Finite differences; a stage's equations see only its own and its neighbours' variables,
+        so every third stage is perturbed at once."""
+        r0 = residuals(x, m)
+        jac = np.zeros((x.size, x.size))
+        for color in range(3):
+            for k in range(nv):
+                dx = np.zeros(x.size)
+                cols = [j * nv + k for j in range(color, n, 3)]
+                for i in cols:
+                    dx[i] = max(abs(x[i]) * 1e-6, 1e-9) if k < 2 * nc else 1e-5
+                dr = residuals(x + dx, m) - r0
+                for i in cols:
+                    j = i // nv
+                    rows = slice(max(0, j - 1) * nv, min(n, j + 2) * nv)
+                    jac[rows, i] = dr[rows] / dx[i]
+        return r0, jac
+
+    def models(x, start: bool, prev):
+        s = x.reshape(n, nv)
+        l, v, t = s[:, :nc], s[:, nc:2 * nc], s[:, 2 * nc]
+        m = {k: np.zeros((n, nc)) for k in ("a", "b")}
+        m.update({k: np.zeros(n) for k in ("hl0", "hl1", "hv0", "hv1")})
+        m["t0"] = t.copy()
+        for j in range(n):
+            xj = fv / fv.sum() if start else l[j] / l[j].sum()
+            yj = _wilson_vapour(comps, t[j], p[j], xj) if start else v[j] / v[j].sum()
+            k1, hla, hva = _pr_stage(comps, t[j], p[j], xj, yj)
+            k2, hlb, hvb = _pr_stage(comps, t[j] + 1.0, p[j], xj, yj)
+            if prev is not None and (abs(hva - hla) < 100.0 or np.abs(np.log(k1)).max() < 1e-3):
+                # one root only (the phases coincide): keep this stage's previous model
+                for key in ("a", "b", "hl1", "hv1"):
+                    m[key][j] = prev[key][j]
+                m["hl0"][j] = prev["hl0"][j] + prev["hl1"][j] * (t[j] - prev["t0"][j])
+                m["hv0"][j] = prev["hv0"][j] + prev["hv1"][j] * (t[j] - prev["t0"][j])
+                continue
+            m["b"][j] = (np.log(k2) - np.log(k1)) / (1.0 / (t[j] + 1.0) - 1.0 / t[j])
+            m["a"][j] = np.log(k1) - m["b"][j] / t[j]
+            m["hl0"][j], m["hl1"][j], m["hv0"][j], m["hv1"][j] = hla, hlb - hla, hva, hvb - hva
+        return m
+
+    def start(r0: float):
+        """Constant molar overflow at reflux r0; temperatures from the net gas's region at the
+        condenser to near the bottoms' bubble point at the feed stage and flat below it; component
+        flows from the tridiagonal balances on K-values of the feed's composition."""
+        q = 0.976
+        t = np.array([299.0 + (373.0 - 299.0) * j / max(nf, 1) if j <= nf else 373.0 + 6.0 * (j - nf) / (n - 1 - nf)
+                      for j in range(n)])
+        ll = np.array([r0 * d_kmol if j < nf else r0 * d_kmol + q * fv.sum() for j in range(n)])
+        ll[-1] = bottoms_kmol
+        vv = np.array([d_kmol] + [(r0 + 1) * d_kmol if j <= nf else r0 * d_kmol + q * fv.sum() - bottoms_kmol
+                                  for j in range(1, n)])
+        zf = fv / fv.sum()
+        kk = np.array([_pr_stage(comps, t[j], p[j], zf, _wilson_vapour(comps, t[j], p[j], zf))[0] for j in range(n)])
+        l0 = np.zeros((n, nc))
+        for k in range(nc):
+            sk = kk[:, k] * vv / ll
+            a = np.diag(-(1 + sk)) + np.diag(np.ones(n - 1), -1) + np.diag(sk[1:], 1)
+            rhs = np.zeros(n)
+            rhs[nf] = -fv[k]
+            l0[:, k] = np.linalg.solve(a, rhs)
+        l0 = np.clip(l0, 1e-12, None)
+        return np.concatenate([l0, kk * l0 * (vv / ll)[:, None], t[:, None]], axis=1).ravel()
+
+    def converge(x, m):
+        """Outer loop of the inside-out method from x; returns (x, models, outer loops) or None."""
+        for outer in range(30):
+            m = models(x, m is None, m)
+            t_old = x.reshape(n, nv)[:, 2 * nc].copy()
+            for _ in range(60):
+                r, jac = jacobian(x, m)
+                norm = np.linalg.norm(r)
+                if not np.isfinite(norm):
+                    return None
+                if norm < 1e-9:
+                    break
+                try:
+                    step = np.linalg.solve(jac, -r).reshape(n, nv)
+                except np.linalg.LinAlgError:  # an exactly zero pivot: the least-squares step instead
+                    step = np.linalg.lstsq(jac, -r, rcond=None)[0].reshape(n, nv)
+                # each flow changes by a factor 0.1 to 10 at most, each temperature by 20 K at
+                # most; the step is halved until the residual falls
+                lam = 1.0
+                for _ in range(9):
+                    s = x.reshape(n, nv).copy()
+                    s[:, :2 * nc] = np.maximum(s[:, :2 * nc] * np.clip(1.0 + lam * step[:, :2 * nc] / s[:, :2 * nc], 0.1, 10.0), 1e-20)
+                    s[:, 2 * nc] = np.clip(s[:, 2 * nc] + np.clip(lam * step[:, 2 * nc], -20.0, 20.0), 250.0, 420.0)
+                    if np.linalg.norm(residuals(s.ravel(), m)) < norm:
+                        break
+                    lam *= 0.5
+                x = s.ravel()
+            if np.abs(x.reshape(n, nv)[:, 2 * nc] - t_old).max() < 1e-3 and norm < 1e-8:
+                return x, m, outer
+        return None
+
+    # directly at the design reflux; if that start fails, continuation in the reflux ratio from a
+    # low reflux, each step started from the last solution (a step that fails is halved)
+    spec["reflux"] = reflux
+    sol = converge(start(reflux), None)
+    r_done = reflux
+    if sol is None:
+        r_done = min(2.0, reflux)
+        spec["reflux"] = r_done
+        sol = converge(start(r_done), None)
+        if sol is None:
+            raise RuntimeError("C-201: the stage-by-stage model did not converge at the start")
+    x, m, outer = sol
+    step_r = 3.0
+    while r_done < reflux:
+        r_try = min(reflux, r_done + step_r)
+        spec["reflux"] = r_try
+        sol = converge(x, m)
+        if sol is None:
+            step_r /= 2.0
+            if step_r < 0.1:
+                raise RuntimeError(f"C-201: the stage-by-stage model did not converge above reflux {r_done:g}")
+            continue
+        x, m, outer = sol
+        r_done = r_try
+
+    s = x.reshape(n, nv)
+    l, v, t = s[:, :nc], s[:, nc:2 * nc], s[:, 2 * nc]
+    hl, hv, eq_err = np.zeros(n), np.zeros(n), 0.0
+    for j in range(n):  # the converged stages checked on Peng-Robinson itself
+        xj, yj = l[j] / l[j].sum(), v[j] / v[j].sum()
+        k, hl[j], hv[j] = _pr_stage(comps, t[j], p[j], xj, yj)
+        eq_err = max(eq_err, float(np.abs(k * xj - yj).max()))
+    ll, vv = l.sum(1), v.sum(1)
+    q_cond = float(vv[1] * hv[1] - vv[0] * hv[0] - ll[0] * hl[0]) / 3600.0
+    q_reb = q_cond + float(vv[0] * hv[0] + ll[-1] * hl[-1]) / 3600.0 - h_feed_kw
+    return {"comps": comps, "t": t, "l": l, "v": v, "p": p, "q_cond": q_cond, "q_reb": q_reb, "eq_err": eq_err,
+            "outer": outer,
+            "net_gas": {c: float(v[0][k]) for k, c in enumerate(comps)},
+            "reflux": {c: float(l[0][k]) for k, c in enumerate(comps)},
+            "top_vapour": {c: float(v[1][k]) for k, c in enumerate(comps)},
+            "bottoms": {c: float(l[-1][k]) for k, c in enumerate(comps)}}
 
 
 def main() -> None:
@@ -291,26 +513,27 @@ def main() -> None:
     t16, vf16 = t_ph(n["S16"], h16, pres["S16"])
     out["S16"] = {"temperature": round(t16, 2)}
 
-    # ---- stabiliser C-201: partial condenser on chilled water at C201_REFLUX mol of reflux per
-    # mol of net gas. The net gas leaves the condenser in equilibrium with the reflux, so at its
-    # own dew point; the reflux is the liquid in equilibrium with it (its bubble point is the same
-    # temperature). The top vapour (net gas and reflux) leaves the column at its own dew point; the
-    # reboiler closes the column's balance (feed S16, net gas S17, bottoms S18) (D-006, D-008)
+    # ---- stabiliser C-201 stage by stage (D-006, D-012): feed S16 with its enthalpy after the
+    # let-down, the flowsheet's bottoms flow and C201_REFLUX mol of reflux per mol of net gas. The
+    # net gas leaves the partial condenser in equilibrium with the reflux, so at its own dew point
+    # (S17 keeps the dew point of the flowsheet's net gas; the column's condenser temperature is
+    # printed against it). The top vapour is cooled on cooling water to C201_CW_OUT_K and on
+    # chilled water to the condenser temperature
     n17 = n["S17"]
     z17, tot17 = zs(n17)
     dew17 = flasher().flash(P=C201_KPA * 1e3, VF=1, zs=z17)
     t17 = dew17.T
     out["S17"] = {"temperature": round(t17, 2)}
-    x_ref = dict(zip(EOS_IDS, dew17.liquid0.zs))
-    n_reflux = {c: C201_REFLUX * tot17 * v for c, v in x_ref.items() if v > 0}
-    v201 = add(n17, n_reflux)
-    t201_top = dew(v201, C201_KPA)
-    h17 = dew17.H() * tot17 / 3600.0
-    z_ref, tot_ref = zs(n_reflux)
-    h_ref = flasher().flash(P=C201_KPA * 1e3, VF=0, zs=z_ref).H() * tot_ref / 3600.0
-    q8 = h(v201, t201_top, C201_KPA) - h17 - h_ref
-    q7 = q8 + h17 + h18 - h16
-    n18 = n["S18"]
+    c201_split = next(s for s in fs["steps"] if s["id"] == "C201")["recovery"]["outlets"]["top"]
+    col = stabiliser(n["S16"], h16, sum(n["S18"].values()), C201_STAGES, C201_FEED_STAGE, C201_REFLUX,
+                     C201_KPA, C201_BOT_KPA)
+    q7 = col["q_reb"]
+    t_top1 = float(col["t"][1])
+    h_top1 = h(col["top_vapour"], t_top1, C201_KPA)
+    q8_cw = h_top1 - h(col["top_vapour"], C201_CW_OUT_K, C201_KPA)
+    q8 = col["q_cond"] - q8_cw
+    rec201 = {c: col["net_gas"].get(c, 0.0) / n["S16"][c] for c in col["comps"]}
+    n_reflux = col["reflux"]
     m_reflux201 = sum(v * mw[c] for c, v in n_reflux.items())
 
     # ---- pumps (D-008)
@@ -320,7 +543,7 @@ def main() -> None:
     p3 = (CAUSTIC_CIRC_M3H / 3600.0 * DP["caustic"] + mass["S19"] / 3600.0 / 1110.0 * 2000.0) / PUMP_EFF
 
     for key, value in (("Q1", q1), ("Q2", q2), ("Q3", q3), ("Q4", q4), ("Q5", q5), ("Q7", q7), ("Q8", q8),
-                       ("Q9", q9), ("P1", p1), ("P2", p2), ("P3", p3), ("P4", p4)):
+                       ("Q9", q9), ("Q10", q8_cw), ("P1", p1), ("P2", p2), ("P3", p3), ("P4", p4)):
         out[key] = {"duty": round(value, 1)}
     for k, v in out.items():
         print(k, v)
@@ -338,9 +561,20 @@ def main() -> None:
           f"{t24:.1f} K vapour fraction {vf24:.3f} (end approaches {temp['S15'] - t13:.1f} and {t24 - t12:.1f} K)")
     print(f"E-203: {q9:.0f} kW to cooling water, effluent to {E203_OUT_K:.2f} K; S16 {t16:.1f} K vapour fraction {vf16:.3f} "
           f"at {pres['S16']:.0f} kPa(a)")
-    print(f"C-201: net gas at its dew point {t17:.2f} K at {C201_KPA:.0f} kPa(a) ({t17 - 298.15:.2f} K above cooling water's "
-          f"298.15 K supply: chilled water), top {t201_top:.1f} K, reflux {m_reflux201 / 1000:.1f} t/h, bottoms {t18:.1f} K, "
-          f"reboiler {q7:.0f} kW, condenser {q8:.0f} kW")
+    t_col = col["t"]
+    print(f"C-201: {C201_STAGES} stages (condenser and reboiler included), feed on stage {C201_FEED_STAGE}, reflux "
+          f"{C201_REFLUX:g} mol per mol of net gas ({m_reflux201 / 1000:.1f} t/h); converged in {col['outer'] + 1} outer "
+          f"loops, largest |K x - y| on Peng-Robinson {col['eq_err']:.1e}; condenser {t_col[0]:.2f} K (net gas S17 at its "
+          f"dew point {t17:.2f} K, {t17 - 298.15:.2f} K above cooling water's supply), top stage {t_top1:.1f} K, feed "
+          f"stage {t_col[C201_FEED_STAGE - 1]:.1f} K, bottoms {t_col[-1]:.2f} K (S18 bubble point {t18:.2f} K); reboiler "
+          f"{q7:.0f} kW, condenser {col['q_cond']:.0f} kW: {q8_cw:.0f} kW on cooling water to {C201_CW_OUT_K:.2f} K, "
+          f"{q8:.0f} kW on chilled water")
+    print("C-201 share of each component to the net gas (the flowsheet's split in brackets): " + ", ".join(
+        f"{c} {rec201[c]:.5f} ({c201_split.get(c, 0.0):g})" for c in col["comps"]))
+    if rec201["C3"] < C201_C3_RECOVERY:
+        raise SystemExit(f"C-201 sends only {rec201['C3']:.4f} of the propane to the net gas, below {C201_C3_RECOVERY}")
+    print(f"C-201 propane left in the bottoms {col['bottoms']['C3']:.4f} kmol/h ({col['bottoms']['C3'] * mw['C3']:.2f} kg/h, "
+          f"{col['bottoms']['C3'] * mw['C3'] / mass['S3'] * 1e6:.0f} ppm(wt) of the product if all of it goes overhead in C-101)")
     # equilibrium of the isomerisation at the lag reactor's outlet: Chen et al. 1975 Table 15,
     # log10 K at 400 and 500 K interpolated linearly in 1/T
     t_r = temp["S15"]
@@ -368,7 +602,7 @@ def main() -> None:
     steam_mp = q5 + q7
     power = p1 + p2 + p3 + p4
     q6 = next(e["state"]["design"]["duty"]["value"] for e in fs["streams"] if e["id"] == "Q6")
-    cooling = q2 + q3 + q6 + q9
+    cooling = q2 + q3 + q6 + q9 + q8_cw
     tj = 3600.0 * HOURS / 1e9  # kW -> TJ/a
     print(f"per kg of isobutane: LLP steam {steam_llp / product:.4f} kWh/kg ({steam_llp * tj:.0f} TJ/a; node P11 "
           f"{P11['LLPS_TJ']:.0f}), MP steam {steam_mp / product:.4f} kWh/kg ({steam_mp * tj:.0f} TJ/a; P11 {P11['MPS_TJ']:.0f}), "

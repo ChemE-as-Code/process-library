@@ -31,7 +31,7 @@ boundary: cradle-to-gate
 case: design
 year: 2026
 location: NL
-technology: "Vapour-phase isomerisation of n-butane over platinum on chlorided alumina in lead-lag fixed beds at 150-160 C and 31-32 bar(a), once-through hydrogen (2.7 mol% of the reactor feed) and tetrachloroethylene for 50 ppm(wt) chloride, 60 % isomerised per pass; deisobutaniser at 7 bar(a) ahead of the reactors (isobutane overhead, n-butane side draw to the reactors, C5 drag), stabiliser with the light ends and HCl overhead, caustic scrubber on the net gas to fuel gas; the n-butane recycled to extinction through the deisobutaniser; feed and product of node P11 of the TU Delft Port of Rotterdam model, about 549 kt/a in 8000 h; no heat integration beyond the feed-effluent exchanger; stabiliser condenser on chilled water"
+technology: "Vapour-phase isomerisation of n-butane over platinum on chlorided alumina in lead-lag fixed beds at 150-160 C and 31-32 bar(a), once-through hydrogen (2.7 mol% of the reactor feed) and tetrachloroethylene for 50 ppm(wt) chloride, 60 % isomerised per pass; deisobutaniser at 7 bar(a) ahead of the reactors (isobutane overhead, n-butane side draw to the reactors, C5 drag), stabiliser (60 equilibrium stages, reflux 27 mol per mol of net gas) with the light ends and HCl overhead, caustic scrubber on the net gas to fuel gas; the n-butane recycled to extinction through the deisobutaniser; feed and product of node P11 of the TU Delft Port of Rotterdam model, about 549 kt/a in 8000 h; no heat integration beyond the feed-effluent exchanger; stabiliser overhead condensed on cooling water to 313 K and on chilled water below"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA); the feed, product and capacity after Tan et al. 2024 (CC BY 4.0, NOTICE.md)"
 system_model: cutoff
 allocation:
@@ -69,19 +69,19 @@ flows:
   # --- utilities
   - key: feed:POWER
     missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, Dutch grid mix"
-    source: "flowsheet energy streams P1 to P4 (C-101 reflux and side-draw pumps, hydrogen compressor K-201, caustic pumps, C-201 reflux pump), 0.00664 kWh/kg (D-008)"
+    source: "flowsheet energy streams P1 to P4 (C-101 reflux and side-draw pumps, hydrogen compressor K-201, caustic pumps, C-201 reflux pump), 0.00696 kWh/kg (D-008, D-012)"
   - key: feed:LLPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 350 kPa(a), from the site's steam system, per kWh of condensing heat"
     source: "flowsheet energy stream Q1 (C-101 reboiler), 1.0142 kWh/kg (D-005, D-008)"
   - key: feed:MPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 2000 kPa(a), from the site's steam system, per kWh of condensing heat"
-    source: "flowsheet energy streams Q5 (reactor feed heater E-202, which vaporises the feed E-201 leaves partly liquid) and Q7 (C-201 reboiler), 0.1215 kWh/kg (D-008)"
+    source: "flowsheet energy streams Q5 (reactor feed heater E-202, which vaporises the feed E-201 leaves partly liquid) and Q7 (C-201 reboiler, stage by stage at reflux 27), 0.2999 kWh/kg (D-008, D-012)"
   - key: product:CW
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
-    source: "flowsheet energy streams Q2 (C-101 condenser), Q3 (C5 drag cooler), Q6 (reactor inter-cooler, core's conversion duty) and Q9 (stabiliser feed trim cooler E-203), 1.1516 kWh/kg (D-008)"
+    source: "flowsheet energy streams Q2 (C-101 condenser), Q3 (C5 drag cooler), Q6 (reactor inter-cooler, core's conversion duty), Q9 (stabiliser feed trim cooler E-203) and Q10 (C-201 overhead condenser down to 313 K), 1.3221 kWh/kg (D-008, D-012)"
   - key: product:CHW
     missing: "linked in the Atlas LCI by the shared chilled-water entry (heat taken into chilled water at 7 C, served by the 6 C level of processes/utility-chiller); connect to: cold from a compression chiller, per kWh removed"
-    source: "flowsheet energy stream Q8 (C-201 partial condenser at the net gas's dew point, 298.7 K, too close to cooling water's 298.15 K supply), 0.01423 kWh/kg (D-006, D-008)"
+    source: "flowsheet energy stream Q8 (C-201 partial trim condenser from 313 K to the net gas's dew point, 298.7 K, too close to cooling water's 298.15 K supply), 0.0221 kWh/kg (D-006, D-008, D-012)"
   # --- wastes
   - key: product:SPC
     treatment: {kind: waste, route: "biological treatment of the spent caustic (water with about 7 wt% NaCl and 5 wt% NaOH) in the site's wastewater treatment, as the REF BREF names for spent caustic of isomerisation units"}
