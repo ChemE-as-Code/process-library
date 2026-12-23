@@ -87,8 +87,8 @@ def case(balance, s: float) -> dict:
     users = res["q_reb"] + res["q2"] + res["q3"] + res["q4"]
     out = res["out"]
     product = st["S32"]["flow"]["value"]
-    power = sum(out[p]["duty"] for p in ("P1", "P2", "P3", "P4", "P5", "P6"))
-    cw = sum(out[q]["duty"] for q in ("Q7", "Q9", "Q10", "Q11", "Q12", "Q13", "Q14", "Q15"))
+    power = sum(out[p]["duty"] for p in ("P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"))
+    cw = sum(out[q]["duty"] for q in ("Q7", "Q9", "Q10", "Q11", "Q12", "Q13", "Q14", "Q15", "Q16", "Q17"))
     co2, ch4 = kg_of(st["S19"], "CO2"), kg_of(st["S19"], "CH4")
     return {
         "S": s,

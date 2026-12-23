@@ -31,6 +31,13 @@ an adiabatic flash of the feed, with the vapour pressures of `thermo` (the prope
 cheme-as-code). The reflux adds its condensing duty to the reboiler (Q1 + Q5) and to E-203 (Q10);
 the drawn streams S26 and S30 stay the net overhead and condensate.
 
+The overhead condenser (step C103, DESIGN.md D-019) cools S26 to 303 K on cooling water (E-203,
+where the reflux is drawn) and to 288 K on chilled water (E-206, a refrigeration unit); the split
+at 303 K is the vapour fraction per component of an Aspen Plus flash (process/aspen/
+c103-c106-design.inp). The drum's vapour S13 is scrubbed in the adiabatic light-ends reabsorber
+(step C106, C-204) by the EO column bottoms S23 and a lean slipstream S38, both cooled to 303 K on
+cooling water and to 288 K on chilled water (E-205); K-102 compresses the scrubbed gas S35.
+
 Run: cheme run scripts/balance.py (prints the table; writes the balance-output JSON of the
 library's ADR 0027 when BALANCE_OUTPUT names a file).
 """
@@ -63,7 +70,7 @@ REGEN_KJ_PER_KG_CO2 = 3000.0  # hot carbonate regenerator steam per kg CO2 strip
 C104_REFLUX = 1.0  # reflux ratio of the EO column (mol reflux per mol distillate)
 C104_TOP_T = 314.0  # condensing temperature of ethylene oxide at 300 kPa(a) (thermo)
 C105_TOP_T = 373.15  # the bleed concentrator's vapour, atmospheric
-CHILLER_COP = 3.0  # refrigeration unit of the EO product chiller (evaporating near 278 K)
+CHILLER_COP = 3.0  # refrigeration units of the EO product chiller, E-206 and E-205 (evaporating near 278 K)
 PUMP_EFF = 0.65  # lean absorbent pumps, hydraulic efficiency
 LEAN_DENSITY = 1000.0  # kg/m3, the lean absorbent (water with about 9 wt% glycol)
 CARBONATE_PUMPS_KW = 300.0  # solution pumps of A-101
@@ -79,6 +86,14 @@ VLE_CAS = {"EO": "75-21-8", "H2O": "7732-18-5", "MEG": "107-21-1"}
 # ASSUMED: the dissolved gases as five times as volatile as EO (they leave overhead;
 # Rmin 0.760 at 1.01 times, 0.745 as the factor goes to infinity; Q5 within 0.1 MW)
 GAS_ALPHA_FACTOR = 5.0
+
+# overhead condenser and light-ends reabsorber (DESIGN.md D-019)
+C103_CW_T = 303.15  # E-203's outlet on cooling water (298.15 K supply), ASSUMED; the reflux is drawn here
+# vapour fraction of each component of S26 at 303.15 K and 240 kPa(a): Aspen Plus V14 flash, NRTL with
+# VLE-IG's EO-water pair, the gases as Henry components (process/aspen/c103-c106-design.inp)
+C103_CW_VAPOUR = {"C2H4": 0.998946, "C2H6": 0.999585, "CH4": 0.99969, "O2": 0.999698, "AR": 0.999671,
+                  "CO2": 0.992619, "H2O": 0.0158401, "EO": 0.344569}
+SOLVENT_T = 288.15  # the reabsorber's solvent after E-205's chilled section, ASSUMED (above the EO hydrate)
 
 
 def load(root=ROOT):
@@ -247,17 +262,17 @@ def main(root: Path = ROOT, quiet: bool = False, strict: bool = True) -> dict:
 
     out: dict[str, dict] = {}
 
-    # ---- cycle gas: K-102 (light ends, two stages, intercooled), M104, K-101, M103
-    f13 = kmol(streams["S13"], comps)
-    ratio = state(streams["S14"], "pressure") / state(streams["S13"], "pressure")
+    # ---- cycle gas: K-102 (the reabsorber's gas S35, two stages, intercooled), M104, K-101, M103
+    f35 = kmol(streams["S35"], comps)
+    ratio = state(streams["S14"], "pressure") / state(streams["S35"], "pressure")
     stage = ratio ** 0.5
     w102 = 0.0
     q15 = 0.0
-    t_in = t_of("S13")
+    t_in = t_of("S35")
     for _ in range(2):
-        w, t_out = compress(f13, t_in, stage, comps)
+        w, t_out = compress(f35, t_in, stage, comps)
         w102 += w
-        q15 += enthalpy(f13, t_out, "vapor", comps) - enthalpy(f13, t_of("S14"), "vapor", comps)
+        q15 += enthalpy(f35, t_out, "vapor", comps) - enthalpy(f35, t_of("S14"), "vapor", comps)
         t_in = t_of("S14")
     out["P2"] = {"duty": round(w102 / ETA_DRIVE, 1)}
     out["Q15"] = {"duty": round(q15, 1)}
@@ -291,20 +306,35 @@ def main(root: Path = ROOT, quiet: bool = False, strict: bool = True) -> dict:
     out["Q7"] = {"duty": round(q7, 1)}
 
     # ---- C-101: adiabatic absorber; the rich absorbent's temperature from its balance
-    t22 = solve_t(h("S9") + h("S21") - h("S10"), kmol(streams["S22"], comps), "liquid", comps)
+    t22 = solve_t(h("S9") + h("S37") - h("S10"), kmol(streams["S22"], comps), "liquid", comps)
     temps["S22"] = t22
+
+    # ---- C-204 (step C106, D-019): the solvent S23 + S38 cooled in E-205 to 303 K on cooling water
+    # and to 288 K on chilled water (refrigeration work P8; Q17 takes both sections and the work);
+    # the absorber is adiabatic, its bottoms' temperature from its balance (the heat of absorption
+    # of the ethylene oxide taken as its heat of condensation, as in C-101)
+    solvent = ("S23", "S38")
+    h_solv_in = sum(h(s) for s in solvent)
+    h_solv_cw = sum(h(s, C103_CW_T, "liquid") for s in solvent)
+    h_solv = sum(h(s, SOLVENT_T, "liquid") for s in solvent)
+    q_ch205 = h_solv_cw - h_solv
+    p8 = q_ch205 / CHILLER_COP
+    out["P8"] = {"duty": round(p8, 1)}
+    out["Q17"] = {"duty": round(h_solv_in - h_solv_cw + q_ch205 + p8, 1)}
+    temps["S36"] = solve_t(h("S13") + h_solv - h("S35"), kmol(streams["S36"], comps), "liquid", comps)
 
     # ---- M201 and the stripper C-102 (equipment C-201, D-015): the reboiler closes the balance of
     # the drawn streams and adds the condensing duty of the reflux (Q1 R-101's steam, Q5 imported
-    # MP steam). The reflux is condensate of S30's composition, from S26's temperature to S30's.
-    mix("S24", ("S22", "S23"))
+    # MP steam). The reflux is condensate of S30's composition, from S26's temperature to E-203's
+    # outlet (D-019: drawn before the chilled trim).
+    mix("S24", ("S22", "S36"))
     f26 = kmol(streams["S26"], comps)
     r_min, q_feed, t_flash, alpha_eo = stripper_reflux(kmol(streams["S25"], comps), t_of("S25"), f26, comps)
     reflux_ratio = C102_REFLUX_FACTOR * r_min
     f30 = kmol(streams["S30"], comps)
     n30 = sum(f30.values())
     reflux = {c: n / n30 * reflux_ratio * sum(f26.values()) for c, n in f30.items()}
-    q_reflux = enthalpy(reflux, t_of("S26"), "vapor", comps) - enthalpy(reflux, t_of("S30"), "liquid", comps)
+    q_reflux = enthalpy(reflux, t_of("S26"), "vapor", comps) - enthalpy(reflux, C103_CW_T, "liquid", comps)
     q_closure = h("S26") + h("S27") - h("S25")
     q_reb102 = q_closure + q_reflux
 
@@ -318,9 +348,18 @@ def main(root: Path = ROOT, quiet: bool = False, strict: bool = True) -> dict:
     out["P3"] = {"duty": round(p3 / ETA_DRIVE, 1)}
     out["Q9"] = {"duty": round(q9, 1)}
 
-    # ---- C-103: the stripper overhead condensed to 313 K (Q10)
-    q10 = h("S26") - h("S13") - h("S30") + q_reflux
+    # ---- C103 (E-203, E-206, V-201; D-019): the stripper overhead to 303 K on cooling water with the
+    # reflux (Q10), then to 288 K on chilled water (E-206, refrigeration work P7; Q16 the trim's heat
+    # with the work), the drum's vapour S13 and condensate S30
+    v303 = {c: n * C103_CW_VAPOUR.get(c, 0.0) for c, n in f26.items()}
+    l303 = {c: n - v303[c] for c, n in f26.items()}
+    h303 = enthalpy(v303, C103_CW_T, "vapor", comps) + enthalpy(l303, C103_CW_T, "liquid", comps)
+    q10 = h("S26") - h303 + q_reflux
+    q_trim = h303 - h("S13") - h("S30")
+    p7 = q_trim / CHILLER_COP
     out["Q10"] = {"duty": round(q10, 1)}
+    out["P7"] = {"duty": round(p7, 1)}
+    out["Q16"] = {"duty": round(q_trim + p7, 1)}
 
     # ---- C-104: condenser at the reflux ratio (Q11); the reboiler (Q3, R-101's steam) closes
     # the balance
@@ -378,6 +417,10 @@ def main(root: Path = ROOT, quiet: bool = False, strict: bool = True) -> dict:
           f" {(q_feed * n25 + reflux_ratio * sum(f26.values())) / k_eo:.1f} kmol/h at the feed stage (K {k_eo:.1f})")
     say(f"C-102 reboiler {q_reb102:.1f} kW = balance of the drawn streams {q_closure:.1f} + reflux {q_reflux:.1f}"
           f" = Q1 {q1} + imported Q5 {q5:.1f}")
+    say(f"C103: E-203 to {C103_CW_T} K {q10:.1f} kW (reflux {q_reflux:.1f}), chilled trim E-206 {q_trim:.1f} kW"
+        f" (P7 {p7:.1f}); C-204's solvent: E-205 cooling water {h_solv_in - h_solv_cw:.1f} kW, chilled"
+        f" {q_ch205:.1f} kW (P8 {p8:.1f}); S36 {temps['S36']:.2f} K; EO to K-102"
+        f" {f35.get('EO', 0.0):.3f} kmol/h ({100 * f35.get('EO', 0.0) / sum(f35.values()):.2f} mol%)")
     say(f"E-103: lean side {h('S29') + p3 - h('S21'):.1f} kW: Q8 {q8} to the rich side, Q9 {q9:.1f} to cooling water")
     for k in sorted(out, key=lambda s: (s[0], int(s[1:]))):
         say(k, out[k])
