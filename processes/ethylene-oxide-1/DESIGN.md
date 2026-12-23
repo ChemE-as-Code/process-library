@@ -174,7 +174,11 @@ Decision (ASSUMED splits):
 - the stripper overhead (368 K, 250 kPa(a), vapour) is condensed at 313 K in E-203; the light-ends
   drum V-201 sends the non-condensables with 1 % of the EO to the two-stage, intercooled
   light-ends compressor K-102 and back to the cycle gas (SRC-1 7.2.2.4: non-condensables routed
-  back to the recycle gas loop); 0.84 t/h, 24 wt% EO;
+  back to the recycle gas loop); 0.84 t/h, 24 wt% EO (**superseded by D-019, 2026-12-23**:
+  condensed on cooling water to 303 K and on chilled water to 288 K, the drum's vapour scrubbed
+  in the reabsorber C-204 with the EO column's bottoms and a lean-absorbent slipstream; 0.64
+  t/h at 0.56 mol% EO to K-102, and the EO column's bottoms go to C-204 rather than back to the
+  stripper directly);
 - the condensate (87 wt% EO, 13 wt% water) is distilled in the EO column C-202 at 300 kPa(a): EO
   condenses at 314 K on cooling water (its vapour pressure 287 kPa at 313 K); 99.9 % of the EO
   and 0.01 % of the water overhead, the bottoms water (0.67 wt% EO) back to the stripper (a tear);
@@ -194,49 +198,57 @@ ASSUMED parameters named there.
 
 - R-101 releases 43.2 MW; 16.5 MW heat the gas from 473 to 530 K; **26.7 MW raise steam** at about
   3600 kPa(a) on the shell (coolant about 518 K, ASSUMED). It serves the CO2 regenerator (Q2,
-  5.87 MW at 3.0 GJ/t CO2, ASSUMED as in ethylene-glycol-1), the EO column's reboiler (Q3, 6.53
-  MW), the bleed concentrator (Q4, 1.62 MW) and the rest goes to the stripper's reboiler (Q1,
-  12.7 MW, calculated by propagate);
+  5.87 MW at 3.0 GJ/t CO2, ASSUMED as in ethylene-glycol-1), the EO column's reboiler (Q3, 6.94
+  MW since D-019), the bleed concentrator (Q4, 1.62 MW) and the rest goes to the stripper's
+  reboiler (Q1, 12.3 MW, calculated by propagate);
 - the stripper's reboiler is **20.6 MW** since D-015 (2026-12-17): 15.4 MW close the balance of its
   drawn streams and 5.2 MW condense its reflux (a rectifying section with a reflux at 1.2 times the
   Underwood minimum at the measured activity coefficient of EO in water); **7.90 MW of MP steam are
   imported** (Q5): **0.395 kWh/kg, 1.42 GJ/t EO** (before D-015: 2.73 MW, 0.136 kWh/kg, 0.49 GJ/t,
-  for a reboiler below its minimum, D-014 item 1). The plant is not steam-neutral at 85 %
+  for a reboiler below its minimum, D-014 item 1); since D-019 (2026-12-23) **20.9 MW, of which
+  8.59 MW imported: 0.430 kWh/kg, 1.55 GJ/t** (the reabsorber's solvent and the EO it carries
+  back pass through the stripper again). The plant is not steam-neutral at 85 %
   selectivity; it is at about 80 %, and below that it exports steam (D-016; SRC-1 7.3.4: catalyst
   selectivity decides whether a plant imports or exports steam). No steam is exported in the design
   case, so no steam co-product is allocated;
 - E-101/E-102: 36.3 MW from the effluent to the feed, 19.2 MW trim cooling; E-201/E-202: 53.7 MW
   from the lean to the rich absorbent (Q8, propagate), 16.6 MW lean cooling;
-- power 4.23 MW = **0.212 kWh/kg**: K-101 3.15 MW (74 %), absorbent pumps 0.45 MW, carbonate pumps
-  0.30 MW (ASSUMED), product chiller 0.13 MW, auxiliaries 0.15 MW (ASSUMED), K-102 0.06 MW;
-- cooling water 60.0 MW = 3.00 kWh/kg (2.74 kWh/kg before D-015); the lean cooler, the trim cooler
-  and the condensers, E-203 with the stripper's reflux.
+- power 4.68 MW = **0.234 kWh/kg** (0.212 before D-019): K-101 3.15 MW (67 %), absorbent pumps
+  0.45 MW, the refrigeration of D-019's trim condenser and reabsorber solvent 0.45 MW, carbonate
+  pumps 0.30 MW (ASSUMED), product chiller 0.13 MW, auxiliaries 0.15 MW (ASSUMED), K-102 0.05 MW;
+- cooling water 61.6 MW = 3.08 kWh/kg (2.74 kWh/kg before D-015, 3.00 before D-019); the lean
+  cooler, the trim cooler and the condensers, E-203 with the stripper's reflux, and the
+  refrigeration units' heat.
 
 Every energy stream of the design case (kW; C calculated by propagate, S scripts/balance.py):
 
 | stream | kW | what | from |
 |---|---|---|---|
-| Q1 | 12691.1 | R-101's steam to the stripper's reboiler | C |
+| Q1 | 12292.1 | R-101's steam to the stripper's reboiler | C |
 | Q2 | 5866.7 | R-101's steam to the carbonate regenerator | S |
-| Q3 | 6528.1 | R-101's steam to the EO column's reboiler | S |
+| Q3 | 6939.0 | R-101's steam to the EO column's reboiler | S |
 | Q4 | 1615.6 | R-101's steam to the bleed concentrator | S |
-| Q5 | 7898.5 | imported MP steam to the stripper's reboiler (with its reflux, D-015) | S |
+| Q5 | 8592.9 | imported MP steam to the stripper's reboiler (with its reflux, D-015, D-019) | S |
 | Q6 | 36314.2 | feed/effluent exchanger E-101/E-102 | S |
 | Q7 | 19225.6 | effluent trim cooler | S |
-| Q8 | 53694.2 | lean/rich exchanger E-201/E-202 | C |
+| Q8 | 53663.1 | lean/rich exchanger E-201/E-202 | C |
 | Q9 | 16611.4 | lean absorbent cooler | S |
-| Q10 | 10734.7 | stripper overhead condenser, with the stripper's reflux (D-015) | S |
+| Q10 | 10112.0 | stripper overhead condenser E-203 to 303 K, with the stripper's reflux (D-015, D-019) | S |
 | Q11 | 6192.5 | EO column condenser | S |
 | Q12 | 4817.7 | carbonate regenerator condenser and solution cooler | S |
 | Q13 | 1885.9 | bleed concentrator condenser | S |
 | Q14 | 519.6 | product chiller's refrigeration unit to cooling water | S |
-| Q15 | 57.5 | K-102's intercooler and aftercooler | S |
+| Q15 | 41.0 | K-102's intercooler and aftercooler | S |
+| Q16 | 1700.5 | chilled-water trim condenser E-206's refrigeration unit to cooling water (D-019) | S |
+| Q17 | 495.8 | reabsorber solvent cooler E-205, cooling-water section and refrigeration unit (D-019) | S |
 | P1 | 3145.0 | cycle-gas compressor K-101 | S |
-| P2 | 60.6 | light-ends compressor K-102 | S |
+| P2 | 49.3 | light-ends compressor K-102 | S |
 | P3 | 447.4 | lean absorbent pumps | S |
 | P4 | 300.0 | carbonate solution pumps (ASSUMED) | S |
 | P5 | 129.9 | product chiller's compressor | S |
 | P6 | 150.0 | EO column, condensate and bleed pumps, auxiliaries (ASSUMED) | S |
+| P7 | 425.1 | E-206's refrigeration compressor (D-019) | S |
+| P8 | 28.7 | E-205's refrigeration compressor (D-019) | S |
 
 What the energy figures leave out (lca/lca.yaml lists each as an exclusion or cut-off): the
 steam system's feedwater and blowdown, nitrogen for blanketing and purging, vent treatment and
@@ -618,7 +630,9 @@ recorded but no longer sizes anything).
    mol% and six times the flow. If the design's gases (21.2 kmol/h) all stay in the vapour, the
    Raoult bound needs at least 183 kmol/h, 7.7 t/h of lights with 160 kmol/h of EO: 7 times the
    design's 26 kmol/h and 9 times its mass. The light-ends compressor K-102 would compress an
-   EO-rich vapour (D-009's decomposition hazard, in a machine sized for 0.84 t/h).
+   EO-rich vapour (D-009's decomposition hazard, in a machine sized for 0.84 t/h). **Repaired by
+   D-019 (2026-12-23)**: a chilled-water trim condenses the overhead to 288 K and a light-ends
+   reabsorber scrubs the drum's vapour, both calculated on the measured EO-water behaviour.
 3. **The design reflux of C-202 is not below its minimum**: 1.0 against 0.035 (DWSIM) and 0.036
    (Underwood on the vapour pressures): the EO column's reflux is not what limits it. DWSIM's shortcut
    gives 6.2 stages at 1.0; a lower reflux with more stages is possible, so the published duty is
@@ -692,7 +706,10 @@ for the boil-up at a stripping pinch, no rectifier); the issue's "at least about
 Sensitivity of the reboiler (each one changed alone; scripts/balance.py with the constant edited):
 gamma 5.9 / 6.0 / 7.0: 20.9 / 20.9 / 20.4 MW (Q5 at 5.9: 8.24 MW, 0.412 kWh/kg); R/Rmin 1.0 / 1.35: 19.7 / 21.2 MW; feed stage 250 / 270 kPa(a):
 20.9 / 20.4 MW. **So Q5 lies between 7.0 and 8.5 MW (0.35 to 0.43 kWh/kg)** for the design's
-selectivity; C-201's reboiler sized at 22 MW (D-013) covers the range.
+selectivity; C-201's reboiler sized at 22 MW (D-013) covers the range. (Rerun after D-019,
+2026-12-23: reboiler 20.9 MW, Q5 8.59 MW; gamma 5.9 / 6.0 / 7.0: 21.2 / 21.2 / 20.7 MW; R/Rmin
+1.0 / 1.35: 20.0 / 21.6 MW; feed stage 250 / 270 kPa(a): 21.2 / 20.6 MW; so Q5 now lies between
+7.7 and 9.3 MW, 0.38 to 0.46 kWh/kg, and 22 MW still covers it.)
 
 What stays ASSUMED or open (honest bounds, not repaired here):
 - gamma(EO) 6.5, a central value above the open measured 5.8 to 5.9 (item 1), and the gases' volatility
@@ -706,8 +723,9 @@ What stays ASSUMED or open (honest bounds, not repaired here):
   is where the infinite-dilution gamma applies;
 - the reflux is drawn from the condensate at 313 K, which I-2 finds inconsistent (the condenser's
   split, not its duty); a reflux returned warmer would lower the 5.2 MW by at most 0.85 MW (the
-  liquid's sensible heat between 313 and 368 K on the script's basis);
-- the light ends, V-201 and K-102 (I-2) are untouched.
+  liquid's sensible heat between 313 and 368 K on the script's basis); since D-019 the reflux is
+  drawn from E-203's condensate at 303 K, before the chilled trim;
+- the light ends, V-201 and K-102 (I-2) are untouched (repaired by D-019).
 
 Rejected: marking the 0.136 kWh/kg as a lower bound in lca.yaml (the issue's alternative): the duty
 can be calculated, so it is; leaving the stripper without reflux and raising the boil-up to D-014's
@@ -730,13 +748,17 @@ reactor feed, the lean absorbent), then scripts/balance.py with D-015's stripper
 
 | selectivity | ethylene kg | oxygen kg | methane kg | CO2 vented kg | R-101 steam MW | steam users MW (stripper) | import (+) / surplus (-) MW | kWh/kg | power kWh | cooling kWh | direct GWP kg CO2-eq |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 75 % | 0.873 | 1.107 | 0.0166 | 0.668 | 51.0 | 41.9 (21.2) | -9.1 | -0.454 | 0.233 | 3.49 | 0.701 |
-| 80 % | 0.818 | 0.923 | 0.0155 | 0.500 | 38.1 | 38.1 (20.9) | +0.0 | +0.001 | 0.222 | 3.23 | 0.526 |
-| **85 % (design)** | 0.770 | 0.761 | 0.0146 | 0.352 | 26.7 | 34.6 (20.6) | +7.9 | +0.395 | 0.212 | 3.00 | 0.371 |
-| 90 % | 0.727 | 0.616 | 0.0137 | 0.220 | 16.6 | 31.2 (20.0) | +14.6 | +0.731 | 0.203 | 2.78 | 0.233 |
+| 75 % | 0.873 | 1.108 | 0.0166 | 0.668 | 51.0 | 42.7 (21.5) | -8.4 | -0.418 | 0.255 | 3.57 | 0.701 |
+| 80 % | 0.819 | 0.924 | 0.0156 | 0.500 | 38.1 | 38.8 (21.2) | +0.7 | +0.036 | 0.244 | 3.31 | 0.526 |
+| **85 % (design)** | 0.770 | 0.761 | 0.0146 | 0.352 | 26.7 | 35.3 (20.9) | +8.6 | +0.430 | 0.234 | 3.08 | 0.371 |
+| 90 % | 0.727 | 0.617 | 0.0137 | 0.221 | 16.6 | 31.9 (20.3) | +15.3 | +0.765 | 0.225 | 2.85 | 0.233 |
+
+(Rerun 2026-12-23 with D-019's chilled trim and reabsorber, which raise every row's steam import
+by about 0.7 MW and its power by about 0.45 MW; the 2026-12-17 table had 7.9 MW, 0.395 kWh/kg and
+0.212 kWh/kg in the design row. The reading below holds as written.)
 
 Read: every case except 75 % stays inside SRC-1's ranges (ethylene 0.70-0.85 t/t, 75 % needs 0.873;
-oxygen 0.6-1.1 t/t, 75 % needs 1.107, just above it; both per kg of product, while SRC-1's ranges
+oxygen 0.6-1.1 t/t, 75 % needs 1.108, just above it; both per kg of product, while SRC-1's ranges
 are per t of EO ex reactor, where the 75 % case's stoichiometric needs, about 0.85 kg ethylene and
 1.09 kg oxygen, sit at the upper ends; the CO2 of 0.22 to 0.67 t/t sits on SRC-1 7.3.6.1's 0.22 t/t at 90 % and below
 its 0.86 t/t at 70 %, a check the model passes without being fitted to it). The steam balance
@@ -761,16 +783,95 @@ The other shortcut columns of the plant (the EO stripper C102 and the EO column 
 ## D-018 The Aspen Plus cross-check of the DWSIM model (2026-12-23)
 An Aspen Plus V14 model of the DWSIM flowsheet of D-012 (M201, X102, the flash C103 and the bleed concentrator C105; `process/aspen/ethylene-oxide-1.inp`, `.bkp`, mapping `process/simulation.aspen-plus.yaml`, record `process/simulation-run.aspen-plus.json` and `.md`; ADR 0109, 0110) was drafted by `cheme process aspen-input`. NRTL with an ideal-gas vapour as in DWSIM. Aspen's VLE-IG databank holds the pairs EO-water and glycol-water, and no pair for the dissolved gases. Those two pairs are written into the model as `PROP-DATA NRTL-1`, exactly as the batch engine retrieved them (core#593); all other pairs are ideal in both simulators. Converged with no error or warning; 70 values compared.
 - **C-203 (C105), M201 and X102 agree**: flows within 0.0 %, fractions within 5e-7.
-- **The flash C103 (V-201/E-203, 313.15 K, 240 kPa(a)): I-2 confirmed.** The lights S13 are 19.3 t/h at 93 mol% EO in Aspen, against the flowsheet's 837 kg/h at 17.7 mol% (DWSIM's own flash gave 5.3 t/h, D-013); the condensate S30 is 4.5 t/h against 23.0 t/h (-80 %). Aspen's EO-water pair gives an infinite-dilution activity coefficient of EO in water of about 6.1 at 313 K (from its a, b and alpha 0.3), inside the measured 6 to 7 of D-014 item 1. The flash therefore exceeds D-014 item 2's lower bound, which assumed an activity coefficient of 1 (at least 7.7 t/h at at least 88 mol% EO). This is the first model of this plant with a measured EO-water behaviour, and it agrees with D-014. The published condenser split cannot be held at 313 K and 240 kPa(a). Caveat 1 of D-012 still applies: the dissolved gases are ordinary NRTL components here too, so S13's gas composition is not a usable check. **I-2 stays open, critical**: settling it needs a design decision (condensing pressure or temperature), not a further cross-check.
+- **The flash C103 (V-201/E-203, 313.15 K, 240 kPa(a)): I-2 confirmed.** The lights S13 are 19.3 t/h at 93 mol% EO in Aspen, against the flowsheet's 837 kg/h at 17.7 mol% (DWSIM's own flash gave 5.3 t/h, D-013); the condensate S30 is 4.5 t/h against 23.0 t/h (-80 %). Aspen's EO-water pair gives an infinite-dilution activity coefficient of EO in water of about 6.1 at 313 K (from its a, b and alpha 0.3), inside the measured 6 to 7 of D-014 item 1. The flash therefore exceeds D-014 item 2's lower bound, which assumed an activity coefficient of 1 (at least 7.7 t/h at at least 88 mol% EO). This is the first model of this plant with a measured EO-water behaviour, and it agrees with D-014. The published condenser split cannot be held at 313 K and 240 kPa(a). Caveat 1 of D-012 still applies: the dissolved gases are ordinary NRTL components here too, so S13's gas composition is not a usable check. **I-2 stays open, critical**: settling it needs a design decision (condensing pressure or temperature), not a further cross-check. (Closed by D-019, 2026-12-23: the decision is a chilled-water trim and a light-ends reabsorber.)
+
+## D-019 Chilled overhead condensation and a light-ends reabsorber (2026-12-23, closes I-2)
+
+Decision: the stripper's overhead S26 is condensed in two steps. E-203 runs on cooling water to
+303 K, and a new chilled-water trim condenser E-206 takes it to 288 K at 240 kPa(a), above the
+temperature where EO hydrate forms (about 284 K, ASSUMED margin). The drum V-201's vapour S13 is
+then scrubbed in a new light-ends reabsorber C-204 (10 stages, 230-235 kPa(a)). Its solvent is
+the EO column's bottoms S23 plus a 2.0 t/h slipstream of lean absorbent from P-201 (S38, split
+off in X104), both chilled to 288 K in a new solvent cooler E-205 (cooling water to 303 K, then
+chilled water). The scrubbed gas S35 goes to K-102. The rich solvent S36 returns through M201 to
+the stripper's feed. A fourth tear (S36) converges the new loop.
+
+Why: I-2 (D-014 item 2, D-018) showed that the published split (1 % of the EO to the lights at
+313 K and 240 kPa(a)) is not consistent with EO-water equilibrium. A flash of S26 in Aspen Plus
+(the EO-water pair from the APV140 BINARY databank, the gases as Henry components) gives:
+
+| condensing at | EO to the vapour |
+|---|---|
+| 313 K, 240 kPa(a) (the published conditions) | 91 % |
+| 303 K, 240 kPa(a) | 34.5 % |
+| 288 K, 240 kPa(a) | 4.5 % |
+| 293 K, about 800 kPa(a) | 1 % (what the published split needs) |
+
+Without the Henry components the gases dissolve completely (D-012's caveat). K-102 would compress
+an EO-rich vapour (D-009's decomposition hazard).
+
+Result (design case; Aspen design calculation in
+`process/aspen/c103-c106-design.inp`, splits copied into the flowsheet as `recovery:` fractions
+with provenance calculated):
+
+- V-201 at 288 K: S13 is 1.56 t/h at 50 mol% EO (4.5 % of the EO in S26). The condensate S30 is
+  23.0 t/h at x(EO) 0.734.
+- C-204 recovers 99.5 % of S13's EO. S35 to K-102 is 0.64 t/h at 0.56 mol% EO (0.12 kmol/h of
+  EO), against the published 0.84 t/h at 17.7 mol%. The rich solvent S36 is 5.92 t/h at 312 K and
+  7.5 mol% EO. The coldest liquid in C-204 is 288 K, so the column stays above the hydrate
+  temperature.
+- The reabsorber is limited by its solvent, not its stages: 20 stages give the same result as
+  10. In the first pass S23 alone recovered 55 % of the EO at 303 K and 69 % at 288 K; with a
+  1 t/h slipstream, 88 %; with 2 t/h, 99.5 %. Water-only runs at 6 and 9 t/h did not converge in
+  RadFrac.
+- Duties:
+  - E-203: 10.1 MW (4.72 MW net, of which 66 % of the EO condenses at 303 K, plus 5.40 MW of reflux,
+    now drawn at 303 K).
+  - E-206: 1.28 MW chilled; at a COP of 3.0 (ASSUMED, as the product chiller), 425 kW of power (P7)
+    and 1.70 MW to cooling water (Q16).
+  - E-205: 381 kW on cooling water and 86 kW chilled (P8 29 kW, Q17 0.50 MW in all).
+  - K-102: 49 kW (61 before) and 41 kW of intercooling.
+- The stripper's reboiler rises from 20.6 to 20.9 MW (Rmin 0.738, R 0.886) and Q5 from 7.90 to
+  **8.59 MW (0.395 -> 0.430 kWh/kg, 1.55 GJ/t)**. About 22 kmol/h of EO recirculate through
+  C-204 and the stripper. The EO column's reboiler Q3 rises from 6.53 to 6.94 MW, because its feed
+  S30 now arrives at 288 K, not 313 K. Glycol by hydrolysis rises by about 11 kg/h.
+- Totals: power **0.234 kWh/kg** (0.212 before), cooling water 3.08 kWh/kg (3.00 before). D-015's
+  sensitivity rerun is noted there; D-016's table has been rerun.
+
+Rejected:
+
+- Raising the condensing pressure to about 800 kPa(a). It would pressurise the stripper and raise
+  its bottoms temperature (more hydrolysis, less margin to MP steam), and it departs from the
+  published scheme.
+- Chilling alone. The drum would still send 1.56 t/h at 50 mol% EO to K-102, which is D-009's
+  hazard. Chilling below 288 K would approach the hydrate.
+- Sizing K-102 and V-201 for the EO-rich vapour, as I-2's interim basis did (at least 7.7 t/h at
+  88 mol%). This accepts the decomposition hazard instead of removing it.
+
+Assumed and simplified:
+
+- The Henry constants are water's only.
+- The gases dissolved in V-201's condensate pass with S30 through C-202's bottoms S23 into C-204
+  and back to K-102. Physically they would leave through C-202's condenser vent, which is not
+  drawn. The same gases make S23 a vapour in Aspen at 409 K, so E-205's duty is taken from
+  scripts/balance.py on the liquid basis, not from Aspen's heater.
+- The design calculation used the first-pass converged inputs. The final S26 differs by -0.17 % in
+  flow, and the splits were not iterated further.
+- The Aspen calculation is the source of these splits, not an independent check of them.
+- DWSIM cannot model C103 (three energy streams) or C106, so both are excluded from
+  `process/simulation.yaml` with the reason, together with the splitter X104. The DWSIM
+  cross-check now covers M201, X102 and C105. The Aspen cross-check (D-018) was redrafted for the
+  new flowsheet and agrees on 50 values (largest flow difference 0.0 %).
 
 ## Method and dependency table
 
 | value | from | changes when |
 |---|---|---|
-| S1, S2, S5, the X102 and X103 splits and every flow and composition | propagate: five specs, R101's and R201's conversions, separators, three tears | reactions, splits, targets |
+| S1, S2, S5, the X102 and X103 splits and every flow and composition | propagate: five specs, R101's and R201's conversions, separators, four tears | reactions, splits, targets |
+| C103's and C106's `recovery:` fractions | process/aspen/c103-c106-design.inp (D-019), copied by hand | S26, S23 or S38 move noticeably; the condensing temperatures or C-204's solvent |
 | Q1 | propagate: R101's conversion duty on the elements basis, less Q2 to Q4 | R-101's streams, the ideal-gas data, Q2 to Q4 |
 | Q8 | propagate: R201's conversion duty on the liquid basis | S24's or S25's temperature, the liquid heat capacities |
-| Q2 to Q7, Q9 to Q15, P1 to P6, the temperatures of S3, S4, S6, S15 to S18, S22, S24 | scripts/balance.py | any stream (rerun the script after propagate, then propagate again: Q1 follows Q2 to Q4, Q8 follows S24) |
+| Q2 to Q7, Q9 to Q17, P1 to P8, the temperatures of S3, S4, S6, S15 to S18, S22, S24, S36 | scripts/balance.py | any stream (rerun the script after propagate, then propagate again: Q1 follows Q2 to Q4, Q8 follows S24) |
 | LCA outputs | cheme assess lca --write | the flowsheet or lca.yaml |
 
 ## Core features used (core 1.13.0)
@@ -778,9 +879,9 @@ An Aspen Plus V14 model of the DWSIM flowsheet of D-012 (M201, X102, the flash C
 - `specs:` with five design specifications: an annual product rate, three mole fractions at the
   reactor inlet (two varying feeds, one a splitter outlet) and a flow target varying a bleed split
   (ADR 0070)
-- `tears:` on three streams (cycle gas, lean absorbent, EO column bottoms), converged with the
-  specifications by Broyden's method (ADR 0060)
-- `recovery:` component separators on six steps
+- `tears:` on four streams (cycle gas, lean absorbent, EO column bottoms, the reabsorber's rich
+  solvent), converged with the specifications by Broyden's method (ADR 0060)
+- `recovery:` component separators on seven steps
 - two conversion steps: a gas-phase reactor whose duty propagate writes on the elements basis from
   ideal-gas data, and a liquid step (the hydrolysis in the lean/rich exchanger) whose duty, the
   exchanger's, propagate writes on the liquid basis through `energy_port` (ADR 0059)
@@ -819,9 +920,9 @@ core, so no core issue is opened in this change.
 
 ## Open items (I-entries, from the DWSIM cross-check D-012 to D-014)
 
-The plant is **not final** while I-2, I-3, I-5 and I-8 are open (core ADR 0113: a critical-unit
+The plant is **not final** while I-3, I-5 and I-8 are open (core ADR 0113: a critical-unit
 difference open blocks it; I-4 no longer sizes anything and I-7 follows from the others). I-1 and
-I-6 are closed by D-015 (2026-12-17).
+I-6 are closed by D-015 (2026-12-17), I-2 by D-019 (2026-12-23).
 
 - **I-1 (closed 2026-12-17 by D-015; was critical, model choice, C-201 and the steam figures).**
   Resolution: C-201 has a rectifying section and a reflux at 1.2 times the Underwood minimum at the
@@ -841,7 +942,11 @@ I-6 are closed by D-015 (2026-12-17).
   the DWSIM figure, 1.4 times the published), and every steam figure in D-008, the README and the
   LCA is understated by the stripper's shortfall of about 4 to 5 MW at least (an import of at least
   about 7 MW against 2.73 MW); the plant's steam import is NOT replaced by a figure here.
-- **I-2 (critical, model choice, C103/V-201/E-203/K-102).** The stripper overhead condenser's split
+- **I-2 (closed 2026-12-23 by D-019; was critical, model choice, C103/V-201/E-203/K-102).**
+  Resolution: the overhead is condensed on cooling water to 303 K and on chilled water to 288 K,
+  and the drum's vapour is scrubbed in a light-ends reabsorber C-204. The splits come from an Aspen
+  flash with measured EO-water data and the gases as Henry components. K-102 now takes 0.64 t/h
+  at 0.56 mol% EO and is sized for 1.2 t/h. The record as it stood follows. The stripper overhead condenser's split
   (1 % of the EO to the lights) is inconsistent with 313 K and 240 kPa(a), and the drawn condensate
   would boil there if gamma(EO) exceeds 1.13 (D-014 item 2). Settle by a flash on measured EO-water
   data with the dissolved gases at their solubility (Henry-type), or by changing the condensing
@@ -865,6 +970,8 @@ I-6 are closed by D-015 (2026-12-17).
   --write`) with the corrected steam import (0.395 kWh/kg, 1.42 GJ/t EO) and cooling water (3.00
   kWh/kg); process.yaml, the README and lca.yaml say the same. It still uses the published
   light-ends flow, which I-2 questions (that changes K-102's power, not a feed or an emission).
+  Regenerated again 2026-12-23 after D-019: steam 0.430 kWh/kg, power 0.234 kWh/kg, cooling water
+  3.08 kWh/kg, the light ends as calculated.
   Was: the LCA used the published steam import (0.49 GJ/t EO, 0.136 kWh/kg), not regenerated.
 - **I-7 (not checked).** The EO absorber, the carbonate CO2 removal (Q2, Q12, P4), E-102's trim
   cooling (Q7), the lean/rich exchanger beyond its sensible-heat sum (which only verifies

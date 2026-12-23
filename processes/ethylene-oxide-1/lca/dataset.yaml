@@ -69,7 +69,7 @@ valid_until: 2031
 system_model: cutoff
 technology_level: current
 production_volume:
-  amount: 160003200.0
+  amount: 160002400.0
   unit: kg/a
   source: product:EOP per hour x operation.hours_per_year (8000 h/a)
 classification:
@@ -83,7 +83,7 @@ exchanges:
 - key: feed:ETH
   title: Ethylene (polymer grade, ethylene-1)
   type: input
-  amount: 15396.1
+  amount: 15401.8
   unit: kg
   link:
     source: flowsheet stream S1, 0.770 kg/kg (D-003, D-004)
@@ -106,7 +106,7 @@ exchanges:
 - key: feed:MET
   title: Methane ballast make-up (natural gas)
   type: input
-  amount: 291.726
+  amount: 291.961
   unit: kg
   link:
     source: 'flowsheet stream S2: the methane ballast lost with the purge and the CO2 vent, 0.0146 kg/kg
@@ -130,7 +130,7 @@ exchanges:
 - key: feed:OXY
   title: Oxygen (GOX, asu-1)
   type: input
-  amount: 15217.8
+  amount: 15223.4
   unit: kg
   link:
     source: flowsheet stream S5, 0.761 kg/kg (D-003, D-004)
@@ -153,30 +153,31 @@ exchanges:
 - key: feed:MPS
   title: MP steam import 1500 kPa(a)
   type: input
-  amount: 7898.5
+  amount: 8592.9
   unit: kWh
   link:
     source: 'flowsheet energy stream Q5: the part of the EO stripper''s reboiler that R-101''s steam does
-      not cover, 0.395 kWh/kg (1.42 GJ/t); the stripper (20.6 MW) has a rectifying section and a reflux
+      not cover, 0.430 kWh/kg (1.55 GJ/t); the stripper (20.9 MW) has a rectifying section and a reflux
       at 1.2 times its Underwood minimum at an EO activity coefficient of 6.5 (ASSUMED central value;
-      the open measured source gives about 5.9, which raises the import to 0.412 kWh/kg) (DESIGN.md D-015,
-      which replaces the 0.136 kWh/kg of a reboiler below its minimum); R-101''s 26.7 MW cover the regenerator,
-      the EO column, the bleed concentrator and 12.7 MW of the stripper (D-008). Selectivity decides the
-      sign: about steam-neutral at 80 %, a surplus of 0.45 kWh/kg at 75 %, an import of 0.73 kWh/kg at
-      90 % (D-016)'
+      the open measured source gives about 5.9, which raises the import to 0.447 kWh/kg) (DESIGN.md D-015,
+      which replaces the 0.136 kWh/kg of a reboiler below its minimum; D-019, the chilled overhead condensate
+      and the reabsorber''s recycled EO, +0.035 kWh/kg); R-101''s 26.7 MW cover the regenerator, the EO
+      column, the bleed concentrator and 12.3 MW of the stripper (D-008). Selectivity decides the sign:
+      about steam-neutral at 80 %, a surplus of 0.42 kWh/kg at 75 %, an import of 0.77 kWh/kg at 90 %
+      (D-016)'
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       1500 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per
       kWh of condensing heat'
   streams:
   - Q5
   source: 'flowsheet energy stream Q5: the part of the EO stripper''s reboiler that R-101''s steam does
-    not cover, 0.395 kWh/kg (1.42 GJ/t); the stripper (20.6 MW) has a rectifying section and a reflux
+    not cover, 0.430 kWh/kg (1.55 GJ/t); the stripper (20.9 MW) has a rectifying section and a reflux
     at 1.2 times its Underwood minimum at an EO activity coefficient of 6.5 (ASSUMED central value; the
-    open measured source gives about 5.9, which raises the import to 0.412 kWh/kg) (DESIGN.md D-015, which
-    replaces the 0.136 kWh/kg of a reboiler below its minimum); R-101''s 26.7 MW cover the regenerator,
-    the EO column, the bleed concentrator and 12.7 MW of the stripper (D-008). Selectivity decides the
-    sign: about steam-neutral at 80 %, a surplus of 0.45 kWh/kg at 75 %, an import of 0.73 kWh/kg at 90
-    % (D-016)'
+    open measured source gives about 5.9, which raises the import to 0.447 kWh/kg) (DESIGN.md D-015, which
+    replaces the 0.136 kWh/kg of a reboiler below its minimum; D-019, the chilled overhead condensate
+    and the reabsorber''s recycled EO, +0.035 kWh/kg); R-101''s 26.7 MW cover the regenerator, the EO
+    column, the bleed concentrator and 12.3 MW of the stripper (D-008). Selectivity decides the sign:
+    about steam-neutral at 80 %, a surplus of 0.42 kWh/kg at 75 %, an import of 0.77 kWh/kg at 90 % (D-016)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -190,11 +191,12 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 4232.9
+  amount: 4675.4
   unit: kWh
   link:
-    source: 'flowsheet energy streams P1 to P6: the cycle-gas compressor (74 %), the light-ends compressor,
-      the absorbent and carbonate pumps, the product chiller and the auxiliaries, 0.212 kWh/kg (D-008)'
+    source: 'flowsheet energy streams P1 to P8: the cycle-gas compressor (67 %), the light-ends compressor,
+      the absorbent and carbonate pumps, the product chiller, the auxiliaries and the refrigeration of
+      the overhead trim condenser and the reabsorber''s solvent (0.45 MW, D-019), 0.234 kWh/kg (D-008)'
     missing: 'linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage),
       D-010; connect to: electricity, medium voltage, grid mix of the (undecided) site country'
   streams:
@@ -204,8 +206,11 @@ exchanges:
   - P4
   - P5
   - P6
-  source: 'flowsheet energy streams P1 to P6: the cycle-gas compressor (74 %), the light-ends compressor,
-    the absorbent and carbonate pumps, the product chiller and the auxiliaries, 0.212 kWh/kg (D-008)'
+  - P7
+  - P8
+  source: 'flowsheet energy streams P1 to P8: the cycle-gas compressor (67 %), the light-ends compressor,
+    the absorbent and carbonate pumps, the product chiller, the auxiliaries and the refrigeration of the
+    overhead trim condenser and the reabsorber''s solvent (0.45 MW, D-019), 0.234 kWh/kg (D-008)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -216,7 +221,7 @@ exchanges:
 - key: product:EOP
   title: High-purity ethylene oxide to chilled storage
   type: product
-  amount: 20000.4
+  amount: 20000.3
   unit: kg
   provenance: calculated
   streams:
@@ -234,8 +239,8 @@ exchanges:
     component: EO
   composition:
     fractions:
-      H2O: 1.4879e-05
-      EO: 0.999985121
+      H2O: 1.482e-05
+      EO: 0.99998518
     formulas:
       H2O: H2O
       EO: C2H4O
@@ -243,7 +248,7 @@ exchanges:
 - key: product:PURGE
   title: Inerts purge to the site fuel gas
   type: output
-  amount: 707.271
+  amount: 707.637
   unit: kg
   provenance: calculated
   link:
@@ -265,14 +270,14 @@ exchanges:
       under a crediting system model
   composition:
     fractions:
-      C2H4: 0.324115355
-      C2H6: 0.010672713
-      CH4: 0.394148174
-      O2: 0.075463283
-      AR: 0.074006194
-      CO2: 0.118434246
-      H2O: 0.003151373
-      EO: 8.662e-06
+      C2H4: 0.324066804
+      C2H6: 0.01067113
+      CH4: 0.39426057
+      O2: 0.075451895
+      AR: 0.073995108
+      CO2: 0.118416524
+      H2O: 0.003129392
+      EO: 8.577e-06
     formulas:
       C2H4: C2H4
       C2H6: C2H6
@@ -286,7 +291,7 @@ exchanges:
 - key: product:CO2V
   title: CO2 vent of the carbonate regenerator
   type: output
-  amount: 7080.0
+  amount: 7082.61
   unit: kg
   provenance: calculated
   streams:
@@ -298,12 +303,12 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      C2H4: 0.003012989
+      C2H4: 0.003012986
       C2H6: 9.9214e-05
-      CH4: 0.001830174
-      O2: 0.000350334
+      CH4: 0.001830964
+      O2: 0.000350332
       AR: 0.000343569
-      CO2: 0.994363719
+      CO2: 0.994362935
     formulas:
       C2H4: C2H4
       C2H6: C2H6
@@ -315,7 +320,7 @@ exchanges:
 - key: product:GLY
   title: Crude glycols from the bleed concentrator
   type: output
-  amount: 401.141
+  amount: 411.589
   unit: kg
   provenance: calculated
   link:
@@ -335,8 +340,8 @@ exchanges:
       SRC-1 section 7.3.6.2: such residues are sold as a by-product or incinerated'
   composition:
     fractions:
-      H2O: 0.2821976
-      MEG: 0.7178024
+      H2O: 0.274844306
+      MEG: 0.725155694
     formulas:
       H2O: H2O
       MEG: C2H6O2
@@ -344,7 +349,7 @@ exchanges:
 - key: product:WW
   title: Bleed concentrator condensate to biological treatment
   type: output
-  amount: 2716.88
+  amount: 2715.0
   unit: kg
   provenance: calculated
   link:
@@ -364,8 +369,8 @@ exchanges:
       oxide)
   composition:
     fractions:
-      H2O: 0.999982224
-      EO: 1.7776e-05
+      H2O: 0.999981511
+      EO: 1.8489e-05
     formulas:
       H2O: H2O
       EO: C2H4O
@@ -373,13 +378,14 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 60044.9
+  amount: 61602.0
   unit: kWh
   link:
-    source: 'flowsheet energy streams Q7, Q9 to Q15: the effluent trim cooler, the lean absorbent cooler,
+    source: 'flowsheet energy streams Q7, Q9 to Q17: the effluent trim cooler, the lean absorbent cooler,
       the stripper overhead condenser, the EO column''s condenser, the regenerator''s condenser, the bleed
-      concentrator''s condenser, the chiller and K-102''s coolers, 3.00 kWh/kg with the stripper''s reflux
-      condensed in E-203 (D-008, D-015)'
+      concentrator''s condenser, the chiller, K-102''s coolers and the refrigeration units of the overhead
+      trim condenser and the reabsorber''s solvent, 3.08 kWh/kg with the stripper''s reflux condensed
+      in E-203 (D-008, D-015, D-019)'
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with
       cooling tower (processes/utility-cooling-tower), per kWh removed'
@@ -392,10 +398,13 @@ exchanges:
   - Q13
   - Q14
   - Q15
-  source: 'flowsheet energy streams Q7, Q9 to Q15: the effluent trim cooler, the lean absorbent cooler,
+  - Q16
+  - Q17
+  source: 'flowsheet energy streams Q7, Q9 to Q17: the effluent trim cooler, the lean absorbent cooler,
     the stripper overhead condenser, the EO column''s condenser, the regenerator''s condenser, the bleed
-    concentrator''s condenser, the chiller and K-102''s coolers, 3.00 kWh/kg with the stripper''s reflux
-    condensed in E-203 (D-008, D-015)'
+    concentrator''s condenser, the chiller, K-102''s coolers and the refrigeration units of the overhead
+    trim condenser and the reabsorber''s solvent, 3.08 kWh/kg with the stripper''s reflux condensed in
+    E-203 (D-008, D-015, D-019)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -407,7 +416,7 @@ exchanges:
 - key: emission:AR
   title: AR to the environment
   type: emission
-  amount: 2.432470466
+  amount: 2.433363719
   unit: kg
   provenance: calculated
   free: true
@@ -428,7 +437,7 @@ exchanges:
 - key: emission:C2H4
   title: C2H4 to the environment
   type: emission
-  amount: 21.3319626
+  amount: 21.33980743
   unit: kg
   provenance: calculated
   link:
@@ -456,7 +465,7 @@ exchanges:
 - key: emission:C2H6
   title: C2H6 to the environment
   type: emission
-  amount: 0.7024367365
+  amount: 0.7026916877
   unit: kg
   provenance: calculated
   link:
@@ -480,7 +489,7 @@ exchanges:
 - key: emission:CH4
   title: CH4 to the environment
   type: emission
-  amount: 12.95763489
+  amount: 12.96800709
   unit: kg
   provenance: calculated
   link:
@@ -515,7 +524,7 @@ exchanges:
 - key: emission:CO2
   title: CO2 to the environment
   type: emission
-  amount: 7040.095131
+  amount: 7042.684864
   unit: kg
   provenance: calculated
   link:
@@ -623,7 +632,7 @@ exchanges:
 - key: emission:O2
   title: O2 to the environment
   type: emission
-  amount: 2.480363976
+  amount: 2.481265878
   unit: kg
   provenance: calculated
   free: true
@@ -705,9 +714,9 @@ provenance:
   plant: Ethylene oxide (high purity) by direct oxidation of ethylene with oxygen over silver (160 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:0fbeb94aac3fade1fc1add7e5c1e9166b9a8c097c5318a0825dd321023ffc79f
-    lca/lca.yaml: sha256:3c0ebfca00b22e2a991711e68858805f70566e5609c0131ff996cada02134342
-    process.yaml: sha256:f5966e2e97979ad4a0b943c2cac92fdbfd2e18cd1b650a3b60db2857ea929854
-    process/flowsheet.yaml: sha256:d1bf81e9fb068cc2c34b7b58e74d32e8ce261f868b4ab61282db15d7ee4556a9
+    equipment/equipment-list.yaml: sha256:21432b10c2a4501a2e95c89c2d4988868ee1cfb50fce87cd7629db19702793d5
+    lca/lca.yaml: sha256:2cd4a61924d52b392f1b40f79d7561e3cfcfb7c590c0c1234fe5c8be023838a8
+    process.yaml: sha256:75481328fcb9d46d2b9dbee6235a470629cf0feb45b04b0cca4621703f21551f
+    process/flowsheet.yaml: sha256:de73f46639b1ecf34ba337b619e8feebb954d4d0ac381ee9be4dce1818fc5198
     process/materials.yaml: sha256:faed74a40b266332eab3ac99c37c59eb3970dc81d184e86abc502847aab4f81e
-    process/simulation.yaml: sha256:321864efaf2e6480fe20704eecd2b64e5a3195e1cd28b4af19307a13eb572812
+    process/simulation.yaml: sha256:fc4f4619d855649d77577998122d213fe4a172a79d64a693e0a549b913b62f1c
