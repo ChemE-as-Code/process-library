@@ -181,3 +181,5 @@ the thiamine of cocarboxylase-1's screening chain (processes/cocarboxylase-1/scr
 5. Variants: malononitrile route, the hydrogenation of the cyanopyrimidine (SRC-7), thiamine mononitrate (ion exchange or nitrate precipitation).
 6. Replace the ASSUMED prices of D-014; map the gaps of `lca/gaps.csv`; replace the ten Tier 0 proxies of the screening chain (D-019), which are 45 % of its result, with library entries or published data (sodium methoxide, acetamidine hydrochloride and acetylbutyrolactone first).
 7. Calorimetry and the hazard items of safety/hazards.md.
+
+2026-12-23 (#891) — Linked feed:CS2F to carbon-disulfide-1 liquid product by mass in the Atlas inventory. The foreground balance is unchanged.

@@ -1,0 +1,41 @@
+schema: cheme/lca/v1
+kind: lca
+goal: Screening inventory of liquid industrial carbon disulfide for downstream chemical synthesis.
+functional_unit: {product: CS2P, amount: 1, unit: kg}
+boundary: gate-to-gate
+year: 2026
+location: GLO
+technology: Catalytic methane sulfurisation with sulfur recycle and oil absorption
+rights: CC-BY-4.0
+case: design
+system_model: cutoff
+allocation: {method: none}
+flows:
+  - {key: feed:NG, missing: Natural gas by mass via Atlas, source: stream S1}
+  - {key: feed:SULF, missing: Molten Claus sulfur via Atlas, source: stream S2}
+  - key: product:ACID
+    treatment: {kind: waste, route: External Claus sulfur recovery, hazardous: true}
+    missing: Residue to recovery excluded under Atlas cut-off
+    source: stream S7
+  - {key: feed:FUEL, missing: Natural gas furnace heat via Atlas, source: Duty Q1}
+  - {key: feed:STEAM, missing: Steam heat via Atlas, source: Duty Q3}
+  - {key: feed:POWER, missing: Electricity via Atlas, source: Duty Q4}
+  - {key: product:CW, missing: Cooling service via Atlas, source: Duties Q2 and Q5}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}
+  modelling: {principle: attributional}
+  geography: {description: Generic industrial site with gas and off-site Claus recovery}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: ChemE-as-Code Codex session for issue 891
+emission_exclusions:
+  - id: fugitive-leaks
+    method: equipment-leaks
+    reason: CS2 and H2S seal and valve leaks remain unknown until a piping inventory is available.
+    source: DESIGN.md inventory boundary
+  - id: storage
+    method: storage-tank
+    reason: Storage and loading losses are outside the liquid product gate.
+    source: DESIGN.md inventory boundary
