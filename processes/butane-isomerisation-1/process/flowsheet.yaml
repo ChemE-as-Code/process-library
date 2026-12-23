@@ -25,8 +25,9 @@
 # - every duty, the pumps, the hydrogen compressor and the temperatures marked
 #   scripts/balance.py come from that script (Peng-Robinson in thermo 0.6.1, D-008): the
 #   feed-effluent exchanger's duty is the largest whose curves stay 10 K apart inside it (ASSUMED),
-#   a trim cooler E-203 takes the rest of the effluent's heat before the stabiliser, and the
-#   stabiliser's partial condenser runs on chilled water at the net gas's dew point (D-006);
+#   a trim cooler E-203 takes the rest of the effluent's heat before the stabiliser, the
+#   stabiliser is modelled stage by stage (60 stages, reflux 27, D-012), and its overhead is
+#   cooled on cooling water to 313 K and on chilled water to the net gas's dew point (D-006, D-012);
 #   node P11's utility use is the script's cross-check, not a flowsheet value.
 schema: cheme/process/v1
 kind: flowsheet
@@ -113,6 +114,7 @@ products:
       - {id: e101, direction: in, kind: energy}
       - {id: r201, direction: in, kind: energy}
       - {id: e203, direction: in, kind: energy}
+      - {id: c201, direction: in, kind: energy}
   - id: CHW
     title: Chilled water return
     category: utility
@@ -158,6 +160,7 @@ blocks:
       - {id: stm, direction: in, kind: energy}
       - {id: pw, direction: in, kind: energy}
       - {id: cw, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
       - {id: chw, direction: out, kind: energy}
   - id: SCR
     title: Net-gas caustic scrubber (HCl neutralised, fuel gas and spent caustic)
@@ -277,13 +280,13 @@ steps:
       - {id: cw, direction: out, kind: energy, delegates: cw}
   - id: C201
     block: STB
-    title: Stabiliser C-201 (partial condenser on chilled water; net gas with the light ends and HCl, C4 isomerate at the bottom)
+    title: Stabiliser C-201 (overhead condenser on cooling water, partial trim condenser on chilled water; net gas with the light ends and HCl, C4 isomerate at the bottom)
     class: Distilling
     recovery:
       outlets:
         top: {H2: 1.0, N2: 1.0, CH4: 1.0, C2: 1.0, C3: 1.0, HCL: 1.0, IC4: 0.0101, NC4: 0.0013}
       provenance: assumed
-      source: "D-006: ASSUMED split. Light ends and HCl all overhead (US 4 804 803 A, SRC-4); the isobutane and n-butane leaving with the net gas sized to node P11's fuel gas and purge together (762 kg/h isobutane, 62 kg/h n-butane; Tan et al. 2024); no C5 or tetrachloroethylene overhead"
+      source: "D-006: ASSUMED split. Light ends and HCl all overhead (US 4 804 803 A, SRC-4); the isobutane and n-butane leaving with the net gas sized to node P11's fuel gas and purge together (762 kg/h isobutane, 62 kg/h n-butane; Tan et al. 2024); no C5 or tetrachloroethylene overhead. D-012: the stage-by-stage column at 60 stages and reflux 27 sends 99.65 % of the propane, 1.02 % of the isobutane, 0.12 % of the n-butane and all lighter components and HCl overhead; the 0.35 % of the propane left in the bottoms (1.6 kg/h) is neglected"
     links: [{target: equipment, ref: C-201}]
     ports:
       - {id: in, direction: in}
@@ -291,6 +294,7 @@ steps:
       - {id: bot, direction: out, delegates: bot}
       - {id: stm, direction: in, kind: energy, delegates: stm}
       - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
       - {id: chw, direction: out, kind: energy, delegates: chw}
   # ---------------------------------------------------------------- caustic scrubber (D-007)
   - id: M301
@@ -436,7 +440,7 @@ streams:
         pressure: {value: 3300, provenance: assumed, source: "D-004"}
         phase: {value: liquid, provenance: assumed, source: "D-004"}
         composition: {basis: mass_fraction, values: {PCE: 1.0}, provenance: assumed, source: "D-004: tetrachloroethylene, the chloriding agent US 10 815 166 B2 names (SRC-3)"}
-        flow: {value: 6.72954, provenance: calculated, source: 'cheme process propagate: spec chloride (S11 per S12 (mass) 5.8468e-05)', fingerprint: 041ab2fc70b9ff1b}
+        flow: {value: 6.72954, provenance: calculated, source: 'cheme process propagate: spec chloride (S11 per S12 (mass) 5.8468e-05)', fingerprint: 9d298cabf6115150}
   - id: S12
     title: Combined reactor feed
     from: M201.out
@@ -531,8 +535,8 @@ streams:
         temperature: {value: 379.24, provenance: assumed, source: "scripts/balance.py: the bottoms' bubble point at 2030 kPa(a) (D-006, D-008)"}
         pressure: {value: 2030, provenance: assumed, source: "D-006"}
         phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 113040.0, provenance: calculated, source: 'cheme process propagate: recycle C201 from S16 (tear, broyden)', fingerprint: 3f6adc3fa3a8dd14}
-        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, CH4: 0.0, C2: 0.0, C3: 0.0, IC4: 0.616771, NC4: 0.383061, IC5: 0.000167858, PCE: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C201 from S16 (tear, broyden)', fingerprint: 3f6adc3fa3a8dd14}
+        flow: {value: 113040.0, provenance: calculated, source: 'cheme process propagate: recycle C201 from S16 (tear, broyden)', fingerprint: 99136cf1ff7a99ad}
+        composition: {basis: mole_fraction, values: {H2: 0.0, N2: 0.0, CH4: 0.0, C2: 0.0, C3: 0.0, IC4: 0.616771, NC4: 0.383061, IC5: 0.000167858, PCE: 0.0, HCL: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C201 from S16 (tear, broyden)', fingerprint: 99136cf1ff7a99ad}
   - id: S19
     title: Fresh caustic, 10 wt% NaOH
     from: NAOH.out
@@ -544,7 +548,7 @@ streams:
         pressure: {value: 2100, provenance: assumed, source: "D-007: pumped into the scrubber loop"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
         composition: {basis: mass_fraction, values: {NAOH: 0.10, H2O: 0.90}, provenance: assumed, source: "D-007: 10 wt% NaOH, ASSUMED"}
-        flow: {value: 129.849, provenance: calculated, source: 'cheme process propagate: spec caustic (S19 NAOH per S17 HCL (mole) 2)', fingerprint: 041ab2fc70b9ff1b}
+        flow: {value: 129.849, provenance: calculated, source: 'cheme process propagate: spec caustic (S19 NAOH per S17 HCL (mole) 2)', fingerprint: 9d298cabf6115150}
   - id: S20
     title: Net gas with the caustic in the scrubber
     from: M301.out
@@ -601,11 +605,12 @@ streams:
   - {id: Q4, title: "Feed-effluent exchanger E-201 (effluent to feed)", kind: energy, from: E201H.q, to: E201C.q, state: {design: {duty: {value: 8091.8, provenance: assumed, source: "scripts/balance.py: the largest duty with a minimum approach of 10 K (ASSUMED) anywhere inside E-201, both sides flashed along the exchanger; the pinch lies inside, where the effluent starts to condense (about 400 K) and the feed boils (D-008)"}}}}
   - {id: Q5, title: "Reactor feed heater E-202 (MP steam)", kind: energy, from: MPS.h201, to: H201.stm, state: {design: {duty: {value: 5340.6, provenance: assumed, source: "scripts/balance.py: S13 vaporised and heated to the lead reactor's 423.15 K"}}}}
   - {id: Q6, title: "Inter-cooler between R-201 A and B", kind: energy, from: R201.cw, to: CW.r201, state: {design: {duty: {value: 2627.3, provenance: calculated, source: 'cheme process propagate: conversion duty R201 from S14 S15', fingerprint: e10ebe6b32cf4a4b}}}}
-  - {id: Q7, title: "C-201 reboiler (MP steam)", kind: energy, from: MPS.c201, to: C201.stm, state: {design: {duty: {value: 2994.1, provenance: assumed, source: "scripts/balance.py: C-201's energy balance (feed S16, net gas S17 at its dew point, bottoms S18 at their bubble point) with its condenser Q8"}}}}
-  - {id: Q8, title: "C-201 partial condenser (chilled water)", kind: energy, from: C201.chw, to: CHW.c201, state: {design: {duty: {value: 975.5, provenance: assumed, source: "scripts/balance.py: reflux 2 mol per mol of net gas (ASSUMED, D-006), the top vapour from its dew point to the net gas at its dew point (298.71 K) and the reflux in equilibrium with it"}}}}
+  - {id: Q7, title: "C-201 reboiler (MP steam)", kind: energy, from: MPS.c201, to: C201.stm, state: {design: {duty: {value: 15223.6, provenance: assumed, source: "scripts/balance.py: C-201 stage by stage on Peng-Robinson (60 stages, feed on stage 12, reflux 27 mol per mol of net gas, the flowsheet's bottoms flow; D-012), the column's energy balance with its condenser Q10 + Q8"}}}}
+  - {id: Q8, title: "C-201 partial condenser, trim on chilled water", kind: energy, from: C201.chw, to: CHW.c201, state: {design: {duty: {value: 1513.9, provenance: assumed, source: "scripts/balance.py: the part of C-201's condenser duty below 313.15 K (ASSUMED, D-012): the top vapour from there to the condenser stage at 298.67 K, the net gas leaving at its dew point in equilibrium with the reflux (27 mol per mol of net gas)"}}}}
   - {id: Q9, title: "Stabiliser feed trim cooler E-203", kind: energy, from: E203.cw, to: CW.e203, state: {design: {duty: {value: 4252.3, provenance: assumed, source: "scripts/balance.py: S24 cooled to 360.15 K (ASSUMED, D-006): the effluent's heat that E-201 cannot pass to the feed"}}}}
+  - {id: Q10, title: "C-201 overhead condenser on cooling water", kind: energy, from: C201.cw, to: CW.c201, state: {design: {duty: {value: 11691.2, provenance: assumed, source: "scripts/balance.py: C-201's top vapour (stage 2 of the stage-by-stage model, 354.0 K) cooled and partly condensed to 313.15 K on cooling water (ASSUMED outlet, 5 K above the cooling water's return, D-012)"}}}}
   - {id: P1, title: "Pumps of the deisobutaniser: reflux and the side draw to the reactors", kind: energy, from: POWER.dib, to: C101.pw, state: {design: {duty: {value: 401.1, provenance: assumed, source: "scripts/balance.py: V dP / efficiency on Peng-Robinson liquid densities, ASSUMED pressure rises (reflux 300 kPa, side draw 770 to 3300 kPa(a)) and efficiency 0.65"}}}}
   - {id: P2, title: "Hydrogen compressor K-201", kind: energy, from: POWER.rxn, to: K201.pw, state: {design: {duty: {value: 50.1, provenance: assumed, source: "scripts/balance.py: one stage 1500 to 3300 kPa(a) on Peng-Robinson, isentropic efficiency 0.75 and motor 0.95, ASSUMED"}}}}
   - {id: P3, title: "Caustic circulation and make-up pumps", kind: energy, from: POWER.scr, to: R301.pw, state: {design: {duty: {value: 2.7, provenance: assumed, source: "scripts/balance.py: 20 m3/h circulated at 300 kPa and the make-up to 2100 kPa(a), efficiency 0.65, ASSUMED"}}}}
-  - {id: P4, title: "Stabiliser reflux pump", kind: energy, from: POWER.stb, to: C201.pw, state: {design: {duty: {value: 1.7, provenance: assumed, source: "scripts/balance.py: the reflux at 250 kPa, efficiency 0.65, ASSUMED"}}}}
+  - {id: P4, title: "Stabiliser reflux pump", kind: energy, from: POWER.stb, to: C201.pw, state: {design: {duty: {value: 23.6, provenance: assumed, source: "scripts/balance.py: the reflux (119.6 t/h, D-012) at 250 kPa, efficiency 0.65, ASSUMED"}}}}
 layout: {bfd: {}, pfd: {}}

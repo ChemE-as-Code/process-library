@@ -123,7 +123,8 @@
 #   Delft Port of Rotterdam dataset (Tan et al. 2024, CC BY 4.0, an Aspen Plus V12 model, not plant
 #   data; attribution in processes/butane-isomerisation-1/NOTICE.md). The dataset takes its feed,
 #   hydrogen, product grade and capacity from that node, but not its energy: the column duties come
-#   from its own shortcut model at an ASSUMED reflux ratio and the power from its own pumps and
+#   from its own models (the deisobutaniser by the shortcut method at an ASSUMED multiple of the
+#   minimum reflux, the stabiliser stage by stage, D-012) and the power from its own pumps and
 #   compressor, so the node's utilities are an independent check of them. Zero-width ranges, not
 #   widened.
 # - Not used, and not a reference: REF BREF Table 3.71 (20 to 30 kWh/t, 300 to 600 kg/t of steam)
@@ -633,15 +634,15 @@ datasets:
       lube-base-oil-yield: {expression: (product:BO1 + product:BO2 + product:BO3) / feed:VGO}
   - process: butane-isomerisation-1
     dataset: isobutane-by-n-butane-isomerisation-over-chlorided-platinum-alumina-with-a-deisobutaniser-549-kt-a
-    conditions: {technology: "field butane (95 wt% n-butane) to a deisobutaniser ahead of the reactors, n-butane side draw isomerised over chlorided platinum-alumina at 150 to 160 C and about 31 bar(a) with once-through hydrogen and tetrachloroethylene as promoter, stabiliser, caustic scrubber on the net gas, unconverted n-butane recycled through the deisobutaniser; 549 kt/a of 99.91 wt% isobutane", basis: "concept balance solved by core on node P11's feed, hydrogen and product (Tan et al. 2024); ASSUMED conversion, column splits and reflux ratios, duties from a Peng-Robinson shortcut script (DESIGN.md D-004 to D-008)", region: EU}
+    conditions: {technology: "field butane (95 wt% n-butane) to a deisobutaniser ahead of the reactors, n-butane side draw isomerised over chlorided platinum-alumina at 150 to 160 C and about 31 bar(a) with once-through hydrogen and tetrachloroethylene as promoter, stabiliser, caustic scrubber on the net gas, unconverted n-butane recycled through the deisobutaniser; 549 kt/a of 99.91 wt% isobutane", basis: "concept balance solved by core on node P11's feed, hydrogen and product (Tan et al. 2024); ASSUMED conversion, column splits and reflux ratios, duties from a Peng-Robinson script: the deisobutaniser by the shortcut method, the stabiliser stage by stage (DESIGN.md D-004 to D-008, D-012)", region: EU}
     kpis:
       butane-isomerisation-steam-heat:
         expression: (feed:LLPS + feed:MPS) / product:IC4P
         per: product:IC4P
         reference: rotterdam-p11-steam-heat
-        out_of_range_reason: "1135.7 kWh/t, 0.6 % below node P11's 1142.4, outside only because the node's figure is a zero-width range: the deisobutaniser's LLP steam is within 0.5 % of the node's and the MP steam 4 % below it (122 against 126 kWh/t; the reactor feed vaporised after a feed-effluent exchanger limited by a 10 K internal approach, and the stabiliser reboiler); the node does not split its MP steam by consumer (processes/butane-isomerisation-1 DESIGN.md D-008, D-011)."
+        out_of_range_reason: "1314.1 kWh/t, 15 % above node P11's 1142.4: the deisobutaniser's LLP steam is within 0.5 % of the node's, but the MP steam is 2.4 times the node's (300 against 126 kWh/t): the stabiliser, modelled stage by stage, needs reflux 27 and a 15.2 MW reboiler to send the propane to the net gas (its minimum reflux about 21; the earlier reflux 2 could not do the split), beside the reactor feed vaporised after a feed-effluent exchanger limited by a 10 K internal approach; the node does not split its MP steam by consumer (processes/butane-isomerisation-1 DESIGN.md D-008, D-011, D-012)."
       butane-isomerisation-electricity:
         expression: feed:POWER / product:IC4P
         per: product:IC4P
         reference: rotterdam-p11-electricity
-        out_of_range_reason: "6.64 kWh/t, above node P11's 3.77: the side draw is pumped from the deisobutaniser to 33 bar(a) for reactors at about 31 bar(a) (SRC-4's example) and the hydrogen compressed from the node's 15 bar, which the node's model may place at a lower pressure; drive efficiencies are ASSUMED (processes/butane-isomerisation-1 DESIGN.md D-008, D-011)."
+        out_of_range_reason: "6.96 kWh/t, above node P11's 3.77: the side draw is pumped from the deisobutaniser to 33 bar(a) for reactors at about 31 bar(a) (SRC-4's example) and the hydrogen compressed from the node's 15 bar, which the node's model may place at a lower pressure; drive efficiencies are ASSUMED (processes/butane-isomerisation-1 DESIGN.md D-008, D-011)."

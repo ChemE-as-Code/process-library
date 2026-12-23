@@ -16,11 +16,12 @@ boundary: gate-to-gate foreground of the plant
 technology: Vapour-phase isomerisation of n-butane over platinum on chlorided alumina in lead-lag fixed
   beds at 150-160 C and 31-32 bar(a), once-through hydrogen (2.7 mol% of the reactor feed) and tetrachloroethylene
   for 50 ppm(wt) chloride, 60 % isomerised per pass; deisobutaniser at 7 bar(a) ahead of the reactors
-  (isobutane overhead, n-butane side draw to the reactors, C5 drag), stabiliser with the light ends and
-  HCl overhead, caustic scrubber on the net gas to fuel gas; the n-butane recycled to extinction through
-  the deisobutaniser; feed and product of node P11 of the TU Delft Port of Rotterdam model, about 549
-  kt/a in 8000 h; no heat integration beyond the feed-effluent exchanger; stabiliser condenser on chilled
-  water
+  (isobutane overhead, n-butane side draw to the reactors, C5 drag), stabiliser (60 equilibrium stages,
+  reflux 27 mol per mol of net gas) with the light ends and HCl overhead, caustic scrubber on the net
+  gas to fuel gas; the n-butane recycled to extinction through the deisobutaniser; feed and product of
+  node P11 of the TU Delft Port of Rotterdam model, about 549 kt/a in 8000 h; no heat integration beyond
+  the feed-effluent exchanger; stabiliser overhead condensed on cooling water to 313 K and on chilled
+  water below
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA); the feed,
   product and capacity after Tan et al. 2024 (CC BY 4.0, NOTICE.md)'
 cutoff:
@@ -240,18 +241,18 @@ exchanges:
 - key: feed:MPS
   title: Medium-pressure steam 2000 kPa(a)
   type: input
-  amount: 8334.7
+  amount: 20564.2
   unit: kWh
   link:
     source: flowsheet energy streams Q5 (reactor feed heater E-202, which vaporises the feed E-201 leaves
-      partly liquid) and Q7 (C-201 reboiler), 0.1215 kWh/kg (D-008)
+      partly liquid) and Q7 (C-201 reboiler, stage by stage at reflux 27), 0.2999 kWh/kg (D-008, D-012)
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       2000 kPa(a), from the site''s steam system, per kWh of condensing heat'
   streams:
   - Q5
   - Q7
   source: flowsheet energy streams Q5 (reactor feed heater E-202, which vaporises the feed E-201 leaves
-    partly liquid) and Q7 (C-201 reboiler), 0.1215 kWh/kg (D-008)
+    partly liquid) and Q7 (C-201 reboiler, stage by stage at reflux 27), 0.2999 kWh/kg (D-008, D-012)
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -265,11 +266,11 @@ exchanges:
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 455.6
+  amount: 477.5
   unit: kWh
   link:
     source: flowsheet energy streams P1 to P4 (C-101 reflux and side-draw pumps, hydrogen compressor K-201,
-      caustic pumps, C-201 reflux pump), 0.00664 kWh/kg (D-008)
+      caustic pumps, C-201 reflux pump), 0.00696 kWh/kg (D-008, D-012)
     missing: 'linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage);
       connect to: electricity, medium voltage, Dutch grid mix'
   streams:
@@ -278,7 +279,7 @@ exchanges:
   - P3
   - P4
   source: flowsheet energy streams P1 to P4 (C-101 reflux and side-draw pumps, hydrogen compressor K-201,
-    caustic pumps, C-201 reflux pump), 0.00664 kWh/kg (D-008)
+    caustic pumps, C-201 reflux pump), 0.00696 kWh/kg (D-008, D-012)
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -411,11 +412,12 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 78969.1
+  amount: 90660.3
   unit: kWh
   link:
     source: flowsheet energy streams Q2 (C-101 condenser), Q3 (C5 drag cooler), Q6 (reactor inter-cooler,
-      core's conversion duty) and Q9 (stabiliser feed trim cooler E-203), 1.1516 kWh/kg (D-008)
+      core's conversion duty), Q9 (stabiliser feed trim cooler E-203) and Q10 (C-201 overhead condenser
+      down to 313 K), 1.3221 kWh/kg (D-008, D-012)
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling
       tower (processes/utility-cooling-tower), per kWh removed'
@@ -424,8 +426,10 @@ exchanges:
   - Q3
   - Q6
   - Q9
+  - Q10
   source: flowsheet energy streams Q2 (C-101 condenser), Q3 (C5 drag cooler), Q6 (reactor inter-cooler,
-    core's conversion duty) and Q9 (stabiliser feed trim cooler E-203), 1.1516 kWh/kg (D-008)
+    core's conversion duty), Q9 (stabiliser feed trim cooler E-203) and Q10 (C-201 overhead condenser
+    down to 313 K), 1.3221 kWh/kg (D-008, D-012)
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -437,18 +441,18 @@ exchanges:
 - key: product:CHW
   title: Chilled water return
   type: output
-  amount: 975.5
+  amount: 1513.9
   unit: kWh
   link:
-    source: flowsheet energy stream Q8 (C-201 partial condenser at the net gas's dew point, 298.7 K, too
-      close to cooling water's 298.15 K supply), 0.01423 kWh/kg (D-006, D-008)
+    source: flowsheet energy stream Q8 (C-201 partial trim condenser from 313 K to the net gas's dew point,
+      298.7 K, too close to cooling water's 298.15 K supply), 0.0221 kWh/kg (D-006, D-008, D-012)
     missing: 'linked in the Atlas LCI by the shared chilled-water entry (heat taken into chilled water
       at 7 C, served by the 6 C level of processes/utility-chiller); connect to: cold from a compression
       chiller, per kWh removed'
   streams:
   - Q8
-  source: flowsheet energy stream Q8 (C-201 partial condenser at the net gas's dew point, 298.7 K, too
-    close to cooling water's 298.15 K supply), 0.01423 kWh/kg (D-006, D-008)
+  source: flowsheet energy stream Q8 (C-201 partial trim condenser from 313 K to the net gas's dew point,
+    298.7 K, too close to cooling water's 298.15 K supply), 0.0221 kWh/kg (D-006, D-008, D-012)
   pedigree:
     scores: [4, 4, 1, 1, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -477,8 +481,8 @@ provenance:
     kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:cf95e5b464367de85fc09a06a332f8ec501b6d20a2284ccb0202ebb61f21b8d5
-    lca/lca.yaml: sha256:4bbff197ec96f903e5ea2289b26868427c5ea77d6ec9ae4a7fbc1c4f538a0d20
-    process.yaml: sha256:5e24bbc8c8ce567f67b9cd6b4d0771e4f9053cac6e5a76ef85192b6b8837c850
-    process/flowsheet.yaml: sha256:497bd735dd582280c146ed1a113fdc12aad73dd2c82e89ad0d40ff4aad39c427
+    equipment/equipment-list.yaml: sha256:ac76b3a2663f29751bb620f7f1fc0110aaad53e0912e77f303e158b36ecadfc6
+    lca/lca.yaml: sha256:1433087723e97fe45b6b2da8137e31f226917b457ac343a1c5c084ca9bf9b387
+    process.yaml: sha256:475cb679b71f82939539b8e70a50c33a3fa35edae11f7ea4a56852a93f6ffbb7
+    process/flowsheet.yaml: sha256:32d38231da9a1b0609bf250c009f02325c1f734b6c383b6a416098c62f19c0db
     process/materials.yaml: sha256:10db930175b574483bd6d418ee3622f3a0dd033473ece0085f0acc4ad6973601

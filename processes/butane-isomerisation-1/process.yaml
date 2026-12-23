@@ -29,7 +29,8 @@ description: |
   allows) and with MP steam to 150 C, and isomerised in lead and lag reactors (R-201 A/B, vapour
   phase, an inter-cooler between them): 60 % of the n-butane per pass, 84 % of the way to
   equilibrium, with about 1 % of it cracked to methane, ethane and propane. After a trim cooler, the
-  stabiliser C-201 takes the hydrogen, light ends and HCl overhead through a partial condenser on
+  stabiliser C-201 (60 equilibrium stages, reflux 27 mol per mol of net gas) takes the hydrogen,
+  light ends and HCl overhead through a condenser on cooling water and a partial trim condenser on
   chilled water; its net gas is scrubbed with 10 wt% caustic and goes
   to the site's fuel gas; its bottoms return to C-101, so the n-butane recycles to extinction.
 
@@ -38,10 +39,11 @@ description: |
   the caustic, with the stabiliser bottoms as tear. The duties, pumps, the hydrogen compressor and
   ten temperatures come from a balance script on Peng-Robinson (thermo 0.6.1) with a shortcut
   deisobutaniser (Underwood, Fenske, Gilliland): reflux 10.6 at 1.15 times the minimum, about 92
-  theoretical stages. Per kg of isobutane: 1.050 kg of field butane, 1.6 g hydrogen, 0.1 g
-  tetrachloroethylene, 1.9 g of 10 wt% caustic; 1.014 kWh LLP steam (C-101's reboiler, within
-  0.5 % of node P11's), 0.122 kWh MP steam, 0.0066 kWh electricity, 1.15 kWh to cooling water and
-  0.014 kWh to chilled water; 0.022 kg C5 drag and 0.030 kg fuel gas as co-products, 2.0 g spent caustic. See DESIGN.md for
+  theoretical stages; the stabiliser stage by stage (its minimum reflux about 21). Per kg of
+  isobutane: 1.050 kg of field butane, 1.6 g hydrogen, 0.1 g tetrachloroethylene, 1.9 g of 10 wt%
+  caustic; 1.014 kWh LLP steam (C-101's reboiler, within 0.5 % of node P11's), 0.300 kWh MP steam
+  (2.4 times node P11's, mostly the stabiliser's reboiler), 0.0070 kWh electricity, 1.32 kWh to
+  cooling water and 0.022 kWh to chilled water; 0.022 kg C5 drag and 0.030 kg fuel gas as co-products, 2.0 g spent caustic. See DESIGN.md for
   every assumption and where the design deviates from node P11 (D-011).
 families: [refining]
 keywords: [isobutane, n-butane, butane isomerisation, butane isomerization, isomerization, Butamer, deisobutaniser, deisobutanizer, DIB, chlorided alumina, platinum catalyst, organic chloride, tetrachloroethylene, perchloroethylene, once-through hydrogen, lead-lag reactors, stabiliser, caustic scrubber, HCl, field butane, PO/TBA, propylene oxide, tert-butyl hydroperoxide, Port of Rotterdam, design specification, recycle]
@@ -65,8 +67,8 @@ validation:
     n-butane isomerised per pass, ASSUMED inside US 7 638 675 B2's 30-60 %; cracking sized to node
     P11's light ends) and two component separators with ASSUMED splits (C101, C201).
     scripts/balance.py gives the duties, pumps, the compressor and ten temperatures on
-    Peng-Robinson (thermo 0.6.1, ChemSep interaction parameters read at run time) and a shortcut
-    deisobutaniser; its C-101 reboiler is within 0.5 % of node P11's LLP steam, which was not used
+    Peng-Robinson (thermo 0.6.1, ChemSep interaction parameters read at run time), a shortcut
+    deisobutaniser and a stage-by-stage stabiliser (60 stages, reflux 27, D-012); its C-101 reboiler is within 0.5 % of node P11's LLP steam, which was not used
     to tune it (reflux 1.15 times the minimum, ASSUMED). The feed-effluent exchanger's duty is
     limited by a temperature profile checked inside it (10 K minimum approach, ASSUMED), not only
     at its ends. The reactor outlet lies 84 % of the way to
@@ -90,10 +92,10 @@ chemistry:
     - {chemical: wastewater, role: waste, inventory_key: "product:SPC", note: "Spent caustic (water with NaCl and the NaOH excess) to wastewater treatment, 2.0 g/kg (D-007)"}
   utilities:
     - {chemical: steam, role: utility, inventory_key: "feed:LLPS", note: "1.014 kWh/kg of LLP steam 350 kPa(a): C-101's reboiler (69.5 MW)"}
-    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.122 kWh/kg of MP steam 2000 kPa(a): the reactor feed heater E-202 and C-201's reboiler"}
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0066 kWh/kg: pumps and the hydrogen compressor"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.15 kWh/kg removed by cooling water: C-101's condenser, the C5 drag cooler, the reactor inter-cooler and the stabiliser feed's trim cooler"}
-    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "0.014 kWh/kg removed by chilled water: C-201's partial condenser at 298.7 K"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "0.300 kWh/kg of MP steam 2000 kPa(a): the reactor feed heater E-202 and C-201's reboiler (15.2 MW, D-012)"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0070 kWh/kg: pumps and the hydrogen compressor"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.32 kWh/kg removed by cooling water: C-101's condenser, C-201's overhead condenser to 313 K, the C5 drag cooler, the reactor inter-cooler and the stabiliser feed's trim cooler"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "0.022 kWh/kg removed by chilled water: C-201's partial trim condenser from 313 K to 298.7 K"}
 basis:
   capacity: "about 549 kt/a of isobutane (68.57 t/h in 8000 h), node P11 of the TU Delft Port of Rotterdam model (DESIGN.md D-002)"
   operating_hours_per_year: 8000
