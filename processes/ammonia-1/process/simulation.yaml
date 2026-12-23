@@ -26,22 +26,22 @@ method_selection:
     weak spots: gas dissolved in liquid NH3 (separator, let-down, flash), with one constant kij
     per pair fitted to measured solubilities (D-060), and CO2 solubility in the process
     condensate, with DWSIM's own kij.
-# kij of the gases with NH3 (D-060), fitted to measured solubilities in liquid ammonia with DWSIM's
-# critical constants; they replace DWSIM's own (N2 0.2193, Ar -0.18; none, so 0, for H2 and CH4).
+# kij of the gases with NH3 (D-060), fitted to measured solubilities in liquid ammonia; they
+# replace DWSIM's own (which has none, so 0, for H2 and CH4, and a negative one for Ar).
 # The recorded DWSIM run and the stream values are still those of DWSIM's own kij until the rerun
 # of process-library#1934.
 interaction_parameters:
   - components: [NH3, H2]
     kij:
-      value: 0.257
+      value: 0.249
       unit: "1"
       provenance: calculated
       source: >-
-        D-060: scripts/fit_gas_solubility.py, fitted to 29 points at 248-298 K, 8-203 bar, mean deviation 9.5 %;
+        D-060: scripts/fit_gas_solubility.py, fitted to 29 points at 248-298 K, 8-203 bar, mean deviation 9.8 %;
         data of Wiebe and Gaddy 1937, Wiebe and Tremearne 1934, Heise 1972, Moore and Otto 1972 (IUPAC SDS 5/6)
   - components: [NH3, N2]
     kij:
-      value: 0.220
+      value: 0.218
       unit: "1"
       provenance: calculated
       source: >-
@@ -49,15 +49,15 @@ interaction_parameters:
         data of Wiebe and Gaddy 1937, Wiebe and Tremearne 1933, Heise 1972, Cannon et al. 1968 (IUPAC SDS 10)
   - components: [NH3, CH4]
     kij:
-      value: 0.181
+      value: 0.180
       unit: "1"
       provenance: calculated
       source: >-
-        D-060: scripts/fit_gas_solubility.py, fitted to 8 points at 273-298 K, 51-200 bar, mean deviation 3.7 %, extrapolated below 273 K;
+        D-060: scripts/fit_gas_solubility.py, fitted to 8 points at 273-298 K, 51-200 bar, mean deviation 3.6 %, extrapolated below 273 K;
         data of Kaminishi 1965 (IUPAC SDS 27/28)
   - components: [NH3, AR]
     kij:
-      value: 0.328
+      value: 0.323
       unit: "1"
       provenance: calculated
       source: >-

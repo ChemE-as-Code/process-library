@@ -1,15 +1,22 @@
 # check-script: DESIGN.md D-060
 """Peng-Robinson kij of H2, N2, CH4 and Ar with NH3 from measured solubilities (DESIGN.md D-060).
 
-Run with `cheme run scripts/fit_gas_solubility.py` (numpy and scipy are in cheme's interpreter).
+Run with `cheme run scripts/fit_gas_solubility.py` (numpy, scipy, chemicals and thermo are in the
+interpreter of a cheme with the `props` extra).
 Fits one constant kij per pair to the measured mole fraction of the gas in liquid ammonia, prints
 the fit's deviation from the data, the kij each isotherm alone would give, three checks on data the
-fit does not use, and the deviation with DWSIM's own kij. It fails when the kij of
+fit does not use, and the deviation with the ChemSep kij, DWSIM's own. It fails when the kij of
 process/simulation.yaml `interaction_parameters` are not the fitted ones. Nothing is written.
 
 Model: the equation of state DWSIM solves (Peng-Robinson 1976, classical mixing, one kij per
-pair) with the critical constants of DWSIM 9.0.5's ChemSep database, because a kij belongs to
-the constants it was fitted with. Objective: least squares of ln(x_calc / x_measured), each
+pair). No database value is copied into this file; both sets are read when it runs:
+- critical temperature, critical pressure and acentric factor from the package chemicals (MIT),
+  its method HEOS: the constants of the published reference equations of state. DWSIM's differ a
+  little; DESIGN.md D-060 gives what that does to the solubility DWSIM calculates;
+- the ChemSep kij, for the comparison and for the gas-gas pairs of the mixture check, from the
+  package thermo, which ships them with their licence (Artistic License 2.0). A pair it does not
+  hold counts as 0, as in DWSIM.
+Objective: least squares of ln(x_calc / x_measured), each
 isotherm of each source with the same total weight, so that a source with many points at one
 temperature does not outvote the others.
 
@@ -37,21 +44,21 @@ from pathlib import Path
 
 import numpy as np
 import yaml
+from chemicals import Pc, Tc, omega
 from scipy.optimize import brentq, least_squares
+from thermo.interaction_parameters import IPDB
 
 R = 8.314462618
 ATM = 1.01325  # bar
-# DWSIM 9.0.5, ChemSep database: Tc K, Pc Pa, acentric factor
-CONST = {
-    "NH3": (405.4, 11353000.0, 0.256),
-    "H2": (33.19, 1313000.0, -0.215993),
-    "N2": (126.2, 3398000.0, 0.037),
-    "CH4": (190.56, 4599000.0, 0.011),
-    "AR": (150.86, 4898000.0, -0.002),
+CAS = {"NH3": "7664-41-7", "H2": "1333-74-0", "N2": "7727-37-9", "CH4": "74-82-8", "AR": "7440-37-1"}
+CONST = {  # Tc K, Pc Pa, acentric factor
+    c: (Tc(cas, method="HEOS"), Pc(cas, method="HEOS"), omega(cas, method="HEOS"))
+    for c, cas in CAS.items()
 }
-# DWSIM 9.0.5's own Peng-Robinson kij; it holds none for NH3-H2 and NH3-CH4 and uses 0
-DWSIM_KIJ = {"H2": 0.0, "N2": 0.2193, "CH4": 0.0, "AR": -0.18}
-DWSIM_GAS_KIJ = {("N2", "CH4"): 0.0289, ("N2", "AR"): -0.0026, ("CH4", "AR"): 0.023}
+_TABLE = IPDB.get_ip_asymmetric_matrix("ChemSep PR", list(CAS.values()), "kij")
+CHEMSEP_KIJ = {
+    (a, b): _TABLE[i][j] for i, a in enumerate(CAS) for j, b in enumerate(CAS) if i < j
+}
 T_FIT = (248.0, 304.0)  # K
 P_FIT = 210.0  # bar
 
@@ -228,7 +235,7 @@ def main():
               f"{min(r[1] for r in used):.1f}-{max(r[1] for r in used):.1f} K, "
               f"{min(r[2] for r in used):.0f}-{max(r[2] for r in used):.0f} bar")
         print(f"  fitted kij            {summary(log_ratio(gas, used, k))}")
-        print(f"  DWSIM's own ({DWSIM_KIJ[gas]:+.4f}) {summary(log_ratio(gas, used, DWSIM_KIJ[gas]))}")
+        print(f"  ChemSep kij (DWSIM's) {summary(log_ratio(gas, used, CHEMSEP_KIJ['NH3', gas]))}")
         for t in sorted({group(r[1]) for r in used}):
             iso = [r for r in used if group(r[1]) == t]
             print(f"  {t} K, {len(iso):2d} points: {summary(log_ratio(gas, iso, k))}; "
@@ -238,7 +245,7 @@ def main():
     print(f"  H2 at 235-238 K: {summary(log_ratio('H2', COLD_H2, fitted['H2']))}")
     print(f"  N2 at 283 K: {summary(log_ratio('N2', WARM_N2, fitted['N2']))}")
     gases, dry = MIXTURE
-    kij = {**DWSIM_GAS_KIJ, **{("NH3", g): fitted[g] for g in gases}}
+    kij = {**CHEMSEP_KIJ, **{("NH3", g): fitted[g] for g in gases}}
     ratio = [math.log(solubility(gases, dry, t, p, kij).sum() / x) for t, p, x in MIXTURE_DATA]
     print(f"  N2/CH4/Ar mixture, 243-303 K: {summary(np.array(ratio))}")
     for (t, p, _), r in zip(MIXTURE_DATA, ratio, strict=True):
