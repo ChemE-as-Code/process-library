@@ -1,0 +1,156 @@
+# Reactions of isophthalic-acid-1 (DESIGN.md D-004 to D-008). Schema: `cheme schema
+# process-reactions`. Model basis: conversion specifications, not kinetics.
+#
+# Oxidation R101 (D-004). m-Xylene is oxidised by air in acetic acid with cobalt and manganese
+# acetates and a bromide promoter (US 5 110 984 A; US 5 132 450 A). Each conversion is the fraction
+# of its key component's inlet flow, all applied at once (core's conversion step): OX1 to OX4 on
+# the fresh m-xylene, OX5 and OX6 on the m-toluic acid and 3-carboxybenzaldehyde that the
+# mother-liquor recycle brings back, AC1 to AC3 on the solvent, AC4 on the promoter. The values
+# are ASSUMED and tuned so that the whole plant uses what CN 109251139 A states for an existing
+# 50 kt/a plant with hydropurification: 690 kg m-xylene and 55 kg acetic acid per t of purified
+# isophthalic acid. No open source read says where the m-xylene goes that does not become
+# product; the model burns it (OX4), which puts the CO2 at its upper end (D-004).
+#
+# Heats of reaction on the condensed basis the step works on (core ADR 0059): m-xylene, acetic
+# acid, methyl acetate and water liquid, the aromatic acids solid, O2, CO2, CO, methyl bromide
+# and HBr gas, at 298.15 K, from chemicals 1.5.2 formation enthalpies: m-xylene(l) -25.4 (CRC),
+# acetic acid(l) -483.58 (ATcT), water(l) -285.825 (ATcT), isophthalic acid(s) -803.0 (CRC),
+# m-toluic acid(s) -426.1 (CRC), methyl acetate(l) -445.9 (CRC), CO2 -393.474, CO -110.525,
+# methyl bromide(g) -36.38, HBr(g) -35.85 (ATcT) kJ/mol. 3-Carboxybenzaldehyde has no value in the
+# packages: -504.8 kJ/mol (solid) is ESTIMATED as isophthalic acid(s) plus the difference between
+# benzaldehyde(l) (-87.0, CRC) and benzoic acid(s) (-385.2, CRC), ASSUMED (D-004).
+# Negative = exothermic, kJ/kmol of extent.
+#
+# Catalytic oxidiser R102 (D-007): gas-phase total oxidation over a Pt/Pd catalyst (US 5 961
+# 942 A), heats on the ideal-gas basis (materials.yaml). Hydrogenation R401 (D-006): the aldehyde
+# group of 3-carboxybenzaldehyde reduced to the methyl group of m-toluic acid in hot water over
+# palladium on carbon (US 4 937 378 A). Caustic scrubber R103 (D-007): HBr neutralised by sodium
+# hydroxide; Br2 is not modelled (L-5).
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  # ------------------------------------------------------------------ oxidation, R101 (D-004)
+  - id: OX1
+    title: m-Xylene to isophthalic acid
+    equation: C8H10 + 3 O2 -> C8H6O4 + 2 H2O
+    stoichiometry: {MX: -1, O2: -3, IPA: 1, H2O: 2}
+    phase: liquid
+    catalyst: "cobalt and manganese acetates with a bromide promoter in acetic acid (US 5 110 984 A; US 5 132 450 A)"
+    conversion: {key: MX, value: 0.93261, provenance: assumed, source: "D-004: the share of the fresh m-xylene oxidised to isophthalic acid in one pass, ASSUMED; with OX2 to OX4 the pass converts 99.85 % of it; the plant then uses 690 kg m-xylene per t, CN 109251139 A's figure for an existing 50 kt/a plant (SRC-1); US 5 132 450 A's example isolates 93.0 mol% (SRC-5)"}
+    heat_of_reaction: {value: -1349250, temperature: 298.15, provenance: calculated, source: "condensed basis: isophthalic acid(s) -803.0, water(l) -285.825, m-xylene(l) -25.4 kJ/mol (chemicals 1.5.2: CRC, ATcT); header"}
+  - id: OX2
+    title: m-Xylene to 3-carboxybenzaldehyde (incomplete oxidation)
+    equation: C8H10 + 2.5 O2 -> C8H6O3 + 2 H2O
+    stoichiometry: {MX: -1, O2: -2.5, CBA: 1, H2O: 2}
+    phase: liquid
+    conversion: {key: MX, value: 0.00099, provenance: assumed, source: "D-004: ASSUMED so that the crude acid holds about 600 ppm 3-carboxybenzaldehyde, inside the 455 to 637 ppm of US 5 110 984 A's example 2 (SRC-3) and the 500 to 10 000 ppm of US 5 132 450 A (SRC-5)"}
+    heat_of_reaction: {value: -1051050, temperature: 298.15, provenance: assumed, source: "condensed basis with 3-carboxybenzaldehyde(s) -504.8 kJ/mol ESTIMATED (header); chemicals 1.5.2 for the rest"}
+  - id: OX3
+    title: m-Xylene to m-toluic acid (incomplete oxidation)
+    equation: C8H10 + 1.5 O2 -> C8H8O2 + H2O
+    stoichiometry: {MX: -1, O2: -1.5, MT: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: MX, value: 0.0045, provenance: assumed, source: "D-004: ASSUMED; m-toluic acid is the intermediate that stays dissolved in the mother liquor (CN 109251139 A, SRC-1); the value terephthalic-acid-1 assumes for its p-isomer, no figure for m-toluic acid read"}
+    heat_of_reaction: {value: -686525, temperature: 298.15, provenance: calculated, source: "condensed basis: m-toluic acid(s) -426.1 (CRC), water(l), m-xylene(l); chemicals 1.5.2"}
+  - id: OX4
+    title: Combustion of m-xylene (and every loss the sources do not locate)
+    equation: C8H10 + 10.5 O2 -> 8 CO2 + 5 H2O
+    stoichiometry: {MX: -1, O2: -10.5, CO2: 8, H2O: 5}
+    phase: liquid
+    conversion: {key: MX, value: 0.0604, provenance: assumed, source: "D-004: ASSUMED; the balance to SRC-1's 690 kg m-xylene per t after the losses the model does locate (residue, mother liquors). Conservative for CO2 and air: part of it may leave as heavy by-products with the residue; sensitivity in DESIGN.md D-004"}
+    heat_of_reaction: {value: -4551517, temperature: 298.15, provenance: calculated, source: "condensed basis: CO2(g), water(l), m-xylene(l); chemicals 1.5.2"}
+  - id: OX5
+    title: Recycled m-toluic acid to isophthalic acid
+    equation: C8H8O2 + 1.5 O2 -> C8H6O4 + H2O
+    stoichiometry: {MT: -1, O2: -1.5, IPA: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: MT, value: 0.70, provenance: assumed, source: "D-004: ASSUMED; the intermediates the mother liquor returns are oxidised further, one reason to recycle it"}
+    heat_of_reaction: {value: -662725, temperature: 298.15, provenance: calculated, source: "condensed basis, chemicals 1.5.2"}
+  - id: OX6
+    title: Recycled 3-carboxybenzaldehyde to isophthalic acid
+    equation: C8H6O3 + 0.5 O2 -> C8H6O4
+    stoichiometry: {CBA: -1, O2: -0.5, IPA: 1}
+    phase: liquid
+    conversion: {key: CBA, value: 0.50, provenance: assumed, source: "D-004: ASSUMED"}
+    heat_of_reaction: {value: -298200, temperature: 298.15, provenance: assumed, source: "condensed basis with 3-carboxybenzaldehyde(s) ESTIMATED (header)"}
+  - id: AC1
+    title: Combustion of the acetic acid solvent to CO2
+    equation: C2H4O2 + 2 O2 -> 2 CO2 + 2 H2O
+    stoichiometry: {HAC: -1, O2: -2, CO2: 2, H2O: 2}
+    phase: liquid
+    conversion: {key: HAC, value: 0.0106, provenance: assumed, source: "D-004: ASSUMED; with AC2 to AC4 and the losses the make-up is 55 kg acetic acid per t, CN 109251139 A's figure for an existing 50 kt/a plant (SRC-1)"}
+    heat_of_reaction: {value: -875018, temperature: 298.15, provenance: calculated, source: "condensed basis: acetic acid(l) -483.58 (ATcT), CO2(g), water(l); chemicals 1.5.2"}
+  - id: AC2
+    title: Oxidation of the acetic acid solvent to CO
+    equation: C2H4O2 + O2 -> 2 CO + 2 H2O
+    stoichiometry: {HAC: -1, O2: -1, CO: 2, H2O: 2}
+    phase: liquid
+    conversion: {key: HAC, value: 0.0060, provenance: assumed, source: "D-004: ASSUMED so that the off-gas after the absorber holds about 0.45 mol% CO, US 5 961 942 A's typical effluent gas of an aromatic-acid oxidation (SRC-9)"}
+    heat_of_reaction: {value: -309120, temperature: 298.15, provenance: calculated, source: "condensed basis: CO(g) -110.525, water(l), acetic acid(l); chemicals 1.5.2"}
+  - id: AC3
+    title: Methyl acetate from the acetic acid solvent
+    equation: 2 C2H4O2 + 0.5 O2 -> C3H6O2 + CO2 + H2O
+    stoichiometry: {HAC: -2, O2: -0.5, MA: 1, CO2: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: HAC, value: 0.0021, provenance: assumed, source: "D-004: ASSUMED, terephthalic-acid-1's value: the reaction is the solvent's, on the same catalyst at the same temperature, and no figure for isophthalic acid plants was read"}
+    heat_of_reaction: {value: -158039, temperature: 298.15, provenance: calculated, source: "condensed basis: methyl acetate(l) -445.9 (CRC), CO2(g), water(l), acetic acid(l); chemicals 1.5.2"}
+  - id: AC4
+    title: Methyl bromide from the acetic acid and the bromide promoter
+    equation: C2H4O2 + HBr + 0.5 O2 -> CH3Br + CO2 + H2O
+    stoichiometry: {HAC: -1, HBR: -1, O2: -0.5, MB: 1, CO2: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: HBR, value: 0.214, provenance: assumed, source: "D-004: ASSUMED so that the off-gas after the absorber holds about 50 ppm methyl bromide, US 5 961 942 A's typical effluent gas (SRC-9); the stoichiometry is a lumped oxidative decarboxylation, ASSUMED"}
+    heat_of_reaction: {value: -196249, temperature: 298.15, provenance: calculated, source: "methyl bromide(g) -36.38, HBr(g) -35.85 (ATcT), CO2(g), water(l), acetic acid(l); chemicals 1.5.2"}
+  # ------------------------------------------------------------------ catalytic oxidiser, R102 (D-007)
+  - id: CT1
+    title: CO to CO2 (catalytic oxidiser)
+    equation: CO + 0.5 O2 -> CO2
+    stoichiometry: {CO: -1, O2: -0.5, CO2: 1}
+    phase: vapor
+    catalyst: "platinum and/or palladium on a ceramic or metallic support (US 5 961 942 A)"
+    conversion: {key: CO, value: 0.99, provenance: assumed, source: "D-007: US 5 961 942 A says CO and the organics are substantially totally oxidised; 99 % ASSUMED"}
+    heat_of_reaction: {value: -282949, temperature: 298.15, provenance: calculated, source: "ideal-gas basis, materials.yaml (chemicals 1.5.2)"}
+  - id: CT2
+    title: Methyl acetate to CO2 and water (catalytic oxidiser)
+    equation: C3H6O2 + 3.5 O2 -> 3 CO2 + 3 H2O
+    stoichiometry: {MA: -1, O2: -3.5, CO2: 3, H2O: 3}
+    phase: vapor
+    conversion: {key: MA, value: 0.99, provenance: assumed, source: "D-007: as CT1"}
+    heat_of_reaction: {value: -1492588, temperature: 298.15, provenance: calculated, source: "ideal-gas basis, materials.yaml"}
+  - id: CT3
+    title: Methyl bromide to CO2, water and HBr (catalytic oxidiser)
+    equation: CH3Br + 1.5 O2 -> CO2 + H2O + HBr
+    stoichiometry: {MB: -1, O2: -1.5, CO2: 1, H2O: 1, HBR: 1}
+    phase: vapor
+    conversion: {key: MB, value: 0.99, provenance: assumed, source: "D-007: US 5 961 942 A: methyl bromide substantially completely converted to HBr and Br2; all to HBr here (L-5), 99 % ASSUMED"}
+    heat_of_reaction: {value: -634766, temperature: 298.15, provenance: calculated, source: "ideal-gas basis, materials.yaml"}
+  - id: CT4
+    title: Acetic acid to CO2 and water (catalytic oxidiser)
+    equation: C2H4O2 + 2 O2 -> 2 CO2 + 2 H2O
+    stoichiometry: {HAC: -1, O2: -2, CO2: 2, H2O: 2}
+    phase: vapor
+    conversion: {key: HAC, value: 0.99, provenance: assumed, source: "D-007: as CT1"}
+    heat_of_reaction: {value: -838392, temperature: 298.15, provenance: calculated, source: "ideal-gas basis, materials.yaml"}
+  - id: CT5
+    title: m-Xylene to CO2 and water (catalytic oxidiser)
+    equation: C8H10 + 10.5 O2 -> 8 CO2 + 5 H2O
+    stoichiometry: {MX: -1, O2: -10.5, CO2: 8, H2O: 5}
+    phase: vapor
+    conversion: {key: MX, value: 0.99, provenance: assumed, source: "D-007: as CT1"}
+    heat_of_reaction: {value: -4374202, temperature: 298.15, provenance: calculated, source: "ideal-gas basis, materials.yaml"}
+  # ------------------------------------------------------------------ caustic scrubber, R103 (D-007)
+  - id: NE1
+    title: Neutralisation of HBr with sodium hydroxide
+    equation: HBr + NaOH -> NaBr + H2O
+    stoichiometry: {HBR: -1, NAOH: -1, NABR: 1, H2O: 1}
+    phase: liquid
+    conversion: {key: HBR, value: 0.99, provenance: assumed, source: "D-007: ASSUMED; US 5 961 942 A scrubs the bromine to below 4 ppm v/v"}
+  # ------------------------------------------------------------------ hydrogenation, R401 (D-006)
+  - id: HY1
+    title: Hydrogenation of 3-carboxybenzaldehyde to m-toluic acid
+    equation: C8H6O3 + 2 H2 -> C8H8O2 + H2O
+    stoichiometry: {CBA: -1, H2: -2, MT: 1, H2O: 1}
+    phase: liquid
+    catalyst: "palladium on activated carbon, about 0.5 wt% metal (US 5 110 984 A)"
+    conversion: {key: CBA, value: 0.96, provenance: assumed, source: "D-006: ASSUMED; US 5 110 984 A's example 2 takes crude acid of 455 to 637 ppm to 21 to 24 ppm with 25 % of the mother liquor recycled (95 to 97 % in all, SRC-3)"}
+    heat_of_reaction: {value: -207125, temperature: 298.15, provenance: assumed, source: "condensed basis: m-toluic acid(s), water(l), 3-carboxybenzaldehyde(s) ESTIMATED (header); the heats of solution left out"}

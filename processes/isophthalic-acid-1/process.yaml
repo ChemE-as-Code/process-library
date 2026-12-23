@@ -1,0 +1,97 @@
+# Process Atlas manifest of isophthalic-acid-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest.
+schema: cheme-as-code/process/v1
+id: isophthalic-acid-1
+title: Purified isophthalic acid by air oxidation of m-xylene in acetic acid and hydropurification (50 kt/a)
+summary: >-
+  m-Xylene oxidised by air in acetic acid over Co/Mn/Br, the crude acid crystallised under vacuum,
+  hydrogenated in hot water over Pd/C and recrystallised to polyester comonomer grade. Tuned to a
+  patent's figures for an existing 50 kt/a plant (690 kg m-xylene, 55 kg acetic acid per t). Concept.
+description: |
+  m-Xylene is oxidised with air in acetic acid at 473 K and 2000 kPa(a) with cobalt and manganese
+  acetates and a bromide promoter: C8H10 + 3 O2 -> C8H6O4 + 2 H2O. The reaction heat boils the solvent
+  and raises LP steam. Isophthalic acid is about ten times as soluble in acetic acid as terephthalic
+  acid (US 5 132 450 A), so the slurry is cooled further, to 363 K under vacuum, and the mother liquor
+  leaves saturated; 80 % of it returns to the reactor, 20 % goes to a residue still. The off-gas is
+  scrubbed, catalytically oxidised, expanded on the air compressor's shaft and scrubbed with caustic.
+  The crude acid (about 600 ppm 3-carboxybenzaldehyde) is dissolved in water at 495 K and 3135 kPa(a)
+  and hydrogenated over palladium on carbon (US 5 110 984 A), milder than terephthalic acid needs;
+  three flash crystallisers to 373 K preheat the feed, and a quarter of the mother liquor is recycled.
+
+  The material balance is solved by cheme-as-code with five design specifications and three tears.
+  The conversions are ASSUMED and tuned to the consumptions CN 109251139 A states for an existing
+  50 kt/a plant; both filters' mother liquors follow measured or stated solubilities. Per kg:
+  0.690 kg m-xylene (92.6 mol% yield), 55.1 g acetic acid, 1.71 g hydrobromic acid 48 wt%, 3.90 kg air,
+  1.91 kg demineralised water, 0.218 kWh electricity, 0.441 kWh hot-oil heat, 1.374 kWh to cooling
+  water and 1.70 kWh of LP steam exported; 215 g fossil CO2 to air (an upper value: every loss the
+  sources do not locate is counted as burnt) and 2.08 kg wastewater. See DESIGN.md.
+families: [oxygenates]
+keywords: [isophthalic acid, PIA, purified isophthalic acid, m-xylene, meta-xylene, air oxidation, acetic acid, cobalt, manganese, bromide, hydropurification, hydrogenation, palladium on carbon, 3-carboxybenzaldehyde, m-toluic acid, crystallisation, solubility, vacuum filtration, mother liquor recycle, PET comonomer, unsaturated polyester]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, crystallization, filtration, drying, distillation, absorption, compression]
+  region: generic
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept design from open sources; not reviewed by a person. Mass, component and element balances
+    close. The m-xylene and acetic acid consumptions are inputs, not results: ten ASSUMED conversions
+    are tuned to one patent's figures for an existing 50 kt/a plant (CN 109251139 A). The 6 % of the
+    m-xylene that no source locates is counted as burnt, so the CO2 and the air are upper values
+    (DESIGN.md D-004). Separator splits, solvent ratio, efficiencies and drives are ASSUMED. The
+    dehydration column is a component split without a stage count (L-1). No property package covers
+    these liquids; neither DWSIM nor Aspen Plus was run (L-2). The off-gas oxygen (4.0 mol%) is
+    checked against a limiting oxygen concentration of acetic acid read only in an abstract (D-010).
+    The LCI's largest input, m-xylene, has no library producer and stays a gap (D-011).
+chemistry:
+  inputs:
+    - {chemical: m-xylene, role: feedstock, inventory_key: "feed:MX", note: "0.690 kg/kg, 92.6 mol% yield (stoichiometric 0.639); no library producer, so the LCI keeps it a gap"}
+    - {chemical: acetic-acid, role: feedstock, inventory_key: "feed:HAC", note: "Solvent make-up, 55.1 g/kg; linked to acetic-acid-1 (lca/mappings.yaml)"}
+    - {chemical: hydrogen-bromide, role: reactant, inventory_key: "feed:HBRA", note: "Bromide promoter make-up as hydrobromic acid 48 wt%, 1.71 g/kg of acid; linked to hydrogen-bromide-1. The cobalt and manganese acetates are consumables of lca/lca.yaml"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Process air, 3.90 kg/kg, free; 0.758 kg/kg O2 consumed in the reactor"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:SCW", note: "Demineralised scrub water of the high-pressure absorber, 0.124 kg/kg"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water of the purification, 1.79 kg/kg"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2", note: "0.047 g/kg, about 3 times what the 3-carboxybenzaldehyde takes; linked to hydrogen-1"}
+    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOH", note: "Caustic soda 50 wt% for the off-gas scrubber, 0.55 g/kg; linked to chlor-alkali-1"}
+  outputs:
+    - {chemical: isophthalic-acid, role: main-product, inventory_key: "product:PIA", note: "Purified isophthalic acid, 99.99 wt% (22 ppm 3-carboxybenzaldehyde, 74 ppm m-toluic acid), polyester comonomer grade, 6.25 t/h"}
+    - {chemical: steam, role: co-product, note: "product:LPX, LP steam 500 kPa(a) raised in the reactor's overhead condensers beyond the plant's own users, 1.70 kWh/kg; 8.1 % of the burdens by exergy (DESIGN.md D-011)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "215 g/kg fossil CO2 from the m-xylene and acetic acid burnt, an upper value (D-004)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WWO", note: "0.402 kg/kg: the dehydration column's water (0.3 wt% acetic acid) and the scrubber blowdown"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WWP", note: "1.68 kg/kg: the purification mother liquor with isophthalic and m-toluic acid"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.218 kWh/kg: the air compressor's motor beside the expander (0.140), pumps, vacuum filter and drives"}
+    - {chemical: methane, role: utility, inventory_key: "feed:HOT", note: "0.441 kWh/kg of heat from a natural-gas-fired hot-oil heater, counted as heat absorbed: the off-gas preheat above 413 K and the final slurry heater"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.374 kWh/kg removed: trim condensers, crystallisers' flash, dehydration column condenser"}
+basis:
+  capacity: "50 kt/a of purified isophthalic acid (6.25 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with an m-xylene supply and a steam header, not chosen
+references:
+  - {title: "ChemE-as-Code/process-library issue 733 (candidate: isophthalic acid)", url: "https://github.com/ChemE-as-Code/process-library/issues/733"}
+  - {title: "CN 109251139 A (2019): purified isophthalic acid by deep oxidation; unit consumptions of an existing 50 kt/a plant with hydropurification (machine translation, figures checked in the original)", url: "https://patents.google.com/patent/CN109251139A/en"}
+  - {title: "CN 101575284 B: conventional isophthalic acid oxidation temperature and product limits (machine translation)", url: "https://patents.google.com/patent/CN101575284B/en"}
+  - {title: "US 5,110,984 A (1992, Amoco): recycle of the mother liquor in isophthalic acid purification; oxidation, hydrogenation and crystallisation conditions, examples", url: "https://patents.google.com/patent/US5110984A/en"}
+  - {title: "US 4,937,378 A (1990, Amoco): hydropurification of crude isophthalic acid", url: "https://patents.google.com/patent/US4937378A/en"}
+  - {title: "US 5,132,450 A (1992, Mitsubishi Gas Chemical): isophthalic acid of high purity; solvent ratio, off-gas oxygen, solubility against terephthalic acid, example yield", url: "https://patents.google.com/patent/US5132450A/en"}
+  - {title: "US 5,961,942 A (1999): effluent gas treatment of aromatic polycarboxylic acid oxidation", url: "https://patents.google.com/patent/US5961942A/en"}
+  - {title: "Feng, Wang, Li (2008) solubility of 1,3-benzenedicarboxylic acid in acetic acid and water, J. Chem. Eng. Data 53:2501-2504 (data read in the NIST ThermoML archive)", doi: 10.1021/je800353s}
+  - {title: "Osterberg et al. (2015) limiting oxygen concentrations of organic solvents, Org. Process Res. Dev. 19:1537-1543 (abstract only)", doi: 10.1021/op500328f}
+  - {title: "Lopes (2008) Purification of Isophthalic Acid, MSc thesis, Instituto Superior Tecnico, Lisbon, with CEPSA (purification conditions and catalyst space velocity)"}
+  - {title: "Indorama Ventures (2017) purified isophthalic acid, technical data sheet (solubility in water, heat capacity)"}
+  - {title: "Flint Hills Resources (2015) purified isophthalic acid, sales specification"}
+  - {title: "US EPA AP-42, 5th ed., section 6.11 Terephthalic Acid (arrangement of the solvent recovery)", url: "https://www.epa.gov/sites/default/files/2020-10/documents/c06s11.pdf"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/isophthalic-acid-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0
