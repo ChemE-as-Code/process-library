@@ -438,6 +438,7 @@ marked `basis: specified` in the run record.
 Known weak spots: NH3 condensation with dissolved H2/N2/CH4/Ar at 263 K and 147 bar (loop
 separator, let-down, flash) and CO2 solubility in the process condensate rest on DWSIM's own
 kij, not on sourced data (open input: kij for NH3-H2, NH3-N2, NH3-CH4, NH3-Ar, CO2-H2O).
+(The four NH3 pairs are fitted to data since D-060.)
 
 ## D-026 Synthesis loop and purge recovery simulated on core v1.0.1 (2026-10-29, S2 round 2)
 Decision: with core v1.0.1 (core#57 fixed: tear iteration with Anderson acceleration, ADR 0033;
@@ -2230,6 +2231,22 @@ Decision: core's cross-check now also lists a fraction of at least 0.001 that di
 - CO2 in the process condensate S25 (V-201 at 313.15 K, 3100 kPa(a), 0.178 CO2 in the gas): 0.00240 in DWSIM, 0.00008 in Aspen. **Property data**, settled: the Henry's-law constant of CO2 in water as commonly cited (Sander 2015, Atmos. Chem. Phys. 15, 4399: 3.3e-4 mol m-3 Pa-1 at 298.15 K, temperature coefficient 2400 K; recalled, not read in this run) gives 0.0022, 6 % below DWSIM and about 29 times Aspen's. Aspen's EOS-LIT set evidently holds no usable CO2-water parameter. DWSIM's value stands; not critical (the condensate goes to U-801).
 - H2 and N2 in the product flash gas and its receiver (S88, S89, S91, S92: H2 -60 %, N2 +31 %), in the separator liquid S52 and its let-down S99 (H2 -44 %), and N2 in the inert vent S55 (+26 %). **Property data**: the gas solubility in liquid ammonia of D-058's first item, which they belong to and are settled with. No sizing changes beyond D-058's.
 
+## D-060 kij of H2, N2, CH4 and Ar with NH3 fitted to measured solubilities (2026-12-23)
+Decision: the Peng-Robinson kij of the four gas-NH3 pairs are fitted to measured solubilities in liquid ammonia and set in `process/simulation.yaml` `interaction_parameters` (process-library#1922): **H2 0.257, N2 0.220, CH4 0.181, Ar 0.328**. This is the data fit of D-058's first item only. The recorded DWSIM run, the stream values, the Aspen cross-check and D-058's sizing are still those of the old kij, so they are stale until the reruns of process-library#1934, and ammonia-1 is not final before that.
+- Method: `scripts/fit_gas_solubility.py` (a check script, run in CI; it fails when simulation.yaml and the fit disagree). One constant kij per pair, least squares of ln(x_calc/x_measured), every isotherm of every source with the same weight, with DWSIM's critical constants. DWSIM 9.0.5 with these kij gives the script's liquid compositions within 0.1 % (263, 273 and 298 K, 101 and 147 bar).
+- Data: section 5, all as compiled in the IUPAC Solubility Data Series; the original papers were not read. Three slips of the compiled sheets are corrected (ten times too high mole fractions of H2 from Moore and Otto and of Ar from Matous et al.; a wrong temperature conversion in Cannon et al.), and Cannon's N2 at 283 K is left out because it contradicts the isotherms on both sides; the script's header gives the reasons.
+
+| pair | kij | points | T, K | P, bar | mean deviation of x | largest | with DWSIM's own kij |
+|---|---|---|---|---|---|---|---|
+| NH3-H2 | 0.257 | 29 | 248-298 | 8-203 | 9.5 % | -17 / +13 % | none held (0): 77 %, all too high |
+| NH3-N2 | 0.220 | 18 | 255-298 | 23-205 | 3.9 % | -9 / +8 % | 0.2193: 3.8 % |
+| NH3-CH4 | 0.181 | 8 | 273-298 | 51-200 | 3.7 % | -5 / +8 % | none held (0): 4.5 times the data |
+| NH3-Ar | 0.328 | 26 | 253-303 | 25-202 | 4.0 % | -15 / +10 % | -0.18: 12 times the data |
+
+- What was wrong: DWSIM holds no kij for NH3-H2 and NH3-CH4, and its NH3-Ar value has a sign the data exclude. Its N2 value was right. The error is far larger than the up to 60 % between DWSIM and Aspen in D-058 and D-059.
+- Effect to expect in the rerun (one DWSIM flash of the present separator feed S48 at 263.15 K, 14,700 kPa(a), not a plant result): dissolved gas in the separator liquid falls from 2.9 to 0.9 mol %, H2 0.0074 to 0.0036, N2 0.0016 to 0.0014, CH4 0.0141 to 0.0035, Ar 0.0059 to 0.0004. Much less CH4 and Ar leaves the loop with the ammonia, so the loop inerts, the purge rate and the let-down, flash and vent gas have to be looked at again in process-library#1934, not only the units D-058 names.
+- Limits. A constant kij does not follow the temperature: the value that fits one isotherm rises with temperature for H2 (0.20 at 250 K, 0.25 at 273 K, 0.30 at 298 K) and Ar (0.31 at 255 K, 0.33 at 273 K), so the fit is best near 273 K and gives too little dissolved gas in the cold: H2 -15 % at 250 K and -23 % at 235-238 K (Moore and Otto, not fitted), about the product flash's 239 K. No binary CH4 data below 273 K were found; a mixture of N2, CH4 and Ar (Matous et al., not fitted; the stated composition taken as that of the NH3-free vapour) is met within -12 % at 263 K and 28 bar and -20 % at 243 K. The gas-gas pairs and CO2-H2O keep DWSIM's own kij.
+
 ## 3. Results of this stage (design case)
 
 Basic stage, S5c (the D-040 feed, re-simulated; lca/inventory.csv regenerated): per kg of NH3
@@ -2269,7 +2286,7 @@ Basic stage, S2 (core v1.0.1, DWSIM 9.0.5, Peng-Robinson):
 | REF (without H101), SHF, CO2R, MET, SYN, PGR | DWSIM, one solve, 7 tears converged | calculated (`simulate --fill`) |
 | equilibrium reactors R101, R102B, R201, R202, R501 | DWSIM equilibrium; the adiabatic beds at their outlet temperature, duty the check | calculated; approaches ASSUMED |
 | conversion reactors R100, R102A, R401 | complete conversion, DWSIM | calculated; conversions ASSUMED (unsourced) |
-| flashes V201, V401, V501, V502, V701, V702, V703 | DWSIM PR flash (DWSIM's kij) | calculated; kij unsourced (D-025) |
+| flashes V201, V401, V501, V502, V701, V702, V703 | DWSIM PR flash (recorded run: DWSIM's kij) | calculated; kij unsourced (D-025); gas-NH3 kij fitted since (D-060), rerun open (process-library#1934) |
 | CO2 removal, dryer, NH3 wash, cold box | specified splits (component separators) | ASSUMED recoveries (D-009, D-010, D-013) |
 | furnace radiant section H101 | complete combustion, `propagate` from the simulated S64 | calculated by cheme; fuel from the concept |
 | steam system U801, chiller refrigeration K701 | scripts/packages_on_simulated_duties.py on simulated duties | ASSUMED |
@@ -2319,6 +2336,15 @@ convection coils therefore use `ExchangingThermalEnergy` and the steam system `P
 | Eurostat ert_bil_eur_a, sts_inppd_a (CC BY 4.0) | USD 2023 annual 1.0813; NL C28 2023 115.4, 2025 121.4 | yes (API, 2026-10-30) | D-045: TEA conversion and escalation |
 | Chemical Engineering, "Inflationary pressures push 2025 CEPCI annual average higher than 2024" (2026-04-02) | open teaser only | yes (teaser, by a sub-agent) | D-045: no 2024/2025 index value openly available |
 | thermo 0.6.1 | `Chemical('water'/'ammonia').Tsat`, `.Hvap`, `.Pc`, `Chemical(CAS).Cpgm` | yes | D-033: latent heats, critical pressure, ideal-gas k |
+| IUPAC Solubility Data Series vol. 5/6 (Young 1981), 10 (Battino 1982), 4 (Clever 1980), 27/28 (Clever and Young 1987); iupac.github.io/SolubilityDataSeries; copyright IUPAC (single values used, nothing copied) | H2 pp. 622-629, N2 pp. 476-483, Ar pp. 314-318, CH4 p. 736 | yes (2026-12-23) | D-060: compiled solubilities in liquid ammonia and their evaluation |
+| Wiebe and Gaddy, J. Am. Chem. Soc. 59 (1937) 1984 | H2 and N2 at 273 K | read as compiled there (2026-12-23), original paper not read | D-060: fit of H2, N2 |
+| Wiebe and Tremearne, J. Am. Chem. Soc. 56 (1934) 2357 and 55 (1933) 975 | H2 (1934) and N2 (1933) at 298 K | read as compiled there (2026-12-23), original paper not read | D-060: fit of H2, N2 |
+| Heise, Ber. Bunsenges. Phys. Chem. 76 (1972) 938 | H2, N2, Ar at 298 K | read as compiled there (2026-12-23), original paper not read | D-060: fit of H2, N2, Ar |
+| Moore and Otto, Can. J. Chem. Eng. 50 (1972) 355 | H2 at 248-295 K; 235-238 K as a check | read as compiled there (2026-12-23), original paper not read | D-060: fit and check of H2 |
+| Cannon, Robson and English, Report DAC-60510-F2, Douglas (1968) | N2 at 255 K; 283 K as a check | read as compiled there (2026-12-23), original paper not read | D-060: fit and check of N2 |
+| Kaminishi, Kogyo Kagaku Zasshi 68 (1965) 419 | CH4 and Ar at 273 and 298 K | read as compiled there (2026-12-23), original paper not read | D-060: fit of CH4, Ar |
+| Michels, Dumoulin and van Dijk, Physica 27 (1961) 886 | Ar at 298 K | read as compiled there (2026-12-23), original paper not read | D-060: fit of Ar |
+| Matous, Sobr and Novak, Collect. Czech. Chem. Commun. 35 (1970) 3757 | Ar at 253-303 K; N2/CH4/Ar mixture at 243-303 K as a check | read as compiled there (2026-12-23), original paper not read | D-060: fit of Ar, check of N2, CH4, Ar |
 
 ## 6. Open inputs and gated steps
 
