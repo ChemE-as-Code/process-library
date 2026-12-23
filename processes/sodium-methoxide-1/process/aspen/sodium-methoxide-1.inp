@@ -1,0 +1,50 @@
+; sodium-methoxide-1, case design: drafted by cheme process aspen-input from
+; process/flowsheet.yaml and process/simulation.yaml (simulator model cb0fa5b4940eb2c9).
+; A draft to review in Aspen Plus, then save as .bkp and commit (ADR 0109).
+; REVIEW P201 (pump): drive_efficiency is not carried; the mapped duty is the shaft power
+; REVIEW NRTL takes its NRTL binary parameters from VLE-IG, which Aspen's batch engine retrieves but a COM run of the .bkp does not: run as drafted, the liquid would be ideal (core#593)
+
+TITLE 'sodium-methoxide-1 case design'
+IN-UNITS SI
+DEF-STREAMS CONVEN ALL
+DATABANKS 'APV140 PURE40' / 'APV140 AQUEOUS' / 'APV140 SOLIDS' / 'APV140 INORGANIC' / 'APV140 VLE-IG' / NOASPENPCD
+PROP-SOURCES 'APV140 PURE40' / 'APV140 AQUEOUS' / 'APV140 SOLIDS' / 'APV140 INORGANIC' / 'APV140 VLE-IG'
+COMPONENTS
+    MEOH CH4O /
+    H2O H2O /
+    NAOH NAOH /
+    NAOME CH3NAO
+PROPERTIES NRTL
+PROPERTY-REP PARAMS
+; NRTL pairs as the batch engine retrieved them from VLE-IG (core#593); all other pairs ideal
+PROP-DATA NRTL-1
+    IN-UNITS SI
+    PROP-LIST NRTL
+    BPVAL H2O MEOH 2.7322 -617.269 0.3 0. 0. 0. 298.14 373.15
+    BPVAL MEOH H2O -0.693 172.987 0.3 0. 0. 0. 298.14 373.15
+FLOWSHEET
+    BLOCK M101 IN=S2 S11 OUT=S4
+    BLOCK P201 IN=S4 OUT=S5
+    BLOCK E101 IN=S5 OUT=S6
+    BLOCK C201 IN=S7 OUT=S3 S10
+    BLOCK E201 IN=S3 OUT=S11
+STREAM S2
+    SUBSTREAM MIXED TEMP=298.15 PRES=101325. MASS-FLOW=1.529058333
+    MASS-FRAC MEOH 0.99998 / H2O 2E-05
+STREAM S7
+    SUBSTREAM MIXED TEMP=340.117 PRES=101325. MASS-FLOW=14.25775278
+    MASS-FRAC MEOH 0.9607 / H2O 0.0393
+BLOCK M101 MIXER
+BLOCK P201 PUMP
+    PARAM PRES=145000. EFF=0.65
+BLOCK E101 HEATER
+    PARAM TEMP=345.1 PRES=-15000.
+BLOCK C201 RADFRAC
+    PARAM NSTAGE=30
+    COL-CONFIG CONDENSER=TOTAL
+    FEEDS S7 23 ON-STAGE
+    PRODUCTS S3 1 L / S10 30 L
+    P-SPEC 1 101325. / 30 120000.
+    COL-SPECS MOLE-RR=1.3 MASS-B=0.5655861111
+BLOCK E201 HEATER
+    PARAM TEMP=332.7 PRES=0.

@@ -273,6 +273,11 @@ catalyst; this entry does not edit them. Linking their inventories to this datas
 change by their owners (the product's inventory key is product:NAOMEP, the unit kg of 30 wt%
 solution).
 
+## D-015 The Aspen Plus cross-check (2026-12-23)
+An Aspen Plus V14 model of the DWSIM flowsheet (`process/aspen/sodium-methoxide-1.inp`, `.bkp`, mapping `process/simulation.aspen-plus.yaml`, record `process/simulation-run.aspen-plus.json` and `.md`; ADR 0109, 0110) was drafted by `cheme process aspen-input`; R-101 and E-102 stay out, as in DWSIM. NRTL with an ideal-gas vapour as in DWSIM. The methanol/water pair is written into the model as `PROP-DATA NRTL-1` exactly as the batch engine retrieved it from Aspen's VLE-IG databank (core#593: a COM run of the `.bkp` does not retrieve it), so a COM run gives the same result as the engine. C-201 (30 stages, feed 23) converged; its only warning is that the feed S7 (101.3 kPa(a)) enters below the stage pressure (115.5 kPa(a)), a convention of the case. Of 35 values, every flow and composition agrees within 0.0004 and every temperature within 0.3 K. Listed differences (ADR 0113):
+- **Methanol's latent heat, property data.** E-101 (Q1) 18 466 against 17 345 kW (-6.1 %), C-201's condenser (Q3) -5.9 % and reboiler (Q2) -3.7 %, E-201 (Q5) -16.4 %. E-101 takes 0.475 kmol/s of methanol from 329 K liquid to 345 K vapour: 38.9 kJ/mol in DWSIM and 36.5 kJ/mol in Aspen, against about 36.2 kJ/mol from published data (an enthalpy of vaporisation of about 34.9 kJ/mol at 344 K and about 1.2 kJ/mol of liquid heating). Aspen also agrees with `scripts/balance.py` (17.21 MW, -0.8 %). This confirms the cause D-009 suspected: DWSIM's methanol enthalpies run about 7 % high. E-201 also carries the vapour share DWSIM leaves in the distillate S3 (D-006). Critical (LP steam, cooling water): sizing keeps DWSIM's higher duties as the margin (E-101 18.47 MW, the equipment list); the LP steam in the LCA is about 6 % high.
+No open item: the cause is found and the sizing value set.
+
 ## ASSUMED values (summary)
 - 50 kt/a of solution, 8000 h/a (D-002); membrane-grade caustic soda; fresh methanol with 20 ppm
   water (D-003, from the example).
