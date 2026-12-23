@@ -255,6 +255,12 @@ The feeds agree within 2 %, which supports the balance; the energy figures diffe
 choices that are open in both models. Open item I-09 records the energy differences for a later
 check.
 
+### D-016 The Aspen Plus cross-check (2026-12-23)
+An Aspen Plus V14 model of the DWSIM flowsheet (`process/aspen/cyclohexane-1.inp`, `.bkp`, mapping `process/simulation.aspen-plus.yaml`, record `process/simulation-run.aspen-plus.json` and `.md`; ADR 0109, 0110) was drafted by `cheme process aspen-input` and run unchanged except for the isomer aliases, which the draft cannot choose: cyclohexane `C6H12-1`, methylcyclopentane `C6H12-2`, methylcyclohexane `C7H14-6`. Each was checked by the name Aspen's databank prints for it. Peng-Robinson (PENG-ROB) as in DWSIM; R-101 is an RSTOIC with the three conversions applied in parallel on the inlet, as `process/reactions.yaml` defines them; the tears S4 and S7 converged in 17 iterations, with no error or warning. Of 202 values, the product S17 agrees within 0.1 % in flow and 2 K in temperature, R-101's heat (Q1) within 0.0 % and E-102 (Q2) within 2 %. Listed differences (ADR 0113):
+- **Stabiliser flash V-201, property data.** At 385.15 K and 310 kPa(a) the crude cyclohexane sits just above its bubble point: DWSIM flashes 6.3 % of it (S21, 784 kg/h), Aspen 3.3 % (417 kg/h, -46.8 %). The vapour then follows: E-203 (Q4) 102 against 54 kW, the off-gas S15 -40.7 % and its condensate S18 -47.0 %; the heater E-202 (Q3) -5.9 %. So close to the bubble point, small differences in cyclohexane's vapour pressure (Aspen's databank constants put its normal boiling point at 354.6 K under PR) halve or double the vapour. Not critical for the product; E-203, V-202 and the off-gas line are sized on DWSIM's larger values, and the cyclohexane lost to fuel gas (D-007) is an upper value.
+- **Recycle loop, property data.** The separator gas S10 to S12 and the recycle S4 are 3.7 % larger in Aspen (H2 +0.0028), K-101 (P2) +9.1 %: less hydrogen and nitrogen stay dissolved in the separator liquid S13 at 313 K and 2600 kPa(a) in Aspen, so more circulates. K-101 is sized for Aspen's 34.5 kW (DWSIM 31.6 kW).
+No open item: the causes are known and the sizing takes the more demanding value of each.
+
 ## ASSUMED values
 
 Capacity and hours (D-002); delivery pressure of the hydrogen (D-003); reactor inlet and outlet
