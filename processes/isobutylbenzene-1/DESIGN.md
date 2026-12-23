@@ -242,6 +242,14 @@ is a flammable liquid system above its critical temperature in the vapour space;
 needs relief and a dry, oxygen-free feed. No HAZOP or relief study at the concept stage; the
 equipment list records the service. Not a safety assessment.
 
+## D-015 The Aspen Plus cross-check (2026-12-23)
+An Aspen Plus V14 model of the DWSIM flowsheet (`process/aspen/isobutylbenzene-1.inp`, `.bkp`, mapping `process/simulation.aspen-plus.yaml`, record `process/simulation-run.aspen-plus.json` and `.md`; ADR 0109, 0110) was drafted by `cheme process aspen-input`. Two hand changes:
+- **Aliases** the draft cannot choose (shared formulas): isobutylbenzene `C10H14-2`, n-butylbenzene `C10H14-1`, 4-methyl-1-pentene `C6H12-D3`, each checked by the name Aspen's databank prints for it.
+- **C-201's reflux.** The case's 0.5 lies below Aspen's Underwood minimum, 0.687 (DWSIM's is 0.24, D-008), so DSTWU refused it. The model takes D-008's rule instead, 1.3 times its own minimum (`RR=-1.3`, 0.89).
+
+Peng-Robinson (PENG-ROB) as in DWSIM, R-101 an RSTOIC with the conversions in parallel on the inlet (as `process/reactions.yaml` defines them). Converged with no error or warning. Of 145 values, every flow agrees within 0.1 %, every temperature within 1.6 K, every mole fraction within 1e-4, and every duty within 5 % but one:
+- **C-201's condenser (Q8), model choice:** 9.7 against 8.6 kW (+12.6 %), from the higher reflux above; the reboiler (Q7) is +2.6 %. The minimum reflux of the hexene/toluene split differs by a factor of almost 3 between the two Underwood calculations; the cause was not traced. Not critical (below 10 kW); C-201's condenser is sized for 9.7 kW.
+
 ## Open items for the reviewer
 - I-01 Recommendation, to be decided and merged on its own (a decision record and a PR, as it
   changes the published footprint of ibuprofen-1; not done here): link ibuprofen-1's
