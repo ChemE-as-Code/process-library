@@ -80,10 +80,14 @@ Decision: a tubular liquid-phase reactor at 338 K and 500 kPa(a) at the outlet, 
 to AN 1.199 mol/mol at the inlet (a design specification on the fresh DMA); 99.9 % of the AN
 converted, all of it to DMAPN.
 Reason: temperature and ratio are SRC-1's Example 1 (578 kg/h fresh DMA plus 8.2 wt% of 1397 kg/h
-against 680 kg/h AN), the pressure is SRC-3's 5 bar. The specification gives 579.0 kg/h of fresh
+against 680 kg/h AN), the pressure is SRC-3's 5 bar (500 kPa). The specification gives 579.0 kg/h of fresh
 DMA against the patent's 578.
 Heat: -62.4 kJ/mol from liquid formation enthalpies (process/reactions.yaml): 222 kW, of which
 55 kW warm the feed from 302 to 338 K; core writes the 167 kW removed (Q1).
+Pressure: SRC-3's 5 bar is taken as absolute and as the outlet pressure (S5), both ASSUMED. The inlet
+(S4) is at 550 kPa(a): 50 kPa on top as an allowance for the pressure drop of the tubular reactor,
+ASSUMED, not from SRC-3 and not calculated, because the tube is not sized (O-6). It sets only the
+feed pumps' head, inside their ASSUMED 2 kW (D-008); no flow or duty depends on it.
 Assumptions: the conversion is ASSUMED between SRC-1's statement (above 99 %) and SRC-2's total
 conversion. The glutaronitrile by-product (200 to 400 ppm, SRC-4) is not modelled: at 0.03 wt%
 it would be about 0.4 kg/h. Volume not set; SRC-3 needs about 10 min.
@@ -275,4 +279,4 @@ given. The hydrogen KPI has no open reference.
 - O-3: water reuse and purges for light amines, methylamine impurities and inerts.
 - O-4: heat integration of C-301's condenser.
 - O-5: calorimetry of the addition and of hot DMAPN; relief and emergency-stop design; HAZOP.
-- O-6: reactor volumes and catalyst load; the conversions are not kinetics.
+- O-6: reactor volumes, R-101's pressure drop and catalyst load; the conversions are not kinetics.

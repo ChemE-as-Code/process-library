@@ -113,6 +113,16 @@ def test_reactions_and_heats(streams: dict) -> None:
     assert _duty(streams, "Q5") == pytest.approx(407, abs=1)
 
 
+def test_addition_pressure_provenance(streams: dict) -> None:
+    """US 9,126,901 B2 gives 5 bar; the 50 kPa above it at R-101's inlet are our allowance (D-004)."""
+    inlet, outlet = (streams[s]["state"]["design"]["pressure"] for s in ("S4", "S5"))
+    assert (inlet["value"], outlet["value"]) == (550, 500)
+    assert inlet["provenance"] == outlet["provenance"] == "assumed"
+    drop = _load("process/simulation.yaml")["specs"]["R101"]["pressure_drop"]
+    assert drop["provenance"] == "assumed"
+    assert drop["value"] == inlet["value"] - outlet["value"]
+
+
 def _binary_minimum_reflux(z: float, xd: float, alpha: float, q: float) -> float:
     """Minimum reflux of a binary at a pinch on the equilibrium line at the feed."""
     lo, hi = 0.0, 1.0

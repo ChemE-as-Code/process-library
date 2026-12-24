@@ -4,6 +4,7 @@ Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
 |---|---|---|---|
+| 2026-12-24 | process/flowsheet.yaml, process/simulation.yaml, equipment/, DESIGN.md | S4's 550 kPa(a) marked assumed: US 9,126,901 B2 gives 5 bar (500 kPa), the other 50 kPa are an allowance for R-101's pressure drop; no value changed | review of #1439 (D-004) |
 | 2026-12-24 | process/, scripts/balance.py, equipment/, lca/, DESIGN.md | C-101: reflux in equilibrium with the saturated gas instead of the gas's composition, aminonitrile overhead 0.121 % (was 0.07 %), Q3 23.3 (8.8) and Q2 156.6 kW (141.9); E-301 at S19's dew point 403.0 K (was 400.15), Q7 208.5 (206.4) and Q8 196.1 kW (198.3); C-301 minimum reflux 6.94 (6.82); DWSIM, BFD, PFD and LCI redone | review of #1439 (D-005, D-007, D-008, D-011) |
 | 2026-12-24 | process.yaml, DESIGN.md, README.md, safety/README.md, lca/ | manifest, decisions D-001 to D-012, hazards, preliminary LCI linked to acrylonitrile-1, methylamines-1, hydrogen-1 and chlor-alkali-1 | new library entry (#1439) |
 | 2026-12-24 | process/simulation.yaml, process/simulation-run.json | DWSIM cross-check of the addition reactor, C-101, E-102 and the splitter; C-301 tried and not converged | independent check of the balance (D-011) |
