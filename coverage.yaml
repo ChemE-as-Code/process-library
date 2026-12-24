@@ -480,7 +480,7 @@ entries:
     feeds: [polystyrene]
     open_sources: [bref-lvoc]
     tier: 1
-    covered_by: [{process: styrene-1, tier: 2, note: "ethylbenzene dehydrogenation variant, 300 kt/a concept flowsheet (two adiabatic beds, DWSIM cross-check, unqualified property package), consumes ethylbenzene-1 (no entry of its own); PO/SM not covered; concept, unreviewed"}]
+    covered_by: [{process: styrene-1, tier: 2, note: "ethylbenzene dehydrogenation variant, 300 kt/a concept flowsheet (two adiabatic beds, DWSIM cross-check, unqualified property package), consumes ethylbenzene-1 (no entry of its own); PO/SM in propylene-oxide-sm-1; concept, unreviewed"}, {process: propylene-oxide-sm-1, tier: 2, note: "po-sm variant, 300 kt/a propylene oxide with 649 kt/a styrene: air oxidation of ethylbenzene, epoxidation over titanium on silica, dehydration over alumina, acetophenone hydrogenation, the three recycles solved; propylene oxide purification lumped; steam and power below the LVOC BREF ranges; mass allocation; concept, unreviewed"}]
   - rank: 28
     id: pet
     title: Polyethylene terephthalate
@@ -592,7 +592,7 @@ entries:
     feeds: [propylene-glycol]
     open_sources: [bref-lvoc]
     tier: 2
-    covered_by: [{process: propylene-oxide-1, tier: 2, note: "hppo variant after US 6,878,836 B2 and US 7,141,683 B2: propylene and 50 wt% H2O2 over TS-1 in methanol in a cooled fixed-bed tube reactor (95.8 % H2O2 conversion, 90 % selectivity), pre-evaporator with propylene recovery and a nitrogen-diluted oxygen vent, extractive distillation with water, H2O2 decomposer, methanol column; six design specifications, two tears; consumes propylene-pdh-1, hydrogen-peroxide-1, methanol-1 and asu-1; 100 kt/a; chlorohydrin (the former Tier 0 entry) and PO/SM not covered; concept, unreviewed"}]
+    covered_by: [{process: propylene-oxide-1, tier: 2, note: "hppo variant after US 6,878,836 B2 and US 7,141,683 B2: propylene and 50 wt% H2O2 over TS-1 in methanol in a cooled fixed-bed tube reactor (95.8 % H2O2 conversion, 90 % selectivity), pre-evaporator with propylene recovery and a nitrogen-diluted oxygen vent, extractive distillation with water, H2O2 decomposer, methanol column; six design specifications, two tears; consumes propylene-pdh-1, hydrogen-peroxide-1, methanol-1 and asu-1; 100 kt/a; chlorohydrin (the former Tier 0 entry) and PO/SM not covered; concept, unreviewed"}, {process: propylene-oxide-sm-1, tier: 2, note: "po-sm variant, 300 kt/a propylene oxide with 649 kt/a styrene: air oxidation of ethylbenzene, epoxidation over titanium on silica, dehydration over alumina, acetophenone hydrogenation, the three recycles solved; propylene oxide purification lumped; steam and power below the LVOC BREF ranges; mass allocation; concept, unreviewed"}]
   - rank: 37
     id: butadiene
     title: Butadiene (C4 extraction)
@@ -3099,6 +3099,21 @@ entries:
       so the band stays n/a; the greenhouse gas relevance is not judged, because it rests on the
       white phosphorus, whose furnace has no detailed model in the library.
   - rank: 213
+    id: chlorine-dioxide
+    title: Chlorine dioxide (water solution for pulp bleaching)
+    chemical: chlorine-dioxide
+    family: inorganic-chemicals
+    volume: {band: "n/a"}
+    relevance: {ghg: n/a}
+    feeds: [kraft-pulp]
+    open_sources: []
+    tier: 2
+    covered_by: [{process: chlorine-dioxide-1, tier: 2, note: "sodium chlorate reduced with methanol in about 9 N sulfuric acid in a vacuum generator-evaporator-crystalliser (BREF pulp and paper 2015 Table 3.2, US 4,081,520 A, US 4,473,540 A, US 4,770,868 A), sodium sesquisulfate filtered off, absorption in chilled water to 10 g/kg, 10 t/d ClO2 for kraft-pulp-1; balance script, no simulator run; chlorate, methanol and acid from library producers; salt metathesis, hydrogen peroxide and sulfur dioxide routes, chlorite-based units and sodium chlorite not covered; concept, unreviewed"}]
+    note: >-
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (213,
+      contiguous, tests/test_registry.py). Issue #1567. Made at the point of use and not traded, so no
+      open production figure was looked for beyond the sources of the entry; the band stays n/a.
+  - rank: 214
     id: n-methyldiethanolamine
     title: N-Methyldiethanolamine (MDEA, from methylamine and ethylene oxide)
     chemical: n-methyldiethanolamine
@@ -3110,7 +3125,7 @@ entries:
     tier: 2
     covered_by: [{process: mdea-1, tier: 2, note: "methylamine and ethylene oxide at 1.7 mol/mol without water or catalyst in a cooled stirred reactor (358 K, 1013 kPa(a)) and a desorber (RU 2 380 354 C1 Example 8), methylamine and N-methylethanolamine recycled, vacuum distillation; 10 kt/a; rate constants fitted to that one run, balance solved by core, duties by script, no process simulator; 0.72 kWh steam per kg; preliminary LCI linking methylamines-1 and ethylene-oxide-1; the other alkanolamines are not covered; concept, unreviewed"}]
     note: >-
-      Rank provisional: appended with its covering folder, not yet ranked on the criteria (213,
+      Rank provisional: appended with its covering folder, not yet ranked on the criteria (214,
       contiguous, tests/test_registry.py). Issue #1449. Replaces the Tier 0 activity
       n-methyldiethanolamine-from-methylamine-ethylene-oxide as the supplier of
       natural-gas-processing-1's solvent make-up. No open production figure was read, so the band
