@@ -189,8 +189,9 @@ jobs:
     runs-on: ubuntu-latest
     # 10-13 min on main in Dec 2026 (10 of them the tests, run serially) and growing with each
     # process; 15 cut off PR merge runs. The tests now run on the runner's four cores (pytest-xdist,
-    # ADR 0046).
-    timeout-minutes: 30
+    # ADR 0046). 30 cut off three PR runs in Dec 2026 after the tests had passed (19-20 min of
+    # tests, the catalog and LCI builds after them; slow runners take about 1.7x), hence 45.
+    timeout-minutes: 45
     env:
       # core b20bbcc (the same commit as every job)
       CORE: "cheme-as-code[units] @ git+https://github.com/ChemE-as-Code/core.git@b20bbccdba024e847b2f903ddc02fb7f1d056707"
