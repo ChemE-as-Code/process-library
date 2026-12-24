@@ -248,6 +248,14 @@ methanol, hydrogen bromide, dimethyl ether and sulfuric acid: no registry change
 `no_open_reference`: no open independent consumption figure was found (the patent gives no
 consumptions), so only the stoichiometric floors are stated.
 
+## D-015 The spent sulfuric acid leaves at the cut-off (2026-12-24)
+Decision: `product:SPENT` (90 wt% acid with 0.56 wt% dimethyl ether) goes to the cut-off exclusion
+`spent-sulfuric-acid`: the regenerator carries the regeneration and no acid credit is given.
+Reason: regeneration is the first route D-008 names, and ADR 0054 takes the first route. An
+output may not link to the acid supply (ADR 0042).
+Not counted: the burden of neutralising the acid, the second route. If I-09 settles on it, the
+link must change to a treatment (the library has none for this acid yet).
+
 ## ASSUMED values (summary)
 1. Capacity 4 kt/a, 8000 h/a (D-002). 2. Feed purities and states (D-003). 3. Pot 121 C, head 97 C,
 pressures (D-004). 4. Overall yield 98.5 %, 0.5 % to dimethyl ether, distillate HBr 0.2 and

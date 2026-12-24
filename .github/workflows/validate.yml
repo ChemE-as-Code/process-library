@@ -183,13 +183,60 @@ jobs:
           exit "$status"
         continue-on-error: true
 
-  # The library contract: manifests, chemical registry, catalog and LCI database build strictly;
-  # the tooling's tests, including the Brightway round trip.
+  # The tooling's tests, including the Brightway round trip, in four parallel shards (ADR 0071).
+  # A pull request that changes only process folders runs every module except the other
+  # processes' own tests/test_<id>.py; any other change, a push to main, the weekly and the
+  # manual run run every module (scripts/select_tests.py).
+  library-tests:
+    name: library tests (${{ matrix.shard }}/4)
+    runs-on: ubuntu-latest
+    # one shard took 3-5 min in Dec 2026; the whole suite in one job took 13
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      # core b20bbcc (the same commit as every job)
+      CORE: "cheme-as-code[units] @ git+https://github.com/ChemE-as-Code/core.git@b20bbccdba024e847b2f903ddc02fb7f1d056707"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        # full history, as before the split: some tests read the library's own git log
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
+          enable-cache: true
+          cache-dependency-glob: ".github/workflows/validate.yml"
+          cache-suffix: library-tests
+      - name: select this shard's test modules
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            # a pull request is checked out as its merge commit: parent 1 is the base it merges into
+            git diff --name-only --no-renames HEAD^1 HEAD > changed.txt
+            python3 scripts/select_tests.py --library . --changed changed.txt --shard ${{ matrix.shard }} --shards 4 > modules.txt
+          else
+            python3 scripts/select_tests.py --library . --shard ${{ matrix.shard }} --shards 4 > modules.txt
+          fi
+          echo "$(wc -l < modules.txt) test modules in this shard" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: tooling tests
+        shell: bash
+        run: |
+          [ -s modules.txt ] || { echo "no test modules in this shard"; exit 0; }
+          uv run --python 3.12 --with pytest --with pytest-xdist --with pyyaml --with jsonschema --with openpyxl --with ./python --with bw2calc --with olca-schema==2.6.2 --with multifunctional==1.1.2 --with chemicals==1.5.2 --with "$CORE" pytest -q $(cat modules.txt) -m "not engineering" -n auto
+        env:
+          ATLAS_REQUIRE_BRIGHTWAY: "1"
+          ATLAS_REQUIRE_CORE: "1"
+
+  # The library contract: manifests, chemical registry, catalog and LCI database build strictly.
+  # The tooling tests run beside it in library-tests (ADR 0071).
   library:
     runs-on: ubuntu-latest
-    # 10-13 min on main in Dec 2026 (10 of them the tests, run serially) and growing with each
-    # process; 15 cut off PR merge runs. The tests now run on the runner's four cores (pytest-xdist,
-    # ADR 0046).
+    # 7-8 min in Dec 2026 without the tests
     timeout-minutes: 30
     env:
       # core b20bbcc (the same commit as every job)
@@ -206,11 +253,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.13.6"  # pinned: unpinned, every job asks the GitHub API for the latest uv (#1701)
-      - name: tooling tests
-        run: uv run --python 3.12 --with pytest --with pytest-xdist --with pyyaml --with jsonschema --with openpyxl --with ./python --with bw2calc --with olca-schema==2.6.2 --with multifunctional==1.1.2 --with chemicals==1.5.2 --with "$CORE" pytest -q tests -m "not engineering" -n auto
-        env:
-          ATLAS_REQUIRE_BRIGHTWAY: "1"
-          ATLAS_REQUIRE_CORE: "1"
+          enable-cache: true
+          cache-dependency-glob: ".github/workflows/validate.yml"
+          cache-suffix: library
       # errors fail; warnings (e.g. previews, which the Atlas build renders with cheme) are listed
       - name: catalog
         run: uv run --with "$CORE" scripts/build_catalog.py --library . --out dist
