@@ -1,0 +1,32 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps,
+# with the duties the balance gives. Design pressures, temperatures, sizes and materials are not
+# set yet (basic engineering). All values ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - {id: eq_v102, TagName: V-102, type: Vessel, EquipmentDescription: "Glycol feed drum: fresh diethylene glycol, recycled glycol and intermediates",
+     note: "300 kPa(a); 1.7 t/h through it (S3)."}
+  - {id: eq_p101, TagName: P-101, type: Pump, EquipmentDescription: "Glycol feed pump to the spray in the loop gas",
+     note: "1.7 t/h from 300 to 1000 kPa(a), 0.5 kW electric (P1, D-009)."}
+  - {id: eq_e102, TagName: E-102, type: HeatExchanger, EquipmentDescription: "Feed/effluent exchanger",
+     note: "1.80 MW (Q9): the loop gas from 330 to 463 K, the effluent from 483 to 361 K, below the dew point of its heavy ends (403 K), which partly condense (D-009)."}
+  - {id: eq_e101, TagName: E-101, type: HeatExchanger, EquipmentDescription: "Loop-gas superheater",
+     note: "0.62 MW of HP steam (Q1): the loop gas from 463 to 507 K, enough to evaporate the glycol sprayed in behind it (D-009)."}
+  - {id: eq_r101, TagName: R-101, type: TubularReactor, EquipmentDescription: "Amination reactor: adiabatic fixed bed of copper-nickel on alumina",
+     note: "475 K in, 483 K (210 C) out, 800 kPa(a); ammonia and hydrogen 42.35 mol each per mol of glycol; about 7.3 m3 of catalyst at the source's 0.2 l of glycol per l of catalyst and h (US 4,739,051 A, Example 1, SRC-1, D-004); catalyst life not sourced (O-3)."}
+  - {id: eq_e103, TagName: E-103, type: HeatExchanger, EquipmentDescription: "Effluent condenser",
+     note: "1.30 MW to cooling water (Q2): the effluent from 361 to 313 K, the crude liquid condensed (D-009)."}
+  - {id: eq_v101, TagName: V-101, type: Vessel, EquipmentDescription: "Loop-gas separator",
+     note: "750 kPa(a), 313 K; 13.6 t/h of gas to the loop and 2.4 t/h of crude liquid (D-006)."}
+  - {id: eq_k101, TagName: K-101, type: Compressor, EquipmentDescription: "Loop-gas compressor",
+     note: "14.0 t/h (1391 kmol/h) from 750 to 930 kPa(a), 313 to 337 K, 312 kW electric (P2, isentropic efficiency 0.75 and drive 0.95 ASSUMED, D-009; DWSIM 307 kW, D-012)."}
+  - {id: eq_a101, TagName: A-101, type: Column, EquipmentDescription: "Cooled purge-gas water scrubber",
+     note: "68 kg/h of purge washed with 150 kg/h of demineralised water near 750 kPa(a) and 313 K; 14 kW to cooling water (Q10); 99 % of the ammonia and the organics to C-101 (D-006)."}
+  - {id: eq_c101, TagName: C-101, type: Column, EquipmentDescription: "Ammonia column with partial condenser",
+     note: "800 kPa(a) top; ammonia vapour at 318 K to K-101's suction, reflux 0.2 ASSUMED (calculated pinch about 0.06, scripts/columns.py); condenser 43 kW (Q4); bottoms 452 K, reboiler 0.41 MW of MP steam (Q3), D-006."}
+  - {id: eq_c102, TagName: C-102, type: Column, EquipmentDescription: "Water column: water and 2-methoxyethanol overhead, dry crude morpholine at the bottom",
+     note: "Atmospheric, 56 theoretical stages (US 8,293,075 B2, SRC-2), feed on stage 14, reflux 4.0 (calculated minimum 3.0, scripts/columns.py); condenser and cooler 2.21 MW (Q6), reboiler 2.06 MW of LP steam (Q5), bottoms 409 K, D-007."}
+  - {id: eq_c103, TagName: C-103, type: Column, EquipmentDescription: "Morpholine column (vacuum)",
+     note: "10 kPa(a) top (337 K), 13 kPa(a) and 413 K at the bottom; 8 theoretical stages and reflux 0.5 ASSUMED (calculated minimum 0.014, Fenske 2.8 stages); condenser and cooler 0.27 MW (Q8), reboiler 0.20 MW of MP steam (Q7), D-007."}

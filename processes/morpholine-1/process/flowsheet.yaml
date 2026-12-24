@@ -1,0 +1,711 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Morpholine from diethylene glycol and ammonia over copper-nickel on alumina in the gas phase
+# under hydrogen, about 10 kt/a (D-001, D-002). Where the values come from:
+# - the fresh glycol is the capacity basis (ASSUMED, D-002); the fresh ammonia and the fresh
+#   hydrogen are solved by core's design specifications (`specs:`) for the reactor feed of
+#   US 4,739,051 A, Example 1 (SRC-1): 42.35 mol each per mol of glycol (D-004). They make up what
+#   the reactions, the purge and the scrubbed-gas losses take;
+# - R101 is a conversion step (process/reactions.yaml), adiabatic with its outlet at 210 C;
+# - the separators' splits (`recovery:`) are ASSUMED design specifications: V-101's from a flash
+#   (scripts/balance.py), C-102's from a stage-by-stage column (scripts/columns.py), D-006, D-007;
+#   the two purge splits X101 and X102 are ASSUMED;
+# - the glycol recycle S2 and the loop gas S6 are torn and solved with the specifications by
+#   `cheme process propagate --fill`;
+# - the other temperatures and every duty and power come from scripts/balance.py (D-009).
+schema: cheme/process/v1
+kind: flowsheet
+title: Morpholine from diethylene glycol and ammonia (about 10 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+  enthalpy_reference: {state: ideal_gas, temperature: 298.15}
+cases:
+  - id: design
+    description: "Design case: 1600 kg/h of fresh diethylene glycol (about 1.26 t/h of morpholine, 10 kt/a in 8000 h), ammonia and hydrogen 42.35 mol each per mol of glycol at the reactor inlet, 210 C and 800 kPa(a) at the outlet (US 4,739,051 A, Example 1; D-002, D-004)"
+    default: true
+    capacity: 1.26 t/h morpholine
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory, not a commercial plant claim"
+tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S2
+    initial: {flow: 111.259, unit: kg/h, basis: mass_fraction, composition: {DEG: 0.26347, MOR: 0.051075, ADG: 0.10849, MDEG: 0.57697}}
+  - stream: S6
+    initial: {flow: 13997.5, unit: kg/h, basis: mass_fraction, composition: {NH3: 0.77344, H2: 0.093031, CH4: 0.11757, MOR: 0.0081252, MOE: 0.00049145, H2O: 0.0073455}}
+convergence: {method: wegstein, max_iterations: 400}
+specs:
+  - id: ammonia
+    vary: {stream: S4, initial: 247.53}
+    target: {stream: S10, component: NH3, quantity: ratio, basis: mole, per: {stream: S10, component: DEG}, value: 42.35}
+    provenance: given
+    source: "US 4,739,051 A (SRC-1), Example 1: 4 m3 (S.T.P.) per hour of a gas with 50 vol% ammonia over 1 litre of catalyst with 0.2 litre per hour of diglycol: 89.2 mol NH3 per 2.11 mol DEG (scripts/balance.py, D-004)"
+  - id: hydrogen
+    vary: {stream: S5, initial: 8.6208}
+    target: {stream: S10, component: H2, quantity: ratio, basis: mole, per: {stream: S10, component: DEG}, value: 42.35}
+    provenance: given
+    source: "US 4,739,051 A (SRC-1), Example 1: as the ammonia, 50 vol% hydrogen (D-004)"
+
+feeds:
+  - {id: DEGF, title: "Diethylene glycol (ethylene-glycol-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: NH3F, title: "Liquid ammonia (ammonia-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: H2F, title: "Hydrogen (hydrogen-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DMW, title: "Demineralised water for the purge-gas scrubber", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: HPS
+    title: HP steam 4000 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: HP
+      pressure: {value: 4000, provenance: assumed, source: "design basis, D-009"}
+      supply_temperature: {value: 523.5, provenance: assumed, source: "saturation at 4000 kPa(a), D-009"}
+    ports:
+      - {id: e101, direction: out, kind: energy}
+  - id: MPS
+    title: MP steam 1500 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1500, provenance: assumed, source: "design basis, D-009"}
+      supply_temperature: {value: 471.4, provenance: assumed, source: "saturation at 1500 kPa(a), D-009"}
+    ports:
+      - {id: c101, direction: out, kind: energy}
+      - {id: c103, direction: out, kind: energy}
+  - id: LPS
+    title: LP steam 500 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 500, provenance: assumed, source: "design basis, D-009"}
+      supply_temperature: {value: 425.0, provenance: assumed, source: "saturation at 500 kPa(a), D-009"}
+    ports:
+      - {id: c102, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: m101, direction: out, kind: energy}
+      - {id: k101, direction: out, kind: energy}
+      - {id: pumps, direction: out, kind: energy}
+products:
+  - {id: MORP, title: Morpholine to storage, category: product, ports: [{id: in, direction: in}]}
+  - {id: PURGE, title: "Washed purge gas (hydrogen, methane) to the site's flare", category: off_gas, ports: [{id: in, direction: in}]}
+  - {id: WW, title: Reaction water with 2-methoxyethanol to treatment, category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: RES, title: High-boiling residue to incineration, category: solid_waste, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-009"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-009"}
+    ports:
+      - {id: e103, direction: in, kind: energy}
+      - {id: a101, direction: in, kind: energy}
+      - {id: c101, direction: in, kind: energy}
+      - {id: c102, direction: in, kind: energy}
+      - {id: c103, direction: in, kind: energy}
+
+blocks:
+  - id: RXN
+    title: Loop gas, glycol evaporation and amination reactor
+    class: ReactingChemicals
+    ports:
+      - {id: deg, direction: in}
+      - {id: nh3, direction: in}
+      - {id: h2, direction: in}
+      - {id: rec_deg, direction: in}
+      - {id: rec_nh3, direction: in}
+      - {id: purge, direction: out}
+      - {id: crude, direction: out}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: stm, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: NHR
+    title: Purge-gas scrubbing and ammonia recovery
+    class: Distilling
+    ports:
+      - {id: feed, direction: in}
+      - {id: purge_in, direction: in}
+      - {id: water, direction: in}
+      - {id: purge, direction: out}
+      - {id: rec, direction: out}
+      - {id: crude, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+      - {id: cwa, direction: out, kind: energy}
+  - id: PUR
+    title: Water removal and morpholine distillation
+    class: Distilling
+    ports:
+      - {id: feed, direction: in}
+      - {id: ww, direction: out}
+      - {id: mor, direction: out}
+      - {id: rec, direction: out}
+      - {id: res, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- reaction loop (D-004 to D-006)
+  - id: M101
+    block: RXN
+    title: Glycol feed drum and pump (fresh glycol, recycled glycol and intermediates)
+    class: Mixing
+    links: [{target: equipment, ref: V-102}, {target: equipment, ref: P-101}]
+    ports:
+      - {id: deg, direction: in, delegates: deg}
+      - {id: rec, direction: in, delegates: rec_deg}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: M102
+    block: RXN
+    title: Loop gas, fresh ammonia and fresh hydrogen junction
+    class: Mixing
+    ports:
+      - {id: gas, direction: in}
+      - {id: nh3, direction: in, delegates: nh3}
+      - {id: h2, direction: in, delegates: h2}
+      - {id: out, direction: out}
+  # E-102 is one exchanger drawn as its two sides (a step of core's pass-through classes has one
+  # inlet and one outlet); the heat passes between them as the energy stream Q9 (D-009).
+  - id: E102C
+    block: RXN
+    title: Feed/effluent exchanger E-102, cold side (loop gas)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q, direction: in, kind: energy}
+  - id: E101
+    block: RXN
+    title: Loop-gas superheater (HP steam)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+  - id: M103
+    block: RXN
+    title: Glycol sprayed into the superheated loop gas
+    class: Mixing
+    ports:
+      - {id: liq, direction: in}
+      - {id: gas, direction: in}
+      - {id: out, direction: out}
+  - id: R101
+    block: RXN
+    title: Amination reactor (fixed bed, copper-nickel on alumina, adiabatic)
+    class: ReactingChemicals
+    reactions: [R1, R2, R3, R4, R5, R6]
+    reactor: conversion
+    catalyst: CUNI
+    hazard:
+      mtt: 523.15
+      provenance: assumed
+      source: "mtt: 250 C, the upper end of US 4,739,051 A's reaction range (SRC-1, claim 1 and description: 170-250 C), taken as the bed's process limit, ASSUMED; the reactor's mechanical design temperature is not set yet (D-010). No TD24: no calorimetry found"
+    links: [{target: equipment, ref: R-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: E102H
+    block: RXN
+    title: Feed/effluent exchanger E-102, hot side (effluent)
+    class: ExchangingThermalEnergy
+    links: [{target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: q, direction: out, kind: energy}
+  - id: E103
+    block: RXN
+    title: Effluent condenser (cooling water)
+    class: Cooling
+    links: [{target: equipment, ref: E-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  - id: V101
+    block: RXN
+    title: Separator (loop gas off the top, crude liquid to C-101)
+    class: Separating
+    recovery:
+      outlets:
+        gas: {H2: 0.9999, CH4: 0.9997, NH3: 0.963, H2O: 0.16, MOR: 0.083, MOE: 0.15}
+      provenance: assumed
+      source: "D-006: split at 313 K and 750 kPa(a) from the flash of scripts/balance.py (ammonia over water by Peng-Robinson, over morpholine by Raoult's law; water, morpholine and methoxyethanol by NRTL), rounded; hydrogen and methane dissolved ASSUMED 0.01 and 0.03 %"
+    links: [{target: equipment, ref: V-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out}
+      - {id: liq, direction: out, delegates: crude}
+  - id: X101
+    block: RXN
+    title: Loop-gas purge
+    class: SplittingMaterial
+    split: {purge: 0.005}
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out, delegates: purge}
+      - {id: rec, direction: out}
+  - id: M104
+    block: RXN
+    title: Recycle gas and ammonia vapour junction
+    class: Mixing
+    ports:
+      - {id: gas, direction: in}
+      - {id: nh3, direction: in, delegates: rec_nh3}
+      - {id: out, direction: out}
+  - id: K101
+    block: RXN
+    title: Loop-gas compressor
+    class: Compressing
+    links: [{target: equipment, ref: K-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+  # ---------------------------------------------------------------- ammonia (D-006)
+  - id: A101
+    block: NHR
+    title: Cooled purge-gas water scrubber (ammonia and organics absorbed, to C-101)
+    class: Absorbing
+    recovery:
+      outlets:
+        top: {H2: 1.0, CH4: 1.0, NH3: 0.01, H2O: 0.002}
+      provenance: assumed
+      source: "D-006: ASSUMED; 99 % of the ammonia and all the organic vapours washed out of the purge with demineralised water; the washed gas saturated with a little water"
+    links: [{target: equipment, ref: A-101}]
+    ports:
+      - {id: gas_in, direction: in, delegates: purge_in}
+      - {id: water, direction: in, delegates: water}
+      - {id: top, direction: out, delegates: purge}
+      - {id: bot, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cwa}
+  - id: C101
+    block: NHR
+    title: Ammonia column (partial condenser, ammonia vapour to the loop)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {NH3: 0.9995, H2: 1.0, CH4: 1.0, H2O: 0.002}
+      provenance: assumed
+      source: "D-006: ASSUMED near-sharp split at 800 kPa(a), the water in the vapour at the 318 K partial condenser from scripts/columns.py; US 4,739,051 A: the dissolved ammonia is distilled off and returned to the recycle gas"
+    links: [{target: equipment, ref: C-101}]
+    ports:
+      - {id: feed, direction: in, delegates: feed}
+      - {id: wash, direction: in}
+      - {id: top, direction: out, delegates: rec}
+      - {id: bot, direction: out, delegates: crude}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  # ---------------------------------------------------------------- water and morpholine (D-007)
+  - id: C102
+    block: PUR
+    title: Water column (water and 2-methoxyethanol overhead, dry crude morpholine at the bottom)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {H2O: 0.9998, NH3: 1.0, MOE: 0.88, MOR: 0.0005}
+      provenance: assumed
+      source: "D-007: the split of the stage-by-stage column of scripts/columns.py (NRTL, 56 theoretical stages, reflux 4), rounded to the safe side; CN 102002019 A, Example 1, removes 91 % of the methoxyethanol overhead with direct steam"
+    links: [{target: equipment, ref: C-102}]
+    ports:
+      - {id: feed, direction: in, delegates: feed}
+      - {id: top, direction: out, delegates: ww}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm1}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: C103
+    block: PUR
+    title: Morpholine column (vacuum; morpholine overhead, glycol and intermediates at the bottom)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {MOR: 0.995, MOE: 1.0, H2O: 1.0, ADG: 0.002, DEG: 0.0005}
+      provenance: assumed
+      source: "D-007: ASSUMED split at 10 kPa(a) between morpholine and aminodiglycol (relative volatility above 60, scripts/columns.py); 0.5 % of the morpholine left in the bottoms holds down their temperature and is recycled"
+    links: [{target: equipment, ref: C-103}]
+    ports:
+      - {id: feed, direction: in}
+      - {id: top, direction: out, delegates: mor}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm2}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  - id: X102
+    block: PUR
+    title: Residue purge
+    class: SplittingMaterial
+    split: {purge: 0.10}
+    ports:
+      - {id: in, direction: in}
+      - {id: purge, direction: out, delegates: res}
+      - {id: rec, direction: out, delegates: rec}
+
+streams:
+  - id: S1
+    title: Fresh diethylene glycol
+    from: DEGF.out
+    to: M101.deg
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: from storage"}
+        pressure: {value: 300, provenance: assumed, source: "D-003: pumped from storage into the feed drum V-102"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        flow: {value: 1600.0, provenance: given, source: "design specification of this study: the capacity basis of process/design-basis.yaml (D-002, itself ASSUMED), 15.08 kmol/h"}
+        composition: {basis: mass_fraction, values: {DEG: 1.0}, provenance: given, source: "design specification of this study: diethylene glycol of process/design-basis.yaml taken as pure (D-003, ASSUMED)"}
+  - id: S2
+    title: Recycled glycol and intermediates (C-103 bottoms less the residue purge)
+    from: X102.rec
+    to: M101.rec
+    template: process
+    state:
+      design:
+        temperature: {value: 413.49, provenance: assumed, source: "scripts/balance.py: the C-103 bottoms, not cooled (D-008)"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped into the feed drum V-102"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 111.259, provenance: calculated, source: 'cheme process propagate: recycle X102 from S27 (tear, broyden)', fingerprint: e73e0cb4cec38076}
+        composition: {basis: mole_fraction, values: {DEG: 0.335793, NH3: 0.0, H2: 0.0, CH4: 0.0, MOR: 0.079292, MOE: 0.0, ADG: 0.139569, MDEG: 0.445346, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X102 from S27 (tear, broyden)', fingerprint: e73e0cb4cec38076}
+  - id: S3
+    title: Liquid glycol feed at the pump discharge
+    from: M101.out
+    to: M103.liq
+    template: process
+    state:
+      design:
+        temperature: {value: 305.12, provenance: assumed, source: "scripts/balance.py: S1 and S2 mixed adiabatically with the work of P-101 (D-009)"}
+        pressure: {value: 1000, provenance: assumed, source: "D-004: P-101's discharge, sprayed into the gas"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 1711.26, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2', fingerprint: a824ba708f726357}
+        composition: {basis: mole_fraction, values: {DEG: 0.965636, NH3: 0.0, H2: 0.0, CH4: 0.0, MOR: 0.00410228, MOE: 0.0, ADG: 0.0072208, MDEG: 0.0230406, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2', fingerprint: a2f0e77eda7eaf6e}
+  - id: S4
+    title: Fresh ammonia
+    from: NH3F.out
+    to: M102.nh3
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003: from the site's ammonia storage"}
+        pressure: {value: 1100, provenance: assumed, source: "D-003: above ammonia's 1003 kPa(a) saturation at 298 K (thermo)"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: given, source: "design specification of this study: anhydrous liquid ammonia (ammonia-1, D-003)"}
+        flow: {value: 247.531, provenance: calculated, source: 'cheme process propagate: spec ammonia (S10 NH3 per S10 DEG (mole) 42.35)', fingerprint: 7631d4c7196ad1a6}
+  - id: S5
+    title: Fresh hydrogen
+    from: H2F.out
+    to: M102.h2
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-003"}
+        pressure: {value: 950, provenance: assumed, source: "D-003: hydrogen-1's product at 2850 kPa(a), let down"}
+        phase: {value: vapor, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {H2: 1.0}, provenance: given, source: "design specification of this study: hydrogen of process/design-basis.yaml (hydrogen-1, 99.9 mol% taken as pure, D-003)"}
+        flow: {value: 8.62083, provenance: calculated, source: 'cheme process propagate: spec hydrogen (S10 H2 per S10 DEG (mole) 42.35)', fingerprint: 7631d4c7196ad1a6}
+  - id: S6
+    title: Loop gas from K-101
+    from: K101.out
+    to: M102.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 336.51, provenance: assumed, source: "scripts/balance.py: K-101's discharge, ideal gas, isentropic efficiency 0.75 (D-009)"}
+        pressure: {value: 930, provenance: assumed, source: "D-006: 180 kPa of loop pressure drop, ASSUMED"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 13997.1, provenance: calculated, source: 'cheme process propagate: recycle K101 from S18 (tear, broyden)', fingerprint: e73e0cb4cec38076}
+        composition: {basis: mole_fraction, values: {DEG: 0.0, NH3: 0.456906, H2: 0.464279, CH4: 0.0737286, MOR: 0.000938307, MOE: 6.49777e-05, ADG: 0.0, MDEG: 0.0, H2O: 0.00408279}, provenance: calculated, source: 'cheme process propagate: recycle K101 from S18 (tear, broyden)', fingerprint: e73e0cb4cec38076}
+  - id: S7
+    title: Loop gas with fresh ammonia and hydrogen
+    from: M102.out
+    to: E102C.in
+    template: process
+    state:
+      design:
+        temperature: {value: 329.81, provenance: assumed, source: "scripts/balance.py: S4, S5 and S6 mixed adiabatically, the ammonia evaporating (D-009)"}
+        pressure: {value: 930, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 14253.3, provenance: calculated, source: 'cheme process propagate: mixer M102 from S4 S5 S6', fingerprint: c293e2080a6cec5f}
+        composition: {basis: mole_fraction, values: {DEG: 0.0, NH3: 0.461118, H2: 0.461118, CH4: 0.0727451, MOR: 0.00092579, MOE: 6.41109e-05, ADG: 0.0, MDEG: 0.0, H2O: 0.00402833}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S4 S5 S6', fingerprint: d9ca9f3a83857e04}
+  - id: S8
+    title: Hot loop gas
+    from: E102C.out
+    to: E101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 463.15, provenance: assumed, source: "D-009: 20 K below the effluent"}
+        pressure: {value: 900, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 14253.3, provenance: calculated, source: 'cheme process propagate: pass-through E102C from S7', fingerprint: b96ed9b6c713d980}
+        composition: {basis: mole_fraction, values: {DEG: 0.0, NH3: 0.461118, H2: 0.461118, CH4: 0.0727451, MOR: 0.00092579, MOE: 6.41109e-05, ADG: 0.0, MDEG: 0.0, H2O: 0.00402833}, provenance: calculated, source: 'cheme process propagate: pass-through E102C from S7', fingerprint: b96ed9b6c713d980}
+  - id: S9
+    title: Superheated loop gas
+    from: E101.out
+    to: M103.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 506.76, provenance: assumed, source: "scripts/balance.py: hot enough to evaporate the glycol S3 and reach R-101's inlet temperature (D-009)"}
+        pressure: {value: 870, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-009"}
+        flow: {value: 14253.3, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S8', fingerprint: 6fff2e0304ff2608}
+        composition: {basis: mole_fraction, values: {DEG: 0.0, NH3: 0.461118, H2: 0.461118, CH4: 0.0727451, MOR: 0.00092579, MOE: 6.41109e-05, ADG: 0.0, MDEG: 0.0, H2O: 0.00402833}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S8', fingerprint: 6fff2e0304ff2608}
+  - id: S10
+    title: Reactor feed
+    from: M103.out
+    to: R101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 475.35, provenance: assumed, source: "scripts/balance.py: R-101 adiabatic, so that its outlet is at the source's 210 C (D-004)"}
+        pressure: {value: 840, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-004: above its dew point (scripts/balance.py)"}
+        flow: {value: 15964.6, provenance: calculated, source: 'cheme process propagate: mixer M103 from S3 S9', fingerprint: 15ed78a2abb892c9}
+        composition: {basis: mole_fraction, values: {DEG: 0.0107668, NH3: 0.455977, H2: 0.455977, CH4: 0.071934, MOR: 0.000961208, MOE: 6.33961e-05, ADG: 8.05117e-05, MDEG: 0.000256902, H2O: 0.00398342}, provenance: calculated, source: 'cheme process propagate: mixer M103 from S3 S9', fingerprint: c0736d96375af3f4}
+  - id: S11
+    title: Reactor effluent
+    from: R101.out
+    to: E102H.in
+    template: process
+    state:
+      design:
+        temperature: {value: 483.15, provenance: assumed, source: "D-004: 210 C (US 4,739,051 A, Example 1)"}
+        pressure: {value: 800, provenance: assumed, source: "D-004: 8 bar (US 4,739,051 A, Example 1), taken as absolute"}
+        phase: {value: vapor, provenance: assumed, source: "D-004"}
+        flow: {value: 15964.6, provenance: calculated, source: 'cheme process propagate: reactor R101 from S10', fingerprint: 5c7b79a1a70b2787}
+        composition: {basis: mole_fraction, values: {DEG: 0.000213172, NH3: 0.441335, H2: 0.450679, CH4: 0.0715688, MOR: 0.0109737, MOE: 0.000420493, ADG: 8.87363e-05, MDEG: 0.000282578, H2O: 0.0244392}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S10', fingerprint: 25a430cb7747ab2a}
+  - id: S12
+    title: Effluent after the feed/effluent exchanger
+    from: E102H.out
+    to: E103.in
+    template: process
+    state:
+      design:
+        temperature: {value: 360.59, provenance: assumed, source: "scripts/balance.py: E-102's energy balance (D-009)"}
+        pressure: {value: 780, provenance: assumed, source: "D-006"}
+        phase: {value: two-phase, provenance: assumed, source: "D-009: below the dew point of the heavy intermediates (scripts/balance.py)"}
+        flow: {value: 15964.6, provenance: calculated, source: 'cheme process propagate: pass-through E102H from S11', fingerprint: 3137ea71de28dab0}
+        composition: {basis: mole_fraction, values: {DEG: 0.000213172, NH3: 0.441335, H2: 0.450679, CH4: 0.0715688, MOR: 0.0109737, MOE: 0.000420493, ADG: 8.87363e-05, MDEG: 0.000282578, H2O: 0.0244392}, provenance: calculated, source: 'cheme process propagate: pass-through E102H from S11', fingerprint: 3137ea71de28dab0}
+  - id: S13
+    title: Condensed effluent
+    from: E103.out
+    to: V101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: cooling water 298 K, approach 15 K"}
+        pressure: {value: 760, provenance: assumed, source: "D-006"}
+        phase: {value: two-phase, provenance: assumed, source: "D-006"}
+        flow: {value: 15964.6, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S12', fingerprint: 5e5da22488ef9936}
+        composition: {basis: mole_fraction, values: {DEG: 0.000213172, NH3: 0.441335, H2: 0.450679, CH4: 0.0715688, MOR: 0.0109737, MOE: 0.000420493, ADG: 8.87363e-05, MDEG: 0.000282578, H2O: 0.0244392}, provenance: calculated, source: 'cheme process propagate: pass-through E103 from S12', fingerprint: 5e5da22488ef9936}
+  - id: S14
+    title: Gas from V-101
+    from: V101.gas
+    to: X101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 750, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 13611.3, provenance: calculated, source: 'cheme process propagate: separator V101 from S13', fingerprint: fbb3792e42628eee}
+        composition: {basis: mole_fraction, values: {DEG: 0.0, NH3: 0.446401, H2: 0.47332, CH4: 0.0751492, MOR: 0.000956669, MOE: 6.62492e-05, ADG: 0.0, MDEG: 0.0, H2O: 0.00410712}, provenance: calculated, source: 'cheme process propagate: separator V101 from S13', fingerprint: fbb3792e42628eee}
+  - id: S15
+    title: Purge gas to the scrubber
+    from: X101.purge
+    to: A101.gas_in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 750, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 68.0565, provenance: calculated, source: 'cheme process propagate: splitter X101 from S14', fingerprint: 60cce882c5b75882}
+        composition: {basis: mole_fraction, values: {DEG: 0.0, NH3: 0.446401, H2: 0.47332, CH4: 0.0751492, MOR: 0.000956669, MOE: 6.62492e-05, ADG: 0.0, MDEG: 0.0, H2O: 0.00410712}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S14', fingerprint: 191ff74baeea9cae}
+  - id: S16
+    title: Recycle gas
+    from: X101.rec
+    to: M104.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 750, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 13543.2, provenance: calculated, source: 'cheme process propagate: splitter X101 from S14 S15', fingerprint: 26e42eedb0e3101a}
+        composition: {basis: mole_fraction, values: {DEG: 0.0, NH3: 0.446401, H2: 0.47332, CH4: 0.0751492, MOR: 0.000956669, MOE: 6.62492e-05, ADG: 0.0, MDEG: 0.0, H2O: 0.00410712}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S14', fingerprint: 191ff74baeea9cae}
+  - id: S17
+    title: Ammonia vapour from C-101
+    from: C101.top
+    to: M104.nh3
+    template: process
+    state:
+      design:
+        temperature: {value: 318.15, provenance: assumed, source: "D-006: the partial condenser at 45 C"}
+        pressure: {value: 800, provenance: assumed, source: "D-006: C-101's top, above K-101's suction, so that the ammonia needs no compressor of its own"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 453.981, provenance: calculated, source: 'cheme process propagate: separator C101 from S19 S22', fingerprint: 639cf7e40f3700af}
+        composition: {basis: mole_fraction, values: {DEG: 0.0, NH3: 0.993573, H2: 0.00243044, CH4: 0.00115788, MOR: 0.0, MOE: 0.0, ADG: 0.0, MDEG: 0.0, H2O: 0.00283849}, provenance: calculated, source: 'cheme process propagate: separator C101 from S19 S22', fingerprint: 639cf7e40f3700af}
+  - id: S18
+    title: Gas to K-101
+    from: M104.out
+    to: K101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.26, provenance: assumed, source: "scripts/balance.py: S16 and S17 mixed adiabatically (D-009)"}
+        pressure: {value: 750, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 13997.2, provenance: calculated, source: 'cheme process propagate: mixer M104 from S16 S17', fingerprint: 2b99af4a6a0dc338}
+        composition: {basis: mole_fraction, values: {DEG: 0.0, NH3: 0.456906, H2: 0.464279, CH4: 0.0737286, MOR: 0.000938302, MOE: 6.49773e-05, ADG: 0.0, MDEG: 0.0, H2O: 0.00408276}, provenance: calculated, source: 'cheme process propagate: mixer M104 from S16 S17', fingerprint: 074c9bdc0148a610}
+  - id: S19
+    title: Crude liquid to the ammonia column
+    from: V101.liq
+    to: C101.feed
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 850, provenance: assumed, source: "D-006: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 2353.34, provenance: calculated, source: 'cheme process propagate: separator V101 from S13', fingerprint: fbb3792e42628eee}
+        composition: {basis: mole_fraction, values: {DEG: 0.0044476, NH3: 0.340695, H2: 0.000940293, CH4: 0.000447962, MOR: 0.209951, MOE: 0.00745716, ADG: 0.00185139, MDEG: 0.00589568, H2O: 0.428314}, provenance: calculated, source: 'cheme process propagate: separator V101 from S13', fingerprint: fbb3792e42628eee}
+  - id: S20
+    title: Scrubber water
+    from: DMW.out
+    to: A101.water
+    template: process
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 850, provenance: assumed, source: "D-006: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 150.0, provenance: given, source: "design specification of this study: scrubber water of process/design-basis.yaml, about 3 kg per kg of ammonia washed out (D-006, itself ASSUMED)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "design specification of this study: demineralised water (D-006)"}
+  - id: S21
+    title: Washed purge gas to the flare
+    from: A101.top
+    to: PURGE.in
+    template: process
+    state:
+      design:
+        temperature: {value: 303.15, provenance: assumed, source: "D-006"}
+        pressure: {value: 700, provenance: assumed, source: "D-006"}
+        phase: {value: vapor, provenance: assumed, source: "D-006"}
+        flow: {value: 15.6327, provenance: calculated, source: 'cheme process propagate: separator A101 from S15 S20', fingerprint: cca3f23265aa5121}
+        composition: {basis: mole_fraction, values: {DEG: 0.0, NH3: 0.0080379, H2: 0.852261, CH4: 0.135314, MOR: 0.0, MOE: 0.0, ADG: 0.0, MDEG: 0.0, H2O: 0.00438759}, provenance: calculated, source: 'cheme process propagate: separator A101 from S15 S20', fingerprint: cca3f23265aa5121}
+  - id: S22
+    title: Scrubber liquor (aqueous ammonia) to C-101
+    from: A101.bot
+    to: C101.wash
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: A-101 is cooled with cooling water"}
+        pressure: {value: 850, provenance: assumed, source: "D-006: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 202.424, provenance: calculated, source: 'cheme process propagate: separator A101 from S15 S20', fingerprint: cca3f23265aa5121}
+        composition: {basis: mole_fraction, values: {DEG: 0.0, NH3: 0.266405, H2: 0.0, CH4: 0.0, MOR: 0.000576692, MOE: 3.99358e-05, ADG: 0.0, MDEG: 0.0, H2O: 0.732978}, provenance: calculated, source: 'cheme process propagate: separator A101 from S15 S20', fingerprint: cca3f23265aa5121}
+  - id: S23
+    title: C-101 bottoms (morpholine, water, by-products)
+    from: C101.bot
+    to: C102.feed
+    template: process
+    state:
+      design:
+        temperature: {value: 452.04, provenance: assumed, source: "D-006: bubble point at 820 kPa(a) (scripts/balance.py)"}
+        pressure: {value: 820, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 2101.78, provenance: calculated, source: 'cheme process propagate: separator C101 from S19 S22', fingerprint: 639cf7e40f3700af}
+        composition: {basis: mole_fraction, values: {DEG: 0.0057176, NH3: 0.000247203, H2: 0.0, CH4: 0.0, MOR: 0.270024, MOE: 0.00959499, ADG: 0.00238005, MDEG: 0.00757917, H2O: 0.704457}, provenance: calculated, source: 'cheme process propagate: separator C101 from S19 S22', fingerprint: 639cf7e40f3700af}
+  - id: S24
+    title: Water with 2-methoxyethanol to treatment (C-102 distillate)
+    from: C102.top
+    to: WW.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: distillate cooled to 40 C"}
+        pressure: {value: 150, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 716.794, provenance: calculated, source: 'cheme process propagate: separator C102 from S23', fingerprint: ee3d4fdfb986827b}
+        composition: {basis: mole_fraction, values: {DEG: 0.0, NH3: 0.000346639, H2: 0.0, CH4: 0.0, MOR: 0.00018932, MOE: 0.01184, ADG: 0.0, MDEG: 0.0, H2O: 0.987624}, provenance: calculated, source: 'cheme process propagate: separator C102 from S23', fingerprint: ee3d4fdfb986827b}
+  - id: S25
+    title: Dry crude morpholine (C-102 bottoms)
+    from: C102.bot
+    to: C103.feed
+    template: process
+    state:
+      design:
+        temperature: {value: 409.47, provenance: assumed, source: "D-007: bubble point at 121 kPa(a) (scripts/columns.py)"}
+        pressure: {value: 121, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 1384.99, provenance: calculated, source: 'cheme process propagate: separator C102 from S23', fingerprint: ee3d4fdfb986827b}
+        composition: {basis: mole_fraction, values: {DEG: 0.0199318, NH3: 0.0, H2: 0.0, CH4: 0.0, MOR: 0.940845, MOE: 0.00401383, ADG: 0.00829696, MDEG: 0.0264213, H2O: 0.000491154}, provenance: calculated, source: 'cheme process propagate: separator C102 from S23', fingerprint: ee3d4fdfb986827b}
+  - id: S26
+    title: Morpholine product
+    from: C103.top
+    to: MORP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-007: distillate cooled to storage"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped to storage"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 1261.37, provenance: calculated, source: 'cheme process propagate: separator C103 from S25', fingerprint: bc5cee4f3ba6abce}
+        composition: {basis: mole_fraction, values: {DEG: 1.05944e-05, NH3: 0.0, H2: 0.0, CH4: 0.0, MOR: 0.995183, MOE: 0.00426698, ADG: 1.76405e-05, MDEG: 0.0, H2O: 0.000522131}, provenance: calculated, source: 'cheme process propagate: separator C103 from S25', fingerprint: bc5cee4f3ba6abce}
+  - id: S27
+    title: C-103 bottoms (glycol, aminodiglycol, morpholinyl intermediates)
+    from: C103.bot
+    to: X102.in
+    template: process
+    state:
+      design:
+        temperature: {value: 413.49, provenance: assumed, source: "D-007: bubble point at 13 kPa(a) (scripts/balance.py)"}
+        pressure: {value: 300, provenance: assumed, source: "D-007: pumped"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 123.622, provenance: calculated, source: 'cheme process propagate: separator C103 from S25', fingerprint: bc5cee4f3ba6abce}
+        composition: {basis: mole_fraction, values: {DEG: 0.335793, NH3: 0.0, H2: 0.0, CH4: 0.0, MOR: 0.0792922, MOE: 0.0, ADG: 0.13957, MDEG: 0.445345, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C103 from S25', fingerprint: bc5cee4f3ba6abce}
+  - id: S28
+    title: Residue purge to incineration
+    from: X102.purge
+    to: RES.in
+    template: process
+    state:
+      design:
+        temperature: {value: 413.49, provenance: assumed, source: "D-007: as S27"}
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        phase: {value: liquid, provenance: assumed, source: "D-007"}
+        flow: {value: 12.3622, provenance: calculated, source: 'cheme process propagate: splitter X102 from S27', fingerprint: 1b4e9738061282b8}
+        composition: {basis: mole_fraction, values: {DEG: 0.335793, NH3: 0.0, H2: 0.0, CH4: 0.0, MOR: 0.0792922, MOE: 0.0, ADG: 0.13957, MDEG: 0.445345, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X102 from S27', fingerprint: 715609188fa9d017}
+  # energy streams, all from scripts/balance.py (D-009)
+  - {id: Q1, title: "HP steam to E-101", kind: energy, from: HPS.e101, to: E101.stm, state: {design: {duty: {value: 619.2, provenance: assumed, source: "scripts/balance.py: S8 superheated to S9 (D-009)"}}}}
+  - {id: Q2, title: "E-103 effluent condenser", kind: energy, from: E103.cw, to: CW.e103, state: {design: {duty: {value: 1298.0, provenance: assumed, source: "scripts/balance.py: S12 cooled to 313 K, the V-101 liquid condensed (D-009)"}}}}
+  - {id: Q3, title: "MP steam to C-101's reboiler", kind: energy, from: MPS.c101, to: C101.stm, state: {design: {duty: {value: 414.7, provenance: assumed, source: "scripts/balance.py: C-101's balance with its condenser Q4 (D-006, D-009)"}}}}
+  - {id: Q4, title: "C-101 partial condenser", kind: energy, from: C101.cw, to: CW.c101, state: {design: {duty: {value: 43.0, provenance: assumed, source: "scripts/balance.py: reflux of 0.2 kmol per kmol of vapour distillate, ASSUMED (D-006)"}}}}
+  - {id: Q5, title: "LP steam to C-102's reboiler", kind: energy, from: LPS.c102, to: C102.stm, state: {design: {duty: {value: 2061.5, provenance: assumed, source: "scripts/balance.py: C-102's balance with its condenser Q6 (D-007, D-009)"}}}}
+  - {id: Q6, title: "C-102 condenser and distillate cooler", kind: energy, from: C102.cw, to: CW.c102, state: {design: {duty: {value: 2211.1, provenance: assumed, source: "scripts/balance.py: the overhead condensed at 101 kPa(a), reflux 4, and the distillate cooled to 313 K (D-007)"}}}}
+  - {id: Q7, title: "MP steam to C-103's reboiler", kind: energy, from: MPS.c103, to: C103.stm, state: {design: {duty: {value: 200.6, provenance: assumed, source: "scripts/balance.py: C-103's balance with its condenser Q8 (D-007, D-009)"}}}}
+  - {id: Q8, title: "C-103 condenser and product cooler", kind: energy, from: C103.cw, to: CW.c103, state: {design: {duty: {value: 272.0, provenance: assumed, source: "scripts/balance.py: the morpholine overhead condensed at 10 kPa(a), reflux 0.5 ASSUMED, and cooled to 313 K (D-007)"}}}}
+  - {id: Q9, title: "E-102 heat from the effluent to the loop gas", kind: energy, from: E102H.q, to: E102C.q, state: {design: {duty: {value: 1799.1, provenance: assumed, source: "scripts/balance.py: S7 heated to 463 K (D-009)"}}}}
+  - {id: Q10, title: "A-101 cooling", kind: energy, from: A101.cw, to: CW.a101, state: {design: {duty: {value: 14.0, provenance: assumed, source: "scripts/balance.py: the ammonia absorbed from the purge, the liquor held at 313 K (D-006, D-009)"}}}}
+  - {id: P1, title: "Glycol feed pump P-101", kind: energy, from: POWER.m101, to: M101.pw, state: {design: {duty: {value: 0.49, provenance: assumed, source: "scripts/balance.py: 300 to 1000 kPa(a), efficiency 0.65, drive 0.95, ASSUMED"}}}}
+  - {id: P2, title: "Loop-gas compressor K-101", kind: energy, from: POWER.k101, to: K101.pw, state: {design: {duty: {value: 312.3, provenance: assumed, source: "scripts/balance.py: S18 compressed from 750 to 930 kPa(a), ideal gas, isentropic efficiency 0.75, drive 0.95, ASSUMED"}}}}
+  - {id: P3, title: "Column pumps and the C-103 vacuum pump", kind: energy, from: POWER.pumps, to: C101.pw, state: {design: {duty: {value: 15.0, provenance: assumed, source: "scripts/balance.py: crude, reflux, bottoms, water and product pumps and the vacuum pump, ASSUMED 15 kW"}}}}
+layout: {bfd: {}, pfd: {}}

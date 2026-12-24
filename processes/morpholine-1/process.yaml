@@ -1,0 +1,95 @@
+# Process Atlas manifest of morpholine-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: morpholine-1
+title: Morpholine from diethylene glycol and ammonia (10 kt/a)
+summary: >-
+  Diethylene glycol and ammonia react in the gas phase over copper-nickel on alumina under hydrogen
+  (483 K, 800 kPa(a)) to morpholine and water; ammonia, hydrogen, glycol and intermediates are
+  recycled, water is distilled off at atmospheric pressure and morpholine under vacuum (99.6 wt%).
+  Concept stage, 10 kt/a, preliminary LCI; open sources only.
+description: |
+  Diethylene glycol is aminated with a large excess of ammonia and hydrogen and closes to the
+  morpholine ring with the loss of two waters. The reactor follows Example 1 of BASF's US 4,739,051
+  A: copper-nickel on alumina, 210 C, 8 bar, ammonia and hydrogen 42.35 mol each per mol of glycol,
+  organic product 93 wt% morpholine, 3 wt% 2-methoxyethanol and 4 wt% intermediates. The main
+  reaction uses no hydrogen net; the make-up covers the purge and the side reaction to
+  2-methoxyethanol. 2-(2-Aminoethoxy)ethanol is a recycled intermediate, not a co-product.
+
+  The loop gas is heated against the effluent and with HP steam, evaporates the glycol and passes an
+  adiabatic fixed bed. The effluent is condensed at 313 K; the gas is recompressed, with a 0.5 %
+  purge washed with water. A column at 800 kPa(a) returns the dissolved ammonia as vapour. An
+  atmospheric column of 56 theoretical stages takes the water and most of the 2-methoxyethanol
+  overhead, a vacuum column the morpholine; its bottoms go back to the reactor, less a purge. Core
+  solves the material balance with two design specifications and two tears; scripts/balance.py gives
+  the duties, scripts/columns.py a stage-by-stage check of the water column with NRTL, DWSIM a check
+  of the loop's gas side. Per kg of product: 1.268 kg glycol, 0.196 kg ammonia, 6.8 g hydrogen; 2.61
+  kWh of steam, 3.04 kWh to cooling water, 0.26 kWh of electricity. See DESIGN.md for every
+  assumption.
+families: [nitrogen-organics]
+keywords: [morpholine, tetrahydro-1 4-oxazine, diethylene glycol, amination, hydrogenation-dehydrogenation, copper nickel catalyst, aminodiglycol, 2-(2-aminoethoxy)ethanol, 2-methoxyethanol, ammonia recycle, hydrogen recycle, water removal, stage-by-stage column, NRTL, design specification, recycle]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, compression, absorption, separation]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. Capacity, purges, several splits and
+# the duties' basis are assumed; the reactor feed, conditions and product split are from
+# US 4,739,051 A (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept continuous PFD with closed mass, component and element balances (cheme validate; cheme
+    assess lca --balance: mass, C, H, N and O). cheme process propagate solves the fresh ammonia and
+    hydrogen with two design specifications (US 4,739,051 A, Example 1) together with two tears.
+    scripts/balance.py gives the duties and powers (no benchmarked property package of core covers the
+    system) and closes the plant's energy balance within 1 kW. scripts/columns.py calculates the water
+    column stage by stage with NRTL and the minimum refluxes; it is consistent with one published
+    distillation, but no measured VLE data were read. DWSIM ran the loop's gas side only (compressor
+    and two heaters, within 2 % of the script); the columns, the reactor and the condenser are not
+    simulated because the simulator's databases lack morpholine, 2-methoxyethanol and the heavy
+    intermediate (DESIGN.md D-012). Preliminary gate-to-gate LCI: glycol, ammonia and hydrogen linked
+    to ethylene-glycol-1, ammonia-1 and hydrogen-1; the catalyst a gap, the waste water's organic load
+    understated. Clean-room build from open sources only. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: diethylene-glycol, role: feedstock, inventory_key: "feed:DEGF", note: "Diethylene glycol (ethylene-glycol-1), 1.268 kg per kg of product"}
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3F", note: "Anhydrous liquid ammonia (ammonia-1), 0.196 kg per kg"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen 99.9 mol% (hydrogen-1), 6.8 g per kg: the loop purge and the side reaction"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water for the purge-gas scrubber, 0.119 kg per kg"}
+  outputs:
+    - {chemical: morpholine, role: main-product, inventory_key: "product:MORP", note: "Morpholine 99.6 wt%, 1.26 t/h"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Reaction water with 4.8 wt% 2-methoxyethanol to treatment, 0.568 kg per kg"}
+    - {chemical: methane, role: waste, note: "Methane with hydrogen in the washed purge gas product:PURGE to thermal oxidation, 12.4 g per kg"}
+  utilities:
+    - {chemical: steam, role: utility, inventory_key: "feed:HPS", note: "HP steam 4000 kPa(a), 0.49 kWh per kg: the loop-gas superheater"}
+    - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam 1500 kPa(a), 0.49 kWh per kg: the ammonia and morpholine columns"}
+    - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "LP steam 500 kPa(a), 1.63 kWh per kg: the water column"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.26 kWh per kg: the loop-gas compressor and pumps"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "3.04 kWh per kg removed by cooling water"}
+basis:
+  capacity: "10 kt/a of morpholine (1.26 t/h in 8000 h; 1.6 t/h of diethylene glycol), ASSUMED normalisation basis (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site with diethylene glycol, ammonia and hydrogen supply (not chosen)
+references:
+  - {title: "BASF (1988) US 4,739,051 A: preparation of cyclic imines (morpholine from diethylene glycol and ammonia over copper-nickel on alumina; Example 1: conditions, gas and glycol feed, product split; recycle of ammonia and intermediates)", url: "https://patents.google.com/patent/US4739051A/en"}
+  - {title: "BASF (2012) US 8,293,075 B2: continuous fractional distillation of morpholine-containing mixtures (ammonia column, atmospheric water column with 56 theoretical plates, product grade)", url: "https://patents.google.com/patent/US8293075B2/en"}
+  - {title: "BASF (2012) US 8,246,793 B2: continuous separation of morpholine-containing mixtures", url: "https://patents.google.com/patent/US8246793B2/en"}
+  - {title: "US 4,647,663 A (1987): morpholine from aminoethoxyethanol (conversion over copper chromite, Table 2)", url: "https://patents.google.com/patent/US4647663A/en"}
+  - {title: "BASF (2011) WO 2011/067199 A1: liquid-phase amination of diethylene glycol; methoxyethanol by decarbonylation", url: "https://patents.google.com/patent/WO2011067199A1/en"}
+  - {title: "CN 102002019 A (2011): distillation of crude morpholine with direct steam (Example 1, feed and bottoms compositions)", url: "https://patents.google.com/patent/CN102002019A/en"}
+  - {title: "BASF (2022) US 11,518,749 B2: separation of 2-methoxyethanol from morpholine", url: "https://patents.google.com/patent/US11518749B2/en"}
+  - {title: "US 5,151,160 A (1992): 2-methoxyethanol/water azeotrope", url: "https://patents.google.com/patent/US5151160A/en"}
+  - {title: "Sander, R. (2023) Compilation of Henry's law constants (version 5.0.0) for water as solvent, Atmos. Chem. Phys. 23, 10901-12440", url: "https://doi.org/10.5194/acp-23-10901-2023"}
+  - {title: "Bell, C. et al.: chemicals 1.5.2 and thermo 0.6.1 (MIT): ideal-gas data, vapour pressures, heats of vaporization, single interaction parameters named in DESIGN.md (library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/morpholine-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

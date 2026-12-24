@@ -1,0 +1,50 @@
+# The DWSIM model of morpholine-1 (`cheme process simulate`; schema `cheme schema
+# process-simulation`). Decision D-012 in DESIGN.md. It covers the gas side of the reaction loop
+# only: the purge splitter X-101, the recycle-gas junction, the loop-gas compressor K-101, the
+# junction with the fresh ammonia and hydrogen, the cold side of E-102 and the superheater E-101.
+# Every spec repeats a design choice of DESIGN.md (source given).
+#
+# Outside the model: every step whose streams hold liquid morpholine with water, or
+# 2-(2-morpholinoethoxy)ethanol (MDEG): the glycol drum, the glycol spray, R-101, the hot side of
+# E-102, E-103, V-101, C-101, C-102, C-103 and the residue purge. DWSIM 9.0.5's databases hold
+# neither compound, nor 2-methoxyethanol; core registers a user-defined compound only with a cubic equation of state,
+# and a cubic one without fitted parameters is no model for water/morpholine, whose activity
+# coefficients decide C-102. scripts/columns.py (stage by stage, NRTL) and scripts/balance.py are
+# the check of those units. A-101 is left out too: ammonia absorbed in water reacts to ions.
+# Morpholine and 2-methoxyethanol are user-defined here (process/materials.yaml): together
+# about 0.1 mol% of the loop gas.
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 11                # the highest pressure of the simulated part: the liquid ammonia S4, 1100 kPa(a) (D-003)
+    pressure_unit: bar(a)
+    is_polar: true                    # ammonia with a little water and morpholine
+    is_electrolyte: false             # gas streams; the aqueous ammonia is outside the model
+    has_pseudocomponents: false       # pure compounds with CAS numbers (process/materials.yaml)
+    interaction_parameters_available: false  # not checked for hydrogen, methane and morpholine with ammonia; the conservative answer
+    liquid_liquid_expected: false     # gas phase
+    vapor_association_expected: false # no carboxylic acids or HF
+  substitution: "Peng-Robinson with classical mixing instead of its Huron-Vidal form: the simulated streams are gases at 750 to 930 kPa(a), 99 mol% hydrogen, ammonia and methane, where the excess Gibbs energy of a liquid plays no part; the ammonia feed S4 evaporates completely in M-102 (D-012)"
+exclude: [M101, M103, R101, E102H, E103, V101, A101, C101, C102, C103, X102]
+specs:
+  # R-101 is outside the DWSIM model; this only records that it is adiabatic (D-004), so that core
+  # does not ask for a utility.
+  R101: {mode: adiabatic}
+  K101:
+    unit: compressor
+    outlet_pressure: {value: 930, provenance: assumed, source: "D-006: the loop's pressure drop of 180 kPa, ASSUMED"}
+    efficiency: {value: 0.75, provenance: assumed, source: "D-009: isentropic efficiency"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-009: motor"}
+  X101:
+    split: {purge: {value: 0.005, provenance: assumed, source: "D-006: loop-gas purge"}}
+  E102C:
+    unit: heater
+    outlet_temperature: {value: 463.15, provenance: assumed, source: "D-009: 20 K below the effluent"}
+    pressure_drop: {value: 30, unit: kPa, provenance: assumed, source: "D-006"}
+  E101:
+    unit: heater
+    outlet_temperature: {value: 506.76, provenance: assumed, source: "scripts/balance.py: the temperature that evaporates the glycol and reaches R-101's inlet (D-009)"}
+    pressure_drop: {value: 30, unit: kPa, provenance: assumed, source: "D-006"}

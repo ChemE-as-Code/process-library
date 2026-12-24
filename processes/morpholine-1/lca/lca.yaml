@@ -1,0 +1,88 @@
+# Goal and scope of the morpholine-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess
+# lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit
+# those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the plant
+# with its amount per kg of morpholine product from the design case of process/flowsheet.yaml. One
+# product, no allocation (D-005). This study links no background, so every feed, utility and waste
+# carries `missing:` with the activity it should connect to, never zero, and no values from
+# licensed databases. In the Atlas LCI (scripts/build_lci.py) lca/mappings.yaml and the shared
+# lci/mappings.yaml make the links.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of morpholine made by the gas-phase amination of
+  diethylene glycol with ammonia over a copper-nickel catalyst under hydrogen, at the concept stage:
+  which raw materials, utilities, wastes and emissions the plant exchanges per kg of morpholine, as
+  the foreground for a cradle-to-gate study with the library's diethylene glycol, ammonia and
+  hydrogen.
+functional_unit: {product: MORP, amount: 1, unit: kg, source: "1 kg of morpholine product (modelled 99.6 wt%) at the plant gate to storage, stream S26 (D-002, D-007)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Diethylene glycol with ammonia and hydrogen (42.35 mol each per mol) over copper-nickel on alumina in an adiabatic fixed bed, 475 to 483 K, 800 kPa(a) (US 4,739,051 A, Example 1), 98 % glycol conversion per pass; loop gas recompressed with a 0.5 % purge washed with water, ammonia column at 800 kPa(a), atmospheric water column (56 theoretical stages, reflux 4), vacuum morpholine column, glycol and intermediates recycled; 10 kt/a in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:DEGF
+    missing: "linked to processes/ethylene-glycol-1, product DEG (lca/mappings.yaml): diethylene glycol, co-product of ethylene oxide hydration, per kg"
+    source: "flowsheet stream S1, 1.268 kg per kg of product (D-002, D-003)"
+  - key: feed:NH3F
+    missing: "linked to processes/ammonia-1 (lca/mappings.yaml): anhydrous liquid ammonia"
+    source: "flowsheet stream S4, 0.196 kg per kg of product (D-003, D-004)"
+  - key: feed:H2F
+    missing: "linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen 99.9 mol% by steam methane reforming with PSA"
+    source: "flowsheet stream S5, 6.8 g per kg of product (D-004, D-006)"
+  - key: feed:DMW
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water from the site's water treatment, per kg"
+    source: "flowsheet stream S20, the purge-gas scrubber water, 0.119 kg per kg of product (D-006)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage), D-011; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 to P3 (glycol pump, K-101, column and vacuum pumps), 0.260 kWh per kg of product (D-009)"
+  - key: feed:HPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 4000 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy stream Q1: the loop-gas superheater E-101, 0.491 kWh per kg of product (D-009)"
+  - key: feed:MPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "flowsheet energy streams Q3 and Q7: the reboilers of C-101 and C-103, 0.488 kWh per kg of product (D-009)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 500 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
+    source: "flowsheet energy stream Q5: the reboiler of C-102, 1.634 kWh per kg of product (D-009)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-011; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q2, Q4, Q6, Q8 and Q10: E-103, A-101 and the column condensers and coolers, 3.043 kWh per kg of product (D-009)"
+  # --- wastes to treatment
+  - key: product:WW
+    treatment: {kind: waste, route: "the reaction and scrubber water with 4.8 wt% 2-methoxyethanol and 0.09 wt% morpholine to the site's wastewater treatment"}
+    missing: "linked in the Atlas LCI to wastewater treatment by mass (lca/mappings.yaml), which understates its organic load (about 23 g of carbon per kg of water, D-011, O-4); connect to: treatment of a wastewater with high organic load, per m3"
+    source: "flowsheet stream S24, 0.568 kg per kg of product (D-007)"
+  - key: product:PURGE
+    treatment: {kind: waste, route: "the washed loop-gas purge (hydrogen and methane, 3 wt% ammonia) to thermal oxidation in the site's flare"}
+    missing: "linked in the Atlas LCI to thermal oxidation at 45 wt% carbon (lca/mappings.yaml); connect to: thermal oxidation of a hydrogen and methane purge gas, per kg; its combustion CO2 (1.45 kg per kg of purge) is not counted as an emission here"
+    source: "flowsheet stream S21, 12.4 g per kg of product (ASSUMED 0.5 % purge of the loop gas, D-006)"
+  - key: product:RES
+    treatment: {kind: waste, route: "10 % of the C-103 bottoms (glycol, aminodiglycol, morpholinyl intermediates) to hazardous-waste incineration"}
+    missing: "linked in the Atlas LCI to incineration at 45 wt% carbon (lca/mappings.yaml); connect to: incineration of a liquid organic residue, per kg; its CO2 is not counted as an emission here"
+    source: "flowsheet stream S28, 9.8 g per kg of product (ASSUMED purge, D-007)"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of ammonia, hydrogen, morpholine and 2-methoxyethanol from flanges, seals and valves are not estimated at the concept stage (D-011)."}
+  - {id: storage-breathing, method: storage-tank, equipment: [V-102], reason: "The glycol, ammonia and morpholine tanks and the C-103 vacuum system's vent are not estimated (D-011)."}
+  - {id: catalyst-regeneration, method: non-routine, equipment: [R-101], reason: "Manufacture, reduction and replacement of the copper-nickel catalyst (about 7 m3) are not modelled: no open source gave its life (O-3, D-011)."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_time 8000 h/a (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011", cpc: "34170"}   # ISIC Rev.4 2011 Manufacture of basic chemicals; CPC 2.1 34170 as n-methyl-2-pyrrolidone-1's class of heterocyclic compounds (HS 2934 for morpholine; to verify against UNSD)
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with diethylene glycol, ammonia and hydrogen supply, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1437, clean-room build from open sources, unreviewed"
