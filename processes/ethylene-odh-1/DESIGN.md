@@ -134,7 +134,8 @@ O2 (0.69 mol% O2), 2.8 times the stoichiometric amount. SRC-5 counts per oxygen 
 stoichiometric; in its terms the gas has 2.8, inside its 0.5 to 3.2. Its lower bound of 0.5 is half the
 stoichiometric amount: there the rest of the oxygen burns hydrocarbons.
 The oxygen bounds the ethylene loss: of the 28.5 kmol/h that enter, the acetylene takes 2.7, 0.2 % of the
-ethylene takes 10.8 and the CO the rest; a loss of 0.5 % would need 27.1 and exceed the supply.
+ethylene takes 10.8 and the CO the remaining 14.9. A loss of 0.5 % would need 27.1 beside the acetylene's
+2.7, more than there is.
 Reason: the oxygen must go before the demethaniser, where it would enrich with CO and methane (SRC-5).
 Result: the bed warms by 50 K to 553 K (280 C), inside SRC-5's 40 to 150 K and well below its limit of 350
 to 370 C; 0.4 ppm of oxygen in the treated gas, 9 ppm in the demethaniser overhead.
