@@ -1,0 +1,57 @@
+# DWSIM cross-check of dmapa-1 (`cheme process simulate --check`; schema `cheme schema
+# process-simulation`). Decision D-011 in DESIGN.md. It fills no plant value: where DWSIM and the
+# flowsheet differ, D-011 records both. Every spec repeats a design choice of DESIGN.md or is
+# ASSUMED with its reason. Peng-Robinson is not qualified by core for these mixtures (ADR 0113).
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+method_selection:
+  facts:
+    pressure_value: 5                 # the highest simulated pressure: R-101 at 500 kPa(a) (D-004)
+    pressure_unit: bar(a)
+    is_polar: true                    # amines and nitriles
+    is_electrolyte: false             # in the simulated part: the caustic soda enters downstream of it
+    has_pseudocomponents: false
+    interaction_parameters_available: false  # none for the aminonitrile
+    liquid_liquid_expected: false     # no water in the simulated part
+    vapor_association_expected: false # no carboxylic acids
+  substitution: >-
+    The selection for a polar mixture at low pressure without interaction parameters recommends an
+    activity-coefficient model with estimated parameters. The DWSIM route takes a compound that
+    its database lacks (3-dimethylaminopropionitrile) with an equation of state only, so
+    Peng-Robinson is the executable substitute, without interaction parameters. Known weak spots:
+    the solubility of dimethylamine in the aminonitrile and the estimated critical constants of the
+    aminonitrile. Used as fatty-amines-1 and cyclohexylamine-1 do, to be confirmed by the reviewer
+    (D-011).
+# Outside DWSIM (D-011):
+# - M101 and A101: a junction with the pumps' power and an absorber drawn as a cooled mixer, which
+#   no DWSIM unit takes as drawn; so the recycle S3 stays with propagate and S4 is a boundary feed;
+# - K101: its suction comes as liquid from the total condenser below;
+# - HYD, and E301 and V302 of PUR: caustic soda with water, an electrolyte the route refuses;
+# - C301: tried alone on its two feeds as a rigorous column with a side draw (40, 25 and 20
+#   stages): none converged; the shortcut column has no side draw. E303 follows it.
+exclude: [M101, K101, A101, HYD, PUR]
+specs:
+  R101:
+    mode: outlet_temperature
+    outlet_temperature: {value: 338.15, provenance: given, source: "D-004: 65 C (US 9,079,823 B2, Example 1)"}
+    pressure_drop: {value: 50, unit: kPa, provenance: assumed, source: "D-004: 550 -> 500 kPa(a)"}
+  C101:
+    # Shortcut column with a total condenser, unlike the design's knock-back condenser: the
+    # route's partial condenser needs a liquid distillate outlet, which C-101 does not have. The
+    # split, the minimum reflux and the bottoms are compared; the overhead temperature and the
+    # condenser duty are not. A rigorous column (10 stages, feed 4) did not converge (D-011).
+    unit: shortcut_column
+    light_key: DMA
+    heavy_key: DMAPN
+    light_key_in_bottoms: 0.00221     # ASSUMED, D-005: 2.2 % of the dimethylamine to the bottoms, mole fraction
+    heavy_key_in_distillate: 0.0071   # ASSUMED, D-005: 0.07 % of the aminonitrile overhead, mole fraction
+    reflux_ratio: 0.5                 # ASSUMED, D-005
+    condenser: total
+    condenser_pressure: {value: 50, provenance: given, source: "D-005: 0.05 MPa (US 9,079,823 B2, Example 1)"}
+    reboiler_pressure: {value: 52, provenance: assumed, source: "D-005"}
+    outlets: {top: distillate, bot: bottoms}
+  E102:
+    outlet_temperature: {value: 303.15, provenance: assumed, source: "D-005: absorption temperature"}
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "the bottoms pump that raises the stream to 300 kPa(a) is not a DWSIM unit here; the pressure does not affect the liquid"}

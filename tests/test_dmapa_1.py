@@ -1,0 +1,165 @@
+"""dmapa-1 (#1439): the folder's stated numbers against its own flowsheet.
+
+Fast and without core: the flowsheet's streams (propagated by core, the other duties given by
+scripts/balance.py) are read as YAML, and the statements the folder makes in DESIGN.md,
+process.yaml and lca/ are checked against them:
+
+- the streams repeat the rates of US 9,079,823 B2's examples and the reactor feeds meet the two
+  design specifications;
+- the feeds are at or above the stoichiometric minimum, and the plant closes its mass and its C, H
+  and N balances with every loss in a named stream;
+- the reaction heats follow from the formation enthalpies, and both reactors have a duty;
+- the refluxes of C-101 and C-301 are above the Underwood minimum of a binary estimate;
+- the LCI links the feeds to their library producers and states the catalyst as a gap;
+- the process is public with CC-BY-4.0, concept and unreviewed.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+import yaml
+
+KIT = Path(__file__).resolve().parents[1]
+PROCESS = KIT / "processes" / "dmapa-1"
+MW = {"DMA": 45.085, "AN": 53.064, "DMAPN": 98.149, "H2": 2.016, "DMAPA": 102.181, "BIS": 187.331,
+      "NH3": 17.031, "NPA": 59.112, "H2O": 18.015, "NAOH": 39.997}
+ATOMS = {"DMA": {"C": 2, "H": 7, "N": 1}, "AN": {"C": 3, "H": 3, "N": 1},
+         "DMAPN": {"C": 5, "H": 10, "N": 2}, "H2": {"H": 2}, "DMAPA": {"C": 5, "H": 14, "N": 2},
+         "BIS": {"C": 10, "H": 25, "N": 3}, "NH3": {"N": 1, "H": 3}, "NPA": {"C": 3, "H": 9, "N": 1},
+         "H2O": {"H": 2, "O": 1}, "NAOH": {"H": 1, "O": 1, "Na": 1}}
+FEEDS = ("S1", "S2", "S12", "S13", "S14", "S21")
+OUTS = ("S17", "S23", "S24", "S26", "S27")
+
+
+def _load(rel: str) -> dict:
+    return yaml.safe_load((PROCESS / rel).read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def streams() -> dict:
+    return {s["id"]: s for s in _load("process/flowsheet.yaml")["streams"]}
+
+
+def _kg(streams: dict, sid: str) -> float:
+    return streams[sid]["state"]["design"]["flow"]["value"]
+
+
+def _duty(streams: dict, sid: str) -> float:
+    return streams[sid]["state"]["design"]["duty"]["value"]
+
+
+def _kmol(streams: dict, sid: str) -> dict[str, float]:
+    comp = streams[sid]["state"]["design"]["composition"]
+    x, flow = comp["values"], _kg(streams, sid)
+    if comp["basis"] == "mole_fraction":
+        total = flow / sum(x[c] * MW[c] for c in x)
+        return {c: total * x[c] for c in x}
+    return {c: flow * x[c] / MW[c] for c in x}
+
+
+def _wt(streams: dict, sid: str, comp: str) -> float:
+    return 100 * _kmol(streams, sid).get(comp, 0.0) * MW[comp] / _kg(streams, sid)
+
+
+@pytest.mark.parametrize("sid, patent, rel", [
+    ("S2", 578, 0.005), ("S3", 1397, 0.005), ("S10", 1258, 0.005), ("S18", 1362, 0.005),
+    ("S20", 7.8, 0.07), ("S24", 56, 0.02), ("S26", 1300, 0.005), ("S27", 6, 0.03)])
+def test_streams_repeat_the_patent_examples(streams: dict, sid: str, patent: float, rel: float) -> None:
+    assert _kg(streams, sid) == pytest.approx(patent, rel=rel)
+
+
+def test_design_specifications_and_purity(streams: dict) -> None:
+    feed = _kmol(streams, "S4")
+    assert feed["DMA"] / feed["AN"] == pytest.approx(1.199, rel=1e-4)
+    assert _kmol(streams, "S14")["H2"] / _kmol(streams, "S15")["DMAPN"] == pytest.approx(2.06, rel=1e-4)
+    assert _wt(streams, "S26", "DMAPA") >= 99.8
+    assert _wt(streams, "S10", "DMAPN") >= 99.6
+    assert _wt(streams, "S10", "AN") < 0.06
+
+
+def test_feeds_against_the_stoichiometric_minimum(streams: dict) -> None:
+    product = _kg(streams, "S26")
+    for sid, minimum, stated in (("S1", MW["AN"] / MW["DMAPA"], 0.522), ("S2", MW["DMA"] / MW["DMAPA"], 0.445),
+                                 ("S14", 2 * MW["H2"] / MW["DMAPA"], 0.0409)):
+        use = _kg(streams, sid) / product
+        assert minimum <= use <= 1.05 * minimum, sid
+        assert use == pytest.approx(stated, rel=2e-3), sid
+
+
+def test_plant_mass_and_element_balance(streams: dict) -> None:
+    assert sum(_kg(streams, s) for s in FEEDS) == pytest.approx(sum(_kg(streams, s) for s in OUTS), rel=1e-5)
+    for element in ("C", "H", "N"):
+        inflow = sum(v * ATOMS[c].get(element, 0) for s in FEEDS for c, v in _kmol(streams, s).items())
+        outflow = sum(v * ATOMS[c].get(element, 0) for s in OUTS for c, v in _kmol(streams, s).items())
+        assert inflow == pytest.approx(outflow, rel=1e-5), element
+
+
+def test_reactions_and_heats(streams: dict) -> None:
+    reactions = {r["id"]: r for r in _load("process/reactions.yaml")["reactions"]}
+    for r in reactions.values():
+        for element in ("C", "H", "N"):
+            assert sum(n * ATOMS[c].get(element, 0) for c, n in r["stoichiometry"].items()) == 0, r["id"]
+        assert r["sources"] and r["heat_of_reaction"]["value"] < 0
+    # liquid formation enthalpies, kJ/mol (reactions.yaml, header)
+    assert reactions["ADD"]["heat_of_reaction"]["value"] == pytest.approx(1000 * (43.6 - 147.1 + 41.1))
+    assert reactions["HYD"]["heat_of_reaction"]["value"] == pytest.approx(1000 * (-77.05 - 43.6))
+    assert _duty(streams, "Q1") == pytest.approx(167, abs=1)
+    assert _duty(streams, "Q5") == pytest.approx(407, abs=1)
+
+
+def _binary_minimum_reflux(z: float, xd: float, alpha: float, q: float) -> float:
+    """Minimum reflux of a binary at a pinch on the equilibrium line at the feed."""
+    lo, hi = 0.0, 1.0
+    for _ in range(100):  # the feed line against y = alpha x / (1 + (alpha - 1) x)
+        x = (lo + hi) / 2
+        y = alpha * x / (1 + (alpha - 1) * x)
+        lo, hi = (lo, x) if q * x + (1 - q) * y > z else (x, hi)
+    return (xd - y) / (y - x)
+
+
+def test_reflux_above_the_minimum(streams: dict) -> None:
+    script = (PROCESS / "scripts/balance.py").read_text(encoding="utf-8")
+    design = {c: float(re.search(rf"^REFLUX_{c} = ([0-9.]+)", script, re.M)[1]) for c in ("C101", "C301")}
+    feed, top = _kmol(streams, "S19"), _kmol(streams, "S24")
+    minimum = _binary_minimum_reflux(feed["H2O"] / (feed["H2O"] + feed["DMAPA"]),
+                                     top["H2O"] / (top["H2O"] + top["DMAPA"]), 3.04, 0.0)
+    assert minimum == pytest.approx(6.8, abs=0.1)
+    assert design["C301"] > 1.2 * minimum
+    feed, top = _kmol(streams, "S5"), _kmol(streams, "S6")
+    # DMA over the aminonitrile: 88 at the bottoms temperature of 419 K, the lowest in the column
+    # (vapour pressures: DMA from thermo, DMAPN as in the balance script)
+    assert design["C101"] > 3 * _binary_minimum_reflux(
+        feed["DMA"] / (feed["DMA"] + feed["DMAPN"]), top["DMA"] / (top["DMA"] + top["DMAPN"]), 87.8, 1.0)
+
+
+def test_stated_utilities(streams: dict) -> None:
+    product = _kg(streams, "S26")
+    total = lambda *ids: sum(_duty(streams, i) for i in ids) / product
+    assert total("Q2", "Q8") == pytest.approx(0.261, abs=0.001)
+    assert total("Q7") == pytest.approx(0.158, abs=0.001)
+    assert total("Q1", "Q3", "Q4", "Q5", "Q9", "Q10") == pytest.approx(0.914, abs=0.001)
+    assert total("Q6") == pytest.approx(0.016, abs=0.0005)
+    assert total("P1", "P2", "P3", "P4") == pytest.approx(0.0213, abs=0.0002)
+
+
+def test_lci_links_and_catalyst_gap() -> None:
+    links = _load("lca/mappings.yaml")["exchanges"]
+    for key, process in (("feed:ANF", "acrylonitrile-1"), ("feed:DMAF", "methylamines-1"),
+                         ("feed:H2F", "hydrogen-1"), ("feed:NAOH50", "chlor-alkali-1")):
+        dataset = links[key]["dataset"]
+        assert dataset["path"] == f"processes/{process}/lca/dataset.yaml"
+        produced = yaml.safe_load((KIT / dataset["path"]).read_text(encoding="utf-8"))
+        assert dataset["product"] in {e["key"] for e in produced["exchanges"]}
+    exclusions = {e["id"]: e["reason"] for e in _load("lca/lca.yaml")["emission_exclusions"]}
+    assert exclusions["raney-nickel-make-up"].startswith("GAP")
+
+
+def test_public_concept_and_core_pin() -> None:
+    manifest = _load("process.yaml")
+    assert manifest["publication"] == {"status": "public", "license": "CC-BY-4.0"}
+    assert manifest["maturity"] == "concept"
+    assert manifest["validation"]["status"] == "unreviewed"
+    assert _load("plant.yaml")["requires"] == "cheme-as-code>=1.17"
