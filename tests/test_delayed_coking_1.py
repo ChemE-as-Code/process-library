@@ -139,6 +139,22 @@ def test_readme_yields_follow_the_streams(streams, comps, sid, per_t):
     assert _kg(streams[sid], comps) / 125.0 == pytest.approx(per_t, abs=0.06)
 
 
+def test_liquid_yield_comparison_of_d004(streams, comps):
+    """C5+ liquid on fresh residue against SRC-3 slide 15, interpolated to 19.0 wt% carbon residue."""
+    liquid = 100 * sum(_kg(streams[s], comps) for s in ("S27", "S23", "S25")) / _kg(streams["S1"], comps)
+    assert liquid == pytest.approx(65.8, abs=0.05)
+    # C4 and lighter stay out of the liquid, C5+ out of the gas
+    carbon = {s: [_atoms(comps[c]["formula"]).get("C", 0) for c, v in streams[s]["composition"]["values"].items() if v > 1e-6]
+              for s in ("S26", "S27", "S23", "S25")}
+    assert max(carbon["S26"]) <= 4 and "H2S" not in {c for s in ("S27", "S23", "S25")
+                                                     for c, v in streams[s]["composition"]["values"].items() if v > 1e-6}
+    share = (19.0 - 15.43) / (22.96 - 15.43)
+    conventional, conoco = 69.9 + share * (59.5 - 69.9), 71.6 + share * (60.6 - 71.6)
+    design = _text("DESIGN.md")
+    assert f"| 15 | {conventional:.1f} | {liquid - conventional:+.1f} |" in design
+    assert f"| 15 | {conoco:.1f} | {liquid - conoco:+.1f} |" in design
+
+
 def test_functional_unit_allocation_and_links():
     lca = _load("lca/lca.yaml")
     assert lca["functional_unit"]["product"] == "COKE"

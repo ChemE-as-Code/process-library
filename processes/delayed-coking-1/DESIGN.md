@@ -18,8 +18,8 @@ this work (2026-12-24).
 | id | source | locator | access / terms | used for |
 |---|---|---|---|---|
 | SRC-1 | Barthe, P., Chaugny, M., Roudier, S., Delgado Sancho, L. (2015) BAT Reference Document for the Refining of Mineral Oil and Gas (REF BREF), EUR 27140 EN, doi 10.2791/010758 | section 2.7 p. 59 (drums at 440 to 450 degC and 1.5 to 7.0 barg; steaming, water quench, high-pressure water cutting with the water settled and reused; 25 to 30 % coke and 65 to 75 % light products; the same section also gives 0.13 t of coke per t of feed, which conflicts); Table 3.44 p. 173, delayed coking per t: fuel 800 to 1200 MJ, electricity 20 to 30 kWh including the decoking pump, steam consumed 50 to 60 kg and produced 50 to 125 kg, cooling water 6 to 10 m3 at 17 K; p. 174 waste water about 140 l/t for coking; section 4.7.1 p. 323 investment basis 1 Mt/yr | read (copy hosted by INERIS); EU publication, facts only | D-001, D-002, D-004, D-006, D-010 |
-| SRC-2 | Volk, M., Wisecarver, K. D., Sheppard, C. M. (2002) Fundamentals of Delayed Coking, final report, University of Tulsa, US DOE award DE-FG26-99BC15182, OSTI 807578 | Table 30 p. 116 (linear correlations of coke, gas, liquid, gasoline to 430 degF, diesel 430 to 650 degF and gas oil with micro carbon residue 16 to 29 wt%, 900 to 950 degF, 6 to 40 psig, liquid space velocity; no recycle); pp. 120-121 (scale-up factors to pilot and commercial yields); p. 123 (a drop of about 100 degF across the drum is reasonable) | read; US government report, facts only | D-004, D-006 |
-| SRC-3 | Jechura, J. (2019) Delayed Coking, CBEN 409 course notes, Colorado School of Mines | slide 14 (worked example of the Gary et al. correlations: gas 7.8 + 0.144 CCR, naphtha 11.29 + 0.343 CCR, coke 1.6 CCR in wt%; sulfur split gas 30, naphthas 5, gas oils 35, coke 30 %; sulfur-free gas composition); slide 15 (reported yields by carbon residue); slide 21 (furnace outlet about 925 degF, steam in the coil, drums in pairs); slide 24 (cycle times); slide 28 (cutting water 4000 psig); slide 30 (green coke moisture 6 to 14 %) | read; (c) Jechura, no open licence, facts only | D-004, D-006, D-010 |
+| SRC-2 | Volk, M., Wisecarver, K. D., Sheppard, C. M. (2002) Fundamentals of Delayed Coking, final report, University of Tulsa, US DOE award DE-FG26-99BC15182, OSTI 807578 | Table 30 p. 116 (linear correlations of coke, gas, liquid, gasoline to 430 degF, diesel 430 to 650 degF and gas oil with micro carbon residue 16 to 29 wt%, 900 to 950 degF, 6 to 40 psig, liquid space velocity; no recycle); pp. 120-121 (scale-up factors to pilot and commercial yields); p. 122 (the Gary correlations assume drums at 35 to 45 psig; Table 33, their error against four refineries); p. 123 (a drop of about 100 degF across the drum is reasonable; Table 34, liquid yields of four refineries against these correlations) | read; US government report, facts only | D-004, D-006 |
+| SRC-3 | Jechura, J. (2019) Delayed Coking, CBEN 409 course notes, Colorado School of Mines | slide 14 (worked example of the Gary et al. correlations: gas 7.8 + 0.144 CCR, naphtha 11.29 + 0.343 CCR, coke 1.6 CCR in wt%; sulfur split gas 30, naphthas 5, gas oils 35, coke 30 %; sulfur-free gas composition); slide 15 (reported yields of 1050 degF+ residues at 15 psig by carbon residue, conventional and ConocoPhillips process; the slide cites Hughes, Wohlgenant and Doerksen in Meyers' Handbook of Petroleum Refining Processes, 3rd ed., 2004, not read here); slide 21 (furnace outlet about 925 degF, steam in the coil, drums in pairs); slide 24 (cycle times); slide 28 (cutting water 4000 psig); slide 30 (green coke moisture 6 to 14 %) | read; (c) Jechura, no open licence, facts only | D-004, D-006, D-010 |
 | SRC-4 | Abella, J. P., Motazedi, K., Bergerson, J. A. (2015) PRELIM v1.0 documentation, University of Calgary | Table 4 with notes (delayed coker, after Gary et al.: 148 MJ/bbl of fuel; 30 kWh per t of coke for decoking and 0.5 kWh per bbl of coker liquids; 5 lb of stripping steam per bbl of gas oil); Table 5 (fuel 114 to 178 MJ/bbl, electricity 4.32 to 13.0 MJ/bbl); Table 8 (coker gas oil 934 kg/m3 and 11.0 wt% H, coker naphtha 12.0 wt% H) | read; open documentation, facts only | D-004, D-006, D-010 |
 | SRC-5 | Al-Haj Ibrahim, H. (2006) J. King Saud Univ. Eng. Sci. 18(2), 261-270 | Table 1: a green sponge coke with 3.85 wt% H, 3.85 S, 1.74 N | read, facts only | D-005 |
 | SRC-6 | TotalEnergies, crude oil data sheet Johan Sverdrup (assay of 1 April 2021) | residue above 565 degC: 1033 kg/m3, 1.84 wt% S, 0.58 wt% N, Conradson carbon 19.0 wt%, C7 asphaltenes 9.8 wt%, Ni 19 and V 59 mg/kg | read; manufacturer literature, facts only | D-003, D-004 |
@@ -73,11 +73,51 @@ and split the liquid. Yields in wt%, against the other open figures:
 | naphtha | 16.3 | 17.8 | | |
 | gas oils | 49.5 (18.7 light, 30.8 heavy) | 41.3 | | |
 | gas and liquids together | 74.8 | 69.6 | | 65 to 75 |
+| liquids alone (C5+) | 65.8 | 59.1 | 69.9 and 59.5 | |
 
 The coke lies at the low end of the BREF's range and 5 points below the Gary correlation: SRC-2's
 correlations are for no recycle at low pressure, both of which lower the coke, and the Gary form does
 not know pressure or recycle. Linear interpolation of the reported yields gives about 26.8 % coke. The
 BREF's 0.13 t/t in the same section fits neither its own range nor the others and is not used.
+
+**Liquid yield against open references.** One basis for every figure: wt% of the fresh vacuum residue
+(recycle not counted as feed) at 19.0 wt% carbon residue; liquid is all C5+ product, that is naphtha
+plus light and heavy gas oil, without C4 and lighter, H2S and coke, before any hydrotreating. This
+entry gives 16.3 + 18.7 + 30.8 = **65.8 wt%**. The best match is SRC-3 slide 15: residues cut at
+1050 degF (565 degC), the same cut as the assay's residue (SRC-6), with C4 and lighter reported apart.
+Its cuts above C4 are added up here, and the residues at 15.43 and 22.96 % carbon residue, which
+bracket the feed, are interpolated linearly to 19.0 %. The liquid values are printed by scripts/yields.py.
+
+| reference | pressure, psig | C5+ liquid, wt% | this entry (25 psig) less reference | this entry's correlation at the reference's pressure | difference at equal pressure |
+|---|---|---|---|---|---|
+| SRC-3 slide 15, conventional coking (69.9 and 59.5) | 15 | 65.0 | +0.9 | 68.3 | +3.4 |
+| SRC-3 slide 15, ConocoPhillips process (71.6 and 60.6) | 15 | 66.4 | -0.6 | 68.3 | +1.9 |
+| Gary et al. at 19 % (SRC-3 slide 14) | 35 to 45 (SRC-2 p. 122) | 59.1 | +6.8 | 63.3 to 60.8 | +4.2 to +1.7 |
+
+As designed, the liquid yield agrees with the reported yields within 1 point. Part of that agreement
+is chance: the reported units run at 15 psig, and SRC-2 gives 2.5 points more liquid there than at
+25 psig. At equal pressure this entry is 2 to 3 points high, for these reasons:
+
+- **Recycle.** SRC-2's experiments had none. Recycling heavy gas oil turns part of it into coke and
+  gas. The slide does not state the recycle, so its share of the gap is likely but not shown.
+- **Temperature.** The slide does not give it; in SRC-2, 25 degF at the heater outlet moves the liquid
+  by 1.0 point.
+- **Feeds and interpolation.** The two reported residues are different crudes, and carbon residue is
+  the only feed property used; a straight line between them is an ASSUMPTION.
+- **Scatter of the correlation.** For four refinery cokers SRC-2 (Table 34) finds predicted less actual
+  liquid of +1.3, -1.9, -0.1 and +2.7 points. The report names a unit's 20 % recycle as the likely reason
+  for its largest difference. This is not an independent check, since the scale-up factors were fitted
+  to data that include commercial units.
+
+The Gary correlation is 6.8 points lower. According to SRC-2 it was made for drums at 35 to 45 psig,
+which explains 2.5 to 5.0 of these points (45 psig is just outside SRC-2's 6 to 40 psig). The rest is
+not resolved; it lies well inside the error of a form that knows only the carbon residue, which for the
+same four refineries misses the liquid by up to 16 points (SRC-2 Table 33). The
+BREF's 65 to 75 % "light products" is not used here, as it does not say whether gas is included; it is
+compared with gas and liquids together above. The 65.8 % is therefore kept, as a **once-through figure
+that is probably 2 to 3 points high for a real unit with recycle**; the difference would go mostly
+to coke.
+
 **Once-through** (no heavy recycle) is ASSUMED because the correlation has none; real units recycle a
 few per cent up to about 20 %, which makes more coke and less heavy gas oil and needs more heater duty.
 

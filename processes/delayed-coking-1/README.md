@@ -37,6 +37,7 @@ kg, not for sizing the quench, blowdown or cutting equipment.
 | green coke, dry | 252.3 kg (REF BREF: 25 to 30 %) |
 | coker gas incl. H2S / naphtha | 89.5 / 162.9 kg |
 | light / heavy coker gas oil | 187.0 / 308.3 kg |
+| liquids together (naphtha and gas oils, C5+) | 658.2 kg (reported for conventional coking: about 650 kg, at a lower drum pressure; D-004) |
 | heater duty / fuel / its CO2 | 1046 MJ / 1163 MJ / 63.8 kg (REF BREF: 800 to 1200 MJ of fuel) |
 | electricity | 15.8 kWh (REF BREF: 20 to 30 kWh) |
 | steam used / raised and exported | 55 kg / 77 kg (53 kWh) (REF BREF: 50 to 60 / 50 to 125 kg) |
@@ -49,7 +50,8 @@ Allocation by energy over the five products and the exported steam: 19.8 % of th
 
 - **The yields are a pilot-plant correlation** (University of Tulsa, 2002) with its own scale-up factors,
   without recycle. Its coke is at the low end of open figures: the Gary et al. correlation gives 30 %
-  for the same carbon residue. The product qualities are partly ASSUMED (nitrogen split, naphtha
+  for the same carbon residue. Its liquid yield, 65.8 %, is probably 2 to 3 points high for a real unit
+  with recycle (D-004). The product qualities are partly ASSUMED (nitrogen split, naphtha
   olefins and hydrogen).
 - **The heater duty rests on pyrolysis enthalpies of two other residues**, taken from an abstract. The
   spread of the two values is about +/- 70 MJ/t of fuel; other residues in the same source are much higher.

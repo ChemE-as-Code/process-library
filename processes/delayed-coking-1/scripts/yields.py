@@ -103,6 +103,24 @@ def gary(ccr: float = MCR) -> dict[str, float]:
     return {"gas": gas, "naphtha": naphtha, "gas oil": 100 - gas - naphtha - coke, "coke": coke}
 
 
+def liquid(y: dict[str, float]) -> float:
+    """C5+ liquid, wt% of the fresh residue: naphtha and gas oils, without C4 and lighter, H2S and coke."""
+    return sum(v for k, v in y.items() if k not in ("gas", "coke"))
+
+
+# SRC-3 slide 15, two 1050 degF+ (565 degC+) residues coked at 15 psig: carbon residue, wt%, and the
+# C5+ liquid, wt% of feed, our sum of the slide's cuts above C4 (comparison, D-004)
+REPORTED_PSIG = 15.0
+REPORTED_CCR = (15.43, 22.96)
+REPORTED_LIQUID = {"conventional": (69.9, 59.5), "ConocoPhillips": (71.6, 60.6)}
+
+
+def reported_liquid(kind: str, ccr: float = MCR) -> float:
+    """The reported C5+ liquid interpolated linearly in carbon residue."""
+    (x0, x1), (y0, y1) = REPORTED_CCR, REPORTED_LIQUID[kind]
+    return y0 + (y1 - y0) * (ccr - x0) / (x1 - x0)
+
+
 def slate() -> tuple[dict[str, float], dict[str, dict[str, float]]]:
     """Feed and products, kg per t of feed, on the surrogate lumps."""
     mm = sum(x * MW[c] for c, x in FEED_MOLE.items())
@@ -171,6 +189,10 @@ def main() -> None:
     y = tulsa()
     print("yields, wt% of feed:", {k: round(v, 2) for k, v in y.items()}, "sum", round(sum(y.values()), 6))
     print("after Gary et al. (comparison):", {k: round(v, 2) for k, v in gary().items()})
+    print(f"C5+ liquid, wt% of feed: {liquid(y):.2f}; at {REPORTED_PSIG:.0f} psig "
+          f"{liquid(tulsa(p=REPORTED_PSIG)):.2f}, at 35 and 45 psig {liquid(tulsa(p=35)):.2f} and "
+          f"{liquid(tulsa(p=45)):.2f}; comparison: reported at {REPORTED_PSIG:.0f} psig",
+          {k: round(reported_liquid(k), 2) for k in REPORTED_LIQUID}, f"after Gary et al. {liquid(gary()):.2f}")
     feed, prod = slate()
     print("feed mass fractions:", {c: round(m / 1000, 9) for c, m in feed.items()})
     print("feed wt%:", {el: round(element(feed, el) / 10, 3) for el in "CHSN"})
