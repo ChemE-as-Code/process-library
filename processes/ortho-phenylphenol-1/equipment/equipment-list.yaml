@@ -26,12 +26,17 @@ equipment:
     TagName: R-101
     type: Reactor
     EquipmentDescription: 'Condensation reactor: liquid-phase self-condensation of cyclohexanone over a solid acid catalyst, reaction water boiled off'
-    note: '453 K and 250 kPa(a); 63.9 % of the cyclohexanone converted per pass at 95.5 % selectivity to 2-(1-cyclohexenyl)cyclohexanone (US 10,787,409 B1, SRC-1, at 180 degC and 1 h; the 4.5 % balance is lumped as one C18H26O heavy, ASSUMED). Net duty 11 kW to cooling water: the exothermic condensation (-9.1 kJ/mol) carries most of the water vaporisation. Catalyst type and volume not chosen (open item; the sources name tungsten oxide on Y zeolite and sulfonated resins). A real unit keeps the water out by reactive distillation or an overhead decanter with cyclohexanone reflux (SRC-2); that detail is not modelled here (D-004).'
+    note: '453 K and 250 kPa(a); 63.9 % of the cyclohexanone converted per pass at 95.5 % selectivity to 2-(1-cyclohexenyl)cyclohexanone (US 10,787,409 B1, SRC-1, Example 1, at 180 degC and 1 h; the 4.5 % balance is lumped as one C18H26O heavy, ASSUMED). The reaction itself is mildly exothermic, 11 kW to the cooling-water jacket, but the dehydration take-off on top of the reactor draws 67 kW of HP steam to raise the water of reaction with its cyclohexanone vapour (Q17), so the unit is a net heat consumer (D-004). Catalyst type and volume not chosen (open item; the sources name tungsten oxide on Y zeolite and sulfonated resins). The take-off is a short rectifying section whose stage count is not calculated (open item O-9).'
+  - id: eq_e102
+    TagName: E-102
+    type: HeatExchanger
+    EquipmentDescription: 'Dehydration condenser of R-101 (cooling water)'
+    note: '99 kW: 292 kg/h of dehydration vapour (69 mol% water) from 453 K to 313 K, condensed and cooled at 130 to 120 kPa(a) ahead of the decanter V-102 (D-004).'
   - id: eq_v102
     TagName: V-102
     type: Vessel
     EquipmentDescription: 'Reaction-water decanter'
-    note: '313 K and 120 kPa(a); 88 kg/h of water with 1.3 mol% cyclohexanone to the wastewater header, 1.29 t/h of organic to C-201. 99.5 % of the water and 1.2 % of the cyclohexanone leave with the aqueous phase (ASSUMED recoveries; no measured phase split, D-004).'
+    note: '313 K and 120 kPa(a); of the 292 kg/h of condensate, 88 kg/h of water with 1.3 mol% cyclohexanone go to the wastewater header and 204 kg/h of organic phase join the reactor''s liquid draw ahead of C-201. The aqueous phase takes the water and the cyclohexanone dissolved in it, 6.8 wt%, below the 8 wt% of a saturated aqueous phase (ASSUMED split; no measured liquid-liquid data, D-004).'
   - id: eq_c201
     TagName: C-201
     type: Column
@@ -51,12 +56,12 @@ equipment:
     TagName: E-301
     type: HeatExchanger
     EquipmentDescription: 'Dimer vaporiser in the convection section of H-301'
-    note: '105 kW: 0.76 t/h of dimer from 404 K liquid to 513 K vapour at 150 kPa(a), above the 240 degC vaporisation of US 9,669,395 B2 (SRC-4) so that the mixed reactor feed stays dry (D-006).'
+    note: '105 kW: 0.76 t/h of dimer from 404 K liquid to 513 K vapour at 150 kPa(a), above the 240 degC vaporiser of US 9,669,395 B2 (SRC-4, its Examples 1 to 15) so that the mixed reactor feed stays dry (D-006).'
   - id: eq_r301
     TagName: R-301
     type: Reactor
     EquipmentDescription: 'Dehydrogenation reactor: catalyst-filled tubes in the radiant section of H-301'
-    note: 'Inlet 502 K, outlet 633 K (360 degC) and 140 kPa(a), 0.99 mol of carrier hydrogen per mol of dimer; the dimer fully converted at 91.89 % selectivity to 2-phenylphenol (US 9,669,395 B2, SRC-4, Pt-Cr-K2SO4 on alumina at WHSV 1 h-1). Duty 363 kW from the firebox (core''s conversion-step duty, cross-checked by scripts/balance.py). Catalyst volume not chosen (open item); SRC-4 and SRC-5 report 2000 to 2400 h of life at WHSV 0.3 to 0.45 h-1.'
+    note: 'Inlet 502 K, outlet 633 K (360 degC) and 140 kPa(a), 0.99 mol of carrier hydrogen per mol of dimer; the dimer fully converted at 91.89 % selectivity to 2-phenylphenol (US 9,669,395 B2, SRC-4, Example 1, Pt-Cr-K2SO4 on alumina at WHSV 1 h-1). Duty 363 kW from the firebox (core''s conversion-step duty, cross-checked by scripts/balance.py). Catalyst volume not chosen (open item); SRC-4 (Example 21, WHSV 0.3 h-1) and SRC-5 (Examples 1 and 14, which state no space velocity) report 2400 and 2000 h of life.'
   - id: eq_h301
     TagName: H-301
     type: Furnace

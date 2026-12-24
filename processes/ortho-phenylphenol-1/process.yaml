@@ -15,8 +15,10 @@ description: |
   1.153 kg/kg of 2-phenylphenol and the stoichiometric hydrogen release 0.047 kg/kg.
 
   Condensation. The acid-catalysed step follows US 10,787,409 B1 (3 wt% WO3 on Y zeolite, 180 degC,
-  1 h: 63.9 % conversion of cyclohexanone at 95.5 % selectivity to the dimer). R-101 runs at 453 K
-  and 250 kPa(a) with the reaction water boiled off and decanted in V-102; 4.5 % of the converted
+  1 h, its Example 1: 63.9 % conversion of cyclohexanone at 95.5 % selectivity to the dimer). R-101 runs at 453 K
+  and 250 kPa(a); the reaction water leaves the boiling reactor as vapour with cyclohexanone over a
+  short rectifying section (67 kW of HP steam), is condensed in E-102 (99 kW of cooling water) and
+  decanted in V-102, and the organic phase rejoins the reactor's liquid draw; 4.5 % of the converted
   ketone is lumped as a trimer-sized condensation heavy, C18H26O (ASSUMED, D-005). C-201 returns the
   unconverted cyclohexanone to the feed drum and C-202 draws the heavies, so the plant takes
   1.423 kg of cyclohexanone per kg of product, 23 % above stoichiometry; the excess is the
@@ -25,8 +27,8 @@ description: |
   Dehydrogenation. The dimer is vaporised in the convection coil of the fired heater H-301 and
   dehydrogenated at 633 K and 140 kPa(a) in catalyst-filled radiant tubes with about one mole of
   recycle hydrogen per mole of dimer as carrier gas, the conditions and the carrier of
-  US 9,669,395 B2 (Pt-Cr-K2SO4 on alumina, 360 degC, WHSV 1 h-1: complete conversion of the dimer
-  at 91.89 % selectivity). The remaining 8.11 % is split between dibenzofuran, 2-cyclohexylphenol
+  US 9,669,395 B2 (Pt-Cr-K2SO4 on alumina, 360 degC, WHSV 1 h-1, its Example 1 as reported in its
+  Tables 5 and 6: complete conversion of the dimer at 91.89 % selectivity). The remaining 8.11 % is split between dibenzofuran, 2-cyclohexylphenol
   and a biphenyl-lumped light cut in the molar ratio of the crude analysed in DE 2 102 476 C3,
   Example 1.
 
@@ -43,7 +45,7 @@ description: |
   scripts/balance.py gives the exchanger and column duties, the bubble points, the flash split
   (Raoult with thermo 0.6.1 vapour pressures) and the minimum-stage and minimum-reflux check of the
   four vacuum columns, with the columns at 1.3 times the minimum reflux. Per kg of product:
-  1.423 kg cyclohexanone, 0.895 kWh HP steam, 1.186 kWh to cooling water, 0.003 kWh electricity;
+  1.423 kg cyclohexanone, 1.003 kWh HP steam, 1.344 kWh to cooling water, 0.003 kWh electricity;
   0.029 kg hydrogen-rich gas as co-product and 0.228 kg residue. No open source was found for an
   overall yield, a cyclohexanone consumption or a vacuum column pressure of a real plant, so those
   are the design's own figures (DESIGN.md).
@@ -83,25 +85,25 @@ chemistry:
     - {chemical: 2-phenylphenol/technical-flakes, role: main-product, inventory_key: "product:PROD", note: "2-Phenylphenol flakes, 99.9 wt% with 0.1 wt% dibenzofuran, 0.625 t/h; allocated about 91 % of the burdens by energy content (D-011)"}
     - {chemical: hydrogen/phenylphenol-dehydrogenation-gas, role: co-product, inventory_key: "product:H2P", note: "Hydrogen-rich gas, 99.9 mol% H2 (98.6 wt%) with water vapour, 110 kPa(a), 0.029 kg/kg; allocated about 9 % by energy content (D-011)"}
     - {chemical: phenylphenol-plant-residue, role: waste, inventory_key: "product:RESI", note: "Combined distillation and crystallisation residue to off-site incineration as hazardous waste, no energy credit, 0.228 kg/kg (D-007)"}
-    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Reaction water decanted in V-102, with about 1 mol% cyclohexanone, to biological treatment, 0.141 kg/kg (D-004)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Reaction water decanted in V-102, with 1.3 mol% (6.8 wt%) cyclohexanone, to biological treatment, 0.141 kg/kg (D-004)"}
     - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "CO2 of the heater's fuel gas, 0.0002 kg/kg before allocation: the gas is almost pure hydrogen (D-008)"}
     - {chemical: water, role: emission, inventory_key: "emission:H2O", note: "Combustion water vapour of the hydrogen-fired heater"}
   utilities:
-    - {chemical: steam, role: utility, inventory_key: "feed:HPS", note: "0.895 kWh/kg of HP steam 4000 kPa(a), 523.5 K saturated: feed preheater E-101 (105 kW) and the reboilers of C-201 (97 kW), C-202 (92 kW), C-401 (30 kW) and C-402 (235 kW); the hottest bottoms, C-402 at 469 K, leaves 54 K of driving force (D-010)"}
+    - {chemical: steam, role: utility, inventory_key: "feed:HPS", note: "1.003 kWh/kg of HP steam 4000 kPa(a), 523.5 K saturated: feed preheater E-101 (105 kW), the dehydration take-off of R-101 (67 kW) and the reboilers of C-201 (97 kW), C-202 (92 kW), C-401 (30 kW) and C-402 (235 kW); the hottest bottoms, C-402 at 469 K, leaves 54 K of driving force (D-010)"}
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.003 kWh/kg: two pumps and the carrier-gas compressor K-301 (1.7 kW)"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.186 kWh/kg removed: the condensation reactor's jacket, the decanter cooler, the effluent condenser, four column condensers, the crystalliser and the flaker"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.344 kWh/kg removed: the condensation reactor's jacket (11 kW), the dehydration condenser E-102 (99 kW), the effluent condenser, four column condensers, the crystalliser and the flaker"}
 basis:
   capacity: "5 kt/a of 2-phenylphenol (0.625 t/h in 8000 h), a single-train plant of the size the cited patents' space velocities give; no open figure for a real plant's capacity was found (D-002)"
   operating_hours_per_year: 8000
   location: generic site beside a cyclohexanone plant with a hydrogen user, not chosen
 references:
   - {title: "ChemE-as-Code/process-library#1502: 2-phenylphenol (ortho-phenylphenol), production route and process boundary", url: "https://github.com/ChemE-as-Code/process-library/issues/1502"}
-  - {title: "US 10,787,409 B1 (2020) Method for preparing 2-(1-cyclohexenyl)cyclohexanone (China Petrochemical Development): tungsten oxide on Y zeolite, 180 degC, conversion and selectivity of the condensation step", url: "https://patents.google.com/patent/US10787409B1/en"}
-  - {title: "US 4,052,458 A (1977) Process for the preparation of 2-(1-cyclohexenyl)cyclohexanone (Stamicarbon): sulfonated resin catalyst, water removal and the conversion limit per pass", url: "https://patents.google.com/patent/US4052458A/en"}
-  - {title: "US 9,669,395 B2 (2017) Catalyst for preparing o-phenylphenol and method for preparing the same: platinum-chromium-potassium sulfate on alumina, 360 degC, hydrogen carrier, conversion, selectivity and catalyst life", url: "https://patents.google.com/patent/US9669395B2/en"}
-  - {title: "US 4,088,702 A (1978) Process for producing o-phenylphenol (Sugai Chemical): platinum with potassium sulfate, 300 to 400 degC, selectivity and 2000 h life", url: "https://patents.google.com/patent/US4088702A/en"}
+  - {title: "US 10,787,409 B1 (2020) Method for producing the cyclohexanone dimer (China Petrochemical Development): 3 wt% tungsten oxide on Y zeolite at 180 degC in its Example 1, the conversion and selectivity of the condensation step, and the continuous water removal of its Example 4-4", url: "https://patents.google.com/patent/US10787409B1/en"}
+  - {title: "US 4,052,458 A (1977) Process for preparing 2-(1-cyclohexenyl)cyclohexanone (Stamicarbon): sulfonated resin catalyst, the water taken off downstream of the bed as its azeotrope with cyclohexanone, the conversion limit per pass of its claims 1 and 4, and the residue of its Comparative Example", url: "https://patents.google.com/patent/US4052458A/en"}
+  - {title: "US 9,669,395 B2 (2017) Catalyst composition for preparing o-phenylphenol and method for preparing it: platinum-chromium-potassium sulfate on alumina, 360 degC, hydrogen carrier, the conversion and selectivity of its Example 1 (Tables 5 and 6) and the 2400 h life of its Example 21", url: "https://patents.google.com/patent/US9669395B2/en"}
+  - {title: "US 4,088,702 A (1978) Process for preparing o-phenylphenol (Sugai Chemical): platinum with a potassium promoter, 300 to 400 degC, the selectivity and 2000 h life of its Examples 1 and 14", url: "https://patents.google.com/patent/US4088702A/en"}
   - {title: "US 4,080,390 A (1978) Process for the production of o-phenylphenol (Agency of Industrial Science and Technology): platinum-iridium, the hydrogen-to-feed ratio, dibenzofuran and biphenyl named as by-products", url: "https://patents.google.com/patent/US4080390A/en"}
-  - {title: "DE 2 102 476 C3 (Bayer) Verfahren zur Reinigung von o-Phenylphenol: the crude composition of Example 1, the distillation and the three-stage melt crystallisation to 99.9 wt%", url: "https://patents.google.com/patent/DE2102476C3/de"}
+  - {title: "DE 2 102 476 C3 (Bayer) Verfahren zur Reinigung von o-Phenylphenol: the crude composition of Example 1, the distillation of Example 2a (30 theoretical plates at a reflux ratio of 1:30) and the three-stage melt crystallisation to 99.9 wt% of its general description", url: "https://patents.google.com/patent/DE2102476C3/de"}
   - {title: "Stamate, A.-E., Pavel, O.D., Zavoianu, R., Marcu, I.-C. (2021) Highlights on the catalytic properties of polyoxometalate-intercalated layered double hydroxides. Molecules 26, 6191 (CC BY): the di-condensation products of cyclohexanone named", doi: 10.3390/molecules26206191}
   - {title: "NIST Chemistry WebBook, SRD 69: boiling and melting points and the heat of vaporisation of 2-phenylphenol, single values", url: "https://webbook.nist.gov/chemistry/"}
   - {title: "University of Hertfordshire, Pesticide Properties DataBase, record 1340 (2-phenylphenol): the 998 g/kg minimum purity of the EU approved active substance", url: "http://sitem.herts.ac.uk/aeru/ppdb/en/Reports/1340.htm"}

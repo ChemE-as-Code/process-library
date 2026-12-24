@@ -59,19 +59,19 @@ flows:
   # --- utilities
   - key: feed:HPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 4000 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of condensing heat"
-    source: "flowsheet energy streams Q1 (feed preheater E-101), Q3, Q5, Q10 and Q12 (the reboilers of C-201, C-202, C-401 and C-402), 0.8953 kWh/kg (D-010)"
+    source: "flowsheet energy streams Q1 (feed preheater E-101), Q17 (the dehydration take-off of R-101) and Q3, Q5, Q10 and Q12 (the reboilers of C-201, C-202, C-401 and C-402), 1.0025 kWh/kg (D-010)"
   - key: feed:POWER
     missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
     source: "flowsheet energy streams P1, P2 (pumps) and P3 (the carrier-gas compressor K-301), 0.00295 kWh/kg (D-010)"
   - key: product:CW
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
-    source: "flowsheet energy streams Q2, Q4, Q6, Q9, Q11, Q13, Q14 and Q15, 1.1857 kWh/kg (D-010)"
+    source: "flowsheet energy streams Q2 (the reactor jacket), Q18 (the dehydration condenser E-102), Q4, Q6, Q9, Q11, Q13, Q14 and Q15, 1.3444 kWh/kg (D-010)"
   - key: product:AMBIENT
     free: true
     source: "the heater's casing loss Q16, 1.5 % of the fired heat (D-008): warm air leaves without a burden and is no emission of any category used here"
   # --- wastes and emissions
   - key: product:WW
-    treatment: {kind: waste, route: "biological treatment of the decanted reaction water (water with about 6 wt% cyclohexanone), D-004"}
+    treatment: {kind: waste, route: "biological treatment of the decanted reaction water (water with 6.8 wt% cyclohexanone), D-004"}
     missing: "linked in the Atlas LCI by the shared mapping (wastewater to treatment per kg, a unit proxy); connect to: treatment of industrial waste water in a biological plant, per kg, with its organic load (processes/utility-wwtp)"
     source: "flowsheet stream S7, 0.1409 kg/kg (D-004)"
   - key: product:RESI

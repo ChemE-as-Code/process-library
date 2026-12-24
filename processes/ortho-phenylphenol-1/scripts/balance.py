@@ -2,16 +2,17 @@
 
 `cheme process propagate --fill` solves the material balance of process/flowsheet.yaml: the
 fresh cyclohexanone and the combustion air (design specifications), the two conversion reactors
-R101 and R301, the burners H301, the component separators V102, C201, C202, V301, C401, C402 and
-X401, the two splits and the two recycles (tears S2 and S14). It also writes R101's reaction duty
+R101 and R301, the burners H301, the component separators D102, V102, C201, C202, V301, C401,
+C402 and X401, the two splits and the two recycles (tears S2 and S14). It also writes R101's reaction duty
 (Q2) and H301's casing loss (Q16, the residual of the heater's energy balance). This script reads
 the propagated streams and gives what core has no model for:
 
-- the temperatures of the column products (bubble points at the column pressures), of the two
-  mixers (adiabatic) and of the compressor discharge;
-- the duties of the feed preheater (Q1), the four columns' condensers and reboilers (Q3 to Q6,
-  Q10 to Q13), the dimer vaporiser and superheater (Q7), the effluent condenser (Q9), the melt
-  crystalliser (Q14) and the flaker (Q15), and the shaft powers P1 to P3;
+- the temperatures of the column products (bubble points at the column pressures), of the three
+  mixers (adiabatic, M101, M102 and M501) and of the compressor discharge;
+- the duties of the feed preheater (Q1), the dehydration take-off of R-101 (Q17) and its
+  condenser E-102 (Q18), the four columns' condensers and reboilers (Q3 to Q6, Q10 to Q13), the
+  dimer vaporiser and superheater (Q7), the effluent condenser (Q9), the melt crystalliser (Q14)
+  and the flaker (Q15), and the shaft powers P1 to P3;
 - the duty Q8 that the heater puts into the reactor tubes: the ideal-gas enthalpy of S16 less
   S15 with the formation enthalpies of process/materials.yaml, which is what core's own
   conversion duty of R301 is. The heater's energy balance needs it as a given number, so the
@@ -20,6 +21,9 @@ the propagated streams and gives what core has no model for:
 It also prints, as cross-checks that no flowsheet value depends on:
 
 - the Raoult flash of S17 at 313.15 K and 110 kPa(a), the basis of V301's ASSUMED `recovery:`;
+- the Raoult flash of S6 at the reactor's own 453.15 K and 250 kPa(a), the basis of D102's
+  ASSUMED `recovery:` (the organics the dehydration vapour carries per mol of water), and the
+  bubble point of S6 at 250 kPa(a), which says the reactor liquid boils at 453 K (D-004);
 - the minimum stages (Fenske) and minimum reflux (Underwood) of the four vacuum columns at
   constant relative volatility, the basis of the reflux ratios used for their duties, and the
   temperature difference each reboiler has against the HP steam;
@@ -76,6 +80,8 @@ PUMP_EFF = 0.65        # pump and motor (D-010)
 COMP_EFF, COMP_MECH = 0.75, 0.95   # K-301 isentropic and mechanical (D-010)
 HPS_TSAT = 523.5       # K, saturation of HP steam 4000 kPa(a) (D-010)
 T_FLASH, P_FLASH = 313.15, 110.0   # V-301 (D-007)
+T_REACT, P_REACT = 453.15, 250.0   # R-101 and its dehydration take-off D-102 (D-004)
+T_DECANT = 313.15      # K, the dehydration condensate decanted in V-102 (D-004)
 T_PROD_MELT = 343.15   # K, the crystallizate remelted (D-007)
 T_MOTHER = 318.15      # K, the last stage's mother liquor (D-007)
 T_FLAKE = 313.15       # K, the flakes (D-007)
@@ -155,6 +161,23 @@ def raoult_flash(n: dict[str, float], t: float, p: float) -> dict[str, float]:
         for c in cond:
             gas[c] = min(0.9999 * cond[c], g * y[c])
     return {c: (gas.get(c, 0.0) / v if v else 0.0) for c, v in n.items()}
+
+
+def flash_tp(n: dict[str, float], t: float, p: float) -> dict:
+    """Isothermal Raoult flash (Rachford-Rice) of a condensable mixture: vapour fraction and y."""
+    tot = sum(n.values())
+    z = {c: v / tot for c, v in n.items()}
+    k = {c: psat(c, t) / p for c in z}
+    lo, hi = 0.0, 1.0
+    for _ in range(300):
+        v = 0.5 * (lo + hi)
+        if sum(z[c] * (k[c] - 1.0) / (1.0 + v * (k[c] - 1.0)) for c in z) > 0:
+            lo = v
+        else:
+            hi = v
+    v = 0.5 * (lo + hi)
+    y = {c: z[c] * k[c] / (1.0 + v * (k[c] - 1.0)) for c in z}
+    return {"V": v, "y": y, "ratio": {c: y[c] / y["H2O"] for c in y} if y.get("H2O") else {}}
 
 
 def h_liq(n: dict[str, float], t: float, formation: bool = False) -> float:
@@ -248,7 +271,8 @@ def main() -> None:
     P = {k: v["pressure"]["value"] for k, v in st.items() if "pressure" in v}
     mw = lambda n: sum(v * COMPS[c]["molar_mass"] for c, v in n.items())
 
-    T = {"S1": 298.15, "S5": 453.15, "S6": 453.15, "S7": 313.15, "S8": 453.15,
+    T = {"S1": 298.15, "S5": 453.15, "S6": 453.15, "S7": 313.15,
+         "S34": T_REACT, "S35": T_REACT, "S36": T_DECANT, "S37": T_DECANT,
          "S13": 513.15, "S16": 633.15, "S17": T_FLASH, "S18": T_FLASH, "S19": T_FLASH,
          "S20": T_FLASH, "S21": T_FLASH, "S22": T_FLASH, "S23": T_FLASH, "S24": 298.15,
          "S25": T_STACK, "S30": T_PROD_MELT, "S31": T_MOTHER, "S32": T_FLAKE}
@@ -270,12 +294,19 @@ def main() -> None:
     T["S14"] = T_FLASH * (1.0 + (pr ** ((k - 1) / k) - 1.0) / COMP_EFF)
     T["S15"], _ = mix_temperature([(S["S13"], T["S13"]), (S["S14"], T["S14"])], P["S15"],
                                   liquid=False)
-    T["S26"], T["S27"] = T["S26"], T["S27"]
+    # M-102: the reactor's liquid draw meets the decanted organic phase (D-004)
+    T["S8"], _ = mix_temperature([(S["S35"], T["S35"]), (S["S37"], T["S37"])], P["S8"])
     T["S33"], _ = mix_temperature([(S["S12"], T["S12"]), (S["S26"], T["S26"]),
                                    (S["S29"], T["S29"]), (S["S31"], T["S31"])], P["S33"])
 
     q = {}
     q["Q1"] = h_liq(S["S5"], T["S5"], True) - h_liq(S["S4"], T["S4"], True)
+    # D-102, the dehydration take-off: the heat the reactor's jacket must add on top of the
+    # reaction heat to raise the vapour S34 and leave the liquid draw S35 behind, and E-102,
+    # which condenses that vapour and cools it to the decanter's 313 K (D-004).
+    q["Q17"] = (h_gas(S["S34"], T["S34"], True) + h_liq(S["S35"], T["S35"], True)
+                - h_liq(S["S6"], T["S6"], True))
+    q["Q18"] = h_gas(S["S34"], T["S34"], True) - h_liq(S["S36"], T["S36"], True)
     cols = {name: column(name, S, T) for name in COLS}
     q["Q3"], q["Q4"] = cols["C201"]["qr"], cols["C201"]["qc"]
     q["Q5"], q["Q6"] = cols["C202"]["qr"], cols["C202"]["qc"]
@@ -310,6 +341,9 @@ def main() -> None:
 
     # ---- cross-checks (printed only)
     flash = raoult_flash(S["S17"], T_FLASH, P_FLASH)
+    # the basis of D-102's ASSUMED split: the vapour a Raoult flash of the reactor effluent
+    # raises at the reactor's own temperature and pressure (D-004)
+    dehy = flash_tp(S["S6"], T_REACT, P_REACT)
     lhv = {"H2": 241822.0, "CHN": 3343854.0, "OPP": 5947798.0, "BIP": 6112198.0}
     fired = sum(S["S22"].get(c, 0.0) * lhv[c] for c in lhv) / 3600.0
     absorbed = q["Q7"] + q["Q8"]
@@ -359,11 +393,12 @@ def main() -> None:
             "hydrogen_stoichiometric_kg_per_kg": round(4 * COMPS["H2"]["molar_mass"]
                                                        / COMPS["OPP"]["molar_mass"], 5),
             "carrier_H2_per_dimer_mol": round(S["S14"].get("H2", 0.0) / S["S13"]["DIM"], 3),
-            "HP_steam_kWh_per_kg": round((q["Q1"] + q["Q3"] + q["Q5"] + q["Q10"] + q["Q12"]) / prod, 4),
+            "HP_steam_kWh_per_kg": round((q["Q1"] + q["Q17"] + q["Q3"] + q["Q5"] + q["Q10"]
+                                          + q["Q12"]) / prod, 4),
             "power_kWh_per_kg": round((q["P1"] + q["P2"] + q["P3"]) / prod, 6),
-            "cooling_water_kWh_per_kg": round((st["Q2"]["duty"]["value"] + q["Q4"] + q["Q6"]
-                                               + q["Q9"] + q["Q11"] + q["Q13"] + q["Q14"]
-                                               + q["Q15"]) / prod, 4),
+            "cooling_water_kWh_per_kg": round((st["Q2"]["duty"]["value"] + q["Q18"] + q["Q4"]
+                                               + q["Q6"] + q["Q9"] + q["Q11"] + q["Q13"]
+                                               + q["Q14"] + q["Q15"]) / prod, 4),
             "fired_LHV_kW": round(fired, 2),
             "heater_absorbed_kW": round(absorbed, 2),
             "heater_stack_loss_kW": round(stack, 2),
@@ -372,6 +407,11 @@ def main() -> None:
             "heater_casing_share": round((available - absorbed) / fired, 4) if fired else None,
             "coproduct_gas_LHV_kW": round(sum(S["S23"].get(c, 0.0) * lhv[c] for c in lhv) / 3600.0, 2),
             "V301_gas_share_from_Raoult": {c: round(v, 6) for c, v in flash.items()},
+            "R101_bubble_T_at_250_kPa": round(bubble(S["S6"], P_REACT), 2),
+            "dehydration_vapour_fraction_of_S6": round(dehy["V"], 5),
+            "dehydration_vapour_mol_per_mol_water": {c: round(v, 6) for c, v in dehy["ratio"].items()},
+            "dehydration_take_off_share_of_S34": {c: round(S["S34"].get(c, 0.0) / v, 6)
+                                                  for c, v in S["S6"].items() if v},
             "mass_in_kg_h": round(m_in, 3), "mass_out_kg_h": round(m_out, 3),
             "mass_closure_pct": round((m_out - m_in) / m_in * 100, 5),
             "element_balance_pct": {el: round(bal[el][2], 5) for el in bal},
@@ -382,12 +422,12 @@ def main() -> None:
     (ROOT / "build/balance.json").write_text(json.dumps(out, indent=1, default=float))
 
     cited = {sid: {"temperature": T[sid]} for sid in
-             ("S2", "S3", "S4", "S9", "S10", "S11", "S12", "S14", "S15", "S26", "S27",
+             ("S2", "S3", "S4", "S8", "S9", "S10", "S11", "S12", "S14", "S15", "S26", "S27",
               "S28", "S29", "S33")}
     # Q2 and Q8 are reactor duties that `cheme process propagate` itself writes; the contract
     # refuses a value given twice, so they stay out of the output.
     for k in ("Q1", "Q3", "Q4", "Q5", "Q6", "Q7", "Q9", "Q10", "Q11", "Q12", "Q13",
-              "Q14", "Q15", "Q16", "P1", "P2", "P3"):
+              "Q14", "Q15", "Q16", "Q17", "Q18", "P1", "P2", "P3"):
         cited[k] = {"duty": q[k]}
     target = os.environ.get("BALANCE_OUTPUT")
     if target:

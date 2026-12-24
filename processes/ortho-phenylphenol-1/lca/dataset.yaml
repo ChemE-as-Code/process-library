@@ -66,7 +66,7 @@ valid_until: 2031
 system_model: cutoff
 technology_level: current
 production_volume:
-  amount: 5000008.0
+  amount: 4999968.0
   unit: kg/a
   source: product:PROD per hour x operation.hours_per_year (8000 h/a)
 classification:
@@ -131,22 +131,23 @@ exchanges:
 - key: feed:HPS
   title: HP steam 4000 kPa(a)
   type: input
-  amount: 559.5912
+  amount: 626.5846
   unit: kWh
   link:
-    source: flowsheet energy streams Q1 (feed preheater E-101), Q3, Q5, Q10 and Q12 (the reboilers of
-      C-201, C-202, C-401 and C-402), 0.8953 kWh/kg (D-010)
+    source: flowsheet energy streams Q1 (feed preheater E-101), Q17 (the dehydration take-off of R-101)
+      and Q3, Q5, Q10 and Q12 (the reboilers of C-201, C-202, C-401 and C-402), 1.0025 kWh/kg (D-010)
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       4000 kPa(a), from a natural-gas-fired site boiler (processes/utility-steam-ng-boiler), per kWh of
       condensing heat'
   streams:
   - Q1
+  - Q17
   - Q3
   - Q5
   - Q10
   - Q12
-  source: flowsheet energy streams Q1 (feed preheater E-101), Q3, Q5, Q10 and Q12 (the reboilers of C-201,
-    C-202, C-401 and C-402), 0.8953 kWh/kg (D-010)
+  source: flowsheet energy streams Q1 (feed preheater E-101), Q17 (the dehydration take-off of R-101)
+    and Q3, Q5, Q10 and Q12 (the reboilers of C-201, C-202, C-401 and C-402), 1.0025 kWh/kg (D-010)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -183,7 +184,7 @@ exchanges:
 - key: product:PROD
   title: 2-Phenylphenol flakes (99.9 wt%) to bagging
   type: product
-  amount: 625.001
+  amount: 624.996
   unit: kg
   provenance: calculated
   streams:
@@ -211,7 +212,7 @@ exchanges:
 - key: product:H2P
   title: Hydrogen-rich co-product gas to the site hydrogen header
   type: product
-  amount: 18.2353
+  amount: 18.2352
   unit: kg
   provenance: calculated
   streams:
@@ -228,14 +229,14 @@ exchanges:
     component: H2
   composition:
     fractions:
-      H2: 0.985766671
-      CHN: 0.003115779
+      H2: 0.985766759
+      CHN: 0.00311578
       TRI: 1.75e-06
       OPP: 1.5523e-05
       DBF: 0.00014952
       CHP: 1.4241e-05
       BIP: 0.000225593
-      H2O: 0.010710923
+      H2O: 0.010710836
     formulas:
       H2: H2
       CHN: C6H10O
@@ -249,7 +250,7 @@ exchanges:
 - key: product:WW
   title: Reaction water to the site wastewater treatment
   type: output
-  amount: 88.0645
+  amount: 88.0644
   unit: kg
   provenance: calculated
   link:
@@ -266,12 +267,11 @@ exchanges:
   basic_uncertainty: 1.05
   treatment:
     kind: waste
-    route: biological treatment of the decanted reaction water (water with about 6 wt% cyclohexanone),
-      D-004
+    route: biological treatment of the decanted reaction water (water with 6.8 wt% cyclohexanone), D-004
   composition:
     fractions:
-      CHN: 0.067837164
-      H2O: 0.932162836
+      CHN: 0.067836684
+      H2O: 0.932163316
     formulas:
       CHN: C6H10O
       H2O: H2O
@@ -280,7 +280,7 @@ exchanges:
   title: Organic residue (condensation heavies, light ends, cyclohexylphenol bottoms and crystalliser
     mother liquor) to incineration
   type: output
-  amount: 142.372
+  amount: 142.371
   unit: kg
   provenance: calculated
   link:
@@ -302,14 +302,14 @@ exchanges:
       D-012)
   composition:
     fractions:
-      CHN: 0.016525152
-      DIM: 0.053685061
-      TRI: 0.244450224
-      OPP: 0.277329207
-      DBF: 0.168335405
-      CHP: 0.122191298
-      BIP: 0.107493514
-      H2O: 0.009990138
+      CHN: 0.016525226
+      DIM: 0.053685111
+      TRI: 0.244450448
+      OPP: 0.277329461
+      DBF: 0.168334552
+      CHP: 0.12219141
+      BIP: 0.107493613
+      H2O: 0.009990179
     formulas:
       CHN: C6H10O
       DIM: C12H18O
@@ -335,10 +335,10 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      O2: 0.038153949
-      N2: 0.748558921
-      CO2: 0.000222273
-      H2O: 0.213060861
+      O2: 0.038156313
+      N2: 0.748559001
+      CO2: 0.00022227
+      H2O: 0.213058418
       TRI: 4.2e-08
       DBF: 3.611e-06
       CHP: 3.44e-07
@@ -368,15 +368,17 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 741.0515
+  amount: 840.2263
   unit: kWh
   link:
-    source: flowsheet energy streams Q2, Q4, Q6, Q9, Q11, Q13, Q14 and Q15, 1.1857 kWh/kg (D-010)
+    source: flowsheet energy streams Q2 (the reactor jacket), Q18 (the dehydration condenser E-102), Q4,
+      Q6, Q9, Q11, Q13, Q14 and Q15, 1.3444 kWh/kg (D-010)
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling
       tower (processes/utility-cooling-tower), per kWh removed'
   streams:
   - Q2
+  - Q18
   - Q4
   - Q6
   - Q9
@@ -384,7 +386,8 @@ exchanges:
   - Q13
   - Q14
   - Q15
-  source: flowsheet energy streams Q2, Q4, Q6, Q9, Q11, Q13, Q14 and Q15, 1.1857 kWh/kg (D-010)
+  source: flowsheet energy streams Q2 (the reactor jacket), Q18 (the dehydration condenser E-102), Q4,
+    Q6, Q9, Q11, Q13, Q14 and Q15, 1.3444 kWh/kg (D-010)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -438,7 +441,7 @@ exchanges:
 - key: emission:CHP
   title: CHP to the environment
   type: emission
-  amount: 0.0002275339965
+  amount: 0.0002275313651
   unit: kg
   provenance: calculated
   free: true
@@ -459,7 +462,7 @@ exchanges:
 - key: emission:CO2
   title: CO2 to the environment
   type: emission
-  amount: 0.1470552999
+  amount: 0.1470539397
   unit: kg
   provenance: calculated
   link:
@@ -495,7 +498,7 @@ exchanges:
 - key: emission:DBF
   title: DBF to the environment
   type: emission
-  amount: 0.002388944331
+  amount: 0.002388905652
   unit: kg
   provenance: calculated
   free: true
@@ -558,7 +561,7 @@ exchanges:
 - key: emission:H2O
   title: H2O to the environment
   type: emission
-  amount: 140.9608523
+  amount: 140.9592366
   unit: kg
   provenance: calculated
   free: true
@@ -579,7 +582,7 @@ exchanges:
 - key: emission:N2
   title: N2 to the environment
   type: emission
-  amount: 495.2458336
+  amount: 495.2458868
   unit: kg
   provenance: calculated
   free: true
@@ -600,7 +603,7 @@ exchanges:
 - key: emission:O2
   title: O2 to the environment
   type: emission
-  amount: 25.24261436
+  amount: 25.24417827
   unit: kg
   provenance: calculated
   free: true
@@ -642,7 +645,7 @@ exchanges:
 - key: emission:TRI
   title: TRI to the environment
   type: emission
-  amount: 2.795776192e-05
+  amount: 2.795738358e-05
   unit: kg
   provenance: calculated
   free: true
@@ -689,8 +692,8 @@ provenance:
   plant: 2-Phenylphenol from cyclohexanone by self-condensation and dehydrogenation (5 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:5f678e5f80eb5b03b2afed2276351a57829149811f598ff06b40b6b7d7d49ada
-    lca/lca.yaml: sha256:95164fd17bd61078cd9f552beab034a9e766dcb5b96ef76515bc568914182e87
-    process.yaml: sha256:18182ec73cccadcf657fc854ccae3b1c67570375980304e5d33b6f1c60c406ec
-    process/flowsheet.yaml: sha256:67747ac575398842dd6d47b7676e8bc8127d1506509bf6811ae67b82005713b9
+    equipment/equipment-list.yaml: sha256:2d78c075316e587ff14b6949c22a257d156cf96b0558a0feb3833f4997a72774
+    lca/lca.yaml: sha256:fb5fb82974ed47b2b729d15c38cababbf3aade24d08a54186229d006f321dc26
+    process.yaml: sha256:6c3a9b8c3fe3b6c9ab04fa74a6968d522b46da5c2a33275ce1f8f4da8b8a0319
+    process/flowsheet.yaml: sha256:03fad44c6e856e9f4efd89668822e89bac0f91b4836324fb117ff0a1b1440949
     process/materials.yaml: sha256:0383045ba7e7e8bd89ab4a7eb42a711fdce1407eed41d199b6469187e0035e5e

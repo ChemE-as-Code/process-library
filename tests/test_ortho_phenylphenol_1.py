@@ -12,7 +12,8 @@ process.yaml, README.md, DESIGN.md and lca/ are checked against them:
   and the net hydrogen is reported against the stoichiometric 0.0474 kg/kg;
 - the product is 99.9 wt% and leaves above the melting point of 2-phenylphenol until the flaker;
 - every component separator closes per component;
-- the vacuum columns' bottoms stay below the HP steam's saturation temperature;
+- the vacuum columns' bottoms stay below the HP steam's saturation temperature, and the
+  dehydration loop carries both its duties (the take-off's steam and E-102's cooling water);
 - the coverage entry, the benchmarks, docs/coverage.md and REFERENCE.md name the entry, the
   cyclohexanone is linked to cyclohexanone-1, the hydrogen grade is in the registry and the
   process is public with CC-BY-4.0.
@@ -138,6 +139,23 @@ def test_cyclohexanone_use_and_net_hydrogen(streams, comps):
     assert net < made                                          # the rest fires H-301
 
 
+def test_the_dehydration_loop_has_both_of_its_duties(streams, comps):
+    """The vapour that leaves R-101 costs steam in the take-off and cooling water in E-102."""
+    q = {k: v["duty"]["value"] for k, v in streams.items() if "duty" in v}
+    # E-102 rejects the latent heat the take-off put in, plus the sensible heat of the
+    # overhead cooling from the reactor's 453 K to the decanter's 313 K
+    assert q["Q18"] > q["Q17"] > 0
+    assert q["Q18"] - q["Q17"] == pytest.approx(32.2, abs=2.0)
+    # the take-off is a much larger duty than the condensation's own heat of reaction
+    assert q["Q17"] > 5 * q["Q2"]
+    # the condensate is the vapour, and the vapour is carried by water
+    vapour = _kmol(streams["S34"], comps)
+    assert vapour["H2O"] / sum(vapour.values()) == pytest.approx(0.692, abs=0.01)
+    assert _kmol(streams["S36"], comps) == pytest.approx(vapour, rel=1e-6)
+    # the junction M-102 brings the organic phase back at a lower temperature
+    assert streams["S8"]["temperature"]["value"] < streams["S35"]["temperature"]["value"]
+
+
 def test_the_product_grade_and_that_it_stays_molten_until_the_flaker(streams, comps):
     prod = _kg(streams["S32"], comps)
     total = sum(prod.values())
@@ -152,7 +170,9 @@ def test_the_product_grade_and_that_it_stays_molten_until_the_flaker(streams, co
 
 def test_separators_close_per_component(streams, comps):
     for step, inlet, outlets in (
-        ("V102", ["S6"], ["S7", "S8"]),
+        ("D102", ["S6"], ["S34", "S35"]),
+        ("V102", ["S36"], ["S7", "S37"]),
+        ("M102", ["S35", "S37"], ["S8"]),
         ("C201", ["S8"], ["S9", "S10"]),
         ("C202", ["S10"], ["S11", "S12"]),
         ("V301", ["S17"], ["S18", "S19"]),
@@ -181,12 +201,13 @@ def test_the_hp_steam_can_reach_every_reboiler(streams):
 def test_quoted_utilities_follow_from_the_duties(streams):
     q = {k: v["duty"]["value"] for k, v in streams.items() if "duty" in v}
     prod = streams["S32"]["flow"]["value"]
-    steam = (q["Q1"] + q["Q3"] + q["Q5"] + q["Q10"] + q["Q12"]) / prod
-    assert steam == pytest.approx(0.895, abs=5e-3)             # process.yaml, README.md
+    steam = (q["Q1"] + q["Q17"] + q["Q3"] + q["Q5"] + q["Q10"] + q["Q12"]) / prod
+    assert steam == pytest.approx(1.003, abs=5e-3)             # process.yaml, README.md
     power = (q["P1"] + q["P2"] + q["P3"]) / prod
     assert power == pytest.approx(0.0029, abs=2e-4)
-    cooling = sum(q[k] for k in ("Q2", "Q4", "Q6", "Q9", "Q11", "Q13", "Q14", "Q15")) / prod
-    assert cooling == pytest.approx(1.186, abs=5e-3)
+    cooling = sum(q[k] for k in ("Q2", "Q18", "Q4", "Q6", "Q9", "Q11",
+                                 "Q13", "Q14", "Q15")) / prod
+    assert cooling == pytest.approx(1.344, abs=5e-3)
 
 
 def test_registry_coverage_benchmarks_and_docs_name_the_entry():

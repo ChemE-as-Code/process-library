@@ -5,7 +5,7 @@ sections:
   - id: CON
     title: Cyclohexanone condensation, water removal and dimer recovery
     blocks: [CON]
-    equipment: [V-101, P-101, E-101, R-101, V-102, C-201, P-102, C-202]
+    equipment: [V-101, P-101, E-101, R-101, E-102, V-102, C-201, P-102, C-202]
     cases: [design]
     modes: [normal]
   - id: DHY
@@ -38,18 +38,23 @@ acid catalyst, take the water of reaction out of the system and return the uncon
 to the residue header (S12) and the dimer to the dehydrogenation section (S11) out.
 
 **Normal operation.** Fresh feed joins the recycle in the feed drum, is pumped and preheated with
-HP steam to the reaction temperature, and passes over the catalyst. The condensation is mildly
-exothermic and its heat all but covers the vaporisation of the water of reaction, which leaves the
-reactor with a little cyclohexanone and is decanted; the aqueous phase goes to treatment. The
-organic phase is distilled under vacuum: C-201 returns the unconverted cyclohexanone to the feed
-drum and C-202 takes the dimer overhead, leaving the condensation heavies for the residue header.
+HP steam to the reaction temperature, and passes over the catalyst. The reactor liquid boils at its
+temperature and pressure: the water of reaction leaves it as vapour with cyclohexanone over a short
+rectifying section on the pot, which costs more HP steam than the mildly exothermic condensation
+gives back, so the reactor is a net heat consumer. E-102 condenses that vapour with cooling water
+and V-102 decants it; the aqueous phase goes to treatment and the organic phase joins the reactor's
+liquid draw ahead of the columns. The dry product is distilled under vacuum: C-201 returns the
+unconverted cyclohexanone to the feed drum and C-202 takes the dimer overhead, leaving the
+condensation heavies for the residue header.
 
 **Assumptions and open points.** Conversion and selectivity are conversion specifications from one
 patent, not a kinetic model; the catalyst, its volume, life and regeneration are not chosen. The
 by-product of the condensation is a single lumped C18H26O heavy whose properties are all estimated,
-so C-202's bottoms temperature and duty are the least certain figures in the section. A real unit
-takes the water out continuously by reactive distillation or an overhead decanter with cyclohexanone
-reflux; that detail is not modelled (D-004, D-005, open items in DESIGN.md).
+so C-202's bottoms temperature and duty are the least certain figures in the section. The
+dehydration take-off is not sized: how much cyclohexanone leaves with the water is an ASSUMED
+vapour composition, taken from a Raoult flash of the effluent at the reactor's conditions, and the
+take-off's 67 kW of steam and E-102's 99 kW of cooling move with it (D-004, D-005, open items O-1,
+O-9 in DESIGN.md).
 
 ## DHY Dimer vaporisation, dehydrogenation, fired heater and the gas loop
 

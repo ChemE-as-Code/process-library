@@ -14,8 +14,8 @@ A continuous 5 kt/a plant for 2-phenylphenol (ortho-phenylphenol) from cyclohexa
 ChemE-as-Code/process-library#1502). Two reactions make the product:
 
 - **condensation**, 2 C6H10O -> C12H18O + H2O, mildly exothermic (-9.1 kJ/mol), liquid-phase over
-  a solid acid catalyst at 453 K and 250 kPa(a), with the water of reaction boiled off and
-  decanted and the unconverted ketone recycled;
+  a solid acid catalyst at 453 K and 250 kPa(a), with the water of reaction carried out of the
+  boiling reactor by cyclohexanone vapour, condensed, decanted and the ketone recycled;
 - **dehydrogenation**, C12H18O -> C12H10O + 4 H2, strongly endothermic (+236.5 kJ/mol), in the
   vapour phase over a supported platinum catalyst at 633 K and 140 kPa(a) in the radiant tubes of
   a fired heater, with recycle hydrogen as carrier gas.
@@ -37,9 +37,10 @@ Headline numbers and their caveats:
   dehydrogenation by-products (8.11 %) and the product left in the crystalliser's mother liquor.
 - **0.0288 kg of net hydrogen per kg of product** exported, against the stoichiometric 0.0474
   kg/kg released: the rest fires the heater's burners, so the plant imports no fuel.
-- Per kg of product: 0.895 kWh HP steam (4000 kPa(a)), 1.186 kWh to cooling water, 0.0029 kWh
+- Per kg of product: 1.003 kWh HP steam (4000 kPa(a)), 1.344 kWh to cooling water, 0.0029 kWh
   electricity, 0.228 kg of residue to off-site incineration and 0.141 kg of reaction water to
-  treatment.
+  treatment. Raising the dehydration vapour takes 67 kW of that steam and condensing it 99 kW of
+  the cooling water, and both move with the ASSUMED take-off vapour (D-004, open item O-9).
 - Mass, carbon, hydrogen and oxygen each close to better than 0.001 % on the design case.
 - The two reactor duties are core's conversion-step duties from formation enthalpies; everything
   else comes from `scripts/balance.py`, which also gives each vacuum column a Fenske minimum-stage
