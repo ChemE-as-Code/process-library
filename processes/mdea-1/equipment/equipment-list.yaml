@@ -1,0 +1,23 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps.
+# Design pressures and temperatures, sizes and materials are not set (basic engineering); no
+# copper alloys in methylamine service. All values ASSUMED unless a source is named (DESIGN.md).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - {id: v_101, TagName: V-101, type: Vessel, EquipmentDescription: "Amine feed drum: fresh and recycled methylamine, recycled MMEA", note: "About 400 kPa(a), under nitrogen (D-009)."}
+  - {id: p_101, TagName: P-101, type: Pump, EquipmentDescription: "Amine feed pump, 400 to 1213 kPa(a)", note: "P1, efficiency 0.60 ASSUMED (D-007)."}
+  - {id: p_102, TagName: P-102, type: Pump, EquipmentDescription: "Ethylene oxide feed pump, 400 to 1213 kPa(a)", note: "Seal-less type to be considered; backflow protection on the discharge (D-009). In P2."}
+  - {id: r_101, TagName: R-101, type: Vessel, EquipmentDescription: "Stirred ethoxylation reactor, 358 K, 1013 kPa(a), 0.588 m3 of liquid with its loop", note: "Volume from RU 2 380 354 C1, Example 8 (D-004); uncertain, L-4. Design pressure or relief for the cooling-failure case (D-009)."}
+  - {id: p_103, TagName: P-103, type: Pump, EquipmentDescription: "Reactor cooling-loop pump", note: "Loop cooled by 10 K, 250 kPa, ASSUMED; in P2 (D-007)."}
+  - {id: e_101, TagName: E-101, type: HeatExchanger, EquipmentDescription: "Reactor loop cooler", note: "Q1, cooling water (D-005)."}
+  - {id: v_102, TagName: V-102, type: Vessel, EquipmentDescription: "Desorber: the rest of the ethylene oxide reacts, methylamine boils off, 413 K, 1013 kPa(a)", note: "Steps R102 and D102 (D-005). RU 2 380 354 C1 gives it the reactor's volume."}
+  - {id: e_102, TagName: E-102, type: HeatExchanger, EquipmentDescription: "Desorber heater", note: "Q2, MP steam (D-007)."}
+  - {id: e_103, TagName: E-103, type: HeatExchanger, EquipmentDescription: "Methylamine condenser", note: "Q3, cooling water (D-007)."}
+  - {id: v_103, TagName: V-103, type: Vessel, EquipmentDescription: "Methylamine condensate drum with inerts vent", note: "Vent 0.1 % ASSUMED, to the acid scrubber (D-005)."}
+  - {id: c_101, TagName: C-101, type: Column, EquipmentDescription: "Methylamine column, 400/410 kPa(a), 302/491 K", note: "Reflux ratio 0.7, about 8 theoretical stages by shortcut (scripts/check_columns.py), 15 in US 8 674 140 B2; HP steam (Q4), chilled water (Q5) (D-006)."}
+  - {id: c_102, TagName: C-102, type: Column, EquipmentDescription: "MMEA column, 5.3/7.5 kPa(a), 359/436 K", note: "Reflux ratio 0.5, at least 8 theoretical stages by shortcut; MP steam (Q6), cooling water (Q7) (D-006)."}
+  - {id: c_103, TagName: C-103, type: Column, EquipmentDescription: "MDEA column, 4/5 kPa(a), 420/462 K", note: "Reflux ratio 0.5, at least 5 theoretical stages by shortcut; HP steam (Q8), cooling water (Q9) (D-006)."}
+  - {id: k_101, TagName: K-101, type: Pump, EquipmentDescription: "Vacuum system of C-102 and C-103, liquid ring pumps", note: "12 kW ASSUMED; MMEA as ring liquid possible (RU 1 783 771 C) (D-006, D-007)."}
+  - {id: e_104, TagName: E-104, type: HeatExchanger, EquipmentDescription: "Product cooler to 313 K", note: "Cooling water, in Q9 (D-007)."}
