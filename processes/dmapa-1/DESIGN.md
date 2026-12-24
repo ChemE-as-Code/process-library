@@ -266,9 +266,11 @@ it changed no flowsheet value. It converged; the energy closures are below 0.01 
 | E-102, kW | 168 | 212 | +26 % |
 | C-101 overhead temperature and condenser | 313 K, 23 kW | 263 K, 34 kW | not comparable: DWSIM's total condenser liquefies the DMA |
 
-R-101 and E-102 differ mainly by one cause: Peng-Robinson on Joback's critical constants gives the aminonitrile
+R-101's difference (167 against 212 kW, 45 kW) is unresolved: beyond the 11 kW in the table its cause is not
+established. The flowsheet keeps core's 167 kW (O-8).
+E-102 differs mainly because Peng-Robinson on Joback's critical constants gives the aminonitrile
 a liquid heat capacity about a quarter above the estimate used here (2.05 kJ/kg/K). Neither is a
-measurement. C-101's reboiler has the same bias, partly offset because the total condenser
+measurement. C-101's reboiler has the same bias as E-102, partly offset because the total condenser
 returns a reflux of DMA, which takes less heat than the aminonitrile of the design's partial
 condenser; its steam is uncertain by about 40 kW (0.03 kWh/kg), the bias on the bottoms' heat (O-2).
 Not simulated, and why:
@@ -309,3 +311,8 @@ given. The hydrogen KPI has no open reference.
 - O-6: reactor volumes, R-101's pressure drop and catalyst load; the conversions are not kinetics.
 - O-7: vapour-liquid data of ammonia, dimethylamine and water in DMAPA for the let-down and the vent
   condenser (D-006), and the split between reactor purge and dissolved gas.
+- O-8: UNRESOLVED (#1439): R-101's heat removed is 167 kW in the flowsheet (Q1, D-004) and 212 kW in
+  DWSIM (D-011). 11 kW of the 45 kW is DWSIM's formation enthalpy of AN; the other 34 kW have no
+  established cause. Until it is resolved the 167 kW are not confirmed: with 212 kW the cooling water
+  would rise by about 0.035 kWh/kg. To close: reconcile the two enthalpy balances term by term, or
+  measure the heat of the addition (O-5).

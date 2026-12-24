@@ -34,7 +34,8 @@ and curing agents, after the examples of US 9,079,823 B2:
 patent. The conversions, separator splits, hydrogen excess and reflux ratios are ASSUMED, set so
 that the streams repeat its examples; they are not predictions. Duties outside the reactors come from
 `scripts/balance.py` with estimated heat capacities. DWSIM confirms the addition section's flows but
-gives duties 16 to 27 % higher, and it could not solve the DMAPA column (DESIGN.md D-011).
+gives duties 16 to 27 % higher, and it could not solve the DMAPA column (DESIGN.md D-011). The
+addition reactor's difference (167 against 212 kW) is unresolved (O-8).
 
 **Not covered.** The Raney nickel consumption was not found in an open source and is a gap in the
 inventory. 1,3-Diaminopropane, 3-(diethylamino)propylamine and other analogues are out of scope.
