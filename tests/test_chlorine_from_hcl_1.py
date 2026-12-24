@@ -101,6 +101,13 @@ def test_product_and_vent(states, kmol):
     assert vent["CL2"] * 70.9e6 / dry <= 1.005
 
 
+def test_stripper_bottoms_and_cooler(states):
+    """D-008: S25 at the bubble point of its mixture, below pure chlorine's 328.15 K; S26 colder; Q19 as stated."""
+    assert states["S25"]["temperature"]["value"] == pytest.approx(326.61, abs=0.01)
+    assert states["S26"]["temperature"]["value"] < states["S25"]["temperature"]["value"]
+    assert states["Q19"]["duty"]["value"] == pytest.approx(55.4, abs=0.1)
+
+
 def test_energy(states, chlorine):
     """D-010: 74 kWh/t of shaft power; the reactor's heat goes to the two acid columns."""
     q = {s: v["duty"]["value"] for s, v in states.items() if "duty" in v}

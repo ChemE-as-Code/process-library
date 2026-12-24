@@ -47,5 +47,6 @@ available, so the duties of the acid columns are estimates, and DWSIM was not ru
 - `process/`: design basis, materials, reactions, flowsheet, BFD and PFD.
 - `scripts/balance.py`: the balance of the whole plant (balance-output contract, library ADR 0027).
 - `scripts/check_equilibrium.py`: the conversion against the equilibrium (library ADR 0069).
+- `scripts/check_product_liquid.py`: the liquid chlorine's bubble point and the product cooler's duty.
 - `lca/`: goal and scope, mappings and the outputs of `cheme assess lca --write`.
 - `DESIGN.md`: decisions D-001 to D-014, chlorine safety and materials (D-011), limits, open items.

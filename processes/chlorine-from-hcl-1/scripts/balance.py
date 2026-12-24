@@ -176,8 +176,6 @@ def liquefaction(dry):
             s = (lo + hi) / 2
             left = (s - 1) / (s ** (N_TH + 1) - 1)
             lo, hi = (s, hi) if left > target else (lo, s)
-        bub = flash({k: (1.0 if k == "CL2" else 1e-9) for k in LIQ}, P=p, VF=0.0)[3]
-        t_b = bub.T
         probe = flash({"CL2": 0.99, "O2": 0.01, "AR": 1e-9, "HCL": 1e-9}, P=p, VF=0.0)[3]
         k_o2 = probe.gas.zs[0] / probe.liquids[0].zs[0]
         ks = {c: probe.gas.zs[i] / probe.liquids[0].zs[i] for i, c in enumerate(LIQ)}
@@ -201,7 +199,9 @@ def liquefaction(dry):
     hl1, hg1 = flash(l1, P=p, VF=0.0)[2], flash(g1, T=T_CHW, P=p)[2]
     q_chw = h_feed + h_strip - hl1 - hg1
     q_brine = hg1 - flash(g2, T=T_BRINE, P=p)[2] - flash(l2, P=p, VF=0.0)[2]
-    h_prod = flash(prod, P=p, VF=0.0)[2]
+    # the stripper bottoms leave at their own bubble point: one flash gives S25's temperature and enthalpy
+    _g, _l, h_prod, bubble = flash(prod, P=p, VF=0.0)
+    t_b = bubble.T
     q_reb = h_strip + h_prod - hl1 - flash(l2, P=p, VF=0.0)[2]
     q_prod = h_prod - flash(prod, T=T_CW, P=p)[2]
     return dict(gas=g2, prod=prod, t_b=t_b, k_o2=k_o2, s=s, boil=boil, q_chw=q_chw, q_brine=q_brine, q_reb=q_reb, q_prod=q_prod, x1=l1)

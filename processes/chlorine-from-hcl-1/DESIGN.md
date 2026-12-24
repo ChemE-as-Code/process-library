@@ -139,6 +139,10 @@ outlet is above 363 K, below the 393 K limit for dry chlorine on carbon steel (S
 Result: 536 kW to chilled water, 346 kW to brine, 175 kW of steam to the stripper. The
 uncondensed gas still holds 11.5 mol% Cl2, which circulates through the reactor and lowers the
 equilibrium conversion slightly (D-004 counts it).
+The liquid leaves the stripper at the bubble point of its own mixture, 326.6 K at 1600 kPa(a); the
+0.08 % of oxygen puts it 1.5 K below that of pure chlorine. `scripts/check_product_liquid.py`
+confirms from the flowsheet that S25 is saturated liquid, S26 subcooled liquid and the cooler duty
+Q19 (55.4 kW) the enthalpy difference between them.
 Assumptions: Peng-Robinson with all interaction parameters zero (ASSUMED; no benchmarked
 parameters for chlorine with oxygen or HCl were read); efficiency 0.75 ASSUMED.
 
