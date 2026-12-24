@@ -7,7 +7,8 @@
 # library has a producer or a shared entry (lca/mappings.yaml): the sulfuric acid, the ammonia,
 # the glucose syrup of the enzyme area and the heat the cooling water removes. The corn stover
 # stays a gap - no library process or shared entry delivers baled stover - and so does the
-# wastewater brine, for which the source itself names no route. A gap, never zero, and no values
+# wastewater brine, for which the source itself names no route, and the fermentation nutrients the
+# flowsheet omits (corn steep liquor, diammonium phosphate: consumables below). A gap, never zero, and no values
 # from licensed databases.
 #
 # The plant burns no fossil fuel, so ALL its carbon dioxide is biogenic: CO2B is the only CO2
@@ -153,6 +154,29 @@ flows:
   - {key: emission:ACET, free: true, source: "a component of the vents' template, zero in them"}
   - {key: emission:ASH, free: true, source: "ash of the flue gas: the baghouse catches all of it in this model (S53), so the stack carries none (D-012, L-5)"}
   - {key: emission:H2SO4, free: true, source: "a component of the templates, zero in every outlet"}
+# Fermentation nutrients the flowsheet omits (L-3), recorded as gaps with the source's amounts,
+# not linked and not cut off (D-015). The ids are deliberately not registry slugs: the Atlas LCI
+# build links a consumable whose id is one, and these are to stay gaps there too.
+consumables:
+  - id: nutrient-csl
+    title: "Corn steep liquor, nutrient of the fermentation and the cellulase production (not in the flowsheet)"
+    unit: kg
+    per_year: 11118020
+    missing: >-
+      omitted from the flowsheet (L-3) and not linked: the model takes the growth nitrogen as
+      extra ammonia (D-005, D-006), so a background beside it would count part of that nitrogen
+      twice. Connect to: corn steep liquor, the concentrated steep water of corn wet milling,
+      per kg, together with a flowsheet that carries it
+    source: "SRC-1 Table 30: 1158 kg/h to the fermentation (Area 300) and 164 kg/h to the cellulase production (Area 400), 1322 kg/h x 8410 h/a"
+  - id: nutrient-dap
+    title: "Diammonium phosphate, nutrient of the fermentation (not in the flowsheet)"
+    unit: kg
+    per_year: 1194220
+    missing: >-
+      omitted from the flowsheet (L-3) and not linked: the model takes the growth nitrogen as
+      extra ammonia (D-005, D-006), so a background beside it would count part of that nitrogen
+      twice. Connect to: diammonium phosphate, per kg, together with a flowsheet that carries it
+    source: "SRC-1 Table 30: 142 kg/h to the fermentation (Area 300) x 8410 h/a"
 # Emissions not estimated at this stage: declared, never silently 0 (D-012, L-5).
 emission_exclusions:
   - {id: combustor-so2-nox-co, method: combustion, equipment: [F-801, B-803], exchange: product:STACK, reason: "SO2, NOx, CO and particulates of the grate combustor are not estimated, and neither is the flue-gas desulfurisation SRC-1 needs because its ammonia conditioning leaves the fuel sulfur-rich (more than 1800 ppmw SO2 in its flue gas), with its lime and its gypsum. This is the largest declared hole in the entry's air emissions (L-5, I-2)", source: "DESIGN.md L-5"}

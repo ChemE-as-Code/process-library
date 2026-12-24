@@ -10,7 +10,7 @@ capacity:
   stover_dry_short_tons_per_day: 2205       # SRC-1 Section 3.1.2 and Table 30 (D-002)
   ethanol: {value: 185000, unit: t/a}       # the flowsheet's S28, 21 999 kg/h at 99.52 wt%, over 8410 h (184 kt/a of pure ethanol)
   operating_time: {value: 8410, unit: h/a}  # SRC-1 Table 34: 96 % on-stream time
-  yield_gal_per_dry_short_ton: 79.8         # calculated from the flowsheet (21 893 kg/h of pure ethanol at 0.78924 kg/L, 68 F); SRC-1 Table 34 states 79.0, so the model is 1.0 % above it (D-005)
+  yield_gal_per_dry_short_ton: 79.8         # calculated from the flowsheet (21 893 kg/h of pure ethanol at 0.78924 kg/L, 68 F: OIML R 22, DESIGN.md SRC-6); SRC-1 Table 34 states 79.0, so the model is 1.0 % above it (D-005)
 feeds:
   - name: Corn stover as received, 20 wt% moisture
     source_of_values: "SRC-1 Section 3.1.2 and Table 30: 104 167 kg/h (2205 dry US ton/day); composition SRC-1 Table 4, lumped as process/materials.yaml says (D-002, D-004)"
@@ -25,9 +25,9 @@ feeds:
   - name: Air
     source_of_values: "cellulase bioreactors 32 583 kg/h and aerobic lagoons 223 602 kg/h (SRC-1 Appendix E streams 450 and 630); combustion air 300 000 kg/h ASSUMED for about 20 % excess oxygen (D-009, D-010, D-012)"
   - name: Process water
-    source_of_values: "357 439 kg/h, the sum of the users SRC-1 states (D-014). In this model the wastewater plant returns more water than that, so no fresh water enters the battery limit and the surplus (997 kg/h) goes to the cooling tower; the cooling tower itself, and the make-up its evaporation needs, are outside the balance (L-6)"
+    source_of_values: "357 439 kg/h, the sum of the users SRC-1 states (D-014). In this model the wastewater plant returns more water than that, so no fresh water enters the battery limit and the surplus (1294 kg/h) goes to the cooling tower; the cooling tower itself, and the make-up its evaporation needs, are outside the balance (L-6)"
   - name: Corn steep liquor, diammonium phosphate, caustic, lime, boiler and cooling-water chemicals
-    source_of_values: "SRC-1 Table 30 and Section 3.6.2 and 3.8.2; not represented in this model (L-3, L-4, L-5), and recorded as gaps in the LCI"
+    source_of_values: "SRC-1 Table 30 and Section 3.6.2 and 3.8.2; not represented in this model (L-3, L-4, L-5). In the LCI the corn steep liquor (1322 kg/h) and the diammonium phosphate (142 kg/h) are recorded gaps with SRC-1's amounts, and the lime is a declared exclusion; the caustic and the boiler and cooling-water chemicals are not inventoried"
 products:
   - name: Anhydrous ethanol
     purity: "at least 99.5 wt% (SRC-1 Section 3.5.2); modelled 99.52 wt%, the rest water, undenatured. NOT CHECKED by a rigorous separation: the columns and the molecular sieve are component separators with ASSUMED recoveries, not VLE calculations (D-007, L-1)"

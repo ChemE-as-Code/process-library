@@ -46,6 +46,9 @@ UNNAMED_REGISTRY_FLOWS = {
     "ethanol-1/consumable:caustic-soda": "sodium-hydroxide",
     "ethanol-1/consumable:phosphoric-acid": "phosphoric-acid",
     "glycerol-1/feed:ACF": "activated-carbon",  # its water note still says "no registry entry yet"
+    # left unnamed on purpose: nutrients the flowsheet omits, kept as LCA gaps and not linked (its DESIGN.md D-015)
+    "cellulosic-ethanol-1/consumable:nutrient-csl": "corn-steep-liquor",
+    "cellulosic-ethanol-1/consumable:nutrient-dap": "diammonium-hydrogen-phosphate",
     "hydrogen-peroxide-1/consumable:activated-carbon": "activated-carbon",
     "hydrogen-peroxide-1/consumable:nitric-acid": "nitric-acid",
     "hydrogen-peroxide-1/consumable:sodium-hydroxide": "sodium-hydroxide",

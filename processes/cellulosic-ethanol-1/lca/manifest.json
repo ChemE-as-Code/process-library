@@ -5,14 +5,14 @@
   "boundary": "cradle-to-gate",
   "allocation": "energy",
   "inputs": {
-    "process.yaml": "sha256:c81d550d040b8b53eab8bd3f765abbf1038849bbe3db0612342970637fa86d85",
+    "process.yaml": "sha256:80ff26a5d955f60064aed14e13e3d244f6dc8dfb57588e14208fe5cb11332d66",
     "process/materials.yaml": "sha256:a2ac7769e5f9925d63a55aee9723d45209bcd88eba08f2c1733b03b922ee0e14",
     "process/flowsheet.yaml": "sha256:000092c601e007fd10ce0ee61d0dc447516ba927ecaebfbf755e157b090d33a8",
-    "lca/lca.yaml": "sha256:f43c3e84d427adc122a4ca71692bbdbd4bbe87a118f4e8334de7c6c90b4b03cd",
+    "lca/lca.yaml": "sha256:07942f2e44dc41ae471b2c8f2779c850778dad5e241030b461f9199d795a9490",
     "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847"
   },
   "results": "sha256:237ad360e63c1de24def268f83c539c1b93f25d6d09be7f2c2d3a2657fd946b8",
-  "mapping": "sha256:f30cd5ffb6d0abc27a6ad17aaa9e0596f1aa197d40d83919c844684962abd081",
+  "mapping": "sha256:3aafa1a5ddf4675c8401026177c613b5c72166b886dd7cef7e09cdefdf3cba73",
   "background": {
     "backend": "factors",
     "profiles": [
@@ -42,7 +42,7 @@
   "result": {
     "classification": "partial",
     "label": "partial screening carbon footprint",
-    "gaps": 8,
+    "gaps": 10,
     "publication": "public",
     "publishable": true,
     "factors_published": false,
@@ -88,7 +88,9 @@
       "emission:PROT": "none",
       "emission:XYL": "none",
       "emission:XYLN": "none",
-      "emission:ZYMO": "none"
+      "emission:ZYMO": "none",
+      "consumable:nutrient-csl": "gap",
+      "consumable:nutrient-dap": "gap"
     }
   },
   "data_quality": {
@@ -96,14 +98,14 @@
     "GeR": 3.0,
     "TiR": 1.0,
     "dqr": 2.3333,
-    "P": 3.2143,
+    "P": 3.3125,
     "C": 4.0,
-    "dqr_pef": 2.5536,
+    "dqr_pef": 2.5781,
     "primary_share": 0.0,
     "weighted": false,
     "basis": "unit process (unweighted)",
     "weakest": "TeR",
-    "exchanges": 14
+    "exchanges": 16
   },
   "pcf": {
     "category": "climate-change",
@@ -140,16 +142,19 @@
     "tolerance_basis": "design maturity concept (sourced screening)",
     "status": {
       "lci-mass-balance": "closed",
-      "lci-element-balance": "closed",
-      "lci-carbon-origin": "closed"
+      "lci-element-balance": "not-assessable",
+      "lci-carbon-origin": "not-assessable"
     },
-    "problems": [],
+    "problems": [
+      "element balance not assessable: no composition for consumable:nutrient-csl (no composition), consumable:nutrient-dap (no composition)",
+      "carbon balance not assessable: no composition for consumable:nutrient-csl (no composition), consumable:nutrient-dap (no composition)"
+    ],
     "mass": {
       "unit": "kg",
-      "in": 666432.0,
+      "in": 667896.0,
       "out": 666431.61,
-      "residual": 0.39,
-      "relative": 1e-06,
+      "residual": 1464.39,
+      "relative": 0.002193,
       "closed": true
     },
     "mass_unassessable": null,
@@ -197,7 +202,10 @@
         "closed": true
       }
     },
-    "no_composition": {},
+    "no_composition": {
+      "consumable:nutrient-csl": "no composition",
+      "consumable:nutrient-dap": "no composition"
+    },
     "carbon": {
       "unit": "kg C",
       "inputs": {

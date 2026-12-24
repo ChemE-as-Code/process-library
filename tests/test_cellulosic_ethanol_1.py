@@ -62,7 +62,7 @@ def _cycle() -> dict:
 
 GAL_L = 3.785411784  # US gallon in litres (definition)
 SHORT_TON_KG = 907.18474  # short ton in kg (definition)
-RHO_ETOH_68F = 0.78924  # kg/L at 68 F
+RHO_ETOH_68F = 0.78924  # kg/L at 20 C (68 F): OIML R 22 (1973), p. 5 (DESIGN.md SRC-6)
 HOURS = 8410  # SRC-1 Table 34
 ATOMIC = {"C": 12.011, "H": 1.008, "O": 15.999, "N": 14.007, "S": 32.06, "Ca": 40.078}
 
@@ -320,6 +320,33 @@ def test_the_lca_allocates_by_energy_and_declares_no_fossil_carbon():
     # and it is allocated on the surplus the entry's own steam cycle leaves, not on the source's
     deviation = " ".join(lca["allocation"]["deviation"].split())
     assert "boiler_balance" in deviation and str(round(_cycle()["net_kW"])) in deviation
+
+
+def test_the_water_balance_in_the_design_is_the_flowsheets(streams):
+    returned, surplus, used = (_flow(streams, s) for s in ("S45", "S46", "S47"))
+    assert returned - surplus == pytest.approx(used, abs=1)
+    design = _text("DESIGN.md")
+    for sid, value in (("S45", returned), ("S47", used)):
+        assert f"{sid}, {value:,.0f}".replace(",", " ").replace("  ", ", ") in design, sid
+    assert f"surplus of {surplus:.0f} kg/h (S46)" in design
+    assert f"surplus ({surplus:.0f} kg/h)" in _text("process/design-basis.yaml")
+    rows = {r["key"]: r for r in csv.DictReader((PROCESS / "lca" / "inventory.csv").open())}
+    assert float(rows["product:CTMU"]["plant"]) == pytest.approx(surplus, rel=1e-5)
+
+
+def test_the_omitted_nutrients_are_lca_gaps_with_the_sources_amounts():
+    gaps = {row["key"]: row for row in csv.DictReader((PROCESS / "lca" / "gaps.csv").open())}
+    supplies = {c["id"]: c for c in _load("lca/lca.yaml")["consumables"]}
+    # an id that is a registry slug, or a chemistry entry, would link them in the Atlas LCI build
+    chemicals = yaml.safe_load((KIT / "chemicals" / "chemicals.yaml").read_text(encoding="utf-8"))
+    assert not set(supplies) & {c["slug"] for c in chemicals["chemicals"]}
+    assert "consumable:nutrient" not in _text("process.yaml")
+    # SRC-1 Table 30, kg/h
+    for name, rate in (("nutrient-csl", 1158 + 164), ("nutrient-dap", 142)):
+        assert supplies[name]["per_year"] == rate * HOURS
+        assert supplies[name]["missing"]
+        gap = gaps[f"consumable:{name}"]
+        assert gap["reason"] == "missing" and float(gap["quantity"]) > 0
 
 
 def test_the_entry_is_registered_and_honest():

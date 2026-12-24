@@ -126,7 +126,9 @@ or the plant's own power, so this share cannot silently become unsupported again
 What the result is **not**: a cradle-to-gate footprint of cellulosic ethanol. The corn stover
 is an open gap (no library process delivers baled residue), and the burdens that decide whether
 this fuel is low-carbon - the field operations, the nutrients the residue removal replaces and
-the soil carbon it forgoes - all sit in that gap. The combustor's SO2, NOx and particulates and
+the soil carbon it forgoes - all sit in that gap. The corn steep liquor and the diammonium
+phosphate that feed the fermentation are not in the flowsheet; they are recorded as gaps with the
+source's amounts (`consumables:` in `lca.yaml`, L-3). The combustor's SO2, NOx and particulates and
 the flue-gas desulfurisation the source needs are declared exclusions (L-5), and the cooling
 tower's make-up water is outside the material balance (L-6). `gaps.csv` lists every one.
 

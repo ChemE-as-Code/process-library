@@ -27,6 +27,8 @@ in this work.
 | SRC-4 | IUPAC 2021 abridged standard atomic weights, as the library's chemicals/chemicals.yaml applies them | molar masses of the lumped formulas | public standard, facts only | materials |
 | SRC-5 | Channiwala, S. A.; Parikh, P. P. (2002) A unified correlation for estimating HHV of solid, liquid and gaseous fuels. Fuel 81(8):1051-1063, doi:10.1016/S0016-2361(01)00131-4 | the correlation HHV/(MJ/kg) = 0.3491 C + 1.1783 H + 0.1005 S - 0.1034 O - 0.0151 N - 0.0211 A with the elements in mass % of the dry fuel, and its stated average absolute error of 1.45 % over 225 fuels | the equation and its error only, from the paper's abstract and its widely republished form; restated, not copied; the full text was not read in this work, so the use is ASSUMED to be within its stated range | D-012, scripts/boiler_balance.py |
 
+| SRC-6 | OIML (1973) International Recommendation R 22, Alcoholometry, with the International Alcoholometric Tables (English translation, 1975), International Organisation of Legal Metrology, https://www.oiml.org/en/files/pdf_r/r022-e75.pdf | p. 5, last line, with the erratum on p. 1: density of pure ethanol at 20 C (68 F) 789.24 kg/m3. SRC-1 Section 2.3.3 uses the same property rounded, 0.789 kg/L | free download, read; one value, a fact restated, no table copied | D-016, process/design-basis.yaml, benchmarks/bioethanol.yaml |
+
 Searched and not read in this work: the 2002 NREL design (NREL/TP-510-32438) that SRC-1
 supersedes; Davis et al. (2013) NREL/TP-5100-60223 (the later dilute-acid design); any licensed
 process database. No value of this entry comes from a source not in the register.
@@ -299,8 +301,8 @@ water that leaves to the cooling tower so that the users get exactly that flow, 
 recycles (rectifier bottoms, sieve regenerate, treated water) are converged at tears.
 
 Consequence worth stating plainly: **in this model the wastewater plant returns more water than
-the process needs** (358 436 kg/h against 357 439), so no fresh water enters the battery limit
-and 997 kg/h leaves to the cooling tower. That is not a claim that the plant consumes no water:
+the process needs** (stream S45, 358 733 kg/h, against S47, 357 439), so no fresh water enters
+the battery limit and the surplus of 1294 kg/h (S46) leaves to the cooling tower. That is not a claim that the plant consumes no water:
 the cooling tower is a utility outside the material balance (D-015), and SRC-1's consumptive
 water, 5.4 gal per gal of ethanol with about 90 % of it cooling-tower evaporation, is **not**
 reproduced here (L-6). The water inventory of the LCA is a gap, and says so.
@@ -317,13 +319,20 @@ unless the price ratio forces otherwise, and an avoided-burden credit only in th
 variant. The stover has no sound background in the registry, so it stays a recorded gap rather
 than a doubtful link (ADR 0026).
 
+The fermentation nutrients the flowsheet omits, corn steep liquor and diammonium phosphate, are
+recorded as gaps too, as consumables with SRC-1's amounts (L-3), so the inventory shows them
+instead of leaving them out silently. They stay unlinked although the library has shared
+background entries for both: the model already takes the growth nitrogen as extra ammonia
+(D-005, D-006), and a link beside it would count part of that nitrogen twice. The plant is
+SRC-1's at 1:1 scale (D-002), so its hourly rates apply unchanged.
+
 ## D-016 Ethanol yield against the source (2026-12-24)
 
 Decision: the entry's yield is **calculated from the flowsheet**, not taken from SRC-1, and
 compared with it.
 
 The model makes 21 893 kg/h of pure ethanol from 83 333 kg/h of dry stover: **262.7 kg per dry
-tonne**, or **79.8 gal per dry US ton** at 68 F (ethanol 0.78924 kg/L), 61.6 million gal/a over
+tonne**, or **79.8 gal per dry US ton** at 68 F (pure ethanol 0.78924 kg/L at 20 C, SRC-6), 61.6 million gal/a over
 8410 h. SRC-1 Table 34 states **79.0 gal per dry US ton** and 61.0 million gal/a. The model is
 **1.0 % above the source**, far inside the 10 % the issue allows without explanation, and the
 difference is accounted for: the cell-mass reactions of D-005 must co-produce ethanol to balance
@@ -340,8 +349,12 @@ carry would have taken a little away.
   here the unconverted glucan and xylan stay solid and are burnt), no HMF from glucan, no sucrose
   reaction, and galactan, mannan and sucrose lumped with the extractives (D-004).
 - **L-3 Nutrients and formulation.** Corn steep liquor, diammonium phosphate and the enzyme
-  formulation are not represented; the nitrogen the organisms take comes from the conditioning
-  ammonia (D-005, D-008).
+  formulation are not in the flowsheet; the nitrogen the organisms take comes from the
+  conditioning ammonia (D-005, D-008). The LCI records the two nutrients as **gaps with the
+  amounts SRC-1 Table 30 states** (`consumables:` in lca/lca.yaml, D-015): 1322 kg/h of corn steep
+  liquor (1158 to the fermentation, 164 to the cellulase production) and 142 kg/h of diammonium
+  phosphate. SRC-1's sorbitol (44 kg/h), host nutrients (67 kg/h) and sulfur dioxide (16 kg/h) are
+  in neither the flowsheet nor the inventory.
 - **L-4 Wastewater.** No digester cell mass or sludge, no nitrification and no caustic, no
   lagoon evaporation, no hydrogen sulfide in the biogas (D-010).
 - **L-5 Flue gas.** No flue-gas desulfurisation, no lime, no gypsum, and no SO2, NOx, CO or

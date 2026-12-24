@@ -1334,6 +1334,39 @@ exchanges:
     formulas:
       ZYMO: C10H18O5N2
     source: stream table (S19, S35, S42, S52, S46)
+- key: consumable:nutrient-csl
+  title: Corn steep liquor, nutrient of the fermentation and the cellulase production (not in the flowsheet)
+  type: input
+  amount: 1322.0
+  unit: kg
+  link:
+    source: 'SRC-1 Table 30: 1158 kg/h to the fermentation (Area 300) and 164 kg/h to the cellulase production
+      (Area 400), 1322 kg/h x 8410 h/a'
+    missing: 'omitted from the flowsheet (L-3) and not linked: the model takes the growth nitrogen as
+      extra ammonia (D-005, D-006), so a background beside it would count part of that nitrogen twice.
+      Connect to: corn steep liquor, the concentrated steep water of corn wet milling, per kg, together
+      with a flowsheet that carries it'
+  source: 'SRC-1 Table 30: 1158 kg/h to the fermentation (Area 300) and 164 kg/h to the cellulase production
+    (Area 400), 1322 kg/h x 8410 h/a'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+- key: consumable:nutrient-dap
+  title: Diammonium phosphate, nutrient of the fermentation (not in the flowsheet)
+  type: input
+  amount: 142.0
+  unit: kg
+  link:
+    source: 'SRC-1 Table 30: 142 kg/h to the fermentation (Area 300) x 8410 h/a'
+    missing: 'omitted from the flowsheet (L-3) and not linked: the model takes the growth nitrogen as
+      extra ammonia (D-005, D-006), so a background beside it would count part of that nitrogen twice.
+      Connect to: diammonium phosphate, per kg, together with a flowsheet that carries it'
+  source: 'SRC-1 Table 30: 142 kg/h to the fermentation (Area 300) x 8410 h/a'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
 allocation:
   method: energy
   coproducts:
@@ -1369,7 +1402,7 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:f56b6247b39e59b14d9129fe609232b460ac57d4d8866973ecaa6752aaccb8a9
-    lca/lca.yaml: sha256:f43c3e84d427adc122a4ca71692bbdbd4bbe87a118f4e8334de7c6c90b4b03cd
-    process.yaml: sha256:c81d550d040b8b53eab8bd3f765abbf1038849bbe3db0612342970637fa86d85
+    lca/lca.yaml: sha256:07942f2e44dc41ae471b2c8f2779c850778dad5e241030b461f9199d795a9490
+    process.yaml: sha256:80ff26a5d955f60064aed14e13e3d244f6dc8dfb57588e14208fe5cb11332d66
     process/flowsheet.yaml: sha256:000092c601e007fd10ce0ee61d0dc447516ba927ecaebfbf755e157b090d33a8
     process/materials.yaml: sha256:a2ac7769e5f9925d63a55aee9723d45209bcd88eba08f2c1733b03b922ee0e14

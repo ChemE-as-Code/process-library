@@ -61,16 +61,17 @@ Headline numbers and their caveats:
   side draw, 92.5 wt% rectifier overhead, 35 wt% cake moisture, 50 wt% brine), not rigorous
   VLE or adsorption: core has no property package for a biomass slurry or for ethanol-water
   (D-007, D-013, L-1).
-- The water loop closes on itself: the wastewater plant returns 358 t/h of treated water, the
-  process needs 357 t/h, and the surplus goes to the cooling tower. That is **not** a claim of
+- The water loop closes on itself: the wastewater plant returns 359 t/h of treated water, the
+  process needs 357 t/h, and the surplus of 1.3 t/h goes to the cooling tower. That is **not** a claim of
   zero water consumption - the cooling tower and its evaporation are outside the balance, so the
   source's 5.4 gal of water per gal of ethanol is not reproduced (D-014, L-6).
 - Not modelled, and declared: flue-gas desulfurisation with its lime and gypsum and all SO2,
   NOx and CO (L-5, I-2); the corn steep liquor and diammonium phosphate of the fermentation
-  (L-3); the sludge the source's digesters make and burn (L-4).
+  (L-3, recorded as LCA gaps with the
+  source's amounts); the sludge the source's digesters make and burn (L-4).
 - The preliminary LCI allocates by energy between the ethanol (97 %) and the exported
-  electricity (3 %); all the CO2 is biogenic; the stover, the brine and the cooling-water heat
-  are recorded gaps (D-015, `lca/README.md`).
+  electricity (3 %); all the CO2 is biogenic; the stover, the fermentation
+  nutrients, the brine and the cooling-water heat are recorded gaps (D-015, `lca/README.md`).
 
 New to ChemE-as-Code? [cheme-as-code.org](https://cheme-as-code.org) explains the idea in plain
 language, the [documentation](https://docs.cheme-as-code.org) describes the commands and files,
