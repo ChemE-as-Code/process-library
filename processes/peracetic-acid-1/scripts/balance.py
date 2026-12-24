@@ -47,6 +47,9 @@ MW = {c: sum(A[e] * n for e, n in f.items()) for c, f in ATOMS.items()}
 # ---- design basis (DESIGN.md D-002) ------------------------------------------------------------
 PRODUCT = 625.0  # kg/h of solution: 5 kt/a in 8000 h (ASSUMED)
 W_PAA_EQ = 0.145  # mass fraction of peracetic acid at equilibrium (US 9,573,893 B2 Example 8: 14.5 wt% analysed)
+# Acceptance limits, a design target (ASSUMED, D-002): the standard certified limits of 40 CFR
+# 158.350(b)(2) for the nominal contents: 5 % of the nominal at 1 to 20 wt%, 3 % above 20 wt%.
+LIMITS = {"PAA": (0.15 * 0.95, 0.15 * 1.05), "H2O2": (0.22 * 0.97, 0.22 * 1.03)}
 W_H2O2_ANALYSED = 0.214  # the same example's hydrogen peroxide, for the comparison only
 
 # ---- recipe, g (US 9,573,893 B2 Example 8, the sulfuric acid comparative example) ----------------
@@ -229,6 +232,13 @@ def main() -> None:
           f"{N_TANKS} tanks in series {tau:.1f} h; liquid {volume:.1f} m3, {volume / N_TANKS / FILL:.1f} m3 per tank")
     print(f"  product tank, stirred, {T_STORE:.0f} h: {approach_store:.4%} of equilibrium; {volume_store:.1f} m3 of liquid, {volume_store / FILL:.1f} m3; "
           f"plug flow would give {1 - (1 - APPROACH) * math.exp(-k_obs * T_STORE):.4%}")
+    for name, s in (("after ageing", aged), ("product", prod)):
+        w = fractions(s)
+        print(f"  {name} against the design target: " + ", ".join(
+            f"{c} {100 * w[c]:.2f} in {100 * lo:.2f} to {100 * hi:.2f} wt%: {'yes' if lo <= w[c] <= hi else 'NO'}" for c, (lo, hi) in LIMITS.items()))
+    need = LIMITS["PAA"][0] / W_PAA_EQ  # approach at the lower limit
+    hold = ((1 - APPROACH) / (1 - need) - 1) / k_obs
+    print(f"  the lower limit needs {need:.2%} of equilibrium: {hold:.1f} h in the product tank, {hold / T_STORE:.0%} of its working volume at the design rate")
     print(f"heat of R-101 to R-104, kW: mixing {q_mix:.3f} ({dh_dil:.1f} kJ/mol H2SO4), reaction {q_rxn:.3f}, decomposition {q_dec:.4f} ({dh_dec:.1f} kJ/mol), "
           f"feeds to {T_AGE} K {q_sens:.3f}, agitators {w_agit:.3f}, dosing pumps {w_dose:.3f}; cooling {q_cool:.3f}")
     print(f"heat of T-201, kW: reaction {q_rxn_store:.4f}, decomposition {q_dec_store:.4f}, transfer pump {w_trans:.3f}, agitator {w_agit_store:.3f}; cooling {q_cool_store:.3f}")

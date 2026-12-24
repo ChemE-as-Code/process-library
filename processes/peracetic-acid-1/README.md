@@ -30,6 +30,11 @@ as type F, UN 3109.
 
 Details, figures and sources: `DESIGN.md` D-009.
 
+**Grade.** 14.36 wt% is dispatched against an ASSUMED design target of 14.25 to 15.75 wt%: the US certified
+limits (40 CFR 158.350) for a declared 15.0 wt%. No supplier's guaranteed limit was found; the ranges they
+publish are typical or unlabelled values. The ageing tanks alone (14.07 wt%) miss the target; the day in
+the product tank brings the solution into it (`DESIGN.md` D-002, D-005).
+
 **Check on the grade.** The equilibrium content, 14.5 wt%, is an analysed value. A published equilibrium constant
 gives 12.8 wt% for the same recipe, 12 % less; the gap is open (`DESIGN.md` D-004).
 

@@ -9,6 +9,8 @@ stoichiometry, the grade (US 9,573,893 B2 Example 8) and the statements of DESIG
 - the streams carry the approach to the equilibrium (14.5 wt%, analysed) of their own point: 97 %
   after the ageing tanks, 99.1 % after the stirred product tank, so 14.36 wt% is dispatched, and
   every place that states the grade or the contained peracetic acid says so;
+- the dispatched product meets the assumed acceptance limits (40 CFR 158.350 on the nominal
+  contents), the ageing tanks alone do not, and suppliers' typical results are not called limits;
 - each vessel's conversions, reaction heat, oxygen and cooling duty belong to that extent, and the
   heat still to be released after dispatch is stated, not booked;
 - the equilibrium of the same charge at the published constant is 12 % below the analysis, the
@@ -109,9 +111,34 @@ def test_dispatched_product_is_the_grade() -> None:
     assert share["PAA"] == pytest.approx(0.1436, abs=5e-5)
     assert share["H2O2"] == pytest.approx(0.2175, abs=5e-5)
     assert share["HAC"] == pytest.approx(0.1704, abs=5e-5)
-    # inside a supplier's 15 % specification (Lab Alley), which the ageing tanks alone miss
-    assert 0.143 <= share["PAA"] <= 0.158 and 0.213 <= share["H2O2"] <= 0.227
-    assert _flows("S11")["PAA"] / sum(_flows("S11").values()) < 0.143
+
+
+def test_product_meets_the_assumed_acceptance_limits_and_the_ageing_tanks_alone_do_not() -> None:
+    """The design target of D-002: 40 CFR 158.350(b)(2) on nominal 15.0 and 22.0 wt%."""
+    paa, peroxide = (0.15 * 0.95, 0.15 * 1.05), (0.22 * 0.97, 0.22 * 1.03)
+    product, aged = (_flows(sid) for sid in ("S14", "S11"))
+    assert paa[0] <= product["PAA"] / sum(product.values()) <= paa[1]
+    assert peroxide[0] <= product["H2O2"] / sum(product.values()) <= peroxide[1]
+    assert aged["PAA"] / sum(aged.values()) < paa[0]
+    design = _design()
+    assert "14.25 to 15.75" in design and "21.34 to 22.66" in design
+    # the hold in the product tank that just reaches the lower limit (D-005)
+    hold = ((1 - APPROACH) / (1 - paa[0] / W_EQ) - 1) / K_OBS
+    stated = re.search(r"T-201 passes the limit after ([\d.]+) h.*?below about (\d+) %", design, re.S)
+    assert float(stated[1]) == pytest.approx(hold, abs=0.06)
+    assert float(stated[2]) == pytest.approx(100 * hold / 24, abs=0.6)
+    without = 4 * ((1 - paa[0] / W_EQ) ** -0.25 - 1) / K_OBS
+    alone = re.search(r"reach 98.3 % themselves: ([\d.]+) h", design)
+    assert float(alone[1]) == pytest.approx(without, abs=0.06)
+
+
+def test_typical_results_are_not_presented_as_limits() -> None:
+    design = " ".join(_design().split())
+    assert "14.3 wt% is what the product usually shows, not a guaranteed minimum" in design
+    assert "applying it here is ASSUMED" in design and "| A-11 | acceptance limits" in design
+    assert "lower limit of the Lab Alley" not in design
+    assert "ASSUMED design target" in _load("process/design-basis.yaml")["products"][0]["purity"]
+    assert "ASSUMED design target" in (PROCESS / "README.md").read_text(encoding="utf-8")
 
 
 def test_hydrogen_peroxide_at_equilibrium_agrees_with_the_analysis() -> None:
