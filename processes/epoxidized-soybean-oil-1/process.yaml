@@ -20,8 +20,10 @@ description: |
   claimed for food contact, where 21 CFR 172.723 asks for 7.0 wt%.
 
   A quarter of the hydrogen peroxide is left over. It leaves with the acid water (14.7 wt% H2O2,
-  5 wt% formic acid) and is destroyed in the effluent tank with caustic soda; the oxygen it gives,
-  0.027 kg per kg of product, goes to air. No peroxide or acid is recovered.
+  5 wt% formic acid), and 99 % of it (assumed) is destroyed in the effluent tank with caustic soda; the
+  oxygen it gives, 0.027 kg per kg of product, goes to air. The effluent still holds 0.09 wt% H2O2: it
+  must be polished downstream of the battery limit before any biological treatment, a step this
+  design requires but does not model. No peroxide or acid is recovered.
 
   The rates are lumped constants fitted to published calorimeter runs, on one liquid phase without
   mass transfer; the two-phase reaction is not simulated. Thermal screening (cheme process
@@ -52,8 +54,9 @@ validation:
     (MTSR 440.1 K above the MTT of 373.15 K) and cheme.reactor-hazard-vent (gas release 48.1 times
     the assumed vent); no TD24 of the mixture was found and none is estimated (DESIGN.md D-011).
     The heat of epoxidation rests on abstracts (D-006). Preliminary gate-to-gate LCI: oil, peroxide,
-    acid, caustic soda, nitrogen and steam linked, the other backgrounds gaps; the oil's burden
-    excludes land-use change. Not reviewed.
+    acid, caustic soda, nitrogen, steam and wastewater linked, the other backgrounds gaps or library
+    defaults; the peroxide polishing of the effluent is cut off; the oil's burden excludes land-use
+    change. Not reviewed.
 chemistry:
   inputs:
     - {chemical: soybean-oil, role: feedstock, inventory_key: "feed:OIL", note: "Refined soybean oil, 0.912 kg/kg, carried as a surrogate of iodine value 129.4"}
@@ -64,7 +67,7 @@ chemistry:
     - {chemical: nitrogen, role: feedstock, inventory_key: "consumable:nitrogen", note: "Nitrogen (asu-1) for inerting and sweeping R-101, 185 kg per batch, 0.024 kg/kg (ASSUMED)"}
   outputs:
     - {chemical: epoxidized-soybean-oil, role: main-product, inventory_key: "product:ESBO", note: "Dried product, oxirane oxygen 6.60 wt%, iodine value 2.2 (calculated)"}
-    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Neutralised effluent, 0.635 kg/kg: 4.7 wt% sodium formate, 0.6 wt% dispersed oil, 0.09 wt% hydrogen peroxide"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Neutralised effluent, 0.635 kg/kg: 4.7 wt% sodium formate, 0.6 wt% dispersed oil, 0.09 wt% hydrogen peroxide; peroxide polishing required before biological treatment, outside the boundary (D-008)"}
     - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "Decomposition of performic acid, 6.7 g/kg, to air"}
     - {chemical: oxygen, role: emission, inventory_key: "emission:O2", note: "Decomposition of the hydrogen peroxide left over, 27.5 g/kg, to air"}
   utilities:

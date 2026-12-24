@@ -99,6 +99,27 @@ def test_peroxide_is_in_excess_and_accounted_for(kmol):
     assert 2 * kmol["S25"]["O2"] + kmol["S26"]["HP"] == pytest.approx(left, rel=1e-4)
 
 
+def test_residual_peroxide_is_polished_before_biological_treatment(fs, kmol, comps):
+    """S26 still carries peroxide: every file that routes it says so, and the numbers are S26's."""
+    s26 = kmol["S26"]
+    hp = s26["HP"] * comps["HP"]["molar_mass"]
+    ppm = 1e6 * hp / sum(n * comps[k]["molar_mass"] for k, n in s26.items())
+    assert ppm == pytest.approx(920, abs=5)
+    design = _text("DESIGN.md")
+    assert "S26 must not go to a biological plant as it is" in design
+    assert "920 mg/kg" in design and "920 mg/kg" in _text("equipment/equipment-list.yaml")
+    ww = next(p for p in fs["products"] if p["id"] == "WW")
+    assert "peroxide polishing before biological treatment" in ww["title"]
+    lca = _yaml("lca/lca.yaml")
+    flow = next(f for f in lca["flows"] if f["key"] == "product:WW")
+    assert "peroxide polishing (required" in flow["treatment"]["route"]
+    # the wastewater service is the biological step only: the polishing is a declared cut-off
+    link = _yaml("lca/mappings.yaml")["exchanges"]["product:WW"]
+    assert link["use"] == "wastewater" and "peroxide polishing" in link["source"]
+    cut = next(c for c in lca["cutoff"] if c["id"] == "peroxide-polishing")
+    assert cut["per_year"] == pytest.approx(hp * 126.04 / 34.0147 * 7920, rel=2e-3)
+
+
 def test_reactions_and_plant_close_on_the_elements(kmol, comps):
     el = {k: _elements(c["formula"]) for k, c in comps.items()}
     for r in _yaml("process/reactions.yaml")["reactions"]:

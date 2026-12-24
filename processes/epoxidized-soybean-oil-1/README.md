@@ -24,6 +24,10 @@ and performic acid are strong oxidizers that iron, copper, alkali and dirt decom
 they give makes head spaces oxygen-rich above combustible oil. Formic acid and caustic soda are
 corrosive (DESIGN.md D-011). No HAZOP at the concept stage.
 
+**Effluent.** The treated effluent still holds about 920 mg/kg of hydrogen peroxide. Peroxide
+polishing is required downstream of the battery limit before any biological treatment; it is not
+modelled here (DESIGN.md D-008).
+
 A plant design kept as plain files in git: P&IDs in DEXPI 2.0.1 (the open P&ID exchange
 standard) in `pid/`, engineering lists as YAML, decisions and progress as Markdown. Edited by
 people and by coding agents (Claude Code), checked by

@@ -27,9 +27,10 @@ Facts are restated in our own words; nothing is copied. "Read" means the passage
 ## D-001 Route and boundary (2026-12-23)
 Decision: refined soybean oil is epoxidized with performic acid formed in situ from formic acid and
 hydrogen peroxide, without solvent or mineral acid, in a stirred semi-batch reactor; then settling,
-one dilute caustic wash, vacuum drying. The effluents are neutralised and their peroxide destroyed
-on site. Boundary: from the feeds at storage to the dried oil at storage and the effluent to a
-wastewater plant.
+one dilute caustic wash, vacuum drying. The effluents are neutralised and 99 % of their peroxide is
+destroyed in T-401. Boundary: from the feeds at storage to the dried oil at storage and the effluent
+leaving T-401 (S26). Peroxide polishing of S26 and the biological treatment after it lie outside, and
+the polishing is required (D-008).
 
 | route | open evidence | for | against | verdict |
 |---|---|---|---|---|
@@ -126,16 +127,32 @@ names a centrifuge). No liquid-liquid data were read. Oil lost in all: 0.4 %.
 ## D-008 Spent acid water and effluent treatment (2026-12-24)
 Decision: no recovery. The acid water (238 kg/h: 14.7 wt% hydrogen peroxide, 5.0 wt% formic acid,
 0.7 wt% performic acid), the wash water and the condensate go to T-401, where caustic soda
-neutralises the acid (99.9 %) and destroys the peroxide (99 %, ASSUMED) and the performic acid. The
-effluent (401 kg/h) holds 4.7 wt% sodium formate, 0.6 wt% dispersed oil, 0.09 wt% peroxide and
-0.035 wt% NaOH, and goes to a biological wastewater plant. The oxygen, 17.2 kg/h, and 1.3 kg/h of CO2
-go to air.
-Reason: formic acid boils too close to water for a cheap recovery (SRC-7). Peroxide must be gone
-before a biological plant.
+neutralises the acid (99.9 %) and destroys the bulk of the peroxide (99 %, ASSUMED) and the performic
+acid. The effluent S26 (401 kg/h) holds 4.7 wt% sodium formate, 0.6 wt% dispersed oil, 0.09 wt%
+peroxide and 0.035 wt% NaOH. The oxygen, 17.2 kg/h, and 1.3 kg/h of CO2 go to air.
+
+**S26 must not go to a biological plant as it is.** It still carries about 920 mg/kg of hydrogen
+peroxide, 0.37 kg/h or 2.9 t/a, and peroxide is a biocide: it must be gone before biological
+treatment. The battery limit is therefore drawn between the two:
+
+| step | where | in this design |
+|---|---|---|
+| neutralisation, bulk destruction of the peroxide (99 %) | T-401, inside | in the balance (S20 to S26) |
+| peroxide polishing of S26, and a trim of its alkaline pH | downstream, by the receiving site | **required, not modelled**: a condition of accepting S26 |
+| biological treatment | downstream, after the polishing | the LCI's link for S26 (D-012) |
+
+S26 goes forward only once its peroxide, measured, is below the limit the receiving plant sets (an open
+input: none was read, so none is stated). Method and size are the receiving site's: a catalyst or an
+enzyme, giving at most 0.17 kg/h more oxygen, or a reducing agent. As an indication, sodium sulfite at
+the stoichiometric 3.71 kg per kg of peroxide is 1.37 kg/h, 2.2 g per kg of product.
+Reason: formic acid boils too close to water for a cheap recovery (SRC-7). The 99 % is an assumption
+without a rate behind it; a second, higher conversion in T-401 would make the peroxide vanish on paper
+only, so the residue is carried to the boundary and stated.
 Rejected: reusing the acid water in the next batch. It would save up to a quarter of the peroxide, as
 SRC-3's counter-flow does, but it brings back water and metals. It is the first improvement to
 study.
-Assumptions: caustic alone destroys the peroxide in the residence time; a catalyst may be needed.
+Assumptions: caustic alone destroys 99 % of the peroxide in the residence time; a catalyst may be
+needed. If it destroys less, the load on the polishing grows in proportion.
 
 ## D-009 Duties and utilities (2026-12-24)
 Decision: R-101's and T-401's duties and the heat-up and cool-down are the models' (Q1, Q2, Q3, Q8,
@@ -222,7 +239,12 @@ Decision: a gate-to-gate foreground per kg of product (`lca/`). Links: oil to th
 `soybean-oil-refined`; peroxide, formic acid, caustic soda and nitrogen to hydrogen-peroxide-1,
 formic-acid-1, chlor-alkali-1 and asu-1; steam as heat. Every solution is fed at its producer's
 strength, so a kg here is a kg there and no `content` or scaling is needed. Process water,
-electricity, cooling water and wastewater keep the library's defaults or are gaps.
+electricity and cooling water keep the library's defaults or are gaps.
+The effluent S26 is linked to the library's wastewater service (utility-wwtp, activated sludge), which
+stands for the biological step only, after the required peroxide polishing (D-008). The polishing lies
+outside the boundary and that service does not contain it: it is a declared cut-off
+(`peroxide-polishing` in `lca/lca.yaml`), sized as sodium sulfite at 0.13 % of the input mass. The
+service's influent is municipal; S26's organic load is far above it, so the link is a lower bound.
 **The oil's burden excludes land-use change**: a lower bound, 2 to 4 kg CO2e per kg of oil more with
 it, at a mass allocation of 20.6 % to the oil. That omission can outweigh everything this plant adds.
 CO2 from performic acid (6.7 g/kg) is fossil, since formic-acid-1 starts from fossil carbon.
@@ -244,5 +266,6 @@ Benchmarks: peroxide and formic acid per kg of oil against SRC-3's examples
 ## Open inputs
 
 Calorimetry and TD24 (D-011); liquid-liquid data and settling tests (D-007); a two-phase kinetic model
-with free fatty acids (L-1, L-2); recycle of the acid water (D-008); the confirmed citation and full
+with free fatty acids (L-1, L-2); recycle of the acid water, the rate of peroxide destruction in T-401
+and the receiving plant's peroxide limit (D-008); the confirmed citation and full
 text of SRC-4 (D-006).

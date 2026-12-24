@@ -22,7 +22,7 @@ boundary: cradle-to-gate
 case: design
 year: 2026
 location: GLO
-technology: "Batch plant: 50 wt% hydrogen peroxide (1.388 mol per mol of C=C) dosed over 6 h into refined soybean oil and 85 wt% formic acid (0.218 mol per mol) at 333 K, performic acid formed in situ, no solvent and no mineral acid; settled, washed once with dilute caustic soda, vacuum dried; the peroxide left is destroyed in the effluent; 7.8 t per batch, 642 batches a year on a dedicated train"
+technology: "Batch plant: 50 wt% hydrogen peroxide (1.388 mol per mol of C=C) dosed over 6 h into refined soybean oil and 85 wt% formic acid (0.218 mol per mol) at 333 K, performic acid formed in situ, no solvent and no mineral acid; settled, washed once with dilute caustic soda, vacuum dried; 99 % of the peroxide left is destroyed in the effluent, whose polishing before biological treatment is outside the boundary; 7.8 t per batch, 642 batches a year on a dedicated train"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 flows:
   # raw materials
@@ -53,8 +53,8 @@ flows:
     source: "flowsheet energy streams Q2 (epoxidation), Q3, Q6, Q7 and Q8, D-009"
   # wastes and emissions
   - key: product:WW
-    treatment: {kind: waste, route: "site biological wastewater treatment: sodium formate and a little dispersed oil, after neutralisation and destruction of the peroxide in T-401"}
-    missing: "not mapped yet (D-012); connect to: treatment of an industrial effluent with 4.7 wt% sodium formate and 0.6 wt% dispersed oil in a wastewater treatment plant (e.g. processes/utility-wwtp), per kg; its load is far above a municipal influent"
+    treatment: {kind: waste, route: "peroxide polishing (required: 0.09 wt% hydrogen peroxide is left after T-401), then biological wastewater treatment of the sodium formate and a little dispersed oil; both downstream of the battery limit"}
+    missing: "linked to the wastewater service processes/utility-wwtp (lca/mappings.yaml) for the biological step only, per kg; the peroxide polishing required before it is not in that service (cut-off peroxide-polishing, D-008); 4.7 wt% sodium formate and 0.6 wt% dispersed oil are a load far above its municipal influent"
     source: "flowsheet stream S26 (D-008)"
   - key: product:VENT1
     emission: true
@@ -86,6 +86,8 @@ operation:
   hours_per_year: 7920
   life_years: 20
   source: "design basis operating_time 7920 h/a (ASSUMED, the recipe's hours); 20 a service life ASSUMED"
+cutoff:
+  - {id: peroxide-polishing, title: "Reagent of the peroxide polishing of the effluent S26 before biological treatment, as sodium sulfite", unit: kg, per_year: 10840, reason: "downstream of the battery limit and required before biological treatment (D-008); the method is the receiving site's and not chosen. Sized as an indication with sodium sulfite, stoichiometric, ASSUMED: 0.369 kg/h of hydrogen peroxide in S26 x 126.04 / 34.01 x 7920 h/a; 0.13 % of the input mass", source: "D-008, D-012"}
 emission_exclusions:
   - {id: reactor-vapour, method: storage-tank, equipment: [R-101], reason: "The formic acid, performic acid and water vapour the nitrogen sweep carries from R-101 at 333 K are not in the balance (the vent S7 is dry CO2 and O2); a scrubbed stack is assumed, not sized (D-011)."}
   - {id: vacuum-exhaust, method: storage-tank, equipment: [D-301, V-201], reason: "The exhaust of the dryer's vacuum pump past E-302 (air in-leakage, water, traces of formic acid) and the breathing of the wash vessel are not estimated: no P&ID yet (D-007)."}

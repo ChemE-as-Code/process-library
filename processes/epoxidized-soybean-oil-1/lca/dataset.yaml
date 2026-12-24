@@ -14,10 +14,19 @@ year: 2026
 boundary: gate-to-gate foreground of the plant
 technology: 'Batch plant: 50 wt% hydrogen peroxide (1.388 mol per mol of C=C) dosed over 6 h into refined
   soybean oil and 85 wt% formic acid (0.218 mol per mol) at 333 K, performic acid formed in situ, no solvent
-  and no mineral acid; settled, washed once with dilute caustic soda, vacuum dried; the peroxide left
-  is destroyed in the effluent; 7.8 t per batch, 642 batches a year on a dedicated train'
+  and no mineral acid; settled, washed once with dilute caustic soda, vacuum dried; 99 % of the peroxide
+  left is destroyed in the effluent, whose polishing before biological treatment is outside the boundary;
+  7.8 t per batch, 642 batches a year on a dedicated train'
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
+- key: cutoff:peroxide-polishing
+  title: Reagent of the peroxide polishing of the effluent S26 before biological treatment, as sodium
+    sulfite
+  amount: 1.368686869
+  reason: 'downstream of the battery limit and required before biological treatment (D-008); the method
+    is the receiving site''s and not chosen. Sized as an indication with sodium sulfite, stoichiometric,
+    ASSUMED: 0.369 kg/h of hydrogen peroxide in S26 x 126.04 / 34.01 x 7920 h/a; 0.13 % of the input mass'
+  source: D-008, D-012
 - key: emission-excluded:reactor-vapour
   title: storage-tank emissions of R-101
   direction: output
@@ -256,16 +265,16 @@ exchanges:
       NAFO: CHNaO2
     source: stream table (S19)
 - key: product:WW
-  title: Neutralised effluent to wastewater treatment
+  title: Effluent to peroxide polishing before biological treatment
   type: output
   amount: 400.913
   unit: kg
   provenance: calculated
   link:
     source: flowsheet stream S26 (D-008)
-    missing: 'not mapped yet (D-012); connect to: treatment of an industrial effluent with 4.7 wt% sodium
-      formate and 0.6 wt% dispersed oil in a wastewater treatment plant (e.g. processes/utility-wwtp),
-      per kg; its load is far above a municipal influent'
+    missing: linked to the wastewater service processes/utility-wwtp (lca/mappings.yaml) for the biological
+      step only, per kg; the peroxide polishing required before it is not in that service (cut-off peroxide-polishing,
+      D-008); 4.7 wt% sodium formate and 0.6 wt% dispersed oil are a load far above its municipal influent
   streams:
   - S26
   source: flowsheet stream S26 (D-008)
@@ -275,8 +284,9 @@ exchanges:
   basic_uncertainty: 1.05
   treatment:
     kind: waste
-    route: 'site biological wastewater treatment: sodium formate and a little dispersed oil, after neutralisation
-      and destruction of the peroxide in T-401'
+    route: 'peroxide polishing (required: 0.09 wt% hydrogen peroxide is left after T-401), then biological
+      wastewater treatment of the sodium formate and a little dispersed oil; both downstream of the battery
+      limit'
   composition:
     fractions:
       UOIL: 0.000108372
@@ -654,8 +664,8 @@ provenance:
   plant: Epoxidized soybean oil by semi-batch performic acid epoxidation (5000 t/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:d4c275fcc0cc61f6c3d4c0e921d3d95707bad78f94f7cc7e8e7223b9f41a54dd
-    lca/lca.yaml: sha256:8b426e2617c3518046095557da92450486f61fcf57d72a4f5228b827c1d51b9b
-    process.yaml: sha256:8e347b52bbfd4b5dbe3836b6d780d2c43a5413db3209186537124358fcedfa2e
-    process/flowsheet.yaml: sha256:4d4fa8c280d501b2d92921cad223ee8516154117acba4dcd7eb2eed50d6f7c7a
+    equipment/equipment-list.yaml: sha256:428b9835d0c231d3d03341a1e31647cb451dc2f462e5f3ffde867044fcb46690
+    lca/lca.yaml: sha256:e062a55f91c9f05eadaaa4eb6f275807b21c29e7fb94e94ee76060d0ad3e251a
+    process.yaml: sha256:f1f507a42949a7a40462cad0f9ff8e7945b81ec27c7066bb92f0d08988e61a4e
+    process/flowsheet.yaml: sha256:a6c89065a4492cef66047c9542cb108e655801b05e2a61bfe95640abfcf415c2
     process/materials.yaml: sha256:404d78290a7f57a6ce36265a30ac78c2cd4b96da883f6ff5feb9f1028da3b751

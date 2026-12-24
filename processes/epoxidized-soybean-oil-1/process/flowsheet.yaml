@@ -5,7 +5,9 @@
 # (DESIGN.md D-001): refined soybean oil and formic acid are charged to R-101 and heated, hydrogen
 # peroxide is dosed slowly on cooling water, the batch is cooled and settled in the same vessel;
 # the oil is washed with dilute caustic soda in V-201 and dried under vacuum in D-301. The acid
-# water, the wash water and the condensate are neutralised and their peroxide destroyed in T-401.
+# water, the wash water and the condensate are neutralised and 99 % of their peroxide destroyed in
+# T-401. The effluent S26 still holds 0.09 wt% peroxide: it ends at the battery limit and must be
+# polished downstream before any biological treatment (D-008).
 # The flows are the year averages of the batch recipe (process/recipe.yaml, D-003).
 # Where the values come from:
 # - the oil feed follows from the annual product (specs: rate, D-002), every other feed from its
@@ -65,7 +67,7 @@ feeds:
       - {id: d301, direction: out, kind: energy}
 products:
   - {id: ESBO, title: Epoxidized soybean oil to storage, category: product, ports: [{id: in, direction: in}]}
-  - {id: WW, title: Neutralised effluent to wastewater treatment, category: wastewater, ports: [{id: in, direction: in}]}
+  - {id: WW, title: Effluent to peroxide polishing before biological treatment, category: wastewater, ports: [{id: in, direction: in}]}
   - {id: VENT1, title: R-101 vent (CO2 and O2 in the nitrogen sweep) to atmosphere, category: emission, ports: [{id: in, direction: in}]}
   - {id: VENT2, title: T-401 vent (oxygen of the destroyed peroxide) to atmosphere, category: emission, ports: [{id: in, direction: in}]}
   - id: CW
@@ -121,7 +123,7 @@ blocks:
       - {id: cw2, direction: out, kind: energy}
       - {id: power, direction: in, kind: energy}
   - id: EFFL
-    title: Effluent neutralisation and peroxide destruction (T-401)
+    title: Effluent neutralisation and bulk peroxide destruction (T-401)
     class: ReactingChemicals
     ports:
       - {id: aq, direction: in}
@@ -292,7 +294,7 @@ steps:
       - {id: out, direction: out}
   - id: R401
     block: EFFL
-    title: Neutralise and destroy the peroxide (T-401)
+    title: Neutralise and destroy the bulk of the peroxide (T-401)
     class: ReactingChemicals
     reactions: [NEUT, PDEC, HPDE]
     reactor: conversion
@@ -329,7 +331,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "storage (design basis)"}
         pressure: {value: 101.325, provenance: assumed, source: "design basis"}
         composition: {basis: mass_fraction, values: {UOIL: 1.0}, provenance: assumed, source: "D-004: the surrogate oil, iodine value 129.4, dry, free fatty acids and minor lipids not carried"}
-        flow: {value: 575.493, provenance: calculated, source: 'cheme process propagate: spec rate (S19 t/a 5000)', fingerprint: a96731fef5e1d911}
+        flow: {value: 575.493, provenance: calculated, source: 'cheme process propagate: spec rate (S19 t/a 5000)', fingerprint: 7291f831a638948e}
   - id: S2
     title: Formic acid 85 wt%
     from: FAC.out
@@ -340,7 +342,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "storage (design basis)"}
         pressure: {value: 101.325, provenance: assumed, source: "design basis"}
         composition: {basis: mass_fraction, values: {FA: 0.85, H2O: 0.15}, provenance: assumed, source: "formic-acid-1's product grade (D-005)"}
-        flow: {value: 34.643, provenance: calculated, source: 'cheme process propagate: spec rate (0.060197 x S1)', fingerprint: a96731fef5e1d911}
+        flow: {value: 34.643, provenance: calculated, source: 'cheme process propagate: spec rate (0.060197 x S1)', fingerprint: 7291f831a638948e}
   - id: S3
     title: Charge (oil and formic acid)
     from: M101.out
@@ -373,7 +375,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "storage (design basis)"}
         pressure: {value: 101.325, provenance: assumed, source: "design basis"}
         composition: {basis: mass_fraction, values: {HP: 0.5, H2O: 0.5}, provenance: assumed, source: "hydrogen-peroxide-1's product grade (D-005)"}
-        flow: {value: 277.109, provenance: calculated, source: 'cheme process propagate: spec rate (0.481516 x S1)', fingerprint: a96731fef5e1d911}
+        flow: {value: 277.109, provenance: calculated, source: 'cheme process propagate: spec rate (0.481516 x S1)', fingerprint: 7291f831a638948e}
   - id: S6
     title: Reacted batch
     from: R101.out
@@ -383,8 +385,8 @@ streams:
       design:
         temperature: {value: 333.15, provenance: assumed, source: "D-005: isothermal"}
         pressure: {value: 101.325, provenance: assumed, source: "design basis"}
-        flow: {value: 884.101, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: f78858e96a0753f9}
-        composition: {basis: mole_fraction, values: {UOIL: 0.0036078, EOIL: 0.170296, HYFO: 0.0171028, HP: 0.0707028, FA: 0.0182768, PFA: 0.00188562, H2O: 0.718128, CO2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: f78858e96a0753f9}
+        flow: {value: 884.101, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: fbeee146b9a4c8ac}
+        composition: {basis: mole_fraction, values: {UOIL: 0.0036078, EOIL: 0.170296, HYFO: 0.0171028, HP: 0.0707028, FA: 0.0182768, PFA: 0.00188562, H2O: 0.718128, CO2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: fbeee146b9a4c8ac}
   - id: S7
     title: R-101 vent (CO2 and O2, dry, without the nitrogen sweep)
     from: R101.gas
@@ -394,8 +396,8 @@ streams:
       design:
         temperature: {value: 333.15, provenance: assumed, source: "leaves at the reaction temperature"}
         pressure: {value: 101.325, provenance: assumed, source: "design basis"}
-        flow: {value: 3.14403, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: f78858e96a0753f9}
-        composition: {basis: mole_fraction, values: {CO2: 0.920593, O2: 0.0794073}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: f78858e96a0753f9}
+        flow: {value: 3.14403, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: fbeee146b9a4c8ac}
+        composition: {basis: mole_fraction, values: {CO2: 0.920593, O2: 0.0794073}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S4 S5', fingerprint: fbeee146b9a4c8ac}
   - id: S8
     title: Cooled batch
     from: E102.out
@@ -439,7 +441,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "storage (design basis)"}
         pressure: {value: 101.325, provenance: assumed, source: "design basis"}
         composition: {basis: mass_fraction, values: {NAOH: 0.5, H2O: 0.5}, provenance: given, source: "membrane-cell caustic soda 50 wt% (chlor-alkali-1)"}
-        flow: {value: 2.01423, provenance: calculated, source: 'cheme process propagate: spec rate (0.0035 x S1)', fingerprint: a96731fef5e1d911}
+        flow: {value: 2.01423, provenance: calculated, source: 'cheme process propagate: spec rate (0.0035 x S1)', fingerprint: 7291f831a638948e}
   - id: S11
     title: Wash water
     from: PW.out
@@ -450,7 +452,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "storage (design basis)"}
         pressure: {value: 101.325, provenance: assumed, source: "design basis"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "water"}
-        flow: {value: 143.873, provenance: calculated, source: 'cheme process propagate: spec rate (0.25 x S1)', fingerprint: a96731fef5e1d911}
+        flow: {value: 143.873, provenance: calculated, source: 'cheme process propagate: spec rate (0.25 x S1)', fingerprint: 7291f831a638948e}
   - id: S13
     title: Dilute caustic wash
     from: M201.out
@@ -538,7 +540,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "storage (design basis)"}
         pressure: {value: 101.325, provenance: assumed, source: "design basis"}
         composition: {basis: mass_fraction, values: {NAOH: 0.5, H2O: 0.5}, provenance: given, source: "membrane-cell caustic soda 50 wt% (chlor-alkali-1)"}
-        flow: {value: 20.7177, provenance: calculated, source: 'cheme process propagate: spec rate (0.036 x S1)', fingerprint: a96731fef5e1d911}
+        flow: {value: 20.7177, provenance: calculated, source: 'cheme process propagate: spec rate (0.036 x S1)', fingerprint: 7291f831a638948e}
   - id: S21
     title: Vapour
     from: D301.vapour
@@ -595,7 +597,7 @@ streams:
         flow: {value: 18.4801, provenance: calculated, source: 'cheme process propagate: separator V401 from S24', fingerprint: 65817ad52d382ff5}
         composition: {basis: mole_fraction, values: {UOIL: 0.0, EOIL: 0.0, HYFO: 0.0, HP: 0.0, FA: 0.0, PFA: 0.0, H2O: 0.0, NAOH: 0.0, NAFO: 0.0, CO2: 0.0511271, O2: 0.948873}, provenance: calculated, source: 'cheme process propagate: separator V401 from S24', fingerprint: 65817ad52d382ff5}
   - id: S26
-    title: Neutralised effluent
+    title: Neutralised effluent with residual peroxide, to polishing
     from: V401.liq
     to: WW.in
     template: process
@@ -607,13 +609,13 @@ streams:
         composition: {basis: mole_fraction, values: {UOIL: 1.03853e-05, EOIL: 0.00049021, HYFO: 4.92318e-05, HP: 0.000509151, FA: 1.21108e-05, PFA: 0.0, H2O: 0.985645, NAOH: 0.000165364, NAFO: 0.013119, CO2: 0.0, O2: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V401 from S24', fingerprint: 65817ad52d382ff5}
   # energy
   - {id: Q1, title: Charge heating (steam), kind: energy, from: LPS.e101, to: E101.q, state: {design: {duty: {value: 15.5517, provenance: calculated, source: 'cheme process propagate: recipe heat duty E101 from S4 S19', fingerprint: 09f6eb99aedb5fc2}}}}
-  - {id: Q2, title: Heat of epoxidation to cooling water, kind: energy, from: R101.q, to: CW.r101, state: {design: {duty: {value: 186.341, provenance: calculated, source: 'cheme process propagate: semibatch duty R101 from S4 S5', fingerprint: 6fbc4a1eb7bae42c}}}}
+  - {id: Q2, title: Heat of epoxidation to cooling water, kind: energy, from: R101.q, to: CW.r101, state: {design: {duty: {value: 186.341, provenance: calculated, source: 'cheme process propagate: semibatch duty R101 from S4 S5', fingerprint: b0133ca9dd72246d}}}}
   - {id: Q3, title: Batch cooling to cooling water, kind: energy, from: E102.q, to: CW.e102, state: {design: {duty: {value: 10.817, provenance: calculated, source: 'cheme process propagate: recipe heat duty E102 from S4 S19', fingerprint: 8f1fa3c47a30e2dc}}}}
   - {id: Q4, title: Heating the washed oil (steam), kind: energy, from: LPS.e301, to: E301.q, state: {design: {duty: {value: 25.8, provenance: assumed, source: "D-009: S16's oil 631.1 kg/h x 2.07 kJ/(kg K) and aqueous part 4.7 kg/h x 4.18, x 70 K = 92830 kJ/h; no heat recovered from S18"}}}}
   - {id: Q5, title: Drying heat (steam), kind: energy, from: LPS.d301, to: D301.q, state: {design: {duty: {value: 3.1, provenance: assumed, source: "D-009: S21 4.6 kg/h x 2400 kJ/kg (water's latent heat, rounded) = 11040 kJ/h"}}}}
   - {id: Q6, title: Condenser heat to cooling water, kind: energy, from: E302.q, to: CW.e302, state: {design: {duty: {value: 3.5, provenance: assumed, source: "D-009: S21 4.6 kg/h x (2400 kJ/kg + 4.18 x 70 K) = 12390 kJ/h, rounded up"}}}}
   - {id: Q7, title: Product cooling to cooling water, kind: energy, from: E303.q, to: CW.e303, state: {design: {duty: {value: 25.4, provenance: assumed, source: "D-009: S18 631.3 kg/h x 2.07 kJ/(kg K) x 70 K = 91480 kJ/h"}}}}
-  - {id: Q8, title: Effluent treatment heat to cooling water, kind: energy, from: R401.q, to: CW.r401, state: {design: {duty: {value: 38.6736, provenance: calculated, source: 'cheme process propagate: conversion duty R401 from S20 S23 S24', fingerprint: 545b23019ec66666}}}}
+  - {id: Q8, title: Effluent treatment heat to cooling water, kind: energy, from: R401.q, to: CW.r401, state: {design: {duty: {value: 38.6736, provenance: calculated, source: 'cheme process propagate: conversion duty R401 from S20 S23 S24', fingerprint: d9807e3698431387}}}}
   - {id: P1, title: R-101 agitator, kind: energy, from: POWER.r101, to: R101.power, state: {design: {duty: {value: 14, provenance: assumed, source: "D-009: 1.5 kW per m3 of the 11.0 m3 batch while R-101 is stirred (10.6 of 12.3 h), ASSUMED"}}}}
   - {id: P2, title: V-201 agitator and pumps, kind: energy, from: POWER.r201, to: R201.power, state: {design: {duty: {value: 3, provenance: assumed, source: "D-009: year average of the wash agitator and transfer pumps, ASSUMED"}}}}
   - {id: P3, title: Vacuum pump and product pumps, kind: energy, from: POWER.d301, to: D301.power, state: {design: {duty: {value: 5, provenance: assumed, source: "D-009: year average of the vacuum pump, the dryer's circulation pump and the product pump, ASSUMED"}}}}
