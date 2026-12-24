@@ -212,7 +212,8 @@ so that no loop through the amine unit outside the boundary is hidden.
 
 **Other duties.** Products as ideal gases less the heat of vaporisation where liquid (thermo, or Riedel
 and Watson), ideal flash at the receiver, steam by IAPWS-IF97. Pumps 70 %, compressor 80 % isentropic,
-motors 95 %, fans 1 % of the air-cooled duty, 1.5 kWh/t for the small pumps: ASSUMED. The script's
+motors 95 %, fans 1 % of the air-cooled duty, 1.5 kWh/t for the small pumps (pumparound, reflux,
+product and water pumps; the gas oil rundown pumps are taken out of it, D-008): ASSUMED. The script's
 closure from feed to products is 0 kW by construction (Q9 and Q15 close the two columns); it is a check
 on the arithmetic, not on the data.
 
@@ -225,6 +226,18 @@ drawn; a refinery would recover the C3 and C4 (31.7 kg/t, 35 % of the gas). The 
 to the amine unit, which is outside. The gas oil side draws and the heat they give up are ASSUMED
 temperatures. Overlap between cuts, coke fines in the heavy gas oil and cracking in the column are not
 modelled.
+
+**Gas oil rundown pumps.** The draws leave the column at 240 and 250 kPa(a) and the products go to
+rundown at 600 kPa(a), so each has a pump between the draw and its cooler: P-201 (light, ahead of
+E-202) and P-202 (heavy, ahead of E-203). They discharge at 650 kPa(a), which leaves 50 kPa for the
+cooler (ASSUMED). At 750 kg/m3 for both hot gas oils (ASSUMED, from SRC-4's 934 at 15 degC) and the
+efficiencies of D-007 they take 5.3 and 8.6 kW of electricity (P5, P6), 0.11 kWh/t together. Their shaft
+work leaves through the coolers (Q11, Q12). fcc-1's 1.5 kWh/t for small pumps already covers product
+pumps, so P5 and P6 are subtracted from P4 and the total electricity does not change.
+
+The naphtha also leaves the gas plant at a higher pressure (700 kPa(a)) than the receiver's 200. That
+pump is inside the lumped step C-301 and its power inside the same 1.5 kWh/t in P4; it is not shown
+apart, as the gas plant's own columns, pumps and pressures are not either.
 
 ## D-009 LCI: functional unit, allocation and links (2026-12-24)
 
@@ -284,9 +297,9 @@ electricity the 30 kWh per t of coke plus 0.5 kWh per bbl of liquids.
 
 | value | from | depends on |
 |---|---|---|
-| composition of S1, stoichiometry of COK, coke formation enthalpy | scripts/yields.py (printed, copied by hand) | carbon residue, temperature, pressure, sulfur and nitrogen splits, surrogates |
+| composition of S1, stoichiometry of COK, coke formation enthalpy | scripts/yields.py (printed, copied by hand; CI re-runs it and compares S1, library ADR 0027) | carbon residue, temperature, pressure, sulfur and nitrogen splits, surrogates |
 | every flow and composition but the feeds' | `cheme process propagate --fill` | the stoichiometry, the splits, the air specification |
-| S10 and S28 flows, S2 and S8 temperatures, Q1 to Q15, P1 to P4 | scripts/balance.py | the propagated streams and the assumed temperatures |
+| S10 and S28 flows, S2, S8, S32 and S33 temperatures, Q1 to Q15, P1 to P6 | scripts/balance.py | the propagated streams and the assumed temperatures |
 | the steam share of X102, the splits of V201 | printed by scripts/balance.py, rounded, copied by hand | coke heat and moisture; the ideal flash |
 
 After a change: yields.py, propagate, balance.py, write its values, propagate, balance.py again.

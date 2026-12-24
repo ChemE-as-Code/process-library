@@ -14,8 +14,9 @@ process/flowsheet.yaml, all as year averages of the drum cycle (D-006):
   casing loss (Q4);
 - the quench water evaporated by the hot coke and the drum steel, the water left in the drained coke
   and so the make-up water (S10) and the split of X102;
-- the temperatures after the charge pump (S2) and of the drum vapours with the steam-out steam (S8);
-- every other duty and power (Q1, Q5 to Q13, Q15, P1 to P4).
+- the temperatures after the charge pump (S2) and the gas oil rundown pumps (S32, S33) and of the drum
+  vapours with the steam-out steam (S8);
+- every other duty and power (Q1, Q5 to Q13, Q15, P1 to P6).
 
 Thermodynamics (D-007): the residue as a liquid by the Dadgostar-Shaw heat capacity correlation
 (chemicals 1.5.2, from the elemental composition); the products as ideal gases (thermo 0.6.1) less
@@ -62,7 +63,9 @@ T_EVAP = 373.15          # K, below which the quench no longer evaporates water
 CUT_FLOW, CUT_P, CUT_H = 250.0, 27.6e3, 2.5   # m3/h ASSUMED, kPa (4000 psig, SRC-3), h per cycle (SRC-3)
 ETA_PUMP, ETA_COMP, ETA_MOTOR = 0.70, 0.80, 0.95   # ASSUMED
 FAN = 0.01               # air cooler fan power per kW of duty, ASSUMED (as fcc-1)
-OTHER_PUMPS_KWH_T = 1.5  # pumparound, reflux, product and water pumps, kWh/t of feed, ASSUMED (as fcc-1)
+OTHER_PUMPS_KWH_T = 1.5  # pumparound, reflux, product and water pumps, kWh/t of feed, ASSUMED (as fcc-1);
+                         # it includes P-201 and P-202, which are taken out of it (P5, P6)
+RHO_GO = 750.0           # kg/m3 of both gas oils at their draw temperatures (934 at 15 degC, SRC-4), ASSUMED
 RHO_FEED = 930.0         # kg/m3 of the residue at 180 degC (1033 at 15 degC, SRC-6), ASSUMED
 REFLUX = 1.0             # gas plant: C3/C4 vaporised (1 + R) times in one column, R ASSUMED (D-007)
 BFW_T, STEAM_T, STEAM_P = 378.15, 523.15, 1.0e6    # exported MP steam, ASSUMED
@@ -271,8 +274,19 @@ def main() -> None:
            + H(n["S21"], T("S21"), P("S21"), "liquid"))
     q10 = H(n["S16"], T("S16"), P("S16")) - h17
     out["Q10"] = {"duty": round(q10, 1)}
-    q11 = H(n["S22"], T("S22"), P("S22"), "liquid") - H(n["S23"], T("S23"), P("S23"), "liquid")
-    q12 = H(n["S24"], T("S24"), P("S24"), "liquid") - H(n["S25"], T("S25"), P("S25"), "liquid")
+
+    # ------------------------------------------------ gas oil rundown: pumps P-201, P-202, then the coolers
+    def rundown(draw: str, pumped: str, cooled: str) -> tuple[float, float, float]:
+        """Shaft power, kW, discharge temperature, K, and cooler duty, kW, which takes the shaft work too."""
+        w = m[draw] / RHO_GO * (P(pumped) - P(draw)) / 3600.0 / ETA_PUMP
+        h = H(n[draw], T(draw), P(draw), "liquid") + w
+        t = brentq(lambda x: H(n[draw], x, P(pumped), "liquid") - h, T(draw) - 1, T(draw) + 30)
+        return w, t, h - H(n[cooled], T(cooled), P(cooled), "liquid")
+
+    w5, t32, q11 = rundown("S22", "S32", "S23")
+    w6, t33, q12 = rundown("S24", "S33", "S25")
+    out["S32"], out["S33"] = {"temperature": round(t32, 2)}, {"temperature": round(t33, 2)}
+    out["P5"], out["P6"] = {"duty": round(w5 / ETA_MOTOR, 1)}, {"duty": round(w6 / ETA_MOTOR, 1)}
     out["Q11"], out["Q12"] = {"duty": round(q11, 1)}, {"duty": round(q12, 1)}
 
     # ------------------------------------------------ wet gas compressor, gas plant
@@ -285,7 +299,7 @@ def main() -> None:
     out["P2"], out["Q13"], out["Q15"] = {"duty": round(w2 / ETA_MOTOR, 1)}, {"duty": round(q13, 1)}, {"duty": round(q15, 1)}
 
     # ------------------------------------------------ fans and other pumps
-    out["P4"] = {"duty": round((q6 + q9 + q10) * FAN + OTHER_PUMPS_KWH_T * feed_t, 1)}
+    out["P4"] = {"duty": round((q6 + q9 + q10) * FAN + OTHER_PUMPS_KWH_T * feed_t - (w5 + w6) / ETA_MOTOR, 1)}
 
     if target := os.environ.get("BALANCE_OUTPUT"):
         doc = {"contract": "balance-output/1", "script": f"scripts/{Path(__file__).name}", "cases": {"design": out}}
@@ -312,9 +326,10 @@ def main() -> None:
     print(f"Fractionator top: hydrocarbon dew point {dew_point(hc16, P('S16') * y_hc):.1f} K, water partial pressure "
           f"{P('S16') * (1 - y_hc):.0f} kPa (saturation {IAPWS97(T=T('S16'), P=1e5, zs=[1.0]) and PSAT['H2O'].T_dependent_property(T('S16')) / 1000:.0f} kPa)")
     steam = q8 * 3600.0 / (h_water(STEAM_T, STEAM_P / 1e3) - h_water(BFW_T, STEAM_P / 1e3))
-    elec = sum(out[k]["duty"] for k in ("P1", "P2", "P3", "P4"))
+    drives = ("P1", "P2", "P3", "P4", "P5", "P6")
+    elec = sum(out[k]["duty"] for k in drives)
     cw = q11 + q12 + q13 + q15
-    print(f"Per t of feed: electricity {per_t(elec):.1f} kWh ({', '.join(f'{k} {per_t(out[k]['duty']):.1f}' for k in ('P1', 'P2', 'P3', 'P4'))}); "
+    print(f"Per t of feed: electricity {per_t(elec):.1f} kWh ({', '.join(f'{k} {per_t(out[k]['duty']):.2f}' for k in drives)}); "
           f"steam used {(m['S4'] + m['S7'] + m['S15']) / feed_t:.1f} kg; steam raised {steam / feed_t:.0f} kg, {per_t(q8):.1f} kWh; "
           f"cooling water {per_t(cw):.1f} kWh ({cw * 3600 / (4.18 * 17) / 1000 / feed_t:.1f} m3 at 17 K); "
           f"sour water and condensate {(m['S21'] + m['S14']) / feed_t:.0f} kg; make-up water {makeup / feed_t:.0f} kg")
@@ -327,7 +342,7 @@ def main() -> None:
                 q += v * (hf[c] - a.get("C", 0) * hf["CO2"] - a.get("H", 0) / 2 * hf["H2O"] - a.get("S", 0) * hf["SO2"])
         print(f"LHV {name}: {q / m[sid]:.0f} kJ/kg")
     # process energy closure: heat and shaft work in = enthalpy rise + reaction and vaporisation + heat out
-    q_in = q2 + q7 + q1 + w1 + w2
+    q_in = q2 + q7 + q1 + w1 + w2 + w5 + w6
     rise = feed * residue_h(T("S1"), t_drum) / 3600.0 + q_rx + q_vap + q_steam - (H(n["S6"], t_drum, P("S6")))
     prods = (H(n["S26"], T("S26"), P("S26")) + H(n["S27"], T("S27"), P("S27"), "liquid")
              + H(n["S23"], T("S23"), P("S23"), "liquid") + H(n["S25"], T("S25"), P("S25"), "liquid")

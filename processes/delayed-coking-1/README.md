@@ -25,7 +25,7 @@ kg, not for sizing the quench, blowdown or cutting equipment.
 | file | what |
 |---|---|
 | `process/flowsheet.yaml`, `process/materials.yaml`, `process/reactions.yaml` | the flowsheet, its surrogate components and reactions; BFD and PFD generated from them |
-| `scripts/yields.py` | derives the yields, the feed lumps and the lumped coking reaction from the sources |
+| `scripts/yields.py` | derives the yields, the feed lumps and the lumped coking reaction from the sources (balance-output contract for S1) |
 | `scripts/balance.py` | heater duty and fuel, quench water, every other duty and power (balance-output contract) |
 | `lca/lca.yaml`, `lca/dataset.yaml` | the LCI study and the dataset generated from the flowsheet |
 | `DESIGN.md` | every decision, source and assumption (D-001 to D-010), the core limits L-1 to L-4 |

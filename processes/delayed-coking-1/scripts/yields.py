@@ -20,11 +20,15 @@ Derives, and prints, the inputs that process/flowsheet.yaml (stream S1), process
   construction, and its heat of reaction at 298.15 K from ideal-gas formation enthalpies (thermo
   0.6.1, SRC-8) with the coke matrix's formation enthalpy from its calorific value (D-005).
 
-It writes nothing; the values are copied into the files when the inputs change.
+A plain run writes nothing; the values are copied into the files when the inputs change. When
+BALANCE_OUTPUT names a file, the composition of S1, which the flowsheet cites, is written there as
+JSON (balance-output contract, library ADR 0027).
 """
 
 from __future__ import annotations
 
+import json
+import os
 import re
 from pathlib import Path
 
@@ -194,7 +198,12 @@ def main() -> None:
           f"{liquid(tulsa(p=45)):.2f}; comparison: reported at {REPORTED_PSIG:.0f} psig",
           {k: round(reported_liquid(k), 2) for k in REPORTED_LIQUID}, f"after Gary et al. {liquid(gary()):.2f}")
     feed, prod = slate()
-    print("feed mass fractions:", {c: round(m / 1000, 9) for c, m in feed.items()})
+    s1 = {c: round(m / 1000, 9) for c, m in feed.items()}
+    if target := os.environ.get("BALANCE_OUTPUT"):
+        out = {"S1": {"composition": {"values": s1, "basis": "mass_fraction"}}}
+        doc = {"contract": "balance-output/1", "script": f"scripts/{Path(__file__).name}", "cases": {"design": out}}
+        Path(target).write_text(json.dumps(doc, indent=1), encoding="utf-8")
+    print("feed mass fractions:", s1)
     print("feed wt%:", {el: round(element(feed, el) / 10, 3) for el in "CHSN"})
     for name, p in prod.items():
         tot = sum(p.values())

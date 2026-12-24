@@ -133,6 +133,39 @@ def test_heater_fuel_covers_the_duty_and_its_co2_is_the_fuel_carbon(flowsheet, s
     assert co2["amount"] == pytest.approx(_kg(streams["S28"], comps, "C") * 44.009 / 12.011, rel=1e-3)
 
 
+def test_feed_composition_is_cited_to_the_yield_script(streams):
+    """ADR 0027: only a source that starts with the script's path is re-run and compared in CI."""
+    assert streams["S1"]["composition"]["source"].startswith("scripts/yields.py:")
+    assert 'os.environ.get("BALANCE_OUTPUT")' in (PROCESS / "scripts" / "yields.py").read_text(encoding="utf-8")
+
+
+def test_pressure_rises_only_across_pumps_and_the_compressor(flowsheet, streams):
+    """Every single-inlet pass-through step; the lumped gas plant C301 is documented in D-008."""
+    steps = {s["id"]: s for s in flowsheet["steps"]}
+    material = [s for s in flowsheet["streams"] if s.get("kind") != "energy"]
+    rising = set()
+    for sid in steps:
+        into = [s["id"] for s in material if s["to"].split(".")[0] == sid]
+        out = [s["id"] for s in material if s["from"].split(".")[0] == sid]
+        if len(into) == len(out) == 1 and (
+            streams[out[0]]["pressure"]["value"] > streams[into[0]]["pressure"]["value"]):
+            rising.add(sid)
+    assert rising == {"P101", "P201", "P202", "K201"}
+    driven = {s["to"].split(".")[0] for s in flowsheet["streams"] if s["from"].startswith("POWER.")}
+    assert rising <= driven
+
+
+@pytest.mark.parametrize("draw,pumped,power,cooler,step", [("S22", "S32", "P5", "Q11", "E202"),
+                                                           ("S24", "S33", "P6", "Q12", "E203")])
+def test_rundown_pump_power(flowsheet, streams, comps, draw, pumped, power, cooler, step):
+    """D-008: hydraulic power at 750 kg/m3, 70 % pump and 95 % motor efficiency."""
+    duty = {s["id"]: s["state"]["design"]["duty"]["value"] for s in flowsheet["streams"] if s.get("kind") == "energy"}
+    rise = streams[pumped]["pressure"]["value"] - streams[draw]["pressure"]["value"]
+    assert duty[power] == pytest.approx(_kg(streams[draw], comps) / 750.0 * rise / 3600.0 / 0.70 / 0.95, abs=0.06)
+    ends = {s["id"]: (s["from"], s["to"]) for s in flowsheet["streams"]}
+    assert ends[pumped][1] == f"{step}.in" and ends[cooler][0] == f"{step}.heat"
+
+
 @pytest.mark.parametrize("sid,per_t", [("S11", 252.3), ("S26", 89.5), ("S27", 162.9), ("S23", 187.0),
                                        ("S25", 308.3), ("S10", 71.7), ("S13", 28.0), ("S28", 23.25)])
 def test_readme_yields_follow_the_streams(streams, comps, sid, per_t):
