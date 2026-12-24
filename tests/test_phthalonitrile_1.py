@@ -9,7 +9,9 @@ Fast and without core: the flowsheet's streams (propagated by core) are read as 
 - the reactor's steam (core) agrees with the formation enthalpies within the 1 % DESIGN.md states;
 - the oxidiser's recovered heat and casing loss add up to what its gas gives up, and only the
   recovered part is credited against the bought steam;
-- the feed is above the upper flammability limit, and the stated Le Chatelier limits hold;
+- the feed is above the upper limit of the ambient-temperature Le Chatelier screening and the stated
+  limits are the calculated ones; this does not establish whether the feed is outside the flammable
+  range at reactor conditions, and README.md and the equipment list say so;
 - no steam leaves the plant, so the LCI allocates nothing, and lca/README.md says so;
 - the figures of DESIGN.md and README.md are those of the flowsheet; links, registry, coverage,
   benchmarks and issue forms name the process.
@@ -247,13 +249,17 @@ def test_the_oxidiser_heat_balance_closes_with_its_loss(sheet, states, kmol, com
     _stated(duty["Q7"], text, r"D-201 \| (\d+) /")
 
 
-def test_the_feed_is_above_its_flammable_range(balance):
+def test_the_feed_is_above_the_ambient_le_chatelier_upper_limit(balance):
+    """A screening with limits at ambient temperature, not a statement about reactor conditions."""
     info = balance.calculate()[1]
     fuel, upper = info["fuel vol% of the feed"], info["UFL vol% (Le Chatelier)"]
     assert fuel > 2 * upper
     _stated(fuel, "DESIGN.md", r"the feed is ([\d.]+) vol% fuel")
     _stated(info["LFL vol% (Le Chatelier)"], "DESIGN.md", r"gives ([\d.]+) to")
     _stated(upper, "DESIGN.md", r"gives [\d.]+ to ([\d.]+) vol%")
+    caveat = "does not establish whether the feed is outside the flammable range at reactor conditions"
+    for rel in ("README.md", "equipment/equipment-list.yaml"):
+        assert caveat in _text(rel), rel
 
 
 def test_no_steam_is_exported_and_nothing_allocated(sheet, states):

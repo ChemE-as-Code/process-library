@@ -29,9 +29,11 @@ Headline numbers and their caveats:
   figure rests on ASSUMED boil-up and solution data (D-006); a loop on oxygen without nitrogen
   would avoid most of it and is the first alternative to compare (D-001).
 - Fossil CO2 0.54 kg/kg; NO 3.75 g/kg and HCN 0.05 g/kg are estimates (D-008).
-- Hazards: phthalonitrile is toxic and a combustible dust; the reactor feed is fuel-rich, above its
-  flammable range, but start-up, shutdown and air leaks pass through it; the gas carries HCN and
-  ammonia (D-004). No HAZOP yet.
+- Hazards: phthalonitrile is toxic and a combustible dust; the reactor feed is fuel-rich, above the
+  upper limit that Le Chatelier's rule gives at ambient temperature. This screening does not
+  establish whether the feed is outside the flammable range at reactor conditions (743 K, 160 to
+  175 kPa(a)). The air grid zone, start-up, shutdown and air leaks pass through the flammable
+  range; the gas carries HCN and ammonia (D-004). No HAZOP yet.
 - One product, no allocation (D-011). The phthalic anhydride route is not covered (D-001).
 
 | path | what |
