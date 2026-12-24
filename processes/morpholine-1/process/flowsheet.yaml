@@ -4,8 +4,9 @@
 # Morpholine from diethylene glycol and ammonia over copper-nickel on alumina in the gas phase
 # under hydrogen, about 10 kt/a (D-001, D-002). Where the values come from:
 # - the fresh glycol is the capacity basis (ASSUMED, D-002); the fresh ammonia and the fresh
-#   hydrogen are solved by core's design specifications (`specs:`) for the reactor feed of
-#   US 4,739,051 A, Example 1 (SRC-1): 42.35 mol each per mol of glycol (D-004). They make up what
+#   hydrogen are solved by core's design specifications (`specs:`) for the reactor feed:
+#   42.35 mol each per mol of glycol, ASSUMED. US 4,739,051 A, Example 1 (SRC-1) gives the 50/50 gas
+#   and the glycol rate but no time unit for the 4 m3 of gas it circulates (D-004). They make up what
 #   the reactions, the purge and the scrubbed-gas losses take;
 # - R101 is a conversion step (process/reactions.yaml), adiabatic with its outlet at 210 C;
 # - the separators' splits (`recovery:`) are ASSUMED design specifications: V-101's from a flash
@@ -26,7 +27,7 @@ units:
   enthalpy_reference: {state: ideal_gas, temperature: 298.15}
 cases:
   - id: design
-    description: "Design case: 1600 kg/h of fresh diethylene glycol (about 1.26 t/h of morpholine, 10 kt/a in 8000 h), ammonia and hydrogen 42.35 mol each per mol of glycol at the reactor inlet, 210 C and 800 kPa(a) at the outlet (US 4,739,051 A, Example 1; D-002, D-004)"
+    description: "Design case: 1600 kg/h of fresh diethylene glycol (about 1.26 t/h of morpholine, 10 kt/a in 8000 h), ammonia and hydrogen 42.35 mol each per mol of glycol at the reactor inlet (ASSUMED), 210 C and 800 kPa(a) at the outlet (US 4,739,051 A, Example 1); D-002, D-004"
     default: true
     capacity: 1.26 t/h morpholine
     provenance: assumed
@@ -42,13 +43,13 @@ specs:
   - id: ammonia
     vary: {stream: S4, initial: 247.53}
     target: {stream: S10, component: NH3, quantity: ratio, basis: mole, per: {stream: S10, component: DEG}, value: 42.35}
-    provenance: given
-    source: "US 4,739,051 A (SRC-1), Example 1: 4 m3 (S.T.P.) per hour of a gas with 50 vol% ammonia over 1 litre of catalyst with 0.2 litre per hour of diglycol: 89.2 mol NH3 per 2.11 mol DEG (scripts/balance.py, D-004)"
+    provenance: assumed
+    source: "D-004: ASSUMED. US 4,739,051 A (SRC-1), Example 1, circulates 4 m3 (S.T.P.) of a gas with 50 vol% ammonia and feeds 0.2 litre per hour of diglycol, but gives no time unit for the gas; read here as 4 m3 per hour (scripts/balance.py). Inside the source's general range of 10 to 100 mol ammonia per mol diol"
   - id: hydrogen
     vary: {stream: S5, initial: 8.6208}
     target: {stream: S10, component: H2, quantity: ratio, basis: mole, per: {stream: S10, component: DEG}, value: 42.35}
-    provenance: given
-    source: "US 4,739,051 A (SRC-1), Example 1: as the ammonia, 50 vol% hydrogen (D-004)"
+    provenance: assumed
+    source: "D-004: ASSUMED, equal to the ammonia: US 4,739,051 A (SRC-1), Example 1, gives a gas of 50 vol% hydrogen and 50 vol% ammonia, but no hourly rate"
 
 feeds:
   - {id: DEGF, title: "Diethylene glycol (ethylene-glycol-1)", category: raw_material, ports: [{id: out, direction: out}]}
@@ -380,8 +381,8 @@ streams:
         temperature: {value: 413.49, provenance: assumed, source: "scripts/balance.py: the C-103 bottoms, not cooled (D-008)"}
         pressure: {value: 300, provenance: assumed, source: "D-007: pumped into the feed drum V-102"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 111.259, provenance: calculated, source: 'cheme process propagate: recycle X102 from S27 (tear, broyden)', fingerprint: e73e0cb4cec38076}
-        composition: {basis: mole_fraction, values: {DEG: 0.335793, NH3: 0.0, H2: 0.0, CH4: 0.0, MOR: 0.079292, MOE: 0.0, ADG: 0.139569, MDEG: 0.445346, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X102 from S27 (tear, broyden)', fingerprint: e73e0cb4cec38076}
+        flow: {value: 111.259, provenance: calculated, source: 'cheme process propagate: recycle X102 from S27 (tear, broyden)', fingerprint: d9a19c29cad8d9dc}
+        composition: {basis: mole_fraction, values: {DEG: 0.335793, NH3: 0.0, H2: 0.0, CH4: 0.0, MOR: 0.079292, MOE: 0.0, ADG: 0.139569, MDEG: 0.445346, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X102 from S27 (tear, broyden)', fingerprint: d9a19c29cad8d9dc}
   - id: S3
     title: Liquid glycol feed at the pump discharge
     from: M101.out
@@ -405,7 +406,7 @@ streams:
         pressure: {value: 1100, provenance: assumed, source: "D-003: above ammonia's 1003 kPa(a) saturation at 298 K (thermo)"}
         phase: {value: liquid, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {NH3: 1.0}, provenance: given, source: "design specification of this study: anhydrous liquid ammonia (ammonia-1, D-003)"}
-        flow: {value: 247.531, provenance: calculated, source: 'cheme process propagate: spec ammonia (S10 NH3 per S10 DEG (mole) 42.35)', fingerprint: 7631d4c7196ad1a6}
+        flow: {value: 247.531, provenance: calculated, source: 'cheme process propagate: spec ammonia (S10 NH3 per S10 DEG (mole) 42.35)', fingerprint: 423d991439103a45}
   - id: S5
     title: Fresh hydrogen
     from: H2F.out
@@ -417,7 +418,7 @@ streams:
         pressure: {value: 950, provenance: assumed, source: "D-003: hydrogen-1's product at 2850 kPa(a), let down"}
         phase: {value: vapor, provenance: assumed, source: "D-003"}
         composition: {basis: mass_fraction, values: {H2: 1.0}, provenance: given, source: "design specification of this study: hydrogen of process/design-basis.yaml (hydrogen-1, 99.9 mol% taken as pure, D-003)"}
-        flow: {value: 8.62083, provenance: calculated, source: 'cheme process propagate: spec hydrogen (S10 H2 per S10 DEG (mole) 42.35)', fingerprint: 7631d4c7196ad1a6}
+        flow: {value: 8.62083, provenance: calculated, source: 'cheme process propagate: spec hydrogen (S10 H2 per S10 DEG (mole) 42.35)', fingerprint: 423d991439103a45}
   - id: S6
     title: Loop gas from K-101
     from: K101.out
@@ -428,8 +429,8 @@ streams:
         temperature: {value: 336.51, provenance: assumed, source: "scripts/balance.py: K-101's discharge, ideal gas, isentropic efficiency 0.75 (D-009)"}
         pressure: {value: 930, provenance: assumed, source: "D-006: 180 kPa of loop pressure drop, ASSUMED"}
         phase: {value: vapor, provenance: assumed, source: "D-006"}
-        flow: {value: 13997.1, provenance: calculated, source: 'cheme process propagate: recycle K101 from S18 (tear, broyden)', fingerprint: e73e0cb4cec38076}
-        composition: {basis: mole_fraction, values: {DEG: 0.0, NH3: 0.456906, H2: 0.464279, CH4: 0.0737286, MOR: 0.000938307, MOE: 6.49777e-05, ADG: 0.0, MDEG: 0.0, H2O: 0.00408279}, provenance: calculated, source: 'cheme process propagate: recycle K101 from S18 (tear, broyden)', fingerprint: e73e0cb4cec38076}
+        flow: {value: 13997.1, provenance: calculated, source: 'cheme process propagate: recycle K101 from S18 (tear, broyden)', fingerprint: d9a19c29cad8d9dc}
+        composition: {basis: mole_fraction, values: {DEG: 0.0, NH3: 0.456906, H2: 0.464279, CH4: 0.0737286, MOR: 0.000938307, MOE: 6.49777e-05, ADG: 0.0, MDEG: 0.0, H2O: 0.00408279}, provenance: calculated, source: 'cheme process propagate: recycle K101 from S18 (tear, broyden)', fingerprint: d9a19c29cad8d9dc}
   - id: S7
     title: Loop gas with fresh ammonia and hydrogen
     from: M102.out

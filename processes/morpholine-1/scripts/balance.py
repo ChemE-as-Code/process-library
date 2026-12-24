@@ -14,8 +14,8 @@ script reads the streams propagate wrote and gives what core has no model for:
   (DESIGN.md L-2). Condensers are the reflux plus the distillate condensed at the top
   temperature; the reboilers close each column's balance.
 
-It also prints checks that are not flowsheet values: the reactor's gas ratio from US 4,739,051 A,
-Example 1, and the product split of its conversions against the reported one; a flash of V-101
+It also prints checks that are not flowsheet values: the arithmetic behind the ASSUMED gas ratio
+(US 4,739,051 A, Example 1, read as 4 m3 of gas per hour: the source gives no time unit), and the product split of its conversions against the reported one; a flash of V-101
 against the ASSUMED split; the dew points of the gas streams; the atom economy; the plant's energy
 closure; and the figures per kg of morpholine.
 
@@ -143,11 +143,11 @@ def main() -> None:
         return brentq(lambda x: sum(v * p_kpa / p_sat(c, x) for c, v in cond.items()) - 1.0,
                       285.0, 515.0)
 
-    # ---- the source's reactor feed and product split (D-004, D-005)
+    # ---- the reactor feed (ASSUMED) and the source's product split (D-004, D-005)
     deg = 0.2 * 1118.0 / 106.121 / 1000.0  # kmol/h in 0.2 l/h of glycol (1118 kg/m3)
-    each = 4.0 / 2 / MOLAR_VOLUME
-    print(f"US 4,739,051 A, Example 1: {each / deg:.2f} mol of ammonia and of hydrogen per mol of "
-          f"glycol; reactor feed here {n['S10']['NH3'] / n['S10']['DEG']:.2f} and "
+    each = 4.0 / 2 / MOLAR_VOLUME  # the source's 4 m3 of 50/50 gas, ASSUMED per hour
+    print(f"ASSUMED feed ratio, US 4,739,051 A, Example 1 read as 4 m3 of gas per hour: "
+          f"{each / deg:.2f} mol of ammonia and of hydrogen per mol of glycol; reactor feed here {n['S10']['NH3'] / n['S10']['DEG']:.2f} and "
           f"{n['S10']['H2'] / n['S10']['DEG']:.2f}")
     rx = yaml.safe_load((ROOT / "process/reactions.yaml").read_text(encoding="utf-8"))["reactions"]
     make = {c: 0.0 for c in ("MOR", "MOE", "ADG", "MDEG")}  # kg per kmol of fresh glycol

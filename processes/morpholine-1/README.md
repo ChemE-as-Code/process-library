@@ -31,7 +31,10 @@ Headline numbers and their caveats:
 - Per kg of product: 1.268 kg diethylene glycol (stoichiometric 1.218 per kg of morpholine), 0.196 kg
   ammonia, 6.8 g hydrogen, 0.119 kg scrubber water; 0.49 kWh of HP, 0.49 kWh of MP and 1.63 kWh of
   LP steam, 3.04 kWh to cooling water, 0.26 kWh of electricity; 0.568 kg of waste water, 12.4 g of
-  purge gas and 9.8 g of residue.
+  purge gas (6.6 g of it methane) and 9.8 g of residue.
+- The reactor's 42.35 mol each of ammonia and hydrogen per mol of glycol are ASSUMED: the source
+  gives no time unit for the gas it circulates (D-004). They set the loop gas, and with it the
+  compressor and the loop's heaters.
 - 95.7 mol% of the glycol becomes product; 3.4 % is lost as 2-methoxyethanol and 0.9 % in the
   residue purge. The product split is one laboratory example, the conversion that source's limit
   (D-004).

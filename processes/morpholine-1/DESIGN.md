@@ -18,7 +18,7 @@ in this work.
 
 | id | source | locator | access | used for |
 |---|---|---|---|---|
-| SRC-1 | US 4,739,051 A (BASF, 1988), https://patents.google.com/patent/US4739051A/en | Example 1: 1 l of Cu/Ni/Al 4:1:6 (atomic) catalyst, 8 bar, 210 C, 4 m3(S.T.P.)/h of gas with 50 vol% each of hydrogen and ammonia, 0.2 l/h of diethylene glycol; the condensate less ammonia and water holds 93 wt% morpholine, 3 wt% methylglycol, 4 wt% intermediates. Description: 170-250 C, mostly below 30 bar; less than 2 % unconverted diol; the intermediates (morpholinyldiglycol and relatives) go back with the fresh diol and are ultimately converted, selectivity about 95 %; the dissolved ammonia is distilled off and returned to the recycle gas; too much nickel makes methylglycol | read (Google Patents) | reactor, recycles, C-101 (D-001, D-004 to D-006) |
+| SRC-1 | US 4,739,051 A (BASF, 1988), https://patents.google.com/patent/US4739051A/en | Example 1: 1 l of Cu/Ni/Al 4:1:6 (atomic) catalyst, 8 bar, 210 C, 4 m3(S.T.P.) of gas with 50 vol% each of hydrogen and ammonia "continuously circulated" (no time unit given), 0.2 l/h of diethylene glycol; the condensate less ammonia and water holds 93 wt% morpholine, 3 wt% methylglycol, 4 wt% intermediates. Description: 170-250 C, mostly below 30 bar; for example 10-100 mol ammonia per mol diol, 100-1000 volumes of gas (effective) per volume of catalyst and hour, 20-70 vol% ammonia; less than 2 % unconverted diol; the intermediates (morpholinyldiglycol and relatives) go back with the fresh diol and are ultimately converted, selectivity about 95 %; the dissolved ammonia is distilled off and returned to the recycle gas; too much nickel makes methylglycol | read (Google Patents) | reactor, recycles, C-101 (D-001, D-004 to D-006) |
 | SRC-2 | US 8,293,075 B2 and US 8,246,793 B2 (BASF, 2012), https://patents.google.com/patent/US8293075B2/en, https://patents.google.com/patent/US8246793B2/en | work-up of crude morpholine: an ammonia column (16 bar), a water column at atmospheric pressure with 56 theoretical plates and water-free bottoms, vacuum columns; product at least 99.5 wt% with less than 0.5 wt% 2-methoxyethanol and at most 0.05 wt% water | read (Google Patents) | separation train, C-102's stages, grade (D-007) |
 | SRC-3 | US 4,647,663 A (1987), https://patents.google.com/patent/US4647663A/en | aminoethoxyethanol to morpholine; Table 2, run 2: 2.4 area % left over copper chromite at 220 C and 250 psig | read (Google Patents) | R5 (D-005) |
 | SRC-4 | WO 2011/067199 A1 (BASF, 2011), https://patents.google.com/patent/WO2011067199A1/en | the liquid-phase route at 200 bar with 65-70 % conversion; methoxyethanol formed from the glycol by decarbonylation | read (Google Patents) | R4, rejected route (D-001, D-004) |
@@ -58,11 +58,20 @@ Assumptions: battery-limit pressures and 298 K ASSUMED; water and triethylene gl
 glycol not modelled.
 
 ## D-004 Reactor (2026-12-24)
-Decision: R-101 follows SRC-1, Example 1: 210 C and 8 bar (taken as absolute) at the outlet,
-ammonia and hydrogen 42.35 mol each per mol of glycol at the inlet (4 m3(S.T.P.)/h of 50/50 gas
-over 0.2 l/h of glycol; two design specifications on the fresh feeds). Conversions on the fresh
-glycol from the source's product split: 93 wt% morpholine, 3 wt% 2-methoxyethanol, 4 wt%
-intermediates, with 98 % of the glycol converted.
+Decision: R-101 follows SRC-1, Example 1: 210 C and 8 bar (taken as absolute) at the outlet, a gas
+of equal parts ammonia and hydrogen, over the source's catalyst load of 0.2 l of glycol per l and
+h. At the inlet 42.35 mol each of ammonia and hydrogen per mol of glycol, ASSUMED (two design
+specifications on the fresh feeds; see below). Conversions on the fresh glycol from the source's
+product split: 93 wt% morpholine, 3 wt% 2-methoxyethanol, 4 wt% intermediates, with 98 % of the
+glycol converted.
+- The feed ratios are ASSUMED. Example 1 circulates "4 m3 (S.T.P.)" of the 50/50 gas and gives no
+  time unit for it, so it does not state a ratio of gas to glycol. Read as 4 m3 per hour, it would
+  be 42.35 mol each per mol of glycol (scripts/balance.py); this reading is ours. It is plausible,
+  not proven: 42.35 lies within the source's general 10-100 mol ammonia per mol diol, and 4
+  m3(S.T.P.)/h over 1 l of catalyst is about 900 effective volumes per volume and hour at 8 bar and
+  210 C, within the source's 100-1000 (if that range means the volume at reaction conditions). No
+  independent source for the ratio was found (O-7). The loop gas, K-101's power (P2) and the loop's
+  heat exchange scale roughly with it; the stoichiometric feeds do not.
 - The main reaction (C4H10O3 + NH3 -> C4H9NO + 2 H2O) takes no hydrogen net: what the
   dehydrogenation gives, the hydrogenation takes back. The hydrogen keeps the catalyst active.
 - 2-Methoxyethanol: SRC-4 describes a decarbonylation of the glycol. The carbon monoxide is
@@ -71,7 +80,7 @@ intermediates, with 98 % of the glycol converted.
   would make hydrogen, and the purge would hold carbon monoxide.
 - The bed is adiabatic: 110 kW of reaction heat warm the large gas flow by 8 K, within the 10-20 K
   span SRC-1 wants, so the inlet is 475 K (scripts/balance.py).
-Assumptions: the 98 % is the source's limit ("less than 2 %" left); the 4 wt% of intermediates
+Assumptions: the feed ratios (above); the 98 % is the source's limit ("less than 2 %" left); the 4 wt% of intermediates
 split 1:3 into aminodiglycol and morpholinyl compounds, the latter lumped as
 2-(2-morpholinoethoxy)ethanol (MDEG); a laboratory bed's once-through split holds with recycled
 intermediates, 7 mol% methane and some water in the feed. No kinetics: the bed (7.3 m3) is scaled
@@ -208,7 +217,7 @@ heat capacity of 33 kJ/(kmol K): 1391 kmol/h x 33 x 313.3 x (1.24^0.252 - 1) / 3
 ## ASSUMED values (summary)
 
 1. Capacity and 8000 h/a (D-002); pure feeds and their conditions (D-003).
-2. 98 % glycol conversion; intermediates 1:3; MDEG as their stand-in; methanation (D-004).
+2. 42.35 mol each of ammonia and hydrogen per mol of glycol at the reactor inlet; 98 % glycol conversion; intermediates 1:3; MDEG as their stand-in; methanation (D-004).
 3. Conversion of the recycled intermediates (D-005).
 4. Purge 0.5 %; dissolved hydrogen 0.01 % and methane 0.03 %; scrubber water and capture (D-006).
 5. C-101's split, 800 kPa(a), reflux 0.2; loop pressure drop (D-006).
@@ -245,3 +254,4 @@ heat capacity of 33 kJ/(kmol K): 1391 kmol/h x 33 x 313.3 x (1.24^0.252 - 1) / 3
 - O-4 Treatment of the reaction water: recovery of the 2-methoxyethanol, or its real burden (D-011).
 - O-5 Heat integration: C-102's condenser and the effluent below 360 K go to cooling water (D-009).
 - O-6 A plant's specific consumptions, to bind the benchmarks.
+- O-7 A source for the ammonia and hydrogen ratios at the reactor inlet; a sensitivity case (D-004).

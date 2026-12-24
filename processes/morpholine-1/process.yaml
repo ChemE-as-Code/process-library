@@ -12,8 +12,10 @@ summary: >-
 description: |
   Diethylene glycol is aminated with a large excess of ammonia and hydrogen and closes to the
   morpholine ring with the loss of two waters. The reactor follows Example 1 of BASF's US 4,739,051
-  A: copper-nickel on alumina, 210 C, 8 bar, ammonia and hydrogen 42.35 mol each per mol of glycol,
-  organic product 93 wt% morpholine, 3 wt% 2-methoxyethanol and 4 wt% intermediates. The main
+  A: copper-nickel on alumina, 210 C, 8 bar, equal parts of ammonia and hydrogen,
+  organic product 93 wt% morpholine, 3 wt% 2-methoxyethanol and 4 wt% intermediates. The ratio of 42.35 mol
+  each of ammonia and hydrogen per mol of glycol is ASSUMED: the example gives no time unit for the
+  gas it circulates. The main
   reaction uses no hydrogen net; the make-up covers the purge and the side reaction to
   2-methoxyethanol. 2-(2-Aminoethoxy)ethanol is a recycled intermediate, not a co-product.
 
@@ -34,8 +36,9 @@ facets:
   product_classes: [chemicals]
   unit_operations: [reaction, distillation, compression, absorption, separation]
   region: generic
-# Honest claim: concept is the lowest level of the manifest. Capacity, purges, several splits and
-# the duties' basis are assumed; the reactor feed, conditions and product split are from
+# Honest claim: concept is the lowest level of the manifest. Capacity, the reactor's ammonia and
+# hydrogen ratios, purges, several splits and the duties' basis are assumed; the reactor's
+# temperature, pressure, gas composition and product split are from
 # US 4,739,051 A (DESIGN.md).
 maturity: concept
 validation:
@@ -43,7 +46,8 @@ validation:
   notes: >-
     Concept continuous PFD with closed mass, component and element balances (cheme validate; cheme
     assess lca --balance: mass, C, H, N and O). cheme process propagate solves the fresh ammonia and
-    hydrogen with two design specifications (US 4,739,051 A, Example 1) together with two tears.
+    hydrogen with two design specifications (42.35 mol each per mol of glycol, ASSUMED, DESIGN.md
+    D-004) together with two tears.
     scripts/balance.py gives the duties and powers (no benchmarked property package of core covers the
     system) and closes the plant's energy balance within 1 kW. scripts/columns.py calculates the water
     column stage by stage with NRTL and the minimum refluxes; it is consistent with one published
@@ -62,7 +66,7 @@ chemistry:
   outputs:
     - {chemical: morpholine, role: main-product, inventory_key: "product:MORP", note: "Morpholine 99.6 wt%, 1.26 t/h"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Reaction water with 4.8 wt% 2-methoxyethanol to treatment, 0.568 kg per kg"}
-    - {chemical: methane, role: waste, note: "Methane with hydrogen in the washed purge gas product:PURGE to thermal oxidation, 12.4 g per kg"}
+    - {chemical: methane, role: waste, note: "6.6 g of methane per kg of product, in the washed purge gas product:PURGE (12.4 g per kg in all: 53 wt% methane, 42 wt% hydrogen, the rest ammonia and water) to thermal oxidation"}
   utilities:
     - {chemical: steam, role: utility, inventory_key: "feed:HPS", note: "HP steam 4000 kPa(a), 0.49 kWh per kg: the loop-gas superheater"}
     - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam 1500 kPa(a), 0.49 kWh per kg: the ammonia and morpholine columns"}

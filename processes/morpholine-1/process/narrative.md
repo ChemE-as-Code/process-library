@@ -34,7 +34,7 @@ behind it in `DESIGN.md`.
 
 The loop gas (ammonia, hydrogen and the methane that builds up) carries the glycol through the
 reactor. K-101 returns it; fresh ammonia and fresh hydrogen are set so that the reactor inlet
-holds the source's excess of both over the glycol. E-102 heats the gas against the effluent and
+holds the design excess of both over the glycol. E-102 heats the gas against the effluent and
 E-101 superheats it with HP steam. The fresh glycol and the recycled glycol and intermediates
 meet in V-102, P-101 pumps them, and they are sprayed into the superheated gas and evaporate. In
 R-101, a fixed bed of copper-nickel on alumina, the glycol is aminated and closes to the ring;

@@ -3,8 +3,8 @@
 Fast and without core: the flowsheet's streams (propagated by core, the duties given by
 scripts/balance.py) are read as YAML, and the statements the folder makes are checked:
 
-- the reactor feed holds the gas ratio of US 4,739,051 A, Example 1, and the conversions give its
-  product split; the main reaction uses no hydrogen;
+- the reactor feed holds the ASSUMED gas ratio and says so (US 4,739,051 A, Example 1, gives no time
+  unit for its gas), and the conversions give that example's product split; the main reaction uses no hydrogen;
 - the plant closes its mass and element balances; the feeds are not below stoichiometry and the
   excess is what the named losses take;
 - the hydrogen make-up equals the purge and the side reaction to 2-methoxyethanol;
@@ -55,9 +55,12 @@ def _kg(st: dict) -> float:
     return st["flow"]["value"]
 
 
-def test_reactor_feed_follows_the_patent_example(streams: dict) -> None:
+def test_reactor_feed_ratio_is_assumed(streams: dict) -> None:
+    specs = _load("process/flowsheet.yaml")["specs"]
+    assert {s["id"]: s["provenance"] for s in specs} == {"ammonia": "assumed", "hydrogen": "assumed"}
+    assert all("ASSUMED" in s["source"] for s in specs)
     feed = _kmol(streams["S10"])
-    ratio = (4.0 / 2 / 22.414) / (0.2 * 1.118 / 106.121)  # 4 m3/h of 50/50 gas, 0.2 l/h of glycol
+    ratio = (4.0 / 2 / 22.414) / (0.2 * 1.118 / 106.121)  # 4 m3 of 50/50 gas ASSUMED per hour, 0.2 l/h of glycol
     assert feed["NH3"] / feed["DEG"] == pytest.approx(ratio, rel=1e-3)
     assert feed["H2"] / feed["DEG"] == pytest.approx(ratio, rel=1e-3)
     assert streams["S11"]["temperature"]["value"] == pytest.approx(483.15)
@@ -109,6 +112,12 @@ def test_hydrogen_make_up_is_purge_and_side_reaction(streams: dict) -> None:
     fed, purge, crude = (_kmol(streams[s]) for s in ("S5", "S21", "S24"))
     methoxyethanol = crude["MOE"] + _kmol(streams["S26"])["MOE"]
     assert purge["CH4"] == pytest.approx(methoxyethanol, rel=1e-3)
+    # the methane stated in process.yaml is not the mass of the whole purge
+    product = _kg(streams["S26"])
+    assert 1000 * purge["CH4"] * MW["CH4"] / product == pytest.approx(6.6, abs=0.05)
+    assert 1000 * _kg(streams["S21"]) / product == pytest.approx(12.4, abs=0.05)
+    note = next(o["note"] for o in _load("process.yaml")["chemistry"]["outputs"] if o["chemical"] == "methane")
+    assert note.startswith("6.6 g of methane per kg") and "12.4 g per kg in all" in note
     assert fed["H2"] == pytest.approx(purge["H2"] + 2 * methoxyethanol, rel=1e-3)
 
 
