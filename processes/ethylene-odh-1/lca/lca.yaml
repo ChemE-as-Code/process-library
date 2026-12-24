@@ -23,7 +23,7 @@ boundary: cradle-to-gate
 case: design
 year: 2026
 location: GLO
-technology: "Oxidative dehydrogenation of ethane with 99.7 mol% oxygen and steam (59:24:17 ethane:oxygen:steam) over MoVNbTe mixed oxide in a salt-cooled multitubular reactor, 316 C salt, 3.81 bar(a) inlet (52.5 % ethane conversion, 82.5 % ethylene and 12 % acetic acid selectivity, US 12 829 514 B2); acetic acid by condensation, ethyl acetate extraction and distillation; three-stage compression, catalytic removal of acetylene and oxygen, amine and caustic wash, drying, demethaniser, C2 splitter with ethane recycle; tail gas boiler, surplus HP steam exported; 400 kt/a ethylene, 126 kt/a acetic acid"
+technology: "Oxidative dehydrogenation of ethane with 99.7 mol% oxygen and steam (59:23.6:17 ethane:oxygen:steam) over MoVNbTe mixed oxide in a salt-cooled multitubular reactor, 314 C salt, 3.81 bar(a) inlet (52.3 % ethane conversion, 82.3 % ethylene, 12.2 % acetic acid, 3.6 % CO and 1.9 % CO2 selectivity, one pilot run of US 12 829 514 B2 and US 12 454 500 B2); acetic acid by condensation, ethyl acetate extraction and distillation; three-stage compression, catalytic removal of acetylene and oxygen, amine and caustic wash, drying, demethaniser, C2 splitter with ethane recycle; tail gas boiler, surplus HP steam exported; 400 kt/a ethylene, 128 kt/a acetic acid"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 system_model: cutoff
 allocation:
@@ -72,11 +72,11 @@ flows:
   # --- emissions to air: the amine unit's CO2 vent (process CO2) and the boiler's flue gas (fired CO2)
   - key: product:CO2V
     emission: true
-    source: "process CO2 S22 to atmosphere: CO2 of the reactor and of the raw gas treatment, 7.00 t/h (D-008)"
+    source: "process CO2 S22 to atmosphere: CO2 of the reactor and of the raw gas treatment, 5.38 t/h (D-008)"
   - key: product:FLUE
     emission: true
-    source: "flue gas S40 of the tail gas boiler: fired CO2 7.12 t/h (D-011)"
-  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "the sum of the process CO2 (S22, 0.140 kg/kg ethylene) and the fired CO2 (S40, 0.142 kg/kg), unallocated; DESIGN.md D-011 keeps the two apart"}
+    source: "flue gas S40 of the tail gas boiler: fired CO2 8.66 t/h (D-011)"
+  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "the sum of the process CO2 (S22, 0.108 kg/kg ethylene) and the fired CO2 (S40, 0.173 kg/kg), unallocated; DESIGN.md D-011 keeps the two apart"}
   - {key: emission:C2H4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "ethylene lost with the CO2 vent, ASSUMED 0.02 % of the gas (D-008); none in the flue gas (complete combustion, D-011)"}
   - {key: emission:C2H6, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "ethane lost with the CO2 vent, ASSUMED 0.02 % of the gas (D-008)"}
   - {key: emission:N2, free: true, source: "atmospheric N2 of the combustion air returned"}
@@ -114,7 +114,7 @@ operation:
   life_years: 25
   source: "design basis operating time 8000 h/a (ASSUMED, D-002); 25 a service life ASSUMED"
 cutoff:
-  - {id: amine-make-up, title: "Amine make-up of the CO2 wash", unit: kg, per_year: 80000, reason: "not sourced: ASSUMED about 1.5 kg per t of CO2 removed (56 kt/a); about 0.006 % of the input mass", source: "D-008, ASSUMED"}
+  - {id: amine-make-up, title: "Amine make-up of the CO2 wash", unit: kg, per_year: 65000, reason: "not sourced: ASSUMED about 1.5 kg per t of CO2 removed (43 kt/a); about 0.006 % of the input mass", source: "D-008, ASSUMED"}
 emission_exclusions:
   - {id: boiler-nox-co, method: combustion, equipment: [F-401], reason: "The tail gas burns completely to CO2 in the model (D-011); the boiler's CO and NOx are not estimated: no factor for a CO-rich, nitrogen-free tail gas was read."}
   - {id: small-drives, method: non-routine, reason: "Pumps (solvent, amine, process water, reflux), the molten-salt circulation and the boiler's fan are not in the electricity; the salt pumps are the largest of them and are not sized (D-010, L-4)."}

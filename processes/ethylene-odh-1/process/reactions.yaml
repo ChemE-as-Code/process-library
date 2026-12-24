@@ -2,9 +2,8 @@
 #
 # ODH_* (reactor R101): a lumped conversion model, NOT kinetics (DESIGN.md D-004): one formation
 # reaction from ethane per product; the extents follow from the step's `selectivity:`
-# (flowsheet.yaml): 52.5 % ethane conversion, 82.5 % selectivity to ethylene and 12 % to acetic
-# acid of a pilot tube (US 12 829 514 B2, SRC-1). CO and CO2 share the rest of the carbon in the
-# ratio of a sister run (US 12 780 763 B2, SRC-2).
+# (flowsheet.yaml): conversion and all four main selectivities of one window of one pilot run
+# (US 12 454 500 B2, SRC-6, and US 12 829 514 B2 / WO 2022/194793 A1, SRC-1).
 # TRT_* (raw gas treatment R201A, R201B): acetylene, a little ethylene and the residual oxygen
 # removed by oxidation, chiefly of the CO (D-007); conversions ASSUMED inside the ranges of
 # EP 4 778 909 A1 (SRC-5). TRT_CO is keyed on the oxygen: the CO is in excess.
@@ -44,7 +43,7 @@ reactions:
     equation: C2H4 + 3 O2 -> 2 CO2 + 2 H2O
     stoichiometry: {C2H4: -1, O2: -3, CO2: 2, H2O: 2}
     heat_of_reaction: {value: -1323152.0, temperature: 298.15, provenance: given, source: "sum of the ideal-gas formation enthalpies at 298.15 K of materials.yaml (chemicals 1.5.2, SRC-13)"}
-    conversion: {key: C2H4, value: 0.005, provenance: assumed, source: "D-007: 0.5 % of the ethylene lost, the low end of SRC-5's range (below 2 % down to below 0.5 %)"}
+    conversion: {key: C2H4, value: 0.002, provenance: assumed, source: "D-007: 0.2 % of the ethylene lost, ASSUMED inside SRC-5's particular limit of below 0.5 %; 0.5 % would need more oxygen than the gas holds"}
     sources: ["https://patents.google.com/patent/EP4778909A1/en"]
   - id: TRT_CO
     equation: CO + 1/2 O2 -> CO2

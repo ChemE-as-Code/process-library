@@ -12,9 +12,9 @@ checked by [`cheme-as-code`](https://github.com/ChemE-as-Code/core).
 
 A plant that oxidises ethane to ethylene and acetic acid (oxidative dehydrogenation, ODH), 400 kt/a
 of ethylene: ethane, oxygen from asu-1 and steam react over a MoVNbTe mixed oxide in tubes cooled by
-molten salt at 316 C. The reactor is a conversion step with the conversion (52.5 %) and
-selectivities (82.5 % ethylene, 12 % acetic acid) of one pilot run in an open patent
-(US 12 829 514 B2, Table 3). Water and acetic acid condense from the effluent; the acid is extracted
+molten salt at 314 C. The reactor is a conversion step with the conversion (52.3 %), the selectivities
+(82.3 % ethylene, 12.2 % acetic acid, 3.6 % CO, 1.9 % CO2) and the measured residual oxygen of one
+pilot run that two open patents describe (US 12 829 514 B2, US 12 454 500 B2). Water and acetic acid condense from the effluent; the acid is extracted
 with ethyl acetate and distilled. The gas is compressed, freed of acetylene and residual oxygen over a
 catalyst, washed free of CO2, dried and separated in a demethaniser and a C2 splitter; the ethane is
 recycled with a 0.5 % purge. The tail gas fires a boiler, and the steam the plant does not use is
@@ -23,14 +23,14 @@ propagate`; the duties come from `scripts/balance.py`, cross-checked with DWSIM 
 can represent the units.
 
 Headline numbers and their caveats:
-- 50.0 t/h of ethylene (99.97 mol%, 0.3 ppm acetylene, 1.3 ppm CO2) and 15.7 t/h of acetic acid
-  (99.8 wt%) from 66.4 t/h of ethane and 54.4 t/h of oxygen: 1.327 kg of ethane, 1.087 kg of oxygen
-  and 0.315 kg of acid per kg of ethylene, unallocated. The yields are one pilot run's; the split of
-  the lost carbon between CO and CO2 comes from another run (D-004). Separations are ASSUMED recoveries.
-- CO2, unallocated: 0.140 kg per kg of ethylene from the process (amine unit) and 0.142 kg fired
-  (tail gas boiler), kept apart (D-011). With the exergy allocation ethylene carries 87.2 % of the
-  burdens, the acid 8.7 % and the exported steam 4.1 % (D-013).
-- 27.3 MW of electricity (546 kWh per t of ethylene) for the product gas and refrigeration
+- 50.0 t/h of ethylene (99.97 mol%, 0.3 ppm acetylene, 1.0 ppm CO2) and 16.0 t/h of acetic acid
+  (99.8 wt%) from 66.5 t/h of ethane and 53.7 t/h of oxygen: 1.329 kg of ethane, 1.074 kg of oxygen
+  and 0.319 kg of acid per kg of ethylene, unallocated. The yields are one pilot run's; its
+  oxygen feed is reconciled with the measured residual oxygen, 1.7 % below the printed ratio (D-004). Separations are ASSUMED recoveries.
+- CO2, unallocated: 0.108 kg per kg of ethylene from the process (amine unit) and 0.173 kg fired
+  (tail gas boiler), kept apart (D-011). With the exergy allocation ethylene carries 86.8 % of the
+  burdens, the acid 8.8 % and the exported steam 4.5 % (D-013).
+- 28.2 MW of electricity (564 kWh per t of ethylene) for the product gas and refrigeration
   compressors, a shortcut estimate; pumps and the salt circulation are not counted (D-010).
 - **Flammability: the mixed reactor feed is about 5 to 6 points outside the flammable range at ambient
   conditions and probably inside it at the reactor inlet's temperature and pressure (D-014). This is an
@@ -44,7 +44,7 @@ Headline numbers and their caveats:
 | `process/design-basis.yaml` | capacity, feeds, products, utilities, site |
 | `process/materials.yaml`, `process/flowsheet.yaml`, `process/reactions.yaml` | components, blocks, steps, streams and reactions: the source of the generated BFD and PFD (`process/*.xml`, `cheme process build`) |
 | `process/simulation.yaml` | the DWSIM cross-check (`cheme process simulate --check`), with the excluded units and the reasons (D-012) |
-| `equipment/equipment-list.yaml`, `piping/line-list.yaml`, `control/instrument-list.yaml` | lists, consistent with the P&IDs |
+| `equipment/equipment-list.yaml`, `piping/line-list.yaml`, `control/instrument-list.yaml` | lists at concept: the PFD's items and lines with a first-pass DN, and the control, analysis and proposed trip functions (D-016) |
 | `control/cause-effect.yaml` | interlocks and trips (cause and effect) |
 | `safety/` | HAZOP studies (`safety/hazop/<id>/study.yaml`) and the risk matrix they rate against; `safety/README.md` says how |
 | `lca/` | the preliminary gate-to-gate LCI (`lca/lca.yaml`, `lca/mappings.yaml`; the rest written by `cheme assess lca --write`) |
@@ -52,7 +52,7 @@ Headline numbers and their caveats:
 | `reviews/` | review records |
 | `runs/` | one record per design session, written by `cheme runs record` (`runs/README.md`); never edited |
 | `DESIGN.md`, `PROGRESS.md`, `STAGES.md` | decisions, change log, stage definitions |
-| `scripts/` | `balance.py`: every duty but the reactor's and the boiler's, the temperatures that follow from a balance, and the plant's checks (D-010); `extraction.py`: the acid extraction with UNIFAC-LLE (D-006) |
+| `scripts/` | `balance.py`: every duty but the reactor's and the boiler's, the temperatures that follow from a balance, and the plant's checks (D-010); `extraction.py`: the acid extraction with UNIFAC-LLE (D-006); `line_sizes.py`: the line list's DN (D-016) |
 | `.claude/skills/` | how an agent works here (not in git: run `cheme skills update` once after cloning) |
 
 ## How this repository works
@@ -78,6 +78,7 @@ cheme process streams           # stream table with provenance, block balances
 cheme process propagate --fill  # feeds, recycles, reactors, separators and the conversion duties
 cheme run scripts/balance.py    # temperatures, duties and checks (then propagate again)
 cheme run scripts/extraction.py # the acid extraction
+cheme run scripts/line_sizes.py # the line list's DN against the flowsheet
 cheme process simulate --check  # the DWSIM cross-check (needs the cheme-dwsim image)
 cheme process reactors          # the conversion steps: extents, heats of reaction, duties
 cheme assess lca --write        # the preliminary LCI

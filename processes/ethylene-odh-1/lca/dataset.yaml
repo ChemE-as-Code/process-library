@@ -12,18 +12,19 @@ basis: 1 h of operation
 location: GLO
 year: 2026
 boundary: gate-to-gate foreground of the plant
-technology: Oxidative dehydrogenation of ethane with 99.7 mol% oxygen and steam (59:24:17 ethane:oxygen:steam)
-  over MoVNbTe mixed oxide in a salt-cooled multitubular reactor, 316 C salt, 3.81 bar(a) inlet (52.5
-  % ethane conversion, 82.5 % ethylene and 12 % acetic acid selectivity, US 12 829 514 B2); acetic acid
-  by condensation, ethyl acetate extraction and distillation; three-stage compression, catalytic removal
-  of acetylene and oxygen, amine and caustic wash, drying, demethaniser, C2 splitter with ethane recycle;
-  tail gas boiler, surplus HP steam exported; 400 kt/a ethylene, 126 kt/a acetic acid
+technology: Oxidative dehydrogenation of ethane with 99.7 mol% oxygen and steam (59:23.6:17 ethane:oxygen:steam)
+  over MoVNbTe mixed oxide in a salt-cooled multitubular reactor, 314 C salt, 3.81 bar(a) inlet (52.3
+  % ethane conversion, 82.3 % ethylene, 12.2 % acetic acid, 3.6 % CO and 1.9 % CO2 selectivity, one pilot
+  run of US 12 829 514 B2 and US 12 454 500 B2); acetic acid by condensation, ethyl acetate extraction
+  and distillation; three-stage compression, catalytic removal of acetylene and oxygen, amine and caustic
+  wash, drying, demethaniser, C2 splitter with ethane recycle; tail gas boiler, surplus HP steam exported;
+  400 kt/a ethylene, 128 kt/a acetic acid
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
 - key: cutoff:amine-make-up
   title: Amine make-up of the CO2 wash
-  amount: 10.0
-  reason: 'not sourced: ASSUMED about 1.5 kg per t of CO2 removed (56 kt/a); about 0.006 % of the input
+  amount: 8.125
+  reason: 'not sourced: ASSUMED about 1.5 kg per t of CO2 removed (43 kt/a); about 0.006 % of the input
     mass'
   source: D-008, ASSUMED
 - key: emission-excluded:boiler-nox-co
@@ -70,7 +71,7 @@ valid_until: 2031
 system_model: cutoff
 technology_level: new
 production_volume:
-  amount: 400142400.0
+  amount: 400148800.0
   unit: kg/a
   source: product:ETHYLENE per hour x operation.hours_per_year (8000 h/a)
 classification:
@@ -94,7 +95,7 @@ exchanges:
 - key: feed:ETH
   title: Purity ethane (propane-free)
   type: input
-  amount: 66367.9
+  amount: 66457.3
   unit: kg
   link:
     source: fresh ethane S1 (D-003)
@@ -118,7 +119,7 @@ exchanges:
 - key: feed:OXY
   title: Gaseous oxygen 99.7 mol% from asu-1
   type: input
-  amount: 54351.3
+  amount: 53701.8
   unit: kg
   link:
     source: oxygen S6 (D-003, D-004)
@@ -141,7 +142,7 @@ exchanges:
 - key: feed:DMW
   title: Demineralised water for the dilution steam
   type: input
-  amount: 21593.9
+  amount: 21704.7
   unit: kg
   link:
     source: dilution steam S4 (D-004, D-005)
@@ -163,7 +164,7 @@ exchanges:
 - key: feed:CAUSTIC
   title: Fresh caustic soda solution 10 wt%
   type: input
-  amount: 574.345
+  amount: 441.71
   unit: kg
   link:
     source: 'fresh caustic S24 (D-008): 3 mol NaOH per mol CO2, ASSUMED excess'
@@ -187,7 +188,7 @@ exchanges:
 - key: feed:SOLV
   title: Ethyl acetate make-up
   type: input
-  amount: 11.3775
+  amount: 11.4401
   unit: kg
   link:
     source: 'solvent make-up S53 (D-006): the losses with the acid and the process water; hydrolysis of
@@ -211,7 +212,7 @@ exchanges:
 - key: feed:AIR
   title: Combustion air
   type: input
-  amount: 26142.1
+  amount: 29898.2
   unit: kg
   free: true
   streams:
@@ -232,7 +233,7 @@ exchanges:
 - key: feed:POWER
   title: Electric power (compressor drives, D-010)
   type: input
-  amount: 27326.2
+  amount: 28186.4
   unit: kWh
   link:
     source: product gas compressor Q6 and refrigeration Q18 as electric motors (D-010); pumps, the salt
@@ -254,7 +255,7 @@ exchanges:
 - key: product:ETHYLENE
   title: Polymer-grade ethylene
   type: product
-  amount: 50017.8
+  amount: 50018.6
   unit: kg
   provenance: calculated
   streams:
@@ -266,16 +267,16 @@ exchanges:
   state:
     pressure: 19.0
     temperature: -30.76
-    purity: 0.999654
+    purity: 0.999651
     basis: mole
     component: C2H4
   composition:
     fractions:
-      C2H6: 0.000356242
-      C2H4: 0.999634361
-      C2H2: 2.84e-07
-      CH4: 7.112e-06
-      CO2: 2.001e-06
+      C2H6: 0.000359578
+      C2H4: 0.999631477
+      C2H2: 2.85e-07
+      CH4: 7.122e-06
+      CO2: 1.539e-06
     formulas:
       C2H6: C2H6
       C2H4: C2H4
@@ -286,7 +287,7 @@ exchanges:
 - key: product:ACETIC
   title: Glacial acetic acid
   type: product
-  amount: 15736.5
+  amount: 15967.1
   unit: kg
   provenance: calculated
   streams:
@@ -298,14 +299,14 @@ exchanges:
   state:
     pressure: 1.5
     temperature: 40.0
-    purity: 0.995493
+    purity: 0.99551
     basis: mole
     component: ACOH
   composition:
     fractions:
-      H2O: 0.001219943
-      ACOH: 0.998116968
-      ETAC: 0.00066309
+      H2O: 0.001216174
+      ACOH: 0.998126715
+      ETAC: 0.000657111
     formulas:
       H2O: H2O
       ACOH: C2H4O2
@@ -314,7 +315,7 @@ exchanges:
 - key: product:CO2V
   title: Process CO2 of the amine unit to atmosphere
   type: output
-  amount: 7131.47
+  amount: 5515.77
   unit: kg
   provenance: calculated
   streams:
@@ -326,10 +327,10 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      C2H6: 0.001666373
-      C2H4: 0.001417487
-      CO2: 0.981772369
-      H2O: 0.01514377
+      C2H6: 0.002174709
+      C2H4: 0.001835319
+      CO2: 0.976247259
+      H2O: 0.019742713
     formulas:
       C2H6: C2H6
       C2H4: C2H4
@@ -339,7 +340,7 @@ exchanges:
 - key: product:FLUE
   title: Flue gas of the tail gas boiler to atmosphere (fired CO2)
   type: output
-  amount: 30060.7
+  amount: 34723.4
   unit: kg
   provenance: calculated
   streams:
@@ -351,11 +352,11 @@ exchanges:
   basic_uncertainty: 1.05
   composition:
     fractions:
-      N2: 0.667094752
-      O2: 0.032211556
-      AR: 0.00676697
-      CO2: 0.236770943
-      H2O: 0.057155779
+      N2: 0.660495956
+      O2: 0.031965793
+      AR: 0.005788519
+      CO2: 0.249452142
+      H2O: 0.052297589
     formulas:
       N2: N2
       O2: O2
@@ -366,7 +367,7 @@ exchanges:
 - key: product:WATER
   title: Stripped process water to wastewater treatment
   type: output
-  amount: 65422.1
+  amount: 65449.9
   unit: kg
   provenance: calculated
   link:
@@ -385,9 +386,9 @@ exchanges:
     route: wastewater-treatment
   composition:
     fractions:
-      H2O: 0.999501329
-      ACOH: 0.00048426
-      ETAC: 1.4411e-05
+      H2O: 0.99949529
+      ACOH: 0.000490226
+      ETAC: 1.4484e-05
     formulas:
       H2O: H2O
       ACOH: C2H4O2
@@ -396,7 +397,7 @@ exchanges:
 - key: product:SPENT
   title: Spent caustic to treatment
   type: output
-  amount: 671.628
+  amount: 541.077
   unit: kg
   provenance: calculated
   link:
@@ -416,9 +417,9 @@ exchanges:
     hazardous: true
   composition:
     fractions:
-      H2O: 0.896049495
-      NAOH: 0.028783493
-      NA2CO3: 0.075167012
+      H2O: 0.900765574
+      NAOH: 0.027476289
+      NA2CO3: 0.071758136
     formulas:
       H2O: H2O
       NAOH: NaOH
@@ -427,7 +428,7 @@ exchanges:
 - key: product:HPS
   title: HP steam 4000 kPa(a) exported
   type: product
-  amount: 78937.9
+  amount: 85942.0
   unit: kWh
   properties:
     exergy: 1456.025139
@@ -449,7 +450,7 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 137578.9
+  amount: 131566.1
   unit: kWh
   link:
     source: Q5, Q7, Q8, Q10, Q19, Q22, Q24, Q26 (D-010)
@@ -501,7 +502,7 @@ exchanges:
 - key: emission:AR
   title: AR to the environment
   type: emission
-  amount: 203.4198637
+  amount: 200.9970771
   unit: kg
   provenance: calculated
   free: true
@@ -548,7 +549,7 @@ exchanges:
 - key: emission:C2H4
   title: C2H4 to the environment
   type: emission
-  amount: 10.10876925
+  amount: 10.12319717
   unit: kg
   provenance: calculated
   link:
@@ -575,7 +576,7 @@ exchanges:
 - key: emission:C2H6
   title: C2H6 to the environment
   type: emission
-  amount: 11.88369177
+  amount: 11.99519648
   unit: kg
   provenance: calculated
   link:
@@ -668,13 +669,13 @@ exchanges:
 - key: emission:CO2
   title: CO2 to the environment
   type: emission
-  amount: 14118.98049
+  amount: 14046.58185
   unit: kg
   provenance: calculated
   link:
     elementary:
       subcompartment: non-urban-high-stack
-    source: the sum of the process CO2 (S22, 0.140 kg/kg ethylene) and the fired CO2 (S40, 0.142 kg/kg),
+    source: the sum of the process CO2 (S22, 0.108 kg/kg ethylene) and the fired CO2 (S40, 0.173 kg/kg),
       unallocated; DESIGN.md D-011 keeps the two apart
   cas: 124-38-9
   flow:
@@ -689,7 +690,7 @@ exchanges:
   streams:
   - S22
   - S40
-  source: the sum of the process CO2 (S22, 0.140 kg/kg ethylene) and the fired CO2 (S40, 0.142 kg/kg),
+  source: the sum of the process CO2 (S22, 0.108 kg/kg ethylene) and the fired CO2 (S40, 0.173 kg/kg),
     unallocated; DESIGN.md D-011 keeps the two apart
   pedigree:
     scores: [3, 4, 1, 3, 3]
@@ -729,7 +730,7 @@ exchanges:
 - key: emission:H2O
   title: H2O to the environment
   type: emission
-  amount: 1826.140068
+  amount: 1924.846382
   unit: kg
   provenance: calculated
   free: true
@@ -751,7 +752,7 @@ exchanges:
 - key: emission:N2
   title: N2 to the environment
   type: emission
-  amount: 20053.3352
+  amount: 22934.66528
   unit: kg
   provenance: calculated
   free: true
@@ -816,7 +817,7 @@ exchanges:
 - key: emission:O2
   title: O2 to the environment
   type: emission
-  amount: 968.3019163
+  amount: 1109.961022
   unit: kg
   provenance: calculated
   free: true
@@ -897,9 +898,9 @@ provenance:
   plant: Ethylene and acetic acid by oxidative dehydrogenation of ethane (400 kt/a ethylene)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:4b8c369a7ce9aabea20c14576c39236afbc11b7bcedad95fdffcab319874a1c9
-    lca/lca.yaml: sha256:54410a491c96c9567e83221d0e24976d3668d7ef2c18aedae5b5736617344b48
-    process.yaml: sha256:b8355aa22f12f1cd4e45c2e60f6efbe14a5dc67eaf92f8a1767d471df48957a2
-    process/flowsheet.yaml: sha256:ce6de038273f11b06ad6de644f3a7921ea904a4a19f157f0a05142bffdea26bb
+    equipment/equipment-list.yaml: sha256:7042568fc23cae402e88d7a36d78eef542d84cc02977e67aeecb42b34dbcf74a
+    lca/lca.yaml: sha256:3e2abc02d615c831541806180753719c554a40c6e1d4217c4c1bd66c6092da5f
+    process.yaml: sha256:f9f1dac5a6c407e33db6259f12507bf44e74d319465e325b03e000c0db1af152
+    process/flowsheet.yaml: sha256:309985ac7405da912d7dd914dc843c95995ea44f1b17c4be7bc326108a4bad98
     process/materials.yaml: sha256:31c4d39148c45d53b6a814767f3d886dc4fa44c307d10836ed2fd7a5d73ed871
-    process/simulation.yaml: sha256:a966ed82885adba63b4ad0c8736b1e8aaf79ce12455b9e0b9f713a2241662e67
+    process/simulation.yaml: sha256:ca56930f2ae87b8c9649944313805a73642022eaf9b0347fd70d3a0092ec1e10
