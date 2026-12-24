@@ -1,0 +1,546 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Delayed coking of vacuum residue, 125 t/h (1.0 Mt/a, DESIGN.md D-002), once-through. The residue
+# is pumped (P-101), preheated by the main fractionator's pumparounds (E-101) and heated with a
+# little velocity steam in the fired heater (F-101) to 925 degF; it cokes in the drum pair R-101.
+# The vapours, with the steam that strips a full drum, go to the main fractionator C-201 (light and
+# heavy coker gas oil side draws); its overhead is condensed (E-201) into the receiver V-201. The
+# wet gas compressor K-201 and the gas plant C-301 make coker gas (C4 and lighter) and stabilised
+# naphtha. The coke is quenched, cut out with high-pressure water and drained (X-102).
+#
+# Every flow is a YEAR AVERAGE of the drum cycle (D-006): feed, heater, fractionator and gas plant
+# run continuously on one filling drum; steam-out, quench and cutting are batch steps on the other
+# drum, spread over the cycle here. Nothing here gives a peak load.
+#
+# Where the values come from:
+# - the feed is the vacuum residue of refinery-distillation-1 on its four defined surrogate lumps
+#   (process/materials.yaml, D-003), because core takes no pseudocomponents in a flowsheet (L-1);
+# - the drums are one conversion step with one lumped reaction (process/reactions.yaml, D-004) whose
+#   stoichiometry reproduces an open yield correlation (scripts/yields.py), not kinetics (L-2);
+# - fractionator, receiver, gas plant and decoking are component splits (`recovery:`, D-008);
+# - `cheme process propagate --fill` solves the material balance and the air specification;
+# - heater duty and fuel, quench water, temperatures after mixing, duties and powers come from
+#   scripts/balance.py (D-006, D-007), which reads the propagated streams.
+schema: cheme/process/v1
+kind: flowsheet
+title: Delayed coking of vacuum residue, one coke drum pair, year average (1.0 Mt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case, year average of the drum cycle: 125 t/h of Johan Sverdrup vacuum residue (19.0 wt-% carbon residue, 1.84 wt-% S), heater outlet 925 degF (496 degC), drum 25 psig, no recycle (D-002 to D-006)"
+    default: true
+    capacity: 125 t/h vacuum residue
+    provenance: assumed
+    source: "D-002: 1.0 Mt/a in 8000 h, ASSUMED, the unit size the REF BREF uses as the basis of its delayed coker investment (SRC-1 section 4.7.1)"
+tolerance: {abs: 1.0, rel: 0.005}
+convergence: {method: wegstein, max_iterations: 200, tolerance: {abs: 0.001, rel: 1.0e-6}}
+specs:
+  - {id: air, vary: {stream: S29, initial: 57000.0, low: 51000.0, high: 90000.0}, target: {stream: S30, component: O2, quantity: fraction, basis: mole, value: 0.025}, provenance: assumed, source: "D-007: 2.5 mol-% O2 in the wet flue gas (about 3 % dry), ASSUMED excess air, as refinery-distillation-1"}
+feeds:
+  - {id: VR, title: "Vacuum residue (above 560 degC, from refinery-distillation-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: STM, title: "MP steam: heater coil velocity steam, drum steam-out, gas oil stripping (by mass)", category: raw_material, ports: [{id: coil, direction: out}, {id: drum, direction: out}, {id: frac, direction: out}]}
+  - {id: WATER, title: "Quench and cutting water make-up", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: FUEL, title: "Heater fuel (natural gas taken as methane)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AIR, title: "Combustion air", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: POWER, title: "Electric power", category: utility, utility: {kind: electricity}, ports: [{id: p101, direction: out, kind: energy}, {id: k201, direction: out, kind: energy}, {id: p301, direction: out, kind: energy}, {id: aux, direction: out, kind: energy}]}
+products:
+  - {id: COKE, title: "Green petroleum coke, dry mass", category: product, ports: [{id: in, direction: in}]}
+  - {id: GAS, title: "Coker gas (H2, C1 to C4, with the H2S) to amine treating and the refinery fuel gas", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: NAPH, title: "Coker naphtha (C5 to 430 degF), stabilised", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: LCGO, title: "Light coker gas oil (430 to 650 degF)", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: HCGO, title: "Heavy coker gas oil (above 650 degF)", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: SW, title: "Sour water (fractionator receiver, blowdown condensate) to the sour water stripper", category: wastewater, ports: [{id: v201, direction: in}, {id: e301, direction: in}]}
+  - {id: MOIST, title: "Water left in the drained coke (10 wt-% of the wet coke), evaporating in storage", category: emission, ports: [{id: in, direction: in}]}
+  - {id: STACK, title: "Heater flue gas to the stack", category: emission, ports: [{id: in, direction: in}]}
+  - id: STX
+    title: "Steam raised by the gas oil pumparounds, exported"
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1000, provenance: assumed, source: "D-007: MP steam, 1000 kPa(a), ASSUMED"}
+      supply_temperature: {value: 523.15, provenance: assumed, source: "D-007: 250 degC, ASSUMED"}
+    ports: [{id: pa, direction: in, kind: energy}]
+  - id: AMB
+    title: "Heat to the ambient air (air condensers, drum and heater losses, cutting water pit)"
+    category: utility
+    utility: {kind: air_cooling, supply_temperature: {value: 298.15, provenance: assumed, source: "D-007: ambient air 25 degC, ASSUMED"}}
+    ports: [{id: r101, direction: in, kind: energy}, {id: b101, direction: in, kind: energy}, {id: x102, direction: in, kind: energy}, {id: e301, direction: in, kind: energy}, {id: c201, direction: in, kind: energy}, {id: e201, direction: in, kind: energy}]
+  - id: CW
+    title: "Heat rejected to cooling water"
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "D-007: cooling water 25 degC, ASSUMED"}
+      return_temperature: {value: 315.15, provenance: assumed, source: "D-007: a 17 K rise, the basis of the REF BREF's delayed coking cooling water figure (SRC-1 Table 3.44)"}
+    ports: [{id: e202, direction: in, kind: energy}, {id: e203, direction: in, kind: energy}, {id: k201, direction: in, kind: energy}, {id: c301, direction: in, kind: energy}]
+blocks:
+  - {id: HEAT, title: "Feed preheat and fired heater (charge pump, pumparound preheat, coil, burners)", class: SupplyingThermalEnergy, ports: [{id: in, direction: in}, {id: steam, direction: in}, {id: fuel, direction: in}, {id: air, direction: in}, {id: out, direction: out}, {id: flue, direction: out}, {id: pw, direction: in, kind: energy}, {id: q1, direction: in, kind: energy}, {id: loss, direction: out, kind: energy}]}
+  - {id: DRUMS, title: "Coke drum pair (coking, steam-out)", class: ReactingChemicals, ports: [{id: feed, direction: in}, {id: steam, direction: in}, {id: vap, direction: out}, {id: coke, direction: out}, {id: steel, direction: out, kind: energy}, {id: loss, direction: out, kind: energy}]}
+  - {id: DECOKE, title: "Drum quench, hydraulic decoking, coke dewatering and blowdown", class: Separating, ports: [{id: coke, direction: in}, {id: water, direction: in}, {id: prod, direction: out}, {id: moist, direction: out}, {id: cond, direction: out}, {id: steel, direction: in, kind: energy}, {id: pw, direction: in, kind: energy}, {id: pit, direction: out, kind: energy}, {id: amb, direction: out, kind: energy}]}
+  - {id: FRAC, title: "Main fractionator (pumparounds, gas oil coolers, overhead condenser and receiver)", class: SeparatingByThermalProcess, ports: [{id: vap, direction: in}, {id: steam, direction: in}, {id: gas, direction: out}, {id: liq, direction: out}, {id: water, direction: out}, {id: lcgo, direction: out}, {id: hcgo, direction: out}, {id: q1, direction: out, kind: energy}, {id: reb, direction: out, kind: energy}, {id: stm, direction: out, kind: energy}, {id: amb, direction: out, kind: energy}, {id: amb2, direction: out, kind: energy}, {id: cw1, direction: out, kind: energy}, {id: cw2, direction: out, kind: energy}, {id: pw, direction: in, kind: energy}]}
+  - {id: GASP, title: "Gas plant (wet gas compressor, absorber, debutaniser)", class: Separating, ports: [{id: gas, direction: in}, {id: liq, direction: in}, {id: cg, direction: out}, {id: naph, direction: out}, {id: pw, direction: in, kind: energy}, {id: reb, direction: in, kind: energy}, {id: cw1, direction: out, kind: energy}, {id: cw2, direction: out, kind: energy}]}
+steps:
+  - {id: P101, block: HEAT, title: "Charge pump P-101", class: Pumping, links: [{target: equipment, ref: P-101}], ports: [{id: in, direction: in, delegates: in}, {id: out, direction: out}, {id: pw, direction: in, kind: energy, delegates: pw}]}
+  - {id: E101, block: HEAT, title: "Feed preheat E-101 (against the fractionator's gas oil pumparounds)", class: ExchangingThermalEnergy, links: [{target: equipment, ref: E-101}], ports: [{id: in, direction: in}, {id: out, direction: out}, {id: heat, direction: in, kind: energy, delegates: q1}]}
+  - {id: M101, block: HEAT, title: "Velocity steam injection into the coil", class: Mixing, ports: [{id: feed, direction: in}, {id: steam, direction: in, delegates: steam}, {id: out, direction: out}]}
+  - {id: F101, block: HEAT, title: "Coker heater F-101, process coil and transfer line", class: ExchangingThermalEnergy, links: [{target: equipment, ref: F-101}], ports: [{id: in, direction: in}, {id: out, direction: out, delegates: out}, {id: heat, direction: in, kind: energy}]}
+  - {id: B101, block: HEAT, title: "Coker heater F-101, burners and firebox (fuel combustion)", class: ReactingChemicals, reactions: [BURN], conversion: {BURN: 1.0}, reactor: conversion, links: [{target: equipment, ref: F-101}], ports: [{id: fuel, direction: in, delegates: fuel}, {id: air, direction: in, delegates: air}, {id: out, direction: out, delegates: flue}, {id: heat, direction: out, kind: energy}, {id: loss, direction: out, kind: energy, delegates: loss}]}
+  - {id: R101, block: DRUMS, title: "Coke drums R-101 A/B, the filling drum (lumped coking)", class: ReactingChemicals, reactions: [COK], conversion: {COK: 1.0}, reactor: conversion, links: [{target: equipment, ref: R-101A/B}], ports: [{id: feed, direction: in, delegates: feed}, {id: out, direction: out}, {id: steel, direction: out, kind: energy, delegates: steel}, {id: loss, direction: out, kind: energy, delegates: loss}]}
+  - id: X101
+    block: DRUMS
+    title: "Coke bed: vapours leave overhead, coke stays; steam-out of the full drum"
+    class: Separating
+    recovery:
+      outlets:
+        coke: {COKE: 1.0, SCK: 1.0, NCK: 1.0}
+      provenance: assumed
+      source: "D-006: the coke with its sulfur and nitrogen stays in the drum; the vapours and all steam go to the fractionator. The steam-out is taken to strip every hydrocarbon (the coke's volatile matter is part of the C2H matrix), and all its steam goes to the fractionator, ASSUMED (in practice the last part goes to the blowdown)"
+    links: [{target: equipment, ref: R-101A/B}]
+    ports: [{id: in, direction: in}, {id: steam, direction: in, delegates: steam}, {id: vap, direction: out, delegates: vap}, {id: coke, direction: out, delegates: coke}]
+  - id: X102
+    block: DECOKE
+    title: "Drum quench, hydraulic cutting and coke dewatering pit X-102 (cutting water recirculated)"
+    class: Separating
+    recovery:
+      outlets:
+        prod: {COKE: 1.0, SCK: 1.0, NCK: 1.0}
+        steam: {H2O: 0.6089}
+      provenance: assumed
+      source: "D-006: the make-up water leaves as quench steam (the coke's and the drum steel's heat) or with the drained coke; the steam share is scripts/balance.py's"
+    links: [{target: equipment, ref: X-102}, {target: equipment, ref: P-301}]
+    ports: [{id: coke, direction: in, delegates: coke}, {id: water, direction: in, delegates: water}, {id: steam, direction: out}, {id: prod, direction: out, delegates: prod}, {id: moist, direction: out, delegates: moist}, {id: steel, direction: in, kind: energy, delegates: steel}, {id: pw, direction: in, kind: energy, delegates: pw}, {id: pit, direction: out, kind: energy, delegates: pit}]
+  - {id: E301, block: DECOKE, title: "Blowdown condenser E-301 (air cooled) with settling drum", class: Cooling, links: [{target: equipment, ref: E-301}], ports: [{id: in, direction: in}, {id: out, direction: out, delegates: cond}, {id: heat, direction: out, kind: energy, delegates: amb}]}
+  - id: C201
+    block: FRAC
+    title: "Main fractionator C-201 with LCGO side stripper and pumparounds"
+    class: SeparatingByThermalProcess
+    recovery:
+      outlets:
+        lcgo: {C16: 1.0, MN: 1.0, BT: 1.0}
+        hcgo: {C28: 1.0, CHR: 1.0, BNT: 1.0, BCZ: 1.0, C44: 1.0, BGP: 1.0, DNT: 1.0, DBA: 1.0}
+      provenance: assumed
+      source: "D-008: sharp cuts on the lumps, ASSUMED: the correlation's yields are distillation cuts, so each lump leaves in its own cut; gases, naphtha and steam go overhead"
+    links: [{target: equipment, ref: C-201}]
+    ports: [{id: vap, direction: in, delegates: vap}, {id: steam, direction: in, delegates: steam}, {id: ovhd, direction: out}, {id: lcgo, direction: out}, {id: hcgo, direction: out}, {id: q1, direction: out, kind: energy, delegates: q1}, {id: reb, direction: out, kind: energy, delegates: reb}, {id: stm, direction: out, kind: energy, delegates: stm}, {id: top, direction: out, kind: energy, delegates: amb2}]
+  - {id: E201, block: FRAC, title: "Fractionator overhead condenser E-201 (air cooled, trim not split)", class: Cooling, links: [{target: equipment, ref: E-201}], ports: [{id: in, direction: in}, {id: out, direction: out}, {id: heat, direction: out, kind: energy, delegates: amb}, {id: pw, direction: in, kind: energy, delegates: pw}]}
+  - id: V201
+    block: FRAC
+    title: "Fractionator overhead receiver V-201 (three-phase)"
+    class: Separating
+    recovery:
+      outlets:
+        gas: {H2: 1.0, CH4: 1.0, C2H4: 1.0, C2H6: 1.0, H2S: 0.98, C3H6: 0.96, C3H8: 0.95, IC4: 0.88, C4H8: 0.86, NC4: 0.84, THI: 0.22, OCT: 0.08, NC8: 0.05, MXY: 0.03}
+        water: {H2O: 1.0}
+      provenance: assumed
+      source: "D-008: vapour shares of an ideal (Raoult) flash of the condensed overhead at 313.15 K and 200 kPa(a) (scripts/balance.py prints it), rounded; the water as its own phase, ASSUMED all to the sour water"
+    links: [{target: equipment, ref: V-201}]
+    ports: [{id: in, direction: in}, {id: gas, direction: out, delegates: gas}, {id: liq, direction: out, delegates: liq}, {id: water, direction: out, delegates: water}]
+  - {id: E202, block: FRAC, title: "LCGO product cooler E-202", class: Cooling, links: [{target: equipment, ref: E-202}], ports: [{id: in, direction: in}, {id: out, direction: out, delegates: lcgo}, {id: heat, direction: out, kind: energy, delegates: cw1}]}
+  - {id: E203, block: FRAC, title: "HCGO product cooler E-203", class: Cooling, links: [{target: equipment, ref: E-203}], ports: [{id: in, direction: in}, {id: out, direction: out, delegates: hcgo}, {id: heat, direction: out, kind: energy, delegates: cw2}]}
+  - {id: K201, block: GASP, title: "Wet gas compressor K-201 (two stages, inter- and aftercooled)", class: Compressing, links: [{target: equipment, ref: K-201}], ports: [{id: in, direction: in, delegates: gas}, {id: out, direction: out}, {id: pw, direction: in, kind: energy, delegates: pw}, {id: cw, direction: out, kind: energy, delegates: cw1}]}
+  - id: C301
+    block: GASP
+    title: "Gas plant C-301 (absorber and debutaniser)"
+    class: SeparatingByThermalProcess
+    recovery:
+      outlets:
+        cg: {H2: 1.0, CH4: 1.0, C2H4: 1.0, C2H6: 1.0, C3H6: 1.0, C3H8: 1.0, C4H8: 1.0, IC4: 1.0, NC4: 1.0, H2S: 1.0}
+      provenance: assumed
+      source: "D-008: sharp split between C4 and C5, ASSUMED: the correlation's gas yield is C4 and lighter; the H2S stays with the gas to the refinery's amine unit; no separate LPG cut"
+    links: [{target: equipment, ref: C-301}]
+    ports: [{id: gas, direction: in}, {id: liq, direction: in, delegates: liq}, {id: cg, direction: out, delegates: cg}, {id: naph, direction: out, delegates: naph}, {id: reb, direction: in, kind: energy, delegates: reb}, {id: cw, direction: out, kind: energy, delegates: cw2}]
+streams:
+  - id: S1
+    title: "Vacuum residue from the vacuum unit"
+    from: VR.out
+    to: P101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 453.15, provenance: assumed, source: "D-002: the rundown temperature of the vacuum residue in refinery-distillation-1 (180 degC)"}
+        pressure: {value: 500, provenance: assumed, source: "D-002: battery limit, ASSUMED"}
+        phase: {value: "liquid", provenance: assumed, source: "D-002"}
+        flow: {value: 125000.0, provenance: given, source: "D-002: 1.0 Mt/a of fresh feed in 8000 h, ASSUMED capacity, the REF BREF's investment basis (SRC-1 section 4.7.1)"}
+        composition: {basis: mass_fraction, values: {C44: 0.594362413, BGP: 0.126764959, DNT: 0.163205437, DBA: 0.115667191}, provenance: assumed, source: "D-003: the vacuum residue of refinery-distillation-1 (Johan Sverdrup, 1.84 wt-% S and 0.58 wt-% N, SRC-6) on its four surrogate lumps, without its 10 mg/kg of salt; scripts/yields.py"}
+  - id: S2
+    title: "Residue from the charge pump"
+    from: P101.out
+    to: E101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 455.05, provenance: assumed, source: "scripts/balance.py: P-101 discharge (D-007)"}
+        pressure: {value: 3500, provenance: assumed, source: "D-007: pressure drop of preheat, coil and transfer line, ASSUMED"}
+        phase: {value: "liquid", provenance: assumed, source: "D-007"}
+        flow: {value: 125000.0, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: 10e5fa2a6e05850d}
+        composition: {basis: mass_fraction, values: {C44: 0.594362413, BGP: 0.126764959, DNT: 0.163205437, DBA: 0.115667191}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S1', fingerprint: 10e5fa2a6e05850d}
+  - id: S3
+    title: "Preheated residue to the coker heater"
+    from: E101.out
+    to: M101.feed
+    template: process
+    state:
+      design:
+        temperature: {value: 563.15, provenance: assumed, source: "D-007: 290 degC after the pumparound preheat, ASSUMED; the fuel moves with it (DESIGN.md D-010)"}
+        pressure: {value: 3200, provenance: assumed, source: "D-007"}
+        phase: {value: "liquid", provenance: assumed, source: "D-007"}
+        flow: {value: 125000.0, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S2', fingerprint: 5df600763f8f6965}
+        composition: {basis: mass_fraction, values: {C44: 0.594362413, BGP: 0.126764959, DNT: 0.163205437, DBA: 0.115667191}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S2', fingerprint: 5df600763f8f6965}
+  - id: S4
+    title: "Velocity steam to the heater coil"
+    from: STM.coil
+    to: M101.steam
+    template: process
+    state:
+      design:
+        temperature: {value: 523.15, provenance: assumed, source: "D-006: steam at 250 degC, ASSUMED"}
+        pressure: {value: 3300, provenance: assumed, source: "D-006: above the coil inlet, ASSUMED"}
+        phase: {value: "vapor", provenance: assumed, source: "D-006"}
+        flow: {value: 1250.0, provenance: assumed, source: "D-006: 10 kg/t of feed, ASSUMED; with S7 and S15 55 kg/t, the midpoint of the REF BREF's 50 to 60 kg/t of steam consumed (SRC-1 Table 3.44)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006"}
+  - id: S31
+    title: "Residue with velocity steam to the coil"
+    from: M101.out
+    to: F101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 563.15, provenance: assumed, source: "D-007: the feed's temperature; 1 % of steam at 250 degC changes it by less than 1 K"}
+        pressure: {value: 3200, provenance: assumed, source: "D-007"}
+        flow: {value: 126250.0, provenance: calculated, source: 'cheme process propagate: mixer M101 from S3 S4', fingerprint: 1c53558b283d25b8}
+        composition: {basis: mole_fraction, values: {C44: 0.3241, BGP: 0.154889, DNT: 0.193777, DBA: 0.139809, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, C4H8: 0.0, IC4: 0.0, NC4: 0.0, H2S: 0.0, OCT: 0.0, NC8: 0.0, MXY: 0.0, THI: 0.0, C16: 0.0, MN: 0.0, BT: 0.0, C28: 0.0, CHR: 0.0, BNT: 0.0, BCZ: 0.0, COKE: 0.0, SCK: 0.0, NCK: 0.0, H2O: 0.187425}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S3 S4', fingerprint: 4c6041274f383d45}
+  - id: S5
+    title: "Heater outlet to the filling coke drum"
+    from: F101.out
+    to: R101.feed
+    template: process
+    state:
+      design:
+        temperature: {value: 769.26, provenance: assumed, source: "D-004: 925 degF (496 degC), a typical coker furnace outlet (SRC-3 slide 21) and inside the correlation's 900 to 950 degF (SRC-2); the cracking that has begun in the coil is not shown, the composition is still the feed's"}
+        pressure: {value: 450, provenance: assumed, source: "D-007: transfer line and drum inlet, ASSUMED"}
+        flow: {value: 126250.0, provenance: calculated, source: 'cheme process propagate: pass-through F101 from S31', fingerprint: fb5e7af476a4855e}
+        composition: {basis: mole_fraction, values: {C44: 0.3241, BGP: 0.154889, DNT: 0.193777, DBA: 0.139809, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, C4H8: 0.0, IC4: 0.0, NC4: 0.0, H2S: 0.0, OCT: 0.0, NC8: 0.0, MXY: 0.0, THI: 0.0, C16: 0.0, MN: 0.0, BT: 0.0, C28: 0.0, CHR: 0.0, BNT: 0.0, BCZ: 0.0, COKE: 0.0, SCK: 0.0, NCK: 0.0, H2O: 0.187425}, provenance: calculated, source: 'cheme process propagate: pass-through F101 from S31', fingerprint: fb5e7af476a4855e}
+  - id: S6
+    title: "Drum products (vapours, steam and coke in the bed)"
+    from: R101.out
+    to: X101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 713.71, provenance: assumed, source: "D-006: 100 degF below the heater outlet, the drop SRC-2 calls reasonable (825 degF, 440.6 degC), inside the REF BREF's 440 to 450 degC (SRC-1 section 2.7)"}
+        pressure: {value: 273.7, provenance: assumed, source: "D-004: 25 psig (1.7 barg), inside the REF BREF's 1.5 to 7.0 barg (SRC-1 section 2.7) and the correlation's 6 to 40 psig (SRC-2)"}
+        flow: {value: 126250.0, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5', fingerprint: 8038c6e8a6684ec7}
+        composition: {basis: mole_fraction, values: {C44: 1.09369e-07, BGP: 8.23755e-08, DNT: 0.0, DBA: 3.31949e-08, H2: 0.0285105, CH4: 0.106966, C2H4: 0.00312159, C2H6: 0.0330888, C3H6: 0.00645128, C3H8: 0.0170647, C4H8: 0.00499454, IC4: 0.00208106, NC4: 0.00541075, H2S: 0.00945763, OCT: 0.0314194, NC8: 0.0263944, MXY: 0.0214147, THI: 0.00157627, C16: 0.0256648, MN: 0.0274408, BT: 0.00416582, C28: 0.0253098, CHR: 0.0179604, BNT: 0.00686808, BCZ: 0.00568635, COKE: 0.531943, SCK: 0.00945763, NCK: 0.017059, H2O: 0.030492}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S5', fingerprint: 955b5219a88a4c29}
+  - id: S7
+    title: "Steam-out steam to the full drum (year average)"
+    from: STM.drum
+    to: X101.steam
+    template: process
+    state:
+      design:
+        temperature: {value: 523.15, provenance: assumed, source: "D-006: MP steam, 1000 kPa(a), 250 degC, ASSUMED"}
+        pressure: {value: 1000, provenance: assumed, source: "D-006"}
+        phase: {value: "vapor", provenance: assumed, source: "D-006"}
+        flow: {value: 4675.0, provenance: assumed, source: "D-006: 37.4 kg/t of feed, the rest of the 55 kg/t (SRC-1 Table 3.44 midpoint) after S4 and S15, ASSUMED"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006"}
+  - id: S8
+    title: "Drum vapours to the main fractionator"
+    from: X101.vap
+    to: C201.vap
+    template: process
+    state:
+      design:
+        temperature: {value: 706.59, provenance: assumed, source: "scripts/balance.py: the steam-out steam mixed adiabatically into the drum vapours (year average, D-006)"}
+        pressure: {value: 250, provenance: assumed, source: "D-007"}
+        phase: {value: "vapor", provenance: assumed, source: "D-007"}
+        flow: {value: 99393.2, provenance: calculated, source: 'cheme process propagate: separator X101 from S6 S7', fingerprint: 3405a46e415978e5}
+        composition: {basis: mole_fraction, values: {C44: 1.96856e-07, BGP: 1.48269e-07, DNT: 0.0, DBA: 5.97482e-08, H2: 0.0513166, CH4: 0.19253, C2H4: 0.00561861, C2H6: 0.0595572, C3H6: 0.0116118, C3H8: 0.0307151, C4H8: 0.00898978, IC4: 0.00374574, NC4: 0.00973892, H2S: 0.017023, OCT: 0.0565524, NC8: 0.0475078, MXY: 0.0385448, THI: 0.00283716, C16: 0.0461946, MN: 0.0493913, BT: 0.00749815, C28: 0.0455556, CHR: 0.0323273, BNT: 0.012362, BCZ: 0.010235, COKE: 0.0, SCK: 0.0, NCK: 0.0, H2O: 0.260146}, provenance: calculated, source: 'cheme process propagate: separator X101 from S6 S7', fingerprint: 3405a46e415978e5}
+  - id: S9
+    title: "Hot coke in the full drum"
+    from: X101.coke
+    to: X102.coke
+    template: process
+    state:
+      design:
+        temperature: {value: 713.71, provenance: assumed, source: "D-006: the coke bed at the drum vapour temperature, ASSUMED; the cooling by the steam-out is left to the quench"}
+        pressure: {value: 273.7, provenance: assumed, source: "D-006"}
+        flow: {value: 31531.8, provenance: calculated, source: 'cheme process propagate: separator X101 from S6 S7', fingerprint: 3405a46e415978e5}
+        composition: {basis: mole_fraction, values: {C44: 0.0, BGP: 0.0, DNT: 0.0, DBA: 0.0, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, C4H8: 0.0, IC4: 0.0, NC4: 0.0, H2S: 0.0, OCT: 0.0, NC8: 0.0, MXY: 0.0, THI: 0.0, C16: 0.0, MN: 0.0, BT: 0.0, C28: 0.0, CHR: 0.0, BNT: 0.0, BCZ: 0.0, COKE: 0.952518, SCK: 0.0169352, NCK: 0.0305465, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X101 from S6 S7', fingerprint: 3405a46e415978e5}
+  - id: S10
+    title: "Quench and cutting water make-up"
+    from: WATER.out
+    to: X102.water
+    template: water
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-006: ambient, ASSUMED"}
+        pressure: {value: 400, provenance: assumed, source: "D-006"}
+        phase: {value: "liquid", provenance: assumed, source: "D-006"}
+        flow: {value: 8957.9, provenance: assumed, source: "scripts/balance.py: the water the hot coke and the drum steel evaporate and the 10 wt-% left in the drained coke; the cutting water itself is settled and recirculated (D-006)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006"}
+  - id: S11
+    title: "Green coke to storage (dry mass)"
+    from: X102.prod
+    to: COKE.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: after cutting and draining, 40 degC, ASSUMED"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        flow: {value: 31531.8, provenance: calculated, source: 'cheme process propagate: separator X102 from S9 S10', fingerprint: 92879f836084e84b}
+        composition: {basis: mole_fraction, values: {C44: 0.0, BGP: 0.0, DNT: 0.0, DBA: 0.0, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, C4H8: 0.0, IC4: 0.0, NC4: 0.0, H2S: 0.0, OCT: 0.0, NC8: 0.0, MXY: 0.0, THI: 0.0, C16: 0.0, MN: 0.0, BT: 0.0, C28: 0.0, CHR: 0.0, BNT: 0.0, BCZ: 0.0, COKE: 0.952518, SCK: 0.0169352, NCK: 0.0305465, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator X102 from S9 S10', fingerprint: 92879f836084e84b}
+  - id: S12
+    title: "Quench steam to the blowdown system"
+    from: X102.steam
+    to: E301.in
+    template: process
+    state:
+      design:
+        temperature: {value: 394.15, provenance: assumed, source: "D-006: steam just above saturation at 200 kPa(a), ASSUMED"}
+        pressure: {value: 200, provenance: assumed, source: "D-006: drum at about 1 barg during the quench, ASSUMED"}
+        phase: {value: "vapor", provenance: assumed, source: "D-006"}
+        flow: {value: 5454.47, provenance: calculated, source: 'cheme process propagate: separator X102 from S9 S10', fingerprint: 92879f836084e84b}
+        composition: {basis: mole_fraction, values: {C44: 0.0, BGP: 0.0, DNT: 0.0, DBA: 0.0, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, C4H8: 0.0, IC4: 0.0, NC4: 0.0, H2S: 0.0, OCT: 0.0, NC8: 0.0, MXY: 0.0, THI: 0.0, C16: 0.0, MN: 0.0, BT: 0.0, C28: 0.0, CHR: 0.0, BNT: 0.0, BCZ: 0.0, COKE: 0.0, SCK: 0.0, NCK: 0.0, H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: separator X102 from S9 S10', fingerprint: 92879f836084e84b}
+  - id: S13
+    title: "Water left in the drained coke"
+    from: X102.moist
+    to: MOIST.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: with the coke"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-006"}
+        phase: {value: "liquid", provenance: assumed, source: "D-006"}
+        flow: {value: 3503.43, provenance: calculated, source: 'cheme process propagate: separator X102 from S9 S10', fingerprint: 92879f836084e84b}
+        composition: {basis: mole_fraction, values: {C44: 0.0, BGP: 0.0, DNT: 0.0, DBA: 0.0, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, C4H8: 0.0, IC4: 0.0, NC4: 0.0, H2S: 0.0, OCT: 0.0, NC8: 0.0, MXY: 0.0, THI: 0.0, C16: 0.0, MN: 0.0, BT: 0.0, C28: 0.0, CHR: 0.0, BNT: 0.0, BCZ: 0.0, COKE: 0.0, SCK: 0.0, NCK: 0.0, H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: separator X102 from S9 S10', fingerprint: 92879f836084e84b}
+  - id: S14
+    title: "Blowdown condensate to the sour water stripper"
+    from: E301.out
+    to: SW.e301
+    template: process
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-006: 50 degC after the air condenser, ASSUMED"}
+        pressure: {value: 150, provenance: assumed, source: "D-006"}
+        phase: {value: "liquid", provenance: assumed, source: "D-006"}
+        flow: {value: 5454.47, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S12', fingerprint: 958e8809d0cd3438}
+        composition: {basis: mole_fraction, values: {C44: 0.0, BGP: 0.0, DNT: 0.0, DBA: 0.0, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, C4H8: 0.0, IC4: 0.0, NC4: 0.0, H2S: 0.0, OCT: 0.0, NC8: 0.0, MXY: 0.0, THI: 0.0, C16: 0.0, MN: 0.0, BT: 0.0, C28: 0.0, CHR: 0.0, BNT: 0.0, BCZ: 0.0, COKE: 0.0, SCK: 0.0, NCK: 0.0, H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: pass-through E301 from S12', fingerprint: 958e8809d0cd3438}
+  - id: S15
+    title: "Stripping steam to the LCGO side stripper"
+    from: STM.frac
+    to: C201.steam
+    template: process
+    state:
+      design:
+        temperature: {value: 523.15, provenance: assumed, source: "D-006: as S7"}
+        pressure: {value: 1000, provenance: assumed, source: "D-006"}
+        phase: {value: "vapor", provenance: assumed, source: "D-006"}
+        flow: {value: 950.0, provenance: assumed, source: "D-006: 7.6 kg/t of feed: 5 lb of steam per bbl of coker gas oil (SRC-4 Table 4 note j) at 934 kg/m3 (SRC-4 Table 8)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-006"}
+  - id: S16
+    title: "Fractionator overhead vapour"
+    from: C201.ovhd
+    to: E201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 403.15, provenance: assumed, source: "D-008: fractionator top at 130 degC, ASSUMED, above the water and hydrocarbon dew points (scripts/balance.py prints them)"}
+        pressure: {value: 230, provenance: assumed, source: "D-008"}
+        phase: {value: "vapor", provenance: assumed, source: "D-008"}
+        flow: {value: 38425.9, provenance: calculated, source: 'cheme process propagate: separator C201 from S8 S15', fingerprint: 45bf54e50024df74}
+        composition: {basis: mole_fraction, values: {C44: 0.0, BGP: 0.0, DNT: 0.0, DBA: 0.0, H2: 0.0612263, CH4: 0.229709, C2H4: 0.00670362, C2H6: 0.0710583, C3H6: 0.0138541, C3H8: 0.0366465, C4H8: 0.0107258, IC4: 0.00446908, NC4: 0.0116196, H2S: 0.0203103, OCT: 0.0674732, NC8: 0.056682, MXY: 0.0459882, THI: 0.00338504, C16: 0.0, MN: 0.0, BT: 0.0, C28: 0.0, CHR: 0.0, BNT: 0.0, BCZ: 0.0, COKE: 0.0, SCK: 0.0, NCK: 0.0, H2O: 0.360149}, provenance: calculated, source: 'cheme process propagate: separator C201 from S8 S15', fingerprint: 45bf54e50024df74}
+  - id: S17
+    title: "Condensed overhead to the receiver"
+    from: E201.out
+    to: V201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: receiver at 40 degC, ASSUMED"}
+        pressure: {value: 200, provenance: assumed, source: "D-008"}
+        phase: {value: "two-phase", provenance: assumed, source: "D-008"}
+        flow: {value: 38425.9, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S16', fingerprint: f968ed412dda6672}
+        composition: {basis: mole_fraction, values: {C44: 0.0, BGP: 0.0, DNT: 0.0, DBA: 0.0, H2: 0.0612263, CH4: 0.229709, C2H4: 0.00670362, C2H6: 0.0710583, C3H6: 0.0138541, C3H8: 0.0366465, C4H8: 0.0107258, IC4: 0.00446908, NC4: 0.0116196, H2S: 0.0203103, OCT: 0.0674732, NC8: 0.056682, MXY: 0.0459882, THI: 0.00338504, C16: 0.0, MN: 0.0, BT: 0.0, C28: 0.0, CHR: 0.0, BNT: 0.0, BCZ: 0.0, COKE: 0.0, SCK: 0.0, NCK: 0.0, H2O: 0.360149}, provenance: calculated, source: 'cheme process propagate: pass-through E201 from S16', fingerprint: f968ed412dda6672}
+  - id: S18
+    title: "Wet gas to the wet gas compressor"
+    from: V201.gas
+    to: K201.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 200, provenance: assumed, source: "D-008"}
+        phase: {value: "vapor", provenance: assumed, source: "D-008"}
+        flow: {value: 12036.0, provenance: calculated, source: 'cheme process propagate: separator V201 from S17', fingerprint: 83db1c7c3cf52176}
+        composition: {basis: mole_fraction, values: {C44: 0.0, BGP: 0.0, DNT: 0.0, DBA: 0.0, H2: 0.130272, CH4: 0.488754, C2H4: 0.0142633, C2H6: 0.151191, C3H6: 0.0282984, C3H8: 0.0740744, C4H8: 0.0196264, IC4: 0.00836783, NC4: 0.0207674, H2S: 0.0423501, OCT: 0.0114851, NC8: 0.00603014, MXY: 0.00293548, THI: 0.00158452, C16: 0.0, MN: 0.0, BT: 0.0, C28: 0.0, CHR: 0.0, BNT: 0.0, BCZ: 0.0, COKE: 0.0, SCK: 0.0, NCK: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S17', fingerprint: 83db1c7c3cf52176}
+  - id: S19
+    title: "Compressed and cooled gas to the gas plant"
+    from: K201.out
+    to: C301.gas
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008: after the aftercooler, 40 degC, ASSUMED"}
+        pressure: {value: 1600, provenance: assumed, source: "D-008: ASSUMED, as fcc-1"}
+        phase: {value: "two-phase", provenance: assumed, source: "D-008"}
+        flow: {value: 12036.0, provenance: calculated, source: 'cheme process propagate: pass-through K201 from S18', fingerprint: 9870426ec86d3176}
+        composition: {basis: mole_fraction, values: {C44: 0.0, BGP: 0.0, DNT: 0.0, DBA: 0.0, H2: 0.130272, CH4: 0.488754, C2H4: 0.0142633, C2H6: 0.151191, C3H6: 0.0282984, C3H8: 0.0740744, C4H8: 0.0196264, IC4: 0.00836783, NC4: 0.0207674, H2S: 0.0423501, OCT: 0.0114851, NC8: 0.00603014, MXY: 0.00293548, THI: 0.00158452, C16: 0.0, MN: 0.0, BT: 0.0, C28: 0.0, CHR: 0.0, BNT: 0.0, BCZ: 0.0, COKE: 0.0, SCK: 0.0, NCK: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through K201 from S18', fingerprint: 9870426ec86d3176}
+  - id: S20
+    title: "Unstabilised naphtha to the gas plant"
+    from: V201.liq
+    to: C301.liq
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 200, provenance: assumed, source: "D-008"}
+        phase: {value: "liquid", provenance: assumed, source: "D-008"}
+        flow: {value: 19514.9, provenance: calculated, source: 'cheme process propagate: separator V201 from S17', fingerprint: 83db1c7c3cf52176}
+        composition: {basis: mole_fraction, values: {C44: 0.0, BGP: 0.0, DNT: 0.0, DBA: 0.0, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.00326244, C3H8: 0.0107871, C4H8: 0.0088402, IC4: 0.00315721, NC4: 0.010945, H2S: 0.00239139, OCT: 0.365446, NC8: 0.31701, MXY: 0.262617, THI: 0.015544, C16: 0.0, MN: 0.0, BT: 0.0, C28: 0.0, CHR: 0.0, BNT: 0.0, BCZ: 0.0, COKE: 0.0, SCK: 0.0, NCK: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S17', fingerprint: 83db1c7c3cf52176}
+  - id: S21
+    title: "Sour water from the receiver"
+    from: V201.water
+    to: SW.v201
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 200, provenance: assumed, source: "D-008"}
+        phase: {value: "liquid", provenance: assumed, source: "D-008"}
+        flow: {value: 6875.01, provenance: calculated, source: 'cheme process propagate: separator V201 from S17', fingerprint: 83db1c7c3cf52176}
+        composition: {basis: mole_fraction, values: {C44: 0.0, BGP: 0.0, DNT: 0.0, DBA: 0.0, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, C4H8: 0.0, IC4: 0.0, NC4: 0.0, H2S: 0.0, OCT: 0.0, NC8: 0.0, MXY: 0.0, THI: 0.0, C16: 0.0, MN: 0.0, BT: 0.0, C28: 0.0, CHR: 0.0, BNT: 0.0, BCZ: 0.0, COKE: 0.0, SCK: 0.0, NCK: 0.0, H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S17', fingerprint: 83db1c7c3cf52176}
+  - id: S22
+    title: "LCGO from the side stripper"
+    from: C201.lcgo
+    to: E202.in
+    template: process
+    state:
+      design:
+        temperature: {value: 493.15, provenance: assumed, source: "D-008: 220 degC, ASSUMED"}
+        pressure: {value: 240, provenance: assumed, source: "D-008"}
+        phase: {value: "liquid", provenance: assumed, source: "D-008"}
+        flow: {value: 23376.7, provenance: calculated, source: 'cheme process propagate: separator C201 from S8 S15', fingerprint: 45bf54e50024df74}
+        composition: {basis: mole_fraction, values: {C44: 0.0, BGP: 0.0, DNT: 0.0, DBA: 0.0, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, C4H8: 0.0, IC4: 0.0, NC4: 0.0, H2S: 0.0, OCT: 0.0, NC8: 0.0, MXY: 0.0, THI: 0.0, C16: 0.448126, MN: 0.479136, BT: 0.0727382, C28: 0.0, CHR: 0.0, BNT: 0.0, BCZ: 0.0, COKE: 0.0, SCK: 0.0, NCK: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S8 S15', fingerprint: 45bf54e50024df74}
+  - id: S23
+    title: "Light coker gas oil to hydrotreating"
+    from: E202.out
+    to: LCGO.in
+    template: process
+    state:
+      design:
+        temperature: {value: 323.15, provenance: assumed, source: "D-008: rundown at 50 degC, ASSUMED"}
+        pressure: {value: 600, provenance: assumed, source: "D-008"}
+        phase: {value: "liquid", provenance: assumed, source: "D-008"}
+        flow: {value: 23376.7, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S22', fingerprint: a9d3c511a2b2d7ba}
+        composition: {basis: mole_fraction, values: {C44: 0.0, BGP: 0.0, DNT: 0.0, DBA: 0.0, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, C4H8: 0.0, IC4: 0.0, NC4: 0.0, H2S: 0.0, OCT: 0.0, NC8: 0.0, MXY: 0.0, THI: 0.0, C16: 0.448126, MN: 0.479136, BT: 0.0727382, C28: 0.0, CHR: 0.0, BNT: 0.0, BCZ: 0.0, COKE: 0.0, SCK: 0.0, NCK: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E202 from S22', fingerprint: a9d3c511a2b2d7ba}
+  - id: S24
+    title: "HCGO draw"
+    from: C201.hcgo
+    to: E203.in
+    template: process
+    state:
+      design:
+        temperature: {value: 623.15, provenance: assumed, source: "D-008: 350 degC, ASSUMED"}
+        pressure: {value: 250, provenance: assumed, source: "D-008"}
+        phase: {value: "liquid", provenance: assumed, source: "D-008"}
+        flow: {value: 38540.7, provenance: calculated, source: 'cheme process propagate: separator C201 from S8 S15', fingerprint: 45bf54e50024df74}
+        composition: {basis: mole_fraction, values: {C44: 1.95915e-06, BGP: 1.4756e-06, DNT: 0.0, DBA: 5.94626e-07, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, C4H8: 0.0, IC4: 0.0, NC4: 0.0, H2S: 0.0, OCT: 0.0, NC8: 0.0, MXY: 0.0, THI: 0.0, C16: 0.0, MN: 0.0, BT: 0.0, C28: 0.453378, CHR: 0.321728, BNT: 0.123029, BCZ: 0.101861, COKE: 0.0, SCK: 0.0, NCK: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C201 from S8 S15', fingerprint: 45bf54e50024df74}
+  - id: S25
+    title: "Heavy coker gas oil to hydrotreating or cracking"
+    from: E203.out
+    to: HCGO.in
+    template: process
+    state:
+      design:
+        temperature: {value: 353.15, provenance: assumed, source: "D-008: rundown at 80 degC (kept fluid), ASSUMED"}
+        pressure: {value: 600, provenance: assumed, source: "D-008"}
+        phase: {value: "liquid", provenance: assumed, source: "D-008"}
+        flow: {value: 38540.7, provenance: calculated, source: 'cheme process propagate: pass-through E203 from S24', fingerprint: 96040726212189c7}
+        composition: {basis: mole_fraction, values: {C44: 1.95915e-06, BGP: 1.4756e-06, DNT: 0.0, DBA: 5.94626e-07, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, C4H8: 0.0, IC4: 0.0, NC4: 0.0, H2S: 0.0, OCT: 0.0, NC8: 0.0, MXY: 0.0, THI: 0.0, C16: 0.0, MN: 0.0, BT: 0.0, C28: 0.453378, CHR: 0.321728, BNT: 0.123029, BCZ: 0.101861, COKE: 0.0, SCK: 0.0, NCK: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E203 from S24', fingerprint: 96040726212189c7}
+  - id: S26
+    title: "Coker gas to amine treating"
+    from: C301.cg
+    to: GAS.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 1300, provenance: assumed, source: "D-008: ASSUMED"}
+        phase: {value: "vapor", provenance: assumed, source: "D-008: counted as vapour, its debutaniser overhead share mixed in"}
+        flow: {value: 11191.3, provenance: calculated, source: 'cheme process propagate: separator C301 from S19 S20', fingerprint: 0e2e1eddf21688eb}
+        composition: {basis: mole_fraction, values: {C44: 0.0, BGP: 0.0, DNT: 0.0, DBA: 0.0, H2: 0.131296, CH4: 0.492597, C2H4: 0.0143754, C2H6: 0.15238, C3H6: 0.0297093, C3H8: 0.0785861, C4H8: 0.0230008, IC4: 0.00958366, NC4: 0.0249175, H2S: 0.0435542, OCT: 0.0, NC8: 0.0, MXY: 0.0, THI: 0.0, C16: 0.0, MN: 0.0, BT: 0.0, C28: 0.0, CHR: 0.0, BNT: 0.0, BCZ: 0.0, COKE: 0.0, SCK: 0.0, NCK: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S19 S20', fingerprint: 0e2e1eddf21688eb}
+  - id: S27
+    title: "Stabilised coker naphtha to hydrotreating"
+    from: C301.naph
+    to: NAPH.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-008"}
+        pressure: {value: 700, provenance: assumed, source: "D-008"}
+        phase: {value: "liquid", provenance: assumed, source: "D-008"}
+        flow: {value: 20359.6, provenance: calculated, source: 'cheme process propagate: separator C301 from S19 S20', fingerprint: 0e2e1eddf21688eb}
+        composition: {basis: mole_fraction, values: {C44: 0.0, BGP: 0.0, DNT: 0.0, DBA: 0.0, H2: 0.0, CH4: 0.0, C2H4: 0.0, C2H6: 0.0, C3H6: 0.0, C3H8: 0.0, C4H8: 0.0, IC4: 0.0, NC4: 0.0, H2S: 0.0, OCT: 0.388831, NC8: 0.326644, MXY: 0.265018, THI: 0.0195071, C16: 0.0, MN: 0.0, BT: 0.0, C28: 0.0, CHR: 0.0, BNT: 0.0, BCZ: 0.0, COKE: 0.0, SCK: 0.0, NCK: 0.0, H2O: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S19 S20', fingerprint: 0e2e1eddf21688eb}
+  - id: S28
+    title: "Fuel to the coker heater"
+    from: FUEL.out
+    to: B101.fuel
+    template: combustion
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007: natural gas taken as methane, ASSUMED"}
+        pressure: {value: 300, provenance: assumed, source: "D-007"}
+        phase: {value: "vapor", provenance: assumed, source: "D-007"}
+        flow: {value: 2906.8, provenance: assumed, source: "scripts/balance.py: the fuel that gives F-101 its duty at the flue gas temperature of S30 (D-007)"}
+        composition: {basis: mole_fraction, values: {CH4: 1.0}, provenance: assumed, source: "D-007"}
+  - id: S29
+    title: "Combustion air"
+    from: AIR.out
+    to: B101.air
+    template: combustion
+    state:
+      design:
+        temperature: {value: 298.15, provenance: assumed, source: "D-007: ambient"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        phase: {value: "vapor", provenance: assumed, source: "D-007"}
+        composition: {basis: mole_fraction, values: {N2: 0.78112, O2: 0.20958, AR: 0.0093}, provenance: assumed, source: "D-007: dry air without its CO2, normalised (as refinery-distillation-1)"}
+        flow: {value: 57566.2, provenance: calculated, source: 'cheme process propagate: spec air (S30 O2 mole fraction 0.025)', fingerprint: f685474e31cb64c3}
+  - id: S30
+    title: "Heater flue gas to the stack"
+    from: B101.out
+    to: STACK.in
+    template: combustion
+    state:
+      design:
+        temperature: {value: 473.15, provenance: assumed, source: "D-007: 200 degC after the convection section, ASSUMED (as refinery-distillation-1)"}
+        pressure: {value: 101.325, provenance: assumed, source: "D-007"}
+        phase: {value: "vapor", provenance: assumed, source: "D-007"}
+        flow: {value: 60473.0, provenance: calculated, source: 'cheme process propagate: reactor B101 from S28 S29', fingerprint: 586ae679d4af8084}
+        composition: {basis: mole_fraction, values: {CH4: 0.0, N2: 0.715868, O2: 0.0249999, AR: 0.00852311, CO2: 0.0835363, H2O: 0.167073}, provenance: calculated, source: 'cheme process propagate: reactor B101 from S28 S29', fingerprint: bcf5363fb45f3346}
+  - {id: Q1, title: "Feed preheat from the gas oil pumparounds", kind: energy, from: C201.q1, to: E101.heat, state: {design: {duty: {value: 9602.9, provenance: assumed, source: "scripts/balance.py: S2 to S3 (D-007)"}}}}
+  - {id: Q2, title: "Heater duty to the process coil", kind: energy, from: B101.heat, to: F101.heat, state: {design: {duty: {value: 36320.3, provenance: assumed, source: "scripts/balance.py: feed and steam to the drum temperature, reaction, vaporisation, drum steel and drum losses (D-007)"}}}}
+  - {id: Q3, title: "Drum and transfer line heat losses", kind: energy, from: R101.loss, to: AMB.r101, state: {design: {duty: {value: 726.4, provenance: assumed, source: "scripts/balance.py: 2 % of the heater duty, ASSUMED (D-007)"}}}}
+  - {id: Q4, title: "Heater casing loss", kind: energy, from: B101.loss, to: AMB.b101, state: {design: {duty: {value: 807.9, provenance: assumed, source: "scripts/balance.py: 2 % of the fuel's lower heating value, ASSUMED (D-007)"}}}}
+  - {id: Q5, title: "Coke's remaining heat to the cutting water and its pit", kind: energy, from: X102.pit, to: AMB.x102, state: {design: {duty: {value: 755.7, provenance: assumed, source: "scripts/balance.py: closure of the decoking balance (D-006)"}}}}
+  - {id: Q6, title: "Blowdown condenser E-301", kind: energy, from: E301.heat, to: AMB.e301, state: {design: {duty: {value: 3785.6, provenance: assumed, source: "scripts/balance.py: S12 condensed and cooled to S14, year average (D-006)"}}}}
+  - {id: Q7, title: "Gas plant reboiler heated by a pumparound", kind: energy, from: C201.reb, to: C301.reb, state: {design: {duty: {value: 615.9, provenance: assumed, source: "scripts/balance.py: rule: one column boiling the C3 and C4 up twice (reflux ratio 1, ASSUMED) at 60 degC (D-008)"}}}}
+  - {id: Q8, title: "Steam raised by the gas oil pumparounds", kind: energy, from: C201.stm, to: STX.pa, state: {design: {duty: {value: 6656.3, provenance: assumed, source: "scripts/balance.py: the pumparound heat above the LCGO draw temperature less Q1 and Q7 (D-007)"}}}}
+  - {id: Q9, title: "Top pumparound and remaining fractionator heat to air coolers", kind: energy, from: C201.top, to: AMB.c201, state: {design: {duty: {value: 2107.8, provenance: assumed, source: "scripts/balance.py: closure of the main fractionator's balance (D-008)"}}}}
+  - {id: Q10, title: "Fractionator overhead air condenser E-201", kind: energy, from: E201.heat, to: AMB.e201, state: {design: {duty: {value: 8391.0, provenance: assumed, source: "scripts/balance.py: S16 condensed and cooled to the receiver (D-008)"}}}}
+  - {id: Q11, title: "LCGO product cooler E-202", kind: energy, from: E202.heat, to: CW.e202, state: {design: {duty: {value: 2495.4, provenance: assumed, source: "scripts/balance.py: S22 cooled to S23 (D-008)"}}}}
+  - {id: Q12, title: "HCGO product cooler E-203", kind: energy, from: E203.heat, to: CW.e203, state: {design: {duty: {value: 7061.1, provenance: assumed, source: "scripts/balance.py: S24 cooled to S25 (D-008)"}}}}
+  - {id: Q13, title: "Wet gas compressor inter- and aftercoolers", kind: energy, from: K201.cw, to: CW.k201, state: {design: {duty: {value: 1150.6, provenance: assumed, source: "scripts/balance.py: K-201 coolers, to S19 at 40 degC (ideal flash, D-008)"}}}}
+  - {id: Q14, title: "Drum steel heat given to the quench each cycle", kind: energy, from: R101.steel, to: X102.steel, state: {design: {duty: {value: 514.4, provenance: assumed, source: "scripts/balance.py: 15 % of the coke's heat above 100 degC, ASSUMED (D-006)"}}}}
+  - {id: Q15, title: "Gas plant condensers and coolers", kind: energy, from: C301.cw, to: CW.c301, state: {design: {duty: {value: 576.1, provenance: assumed, source: "scripts/balance.py: closure of the gas plant's balance with Q7 (D-008)"}}}}
+  - {id: P1, title: "Charge pump P-101", kind: energy, from: POWER.p101, to: P101.pw, state: {design: {duty: {value: 168.4, provenance: assumed, source: "scripts/balance.py: P-101 at 70 % pump and 95 % motor efficiency, ASSUMED (D-007)"}}}}
+  - {id: P2, title: "Wet gas compressor K-201", kind: energy, from: POWER.k201, to: K201.pw, state: {design: {duty: {value: 1076.9, provenance: assumed, source: "scripts/balance.py: two ideal-gas stages with intercooling, 80 % isentropic and 95 % motor efficiency, ASSUMED (D-007)"}}}}
+  - {id: P3, title: "Hydraulic decoking pump P-301 (year average)", kind: energy, from: POWER.p301, to: X102.pw, state: {design: {duty: {value: 400.3, provenance: assumed, source: "scripts/balance.py: 250 m3/h (ASSUMED) at 4000 psig (SRC-3 slide 28) for 2.5 h of each 18 h fill (D-006)"}}}}
+  - {id: P4, title: "Air cooler fans and other pumps", kind: energy, from: POWER.aux, to: E201.pw, state: {design: {duty: {value: 330.3, provenance: assumed, source: "scripts/balance.py: fans at 1 % of Q6, Q9 and Q10 and 1.5 kWh/t of feed for pumparound, reflux, product and water pumps, ASSUMED (D-007)"}}}}
+layout: {bfd: {}, pfd: {}}

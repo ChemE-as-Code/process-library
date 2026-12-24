@@ -1,0 +1,29 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:VR,"Vacuum residue (above 560 degC, from refinery-distillation-1)",operation,input,material,125000,kg/h,0.785606,kg,assumed,"missing: linked in the Atlas LCI to refinery-distillation-1, vacuum residue of its vacuum unit (lca/mappings.yaml); connect to: vacuum residue, per kg",S1
+feed:STM,"MP steam: heater coil velocity steam, drum steam-out, gas oil stripping (by mass)",operation,input,material,6875,kg/h,0.0432083,kg,assumed,"missing: linked in the Atlas LCI to the shared steam entry by mass (lca/mappings.yaml); connect to: steam, medium pressure, at the refinery, per kg",S4 S7 S15
+feed:WATER,Quench and cutting water make-up,operation,input,material,8957.9,kg/h,0.0562991,kg,assumed,"missing: linked in the Atlas LCI by the shared mapping; connect to: industrial or treated water, at the refinery, per kg",S10
+feed:FUEL,Heater fuel (natural gas taken as methane),operation,input,material,2906.8,kg/h,0.0182688,kg,assumed,"missing: linked in the Atlas LCI to the shared natural-gas entry by mass (lca/mappings.yaml); connect to: refinery fuel gas or natural gas, at the heater, per kg",S28
+feed:AIR,Combustion air,operation,input,material,57566.2,kg/h,0.361795,kg,assumed,free,S29
+feed:POWER,Electric power,operation,input,energy,1975.9,kWh/h,0.0124182,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) EU site country",P1 P2 P3 P4
+product:COKE,"Green petroleum coke, dry mass",operation,output,material,31531.8,kg/h,1,kg,calculated,coproduct,S11
+product:GAS,"Coker gas (H2, C1 to C4, with the H2S) to amine treating and the refinery fuel gas",operation,output,material,11191.3,kg/h,0.354921,kg,calculated,coproduct,S26
+product:NAPH,"Coker naphtha (C5 to 430 degF), stabilised",operation,output,material,20359.6,kg/h,0.645685,kg,calculated,coproduct,S27
+product:LCGO,Light coker gas oil (430 to 650 degF),operation,output,material,23376.7,kg/h,0.741369,kg,calculated,coproduct,S23
+product:HCGO,Heavy coker gas oil (above 650 degF),operation,output,material,38540.7,kg/h,1.22228,kg,calculated,coproduct,S25
+product:SW,"Sour water (fractionator receiver, blowdown condensate) to the sour water stripper",operation,output,material,12329.5,kg/h,0.0774889,kg,calculated,"missing: linked in the Atlas LCI by the shared wastewater treatment mapping; connect to: sour water stripping and refinery wastewater treatment, per kg",S14 S21
+product:MOIST,"Water left in the drained coke (10 wt-% of the wet coke), evaporating in storage",operation,output,material,3503.43,kg/h,0.0220185,kg,calculated,free,S13
+product:STACK,Heater flue gas to the stack,operation,output,material,60473,kg/h,0.380064,kg,calculated,emission,S30
+product:STX,"Steam raised by the gas oil pumparounds, exported",operation,output,energy,6656.3,kWh/h,0.211098,kWh,assumed,coproduct,Q8
+product:AMB,"Heat to the ambient air (air condensers, drum and heater losses, cutting water pit)",operation,output,energy,16574.4,kWh/h,0.104168,kWh,assumed,free,Q3 Q4 Q5 Q6 Q9 Q10
+product:CW,Heat rejected to cooling water,operation,output,energy,11283.2,kWh/h,0.0709132,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower, per kWh removed",Q11 Q12 Q13 Q15
+emission:AR,AR to the environment,operation,output,emission,738.495,kg/h,0.00464133,kg,calculated,free,S30
+emission:CH4,CH4 to the environment,operation,output,emission,0.145369,kg/h,9.13623e-07,kg,estimated,"elementary:air/non-urban-high-stack, fossil",S30 emission_estimates.ipcc-ch4-n2o feed:FUEL
+emission:CO2,CO2 to the environment,operation,output,emission,7973.91,kg/h,0.0501148,kg,calculated,"elementary:air/non-urban-high-stack, fossil",S30
+emission:H2O,H2O to the environment,operation,output,emission,6528.22,kg/h,0.0410289,kg,calculated,free,S30
+emission:N2,N2 to the environment,operation,output,emission,43497.3,kg/h,0.273374,kg,calculated,free,S30
+emission:O2,O2 to the environment,operation,output,emission,1735.06,kg/h,0.0109046,kg,calculated,free,S30
+emission:NOx,NOx to the environment (estimated),operation,output,emission,9.5343,kg/h,5.99217e-05,kg,estimated,"elementary:air/non-urban-high-stack, fossil",emission_estimates.heater-factors S28
+emission:CO,CO to the environment (estimated),operation,output,emission,5.7264,kg/h,3.59895e-05,kg,estimated,"elementary:air/non-urban-high-stack, fossil",emission_estimates.heater-factors S28
+emission:SO2,SO2 to the environment (estimated),operation,output,emission,0.0406952,kg/h,2.55763e-07,kg,estimated,"elementary:air/non-urban-high-stack, fossil",emission_estimates.heater-factors S28
+emission:PM,PM to the environment (estimated),operation,output,emission,0.51741,kg/h,3.25185e-06,kg,estimated,"missing: elementary flow named in the Atlas LCI (lca/mappings.yaml, PM2.5); no CAS-based identity in the packaged crosswalk",emission_estimates.heater-factors S28
+emission:N2O,N2O to the environment (estimated),operation,output,emission,0.0145369,kg/h,9.13623e-08,kg,estimated,"elementary:air/non-urban-high-stack, fossil",emission_estimates.ipcc-ch4-n2o feed:FUEL
