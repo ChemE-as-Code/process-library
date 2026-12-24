@@ -545,6 +545,18 @@ kpis:
     title: Fresh methanol consumption per kg of sodium methoxide solution (30 wt%)
     unit: kg/kg
     no_open_reference: "No open source with a plant's methanol use per kg of 30 wt% solution found (searched 2026-12-16 as for naome-specific-caustic). The stoichiometric amount (0.878 kg/kg, the product's methanol plus the methanol consumed) follows from the entry's own assumed product composition and lies within 0.4 % of the dataset, so it discriminates nothing and is no sanity bound."
+  # Phosphorus pentasulfide (phosphorus-pentasulfide-1, #1457): no open source gives a plant's
+  # specific consumptions. The feeds of US 5,198,202 A's example (280 and 720 kg/h for 1000 kg/h)
+  # are the dataset's own basis (DESIGN.md D-001). The stoichiometric floors are 0.2787 kg P and
+  # 0.7213 kg S per kg of P4S10; they are limits, not ranges of real plants.
+  p4s10-specific-phosphorus:
+    title: White phosphorus consumption per kg of phosphorus pentasulfide
+    unit: kg/kg
+    no_open_reference: "No open source with a plant's phosphorus use per kg of phosphorus pentasulfide found independent of the dataset (searched 2026-12-24: web searches for raw material consumption and material balances of phosphorus pentasulfide plants gave paywalled cost reports; the US EPA's 2000 listing background document gives capacities and wastes, no consumptions; the examples of US 5,198,202 A are the dataset's own basis). Only the stoichiometric floor, 0.2787 kg/kg, is known."
+  p4s10-specific-electricity:
+    title: Electricity per kg of phosphorus pentasulfide, distilled, flaked and milled
+    unit: kWh/kg
+    no_open_reference: "No open source with a plant's electricity use per kg of phosphorus pentasulfide found (searched 2026-12-24 as for p4s10-specific-phosphorus). US 5,198,202 A states only the installed heating of its reactor (25 kW at 1000 kg/h), which is the dataset's own basis for that part; the 0.1 kWh/kg of the library's Tier 0 estimate is ASSUMED and is no reference."
 
 datasets:
   - process: phosphorus-tribromide-1
@@ -684,3 +696,9 @@ datasets:
     kpis:
       naome-specific-caustic: {expression: feed:CAUS / product:NAOMEP, per: product:NAOMEP}
       naome-specific-methanol: {expression: feed:MEOHF / product:NAOMEP, per: product:NAOMEP}
+  - process: phosphorus-pentasulfide-1
+    dataset: phosphorus-pentasulfide-from-white-phosphorus-and-sulfur-product-distilled-by-the-reaction-heat-18-kt-a
+    conditions: {technology: "molten white phosphorus and sulfur in a boiling product heel at 520 C, product distilled by the reaction heat, condensed on hot nitrogen, chill roll, milling under nitrogen", basis: "concept balance with the conditions of US 5,198,202 A's example, losses from US EPA (2000) data (phosphorus-pentasulfide-1 DESIGN.md D-004 to D-008)"}
+    kpis:
+      p4s10-specific-phosphorus: {expression: feed:P4F / product:P4S10, per: product:P4S10}
+      p4s10-specific-electricity: {expression: feed:POWER / product:P4S10, per: product:P4S10}
