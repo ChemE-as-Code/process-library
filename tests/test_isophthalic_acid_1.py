@@ -10,6 +10,9 @@ in DESIGN.md, README.md, process.yaml and lca/ are checked against them:
   water; the m-xylene is above the stoichiometric need;
 - the plant reproduces the sourced figures it is tuned to (CN 109251139 A), its mother liquors are
   saturated at the sourced solubilities, and the product meets the grade;
+- LP steam heats nothing above its own temperature: the residue still's finisher is on hot oil; the
+  air compressor's energy balance closes with both intercoolers, and every duty of a utility is in
+  the LCI;
 - the off-gas oxygen stays below the limiting oxygen concentration DESIGN.md D-010 states;
 - the specific consumptions of process.yaml and README.md and the duty table of DESIGN.md follow
   from the streams;
@@ -26,6 +29,9 @@ import yaml
 
 KIT = Path(__file__).resolve().parents[1]
 PROCESS = KIT / "processes" / "isophthalic-acid-1"
+
+HOT_OIL = ("Q9", "Q12", "Q18")
+COOLING = ("Q2", "Q3", "Q5", "Q13", "Q16", "Q17")
 
 
 def _load(rel: str) -> dict:
@@ -156,13 +162,13 @@ def test_specific_consumptions_as_stated(streams, comps):
     assert _per_kg(streams, "S2") == pytest.approx(0.0551, abs=5e-5)
     assert _per_kg(streams, "S4") == pytest.approx(3.90, abs=5e-3)
     assert sum(_duty(streams, q) for q in ("P1", "P2", "P3")) / p == pytest.approx(0.218, abs=5e-4)
-    assert (_duty(streams, "Q9") + _duty(streams, "Q12")) / p == pytest.approx(0.441, abs=5e-4)
-    assert sum(_duty(streams, q) for q in ("Q2", "Q3", "Q5", "Q13")) / p == pytest.approx(1.374, abs=5e-4)
+    assert sum(_duty(streams, q) for q in HOT_OIL) / p == pytest.approx(0.441, abs=5e-4)
+    assert sum(_duty(streams, q) for q in COOLING) / p == pytest.approx(1.626, abs=5e-4)
     assert _duty(streams, "Q1") / p == pytest.approx(1.70, abs=5e-3)
     assert _kg(streams["S30"], comps)["CO2"] / p == pytest.approx(0.215, abs=5e-4)
     wastewater = {e["key"]: e for e in _load("lca/dataset.yaml")["exchanges"]}
     assert (wastewater["product:WWO"]["amount"] + wastewater["product:WWP"]["amount"]) / p == pytest.approx(2.08, abs=5e-3)
-    for text in ("0.690 kg m-xylene", "55.1 g acetic acid", "3.90 kg air", "0.218 kWh", "0.441 kWh", "1.374 kWh",
+    for text in ("0.690 kg m-xylene", "55.1 g acetic acid", "3.90 kg air", "0.218 kWh", "0.441 kWh", "1.626 kWh",
                  "1.70 kWh", "215 g", "2.08 kg"):
         assert text in _text("process.yaml").replace("of fossil", "fossil"), text
         assert text in _text("README.md"), text
@@ -174,6 +180,84 @@ def test_the_reactor_heat_nets_the_plants_lp_users(streams):
     gross = _duty(streams, "Q1") + users
     assert gross == pytest.approx(16_090, rel=2e-3)
     assert gross * 3.6 / streams["S41"]["flow"]["value"] == pytest.approx(9.27, abs=0.01)
+
+
+def _utility(terminal: str) -> dict:
+    flowsheet = _load("process/flowsheet.yaml")
+    return next(t["utility"] for t in flowsheet["feeds"] + flowsheet["products"] if t["id"] == terminal)
+
+
+def _temperature(streams, sid: str) -> float:
+    return streams[sid]["temperature"]["value"]
+
+
+def test_lp_steam_heats_nothing_above_its_own_temperature(sheet, streams):
+    """D-005, D-009: a step whose product streams are hotter than the LP steam less 10 K takes hot
+    oil too. The residue still's residue (453 K) is such a stream: its finisher is on hot oil (Q18),
+    its LP steam evaporator (Q6) stops at 415 K, so its overhead leaves no colder than that."""
+    lp = _utility("LPX")["supply_temperature"]["value"]
+    assert lp == pytest.approx(424.98, abs=0.01)
+    lp_steps = {sheet[q]["to"].split(".")[0] for q in ("Q4", "Q6", "Q7", "Q8", "Q14")}
+    hot_steps = {sheet[q]["to"].split(".")[0] for q in HOT_OIL}
+    assert all(sheet[q]["from"].startswith("HOT.") for q in HOT_OIL)
+    for step in lp_steps - hot_steps:
+        outlets = [k for k, s in sheet.items() if s["from"].split(".")[0] == step and "temperature" in streams[k]]
+        assert outlets, step
+        assert max(_temperature(streams, k) for k in outlets) <= lp - 10.0, step
+    assert _temperature(streams, "S18") > lp
+    assert "E202" in hot_steps
+    assert _duty(streams, "Q18") > 0
+    assert lp - 10.0 <= _temperature(streams, "S17") <= _temperature(streams, "S18")
+    assert _utility("HOT")["return_temperature"]["value"] > _temperature(streams, "S18")
+
+
+def test_the_residue_still_closes(streams, comps):
+    """D-005: LP steam and hot oil together give the enthalpy rise of the purge, liquids at the
+    constant heat capacities of materials.yaml, the vapour's heat of vaporisation within the
+    literature's rounding (acetic acid about 22 kJ/mol, water about 38 kJ/mol at 415 K). The trace of
+    HBr has no liquid heat capacity in the file and is left out."""
+    def sensible(sid: str) -> float:
+        kg = _kg(streams[sid], comps)
+        rise = _temperature(streams, sid) - 298.15
+        return sum(v / comps[c]["molar_mass"] * comps[c].get("liquid_heat_capacity", 0.0) * rise for c, v in kg.items()) / 3600
+
+    top = {c: v / comps[c]["molar_mass"] for c, v in _kg(streams["S17"], comps).items()}
+    latent = (_duty(streams, "Q6") + _duty(streams, "Q18") - sensible("S17") - sensible("S18") + sensible("S16")) * 3600
+    hac = (latent - top["H2O"] * 38_500) / top["HAC"]  # kJ/kmol
+    assert 20_000 < hac < 25_000
+
+
+def test_the_air_compressor_closes_with_both_intercoolers(sheet, streams, comps):
+    """D-009: the shaft power (expander and motor) is the air's enthalpy rise from S4 to S5 plus the
+    heat of the two intercoolers, both to cooling water."""
+    air = {c: v / comps[c]["molar_mass"] for c, v in _kg(streams["S4"], comps).items()}
+
+    def enthalpy(t: float) -> float:
+        return sum(n * 8.314462618 * sum(a / (i + 1) * t ** (i + 1) for i, a in enumerate(comps[c]["ideal_gas"]["cp_R"]))
+                   for c, n in air.items()) / 3600
+
+    rise = enthalpy(_temperature(streams, "S5")) - enthalpy(_temperature(streams, "S4"))
+    intercoolers = [k for k, s in sheet.items() if s["from"].startswith("K101.") and s["to"].startswith("CW.")]
+    assert sorted(intercoolers) == ["Q16", "Q17"]
+    heat = sum(_duty(streams, q) for q in intercoolers)
+    assert _duty(streams, "W1") + _duty(streams, "P1") == pytest.approx(rise + heat, abs=1.0)
+    # equal pressure ratios: a stage's work goes with its suction temperature, and the second and
+    # third stage both start at 313 K; the second's work is all removed in E-105
+    third = enthalpy(_temperature(streams, "S5")) - enthalpy(313.15)
+    assert _duty(streams, "Q17") == pytest.approx(third, abs=1.0)
+
+
+def test_the_lci_counts_every_utility_duty(sheet, streams):
+    """D-009, D-011: the dataset's hot oil, cooling water, power and exported steam are the sums of
+    the flowsheet's energy streams at those terminals."""
+    exchanges = {e["key"]: e["amount"] for e in _load("lca/dataset.yaml")["exchanges"]}
+    energy = [k for k, v in streams.items() if "duty" in v]
+    for key, side, terminal in (("feed:HOT", "from", "HOT"), ("feed:POWER", "from", "POWER"),
+                                ("product:CW", "to", "CW"), ("product:LPX", "to", "LPX")):
+        ids = [k for k in energy if sheet[k][side].split(".")[0] == terminal]
+        assert exchanges[key] == pytest.approx(sum(_duty(streams, k) for k in ids), rel=1e-6), key
+        if terminal in ("HOT", "CW"):
+            assert set(ids) == set(HOT_OIL if terminal == "HOT" else COOLING)
 
 
 def test_design_duty_table_matches_the_flowsheet(streams):

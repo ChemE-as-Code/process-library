@@ -25,8 +25,9 @@ Values are in the design case of `process/flowsheet.yaml`; reasons in `DESIGN.md
 **Normal operation.**
 1. The m-xylene, the acetic acid and hydrobromic acid make-ups, the recycled mother liquor with the
    catalyst and the recovered acetic acid are mixed and pumped to R-101.
-2. K-101 compresses the air, helped by the off-gas expander on its shaft. The air rate holds the
-   oxygen in the off-gas (D-010).
+2. K-101 compresses the air in three stages, helped by the off-gas expander on its shaft; E-104 and
+   E-105 cool the air between the stages with cooling water. The air rate holds the oxygen in the
+   off-gas (D-010).
 3. The reaction heat boils the solvent. The overhead condensers raise LP steam and return most of
    the condensate; a water-rich part is drawn to the solvent recovery to hold the water in the
    reactor.
@@ -39,8 +40,10 @@ Values are in the design case of `process/flowsheet.yaml`; reasons in `DESIGN.md
 1. The slurry is flashed in three crystallisers. The last runs under vacuum, because isophthalic
    acid stays dissolved in warm acetic acid to a far larger extent than terephthalic acid.
 2. A vacuum filter separates the cake, which a steam-tube dryer dries.
-3. Most of the mother liquor returns to the reactor; a purge goes to the residue still E-202, whose
-   bottoms carry the by-products, the dissolved acid and the catalyst metals.
+3. Most of the mother liquor returns to the reactor; a purge goes to the residue still.
+   E-202 boils off nearly all of its solvent on LP steam, and the finisher E-203 the rest on hot oil,
+   because the residue boils above the steam's temperature. The residue carries the by-products, the
+   dissolved acid and the catalyst metals.
 
 ## SOL Solvent recovery
 

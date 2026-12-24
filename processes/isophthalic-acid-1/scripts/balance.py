@@ -8,12 +8,14 @@ the propagated streams and gives what core has no model for:
 
 - the temperature of the reactor's liquid feed S6 (adiabatic mixing);
 - the air compressor K-101 and its discharge S5, the expander X-101 (S26 to S27, whose flow and
-  composition core does not pass through a turbine step), the motor power P1;
+  composition core does not pass through a turbine step), the motor power P1, and the heat its two
+  intercoolers give to cooling water (Q16, Q17);
 - the off-gas preheat E-103 (Q8, Q9) to the temperature S25 at which the adiabatic catalytic
   oxidiser leaves at 673 K (S26);
 - the trim condensers (Q2), the crude acid crystallisers' flash (Q3), the crude acid dryer (Q7),
-  the residue still (Q6), the dehydration column's condenser and reboiler (Q5, Q4: a
-  heteroazeotropic distillation with n-propyl acetate);
+  the residue still (Q6 on LP steam as far as LP steam can boil the liquor, Q18 on hot oil for the
+  rest, the overhead's temperature S17), the dehydration column's condenser and reboiler (Q5, Q4:
+  a heteroazeotropic distillation with n-propyl acetate);
 - the purification: the treated mother liquor heating the fresh water (E-402, Q15, S43, S44), the
   slurry temperature S34, the flash cascade of three crystallisers preheating the slurry (E-401,
   Q11, S45) with the rest to cooling water (Q13), the final heater E-403 (Q12) and the product
@@ -55,6 +57,7 @@ AIR_ETA = 0.80  # isentropic efficiency per stage
 EXP_ETA = 0.82  # expander isentropic efficiency
 CTO_OUT_K = 673.15  # US 5 961 942 A: the oxidiser's outlet about 400 degC or higher
 LP_PREHEAT_K = 413.15  # what the reactor's LP steam (425 K) can heat the off-gas to
+LP_APPROACH_K = 10.0  # the residue still's liquor on LP steam stays this far below its saturation
 C301_P_KPA = 101.325  # the dehydration column's top
 C301_BOILUP_FACTOR = 1.3  # boil-up over the azeotrope minimum (ASSUMED)
 CRY_STAGES = 3  # flash crystallisers of the purification
@@ -175,6 +178,11 @@ def solve(f, lo: float, hi: float) -> float:
     return 0.5 * (lo + hi)
 
 
+def fs_utility(fs: dict, terminal: str) -> dict:
+    """The utility record of a feed or product terminal of the flowsheet."""
+    return next(t["utility"] for t in fs["feeds"] + fs["products"] if t["id"] == terminal)
+
+
 def sol_hac_363(x_hac: float) -> float:
     """kg isophthalic acid per kg solvent at 363.2 K, linear between the measured mixtures."""
     pts = SOL_HAC_363
@@ -208,7 +216,11 @@ def main() -> None:
     w_comp = 0.0
     t_in = temp["S4"]
     t_out = t_in
-    for _ in range(AIR_STAGES):
+    q_ic = []  # kW per intercooler: the stage's discharge cooled to AIR_INTERCOOL_K (dry air)
+    for stage in range(AIR_STAGES):
+        if stage:
+            t_in = AIR_INTERCOOL_K
+            q_ic.append(sum(v * (h_ig(comps[c], t_out) - h_ig(comps[c], t_in)) for c, v in air.items()) / 3600.0)
         s_in = sum(v * s_ig(comps[c], t_in) for c, v in air.items())
         t_is = solve(lambda t: sum(v * s_ig(comps[c], t) for c, v in air.items()) - dn * R * math.log(ratio) - s_in,
                      t_in, t_in + 400.0)
@@ -216,8 +228,10 @@ def main() -> None:
         w_comp += dh / 3600.0
         t_out = solve(lambda t: sum(v * (h_ig(comps[c], t) - h_ig(comps[c], t_in)) for c, v in air.items()) - dh,
                       t_in, t_in + 500.0)
-        t_in = AIR_INTERCOOL_K
     out["S5"] = {"temperature": round(t_out, 2)}
+    q16, q17 = q_ic
+    out["Q16"] = {"duty": round(q16, 1)}
+    out["Q17"] = {"duty": round(q17, 1)}
 
     # --- E-103 and the catalytic oxidiser: S25 such that the adiabatic outlet S26 is 673 K
     h26 = h_form(n["S26"], CTO_OUT_K, comps)
@@ -253,12 +267,34 @@ def main() -> None:
     q3 = h(n["S10"], temp["S10"], comps) - h(n["S11"], temp["S11"], comps) - h(n["S12"], temp["S12"], comps)
     out["Q3"] = {"duty": round(q3, 1)}
 
-    # --- D201 and E202: liquor evaporated (the vapours go to C-301 as vapour)
+    # --- D201: the cake's liquor evaporated (the vapour goes to C-301 as vapour)
     q7 = h(n["S13"], temp["S13"], comps) + h(n["S14"], temp["S14"], comps, vapour=True) - h(n["S11"], temp["S11"], comps)
-    q6 = (h(n["S17"], temp["S17"], comps, vapour=True) + h(n["S18"], temp["S18"], comps)
-          - h(n["S16"], temp["S16"], comps))
     out["Q7"] = {"duty": round(q7, 1)}
+
+    # --- E202: the residue leaves at S18's temperature, above the LP steam's, so the still has two
+    # bodies. E-202 on LP steam boils the liquor up to LP_APPROACH_K below the steam's saturation.
+    # The acetic acid the liquor then still holds follows from Raoult with every heavy component
+    # dissolved (the highest boiling point, so the least for the LP steam). E-203 on hot oil boils
+    # the rest off and brings the residue to S18's temperature. Each vapour leaves at its body's
+    # temperature.
+    t_lp = fs_utility(fs, "LPX")["supply_temperature"]["value"]
+    t_e202 = t_lp - LP_APPROACH_K
+    heavy = {c: v for c, v in n["S18"].items() if c != "HAC"}
+    x_e202 = pressure["S17"] / psat("HAC", t_e202)
+    hac_e202 = sum(heavy.values()) * x_e202 / (1.0 - x_e202)  # kmol/h left in the liquor of E-202
+    liquor = {**heavy, "HAC": hac_e202}
+    vap_e203 = {"HAC": hac_e202 - n["S18"]["HAC"]}
+    vap_e202 = {**n["S17"], "HAC": n["S17"]["HAC"] - vap_e203["HAC"]}
+    h_v202 = h(vap_e202, t_e202, comps, vapour=True)
+    h_v203 = h(vap_e203, temp["S18"], comps, vapour=True)
+    q6 = h_v202 + h(liquor, t_e202, comps) - h(n["S16"], temp["S16"], comps)
+    q18 = h_v203 + h(n["S18"], temp["S18"], comps) - h(liquor, t_e202, comps)
+    t17 = solve(lambda t: h(n["S17"], t, comps, vapour=True) - h_v202 - h_v203, t_e202 - 5.0, temp["S18"])
+    x_res = n["S18"]["HAC"] / sum(n["S18"].values())
+    t_res = solve(lambda t: x_res * psat("HAC", t) - pressure["S18"], 391.0, 500.0)
     out["Q6"] = {"duty": round(q6, 1)}
+    out["Q18"] = {"duty": round(q18, 1)}
+    out["S17"] = {"temperature": round(t17, 2)}
 
     # --- C-301: heteroazeotropic dehydration with n-propyl acetate. The vapour of two
     # immiscible liquids boils where their vapour pressures add up to the column's pressure.
@@ -271,7 +307,7 @@ def main() -> None:
     q5 = (v_az * y_w * hvap("H2O", t_az) + v_npa * hvap("NPA", t_az)
           + (v_az * y_w * cl_w + v_npa * cl_npa) * (t_az - temp["S24"])) / 3600.0
     feeds = (h(n["S9"], temp["S9"], comps) + h(n["S14"], temp["S14"], comps, vapour=True)
-             + h(n["S17"], temp["S17"], comps, vapour=True) + h(n["S22"], temp["S22"], comps))
+             + h(n["S17"], t17, comps, vapour=True) + h(n["S22"], temp["S22"], comps))
     q4 = q5 + h(n["S24"], temp["S24"], comps) + h(n["S21"], temp["S21"], comps) - feeds
     out["Q5"] = {"duty": round(q5, 1)}
     out["Q4"] = {"duty": round(q4, 1)}
@@ -356,10 +392,14 @@ def main() -> None:
     q1 = streams["Q1"]["state"]["design"].get("duty", {}).get("value", float("nan"))
     lp_users = q4 + q6 + q7 + q8 + q14
     print(f"azeotrope n-propyl acetate/water at {C301_P_KPA} kPa(a): {t_az:.2f} K, y(H2O) {y_w:.3f}")
-    print(f"air compressor {w_comp:.0f} kW, expander {w1:.0f} kW, motor {w_comp - w1:.0f} kW")
+    print(f"residue still: E-202 on LP steam boils at {t_e202:.2f} K, x(HAc) {x_e202:.3f}, {hac_e202 * comps['HAC']['molar_mass']:.1f} kg/h "
+          f"acetic acid left; the residue (x(HAc) {x_res:.3f}) boils at {t_res:.1f} K and leaves at {temp['S18']:.2f} K")
+    print(f"air compressor {w_comp:.0f} kW, expander {w1:.0f} kW, motor {w_comp - w1:.0f} kW; "
+          f"intercoolers {q16:.1f} and {q17:.1f} kW")
     print(f"per t of product: LP steam raised {(q1 + lp_users) * 3.6 / product:.0f} MJ, used in the plant "
           f"{lp_users * 3.6 / product:.0f} MJ, exported {q1 * 3.6 / product:.0f} MJ (Q1); hot oil "
-          f"{(q9 + q12) * 3.6 / product:.0f} MJ; cooling water {(q2 + q3 + q5 + q13) * 3.6 / product:.0f} MJ; "
+          f"{(q9 + q12 + q18) * 3.6 / product:.0f} MJ; cooling water "
+          f"{(q2 + q3 + q5 + q13 + q16 + q17) * 3.6 / product:.0f} MJ; "
           f"electricity {(w_comp - w1 + p2 + p3) / product:.1f} kWh")
 
     target = os.environ.get("BALANCE_OUTPUT")

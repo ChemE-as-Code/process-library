@@ -124,6 +124,21 @@ CO2, water, methyl acetate and methyl bromide (tests/test_isophthalic_acid_1.py)
 - **Residue still (E202).** Keeps 0.2 % of the purge's acetic acid, 10 wt% of the residue (SRC-5: about
   5 % in good cases). Residue 8.7 kg/t. The cobalt make-up of 0.02 kg/t (SRC-1) implies that the
   catalyst is recovered from it; the recovery is not modelled.
+  - *Heating, corrected 2026-12-24.* The residue leaves at 453 K, 28 K above the LP steam (425.0 K), so
+    LP steam alone cannot heat the still as the first version had it. The residue's temperature is not a
+    free choice: with 22 mol% acetic acid it boils at 447 K at atmospheric pressure (Raoult, every heavy
+    component dissolved, which gives the highest boiling point). The still therefore has two bodies.
+    **E-202** on LP steam boils the liquor up to 415 K, 10 K below the steam (ASSUMED approach); there
+    it still holds 50 mol% or 19 kg/h of acetic acid. The finisher **E-203** on hot oil boils 14 kg/h
+    of that off and heats the residue to 453 K.
+  - *Duties.* 568.0 kW of LP steam (Q6) and 2.7 kW of hot oil (Q18). The hot-oil duty is small because
+    99.5 % of the vapour forms below 415 K; it is an ideal duty without the finisher's heat losses, its
+    wiper drive or any crystallisation. The overhead now leaves at 415 K instead of 393 K, because the
+    liquor it leaves is that hot; the extra superheat returns in C-301, whose reboiler falls by 45 kW.
+  - *Rejected:* the whole still on hot oil (570 kW of bought heat where own steam suffices); a vacuum
+    still on LP steam alone (it would need about 45 kPa(a) at 415 K, and its overhead could no longer
+    enter the atmospheric C-301 as vapour); a wetter residue at 415 K (it would lose 14 kg/h more acetic
+    acid, 2 kg per t of product).
 - **Absorber (A101) and dehydration column (C301).** The arrangement of SRC-8 with
   terephthalic-acid-1's absorber shares: the scrub water is set at 0.18 kg per kg m-xylene so that the
   water per kmol of gas is the same as there. The column's water holds 0.3 wt% acetic acid (ASSUMED).
@@ -177,7 +192,7 @@ Per t of product:
 | LP steam used | 3.15 GJ | - | 2.6 GJ | larger dehydration duty per t (more solvent through the still and dryer) |
 | LP steam made | 9.27 GJ | - | 8.0 GJ | more burn |
 | LP steam exported | 6.12 GJ | - | 5.4 GJ | |
-| cooling water | 1374 kWh | - | 980 kWh | deeper cooling, larger column |
+| cooling water | 1626 kWh | - | 980 kWh | deeper cooling, larger column; 252 kWh are the air compressor's intercoolers, which the para entry leaves out (about 200 kWh/t by the same calculation) |
 | fossil CO2 to air | 215 kg | - | 87.6 kg | 6 % instead of 1.7 % of the xylene burnt, an upper value (D-004) |
 | residue | 8.7 kg | - | 3.1 kg | saturated mother liquor purged |
 
@@ -196,19 +211,33 @@ boils up 1.3 times the n-propyl acetate/water heteroazeotrope's minimum (354.2 K
 Drives beside pumps: 40 kWh/t in the oxidation, half of it SRC-1's vacuum filtration, and 30 kWh/t in
 the purification, ASSUMED.
 
+**Air compressor (K-101).** Three stages of equal pressure ratio with two intercoolers to 313 K. The
+shaft power (W1 + P1, 2656 kW) leaves as the intercoolers' heat, 665.8 kW (Q16, E-104) and 909.3 kW
+(Q17, E-105), and as the 1081 kW by which the air enters the reactor hotter than it was drawn in; there
+is no aftercooler. The first version left the two duties out of the cooling water (added 2026-12-24).
+The second is larger because its stage starts at 313 K, the first at 288 K. The air is dry in the
+balance; the heat of condensing the intake's moisture is not counted.
+
+**Temperature check of the LP steam users** (saturation 425.0 K): C-301's bottoms 391 K, the residue
+still's evaporator 415 K, the two dryers 393 K, the off-gas preheat 413 K. What must be hotter is on hot
+oil (623 K): Q9, Q12 and Q18.
+
 | stream | kW | MJ/t | what |
 |---|---|---|---|
-| Q1 | 10616.2 | 6115 | LP steam exported (core, R101 net) |
+| Q1 | 10618.9 | 6117 | LP steam exported (core, R101 net) |
 | Q2 | 1021.5 | 588 | trim condensers (cooling water) |
 | Q3 | 1676.5 | 966 | crude acid crystallisers' flash (cooling water) |
-| Q4 | 3518.3 | 2027 | C-301 reboiler (own LP steam) |
+| Q4 | 3472.9 | 2000 | C-301 reboiler (own LP steam) |
 | Q5 | 4551.0 | 2621 | C-301 condenser (cooling water) |
-| Q6 | 525.3 | 303 | residue still (own LP steam) |
+| Q6 | 568.0 | 327 | residue still, evaporator E-202 to 415 K (own LP steam) |
+| Q18 | 2.7 | 2 | residue still, finisher E-203 to 453 K (hot oil) |
 | Q7 | 431.3 | 248 | crude acid dryer (own LP steam) |
 | Q8 | 601.1 | 346 | off-gas preheat to 413 K (own LP steam) |
 | Q9 | 1208.2 | 696 | off-gas preheat to 610 K (hot oil) |
 | W1 | 1780.6 | 1026 | expander to the air compressor |
 | P1 | 875.0 | 504 | air compressor motor (2656 kW less W1) |
+| Q16 | 665.8 | 384 | air compressor intercooler E-104 (cooling water) |
+| Q17 | 909.3 | 524 | air compressor intercooler E-105 (cooling water) |
 | P2 | 270.6 | 156 | pumps and drives, oxidation |
 | P3 | 218.9 | 126 | pumps and drives, purification |
 | Q11 | 1757.3 | 1012 | purification flash vapour to the slurry preheaters |
@@ -260,7 +289,9 @@ Follow-ups, outside this change:
 - the shared `isophthalic-acid` entry and its open-profile proxy (`isophthalic-acid-pta-proxy`, equal
   to terephthalic acid per kg) can be replaced by this dataset;
 - a library producer of m-xylene;
-- terephthalic-acid-1's steam allocation by ADR 0056.
+- terephthalic-acid-1's steam allocation by ADR 0056;
+- the same two corrections in terephthalic-acid-1: its residue still also leaves at 453 K on LP steam
+  (its Q6), and its three-stage air compressor's intercoolers are not in its cooling water.
 
 ## D-012 Gates and maturity (2026-12-23)
 

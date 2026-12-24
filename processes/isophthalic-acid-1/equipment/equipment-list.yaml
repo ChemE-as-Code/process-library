@@ -10,7 +10,17 @@ equipment:
     TagName: K-101
     type: Compressor
     EquipmentDescription: 'Process air compressor, three intercooled stages, on one shaft with the expander X-101 and a motor'
-    note: '24.4 t/h of air from 101.3 to 2200 kPa(a); 2.66 MW shaft (isentropic efficiency 0.80 per stage, ASSUMED), of which X-101 gives 1.78 MW and the motor 0.88 MW (P1) (D-009).'
+    note: '24.4 t/h of air from 101.3 to 2200 kPa(a); 2.66 MW shaft (isentropic efficiency 0.80 per stage, ASSUMED), of which X-101 gives 1.78 MW and the motor 0.88 MW (P1); the intercoolers E-104 and E-105 take 1.58 MW of it as heat (D-009).'
+  - id: eq_e104
+    TagName: E-104
+    type: HeatExchanger
+    EquipmentDescription: 'Air compressor intercooler after the first stage, on cooling water'
+    note: '0.67 MW (Q16): the air to 313 K, dry air; no condensate drain sized (D-009).'
+  - id: eq_e105
+    TagName: E-105
+    type: HeatExchanger
+    EquipmentDescription: 'Air compressor intercooler after the second stage, on cooling water'
+    note: '0.91 MW (Q17): the air to 313 K, dry air; no condensate drain sized (D-009).'
   - id: eq_r101
     TagName: R-101
     type: Reactor
@@ -44,8 +54,13 @@ equipment:
   - id: eq_e202
     TagName: E-202
     type: Evaporator
-    EquipmentDescription: 'Residue still (film evaporator): the mother-liquor purge''s solvent recovered, the residue to incineration and catalyst recovery'
-    note: 0.53 MW on LP steam (Q6); purge 3.0 t/h, residue 54 kg/h (D-005).
+    EquipmentDescription: 'Residue still, evaporator on LP steam: nearly all of the mother-liquor purge''s solvent recovered'
+    note: '0.57 MW on LP steam (Q6), the liquor at 415 K, 10 K below the steam''s saturation; purge 3.0 t/h (D-005).'
+  - id: eq_e203
+    TagName: E-203
+    type: Evaporator
+    EquipmentDescription: 'Residue still, wiped-film finisher on hot oil: the last acetic acid boiled off, the residue to incineration and catalyst recovery'
+    note: '2.7 kW on hot oil (Q18) from 415 to 453 K, above what LP steam reaches; residue 54 kg/h; an ideal duty without heat losses or the heat of crystallisation (D-005).'
   - id: eq_a101
     TagName: A-101
     type: Column

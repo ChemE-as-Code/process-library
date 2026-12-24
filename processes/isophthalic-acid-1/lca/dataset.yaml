@@ -263,18 +263,19 @@ exchanges:
 - key: feed:HOT
   title: Hot oil from a natural-gas-fired heater
   type: input
-  amount: 2756.0
+  amount: 2758.7
   unit: kWh
   link:
-    source: flowsheet energy streams Q9 (off-gas preheat above 413 K) and Q12 (the final slurry heater),
-      0.441 kWh/kg (D-009)
+    source: flowsheet energy streams Q9 (off-gas preheat above 413 K), Q12 (the final slurry heater) and
+      Q18 (the residue still's finisher), 0.441 kWh/kg (D-009)
     missing: 'linked as heat from natural gas (lca/mappings.yaml); connect to: heat from a natural-gas-fired
       hot-oil heater, per kWh absorbed'
   streams:
+  - Q18
   - Q9
   - Q12
-  source: flowsheet energy streams Q9 (off-gas preheat above 413 K) and Q12 (the final slurry heater),
-    0.441 kWh/kg (D-009)
+  source: flowsheet energy streams Q9 (off-gas preheat above 413 K), Q12 (the final slurry heater) and
+    Q18 (the residue still's finisher), 0.441 kWh/kg (D-009)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -495,7 +496,7 @@ exchanges:
 - key: product:LPX
   title: LP steam exported (raised in the oxidation reactor's overhead condensers)
   type: product
-  amount: 10616.2
+  amount: 10618.9
   unit: kWh
   provenance: calculated
   properties:
@@ -518,10 +519,11 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 8586.2
+  amount: 10161.3
   unit: kWh
   link:
-    source: flowsheet energy streams Q2, Q3, Q5 and Q13, 1.374 kWh/kg (D-009)
+    source: flowsheet energy streams Q2, Q3, Q5, Q13 and the air compressor's intercoolers Q16 and Q17,
+      1.626 kWh/kg (D-009)
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling
       tower, per kWh removed'
@@ -529,8 +531,11 @@ exchanges:
   - Q2
   - Q3
   - Q5
+  - Q16
+  - Q17
   - Q13
-  source: flowsheet energy streams Q2, Q3, Q5 and Q13, 1.374 kWh/kg (D-009)
+  source: flowsheet energy streams Q2, Q3, Q5, Q13 and the air compressor's intercoolers Q16 and Q17,
+    1.626 kWh/kg (D-009)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -1109,9 +1114,9 @@ provenance:
     kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:60a3d7bb71ef02822ee26099532e9f4b228438c5e93b8e320d687d3a5a88526c
-    lca/lca.yaml: sha256:9fcd2cd387c8483cf27820124306e5d976dbe1baebb49161f898a3bf44304942
-    process.yaml: sha256:e4e5411b3cc49de2e23d7ce2538bc5f8683603cfd5b7054f92e39fd54ce302db
-    process/flowsheet.yaml: sha256:35be64aa7fdee5eeb96d50778e2257035d748a826474d884efdc1fa551288ed2
+    equipment/equipment-list.yaml: sha256:0325e21f4e1cc76a0ba1be1f22f0631486f40ef508ad2de8c40e7ae9c3e4e3c6
+    lca/lca.yaml: sha256:0f07751c25dc7d86b83d2c2985df4c3366669101cb2d9579427ca198078ca6ea
+    process.yaml: sha256:a969a7b7db956d8c2166ed62045f864137a83ff5f6e0860b8e0867d3f80c0ae1
+    process/flowsheet.yaml: sha256:324ce6ef2cb65768e683dd1b649c20d03ff75c6b150ac0e7f839dd5b1b819bea
     process/materials.yaml: sha256:04d174f82996ecc08da62d7c6189283059741e99c4b7c5cb7b17c0a0db6b3419
     process/simulation.yaml: sha256:f2ce918dcff10621af5593c1543f50873c3a5e6adc6e6d477476716085e44bcc
