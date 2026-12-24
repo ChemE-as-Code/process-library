@@ -12,3 +12,4 @@ Newest first. One line per change: date, sheet or file, what, why.
 | 2026-12-16 | process/, equipment/, DESIGN.md | design basis, materials, reactions, flowsheet (2 blocks, 7 steps), BFD and PFD built, equipment list, narrative, decisions D-001 to D-014 with the source register | issue #1737, open sources (US 6,759,560 B2, US 2,877,274 A) |
 | 2026-12-16 | coverage.yaml, docs/coverage.md (library) | rank 188 appended for sodium methoxide (main ends at 187; provisional, renumbers at merge if it collides) | coverage roadmap |
 | 2026-12-16 | all | scaffold from `cheme init` (cheme-as-code 1.17.0) | start of the case |
+| 2026-12-24 | lca/dataset.yaml | Regenerated the LCI dataset to refresh the equipment list checksum. LCA results are unchanged. | #1507 |
