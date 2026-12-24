@@ -52,7 +52,7 @@ Decision: a dedicated train (library ADR 0035), no cleaning between batches: 778
 batch, one every 12.33 h, 642 a year (`process/recipe.yaml`, `cheme process recipe`). R-101 charges,
 heats, doses (6 h), reacts (3 h), cools and settles, and sets the cycle; V-201 and D-301 have slack.
 R-101 holds 11.0 m3 in 16 m3, 69 % full. Its jacket and coils (60 m2, U 300 W/(m2 K), ASSUMED)
-remove 540 kW on cooling water at a mean 303 K; the peak is 465 kW.
+remove 540 kW on cooling water at a mean 303 K; the peak is 470 kW.
 Reason: 6 h is what the cooling allows at this size with some margin. SRC-5 doses over 4 to 6 h.
 SRC-1 fitted U of 219 to 283 W/(m2 K) in glass; 300 for steel and coils is an assumption, and at 250
 the 450 kW removed would fall short of the peak.
@@ -86,23 +86,29 @@ constants (and one heat transfer coefficient) to SRC-1's tests 01 to 08 and 17, 
 | | oxirane oxygen, wt% | iodine value |
 |---|---|---|
 | test 17 at 4 h, measured | 7.05 | 0.08 |
-| test 17 at 4 h, fitted | 6.95 | 1.42 |
-| tests 01 to 08, fitted minus measured | -0.26 to +1.11 | -5.6 to +18.4 |
+| test 17 at 4 h, fitted | 6.95 | 1.55 |
+| tests 01 to 08, fitted minus measured | -0.12 to +1.11 | -5.5 to +16.1 |
 
 The fit is a lump and not a mechanism: it is about 1.1 points too optimistic on the two low-acid
-tests 05 and 07, and its heat transfer coefficient (545 W/(m2 K)) is twice what SRC-1 reports, so it
+tests 05 and 07, and its heat transfer coefficient (574 W/(m2 K)) is twice what SRC-1 reports, so it
 absorbs error in the heat (D-006). The product quality carries at least half a point of oxirane
 oxygen of uncertainty.
 
-Peroxide balance, per mol fed: 0.707 goes to epoxidation, 0.016 is lost by performic acid
+The tests hold the constant of performic acid formation only loosely: a third less of it, with the
+others refitted, worsens the sum of squares by 1 %. The first version of the fit stopped at such a
+point, and where it stopped depended on the processor's rounding (its derivatives were taken over a
+step smaller than the integration error). It now takes them over a step far above that error, and
+reaches the same constants within 0.1 % from start values up to 30 % apart (in the logarithm).
+
+Peroxide balance, per mol fed: 0.706 goes to epoxidation, 0.017 is lost by performic acid
 decomposing to CO2, 0.003 decomposes to oxygen, 0.007 leaves as performic acid and 0.267 is left
 over. That is 1.56 mol fed per mol of oxirane in the product. Peroxide decomposition in R-101 is
-ASSUMED at 5e-7 1/s at 333 K; ten times as much raises the oxygen of the vent S7 from 2.3 to
-22 kg per batch and changes the product little.
+ASSUMED at 5e-7 1/s at 333 K; ten times as much raises the oxygen of the vent S7 from 2.2 to
+22 kg per batch and the iodine value from 2.4 to 2.7, past the specification (D-010).
 
 Conditions tried with the same model: at 323 K, 0.15 mol formic acid and 5 h + 6 h the product
-reaches 6.93 wt% at an iodine value of 2.8, the best found; accumulation rises to 0.41. At 1.2 mol
-peroxide (323 K, 5 h + 6 h) it is 6.69 wt% and 2.8. 333 K was kept for the smaller accumulation and
+reaches 6.93 wt% at an iodine value of 2.9, the best found; accumulation rises to 0.40. At 1.2 mol
+peroxide (323 K, 5 h + 6 h) it is 6.69 wt% and 2.9. 333 K was kept for the smaller accumulation and
 the wider temperature difference to cooling water.
 
 ## D-006 Heats of reaction (2026-12-23)
@@ -125,11 +131,11 @@ Reason: SRC-5 and SRC-6 describe this order of steps and both warn of difficult 
 names a centrifuge). No liquid-liquid data were read. Oil lost in all: 0.4 %.
 
 ## D-008 Spent acid water and effluent treatment (2026-12-24)
-Decision: no recovery. The acid water (238 kg/h: 14.7 wt% hydrogen peroxide, 5.0 wt% formic acid,
+Decision: no recovery. The acid water (238 kg/h: 14.8 wt% hydrogen peroxide, 5.0 wt% formic acid,
 0.7 wt% performic acid), the wash water and the condensate go to T-401, where caustic soda
 neutralises the acid (99.9 %) and destroys the bulk of the peroxide (99 %, ASSUMED) and the performic
 acid. The effluent S26 (401 kg/h) holds 4.7 wt% sodium formate, 0.6 wt% dispersed oil, 0.09 wt%
-peroxide and 0.035 wt% NaOH. The oxygen, 17.2 kg/h, and 1.3 kg/h of CO2 go to air.
+peroxide and 0.036 wt% NaOH. The oxygen, 17.3 kg/h, and 1.3 kg/h of CO2 go to air.
 
 **S26 must not go to a biological plant as it is.** It still carries about 920 mg/kg of hydrogen
 peroxide, 0.37 kg/h or 2.9 t/a, and peroxide is a biocide: it must be gone before biological
@@ -168,10 +174,13 @@ defines; SRC-1 names 6.5 wt% as the industrial target. The model gives:
 
 | property | value | arithmetic on S19 |
 |---|---|---|
-| oxirane oxygen | 6.60 wt% | 0.8755 x 15.999 / 212.094 |
-| iodine value | 2.2 | 0.01715 x 253.81 x 100 / 196.095 |
-| C=C converted | 98.1 % | 1 - UOIL / (UOIL + EOIL + HYFO), in mol |
-| oxirane rings opened | 9.0 % of all C=C | HYFO / (UOIL + EOIL + HYFO) |
+| oxirane oxygen | 6.60 wt% | 0.8750 x 15.999 / 212.094 |
+| iodine value | 2.4 | 0.01869 x 253.81 x 100 / 196.095 |
+| C=C converted | 97.9 % | 1 - UOIL / (UOIL + EOIL + HYFO), in mol |
+| oxirane rings opened | 8.9 % of all C=C | HYFO / (UOIL + EOIL + HYFO) |
+
+Both margins, 0.1 each, are smaller than the error of the fit (D-005): the model says the
+specification can be met at these conditions, not that it is met with any reserve.
 
 **The modelled product does not meet 21 CFR 172.723** (at least 7.0 wt%), so no food-contact use is
 claimed. SRC-1 measured 7.05 wt% in the laboratory, so the route can reach it; this model cannot show
@@ -185,13 +194,13 @@ peroxide:
 |---|---|
 | adiabatic temperature rise | 397 K |
 | largest accumulation of the dosed peroxide | 32 % (end of dosing) |
-| MTSR | 440 K, 5.1 h into the dosing |
+| MTSR | 439 K, 5.1 h into the dosing |
 | MTT | 373 K, the boiling point of water, ASSUMED |
-| gas release at the MTSR | 24,060 m3/h, 48 times the assumed vent of 500 m3/h |
-| gas in normal operation | at most 4.4 m3/h |
+| gas release at the MTSR | 23,780 m3/h, 48 times the assumed vent of 500 m3/h |
+| gas in normal operation | at most 4.5 m3/h |
 
 **Finding, open:** a cooling failure during the dosing takes the batch past the boiling point of
-its water. The screening does not model evaporation; by hand, 67 K of overshoot at 28 MJ/K would boil
+its water. The screening does not model evaporation; by hand, 66 K of overshoot at 28 MJ/K would boil
 off some 0.8 t of water. The warnings `cheme.reactor-hazard-mtsr` and
 `cheme.reactor-hazard-vent` are kept.
 
@@ -199,11 +208,11 @@ Sensitivity (scratch copies; k is the three fitted constants together):
 
 | case | accumulation | MTSR, K | gas release / vent |
 |---|---|---|---|
-| base | 0.32 | 440 | 48 |
-| k/2 | 0.38 | 473 | 437 |
-| k/4 | 0.47 | 519 | 5460 |
-| dosing over 12 h | 0.30 | 416 | 6.5 |
-| peroxide decomposition x 10 | 0.31 | 439 | 53 |
+| base | 0.32 | 439 | 48 |
+| k/2 | 0.37 | 470 | 394 |
+| k/4 | 0.46 | 512 | 4260 |
+| dosing over 12 h | 0.30 | 416 | 6.8 |
+| peroxide decomposition x 10 | 0.31 | 439 | 52 |
 
 Slower chemistry is the more dangerous case, and the fit may be too fast (D-005). Longer dosing helps
 but does not bring the MTSR below the MTT.
@@ -247,7 +256,7 @@ outside the boundary and that service does not contain it: it is a declared cut-
 service's influent is municipal; S26's organic load is far above it, so the link is a lower bound.
 **The oil's burden excludes land-use change**: a lower bound, 2 to 4 kg CO2e per kg of oil more with
 it, at a mass allocation of 20.6 % to the oil. That omission can outweigh everything this plant adds.
-CO2 from performic acid (6.7 g/kg) is fossil, since formic-acid-1 starts from fossil carbon.
+CO2 from performic acid (6.9 g/kg) is fossil, since formic-acid-1 starts from fossil carbon.
 Nitrogen is 185 kg per batch, ASSUMED. Filter aid, cleaning and packaging are not counted.
 No market is added: no entry of the library consumes ESBO yet.
 Benchmarks: peroxide and formic acid per kg of oil against SRC-3's examples

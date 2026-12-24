@@ -79,9 +79,9 @@ def test_product_meets_its_specification_and_not_the_food_one(kmol, comps):
     iodine = 100 * p["UOIL"] * I2 / mass
     assert oxirane >= 6.5 and iodine <= 2.5
     assert oxirane == pytest.approx(6.60, abs=0.01)
-    assert iodine == pytest.approx(2.2, abs=0.05)
-    assert 1 - p["UOIL"] / units == pytest.approx(0.981, abs=0.0006)
-    assert p["HYFO"] / units == pytest.approx(0.0895, abs=0.001)
+    assert iodine == pytest.approx(2.4, abs=0.05)
+    assert 1 - p["UOIL"] / units == pytest.approx(0.979, abs=0.0006)
+    assert p["HYFO"] / units == pytest.approx(0.089, abs=0.001)
     assert oxirane < 7.0 and "does not meet 21 CFR 172.723" in _text("DESIGN.md")
 
 

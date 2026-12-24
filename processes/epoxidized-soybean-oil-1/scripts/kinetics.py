@@ -91,14 +91,21 @@ def run(acid, peroxide, bath, k, u):
         dt = 0.0 if u is None else (q - u * AREA * (t - bath)) / heat
         return [-r1 + r3 - r5, -r1, r1 - r3 - r4, r1 + r4, -r3, r3 - r5, r5, dt]
 
-    s = solve_ivp(rhs, (0, 14400), y0, method="LSODA", rtol=1e-7, atol=1e-9, dense_output=True)
+    def peak(t, y):
+        return rhs(t, y)[7]
+
+    # the peak temperature from the root of dT/dt, not from the solver's own steps: those jump with
+    # the constants and make the residuals rough
+    events = None if u is None else peak
+    s = solve_ivp(rhs, (0, 14400), y0, method="LSODA", rtol=1e-9, atol=1e-11, dense_output=True, events=events)
+    highest = max([y0[7], float(s.y[7, -1]), *(float(y[7]) for y in (s.y_events[0] if events else ()))])
 
     def quality(hours):
         y = s.sol(3600 * hours)
         mass = OIL + y[5] * M["O"] + y[6] * (M["FA"] + M["O"])
         return 100 * y[5] * M["O"] / mass, 100 * y[4] * IODINE / mass
 
-    return quality, float(s.y[7].max()) - 273.15
+    return quality, highest - 273.15
 
 
 def residuals(p):
@@ -119,7 +126,11 @@ def residuals(p):
 
 
 def main() -> int:
-    fit = least_squares(residuals, np.log([3e-3, 5e-3, 1.5e-5, 600.0]))
+    # Central differences with a step far above the solver's error (rtol 1e-9): scipy's default step
+    # (about 1e-8) differentiates that error, and the fit then stops where the CPU's rounding takes it.
+    fit = least_squares(
+        residuals, np.log([3e-3, 5e-3, 1.5e-5, 600.0]), jac="3-point", diff_step=1e-3, xtol=1e-6, ftol=1e-10, gtol=1e-8
+    )
     k = np.exp(fit.x[:3])
     u = math.exp(fit.x[3])
     print("k at 343.15 K, m3/(kmol s): PFAF %.4g, EPOX %.4g, ROPN %.4g; U %.0f W/(m2 K)" % (*k, u))

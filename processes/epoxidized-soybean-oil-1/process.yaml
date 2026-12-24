@@ -15,19 +15,19 @@ description: |
   aqueous phase, which epoxidizes the oil and gives the formic acid back. After 3 h of post-reaction
   the batch is cooled and settled in the same vessel. The oil is washed once with dilute caustic
   soda, settled, heated and dried at 383 K and 10 kPa(a). The calculated product holds 6.60 wt%
-  oxirane oxygen at an iodine value of 2.2: 98.1 % of the double bonds react and 9.0 % of the rings
+  oxirane oxygen at an iodine value of 2.4: 97.9 % of the double bonds react and 8.9 % of the rings
   formed are opened. The specification is at least 6.5 wt% and at most 2.5; the product is not
   claimed for food contact, where 21 CFR 172.723 asks for 7.0 wt%.
 
-  A quarter of the hydrogen peroxide is left over. It leaves with the acid water (14.7 wt% H2O2,
+  A quarter of the hydrogen peroxide is left over. It leaves with the acid water (14.8 wt% H2O2,
   5 wt% formic acid), and 99 % of it (assumed) is destroyed in the effluent tank with caustic soda; the
-  oxygen it gives, 0.027 kg per kg of product, goes to air. The effluent still holds 0.09 wt% H2O2: it
+  oxygen it gives, 0.028 kg per kg of product, goes to air. The effluent still holds 0.09 wt% H2O2: it
   must be polished downstream of the battery limit before any biological treatment, a step this
   design requires but does not model. No peroxide or acid is recovered.
 
   The rates are lumped constants fitted to published calorimeter runs, on one liquid phase without
   mass transfer; the two-phase reaction is not simulated. Thermal screening (cheme process
-  reactor-hazards): adiabatic rise 397 K, accumulation 32 % of the peroxide dosed, MTSR 440 K against
+  reactor-hazards): adiabatic rise 397 K, accumulation 32 % of the peroxide dosed, MTSR 439 K against
   an MTT of 373 K, and a gas release at that temperature 48 times the assumed vent. A cooling
   failure during dosing would therefore boil the batch: a dosing interlock, an emergency relief and
   reaction calorimetry are required before any use of this design. See DESIGN.md for every
@@ -51,7 +51,7 @@ validation:
     scripts/kinetics.py to published tests (one phase, no mass transfer), the settlers, dryer and
     effluent tank from ASSUMED splits and conversions. No process simulator was run and none is
     claimed. Thermal screening leaves two findings open on purpose: cheme.reactor-hazard-mtsr
-    (MTSR 440.1 K above the MTT of 373.15 K) and cheme.reactor-hazard-vent (gas release 48.1 times
+    (MTSR 439.4 K above the MTT of 373.15 K) and cheme.reactor-hazard-vent (gas release 47.6 times
     the assumed vent); no TD24 of the mixture was found and none is estimated (DESIGN.md D-011).
     The heat of epoxidation rests on abstracts (D-006). Preliminary gate-to-gate LCI: oil, peroxide,
     acid, caustic soda, nitrogen, steam and wastewater linked, the other backgrounds gaps or library
@@ -66,10 +66,10 @@ chemistry:
     - {chemical: water, role: feedstock, inventory_key: "feed:PW", note: "Process water of the wash, 0.23 kg/kg"}
     - {chemical: nitrogen, role: feedstock, inventory_key: "consumable:nitrogen", note: "Nitrogen (asu-1) for inerting and sweeping R-101, 185 kg per batch, 0.024 kg/kg (ASSUMED)"}
   outputs:
-    - {chemical: epoxidized-soybean-oil, role: main-product, inventory_key: "product:ESBO", note: "Dried product, oxirane oxygen 6.60 wt%, iodine value 2.2 (calculated)"}
+    - {chemical: epoxidized-soybean-oil, role: main-product, inventory_key: "product:ESBO", note: "Dried product, oxirane oxygen 6.60 wt%, iodine value 2.4 (calculated)"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Neutralised effluent, 0.635 kg/kg: 4.7 wt% sodium formate, 0.6 wt% dispersed oil, 0.09 wt% hydrogen peroxide; peroxide polishing required before biological treatment, outside the boundary (D-008)"}
-    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "Decomposition of performic acid, 6.7 g/kg, to air"}
-    - {chemical: oxygen, role: emission, inventory_key: "emission:O2", note: "Decomposition of the hydrogen peroxide left over, 27.5 g/kg, to air"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "Decomposition of performic acid, 6.9 g/kg, to air"}
+    - {chemical: oxygen, role: emission, inventory_key: "emission:O2", note: "Decomposition of the hydrogen peroxide left over, 27.6 g/kg, to air"}
   utilities:
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.038 kWh/kg: agitators, pumps, vacuum pump (ASSUMED)"}
     - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "0.070 kWh/kg of LP steam: charge heating, heating and drying of the washed oil"}
