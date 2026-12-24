@@ -125,3 +125,13 @@ background is a gap (`missing:` with the activity it should connect to: aluminiu
 the cooling-tower and wastewater entries); no impact result is claimed and `lca.source` stays `none`.
 Omissions are declared in `emission_exclusions` and `cutoff` (air-cooler and mill power, dust and
 hydrogen chloride, oxide skim). The flows themselves rest on the ASSUMED capacity and conversion.
+
+## D-009 Links of the three feeds in the Atlas LCI (2026-12-24)
+Decision: `lca/mappings.yaml` links the aluminium to aluminium-1's ingot and the chlorine to
+chlor-alkali-1's dry gas, both kg for kg, and the scrubber caustic to the shared 20 wt%
+sodium hydroxide entry. The study itself is unchanged (D-008).
+Reason: these are the producers D-008 and lca/lca.yaml name. The caustic is counted by mass of
+the 20 wt% solution, while chlor-alkali-1 sells 50 wt%: linked kg for kg it would count 2.5 times
+the NaOH, so the entry that counts 0.20 kg of NaOH per kg is used.
+Not counted: making lumps from ingot, the caustic's dilution water. The chlorine product holds
+0.81 wt% oxygen that this feed does not (not corrected).
