@@ -29,14 +29,17 @@ warnings.filterwarnings("ignore")
 import chemicals  # noqa: E402
 from thermo import VaporPressure  # noqa: E402
 
-from balance import HV, HV_MMA_TOP, P_TOP_C103, REFLUX, kmol, load, root  # noqa: E402
+from balance import (  # noqa: E402
+    HV, HV_MMA_TOP, P_TOP_C101, P_TOP_C102, P_TOP_C103, REFLUX, kmol, load, root,
+)
 
 MARGIN = 1.2
 HV_FEED = {"MMA": HV_MMA_TOP, "MMEA": HV["C102"]["MMEA"], "MDEA": HV["C102"]["MDEA"], "HE": HV["C103"]["HE"]}
 COLUMNS = {
-    # column: feed, distillate, bottoms, top kPa(a) (None: the distillate's), light key, heavy key
-    "C101": ("S8", "S9", "S10", None, "MMA", "MMEA"),
-    "C102": ("S10", "S11", "S12", None, "MMEA", "MDEA"),
+    # column: feed, distillate, bottoms, top kPa(a) (the distillate streams are after their pumps),
+    # light key, heavy key
+    "C101": ("S8", "S9", "S10", P_TOP_C101, "MMA", "MMEA"),
+    "C102": ("S10", "S11", "S12", P_TOP_C102, "MMEA", "MDEA"),
     "C103": ("S12", "S13", "S14", P_TOP_C103, "MDEA", "HE"),
 }
 
@@ -117,7 +120,7 @@ def main():
         cid = list(n[f])
         z, xd, xb = fractions(n[f]), fractions(n[d]), fractions(n[b])
         value = lambda s, k: streams[s]["state"]["design"][k]["value"]  # noqa: E731, B023
-        top = p_top or value(d, "pressure")
+        top = p_top
         bottom = value(b, "pressure")
         mid = 0.5 * (top + bottom)
         t = {"top": bubble(xd, top, ps), "feed": bubble(z, mid, ps), "bottom": bubble(xb, bottom, ps)}

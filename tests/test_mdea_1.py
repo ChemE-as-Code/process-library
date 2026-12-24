@@ -94,6 +94,20 @@ def test_by_products_are_tracked() -> None:
     assert recycled / _kmol("S5")["MMEA"] > 0.99
 
 
+def test_amine_feed_is_liquid_at_the_pump_suction() -> None:
+    """V-101 (D-005): the mixed feed stays below its bubble point, and every inlet can enter."""
+    script = (PROCESS / "scripts" / "balance.py").read_text(encoding="utf-8")
+    suction = float(re.search(r"^P_AMINE_SUCTION = ([\d.]+)", script, re.M).group(1))
+    antoine = {c["id"]: c["vapour_pressure"] for c in _load("process/materials.yaml")["components"]}
+    n = _kmol("S3")
+    # the discharge temperature: P-101's work included, slightly above the drum's
+    t = STREAMS["S3"]["state"]["design"]["temperature"]["value"]
+    bubble = sum(v * 10 ** (antoine[c]["a"] - antoine[c]["b"] / (t + antoine[c]["c"])) for c, v in n.items()) / sum(n.values())
+    assert suction >= 1.2 * bubble
+    for sid in ("S1", "S7", "S9", "S11"):
+        assert STREAMS[sid]["state"]["design"]["pressure"]["value"] > suction, sid
+
+
 def test_design_table_matches_energy_streams() -> None:
     rows = dict(re.findall(r"^\| ([QP]\d+) \| ([\d.]+) \|", (PROCESS / "DESIGN.md").read_text(encoding="utf-8"), re.M))
     energy = [s for s, v in STREAMS.items() if v.get("kind") == "energy"]
@@ -107,7 +121,7 @@ def test_specific_figures_stated() -> None:
     per = lambda *ids: sum(map(_duty, ids)) / product  # noqa: E731
     assert round(per("Q2", "Q6"), 3) == 0.298
     assert round(per("Q4", "Q8"), 3) == 0.419
-    assert round(per("P1", "P2", "P3"), 3) == 0.027
+    assert round(per("P1", "P2", "P3"), 3) == 0.026
     assert round(per("Q1", "Q3", "Q7", "Q9"), 2) == 1.28
     assert round(per("Q5"), 3) == 0.061
     assert (round(_flow("S2") / product, 3), round(_flow("S1") / product, 3)) == (0.793, 0.275)

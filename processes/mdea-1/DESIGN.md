@@ -69,15 +69,16 @@ sales specification.
 ## D-004 The reaction model (2026-12-24)
 
 **Basis.** Example 8 of SRC-1. Of the runs with at least 1.5 mol/mol it combines a low share of
-heavies with a high load; Example 10 makes fewer heavies (4.2 wt%) but recycles half as much
-MMEA again.
+heavies with a high load; Example 10 makes fewer heavies (4.2 wt%) but at 2.0 mol/mol, with more
+methylamine and MMEA to recycle. Only the facts of Example 8 that the model needs are kept, each
+cited by name in `scripts/balance.py`; the patent's table is not reproduced.
 
 **What the example implies.** The heavies are counted as one species, MDEA with one more ethylene
 oxide (HE). With all MMEA returned, MMEA is formed as fast as it is used, so the final
 94.6/5.4 wt% fixes the extents per kmol of ethylene oxide: 0.4902 (R1), 0.4902 (R2) and
 0.0196 (R3). That is 0.786 kg of ethylene oxide per kg of MDEA before distillation losses. The
-patent's productivity, a separate number, gives 0.787. The same comparison over all ten examples
-agrees within 0.5 % (`scripts/balance.py` prints it), so the table is consistent with itself.
+example's productivity, a separate number, gives 0.787 (`scripts/balance.py` prints both), so the
+run is consistent with itself.
 
 **Kinetics.** The share of the mixing reactor (83 % conversion, 63/35/1.3 wt%) leaves one unknown,
 the amount of recycled MMEA, which the patent does not state. It is fixed by asking that MMEA and
@@ -113,9 +114,32 @@ company's work eighteen years earlier, found 86 to 95.6 % in its comparable runs
 R-101 runs at 358 K and 1013 kPa(a) with 0.588 m3 of liquid, 7.2 minutes of residence time, and
 releases 681 kW. Its content would boil at about 890 kPa(a) (Raoult's law), so it stays liquid
 with a margin of only 0.12 MPa; a somewhat higher pressure is a cheap change for the next stage.
-593 kW go to cooling water through an external loop, about 1 MW per m3 of liquid, too much for a
-jacket: at 10 K of cooling the loop turns the content over about every 20 seconds, and its hold-up
+526 kW go to cooling water through an external loop, about 0.9 MW per m3 of liquid, too much for a
+jacket: at 10 K of cooling the loop turns the content over about every 24 seconds, and its hold-up
 is part of the reactor volume.
+
+**Amine feed drum V-101 and P-101's suction** (corrected in review, 2026-12-24). The first draft let
+the methylamine condensate (328 K) and the MMEA distillate (359 K, 5.3 kPa(a)) into a drum at
+400 kPa(a). The mixture, 341 K, boils there at about 800 kPa(a) (Raoult's law): it would have
+flashed and P-101 would have had no liquid. The two distillates also had no pump to lift them to
+the drum. Now:
+- E-103 condenses the methylamine and subcools it to 313 K, and E-105 cools the MMEA recycle from 359
+  to 313 K, both on cooling water (298 to 308 K);
+- P-104 lifts C-101's distillate from 400 and P-105 C-102's from 5.3 to 600 kPa(a); the condensate
+  arrives at 1013 kPa(a) and the fresh methylamine at 600 kPa(a);
+- V-101 runs at 500 kPa(a) under nitrogen, ASSUMED: below every inlet, above the content's bubble
+  pressure.
+
+The content is then at 312.5 K and boils at 356 kPa(a), or at 324 K at the drum's pressure. The
+pressure is 1.4 times the bubble pressure, about 19 m of suction head before static head and
+line losses. `scripts/balance.py` stops below 1.2 times, or when an inlet is not above the
+drum's pressure. The fresh methylamine and the condensate, taken alone, boil at 550 to 600 kPa(a)
+and would flash slightly on entry, so they enter below the liquid surface, where the MMEA takes
+them up; at equilibrium the mixture is all liquid.
+
+Rejected: a drum near 1000 kPa(a) without cooling (a hotter methylamine inventory at twice the
+pressure, a pump for the fresh methylamine too, and little margin), and chilled water (not needed).
+The heat moves from E-101 to E-103 and E-105, so the cooling water of the plant does not change.
 
 V-102 is one vessel, modelled as two steps. R102 converts the remaining 17 % of the ethylene
 oxide adiabatically, which warms the liquid to 403 K; D102 heats it to 413 K and flashes it at the
@@ -170,29 +194,29 @@ value is kept: it is the safe side for cooling and relief.
 
 **Duties** (kW), all from `scripts/balance.py`, since `cheme process propagate` writes no duty
 for a stirred tank and core has no column model. For R-101 `cheme process reactors` calculates
-594.4 kW from the same data, 0.3 % from the script's value.
+526.8 kW from the same data, 0.1 % from the script's value.
 
 | stream | kW | what |
 |---|---|---|
-| Q1 | 592.7 | R-101 to cooling water |
+| Q1 | 526.4 | R-101 to cooling water |
 | Q2 | 144.9 | desorber, MP steam |
-| Q3 | 167.0 | methylamine condenser, cooling water |
+| Q3 | 176.3 | methylamine condenser and subcooler, cooling water |
 | Q4 | 225.6 | C-101 reboiler, HP steam |
 | Q5 | 76.9 | C-101 condenser, chilled water |
 | Q6 | 230.5 | C-102 reboiler, MP steam |
-| Q7 | 446.9 | C-102 condenser, cooling water |
+| Q7 | 503.8 | C-102 condenser (446.9) and MMEA recycle cooler E-105 (56.9), cooling water |
 | Q8 | 302.9 | C-103 reboiler, HP steam |
 | Q9 | 411.6 | C-103 condenser and product cooler, cooling water |
-| P1 | 1.49 | amine feed pump |
-| P2 | 12.75 | ethylene oxide pump and cooling-loop pump |
-| P3 | 20.0 | vacuum system and other pumps, ASSUMED |
+| P1 | 1.31 | amine feed pump, 500 to 1213 kPa(a) |
+| P2 | 11.37 | ethylene oxide pump and cooling-loop pump |
+| P3 | 20.6 | vacuum system and other pumps, 20.0 ASSUMED, and P-104 and P-105, 0.6 |
 
-Per kg of product: 0.717 kWh of steam (0.298 MP, 0.419 HP), 0.027 kWh of electricity, 1.283 kWh to
+Per kg of product: 0.717 kWh of steam (0.298 MP, 0.419 HP), 0.026 kWh of electricity, 1.283 kWh to
 cooling water, 0.061 kWh to chilled water. MMEA's 1.7 t/h recycle, evaporated in C-102 with
 reflux, is the largest separation duty.
 
 **Against the Tier 0 estimate** (SRC-10), whose energy figures were ASSUMED: steam 0.72 against
-1.0 kWh/kg, electricity 0.027 against 0.05 kWh/kg, ethylene oxide 0.793 against 0.739 kg/kg and
+1.0 kWh/kg, electricity 0.026 against 0.05 kWh/kg, ethylene oxide 0.793 against 0.739 kg/kg and
 methylamine 0.275 against 0.261 kg/kg. The energy is lower mainly because the plant is water-free,
 the reaction heat preheats the desorber feed and C-101's hot bottoms flash into C-102; real
 losses, start-ups and polishing columns are not in it. The raw materials are higher because Tier 0
@@ -214,7 +238,7 @@ Screening notes for the next stage, not a safety study; no HAZOP was done.
   unreacted at any time. If cooling fails and both feeds stop, it reacts and heats the content by
   about 46 K to 404 K (core's `cheme process reactor-hazards`: 406 K); the content then boils at about
   2.2 MPa(a), twice the operating pressure. If the ethylene oxide keeps flowing without cooling, the
-  heat of the full feed would carry it towards 600 K. So: trip the ethylene oxide on loss of
+  heat of the full feed would carry it towards 580 K. So: trip the ethylene oxide on loss of
   loop flow, loop cooling, amine flow or agitation and on high temperature; set the design pressure
   or the relief for the cooling-failure case; keep the temperature high enough for the reaction to
   keep up with the feed, since a cold reactor accumulates more, not less.
@@ -222,6 +246,10 @@ Screening notes for the next stage, not a safety study; no HAZOP was done.
   hotter, without cooling except the boiling methylamine. A drop in R-101's conversion moves heat and
   pressure to V-102. This is the price of SRC-1's scheme; SRC-3's tubular reactor avoids
   it. Conversion in R-101 needs a direct measure (loop heat balance) and a trip.
+- **Loss of cooling of the recycles.** Without E-103's subcooling and E-105, V-101's content would warm
+  to about 342 K and boil at about 810 kPa(a), above the drum's pressure: P-101 cavitates and the
+  amine flow to R-101 fails while ethylene oxide may still flow. Besides the trip on amine flow
+  above, a high-temperature alarm on V-101 and a drum design pressure or relief for this case.
 - **Ethylene oxide itself**: toxic, carcinogenic, flammable from 3 to 100 % in air, its vapour can
   decompose without air, and it polymerises on acids, bases and iron oxides (ethanolamines-1
   D-009). Storage and vapour spaces under nitrogen, no isolated liquid-filled lines, and protection
@@ -253,8 +281,10 @@ equipment. The fugitive ethylene oxide may matter for human toxicity and is an o
 
 - L-1 No process simulator (DWSIM, Aspen) was run: the balance is core's own, the duties and flashes
   the script's. A rigorous column model needs measured equilibria (L-2).
-- L-2 Raoult's law throughout. No binary equilibrium data for methylamine, MMEA and MDEA were found,
-  and no property package of core covers them.
+- L-2 Raoult's law throughout, also for V-101's bubble pressure, where a deviation above it of more than
+  40 % would use up the margin of D-005, and nitrogen dissolved in the feed is not counted. No binary
+  equilibrium data for methylamine, MMEA and MDEA were found, and no property package of core covers
+  them.
 - L-3 Ethoxylated MDEA's boiling point, vapour pressure and heat capacity are estimates; it stands
   for all heavies. C-103's bottom temperature depends on them.
 - L-4 The rate constants come from one run. SRC-4's water-free laboratory rate at 70 C, with much

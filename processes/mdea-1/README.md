@@ -19,7 +19,7 @@ the reactor. Vacuum distillation gives the MDEA and a heavy residue.
 Headline numbers and their caveats:
 - 1261 kg/h of MDEA at 99.7 wt%, 10 kt/a, from 1000 kg/h of ethylene oxide (ASSUMED capacity).
 - Per kg of product: 0.793 kg ethylene oxide (stoichiometric 0.739), 0.275 kg methylamine
-  (0.261), 0.72 kWh steam, 0.027 kWh electricity, 1.28 kWh to cooling water, 0.06 kWh to chilled
+  (0.261), 0.72 kWh steam, 0.026 kWh electricity, 1.28 kWh to cooling water, 0.06 kWh to chilled
   water, 0.067 kg residue to incineration.
 - The yield on ethylene oxide is 93.0 %. An independent patent, RU 1 783 771 C, reports 86 to 95.6 %
   for comparable runs.
@@ -27,6 +27,8 @@ Headline numbers and their caveats:
   gives; the reactor volume (0.588 m3) depends on its absolute rate, which a laboratory
   figure from another patent puts far lower (DESIGN.md L-4).
 - Each column's reflux ratio is at least 1.5 times an independently calculated minimum (D-006).
+- The recycles are cooled to 313 K so that the amine feed drum (500 kPa(a)) holds a liquid 1.4 times
+  above its bubble pressure for the feed pump (D-005).
 - No process simulator was run. Flashes, columns and duties use Raoult's law and constant heat
   capacities (L-1, L-2).
 - Main hazard: ethylene oxide that has not reacted yet. If the reactor's cooling fails, what is in it

@@ -8,11 +8,12 @@ separators, the vent splitter and the three recycles. This script
 1. derives the reaction model from Example 8 of RU 2 380 354 C1 (SRC-1) alone, without reading
    a stream: the extents of the three reactions in the mixing reactor and in the desorber, the
    MMEA recycle that closes the loop, the rate constants of process/reactions.yaml and the
-   selectivities of R102; and checks the ethylene oxide use it implies in all ten examples
-   against the use the patent's own productivities imply;
+   selectivities of R102; and checks the ethylene oxide use it implies against the use that
+   example's own productivity implies;
 2. reads the streams propagate wrote and gives what core has no model for: the temperatures of
    the adiabatic mixer and of the adiabatic ripening, the bubble points of the columns, the
-   methylamine flash of the desorber (its `recovery:` split), and every duty and power;
+   methylamine flash of the desorber (its `recovery:` split), and every duty and power; it stops
+   when the amine in the feed drum V-101 would boil at P-101's suction (D-005);
 3. prints cross-checks: the energy balance over the plant, the temperature rise
    and pressure of a cooling failure (D-009).
 
@@ -39,24 +40,16 @@ ROOT = Path(__file__).resolve().parent.parent
 T0 = 298.15
 ATM = 101.325  # kPa
 
-# RU 2 380 354 C1 (SRC-1), the runs of its table, restated as: ethylene oxide load kg/(h L of
-# mixing reactor), methylamine per ethylene oxide mol/mol, wt% MMEA / MDEA / ethoxylated MDEA in
-# the hydroxyethylated products leaving the mixing reactor, ethylene oxide conversion there,
-# wt% MDEA / ethoxylated MDEA after synthesis with the recycled products removed, productivity
-# kg/(h L of both one-litre vessels), T of mixing reactor and desorber K, pressure atm.
-EXAMPLES = {
-    1: (1.0, 1.0, 37, 62, 1.1, 0.98, 96.8, 3.2, 0.655, 343.15, 393.15, 6),
-    2: (1.5, 1.0, 36, 63, 1.1, 0.92, 85.5, 14.5, 0.855, 343.15, 393.15, 6),
-    3: (1.5, 1.2, 42, 56, 1.2, 0.88, 87.7, 12.3, 0.88, 343.15, 393.15, 6),
-    4: (1.5, 1.3, 48, 50, 1.2, 0.88, 89.8, 10.2, 0.90, 348.15, 413.15, 8),
-    5: (1.5, 1.5, 57, 41, 1.3, 0.83, 92.6, 7.4, 0.93, 345.15, 393.15, 8),
-    6: (1.5, 1.5, 54, 44, 1.3, 0.88, 94.6, 5.4, 0.95, 353.15, 413.15, 9),
-    7: (1.7, 1.7, 65, 33, 1.1, 0.80, 92.8, 7.2, 1.06, 345.15, 403.15, 9),
-    8: (1.7, 1.7, 63, 35, 1.3, 0.83, 94.6, 5.4, 1.08, 358.15, 413.15, 10),
-    9: (2.0, 1.3, 54, 44, 1.3, 0.86, 91.2, 8.8, 1.22, 353.15, 418.15, 10),
-    10: (2.0, 2.0, 73, 26, 1.4, 0.80, 95.8, 4.2, 1.29, 358.15, 418.15, 10),
-}
-BASIS = 8
+# The design facts taken from RU 2 380 354 C1 (SRC-1), all from its Example 8, the one run this
+# design follows (D-004); the patent's other runs are not reproduced here.
+EO_LOAD = 1.7  # kg ethylene oxide per hour and litre of mixing reactor (SRC-1, Example 8)
+MMA_PER_EO = 1.7  # mol/mol fed, the recycled MMEA besides (SRC-1, Example 8)
+CONVERSION = 0.83  # of the ethylene oxide in the mixing reactor (SRC-1, Example 8)
+WT_REACTOR = {"MMEA": 63.0, "MDEA": 35.0, "HE": 1.3}  # hydroxyethylated products there (SRC-1, Example 8)
+WT_FINAL = {"MDEA": 94.6, "HE": 5.4}  # after synthesis, recycled products removed (SRC-1, Example 8)
+PRODUCTIVITY = 1.08  # kg/(h L) on two equal vessels; a cross-check only (SRC-1, Example 8)
+T_DESORBER = 413.15  # K, 140 C (SRC-1, Example 8)
+P_SYNTHESIS = 10 * ATM  # kPa, 10 atm, both vessels (SRC-1, Example 8)
 
 # Heats of vaporization, kJ/kmol (DESIGN.md SRC-7, D-007): methylamine at 298.15 K and near
 # 302 K, MMEA at 298.15 K and near 360 K and 413 K from thermo 0.6.1; MDEA near 422 K from the
@@ -78,10 +71,13 @@ RHO_LOOP = 800.0  # kg/m3, reactor content
 CP_LOOP = 2.7  # kJ/(kg K), reactor content
 LOOP_DT = 10.0  # K, cooling of the reactor content over E-101
 LOOP_DP = 250.0  # kPa, the cooling loop
-P_AMINE_SUCTION = 400.0  # kPa(a), V-101
+P_AMINE_SUCTION = 500.0  # kPa(a), V-101 under nitrogen, P-101's suction without static head
+SUCTION_MARGIN = 1.2  # V-101's pressure over the bubble pressure of its content, at least
+P_TOP_C101 = 400.0  # kPa(a), SRC-3: 4 bar; P-104 raises the distillate to V-101
+P_TOP_C102 = 5.3  # kPa(a), SRC-2: 40 mmHg; P-105 raises the distillate to V-101
 P_TOP_C103 = 4.0  # kPa(a), the product leaves the condenser at this pressure
 VACUUM_KW = 12.0  # liquid ring pumps of C-102 and C-103
-OTHER_PUMPS_KW = 8.0  # reflux, bottoms and rundown pumps
+OTHER_PUMPS_KW = 8.0  # reflux, bottoms and rundown pumps, without P-104's and P-105's transfer to V-101
 
 
 def load():
@@ -131,22 +127,22 @@ def flash(n, t, p, comps):
 
 
 # ------------------------------------------------------------ 1. the reaction model (D-004)
-def example(ex, comps):
-    """Extents per kmol of ethylene oxide fed, MMEA made = MMEA consumed over the whole loop.
+def example(comps):
+    """Example 8 of SRC-1: extents per kmol of ethylene oxide fed, MMEA made = MMEA consumed over the whole loop.
 
     Unknown: s, the kg of hydroxyethylated products leaving the mixing reactor per kmol of
     ethylene oxide. Their composition gives MDEA and heavies formed there; the conversion gives
     the rest; the desorber finishes the loop. s follows from asking that the ratio of the first
     two reactions in the desorber follow the rate-constant ratio of the mixing reactor, with the
     methylamine the desorber's liquid holds at its own temperature and pressure (Raoult)."""
-    load_eo, ratio, a, b, h, conv, w_md, w_he, prod, _t1, t2, p = EXAMPLES[ex]
+    ratio, conv = MMA_PER_EO, CONVERSION
     mw = {c: comps[c]["molar_mass"] for c in comps}
-    na, nb, nh = a / mw["MMEA"], b / mw["MDEA"], h / mw["HE"]
-    w = (w_he / mw["HE"]) / (w_md / mw["MDEA"])
+    na, nb, nh = (WT_REACTOR[c] / mw[c] for c in ("MMEA", "MDEA", "HE"))
+    w = (WT_FINAL["HE"] / mw["HE"]) / (WT_FINAL["MDEA"] / mw["MDEA"])
     y = 1.0 / (2.0 + 3.0 * w)  # MDEA per ethylene oxide
     x = (y * (1 + w), y * (1 + w), y * w)
     eo_composition = mw["EO"] / (y * mw["MDEA"])
-    eo_productivity = load_eo / (2.0 * prod)
+    eo_productivity = EO_LOAD / (2.0 * PRODUCTIVITY)
 
     def reactor(s):
         x3 = nh * s
@@ -156,7 +152,7 @@ def example(ex, comps):
 
     def liquid_mma(r):
         rest = {"MMEA": r, "MDEA": y, "HE": y * w}
-        return root(lambda m: bubble_p({**rest, "MMA": m}, t2, comps) - p * ATM, 1e-9, 100.0)
+        return root(lambda m: bubble_p({**rest, "MMA": m}, T_DESORBER, comps) - P_SYNTHESIS, 1e-9, 100.0)
 
     def g(s):
         x1, x2, x3, r = reactor(s)
@@ -174,13 +170,11 @@ def example(ex, comps):
 
 def rate_constants(e, comps):
     """k1, k2, k3 in m3/(kmol s) of Example 8's mixing reactor, on concentrations."""
-    load_eo, ratio, *_ = EXAMPLES[BASIS]
-    conv = EXAMPLES[BASIS][5]
     x1, x2, x3 = e["xr"]
-    out = {"EO": 1 - conv, "MMA": ratio - x1, "MMEA": e["na_s"], "MDEA": e["nb_s"], "HE": e["nh_s"]}
+    out = {"EO": 1 - CONVERSION, "MMA": MMA_PER_EO - x1, "MMEA": e["na_s"], "MDEA": e["nb_s"], "HE": e["nh_s"]}
     v = sum(n * comps[c]["liquid_molar_volume"] for c, n in out.items())  # m3 per kmol EO fed
     c = {k: n / v for k, n in out.items()}
-    feed = load_eo * 1000.0 / comps["EO"]["molar_mass"] / 3600.0  # kmol EO/(m3 s)
+    feed = EO_LOAD * 1000.0 / comps["EO"]["molar_mass"] / 3600.0  # kmol EO/(m3 s)
     k = [x1 * feed / (c["EO"] * c["MMA"]), x2 * feed / (c["EO"] * c["MMEA"]),
          x3 * feed / (c["EO"] * c["MDEA"])]
     return k, c, v
@@ -216,22 +210,15 @@ def main() -> None:
     out: dict[str, dict] = {}
 
     # ---- 1. the reaction model
-    print("Ethylene oxide per kg of MDEA, two ways from each run of SRC-1 (D-004):")
-    print("| example | from the composition | from the productivity | MMEA recycle, mol/mol EO | k2/k1 | k3/k2 |")
-    print("|---|---|---|---|---|---|")
-    worst = 0.0
-    for ex in EXAMPLES:
-        e = example(ex, comps)
-        worst = max(worst, abs(e["eo_composition"] / e["eo_productivity"] - 1))
-        print(f"| {ex} | {e['eo_composition']:.3f} | {e['eo_productivity']:.3f} | {e['recycle']:.3f} "
-              f"| {e['k21']:.2f} | {e['k32']:.3f} |")
-    print(f"largest difference of the two {100 * worst:.1f} %")
-    e = example(BASIS, comps)
+    e = example(comps)
+    print(f"Example 8 of SRC-1 (D-004): ethylene oxide per kg of MDEA {e['eo_composition']:.3f} from the "
+          f"composition, {e['eo_productivity']:.3f} from the productivity; MMEA recycle {e['recycle']:.3f} "
+          f"mol/mol EO; k2/k1 {e['k21']:.2f}, k3/k2 {e['k32']:.3f}")
     k, conc, vol = rate_constants(e, comps)
     x, xr = e["x"], e["xr"]
-    left = 1 - EXAMPLES[BASIS][5]
+    left = 1 - CONVERSION
     sel = {"MDEA": ((x[1] - xr[1]) - (x[2] - xr[2])) / left, "HE": (x[2] - xr[2]) / left}
-    print(f"\nExample {BASIS}: extents over the loop {x[0]:.5f}, {x[1]:.5f}, {x[2]:.5f} kmol/kmol EO; in the "
+    print(f"  extents over the loop {x[0]:.5f}, {x[1]:.5f}, {x[2]:.5f} kmol/kmol EO; in the "
           f"mixing reactor {xr[0]:.5f}, {xr[1]:.5f}, {xr[2]:.5f}")
     print("  concentrations kmol/m3: " + ", ".join(f"{c} {v:.3f}" for c, v in conc.items()))
     print(f"  k1, k2, k3 = {k[0]:.4e}, {k[1]:.4e}, {k[2]:.4e} m3/(kmol s) at 358.15 K; "
@@ -269,12 +256,14 @@ def main() -> None:
             raise SystemExit(f"D102's split of {c} differs from the flash {vap[c] / n['S5'][c]:.5f}")
 
     # bubble points (D-005, D-006)
-    for sid in ("S9", "S10", "S11", "S12", "S14"):
-        t[sid] = round(bubble_t(n[sid], p[sid], comps), 2)
+    for sid, pb in (("S9", P_TOP_C101), ("S10", p["S10"]), ("S12", p["S12"]), ("S14", p["S14"])):
+        t[sid] = round(bubble_t(n[sid], pb, comps), 2)
         out[sid] = {"temperature": t[sid]}
+    top12 = bubble_t(n["S11"], P_TOP_C102, comps)
     cond_t = bubble_t(n["S7"], p["S7"], comps)
     top13 = bubble_t(n["S13"], P_TOP_C103, comps)
-    print(f"  condensate of V-102 boils at {cond_t:.1f} K; C-103's top condenses at {top13:.1f} K at {P_TOP_C103:g} kPa(a)")
+    print(f"  condensate of V-102 boils at {cond_t:.1f} K; C-102's top condenses at {top12:.1f} K at "
+          f"{P_TOP_C102:g} kPa(a), C-103's at {top13:.1f} K at {P_TOP_C103:g} kPa(a)")
     print(f"  R-101's content boils at {bubble_p(n['S4'], t['S4'], comps):.0f} kPa(a) at {t['S4']} K "
           f"against {p['S4']} kPa(a)")
 
@@ -283,6 +272,25 @@ def main() -> None:
     h_in = sum(h_liq(n[s], t[s], comps) for s in ("S1", "S7", "S9", "S11")) + p1
     t["S3"] = round(root(lambda tt: h_liq(n["S3"], tt, comps) - h_in, 200.0, 500.0), 2)
     out["S3"] = {"temperature": t["S3"]}
+
+    # V-101 and P-101's suction: the drum's content must be liquid, each inlet able to enter (D-005)
+    t_drum = root(lambda tt: h_liq(n["S3"], tt, comps) - (h_in - p1), 200.0, 500.0)
+    p_drum = bubble_p(n["S3"], t_drum, comps)
+    npsh = (P_AMINE_SUCTION - p_drum) * 1000.0 / (RHO_AMINE * 9.81)
+    print(f"  V-101 at {t_drum:.1f} K and {P_AMINE_SUCTION:g} kPa(a): its content boils at {p_drum:.0f} kPa(a), or at "
+          f"{bubble_t(n['S3'], P_AMINE_SUCTION, comps):.1f} K; {npsh:.0f} m of suction head at P-101 above boiling, "
+          "before static head and line losses")
+    warm = {**t, "S7": cond_t, "S11": top12}
+    h_warm = sum(h_liq(n[s], warm[s], comps) for s in ("S1", "S7", "S9", "S11"))
+    t_warm = root(lambda tt: h_liq(n["S3"], tt, comps) - h_warm, 200.0, 500.0)
+    print(f"  without the cooling of S7 and S11 below their condensing temperatures: {t_warm:.1f} K, boiling at "
+          f"{bubble_p(n['S3'], t_warm, comps):.0f} kPa(a)")
+    if P_AMINE_SUCTION < SUCTION_MARGIN * p_drum:
+        raise SystemExit(f"V-101's content boils at {p_drum:.0f} kPa(a): less than {SUCTION_MARGIN} times below "
+                         f"P-101's suction pressure {P_AMINE_SUCTION:g} kPa(a)")
+    for sid in ("S1", "S7", "S9", "S11"):
+        if p[sid] <= P_AMINE_SUCTION:
+            raise SystemExit(f"{sid} at {p[sid]} kPa(a) cannot enter V-101 at {P_AMINE_SUCTION:g} kPa(a)")
 
     # R102, adiabatic: the rest of the ethylene oxide converted (D-005)
     heats = [r["heat_of_reaction"]["value"] for r in reactions["reactions"]]
@@ -320,9 +328,12 @@ def main() -> None:
     # C-101
     q5 = (1 + REFLUX["C101"]) * n["S9"]["MMA"] * HV_MMA_TOP / 3600.0
     q4 = q5 + h_liq(n["S9"], t["S9"], comps) + h_liq(n["S10"], t["S10"], comps) - h_liq(n["S8"], t["S8"], comps)
-    # C-102
-    q7 = (1 + REFLUX["C102"]) * sum(v * HV["C102"][c] for c, v in n["S11"].items()) / 3600.0
-    q6 = q7 + h_liq(n["S11"], t["S11"], comps) + h_liq(n["S12"], t["S12"], comps) - h_liq(n["S10"], t["S10"], comps)
+    # C-102; Q7 is its condenser and the cooling of the MMEA recycle in E-105
+    top2 = (1 + REFLUX["C102"]) * sum(v * HV["C102"][c] for c, v in n["S11"].items()) / 3600.0
+    q6 = top2 + h_liq(n["S11"], top12, comps) + h_liq(n["S12"], t["S12"], comps) - h_liq(n["S10"], t["S10"], comps)
+    q_e105 = h_liq(n["S11"], top12, comps) - h_liq(n["S11"], t["S11"], comps)
+    q7 = top2 + q_e105
+    print(f"  Q7: C-102's condenser {top2:.1f} kW, the recycle cooler E-105 {q_e105:.1f} kW")
     # C-103, its condenser also cools the product to storage
     top = (1 + REFLUX["C103"]) * sum(v * HV["C103"][c] for c, v in n["S13"].items()) / 3600.0
     q8 = top + h_liq(n["S13"], top13, comps) + h_liq(n["S14"], t["S14"], comps) - h_liq(n["S12"], t["S12"], comps)
@@ -335,7 +346,10 @@ def main() -> None:
     loop = q1 / (CP_LOOP * LOOP_DT) / RHO_LOOP * LOOP_DP / ETA_PUMP
     out["P1"] = {"duty": round(p1 / ETA_DRIVE, 2)}
     out["P2"] = {"duty": round((p2 + loop) / ETA_DRIVE, 2)}
-    out["P3"] = {"duty": round(VACUUM_KW + OTHER_PUMPS_KW, 1)}
+    recycle = sum(mass[s] / RHO_AMINE / 3600.0 * (p[s] - top) / ETA_PUMP
+                  for s, top in (("S9", P_TOP_C101), ("S11", P_TOP_C102)))
+    print(f"  P-104 and P-105 raising S9 and S11 to V-101: {recycle / ETA_DRIVE:.2f} kW, in P3")
+    out["P3"] = {"duty": round(VACUUM_KW + OTHER_PUMPS_KW + recycle / ETA_DRIVE, 1)}
 
     # ---- 3. checks
     product = mass["S13"]
