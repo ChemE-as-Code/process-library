@@ -10,7 +10,7 @@ sections:
     cases: [design]
   - id: HYD
     title: Hydrogenation over Raney nickel
-    equipment: [P-201, R-201, F-201, P-202, V-201]
+    equipment: [P-201, R-201, F-201, P-202, V-201, E-202]
     blocks: [HYD]
     cases: [design]
   - id: PUR
@@ -48,7 +48,9 @@ P-201 feeds the aminonitrile with a little water and caustic soda to the stirred
 R-201, where hydrogen reacts over Raney nickel. The reactor stays full of product, so the
 aminonitrile is always dilute. Cooling water takes the reaction heat. P-202 circulates the slurry
 over the tangential filter F-201; the filtrate leaves, the catalyst stays. A small gas purge
-keeps the inerts out; it leaves with the let-down gas of V-201 for the flare.
+keeps the inerts out; it leaves with the let-down gas of V-201. That gas is saturated with
+amines and water; E-202 condenses most of them with chilled water and returns them to E-301, and the
+hydrogen goes to the flare.
 
 ## PUR Evaporation, caustic decanter and DMAPA column
 

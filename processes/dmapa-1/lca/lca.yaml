@@ -52,29 +52,29 @@ flows:
     source: "flowsheet energy streams P1 to P4 (vacuum pump, agitator and filter loop, pumps), 0.021 kWh/kg (D-008)"
   - key: feed:MPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 1500 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat"
-    source: "flowsheet energy streams Q2 and Q8: the reboilers of C-101 and C-301, 0.271 kWh/kg (D-008)"
+    source: "flowsheet energy streams Q2 and Q8: the reboilers of C-101 and C-301, 0.270 kWh/kg (D-008)"
   - key: feed:LPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat"
-    source: "flowsheet energy stream Q7: the evaporator E-301, 0.160 kWh/kg (D-008)"
+    source: "flowsheet energy stream Q7: the evaporator E-301, 0.161 kWh/kg (D-008)"
   - key: product:CW
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
-    source: "flowsheet energy streams Q1, Q3 to Q5, Q9 and Q10, 0.925 kWh/kg (D-008)"
+    source: "flowsheet energy streams Q1, Q3 to Q5, Q9 and Q10, 0.924 kWh/kg (D-008)"
   - key: product:CHW
     missing: "linked in the Atlas LCI by the shared mapping (chilled water, 6 degC supply), D-010; connect to: cold from a compression chiller (processes/utility-chiller), per kWh of cold"
-    source: "flowsheet energy stream Q6: the absorber A-101, 0.016 kWh/kg (D-008)"
+    source: "flowsheet energy streams Q6 and Q11: the absorber A-101 and the vent condenser E-202, 0.018 kWh/kg (D-008)"
   # --- wastes to treatment
   - key: product:WW
-    treatment: {kind: waste, route: "biological treatment with nitrification of the column water (2.2 wt% dimethylamine, 0.7 wt% DMAPA, 0.3 wt% ammonia, 0.07 wt% propylamine)"}
+    treatment: {kind: waste, route: "biological treatment with nitrification of the column water (1.7 wt% dimethylamine, 0.7 wt% DMAPA, 0.2 wt% ammonia, 0.06 wt% propylamine)"}
     missing: "linked in the Atlas LCI to wastewater treatment by mass (lca/mappings.yaml); connect to: treatment of industrial wastewater with its amine and ammonia load (processes/utility-wwtp)"
-    source: "flowsheet stream S24, 0.0427 kg/kg (D-007)"
+    source: "flowsheet stream S24, 0.0425 kg/kg (D-007)"
   - key: product:CAUS
-    treatment: {kind: waste, route: "neutralisation and biological treatment of the spent caustic (15 wt% sodium hydroxide, 5.6 wt% DMAPA)"}
+    treatment: {kind: waste, route: "neutralisation and biological treatment of the spent caustic (15 wt% sodium hydroxide, 5.8 wt% DMAPA)"}
     missing: "linked in the Atlas LCI to wastewater treatment by mass (lca/mappings.yaml); connect to: neutralisation and treatment of alkaline wastewater"
-    source: "flowsheet stream S23, 0.28 g/kg (D-007)"
+    source: "flowsheet stream S23, 0.27 g/kg (D-007)"
   - key: product:VENT
-    treatment: {kind: waste, route: "combustion of the hydrogen-rich purge and let-down gas (76 wt% hydrogen, 13 wt% DMAPA, 3 wt% dimethylamine, 4 wt% ammonia, 4 wt% water) in the site's flare"}
+    treatment: {kind: waste, route: "combustion of the hydrogen-rich purge and let-down gas (after its condenser: 69 wt% hydrogen, 13 wt% dimethylamine, 8 wt% DMAPA, 7 wt% ammonia, 3 wt% water) in the site's flare"}
     missing: "linked in the Atlas LCI to thermal oxidation (lca/mappings.yaml); connect to: flaring of a hydrogen-rich vent gas, per kg; the NOx from its amines and ammonia is not estimated"
-    source: "flowsheet stream S17, 1.6 g/kg (D-006)"
+    source: "flowsheet stream S17, 1.7 g/kg (D-006)"
   - key: product:TAILS
     treatment: {kind: waste, route: "incineration of the column tails (52 wt% DMAPA, 48 wt% secondary amine: C, H, N; no halogens or sulfur), hazardous organic liquid waste", hazardous: true}
     missing: "linked in the Atlas LCI to incineration by its carbon content (lca/mappings.yaml); connect to: incineration of hazardous organic liquid waste of this composition, per kg"

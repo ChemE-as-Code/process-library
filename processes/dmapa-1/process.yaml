@@ -15,7 +15,8 @@ description: |
   and a water-cooled tubular reactor at 65 C. The dimethylamine excess is stripped at 0.05 MPa,
   taken up at 30 C in half of the cooled aminonitrile and returned. The other half is hydrogenated
   in a stirred slurry of Raney nickel at 80 C and 2.5 MPa with 4 wt% of water and a trace of
-  caustic soda; a tangential filter keeps the catalyst back. The crude is evaporated at
+  caustic soda; a tangential filter keeps the catalyst back. The
+  crude is let down, and a condenser on the vent returns the amines the hydrogen carries. It is evaporated at
   atmospheric pressure, which leaves the caustic soda in a small liquid stream that is washed and
   decanted. One column takes water and light amines overhead, DMAPA as a liquid side draw and the
   secondary amine at the bottom.
@@ -26,7 +27,7 @@ description: |
   ASSUMED so that the streams repeat the patent's examples, which they do within about 6 %, most
   within 1 %. The other duties come from scripts/balance.py. Per kg of DMAPA: 0.522 kg
   acrylonitrile, 0.445 kg dimethylamine, 0.0409 kg hydrogen; 0.27 kWh MP and 0.16 kWh LP steam,
-  0.93 kWh to cooling water, 0.016 kWh to chilled water, 0.021 kWh electricity. The Raney nickel consumption was not found in
+  0.92 kWh to cooling water, 0.018 kWh to chilled water, 0.021 kWh electricity. The Raney nickel consumption was not found in
   an open source and is a gap. See DESIGN.md for every assumption.
 families: [nitrogen-organics]
 keywords: [DMAPA, 3-dimethylaminopropylamine, 3-dimethylaminopropionitrile, DMAPN, cyanoethylation, aza-Michael addition, dimethylamine, acrylonitrile, nitrile hydrogenation, Raney nickel, side-draw column, dimethylamine recycle, design specification]
@@ -43,12 +44,12 @@ validation:
   status: unreviewed
   notes: >-
     Concept continuous PFD with closed mass, component and element balances (cheme validate, cheme
-    process streams: 3 blocks and 14 steps within tolerance; tests/test_dmapa_1.py: mass, C, H and
+    process streams: 3 blocks and 15 steps within tolerance; tests/test_dmapa_1.py: mass, C, H and
     N). cheme process propagate solves the dimethylamine recycle, two design specifications, two
-    conversion steps and five component separators with ASSUMED splits, and writes the reaction
+    conversion steps and six component separators (ASSUMED splits, those of the let-down, the vent condenser and the evaporator by Raoult equilibrium), and writes the reaction
     heats on the liquid basis (NIST WebBook and chemicals 1.5.2 formation enthalpies).
     scripts/balance.py gives the other duties with constant liquid heat capacities, heats of
-    vaporization and Raoult's law, and closes the plant's energy balance within 0.2 kW; it finds
+    vaporization and Raoult's law, and closes the plant's energy balance within 0.4 kW; it finds
     both design refluxes above their Underwood minimum. DWSIM (Peng-Robinson, user-defined
     aminonitrile) cross-checks the addition reactor, the dimethylamine column, the cooler and the
     splitter: flows and compositions agree, its duties are 16 to 27 % higher (reactor, column
@@ -66,14 +67,14 @@ chemistry:
     - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water of the hydrogenation and the caustic decanter, 0.042 kg per kg"}
   outputs:
     - {chemical: 3-dimethylaminopropylamine, role: main-product, inventory_key: "product:DMAPAP", note: "DMAPA 99.9 wt%, 1.30 t/h"}
-    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Column water with about 3 wt% of amines and ammonia, 0.043 kg per kg"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Column water with about 3 wt% of amines and ammonia, 0.042 kg per kg"}
     - {chemical: wastewater, role: waste, inventory_key: "product:CAUS", note: "Spent aqueous caustic, 0.3 g per kg"}
   utilities:
     - {chemical: steam, role: utility, inventory_key: "feed:MPS", note: "MP steam 1500 kPa(a), 0.27 kWh per kg: the reboilers of C-101 and C-301"}
     - {chemical: steam, role: utility, inventory_key: "feed:LPS", note: "LP steam 450 kPa(a), 0.16 kWh per kg: the evaporator"}
     - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.021 kWh per kg: vacuum pump, agitator and filter loop, pumps (mostly ASSUMED)"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.93 kWh per kg removed by cooling water: both reactors, condensers and coolers"}
-    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "0.016 kWh of cold per kg: the absorber at 303 K"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "0.92 kWh per kg removed by cooling water: both reactors, condensers and coolers"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "0.018 kWh of cold per kg: the absorber at 303 K and the vent condenser at 288 K"}
 basis:
   capacity: "10.4 kt/a of DMAPA (1.30 t/h in 8000 h, ASSUMED hours), at the 680 kg/h of acrylonitrile of US 9,079,823 B2's Example 1 (DESIGN.md D-002)"
   operating_hours_per_year: 8000

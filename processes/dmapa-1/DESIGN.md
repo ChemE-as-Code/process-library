@@ -72,7 +72,7 @@ Use per kg of DMAPA against the stoichiometric minimum:
 | feed | minimum | flowsheet | where the excess goes |
 |---|---|---|---|
 | acrylonitrile | 0.5193 | 0.5221 | secondary amine and DMAPA in the tails (0.25 % and 0.24 % of the DMAPN), DMAPN in the product, DMAPA in the water and the vent |
-| dimethylamine | 0.4412 | 0.4446 | the same, and 1.25 kg/h of DMA that stays in the aminonitrile and leaves with the column water and the vent |
+| dimethylamine | 0.4412 | 0.4445 | the same, and 1.25 kg/h of DMA that stays in the aminonitrile and leaves with the column water and the vent |
 | hydrogen | 0.0395 | 0.0409 | 1.57 kg/h of the 3 % excess in the vent (D-006), and the by-products |
 
 ## D-004 Addition reactor (2026-12-24)
@@ -129,7 +129,20 @@ It lies between SRC-5 (200 to 308 ppm) and SRC-6 (1.1 to 1.9 wt%).
 Heat: -120.65 kJ/mol DMAPN (SRC-7, both liquids): 429 kW with the side reactions; core writes
 407 kW removed (Q5), with 20 kW of agitation in and the feed's warming taken off.
 Hydrogen: 2.06 mol/mol DMAPN, 3 % above stoichiometric, ASSUMED: about 1 % dissolved and 2 %
-purged. No open source gives the vent. It leaves with the let-down gas in one stream to the flare.
+purged. No open source gives the vent. Purge and let-down gas are taken together through V-201.
+Let-down: V-201 is an adiabatic flash of the effluent to 150 kPa(a), gas and liquid in equilibrium by
+Raoult's law with the vapour pressures used everywhere else (D-008), all the hydrogen in the gas.
+It falls to 351.6 K, and the gas (S28, 10.0 kg/h) carries 7.5 mol% DMAPA and 5.6 mol% water. Sent
+to the flare as it is, it would lose 7.0 kg/h of DMAPA, 0.5 % of the product.
+Vent condenser: E-202 therefore cools the gas to 288 K with chilled water (2.0 kW, Q11; the outlet
+temperature is ASSUMED). Condensate and vent are again in equilibrium: 7.8 kg/h of condensate (S29,
+88 wt% DMAPA) run to E-301 with the crude, and 2.3 kg/h of vent (S17: 97.3 mol% hydrogen, 1.2 %
+ammonia, 0.8 % DMA, 0.5 % water, 0.2 % DMAPA, 0.17 kg/h) go to the flare.
+SRC-1 names no vent condenser: it is this design's addition. The splits in the flowsheet repeat
+the flashes of scripts/balance.py, which stops if they differ.
+Limits: Raoult's law for ammonia, DMA and water in a diamine is a rough guess (water and ammonia
+are probably held back more), DMAPA's vapour pressure at 288 K is extrapolated 15 K below its fit,
+and a purge taken straight from R-201 at 2500 kPa(a) would carry less amine than assumed here.
 Core warns that S14 and S15 enter below the catalyst's temperature window: they enter a
 back-mixed slurry at 353 K, inside the window, so the warning is accepted.
 Catalyst: Raney nickel has a make-up that no source read gives; it is a gap (O-1, D-010).
@@ -137,16 +150,17 @@ Catalyst: Raney nickel has a make-up that no source read gives; it is a gap (O-1
 ## D-007 Purification (2026-12-24)
 Decision: SRC-1's Example 3: evaporator E-301 at atmospheric pressure and 403 K, the caustic-bearing
 bottoms washed in the decanter V-302 and its organic layer returned, the column C-301 at 95 kPa(a)
-with a liquid side draw at 406 K. All splits are ASSUMED so that the streams repeat the example.
+with a liquid side draw at 405 K. The splits are ASSUMED so that the streams repeat the example;
+E-301's water, secondary amine and DMAPN are in equilibrium with its vapour (below).
 
 | quantity | flowsheet | SRC-1 |
 |---|---|---|
 | fresh dimethylamine, kg/h | 579.0 | 578 |
 | recycled solution, kg/h (wt% DMA) | 1401 (8.16) | 1397 (8.2) |
 | aminonitrile, kg/h | 1259 | 1258 |
-| crude, kg/h | 1364 | 1362 |
+| crude with the vent condensate, kg/h | 1364 | 1362 |
 | evaporator bottoms, kg/h | 7.3 | 7.8 |
-| column water, kg/h (wt% light amines) | 55.6 (3.3) | 56 (about 3) |
+| column water, kg/h (wt% light amines) | 55.3 (2.7) | 56 (about 3) |
 | product, kg/h (wt% DMAPA) | 1302 (99.94) | 1300 (at least 99.8) |
 | tails, kg/h | 6.1 | 6 |
 
@@ -157,6 +171,12 @@ into C-301. With the vapour pressures of process/materials.yaml its dew point at
 403.0 K, so E-301 runs there. At SRC-1's 127 C (400.15 K) S19 would be all vapour only below about
 92.5 kPa(a), less than C-301's own 95 to 97 kPa(a), and part of it would condense at 101.3. The 3 K
 are within the doubt about DMAPA's vapour pressure (D-008), so they do not contradict the patent.
+Its bottoms S20 are the liquid in equilibrium with S19: the DMAPA share (0.52 %) is ASSUMED, the
+water, secondary amine and DMAPN with it follow, so S20 boils at the same temperature.
+Side draw: S25 is a boiling liquid. At 97 kPa(a), 2 kPa more than at the column's top, its bubble
+point is 405.1 K. SRC-1's 133 C (406.15 K) needs 100.2 kPa(a), more than the 100 kPa(a)
+assumed at the bottom, so the pressure profile is kept and the temperature follows the model, 1 K
+below the patent, within the doubt about DMAPA's vapour pressure.
 Reflux: 9.5 mol per mol of distillate ASSUMED, 1.37 times the Underwood minimum of 6.94. The minimum
 is for S19 let down to the column's 97 kPa(a), 1.4 K superheated (q = -0.006), with the water/DMAPA
 relative volatility of 2.97 from Raoult's law at its dew point there (401.6 K), where the pinch
@@ -164,7 +184,7 @@ lies; the volatility at the mean column temperature (3.04) would understate it. 
 diamine attract each other, so the real volatility at the water-poor end may be lower and the
 minimum higher; no open vapour-liquid data were found (O-2). Stages are not claimed.
 The unconverted DMAPN goes with the product (SRC-4 calls it hard to separate): 0.05 wt%.
-Water: the column water holds 1.8 kg/h of amines and ammonia and is discharged. Reuse in the
+Water: the column water holds 1.5 kg/h of amines and ammonia and is discharged. Reuse in the
 hydrogenation would save about 0.04 kg/kg of water, but the light amines would build up (O-3).
 
 ## D-008 Duties, utilities and energy balance (2026-12-24)
@@ -175,11 +195,15 @@ Data: DMAPA's vapour pressure is a line through SRC-9's 30 C point and SRC-7's b
 Landolt set in thermo (115 kPa at 400 K) contradicts both that boiling point and SRC-1's side draw
 at 133 C and is not used. DMAPN's heat of vaporization at 298 K is 45.9 kJ/mol at 345 K brought down
 with the heat capacities (48.1 kJ/mol).
-Results: MP steam 353 kW, LP steam 209 kW, cooling water 1205 kW, chilled water 21 kW, power 27.8 kW.
-Per kg of DMAPA 0.271, 0.160, 0.925, 0.016 and 0.021 kWh. The plant's energy balance closes within 0.2 kW.
+Results: MP steam 351 kW, LP steam 210 kW, cooling water 1203 kW, chilled water 23 kW, power 27.8 kW.
+Per kg of DMAPA 0.270, 0.161, 0.924, 0.018 and 0.021 kWh. The plant's energy balance closes within 0.4 kW, of
+which 0.3 kW is the decanter's cooling to the surroundings.
+Phases: the script stops if a stream stated as liquid would boil, or one stated as vapour would
+condense, at its temperature and pressure by the same model.
 Power: 2.8 kW for the vacuum pump calculated (isentropic 0.6, drive 0.95 ASSUMED); 25 kW for
 agitator, filter loop and pumps ASSUMED without a sizing.
-Cooling: water at 298/308 K (ASSUMED, the library's cooling tower) for all but the absorber. A-101 is
+Cooling: water at 298/308 K (ASSUMED, the library's cooling tower) for all but the absorber and the
+vent condenser E-202 (288 K, D-006). A-101 is
 held at 303 K, below the water's return temperature, so its 21 kW go to chilled water at 279/285 K
 (utility-chiller). E-102 cools to 303 K, 5 K above the water's supply, in counter-current.
 R-101's feed enters at 302 K, colder than the returning water: only the section where the reaction
@@ -223,7 +247,8 @@ hydrogen and caustic soda link to their producers, steam is counted as heat, the
 treatment entries by composition (lca/mappings.yaml).
 Gaps: the Raney nickel make-up, its nickel and the spent catalyst are not in the inventory; no
 number was found, none is guessed (O-1). Fugitive, storage and flare NOx emissions are not
-estimated. The hydrogen vent is counted as thermal oxidation at 15 % carbon, the nearest level.
+estimated. The hydrogen vent (12 wt% carbon) is counted as thermal oxidation at 15 % carbon,
+the nearest level.
 
 ## D-011 DWSIM cross-check (2026-12-24)
 Decision: DWSIM 9.0.5 with Peng-Robinson and a user-defined aminonitrile runs the addition reactor,
@@ -261,8 +286,10 @@ Hand check of the main duties outside DWSIM, with rounded values and without the
 - C-101's condenser: 1.28 kmol/h of condensate, 1.08 DMAPN x 48 kJ/mol + 0.19 DMA x 25 kJ/mol =
   16 kW, and 3.8 kmol/h of vapour cooled by 72 K at about 0.1 kJ/mol/K = 8 kW: 24 kW (23);
 - E-301: 12.7 kmol/h DMAPA x 37 kJ/mol + 3.0 kmol/h water x 41 kJ/mol = 165 kW, 1364 kg/h x
-  2.3 kJ/kg/K x 50 K = 44 kW: 209 kW (209);
-- C-301's condenser: 10.5 x 3.03 kmol/h x 41 kJ/mol = 362 kW and 4 kW of cooling: 366 kW (364).
+  2.3 kJ/kg/K x 51.4 K = 45 kW: 210 kW (210);
+- C-301's condenser: 10.5 x 3.02 kmol/h x 41 kJ/mol = 361 kW and 4 kW of cooling: 365 kW (363);
+- E-202: 0.067 kmol/h DMAPA x 42 kJ/mol + 0.047 kmol/h water x 44 kJ/mol = 1.4 kW, and 0.92 kmol/h of
+  gas cooled by 63 K at about 0.036 kJ/mol/K = 0.6 kW: 2.0 kW (2.0).
 
 ## D-012 Registry and benchmarks (2026-12-24)
 Decision: chemicals 3-dimethylaminopropylamine and 3-dimethylaminopropionitrile; coverage entry at
@@ -280,3 +307,5 @@ given. The hydrogen KPI has no open reference.
 - O-4: heat integration of C-301's condenser.
 - O-5: calorimetry of the addition and of hot DMAPN; relief and emergency-stop design; HAZOP.
 - O-6: reactor volumes, R-101's pressure drop and catalyst load; the conversions are not kinetics.
+- O-7: vapour-liquid data of ammonia, dimethylamine and water in DMAPA for the let-down and the vent
+  condenser (D-006), and the split between reactor purge and dissolved gas.

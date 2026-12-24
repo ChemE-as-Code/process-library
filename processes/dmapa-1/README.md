@@ -18,6 +18,7 @@ and curing agents, after the examples of US 9,079,823 B2:
    stripped at 50 kPa(a), absorbed in half of the cooled aminonitrile and recycled.
 2. **Hydrogenation.** The other half reacts with hydrogen over Raney nickel at 353 K and
    2500 kPa(a), with 4 wt% of water and a trace of caustic soda. A filter keeps the catalyst back.
+   A condenser recovers the amines from the hydrogen vent.
 3. **Purification.** An evaporator and a decanter remove the caustic soda. One column takes water
    and light amines overhead, DMAPA as a side draw and the secondary amine at the bottom.
 
@@ -27,7 +28,7 @@ and curing agents, after the examples of US 9,079,823 B2:
 | dimethylamine | 0.445 kg (0.441) |
 | hydrogen | 0.0409 kg (0.0395) |
 | MP and LP steam | 0.27 and 0.16 kWh |
-| cooling water, chilled water, electricity | 0.93, 0.016 and 0.021 kWh |
+| cooling water, chilled water, electricity | 0.92, 0.018 and 0.021 kWh |
 
 **What rests on what.** Flow rates, temperatures and pressures of the main steps come from the
 patent. The conversions, separator splits, hydrogen excess and reflux ratios are ASSUMED, set so

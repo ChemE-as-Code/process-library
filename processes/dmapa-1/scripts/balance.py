@@ -6,14 +6,19 @@ conversion steps, the separators' splits) and writes the heats of R-101 (Q1) and
 This script reads the streams propagate wrote and gives what core has no model for:
 
 - the temperatures of the mixed feeds S4 and S15, of the aminonitrile bottoms S7 (bubble point), of
-  the vacuum pump's discharge S11 and of the evaporator E-301 (S19 and S20: the vapour's dew point);
-- the other duties and powers: Q2 to Q4, Q6 to Q10 and P1 to P4, on one enthalpy basis, the
+  the vacuum pump's discharge S11, of V-201's adiabatic flash (S18 and S28), of the evaporator E-301
+  (S19 and S20: the vapour's dew point) and of C-301's side draw S25 (bubble point);
+- the other duties and powers: Q2 to Q4, Q6 to Q11 and P1 to P4, on one enthalpy basis, the
   liquid at 298.15 K: a liquid by the constant liquid heat capacity of process/materials.yaml, a
   vapour by the heat of vaporization at 298.15 K plus the ideal-gas heat capacity. Hydrogen and
   ammonia are always gas. Vapour pressures by Raoult's law; no mixing heat (no property package of
   core covers these amines with water and caustic soda).
 
-It also prints checks that are not flowsheet values: the streams against the examples of
+It also prints the splits of V-201, E-202 and E-301 that Raoult's law gives (`recovery:` in the
+flowsheet repeats them) and stops if a split there differs, or if any stream stated as liquid would
+boil, or as vapour would condense, at its temperature and pressure.
+
+Further checks that are not flowsheet values: the streams against the examples of
 US 9,079,823 B2, the saturation of the gas that leaves C-101's partial condenser and the liquid in
 equilibrium with it (the reflux), the minimum reflux of C-101 and C-301 (Underwood) against the
 design reflux, the bubble point of the absorber's liquor and of the tails, the adiabatic temperature rise of the
@@ -137,6 +142,21 @@ def equilibrium_liquid(flows, t, p, comps):
     return {c: n / total * p / psat(c, t, comps) for c, n in flows.items() if c not in ("H2", "NAOH")}
 
 
+def flash(flows, t, p, comps):
+    """Vapour and liquid, kmol/h, of an equilibrium flash (Raoult); hydrogen stays gas, NaOH liquid."""
+    k = {c: math.inf if c == "H2" else 0.0 if c == "NAOH" else psat(c, t, comps) / p for c in flows}
+    total = sum(flows.values())
+
+    def split(beta):  # beta: vapour fraction
+        return {c: n if math.isinf(k[c]) else n * k[c] * beta / (1 - beta + k[c] * beta)
+                for c, n in flows.items() if k[c] > 0.0}
+
+    # the vapour fraction assumed less the one found is negative below the solution, positive above
+    beta = bisect(lambda b: b * total - sum(split(b).values()), 0.0, 1e-9, 1.0 - 1e-9)
+    gas = split(beta)
+    return gas, {c: v - gas.get(c, 0.0) for c, v in flows.items()}
+
+
 def dew_t(flows, p, comps):
     return bisect(lambda t: -sum(equilibrium_liquid(flows, t, p, comps).values()), -1.0, 250.0, 520.0)
 
@@ -174,8 +194,19 @@ def main() -> None:
     h = sum(h_liq(n[s], t[s], comps) for s in ("S10", "S12", "S13"))
     t["S15"] = round(bisect(lambda x: h_liq(n["S15"], x, comps), h, 280, 340), 2)
     t["S7"] = round(bubble_t(n["S7"], p["S7"], comps), 1)
+    # V-201 (D-006): the reactor's effluent let down adiabatically, gas and liquid in equilibrium;
+    # E-202: the gas cooled to S17's temperature, condensate and vent in equilibrium
+    h = h_liq(n["S16"], t["S16"], comps)
+
+    def h_flash(x):
+        gas, liq = flash(n["S16"], x, p["S28"], comps)
+        return h_vap(gas, x, comps) + h_liq(liq, x, comps)
+
+    t["S18"] = t["S28"] = round(bisect(h_flash, h, 300.0, t["S16"]), 2)
+    # C-301's side draw is a boiling liquid of the column (D-007)
+    t["S25"] = round(bubble_t(n["S25"], p["S25"], comps), 2)
     # E-301 (D-007): S19 is all vapour, so the evaporator boils at the vapour's dew point
-    t["S19"] = t["S20"] = round(dew_t(n["S19"], p["S19"], comps), 1)
+    t["S19"] = t["S20"] = round(dew_t(n["S19"], p["S19"], comps), 2)
 
     # ---- K-101 (D-005): ideal gas, isentropic efficiency 0.6
     gas = n["S6"]
@@ -183,7 +214,7 @@ def main() -> None:
     t2s = t["S6"] * (p["S11"] / p["S6"]) ** (R / cp)
     w_shaft = (h_vap(gas, t2s, comps) - h_vap(gas, t["S6"], comps)) / ETA_VACUUM
     t["S11"] = round(bisect(lambda x: h_vap(gas, x, comps), h_vap(gas, t["S6"], comps) + w_shaft, 300, 600), 1)
-    for sid in ("S4", "S7", "S11", "S15", "S19", "S20"):
+    for sid in ("S4", "S7", "S11", "S15", "S18", "S19", "S20", "S25", "S28"):
         out[sid] = {"temperature": t[sid]}
 
     # ---- C-101, E-102 and A-101 (D-005)
@@ -199,8 +230,12 @@ def main() -> None:
     q4 = h_liq(n["S7"], t["S7"], comps) - h_liq(n["S8"], t["S8"], comps)
     q6 = h_vap(n["S11"], t["S11"], comps) + h_liq(n["S9"], t["S9"], comps) - h_liq(n["S3"], t["S3"], comps)
 
+    # ---- E-202 (D-006)
+    q11 = h_vap(n["S28"], t["S28"], comps) - h_vap(n["S17"], t["S17"], comps) - h_liq(n["S29"], t["S29"], comps)
+
     # ---- E-301, C-301 and E-303 (D-007)
-    q7 = h_vap(n["S19"], t["S19"], comps) + h_liq(n["S20"], t["S20"], comps) - h_liq(n["S18"], t["S18"], comps)
+    q7 = h_vap(n["S19"], t["S19"], comps) + h_liq(n["S20"], t["S20"], comps) - h_liq(n["S18"], t["S18"], comps) \
+        - h_liq(n["S29"], t["S29"], comps)
     t_top = bubble_t({c: v for c, v in n["S24"].items() if c in ("H2O", "DMAPA")}, p["S24"], comps)
     lat = (1 + REFLUX_C301) * latent(n["S24"], t_top, comps) * sum(n["S24"].values()) \
         / sum(v for c, v in n["S24"].items() if c not in GASES)
@@ -208,7 +243,7 @@ def main() -> None:
     q8 = q9 + h_liq(n["S24"], t["S24"], comps) + h_liq(n["S25"], t["S25"], comps) \
         + h_liq(n["S27"], t["S27"], comps) - h_vap(n["S19"], t["S19"], comps) - h_liq(n["S22"], t["S22"], comps)
     q10 = h_liq(n["S25"], t["S25"], comps) - h_liq(n["S26"], t["S26"], comps)
-    for k, v in {"Q2": q2, "Q3": q3, "Q4": q4, "Q6": q6, "Q7": q7, "Q8": q8, "Q9": q9, "Q10": q10,
+    for k, v in {"Q2": q2, "Q3": q3, "Q4": q4, "Q6": q6, "Q7": q7, "Q8": q8, "Q9": q9, "Q10": q10, "Q11": q11,
                  "P1": w_shaft / ETA_DRIVE, "P2": ADD_PUMPS_KW, "P3": HYD_POWER_KW, "P4": PUR_PUMPS_KW}.items():
         out[k] = {"duty": round(v, 1)}
 
@@ -221,7 +256,7 @@ def main() -> None:
             ("Ex. 1 its dimethylamine, wt%", wt["S3"]["DMA"], "8.2"),
             ("Ex. 1 aminonitrile, kg/h", kg["S10"], "1258"),
             ("Ex. 1 its purity, wt%", wt["S10"]["DMAPN"], "at least 99.6"),
-            ("Ex. 2 crude, kg/h", kg["S18"], "1362 (2 x 681)"),
+            ("Ex. 2 crude with the vent condensate, kg/h", kg["S18"] + kg["S29"], "1362 (2 x 681)"),
             ("Ex. 3 evaporator bottoms, kg/h", kg["S20"], "7.8"),
             ("Ex. 3 column water, kg/h", kg["S24"], "56"),
             ("Ex. 3 its light amines, wt%", light, "about 3"),
@@ -230,12 +265,49 @@ def main() -> None:
             ("Ex. 3 tails, kg/h", kg["S27"], "6")):
         print(f"| {name} | {mine:.2f} | {theirs} |")
 
-    # ---- phase checks (Raoult)
+    # ---- the splits by equilibrium (Raoult) against the flowsheet's `recovery:`
+    gas201, _ = flash(n["S16"], t["S28"], p["S28"], comps)
+    gas202, _ = flash(n["S28"], t["S17"], p["S17"], comps)
+    feed301 = {c: n["S18"].get(c, 0.0) + n["S29"].get(c, 0.0) for c in n["S18"]}
+    x20 = equilibrium_liquid(n["S19"], t["S19"], p["S19"], comps)
+    bot301 = {c: x20[c] / x20["DMAPA"] * n["S20"]["DMAPA"] for c in ("H2O", "BIS", "DMAPN")}
+    split = {"V201": {c: gas201[c] / v for c, v in n["S16"].items() if c != "NAOH"},
+             "E202": {c: gas202[c] / v for c, v in n["S28"].items()},
+             "E301": {c: v / feed301[c] for c, v in bot301.items()}}
+    real = {"V201": {c: n["S28"].get(c, 0.0) / n["S16"][c] for c in split["V201"]},
+            "E202": {c: n["S17"].get(c, 0.0) / n["S28"][c] for c in split["E202"]},
+            "E301": {c: n["S20"].get(c, 0.0) / feed301[c] for c in split["E301"]}}
+    print("\nsplits by equilibrium (to S28, S17 and S20):")
+    for unit, values in split.items():
+        print(f"  {unit}: " + ", ".join(f"{c} {v:.6g}" for c, v in values.items()))
+    iterating = bool(os.environ.get("BALANCE_SPLITS"))  # writes them to repeat them in the flowsheet
+    if iterating:
+        Path(os.environ["BALANCE_SPLITS"]).write_text(json.dumps(split), encoding="utf-8")
+    elif any(abs(real[u][c] - v) > 0.002 * v + 1e-6 for u in split for c, v in split[u].items()):
+        raise SystemExit("a split of V-201, E-202 or E-301 is not the equilibrium one")
+    print(f"V-201: {t['S28']} K after the let-down, gas "
+          + ", ".join(f"{c} {100 * v / sum(n['S28'].values()):.2f}" for c, v in n["S28"].items())
+          + f" mol%; vent S17 at {t['S17']} K "
+          + ", ".join(f"{c} {100 * v / sum(n['S17'].values()):.2f}" for c, v in n["S17"].items()) + " mol%")
+
+    # ---- the phase of every stream (Raoult): a liquid at or below its bubble pressure, a vapour with
+    # no liquid in equilibrium (0.3 % for the rounding of temperatures and splits)
+    for sid, f in n.items():
+        phase = value(streams[sid], "phase")
+        volatile = {c: v for c, v in f.items() if c not in ("H2", "NAOH")}
+        if not volatile or iterating:
+            continue
+        if phase == "liquid" and bubble_p(f, t[sid], comps) > 1.003 * p[sid]:
+            raise SystemExit(f"{sid} is stated as liquid but boils at {t[sid]} K and {p[sid]} kPa(a)")
+        if phase == "vapor" and sum(equilibrium_liquid(f, t[sid], p[sid], comps).values()) > 1.003:
+            raise SystemExit(f"{sid} is stated as vapour but condenses at {t[sid]} K and {p[sid]} kPa(a)")
+    if not iterating:
+        print("every stream is in its stated phase")
     print(f"\nabsorber liquor S3: bubble pressure at {t['S3']} K {bubble_p(n['S3'], t['S3'], comps):.0f} kPa "
           f"against {p['S11']:.0f} kPa(a) in A-101; reactor effluent S5 at {t['S5']} K "
           f"{bubble_p(n['S5'], t['S5'], comps):.0f} kPa against {p['S5']:.0f}")
     print(f"tails S27: bubble point at {p['S27']:.0f} kPa(a) {bubble_t(n['S27'], p['S27'], comps):.1f} K, "
-          f"patent 418.2 K; side draw S25 at {p['S25']:.0f}: {bubble_t(n['S25'], p['S25'], comps):.1f} K, patent 406.2 K; "
+          f"patent 418.2 K; side draw S25 at {p['S25']:.0f}: {t['S25']:.1f} K, patent 406.2 K; "
           f"C-301 top {t_top:.1f} K")
 
     dew6 = dew_t(n["S6"], p["S6"], comps)
@@ -288,21 +360,21 @@ def main() -> None:
     duty = {k: v["duty"] for k, v in out.items() if "duty" in v} | {"Q1": core[0], "Q5": core[1]}
     mps, lps = duty["Q2"] + duty["Q8"], duty["Q7"]
     cw = sum(duty[q] for q in ("Q1", "Q3", "Q4", "Q5", "Q9", "Q10"))
+    chw = duty["Q6"] + duty["Q11"]
     power = sum(duty[q] for q in ("P1", "P2", "P3", "P4"))
     h_in = sum(h_liq(n[s], t[s], comps) for s in ("S1", "S2", "S12", "S13", "S14", "S21"))
     h_out = sum(h_liq(n[s], t[s], comps) for s in ("S23", "S24", "S26", "S27")) + h_vap(n["S17"], t["S17"], comps)
-    v201 = h_vap(n["S17"], t["S17"], comps) - h_liq(n["S17"], t["S17"], comps)
     v302 = h_liq(n["S20"], t["S20"], comps) + h_liq(n["S21"], t["S21"], comps) \
         - h_liq(n["S22"], t["S22"], comps) - h_liq(n["S23"], t["S23"], comps)
-    closure = h_in + sum(q_rx.values()) + mps + lps + w_shaft + ADD_PUMPS_KW * ETA_DRIVE + HYD_POWER_KW - cw - duty["Q6"] - h_out
+    closure = h_in + sum(q_rx.values()) + mps + lps + w_shaft + ADD_PUMPS_KW * ETA_DRIVE + HYD_POWER_KW - cw - chw - h_out
     print("\n| item | value | unit |\n|---|---|---|")
     for k, v in out.items():
         print(f"| {k} | {v.get('temperature', v.get('duty'))} | {'K' if 'temperature' in v else 'kW'} |")
     print(f"\nproduct {prod:.1f} kg/h; per kg: acrylonitrile {kg['S1'] / prod:.4f}, dimethylamine {kg['S2'] / prod:.4f}, "
           f"hydrogen {kg['S14'] / prod:.4f}, water {(kg['S12'] + kg['S21']) / prod:.4f} kg; MP steam {mps / prod:.3f}, "
-          f"LP steam {lps / prod:.3f}, cooling water {cw / prod:.3f}, chilled water {duty['Q6'] / prod:.4f}, power {power / prod:.4f} kWh")
-    print(f"energy closure of the plant {closure:.2f} kW: V-302's cooling to the surroundings {v302:.2f} kW less the "
-          f"vapour in the vent {v201:.2f} kW, neither charged to a duty")
+          f"LP steam {lps / prod:.3f}, cooling water {cw / prod:.3f}, chilled water {chw / prod:.4f}, power {power / prod:.4f} kWh")
+    print(f"energy closure of the plant {closure:.2f} kW: V-302's cooling to the surroundings, {v302:.2f} kW, is "
+          "not charged to a duty")
     if any(v < 0 for v in duty.values()):
         raise SystemExit("a duty came out negative: check the temperatures and the splits")
 

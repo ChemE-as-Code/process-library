@@ -45,7 +45,7 @@ valid_until: 2031
 system_model: cutoff
 technology_level: current
 production_volume:
-  amount: 10418960.0
+  amount: 10419680.0
   unit: kg/a
   source: product:DMAPAP per hour x operation.hours_per_year (8000 h/a)
 classification:
@@ -173,17 +173,17 @@ exchanges:
 - key: feed:MPS
   title: MP steam 1500 kPa(a)
   type: input
-  amount: 352.7
+  amount: 351.2
   unit: kWh
   link:
-    source: 'flowsheet energy streams Q2 and Q8: the reboilers of C-101 and C-301, 0.271 kWh/kg (D-008)'
+    source: 'flowsheet energy streams Q2 and Q8: the reboilers of C-101 and C-301, 0.270 kWh/kg (D-008)'
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       1500 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per
       kWh of condensing heat'
   streams:
   - Q2
   - Q8
-  source: 'flowsheet energy streams Q2 and Q8: the reboilers of C-101 and C-301, 0.271 kWh/kg (D-008)'
+  source: 'flowsheet energy streams Q2 and Q8: the reboilers of C-101 and C-301, 0.270 kWh/kg (D-008)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -197,15 +197,15 @@ exchanges:
 - key: feed:LPS
   title: LP steam 450 kPa(a)
   type: input
-  amount: 208.5
+  amount: 210.2
   unit: kWh
   link:
-    source: 'flowsheet energy stream Q7: the evaporator E-301, 0.160 kWh/kg (D-008)'
+    source: 'flowsheet energy stream Q7: the evaporator E-301, 0.161 kWh/kg (D-008)'
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       450 kPa(a), from a natural-gas-fired site boiler, per kWh of condensing heat'
   streams:
   - Q7
-  source: 'flowsheet energy stream Q7: the evaporator E-301, 0.160 kWh/kg (D-008)'
+  source: 'flowsheet energy stream Q7: the evaporator E-301, 0.161 kWh/kg (D-008)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -243,7 +243,7 @@ exchanges:
 - key: product:DMAPAP
   title: 3-Dimethylaminopropylamine to storage
   type: product
-  amount: 1302.37
+  amount: 1302.46
   unit: kg
   provenance: calculated
   streams:
@@ -261,10 +261,10 @@ exchanges:
     component: DMAPA
   composition:
     fractions:
-      DMAPN: 0.000482847
-      DMAPA: 0.999429744
-      BIS: 4.6079e-05
-      H2O: 4.133e-05
+      DMAPN: 0.000482809
+      DMAPA: 0.999429769
+      BIS: 4.6076e-05
+      H2O: 4.1346e-05
     formulas:
       DMAPN: C5H10N2
       DMAPA: C5H14N2
@@ -274,66 +274,72 @@ exchanges:
 - key: product:VENT
   title: Hydrogen vent and let-down gas to the site's flare
   type: output
-  amount: 2.05886
+  amount: 2.27731
   unit: kg
   provenance: calculated
   link:
-    source: flowsheet stream S17, 1.6 g/kg (D-006)
+    source: flowsheet stream S17, 1.7 g/kg (D-006)
     missing: 'linked in the Atlas LCI to thermal oxidation (lca/mappings.yaml); connect to: flaring of
       a hydrogen-rich vent gas, per kg; the NOx from its amines and ammonia is not estimated'
   streams:
   - S17
-  source: flowsheet stream S17, 1.6 g/kg (D-006)
+  source: flowsheet stream S17, 1.7 g/kg (D-006)
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
   basic_uncertainty: 1.05
   treatment:
     kind: waste
-    route: combustion of the hydrogen-rich purge and let-down gas (76 wt% hydrogen, 13 wt% DMAPA, 3 wt%
-      dimethylamine, 4 wt% ammonia, 4 wt% water) in the site's flare
+    route: 'combustion of the hydrogen-rich purge and let-down gas (after its condenser: 69 wt% hydrogen,
+      13 wt% dimethylamine, 8 wt% DMAPA, 7 wt% ammonia, 3 wt% water) in the site''s flare'
   composition:
     fractions:
-      DMA: 0.030588183
-      H2: 0.763549315
-      DMAPA: 0.1268113
-      NH3: 0.039749657
-      H2O: 0.039301545
+      DMA: 0.132355082
+      DMAPN: 3.74e-06
+      H2: 0.690302472
+      DMAPA: 0.076157772
+      BIS: 2.4e-08
+      NH3: 0.070858791
+      NPA: 0.00088696
+      H2O: 0.02943516
     formulas:
       DMA: C2H7N
+      DMAPN: C5H10N2
       H2: H2
       DMAPA: C5H14N2
+      BIS: C10H25N3
       NH3: NH3
+      NPA: C3H9N
       H2O: H2O
     source: stream table (S17)
 - key: product:WW
   title: Column water with light amines to biological treatment
   type: output
-  amount: 55.5898
+  amount: 55.2942
   unit: kg
   provenance: calculated
   link:
-    source: flowsheet stream S24, 0.0427 kg/kg (D-007)
+    source: flowsheet stream S24, 0.0425 kg/kg (D-007)
     missing: 'linked in the Atlas LCI to wastewater treatment by mass (lca/mappings.yaml); connect to:
       treatment of industrial wastewater with its amine and ammonia load (processes/utility-wwtp)'
   streams:
   - S24
-  source: flowsheet stream S24, 0.0427 kg/kg (D-007)
+  source: flowsheet stream S24, 0.0425 kg/kg (D-007)
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
   basic_uncertainty: 1.05
   treatment:
     kind: waste
-    route: biological treatment with nitrification of the column water (2.2 wt% dimethylamine, 0.7 wt%
-      DMAPA, 0.3 wt% ammonia, 0.07 wt% propylamine)
+    route: biological treatment with nitrification of the column water (1.7 wt% dimethylamine, 0.7 wt%
+      DMAPA, 0.2 wt% ammonia, 0.06 wt% propylamine)
   composition:
     fractions:
-      DMA: 0.021524708
-      DMAPA: 0.007043448
-      NH3: 0.003435108
-      NPA: 0.000675165
-      H2O: 0.967321571
+      DMA: 0.017327764
+      DMAPA: 0.007081587
+      NH3: 0.002015199
+      NPA: 0.000642248
+      H2O: 0.972933202
     formulas:
       DMA: C2H7N
       DMAPA: C5H14N2
@@ -344,29 +350,29 @@ exchanges:
 - key: product:CAUS
   title: Spent aqueous caustic to biological treatment
   type: output
-  amount: 0.360542
+  amount: 0.350179
   unit: kg
   provenance: calculated
   link:
-    source: flowsheet stream S23, 0.28 g/kg (D-007)
+    source: flowsheet stream S23, 0.27 g/kg (D-007)
     missing: 'linked in the Atlas LCI to wastewater treatment by mass (lca/mappings.yaml); connect to:
       neutralisation and treatment of alkaline wastewater'
   streams:
   - S23
-  source: flowsheet stream S23, 0.28 g/kg (D-007)
+  source: flowsheet stream S23, 0.27 g/kg (D-007)
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
   basic_uncertainty: 1.05
   treatment:
     kind: waste
-    route: neutralisation and biological treatment of the spent caustic (15 wt% sodium hydroxide, 5.6
+    route: neutralisation and biological treatment of the spent caustic (15 wt% sodium hydroxide, 5.8
       wt% DMAPA)
   composition:
     fractions:
-      DMAPA: 0.05647227
-      H2O: 0.793752788
-      NAOH: 0.149774941
+      DMAPA: 0.058147472
+      H2O: 0.787644071
+      NAOH: 0.154208456
     formulas:
       DMAPA: C5H14N2
       H2O: H2O
@@ -375,7 +381,7 @@ exchanges:
 - key: product:TAILS
   title: Column tails (secondary amine, DMAPA) to incineration
   type: output
-  amount: 6.07293
+  amount: 6.07318
   unit: kg
   provenance: calculated
   link:
@@ -396,8 +402,8 @@ exchanges:
     hazardous: true
   composition:
     fractions:
-      DMAPA: 0.515788696
-      BIS: 0.484211304
+      DMAPA: 0.515805424
+      BIS: 0.484194576
     formulas:
       DMAPA: C5H14N2
       BIS: C10H25N3
@@ -405,10 +411,10 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 1205.076
+  amount: 1203.376
   unit: kWh
   link:
-    source: flowsheet energy streams Q1, Q3 to Q5, Q9 and Q10, 0.925 kWh/kg (D-008)
+    source: flowsheet energy streams Q1, Q3 to Q5, Q9 and Q10, 0.924 kWh/kg (D-008)
     missing: 'linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy), D-010; connect to: heat rejected to a recirculating cooling-water system with
       cooling tower (processes/utility-cooling-tower), per kWh removed'
@@ -419,7 +425,7 @@ exchanges:
   - Q5
   - Q9
   - Q10
-  source: flowsheet energy streams Q1, Q3 to Q5, Q9 and Q10, 0.925 kWh/kg (D-008)
+  source: flowsheet energy streams Q1, Q3 to Q5, Q9 and Q10, 0.924 kWh/kg (D-008)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -431,15 +437,18 @@ exchanges:
 - key: product:CHW
   title: Chilled water return
   type: output
-  amount: 21.2
+  amount: 23.2
   unit: kWh
   link:
-    source: 'flowsheet energy stream Q6: the absorber A-101, 0.016 kWh/kg (D-008)'
+    source: 'flowsheet energy streams Q6 and Q11: the absorber A-101 and the vent condenser E-202, 0.018
+      kWh/kg (D-008)'
     missing: 'linked in the Atlas LCI by the shared mapping (chilled water, 6 degC supply), D-010; connect
       to: cold from a compression chiller (processes/utility-chiller), per kWh of cold'
   streams:
   - Q6
-  source: 'flowsheet energy stream Q6: the absorber A-101, 0.016 kWh/kg (D-008)'
+  - Q11
+  source: 'flowsheet energy streams Q6 and Q11: the absorber A-101 and the vent condenser E-202, 0.018
+    kWh/kg (D-008)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -455,9 +464,9 @@ provenance:
   plant: 3-Dimethylaminopropylamine (DMAPA) from dimethylamine and acrylonitrile (10 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:517abb8faecddece9ebfe4c8fc49b56c047480d793f84434dfdb4fa5107c522d
-    lca/lca.yaml: sha256:ff1d5a58366baebdbff05466f2e467f62e60ea40d74f313181a567d332011bd8
-    process.yaml: sha256:f38ad3ecc4ca15e24ca40a46eccbe9d096279e2e681150f61e8e76b766e59c8c
-    process/flowsheet.yaml: sha256:f5b62dffa7b95d412362ce08f65915521b80f91a8c6d25629d2e0570f667e4bd
+    equipment/equipment-list.yaml: sha256:77063b55cc68feb36bd4e5bdfd2ba38d41a2d9d97ab487fd1f93efe263b51f0f
+    lca/lca.yaml: sha256:8f295bdb26317d43b07162bb14c6e9169935a0168eb73e0633f1398b5f1489b3
+    process.yaml: sha256:0c33af5be60ec73687cef455e0e58bf2e7c2db534fd889178382d6a7dbcd9fa4
+    process/flowsheet.yaml: sha256:d5f26ad10a86252b6804dd40b150e33a1ce3e4b2ba8cf928ae6a4469e9018003
     process/materials.yaml: sha256:fcfeb982a14043fb9bef04787b0bf30d049932e100372ef98e0dab50145c7497
     process/simulation.yaml: sha256:6d15d4fa6180ab865075d521fc07ecd543d9b5925ed4045a9b0bb2e62247018a

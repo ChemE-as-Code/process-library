@@ -9,7 +9,8 @@
 # - R101 and R201 are conversion steps (process/reactions.yaml); their heats Q1 and Q5 are
 #   written by propagate from the heats of reaction on the liquid basis;
 # - the separators' splits (`recovery:`) are ASSUMED design specifications set so that the
-#   streams repeat the examples of SRC-1 (D-005 to D-007); X101's split likewise;
+#   streams repeat the examples of SRC-1 (D-005 to D-007), X101's split likewise; those of V201,
+#   E202 and E301 are vapour-liquid equilibria that scripts/balance.py calculates and checks;
 # - the dimethylamine recycle S3 is torn and solved by `cheme process propagate --fill`;
 # - temperatures and pressures are SRC-1's where it gives them, else ASSUMED or bubble points
 #   that scripts/balance.py checks; the other duties and powers come from that script (D-008).
@@ -118,6 +119,7 @@ products:
       return_temperature: {value: 285.15, provenance: assumed, source: "design basis: returned at 12 degC, D-008"}
     ports:
       - {id: a101, direction: in, kind: energy}
+      - {id: e202, direction: in, kind: energy}
 
 blocks:
   - id: ADD
@@ -144,13 +146,16 @@ blocks:
       - {id: caus, direction: in}
       - {id: vent, direction: out}
       - {id: crude, direction: out}
+      - {id: cond, direction: out}
       - {id: pw, direction: in, kind: energy}
       - {id: cw, direction: out, kind: energy}
+      - {id: chw, direction: out, kind: energy}
   - id: PUR
     title: Evaporation, caustic decanter and DMAPA column
     class: Distilling
     ports:
       - {id: crude, direction: in}
+      - {id: cond, direction: in}
       - {id: dw, direction: in}
       - {id: prod, direction: out}
       - {id: ww, direction: out}
@@ -276,18 +281,33 @@ steps:
       - {id: cw, direction: out, kind: energy, delegates: cw}
   - id: V201
     block: HYD
-    title: Gas purge and let-down of the crude (catalyst stays in R-201)
+    title: Let-down vessel of the crude and the gas purge (catalyst stays in R-201)
     class: Separating
     recovery:
       outlets:
-        gas: {H2: 1.0, NH3: 0.3, DMA: 0.05, DMAPA: 0.0002, H2O: 0.0015}
+        gas: {H2: 1.0, DMA: 0.27616, DMAPN: 0.0016603, DMAPA: 0.0053882, BIS: 0.00011003, NH3: 0.60913, NPA: 0.097287, H2O: 0.017026}
       provenance: assumed
-      source: "D-006: ASSUMED split; the reactor's gas purge and the let-down gas counted together: all the hydrogen, 30 % of the ammonia, a little amine and water vapour"
+      source: "D-006: adiabatic flash to 150 kPa(a), gas and liquid in equilibrium by Raoult's law, all the hydrogen in the gas; scripts/balance.py calculates the split and stops if this one differs"
     links: [{target: equipment, ref: V-201}]
     ports:
       - {id: in, direction: in}
-      - {id: gas, direction: out, delegates: vent}
+      - {id: gas, direction: out}
       - {id: liq, direction: out, delegates: crude}
+  - id: E202
+    block: HYD
+    title: Vent condenser (amines and water recovered from the let-down gas, chilled water)
+    class: Separating
+    recovery:
+      outlets:
+        gas: {DMA: 0.86655, DMAPN: 0.008158, H2: 1.0, DMAPA: 0.024657, BIS: 0.00016236, NH3: 0.97111, NPA: 0.55318, H2O: 0.072985}
+      provenance: assumed
+      source: "D-006: gas and condensate in equilibrium at 288 K and 150 kPa(a) by Raoult's law; scripts/balance.py calculates the split and stops if this one differs"
+    links: [{target: equipment, ref: E-202}]
+    ports:
+      - {id: in, direction: in}
+      - {id: gas, direction: out, delegates: vent}
+      - {id: liq, direction: out, delegates: cond}
+      - {id: cw, direction: out, kind: energy, delegates: chw}
   # ---------------------------------------------------------------- purification (D-007)
   - id: E301
     block: PUR
@@ -295,12 +315,13 @@ steps:
     class: Separating
     recovery:
       outlets:
-        bot: {NAOH: 1.0, DMAPA: 0.0052, BIS: 0.13, H2O: 0.002}
+        bot: {NAOH: 1.0, DMAPA: 0.0052, H2O: 0.001759, BIS: 0.11663, DMAPN: 0.017306}
       provenance: assumed
-      source: "D-007: ASSUMED split; repeats the 7.8 kg/h of evaporator bottoms of US 9,079,823 B2 (SRC-1), Example 3, and holds back the caustic soda"
+      source: "D-007: the caustic soda is held back; the DMAPA share is ASSUMED, near the 7.8 kg/h of evaporator bottoms of US 9,079,823 B2 (SRC-1), Example 3; water, secondary amine and aminonitrile in equilibrium with the vapour (Raoult), calculated by scripts/balance.py, which stops if this split differs"
     links: [{target: equipment, ref: E-301}]
     ports:
       - {id: in, direction: in, delegates: crude}
+      - {id: cond, direction: in, delegates: cond}
       - {id: vap, direction: out}
       - {id: bot, direction: out}
       - {id: stm, direction: in, kind: energy, delegates: stm1}
@@ -543,17 +564,17 @@ streams:
         flow: {value: 1366.2, provenance: calculated, source: 'cheme process propagate: reactor R201 from S14 S15', fingerprint: 4c0947575c7a89dd}
         composition: {basis: mole_fraction, values: {H2: 0.0469233, DMA: 0.0016811, AN: 0.0, DMAPN: 0.000385544, DMAPA: 0.768775, BIS: 0.00096386, NH3: 0.00096386, NPA: 3.82073e-05, H2O: 0.180188, NAOH: 8.12426e-05}, provenance: calculated, source: 'cheme process propagate: reactor R201 from S14 S15', fingerprint: 01610067d1bd27f9}
   - id: S17
-    title: Hydrogen purge and let-down gas
-    from: V201.gas
+    title: Hydrogen vent after the condenser
+    from: E202.gas
     to: VENT.in
     template: process
     state:
       design:
-        temperature: {value: 353.15, provenance: assumed, source: "D-006"}
-        pressure: {value: 150, provenance: assumed, source: "D-006"}
-        phase: {value: vapor, provenance: assumed, source: "D-006"}
-        flow: {value: 2.05886, provenance: calculated, source: 'cheme process propagate: separator V201 from S16', fingerprint: d1a8cb187baea58e}
-        composition: {basis: mole_fraction, values: {DMA: 0.0017614, AN: 0.0, DMAPN: 0.0, H2: 0.983293, DMAPA: 0.00322199, BIS: 0.0, NH3: 0.0060594, NPA: 0.0, H2O: 0.00566385, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S16', fingerprint: d1a8cb187baea58e}
+        temperature: {value: 288.15, provenance: assumed, source: "D-006: ASSUMED, E-202 cooled with chilled water at 279/285 K"}
+        pressure: {value: 150, provenance: assumed, source: "D-006: let-down pressure"}
+        phase: {value: vapor, provenance: assumed, source: "D-006: saturated, in equilibrium with the condensate S29"}
+        flow: {value: 2.27731, provenance: calculated, source: 'cheme process propagate: separator E202 from S28', fingerprint: 76864c0d947cc3af}
+        composition: {basis: mole_fraction, values: {DMA: 0.00834231, AN: 0.0, DMAPN: 1.08289e-07, H2: 0.973031, DMAPA: 0.00211798, BIS: 3.57061e-10, NH3: 0.0118231, NPA: 4.26389e-05, H2O: 0.00464312, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E202 from S28', fingerprint: 76864c0d947cc3af}
   - id: S18
     title: Crude DMAPA
     from: V201.liq
@@ -561,11 +582,35 @@ streams:
     template: process
     state:
       design:
-        temperature: {value: 353.15, provenance: assumed, source: "D-006"}
+        temperature: {value: 351.58, provenance: assumed, source: "scripts/balance.py: adiabatic flash of S16 to 150 kPa(a) (D-006)"}
         pressure: {value: 150, provenance: assumed, source: "D-006"}
-        phase: {value: liquid, provenance: assumed, source: "D-006"}
-        flow: {value: 1364.14, provenance: calculated, source: 'cheme process propagate: separator V201 from S16', fingerprint: d1a8cb187baea58e}
-        composition: {basis: mole_fraction, values: {DMA: 0.00167708, AN: 0.0, DMAPN: 0.000404864, H2: 0.0, DMAPA: 0.807138, BIS: 0.00101216, NH3: 0.000708513, NPA: 4.01219e-05, H2O: 0.188934, NAOH: 8.53138e-05}, provenance: calculated, source: 'cheme process propagate: separator V201 from S16', fingerprint: d1a8cb187baea58e}
+        phase: {value: liquid, provenance: assumed, source: "D-006: in equilibrium with the let-down gas S28"}
+        flow: {value: 1356.16, provenance: calculated, source: 'cheme process propagate: separator V201 from S16', fingerprint: 7bb8653cf90d3696}
+        composition: {basis: mole_fraction, values: {DMA: 0.00128793, AN: 0.0, DMAPN: 0.000407387, H2: 0.0, DMAPA: 0.809297, BIS: 0.00102005, NH3: 0.000398751, NPA: 3.65049e-05, H2O: 0.187466, NAOH: 8.59882e-05}, provenance: calculated, source: 'cheme process propagate: separator V201 from S16', fingerprint: 7bb8653cf90d3696}
+  - id: S28
+    title: Let-down gas
+    from: V201.gas
+    to: E202.in
+    template: process
+    state:
+      design:
+        temperature: {value: 351.58, provenance: assumed, source: "scripts/balance.py: adiabatic flash of S16 to 150 kPa(a) (D-006)"}
+        pressure: {value: 150, provenance: assumed, source: "D-006: let-down pressure"}
+        phase: {value: vapor, provenance: assumed, source: "D-006: saturated, in equilibrium with S18"}
+        flow: {value: 10.0434, provenance: calculated, source: 'cheme process propagate: separator V201 from S16', fingerprint: 7bb8653cf90d3696}
+        composition: {basis: mole_fraction, values: {DMA: 0.008412, AN: 0.0, DMAPN: 1.15986e-05, H2: 0.850224, DMAPA: 0.0750564, BIS: 1.92163e-06, NH3: 0.0106382, NPA: 6.73513e-05, H2O: 0.0555883, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V201 from S16', fingerprint: 7bb8653cf90d3696}
+  - id: S29
+    title: Vent condensate
+    from: E202.liq
+    to: E301.cond
+    template: process
+    state:
+      design:
+        temperature: {value: 288.15, provenance: assumed, source: "D-006: with the vent S17"}
+        pressure: {value: 150, provenance: assumed, source: "D-006: let-down pressure"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: in equilibrium with the vent S17"}
+        flow: {value: 7.76609, provenance: calculated, source: 'cheme process propagate: separator E202 from S28', fingerprint: 76864c0d947cc3af}
+        composition: {basis: mole_fraction, values: {DMA: 0.00889453, AN: 0.0, DMAPN: 9.11492e-05, H2: 0.0, DMAPA: 0.58003, BIS: 1.52231e-05, NH3: 0.00243512, NPA: 0.000238442, H2O: 0.408296, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E202 from S28', fingerprint: 76864c0d947cc3af}
   - id: S19
     title: Crude vapour
     from: E301.vap
@@ -576,8 +621,8 @@ streams:
         temperature: {value: 403.0, provenance: assumed, source: "scripts/balance.py: dew point at 101.3 kPa(a) with the vapour pressures of materials.yaml; US 9,079,823 B2 (SRC-1), Example 3 gives 127 C, where part of this vapour would condense (D-007)"}
         pressure: {value: 101.3, provenance: given, source: "US 9,079,823 B2 (SRC-1), Example 3: atmospheric pressure"}
         phase: {value: vapor, provenance: assumed, source: "D-007: saturated vapour at its dew point"}
-        flow: {value: 1356.8, provenance: calculated, source: 'cheme process propagate: separator E301 from S18', fingerprint: 1a1b370bc7cd0f6e}
-        composition: {basis: mole_fraction, values: {DMA: 0.00168515, AN: 0.0, DMAPN: 0.000406813, H2: 0.0, DMAPA: 0.806807, BIS: 0.000884819, NH3: 0.000711924, NPA: 4.03151e-05, H2O: 0.189464, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E301 from S18', fingerprint: 1a1b370bc7cd0f6e}
+        flow: {value: 1356.63, provenance: calculated, source: 'cheme process propagate: separator E301 from S18 S29', fingerprint: b346412473d9b1da}
+        composition: {basis: mole_fraction, values: {DMA: 0.00135, AN: 0.0, DMAPN: 0.00039996, H2: 0.0, DMAPA: 0.807248, BIS: 0.000898849, NH3: 0.000415625, NPA: 3.81638e-05, H2O: 0.189649, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator E301 from S18 S29', fingerprint: b346412473d9b1da}
   - id: S20
     title: Evaporator bottoms
     from: E301.bot
@@ -588,8 +633,8 @@ streams:
         temperature: {value: 403.0, provenance: assumed, source: "scripts/balance.py: with the vapour S19 (D-007)"}
         pressure: {value: 101.3, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 7.33868, provenance: calculated, source: 'cheme process propagate: separator E301 from S18', fingerprint: 1a1b370bc7cd0f6e}
-        composition: {basis: mole_fraction, values: {DMA: 0.0, AN: 0.0, DMAPN: 0.0, H2: 0.0, DMAPA: 0.875881, BIS: 0.0274591, NH3: 0.0, NPA: 0.0, H2O: 0.0788559, NAOH: 0.0178038}, provenance: calculated, source: 'cheme process propagate: separator E301 from S18', fingerprint: 1a1b370bc7cd0f6e}
+        flow: {value: 7.29697, provenance: calculated, source: 'cheme process propagate: separator E301 from S18 S29', fingerprint: b346412473d9b1da}
+        composition: {basis: mole_fraction, values: {DMA: 0.0, AN: 0.0, DMAPN: 0.0014781, H2: 0.0, DMAPA: 0.885492, BIS: 0.0249037, NH3: 0.0, NPA: 0.0, H2O: 0.0701279, NAOH: 0.017998}, provenance: calculated, source: 'cheme process propagate: separator E301 from S18 S29', fingerprint: b346412473d9b1da}
   - id: S21
     title: Decanter wash water
     from: DMW.v302
@@ -612,8 +657,8 @@ streams:
         temperature: {value: 333.15, provenance: assumed, source: "D-007: the small stream cools in the decanter"}
         pressure: {value: 110, provenance: assumed, source: "D-007: the small stream cools in the decanter"}
         phase: {value: liquid, provenance: assumed, source: "D-007: the small stream cools in the decanter"}
-        flow: {value: 7.22814, provenance: calculated, source: 'cheme process propagate: separator V302 from S20 S21', fingerprint: 478a40f3b1316a7b}
-        composition: {basis: mole_fraction, values: {DMA: 0.0, AN: 0.0, DMAPN: 0.0, H2: 0.0, DMAPA: 0.91624, BIS: 0.0288108, NH3: 0.0, NPA: 0.0, H2O: 0.0549492, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V302 from S20 S21', fingerprint: 478a40f3b1316a7b}
+        flow: {value: 7.19679, provenance: calculated, source: 'cheme process propagate: separator V302 from S20 S21', fingerprint: 73871bb98fb42640}
+        composition: {basis: mole_fraction, values: {DMA: 0.0, AN: 0.0, DMAPN: 0.0015393, H2: 0.0, DMAPA: 0.919389, BIS: 0.0259348, NH3: 0.0, NPA: 0.0, H2O: 0.0531372, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator V302 from S20 S21', fingerprint: 73871bb98fb42640}
   - id: S23
     title: Spent aqueous caustic
     from: V302.aq
@@ -624,8 +669,8 @@ streams:
         temperature: {value: 333.15, provenance: assumed, source: "D-007"}
         pressure: {value: 110, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 0.360542, provenance: calculated, source: 'cheme process propagate: separator V302 from S20 S21', fingerprint: 478a40f3b1316a7b}
-        composition: {basis: mole_fraction, values: {DMA: 0.0, AN: 0.0, DMAPN: 0.0, H2: 0.0, DMAPA: 0.0114287, BIS: 0.0, NH3: 0.0, NPA: 0.0, H2O: 0.911135, NAOH: 0.0774361}, provenance: calculated, source: 'cheme process propagate: separator V302 from S20 S21', fingerprint: 478a40f3b1316a7b}
+        flow: {value: 0.350179, provenance: calculated, source: 'cheme process propagate: separator V302 from S20 S21', fingerprint: 73871bb98fb42640}
+        composition: {basis: mole_fraction, values: {DMA: 0.0, AN: 0.0, DMAPN: 0.0, H2: 0.0, DMAPA: 0.0118195, BIS: 0.0, NH3: 0.0, NPA: 0.0, H2O: 0.908101, NAOH: 0.0800791}, provenance: calculated, source: 'cheme process propagate: separator V302 from S20 S21', fingerprint: 73871bb98fb42640}
   - id: S24
     title: Column water with light amines
     from: C301.top
@@ -636,8 +681,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-007: condensed and cooled"}
         pressure: {value: 95, provenance: given, source: "US 9,079,823 B2 (SRC-1), Example 3: 0.095 MPa"}
         phase: {value: liquid, provenance: assumed, source: "D-007: condensed and cooled"}
-        flow: {value: 55.5898, provenance: calculated, source: 'cheme process propagate: separator C301 from S19 S22', fingerprint: 23dd4716ef82c2bb}
-        composition: {basis: mole_fraction, values: {DMA: 0.00876736, AN: 0.0, DMAPN: 0.0, H2: 0.0, DMAPA: 0.00126584, BIS: 0.0, NH3: 0.00370394, NPA: 0.000209748, H2O: 0.986053, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S19 S22', fingerprint: 23dd4716ef82c2bb}
+        flow: {value: 55.2942, provenance: calculated, source: 'cheme process propagate: separator C301 from S19 S22', fingerprint: 6584ea8b69ffe9e1}
+        composition: {basis: mole_fraction, values: {DMA: 0.00704044, AN: 0.0, DMAPN: 0.0, H2: 0.0, DMAPA: 0.00126955, BIS: 0.0, NH3: 0.00216754, NPA: 0.000199029, H2O: 0.989323, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S19 S22', fingerprint: 6584ea8b69ffe9e1}
   - id: S25
     title: DMAPA side draw
     from: C301.side
@@ -645,11 +690,11 @@ streams:
     template: process
     state:
       design:
-        temperature: {value: 406.15, provenance: given, source: "US 9,079,823 B2 (SRC-1), Example 3: side draw at 133 C"}
+        temperature: {value: 405.12, provenance: assumed, source: "scripts/balance.py: bubble point at 97 kPa(a) with the vapour pressures of materials.yaml; US 9,079,823 B2 (SRC-1), Example 3 gives 133 C, where this liquid would boil at 97 kPa(a) (D-007)"}
         pressure: {value: 97, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 1302.37, provenance: calculated, source: 'cheme process propagate: separator C301 from S19 S22', fingerprint: 23dd4716ef82c2bb}
-        composition: {basis: mole_fraction, values: {DMA: 0.0, AN: 0.0, DMAPN: 0.000502586, H2: 0.0, DMAPA: 0.999238, BIS: 2.51293e-05, NH3: 0.0, NPA: 0.0, H2O: 0.00023438, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S19 S22', fingerprint: 23dd4716ef82c2bb}
+        flow: {value: 1302.46, provenance: calculated, source: 'cheme process propagate: separator C301 from S19 S22', fingerprint: 6584ea8b69ffe9e1}
+        composition: {basis: mole_fraction, values: {DMA: 0.0, AN: 0.0, DMAPN: 0.000502547, H2: 0.0, DMAPA: 0.999238, BIS: 2.51277e-05, NH3: 0.0, NPA: 0.0, H2O: 0.000234469, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S19 S22', fingerprint: 6584ea8b69ffe9e1}
   - id: S26
     title: DMAPA product
     from: E303.out
@@ -660,8 +705,8 @@ streams:
         temperature: {value: 313.15, provenance: assumed, source: "D-007: pumped to storage"}
         pressure: {value: 300, provenance: assumed, source: "D-007: pumped to storage"}
         phase: {value: liquid, provenance: assumed, source: "D-007: pumped to storage"}
-        flow: {value: 1302.37, provenance: calculated, source: 'cheme process propagate: pass-through E303 from S25', fingerprint: 86ae6a2065499bf5}
-        composition: {basis: mole_fraction, values: {DMA: 0.0, AN: 0.0, DMAPN: 0.000502586, H2: 0.0, DMAPA: 0.999238, BIS: 2.51293e-05, NH3: 0.0, NPA: 0.0, H2O: 0.00023438, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E303 from S25', fingerprint: 86ae6a2065499bf5}
+        flow: {value: 1302.46, provenance: calculated, source: 'cheme process propagate: pass-through E303 from S25', fingerprint: 99ee26146ce258e2}
+        composition: {basis: mole_fraction, values: {DMA: 0.0, AN: 0.0, DMAPN: 0.000502547, H2: 0.0, DMAPA: 0.999238, BIS: 2.51277e-05, NH3: 0.0, NPA: 0.0, H2O: 0.000234469, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: pass-through E303 from S25', fingerprint: 99ee26146ce258e2}
   - id: S27
     title: Column tails
     from: C301.bot
@@ -672,8 +717,8 @@ streams:
         temperature: {value: 418.15, provenance: given, source: "US 9,079,823 B2 (SRC-1), Example 3: 145 C at the column's bottom"}
         pressure: {value: 100, provenance: assumed, source: "D-007"}
         phase: {value: liquid, provenance: assumed, source: "D-007"}
-        flow: {value: 6.07293, provenance: calculated, source: 'cheme process propagate: separator C301 from S19 S22', fingerprint: 23dd4716ef82c2bb}
-        composition: {basis: mole_fraction, values: {DMA: 0.0, AN: 0.0, DMAPN: 0.0, H2: 0.0, DMAPA: 0.661348, BIS: 0.338652, NH3: 0.0, NPA: 0.0, H2O: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S19 S22', fingerprint: 23dd4716ef82c2bb}
+        flow: {value: 6.07318, provenance: calculated, source: 'cheme process propagate: separator C301 from S19 S22', fingerprint: 6584ea8b69ffe9e1}
+        composition: {basis: mole_fraction, values: {DMA: 0.0, AN: 0.0, DMAPN: 0.0, H2: 0.0, DMAPA: 0.661363, BIS: 0.338637, NH3: 0.0, NPA: 0.0, H2O: 0.0, NAOH: 0.0}, provenance: calculated, source: 'cheme process propagate: separator C301 from S19 S22', fingerprint: 6584ea8b69ffe9e1}
   # ---------------------------------------------------------------- duties (D-008)
   - {id: Q1, title: "R-101 reaction heat", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 167.049, provenance: calculated, source: 'cheme process propagate: conversion duty R101 from S4 S5', fingerprint: 1c18e8bb4a713746}}}}
   - {id: Q2, title: "MP steam to C-101's reboiler", kind: energy, from: MPS.c101, to: C101.stm, state: {design: {duty: {value: 156.6, provenance: assumed, source: "scripts/balance.py: C-101's balance with its knock-back condenser Q3 (D-005)"}}}}
@@ -681,10 +726,11 @@ streams:
   - {id: Q4, title: "Aminonitrile cooler E-102", kind: energy, from: E102.cw, to: CW.e102, state: {design: {duty: {value: 168.1, provenance: assumed, source: "scripts/balance.py: S7 cooled to 303 K (D-005)"}}}}
   - {id: Q5, title: "R-201 reaction heat", kind: energy, from: R201.cw, to: CW.r201, state: {design: {duty: {value: 407.427, provenance: calculated, source: 'cheme process propagate: conversion duty R201 from S14 S15 S16', fingerprint: fe55065794efc54f}}}}
   - {id: Q6, title: "A-101 absorption heat (chilled water)", kind: energy, from: A101.cw, to: CHW.a101, state: {design: {duty: {value: 21.2, provenance: assumed, source: "scripts/balance.py: the dimethylamine gas cooled and condensed into the aminonitrile at 303 K (D-005)"}}}}
-  - {id: Q7, title: "LP steam to the evaporator E-301", kind: energy, from: LPS.e301, to: E301.stm, state: {design: {duty: {value: 208.5, provenance: assumed, source: "scripts/balance.py: S18 vaporised at 403 K (D-007)"}}}}
-  - {id: Q8, title: "MP steam to C-301's reboiler", kind: energy, from: MPS.c301, to: C301.stm, state: {design: {duty: {value: 196.1, provenance: assumed, source: "scripts/balance.py: C-301's balance with its condenser Q9 (D-007)"}}}}
-  - {id: Q9, title: "C-301 condenser", kind: energy, from: C301.cw, to: CW.c301, state: {design: {duty: {value: 363.7, provenance: assumed, source: "scripts/balance.py: the water and light amines condensed at 95 kPa(a) at the design reflux, the distillate cooled to 313 K (D-007)"}}}}
-  - {id: Q10, title: "Product cooler E-303", kind: energy, from: E303.cw, to: CW.e303, state: {design: {duty: {value: 75.5, provenance: assumed, source: "scripts/balance.py: S25 cooled to 313 K (D-007)"}}}}
+  - {id: Q7, title: "LP steam to the evaporator E-301", kind: energy, from: LPS.e301, to: E301.stm, state: {design: {duty: {value: 210.2, provenance: assumed, source: "scripts/balance.py: S18 vaporised at 403 K (D-007)"}}}}
+  - {id: Q8, title: "MP steam to C-301's reboiler", kind: energy, from: MPS.c301, to: C301.stm, state: {design: {duty: {value: 194.6, provenance: assumed, source: "scripts/balance.py: C-301's balance with its condenser Q9 (D-007)"}}}}
+  - {id: Q9, title: "C-301 condenser", kind: energy, from: C301.cw, to: CW.c301, state: {design: {duty: {value: 362.9, provenance: assumed, source: "scripts/balance.py: the water and light amines condensed at 95 kPa(a) at the design reflux, the distillate cooled to 313 K (D-007)"}}}}
+  - {id: Q10, title: "Product cooler E-303", kind: energy, from: E303.cw, to: CW.e303, state: {design: {duty: {value: 74.6, provenance: assumed, source: "scripts/balance.py: S25 cooled to 313 K (D-007)"}}}}
+  - {id: Q11, title: "E-202 vent condenser (chilled water)", kind: energy, from: E202.cw, to: CHW.e202, state: {design: {duty: {value: 2.0, provenance: assumed, source: "scripts/balance.py: the let-down gas cooled to 288 K, amines and water condensed (D-006)"}}}}
   - {id: P1, title: "Vacuum pump K-101", kind: energy, from: POWER.k101, to: K101.pw, state: {design: {duty: {value: 2.8, provenance: assumed, source: "scripts/balance.py: ideal gas from 50 to 110 kPa(a), isentropic efficiency 0.6 and drive 0.95, ASSUMED (D-008)"}}}}
   - {id: P2, title: "Addition section pumps", kind: energy, from: POWER.add, to: M101.pw, state: {design: {duty: {value: 2.0, provenance: assumed, source: "scripts/balance.py: P-101 and P-102, ASSUMED 2 kW (D-008)"}}}}
   - {id: P3, title: "Hydrogenation agitator, filter loop and feed pump", kind: energy, from: POWER.hyd, to: R201.pw, state: {design: {duty: {value: 20.0, provenance: assumed, source: "scripts/balance.py: ASSUMED 20 kW: agitator 10, filter loop 7, feed pump 3 (D-008)"}}}}

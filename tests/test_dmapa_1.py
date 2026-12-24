@@ -12,6 +12,8 @@ process.yaml and lca/ are checked against them:
 - the gas leaving C-101's partial condenser is saturated and its reflux is the liquid in equilibrium
   with it; the crude vapour S19 is all vapour at its temperature and pressure (vapour pressures of
   process/materials.yaml); the duties Q3, Q2 and Q7 follow from both;
+- the hydrogen vent leaves V-201 and its condenser E-202 in equilibrium with their liquids, and the
+  boiling liquids, C-301's side draw among them, do not exceed their pressure;
 - the refluxes of C-101 and C-301 are above the Underwood minimum of a binary estimate;
 - the LCI links the feeds to their library producers and states the catalyst as a gap;
 - the process is public with CC-BY-4.0, concept and unreviewed.
@@ -68,10 +70,15 @@ def _wt(streams: dict, sid: str, comp: str) -> float:
 
 
 @pytest.mark.parametrize("sid, patent, rel", [
-    ("S2", 578, 0.005), ("S3", 1397, 0.005), ("S10", 1258, 0.005), ("S18", 1362, 0.005),
+    ("S2", 578, 0.005), ("S3", 1397, 0.005), ("S10", 1258, 0.005),
     ("S20", 7.8, 0.07), ("S24", 56, 0.02), ("S26", 1300, 0.005), ("S27", 6, 0.03)])
 def test_streams_repeat_the_patent_examples(streams: dict, sid: str, patent: float, rel: float) -> None:
     assert _kg(streams, sid) == pytest.approx(patent, rel=rel)
+
+
+def test_crude_repeats_the_patent_example(streams: dict) -> None:
+    """Example 2's crude is the let-down liquid with the vent condensate."""
+    assert _kg(streams, "S18") + _kg(streams, "S29") == pytest.approx(1362, rel=0.005)
 
 
 def test_design_specifications_and_purity(streams: dict) -> None:
@@ -165,9 +172,61 @@ def test_crude_vapour_is_at_its_dew_point(streams: dict) -> None:
         assert streams[sid]["state"]["design"]["temperature"]["value"] == 403.0
     assert streams["S19"]["state"]["design"]["phase"]["value"] == "vapor"
     # thermo 0.6.1 at 403 K; ammonia and the light amines hardly count
-    liquid = _condensate(streams, "S19", {"H2O": 269.1, "NH3": 10859.0, "DMA": 2868.0, "NPA": 976.0})
+    liquid = _condensate(streams, "S19", PSAT_KPA[403.0])
     assert sum(liquid.values()) == pytest.approx(1.0, abs=0.005)
-    assert _duty(streams, "Q7") == pytest.approx(208.5, abs=0.3)
+    assert _duty(streams, "Q7") == pytest.approx(210.2, abs=0.3)
+
+
+# thermo 0.6.1, kPa, at V-201's, E-202's, E-301's and the side draw's temperatures
+PSAT_KPA = {351.58: {"H2O": 44.48, "DMA": 979.7, "NH3": 4001.9, "NPA": 276.7},
+            288.15: {"H2O": 1.706, "DMA": 140.7, "NH3": 728.2, "NPA": 26.82},
+            403.0: {"H2O": 269.1, "NH3": 10859.0, "DMA": 2868.0, "NPA": 976.0},
+            405.12: {"H2O": 286.6}}
+
+
+def _fractions(streams: dict, sid: str) -> dict[str, float]:
+    """Mole fractions without the caustic soda, which the model leaves out."""
+    flows = {c: n for c, n in _kmol(streams, sid).items() if n > 0 and c != "NAOH"}
+    return {c: n / sum(flows.values()) for c, n in flows.items()}
+
+
+def _psat(streams: dict, sid: str) -> dict[str, float]:
+    t = streams[sid]["state"]["design"]["temperature"]["value"]
+    fits = {c["id"]: c["vapour_pressure"] for c in _load("process/materials.yaml")["components"]
+            if "vapour_pressure" in c}
+    return PSAT_KPA[t] | {c: 100 * 10 ** (f["a"] - f["b"] / (t + f["c"])) for c, f in fits.items()}
+
+
+@pytest.mark.parametrize("gas, liquid", [("S28", "S18"), ("S17", "S29")])
+def test_hydrogen_vent_is_in_equilibrium_with_its_liquid(streams: dict, gas: str, liquid: str) -> None:
+    """V-201 and E-202 (D-006): y P = x psat for every component but hydrogen, so neither gas can
+    carry less amine than the liquid it leaves."""
+    a, b = (streams[s]["state"]["design"] for s in (gas, liquid))
+    assert a["temperature"]["value"] == b["temperature"]["value"]
+    assert (a["phase"]["value"], b["phase"]["value"]) == ("vapor", "liquid")
+    y, x, psat = _fractions(streams, gas), _fractions(streams, liquid), _psat(streams, gas)
+    assert set(x) == set(y) - {"H2"}
+    for c in x:
+        assert y[c] * a["pressure"]["value"] == pytest.approx(x[c] * psat[c], rel=0.01), c
+
+
+def test_vent_condenser_recovers_the_amine(streams: dict) -> None:
+    lost, offered = (_kmol(streams, s)["DMAPA"] * MW["DMAPA"] for s in ("S17", "S28"))
+    assert offered == pytest.approx(7.0, abs=0.1)  # kg/h, 0.5 % of the product without E-202
+    assert lost == pytest.approx(0.17, abs=0.02)
+    assert _kg(streams, "S28") == pytest.approx(_kg(streams, "S17") + _kg(streams, "S29"), rel=1e-4)
+    assert _duty(streams, "Q11") == pytest.approx(2.0, abs=0.1)
+
+
+@pytest.mark.parametrize("sid", ["S18", "S20", "S25", "S29"])
+def test_boiling_liquids_are_feasible(streams: dict, sid: str) -> None:
+    """The bubble pressure of a liquid does not exceed its pressure (0.3 % for rounding)."""
+    psat = _psat(streams, sid)
+    bubble = sum(x * psat[c] for c, x in _fractions(streams, sid).items())
+    pressure = streams[sid]["state"]["design"]["pressure"]["value"]
+    assert bubble <= 1.003 * pressure
+    if sid in ("S20", "S25"):  # drawn boiling, C-301's side draw (D-007) and the evaporator bottoms
+        assert bubble == pytest.approx(pressure, rel=0.003)
 
 
 def test_reflux_above_the_minimum(streams: dict) -> None:
@@ -189,10 +248,10 @@ def test_reflux_above_the_minimum(streams: dict) -> None:
 def test_stated_utilities(streams: dict) -> None:
     product = _kg(streams, "S26")
     total = lambda *ids: sum(_duty(streams, i) for i in ids) / product
-    assert total("Q2", "Q8") == pytest.approx(0.271, abs=0.001)
-    assert total("Q7") == pytest.approx(0.160, abs=0.001)
-    assert total("Q1", "Q3", "Q4", "Q5", "Q9", "Q10") == pytest.approx(0.925, abs=0.001)
-    assert total("Q6") == pytest.approx(0.016, abs=0.0005)
+    assert total("Q2", "Q8") == pytest.approx(0.270, abs=0.001)
+    assert total("Q7") == pytest.approx(0.161, abs=0.001)
+    assert total("Q1", "Q3", "Q4", "Q5", "Q9", "Q10") == pytest.approx(0.924, abs=0.001)
+    assert total("Q6", "Q11") == pytest.approx(0.0178, abs=0.0005)
     assert total("P1", "P2", "P3", "P4") == pytest.approx(0.0213, abs=0.0002)
 
 
