@@ -140,7 +140,7 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 29 | `catalytic-reforming` | Catalytic reforming | refining | n/a, to be sourced | medium | - | btx, hydrotreating | 2 | catalytic-reforming-1 (T2) |
 | 30 | `hydrotreating` | Hydrotreating and hydrodesulfurisation | refining | n/a, to be sourced | medium | - | sulfur-recovery | 2 | hydrotreating-1 (T2) |
 | 31 | `fcc` | Fluid catalytic cracking | refining | n/a, to be sourced | high | - | propylene-pdh | 2 | fcc-1 (T2) |
-| 32 | `bioethanol` | Bioethanol | bioethanol | n/a, to be sourced | medium | corn-dry-mill, sugarcane, lignocellulosic | bio-ethylene, carbon-capture | 1 | bioethanol-1 (T2) |
+| 32 | `bioethanol` | Bioethanol | bioethanol | n/a, to be sourced | medium | corn-dry-mill, sugarcane, lignocellulosic | bio-ethylene, carbon-capture | 1 | bioethanol-1 (T2), bioethanol-sugarcane-1 (T2) |
 | 33 | `adipic-acid` | Adipic acid | oxygenates | n/a, to be sourced | high | - | polyamide-66, 1-6-hexanediol | 2 | adipic-acid-1 (T2) |
 | 34 | `acetic-acid` | Acetic acid | oxygenates | n/a, to be sourced | low | - | terephthalic-acid | 1 | acetic-acid-1 (T2), acetic-acid-oxidation-1 (T2) |
 | 35 | `formaldehyde` | Formaldehyde | oxygenates | n/a, to be sourced | low | silver, metal-oxide | mdi-tdi | 1 | formaldehyde-1 (T2), formaldehyde-silver-1 (T2) |
@@ -322,7 +322,8 @@ ISIC Rev.4 and NACE Rev. 2 classes, so coverage can also be reported by activity
 | 211 | `lubricants` | Finished lubricants (mineral hydraulic oil ISO VG 46) | refining | n/a, to be sourced | n/a | - | - | 2 | lubricants-1 (T2) |
 | 212 | `phosphorus-pentoxide` | Phosphorus pentoxide | inorganic-chemicals | n/a, to be sourced | n/a | - | - | 2 | phosphorus-pentoxide-1 (T2) |
 | 213 | `chlorine-dioxide` | Chlorine dioxide (water solution for pulp bleaching) | inorganic-chemicals | n/a, to be sourced | n/a | - | kraft-pulp | 2 | chlorine-dioxide-1 (T2) |
-| 214 | `dmapa` | 3-Dimethylaminopropylamine (DMAPA) | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | dmapa-1 (T2) |
+| 214 | `chloroacetic-acid` | Monochloroacetic acid (chlorination of acetic acid) | chlorinated-organics | n/a, to be sourced | n/a | chlorination-hydrogenation, chlorination-crystallisation, trichloroethylene-hydrolysis | glycine | 2 | chloroacetic-acid-1 (T2) |
+| 215 | `dmapa` | 3-Dimethylaminopropylamine (DMAPA) | nitrogen-organics | n/a, to be sourced | low | - | - | 2 | dmapa-1 (T2) |
 
 Volume sources (ids as in `coverage.yaml` `sources:`): `usgs-mcs-2024` U.S. Geological Survey,
 Mineral Commodity Summaries 2024; `iea-ammonia-2021` IEA, Ammonia Technology Roadmap (2021);

@@ -295,7 +295,7 @@ Hand check of the main duties outside DWSIM, with rounded values and without the
 
 ## D-012 Registry and benchmarks (2026-12-24)
 Decision: chemicals 3-dimethylaminopropylamine and 3-dimethylaminopropionitrile; coverage entry at
-the next rank (214, provisional); two KPIs. The acrylonitrile KPI is bound to SRC-6, a source the
+the next rank (215, provisional); two KPIs. The acrylonitrile KPI is bound to SRC-6, a source the
 dataset does not use for its yields: 0.529 to 0.540 kg/kg, the dataset 0.522 below it with the reason
 given. The hydrogen KPI has no open reference.
 
