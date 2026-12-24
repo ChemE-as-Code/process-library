@@ -63,7 +63,9 @@ a kg of polymer needs 1.54 kg of vinyl acetate instead of 1.93, 0.41 kg of metha
 0.71 and gives 0.96 kg of methyl acetate instead of 1.63. Such grades also have another molar mass
 and are made with less catalyst or a stopped reaction. The link is therefore a proxy that
 overstates the raw materials before allocation by about a quarter; at 0.53 g/kg it is accepted.
-It is a better proxy than the Tier 0 estimate, which is fully hydrolysed too.
+The Tier 0 estimate it stands beside is fully hydrolysed too. In the built LCI database
+`pvc-1` `feed:PVAF` links, with Atlas links preferred, to the market of polyvinyl alcohol (this plant
+as its only supplier); the open-background variant keeps the shared entry's Tier 0 estimate.
 
 **Against the stoichiometry of full hydrolysis**, kg per kg of product:
 
