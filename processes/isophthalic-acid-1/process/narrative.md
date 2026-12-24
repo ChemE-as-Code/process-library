@@ -50,7 +50,8 @@ Values are in the design case of `process/flowsheet.yaml`; reasons in `DESIGN.md
 **Purpose.** Recover the acetic acid from the off-gas and take out the reaction water (D-005).
 
 **Normal operation.**
-1. The absorber A-101 washes the off-gas with water under pressure.
+1. The off-gas leaves the trim condensers saturated with water and acetic acid. The absorber A-101
+   washes it with water under pressure; it leaves saturated with water, about 2 K colder.
 2. C-301 dehydrates the condensate draw, the dryer and still vapours and the absorber liquor with
    n-propyl acetate as entrainer. The water leaves from the decanter; the acid returns to the
    reactor.
@@ -61,7 +62,8 @@ Values are in the design case of `process/flowsheet.yaml`; reasons in `DESIGN.md
 (D-007).
 
 **Normal operation.** The gas is preheated, passes the catalytic oxidiser R-102, drives the expander
-X-101 and is scrubbed with caustic before the stack.
+X-101, is cooled from 385 to 323 K on cooling water in E-106 and is scrubbed with caustic in S-101
+before the stack.
 
 ## PUR Purification
 

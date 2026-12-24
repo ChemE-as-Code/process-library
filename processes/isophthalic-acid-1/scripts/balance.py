@@ -10,6 +10,8 @@ the propagated streams and gives what core has no model for:
 - the air compressor K-101 and its discharge S5, the expander X-101 (S26 to S27, whose flow and
   composition core does not pass through a turbine step), the motor power P1, and the heat its two
   intercoolers give to cooling water (Q16, Q17);
+- the temperature S20 of the gas leaving the adiabatic absorber A-101;
+- the cooler E-106 of the caustic scrubber R103 (Q19), with the heat of neutralisation;
 - the off-gas preheat E-103 (Q8, Q9) to the temperature S25 at which the adiabatic catalytic
   oxidiser leaves at 673 K (S26);
 - the trim condensers (Q2), the crude acid crystallisers' flash (Q3), the crude acid dryer (Q7),
@@ -24,7 +26,9 @@ the propagated streams and gives what core has no model for:
 - the pumps and an allowance for the other drives (P2, P3).
 
 It also checks the two cake recoveries of the flowsheet against the solubilities they stand for
-(D-005, D-006) and prints the off-gas's oxygen against the limiting oxygen concentration (D-010).
+(D-005, D-006), the off-gas's water and acetic acid against what the gas can hold as vapour at the
+trim condensers and the absorber (D-005), and prints the off-gas's oxygen against the limiting oxygen
+concentration (D-010).
 
 Enthalpy basis, as core's conversion-step duty (core ADR 0059): liquids and solids from 298.15 K
 at materials.yaml's constant liquid_heat_capacity (the aromatic acids' solid heat capacity),
@@ -77,7 +81,10 @@ DH_SOL = R * math.log(SOL_W[1][1] / SOL_W[0][1]) / (1 / SOL_W[0][0] - 1 / SOL_W[
 # isophthalic acid in acetic acid and water at 363.2 K, kg/kg solvent, at the mole fraction of
 # acetic acid in the solvent (Feng, Wang, Li 2008, SRC-10)
 SOL_HAC_363 = ((0.544, 0.0150), (0.727, 0.0135), (1.0, 0.0117))
-LOC_HAC = 0.096  # acetic acid at 200 degC and 20 bara (Osterberg et al. 2015, SRC-12)
+# HBr(g) + OH-(aq) -> Br-(aq) + H2O(l) at 298.15 K, kJ/kmol: the ions from thermo 0.6.1's CRC table of
+# aqueous species (-121.6 and -230.0 kJ/mol), the water and HBr(g) as in reactions.yaml
+DH_NEUTRAL = (-121.6 - 285.825 + 230.0 + 35.85) * 1000.0
+LOC_HAC = 0.096 # acetic acid at 200 degC and 20 bara (Osterberg et al. 2015, SRC-12)
 
 
 def load():
@@ -183,6 +190,27 @@ def fs_utility(fs: dict, terminal: str) -> dict:
     return next(t["utility"] for t in fs["feeds"] + fs["products"] if t["id"] == terminal)
 
 
+def saturation(n: dict[str, float], t: float, p: float) -> float:
+    """Raoult's dew point sum of a vapour, the partial pressures of its condensables over their
+    vapour pressures at t: 1 at the dew point, above 1 supersaturated."""
+    total = sum(n.values())
+    return sum(v / total * p / psat(c, t) for c, v in n.items() if c in CONDENSABLE and v > 0)
+
+
+def vapour_left(gas: dict[str, float], liquid: dict[str, float], t: float, p: float) -> dict[str, float]:
+    """kmol/h of each component of `liquid` (mole ratios) that saturates the rest of `gas` at t and
+    p: ideal liquid of that composition, less the share of the dew point sum the other condensables
+    of the gas (m-xylene, methyl acetate) already take."""
+    rest = {c: v for c, v in gas.items() if c not in liquid}
+    x = {c: v / sum(liquid.values()) for c, v in liquid.items()}
+    total = sum(rest.values())
+    for _ in range(100):
+        room = 1.0 - sum(rest.get(c, 0.0) / total * p / psat(c, t) for c in CONDENSABLE if c in rest)
+        y = {c: room * x[c] * psat(c, t) / p for c in x}
+        total = sum(rest.values()) / (1.0 - sum(y.values()))
+    return {c: v * total for c, v in y.items()}
+
+
 def sol_hac_363(x_hac: float) -> float:
     """kg isophthalic acid per kg solvent at 363.2 K, linear between the measured mixtures."""
     pts = SOL_HAC_363
@@ -233,10 +261,17 @@ def main() -> None:
     out["Q16"] = {"duty": round(q16, 1)}
     out["Q17"] = {"duty": round(q17, 1)}
 
+    # --- A-101: adiabatic; the gas leaves at the temperature that closes the energy balance (the
+    # colder scrub water and the water it evaporates cool it, the acetic acid absorbed heats it)
+    h_abs = (h(n["S8"], temp["S8"], comps, vapour=True) + h(n["S19"], temp["S19"], comps)
+             - h(n["S22"], temp["S22"], comps))
+    t20 = solve(lambda t: h(n["S20"], t, comps, vapour=True) - h_abs, 290.0, 330.0)
+    out["S20"] = {"temperature": round(t20, 2)}
+
     # --- E-103 and the catalytic oxidiser: S25 such that the adiabatic outlet S26 is 673 K
     h26 = h_form(n["S26"], CTO_OUT_K, comps)
     t25 = solve(lambda t: h_form(n["S20"], t, comps) - h26, 300.0, 700.0)
-    q8 = sum(v * (h_ig(comps[c], LP_PREHEAT_K) - h_ig(comps[c], temp["S20"])) for c, v in n["S20"].items()) / 3600.0
+    q8 = sum(v * (h_ig(comps[c], LP_PREHEAT_K) - h_ig(comps[c], t20)) for c, v in n["S20"].items()) / 3600.0
     q9 = sum(v * (h_ig(comps[c], t25) - h_ig(comps[c], LP_PREHEAT_K)) for c, v in n["S20"].items()) / 3600.0
     out["S25"] = {"temperature": round(t25, 2)}
     out["S26"] = {"temperature": CTO_OUT_K}
@@ -257,6 +292,17 @@ def main() -> None:
                   "composition": dict(streams["S26"]["state"]["design"]["composition"]["values"])}
     out["W1"] = {"duty": round(w1, 1)}
     out["P1"] = {"duty": round(w_comp - w1, 1)}
+
+    # --- R103: E-106 cools the expanded gas and the caustic to S29's temperature. The gases on the
+    # ideal-gas basis, the water that leaves in the blowdown condensed, HBr neutralised in solution;
+    # the caustic's heat of dilution and the salts' sensible heat left out (both below 1 kW)
+    t29 = temp["S29"]
+    q19_gas = sum(v * h_ig(comps[c], t27) for c, v in g.items()) - sum(v * h_ig(comps[c], t29) for c, v in n["S30"].items())
+    q19_water = ((g["H2O"] - n["S30"]["H2O"]) * hvap("H2O", T0)
+                 - n["S31"]["H2O"] * comps["H2O"]["liquid_heat_capacity"] * (t29 - T0))
+    q19_neutral = -DH_NEUTRAL * n["S31"]["NABR"]
+    q19 = (q19_gas + q19_water + q19_neutral) / 3600.0
+    out["Q19"] = {"duty": round(q19, 1)}
 
     # --- V101: the trim condensers; the off-gas keeps its acetic acid and water as vapour
     q2 = (h(n["S7"], temp["S7"], comps) - h(n["S8"], temp["S8"], comps, vapour=True)
@@ -388,6 +434,37 @@ def main() -> None:
     y_o2 = n["S20"]["O2"] / sum(n["S20"].values())
     print(f"O2 after the absorber {100 * y_o2:.2f} mol%, limiting oxygen concentration of acetic acid "
           f"{100 * LOC_HAC:.1f} vol% at 200 degC and 20 bara (SRC-12): margin {LOC_HAC / y_o2:.1f} times")
+    eq8 = vapour_left(n["S8"], {c: n["S9"][c] for c in ("HAC", "H2O")}, temp["S8"], pressure["S8"])
+    print(f"V101: the gas at {temp['S8']:.2f} K and {pressure['S8']:.0f} kPa(a) can hold "
+          + ", ".join(f"{100 * v / n['S7'][c]:.3f} % of S7's {c}" for c, v in eq8.items()) + "; S8 holds "
+          + ", ".join(f"{100 * n['S8'][c] / n['S7'][c]:.3f} % of its {c}" for c in eq8))
+    fed_w = n["S8"]["H2O"] + n["S19"]["H2O"]
+    eq20 = vapour_left(n["S20"], {"H2O": 1.0}, t20, pressure["S20"])["H2O"]
+    print(f"A101: the gas at {t20:.2f} K and {pressure['S20']:.0f} kPa(a) can hold {100 * eq20 / fed_w:.2f} % of the "
+          f"water fed; S20 holds {100 * n['S20']['H2O'] / fed_w:.2f} %")
+    hot = {"S17": t17, "S20": t20, "S25": t25, "S27": t27}
+    vapours = [sid for sid in n if streams[sid]["state"]["design"]["phase"]["value"] == "vapor"]
+    print("dew point sum of the vapour streams (above 1 is supersaturated): " + ", ".join(
+        f"{sid} {saturation(n[sid], hot.get(sid, temp[sid]), pressure[sid]):.3f}"
+        for sid in vapours if any(n[sid].get(c) for c in CONDENSABLE)))
+    # an aqueous liquor saturates a gas it only just wets: the evaporation left out of R103 (L-5)
+    dry = {c: v for c, v in n["S30"].items() if c != "H2O"}
+
+    def humid(t: float) -> float:  # kmol/h of water in the gas saturated at t and S30's pressure
+        y = psat("H2O", t) / pressure["S30"]
+        return sum(dry.values()) * y / (1.0 - y)
+
+    def quench(t_gas: float) -> tuple[float, float]:  # adiabatic saturation from t_gas: K, kg/h evaporated
+        def close(t: float) -> float:
+            return (sum(v * (h_ig(comps[c], t_gas) - h_ig(comps[c], t)) for c, v in n["S30"].items())
+                    - (humid(t) - n["S30"]["H2O"]) * hvap("H2O", t))
+        t = solve(close, 280.0, t_gas)
+        return t, (humid(t) - n["S30"]["H2O"]) * comps["H2O"]["molar_mass"]
+
+    (t_a, w_a), (t_b, w_b) = quench(t29), quench(t27)
+    print(f"R103: E-106 takes {q19:.1f} kW: gas {q19_gas / 3600:.1f}, water {q19_water / 3600:.1f}, neutralisation "
+          f"{q19_neutral / 3600:.1f}. Not modelled: the gas at {t29:.0f} K saturated by the liquor would take up to "
+          f"{w_a:.0f} kg/h of water and leave at {t_a:.0f} K; without E-106, {w_b:.0f} kg/h and {t_b:.0f} K")
     product = mass["S41"] / 1000.0  # t/h
     q1 = streams["Q1"]["state"]["design"].get("duty", {}).get("value", float("nan"))
     lp_users = q4 + q6 + q7 + q8 + q14
@@ -399,7 +476,7 @@ def main() -> None:
     print(f"per t of product: LP steam raised {(q1 + lp_users) * 3.6 / product:.0f} MJ, used in the plant "
           f"{lp_users * 3.6 / product:.0f} MJ, exported {q1 * 3.6 / product:.0f} MJ (Q1); hot oil "
           f"{(q9 + q12 + q18) * 3.6 / product:.0f} MJ; cooling water "
-          f"{(q2 + q3 + q5 + q13 + q16 + q17) * 3.6 / product:.0f} MJ; "
+          f"{(q2 + q3 + q5 + q13 + q16 + q17 + q19) * 3.6 / product:.0f} MJ; "
           f"electricity {(w_comp - w1 + p2 + p3) / product:.1f} kWh")
 
     target = os.environ.get("BALANCE_OUTPUT")

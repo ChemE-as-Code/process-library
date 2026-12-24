@@ -112,11 +112,11 @@ does not make results publishable.
 <!-- written by scripts/lca_allocation_notes.py from lca/results.md, lca/lca.yaml and
 lca/inventory.csv; after cheme assess lca --write run it again, do not edit by hand -->
 
-This plant has co-products. The burdens are allocated by **exergy** (`lca.yaml`, `results.md`): PIA 91.9 %, LPX 8.1 %. The functional unit, 1 kg PIA, carries **91.9 %** (factor 0.9189 in `inventory.csv`).
+This plant has co-products. The burdens are allocated by **exergy** (`lca.yaml`, `results.md`): PIA 91.9 %, LPX 8.1 %. The functional unit, 1 kg PIA, carries **91.9 %** (factor 0.919 in `inventory.csv`).
 
 The `quantity` column of `inventory.csv` (per 1 kg PIA) holds two bases:
 
-- **allocated**: every row whose `mapping` is not `coproduct` (feeds, utilities, emissions, wastes and, where present, construction, maintenance, transport and end-of-life) is the plant's physical flow per 1 kg PIA times 0.9189. Divide it by 0.9189 for the physical flow.
+- **allocated**: every row whose `mapping` is not `coproduct` (feeds, utilities, emissions, wastes and, where present, construction, maintenance, transport and end-of-life) is the plant's physical flow per 1 kg PIA times 0.919. Divide it by 0.919 for the physical flow.
 - **unallocated**: the co-product rows (PIA, LPX) are the physical amounts that leave the plant with 1 kg PIA.
 
 The `plant` column (the plant's flow per hour, or over its life) and `dataset.yaml` (per hour of operation) are unallocated.

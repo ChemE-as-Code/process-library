@@ -13,7 +13,8 @@ description: |
   and raises LP steam. Isophthalic acid is about ten times as soluble in acetic acid as terephthalic
   acid (US 5 132 450 A), so the slurry is cooled further, to 363 K under vacuum, and the mother liquor
   leaves saturated; 80 % of it returns to the reactor, 20 % goes to a residue still. The off-gas is
-  scrubbed, catalytically oxidised, expanded on the air compressor's shaft and scrubbed with caustic.
+  scrubbed, catalytically oxidised, expanded on the air compressor's shaft, cooled and scrubbed with
+  caustic.
   The crude acid (about 600 ppm 3-carboxybenzaldehyde) is dissolved in water at 495 K and 3135 kPa(a)
   and hydrogenated over palladium on carbon (US 5 110 984 A), milder than terephthalic acid needs;
   three flash crystallisers to 373 K preheat the feed, and a quarter of the mother liquor is recycled.
@@ -21,10 +22,10 @@ description: |
   The material balance is solved by cheme-as-code with five design specifications and three tears.
   The conversions are ASSUMED and tuned to the consumptions CN 109251139 A states for an existing
   50 kt/a plant; both filters' mother liquors follow measured or stated solubilities. Per kg:
-  0.690 kg m-xylene (92.6 mol% yield), 55.1 g acetic acid, 1.71 g hydrobromic acid 48 wt%, 3.90 kg air,
-  1.91 kg demineralised water, 0.218 kWh electricity, 0.441 kWh hot-oil heat, 1.626 kWh to cooling
+  0.690 kg m-xylene (92.6 mol% yield), 55.0 g acetic acid, 1.71 g hydrobromic acid 48 wt%, 3.90 kg air,
+  1.91 kg demineralised water, 0.219 kWh electricity, 0.444 kWh hot-oil heat, 1.699 kWh to cooling
   water and 1.70 kWh of LP steam exported; 215 g fossil CO2 to air (an upper value: every loss the
-  sources do not locate is counted as burnt) and 2.08 kg wastewater. See DESIGN.md.
+  sources do not locate is counted as burnt) and 2.085 kg wastewater. See DESIGN.md.
 families: [oxygenates]
 keywords: [isophthalic acid, PIA, purified isophthalic acid, m-xylene, meta-xylene, air oxidation, acetic acid, cobalt, manganese, bromide, hydropurification, hydrogenation, palladium on carbon, 3-carboxybenzaldehyde, m-toluic acid, crystallisation, solubility, vacuum filtration, mother liquor recycle, PET comonomer, unsaturated polyester]
 facets:
@@ -48,9 +49,9 @@ validation:
 chemistry:
   inputs:
     - {chemical: m-xylene, role: feedstock, inventory_key: "feed:MX", note: "0.690 kg/kg, 92.6 mol% yield (stoichiometric 0.639); no library producer, so the LCI keeps it a gap"}
-    - {chemical: acetic-acid, role: feedstock, inventory_key: "feed:HAC", note: "Solvent make-up, 55.1 g/kg; linked to acetic-acid-1 (lca/mappings.yaml)"}
+    - {chemical: acetic-acid, role: feedstock, inventory_key: "feed:HAC", note: "Solvent make-up, 55.0 g/kg; linked to acetic-acid-1 (lca/mappings.yaml)"}
     - {chemical: hydrogen-bromide, role: reactant, inventory_key: "feed:HBRA", note: "Bromide promoter make-up as hydrobromic acid 48 wt%, 1.71 g/kg of acid; linked to hydrogen-bromide-1. The cobalt and manganese acetates are consumables of lca/lca.yaml"}
-    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Process air, 3.90 kg/kg, free; 0.758 kg/kg O2 consumed in the reactor"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Process air, 3.90 kg/kg, free; 0.759 kg/kg O2 consumed in the reactor"}
     - {chemical: water, role: feedstock, inventory_key: "feed:SCW", note: "Demineralised scrub water of the high-pressure absorber, 0.124 kg/kg"}
     - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water of the purification, 1.79 kg/kg"}
     - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2", note: "0.047 g/kg, about 3 times what the 3-carboxybenzaldehyde takes; linked to hydrogen-1"}
@@ -59,12 +60,12 @@ chemistry:
     - {chemical: isophthalic-acid, role: main-product, inventory_key: "product:PIA", note: "Purified isophthalic acid, 99.99 wt% (22 ppm 3-carboxybenzaldehyde, 74 ppm m-toluic acid), polyester comonomer grade, 6.25 t/h"}
     - {chemical: steam, role: co-product, note: "product:LPX, LP steam 500 kPa(a) raised in the reactor's overhead condensers beyond the plant's own users, 1.70 kWh/kg; 8.1 % of the burdens by exergy (DESIGN.md D-011)"}
     - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "215 g/kg fossil CO2 from the m-xylene and acetic acid burnt, an upper value (D-004)"}
-    - {chemical: wastewater, role: waste, inventory_key: "product:WWO", note: "0.402 kg/kg: the dehydration column's water (0.3 wt% acetic acid) and the scrubber blowdown"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WWO", note: "0.405 kg/kg: the dehydration column's water (0.3 wt% acetic acid) and the scrubber blowdown"}
     - {chemical: wastewater, role: waste, inventory_key: "product:WWP", note: "1.68 kg/kg: the purification mother liquor with isophthalic and m-toluic acid"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.218 kWh/kg: the air compressor's motor beside the expander (0.140), pumps, vacuum filter and drives"}
-    - {chemical: methane, role: utility, inventory_key: "feed:HOT", note: "0.441 kWh/kg of heat from a natural-gas-fired hot-oil heater, counted as heat absorbed: the off-gas preheat above 413 K, the final slurry heater and the residue still's finisher"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.626 kWh/kg removed: trim condensers, crystallisers' flash, dehydration column condenser, the air compressor's two intercoolers"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.219 kWh/kg: the air compressor's motor beside the expander (0.141), pumps, vacuum filter and drives"}
+    - {chemical: methane, role: utility, inventory_key: "feed:HOT", note: "0.444 kWh/kg of heat from a natural-gas-fired hot-oil heater, counted as heat absorbed: the off-gas preheat above 413 K, the final slurry heater and the residue still's finisher"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "1.699 kWh/kg removed: trim condensers, crystallisers' flash, dehydration column condenser, the air compressor's two intercoolers, the expanded off-gas's cooler"}
 basis:
   capacity: "50 kt/a of purified isophthalic acid (6.25 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
   operating_hours_per_year: 8000

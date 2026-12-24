@@ -84,7 +84,7 @@ SRC-5. The conversions are ASSUMED and tuned to the plant consumptions of SRC-1:
 | OX3 to m-toluic acid | MX 0.0045 (terephthalic-acid-1's value, no figure read) | 603 ppm in the crude acid | - |
 | OX4 m-xylene burnt | MX 0.0604 | 41.7 kg/t burnt | the balance to 690 kg/t, see below |
 | OX5, OX6 recycled intermediates | MT 0.70, CBA 0.50 | - | - |
-| AC1, AC2 acetic acid to CO2, CO | HAC 0.0106, 0.0060 | make-up 55.1 kg/t; 0.47 mol% CO after the absorber | SRC-1: 55 kg/t; SRC-9: 0.45 % CO |
+| AC1, AC2 acetic acid to CO2, CO | HAC 0.0109, 0.0060 | make-up 55.0 kg/t; 0.47 mol% CO after the absorber | SRC-1: 55 kg/t; SRC-9: 0.45 % CO |
 | AC3 methyl acetate | HAC 0.0021 (terephthalic-acid-1's value: the same solvent, catalyst and temperature) | 3.6 kg/t formed | no figure read |
 | AC4 methyl bromide | HBR 0.214 | 50 ppm after the absorber | SRC-9: about 50 ppm |
 
@@ -109,13 +109,22 @@ CO2, water, methyl acetate and methyl bromide (tests/test_isophthalic_acid_1.py)
 
 ## D-005 Crude acid and solvent recovery (2026-12-23)
 
-- **Overhead (V101).** Off-gas at 313 K with 1.2 % of the acetic acid and 3 % of the water, the shares
-  of terephthalic-acid-1 because solvent, pressure and condenser temperature are the same. The
-  condensate draw (48.5 % of the water, 7.5 % of the acetic acid, ASSUMED) holds the reactor liquid at
+- **Overhead (V101).** Off-gas at 313 K with 0.12 % of the acetic acid and 1.26 % of the water. The
+  condensate draw (50 % of the water, 7.5 % of the acetic acid, ASSUMED) holds the reactor liquid at
   8.6 wt% water, inside SRC-5's 5 to 12 wt%.
+  - *Off-gas vapour, corrected 2026-12-24.* The first version took terephthalic-acid-1's shares, 1.2 %
+    and 3 %. At 313.15 K and 1950 kPa(a) that is 1.8 times the vapour pressure of pure water and 1.9
+    times that of pure acetic acid: a supersaturated gas (S8). The shares now follow from Raoult's law:
+    the gas is in equilibrium with a condensate of the draw's composition (80 mol% water, 20 mol%
+    acetic acid), with the room m-xylene and methyl acetate take deducted. It holds 0.29 mol% water and
+    0.05 mol% acetic acid, 99.9 % of saturation. Acetic acid and water are not ideal, so the split
+    between the two is approximate; each stays below its pure component's limit (0.38 and 0.24 mol%).
+  - *Effect.* The condensers return what the gas no longer carries. The draw rises from 48.5 to 50 %
+    of the water, which keeps the reactor's water; 0.9 kg/t less acetic acid is burnt in the
+    oxidiser, and AC1 is raised from 0.0106 to 0.0109 to keep SRC-1's 55 kg/t (D-004).
 - **Crystallisers and filter (CR201).** The slurry is cooled to 363 K, inside SRC-5's 110 to 80 degC;
   the solvent boils there only below atmospheric pressure, so the last stage runs under vacuum. The
-  recovery of 96.90 % makes the mother liquor saturated: 1.351 kg per 100 kg solvent against 1.327
+  recovery of 96.90 % makes the mother liquor saturated: 1.336 kg per 100 kg solvent against 1.327
   interpolated from SRC-10 (scripts/balance.py prints both). The cake carries 12 % of the liquor, half
   of the 3-carboxybenzaldehyde and 12 % of the m-toluic acid (ASSUMED).
 - **Mother liquor (X201).** 80 % to the reactor, 20 % to the residue still (SRC-1's low end). The
@@ -131,21 +140,30 @@ CO2, water, methyl acetate and methyl bromide (tests/test_isophthalic_acid_1.py)
     **E-202** on LP steam boils the liquor up to 415 K, 10 K below the steam (ASSUMED approach); there
     it still holds 50 mol% or 19 kg/h of acetic acid. The finisher **E-203** on hot oil boils 14 kg/h
     of that off and heats the residue to 453 K.
-  - *Duties.* 568.0 kW of LP steam (Q6) and 2.7 kW of hot oil (Q18). The hot-oil duty is small because
+  - *Duties.* 574.3 kW of LP steam (Q6) and 2.7 kW of hot oil (Q18). The hot-oil duty is small because
     99.5 % of the vapour forms below 415 K; it is an ideal duty without the finisher's heat losses, its
     wiper drive or any crystallisation. The overhead now leaves at 415 K instead of 393 K, because the
     liquor it leaves is that hot; the extra superheat returns in C-301, whose reboiler falls by 45 kW.
-  - *Rejected:* the whole still on hot oil (570 kW of bought heat where own steam suffices); a vacuum
+  - *Rejected:* the whole still on hot oil (577 kW of bought heat where own steam suffices); a vacuum
     still on LP steam alone (it would need about 45 kPa(a) at 415 K, and its overhead could no longer
     enter the atmospheric C-301 as vapour); a wetter residue at 415 K (it would lose 14 kg/h more acetic
     acid, 2 kg per t of product).
-- **Absorber (A101) and dehydration column (C301).** The arrangement of SRC-8 with
-  terephthalic-acid-1's absorber shares: the scrub water is set at 0.18 kg per kg m-xylene so that the
-  water per kmol of gas is the same as there. The column's water holds 0.3 wt% acetic acid (ASSUMED).
+- **Absorber (A101) and dehydration column (C301).** The arrangement of SRC-8. The
+  scrub water is 0.18 kg per kg m-xylene, terephthalic-acid-1's water per kmol of gas, and the absorber
+  returns 97 % of the off-gas's acetic acid as there (ASSUMED). The column's water holds 0.3 wt% acetic
+  acid (ASSUMED).
+  - *Gas outlet, corrected 2026-12-24.* The first version took that entry's water share too (7.4 % of the
+    water fed) at 313 K, 1.25 times the vapour pressure of water (S20). The absorber is adiabatic: the
+    colder scrub water (303 K) and the water it evaporates cool the gas to 311.3 K, and there it can
+    hold 5.5 % of the water fed, 0.34 mol%. S20 now leaves at that temperature at 99 % of saturation.
+    SRC-9's typical 40 degC is 2 K above it.
+  - With the drier off-gas the absorber recovers 20 kg/h of acetic acid (3 g per kg of product), a
+    tenth of the first version's; whether it is still worth its scrub water (0.12 kg per kg, which
+    C-301 must boil off again) is open. It also keeps methyl acetate and xylene off the oxidiser.
 
-Acetic acid balance per kg of product: 55.1 g in; about 52 g oxidised in the reactor (3.6 g of
-methyl acetate leave its outlet with the recycled part), 0.9 g with the residue, 1.3 g with the
-wastewater, 1.0 g burnt in the oxidiser. Methyl acetate: 2.8 g burnt in the oxidiser, 0.8 g to the
+Acetic acid balance per kg of product: 55.0 g in; 52.8 g oxidised or converted in the reactor (3.6 g
+of methyl acetate form there), 0.9 g with the residue, 1.2 g with the wastewater, 0.1 g burnt in the
+oxidiser. Methyl acetate: 2.8 g burnt in the oxidiser, 0.8 g to the
 wastewater, 0.03 g to air.
 
 ## D-006 Purification (2026-12-23)
@@ -168,10 +186,29 @@ wastewater, 0.03 g to air.
 ## D-007 Off-gas treatment (2026-12-23)
 
 The line of SRC-9, which covers aromatic polycarboxylic acid oxidation in general, so
-terephthalic-acid-1's arrangement applies: preheat to 610 K, adiabatic Pt/Pd oxidiser to 673 K (99 %
-destruction, ASSUMED), expander to 120 kPa(a) on the air compressor's shaft, caustic scrubber.
-Efficiencies 0.80 (compressor) and 0.82 (expander), ASSUMED, below the 0.82 and 0.85 of the 20
-times larger para plant.
+terephthalic-acid-1's arrangement applies: preheat to 613 K, adiabatic Pt/Pd oxidiser to 673 K (99 %
+destruction, ASSUMED), expander to 120 kPa(a) on the air compressor's shaft, gas cooler, caustic
+scrubber. Efficiencies 0.80 (compressor) and 0.82 (expander), ASSUMED, below the 0.82 and 0.85 of the
+20 times larger para plant. The preheat is 3 K hotter than in the first version, because less acetic
+acid reaches the oxidiser as fuel (D-005).
+
+**Scrubber cooling, added 2026-12-24.** The expanded gas enters the scrubber step R103 at 385 K and
+leaves at 323 K (ASSUMED), but the first version gave no duty for it and called the step adiabatic. The
+cooler **E-106** now takes this heat to cooling water: 371.5 kW (Q19), of which the gas gives 369.7 kW,
+the neutralisation of the HBr 1.4 kW (-142 kJ/mol, SRC-14) and the little water that condenses with
+the blowdown 0.4 kW.
+
+- *Arrangement.* An indirect gas cooler ahead of S-101. The gas is far above its dew point (S30 is at
+  4 % of saturation), so nothing condenses in it.
+- *What stays out (L-5).* The scrubber's liquor is aqueous and would evaporate into so dry a gas. Up to
+  256 kg/h of water (0.04 kg per kg of product), if the gas leaves saturated, and the gas would then
+  leave at about 294 K instead of 323 K. That water is not in the balance.
+- *Rejected:* no cooler, the gas quenched by the liquor alone. It would save the 0.059 kWh of cooling
+  water per kg but evaporate up to 683 kg/h of make-up water (0.11 kg per kg) and leave a wet plume at
+  308 K. This is a real alternative for the next stage.
+- *Not taken, open:* the same heat could warm the absorber's off-gas S20 from 311 to about 373 K, 12 K
+  below the expanded gas, and free about 370 kW of the LP steam in E-103. It needs a large gas/gas
+  exchanger; the concept rejects the heat, the higher figure for the cooling water.
 
 ## D-008 Comparison with the plant source and with terephthalic-acid-1 (2026-12-23)
 
@@ -180,19 +217,19 @@ Per t of product:
 | | here | SRC-1, 50 kt/a plant | terephthalic-acid-1 (1000 kt/a) | why different from the p-isomer |
 |---|---|---|---|---|
 | xylene | 690 kg | 690 kg (tuned to it) | 655 kg | higher solubility loss, larger purge, burn (D-004) |
-| acetic acid | 55.1 kg | 55 kg (tuned to it) | 39.0 kg | the plant source; more solvent per xylene, longer liquor inventory |
+| acetic acid | 55.0 kg | 55 kg (tuned to it) | 39.0 kg | the plant source; more solvent per xylene, longer liquor inventory |
 | hydrobromic acid 48 wt% | 1.71 kg | - | 0.91 kg | 20 % purge instead of 5 % |
 | air | 3.90 t | - | 3.13 t | more burn, 4.0 instead of 3.0 mol% O2 left |
 | demineralised water | 1.91 t | 2.5 t | 2.70 t | 25 % of the mother liquor recycled |
-| wastewater | 2.08 t | 2.7 t | 2.79 t | as the water |
+| wastewater | 2.085 t | 2.7 t | 2.79 t | as the water |
 | organic load of the wastewater (as COD) | about 12.5 kg | 20 kg | - | computed from the dissolved acids and methyl acetate; washes and by-products not modelled |
 | hydrogen | 0.047 kg | - | 0.265 kg | 600 instead of 3300 ppm carboxybenzaldehyde |
-| electricity | 218 kWh | 5 kWh | 136 kWh | vacuum filter, more air, smaller machines |
-| hot oil | 441 kWh | 0.70 t steam bought | 272 kWh | no pressure to preheat as far; the heat of solution is counted here |
-| LP steam used | 3.15 GJ | - | 2.6 GJ | larger dehydration duty per t (more solvent through the still and dryer) |
-| LP steam made | 9.27 GJ | - | 8.0 GJ | more burn |
-| LP steam exported | 6.12 GJ | - | 5.4 GJ | |
-| cooling water | 1626 kWh | - | 980 kWh | deeper cooling, larger column; 252 kWh are the air compressor's intercoolers, which the para entry leaves out (about 200 kWh/t by the same calculation) |
+| electricity | 219 kWh | 5 kWh | 136 kWh | vacuum filter, more air, smaller machines |
+| hot oil | 444 kWh | 0.70 t steam bought | 272 kWh | no pressure to preheat as far; the heat of solution is counted here |
+| LP steam used | 3.17 GJ | - | 2.6 GJ | larger dehydration duty per t (more solvent through the still and dryer) |
+| LP steam made | 9.28 GJ | - | 8.0 GJ | more burn |
+| LP steam exported | 6.11 GJ | - | 5.4 GJ | |
+| cooling water | 1699 kWh | - | 980 kWh | deeper cooling, larger column; 252 kWh are the air compressor's intercoolers and 59 kWh the scrubber's gas cooler, which the para entry leaves out (its intercoolers about 200 kWh/t by the same calculation) |
 | fossil CO2 to air | 215 kg | - | 87.6 kg | 6 % instead of 1.7 % of the xylene burnt, an upper value (D-004) |
 | residue | 8.7 kg | - | 3.1 kg | saturated mother liquor purged |
 
@@ -204,7 +241,7 @@ counted.
 
 ## D-009 Heat and power: every energy flow (2026-12-23)
 
-Core's conversion-step duty of R101 on the condensed basis is 16.1 MW, 9.27 GJ/t. The plant's own LP
+Core's conversion-step duty of R101 on the condensed basis is 16.1 MW, 9.28 GJ/t. The plant's own LP
 users take 5.5 MW (Q4, Q6, Q7, Q8, Q14); core writes the rest on Q1. Scripts/balance.py gives
 everything else on constant condensed heat capacities and thermo's heats of vaporisation. C-301
 boils up 1.3 times the n-propyl acetate/water heteroazeotrope's minimum (354.2 K, ASSUMED factor).
@@ -212,7 +249,7 @@ Drives beside pumps: 40 kWh/t in the oxidation, half of it SRC-1's vacuum filtra
 the purification, ASSUMED.
 
 **Air compressor (K-101).** Three stages of equal pressure ratio with two intercoolers to 313 K. The
-shaft power (W1 + P1, 2656 kW) leaves as the intercoolers' heat, 665.8 kW (Q16, E-104) and 909.3 kW
+shaft power (W1 + P1, 2658 kW) leaves as the intercoolers' heat, 666.4 kW (Q16, E-104) and 910.1 kW
 (Q17, E-105), and as the 1081 kW by which the air enters the reactor hotter than it was drawn in; there
 is no aftercooler. The first version left the two duties out of the cooling water (added 2026-12-24).
 The second is larger because its stage starts at 313 K, the first at 288 K. The air is dry in the
@@ -224,20 +261,21 @@ oil (623 K): Q9, Q12 and Q18.
 
 | stream | kW | MJ/t | what |
 |---|---|---|---|
-| Q1 | 10618.9 | 6117 | LP steam exported (core, R101 net) |
-| Q2 | 1021.5 | 588 | trim condensers (cooling water) |
-| Q3 | 1676.5 | 966 | crude acid crystallisers' flash (cooling water) |
-| Q4 | 3472.9 | 2000 | C-301 reboiler (own LP steam) |
-| Q5 | 4551.0 | 2621 | C-301 condenser (cooling water) |
-| Q6 | 568.0 | 327 | residue still, evaporator E-202 to 415 K (own LP steam) |
+| Q1 | 10600.5 | 6106 | LP steam exported (core, R101 net) |
+| Q2 | 1048.9 | 604 | trim condensers (cooling water) |
+| Q3 | 1692.3 | 975 | crude acid crystallisers' flash (cooling water) |
+| Q4 | 3487.3 | 2009 | C-301 reboiler (own LP steam) |
+| Q5 | 4591.9 | 2645 | C-301 condenser (cooling water) |
+| Q6 | 574.3 | 331 | residue still, evaporator E-202 to 415 K (own LP steam) |
 | Q18 | 2.7 | 2 | residue still, finisher E-203 to 453 K (hot oil) |
-| Q7 | 431.3 | 248 | crude acid dryer (own LP steam) |
-| Q8 | 601.1 | 346 | off-gas preheat to 413 K (own LP steam) |
-| Q9 | 1208.2 | 696 | off-gas preheat to 610 K (hot oil) |
-| W1 | 1780.6 | 1026 | expander to the air compressor |
-| P1 | 875.0 | 504 | air compressor motor (2656 kW less W1) |
-| Q16 | 665.8 | 384 | air compressor intercooler E-104 (cooling water) |
-| Q17 | 909.3 | 524 | air compressor intercooler E-105 (cooling water) |
+| Q7 | 435.3 | 251 | crude acid dryer (own LP steam) |
+| Q8 | 611.5 | 352 | off-gas preheat to 413 K (own LP steam) |
+| Q9 | 1227.6 | 707 | off-gas preheat to 613 K (hot oil) |
+| W1 | 1779.1 | 1025 | expander to the air compressor |
+| P1 | 878.7 | 506 | air compressor motor (2658 kW less W1) |
+| Q16 | 666.4 | 384 | air compressor intercooler E-104 (cooling water) |
+| Q17 | 910.1 | 524 | air compressor intercooler E-105 (cooling water) |
+| Q19 | 371.5 | 214 | expanded off-gas cooler E-106 (cooling water) |
 | P2 | 270.6 | 156 | pumps and drives, oxidation |
 | P3 | 218.9 | 126 | pumps and drives, purification |
 | Q11 | 1757.3 | 1012 | purification flash vapour to the slurry preheaters |
@@ -278,7 +316,7 @@ oil (623 K): Q9, Q12 and Q18.
   library's rule (ADR 0056). The acid's standard entropy is ESTIMATED from benzoic acid's.
   terephthalic-acid-1 still gives its steam nothing; only the unallocated figures of D-008 compare.
 - **Emissions to air per kg, unallocated:** 215 g fossil CO2, 0.15 g CO, 5.5 mg methyl bromide, 28 mg
-  methyl acetate, 10 mg acetic acid, 1 mg m-xylene, 31 mg hydrogen.
+  methyl acetate, 1 mg acetic acid, 1 mg m-xylene, 31 mg hydrogen.
 - **Catalysts:** cobalt from SRC-1; manganese by SRC-5's salt ratio (ASSUMED); Pd/C from SRC-7's
   space velocity with an ASSUMED life of one year; the oxidiser's monolith ASSUMED.
 
@@ -290,8 +328,10 @@ Follow-ups, outside this change:
   to terephthalic acid per kg) can be replaced by this dataset;
 - a library producer of m-xylene;
 - terephthalic-acid-1's steam allocation by ADR 0056;
-- the same two corrections in terephthalic-acid-1: its residue still also leaves at 453 K on LP steam
-  (its Q6), and its three-stage air compressor's intercoolers are not in its cooling water.
+- the same corrections in terephthalic-acid-1: its residue still also leaves at 453 K on LP steam
+  (its Q6), its three-stage air compressor's intercoolers and its caustic scrubber's cooling (372 to
+  323 K) are not in its cooling water, and its off-gas streams S8 and S20 hold 2.1 and 1.3 times the
+  water that saturates them.
 
 ## D-012 Gates and maturity (2026-12-23)
 
@@ -303,17 +343,19 @@ has reviewed this design.
 ## Limits
 
 - **L-1: component splits.** Condensers, absorber, dehydration column, filters and dryers are splits
-  with ASSUMED shares; core has no azeotropic column model. C-301 has no stage count or reflux. The
-  library's minimum-reflux screen (`scripts/audit/minimum_reflux_screen.py`, Raoult) raises no
-  below-minimum flag; it gives 2.74 for water over acetic acid **without** an entrainer, credibility
-  low. C-301 returns the organic layer as reflux instead, so that number does not apply to it, and
-  nothing here proves that its boil-up is enough.
+  with ASSUMED shares (the off-gas's water and acetic acid follow Raoult's law, D-005); core has no
+  azeotropic column model. C-301 has no stage count or reflux. The library's minimum-reflux screen
+  (`scripts/audit/minimum_reflux_screen.py`, Raoult) raises no below-minimum flag; it gives 2.69 for
+  water over acetic acid **without** an entrainer, credibility low. C-301 returns
+  the organic layer as reflux instead, so that number does not apply to it, and nothing here proves
+  that its boil-up is enough.
 - **L-2: no property package** of core or DWSIM covers the oxidation liquor or hot aqueous isophthalic
   acid. Neither DWSIM nor Aspen Plus was run.
 - **L-3: no solid phase on a stream.** Solids are counted as liquid with their solid heat capacity; the
   heat of solution is counted in the purification only.
 - **L-4: core passes no stream through a turbine step**; S27 is the script's copy of S26.
-- **L-5: bromine** leaves the oxidiser as HBr only; the scrubber's circulation is not modelled.
+- **L-5: bromine** leaves the oxidiser as HBr only; the scrubber's circulation and the water it
+  evaporates into the gas are not modelled (up to 0.04 kg per kg of product, D-007).
 - **L-6: by-products** (benzoic and trimellitic acid, coloured fluorenones) and the catalyst metals are
   not components.
 

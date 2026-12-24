@@ -13,6 +13,8 @@ in DESIGN.md, README.md, process.yaml and lca/ are checked against them:
 - LP steam heats nothing above its own temperature: the residue still's finisher is on hot oil; the
   air compressor's energy balance closes with both intercoolers, and every duty of a utility is in
   the LCI;
+- no vapour stream is supersaturated, and the absorber and the caustic scrubber (with its cooler) close
+  in energy;
 - the off-gas oxygen stays below the limiting oxygen concentration DESIGN.md D-010 states;
 - the specific consumptions of process.yaml and README.md and the duty table of DESIGN.md follow
   from the streams;
@@ -21,6 +23,7 @@ in DESIGN.md, README.md, process.yaml and lca/ are checked against them:
 
 from __future__ import annotations
 
+import math
 import re
 from pathlib import Path
 
@@ -31,7 +34,10 @@ KIT = Path(__file__).resolve().parents[1]
 PROCESS = KIT / "processes" / "isophthalic-acid-1"
 
 HOT_OIL = ("Q9", "Q12", "Q18")
-COOLING = ("Q2", "Q3", "Q5", "Q13", "Q16", "Q17")
+COOLING = ("Q2", "Q3", "Q5", "Q13", "Q16", "Q17", "Q19")
+# log10(p/bar) = A - B/(T + C) of the organic condensables (NIST WebBook's constants), within 2 % of
+# the thermo package scripts/balance.py uses; water by the IAPWS saturation equation (_psat)
+ANTOINE = {"HAC": (4.68206, 1642.54, -39.764), "MX": (4.13607, 1463.218, -57.991), "MA": (4.20364, 1164.426, -52.69)}
 
 
 def _load(rel: str) -> dict:
@@ -139,14 +145,14 @@ def test_tuned_to_the_sources(streams, comps):
 
 
 def test_the_mother_liquors_are_saturated(sheet, streams, comps):
-    """D-005, D-006: isophthalic acid per 100 kg of solvent, 1.351 against 1.327 interpolated from
+    """D-005, D-006: isophthalic acid per 100 kg of solvent, 1.336 against 1.327 interpolated from
     Feng et al. (2008), and 0.320 as the Indorama sheet's solubility in water at 100 degC."""
     def dissolved(source: str) -> float:
         (sid,) = [k for k, s in sheet.items() if s.get("from") == source]
         kg = _kg(streams[sid], comps)
         return 100 * kg["IPA"] / (kg.get("HAC", 0.0) + kg["H2O"])
 
-    assert dissolved("CR201.ml") == pytest.approx(1.351, abs=2e-3)
+    assert dissolved("CR201.ml") == pytest.approx(1.336, abs=2e-3)
     assert dissolved("CR401.ml") == pytest.approx(0.320, abs=2e-3)
 
 
@@ -159,27 +165,27 @@ def test_the_off_gas_stays_below_the_limiting_oxygen_concentration(streams, comp
 def test_specific_consumptions_as_stated(streams, comps):
     """process.yaml and README.md, per kg of product."""
     p = streams["S41"]["flow"]["value"]
-    assert _per_kg(streams, "S2") == pytest.approx(0.0551, abs=5e-5)
+    assert _per_kg(streams, "S2") == pytest.approx(0.0550, abs=5e-5)
     assert _per_kg(streams, "S4") == pytest.approx(3.90, abs=5e-3)
-    assert sum(_duty(streams, q) for q in ("P1", "P2", "P3")) / p == pytest.approx(0.218, abs=5e-4)
-    assert sum(_duty(streams, q) for q in HOT_OIL) / p == pytest.approx(0.441, abs=5e-4)
-    assert sum(_duty(streams, q) for q in COOLING) / p == pytest.approx(1.626, abs=5e-4)
+    assert sum(_duty(streams, q) for q in ("P1", "P2", "P3")) / p == pytest.approx(0.219, abs=5e-4)
+    assert sum(_duty(streams, q) for q in HOT_OIL) / p == pytest.approx(0.444, abs=5e-4)
+    assert sum(_duty(streams, q) for q in COOLING) / p == pytest.approx(1.699, abs=5e-4)
     assert _duty(streams, "Q1") / p == pytest.approx(1.70, abs=5e-3)
     assert _kg(streams["S30"], comps)["CO2"] / p == pytest.approx(0.215, abs=5e-4)
     wastewater = {e["key"]: e for e in _load("lca/dataset.yaml")["exchanges"]}
-    assert (wastewater["product:WWO"]["amount"] + wastewater["product:WWP"]["amount"]) / p == pytest.approx(2.08, abs=5e-3)
-    for text in ("0.690 kg m-xylene", "55.1 g acetic acid", "3.90 kg air", "0.218 kWh", "0.441 kWh", "1.626 kWh",
-                 "1.70 kWh", "215 g", "2.08 kg"):
+    assert (wastewater["product:WWO"]["amount"] + wastewater["product:WWP"]["amount"]) / p == pytest.approx(2.085, abs=5e-4)
+    for text in ("0.690 kg m-xylene", "55.0 g acetic acid", "3.90 kg air", "0.219 kWh", "0.444 kWh", "1.699 kWh",
+                 "1.70 kWh", "215 g", "2.085 kg"):
         assert text in _text("process.yaml").replace("of fossil", "fossil"), text
         assert text in _text("README.md"), text
 
 
 def test_the_reactor_heat_nets_the_plants_lp_users(streams):
-    """D-009: R101's conversion duty (Q1 plus the LP users) is about 16.1 MW, 9.27 GJ/t."""
+    """D-009: R101's conversion duty (Q1 plus the LP users) is about 16.1 MW, 9.28 GJ/t."""
     users = sum(_duty(streams, q) for q in ("Q4", "Q6", "Q7", "Q8", "Q14"))
     gross = _duty(streams, "Q1") + users
-    assert gross == pytest.approx(16_090, rel=2e-3)
-    assert gross * 3.6 / streams["S41"]["flow"]["value"] == pytest.approx(9.27, abs=0.01)
+    assert gross == pytest.approx(16_107, rel=1e-3)
+    assert gross * 3.6 / streams["S41"]["flow"]["value"] == pytest.approx(9.28, abs=0.01)
 
 
 def _utility(terminal: str) -> dict:
@@ -245,6 +251,77 @@ def test_the_air_compressor_closes_with_both_intercoolers(sheet, streams, comps)
     # third stage both start at 313 K; the second's work is all removed in E-105
     third = enthalpy(_temperature(streams, "S5")) - enthalpy(313.15)
     assert _duty(streams, "Q17") == pytest.approx(third, abs=1.0)
+
+
+def _psat(c: str, t: float) -> float:
+    """kPa: vapour pressure of a condensable component."""
+    if c != "H2O":
+        a, b, d = ANTOINE[c]
+        return 100 * 10 ** (a - b / (t + d))
+    tc, pc = 647.096, 22_064.0
+    if t >= tc:
+        return math.inf  # above the critical temperature no pressure condenses it
+    tau = 1 - t / tc
+    terms = ((-7.85951783, 1), (1.84408259, 1.5), (-11.7866497, 3), (22.6807411, 3.5), (-15.9618719, 4), (1.80122502, 7.5))
+    return pc * math.exp(tc / t * sum(k * tau**e for k, e in terms))
+
+
+def _dew_point_sum(state: dict, comps) -> float:
+    """Raoult: partial over vapour pressure, summed over the condensables; above 1 supersaturated."""
+    t, p = state["temperature"]["value"], state["pressure"]["value"]
+    return sum(_mol(state, comps, c) * p / _psat(c, t) for c in ("H2O", *ANTOINE))
+
+
+def test_no_vapour_stream_is_supersaturated(streams, comps):
+    """D-005, D-007: no stream declared a vapour holds more water, acetic acid, m-xylene and methyl
+    acetate than it can at its temperature and pressure. The off-gas after the trim condensers (S8)
+    and after the absorber (S20) are at saturation, not below it: they leave wet surfaces."""
+    assert _psat("H2O", 373.124) == pytest.approx(101.325, rel=1e-3)
+    assert _psat("HAC", 391.05) == pytest.approx(101.325, rel=1e-2)
+    vapours = [k for k, v in streams.items() if v.get("phase", {}).get("value") == "vapor"]
+    assert {"S8", "S14", "S17", "S20", "S25", "S26", "S27", "S30", "S37", "S42"} <= set(vapours)
+    sums = {k: _dew_point_sum(streams[k], comps) for k in vapours}
+    assert {k: v for k, v in sums.items() if v > 1.005} == {}
+    for sid in ("S8", "S20"):
+        assert sums[sid] > 0.98, sid
+    # the liquid the trim condensers' gas is in equilibrium with is the condensate drawn, S9
+    wet = {c: _mol(streams["S8"], comps, c) * streams["S8"]["pressure"]["value"] / _psat(c, 313.15) for c in ("H2O", "HAC")}
+    ratio = _mol(streams["S9"], comps, "H2O") / _mol(streams["S9"], comps, "HAC")
+    assert wet["H2O"] / wet["HAC"] == pytest.approx(ratio, rel=0.03)
+
+
+def _ideal_gas(state: dict, comps, t: float) -> float:
+    """kW: ideal-gas enthalpy (without formation) of a stream's gases at t."""
+    kmol = {c: v / comps[c]["molar_mass"] for c, v in _kg(state, comps).items()}
+    return sum(n * 8.314462618 * sum(a / (i + 1) * t ** (i + 1) for i, a in enumerate(comps[c]["ideal_gas"]["cp_R"]))
+               for c, n in kmol.items() if "ideal_gas" in comps[c]) / 3600
+
+
+def test_the_absorber_is_adiabatic(sheet, streams, comps):
+    """D-005: S20's temperature closes A-101's energy balance: the gas cools by what the scrub water
+    takes up and what evaporates, less the acetic acid absorbed. Heats of vaporisation at 312 K about
+    43.3 (water) and 23 kJ/mol (acetic acid as thermo gives it)."""
+    assert not [k for k, s in sheet.items() if s.get("kind") == "energy" and "A101" in (s["from"] + s["to"])]
+    n = {k: {c: v / comps[c]["molar_mass"] for c, v in _kg(streams[k], comps).items()} for k in ("S8", "S19", "S20", "S22")}
+    cooled = _ideal_gas(streams["S20"], comps, 313.15) - _ideal_gas(streams["S20"], comps, _temperature(streams, "S20"))
+    heated = n["S19"]["H2O"] * comps["H2O"]["liquid_heat_capacity"] * (_temperature(streams, "S22") - 303.15) / 3600
+    evaporated = (n["S20"]["H2O"] - n["S8"]["H2O"]) * 43_300 / 3600
+    absorbed = (n["S8"]["HAC"] - n["S20"]["HAC"]) * 23_000 / 3600
+    assert cooled + absorbed == pytest.approx(heated + evaporated, abs=1.0)
+
+
+def test_the_caustic_scrubber_closes_with_its_cooler(sheet, streams, comps):
+    """D-007: R103 takes the expanded gas from 385 to 323 K; that heat goes to cooling water (Q19), with
+    a few kW for the neutralisation and the water condensed. It is not an adiabatic step."""
+    assert (sheet["Q19"]["from"], sheet["Q19"]["to"]) == ("R103.cw", "CW.e106")
+    gas = _ideal_gas(streams["S27"], comps, _temperature(streams, "S27")) - _ideal_gas(streams["S27"], comps, _temperature(streams, "S29"))
+    assert gas > 300
+    assert _duty(streams, "Q19") == pytest.approx(gas, abs=5.0)
+    neutralised = _kg(streams["S31"], comps)["NABR"] / comps["NABR"]["molar_mass"] * 141_600 / 3600
+    assert 0 < neutralised < 2
+    assert "R103" not in _load("process/simulation.yaml")["specs"]
+    tags = {e["TagName"] for e in _load("equipment/equipment-list.yaml")["equipment"]}
+    assert "E-106" in tags
 
 
 def test_the_lci_counts_every_utility_duty(sheet, streams):
