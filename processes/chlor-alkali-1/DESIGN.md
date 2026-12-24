@@ -109,7 +109,7 @@ Decision: all flows, compositions and duties come from `scripts/balance.py` (`ch
 scripts/balance.py`), a specified-split model: cell from Faraday's law, a Newton solve of the
 brine loop for salt, make-up water and purge fraction, a recycle of the stripped chlorine and
 an outer loop on the chlorine formed. The values are written into `process/flowsheet.yaml`
-as ASSUMED with the script as source. cheme checks them: every block and step closes in mass
+with provenance as revised in D-014. Every block and step closes in mass
 and, where reactions are named, in elements and extents (`cheme process streams`); the cell
 is recomputed by `cheme process cell` and agrees (extents 176.317 kmol/h, Q2 = cell power).
 Duties outside the cell use constant heat capacities (brine 3.3, 32 % caustic 3.5, 50 %
@@ -193,6 +193,39 @@ vents, tank breathing, fugitive leaks and effluent traces (chlorate, free chlori
 AOX, metals), with the BREF ranges as orders of magnitude. Construction, transport and end of
 life are outside this inventory.
 
+## D-014 Feed specifications and outlet evidence (#121, 2026-12-24)
+
+Freeze the D-002 membrane case at 12 500 kg/h contained chlorine. The flowsheet takes
+the following flows and mass fractions as design specifications of this study. In
+`scripts/balance.py`, `solve` closes the salt and water recycle (S1, S2), doses soda ash
+(S7), HCl (S13, S17, S29) and sulfite (S32), and supplies rinse and catholyte water
+(S15, S21). In `main`, water uptake sets drying acid demand (S38). These are inputs
+to the specified flowsheet, conditional on D-003 to D-008. No plant measurements are
+claimed. The balance-output check compares the script against the rounded values.
+
+Salt audit (JRC BREF, Table 2.3, p. 32, read, reuse as in section 4). Dividing by
+0.995 dry fraction and converting the salts to ions gives about 99.30% NaCl, 0.106%
+sulfate, 0.044% Ca and 0.013% Mg. Only Mg is inside the typical dry ranges. NaCl
+exceeds the upper end by 0.30 percentage points, sulfate and Ca fall below their
+lower ends by 0.094 and 0.006 points. Retain D-003 as an ASSUMED low-hardness case
+to isolate the provenance change. The ranges do not give a single wet assay with
+moisture, insolubles and counterions. A representative feed could require more
+precipitant and purge. Re-solve with a complete assay before using these loads for sizing.
+
+| Unit | Basis and evidence | Disposition |
+| --- | --- | --- |
+| R101 | D-005, 0.5 g/kg carbonate and 0.3 g/kg hydroxide excess | ASSUMED excesses and complete precipitation need residual hardness data |
+| S101 | D-005, 50% cake solids | ASSUMED entrainment and capture need filtration data |
+| X201 | D-005, 1 kg HCl and 150 kg rinse per t Cl2 | ASSUMED regeneration cycle and unchanged bulk brine need resin loading data |
+| R202 | `solve.loop`, CARBONATE_NEUT and HYDROXIDE_NEUT in process/reactions.yaml | S18 and S19 calculated with 2 mol HCl per mol carbonate and 1 per mol hydroxide, all carbonate carbon vented as CO2 |
+| EL301 | BREF 4.3.2.3.2, 3 V at 6 kA/m², and 2.4.1, D-004 | ASSUMED 96.5% efficiency and 3.5% to water splitting need a paired measurement |
+| R402 | `solve`, SULFITE_DECHLOR and HYDROXIDE_NEUT | S33 calculated with 1 mol sulfite and 2 mol NaOH per mol residual Cl2 plus 1 mol NaOH per mol HCl |
+| C502 | D-008, 98% feed and nominal 75% spent acid | ASSUMED complete water removal and acid endpoint need outlet humidity and acid data |
+| EV701 | D-002 and D-010, `main` product50 and proc_cond | S45 mass equals twice the NaOH in S27, balance to S4 as water. Steam economy remains ASSUMED |
+
+The three calculated outlet sets specify ideal endpoints under the stated assumptions.
+They do not establish reaction kinetics, residual concentrations or evaporator performance.
+
 ## 3. Reaction and model evidence
 
 | model element | basis | status |
@@ -220,7 +253,7 @@ median 0.33), filter cake 21.9 kg/t (Table 3.2 rock salt 15-45), sulfate 2.0 kg 
 
 | source | locator | access | reuse | used for |
 |---|---|---|---|---|
-| EU JRC (2014) Chlor-alkali BREF, DOI 10.2791/13138, https://publications.jrc.ec.europa.eu/repository/bitstream/JRC91156/cak_bref_102014.pdf | 2.4.1; 2.5.2; 2.5.3.3 Table 2.4; 2.5.4; 3.3 Tables 3.2-3.7, 3.10-3.12; 4.3.2.2.3; 4.3.2.3.2; 4.3.4 | full text read (PDF) | EU publication, reuse with acknowledgement; facts only, our own wording | cell conditions, brine limits, dechlorination, consumption ranges |
+| EU JRC (2014) Chlor-alkali BREF, DOI 10.2791/13138, https://publications.jrc.ec.europa.eu/repository/bitstream/JRC91156/cak_bref_102014.pdf | Table 2.3 (dry salt ranges); 2.4.1; 2.5.2; 2.5.3.3 Table 2.4; 2.5.4; 3.3 Tables 3.2-3.7, 3.10-3.12; 4.3.2.2.3; 4.3.2.3.2; 4.3.4 | full text read (PDF) | EU publication, reuse with acknowledgement; facts only, our own wording | cell conditions, brine limits, dechlorination, consumption ranges |
 | Schmittinger et al. (2011) Chlorine, Ullmann's, DOI 10.1002/14356007.a06_399.pub3 | sections 7, 11, 13 (issue notes) | not read in this run | licensed; not used for numbers | background reading only; not in `process.yaml` references (nothing rests on it) |
 | Cox, Wagman, Medvedev (1989) CODATA Key Values for Thermodynamics | H2O(l), Na+, Cl-, OH- (aq) | standard values | facts | heats of reaction |
 | IAPWS-IF97 saturation properties | water at 20, 35, 40, 90 degC; 1000 kPa | standard values | facts | gas saturation, latent heats |
@@ -238,8 +271,11 @@ median 0.33), filter cake 21.9 kg/t (Table 3.2 rock salt 15-45), sulfate 2.0 kg 
 | DWSIM simulation | cheme process simulate | not applicable (no electrolyte package) |
 | LCI | cheme assess lca --inventory / --coverage | done; partial (all backgrounds unmapped by design) |
 
-`cheme maturity` reports level none (the manifest claims concept, its lowest level): feed
-flows are design choices, not sourced data, and the treatment steps are specified values.
+`cheme maturity` reaches **sourced** ([report](checks/maturity.json), core 1.17.0,
+b20bbccdba024e847b2f903ddc02fb7f1d056707). Mass and component or element checks
+pass. The five ASSUMED unit bases in D-014 prevent balanced maturity. Full stream
+enthalpy closure is unavailable. Design maturity remains concept and validation
+unreviewed.
 
 ## 6. LCI summary (unallocated, per kg contained Cl2)
 

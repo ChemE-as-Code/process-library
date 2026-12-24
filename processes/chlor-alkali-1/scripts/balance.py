@@ -4,8 +4,8 @@ Run: ``cheme run scripts/balance.py``. Prints the material and energy streams of
 process/flowsheet.yaml (flow-style YAML, kg/h and mass fractions, kW) and the key figures per
 tonne of chlorine. Every input below is a design choice or a sourced value with its locator in
 DESIGN.md; "BREF" is the EU JRC Best Available Techniques Reference Document for the Production of
-Chlor-alkali (2014, DOI 10.2791/13138). Values written into the flowsheet are `assumed` with this
-script as their source; cheme checks the balances (cheme validate, cheme process cell).
+Chlor-alkali (2014, DOI 10.2791/13138). D-014 identifies the feed specifications and calculated
+outlets supplied as given. Other estimates remain assumed. Run cheme validate and cheme process cell.
 
 Simplifications (DESIGN.md D-006): electrolyte enthalpies are not modelled, so the
 downstream duties use constant heat capacities and latent heats (ASSUMED); hypochlorite and

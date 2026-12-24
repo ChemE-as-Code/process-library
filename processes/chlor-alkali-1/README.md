@@ -6,6 +6,10 @@
 > safety decisions and comes with no warranty. Check the design maturity and review status in
 > `process.yaml` before relying on any number.
 
+Calculation maturity is [sourced](checks/maturity.json). Feed rates and compositions are
+study specifications. [D-014](DESIGN.md#d-014-feed-specifications-and-outlet-evidence-121-2026-12-24)
+records the assumed salt analysis and five remaining unit evidence gaps.
+
 A plant design kept as plain files in git: DEXPI 2.0.1 P&IDs in `pid/`, engineering lists as
 YAML, decisions and progress as Markdown. Edited by people and by coding agents (Claude Code),
 checked by [`cheme-as-code`](https://github.com/ChemE-as-Code/core).
