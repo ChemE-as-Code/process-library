@@ -1,0 +1,261 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# Batch blending of an ISO VG 46 anti-wear hydraulic oil from two API Group II base oils and an
+# additive set (DESIGN.md D-001). The base oils are metered through a steam heater into the
+# blending vessel, the additives are dosed under agitation, and the released batch is pumped
+# through a 2 um filter and a cooler to bulk storage. The rates are the year averages of the
+# recipe (process/recipe.yaml, D-005). Where the values come from:
+# - the feeds are the reference formulation of SRC-1 on the ASSUMED capacity (scripts/balance.py);
+# - every flow and composition behind the feeds is solved by `cheme process propagate --fill`; the
+#   filter's 0.2 % oil loss is ASSUMED (D-005);
+# - duties and powers come from scripts/balance.py (D-006).
+schema: cheme/process/v1
+kind: flowsheet
+title: Hydraulic oil ISO VG 46 by batch blending of API Group II base oils with additives (25 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+cases:
+  - {id: design, description: "Design case: 25 kt/a of finished oil, year averages of 1250 batches of 20 t in 8000 h (D-002, D-005)", default: true}
+tolerance: {abs: 0.05, rel: 0.0005}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+feeds:
+  - {id: BO150, title: "Medium neutral base oil, API Group II (lube-base-oils-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: BO500, title: "Heavy neutral base oil, API Group II (lube-base-oils-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: ZDDP, title: "Zinc dialkyldithiophosphate, anti-wear", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: AOX, title: "Antioxidants, aminic and phenolic", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: MINOR, title: "Rust inhibitor, metal deactivator, demulsifier, pour point depressant", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: DEFOAM, title: Siloxane defoamer, category: raw_material, ports: [{id: out, direction: out}]}
+  - id: LPS
+    title: LP steam 350 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: LP
+      pressure: {value: 350, provenance: assumed, source: D-006}
+      supply_temperature: {value: 412.0, provenance: given, source: "saturation at 350 kPa(a): 412.0 K (IAPWS water, as copper-i-chloride-1)"}
+      min_approach: {value: 10, provenance: assumed, source: D-006}
+    ports: [{id: e101, direction: out, kind: energy}]
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: p101, direction: out, kind: energy}
+      - {id: v101, direction: out, kind: energy}
+      - {id: p102, direction: out, kind: energy}
+products:
+  - {id: HYD46, title: "Hydraulic oil ISO VG 46 in bulk", category: product, ports: [{id: in, direction: in}]}
+  - {id: WASTE, title: "Waste oil to re-refining", category: solid_waste, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: D-006}
+      return_temperature: {value: 308.15, provenance: assumed, source: D-006}
+      min_approach: {value: 5, provenance: assumed, source: D-006}
+    ports: [{id: in, direction: in, kind: energy}]
+blocks:
+  - id: HEAT
+    title: Base oil metering and heating
+    class: ExchangingThermalEnergy
+    ports: [{id: a, direction: in}, {id: b, direction: in}, {id: oil, direction: out}, {id: steam, direction: in, kind: energy}, {id: power, direction: in, kind: energy}]
+  - id: BLND
+    title: Additive dosing and blending
+    class: Mixing
+    ports: [{id: oil, direction: in}, {id: zddp, direction: in}, {id: aox, direction: in}, {id: minor, direction: in}, {id: defoam, direction: in}, {id: out, direction: out}, {id: power, direction: in, kind: energy}]
+  - id: FILT
+    title: Filtration and cooling
+    class: Filtering
+    ports: [{id: in, direction: in}, {id: oil, direction: out}, {id: waste, direction: out}, {id: cw, direction: out, kind: energy}, {id: power, direction: in, kind: energy}]
+steps:
+  - {id: M101, block: HEAT, title: Base oil metering manifold, class: Mixing, ports: [{id: a, direction: in, delegates: a}, {id: b, direction: in, delegates: b}, {id: out, direction: out}]}
+  - {id: P101, block: HEAT, title: Charge pump, class: Pumping, ports: [{id: in, direction: in}, {id: out, direction: out}, {id: power, direction: in, kind: energy, delegates: power}]}
+  - {id: E101, block: HEAT, title: Base oil heater, class: ExchangingThermalEnergy, ports: [{id: in, direction: in}, {id: out, direction: out, delegates: oil}, {id: heat, direction: in, kind: energy, delegates: steam}]}
+  - {id: V101, block: BLND, title: Agitated blending vessel, class: Mixing, ports: [{id: oil, direction: in, delegates: oil}, {id: zddp, direction: in, delegates: zddp}, {id: aox, direction: in, delegates: aox}, {id: minor, direction: in, delegates: minor}, {id: defoam, direction: in, delegates: defoam}, {id: out, direction: out, delegates: out}, {id: power, direction: in, kind: energy, delegates: power}]}
+  - {id: P102, block: FILT, title: Filter and loading pump, class: Pumping, ports: [{id: in, direction: in, delegates: in}, {id: out, direction: out}, {id: power, direction: in, kind: energy, delegates: power}]}
+  - id: F101
+    block: FILT
+    title: Product filter, 2 um absolute
+    class: SplittingMaterial
+    ports: [{id: in, direction: in}, {id: oil, direction: out}, {id: waste, direction: out, delegates: waste}]
+    split: {oil: 0.998, waste: 0.002}
+  - {id: E102, block: FILT, title: Product cooler, class: Cooling, ports: [{id: in, direction: in}, {id: out, direction: out, delegates: oil}, {id: heat, direction: out, kind: energy, delegates: cw}]}
+streams:
+  - id: S1
+    title: "Medium neutral base oil from storage"
+    from: BO150.out
+    to: M101.a
+    template: oil
+    state:
+      design:
+        flow: {value: 2230.6112, basis: mass, provenance: assumed, source: "scripts/balance.py: D-003, D-005 (inputs ASSUMED but the formulation, SRC-1)"}
+        temperature: {value: 293.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 120, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        composition: {basis: mass_fraction, values: {BOM: 1.0}, provenance: assumed, source: "scripts/balance.py: D-003, D-005 (inputs ASSUMED but the formulation, SRC-1)"}
+  - id: S2
+    title: "Heavy neutral base oil from storage"
+    from: BO500.out
+    to: M101.b
+    template: oil
+    state:
+      design:
+        flow: {value: 867.4599, basis: mass, provenance: assumed, source: "scripts/balance.py: D-003, D-005 (inputs ASSUMED but the formulation, SRC-1)"}
+        temperature: {value: 293.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 120, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        composition: {basis: mass_fraction, values: {BOH: 1.0}, provenance: assumed, source: "scripts/balance.py: D-003, D-005 (inputs ASSUMED but the formulation, SRC-1)"}
+  - id: S3
+    title: "Base oil to the charge pump"
+    from: M101.out
+    to: P101.in
+    template: oil
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "D-004: the pump's heat is not counted"}
+        pressure: {value: 120, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 3098.07, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2', fingerprint: 532c990a7f7107e7}
+        composition: {basis: mole_fraction, values: {BOM: 0.764599, BOH: 0.235401}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S2', fingerprint: 90b49a371fce2b9d}
+  - id: S4
+    title: "Base oil to the heater"
+    from: P101.out
+    to: E101.in
+    template: oil
+    state:
+      design:
+        temperature: {value: 293.15, provenance: assumed, source: "D-004: the pump's heat is not counted"}
+        pressure: {value: 620, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 3098.07, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S3', fingerprint: d54acfb4b450d948}
+        composition: {basis: mole_fraction, values: {BOM: 0.764599, BOH: 0.235401}, provenance: calculated, source: 'cheme process propagate: pass-through P101 from S3', fingerprint: d54acfb4b450d948}
+  - id: S5
+    title: "Heated base oil to the blending vessel"
+    from: E101.out
+    to: V101.oil
+    template: oil
+    state:
+      design:
+        temperature: {value: 333.58, provenance: assumed, source: "scripts/balance.py: D-006, so that the blend with the cold additives is at 333.15 K"}
+        pressure: {value: 300, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 3098.07, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S4', fingerprint: 30fe65cdffb9423f}
+        composition: {basis: mole_fraction, values: {BOM: 0.764599, BOH: 0.235401}, provenance: calculated, source: 'cheme process propagate: pass-through E101 from S4', fingerprint: 30fe65cdffb9423f}
+  - id: S6
+    title: "Zinc dialkyldithiophosphate"
+    from: ZDDP.out
+    to: V101.zddp
+    template: additive
+    state:
+      design:
+        flow: {value: 14.0907, basis: mass, provenance: assumed, source: "scripts/balance.py: D-003, D-005 (inputs ASSUMED but the formulation, SRC-1)"}
+        temperature: {value: 293.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 120, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        composition: {basis: mass_fraction, values: {ZDDP: 1.0}, provenance: assumed, source: "scripts/balance.py: D-003, D-005 (inputs ASSUMED but the formulation, SRC-1)"}
+  - id: S7
+    title: "Antioxidants (aminic and phenolic)"
+    from: AOX.out
+    to: V101.aox
+    template: antioxidant
+    state:
+      design:
+        flow: {value: 12.5251, basis: mass, provenance: assumed, source: "scripts/balance.py: D-003, D-005 (inputs ASSUMED but the formulation, SRC-1)"}
+        temperature: {value: 293.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 120, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        composition: {basis: mass_fraction, values: {ADPA: 0.625, HPAO: 0.375}, provenance: assumed, source: "scripts/balance.py: D-003, D-005 (inputs ASSUMED but the formulation, SRC-1)"}
+  - id: S8
+    title: "Minor organic additives"
+    from: MINOR.out
+    to: V101.minor
+    template: additive
+    state:
+      design:
+        flow: {value: 6.4191, basis: mass, provenance: assumed, source: "scripts/balance.py: D-003, D-005 (inputs ASSUMED but the formulation, SRC-1)"}
+        temperature: {value: 293.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 120, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        composition: {basis: mass_fraction, values: {MINOR: 1.0}, provenance: assumed, source: "scripts/balance.py: D-003, D-005 (inputs ASSUMED but the formulation, SRC-1)"}
+  - id: S9
+    title: "Siloxane defoamer"
+    from: DEFOAM.out
+    to: V101.defoam
+    template: additive
+    state:
+      design:
+        flow: {value: 0.1566, basis: mass, provenance: assumed, source: "scripts/balance.py: D-003, D-005 (inputs ASSUMED but the formulation, SRC-1)"}
+        temperature: {value: 293.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 120, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        composition: {basis: mass_fraction, values: {PDMS: 1.0}, provenance: assumed, source: "scripts/balance.py: D-003, D-005 (inputs ASSUMED but the formulation, SRC-1)"}
+  - id: S10
+    title: "Blended oil"
+    from: V101.out
+    to: P102.in
+    template: blend
+    state:
+      design:
+        temperature: {value: 333.15, provenance: given, source: "SRC-1, blend construction: 60 C (D-004)"}
+        pressure: {value: 110, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 3131.26, provenance: calculated, source: 'cheme process propagate: mixer V101 from S5 S6 S7 S8 S9', fingerprint: dc6f7d8ca69673e3}
+        composition: {basis: mole_fraction, values: {BOM: 0.757174, BOH: 0.233115, ZDDP: 0.00259313, MINOR: 0.0022813, PDMS: 0.000300226, ADPA: 0.00282689, HPAO: 0.00170938}, provenance: calculated, source: 'cheme process propagate: mixer V101 from S5 S6 S7 S8 S9', fingerprint: a21f805e2e990afa}
+  - id: S11
+    title: "Blended oil to the filter"
+    from: P102.out
+    to: F101.in
+    template: blend
+    state:
+      design:
+        temperature: {value: 333.15, provenance: given, source: "SRC-1, blend construction: 60 C (D-004)"}
+        pressure: {value: 910, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 3131.26, provenance: calculated, source: 'cheme process propagate: pass-through P102 from S10', fingerprint: 4894a2228a214155}
+        composition: {basis: mole_fraction, values: {BOM: 0.757174, BOH: 0.233115, ZDDP: 0.00259313, MINOR: 0.0022813, PDMS: 0.000300226, ADPA: 0.00282689, HPAO: 0.00170938}, provenance: calculated, source: 'cheme process propagate: pass-through P102 from S10', fingerprint: 4894a2228a214155}
+  - id: S12
+    title: "Filtered oil to the product cooler"
+    from: F101.oil
+    to: E102.in
+    template: blend
+    state:
+      design:
+        temperature: {value: 333.15, provenance: given, source: "SRC-1, blend construction: 60 C (D-004)"}
+        pressure: {value: 500, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 3125.0, provenance: calculated, source: 'cheme process propagate: splitter F101 from S11', fingerprint: b928fad4d2598310}
+        composition: {basis: mole_fraction, values: {BOM: 0.757174, BOH: 0.233115, ZDDP: 0.00259313, MINOR: 0.0022813, PDMS: 0.000300226, ADPA: 0.00282689, HPAO: 0.00170938}, provenance: calculated, source: 'cheme process propagate: splitter F101 from S11', fingerprint: 5a217d99f2d0180a}
+  - id: S13
+    title: "Oil lost with filter elements, samples and drains"
+    from: F101.waste
+    to: WASTE.in
+    template: blend
+    state:
+      design:
+        temperature: {value: 333.15, provenance: given, source: "SRC-1, blend construction: 60 C (D-004)"}
+        pressure: {value: 110, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 6.26252, provenance: calculated, source: 'cheme process propagate: splitter F101 from S11', fingerprint: b928fad4d2598310}
+        composition: {basis: mole_fraction, values: {BOM: 0.757174, BOH: 0.233115, ZDDP: 0.00259313, MINOR: 0.0022813, PDMS: 0.000300226, ADPA: 0.00282689, HPAO: 0.00170938}, provenance: calculated, source: 'cheme process propagate: splitter F101 from S11', fingerprint: 5a217d99f2d0180a}
+  - id: S14
+    title: "Finished hydraulic oil ISO VG 46 to bulk storage"
+    from: E102.out
+    to: HYD46.in
+    template: blend
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-004"}
+        pressure: {value: 300, provenance: assumed, source: "D-004"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 3125.0, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S12', fingerprint: 9e7a0e52a1625172}
+        composition: {basis: mole_fraction, values: {BOM: 0.757174, BOH: 0.233115, ZDDP: 0.00259313, MINOR: 0.0022813, PDMS: 0.000300226, ADPA: 0.00282689, HPAO: 0.00170938}, provenance: calculated, source: 'cheme process propagate: pass-through E102 from S12', fingerprint: 9e7a0e52a1625172}
+  - {id: Q1, title: "Base oil heater duty, LP steam", kind: energy, from: LPS.e101, to: E101.heat, state: {design: {duty: {value: 68.19, provenance: assumed, source: "scripts/balance.py: D-006 (inputs ASSUMED but the heat capacity, SRC-2)"}}}}
+  - {id: Q2, title: "Product cooler duty", kind: energy, from: E102.heat, to: CW.in, state: {design: {duty: {value: 34.63, provenance: assumed, source: "scripts/balance.py: D-006 (inputs ASSUMED but the heat capacity, SRC-2)"}}}}
+  - {id: P1, title: "Charge pump power", kind: energy, from: POWER.p101, to: P101.power, state: {design: {duty: {value: 0.998, provenance: assumed, source: "scripts/balance.py: D-006 (pressure rise, efficiency and agitator power ASSUMED)"}}}}
+  - {id: P2, title: "Agitator power, year average", kind: energy, from: POWER.v101, to: V101.power, state: {design: {duty: {value: 4.521, provenance: assumed, source: "scripts/balance.py: D-006 (pressure rise, efficiency and agitator power ASSUMED)"}}}}
+  - {id: P3, title: "Filter and loading pump power", kind: energy, from: POWER.p102, to: P102.power, state: {design: {duty: {value: 1.611, provenance: assumed, source: "scripts/balance.py: D-006 (pressure rise, efficiency and agitator power ASSUMED)"}}}}
+layout: {bfd: {}, pfd: {}}
