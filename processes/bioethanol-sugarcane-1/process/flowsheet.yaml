@@ -465,8 +465,9 @@ streams:
     template: water
     state:
       design:
-        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: recycle E201 from S10 (tear, broyden)', fingerprint: 8904143d63dc62e8}
-        flow: {value: 135007.0, provenance: calculated, source: 'cheme process propagate: recycle E201 from S10 (tear, broyden)', fingerprint: 8904143d63dc62e8}
+        temperature: {value: 378.15, provenance: assumed, source: "the clarified juice's 105 C, at which the evaporator's latent balance leaves the condensate; it returns hot, under pressure, D-007"}
+        composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: recycle E201 from S10 (tear, broyden)', fingerprint: 72faefe090778343}
+        flow: {value: 135007.0, provenance: calculated, source: 'cheme process propagate: recycle E201 from S10 (tear, broyden)', fingerprint: 72faefe090778343}
   - id: S3
     title: "Make-up water to the imbibition"
     from: WATER.mill
@@ -477,7 +478,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "ambient, D-005"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, D-003"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "process water"}
-        flow: {value: 14992.7, provenance: calculated, source: 'cheme process propagate: spec imbibition (S4 per S1 (mass) 0.3)', fingerprint: 4ec2bcb3aa0a42fc}
+        flow: {value: 14992.7, provenance: calculated, source: 'cheme process propagate: spec imbibition (S4 per S1 (mass) 0.3)', fingerprint: 71d5c65c86d0079c}
   - id: S4
     title: "Imbibition water"
     from: M101.out
@@ -485,6 +486,7 @@ streams:
     template: water
     state:
       design:
+        temperature: {value: 370.15, provenance: assumed, source: "scripts/balance.py: make-up water and the hot condensate mixed, D-005"}
         composition: {basis: mole_fraction, values: {H2O: 1.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S3', fingerprint: 087eebe38830d2c6}
         flow: {value: 150000.0, provenance: calculated, source: 'cheme process propagate: mixer M101 from S2 S3', fingerprint: ab306b49664d59f5}
   - id: S5
@@ -494,6 +496,7 @@ streams:
     template: cane
     state:
       design:
+        temperature: {value: 318.61, provenance: assumed, source: "scripts/balance.py: cane, make-up water and the hot condensate mixed, D-005"}
         composition: {basis: mole_fraction, values: {H2O: 0.89586, SUC: 0.00177198, HEX: 0.000374085, FIB: 0.0910183, ASH: 0.0102343, NSO: 0.000429981, SALT: 0.000311734}, provenance: calculated, source: 'cheme process propagate: separator Z101 from S1 S4', fingerprint: f74d023dbdad8e9f}
         flow: {value: 138897.0, provenance: calculated, source: 'cheme process propagate: separator Z101 from S1 S4', fingerprint: f74d023dbdad8e9f}
   - id: S6
@@ -503,7 +506,7 @@ streams:
     template: cane
     state:
       design:
-        temperature: {value: 303.15, provenance: assumed, source: "near ambient, D-005"}
+        temperature: {value: 318.61, provenance: assumed, source: "scripts/balance.py: cane, make-up water and the hot condensate mixed, D-005"}
         flow: {value: 511103.0, provenance: calculated, source: 'cheme process propagate: separator Z101 from S1 S4', fingerprint: f74d023dbdad8e9f}
         composition: {basis: mole_fraction, values: {H2O: 0.987313, SUC: 0.00755981, HEX: 0.00159596, FIB: 0.000330198, ASH: 3.71282e-05, NSO: 0.00183443, SALT: 0.00132996}, provenance: calculated, source: 'cheme process propagate: separator Z101 from S1 S4', fingerprint: f74d023dbdad8e9f}
   - id: S7
@@ -657,8 +660,8 @@ streams:
     template: juice
     state:
       design:
-        composition: {basis: mole_fraction, values: {H2O: 0.937458, SUC: 0.0, HEX: 0.000416216, FIB: 0.0, ASH: 0.0, NSO: 0.00170302, SALT: 0.00146619, CAO: 0.0, YST: 0.022647, ETOH: 0.0338643, GLY: 0.00154154, HAC: 0.00077077, H2SO4: 0.000132616, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle S301 from S18 (tear, broyden)', fingerprint: 8904143d63dc62e8}
-        flow: {value: 74804.5, provenance: calculated, source: 'cheme process propagate: recycle S301 from S18 (tear, broyden)', fingerprint: 8904143d63dc62e8}
+        composition: {basis: mole_fraction, values: {H2O: 0.937458, SUC: 0.0, HEX: 0.000416216, FIB: 0.0, ASH: 0.0, NSO: 0.00170302, SALT: 0.00146619, CAO: 0.0, YST: 0.022647, ETOH: 0.0338643, GLY: 0.00154154, HAC: 0.00077077, H2SO4: 0.000132616, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle S301 from S18 (tear, broyden)', fingerprint: 72faefe090778343}
+        flow: {value: 74804.5, provenance: calculated, source: 'cheme process propagate: recycle S301 from S18 (tear, broyden)', fingerprint: 72faefe090778343}
   - id: S23
     title: "Sulfuric acid to the yeast treatment (as H2SO4)"
     from: ACID.out
@@ -680,7 +683,7 @@ streams:
         temperature: {value: 298.15, provenance: assumed, source: "ambient, D-008"}
         pressure: {value: 101.325, provenance: assumed, source: "atmospheric, D-003"}
         composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "process water"}
-        flow: {value: 74804.5, provenance: calculated, source: 'cheme process propagate: spec yeast-dilution (S24 per S22 (mass) 1)', fingerprint: 4ec2bcb3aa0a42fc}
+        flow: {value: 74804.5, provenance: calculated, source: 'cheme process propagate: spec yeast-dilution (S24 per S22 (mass) 1)', fingerprint: 71d5c65c86d0079c}
   - id: S25
     title: "Centrifuged wine"
     from: S301.wine
@@ -752,8 +755,8 @@ streams:
     template: spirit
     state:
       design:
-        composition: {basis: mole_fraction, values: {H2O: 0.489154, SUC: 0.0, HEX: 0.0, FIB: 0.0, ASH: 0.0, NSO: 0.0, SALT: 0.0, CAO: 0.0, YST: 0.0, ETOH: 0.510846, GLY: 0.0, HAC: 0.0, H2SO4: 0.0, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle D401 from S29 (tear, broyden)', fingerprint: 8904143d63dc62e8}
-        flow: {value: 10213.2, provenance: calculated, source: 'cheme process propagate: recycle D401 from S29 (tear, broyden)', fingerprint: 8904143d63dc62e8}
+        composition: {basis: mole_fraction, values: {H2O: 0.489154, SUC: 0.0, HEX: 0.0, FIB: 0.0, ASH: 0.0, NSO: 0.0, SALT: 0.0, CAO: 0.0, YST: 0.0, ETOH: 0.510846, GLY: 0.0, HAC: 0.0, H2SO4: 0.0, CO2B: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle D401 from S29 (tear, broyden)', fingerprint: 72faefe090778343}
+        flow: {value: 10213.2, provenance: calculated, source: 'cheme process propagate: recycle D401 from S29 (tear, broyden)', fingerprint: 72faefe090778343}
   - id: S33
     title: "Anhydrous ethanol"
     from: E402.out
@@ -963,7 +966,7 @@ streams:
     to: CW.vap
     state:
       design:
-        duty: {value: 15966.1, provenance: assumed, source: "scripts/balance.py: the effects' vapour that neither drives the second effect nor heats the juice, D-007"}
+        duty: {value: 24088.5, provenance: assumed, source: "scripts/balance.py: the effects' vapour that neither drives the second effect nor heats the juice, D-007"}
   - id: Q14
     title: "Heat of fermentation"
     kind: energy

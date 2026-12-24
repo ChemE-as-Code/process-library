@@ -94,6 +94,16 @@ split gives bagasse of 50 wt% moisture (SRC-3, SRC-7): 277.8 kg/t, against SRC-3
 The evaporator's condensate is the first imbibition water (135.0 of 150.0 t/h, S2). A design
 specification solves the make-up, 15.0 t/h (S3).
 
+The condensate returns hot. It leaves the evaporator at 105 C (D-007) and carries 10.4 MW above the
+cane's 30 C into the mill; with the make-up water at 25 C the imbibition water has 97 C (S4). Cane and
+water mixed without loss, at one heat capacity of 3.7 kJ/(kg K) (ASSUMED, as in D-007), give **45.5 C
+for the mixed juice (S6) and the bagasse (S5)**. The juice keeps 8.1 MW of it, which the juice heaters
+save; the bagasse takes 2.2 MW, which are not credited to the boiler (0.8 % of its fuel).
+
+The mills' drives (8.0 MW, D-011) also end as heat. They are taken as lost to the surroundings from the
+open mills and gears (ASSUMED). At most, all of it in the cane, juice and bagasse would leave 12 K
+warmer, the juice would need 6.3 MW less heating and the cooling water would take 6.3 MW more.
+
 ## D-006 Juice treatment (2026-12-24)
 
 Decision: 2 kg of CaO per t of juice (SRC-7), heating to 105 C, clarifier and mud filter. All
@@ -112,26 +122,28 @@ Check (`scripts/balance.py`): 270 kg of water per t of cane is evaporated by SRC
 steam, 1.66 effects, which two effects can give. SRC-2 does not state its evaporation rate, so the
 pairing is ours.
 
-Heat balance of the evaporator, in MW:
+Heat balance of the evaporator's vapour, in MW:
 
 | heat | in | out |
 |---|---|---|
 | steam to the first effect (Q2), which leaves it as first-effect vapour | 49.7 | |
 | flash vapour of the must, which cools from 105 to 90 C | 5.6 | |
-| juice heating from 30 to 105 C | | 39.4 |
-| vapour condenser, to cooling water (Q19) | | 16.0 |
+| juice heating from 45.5 C (D-005) to 105 C | | 31.3 |
+| vapour condenser, to cooling water (Q19) | | 24.1 |
 
 The second effect makes 32.8 MW of vapour, 5.6 of it by the flash, so it condenses only 27.1 of the
 first effect's 49.7 MW. The other 22.6 MW (16.9 without the flash) are free, and with the last
-effect's vapour they are the 55.4 MW above. The juice takes 39.4; nothing else in this design uses the
+effect's vapour they are the 55.4 MW above. The juice takes 31.3; nothing else in this design uses the
 rest, so it is condensed. The 90 C follow from the steriliser: its steam (Q3, 14.9 MW) heats the must
 from there to 130 C. The must cooler then removes all of 130 to 32 C, 36.1 MW (Q13).
 
-Over the whole juice section the 64.6 MW of steam (Q2, Q3) leave as 52.1 MW to cooling water (Q13,
-Q19) and 12.5 MW of sensible heat in the must, the filter cake and the condensate, which goes hot to
-the mills. One heat capacity of 3.7 kJ/(kg K) and one latent heat of 2200 kJ/kg are used throughout
-(ASSUMED). The effects' pressures, and which vapour heats which part of the juice, are not designed;
-the total to cooling water does not depend on them. The 16.0 MW are heat that a better integrated plant
+The condensate leaves at the clarified juice's 105 C, the level at which this latent balance is drawn,
+and goes hot to the mill, where its heat comes back with the juice (D-005). Over mill and juice section
+together, with the condensate inside the boundary, the 64.6 MW of steam (Q2, Q3) leave as 60.2 MW to
+cooling water (Q13, Q19) and 4.4 MW of sensible heat: 0.7 in the must, 1.3 in the filter cake, 2.2 in
+the bagasse and 0.1 to warm the make-up water. One heat capacity of 3.7 kJ/(kg K) and one latent heat
+of 2200 kJ/kg are used throughout (ASSUMED). The effects' pressures, and which vapour heats which part of the juice, are not designed;
+the total to cooling water does not depend on them. The 24.1 MW are heat that a better integrated plant
 would use, for example by a third effect or in the distillation (I-1).
 
 ## D-008 Fermentation with yeast recycle (2026-12-24)
@@ -231,7 +243,7 @@ the fuel's nitrogen is not represented. CH4 and N2O by SRC-9's defaults for soli
 no CO factor. The boiler ash, 2.65 t/h dry, goes to the fields (ASSUMED).
 
 The fibre's heat of combustion is set so that the wet bagasse has SRC-3's LHV. Air: 30 % excess
-oxygen (ASSUMED). Cooling water: 167.0 MW in all (Q13 to Q19).
+oxygen (ASSUMED). Cooling water: 175.1 MW in all (Q13 to Q19).
 
 ## D-012 How the balance is made and checked (2026-12-24)
 
@@ -302,7 +314,7 @@ handling; hot vinasse. The fermentation is not a runaway hazard: its adiabatic p
 ## Open items
 
 - **I-1** Simulate the columns with a checked ethanol-water package and decide their pressures and
-  heat integration, with the evaporator's 16.0 MW of surplus vapour (D-007); replace SRC-2's steam
+  heat integration, with the evaporator's 24.1 MW of surplus vapour (D-007); replace SRC-2's steam
   by the result.
 - **I-2** A sugarcane farming inventory with field emissions and land use; without it the LCI has no
   footprint.

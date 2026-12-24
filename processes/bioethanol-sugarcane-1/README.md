@@ -28,7 +28,7 @@ Headline numbers and their caveats:
   The cane composition is ASSUMED inside a sourced range (D-004, D-012).
 - Fermentation: 0.90 of the theoretical 0.511 g/g, the water of the sucrose inversion counted (D-008).
 - Per kg of product: 15.1 kg of cane, 3.66 kg of water, 0.031 kg of lime (as CaO), 0.0082 kg of
-  sulfuric acid, 11.7 kg of vinasse, 0.56 kg of filter cake, 5.05 kWh to cooling water.
+  sulfuric acid, 11.7 kg of vinasse, 0.56 kg of filter cake, 5.29 kWh to cooling water.
 - Energy: 278 kg of bagasse per t of cane give 97.5 kWh/t of power; the plant uses 28.0 and exports
   69.5 kWh/t. This is a modern 65 bar plant with a condensing turbine that burns all its bagasse;
   the Brazilian mills export 29.3 kWh/t on average (D-011).

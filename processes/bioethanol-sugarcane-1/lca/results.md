@@ -74,7 +74,7 @@ Carbon content unknown (not balanced): emission:N2O.
 | product:STACK (output) | operation | 15.2433 kg | calculated | emission |
 | product:LOSS (output) | operation | 0.297301 kg | assumed | emission |
 | product:EEXP (output) | operation | 1.04967 kWh | assumed | coproduct |
-| product:CW (output) | operation | 4.41953 kWh | assumed | missing: connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed |
+| product:CW (output) | operation | 4.63448 kWh | assumed | missing: connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed |
 | emission:ASH (output) | operation | 0.0025729 kg | calculated | missing: dust (the lumped mineral matter) has no CAS number, so this study cannot characterise it; the Atlas build links the component ASH by the shared lci/mappings.yaml biosphere entry to 'Particulate Matter, < 2.5 um, to air', an upper bound: SRC-5's Appendix B.1 found 46 % of the dust after a wet scrubber below 2.5 um (D-011) |
 | emission:CAO (output) | operation | 0 kg | calculated | free |
 | emission:CO2B (output) | operation | 3.72902 kg | calculated | elementary:air/non-urban-high-stack, biogenic |
@@ -111,7 +111,7 @@ These exchanges have no burden in the category: the totals exclude them (they ar
 | climate-change | product:VIN | 10.2528 kg | declared missing: no background available (leaves burden-free at the point of recovery (lca/mappings.yaml, D-013); its transport, spreading and field emissions belong to the cane farming that uses it) |
 | climate-change | product:CAKE | 0.489376 kg | declared missing: no background available (leaves burden-free at the point of recovery (lca/mappings.yaml, D-013)) |
 | climate-change | product:BASH | 0.0700976 kg | declared missing: no background available (leaves burden-free at the point of recovery (lca/mappings.yaml, D-013)) |
-| climate-change | product:CW | 4.41953 kWh | declared missing: no background available (connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed) |
+| climate-change | product:CW | 4.63448 kWh | declared missing: no background available (connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed) |
 | climate-change | emission:ASH | 0.0025729 kg | declared missing: no background available (dust (the lumped mineral matter) has no CAS number, so this study cannot characterise it; the Atlas build links the component ASH by the shared lci/mappings.yaml biosphere entry to 'Particulate Matter, < 2.5 um, to air', an upper bound: SRC-5's Appendix B.1 found 46 % of the dust after a wet scrubber below 2.5 um (D-011)) |
 
 ## Outside the methods (baseline)

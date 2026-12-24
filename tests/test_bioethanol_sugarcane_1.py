@@ -193,11 +193,31 @@ def test_the_bagasse_covers_steam_and_power(mass, duty):
         assert "69.5" in _text(doc) and "97.5" in _text(doc), doc
 
 
-def test_the_evaporator_heat_balance_closes(mass, duty, script):
+@pytest.fixture(scope="module")
+def temperature(sheet) -> dict[str, float]:
+    states = {s["id"]: s.get("state", {}).get("design", {}) for s in sheet["streams"]}
+    return {sid: st["temperature"]["value"] for sid, st in states.items() if "temperature" in st}
+
+
+def test_the_hot_condensate_warms_the_mill(mass, temperature, script):
+    """Cane, make-up water and condensate in = juice and bagasse out, at one heat capacity (D-005)."""
+    def heat(*sids: str) -> float:
+        return sum(_total(mass[s]) * temperature[s] for s in sids) * script.CP_JUICE / 3600.0
+
+    assert temperature["S2"] == temperature["S10"] == 378.15  # the condensate returns hot, not cooled
+    assert heat("S4") == pytest.approx(heat("S2", "S3"), abs=2)
+    assert heat("S5", "S6") == pytest.approx(heat("S1", "S2", "S3"), abs=5)
+    assert temperature["S5"] == temperature["S6"] == pytest.approx(script.mill_temperature(script.material()), abs=0.01)
+    stated = f"{temperature['S6'] - 273.15:.1f} C"
+    assert stated == "45.5 C"
+    assert stated in _text("DESIGN.md") and stated in _text("equipment/equipment-list.yaml")
+
+
+def test_the_evaporator_heat_balance_closes(mass, duty, script, temperature):
     """Steam in = juice heating + cooling water; no vapour without a destination (D-007)."""
     cp, latent = script.CP_JUICE, script.LATENT_EVAP
     must = _total(mass["S11"]) * cp / 3600.0  # kW/K
-    juice = _total(mass["S6"]) * cp * 75.0 / 3600.0  # 30 to 105 C
+    juice = _total(mass["S6"]) * cp * (378.15 - temperature["S6"]) / 3600.0  # from the mill to 105 C
     first = duty["Q2"]  # first-effect vapour carries the heat of its steam
     last = _total(mass["S2"]) * latent / 3600.0 - first
     flash = duty["Q3"] - must * 25.0  # what the steriliser supplies beyond 105 to 130 C
@@ -207,9 +227,13 @@ def test_the_evaporator_heat_balance_closes(mass, duty, script):
     assert duty["Q19"] == pytest.approx(last + bleed - juice, abs=5)
     assert duty["Q19"] == pytest.approx(first + flash - juice, abs=5)
     assert duty["Q13"] == pytest.approx(must * 98.0, abs=2)  # 130 to 32 C, all of it
-    # the envelope of the juice section, without the split between the effects
-    warm = (_total(mass["S11"]) * 2.0 + (_total(mass["S2"]) + _total(mass["S9"]) - mass["S9"]["CAO"]) * 75.0) * cp / 3600.0
-    assert duty["Q2"] + duty["Q3"] == pytest.approx(duty["Q13"] + duty["Q19"] + warm, rel=1e-3)
+    # the envelope of mill and juice section with the condensate recycle inside: only streams that cross it, above
+    # the cane's temperature (the lime, 0.2 % of the juice, left out)
+    cane = temperature["S1"]
+    out = (_total(mass["S11"]) * (temperature["S12"] - cane) + (_total(mass["S9"]) - mass["S9"]["CAO"]) * (378.15 - cane)
+           + _total(mass["S5"]) * (temperature["S5"] - cane)) * cp / 3600.0
+    cold = _total(mass["S3"]) * (cane - temperature["S3"]) * cp / 3600.0
+    assert duty["Q2"] + duty["Q3"] == pytest.approx(duty["Q13"] + duty["Q19"] + out + cold, abs=10)
     design = _text("DESIGN.md")
     for value in (first, flash, juice, duty["Q19"], duty["Q13"], bleed):
         assert f"{value / 1000:.1f}" in design, value
@@ -255,7 +279,7 @@ def test_the_specific_flows_stated(mass, duty):
     water = sum(_total(mass[s]) for s in ("S3", "S19", "S24", "S40"))
     values = {"15.1 kg": _total(mass["S1"]), "3.66 kg": water, "0.031 kg": _total(mass["S7"]),
               "0.0082 kg": _total(mass["S23"]), "11.7 kg": _total(mass["S34"]), "0.56 kg": _total(mass["S9"]),
-              "5.05 kWh": sum(duty[f"Q{i}"] for i in range(13, 20))}
+              "5.29 kWh": sum(duty[f"Q{i}"] for i in range(13, 20))}
     readme = _text("README.md")
     for stated, flow in values.items():
         number = stated.split()[0]

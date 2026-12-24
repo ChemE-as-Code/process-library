@@ -13,14 +13,16 @@ What this script does that core's propagation does not:
 - it checks the sourced steam demand of the columns against the vapour-liquid equilibrium
   of ethanol and water (thermo's ChemSep NRTL, McCabe-Thiele pinches at constant molar overflow),
   and the fermentor's yeast concentration;
-- it closes the heat balance of the evaporator and of the whole juice section: every kW of vapour that
-  neither drives the second effect nor heats the juice goes to the vapour condenser (Q19).
+- it closes the heat balance over the mill, the evaporator and the condensate that returns hot from the
+  one to the other: the condensate sets the temperature of the mixed juice and the bagasse, and every kW
+  of vapour that neither drives the second effect nor heats the juice goes to the vapour condenser (Q19).
 
 Run: cheme run scripts/balance.py (prints the tables; writes the balance-output JSON when the environment
 variable BALANCE_OUTPUT names a file).
 
 Not included: heats of mixing, heat losses other than the boiler's and the live steam's 5 %, the
-cooling of the evaporator's condensate (it goes hot to the mills), the scrubber pumps. It is a screening balance, not a process simulation.
+heat of the mills' drives (taken as lost to the surroundings, D-005), the sensible heat of the bagasse
+in the boiler, the scrubber pumps. It is a screening balance, not a process simulation.
 """
 
 from __future__ import annotations
@@ -73,7 +75,7 @@ ETA_GENERATOR = 0.95  # SRC-3
 P_MP, P_LP, P_COND = 6e5, 2.5e5, 0.11e5  # SRC-2 (6 and 2.5 bar), SRC-1 (0.11 bar)
 LATENT_EVAP = 2200.0  # kJ/kg, water evaporated at 0.7 to 2 bar(a) (IAPWS-95, rounded)
 CP_JUICE = 3.7  # kJ/(kg K), juice and must of 14 to 19 wt% sugars (ASSUMED)
-T_JUICE, T_CLEAR, T_STER, T_MUST = 303.15, 378.15, 403.15, 305.15  # K: juice from the mill, SRC-7 (105 C), SRC-2 (130 and 32 C)
+T_CANE, T_MAKEUP, T_CLEAR, T_STER, T_MUST = 303.15, 298.15, 378.15, 403.15, 305.15  # K: ambient (ASSUMED, D-002, D-005), SRC-7 (105 C), SRC-2 (130 and 32 C)
 T_FW = 383.15  # K, SRC-3: 110 C
 STEAM_LOSS = 0.05  # of the live steam for the process, SRC-2
 DH_MP, DH_LP = 2090.0, 2180.0  # kJ/kg, SRC-2 Table 6
@@ -277,6 +279,13 @@ def columns(s: dict, c: dict) -> dict:
             "x_pinch": x_p, "r": r, "d_b": d_b, "q_b_min": max(0.0, ((r_min + 1) * d_b - d_a) * lam / 3600.0)}
 
 
+def mill_temperature(s: dict) -> float:
+    """K, juice and bagasse leaving the mill: cane, make-up water and the condensate at the clarified juice's
+    temperature (where the evaporator's latent balance leaves it), mixed without loss at one heat capacity."""
+    streams = ((s["S1"], T_CANE), (s["makeup"], T_MAKEUP), (s["evaporated"], T_CLEAR))
+    return sum(total(x) * t for x, t in streams) / sum(total(x) for x, _ in streams)
+
+
 # ---- duties -------------------------------------------------------------------------------------
 def duties(s: dict, c: dict) -> dict:
     from CoolProp.CoolProp import PropsSI
@@ -292,7 +301,7 @@ def duties(s: dict, c: dict) -> dict:
     dh_w = (PropsSI("H", "P", 101325, "Q", 1, "Water") - PropsSI("H", "P", 101325, "T", 308.15, "Water")) / 1000.0
     q_prod = (p["ETOH"] * dh_e + p["H2O"] * dh_w) / 3600.0
     heat_in = c["q"]["column_a"] + c["q"]["column_b"] + c["q"]["dehydration"]
-    q_juice = total(s["juice"]) * CP_JUICE * (T_CLEAR - T_JUICE) / 3600.0  # 30 to 105 C
+    q_juice = total(s["juice"]) * CP_JUICE * (T_CLEAR - mill_temperature(s)) / 3600.0  # to 105 C
     # evaporator, two effects. The first makes vapour with all the heat of its steam, the second evaporates the rest.
     # The steriliser's steam fixes the temperature at which the must leaves the evaporator; between the juice's 105 C
     # and that temperature the must gives up heat as flash vapour, which spares first-effect vapour.
@@ -356,11 +365,16 @@ def main() -> None:
     print(f"    first-effect vapour {d['q_first']:.0f} kW less the second effect's need {d['q_last'] - d['q_flash']:.0f} kW (last-effect vapour {d['q_last']:.0f}, of it "
           f"{d['q_flash']:.0f} flashed as the must cools to {d['t_evap'] - 273.15:.1f} C) leaves {d['q_bleed']:.0f} kW")
     print(f"    vapour for use {d['q_last'] + d['q_bleed']:.0f} kW = juice heating {d['q_juice']:.0f} + vapour condenser {d['q_vap_cw']:.0f} kW")
-    # envelope of the juice section: steam in = cooling water + what the must, the condensate and the filter cake carry out
-    # above the juice's temperature (the condensate leaves at the evaporator's inlet temperature by the latent balance)
-    warm = (total(s["must"]) * (T_MUST - T_JUICE) + (s["evaporated"]["H2O"] + total(s["cake"]) - s["cake"]["CAO"]) * (T_CLEAR - T_JUICE)) * CP_JUICE / 3600.0
+    # envelope of mill and juice section, the condensate inside it: steam in = cooling water + what the must, the filter
+    # cake and the bagasse carry out above the cane's temperature, less what the cold make-up water takes up
+    t_mix = mill_temperature(s)
+    cond = s["evaporated"]["H2O"] * CP_JUICE * (T_CLEAR - T_CANE) / 3600.0
+    print(f"    mill: condensate at {T_CLEAR - 273.15:.0f} C brings {cond:.0f} kW above the cane's temperature; juice and bagasse leave at {t_mix - 273.15:.1f} C, "
+          f"{total(s['juice']) * CP_JUICE * (t_mix - T_CANE) / 3600.0:.0f} kW in the juice and {bag * CP_JUICE * (t_mix - T_CANE) / 3600.0:.0f} kW in the bagasse")
+    warm = (total(s["must"]) * (T_MUST - T_CANE) + (total(s["cake"]) - s["cake"]["CAO"]) * (T_CLEAR - T_CANE) + bag * (t_mix - T_CANE)
+            + total(s["makeup"]) * (T_CANE - T_MAKEUP)) * CP_JUICE / 3600.0
     q_in = c["q"]["evaporation"] + c["q"]["sterilisation"]
-    print(f"    juice section: steam {q_in:.0f} kW = must cooler {d['q_must']:.0f} + vapour condenser {d['q_vap_cw']:.0f} + sensible heat out {warm:.0f} kW, "
+    print(f"    mill and juice section: steam {q_in:.0f} kW = must cooler {d['q_must']:.0f} + vapour condenser {d['q_vap_cw']:.0f} + sensible heat out {warm:.0f} kW, "
           f"residual {q_in - d['q_must'] - d['q_vap_cw'] - warm:.1f} kW")
     print(f"  beer column: feed x {k['x_f']:.4f}, bubble point {k['t_f']:.1f} K, y* {k['y_max']:.3f}, vapour y {k['y_a']:.3f}: least {k['q_a_min']:.0f} kW, "
           f"at the design vapour {k['q_a']:.0f} kW, sourced {c['q']['column_a']:.0f} kW")
@@ -379,6 +393,9 @@ def main() -> None:
     streams = {n: {"duty": round(v, 1)} for n, v in q.items()}
     streams["S1"] = {"flow": CANE}
     air = s["air"]
+    mk, ev = total(s["makeup"]), s["evaporated"]["H2O"]
+    streams["S4"] = {"temperature": round((mk * T_MAKEUP + ev * T_CLEAR) / (mk + ev), 2)}
+    streams["S5"] = streams["S6"] = {"temperature": round(t_mix, 2)}
     streams["S35"] = {"flow": round(total(air), 1), "composition": {"O2": round(air["O2"] / total(air), 6), "N2": round(air["N2"] / total(air), 6)}}
     streams["S7"] = {"flow": round(s["cake"]["CAO"], 1)}
     streams["S23"] = {"flow": round(ACID * litres / 1000.0, 1)}
