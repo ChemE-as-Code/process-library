@@ -1,0 +1,486 @@
+# The flowsheet: the source of the BFD and PFD (`cheme process build` writes process/*.xml;
+# never edit those). Schema cheme/process/v1 (`cheme schema process-flowsheet`).
+#
+# N-Methyldiethanolamine from methylamine and ethylene oxide without water, excess methylamine
+# and N-methylethanolamine recycled, 10 kt/a (D-001, D-002). Where the values come from:
+# - the ethylene oxide feed is the capacity basis (ASSUMED, D-002); the fresh methylamine is
+#   solved by a design specification (`specs:`, core ADR 0070) for 1.7 mol of methylamine per mol
+#   of ethylene oxide at the reactor, Example 8 of RU 2 380 354 C1 (SRC-1, D-004);
+# - R101 is a stirred tank (`reactor: cstr`) with the rate laws of process/reactions.yaml, fitted
+#   to that example, in the volume its ethylene oxide load gives. R102, the ripening of the remaining ethylene oxide in the desorber V-102, is a
+#   conversion step with the selectivities that complete the example (D-004, D-005);
+# - D102's split is the Raoult flash of scripts/balance.py; the columns' splits (`recovery:`) and
+#   the vent are ASSUMED design specifications (D-005, D-006);
+# - the three recycles (methylamine S7 and S9, MMEA S11) are torn (core ADR 0060) and solved with
+#   the specification by `cheme process propagate --fill`;
+# - pressures are ASSUMED inside the sources' ranges; the column temperatures are bubble points
+#   and, like every duty and power, come from scripts/balance.py (D-005 to D-008).
+schema: cheme/process/v1
+kind: flowsheet
+title: N-Methyldiethanolamine (MDEA) from methylamine and ethylene oxide (10 kt/a)
+units:
+  pressure: kPa(a)
+  temperature: K
+  flow: kg/h
+  duty: kW
+  enthalpy: kJ/kmol
+cases:
+  - id: design
+    description: "Design case: 1000 kg/h of ethylene oxide, about 10 kt/a of MDEA in 8000 h, methylamine to ethylene oxide 1.7 mol/mol at the reactor (Example 8 of RU 2 380 354 C1; D-002, D-004)"
+    default: true
+    capacity: 1.26 t/h MDEA
+    provenance: assumed
+    source: "D-002: a normalisation basis for the inventory, not a commercial plant claim"
+tolerance: {abs: 0.5, rel: 0.002}   # balances: |in - out| <= abs + rel * max(in, out), kg/h
+tears:
+  - stream: S7
+    initial: {flow: 720, unit: kg/h, basis: mole_fraction, composition: {MMA: 0.965, MMEA: 0.035}}
+  - stream: S9
+    initial: {flow: 170, unit: kg/h, basis: mole_fraction, composition: {MMA: 1.0}}
+  - stream: S11
+    initial: {flow: 1550, unit: kg/h, basis: mole_fraction, composition: {MMEA: 0.998, MDEA: 0.002}}
+convergence: {method: wegstein, max_iterations: 400}
+specs:
+  - id: ratio
+    vary: {stream: S1, initial: 346}
+    target: {stream: S3, component: MMA, quantity: ratio, basis: mole, per: {stream: S2, component: EO}, value: 1.7}
+    provenance: given
+    source: "RU 2 380 354 C1 (SRC-1), Example 8: methylamine to ethylene oxide 1.7 mol/mol, the recycled MMEA fed besides (D-004)"
+
+feeds:
+  - {id: EOF, title: "Ethylene oxide (ethylene-oxide-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: MMAF, title: "Methylamine, anhydrous (methylamines-1)", category: raw_material, ports: [{id: out, direction: out}]}
+  - id: MPS
+    title: MP steam 1500 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: MP
+      pressure: {value: 1500, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 471.4, provenance: assumed, source: "saturation at 1500 kPa(a), D-008"}
+    ports:
+      - {id: d102, direction: out, kind: energy}
+      - {id: c102, direction: out, kind: energy}
+  - id: HPS
+    title: HP steam 4000 kPa(a)
+    category: utility
+    utility:
+      kind: steam
+      level: HP
+      pressure: {value: 4000, provenance: assumed, source: "design basis, D-008"}
+      supply_temperature: {value: 523.5, provenance: assumed, source: "saturation at 4000 kPa(a), D-008"}
+    ports:
+      - {id: c101, direction: out, kind: energy}
+      - {id: c103, direction: out, kind: energy}
+  - id: POWER
+    title: Electric power
+    category: utility
+    utility: {kind: electricity}
+    ports:
+      - {id: m101, direction: out, kind: energy}
+      - {id: r101, direction: out, kind: energy}
+      - {id: vac, direction: out, kind: energy}
+products:
+  - {id: MDEAP, title: N-Methyldiethanolamine to storage, category: product, ports: [{id: in, direction: in}]}
+  - {id: RES, title: "MDEA column residue (ethoxylated MDEA) to incineration", category: by_product, ports: [{id: in, direction: in}]}
+  - {id: VENT, title: Methylamine vent to the site's acid scrubber, category: off_gas, ports: [{id: in, direction: in}]}
+  - id: CW
+    title: Cooling water return
+    category: utility
+    utility:
+      kind: cooling_water
+      supply_temperature: {value: 298.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 308.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: r101, direction: in, kind: energy}
+      - {id: x101, direction: in, kind: energy}
+      - {id: c102, direction: in, kind: energy}
+      - {id: c103, direction: in, kind: energy}
+  - id: CHW
+    title: Chilled water return
+    category: utility
+    utility:
+      kind: refrigerant
+      supply_temperature: {value: 280.15, provenance: assumed, source: "design basis, D-008"}
+      return_temperature: {value: 287.15, provenance: assumed, source: "design basis, D-008"}
+    ports:
+      - {id: c101, direction: in, kind: energy}
+
+blocks:
+  - id: RXN
+    title: Amine feed, ethoxylation and ripening with methylamine desorption
+    class: ReactingChemicals
+    ports:
+      - {id: mma, direction: in}
+      - {id: eo, direction: in}
+      - {id: rec1, direction: in}
+      - {id: rec2, direction: in}
+      - {id: vent, direction: out}
+      - {id: out, direction: out}
+      - {id: pw1, direction: in, kind: energy}
+      - {id: pw2, direction: in, kind: energy}
+      - {id: stm, direction: in, kind: energy}
+      - {id: cw1, direction: out, kind: energy}
+      - {id: cw2, direction: out, kind: energy}
+  - id: REC
+    title: Methylamine and MMEA recovery
+    class: Distilling
+    ports:
+      - {id: in, direction: in}
+      - {id: mma, direction: out}
+      - {id: mmea, direction: out}
+      - {id: crude, direction: out}
+      - {id: stm1, direction: in, kind: energy}
+      - {id: stm2, direction: in, kind: energy}
+      - {id: pw, direction: in, kind: energy}
+      - {id: chw, direction: out, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+  - id: PUR
+    title: MDEA distillation
+    class: Distilling
+    ports:
+      - {id: crude, direction: in}
+      - {id: mdea, direction: out}
+      - {id: res, direction: out}
+      - {id: stm, direction: in, kind: energy}
+      - {id: cw, direction: out, kind: energy}
+
+steps:
+  # ---------------------------------------------------------------- reaction (D-004, D-005)
+  - id: M101
+    block: RXN
+    title: Amine feed drum and feed pump (fresh and recycled methylamine, recycled MMEA)
+    class: Mixing
+    links: [{target: equipment, ref: V-101}, {target: equipment, ref: P-101}]
+    ports:
+      - {id: mma, direction: in, delegates: mma}
+      - {id: rec, direction: in}
+      - {id: rec1, direction: in, delegates: rec1}
+      - {id: rec2, direction: in, delegates: rec2}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw1}
+  - id: M102
+    block: RXN
+    title: Ethylene oxide injection into the reactor's cooling loop
+    class: Mixing
+    links: [{target: equipment, ref: P-102}]
+    ports:
+      - {id: am, direction: in}
+      - {id: eo, direction: in, delegates: eo}
+      - {id: out, direction: out}
+  - id: R101
+    block: RXN
+    title: Stirred ethoxylation reactor with external cooling loop, liquid at 1013 kPa(a)
+    class: ReactingChemicals
+    reactions: [R1, R2, R3]
+    reactor: cstr
+    tank:
+      volume: 0.588
+      provenance: given
+      source: "RU 2 380 354 C1 (SRC-1), Example 8: 1.7 kg of ethylene oxide per hour and litre of mixing reactor, for 1000 kg/h (liquid volume; D-004, L-4)"
+    links: [{target: equipment, ref: R-101}, {target: equipment, ref: P-103}, {target: equipment, ref: E-101}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+      - {id: pw, direction: in, kind: energy, delegates: pw2}
+      - {id: cw, direction: out, kind: energy, delegates: cw1}
+  - id: R102
+    block: RXN
+    title: Ripening zone of the desorber (the rest of the ethylene oxide reacts, adiabatic)
+    class: ReactingChemicals
+    reactions: [R1, R2, R3]
+    reactor: conversion
+    selectivity:
+      key: EO
+      conversion: 1.0
+      products: {MDEA: 0.650856, HE: 0.057948}
+      provenance: calculated
+      source: "scripts/balance.py: what completes Example 8 of RU 2 380 354 C1 (SRC-1) after its mixing reactor, per kmol of ethylene oxide converted, the ethylene oxide converted completely (D-004)"
+    links: [{target: equipment, ref: V-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: out, direction: out}
+  - id: D102
+    block: RXN
+    title: Desorber, methylamine boiled off at the reactor's pressure
+    class: Separating
+    recovery:
+      outlets:
+        vap: {MMA: 0.7485, MMEA: 0.0279, MDEA: 0.0014, HE: 0.0}
+      provenance: calculated
+      source: "scripts/balance.py: flash at 413.15 K and 1013 kPa(a) (SRC-1, Example 8: 140 C, 10 atm) with Raoult's law (D-005)"
+    links: [{target: equipment, ref: V-102}, {target: equipment, ref: E-102}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vap, direction: out}
+      - {id: liq, direction: out, delegates: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+  - id: X101
+    block: RXN
+    title: Methylamine condenser and drum, inerts vent
+    class: SplittingMaterial
+    split: {vent: 0.001}
+    links: [{target: equipment, ref: E-103}, {target: equipment, ref: V-103}]
+    ports:
+      - {id: in, direction: in}
+      - {id: vent, direction: out, delegates: vent}
+      - {id: rec, direction: out}
+      - {id: cw, direction: out, kind: energy, delegates: cw2}
+  # ---------------------------------------------------------------- recovery (D-006)
+  - id: C101
+    block: REC
+    title: Methylamine column (methylamine overhead, recycled)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {MMA: 0.9999, MMEA: 0.0002}
+      provenance: assumed
+      source: "D-006: ASSUMED split at 400 kPa(a) (US 8 674 140 B2, SRC-3: 4 bar, 15 theoretical plates); methylamine is about sixty times more volatile than MMEA at the bottom and more at the top"
+    links: [{target: equipment, ref: C-101}, {target: equipment, ref: P-104}]
+    ports:
+      - {id: in, direction: in, delegates: in}
+      - {id: top, direction: out, delegates: mma}
+      - {id: bot, direction: out}
+      - {id: stm, direction: in, kind: energy, delegates: stm1}
+      - {id: chw, direction: out, kind: energy, delegates: chw}
+  - id: C102
+    block: REC
+    title: MMEA column under vacuum (N-methylethanolamine overhead, recycled)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {MMA: 1.0, MMEA: 0.998, MDEA: 0.003}
+      provenance: assumed
+      source: "D-006: ASSUMED split at 5.3 kPa(a) top (RU 1 783 771 C, SRC-2: vacuum down to 40 mmHg, MMEA overhead near 95 C)"
+    links: [{target: equipment, ref: C-102}, {target: equipment, ref: K-101}, {target: equipment, ref: P-105}, {target: equipment, ref: E-105}]
+    ports:
+      - {id: in, direction: in}
+      - {id: top, direction: out, delegates: mmea}
+      - {id: bot, direction: out, delegates: crude}
+      - {id: stm, direction: in, kind: energy, delegates: stm2}
+      - {id: pw, direction: in, kind: energy, delegates: pw}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+  # ---------------------------------------------------------------- purification (D-006)
+  - id: C103
+    block: PUR
+    title: MDEA column under vacuum (MDEA overhead, heavy residue)
+    class: Distilling
+    recovery:
+      outlets:
+        top: {MMEA: 1.0, MDEA: 0.99, HE: 0.01}
+      provenance: assumed
+      source: "D-006: ASSUMED split at 4 kPa(a) top; 1 % of the MDEA stays in the residue so that its bottoms remain below 473 K (US 8 674 140 B2, SRC-3: not above 200 C)"
+    links: [{target: equipment, ref: C-103}, {target: equipment, ref: E-104}]
+    ports:
+      - {id: in, direction: in, delegates: crude}
+      - {id: top, direction: out, delegates: mdea}
+      - {id: bot, direction: out, delegates: res}
+      - {id: stm, direction: in, kind: energy, delegates: stm}
+      - {id: cw, direction: out, kind: energy, delegates: cw}
+
+streams:
+  - id: S1
+    title: Fresh methylamine
+    from: MMAF.out
+    to: M101.mma
+    template: process
+    state:
+      design:
+        temperature: {value: 314.97, provenance: assumed, source: "D-003: as methylamines-1 delivers it (its stream S16)"}
+        pressure: {value: 600, provenance: assumed, source: "D-003: as methylamines-1 delivers it"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        composition: {basis: mass_fraction, values: {MMA: 1.0}, provenance: assumed, source: "D-003: methylamines-1's anhydrous product; its traces not modelled"}
+        flow: {value: 346.869, provenance: calculated, source: 'cheme process propagate: spec ratio (S3 MMA per S2 EO (mole) 1.7)', fingerprint: 01923c7173e79809}
+  - id: S2
+    title: Ethylene oxide
+    from: EOF.out
+    to: M102.eo
+    template: process
+    state:
+      design:
+        temperature: {value: 283.15, provenance: assumed, source: "D-003: as ethylene-oxide-1 delivers it (its stream S32)"}
+        pressure: {value: 400, provenance: assumed, source: "D-003: from storage under nitrogen; P-102 raises it to the reactor's pressure"}
+        phase: {value: liquid, provenance: assumed, source: "D-003"}
+        flow: {value: 1000, provenance: assumed, source: "D-002: the capacity basis, 22.70 kmol/h"}
+        composition: {basis: mass_fraction, values: {EO: 1.0}, provenance: assumed, source: "D-003: high-purity ethylene oxide (its water, about 15 ppm by weight, not modelled)"}
+  - id: S3
+    title: Amine feed at the pump discharge
+    from: M101.out
+    to: M102.am
+    template: process
+    state:
+      design:
+        temperature: {value: 313.02, provenance: assumed, source: "scripts/balance.py: S1, S7, S9 and S11 mixed adiabatically, with P-101's work (D-007)"}
+        pressure: {value: 1213, provenance: assumed, source: "D-004: P-101's discharge"}
+        phase: {value: liquid, provenance: assumed, source: "D-004"}
+        flow: {value: 2806.89, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S7 S9 S11', fingerprint: 1d3b693305bcbfe1}
+        composition: {basis: mole_fraction, values: {EO: 0.0, MMA: 0.643428, MMEA: 0.355788, MDEA: 0.000784459, HE: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M101 from S1 S7 S9 S11', fingerprint: ca0e159c3afd6050}
+  - id: S16
+    title: Reactor feed (amines and ethylene oxide, before reaction)
+    from: M102.out
+    to: R101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 307.14, provenance: assumed, source: "scripts/balance.py: S2 and S3 mixed adiabatically, no reaction counted (D-007)"}
+        pressure: {value: 1013, provenance: assumed, source: "D-004: the reactor's pressure, after the injection"}
+        phase: {value: liquid, provenance: assumed, source: "D-004; a balance point: the two meet in the hot cooling loop, not in a feed line (D-009)"}
+        flow: {value: 3806.89, provenance: calculated, source: 'cheme process propagate: mixer M102 from S2 S3', fingerprint: 52354c0c40fecc39}
+        composition: {basis: mole_fraction, values: {EO: 0.274567, MMA: 0.466764, MMEA: 0.2581, MDEA: 0.000569072, HE: 0.0}, provenance: calculated, source: 'cheme process propagate: mixer M102 from S2 S3', fingerprint: 4d80adaf6c72407e}
+  - id: S4
+    title: Reactor effluent (83 % of the ethylene oxide converted)
+    from: R101.out
+    to: R102.in
+    template: process
+    state:
+      design:
+        temperature: {value: 358.15, provenance: given, source: "RU 2 380 354 C1 (SRC-1), Example 8: 85 C (D-004)"}
+        pressure: {value: 1013, provenance: given, source: "RU 2 380 354 C1 (SRC-1), Example 8: 10 atm (D-004)"}
+        phase: {value: liquid, provenance: assumed, source: "D-004: below its bubble pressure limit (scripts/balance.py)"}
+        flow: {value: 3806.89, provenance: calculated, source: 'cheme process propagate: reactor R101 from S16', fingerprint: b1f4ce26b654862c}
+        composition: {basis: mole_fraction, values: {EO: 0.0604397, MMA: 0.444008, MMEA: 0.363666, MDEA: 0.128395, HE: 0.00349109}, provenance: calculated, source: 'cheme process propagate: reactor R101 from S16', fingerprint: ebafd4a0f1a29a23}
+  - id: S5
+    title: Ripened mixture (no ethylene oxide left)
+    from: R102.out
+    to: D102.in
+    template: process
+    state:
+      design:
+        temperature: {value: 403.02, provenance: assumed, source: "scripts/balance.py: R102 adiabatic from S4 (D-005)"}
+        pressure: {value: 1013, provenance: given, source: "RU 2 380 354 C1 (SRC-1): the desorber at the reactor's pressure (D-005)"}
+        phase: {value: liquid, provenance: assumed, source: "D-005: taken as liquid; methylamine starts to boil off here, counted in D102"}
+        flow: {value: 3806.89, provenance: calculated, source: 'cheme process propagate: reactor R102 from S4', fingerprint: a70400d3f62cb766}
+        composition: {basis: mole_fraction, values: {EO: 9.25564e-19, MMA: 0.457566, MMEA: 0.356468, MDEA: 0.178522, HE: 0.00744332}, provenance: calculated, source: 'cheme process propagate: reactor R102 from S4', fingerprint: b677ba827d0ac74b}
+  - id: S6
+    title: Desorbed methylamine vapour
+    from: D102.vap
+    to: X101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 413.15, provenance: given, source: "RU 2 380 354 C1 (SRC-1), Example 8: desorber at 140 C (D-005)"}
+        pressure: {value: 1013, provenance: given, source: "RU 2 380 354 C1 (SRC-1), Example 8 (D-005)"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 684.549, provenance: calculated, source: 'cheme process propagate: separator D102 from S5', fingerprint: a5368174b5127ce0}
+        composition: {basis: mole_fraction, values: {EO: 0.0, MMA: 0.971092, MMEA: 0.0281994, MDEA: 0.000708655, HE: 0.0}, provenance: calculated, source: 'cheme process propagate: separator D102 from S5', fingerprint: a5368174b5127ce0}
+  - id: S7
+    title: Condensed methylamine recycle
+    from: X101.rec
+    to: M101.rec
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: condensed near 335 K and subcooled in E-103 on cooling water, so that V-101's content stays liquid"}
+        pressure: {value: 1013, provenance: assumed, source: "D-005"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 683.849, provenance: calculated, source: 'cheme process propagate: recycle X101 from S6 (tear, broyden)', fingerprint: f6f2f9ddb9979e61}
+        composition: {basis: mole_fraction, values: {EO: 0.0, MMA: 0.971089, MMEA: 0.0282019, MDEA: 0.000708639, HE: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle X101 from S6 (tear, broyden)', fingerprint: f6f2f9ddb9979e61}
+  - id: S8
+    title: Desorbed reaction mixture
+    from: D102.liq
+    to: C101.in
+    template: process
+    state:
+      design:
+        temperature: {value: 413.15, provenance: given, source: "RU 2 380 354 C1 (SRC-1), Example 8: 140 C (D-005)"}
+        pressure: {value: 1013, provenance: given, source: "RU 2 380 354 C1 (SRC-1), Example 8 (D-005)"}
+        phase: {value: liquid, provenance: assumed, source: "D-005"}
+        flow: {value: 3122.34, provenance: calculated, source: 'cheme process propagate: separator D102 from S5', fingerprint: a5368174b5127ce0}
+        composition: {basis: mole_fraction, values: {EO: 1.42985e-18, MMA: 0.177777, MMEA: 0.535322, MDEA: 0.275402, HE: 0.0114987}, provenance: calculated, source: 'cheme process propagate: separator D102 from S5', fingerprint: a5368174b5127ce0}
+  - id: S9
+    title: Methylamine recycle from C-101
+    from: C101.top
+    to: M101.rec1
+    template: process
+    state:
+      design:
+        temperature: {value: 302.36, provenance: assumed, source: "scripts/balance.py: boiling point at 400 kPa(a) (D-006)"}
+        pressure: {value: 600, provenance: assumed, source: "D-005: P-104's discharge to V-101 (500 kPa(a)); C-101's top is at 400 kPa(a) (SRC-3, D-006)"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: total condenser, pumped"}
+        flow: {value: 214.643, provenance: calculated, source: 'cheme process propagate: recycle C101 from S8 (tear, broyden)', fingerprint: f6f2f9ddb9979e61}
+        composition: {basis: mole_fraction, values: {EO: 0.0, MMA: 0.999398, MMEA: 0.000601994, MDEA: 0.0, HE: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C101 from S8 (tear, broyden)', fingerprint: f6f2f9ddb9979e61}
+  - id: S10
+    title: Methylamine-free mixture
+    from: C101.bot
+    to: C102.in
+    template: process
+    state:
+      design:
+        temperature: {value: 490.62, provenance: assumed, source: "scripts/balance.py: bubble point at 410 kPa(a) (D-006)"}
+        pressure: {value: 410, provenance: assumed, source: "D-006"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 2907.69, provenance: calculated, source: 'cheme process propagate: separator C101 from S8', fingerprint: 358bd02bca4f0ca1}
+        composition: {basis: mole_fraction, values: {EO: 1.73919e-18, MMA: 2.16239e-05, MMEA: 0.651007, MDEA: 0.334985, HE: 0.0139864}, provenance: calculated, source: 'cheme process propagate: separator C101 from S8', fingerprint: 358bd02bca4f0ca1}
+  - id: S11
+    title: MMEA recycle
+    from: C102.top
+    to: M101.rec2
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: condensed at 359 K and 5.3 kPa(a), then cooled in E-105 on cooling water, so that V-101's content stays liquid"}
+        pressure: {value: 600, provenance: assumed, source: "D-005: P-105's discharge to V-101 (500 kPa(a)); C-102's top is at 5.3 kPa(a) (SRC-2, D-006)"}
+        phase: {value: liquid, provenance: assumed, source: "D-006: total condenser, pumped and cooled"}
+        flow: {value: 1561.53, provenance: calculated, source: 'cheme process propagate: recycle C102 from S10 (tear, broyden)', fingerprint: f6f2f9ddb9979e61}
+        composition: {basis: mole_fraction, values: {EO: 0.0, MMA: 3.32269e-05, MMEA: 0.998423, MDEA: 0.00154417, HE: 0.0}, provenance: calculated, source: 'cheme process propagate: recycle C102 from S10 (tear, broyden)', fingerprint: f6f2f9ddb9979e61}
+  - id: S12
+    title: Crude MDEA
+    from: C102.bot
+    to: C103.in
+    template: process
+    state:
+      design:
+        temperature: {value: 436.0, provenance: assumed, source: "scripts/balance.py: bubble point at 7.5 kPa(a) (D-006)"}
+        pressure: {value: 7.5, provenance: assumed, source: "D-006: 2.2 kPa over the packing"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 1346.26, provenance: calculated, source: 'cheme process propagate: separator C102 from S10', fingerprint: 4e3317160d50e193}
+        composition: {basis: mole_fraction, values: {EO: 4.97952e-18, MMA: 0.0, MMEA: 0.00372783, MDEA: 0.956227, HE: 0.0400448}, provenance: calculated, source: 'cheme process propagate: separator C102 from S10', fingerprint: 4e3317160d50e193}
+  - id: S13
+    title: N-Methyldiethanolamine
+    from: C103.top
+    to: MDEAP.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-006: cooled for storage in E-104"}
+        pressure: {value: 300, provenance: assumed, source: "D-006: rundown pump"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 1261.42, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: 18e13bb3a2daf182}
+        composition: {basis: mole_fraction, values: {EO: 0.0, MMA: 0.0, MMEA: 0.00392076, MDEA: 0.995658, HE: 0.000421173}, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: 18e13bb3a2daf182}
+  - id: S14
+    title: Residue (ethoxylated MDEA with MDEA)
+    from: C103.bot
+    to: RES.in
+    template: process
+    state:
+      design:
+        temperature: {value: 462.46, provenance: assumed, source: "scripts/balance.py: bubble point at 5 kPa(a) (D-006)"}
+        pressure: {value: 5, provenance: assumed, source: "D-006: 1 kPa over the packing"}
+        phase: {value: liquid, provenance: assumed, source: "D-006"}
+        flow: {value: 84.8366, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: 18e13bb3a2daf182}
+        composition: {basis: mole_fraction, values: {EO: 1.01196e-16, MMA: 0.0, MMEA: 0.0, MDEA: 0.194329, HE: 0.805671}, provenance: calculated, source: 'cheme process propagate: separator C103 from S12', fingerprint: 18e13bb3a2daf182}
+  - id: S15
+    title: Vent of the methylamine drum
+    from: X101.vent
+    to: VENT.in
+    template: process
+    state:
+      design:
+        temperature: {value: 313.15, provenance: assumed, source: "D-005: as the condensate"}
+        pressure: {value: 1013, provenance: assumed, source: "D-005"}
+        phase: {value: vapor, provenance: assumed, source: "D-005"}
+        flow: {value: 0.684549, provenance: calculated, source: 'cheme process propagate: splitter X101 from S6', fingerprint: 632edf38e3680dfa}
+        composition: {basis: mole_fraction, values: {EO: 0.0, MMA: 0.971092, MMEA: 0.0281994, MDEA: 0.000708655, HE: 0.0}, provenance: calculated, source: 'cheme process propagate: splitter X101 from S6', fingerprint: 1a3b98c241aefeb5}
+  - {id: Q1, title: "R-101 to cooling water (E-101)", kind: energy, from: R101.cw, to: CW.r101, state: {design: {duty: {value: 526.4, provenance: assumed, source: "scripts/balance.py: the reaction heat less the heating of the feeds to 358 K (D-007)"}}}}
+  - {id: Q2, title: "Desorber heating (E-102)", kind: energy, from: MPS.d102, to: D102.stm, state: {design: {duty: {value: 144.9, provenance: assumed, source: "scripts/balance.py: V-102 heated to 413 K and methylamine boiled off (D-007)"}}}}
+  - {id: Q3, title: "Methylamine condenser (E-103)", kind: energy, from: X101.cw, to: CW.x101, state: {design: {duty: {value: 176.3, provenance: assumed, source: "scripts/balance.py: S6 cooled, condensed and subcooled to 313 K (D-005, D-007)"}}}}
+  - {id: Q4, title: "C-101 reboiler", kind: energy, from: HPS.c101, to: C101.stm, state: {design: {duty: {value: 225.6, provenance: assumed, source: "scripts/balance.py: C-101's balance (D-007)"}}}}
+  - {id: Q5, title: "C-101 condenser", kind: energy, from: C101.chw, to: CHW.c101, state: {design: {duty: {value: 76.9, provenance: assumed, source: "scripts/balance.py: C-101 at reflux ratio 0.7 (D-007)"}}}}
+  - {id: Q6, title: "C-102 reboiler", kind: energy, from: MPS.c102, to: C102.stm, state: {design: {duty: {value: 230.5, provenance: assumed, source: "scripts/balance.py: C-102's balance (D-007)"}}}}
+  - {id: Q7, title: "C-102 condenser and MMEA recycle cooler E-105", kind: energy, from: C102.cw, to: CW.c102, state: {design: {duty: {value: 503.8, provenance: assumed, source: "scripts/balance.py: C-102 at reflux ratio 0.5, 446.9 kW, and the recycle cooled to 313 K in E-105, 56.9 kW (D-005, D-007)"}}}}
+  - {id: Q8, title: "C-103 reboiler", kind: energy, from: HPS.c103, to: C103.stm, state: {design: {duty: {value: 302.9, provenance: assumed, source: "scripts/balance.py: C-103's balance (D-007)"}}}}
+  - {id: Q9, title: "C-103 condenser and product cooler E-104", kind: energy, from: C103.cw, to: CW.c103, state: {design: {duty: {value: 411.6, provenance: assumed, source: "scripts/balance.py: C-103 at reflux ratio 0.5, the product cooled to 313 K (D-007)"}}}}
+  - {id: P1, title: "Amine feed pump P-101", kind: energy, from: POWER.m101, to: M101.pw, state: {design: {duty: {value: 1.31, provenance: assumed, source: "scripts/balance.py: S3 from 500 to 1213 kPa(a), efficiency 0.60, drive 0.93, ASSUMED"}}}}
+  - {id: P2, title: "Ethylene oxide pump P-102 and loop pump P-103", kind: energy, from: POWER.r101, to: R101.pw, state: {design: {duty: {value: 11.37, provenance: assumed, source: "scripts/balance.py: S2 to 1213 kPa(a) and the cooling loop at 10 K and 250 kPa, efficiency 0.60, drive 0.93, ASSUMED"}}}}
+  - {id: P3, title: "Vacuum system K-101 and column pumps", kind: energy, from: POWER.vac, to: C102.pw, state: {design: {duty: {value: 20.6, provenance: assumed, source: "scripts/balance.py: liquid ring vacuum pumps 12 kW and the reflux, bottoms and rundown pumps 8 kW, ASSUMED, and P-104 and P-105 raising the recycles to V-101, 0.6 kW"}}}}
+layout: {bfd: {}, pfd: {}}
