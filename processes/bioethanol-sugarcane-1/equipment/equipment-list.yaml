@@ -1,0 +1,97 @@
+# The equipment list. Schema: `cheme schema equipment`.
+# As far as the PFD requires (concept stage): tags, types and services of the flowsheet steps, with
+# the flows of process/flowsheet.yaml. No design pressures, temperatures or materials are set (basic
+# engineering). All sizes ASSUMED.
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - id: eq_z101
+    TagName: Z-101
+    type: Mill
+    EquipmentDescription: 'Cane preparation (levellers, knives, shredder) and mill tandem with imbibition'
+    note: '500 t/h of clean chopped cane (S1), 150 t/h of imbibition water (S4), 138.9 t/h of bagasse at 50 wt% moisture (S5), 96 % of the sugars extracted (D-005); 8000 kW of electric drives at 16 kWh/t (SRC-2). Six mills ASSUMED (SRC-2: four to six).'
+  - id: eq_t201
+    TagName: T-201
+    type: Tank
+    EquipmentDescription: 'Liming tank: milk of lime dosed to the mixed juice'
+    note: '511 t/h of mixed juice (S6), 1022 kg/h of CaO (S7, SRC-7: 2 kg/t of juice) (D-006); residence time not set.'
+  - id: eq_t202
+    TagName: T-202
+    type: Vessel
+    EquipmentDescription: 'Juice heaters (105 C), clarifier and rotary mud filters'
+    note: '512 t/h of limed juice (S8), 18.5 t/h of filter cake at 75 wt% moisture (S9), 494 t/h of clarified juice (S10) (D-006). The heaters take 39.4 MW from the last-effect vapour and the hot must (scripts/balance.py, D-007).'
+  - id: eq_e201
+    TagName: E-201
+    type: Evaporator
+    EquipmentDescription: 'Juice evaporator: clarified juice to a must of 19 wt% sugars'
+    note: '135 t/h of water evaporated (S2, back to the mills as imbibition water) with 49.7 MW of 2.5 bar steam (Q2), 1.7 kg of water per kg of steam (D-007). SRC-1 has two evaporators of 3500 m2 in parallel for 540 t/h of cane, SRC-7 8000 m2 for 500 t/h: area of that order, not designed here.'
+  - id: eq_e202
+    TagName: E-202
+    type: HeatExchanger
+    EquipmentDescription: 'Must steriliser (130 C) with heat recovery to the juice, and must cooler to 32 C'
+    note: '359 t/h of must (S11, S12), 14.9 MW of 6 bar steam (Q3), 29.5 MW to cooling water (Q13) (D-007, D-011).'
+  - id: eq_t301
+    TagName: T-301
+    type: StirredTankReactor
+    EquipmentDescription: 'Yeast treatment tanks: the cream diluted 1:1 with water, sulfuric acid to pH 2 to 2.5, 1 to 2 h'
+    note: '149.9 t/h (S13); about 300 m3 working volume at 2 h and an ASSUMED 1000 kg/m3; 271 kg/h of H2SO4 (S23) (D-008). Acid-resistant material needed.'
+  - id: eq_r301
+    TagName: R-301
+    type: StirredTankReactor
+    EquipmentDescription: 'Closed fed-batch fermentors with external coolers, 32 to 35 C, staggered'
+    note: '508.5 t/h of must and yeast (S14); an 8.2 h cycle with filling, draining and cleaning (SRC-1) and an ASSUMED 1050 kg/m3 give 3970 m3 working volume, for example five of 1000 m3 at 80 % filling (ASSUMED; SRC-4: 300 to 3000 m3 each). Heat 8.7 MW as a harvest average, 7.7 MW of fermentation (Q14) and 1.0 MW of inversion (Q18); the peak of a batch is higher and sizes the coolers (I-3).'
+  - id: eq_v301
+    TagName: V-301
+    type: Vessel
+    EquipmentDescription: 'Off-gas collection of the closed fermentors and foam knock-out'
+    note: '34.1 t/h of off-gas, 95 wt% CO2 (S17) (D-009).'
+  - id: eq_a301
+    TagName: A-301
+    type: Column
+    EquipmentDescription: 'CO2 scrubber: ethanol washed from the off-gas with water, to the wine'
+    note: '20 t/h of water (S19), 33.2 t/h of vent (S20), 99 % of the ethanol recovered (ASSUMED, D-009).'
+  - id: eq_s301
+    TagName: S-301
+    type: Centrifuge
+    EquipmentDescription: 'Disc-stack yeast centrifuges'
+    note: '474 t/h of wine (S18), 74.8 t/h of yeast cream (S22), 92.5 % of the yeast returned (SRC-4: 90 to 95 %) (D-008); several machines in parallel, number not set.'
+  - id: eq_c401
+    TagName: C-401
+    type: Column
+    EquipmentDescription: 'Beer column (stripper): ethanol to a phlegm vapour of 40 wt%, vinasse at the bottom'
+    note: '420.5 t/h of wine at 7.9 wt% ethanol (S26), 44.5 MW of 2.5 bar steam (Q4, SRC-2) against 38.6 MW for the design vapour and at least 32.6 MW by the equilibrium of the feed (scripts/balance.py, D-010); SRC-1 has 34 trays in each of two parallel strippers. Trays must take yeast and scaling solids.'
+  - id: eq_c402
+    TagName: C-402
+    type: Column
+    EquipmentDescription: 'Rectifier: hydrous ethanol of 93 wt% as vapour, phlegmasse at the bottom'
+    note: '81.8 t/h of phlegm vapour (S27) and 10.2 t/h of sieve regenerate (S32), 43.3 t/h of hydrous ethanol (S29); 21.8 MW of 2.5 bar steam (Q5, SRC-2), a reflux of 4.1 against a least reflux of 3.3 (scripts/balance.py, D-010); SRC-1 has 56 trays in each of two rectifiers. Fusel oil side draw not modelled (L-4).'
+  - id: eq_d401
+    TagName: D-401
+    type: Vessel
+    EquipmentDescription: 'Vapour-phase molecular sieves, two beds, with superheater and regeneration'
+    note: '43.3 t/h of 93 wt% vapour (S29) to 33.1 t/h of 99.6 wt% ethanol (S31), regenerate of 73 wt% (S32) to C-402; 9.7 MW of 6 bar steam (Q6, ASSUMED) (D-010). The split is specified, not simulated (L-1).'
+  - id: eq_e402
+    TagName: E-402
+    type: HeatExchanger
+    EquipmentDescription: 'Product condenser and cooler on cooling water'
+    note: '33.1 t/h of anhydrous ethanol condensed and cooled to 308 K, 9.0 MW (Q16) (D-010). Storage and denaturing are outside the boundary (D-003).'
+  - id: eq_t402
+    TagName: T-402
+    type: Tank
+    EquipmentDescription: 'Vinasse tank: beer column bottoms and phlegmasse, to fertirrigation'
+    note: '387 t/h of vinasse (S34), 9.3 kg per litre of ethanol (D-010); hot, acid and rich in potassium.'
+  - id: eq_b601
+    TagName: B-601
+    type: Boiler
+    EquipmentDescription: 'Bagasse-fired water-tube boiler, live steam 65 bar(a) and 500 C'
+    note: '138.9 t/h of bagasse (S5), 292 MW fuel on the LHV, 285 t/h of live steam at 80 % efficiency (SRC-1) (D-011).'
+  - id: eq_s601
+    TagName: S-601
+    type: Separator
+    EquipmentDescription: 'Wet flue gas scrubber and ash collection'
+    note: '576 t/h of stack gas (S38) with 97 kg/h of dust (0.7 kg per t of bagasse, SRC-5) and 83 kg/h of NOx as NO2; 2.6 t/h of dry ash (S39) (D-011). The scrubber water circuit is not modelled (L-4).'
+  - id: eq_tg601
+    TagName: TG-601
+    type: Turbine
+    EquipmentDescription: 'Extraction-condensing steam turbine with generator; extractions at 6 and 2.5 bar(a), condenser at 0.11 bar(a)'
+    note: '48.7 MW at the generator, 14.0 MW own use, 34.7 MW exported (Q12); condenser 30.2 MW (Q17) (scripts/balance.py, D-011).'

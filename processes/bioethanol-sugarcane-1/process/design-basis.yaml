@@ -1,0 +1,42 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Anhydrous fuel ethanol from sugarcane juice in an autonomous distillery, issue
+# ChemE-as-Code/process-library#1478. Values marked ASSUMED are engineering choices of this concept
+# study, not client or licensor data; every decision and the source register are in DESIGN.md.
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: anhydrous ethanol (at least 99.4 wt%, undenatured) to storage at the battery limit
+  cane: {value: 500, unit: t/h}                        # SRC-2 section 5.2.1 (D-002)
+  ethanol: {value: 132400, unit: t/a}                  # the flowsheet's S33 x 4000 h
+  operating_time: {value: 4000, unit: h/a}             # SRC-2: 4000 h per harvest (D-002)
+  surplus_electricity: {value: 34.7, unit: MW}         # Q12, a result of the bagasse balance (D-011)
+feeds:
+  - name: Clean chopped sugarcane
+    source_of_values: "ASSUMED inside the ranges of SRC-4 (12 to 17 % sugars, 90 % of them sucrose, 68 to 72 % moisture) and at SRC-2's 135 kg of fibre per t (D-004)"
+    composition: "water 70, sucrose 13.05, reducing sugars 1.45, fibre 12.96, insoluble minerals 0.54, soluble organic non-sugars 1.5, soluble salts 0.5 wt%"
+    conditions: {temperature: {value: 303.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}}
+  - name: Lime, sulfuric acid
+    source_of_values: "2 kg of CaO per t of juice (SRC-7); 6.5 g of H2SO4 per litre of ethanol (SRC-6: 6 to 7) (D-006, D-008)"
+  - name: Process water
+    source_of_values: "make-up of the imbibition, dilution of the yeast cream, CO2 scrubber: solved by the flowsheet's specifications or ASSUMED (D-005, D-008, D-009)"
+products:
+  - name: Anhydrous ethanol
+    purity: "modelled 99.6 wt%, the rest water (SRC-2: 99.4 %). NOT CHECKED: the sieve is a specified split, not simulated (D-010, L-1). No fuel standard was read; denaturing is outside the boundary (D-003)"
+    delivery: {temperature: {value: 308.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}, battery_limit: storage}
+  - name: Surplus electricity
+    note: "co-product, 69 kWh per t of cane, allocated by energy (D-013)"
+  - name: Vinasse, filter cake and boiler ash
+    note: "to the cane fields as irrigation water and fertiliser; the spreading and its emissions are outside the boundary (D-003, D-013)"
+utilities:
+  - {name: Steam and electric power, use: "raised in the plant from its own bagasse: live steam 65 bar(a) and 500 C, extractions at 6 and 2.5 bar(a) (SRC-1, SRC-2, D-011); none bought during the harvest"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "must cooler, fermentors, column condensers, product condenser, turbine condenser: 144 MW", note: "temperatures ASSUMED"}
+site:
+  location: "ASSUMED generic site in the Brazilian centre-south cane region, next to the fields, not chosen"
+  design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325
+assumptions:
+  - "Autonomous distillery on cane juice only: no molasses, no annexed sugar mill, no second-generation ethanol, no cane straw as fuel (D-001)."
+  - "All flows are averages over the harvest's 4000 h/a; the fed-batch fermentors are staggered (D-002, D-008)."
+  - "ASSUMED conversions inside sourced ranges: 88 % of the hexoses to ethanol, 8 % to glycerol and acetate, 1.5 % to yeast, 2.5 % left (D-008)."
+  - "Separators as ASSUMED component recoveries chosen for sourced compositions; no rigorous vapour-liquid equilibrium in the flowsheet (D-010, L-1)."
+  - "Steam to the users is SRC-2's specific consumption; the steam cycle is calculated by scripts/balance.py (D-011). Accuracy of +/-30 % not demonstrated."
