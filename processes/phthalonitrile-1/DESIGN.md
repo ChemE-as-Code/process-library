@@ -123,10 +123,20 @@ phthalonitrile in ammonia water, which would add phthalimide and phthalamide (L-
 
 ## D-006 Ammonia recovery (2026-12-24)
 SRC-3's scheme: absorption at 333 K in an ammonium phosphate solution, stripping, an ammonia
-column. 99.5 % recovery ASSUMED (the source: essentially none left in the tail gas); overhead with
-0.54 mol% water (SRC-3: 0.55). 98 % of the reactor's unconverted ammonia returns; make-up 0.366 kg
-per kg product. There is **no ammonia purge**: the inerts (N2, Ar, CO2) leave with the
-absorber's tail gas, which is the loop's purge, and the lost 0.5 % is burnt (D-008).
+column. 99.5 % recovery in absorber and stripper ASSUMED (the source: essentially none left in the
+tail gas), 99.99 % of that in the column's overhead, ASSUMED; overhead with 0.54 mol% water (SRC-3:
+0.55). Together 99.49 % of the reactor's unconverted ammonia returns (S19 over S9: 265.07 of 266.42
+kmol/h). The make-up replaces what does not:
+
+| ammonia, kmol/h | |
+|---|---|
+| consumed in R-101 (S8 less S9), of which 5.84 burnt (2 % of the feed, D-004) | 25.55 |
+| lost with the absorber's tail gas (S18), burnt in H-401 | 1.33 |
+| lost with the wastewater (S23) | 0.02 |
+| make-up (S4), 458 kg/h or 0.366 kg per kg product | 26.90 |
+
+There is **no ammonia purge**: the inerts (N2, Ar, CO2) leave with the absorber's tail gas, which is
+the loop's purge, and the 0.5 % lost there is burnt (D-008).
 Stripper heat per kmol of ammonia, 141 MJ:
 - desorption 83.3 MJ = 34.9 (SRC-8) + 51.95 - 3.6 (SRC-9): ammonia leaves as gas, the proton goes
   from ammonium to hydrogen phosphate;

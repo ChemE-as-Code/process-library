@@ -167,13 +167,30 @@ def test_the_plant_closes_per_element(kmol, comps):
         assert left[e] == pytest.approx(v, rel=1e-3), e
 
 
-def test_the_ammonia_loop(kmol):
+def test_the_ammonia_loop(kmol, recovery, reactions):
     feed = kmol["S8"]
     assert feed["NH3"] / feed["OX"] == pytest.approx(25.77, rel=1e-3)
     assert feed["O2"] / feed["OX"] == pytest.approx(5.0, rel=1e-3)
     assert kmol["S9"]["O2"] > 0
     assert kmol["S19"]["NH3"] + kmol["S4"]["NH3"] == pytest.approx(feed["NH3"], rel=1e-3)
-    assert kmol["S19"]["NH3"] / kmol["S9"]["NH3"] > 0.97
+    # what returns of the unconverted ammonia is the two recoveries in series
+    returned = kmol["S19"]["NH3"] / kmol["S9"]["NH3"]
+    splits = recovery["A301"]["vapour"]["NH3"] * recovery["C303"]["top"]["NH3"]
+    assert returned == pytest.approx(splits, abs=1e-4)
+    # and the make-up replaces the ammonia consumed and the two losses
+    consumed = feed["NH3"] - kmol["S9"]["NH3"]
+    tail_gas, wastewater = kmol["S18"]["NH3"], kmol["S23"]["NH3"]
+    make_up = kmol["S4"]["NH3"]
+    assert make_up == pytest.approx(consumed + tail_gas + wastewater, rel=1e-3)
+    text = "DESIGN.md"
+    _stated(100 * returned, text, r"Together ([\d.]+) % of the reactor's unconverted ammonia returns")
+    _stated(kmol["S19"]["NH3"], text, r"S19 over S9: ([\d.]+) of")
+    _stated(kmol["S9"]["NH3"], text, r"S19 over S9: [\d.]+ of ([\d.]+) kmol/h")
+    _stated(reactions["NH3_OX"]["conversion"]["value"] * feed["NH3"], text, r"of which ([\d.]+) burnt")
+    _stated(consumed, text, r"D-004\) \| ([\d.]+) \|")
+    _stated(tail_gas, text, r"burnt in H-401 \| ([\d.]+) \|")
+    _stated(wastewater, text, r"wastewater \(S23\) \| ([\d.]+) \|")
+    _stated(make_up, text, r"kg per kg product \| ([\d.]+) \|")
 
 
 def test_reactor_steam_agrees_with_the_formation_enthalpies(states, balance):
