@@ -47,9 +47,11 @@ MW = {c: sum(A[e] * n for e, n in f.items()) for c, f in ATOMS.items()}
 # ---- design basis (DESIGN.md D-002) ------------------------------------------------------------
 PRODUCT = 625.0  # kg/h of solution: 5 kt/a in 8000 h (ASSUMED)
 W_PAA_EQ = 0.145  # mass fraction of peracetic acid at equilibrium (US 9,573,893 B2 Example 8: 14.5 wt% analysed)
-# Acceptance limits, a design target (ASSUMED, D-002): the standard certified limits of 40 CFR
-# 158.350(b)(2) for the nominal contents: 5 % of the nominal at 1 to 20 wt%, 3 % above 20 wt%.
-LIMITS = {"PAA": (0.15 * 0.95, 0.15 * 1.05), "H2O2": (0.22 * 0.97, 0.22 * 1.03)}
+# Design target at dispatch (ASSUMED, D-002): at least 14.3 wt% peracetic acid, set by the maintainer.
+# The other limits are the standard certified limits of 40 CFR 158.350(b)(2) for the nominal
+# contents: 5 % of the nominal at 1 to 20 wt%, 3 % above 20 wt%.
+W_PAA_TARGET = 0.143
+LIMITS = {"PAA": (W_PAA_TARGET, 0.15 * 1.05), "H2O2": (0.22 * 0.97, 0.22 * 1.03)}
 W_H2O2_ANALYSED = 0.214  # the same example's hydrogen peroxide, for the comparison only
 
 # ---- recipe, g (US 9,573,893 B2 Example 8, the sulfuric acid comparative example) ----------------
@@ -76,7 +78,8 @@ RHO = 1148.0  # kg/m3 at 20 C (Lab Alley, Peracetic Acid 15 % specification shee
 T_STORE = 24.0  # h, mean residence time in the stirred product tank T-201 (ASSUMED)
 
 # ---- decomposition (D-006): Example 8's active oxygen in storage at room temperature ------------
-AO_START, AO_END, AO_WEEKS = 0.132, 0.122, 86.0
+# analysed in week 1 and in week 86, so 85 weeks apart
+AO_START, AO_END, AO_WEEKS = 0.132, 0.122, 85.0
 
 # ---- heat (D-007) ----------------------------------------------------------------------------------
 T_FEED = 298.15  # K (ASSUMED)
@@ -236,9 +239,11 @@ def main() -> None:
         w = fractions(s)
         print(f"  {name} against the design target: " + ", ".join(
             f"{c} {100 * w[c]:.2f} in {100 * lo:.2f} to {100 * hi:.2f} wt%: {'yes' if lo <= w[c] <= hi else 'NO'}" for c, (lo, hi) in LIMITS.items()))
-    need = LIMITS["PAA"][0] / W_PAA_EQ  # approach at the lower limit
+    need = W_PAA_TARGET / W_PAA_EQ  # approach at the design target
     hold = ((1 - APPROACH) / (1 - need) - 1) / k_obs
-    print(f"  the lower limit needs {need:.2%} of equilibrium: {hold:.1f} h in the product tank, {hold / T_STORE:.0%} of its working volume at the design rate")
+    alone = N_TANKS * ((1 - need) ** (-1 / N_TANKS) - 1) / k_obs
+    print(f"  the design target needs {need:.2%} of equilibrium: {hold:.1f} h in the product tank, {hold / T_STORE:.0%} of its working volume at the design rate; "
+          f"{alone:.1f} h in the ageing tanks without it")
     print(f"heat of R-101 to R-104, kW: mixing {q_mix:.3f} ({dh_dil:.1f} kJ/mol H2SO4), reaction {q_rxn:.3f}, decomposition {q_dec:.4f} ({dh_dec:.1f} kJ/mol), "
           f"feeds to {T_AGE} K {q_sens:.3f}, agitators {w_agit:.3f}, dosing pumps {w_dose:.3f}; cooling {q_cool:.3f}")
     print(f"heat of T-201, kW: reaction {q_rxn_store:.4f}, decomposition {q_dec_store:.4f}, transfer pump {w_trans:.3f}, agitator {w_agit_store:.3f}; cooling {q_cool_store:.3f}")

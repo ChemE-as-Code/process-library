@@ -29,21 +29,24 @@ Reason: the example states the whole charge, the catalyst, the stabilisers and t
 
 | wt% | leaving R-104 | dispatched (S14) | at equilibrium | patent analysis | design target, limits (ASSUMED) |
 |---|---|---|---|---|---|
-| peracetic acid | 14.07 | 14.36 | 14.50 | 14.5 | 14.25 to 15.75 |
+| peracetic acid | 14.07 | 14.36 | 14.50 | 14.5 | 14.3 to 15.75 |
 | hydrogen peroxide | 21.88 | 21.75 | 21.70 | 21.4 | 21.34 to 22.66 |
 | acetic acid | 17.27 | 17.04 | 16.93 | not stated | none |
 
-**Acceptance limits.** The design target is a declared 15.0 wt% peracetic acid and 22.0 wt% hydrogen
-peroxide within the standard certified limits of the US pesticide rules, 40 CFR 158.350(b)(2): 5 % of the
-nominal content at 1 to 20 wt%, 3 % above 20 wt%. The rule is a real acceptance limit, but only for a
-product registered in the US with these nominal contents and no limits of its own. This concept
-has no registration, market or customer, so **applying it here is ASSUMED** (A-11, I-09). The rule holds
-from production to the date of use.
-The solution leaving R-104 misses the lower limit by 0.18 wt%, the dispatched one meets it by 0.11 wt%.
+**Design target.** The solution is dispatched with **at least 14.3 wt% peracetic acid**. The value is
+ASSUMED: the maintainer set it for this concept (#1448). It is no supplier's guaranteed minimum and no
+legal limit (A-11, I-09).
+The other limits are those of a declared 15.0 wt% peracetic acid and 22.0 wt% hydrogen peroxide under the
+standard certified limits of the US pesticide rules, 40 CFR 158.350(b)(2): 5 % of the nominal content at
+1 to 20 wt%, 3 % above 20 wt%. The rule would allow 14.25 wt% peracetic acid, so the target is slightly
+stricter. The rule is a real acceptance limit, but only for a product registered in the US with these
+nominal contents and no limits of its own. This concept has no registration, market or customer, so
+**applying it here is ASSUMED** too. The rule holds from production to the date of use.
+The solution leaving R-104 misses the target by 0.23 wt%, the dispatched one meets it by 0.06 wt%.
 The day in T-201 is therefore part of making the grade, not only storage. The margin is small: it is
 less than the unresolved doubt about the equilibrium itself (D-004), and no analytical error is
-taken off it. In the patent's storage test the same recipe still holds 14.5 wt% after 26 weeks and only
-12.8 wt% after 86, so the shelf life under this target ends somewhere between.
+taken off it. In the patent's storage test the same recipe still holds 14.5 wt% in week 26 and only
+12.8 wt% in week 86, so the content falls below 14.3 wt% somewhere between.
 
 **What the suppliers state.** These are descriptions of products, not limits this design may claim to meet:
 
@@ -54,7 +57,8 @@ taken off it. In the patent's storage test the same recipe still holds 14.5 wt% 
 | acetic acid | 16.0 | none given | not stated | about 17 |
 
 Lab Alley's specification is a single value without a tolerance. Its range is headed typical result:
-14.3 wt% is what the product usually shows, not a guaranteed minimum. Evonik does not say whether its
+14.3 wt% is what the product usually shows, not a guaranteed minimum. That it equals the design target
+does not make the target a supplier's limit. Evonik does not say whether its
 range is typical or guaranteed. The dispatched solution lies within both ranges, which shows that it is
 like the grade on sale, no more. It is below the 15.0 wt% nominal content, and so is its equilibrium: a
 buyer who takes 15.0 wt% as a minimum needs a stronger charge.
@@ -62,8 +66,8 @@ The concentrations are inside the limits of the US transport entry for type F, U
 peracetic acid and 26 % hydrogen peroxide (49 CFR 173.225). Whether this formulation meets the entry
 is for a classification test.
 Rejected: a 5 % grade, whose sulfuric acid example (Example 10) needs 15 wt% catalyst.
-Assumptions: capacity and operating time ASSUMED; no open plant capacity was read. The acceptance
-limits are an assumed design target.
+Assumptions: capacity and operating time ASSUMED; no open plant capacity was read. The 14.3 wt%
+design target and the other limits are ASSUMED.
 
 ## D-003 Feeds and dosing order (2026-12-24)
 Decision: the example's charge, component by component, from the library's own grades: 50 wt%
@@ -97,7 +101,7 @@ Dul'neva and Moskvin (2005, abstract) give 2.10 at 20 C, 1.46 at 40 C and 1.07 a
 The analysed composition implies an apparent K of 2.70. The gap is not resolved: K is a concentration
 quotient without activity coefficients, the abstract does not tie its constants to one sulfuric acid
 content, and the patent says only "room temperature" for this example. A mix at a lower temperature
-would hold more. A plant that reached only 12.8 wt% would miss the design target of 14.25 wt% (D-002) and need a stronger
+would hold more. A plant that reached only 12.8 wt% would miss the design target of 14.3 wt% (D-002) and need a stronger
 charge (I-02).
 Per kg of peracetic acid formed: 0.790 kg of acetic acid and 0.447 kg of hydrogen peroxide
 consumed, 0.237 kg of water formed.
@@ -114,11 +118,11 @@ faster decomposition.
 Decision, product tank: T-201 holds one day of product (13.1 m3 of liquid, 15.4 m3), stirred and
 chilled at 20 C. It is fed and drawn continuously, so it counts as one more stirred tank in series and
 brings the approach to 1 - 0.03 / (1 + k x 24 h) = 99.1 %. Plug flow would give 99.7 %.
-Why the hold is needed: the lower limit of the design target, 14.25 wt% (D-002, ASSUMED), is 98.3 % of
-the equilibrium. The ageing tanks stop at 97 %. At the design rate T-201 passes the limit after 8.2 h, so
-it must not be drawn below about 34 % of its working volume. The full day is an ASSUMED round value
+Why the hold is needed: the design target of 14.3 wt% (D-002, ASSUMED) is 98.6 % of
+the equilibrium. The ageing tanks stop at 97 %. At the design rate T-201 reaches the target with a hold of 13.0 h, so
+it must not be drawn below about 54 % of its working volume. The full day is an ASSUMED round value
 above that; it does not follow from a supplier's figure. Without T-201 the ageing tanks would have to
-reach 98.3 % themselves: 77.7 h in four tanks instead of 61.9 h.
+reach 98.6 % themselves: 84.7 h in four tanks instead of 61.9 h.
 
 | | share of the equilibrium peracetic acid | formed there, kmol/h | reaction heat, kW |
 |---|---|---|---|
@@ -135,10 +139,10 @@ approach is taken to hold up to 99 %, beyond the patent's first 8 h (ASSUMED);
 density 1148 kg/m3 from a supplier's sheet.
 
 ## D-006 Decomposition and the oxygen vents (2026-12-24)
-Decision: 0.059 g of oxygen per kg of solution leaves through the vents: 27 g/h from the ageing tanks
-and 10 g/h from the product tank.
-Reason: in the patent's Table 2 the active oxygen of Example 8 falls from 13.2 to 12.2 wt% in 86
-weeks at room temperature. The mean rate over the time in each vessel (62 h and 24 h) gives these amounts. It is written on
+Decision: 0.060 g of oxygen per kg of solution leaves through the vents: 27.1 g/h from the ageing tanks
+and 10.5 g/h from the product tank.
+Reason: in the patent's Table 2 the active oxygen of Example 8 falls from 13.2 wt% in week 1 to 12.2 wt% in
+week 86, so in 85 weeks, at room temperature. The mean rate over the time in each vessel (62 h and 24 h) gives these amounts. It is written on
 hydrogen peroxide (2 H2O2 -> 2 H2O + O2); a loss of peracetic acid gives the same net change once
 the equilibrium has followed.
 Assumptions: the loss is steady and all of it is oxygen gas (ASSUMED). Most of the loss was
@@ -164,10 +168,10 @@ Duties, with a hand check:
 | feeds from 25 to 20 C | 2.72 | 625 kg/h x 3.13 kJ/(kg K) x 5 K = 9.8 MJ/h |
 | agitators | 1.69 | 33.7 m3 x 0.05 kW/m3 |
 | dosing pumps | 0.20 | W1 |
-| decomposition | 0.05 | 0.00167 kmol/h x 98 MJ/kmol = 0.16 MJ/h |
+| decomposition | 0.05 | 0.00169 kmol/h x 98 MJ/kmol = 0.17 MJ/h |
 | **R-101 to R-104, Q1** | **10.3** | 37.1 MJ/h |
 | reaction in T-201 | 0.093 | 0.0245 kmol/h x 13.7 MJ/kmol = 0.34 MJ/h |
-| decomposition in T-201 | 0.018 | 0.00065 kmol/h x 98 MJ/kmol = 0.06 MJ/h |
+| decomposition in T-201 | 0.018 | 0.00066 kmol/h x 98 MJ/kmol = 0.06 MJ/h |
 | agitator of T-201 | 0.65 | 13.1 m3 x 0.05 kW/m3 |
 | transfer pump | 0.15 | W3 |
 | **T-201, Q2** | **0.92** | 3.3 MJ/h |
@@ -260,7 +264,7 @@ without water must link this product with a `content` (ADR 0043).
 | A-08 | chilled water 7/12 C | D-007 |
 | A-09 | pump pressures and efficiency, agitator power | D-008 |
 | A-10 | 25 a service life | D-010 |
-| A-11 | acceptance limits 14.25 to 15.75 wt% peracetic acid and 21.34 to 22.66 wt% hydrogen peroxide: the rule of 40 CFR 158.350 applied to nominal 15.0 and 22.0 wt% | D-002, D-005 |
+| A-11 | design target of at least 14.3 wt% peracetic acid at dispatch, set by the maintainer; the other limits, 15.75 wt% peracetic acid and 21.34 to 22.66 wt% hydrogen peroxide, from the rule of 40 CFR 158.350 applied to nominal 15.0 and 22.0 wt% | D-002, D-005 |
 
 ## Open items
 

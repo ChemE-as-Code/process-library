@@ -63,5 +63,5 @@ and bunded tank at 20 C. It leaves there at 99.1 % of the equilibrium, 14.4 wt% 
 outside the boundary; the rest of the reaction follows in the container (D-005).
 
 **Assumptions and open points.** Filter cartridges and rinses are not counted (I-06). A low level in
-T-201 shortens the hold: below about 34 % of the working volume the product misses the assumed lower
-limit of 14.25 wt% (D-002, D-005).
+T-201 shortens the hold: below about 54 % of the working volume the product misses the ASSUMED design
+target of 14.3 wt% (D-002, D-005).
