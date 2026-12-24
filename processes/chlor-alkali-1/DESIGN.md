@@ -203,6 +203,12 @@ the following flows and mass fractions as design specifications of this study. I
 to the specified flowsheet, conditional on D-003 to D-008. No plant measurements are
 claimed. The balance-output check compares the script against the rounded values.
 
+S39 contains 75.35 wt-% H2SO4 against the 75 wt-% target. In `balance.py`,
+the water uptake equation gives the total mass of 98 wt-% acid solution, but
+`main` treats that mass as pure H2SO4 and adds the feed water again. This
+overstates S38 by about 2% (1/0.98 times the required feed). Retain this
+pre-existing discrepancy for #121 so the inventory stays comparable.
+
 Salt audit (JRC BREF, Table 2.3, p. 32, read, reuse as in section 4). Dividing by
 0.995 dry fraction and converting the salts to ions gives about 99.30% NaCl, 0.106%
 sulfate, 0.044% Ca and 0.013% Mg. Only Mg is inside the typical dry ranges. NaCl
