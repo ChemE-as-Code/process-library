@@ -1,0 +1,94 @@
+# Process Atlas manifest of benzoic-acid-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: benzoic-acid-1
+title: Benzoic acid by liquid-phase air oxidation of toluene over cobalt (75 kt/a, concept)
+summary: >-
+  Toluene oxidised by air over dissolved cobalt (433 K, 500 kPa), toluene and intermediates recycled,
+  benzoic acid distilled under vacuum and flaked, vent catalytically oxidised, tar incinerated.
+  Concept from open sources, 75 kt/a, balanced without a process simulator, preliminary gate-to-gate
+  LCI; the feed of benzoyl-chloride-1.
+description: |
+  Fresh and recycled toluene with 80 ppm of dissolved cobalt is oxidised by air at 433 K and
+  500 kPa(a), the conditions of US 4,339,599 A. 27 % of the toluene converts per pass (ASSUMED), so
+  the reactor liquid stays near 32 wt% benzoic acid. The reaction heat evaporates toluene, which is
+  condensed and returned, raises the LP steam of the toluene flash and is otherwise rejected to
+  cooling water. The vent (4 mol% oxygen) is cooled to 278 K with ice water and oxidised over a
+  Pt/Pd catalyst without support fuel.
+
+  The crude is flashed at 400 K and 40 kPa(a); a light-ends column takes the remaining toluene,
+  benzaldehyde and benzyl alcohol back to the oxidiser, so that nothing but benzoic acid is sold; a
+  second vacuum column distils the acid from the tar, and a flaker solidifies it (99.56 wt%, the
+  technical grade).
+
+  Per kg of benzoic acid the plant takes 0.832 kg toluene (stoichiometric 0.754), 2.23 kg air,
+  0.266 kWh HP steam and 0.160 kWh power, and gives 0.062 kg tar, 0.163 kg reaction water and
+  0.084 kg CO2 at the stack. The conversions, column recoveries, flash conditions and the vent
+  oxidiser are assumed; liquids are ideal (DESIGN.md).
+families: [aromatics]
+keywords: [benzoic acid, toluene, air oxidation, liquid-phase oxidation, cobalt catalyst, benzaldehyde, benzyl alcohol, benzyl benzoate, vacuum distillation, benzoyl chloride]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, compression, condensation, evaporation, distillation, incineration]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest; see validation.notes.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD without a process simulator: the material balance is solved by cheme process
+    propagate (one tear stream, two design specifications), the temperatures and duties by
+    scripts/balance.py on ideal liquids, checked in CI. The plant's mass and elements close. The
+    conversions are ASSUMED, set to three patent figures (909 mol of acid per 1000 mol of toluene,
+    US 4,339,599 A; 25 to 35 wt% acid in the reactor liquid and the high boilers, US 4,578,511 A);
+    the plant recovers 902 mol, the vent's toluene included. Not modelled: kinetics and the
+    reactor's volume, dimers of the acid, solids, the cobalt as a component. Preliminary
+    gate-to-gate LCI: toluene links to btx-1, the utilities, the tar and the catalysts to shared
+    entries and screening proxies. Built from open sources only; not reviewed.
+chemistry:
+  inputs:
+    - {chemical: toluene, role: feedstock, inventory_key: "feed:TOLF", note: "0.832 kg/kg (stoichiometric 0.754); linked to btx-1 (lca/mappings.yaml)"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Process air, 2.23 kg/kg, free"}
+  outputs:
+    - {chemical: benzoic-acid, role: main-product, inventory_key: "product:BAF", note: "Technical benzoic acid flakes, 99.56 wt% (0.42 wt% high boilers), stream S19; the feed of benzoyl-chloride-1"}
+    - {chemical: benzyl-benzoate, role: waste, inventory_key: "product:TAR", note: "Tar, 0.062 kg/kg: high boilers lumped as benzyl benzoate (69 wt%) with benzoic acid and the spent cobalt, incinerated (D-007)"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "0.163 kg/kg: the reaction water, about 0.2 wt% benzoic acid"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "84 g/kg fossil CO2 from the toluene burnt in the oxidiser and the vent oxidiser"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.160 kWh/kg: air compressor (0.143), pumps, vacuum system and flaker (ASSUMED allowance)"}
+    # Steam without inventory_key: the inventory counts it as heat delivered (kWh), the registry
+    # slug by mass (kg); lca/mappings.yaml links feed:HPS to steam-heat.
+    - {chemical: steam, role: utility, note: "HP steam 4000 kPa(a), 0.266 kWh/kg: the reboilers of the two columns (feed:HPS); heat delivered"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "2.05 kWh/kg removed, 25/35 C (ASSUMED), more than half of it in the oxidiser's overhead condenser"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "Ice water 1/6 C (ASSUMED), 0.043 kWh/kg: the vent condenser"}
+basis:
+  capacity: "75 kt/a benzoic acid (9.375 t/h in 8000 h), ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+  - {title: "Stamicarbon (1982) US 4,339,599 A (oxidation of toluene over cobalt: 433 K, 500 kPa, 80 ppm cobalt, yield)", url: "https://patents.google.com/patent/US4339599A/en"}
+  - {title: "Chimica del Friuli / Snia (1986) US 4,578,511 A (benzoic acid from toluene: composition of the reactor liquid, recycle of the light ends, tar)", url: "https://patents.google.com/patent/US4578511A/en"}
+  - {title: "Tenneco Chemicals (1974) US 3,816,523 A (toluene conversion of the oxidation)", url: "https://patents.google.com/patent/US3816523A/en"}
+  - {title: "Gadot Petrochemical Industries (1990) US 4,965,406 A (conventional conversions and distillation pressures)", url: "https://patents.google.com/patent/US4965406A/en"}
+  - {title: "Standard Oil Company (1965) US 3,210,416 A (oxygen limit of the vent gas)", url: "https://patents.google.com/patent/US3210416A/en"}
+  - {title: "US 4,281,178 A (benzyl benzoate in the residue of the toluene oxidation, normally incinerated)", url: "https://patents.google.com/patent/US4281178A/en"}
+  - {title: "Hoorn, J.A.A.: thesis, University of Twente, chapter 2 (continuous oxidation of toluene: temperature, pressure and vent oxygen)", url: "https://ris.utwente.nl/ws/files/6070978/thesis_Hoorn.pdf"}
+  - {title: "European Commission (2010) merger decision COMP/M.5785 (benzoic acid: route, grades, producers)", url: "https://ec.europa.eu/competition/mergers/cases/decisions/m5785_20101202_20310_1594974_EN.pdf"}
+  - {title: "European Commission (2009) merger decision COMP/M.5153 (benzoic acid: route, solid and liquid acid)", url: "https://ec.europa.eu/competition/mergers/cases/decisions/m5153_20090109_20600_en.pdf"}
+  - {title: "CHEManager (26 September 2017): benzoic acid expansion in Rotterdam (capacity steps)", url: "https://chemanager-online.com/en/news/emerald-kalama-hikes-dutch-benzenoids-capacity"}
+  - {title: "ChemE-as-Code/process-library#870: [candidate] Benzoic Acid and Derivatives", url: "https://github.com/ChemE-as-Code/process-library/issues/870"}
+  - {title: "PubChem CID 2345 (benzyl benzoate, identity)", url: "https://pubchem.ncbi.nlm.nih.gov/compound/2345"}
+  - {title: "Caleb Bell and contributors: chemicals 1.5.2 and thermo 0.6.1, Python packages (MIT licence): formation enthalpies, heat capacities, vapour pressures, heats of vaporization", url: "https://github.com/CalebBell/thermo"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/benzoic-acid-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

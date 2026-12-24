@@ -142,6 +142,8 @@ NO_REGISTRY_IDENTITY = {
     "iodomethane-1/consumable:molecular-sieve": SORBENT,
     "isobutene-1/product:FUELGAS": FUEL_RESIDUE,
     "isobutene-1/product:HEAVIES": FUEL_RESIDUE,
+    "benzoic-acid-1/consumable:cobalt-acetate": "cobalt(II) acetate tetrahydrate, the oxidation catalyst, used once: no registry entry yet (as terephthalic-acid-1's)",
+    "benzoic-acid-1/consumable:oxidiser-catalyst": CATALYST,
     "isobutylbenzene-1/consumable:alkylation-catalyst": CATALYST,
     "linear-alkylbenzene-1/product:AROX": "rejected aromatics to fuel: the PEP extract of C10-C13 alkylaromatics (hexylbenzene surrogate, D-009), a mixture, not one substance",
     "lng-terminal-1/feed:INVDRAW": "LNG drawn from the terminal's own tank inventory, not a supply",

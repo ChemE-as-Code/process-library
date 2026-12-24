@@ -1,0 +1,52 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Benzoic acid by liquid-phase air oxidation of toluene, library issue
+# ChemE-as-Code/process-library#870. Values marked ASSUMED are engineering choices of this concept
+# study, not client or licensor data; every decision is in DESIGN.md. Built from open sources only
+# (patents, an open thesis, EU merger decisions, the chemicals and thermo packages).
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: Benzoic acid, technical grade, as flakes
+  product: {value: 75000, unit: t/a, provenance: assumed}   # ASSUMED (D-002): between the two capacity steps reported for the Rotterdam site, 50 and about 100 kt/a (SRC-7)
+  product_kg_per_h: 9375                                     # = 75000 t/a / 8000 h/a
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}   # ASSUMED (D-002)
+  turndown: {value: 60, unit: "%", provenance: assumed}            # ASSUMED, not checked
+feeds:
+  - name: Toluene
+    composition: "taken as pure toluene; sulfur and olefins, which inhibit the oxidation, are not modelled"
+    origin: "btx-1 of this library (toluene, 99.88 wt%) (D-002)"
+    conditions: {pressure: {value: 600, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    rate: "set by the product rate; the yield gives about 0.83 kg per kg of benzoic acid (D-004)"
+  - name: Process air
+    composition: "21 mol% oxygen, 79 mol% nitrogen (with the argon), dry"
+    conditions: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 288.15, unit: K, provenance: assumed}}
+    rate: "set for 4 mol% oxygen in the vent (D-005)"
+  - name: Cobalt catalyst
+    composition: "cobalt(II) acetate tetrahydrate, dissolved; 80 ppm(wt) cobalt in the oxidiser's liquid feed (US 4,339,599 A)"
+    rate: "used once, leaves with the tar; outside the flowsheet (D-007)"
+products:
+  - name: Benzoic acid flakes, technical grade
+    purity: "at least 99.5 wt%, the technical grade of the Kalama plant as EU decision COMP/M.5785 states it (SRC-5); the rest high boilers (D-003)"
+    delivery: {pressure: {value: 101.325, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}, battery_limit: "flakes to storage; the feed of benzoyl-chloride-1 among others"}
+  - name: Tar
+    use: "high boilers with about a third of benzoic acid and the spent cobalt; incinerated outside the boundary (D-007)"
+  - name: Reaction water
+    use: "decanted from the overhead condensate, with dissolved organics; to wastewater treatment (D-005)"
+  - name: Vent
+    use: "catalytically oxidised, to the stack (D-006)"
+utilities:
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, note: "ASSUMED (D-008), the level of processes/utility-cooling-tower; surfaces that carry benzoic acid melt run on tempered water above 396 K that rejects its heat to the cooling water"}
+  - {name: Ice water, supply_temperature: {value: 274.15, unit: K, provenance: assumed}, return_temperature: {value: 279.15, unit: K, provenance: assumed}, note: "ASSUMED (D-005), the level of processes/utility-ice-water"}
+  - {name: HP steam, pressure: {value: 4000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 523.5, unit: K, provenance: assumed}, use: "reboilers of C-201 and C-202", note: "ASSUMED level (D-008)"}
+  - {name: LP steam, pressure: {value: 361, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 413.15, unit: K, provenance: assumed}, use: "raised in the oxidiser's cooling coils and used in D-201 only; neither bought nor exported", note: "ASSUMED level, 20 K below the oxidiser (D-008)"}
+  - {name: Electric power, use: "air compressor, pumps, vacuum system, flaker", note: "ASSUMED electric drives (D-005, D-008)"}
+site:
+  location: ASSUMED generic site, not chosen; toluene from an aromatics complex
+  design_ambient_temperature: {value: 288.15, unit: K, provenance: assumed}   # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "Oxidation at 433 K and 500 kPa(a) with 80 ppm cobalt (US 4,339,599 A, Example I), 27 % toluene conversion per pass (D-004)."
+  - "Overall yield set to about 909 mol of benzoic acid per 1000 mol of toluene, US 4,339,599 A without manganese; the balance gives 902 mol, the toluene lost with the vent included (D-004)."
+  - "Benzaldehyde and benzyl alcohol are recycled to extinction, not sold; the high boilers leave with the tar and, in small part, with the product (D-003)."
+  - "Vent at 4 mol% oxygen, cooled to 278 K, then oxidised over a catalyst without support fuel (D-005, D-006)."
+  - "Vacuum flash at 400 K and 40 kPa(a), columns at 20 and 10 kPa(a) (D-008)."

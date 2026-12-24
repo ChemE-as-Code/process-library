@@ -1,0 +1,13 @@
+# benzoic-acid-1's own exchange overrides for the Atlas LCI build (ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (lca/dataset.yaml, written from the flowsheet, DESIGN.md D-009).
+# Electricity, cooling water and the reaction water link through the shared lci/mappings.yaml by
+# their chemical slugs in process.yaml.
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:TOLF": {dataset: {path: processes/btx-1/lca/dataset.yaml, product: "product:TOLUENE"}, source: "the Atlas producer btx-1, toluene 99.88 wt% from reformate by sulfolane extraction, taken as pure toluene, by mass (D-002, D-009)"}
+  "feed:HPS": {use: steam-heat, source: "HP steam 4000 kPa(a) of the two column reboilers, counted as the heat it delivers (kWh); the background does not distinguish pressure levels (D-008)"}
+  "product:CHW": {use: chilled-water-1c, source: "ice water at 274 K for the vent condenser E-102, per kWh of cold, the level of processes/utility-ice-water (D-005)"}
+  "product:TAR": {use: incineration-c75, source: "incineration of the tar, whose 31 wt% benzoic acid and 69 wt% high boilers (as benzyl benzoate) carry 76 wt% fossil carbon: the nearest level c75 (ADR 0054); no energy or cobalt recovery counted (D-007)"}
+  "consumable:cobalt-acetate": {use: cobalt-acetate, source: "cobalt acetate tetrahydrate as cobalt and the acetic acid of the acetate (D-007)"}
+  "consumable:oxidiser-catalyst": {use: pt-pd-monolith-catalyst, source: "Pt/Pd monolith as 0.1 wt% of each metal on a clay body (ASSUMED, D-006)"}

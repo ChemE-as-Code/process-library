@@ -1,0 +1,115 @@
+# Goal and scope of the benzoic-acid-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme assess lca
+# --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never edit those by
+# hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-009): every exchange of the plant with
+# its amount per kg of benzoic acid, from the balanced flowsheet. In core's screening the
+# backgrounds are left unmapped (`missing:` with the activity each should connect to): a gap, never
+# zero, and no values from licensed databases. The library's Atlas build links them (process.yaml
+# slugs and lca/mappings.yaml).
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of technical benzoic acid made by liquid-phase air
+  oxidation of toluene over a dissolved cobalt catalyst, at the concept stage: which raw materials,
+  utilities, wastes and emissions the plant exchanges per kg of benzoic acid, as the foreground for
+  a cradle-to-gate study and as the producer the library's benzoyl chloride entry links.
+functional_unit: {product: BAF, amount: 1, unit: kg, source: "1 kg of technical benzoic acid flakes (99.56 wt%) at the plant gate, stream S19 (D-002, D-003)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "toluene oxidised by air in the liquid phase over 80 ppm of dissolved cobalt at 433 K and 500 kPa(a), 27 % toluene conversion per pass; overhead condensed with cooling and ice water, vent oxidised over a Pt/Pd catalyst; toluene flashed off at 40 kPa(a) on the oxidiser's own LP steam and recycled with the benzaldehyde and benzyl alcohol; benzoic acid distilled at 10 kPa(a) and flaked; tar with the spent cobalt incinerated; 75 kt/a"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+# One product: the intermediates are recycled to extinction and nothing else is sold, so there is
+# no allocation (D-003).
+system_model: cutoff
+flows:
+  # --- raw materials
+  - key: feed:TOLF
+    missing: "linked in the Atlas LCI to processes/btx-1 (lca/mappings.yaml, D-009); connect to: toluene from reformate by extraction, per kg"
+    source: "flowsheet stream S1, 0.832 kg/kg (D-004)"
+  - {key: feed:AIR, free: true, source: "ambient air: a resource taken from nature without burden (O2 consumed, N2 returned)"}
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (air compressor) and P2 (pumps calculated, vacuum system and flaker an ASSUMED allowance), 0.160 kWh/kg (D-005, D-008)"
+  - key: feed:HPS
+    missing: "linked in the Atlas LCI to steam counted as heat (lca/mappings.yaml); connect to: HP steam 4000 kPa(a), per kWh of heat delivered"
+    source: "flowsheet energy streams Q7 and Q9, the reboilers of C-201 and C-202, 0.266 kWh/kg (D-008)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q1, Q4, Q6, Q8, Q10, Q11 and Q12, 2.05 kWh/kg (D-005, D-008)"
+  - key: product:CHW
+    missing: "linked in the Atlas LCI to ice water (lca/mappings.yaml); connect to: ice water 1 degC (processes/utility-ice-water), per kWh of cold"
+    source: "flowsheet energy stream Q5, the vent condenser E-102, 0.043 kWh/kg (D-005)"
+  # --- wastes
+  - key: product:TAR
+    treatment: {kind: waste, route: "incineration of the tar (high boilers with a third of benzoic acid and the spent cobalt); no heat or cobalt recovery counted (D-007)"}
+    missing: "linked in the Atlas LCI to incineration at its fossil carbon (lca/mappings.yaml); connect to: incineration of hazardous organic waste, per kg"
+    source: "flowsheet stream S18, 62 g/kg (D-007); the 2.4 kg/h of cobalt it carries is not a component of the balance"
+  - key: product:WW
+    missing: "linked in the Atlas LCI to wastewater treatment (shared mapping, by mass); connect to: treatment of wastewater with organics (about 0.2 wt% benzoic acid), per m3"
+    source: "flowsheet stream S8, the reaction water, 0.163 kg/kg (D-005)"
+  # --- stack
+  - {key: product:STACK, emission: true, source: "the vent after the catalytic oxidiser to atmosphere (D-006), stream S12"}
+  - {key: emission:N2, free: true, source: "atmospheric N2 returned to the atmosphere"}
+  - {key: emission:O2, free: true, source: "atmospheric O2 returned (the unreacted excess)"}
+  - {key: emission:H2O, free: true, source: "water vapour to the atmosphere"}
+  - key: emission:CO2
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "CO2 of the toluene burnt in the oxidiser and in the catalytic oxidiser, all fossil, stream S12 (D-004, D-006)"
+  - key: emission:CO
+    elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}
+    source: "CO left after 99 % oxidation in the catalytic oxidiser (ASSUMED), stream S12 (D-006)"
+  - key: emission:TOL
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "toluene left after 99.8 % oxidation in the catalytic oxidiser (ASSUMED), stream S12 (D-006)"
+  - key: emission:BAL
+    elementary: {compartment: air, subcompartment: non-urban-high-stack}
+    source: "benzaldehyde left after the catalytic oxidiser, stream S12 (D-006)"
+  # the vent's template lists every component; these are 0 kg in S12
+  - {key: emission:BZOH, missing: "not a flow: 0 kg in the stack gas, whose template lists every component", source: "flowsheet stream S12"}
+  - {key: emission:BA, missing: "not a flow: 0 kg in the stack gas (template component)", source: "flowsheet stream S12"}
+  - {key: emission:BB, missing: "not a flow: 0 kg in the stack gas (template component)", source: "flowsheet stream S12"}
+consumables:
+  - id: cobalt-acetate
+    title: "Cobalt(II) acetate tetrahydrate, oxidation catalyst used once"
+    unit: t
+    per_year: 80
+    missing: "linked in the Atlas LCI to the library's cobalt acetate estimate (lca/mappings.yaml); connect to: cobalt(II) acetate tetrahydrate, per kg"
+    source: "80 ppm(wt) of cobalt (US 4,339,599 A, Example I) in the oxidiser's liquid feed S5, 23.66 wt% Co in the tetrahydrate: 10.0 kg/h, 80 t/a in 8000 h (scripts/balance.py, D-007); no recovery ASSUMED"
+  - id: oxidiser-catalyst
+    title: "Pt/Pd monolith catalyst of the vent oxidiser R-102"
+    unit: t
+    per_replacement: 0.6
+    every_years: 4
+    catalyst: true
+    metals: {Pt: 0.001, Pd: 0.001}
+    missing: "linked in the Atlas LCI to the library's Pt/Pd monolith estimate (lca/mappings.yaml); connect to: production of a Pt/Pd on ceramic monolith oxidation catalyst"
+    source: "ASSUMED order of magnitude (D-006): about 13 600 Nm3/h of vent at a space velocity of 10 000 1/h, 0.4 t/m3, about 0.1 wt% of each metal, changed every 4 years, the basis of terephthalic-acid-1's oxidiser. To be sourced"
+    disposal:
+      kind: recyclable
+      route: precious-metal recovery of the spent monolith (refiner), the ceramic to landfill
+      missing: "no background: precious-metal refining of spent catalyst not mapped yet"
+      source: "ASSUMED: the spent monolith goes to a precious-metal refiner"
+emission_exclusions:
+  - {id: vacuum-vents, method: storage-tank, equipment: [D-201, C-201, C-202], reason: "The vent of the vacuum system (air leakage with toluene) is not in the balance; ASSUMED routed to the vent oxidiser (D-008)."}
+  - {id: flaker-dust, method: storage-tank, equipment: [X-201], reason: "Benzoic acid dust and sublimate of the flaker are not estimated; no open source read (D-008, I-05)."}
+  - {id: oxidiser-nox, method: combustion, equipment: [R-102], reason: "NOx of the catalytic oxidiser is not estimated (below 900 K thermal NOx is taken as negligible, ASSUMED; no source read)."}
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of toluene are not estimated at the concept stage (D-009)."}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_time 8000 h/a (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with a toluene supply (aromatics complex), not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #870, unreviewed"
