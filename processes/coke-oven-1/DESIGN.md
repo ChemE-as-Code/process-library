@@ -149,8 +149,26 @@ Combustion is complete in the model. Measured CO, CH4 and NOx are estimates (D-0
   degrees; that chilling is not counted.
 - *Enthalpies* from SRC-5: coke as graphite and silica, its bound hydrogen and nitrogen as gases.
 
-**Not counted.** Process water, wash oil, alkali, compressed air and nitrogen (cut-offs in
-`lca/lca.yaml`).
+**Process water (2026-12-24).** 0.459 m3/t of make-up, 73.5 t/h, counted in the LCI (`consumable:process-water`):
+
+| m3/t of coke | |
+|---|---|
+| effluent of four plants (BREF Table 5.24: 0.59, 0.44, 0.69, 0.65), mean (our choice) | 0.593 |
+| of which this plant's own condensate (S25) | 0.133 |
+| **make-up** | **0.459** |
+
+The BREF's process water (Table 5.2, 0.24 to 1.5 m3/t) is not a purchase: its note 10 and section 5.2.2.2
+define it as the total flow from the ammonia still, which contains the coal water. The condensate is
+therefore deducted. That all of the rest is bought water is ASSUMED; at the four plants part of it is
+condensed steam and other waste waters. The make-up leaves with the condensate to waste water treatment,
+which counts it too. At 12 % of the input mass it could not be cut off. It is not a stream (L-3).
+
+**Unknown inputs (2026-12-24).** No open figure was found for wash oil, the still's alkali, the Claus
+catalyst and the refractories. They are reported gaps with a placeholder amount of 0. Before, they were
+cut-offs of 0 kg, which stated a zero nobody had found.
+
+**Cut off with an amount.** Compressed air, at most 15 Nm3/t (0.5 % of the input mass), and bottled nitrogen
+and oxygen, 0.0047 and 0.0007 Nm3/t (BREF Table 5.2).
 
 ## D-009 Results against the BREF (2026-12-23)
 
@@ -170,7 +188,7 @@ battery stack 40.6, exported gas 40.2, tar 34.4, benzole 10.3, pushing 2.9 out.
 | tar, kg/t | 36.7 | 26 to 48 | inside (tuned) |
 | crude benzole, kg/t | 11.15 | 9.1 to 14 | inside (tuned) |
 | sulfur, kg/t | 1.92 | 0.9 to 2 | inside (tuned) |
-| waste water, m3/t | 0.133 | 0.1 to 0.5 | inside |
+| waste water without make-up, m3/t | 0.133 | 0.1 to 0.5 | inside |
 | SO2 in the stack, mg/Nm3 at 5 % O2 | 136 | 111 to 157 (Table 5.5) | inside |
 | raw gas density, kg/Nm3 | 0.41 | 0.42 to 0.65 (Table 5.1) | **just below** |
 | water of pyrolysis, % of dry coal | 1.7 | 3 to 5 (section 5.1.5) | **below** |
@@ -248,7 +266,7 @@ averages. Per t of coke, before allocation:
 | 16 PAH | 0.60 g | 0.115 to 1.091 g | midpoint of Table 5.2 |
 | H2S | 88 g | 12 to 100 g | quenching BREF Table 5.7 |
 | NH3 | 12.5 g | 0.5 to 24.7 g | pushing AP-42, quenching BREF Table 5.7 |
-| waste water | 0.133 m3 | 0.1 to 0.5 m3 | flowsheet; its pollutants not counted |
+| waste water | 0.593 m3 | 0.24 to 1.5 m3 (process water) | condensate 0.133 from the flowsheet, make-up 0.459 (D-008); its pollutants not counted |
 
 - Dust and benzene lie above the BREF because it leaves out uncaptured and by-product plant emissions,
   which AP-42's factors and Table 5.8 include. CH4 lies above a range that rests on one plant.
@@ -268,12 +286,13 @@ as charged. Its open factor is DESNZ 2026's industrial coal, about 0.418 kg CO2e
 figure cited in `lci/open/coke.yaml` is 0.498. The coal supply is thus about **16 % too low**.
 
 **Users.** `iron-steel-1` and `soda-ash-1` take `feed:COKE` from here, kg for kg. Coke is dry with 88.4 wt%
-C here, dry with 88 wt% C in the steelworks, and 89 wt% C with 2 wt% moisture in the lime kiln; the
-difference is 2 % at most and is not corrected. The breeze feed of `iron-steel-1` stays on the shared
+C here and dry with 88 wt% C in the steelworks. The lime kiln fires coke with 2 wt% moisture; since 2026-12-24
+`soda-ash-1` counts it dry, 0.98 kg per kg as fired, with the moisture as its own feed (its D-005). The
+remaining difference in carbon (90.8 wt% dry in the lime kiln) is not corrected. The breeze feed of `iron-steel-1` stays on the shared
 entry, because breeze is not a separate product here.
 
 **Effect.** In the open-background build (IPCC AR6 GWP100) coke from this entry is 0.627 kg CO2e/kg
-against 0.600 for the shared entry (+4 %). Crude steel moves by +0.4 % and soda ash by +0.2 %.
+against 0.600 for the shared entry (+4 %). Crude steel moves by +0.4 % and soda ash by +0.1 %.
 
 **Loops.** No direct input of this plant takes coke from it, and in the default LCI build no path leads
 back to it (traced through the exported links). In the open-background build one long path does: waste
@@ -320,4 +339,5 @@ basis for spacing or safety decisions.
 - A coking coal supply entry with its mine methane.
 - Dry quenching and firing with blast furnace gas as variants.
 - Waste water pollutants, and an elementary flow for PAH.
+- Amounts for wash oil, alkali, Claus catalyst and refractories (D-008).
 - IPCC 2006 figures to be re-read at the source.

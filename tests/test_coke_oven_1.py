@@ -7,7 +7,10 @@ against what the folder states:
 - mass, C, H, O, N, S and ash close from the coal and the air to all outlets (DESIGN.md D-009);
 - the gas burnt under the ovens is no product: its carbon leaves once, with the battery stack;
 - the energy shares of the allocation follow from the flows and the heating values (D-011);
-- the benchmark binds existing exchange keys, and the two coke users link this dataset.
+- the benchmark binds existing exchange keys, and the two coke users link this dataset;
+- soda-ash-1 takes dry coke, 0.98 kg per kg as fired, as this producer sells it (its D-005);
+- the process water make-up follows from its source, and an input without a figure is a reported gap,
+  never a cut-off of 0 kg (D-008).
 """
 
 from __future__ import annotations
@@ -116,3 +119,37 @@ def test_benchmark_binds_existing_keys():
 def test_coke_users_link_this_producer(user):
     entry = _load("lca/mappings.yaml", KIT / "processes" / user)["exchanges"]["feed:COKE"]
     assert entry["dataset"] == {"path": "processes/coke-oven-1/lca/dataset.yaml", "product": "product:COKE"}
+
+
+def test_soda_ash_counts_dry_coke():
+    """The kiln fires coke with 2 wt% moisture; the product linked here is dry."""
+    soda = KIT / "processes" / "soda-ash-1"
+    exchanges = {e["key"]: e for e in _load("lca/dataset.yaml", soda)["exchanges"]}
+    coke, moisture = exchanges["feed:COKE"], exchanges["feed:COKEW"]
+    fuel = _load("process/furnaces.yaml", soda)["furnaces"][0]["fuel"]["ultimate"]["fractions"]
+    assert fuel["moisture"] == 0.02
+    assert coke["amount"] / (coke["amount"] + moisture["amount"]) == pytest.approx(0.98, abs=1e-4)
+    assert coke["amount"] + moisture["amount"] == pytest.approx(3648.0, abs=0.1)  # as fired (D-004)
+    assert "H2O" not in coke["composition"]["fractions"]
+    assert coke["composition"]["fractions"]["C"] == pytest.approx(fuel["C"] / 0.98, abs=1e-5)
+    assert moisture["free"] is True
+    assert "H2O" not in next(e for e in _load("lca/dataset.yaml")["exchanges"] if e["key"] == "product:COKE")["composition"]["fractions"]
+
+
+def test_process_water_follows_from_its_source(kg):
+    """Mean effluent of the four plants of BREF Table 5.24, less the plant's own condensate."""
+    exchanges = {e["key"]: e for e in _load("lca/dataset.yaml")["exchanges"]}
+    effluent = (0.59 + 0.44 + 0.69 + 0.65) / 4 * kg["S8"]  # m3/t of coke = kg/kg
+    water = exchanges["consumable:process-water"]["amount"]
+    assert water == pytest.approx(effluent - kg["S25"], rel=1e-3)
+    assert exchanges["disposal:consumable.process-water"]["amount"] == pytest.approx(water)
+
+
+def test_unknown_inputs_are_gaps_not_zero_cutoffs():
+    study = _load("lca/lca.yaml")
+    unknown = {c["id"] for c in study["consumables"] if c["per_year"] == 0}
+    assert unknown == {"wash-oil", "caustic-soda", "claus-catalyst", "refractories"}
+    assert all("a gap, not zero" in c["missing"] for c in study["consumables"] if c["id"] in unknown)
+    gaps = (PROCESS / "lca" / "gaps.csv").read_text(encoding="utf-8")
+    assert all(f"consumable:{name},missing" in gaps for name in unknown)
+    assert not [c["id"] for c in study["cutoff"] if c.get("direction", "input") == "input" and not c.get("per_year")]

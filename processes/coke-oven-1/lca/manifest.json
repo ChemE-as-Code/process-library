@@ -5,15 +5,15 @@
   "boundary": "cradle-to-gate",
   "allocation": "energy",
   "inputs": {
-    "process.yaml": "sha256:69004b14604a6b550f1cfc32f20156dcfcb0d6b49919ef90f9ae77ddeb32ce82",
+    "process.yaml": "sha256:faaeee9068172054a83f957fe484333122cc8d176e4fd82abd174253084ad90a",
     "process/materials.yaml": "sha256:41b01dba774ff53f0c8920d1aab63907486b1b5ea1b3fa2b01d4760359f4ec17",
     "process/flowsheet.yaml": "sha256:9286edb40c9d5107daca9b33a03e610bcfb1a12a6b37f3db97585f2c35689606",
-    "lca/lca.yaml": "sha256:e74b055b6d089c935dc45b0ab18e95336dac7983b685b87c5aebe4f6a67f5dfc",
+    "lca/lca.yaml": "sha256:1c8617b9443f07bbd90656aea7694f492ebe028eca8654aaa513f36c5060a6f2",
     "lca/factors.yaml": "sha256:df3f68cc1656fb455326882eb7a8f6501db68b6722944fd004d9a830dbea9847",
     "process/simulation.yaml": "sha256:67192f2c1071e79340cf974638344b2fbe9272ad08bae4f4dcf1a3ba4f8f9318"
   },
   "results": "sha256:4682a5f94a0ac469c9373a2407e17a5ec8f4ff55182f8dd70838f2c6c702f717",
-  "mapping": "sha256:ea4c9fb4e0da325a1689a7fa8fd9ee86110f4a1ae1e6ef3aae9e5b5fc5349bdb",
+  "mapping": "sha256:19dfe1a37ee0731f2fa74714e24966578a3387f7fac0fb6b54860b1d0ef07587",
   "background": {
     "backend": "factors",
     "profiles": [
@@ -43,7 +43,7 @@
   "result": {
     "classification": "partial",
     "label": "partial screening carbon footprint",
-    "gaps": 10,
+    "gaps": 16,
     "publication": "public",
     "publishable": true,
     "factors_published": false,
@@ -88,7 +88,13 @@
       "emission:PM2.5-10": "gap",
       "emission:PM10-plus": "gap",
       "emission:NOx": "none",
-      "emission:PAH": "gap"
+      "emission:PAH": "gap",
+      "consumable:process-water": "gap",
+      "disposal:consumable.process-water": "gap",
+      "consumable:wash-oil": "gap",
+      "consumable:caustic-soda": "gap",
+      "consumable:claus-catalyst": "gap",
+      "consumable:refractories": "gap"
     }
   },
   "water": {
@@ -111,7 +117,7 @@
     "weighted": true,
     "basis": "climate-change",
     "weakest": "TeR",
-    "exchanges": 21
+    "exchanges": 27
   },
   "balance": {
     "dataset": "metallurgical-coke-from-coking-coal-in-a-by-product-coke-oven-battery-with-gas-treatment-160-t-h-concept",
@@ -120,16 +126,19 @@
     "tolerance_basis": "design maturity concept (sourced screening)",
     "status": {
       "lci-mass-balance": "closed",
-      "lci-element-balance": "closed",
-      "lci-carbon-origin": "closed"
+      "lci-element-balance": "not-assessable",
+      "lci-carbon-origin": "not-assessable"
     },
-    "problems": [],
+    "problems": [
+      "element balance not assessable: no composition for consumable:process-water (no composition), disposal:consumable.process-water (no composition), consumable:wash-oil (no composition), consumable:caustic-soda (no composition), consumable:claus-catalyst (no composition), consumable:refractories (no composition)",
+      "carbon balance not assessable: no composition for consumable:process-water (no composition), disposal:consumable.process-water (no composition), consumable:wash-oil (no composition), consumable:caustic-soda (no composition), consumable:claus-catalyst (no composition), consumable:refractories (no composition)"
+    ],
     "mass": {
       "unit": "kg",
-      "in": 562676.0,
-      "out": 562982.9513,
+      "in": 636169.1507,
+      "out": 636476.102,
       "residual": -306.9512793,
-      "relative": -0.000545,
+      "relative": -0.000482,
       "closed": true
     },
     "mass_unassessable": null,
@@ -184,7 +193,14 @@
         "closed": true
       }
     },
-    "no_composition": {},
+    "no_composition": {
+      "consumable:caustic-soda": "no composition",
+      "consumable:claus-catalyst": "no composition",
+      "consumable:process-water": "no composition",
+      "consumable:refractories": "no composition",
+      "consumable:wash-oil": "no composition",
+      "disposal:consumable.process-water": "no composition"
+    },
     "carbon": {
       "unit": "kg C",
       "inputs": {
@@ -233,28 +249,18 @@
       "product:STACK": "counted by its emission:* or resource:* exchanges"
     },
     "cutoff": {
-      "cutoff:gases": {
+      "cutoff:bottled-gases": {
         "direction": "input",
-        "amount": 0.0,
+        "amount": 1.107305936,
         "unit": "kg"
       },
-      "cutoff:process-water": {
+      "cutoff:compressed-air": {
         "direction": "input",
-        "amount": 0.0,
-        "unit": "kg"
-      },
-      "cutoff:refractories": {
-        "direction": "input",
-        "amount": 0.0,
+        "amount": 3105.022831,
         "unit": "kg"
       },
       "cutoff:residues": {
-        "direction": "input",
-        "amount": 0.0,
-        "unit": "kg"
-      },
-      "cutoff:wash-oil-alkali": {
-        "direction": "input",
+        "direction": "output",
         "amount": 0.0,
         "unit": "kg"
       },

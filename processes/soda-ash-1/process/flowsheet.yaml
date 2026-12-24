@@ -32,7 +32,8 @@ tolerance: {abs: 1.0, rel: 0.005}   # balances: |in - out| <= abs + rel * max(in
 
 feeds:
   - {id: LST, title: Limestone (crushed and screened), category: raw_material, ports: [{id: out, direction: out}]}
-  - {id: COKE, title: Coke (kiln fuel), category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: COKE, title: "Coke (kiln fuel), dry basis", category: raw_material, ports: [{id: out, direction: out}]}
+  - {id: COKEW, title: Moisture carried by the coke, category: raw_material, ports: [{id: out, direction: out}]}
   - {id: AIR, title: Kiln combustion air, category: raw_material, ports: [{id: out, direction: out}]}
   - {id: BRINE, title: Purified saturated brine at battery limits, category: raw_material, ports: [{id: out, direction: out}]}
   - {id: NH3, title: Ammonia make-up (liquid), category: raw_material, ports: [{id: out, direction: out}]}
@@ -94,6 +95,7 @@ blocks:
     ports:
       - {id: ls, direction: in}
       - {id: coke, direction: in}
+      - {id: cokew, direction: in}
       - {id: air, direction: in}
       - {id: water, direction: in}
       - {id: gas, direction: out}
@@ -165,6 +167,7 @@ steps:
     ports:
       - {id: ls, direction: in, delegates: ls}
       - {id: coke, direction: in, delegates: coke}
+      - {id: cokew, direction: in, delegates: cokew}
       - {id: air, direction: in, delegates: air}
       - {id: lime, direction: out}
       - {id: gas, direction: out}
@@ -303,7 +306,7 @@ streams:
         flow: {value: 45074.1, basis: mass, provenance: assumed, source: "scripts/solvay_balance.py (D-006)"}
         composition: {basis: mass_fraction, values: {CaCO3: 0.96, SiO2: 0.03, H2O: 0.01}, provenance: assumed, source: "D-005"}
   - id: S2
-    title: Coke
+    title: Coke, dry basis
     from: COKE.out
     to: R101.coke
     template: solvay
@@ -311,8 +314,19 @@ streams:
       design:
         pressure: {value: 101.325, provenance: assumed, source: "ambient (design basis)"}
         temperature: {value: 288.15, provenance: assumed, source: "ambient (design basis)"}
-        flow: {value: 3648.0, basis: mass, provenance: assumed, source: "cheme process furnace KILN heat input / coke LHV (D-004, D-006)"}
-        composition: {basis: mass_fraction, values: {C: 0.89, SiO2: 0.09, H2O: 0.02}, provenance: assumed, source: "D-005"}
+        flow: {value: 3575.0, basis: mass, provenance: assumed, source: "scripts/solvay_balance.py: 0.98 x 3648.0 kg/h as fired (cheme process furnace KILN heat input / coke LHV; 2 wt% moisture is S2W) (D-004, D-005)"}
+        composition: {basis: mass_fraction, values: {C: 0.908163, SiO2: 0.091837}, provenance: assumed, source: "scripts/solvay_balance.py: 89 % C and 9 % ash as fired, on the dry basis (D-005)"}
+  - id: S2W
+    title: Moisture of the coke
+    from: COKEW.out
+    to: R101.cokew
+    template: solvay
+    state:
+      design:
+        pressure: {value: 101.325, provenance: assumed, source: "ambient (design basis)"}
+        temperature: {value: 288.15, provenance: assumed, source: "ambient (design basis)"}
+        flow: {value: 73.0, basis: mass, provenance: assumed, source: "scripts/solvay_balance.py: 2 wt% of the 3648.0 kg/h of coke as fired, charged with S2 (D-005)"}
+        composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: assumed, source: "D-005"}
   - id: S3
     title: Kiln combustion air
     from: AIR.out

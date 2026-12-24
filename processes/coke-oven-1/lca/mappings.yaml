@@ -5,7 +5,9 @@
 # Linked here: the coking coal to the shared hard-coal entry (no coking coal entry exists; a lower
 # bound, reason below) and the steam as heat delivered (kWh). Electricity, cooling water and waste
 # water are linked by the shared lci/mappings.yaml. The sum of 16 PAH (emission:PAH) has no
-# elementary flow in the shared vocabulary and stays a reported gap. None of these entries takes coke
+# elementary flow in the shared vocabulary and stays a reported gap. Reported gaps, kept on purpose:
+# the wash oil, caustic soda, Claus catalyst and refractories, whose amount is a placeholder 0 because
+# no open figure was found (D-008); a link at 0 kg would hide the missing number. None of these entries takes coke
 # from this plant directly (DESIGN.md D-013, Loops).
 schema: cheme-as-code/lci-process-mappings/v1
 exchanges:
@@ -18,3 +20,5 @@ exchanges:
       0.418 kg CO2e/kg well to tank); its coking coal has 0.498 kg CO2e/kg (as cited in
       lci/open/coke.yaml), so the coal supply is about 16 % too low (DESIGN.md D-013)
   "feed:LPS": {use: steam-heat, source: "LP steam 600 kPa(a) to the ammonia and benzole stills (Q3), counted as the heat it delivers (kWh), as pygas-hydrotreating-1 and hda-1 do (D-008)"}
+  "consumable:process-water": {use: water, source: "process water make-up of the gas treatment by mass (D-008): the shared entry is water, deionised, a conservative proxy for process water"}
+  "disposal:consumable.process-water": {use: wastewater, source: "the process water leaving with the surplus condensate (product:WW) to the biological waste water treatment, by mass (D-008)"}

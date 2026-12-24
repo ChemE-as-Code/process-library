@@ -48,6 +48,9 @@ chemistry:
     - {chemical: coking-coal, role: feedstock, inventory_key: "feed:COAL", note: "Coal blend with 8 wt% moisture, 1.334 t per t of coke (1.227 t dry); in the LCI on the shared hard-coal entry, a lower bound (D-013)"}
     # Quench water without inventory_key: the slug water links deionised water, which this is not.
     - {chemical: water, role: feedstock, note: "feed:QW: quench water evaporated, 0.627 t per t of coke, counted as the water resource resource:H2O"}
+    - {chemical: water, role: feedstock, note: "consumable:process-water: process water make-up of the gas treatment, 0.459 t per t of coke (D-008); leaves with product:WW"}
+    # No inventory_key: the amount is unknown, and a link at 0 kg would hide the gap (D-008).
+    - {chemical: sodium-hydroxide, role: feedstock, note: "consumable:caustic-soda: alkali of the ammonia still, no open figure found, a reported gap (D-008)"}
     - {chemical: air, role: reactant, inventory_key: "feed:UAIR", note: "feed:UAIR, feed:CAIR, feed:PAIR: combustion air of the underfiring, air to the Claus plant and the air that burns coke at pushing; free in the inventory"}
   outputs:
     - {chemical: metallurgical-coke, role: main-product, inventory_key: "product:COKE", note: "Coke with its breeze, dry: 88.4 wt% C, 9.6 wt% ash, 0.56 wt% S, 29.5 MJ/kg"}

@@ -22,32 +22,23 @@ technology: By-product slot coke ovens, 160 t/h (1.4 Mt/a) of dry coke, coal ble
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA); coal analyses
   from Sciazko et al. 2020 (CC BY 4.0, NOTICE.md)'
 cutoff:
-- key: cutoff:process-water
-  title: Process water of the gas treatment
-  amount: 0.0
-  reason: the BREF's 0.24 to 1.5 m3/t of coke (Table 5.2) mixes plants and uses; not sized (TODO)
-  source: D-008
-- key: cutoff:wash-oil-alkali
-  title: Wash oil make-up of the benzole scrubber, alkali of the ammonia still, Claus catalyst
-  amount: 0.0
-  reason: no open per-t figure read; not quantified (TODO)
-  source: D-006
-- key: cutoff:gases
-  title: Compressed air, nitrogen and oxygen
-  amount: 0.0
-  reason: 'BREF Table 5.2: compressed air 1 to 15 Nm3/t of coke, nitrogen and oxygen below 0.01 Nm3/t;
-    not linked (D-008)'
-  source: D-008
-- key: cutoff:refractories
-  title: Silica bricks and door seals of the battery
-  amount: 0.0
-  reason: not quantified at the concept stage (TODO)
-  source: D-012
+- key: cutoff:compressed-air
+  title: Compressed air
+  amount: 3105.022831
+  reason: 'at most 15 Nm3/t of coke (BREF Table 5.2: 1 to 15), about 0.5 % of the input mass; ambient
+    air, its compression taken as inside the plant''s electricity (ASSUMED)'
+  source: 'D-008: 15 Nm3/t x 1.293 kg/Nm3 x 1 401 600 t/a, the range''s upper end'
+- key: cutoff:bottled-gases
+  title: Nitrogen and oxygen
+  amount: 1.107305936
+  reason: 0.0047 and 0.0007 Nm3/t of coke (BREF Table 5.2), below 0.001 % of the input mass
+  source: 'D-008: (0.0047 x 1.250 + 0.0007 x 1.429) kg/t x 1 401 600 t/a'
 - key: cutoff:residues
   title: Tar decanter sludge, coal and coke dusts
+  direction: output
   amount: 0.0
-  reason: about 1 kg/t of coke of residues, returned to the coal charge (BREF Table 5.11 and section 5.2.2),
-    internal
+  reason: 'about 1 kg/t of coke of residues, returned to the coal charge (BREF Table 5.11 and section
+    5.2.2.3): internal, so nothing leaves the plant'
   source: D-006
 - key: emission-excluded:trace-pollutants
   title: combustion emissions of the plant
@@ -1258,6 +1249,104 @@ exchanges:
   basic_uncertainty: 1.5
   balance_exclusion: 'estimated (emission_estimates battery-pah): an emission-factor estimate, outside
     the flowsheet''s mass balance'
+- key: consumable:process-water
+  title: Process water of the gas treatment, bought or raw water make-up
+  type: input
+  amount: 73493.15068
+  unit: kg
+  link:
+    source: 'D-008: Iron and Steel BREF (2013) Table 5.24, specific effluent flow of four plants 0.59,
+      0.44, 0.69 and 0.65 m3/t of coke (Table 5.2 note 10: this total flow is its process water, 0.24
+      to 1.5 m3/t), mean 0.5925 (our choice) x 160 t/h = 94.80 t/h, less the plant''s own condensate in
+      it, stream S25, 21.308 t/h = 73.49 t/h, x 8760 h/a. All of the difference taken as water make-up
+      (ASSUMED)'
+    missing: 'linked in the Atlas LCI to the shared water entry (lca/mappings.yaml); connect to: process
+      water at the coke oven plant, per kg'
+  source: 'D-008: Iron and Steel BREF (2013) Table 5.24, specific effluent flow of four plants 0.59, 0.44,
+    0.69 and 0.65 m3/t of coke (Table 5.2 note 10: this total flow is its process water, 0.24 to 1.5 m3/t),
+    mean 0.5925 (our choice) x 160 t/h = 94.80 t/h, less the plant''s own condensate in it, stream S25,
+    21.308 t/h = 73.49 t/h, x 8760 h/a. All of the difference taken as water make-up (ASSUMED)'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+- key: disposal:consumable.process-water
+  title: 'Disposal: Process water of the gas treatment, bought or raw water make-up (with the surplus
+    condensate to the biological waste water treatment)'
+  type: output
+  amount: 73493.15068
+  unit: kg
+  link:
+    source: 'D-008: the BREF''s total flow leaves as waste water; product:WW counts the condensate only'
+    missing: 'linked in the Atlas LCI to the waste water treatment utility (lca/mappings.yaml); connect
+      to: treatment of coke oven waste water, per kg'
+  streams:
+  - consumable:process-water
+  source: 'D-008: the BREF''s total flow leaves as waste water; product:WW counts the condensate only'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  treatment:
+    kind: waste
+    route: with the surplus condensate to the biological waste water treatment
+- key: consumable:wash-oil
+  title: Wash oil make-up of the benzole scrubber
+  type: input
+  amount: 0.0
+  unit: kg
+  link:
+    source: 'D-008: the BREF names the wash oil (section 5.1.4.6) but gives no amount'
+    missing: 'no open consumption figure found: the wash oil make-up is a gap, not zero (not estimated
+      at the concept stage); connect to: petroleum wash oil or coal tar wash oil, per kg'
+  source: 'D-008: the BREF names the wash oil (section 5.1.4.6) but gives no amount'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+- key: consumable:caustic-soda
+  title: Alkali of the ammonia still
+  type: input
+  amount: 0.0
+  unit: kg
+  link:
+    source: 'D-008: the BREF names caustic soda as the most common alkali (section 5.1.5) but gives no
+      amount'
+    missing: 'no open consumption figure found: the alkali is a gap, not zero (not estimated at the concept
+      stage); connect to: sodium hydroxide, per kg as NaOH'
+  source: 'D-008: the BREF names caustic soda as the most common alkali (section 5.1.5) but gives no amount'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+- key: consumable:claus-catalyst
+  title: Catalyst of the Claus plant and the ammonia destruction
+  type: input
+  amount: 0.0
+  unit: kg
+  link:
+    source: 'D-008: to be sourced'
+    missing: 'no open figure found for the charge or its life: the catalyst and its disposal are a gap,
+      not zero (not estimated at the concept stage)'
+  source: 'D-008: to be sourced'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+- key: consumable:refractories
+  title: Silica bricks, repair mass and door seals of the battery
+  type: input
+  amount: 0.0
+  unit: kg
+  link:
+    source: 'D-008: to be sourced'
+    missing: 'no open figure read for the consumption: the refractories are a gap, not zero (not estimated
+      at the concept stage)'
+  source: 'D-008: to be sourced'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
 allocation:
   method: energy
   coproducts:
@@ -1299,8 +1388,8 @@ provenance:
   case: design
   files:
     equipment/equipment-list.yaml: sha256:cb73ac10760239029e51e524ee29a35027ed2a08c04182751cf2ced7c29768e2
-    lca/lca.yaml: sha256:e74b055b6d089c935dc45b0ab18e95336dac7983b685b87c5aebe4f6a67f5dfc
-    process.yaml: sha256:69004b14604a6b550f1cfc32f20156dcfcb0d6b49919ef90f9ae77ddeb32ce82
+    lca/lca.yaml: sha256:1c8617b9443f07bbd90656aea7694f492ebe028eca8654aaa513f36c5060a6f2
+    process.yaml: sha256:faaeee9068172054a83f957fe484333122cc8d176e4fd82abd174253084ad90a
     process/flowsheet.yaml: sha256:9286edb40c9d5107daca9b33a03e610bcfb1a12a6b37f3db97585f2c35689606
     process/materials.yaml: sha256:41b01dba774ff53f0c8920d1aab63907486b1b5ea1b3fa2b01d4760359f4ec17
     process/simulation.yaml: sha256:67192f2c1071e79340cf974638344b2fbe9272ad08bae4f4dcf1a3ba4f8f9318

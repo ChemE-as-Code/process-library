@@ -194,12 +194,49 @@ emission_exclusions:
   - {id: tanks, method: storage-tank, equipment: ["*"], reason: "Tar and benzole tank breathing losses are inside the BREF's fugitive benzene of by-product plants (estimate by-product-plant); other organics of the tanks are not estimated (D-012)."}
   - {id: effluent-pollutants, method: effluent, reason: "The surplus condensate leaves to treatment (product:WW); its phenol, cyanide, thiocyanate, ammonia and PAH are not carried (L-2), so the treatment's burden is that of the linked average waste water (D-006)."}
   - {id: coal-coke-handling, method: non-routine, reason: "Diffuse dust of the coal yard, coal preparation, coke screening and conveying: the BREF leaves it out of its tables for want of data (section 5.2.2); not estimated (D-012)."}
+# D-008. Supplies the flowsheet does not hold. An amount nobody has found is a gap with a placeholder
+# amount of 0, never a cut-off of 0 kg: the cut-off rule needs an amount.
+consumables:
+  - id: process-water
+    title: Process water of the gas treatment, bought or raw water make-up
+    unit: t
+    per_year: 643800
+    missing: "linked in the Atlas LCI to the shared water entry (lca/mappings.yaml); connect to: process water at the coke oven plant, per kg"
+    source: "D-008: Iron and Steel BREF (2013) Table 5.24, specific effluent flow of four plants 0.59, 0.44, 0.69 and 0.65 m3/t of coke (Table 5.2 note 10: this total flow is its process water, 0.24 to 1.5 m3/t), mean 0.5925 (our choice) x 160 t/h = 94.80 t/h, less the plant's own condensate in it, stream S25, 21.308 t/h = 73.49 t/h, x 8760 h/a. All of the difference taken as water make-up (ASSUMED)"
+    disposal:
+      kind: waste
+      route: "with the surplus condensate to the biological waste water treatment"
+      missing: "linked in the Atlas LCI to the waste water treatment utility (lca/mappings.yaml); connect to: treatment of coke oven waste water, per kg"
+      source: "D-008: the BREF's total flow leaves as waste water; product:WW counts the condensate only"
+  - id: wash-oil
+    title: Wash oil make-up of the benzole scrubber
+    unit: kg
+    per_year: 0
+    missing: "no open consumption figure found: the wash oil make-up is a gap, not zero (not estimated at the concept stage); connect to: petroleum wash oil or coal tar wash oil, per kg"
+    source: "D-008: the BREF names the wash oil (section 5.1.4.6) but gives no amount"
+  - id: caustic-soda
+    title: Alkali of the ammonia still
+    unit: kg
+    per_year: 0
+    missing: "no open consumption figure found: the alkali is a gap, not zero (not estimated at the concept stage); connect to: sodium hydroxide, per kg as NaOH"
+    source: "D-008: the BREF names caustic soda as the most common alkali (section 5.1.5) but gives no amount"
+  - id: claus-catalyst
+    title: Catalyst of the Claus plant and the ammonia destruction
+    unit: kg
+    per_year: 0
+    catalyst: true
+    missing: "no open figure found for the charge or its life: the catalyst and its disposal are a gap, not zero (not estimated at the concept stage)"
+    source: "D-008: to be sourced"
+  - id: refractories
+    title: Silica bricks, repair mass and door seals of the battery
+    unit: kg
+    per_year: 0
+    missing: "no open figure read for the consumption: the refractories are a gap, not zero (not estimated at the concept stage)"
+    source: "D-008: to be sourced"
 cutoff:
-  - {id: process-water, title: "Process water of the gas treatment", unit: kg, per_year: 0, reason: "the BREF's 0.24 to 1.5 m3/t of coke (Table 5.2) mixes plants and uses; not sized (TODO)", source: "D-008"}
-  - {id: wash-oil-alkali, title: "Wash oil make-up of the benzole scrubber, alkali of the ammonia still, Claus catalyst", unit: kg, per_year: 0, reason: "no open per-t figure read; not quantified (TODO)", source: "D-006"}
-  - {id: gases, title: "Compressed air, nitrogen and oxygen", unit: kg, per_year: 0, reason: "BREF Table 5.2: compressed air 1 to 15 Nm3/t of coke, nitrogen and oxygen below 0.01 Nm3/t; not linked (D-008)", source: "D-008"}
-  - {id: refractories, title: "Silica bricks and door seals of the battery", unit: kg, per_year: 0, reason: "not quantified at the concept stage (TODO)", source: "D-012"}
-  - {id: residues, title: "Tar decanter sludge, coal and coke dusts", unit: kg, per_year: 0, reason: "about 1 kg/t of coke of residues, returned to the coal charge (BREF Table 5.11 and section 5.2.2), internal", source: "D-006"}
+  - {id: compressed-air, title: "Compressed air", unit: kg, per_year: 27200000, reason: "at most 15 Nm3/t of coke (BREF Table 5.2: 1 to 15), about 0.5 % of the input mass; ambient air, its compression taken as inside the plant's electricity (ASSUMED)", source: "D-008: 15 Nm3/t x 1.293 kg/Nm3 x 1 401 600 t/a, the range's upper end"}
+  - {id: bottled-gases, title: "Nitrogen and oxygen", unit: kg, per_year: 9700, reason: "0.0047 and 0.0007 Nm3/t of coke (BREF Table 5.2), below 0.001 % of the input mass", source: "D-008: (0.0047 x 1.250 + 0.0007 x 1.429) kg/t x 1 401 600 t/a"}
+  - {id: residues, title: "Tar decanter sludge, coal and coke dusts", direction: output, unit: kg, per_year: 0, reason: "about 1 kg/t of coke of residues, returned to the coal charge (BREF Table 5.11 and section 5.2.2.3): internal, so nothing leaves the plant", source: "D-006"}
 operation:
   hours_per_year: 8760
   life_years: 30
