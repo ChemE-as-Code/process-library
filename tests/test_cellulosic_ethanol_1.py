@@ -14,10 +14,13 @@ DESIGN.md, README.md, process.yaml and the LCA are checked against them:
   of the source's 79.0 (the issue's requirement) and in fact within 1.1 %;
 - the streams the source states are reproduced: 40 wt% side draw, 92.4 wt% rectifier overhead,
   35 wt% cake moisture, about 50 wt% brine solids;
-- the power balance is explicit and closes: the areas' 28 527 kW plus the exported 12 797 kW are
-  the source's 41 324 kW of generation;
-- the boiler check script is declared as a check script and the open difference it finds is
-  recorded in DESIGN.md, process.yaml and the benchmark;
+- the steam cycle stands up on the modelled fuel: scripts/boiler_balance.py is imported and run
+  here, and the tests fail if the steam no longer covers the pretreatment injection, the
+  reboilers and the deaerator, or if the turbogenerator no longer covers the plant's own power,
+  or if the flowsheet's Q9, Q20 and Q21 drift from what it gives. Halving the fuel must make
+  those checks bite;
+- the script is a cited balance script (ADR 0027), not a check script, and the difference from
+  the source's larger export is recorded in DESIGN.md and the benchmark;
 - the LCA allocates by energy between the ethanol and the exported electricity, declares no
   fossil CO2, and leaves the stover a gap;
 - the process is public with CC-BY-4.0, concept and unreviewed, requires cheme-as-code 1.17, is
@@ -27,7 +30,9 @@ DESIGN.md, README.md, process.yaml and the LCA are checked against them:
 from __future__ import annotations
 
 import csv
+import importlib.util
 import re
+from functools import lru_cache
 from pathlib import Path
 
 import pytest
@@ -35,6 +40,25 @@ import yaml
 
 KIT = Path(__file__).resolve().parents[1]
 PROCESS = KIT / "processes" / "cellulosic-ethanol-1"
+
+pytest.importorskip("chemicals")  # the balance script's IAPWS-95 water and TRC heat capacities
+
+
+def _module(path: Path):
+    """The process folder's balance script, imported by path (it is not a package)."""
+    spec = importlib.util.spec_from_file_location("cellulosic_boiler_balance", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+BOILER = _module(PROCESS / "scripts" / "boiler_balance.py")
+
+
+@lru_cache(maxsize=1)
+def _cycle() -> dict:
+    """The steam cycle the folder's own balance script solves from the flowsheet."""
+    return BOILER.solve(PROCESS)
 
 GAL_L = 3.785411784  # US gallon in litres (definition)
 SHORT_TON_KG = 907.18474  # short ton in kg (definition)
@@ -186,12 +210,11 @@ def test_the_stated_stream_values_are_reproduced(streams):
     assert _mass(streams, "S19")["ETOH"] / vented == pytest.approx(0.01, abs=0.001)
 
 
-def test_the_power_balance_is_explicit_and_closes(streams):
+def test_the_power_balance_is_explicit(streams):
     areas = sum(streams[q]["duty"]["value"] for q in ("Q1", "Q2", "Q3", "Q4", "Q5", "Q6", "Q7", "Q8"))
-    export = streams["Q9"]["duty"]["value"]
     assert areas == pytest.approx(28527, abs=1)   # SRC-1 Appendix C, by area
-    assert export == pytest.approx(12797, abs=1)
-    assert areas + export == pytest.approx(41324, abs=1)  # its generator output
+    # what the plant exports is what the steam cycle has left over, never the source's figure
+    assert streams["Q9"]["duty"]["value"] == pytest.approx(_cycle()["net_kW"], abs=1 + 0.005 * 4423)
     # the reboiler duties the turbine's extraction must cover
     steam = sum(streams[q]["duty"]["value"] for q in ("Q10", "Q11", "Q12"))
     assert steam == pytest.approx(38398 + 6575 + 2983, abs=1)
@@ -201,15 +224,57 @@ def test_the_power_balance_is_explicit_and_closes(streams):
     assert "product:ELEC" in inventory
 
 
-def test_the_boiler_check_is_declared_and_its_open_difference_recorded():
-    script = PROCESS / "scripts" / "boiler_balance.py"
-    assert script.read_text(encoding="utf-8").splitlines()[0].startswith("# check-script:")
-    for rel in ("DESIGN.md", "process.yaml"):
-        assert "OPEN DIFFERENCE" in _text(rel).upper()
-    assert "I-1" in _text("DESIGN.md")
+def test_the_fuel_covers_the_process_steam_and_the_plants_own_power():
+    """The boiler balance closed on the modelled fuel, not on the source's figures: the steam
+    must cover every extraction and the turbogenerator the plant's own demand."""
+    r = _cycle()
+    demand = r["m_hp_kg_h"] + r["m_reboilers_kg_h"] + r["m_deaerator_kg_h"]
+    assert r["steam_kg_h"] > demand                  # else there is no condensing flow at all
+    assert r["m_condensing_kg_h"] > 0
+    # the high-pressure extraction is sized by the injection itself, so it always supplies it
+    injected = {s["id"]: s["state"]["design"] for s in _load("process/flowsheet.yaml")["streams"]
+                if "state" in s}["S5"]["flow"]["value"]
+    assert r["m_hp_kg_h"] == pytest.approx(injected, rel=1e-9)
+    assert r["extract_hp_fraction"] < 1.0
+    assert r["generated_kW"] > r["used_kW"]          # no electricity import is modelled
+    assert r["net_kW"] > 0
+    assert BOILER.failures(r) == []                  # the script agrees, duties included
+
+
+def test_the_balance_script_fails_on_insufficient_steam_or_electricity(tmp_path):
+    """Half the fuel and the checks must bite: this is what keeps an unsupported export out."""
+    process = tmp_path / "process"
+    process.mkdir()
+    for name in ("materials.yaml", "flowsheet.yaml"):
+        (process / name).write_text((PROCESS / "process" / name).read_text(encoding="utf-8"),
+                                    encoding="utf-8")
+    sheet = yaml.safe_load((process / "flowsheet.yaml").read_text(encoding="utf-8"))
+    for stream in sheet["streams"]:
+        if stream["id"] in ("S49", "S52"):           # a smaller fuel and its smaller flue gas
+            stream["state"]["design"]["flow"]["value"] *= 0.5
+    (process / "flowsheet.yaml").write_text(yaml.safe_dump(sheet), encoding="utf-8")
+    starved = BOILER.solve(tmp_path)
+    assert starved["generated_kW"] < starved["used_kW"]
+    problems = BOILER.failures(starved)
+    assert any("less than the" in p and "the plant uses" in p for p in problems)
+
+
+def test_the_boiler_balance_is_a_cited_balance_script():
+    """ADR 0027: the flowsheet's Q9, Q20 and Q21 come from the script, and the script writes
+    them through the balance-output contract. ADR 0069: it is then not a check script."""
+    text = (PROCESS / "scripts" / "boiler_balance.py").read_text(encoding="utf-8")
+    assert not text.splitlines()[0].startswith("# check-script:")
+    assert 'os.environ.get("BALANCE_OUTPUT")' in text
+    streams = {s["id"]: s for s in _load("process/flowsheet.yaml")["streams"]}
+    for qid in ("Q9", "Q20", "Q21"):
+        source = streams[qid]["state"]["design"]["duty"]["source"]
+        assert source.startswith("scripts/boiler_balance.py:")
+    # the difference from the source is recorded where the entry states its numbers
+    assert "L-7" in _text("DESIGN.md") and "I-1" in _text("DESIGN.md")
+    assert "12 797" in _text("process.yaml")         # named as the source's, not as ours
     benchmarks = yaml.safe_load((KIT / "benchmarks" / "bioethanol.yaml").read_text(encoding="utf-8"))
     binding = next(b for b in benchmarks["datasets"] if b["process"] == "cellulosic-ethanol-1")
-    assert "I-1" in binding["kpis"]["cellulosic-exported-electricity"]["out_of_range_reason"]
+    assert "boiler_balance" in binding["kpis"]["cellulosic-exported-electricity"]["out_of_range_reason"]
 
 
 def test_the_benchmark_kpis_match_the_inventory(streams):
@@ -222,8 +287,15 @@ def test_the_benchmark_kpis_match_the_inventory(streams):
     assert low < unallocated < high                      # 3.653 (theoretical) to 4.805 (design)
     assert unallocated == pytest.approx(4.73, abs=0.01)
     assert stover < unallocated                          # energy allocation takes the rest
-    export = benchmarks["kpis"]["cellulosic-exported-electricity"]["references"][0]["range"][0]
-    assert export == pytest.approx(12797 / 21781, abs=5e-4)  # the source's own kWh per kg
+    # the reference range stays the source's own figure; the dataset's value is this model's,
+    # and it is below it, which is why the binding carries an out_of_range_reason
+    reference = benchmarks["kpis"]["cellulosic-exported-electricity"]["references"][0]["range"][0]
+    assert reference == pytest.approx(12797 / 21781, abs=5e-4)
+    exported = rows["product:ELEC"]                      # kWh per kg of product, unallocated
+    assert exported == pytest.approx(_cycle()["net_kW"] / _flow(streams, "S28"), rel=0.01)
+    assert exported < reference
+    binding = next(b for b in benchmarks["datasets"] if b["process"] == "cellulosic-ethanol-1")
+    assert binding["kpis"]["cellulosic-exported-electricity"].get("out_of_range_reason")
 
 
 def test_the_lca_allocates_by_energy_and_declares_no_fossil_carbon():
@@ -245,7 +317,9 @@ def test_the_lca_allocates_by_energy_and_declares_no_fossil_carbon():
     assert "feed:STOVER" in gaps
     # the exported electricity is a co-product, never a credit in the cut-off build
     assert lca["system_model"] == "cutoff"
-    assert "upper end" in " ".join(lca["allocation"]["deviation"].split())
+    # and it is allocated on the surplus the entry's own steam cycle leaves, not on the source's
+    deviation = " ".join(lca["allocation"]["deviation"].split())
+    assert "boiler_balance" in deviation and str(round(_cycle()["net_kW"])) in deviation
 
 
 def test_the_entry_is_registered_and_honest():

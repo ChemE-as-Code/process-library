@@ -43,14 +43,20 @@ Headline numbers and their caveats:
   ton at 68 F against the source's 79.0 (+1.0 %, D-005 and D-016: the cell-mass reactions must
   co-produce ethanol to balance the elements).
 - Per kg of ethanol, before allocation: 4.73 kg of stover as received, 0.090 kg of sulfuric
-  acid, 0.057 kg of ammonia, 0.129 kg of glucose syrup, 4.45 kg of **biogenic** CO2 and 5.15 kWh
-  to cooling water. No fossil fuel, no bought steam and no bought power: the plant makes 41.3 MW,
-  uses 28.5 MW and exports 12.8 MW (0.58 kWh/kg).
-- **Open difference (D-012, I-1).** `scripts/boiler_balance.py` checks the boiler from the
-  flowsheet's own fuel: 182 MW of fuel against the 210 MW the source's boiler receives, 203 t/h
-  of steam against 235 t/h, about 33 MW of generation against 41.3 MW. The plant's own demand is
-  covered; **the export is the source's figure, not a result of that check** - an upper end,
-  and with it the electricity's 7 % share of the LCA burdens.
+  acid, 0.057 kg of ammonia, 0.129 kg of glucose syrup, 4.45 kg of **biogenic** CO2 and 4.87 kWh
+  to cooling water. No fossil fuel, no bought steam and no bought power: the plant makes
+  **33.0 MW**, uses 28.5 MW and exports **4.4 MW** (0.20 kWh/kg).
+- **The steam cycle is calculated, not quoted (D-012).** `scripts/boiler_balance.py` is a
+  balance script (library ADR 0027): it takes the fuel this flowsheet sends to the combustor,
+  closes a flue-gas balance over the boiler (161.9 MW into the steam, 78.4 % of the higher
+  heating value), raises 228 t/h of steam, extracts the 28.0 t/h injected into pretreatment and
+  the 80 t/h the reboilers take plus the deaerator's, and leaves the turbogenerator 33.0 MW. It
+  supplies the flowsheet's Q21, Q20 and Q9 and **fails if the fuel stops covering the process
+  steam or the plant's own power**.
+- **Less power than the source (L-7, I-1).** SRC-1 generates 41.3 MW and exports 12.8 MW. The
+  fuel here is smaller - this model's wastewater plant makes no sludge to burn - and the
+  turbine's isentropic efficiency is ASSUMED at 0.80 per stage (0.85 would add about 2 MW). The
+  export is the model's own result, and the LCA allocates the 3 % electricity share on it.
 - The separations are specified recoveries chosen for the source's own stream values (40 wt%
   side draw, 92.5 wt% rectifier overhead, 35 wt% cake moisture, 50 wt% brine), not rigorous
   VLE or adsorption: core has no property package for a biomass slurry or for ethanol-water
@@ -62,8 +68,8 @@ Headline numbers and their caveats:
 - Not modelled, and declared: flue-gas desulfurisation with its lime and gypsum and all SO2,
   NOx and CO (L-5, I-2); the corn steep liquor and diammonium phosphate of the fermentation
   (L-3); the sludge the source's digesters make and burn (L-4).
-- The preliminary LCI allocates by energy between the ethanol (93 %) and the exported
-  electricity (7 %); all the CO2 is biogenic; the stover, the brine and the cooling-water heat
+- The preliminary LCI allocates by energy between the ethanol (97 %) and the exported
+  electricity (3 %); all the CO2 is biogenic; the stover, the brine and the cooling-water heat
   are recorded gaps (D-015, `lca/README.md`).
 
 New to ChemE-as-Code? [cheme-as-code.org](https://cheme-as-code.org) explains the idea in plain

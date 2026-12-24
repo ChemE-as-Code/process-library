@@ -15,10 +15,12 @@
 #   balance against the water the wastewater plant returns (D-014);
 # - the three recycles (rectifier bottoms to pretreatment, molecular-sieve regenerate to the
 #   rectifier, treated water to the process-water tank) are converged by cheme at the tears.
-# Duties: the power per area, the column reboiler duties and the cooling-water duties per user
-# are SRC-1's stated figures (Appendix C, Appendix E heat and work streams, Tables 24 and 38),
-# scaled where D-012 says so; the boiler's fuel value and its steam are checked independently by
-# scripts/boiler_balance.py. Year-average flows, 8,410 h/a (SRC-1 Table 34).
+# Duties: the power per area, the column reboiler duties and the process cooling-water duties
+# per user are SRC-1's stated figures (Appendix C, Appendix E heat and work streams, Tables 24
+# and 38), scaled where D-012 says so. Three come from the plant's own steam cycle instead and
+# are calculated by scripts/boiler_balance.py, a balance script under the library's ADR 0027
+# contract: Q21 the boiler's heat, Q20 the condenser's cooling duty and Q9 the net electricity
+# (D-012). Year-average flows, 8,410 h/a (SRC-1 Table 34).
 schema: cheme/process/v1
 kind: flowsheet
 title: Fuel ethanol from corn stover (2,205 dry US ton/day, dilute-acid pretreatment, C5/C6 co-fermentation)
@@ -1094,6 +1096,7 @@ streams:
     template: slurry
     state:
       design:
+        temperature: {value: 453.15, provenance: assumed, source: "ASSUMED 180 C at the stack, after the economiser and the combustion-air preheater SRC-1 Section 3.8.2 describes; it is the temperature at which scripts/boiler_balance.py counts the boiler's stack loss, so the flowsheet and that balance use one value (D-012)"}
         composition: {basis: mole_fraction, values: {H2O: 0.158686, CELL: 0.0, XYLN: 0.0, LIG: 0.0, LIGS: 0.0, ACET: 0.0, PROT: 0.0, ASH: 0.0, EXTR: 0.0, GLC: 0.0, XYL: 0.0, FURF: 0.0, HAC: 0.0, NH3: 0.0, H2SO4: 0.0, AMS: 0.0, AMAC: 0.0, ETOH: 0.0, BYP: 0.0, ZYMO: 0.0, CO2B: 0.129186, CH4: 0.0, O2: 0.0405558, N2: 0.671572}, provenance: calculated, source: 'cheme process propagate: separator V802 from S51', fingerprint: 770e3fa149733ecb}
         flow: {value: 352045.0, provenance: calculated, source: 'cheme process propagate: separator V802 from S51', fingerprint: 770e3fa149733ecb}
   - id: S53
@@ -1187,7 +1190,7 @@ streams:
     to: ELEC.exp
     state:
       design:
-        duty: {value: 12797, provenance: given, source: "SRC-1 Appendix C: 41,324 kW generated less the 28,527 kW the plant uses; scripts/boiler_balance.py checks this against the fuel this flowsheet sends to the combustor (D-012)"}
+        duty: {value: 4423, provenance: assumed, source: "scripts/boiler_balance.py: the turbogenerator makes 32,950 kW from the 228,252 kg/h of steam the fuel S49 raises, after the pretreatment injection S5 and the reboilers Q10..Q12 are extracted, and the areas Q1..Q8 take 28,527 kW of it. SRC-1 Appendix C exports 12,797 kW from a larger fuel and a turbine whose efficiency it does not state (D-012, L-7)"}
   # ---- energy: steam from the turbine extraction
   - id: Q10
     title: LP steam to the beer column reboiler
@@ -1277,11 +1280,14 @@ streams:
     to: CW.b803
     state:
       design:
-        duty: {value: 58964, provenance: given, source: "SRC-1 Table 38: condensing turbine 50.7 Gcal/h, 52 % of the plant's cooling duty (D-012)"}
+        duty: {value: 52812, provenance: assumed, source: "scripts/boiler_balance.py: the 88,879 kg/h that reach the condensing stage leave it at 0.1 atm, 52,812 kW to cooling water. SRC-1 Table 38 gives 50.7 Gcal/h (58,964 kW) for its larger steam flow (D-012)"}
   - id: Q21
     title: Combustor heat to the boiler
     kind: energy
     from: R801.heat
     to: B803.heat
+    state:
+      design:
+        duty: {value: 161900, provenance: assumed, source: "scripts/boiler_balance.py: the higher heating value of the fuel S49 (206.5 MW, Channiwala-Parikh) less the latent heat of the water that leaves as vapour (23.8 MW), the sensible heat of the flue gas S52 to an ASSUMED 180 C stack (16.6 MW) and ASSUMED 2 % radiation, unburnt and blowdown losses (4.1 MW): 78.4 % of the higher and 88.6 % of the lower heating value, against the 80 % SRC-1 states without its basis (D-012)"}
 
 layout: {bfd: {}, pfd: {}}

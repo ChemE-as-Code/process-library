@@ -107,17 +107,21 @@ and power, and **exports a surplus of electricity**. Under `docs/system-model.md
 exported utility is a **co-product, allocated by energy or exergy in the cut-off build and
 credited only in the substitution variant** - never a treatment, never an avoided burden here.
 So `lca/lca.yaml` lists `ELEC` beside `ETOH` under `allocation:` with `method: energy`: the
-ethanol carries its lower heating value (26.69 MJ per kg of the 99.51 wt% product, from the
+ethanol carries its lower heating value (26.69 MJ per kg of the 99.52 wt% product, from the
 formation enthalpies of `chemicals` 1.5.2) and the electricity 3.6 MJ per kWh. That gives
-**about 93 % of the burdens to the ethanol and 7 % to the electricity**. For electricity the
+**about 97 % of the burdens to the ethanol and 3 % to the electricity**. For electricity the
 energy and the exergy rule give the same weight (work is its own exergy), so the choice between
 them only concerns the ethanol; `compare:` reports the alternatives.
 
-**Caveat (DESIGN.md D-012, I-1).** The exported 12 797 kW is the design figure of the source.
-This entry's own check, `scripts/boiler_balance.py`, finds that the fuel the flowsheet sends to
-the combustor supports about 19 % less generation: enough for the plant's own 28.5 MW, not
-clearly enough for the export. The electricity's 7 % share is therefore an **upper end**, and
-the ethanol's 93 % a lower one; at the checked generation the split would be about 95 / 5.
+**How large the surplus is (DESIGN.md D-012, L-7, I-1).** The 4423 kW exported here, 0.20 kWh
+per kg of product, is not the source's figure but the plant's own: `scripts/boiler_balance.py`
+takes the fuel the flowsheet sends to the combustor, closes a flue-gas balance over the boiler,
+raises the steam, extracts what the pretreatment injection and the reboilers take, and leaves
+the turbogenerator 32 950 kW, of which the areas use 28 527 kW. The source exports 12 797 kW
+from a larger fuel (it also burns the sludge of its wastewater plant) and does not state the
+turbine efficiency; the isentropic efficiency assumed here, 0.80 per stage, is the biggest lever
+on the surplus (I-1). The balance script fails if the fuel ever stops covering the process steam
+or the plant's own power, so this share cannot silently become unsupported again.
 
 What the result is **not**: a cradle-to-gate footprint of cellulosic ethanol. The corn stover
 is an open gap (no library process delivers baled residue), and the burdens that decide whether
@@ -138,11 +142,11 @@ does not make results publishable.
 <!-- written by scripts/lca_allocation_notes.py from lca/results.md, lca/lca.yaml and
 lca/inventory.csv; after cheme assess lca --write run it again, do not edit by hand -->
 
-This plant has co-products. The burdens are allocated by **energy** (`lca.yaml`, `results.md`): ETOH 92.7 %, ELEC 7.3 %. The functional unit, 1 kg ETOH, carries **92.7 %** (factor 0.9272 in `inventory.csv`).
+This plant has co-products. The burdens are allocated by **energy** (`lca.yaml`, `results.md`): ETOH 97.4 %, ELEC 2.6 %. The functional unit, 1 kg ETOH, carries **97.4 %** (factor 0.9736 in `inventory.csv`).
 
 The `quantity` column of `inventory.csv` (per 1 kg ETOH) holds two bases:
 
-- **allocated**: every row whose `mapping` is not `coproduct` (feeds, utilities, emissions, wastes and, where present, construction, maintenance, transport and end-of-life) is the plant's physical flow per 1 kg ETOH times 0.9272. Divide it by 0.9272 for the physical flow.
+- **allocated**: every row whose `mapping` is not `coproduct` (feeds, utilities, emissions, wastes and, where present, construction, maintenance, transport and end-of-life) is the plant's physical flow per 1 kg ETOH times 0.9736. Divide it by 0.9736 for the physical flow.
 - **unallocated**: the co-product rows (ETOH, ELEC) are the physical amounts that leave the plant with 1 kg ETOH.
 
 The `plant` column (the plant's flow per hour, or over its life) and `dataset.yaml` (per hour of operation) are unallocated.

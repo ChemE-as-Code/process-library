@@ -29,19 +29,22 @@ description: |
   stillage is pressure-filtered to a lignin cake at 35 wt% moisture; its filtrate and the
   pretreatment condensate are digested anaerobically (86 % of the organic load to biogas) and
   aerobically, and the treated water returns to the process, which needs no fresh make-up in
-  this model. Cake and biogas feed a grate combustor whose boiler (80 % efficiency) and
-  extracting condensing turbine supply the plant's 28.5 MW, its reboiler steam and the steam
-  injected into pretreatment, and export a surplus. The modelled yield is 79.8 gal per dry US
-  ton against the source's 79.0 (+1.0 %).
+  this model. Cake and biogas feed a grate combustor whose boiler and extracting condensing
+  turbine supply the steam injected into pretreatment, the reboiler steam, the plant's own
+  28.5 MW and a 4.4 MW surplus to the grid: the steam cycle is closed on the modelled fuel by
+  scripts/boiler_balance.py, which sizes the extractions by what the plant takes and fails if
+  the fuel stops covering them. The modelled yield is 79.8 gal per dry US ton against the
+  source's 79.0 (+1.0 %).
 
   The flowsheet is solved by cheme-as-code's propagation: conversion reactors with the source's
   stated conversions written element-balanced over 24 lumped components, component separators
   with ASSUMED recoveries chosen for the source's own streams, three recycles converged at tears
   and one design specification on the process water. Core has no property package for a biomass
   slurry or for ethanol-water, so no separation is rigorous (DESIGN.md L-1) and the duties are
-  the source's. CAVEAT (DESIGN.md D-012, I-1): the entry's own boiler check,
-  scripts/boiler_balance.py, supports about 19 % less generation than the declared 41 324 kW, so
-  the exported 12 797 kW is an upper end. See DESIGN.md for every assumption.
+  the source's, except the three duties the boiler balance supplies. The power the entry
+  exports, 4423 kW, is a result of that balance and about a third of the 12 797 kW the source
+  states: the fuel here is smaller (no wastewater sludge is burnt) and the turbine efficiency is
+  ASSUMED (DESIGN.md D-012, L-7, I-1). See DESIGN.md for every assumption.
 families: [bioethanol]
 keywords: [cellulosic ethanol, lignocellulosic ethanol, second-generation ethanol, bioethanol, fuel ethanol, corn stover, dilute-acid pretreatment, enzymatic hydrolysis, cellulase, on-site enzyme production, C5 fermentation, xylose fermentation, Zymomonas mobilis, co-fermentation, beer column, rectifier, molecular sieve, anhydrous ethanol, lignin, biogas, anaerobic digestion, combined heat and power, biogenic CO2]
 facets:
@@ -69,15 +72,19 @@ validation:
     dry US ton against the source's 79.0 (+1.0 %, explained by the cell-mass reactions that must
     co-produce ethanol to balance the elements, DESIGN.md D-005 and D-016). The power per area,
     the three reboiler duties and the cooling duties per user are the source's stated figures,
-    not calculated here. OPEN DIFFERENCE (DESIGN.md D-012, I-1, high): scripts/boiler_balance.py,
-    an independent check of the combustor feed (elemental composition from the flowsheet, heating
-    value by the Channiwala-Parikh correlation, steam at the source's 80 % boiler efficiency,
-    turbine with its stated extractions), finds 182 MW of fuel against the 210 MW the source's
-    boiler receives, 203 t/h of steam against 235 t/h and about 33 MW of generation against
-    41 324 kW. The plant's own 28 527 kW is covered; the exported 12 797 kW is the source's
-    figure and is NOT demonstrated - read it as the upper end, and with it the electricity's 7 %
-    share of the LCA burdens. The check does reproduce the source's first turbine extraction
-    state within 2 K. No property package, no simulation, no P&ID, no layout, no HAZOP, no TEA.
+    not calculated here. The steam cycle is: scripts/boiler_balance.py (a balance script under
+    the library's ADR 0027 contract) takes the modelled fuel, gets its heating value from the
+    Channiwala-Parikh correlation, closes a flue-gas balance over the boiler (161.9 MW into the
+    steam, 78.4 % of the higher and 88.6 % of the lower heating value, against the 80 % the
+    source states without a basis), raises 228 252 kg/h of steam against the source's 234 784,
+    sizes the two extractions by what the plant takes (12.3 % at 13 atm for the pretreatment
+    injection, 48.8 % at 9.5 atm for the reboilers and the deaerator) and gives the flowsheet
+    its Q21, Q20 and Q9: 32 950 kW generated, 28 527 kW used by the areas, 4423 kW exported. The
+    script fails if the fuel stops covering the process steam or the plant's own power. The
+    export is about a third of the source's 12 797 kW (DESIGN.md D-012, L-7): the fuel here is
+    smaller, because this model's wastewater plant produces no sludge to burn, and the turbine's
+    isentropic efficiency is ASSUMED at 0.80 per stage, the largest lever on the surplus (I-1).
+    No property package, no simulation, no P&ID, no layout, no HAZOP, no TEA.
     Preliminary gate-to-gate LCI per kg of ethanol with energy allocation between the ethanol and
     the exported electricity; all carbon dioxide biogenic (the plant burns no fossil fuel), fossil
     CO2 declared zero; the corn stover, the wastewater brine and the cooling-water heat are
@@ -93,12 +100,12 @@ chemistry:
     - {chemical: air, role: feedstock, inventory_key: "feed:AIRC", note: "Combustion air of the residue combustor; the cellulase and lagoon air are feed:AIRE and feed:AIRW"}
   outputs:
     - {chemical: ethanol, role: main-product, inventory_key: "product:ETOH", note: "Anhydrous ethanol, 99.52 wt% (the rest water), undenatured, to storage; fuel grade after denaturing outside the boundary"}
-    - {chemical: electricity, role: co-product, inventory_key: "product:ELEC", note: "12 797 kW exported, 0.582 kWh/kg; energy allocation gives it about 7 % of the burdens. CAVEAT (D-012, I-1): the entry's boiler check supports about 19 % less generation"}
+    - {chemical: electricity, role: co-product, inventory_key: "product:ELEC", note: "4423 kW exported, 0.201 kWh/kg: what the turbogenerator makes on the modelled fuel less the plant's own 28 527 kW (scripts/boiler_balance.py, D-012). Energy allocation gives it about 3 % of the burdens"}
     - {chemical: carbon-dioxide, role: emission, inventory_key: "product:VENT", note: "Biogenic fermentation CO2, water-scrubbed and vented, 0.988 kg per kg of ethanol"}
     - {chemical: carbon-dioxide, role: emission, inventory_key: "product:STACK", note: "Flue gas of the lignin and biogas combustor: biogenic CO2 (the plant burns no fossil fuel), 16.0 kg of flue gas per kg of ethanol, of which 3.2 kg is CO2; the plant emits 4.45 kg of biogenic CO2 per kg of ethanol in all"}
     - {chemical: wastewater, role: waste, inventory_key: "product:BRINE", note: "Concentrated brine of the wastewater plant, about 50 wt% solids, 0.298 kg per kg of ethanol before allocation; the source names no route for it (gap)"}
   utilities:
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "5.15 kWh per kg of ethanol removed by cooling water: the hydrolysate flash, the hydrolysis and fermentation coolers and the chiller, the cellulase air compressor, the beer column condenser, the sieve regeneration and product coolers and the condensing turbine (the source's Table 38). The cooling tower itself and its make-up are outside the balance (L-6)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "4.87 kWh per kg of ethanol removed by cooling water before allocation (4.74 after it): the hydrolysate flash, the hydrolysis and fermentation coolers and the chiller, the cellulase air compressor, the beer column condenser, the sieve regeneration and product coolers (the source's Table 38) and the condensing turbine (52.8 MW, half the total, from scripts/boiler_balance.py). The cooling tower itself and its make-up are outside the balance (L-6)"}
     - {chemical: steam, role: utility, note: "47 956 kW of LP reboiler steam and 28 022 kg/h of HP steam injected into pretreatment, all raised by the plant's own residue boiler: no steam is bought, so there is no steam exchange in the inventory (D-012)"}
     - {chemical: electricity, role: utility, note: "28 527 kW used by the areas, all generated on site: no electricity is bought (D-012)"}
 basis:

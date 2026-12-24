@@ -229,29 +229,56 @@ Reason: without a property package for the ethanol-water-solids system (L-1) an 
 of these columns would rest on more assumptions than the source's own figures. The duties are
 cited, and the boiler check (D-012) tests whether the plant's fuel can supply them.
 
-## D-012 Combustor, boiler and power, and an open difference (2026-12-24)
+## D-012 Combustor, boiler and power: the steam cycle is solved on the modelled fuel (2026-12-24)
 
 Decision: the combustor burns the filter cake and the digester biogas with about 20 % excess air
 (300 000 kg/h, ASSUMED; SRC-1 feeds 318 399 kg/h to a fuel that also carries its wastewater
-sludge and sulfur). The power per area, the generation and the export are **SRC-1's stated
-figures** (28 527 kW used by the areas with its area shares, 12 797 kW exported, 41 324 kW
-generated), carried as energy streams; so are the cooling duties per user (SRC-1 Table 38).
+sludge and sulfur). The power each area takes is SRC-1's stated figure (28 527 kW in all, with
+its area shares), and so are the cooling duties per user of SRC-1 Table 38 except the condensing
+turbine's. **Everything the boiler and the turbine deliver is calculated here, not restated**:
+`scripts/boiler_balance.py` is a balance script under the library's ADR 0027 contract and gives
+the flowsheet three duties - Q21 the heat into the steam, Q20 the condenser's cooling duty and
+Q9 the net electricity.
 
-Independent check: `scripts/boiler_balance.py` (a check script, ADR 0069) computes the fuel's
-elemental composition from the flowsheet's own combustor feed, its higher heating value from the
-Channiwala-Parikh correlation (SRC-5), its lower heating value, the steam that heat raises at
-SRC-1's 80 % boiler efficiency, and the power a turbine with SRC-1's extractions makes of it
-(isentropic efficiency 0.80 ASSUMED, generator 85 %). It reproduces SRC-1's first extraction
-state within 2 K (270 C against 268 C at 13 atm), which supports the turbine assumptions.
+How it closes (every assumption is marked in the script's docstring):
 
-**OPEN DIFFERENCE (I-1).** The fuel this model sends to the combustor carries 182 MW (LHV),
-13 % less than the 210 MW SRC-1's boiler receives, so the check raises 203 t/h of steam against
-SRC-1's 235 t/h and generates about 33 MW against its 41 MW. The plant's own 28.5 MW is covered;
-**the 12 797 kW export is SRC-1's figure and is not demonstrated by this check** - read it as the
-upper end. Two known causes: SRC-1 also burns the sludge its wastewater plant makes (9758 kg/h,
-which this model does not produce, D-010), and the heating value here is a correlation over
-lumped pseudo-components rather than SRC-1's component heats of combustion. The LCA's
-electricity co-product carries the same caveat (lca/README.md).
+1. the fuel S49 of the flowsheet, 56 092 kg/h with 23.5 wt% moisture, gives 26.11 MJ/kg of dry
+   fuel by the Channiwala-Parikh correlation (SRC-5), 206.5 MW as higher and 182.6 MW as lower
+   heating value;
+2. a flue-gas balance over combustor and boiler takes off the latent heat of the water that
+   leaves as vapour (23.8 MW), the sensible heat of the flue gas S52 to an ASSUMED 180 C stack
+   (16.6 MW, ideal-gas heat capacities of the TRC data in `chemicals`) and ASSUMED 2 % of the
+   higher heating value for radiation, unburnt carbon and blowdown (4.1 MW): **161.9 MW into the
+   steam**, which is 78.4 % of the higher and 88.6 % of the lower heating value. SRC-1 states
+   80 % without saying which basis, and its own QBOILER is 168.2 MW, 3.8 % above this;
+3. feed water is saturated liquid at the 9.5 atm header, the deaerator at SRC-1's low-pressure
+   level. This is not a free choice: SRC-1's own pair of figures (234 784 kg/h of steam for
+   144.629 Gcal/h) implies 2.579 MJ/kg and so feed water near 172 C, which is that deaerator.
+   The boiler therefore raises **228 252 kg/h** at 454 C and 900 psig, 2.8 % under SRC-1's;
+4. the two extractions are sized by what the plant actually takes, not by SRC-1's design
+   fractions: 28 022 kg/h at 13 atm for the pretreatment injection S5 (**12.3 %** of the steam,
+   where SRC-1 designs for 12 %) and at 9.5 atm 79 826 kg/h for the three reboilers Q10 to Q12
+   plus 31 525 kg/h for the deaerator (**48.8 %**, where SRC-1 designs for 35 %; its 35 % may
+   not include the deaerator, which the report does not break out);
+5. the remaining 88 879 kg/h expand to an ASSUMED 0.1 atm condenser. At an ASSUMED isentropic
+   efficiency of 0.80 per stage and SRC-1's 85 % generator the turbogenerator makes
+   **32 950 kW**; the areas take 28 527 kW, so **4423 kW are exported** and the condenser
+   rejects 52 812 kW to cooling water.
+
+The script fails (exit 1, and the library's balance-script job with it) if the steam ever stops
+covering the extractions, if the generation ever falls below the plant's own demand, or if the
+flowsheet's Q9, Q20 or Q21 drift from it. The plant is therefore self-sufficient in steam and
+power **by construction**, and the surplus is a result, not a claim.
+
+Difference from SRC-1 (L-7, I-1): the export is about a third of SRC-1's 12 797 kW and the
+generation 20 % under its 41 324 kW. Two causes are known and one is open. SRC-1 burns the
+sludge its wastewater plant makes (9758 kg/h), which this model does not produce because every
+digested organic is oxidised (D-010), and its brine solids leave here unburnt; and the heating
+value is a correlation over lumped pseudo-components, not SRC-1's component heats of combustion.
+The open one is the turbine: SRC-1 states no isentropic efficiency, and the 0.80 per stage
+assumed here is the largest lever on the surplus - at 0.85 the generation would be about 2 MW
+higher. The LCA allocates on the 4423 kW (lca/README.md), so the co-product's share follows the
+model and not the source.
 
 ## D-013 Distillation train and the product purity (2026-12-24)
 
@@ -324,8 +351,11 @@ carry would have taken a little away.
 - **L-6 Water.** The cooling tower, its evaporation and its make-up are outside the material
   balance, so the entry shows no fresh-water intake and does not reproduce SRC-1's consumptive
   water (D-014).
-- **L-7 Power not demonstrated.** The exported electricity is the source's figure; the entry's
-  own boiler check supports about 33 MW of generation against the 41 MW declared (D-012, I-1).
+- **L-7 Less power than the source.** The entry's own steam cycle generates 32 950 kW and
+  exports 4423 kW, against SRC-1's 41 324 and 12 797 kW: this model's fuel is smaller (no
+  wastewater sludge, D-010) and its turbine efficiency is ASSUMED. The plant's own demand and
+  its process steam are covered, and the balance script fails if they ever stop being
+  (D-012, I-1).
 - **L-8 Design, not plant data.** SRC-1's conversions are its 2012 research targets. Nothing in
   this entry is a measurement, and no part of it has been reviewed.
 - **L-9 Two steps exchange no utility heat.** The conditioning tank T-203 and the digesters
@@ -336,11 +366,15 @@ carry would have taken a little away.
 
 ## Open items
 
-- **I-1 (high) The boiler's power balance.** `scripts/boiler_balance.py` supports about 19 % less
-  generation than the flowsheet declares (D-012). To close it: model the wastewater sludge SRC-1
-  burns, or replace the heating-value correlation by component heats of combustion with a source,
-  and then either confirm or reduce the exported 12 797 kW. Until then the electricity credit of
-  the LCA is an upper end.
+- **I-1 (medium) How large the exported surplus really is.** The flowsheet now declares what the
+  modelled fuel supports, 4423 kW, so nothing in the entry is unsupported; but the number rests
+  on three assumptions the source does not give: the turbine's isentropic efficiency (0.80 per
+  stage; 0.85 would add about 2 MW), the 180 C stack temperature (30 K less adds about 0.6 MW)
+  and the 2 % boiler losses. To close it: a turbine efficiency and a stack temperature with a
+  source, component heats of combustion instead of the heating-value correlation, and a decision
+  on the fuel this model does not burn (the wastewater brine solids, and the sludge SRC-1 makes
+  but this model does not, D-010). The LCA's allocation between the ethanol and the electricity
+  moves with it.
 - **I-2 (medium) No air emissions from the combustor.** L-5: the entry should carry at least the
   SO2 that SRC-1's conditioning route makes unavoidable, and the lime of the FGD, before the LCI
   is used for anything but ethanol carbon.

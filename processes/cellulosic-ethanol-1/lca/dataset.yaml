@@ -75,7 +75,7 @@ modelling:
     in the cut-off build and credits only in the substitution variant. Energy, because both co-products
     are energy carriers with a stated energy content and the ethanol''s is its heating value; for electricity
     the two rules give the same number (work is its own exergy), and the comparison with exergy is reported.
-    The shares are about 93 % to the ethanol (587 GJ/h) and 7 % to the electricity (46 GJ/h).'
+    The shares are about 97 % to the ethanol (587 GJ/h) and 3 % to the electricity (16 GJ/h).'
 review:
 - type: none
 data_generator: 'ChemE-as-Code agent session (Claude Opus 5) for issue #1477, unreviewed'
@@ -567,17 +567,16 @@ exchanges:
 - key: product:ELEC
   title: Surplus electricity exported to the grid
   type: product
-  amount: 12797.0
+  amount: 4423.0
   unit: kWh
-  provenance: given
   properties:
     exergy: 3600.0
     source: 'exergy of electricity: 3600 kJ/kWh'
   streams:
   - Q9
   pedigree:
-    scores: [3, 4, 1, 3, 3]
-    rule: cheme default pedigree v1 (given, design maturity concept)
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
   carrier:
     kind: electricity
@@ -585,12 +584,11 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 113274.0
+  amount: 107122.0
   unit: kWh
-  provenance: given
   link:
-    source: 'flowsheet energy streams Q13 to Q20: SRC-1 Table 38, 113.3 MW in all, 52 % of it the condensing
-      turbine (D-012)'
+    source: 'flowsheet energy streams Q13 to Q20: 107.1 MW in all (Q13 to Q19 SRC-1 Table 38; Q20, the
+      condensing turbine''s 52.8 MW and half the total, from scripts/boiler_balance.py, D-012)'
     missing: 'connect to: heat rejected to a recirculating cooling-water system with cooling tower (the
       shared entry `cooling-water`, lca/mappings.yaml), per kWh removed. Its make-up water and its blowdown
       are NOT in this entry''s material balance (D-014, L-6)'
@@ -603,11 +601,11 @@ exchanges:
   - Q18
   - Q19
   - Q20
-  source: 'flowsheet energy streams Q13 to Q20: SRC-1 Table 38, 113.3 MW in all, 52 % of it the condensing
-    turbine (D-012)'
+  source: 'flowsheet energy streams Q13 to Q20: 107.1 MW in all (Q13 to Q19 SRC-1 Table 38; Q20, the condensing
+    turbine''s 52.8 MW and half the total, from scripts/boiler_balance.py, D-012)'
   pedigree:
-    scores: [3, 4, 1, 3, 3]
-    rule: cheme default pedigree v1 (given, design maturity concept)
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
   basic_uncertainty: 1.05
   carrier:
     kind: cold
@@ -1358,19 +1356,20 @@ allocation:
     2 allocates by energy or exergy in the cut-off build and credits only in the substitution variant.
     Energy, because both co-products are energy carriers with a stated energy content and the ethanol''s
     is its heating value; for electricity the two rules give the same number (work is its own exergy),
-    and the comparison with exergy is reported. The shares are about 93 % to the ethanol (587 GJ/h) and
-    7 % to the electricity (46 GJ/h).'
-  deviation: 'None from the hierarchy. CAVEAT (D-012, I-1): the exported 12 797 kW is SRC-1''s figure;
-    scripts/boiler_balance.py supports about 19 % less generation from the fuel this flowsheet burns,
-    so the electricity''s share of the burden is an upper end and the ethanol''s a lower one. At the checked
-    generation the shares would be about 95 / 5.'
+    and the comparison with exergy is reported. The shares are about 97 % to the ethanol (587 GJ/h) and
+    3 % to the electricity (16 GJ/h).'
+  deviation: 'None from the hierarchy. The exported electricity is the 4423 kW that scripts/boiler_balance.py
+    leaves over when the fuel of this flowsheet has raised the process steam and the areas have taken
+    their 28 527 kW, not the 12 797 kW SRC-1 exports from a larger fuel (D-012, L-7): the co-product carries
+    a correspondingly smaller share of the burden. The turbine''s isentropic efficiency is ASSUMED; at
+    0.85 instead of 0.80 the export would be about half as large again (I-1).'
 provenance:
   generator: cheme assess lca
   plant: Fuel ethanol from corn stover (2,205 dry US ton/day, dilute-acid pretreatment, C5/C6 co-fermentation)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:696e214e8468b123a3f992cb4956169487baf4011482886c1f31822abe5046fa
-    lca/lca.yaml: sha256:fa806346b70224f011e493496e7242840da5fc203a3d869b98defb6580d7329c
-    process.yaml: sha256:560b6157145a1843392ed5c28b5c12e38b20712bedf4bf66b8c35ff5f60bda26
-    process/flowsheet.yaml: sha256:4ed69b16d42542f947dfe80fb2910aefb0512db4703e69fb6a56d504289a39dd
+    equipment/equipment-list.yaml: sha256:f56b6247b39e59b14d9129fe609232b460ac57d4d8866973ecaa6752aaccb8a9
+    lca/lca.yaml: sha256:f43c3e84d427adc122a4ca71692bbdbd4bbe87a118f4e8334de7c6c90b4b03cd
+    process.yaml: sha256:c81d550d040b8b53eab8bd3f765abbf1038849bbe3db0612342970637fa86d85
+    process/flowsheet.yaml: sha256:000092c601e007fd10ce0ee61d0dc447516ba927ecaebfbf755e157b090d33a8
     process/materials.yaml: sha256:a2ac7769e5f9925d63a55aee9723d45209bcd88eba08f2c1733b03b922ee0e14

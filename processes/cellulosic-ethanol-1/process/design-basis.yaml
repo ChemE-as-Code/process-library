@@ -33,7 +33,7 @@ products:
     purity: "at least 99.5 wt% (SRC-1 Section 3.5.2); modelled 99.52 wt%, the rest water, undenatured. NOT CHECKED by a rigorous separation: the columns and the molecular sieve are component separators with ASSUMED recoveries, not VLE calculations (D-007, L-1)"
     delivery: {temperature: {value: 311.15, unit: K}, pressure: {value: 101.325, unit: "kPa{a}"}, battery_limit: storage}
   - name: Surplus electricity
-    note: "12 797 kW to the grid: SRC-1 Appendix C generates 41 324 kW and uses 28 527 kW (D-012). A co-product of the LCA, allocated by energy (lca/README.md)"
+    note: "4423 kW to the grid: the turbogenerator makes 32 950 kW on the modelled fuel and the areas use 28 527 kW (scripts/boiler_balance.py, D-012; SRC-1 exports 12 797 kW from a larger fuel, L-7). A co-product of the LCA, allocated by energy (lca/README.md)"
   - name: Scrubbed fermentation CO2, cellulase and lagoon vents, flue gas
     note: "all the carbon dioxide of this plant is biogenic: the plant burns no fossil fuel (D-011)"
   - name: Boiler ash and concentrated brine
@@ -42,7 +42,7 @@ utilities:
   - {name: Electric power, use: "28 527 kW in all, by SRC-1's area shares (Appendix C); generated on site by the turbogenerator (D-012)"}
   - {name: LP steam, pressure: {value: 963, unit: "kPa{a}", provenance: assumed}, use: "beer column reboiler 38 398 kW, rectifier reboiler 6575 kW, molecular-sieve superheater 2983 kW (SRC-1 Appendix E heat streams; D-011)", note: "125 psig read as gauge, ASSUMED"}
   - {name: HP steam to pretreatment, pressure: {value: 1317, unit: "kPa{a}"}, use: "28 022 kg/h injected directly into the pretreatment reactor at 175 psig and 268 C (SRC-1 Section 3.8.2)"}
-  - {name: Cooling water, supply_temperature: {value: 301.15, unit: K}, return_temperature: {value: 310.15, unit: K}, use: "113.3 MW in all: the hydrolysate flash, the hydrolysis and fermentation coolers and the chiller condenser, the cellulase air compressor, the beer column condenser, the sieve regeneration cooler, the product cooler and the condensing turbine (SRC-1 Table 38; D-012)", note: "the cooling tower and its make-up are outside the material balance (L-6)"}
+  - {name: Cooling water, supply_temperature: {value: 301.15, unit: K}, return_temperature: {value: 310.15, unit: K}, use: "107.1 MW in all: the hydrolysate flash, the hydrolysis and fermentation coolers and the chiller condenser, the cellulase air compressor, the beer column condenser, the sieve regeneration cooler and the product cooler (SRC-1 Table 38), and the condensing turbine, 52.8 MW on this model's steam flow (scripts/boiler_balance.py; D-012)", note: "the cooling tower and its make-up are outside the material balance (L-6)"}
 site:
   location: "ASSUMED generic US Midwest corn-belt site, not chosen"
   design_ambient_temperature: {value: 298.15, unit: K, provenance: assumed}
@@ -52,4 +52,4 @@ assumptions:
   - "The stover is lumped into eight components (water, glucan, xylan with arabinan, lignin, extractives with galactan, mannan and sucrose, ash, protein, acetate); soluble oligomers, HMF and the sucrose reaction are not represented (D-004, L-2)."
   - "Conversions are SRC-1's stated ones (Tables 6, 9, 12 and 14 and Appendix C), written as element-balanced reactions in process/reactions.yaml; the small extra ethanol the cell-mass reaction must co-produce is explained in D-005."
   - "Separators are ASSUMED component recoveries chosen so the model reproduces the streams SRC-1 states there; no rigorous VLE, no adsorption model (D-007, D-013, L-1)."
-  - "All flows are year averages over 8410 h. The power per area, the reboiler duties and the cooling duties are SRC-1's stated figures, not calculated here; the fuel value of the combustor feed, the steam it raises and the power balance are checked independently by scripts/boiler_balance.py (D-012)."
+  - "All flows are year averages over 8410 h. The power per area, the reboiler duties and the process cooling duties are SRC-1's stated figures, not calculated here; the boiler's heat, the steam it raises, the condenser's duty and the power balance are calculated from the modelled fuel by scripts/boiler_balance.py, which gives the flowsheet Q21, Q20 and Q9 and fails if the fuel stops covering the process steam or the plant's own power (D-012)."

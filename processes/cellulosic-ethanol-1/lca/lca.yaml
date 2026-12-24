@@ -13,8 +13,9 @@
 # The plant burns no fossil fuel, so ALL its carbon dioxide is biogenic: CO2B is the only CO2
 # component of process/materials.yaml, and fossil CO2 is declared zero rather than left silent
 # (DESIGN.md D-011, D-015). The exported electricity is a co-product allocated by energy
-# (docs/system-model.md section 2), with the caveat of D-012 and I-1: the entry's own boiler
-# check supports less generation than the source states (lca/README.md).
+# (docs/system-model.md section 2). It is the plant's own surplus, 4423 kW, which
+# scripts/boiler_balance.py works out from the fuel the flowsheet burns; the source exports more
+# from a larger fuel (D-012, L-7, lca/README.md).
 schema: cheme/lca/v1
 kind: lca
 goal: >-
@@ -55,12 +56,14 @@ allocation:
     variant. Energy, because both co-products are energy carriers with a stated energy content
     and the ethanol's is its heating value; for electricity the two rules give the same number
     (work is its own exergy), and the comparison with exergy is reported. The shares are about
-    93 % to the ethanol (587 GJ/h) and 7 % to the electricity (46 GJ/h).
+    97 % to the ethanol (587 GJ/h) and 3 % to the electricity (16 GJ/h).
   deviation: >-
-    None from the hierarchy. CAVEAT (D-012, I-1): the exported 12 797 kW is SRC-1's figure;
-    scripts/boiler_balance.py supports about 19 % less generation from the fuel this flowsheet
-    burns, so the electricity's share of the burden is an upper end and the ethanol's a lower
-    one. At the checked generation the shares would be about 95 / 5.
+    None from the hierarchy. The exported electricity is the 4423 kW that scripts/boiler_balance.py
+    leaves over when the fuel of this flowsheet has raised the process steam and the areas have
+    taken their 28 527 kW, not the 12 797 kW SRC-1 exports from a larger fuel (D-012, L-7): the
+    co-product carries a correspondingly smaller share of the burden. The turbine's isentropic
+    efficiency is ASSUMED; at 0.85 instead of 0.80 the export would be about half as large again
+    (I-1).
 flows:
   # --- raw materials
   - key: feed:STOVER
@@ -94,7 +97,7 @@ flows:
   # --- utilities the plant rejects
   - key: product:CW
     missing: "connect to: heat rejected to a recirculating cooling-water system with cooling tower (the shared entry `cooling-water`, lca/mappings.yaml), per kWh removed. Its make-up water and its blowdown are NOT in this entry's material balance (D-014, L-6)"
-    source: "flowsheet energy streams Q13 to Q20: SRC-1 Table 38, 113.3 MW in all, 52 % of it the condensing turbine (D-012)"
+    source: "flowsheet energy streams Q13 to Q20: 107.1 MW in all (Q13 to Q19 SRC-1 Table 38; Q20, the condensing turbine's 52.8 MW and half the total, from scripts/boiler_balance.py, D-012)"
   # --- wastes
   - key: product:ASHP
     treatment: {kind: waste, route: "boiler ash to landfill (SRC-1 Section 3.8.2 landfills it with the gypsum of its flue-gas desulfurisation, which this model does not carry, L-5)"}
