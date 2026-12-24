@@ -1,8 +1,9 @@
-"""The three NRTL parameter sets compared in the property study (DESIGN.md D-014), for the three
+"""The two NRTL parameter sets compared in the property study (DESIGN.md D-014), for the three
 pairs of the issue (ester/water, ethanol/water, ethanol/ester), and the NRTL expressions used to
 screen them. Aspen's convention throughout: tau_ij = a_ij + b_ij / T (T in K), G_ij = exp(-c_ij tau_ij).
 
-Each number below is one fact with its source, entered for this comparison only; none of the sets is
+(A third set, the published one of Lai et al. 2007, was compared locally; its coefficients are not
+published here, D-007 and ADR 0037.) Each number below is one fact with its source, entered for this comparison only; none of the sets is
 a table copied from its source (only the three pairs of the question, the acid pairs are not given).
 
   ASPEN   Aspen Plus V14, retrieved and printed by a run with PROPERTY-REP PARAMS:
@@ -12,9 +13,6 @@ a table copied from its source (only the three pairs of the question, the acid p
   DWSIM   DWSIM 9.0.5's own NRTL package, read from the package by the cheme worker
           (integrations.dwsim.solve with details): A12, A21 in cal/mol, alpha12, tau = A / (R T),
           R = 1.98721 cal/(mol K), converted to b = A / R in K (a = 0).
-  LAI     Lai, I-K. et al. (2007), Chem. Eng. Sci. 62, 878-898, doi 10.1016/j.ces.2006.10.019,
-          Table 1, ethyl acetate system, the pairs EtOH/EtAc, EtOH/H2O and EtAc/H2O (Aspen
-          convention, b in K).
 """
 import math
 
@@ -33,12 +31,7 @@ DWSIM = {
     ("ETOH", "H2O"): (0.0, -57.9601 / R_CAL, 0.0, 1241.7396 / R_CAL, 0.2937),
     ("EAC", "H2O"): (0.0, 1285.988 / R_CAL, 0.0, 1606.082 / R_CAL, 0.4393),
 }
-LAI = {
-    ("ETOH", "EAC"): (1.817306, -421.289, -4.41293, 1614.287, 0.1),
-    ("ETOH", "H2O"): (0.806535, -266.533, 0.514285, 444.8857, 0.4),
-    ("EAC", "H2O"): (-2.34561, 1290.464, 3.853826, -4.42868, 0.3643),
-}
-SETS = {"Aspen": ASPEN, "DWSIM": DWSIM, "Lai": LAI}
+SETS = {"Aspen": ASPEN, "DWSIM": DWSIM}
 NAMES = ["ETOH", "EAC", "H2O"]
 
 

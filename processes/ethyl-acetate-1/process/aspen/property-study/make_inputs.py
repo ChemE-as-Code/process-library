@@ -6,7 +6,6 @@ one set of nrtl_sets.py in its PROP-DATA paragraph (nothing else changes).
   ETOH/H2O pairs; ester/water, and every acid pair, ideal)
   ea-set-aspen.inp   plus the databank pair for ester/water (LLE-ASPEN)
   ea-set-dwsim.inp   DWSIM's three pairs (acid pairs ideal)
-  ea-set-lai.inp     Lai et al.'s three pairs (acid pairs ideal)
 
 Run: python make_inputs.py  (writes next to this file)
 """
@@ -31,7 +30,7 @@ def rows(setname):
 
 
 def with_sets(text, header, body):
-    text = text.replace("PARAM NSTAGE=10", "PARAM NSTAGE=10 ALGORITHM=NEWTON MAXOL=100")  # C-103: the Lai set needs it (see README)
+    text = text.replace("PARAM NSTAGE=10", "PARAM NSTAGE=10 ALGORITHM=NEWTON MAXOL=100")  # C-103: needed by a published set compared locally, harmless here (see README)
     block = re.search(r"; NRTL binary parameters.*?(?=^FLOWSHEET)", text, re.S | re.M).group(0)
     new = f"; {header}\nPROP-DATA NRTL-1\n    IN-UNITS SI\n    PROP-LIST NRTL\n{body}\n"
     return text.replace(block, new)
@@ -52,7 +51,6 @@ def main():
     (HERE / "ea-set-aspen.inp").write_text(text, encoding="ascii", newline="\r\n")
     for name, key, header in (
         ("dwsim", "DWSIM", "NRTL binary parameters of DWSIM 9.0.5's own package for ETOH/EAC, ETOH/H2O, EAC/H2O (A in cal/mol, b = A/R, R = 1.98721), nrtl_sets.py"),
-        ("lai", "Lai", "NRTL binary parameters of Lai et al. 2007, Chem. Eng. Sci. 62, 878 (doi 10.1016/j.ces.2006.10.019), Table 1, pairs ETOH/EAC, ETOH/H2O, EAC/H2O only"),
     ):
         text = with_sets(
             PLANT.replace("TITLE 'ethyl-acetate-1 case design'", f"TITLE 'ethyl-acetate-1 property study: {name} set'"),
@@ -116,5 +114,5 @@ def lle_probe(name):
 
 if __name__ == "__main__":
     enthalpy_probe()
-    for n in ("aspen", "dwsim", "lai"):
+    for n in ("aspen", "dwsim"):
         lle_probe(n)

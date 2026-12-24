@@ -7,7 +7,7 @@ of that package with its method named by thermo, ADR 0037) and the NRTL sets of 
       748 kW (DWSIM) and 543.7 kW (Aspen);
   S6  R-101, adiabatic conversion at 350 kPa: the liquid-phase heat of reaction from the liquid
       formation enthalpies, and the outlet temperature with the vapour that forms (ideal-solution
-      enthalpies, K values from NRTL with the Lai set of nrtl_sets.py), against 382.06 K (DWSIM)
+      enthalpies, K values from NRTL with DWSIM's set of nrtl_sets.py), against 382.06 K (DWSIM)
       and 402.66 K (Aspen, ester/water ideal).
 
 Run: uv run --project <core> python enthalpy.py
@@ -62,13 +62,13 @@ def main():
     names = ["ETOH", "EAC", "H2O"]  # the acid (0.02 mol%) is left out of the VLE
 
     def vle(T, P, z):
-        """vapour fraction and x, y of z at T, P (ideal vapour, NRTL set Lai)"""
+        """vapour fraction and x, y of z at T, P (ideal vapour, NRTL set DWSIM)"""
         zz = [z[n] for n in names]
         s = sum(zz)
         zz = [v / s for v in zz]
         x = zz[:]
         for _ in range(200):
-            g = [math.exp(v) for v in ln_gamma("Lai", T, x)]
+            g = [math.exp(v) for v in ln_gamma("DWSIM", T, x)]
             K = [g[i] * Chemical(CAS[names[i]]).VaporPressure(T) / P for i in range(3)]
             f = lambda b: sum(zz[i] * (K[i] - 1) / (1 + b * (K[i] - 1)) for i in range(3))
             if f(0) <= 0:
@@ -87,7 +87,7 @@ def main():
     P = 350e3
     # bubble temperature of the product composition at 350 kPa
     Tb = brentq(lambda T: vle(T, P, prod_x)[0] - 1e-9, 350, 420)
-    print(f"  bubble point of the product mixture at 350 kPa (NRTL, Lai set): {Tb:.1f} K")
+    print(f"  bubble point of the product mixture at 350 kPa (NRTL, DWSIM's set): {Tb:.1f} K")
 
     def balance(T):
         b, x, y = vle(T, P, prod_x)
@@ -127,7 +127,7 @@ def main():
     qc = 1.5 * nD * hv / 3.6
     sens = nD * sum(d[k] * dh_liq(k, 313.16, 344.6) for k in d) + nB * sum(b[k] * dh_liq(k, 313.16, 377.6) for k in b)
     qr = qc + sens / 3.6
-    print(f"\nC-103: condenser {qc:.0f} kW (DWSIM 67.3, Aspen 65 to 68 with the three sets), reboiler {qr:.0f} kW"
+    print(f"\nC-103: condenser {qc:.0f} kW (DWSIM 67.3, Aspen 65 to 68), reboiler {qr:.0f} kW"
           " (DWSIM 310.5, Aspen 274 to 282)")
     # fully liquid sensible rise (no boiling), for the resin: the temperature the liquid would reach
     cp_mix = sum(prod_x[k] * cpl(k, 372.0) for k in prod_x)

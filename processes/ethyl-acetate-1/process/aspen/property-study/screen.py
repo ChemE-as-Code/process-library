@@ -1,11 +1,9 @@
-"""Screen the three NRTL sets of nrtl_sets.py against independent facts (DESIGN.md D-014):
+"""Screen the two NRTL sets of nrtl_sets.py against independent facts (DESIGN.md D-014):
 
   - ln gamma-infinity of ethyl acetate in water and of water in ethyl acetate, against the
     mutual solubility of the pair (ethyl acetate in water about 8 wt% at 25 C: PubChem/HSDB,
     8.0e4 mg/L at 25 C; 8.7 g per 100 ml at 20 C, ICSC);
-  - the three binary azeotropes at 101.325 kPa against the experimental ones that Lai et al.
-    (2007), Table 2, cite from Horsley (1973): EtOH/EtAc 71.81 C, x(EtOH) 0.462; EtOH/H2O
-    78.174 C, x(EtOH) 0.9037; EtAc/H2O heteroazeotrope 70.38 C, vapour x(EtAc) 0.6885;
+  - the three binary azeotropes at 101.325 kPa (computed; no experimental table is reproduced here);
   - the binary liquid-liquid equilibrium of ester/water at 25, 40 and 70 C;
   - whether the stripper feed S8 (the decanter's aqueous phase, X-101) lies inside the three-
     component liquid-liquid gap of each set at the decanter's 313.15 K, and how far above the
@@ -159,8 +157,7 @@ def main():
                 f"{s:6} {T:6.1f} {ln_gamma_inf(s, T, 'EAC', 'H2O'):11.2f} {ln_gamma_inf(s, T, 'H2O', 'EAC'):11.2f}"
                 f" {ln_gamma_inf(s, T, 'ETOH', 'H2O'):12.2f} {ln_gamma_inf(s, T, 'EAC', 'ETOH'):12.2f}"
             )
-    print("\nbinary azeotropes at 101.325 kPa (experiment: Horsley 1973 via Lai et al. 2007 Table 2)")
-    print("  EtOH/EtAc: 71.81 C, x(EtOH) 0.462;  EtOH/H2O: 78.174 C, x(EtOH) 0.9037;  EtAc/H2O (hetero): 70.38 C, y(EtAc) 0.6885")
+    print("\nbinary azeotropes at 101.325 kPa (computed)")
     for s in SETS:
         for pair in (("ETOH", "EAC"), ("ETOH", "H2O")):
             a = azeotrope(s, pair)
