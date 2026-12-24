@@ -48,15 +48,15 @@ validation:
     closes within 1.6 %; the heat of the two diamine columns is 21 to 27 % below the patents'
     figures (DESIGN.md D-009). DWSIM simulates the hydrogen loop and the make-up compressor only
     and agrees with the flowsheet's powers within 6 %. Per kg of diamine: 0.839 kg isophorone, 0.169 kg
-    hydrogen cyanide 99.5 wt%, 0.105 kg ammonia, 0.0381 kg hydrogen; 1.62 kWh HP steam, 2.18 kWh to
-    cooling water, 0.155 kWh power. The waste water holds about 310 ppm(wt) hydrogen cyanide, which
+    hydrogen cyanide 99.5 wt%, 0.108 kg ammonia, 0.0381 kg hydrogen; 1.67 kWh HP steam, 2.24 kWh to
+    cooling water, 0.157 kWh power. The waste water holds about 300 ppm(wt) hydrogen cyanide, which
     is oxidised with hydrogen peroxide outside the flowsheet. Preliminary gate-to-gate LCI; both
     catalysts are gaps. Not reviewed.
 chemistry:
   inputs:
     - {chemical: isophorone, role: feedstock, inventory_key: "feed:IPPF", note: "Isophorone from isophorone-1, 0.839 kg/kg"}
     - {chemical: hydrogen-cyanide, role: feedstock, inventory_key: "feed:HCNF", note: "Liquid hydrogen cyanide 99.5 wt% from hydrogen-cyanide-1, 0.169 kg/kg"}
-    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3F", note: "Liquid ammonia from ammonia-1, 0.105 kg/kg"}
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3F", note: "Liquid ammonia from ammonia-1, 0.108 kg/kg"}
     - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen 99.9 mol% from hydrogen-1 at 2850 kPa(a), 0.0381 kg/kg"}
     - {chemical: sodium-methoxide, role: feedstock, inventory_key: "feed:CATF", note: "Sodium methoxide 30 wt% in methanol from sodium-methoxide-1, the addition's catalyst, 7.0 g/kg of solution"}
     - {chemical: phosphoric-acid, role: feedstock, inventory_key: "feed:ACIDF", note: "Phosphoric acid 85 wt% for the neutralisation, 4.7 g/kg of solution"}
@@ -65,11 +65,11 @@ chemistry:
     - {chemical: hydrogen-peroxide, role: feedstock, inventory_key: "consumable:hydrogen-peroxide", note: "Hydrogen peroxide 50 wt% from hydrogen-peroxide-1 for the residual cyanide, 0.2 g/kg of solution, ASSUMED"}
   outputs:
     - {chemical: isophorone-diamine, role: main-product, inventory_key: "product:IPDAP", note: "Isophorone diamine 99.85 wt%, cis/trans mixture, 2.5 t/h"}
-    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Reaction water with ammonia, amines and residual cyanide, 0.131 kg/kg, to cyanide oxidation and biological treatment"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Reaction water with ammonia, amines and residual cyanide, 0.134 kg/kg, to cyanide oxidation and biological treatment"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.155 kWh/kg of shaft power: ammonia pump, compressors, other pumps and vacuum systems"}
-    - {chemical: steam, role: utility, inventory_key: "feed:HPS", note: "1.62 kWh/kg of HP steam 2000 kPa(a) to the seven reboilers, counted as heat delivered"}
-    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "2.18 kWh/kg removed: condensers, coolers and the addition reactor"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.157 kWh/kg of shaft power: ammonia pump, compressors, other pumps and vacuum systems"}
+    - {chemical: steam, role: utility, inventory_key: "feed:HPS", note: "1.67 kWh/kg of HP steam 2000 kPa(a) to the seven reboilers, counted as heat delivered"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "2.24 kWh/kg removed: condensers, coolers and the addition reactor"}
 basis:
   capacity: "20 kt/a isophorone diamine: 2.5 t/h in 8000 h, ASSUMED (DESIGN.md D-002)"
   operating_hours_per_year: 8000

@@ -8,12 +8,15 @@ README.md and process.yaml are checked against them:
 - the two yields and the feed ratios are the patents' (US 5 254 711 A, US 8 884 063 B2);
 - every feed is above its stoichiometric minimum, and the recycles and the purge are there;
 - the specific consumptions and the energy totals per kg are the stated ones;
+- ammonia above its critical temperature follows Henry's law, and the bottoms of C-201 and C-202
+  hold what scripts/balance.py calculates; C-203's reflux and its minimum are both molar;
 - the residual cyanide of the waste water is counted, not zero;
 - the feeds link to the library's producers, and both catalysts stay gaps.
 """
 
 from __future__ import annotations
 
+import importlib.util
 import re
 from pathlib import Path
 
@@ -29,6 +32,14 @@ OUTLETS = ("S8", "S12", "S50", "S51", "S54", "S55", "S56")
 
 def _load(rel: str) -> dict:
     return yaml.safe_load((PROCESS / rel).read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def balance():
+    spec = importlib.util.spec_from_file_location("isophorone_diamine_1_balance", PROCESS / "scripts" / "balance.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 @pytest.fixture(scope="module")
@@ -139,7 +150,7 @@ def test_feeds_per_kg_are_above_the_stoichiometric_minimum(streams, materials):
     product = _flow(streams, "S54")
     m = {k: v["molar_mass"] for k, v in materials.items()}
     minimum = {"IPH": 1, "HCN": 1, "NH3": 1, "H2": 3}
-    stated = {"IPH": ("S1", 0.839), "HCN": ("S3", 0.1686), "NH3": ("S14", 0.105), "H2": ("S36", 0.0376)}
+    stated = {"IPH": ("S1", 0.839), "HCN": ("S3", 0.1686), "NH3": ("S14", 0.108), "H2": ("S36", 0.0376)}
     for comp, (sid, value) in stated.items():
         use = _kg(streams, materials, sid)[comp] / product
         assert use > minimum[comp] * m[comp] / m["IPDA"], comp
@@ -149,15 +160,56 @@ def test_feeds_per_kg_are_above_the_stoichiometric_minimum(streams, materials):
 def test_energy_per_kg(streams):
     product = _flow(streams, "S54")
     steam = _duty(streams, "Q2", "Q4", "Q6", "Q13", "Q16", "Q18", "Q20")
-    assert steam / product == pytest.approx(1.62, abs=0.005)
+    assert steam / product == pytest.approx(1.67, abs=0.005)
     assert _duty(streams, "Q18", "Q20") / product == pytest.approx(0.46, abs=0.005)
     power = _duty(streams, *(s for s in streams if re.fullmatch(r"P\d+", s)))
-    assert power / product == pytest.approx(0.155, abs=0.001)
+    assert power / product == pytest.approx(0.157, abs=0.001)
+
+
+def test_ammonia_has_no_saturation_pressure_above_its_critical_temperature(balance):
+    assert balance.psat_nh3(313.15) == pytest.approx(1554.5, rel=1e-6)
+    for temperature in (405.56, 453.15):
+        with pytest.raises(ValueError, match="no saturation pressure"):
+            balance.psat_nh3(temperature)
+
+
+def test_henrys_constant_of_ammonia(balance):
+    # water at 298.15 K: Sander (2023), 0.59 mol/(m3 Pa), over 55 345 mol/m3 of water
+    assert balance.henry_nh3(1.0, 298.15, 3.17) == pytest.approx(55345 / 0.59 / 1000, rel=0.2)
+    water, diamine = (balance.henry_nh3(x, 453.15, 1002.8) for x in (1.0, 0.0))
+    assert water == pytest.approx(6610, rel=0.01)
+    assert diamine == pytest.approx(10090, rel=0.01)
+
+
+@pytest.mark.parametrize("sid, stated", [("S45", 6.97), ("S48", 0.81)])
+def test_bottoms_hold_the_dissolved_ammonia(balance, streams, materials, sid, stated):
+    flows = _kmol(streams, materials, sid)
+    state = streams[sid]
+    t, p = float(state["temperature"]["value"]), float(state["pressure"]["value"])
+    assert t > balance.TC[2]
+    held, henry = balance.ammonia_held(flows, t, p, balance.P_SAT_WATER_453)
+    assert held == pytest.approx(stated, abs=0.01)
+    assert flows["NH3"] == pytest.approx(held, rel=0.03)
+    # the result closes the pressure: water by Raoult's law, ammonia by Henry's law
+    total = sum(n for c, n in flows.items() if c != "NH3") + held
+    assert (flows["H2O"] * balance.P_SAT_WATER_453 + held * henry) / total == pytest.approx(p, rel=1e-6)
+
+
+def test_c203_reflux_is_compared_in_moles(balance, streams, materials):
+    feed, overhead, organic = (_kmol(streams, materials, s) for s in ("S48", "S49", "S50"))
+    mass = balance.REFLUX_FEED_C203 * _flow(streams, "S48")
+    molar = balance.molar_reflux(mass, organic, overhead, materials)
+    boil = {c: materials[c]["normal_boiling_point"] for c in ("TMCA", "IPDA")}
+    alpha = balance.math.exp(balance.HVAP["IPDA"] / balance.R * (1 / boil["TMCA"] - 1 / boil["IPDA"]))
+    minimum = balance.rmin(feed, overhead, "TMCA", "IPDA", alpha)
+    assert molar == pytest.approx(1.17, abs=0.01)
+    assert minimum == pytest.approx(0.33, abs=0.01)
+    assert mass / _flow(streams, "S49") == pytest.approx(9.04, abs=0.02)  # the mass ratio: another basis
 
 
 def test_residual_cyanide_is_counted(streams, materials):
     water = _kg(streams, materials, "S51")
-    assert water["HCN"] / sum(water.values()) * 1e6 == pytest.approx(311, abs=5)
+    assert water["HCN"] / sum(water.values()) * 1e6 == pytest.approx(303, abs=5)
 
 
 def test_lci_links_the_library_producers_and_leaves_the_catalysts_as_gaps():

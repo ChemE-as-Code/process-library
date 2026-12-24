@@ -10,8 +10,10 @@ propagate wrote and gives what core has no model for:
   fitted to measured solubilities (its D-060); it checks the ASSUMED splits of V201 and V202;
 - the adiabatic temperatures S20 (R-201), S24 (hydrogen into the liquid), S25 (R-202) and the
   heat exchange Q8, Q9 and Q10 of the effluent train with S26 and S43;
+- the ammonia dissolved in the bottoms of C-201 and C-202, by a Henry's constant from the same
+  equation of state (453 K is above ammonia's critical temperature); it checks their splits;
 - the duties of the seven columns from reflux ratios (sources in DESIGN.md D-004, D-006, D-007),
-  each compared with Underwood's minimum for its key pair;
+  the vacuum columns' molar reflux compared with Underwood's minimum for the key pair;
 - the intercoolers, the product cooler and the other pumps' power.
 
 Enthalpies, kJ/kmol from 298.15 K: liquids at the constant liquid_heat_capacity of
@@ -44,7 +46,8 @@ NH3_HP = [(298.15, 193.0), (313.15, 1368.0), (330.0, 2714.0), (343.15, 3790.0), 
 NH3_LP = [(240.15, -4529.0), (298.15, 6.0), (313.15, 1243.0), (318.53, 1698.0), (336.73, 3290.0)]
 NH3_VAP = 21036.0        # kJ/kmol: ideal gas over saturated liquid at 298.15 K
 NH3_DEW_1800 = 19988.0   # kJ/kmol: saturated vapour at 1800 kPa(a), 318.53 K
-# ln(P/kPa) of saturated ammonia, linear in 1/T between points; extrapolated above 400 K
+# ln(P/kPa) of saturated ammonia, linear in 1/T between points; only below the critical
+# temperature (405.56 K), above which there is no saturation pressure
 NH3_PSAT = [(248.15, 151.4), (298.15, 1002.7), (313.15, 1554.5), (323.0, 2025.1), (353.15, 4141.3),
             (400.0, 10297.2)]
 
@@ -61,6 +64,7 @@ HVAP_KG_ORGANIC = 53920.0 / 170.300  # kJ/kg
 PR_IDS = ["H2", "N2", "NH3", "H2O", "HVY"]
 TC = [33.145, 126.192, 405.56, 647.096, 819.2]
 PC = [1296.4, 3395.8, 11363.4, 22064.0, 2969.8]
+P_SAT_WATER_453 = 1002.8  # kPa: water at 453.15 K (IAPWS-95), the bottoms of C-201 and C-202
 OMEGA = [-0.219, 0.0372, 0.256, 0.3443, 0.0935]
 KIJ = {(0, 2): 0.249, (1, 2): 0.218, (2, 3): -0.25, (0, 3): 0.25, (1, 3): 0.2, (0, 4): 0.25,
        (1, 4): 0.2}
@@ -109,6 +113,9 @@ def interp(table, x):
 
 
 def psat_nh3(t):
+    """Saturation pressure of ammonia, kPa; none exists above the critical temperature."""
+    if t >= TC[2]:
+        raise ValueError(f"ammonia has no saturation pressure at {t} K (critical {TC[2]} K)")
     return math.exp(interp([(-1 / tt, math.log(p)) for tt, p in NH3_PSAT], -1 / t))
 
 
@@ -247,8 +254,41 @@ def flash(flows, t, p):
     return gas, liq
 
 
+def henry_nh3(x_water, t, p):
+    """Henry's constant of ammonia, kPa (partial pressure over liquid mole fraction), in a liquid
+    of water (mole fraction *x_water*, ammonia-free) and heavy organics: the infinite-dilution
+    fugacities of the Peng-Robinson model in either solvent, averaged in the logarithm."""
+    pure = []
+    for solvent in (3, 4):
+        x = [0.0] * len(PR_IDS)
+        x[solvent] = 1.0
+        pure.append(math.log(p) + pr_lnphi(x, t, p, False)[2])
+    return math.exp(x_water * pure[0] + (1 - x_water) * pure[1])
+
+
+def ammonia_held(flows, t, p, p_water):
+    """kmol/h of ammonia dissolved in a column's bottoms at *t*, *p*, and the Henry's constant:
+    water by Raoult's law (vapour pressure *p_water*), ammonia by Henry's law, ideal vapour."""
+    rest = sum(n for c, n in flows.items() if c != "NH3")
+    water = flows["H2O"]
+    henry = henry_nh3(water / rest, t, p_water)
+    n = 0.0
+    for _ in range(100):
+        x = max(p - water / (rest + n) * p_water, 0.0) / henry
+        n = x / (1 - x) * rest
+    return n, henry
+
+
+def molar_reflux(mass, organic, distillate, comps):
+    """Reflux ratio, kmol/kmol, of *mass* kg/h of reflux with the composition of *organic*
+    (kmol/h, water left out) to *distillate* (kmol/h): the basis of Underwood's minimum."""
+    dry = {c: n for c, n in organic.items() if c not in ("H2O", "NH3", "MMA", "HCN")}
+    molar_mass = sum(n * comps[c]["molar_mass"] for c, n in dry.items()) / sum(dry.values())
+    return mass / molar_mass / sum(distillate.values())
+
+
 def rmin(feed, dist, lk, hk, a):
-    """Underwood's minimum reflux for a saturated-liquid feed, on the key pair."""
+    """Underwood's minimum reflux, kmol/kmol, for a saturated-liquid feed, on the key pair."""
     f, d = sum(feed.values()), sum(dist.values())
     return (dist[lk] / d / (feed[lk] / f) - a * dist.get(hk, 0.0) / d / (feed[hk] / f)) / (a - 1)
 
@@ -356,7 +396,7 @@ def main() -> None:
     # ---- C-202: stripper; the vapour from the stages holds water at its partial pressure over
     # the bottoms, condensed as reflux in the partial condenser
     n48 = sum(f["S48"].values())
-    p_w = f["S48"]["H2O"] / n48 * 1002.8  # kPa: water at 453.15 K, 1002.8 kPa (IAPWS-95), ideal
+    p_w = f["S48"]["H2O"] / n48 * P_SAT_WATER_453  # kPa, ideal
     q17 = sum(f["S46"].values()) * p_w / (p["S48"] - p_w) * HVAP["H2O"] / 3600.0
     q16 = (q17 + pl.gas(f["S46"], t["S46"]) + pl.liquid(f["S48"], t["S48"])
            - pl.liquid(f["S45"], t["S45"]))
@@ -364,11 +404,10 @@ def main() -> None:
         out[k] = {"duty": round(q, 1)}
     for sid in ("S45", "S48"):
         n = f[sid]
-        rest = sum(n.values()) - n["NH3"]
-        x_w = n["H2O"] / sum(n.values())
-        x = (p[sid] - x_w * 1002.8) / psat_nh3(t[sid])
-        print(f"{sid}: ammonia held at {p[sid]} kPa(a), {t[sid]} K by ideal vapour pressures "
-              f"{x / (1 - x) * rest:.2f} kmol/h, in the flowsheet {n['NH3']:.2f}")
+        held, henry = ammonia_held(n, t[sid], p[sid], P_SAT_WATER_453)
+        print(f"{sid}: ammonia dissolved at {p[sid]} kPa(a), {t[sid]} K by Henry's constant "
+              f"{henry / 1000:.2f} MPa {held:.2f} kmol/h, in the flowsheet {n['NH3']:.2f}")
+        assert abs(n["NH3"] / held - 1) < 0.03, f"{sid}: the split does not hold the dissolved ammonia"
 
     # ---- C-203: low boilers and water; organic reflux 1.1 kg per kg of feed
     d, d_kg = f["S49"], kg["S49"]
@@ -397,13 +436,18 @@ def main() -> None:
     a102 = p_iph / psat(c["IPN"], t_mid)
     a203 = math.exp(HVAP["IPDA"] / R * (1 / c["TMCA"]["normal_boiling_point"] - 1 / c["IPDA"]["normal_boiling_point"]))
     a204 = math.exp(HVAP["IPDA"] / R * (1 / c["IPDA"]["normal_boiling_point"] - 1 / c["IPAA"]["normal_boiling_point"]))
-    r203 = refl / d_kg
+    r203 = molar_reflux(refl, f["S50"], f["S49"], c)
+    print(f"C-203 reflux: {REFLUX_FEED_C203} kg per kg of feed is {refl / d_kg:.2f} kg/kg or "
+          f"{r203:.2f} kmol/kmol of the overhead (water-free organic reflux)")
+    x_w50 = f["S50"]["H2O"] * c["H2O"]["molar_mass"] / kg["S50"]
+    wet = refl * x_w50 * (HVAP["H2O"] / c["H2O"]["molar_mass"] - HVAP_KG_ORGANIC) / 3600.0
+    print(f"C-203 heat not counted if the reflux holds S50's {100 * x_w50:.0f} wt% water: {wet:.0f} kW")
     for name, a, m, used in (
             ("C-102 isophorone/nitrile", a102, rmin(f["S9"], f["S10"], "IPH", "IPN", a102), R_C102),
             ("C-103 nitrile/diisophorone", ALPHA_C103, rmin(f["S11"], f["S13"], "IPN", "DIP", ALPHA_C103), R_C103),
             ("C-203 trimethylcyclohexylamine/diamine", a203, rmin(f["S48"], f["S49"], "TMCA", "IPDA", a203), r203),
             ("C-204 diamine/amino alcohol", a204, rmin(f["S52"], f["S53"], "IPDA", "IPAA", a204), R_C204)):
-        print(f"{name}: relative volatility {a:.2f}, minimum reflux {m:.2f}, used {used:.2f}")
+        print(f"{name}: relative volatility {a:.2f}, minimum reflux {m:.2f}, used {used:.2f} kmol/kmol")
         assert used > m, f"{name}: reflux below the minimum"
     for sid in ("S11", "S12", "S45", "S55"):
         assert t[sid] < STEAM_T - 10.0, sid

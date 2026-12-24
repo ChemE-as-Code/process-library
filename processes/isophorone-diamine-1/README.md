@@ -18,7 +18,7 @@ diisocyanate, at 20 kt/a (ASSUMED):
    US 12 829 525 B2).
 
 **Hazards.** The plant handles liquid hydrogen cyanide, ammonia, and hydrogen at 23 MPa. Cyanide
-forms again in the ammonia stage, so the waste water holds about 310 ppm(wt) of it and must be
+forms again in the ammonia stage, so the waste water holds about 300 ppm(wt) of it and must be
 treated. DESIGN.md D-011 says what is covered and what is not. No safety study exists.
 
 ## Headline numbers, per kg of diamine
@@ -27,12 +27,12 @@ treated. DESIGN.md D-011 says what is covered and what is not. No safety study e
 |---|---|---|
 | isophorone | 0.839 kg | 0.812 kg |
 | hydrogen cyanide (100 %) | 0.169 kg | 0.159 kg |
-| ammonia | 0.105 kg | 0.100 kg |
+| ammonia | 0.108 kg | 0.100 kg |
 | hydrogen (99.9 mol%) | 0.0381 kg | 0.0355 kg |
-| HP steam | 1.62 kWh | |
-| cooling water | 2.18 kWh | |
-| electricity (shaft power) | 0.155 kWh | |
-| waste water | 0.131 kg | |
+| HP steam | 1.67 kWh | |
+| cooling water | 2.24 kWh | |
+| electricity (shaft power) | 0.157 kWh | |
+| waste water | 0.134 kg | |
 | organic wastes to incineration | 49 g | |
 
 Product: 99.85 wt% diamine, one component for the cis/trans mixture (72:28 in the source).
@@ -43,7 +43,8 @@ Product: 99.85 wt% diamine, one component for the cis/trans mixture (72:28 in th
   in patents. The shares of the minor by-products and every separator split are ASSUMED.
 - Heats of reaction and most properties are estimates (D-008, D-009).
 - The heat of the two diamine columns is 21 to 27 % below the patents' figures; at the upper one
-  the plant's steam would be 11 % higher (D-009, I-03).
+  the plant's steam would be 10 % higher (D-009, I-03).
+- The ammonia left in the crude diamine rests on an estimated Henry's constant (D-006, I-07).
 - DWSIM simulates only the hydrogen loop and its compressors (D-010).
 - The LCI is preliminary: both catalysts are gaps, fugitive emissions are not estimated.
 

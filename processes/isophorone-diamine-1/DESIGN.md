@@ -25,6 +25,7 @@ our own words; no table, figure or text is copied.
 | SRC-8 | US 5 679 860 A (Degussa), https://patents.google.com/patent/US5679860A/en; US 6 011 179 A, https://patents.google.com/patent/US6011179A/en | rejected low-pressure hydrogenation in methanol |
 | SRC-9 | `chemicals` 1.5.2 and `thermo` 0.6.1 (Caleb Bell and contributors), single values (library ADR 0037) | boiling and melting points, formation enthalpies, heat capacities, vapour pressures |
 | SRC-10 | CoolProp, reference equations of state of ammonia and water | ammonia enthalpies, vapour pressure and density in scripts/balance.py |
+| SRC-11 | R. Sander, Compilation of Henry's law constants (version 5.0.0), Atmos. Chem. Phys. 23 (2023) 10901, doi 10.5194/acp-23-10901-2023, as ammonium-hydroxide-1 records it: 0.59 mol/(m3 Pa) for ammonia at 298.15 K | check of the ammonia Henry's constant (D-006) |
 
 ## D-001 Route and boundary (2026-12-24)
 Decision: two stages. (1) Isophorone + HCN -> IPN over sodium methoxide in excess isophorone.
@@ -91,8 +92,19 @@ fitted to measured solubilities (its D-060), extrapolated here to 313 K and to a
 of organics and water. scripts/balance.py recalculates it and prints it against the flowsheet.
 Ammonia: C-201 at 1800 kPa(a) condenses it with cooling water; bottoms at 453 K, under SRC-5's
 185 C limit. C-202 at 700 kPa(a) strips the rest, and its vapour is recompressed to C-201. The
-ammonia held in both bottoms is compared with ideal vapour pressures (2.03 and 0.27 kmol/h there,
-2.03 and 0.32 in the flowsheet). A brine-cooled condenser keeps ammonia out of the vent.
+splits leave the dissolved ammonia in both bottoms: 6.9 and 0.79 kmol/h, against 6.97 and 0.81
+calculated.
+Dissolved ammonia: 453 K is above ammonia's critical temperature (405.56 K), so it has no
+saturation pressure there and Raoult's law cannot be used for it. scripts/balance.py takes water by
+Raoult's law and ammonia by Henry's law. Henry's constant is the infinite-dilution fugacity of the
+same Peng-Robinson model, 6.6 MPa in water and 10.1 MPa in the diamine at 453 K, averaged in the
+logarithm to 8.0 MPa in the bottoms' mixture (ASSUMED mixing rule). Check: in water at 298 K the
+model gives 109 kPa, SRC-11 94 kPa. With either pure solvent's constant the bottoms would hold 5.2
+to 9.1 and 0.63 to 1.00 kmol/h (I-07).
+Correction: the first version extrapolated the saturation pressure to 453 K (23 MPa) and so left
+only 2.03 and 0.32 kmol/h in the bottoms. The corrected splits raise the ammonia make-up by 3 % to
+0.108 kg/kg, the stripper's reboiler from 66 to 219 kW, and the ammonia of the waste water from 1.7
+to 4.0 wt%. A brine-cooled condenser keeps ammonia out of the vent.
 Heat recovery: the effluent preheats the ammonia (E-201) and partly evaporates C-201's feed
 (E-202, 0.89 MW). The hydrogenation feed needs no heater: the hot make-up hydrogen brings it to
 342 K. Compression in three stages keeps discharges below 415 K.
@@ -101,6 +113,10 @@ Rejected: two stages (464 K discharge); condensing the ammonia by refrigeration.
 ## D-007 Diamine distillation (2026-12-24)
 Decision: C-203 at 11 kPa(a) takes water and low boilers overhead to a decanter, with 1.1 kg of
 organic reflux per kg of feed (SRC-4); C-204 at 8 kPa(a) distils IPDA at reflux 1.8 (SRC-5).
+C-203's reflux on the molar basis of Underwood's equation: 1.1 kg/kg of feed is 3183 kg/h, or 21.8
+kmol/h of water-free organics (146 kg/kmol, the make-up of S50), 1.17 kmol per kmol of overhead,
+against a calculated minimum of 0.33: 3.5 times. The mass ratio, 9.0 kg per kg of overhead, is not
+comparable with the minimum, because the overhead is 95 mol% water; the first version compared it.
 The amino alcohol is the critical impurity: with the two boiling points the relative volatility is
 1.52 and the minimum reflux 1.60 at 12 % slip, so 1.8 leaves a margin of only 12 %. A sharper split
 needs more reflux. Splits ASSUMED; IPDA loss 0.4 % in all (SRC-4: 0.2 %, SRC-5: 0.3 %).
@@ -122,13 +138,16 @@ Independent checks of the main duties:
 
 | duty | this plant | independent figure | difference |
 |---|---|---|---|
-| whole plant, energy in against out | 5621 kW | 5528 kW | -1.6 % |
-| C-201 condenser | 2.72 MW | hand: 444 kmol/h x 1.2 x 18.3 MJ/kmol = 2.71 MW | under 1 % |
+| whole plant, energy in against out | 5765 kW | 5672 kW | -1.6 % |
+| C-201 condenser | 2.72 MW | hand: 443 kmol/h x 1.2 x 18.3 MJ/kmol = 2.70 MW | under 1 % |
 | C-203 and C-204 heat | 0.46 kWh/kg IPDA | SRC-5: 0.587 to 0.635; SRC-4: 0.548 per kg of crude (here 0.40) | 21 to 27 % lower |
 
 The distillation heat is therefore probably too low: the patents' figures may include heat losses,
 a higher internal reflux or a higher heat of vaporization than the 317 kJ/kg used. At SRC-5's upper
-figure the plant's steam would rise by 0.17 kWh/kg, 11 % (I-03).
+figure the plant's steam would rise by 0.17 kWh/kg, 10 % (I-03).
+One possible reason: C-203's reflux is counted as water-free. If it held the 19 wt% water that
+S50's ASSUMED split gives, C-203 would need about 340 kW more, and both columns together 0.60
+kWh/kg, inside SRC-5's range. The water's solubility in this organic phase is not known.
 
 ## D-010 DWSIM run (2026-12-24)
 Decision: DWSIM (Peng-Robinson) simulates the hydrogen loop and the make-up compressor, whose
@@ -151,7 +170,7 @@ the light ends, with 0.9 wt% HCN, to incineration. Neither the scrubber nor its 
 balance (I-05). C-101 and C-102 keep free cyanide out of the ammonia stage.
 Cyanide forms again there: IPN splits off HCN (SRC-3), here about 820 ppm(wt) of the IPN, inside
 SRC-3's 200 to 5000 ppm. ASSUMED: 95 % is hydrogenated to methylamine and 5 % leaves with the
-reaction water, 0.10 kg/h or about 310 ppm(wt). This water is treated with alkaline hydrogen
+reaction water, 0.10 kg/h or about 300 ppm(wt). This water is treated with alkaline hydrogen
 peroxide before the biological plant (ASSUMED twice the stoichiometric peroxide, an LCI consumable).
 LCI: every feed links to its library producer, except phosphoric acid (a shared proxy: the
 library's producer makes another grade). Gaps: both catalysts. Not estimated: fugitive emissions,
@@ -169,7 +188,9 @@ tank breathing, NOx from burning nitrogen compounds.
 - I-01 Full conversion at a 380 K outlet: kinetics or a last bed heated to 145 C as in SRC-2.
 - I-02 cis/trans ratio of 72:28, below the commercial range SRC-2 gives.
 - I-03 Distillation heat 21 to 27 % under the patents' figures: rigorous columns with measured
-  vapour pressures and a measured heat of vaporization of IPDA.
+  vapour pressures and a measured heat of vaporization of IPDA, and the water that C-203's organic reflux dissolves.
 - I-04 Phosphate crystallising in the nitrile columns; sulfonic acid as the alternative (SRC-6).
 - I-05 Caustic scrubber for stage 1's vents, and its liquor.
 - I-06 Reaction heat of stage 1 and the 380 K effluent could raise low-pressure steam.
+- I-07 Ammonia dissolved in water and diamine at 453 K: a measured solubility instead of the
+  Peng-Robinson Henry's constant.
