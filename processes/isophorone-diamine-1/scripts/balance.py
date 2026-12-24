@@ -1,0 +1,451 @@
+"""What core cannot calculate in the isophorone diamine plant (DESIGN.md D-006 to D-009).
+
+`cheme process propagate --fill` solves the material balance of process/flowsheet.yaml (feeds,
+conversions, component separators, five recycles), R101's duty from the heats of reaction, the
+machines' power and the liquid and gas mixers' temperatures. This script reads the streams
+propagate wrote and gives what core has no model for:
+
+- the vapour-liquid equilibrium of hydrogen, nitrogen and ammonia at high pressure, by a
+  Peng-Robinson flash with the hydrogen-ammonia and nitrogen-ammonia parameters that ammonia-1
+  fitted to measured solubilities (its D-060); it checks the ASSUMED splits of V201 and V202;
+- the adiabatic temperatures S20 (R-201), S24 (hydrogen into the liquid), S25 (R-202) and the
+  heat exchange Q8, Q9 and Q10 of the effluent train with S26 and S43;
+- the duties of the seven columns from reflux ratios (sources in DESIGN.md D-004, D-006, D-007),
+  each compared with Underwood's minimum for its key pair;
+- the intercoolers, the product cooler and the other pumps' power.
+
+Enthalpies, kJ/kmol from 298.15 K: liquids at the constant liquid_heat_capacity of
+process/materials.yaml, liquid ammonia from the table below, gases as ideal gases, the
+high-pressure gas with its Peng-Robinson departure. Reactions on the same basis (liquid ammonia
+and water, hydrogen gas) as process/reactions.yaml.
+
+Run: cheme run scripts/balance.py (prints the table; writes the balance-output JSON of the
+library's ADR 0027 when BALANCE_OUTPUT names a file).
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import os
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+T0 = 298.15
+R = 8.314462618  # kJ/(kmol K)
+
+# Liquid ammonia, kJ/kmol above the saturated liquid at 298.15 K, K: at 23.2 MPa and (up to
+# 336.7 K) at 1.8-2.85 MPa. Single values of the reference equation of state (CoolProp 6,
+# "Ammonia"), DESIGN.md SRC-10. Ammonia gas: ideal, 21036 at 298.15 K.
+NH3_HP = [(298.15, 193.0), (313.15, 1368.0), (330.0, 2714.0), (343.15, 3790.0), (353.15, 4627.0),
+          (370.0, 6083.0), (380.0, 6984.0), (390.0, 7921.0), (400.0, 8906.0), (410.0, 9955.0)]
+NH3_LP = [(240.15, -4529.0), (298.15, 6.0), (313.15, 1243.0), (318.53, 1698.0), (336.73, 3290.0)]
+NH3_VAP = 21036.0        # kJ/kmol: ideal gas over saturated liquid at 298.15 K
+NH3_DEW_1800 = 19988.0   # kJ/kmol: saturated vapour at 1800 kPa(a), 318.53 K
+# ln(P/kPa) of saturated ammonia, linear in 1/T between points; extrapolated above 400 K
+NH3_PSAT = [(248.15, 151.4), (298.15, 1002.7), (313.15, 1554.5), (323.0, 2025.1), (353.15, 4141.3),
+            (400.0, 10297.2)]
+
+# Heats of vaporization, kJ/kmol: isophorone at 373 K and methanol, water at their column tops
+# (thermo 0.6.1); the nitrile and the diamine from the slopes of their two-point vapour pressures
+# (D-009); the low boilers taken as the diamine's per kg.
+HVAP = {"IPH": 50500.0, "MEOH": 37400.0, "H2O": 43000.0, "HCN": 26900.0,
+        "IPN": 62440.0, "IPDA": 53920.0, "NH3": 19850.0, "MMA": 23900.0}
+HVAP_KG_ORGANIC = 53920.0 / 170.300  # kJ/kg
+
+# Peng-Robinson constants: `chemicals` 1.5.2 (reference equations for the gases, ammonia and
+# water; Joback for the diamine, which stands for every heavy organic). kij: H2-NH3, N2-NH3
+# ammonia-1 D-060; the others ASSUMED (water-ammonia attraction, gases hardly soluble).
+PR_IDS = ["H2", "N2", "NH3", "H2O", "HVY"]
+TC = [33.145, 126.192, 405.56, 647.096, 819.2]
+PC = [1296.4, 3395.8, 11363.4, 22064.0, 2969.8]
+OMEGA = [-0.219, 0.0372, 0.256, 0.3443, 0.0935]
+KIJ = {(0, 2): 0.249, (1, 2): 0.218, (2, 3): -0.25, (0, 3): 0.25, (1, 3): 0.2, (0, 4): 0.25,
+       (1, 4): 0.2}
+
+# Design choices (DESIGN.md D-004 to D-009), ASSUMED unless a source is named
+R_C101 = 1.0                 # on the small distillate
+R_C102 = 0.3
+R_C103 = 0.3
+R_C201 = 0.2
+T_CW_C201 = 311.15           # K: the inert gas leaves C-201's water-cooled condenser
+REFLUX_FEED_C203 = 1.1       # US 10 343 975 B2, reflux to feed, kg/kg, organic reflux
+R_C204 = 1.8                 # US 12 829 525 B2, Example 6
+T_TOP = {"C101": 330.0, "C102": 373.15, "C103": 429.5, "C203": 368.15, "C204": 432.15}  # K
+ALPHA_C103 = 10.0            # nitrile over diisophorone, ASSUMED (no boiling point found)
+ETA_PUMP = 0.6
+IPN_DENSITY = 950.0          # kg/m3, ASSUMED
+OTHER_PUMPS_KW = 60.0        # two vacuum systems, column and metering pumps, ASSUMED
+STEAM_T = 485.5              # K
+
+
+def load():
+    flowsheet = yaml.safe_load((ROOT / "process/flowsheet.yaml").read_text(encoding="utf-8"))
+    materials = yaml.safe_load((ROOT / "process/materials.yaml").read_text(encoding="utf-8"))
+    reactions = yaml.safe_load((ROOT / "process/reactions.yaml").read_text(encoding="utf-8"))
+    comps = {c["id"]: c for c in materials["components"]}
+    return flowsheet, comps, {r["id"]: r for r in reactions["reactions"]}
+
+
+def kmol(stream, comps):
+    """Component flows, kmol/h, of a stream as propagate wrote it."""
+    st = stream["state"]["design"]
+    flow, x = st["flow"]["value"], st["composition"]["values"]
+    if st["composition"]["basis"] == "mole_fraction":
+        total = flow / sum(x[c] * comps[c]["molar_mass"] for c in x)
+        return {c: total * x[c] for c in x if x[c] > 0}
+    return {c: flow * x[c] / comps[c]["molar_mass"] for c in x if x[c] > 0}
+
+
+def interp(table, x):
+    """Piecewise linear, the end segments extended."""
+    i = 1
+    while i < len(table) - 1 and x > table[i][0]:
+        i += 1
+    (x0, y0), (x1, y1) = table[i - 1], table[i]
+    return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+
+
+def psat_nh3(t):
+    return math.exp(interp([(-1 / tt, math.log(p)) for tt, p in NH3_PSAT], -1 / t))
+
+
+def psat(comp, t):
+    v = comp["vapour_pressure"]
+    return 10 ** (v["a"] - v["b"] / t)
+
+
+def solve_t(fun, target, lo=240.0, hi=600.0):
+    for _ in range(80):
+        mid = (lo + hi) / 2
+        if fun(mid) > target:
+            hi = mid
+        else:
+            lo = mid
+    return (lo + hi) / 2
+
+
+class Plant:
+    def __init__(self, comps):
+        self.c = comps
+
+    def h_ig(self, name, t):
+        """Ideal-gas sensible enthalpy from 298.15 K, kJ/kmol."""
+        a = self.c[name]["ideal_gas"]["cp_R"]
+        return R * sum(a[i] * (t ** (i + 1) - T0 ** (i + 1)) / (i + 1) for i in range(len(a)))
+
+    def liquid(self, flows, t, nh3=NH3_LP):
+        """kW; dissolved hydrogen and nitrogen as ideal gases."""
+        h = 0.0
+        for name, n in flows.items():
+            if name == "NH3":
+                h += n * interp(nh3, t)
+            elif name in ("H2", "N2"):
+                h += n * self.h_ig(name, t)
+            else:
+                h += n * self.c[name]["liquid_heat_capacity"] * (t - T0)
+        return h / 3600.0
+
+    def gas(self, flows, t, p=0.0):
+        """kW, over the liquids (H2 and N2 over the gases) at 298.15 K; with *p* (kPa) the
+        Peng-Robinson departure."""
+        latent = {"NH3": NH3_VAP, "H2O": 43990.0, "MMA": 23900.0}
+        h = sum(n * (self.h_ig(name, t) + latent.get(name, 0.0)) for name, n in flows.items())
+        if p:
+            total = sum(flows.values())
+            y = [flows.get(i, 0.0) / total for i in PR_IDS]
+            h += total * pr_departure(y, t, p)
+        return h / 3600.0
+
+
+def pr_mixture(x, t):
+    """am, d(am)/dT, bm, the sums S_i = sum_j x_j a_ij and b_i (kPa, m3/kmol)."""
+    a, da, b = [], [], []
+    for tc, pc, om in zip(TC, PC, OMEGA):
+        m = 0.37464 + 1.54226 * om - 0.26992 * om * om
+        s = 1 + m * (1 - math.sqrt(t / tc))
+        ac = 0.45723553 * (R * tc) ** 2 / pc
+        a.append(ac * s * s)
+        da.append(-ac * s * m / math.sqrt(t * tc))
+        b.append(0.07779607 * R * tc / pc)
+    n = range(len(x))
+    k = [[KIJ.get((min(i, j), max(i, j)), 0.0) for j in n] for i in n]
+    aij = [[math.sqrt(a[i] * a[j]) * (1 - k[i][j]) for j in n] for i in n]
+    sums = [sum(x[j] * aij[i][j] for j in n) for i in n]
+    am = sum(x[i] * sums[i] for i in n)
+    dam = sum(x[i] * x[j] * aij[i][j] * (da[i] / a[i] + da[j] / a[j]) / 2 for i in n for j in n)
+    return am, dam, sum(x[i] * b[i] for i in n), sums, b
+
+
+def pr_z(big_a, big_b, vapour):
+    """The largest or smallest compressibility factor over B."""
+    c2, c1 = -(1 - big_b), big_a - 3 * big_b ** 2 - 2 * big_b
+    c0 = -(big_a * big_b - big_b ** 2 - big_b ** 3)
+    q, r = (3 * c1 - c2 ** 2) / 9, (9 * c2 * c1 - 27 * c0 - 2 * c2 ** 3) / 54
+    disc = q ** 3 + r ** 2
+    if disc > 0:
+        roots = [math.cbrt(r + math.sqrt(disc)) + math.cbrt(r - math.sqrt(disc)) - c2 / 3]
+    else:
+        th = math.acos(max(-1.0, min(1.0, r / math.sqrt(-q ** 3))))
+        roots = [2 * math.sqrt(-q) * math.cos((th + 2 * math.pi * i) / 3) - c2 / 3 for i in range(3)]
+    roots = [z for z in roots if z > big_b]
+    return max(roots) if vapour else min(roots)
+
+
+def pr_lnphi(x, t, p, vapour):
+    am, _, bm, sums, b = pr_mixture(x, t)
+    big_a, big_b = am * p / (R * t) ** 2, bm * p / (R * t)
+    z = pr_z(big_a, big_b, vapour)
+    log = math.log((z + 2.414213562 * big_b) / (z - 0.414213562 * big_b))
+    return [bi / bm * (z - 1) - math.log(z - big_b)
+            - big_a / (2.828427125 * big_b) * (2 * si / am - bi / bm) * log
+            for si, bi in zip(sums, b)]
+
+
+def pr_departure(y, t, p):
+    """H - H(ideal gas) of the vapour, kJ/kmol."""
+    am, dam, bm, _, _ = pr_mixture(y, t)
+    big_a, big_b = am * p / (R * t) ** 2, bm * p / (R * t)
+    z = pr_z(big_a, big_b, True)
+    log = math.log((z + 2.414213562 * big_b) / (z - 0.414213562 * big_b))
+    return R * t * (z - 1) + (t * dam - am) / (2.828427125 * bm) * log
+
+
+def flash(flows, t, p):
+    """kmol/h of (gas, liquid) by component from an isothermal Peng-Robinson flash; everything
+    but H2, N2, NH3 and H2O is counted as the heavy component and stays liquid."""
+    light = PR_IDS[:4]
+    n = [flows.get(i, 0.0) for i in light]
+    n.append(sum(v for k, v in flows.items() if k not in light))
+    total = sum(n)
+    z = [v / total for v in n]
+    k = [80.0, 40.0, psat_nh3(t) * 1.2 / p, 8.0 / p, 0.02 / p]
+    vf = 0.3
+    for _ in range(3000):
+        lo, hi = 0.0, 1.0
+        if sum(zi * (ki - 1) for zi, ki in zip(z, k)) <= 0:
+            vf = 0.0
+        else:
+            for _ in range(60):
+                vf = (lo + hi) / 2
+                if sum(zi * (ki - 1) / (1 + vf * (ki - 1)) for zi, ki in zip(z, k)) > 0:
+                    lo = vf
+                else:
+                    hi = vf
+        x = [zi / (1 + vf * (ki - 1)) for zi, ki in zip(z, k)]
+        y = [ki * xi for ki, xi in zip(k, x)]
+        x, y = [v / sum(x) for v in x], [v / sum(y) for v in y]
+        new = [math.exp(a - b) for a, b in zip(pr_lnphi(x, t, p, False), pr_lnphi(y, t, p, True))]
+        done = max(abs(math.log(a / b)) for a, b in zip(new, k)) < 1e-9
+        k = new
+        if done:
+            break
+    gas = {c: vf * total * y[i] for i, c in enumerate(light)}
+    liq = {c: max(v - gas.get(c, 0.0), 0.0) for c, v in flows.items()}
+    return gas, liq
+
+
+def rmin(feed, dist, lk, hk, a):
+    """Underwood's minimum reflux for a saturated-liquid feed, on the key pair."""
+    f, d = sum(feed.values()), sum(dist.values())
+    return (dist[lk] / d / (feed[lk] / f) - a * dist.get(hk, 0.0) / d / (feed[hk] / f)) / (a - 1)
+
+
+def main() -> None:
+    fs, comps, rx = load()
+    pl = Plant(comps)
+    streams = {s["id"]: s for s in fs["streams"] if s.get("kind") != "energy"}
+    energy = {s["id"]: s for s in fs["streams"] if s.get("kind") == "energy"}
+    f = {sid: kmol(s, comps) for sid, s in streams.items()}
+    t = {sid: s["state"]["design"]["temperature"]["value"] for sid, s in streams.items()}
+    p = {sid: s["state"]["design"]["pressure"]["value"] for sid, s in streams.items()}
+    kg = {sid: s["state"]["design"]["flow"]["value"] for sid, s in streams.items()}
+    out: dict[str, dict] = {}
+
+    def two_phase(sid, temp, table=NH3_HP):
+        """kW of stream *sid* at *temp* with its Peng-Robinson flash; and the gas."""
+        gas, liq = flash(f[sid], temp, p[sid])
+        return pl.gas(gas, temp, p[sid]) + pl.liquid(liq, temp, table), gas
+
+    # ---- check of the separators' ASSUMED splits
+    steps = {s["id"]: s for s in fs["steps"]}
+    for node, inlet, temp, press in (("V201", "S28", t["S29"], p["S29"]),
+                                     ("V202", "S33", t["S34"], p["S34"])):
+        gas, _ = flash(f[inlet], temp, press)
+        given = steps[node]["recovery"]["outlets"]["gas"]
+        print(node, "gas fraction, Peng-Robinson against the flowsheet:", ", ".join(
+            f"{c} {gas[c] / f[inlet][c]:.4f}/{given[c]}" for c in given))
+
+    # ---- R-201: adiabatic imination
+    h19 = pl.liquid(f["S19"], t["S19"], NH3_HP)
+    xi = f["S19"]["IPN"] - f["S20"]["IPN"]
+    q_imi = -rx["IMI"]["heat_of_reaction"]["value"] * xi / 3600.0
+    t20 = solve_t(lambda x: pl.liquid(f["S20"], x, NH3_HP), h19 + q_imi)
+    out["S20"] = {"temperature": round(t20, 2)}
+
+    # ---- M202: hydrogen into the liquid, adiabatic, ammonia evaporating into it
+    h24 = (pl.liquid(f["S20"], t20, NH3_HP) + pl.gas(f["S23"], t["S23"], p["S23"])
+           + pl.liquid(f["S21"], t["S21"]) + pl.liquid(f["S22"], t["S22"]))
+    t24 = solve_t(lambda x: two_phase("S24", x)[0], h24, 280.0, 400.0)
+    out["S24"] = {"temperature": round(t24, 2)}
+    _, gas24 = two_phase("S24", t24)
+
+    # ---- R-202: adiabatic hydrogenation
+    n0 = f["S24"]
+    ipn = n0["IPN"]
+    extent = {r: rx[r]["conversion"]["value"] * (n0["IPNI"] if r == "HYD" else ipn)
+              for r in ("HYD", "AMN", "ALC", "HALF", "CYC", "AMI", "SPL", "RET")}
+    q_hyd = -sum(rx[r]["heat_of_reaction"]["value"] * e for r, e in extent.items()) / 3600.0
+    h25 = h24 + q_hyd
+    t25 = solve_t(lambda x: two_phase("S25", x)[0], h25, 320.0, 405.0)
+    out["S25"] = {"temperature": round(t25, 2)}
+
+    # ---- effluent train: E-201, E-202, E-203
+    q8 = pl.liquid(f["S18"], t["S18"], NH3_HP) - pl.liquid(f["S17"], t["S17"], NH3_HP)
+    t26 = solve_t(lambda x: two_phase("S26", x)[0], h25 - q8, 310.0, 405.0)
+    h27, h28 = two_phase("S27", t["S27"])[0], two_phase("S28", t["S28"])[0]
+    q9, q10 = h25 - q8 - h27, h27 - h28
+    out["S26"] = {"temperature": round(t26, 2)}
+    out["Q8"], out["Q9"], out["Q10"] = ({"duty": round(q, 1)} for q in (q8, q9, q10))
+    h43 = pl.liquid(f["S35"], t["S35"]) + q9
+
+    def feed43(x):
+        gas, liq = flash(f["S43"], x, p["S43"])
+        return pl.gas(gas, x) + pl.liquid(liq, x)
+    t43 = solve_t(feed43, h43, 300.0, 360.0)
+    out["S43"] = {"temperature": round(t43, 2)}
+    gas43, _ = flash(f["S43"], t43, p["S43"])
+
+    # ---- intercoolers
+    out["Q11"] = {"duty": round(pl.gas(f["S38"], t["S38"]) - pl.gas(f["S39"], t["S39"]), 1)}
+    out["Q12"] = {"duty": round(pl.gas(f["S40"], t["S40"]) - pl.gas(f["S41"], t["S41"]), 1)}
+
+    # ---- nitrile section columns: condenser from the reflux ratio, reboiler closes the balance
+    def column(top, refl, t_top, feeds, bottoms):
+        d = f[top]
+        v = {c: n * (refl + 1) for c, n in d.items()}
+        q_c = (sum(n * HVAP[c] for c, n in v.items()) / 3600.0
+               + (refl + 1) * (pl.liquid(d, t_top) - pl.liquid(d, t[top])))
+        q_r = (q_c + pl.liquid(d, t[top]) + sum(pl.liquid(f[b], t[b]) for b in bottoms)
+               - sum(pl.liquid(f[a], t[a]) for a in feeds))
+        return q_r, q_c
+
+    q2, q3 = column("S8", R_C101, T_TOP["C101"], ["S7"], ["S9"])
+    q4, q5 = column("S10", R_C102, T_TOP["C102"], ["S9"], ["S11"])
+    # C-103's reflux returns at the condensing temperature; the distillate alone is cooled
+    d = f["S13"]
+    q7 = (d["IPN"] * (R_C103 + 1) * HVAP["IPN"] / 3600.0
+          + pl.liquid(d, T_TOP["C103"]) - pl.liquid(d, t["S13"]))
+    q6 = q7 + pl.liquid(d, t["S13"]) + pl.liquid(f["S12"], t["S12"]) - pl.liquid(f["S11"], t["S11"])
+    for k, q in (("Q2", q2), ("Q3", q3), ("Q4", q4), ("Q5", q5), ("Q6", q6), ("Q7", q7)):
+        out[k] = {"duty": round(q, 1)}
+
+    # ---- C-201: ammonia column
+    d = f["S15"]
+    lam = NH3_DEW_1800 - 1698.0
+    q14 = (sum(d.values()) * (1 + R_C201) * (lam + 1698.0) / 3600.0
+           - (1 + R_C201) * pl.liquid(d, t["S15"]))
+    inert = f["S44"]["H2"] + f["S44"]["N2"]
+    y = psat_nh3(T_CW_C201) / p["S44"]
+    condensed = inert * y / (1 - y) - f["S44"]["NH3"]
+    q15 = condensed * (NH3_DEW_1800 - interp(NH3_LP, t["S44"])) / 3600.0
+    q13 = (q14 + q15 + pl.liquid(d, t["S15"]) + pl.gas(f["S44"], t["S44"])
+           + pl.liquid(f["S45"], t["S45"]) - h43 - pl.gas(f["S47"], t["S47"]))
+    # ---- C-202: stripper; the vapour from the stages holds water at its partial pressure over
+    # the bottoms, condensed as reflux in the partial condenser
+    n48 = sum(f["S48"].values())
+    p_w = f["S48"]["H2O"] / n48 * 1002.8  # kPa: water at 453.15 K, 1002.8 kPa (IAPWS-95), ideal
+    q17 = sum(f["S46"].values()) * p_w / (p["S48"] - p_w) * HVAP["H2O"] / 3600.0
+    q16 = (q17 + pl.gas(f["S46"], t["S46"]) + pl.liquid(f["S48"], t["S48"])
+           - pl.liquid(f["S45"], t["S45"]))
+    for k, q in (("Q13", q13), ("Q14", q14), ("Q15", q15), ("Q16", q16), ("Q17", q17)):
+        out[k] = {"duty": round(q, 1)}
+    for sid in ("S45", "S48"):
+        n = f[sid]
+        rest = sum(n.values()) - n["NH3"]
+        x_w = n["H2O"] / sum(n.values())
+        x = (p[sid] - x_w * 1002.8) / psat_nh3(t[sid])
+        print(f"{sid}: ammonia held at {p[sid]} kPa(a), {t[sid]} K by ideal vapour pressures "
+              f"{x / (1 - x) * rest:.2f} kmol/h, in the flowsheet {n['NH3']:.2f}")
+
+    # ---- C-203: low boilers and water; organic reflux 1.1 kg per kg of feed
+    d, d_kg = f["S49"], kg["S49"]
+    water = d["H2O"] * HVAP["H2O"] + d.get("NH3", 0.0) * HVAP["NH3"] + d.get("MMA", 0.0) * HVAP["MMA"]
+    org_kg = d_kg - sum(d.get(c, 0.0) * comps[c]["molar_mass"] for c in ("H2O", "NH3", "MMA", "HCN"))
+    refl = REFLUX_FEED_C203 * kg["S48"]
+    cp_org = comps["IPDA"]["liquid_heat_capacity"] / comps["IPDA"]["molar_mass"]
+    q19 = ((water + (org_kg + refl) * HVAP_KG_ORGANIC
+            + refl * cp_org * (T_TOP["C203"] - t["S49"])) / 3600.0
+           + pl.liquid(d, T_TOP["C203"]) - pl.liquid(d, t["S49"]))
+    q18 = q19 + pl.liquid(d, t["S49"]) + pl.liquid(f["S52"], t["S52"]) - pl.liquid(f["S48"], t["S48"])
+    # ---- C-204: diamine
+    q21 = kg["S53"] * (1 + R_C204) * HVAP_KG_ORGANIC / 3600.0
+    q20 = q21 + pl.liquid(f["S53"], t["S53"]) + pl.liquid(f["S55"], t["S55"]) - pl.liquid(f["S52"], t["S52"])
+    q22 = pl.liquid(f["S53"], t["S53"]) - pl.liquid(f["S54"], t["S54"])
+    for k, q in (("Q18", q18), ("Q19", q19), ("Q20", q20), ("Q21", q21), ("Q22", q22)):
+        out[k] = {"duty": round(q, 1)}
+
+    p_ipn = kg["S13"] / IPN_DENSITY / 3600.0 * (p["S13"] - 1.0) / ETA_PUMP
+    out["P7"] = {"duty": round(p_ipn + OTHER_PUMPS_KW, 1)}
+
+    # ---- minimum reflux of the vacuum columns
+    c = comps
+    t_mid = (t["S10"] + t["S11"]) / 2
+    p_iph = 3.0 * math.exp(-HVAP["IPH"] / R * (1 / t_mid - 1 / t["S10"]))
+    a102 = p_iph / psat(c["IPN"], t_mid)
+    a203 = math.exp(HVAP["IPDA"] / R * (1 / c["TMCA"]["normal_boiling_point"] - 1 / c["IPDA"]["normal_boiling_point"]))
+    a204 = math.exp(HVAP["IPDA"] / R * (1 / c["IPDA"]["normal_boiling_point"] - 1 / c["IPAA"]["normal_boiling_point"]))
+    r203 = refl / d_kg
+    for name, a, m, used in (
+            ("C-102 isophorone/nitrile", a102, rmin(f["S9"], f["S10"], "IPH", "IPN", a102), R_C102),
+            ("C-103 nitrile/diisophorone", ALPHA_C103, rmin(f["S11"], f["S13"], "IPN", "DIP", ALPHA_C103), R_C103),
+            ("C-203 trimethylcyclohexylamine/diamine", a203, rmin(f["S48"], f["S49"], "TMCA", "IPDA", a203), r203),
+            ("C-204 diamine/amino alcohol", a204, rmin(f["S52"], f["S53"], "IPDA", "IPAA", a204), R_C204)):
+        print(f"{name}: relative volatility {a:.2f}, minimum reflux {m:.2f}, used {used:.2f}")
+        assert used > m, f"{name}: reflux below the minimum"
+    for sid in ("S11", "S12", "S45", "S55"):
+        assert t[sid] < STEAM_T - 10.0, sid
+
+    # ---- report
+    feed = f["S18"]["NH3"] / f["S13"]["IPN"], f["S23"]["H2"] / f["S13"]["IPN"]
+    print(f"R-201 {t['S19']:.1f} -> {t20:.1f} K; R-202 {t24:.1f} -> {t25:.1f} K, "
+          f"{q_hyd:.0f} kW released; per nitrile NH3 {feed[0]:.1f}, H2 {feed[1]:.1f} mol/mol")
+    print(f"R-202 inlet gas {sum(gas24.values()):.1f} kmol/h; column feed vapour {sum(gas43.values()):.1f} kmol/h")
+    product = kg["S54"]
+    en = {k: v["state"]["design"].get("duty", {}).get("value", 0.0) for k, v in energy.items()}
+    en.update({k: v["duty"] for k, v in out.items() if "duty" in v})
+    steam = sum(en[k] for k in ("Q2", "Q4", "Q6", "Q13", "Q16", "Q18", "Q20"))
+    cw = sum(en[k] for k in ("Q1", "Q3", "Q5", "Q7", "Q10", "Q11", "Q14", "Q17", "Q19", "Q21", "Q22", "Q12"))
+    power = sum(v for k, v in en.items() if k.startswith("P"))
+    print(f"per kg diamine: HP steam {steam / product:.3f} kWh, cooling water {cw / product:.3f} kWh, "
+          f"power {power / product:.4f} kWh, brine {en['Q15'] / product:.4f} kWh")
+    print(f"C-203 and C-204: {(q18 + q20) / kg['S48']:.3f} kWh per kg of crude, "
+          f"{(q18 + q20) / product:.3f} kWh per kg of diamine")
+    # ---- the whole plant: feeds, reaction heats, steam and power against products and coolants
+    liquid_in = sum(pl.liquid(f[s], t[s]) for s in ("S1", "S3", "S4", "S6", "S14", "S21", "S22"))
+    h_in = liquid_in + pl.gas(f["S36"], t["S36"]) + steam + power - OTHER_PUMPS_KW
+    r1 = {"ADD": f["S3"]["HCN"], "POL": f["S3"]["HCN"], "DIM": f["S2"]["IPH"], "NEU": f["S4"]["NAOME"]}
+    q_1 = -sum(rx[r]["heat_of_reaction"]["value"] * rx[r]["conversion"]["value"] * n
+               / -rx[r]["stoichiometry"][rx[r]["conversion"]["key"]] for r, n in r1.items()) / 3600.0
+    h_out = (sum(pl.liquid(f[s], t[s]) for s in ("S8", "S12", "S50", "S51", "S54", "S55"))
+             + pl.gas(f["S56"], t["S56"]) + cw + en["Q15"])
+    total = h_in + q_1 + q_imi + q_hyd
+    print(f"whole plant: in {total:.0f} kW (reactions {q_1 + q_imi + q_hyd:.0f}), out {h_out:.0f} kW, "
+          f"closure {100 * (h_out / total - 1):+.1f} %")
+    assert abs(h_out / total - 1) < 0.05
+    hcn = f["S51"]["HCN"] * comps["HCN"]["molar_mass"]
+    print(f"residual cyanide in the aqueous phase {hcn * 1000:.0f} g/h, {1e6 * hcn / kg['S51']:.0f} ppm(wt)")
+    for k in sorted(out, key=lambda s: (s[0], int(s[1:]))):
+        print(k, out[k])
+
+    target = os.environ.get("BALANCE_OUTPUT")
+    if target:
+        doc = {"contract": "balance-output/1", "script": f"scripts/{Path(__file__).name}",
+               "cases": {"design": out}}
+        Path(target).write_text(json.dumps(doc, indent=1, default=float), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

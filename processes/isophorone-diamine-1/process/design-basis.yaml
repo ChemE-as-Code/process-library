@@ -1,0 +1,86 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Isophorone diamine from isophorone, hydrogen cyanide, ammonia and hydrogen, issue
+# ChemE-as-Code/process-library#1440. Values marked ASSUMED are engineering choices of this
+# concept study, not owner, licensor or vendor data; every decision is in DESIGN.md. The capacity
+# is a normalisation for the inventory, not a claim about a commercial plant.
+schema: cheme/design_basis/v1
+provenance: specified
+capacity:
+  basis: isophorone diamine distilled overhead in the diamine column, cooled to storage
+  product: {value: 60, unit: t/d, provenance: assumed}                 # ASSUMED (D-002): 2.5 t/h
+  product_kg_per_h: 2500                # 20 kt/a in 8000 h
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}        # ASSUMED (D-002)
+  turndown_percent: null                # not set at this stage
+feeds:
+  - name: Isophorone
+    terminal: IPPF
+    source_of_values: "library process isophorone-1 (product IPP, 99.96 wt%), taken as pure (D-002)"
+    composition_wt: {isophorone: {value: 100, unit: "%"}}
+  - name: Hydrogen cyanide 99.5 wt%
+    terminal: HCNF
+    source_of_values: "library process hydrogen-cyanide-1 (product HCNP: liquid, 0.5 wt% water, acid-stabilised, 283 K), D-002"
+    composition_wt: {HCN: {value: 99.5, unit: "%"}, water: {value: 0.5, unit: "%"}}
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 283.15, unit: K}}
+  - name: Sodium methoxide 30 wt% in methanol
+    terminal: CATF
+    source_of_values: "library process sodium-methoxide-1; 0.62 mol% of the hydrogen cyanide (US 5 254 711 A, Example 1, D-003)"
+    composition_wt: {sodium methoxide: {value: 30, unit: "%"}, methanol: {value: 70, unit: "%"}}
+  - name: Phosphoric acid 85 wt%
+    terminal: ACIDF
+    source_of_values: "1.05 mol per mol of sodium methoxide (US 5 254 711 A, Example 1, D-003); no library producer of this grade"
+    composition_wt: {H3PO4: {value: 85, unit: "%"}, water: {value: 15, unit: "%"}}
+  - name: Ammonia
+    terminal: NH3F
+    source_of_values: "library process ammonia-1 (refrigerated liquid, 240 K, 99.98 mol%), taken as pure (D-002)"
+    composition_wt: {ammonia: {value: 100, unit: "%"}}
+  - name: Hydrogen
+    terminal: H2F
+    source_of_values: "library process hydrogen-1 (99.9 mol% H2, the rest nitrogen, 2850 kPa(a), 313 K), D-002"
+    composition: {basis: mole, unit: "%", values: {hydrogen: 99.9, n2: 0.1}}
+    conditions: {pressure: {value: 2850, unit: "kPa{a}"}, temperature: {value: 313.15, unit: K}}
+  - name: Caustic soda 50 wt%
+    terminal: NAOHF
+    source_of_values: "library process chlor-alkali-1; about 204 ppm(wt) NaOH on the nitrile, fed as a 1 wt% solution (US 8 884 063 B2, Example 4, D-005)"
+    composition_wt: {NaOH: {value: 50, unit: "%"}, water: {value: 50, unit: "%"}}
+  - name: Demineralised water
+    terminal: DWF
+    source_of_values: "dilutes the caustic soda to 1 wt% (D-005)"
+    composition_wt: {water: {value: 100, unit: "%"}}
+products:
+  - name: Isophorone diamine
+    terminal: IPDAP
+    purity: "99.85 wt% diamine (cis/trans mixture, 72:28 in the source of the reaction data, D-005), 0.1 wt% amino alcohol, 400 ppm(wt) aminonitrile (calculated from ASSUMED splits, D-007)"
+  - name: Light ends of the nitrile section
+    terminal: LIGHT1
+    use: "methanol, water, isophorone and 0.9 wt% hydrogen cyanide, to incineration (D-004)"
+  - name: Nitrile residue
+    terminal: RES1
+    use: "diisophorone, cyanide polymer, phosphate and nitrile, to incineration (D-004)"
+  - name: Organic low boilers
+    terminal: LIGHT2
+    use: "trimethylcyclohexylamine and the bicyclic amine, to incineration (D-007)"
+  - name: Diamine residue
+    terminal: RES2
+    use: "amino alcohol, aminonitrile, amidine and diamine, to incineration (D-007)"
+  - name: Off-gas
+    terminal: OFFG
+    use: "loop purge and ammonia column vent (hydrogen, ammonia, nitrogen), to the thermal oxidiser (D-006)"
+  - name: Aqueous phase
+    terminal: WW
+    use: "reaction water with ammonia, methylamine, diamine and about 310 ppm(wt) residual cyanide: oxidation of the cyanide with hydrogen peroxide, then biological treatment (D-011)"
+utilities:
+  - {name: HP steam, pressure: {value: 2000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 485.5, unit: K, provenance: assumed}, use: "the seven column reboilers (bottoms up to 466 K)", note: "ASSUMED single level (D-009)"}
+  - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "R-101, condensers and coolers; C-103 through a tempered circuit above the nitrile's 340 K melting point", note: ASSUMED}
+  - {name: Brine -30 C, supply_temperature: {value: 243.15, unit: K, provenance: assumed}, return_temperature: {value: 246.15, unit: K, provenance: assumed}, use: "the ammonia column's vent condenser", note: ASSUMED}
+  - {name: Electric power, use: "ammonia pump, hydrogen make-up compressor, circulator, stripper vapour compressor, other pumps and vacuum systems"}
+  - {name: Nitrogen, use: "blanketing and inerting; not modelled (D-011)"}
+site:
+  location: ASSUMED generic site beside a hydrogen cyanide plant (no transport of hydrogen cyanide), not chosen
+  atmospheric_pressure_kPa: 101.325
+  design_ambient_temperature: {value: 288.15, unit: K}
+assumptions:
+  - "Stage 1 at 423 K, 2.0 mol isophorone per mol hydrogen cyanide, 96.5 % yield of nitrile on hydrogen cyanide (US 5 254 711 A, Example 1), D-003."
+  - "Stage 2 with 30.5 mol ammonia and 17.7 mol hydrogen per mol nitrile at 23 MPa, 98.0 % diamine (US 8 884 063 B2, Example 4), D-005; the shares of the other by-products ASSUMED."
+  - "Nitrogen in the hydrogen loop held at 2 mol% by the purge, ASSUMED, D-006."
+  - "ASSUMED column splits and reflux ratios, compared with Underwood's minimum, D-004, D-006, D-007."
+  - "Heats of reaction by analogy, heat capacities and the nitrile's vapour pressure estimated: DESIGN.md D-008, D-009, L-2."

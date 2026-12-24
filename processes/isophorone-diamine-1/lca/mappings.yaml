@@ -1,0 +1,26 @@
+# isophorone-diamine-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the dataset's exchange keys
+# (<kind>:<id>); each entry `use`s a technosphere entry of the shared lci/mappings.yaml or names a
+# `dataset` (an Atlas producer).
+#
+# Electricity, cooling water and the waste water are linked by the shared lci/mappings.yaml. The
+# cobalt and titanium dioxide catalysts stay gaps (no open composition or life, DESIGN.md D-011).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:IPPF": {dataset: {path: processes/isophorone-1/lca/dataset.yaml, product: "product:IPP"}, source: "the Atlas producer isophorone-1, isophorone 99.96 wt%; this feed takes pure isophorone, kg for kg (D-002)"}
+  "feed:HCNF": {dataset: {path: processes/hydrogen-cyanide-1/lca/dataset.yaml, product: "product:HCNP"}, source: "the Atlas producer hydrogen-cyanide-1, liquid hydrogen cyanide 99.5 wt% with 0.5 wt% water at 283 K, the grade and state this feed takes (D-002)"}
+  "feed:CATF": {dataset: {path: processes/sodium-methoxide-1/lca/dataset.yaml, product: "product:NAOMEP"}, source: "the Atlas producer sodium-methoxide-1, 30 wt% in methanol, per kg of solution as this exchange counts it (D-003)"}
+  "feed:ACIDF": {use: phosphoric-acid-85, atlas: false, source: "phosphoric acid 85 wt% counted by mass of the solution; the library's phosphoric-acid-1 makes merchant-grade wet-process acid, another grade (D-003)"}
+  "feed:NH3F": {dataset: {path: processes/ammonia-1/lca/dataset.yaml, product: "product:NH3"}, source: "the Atlas producer ammonia-1, refrigerated liquid ammonia at 240 K, the state this feed takes (D-002)"}
+  "feed:H2F": {dataset: {path: processes/hydrogen-1/lca/dataset.yaml, product: "product:H2"}, source: "the Atlas producer hydrogen-1, hydrogen 99.9 mol% (nitrogen the rest) at 2850 kPa(a), the grade and pressure this feed takes (D-002)"}
+  "feed:NAOHF": {dataset: {path: processes/chlor-alkali-1/lca/dataset.yaml, product: "product:NAOH"}, source: "the Atlas producer chlor-alkali-1, caustic soda 50 wt%, per kg of solution as this exchange counts it (D-005)"}
+  "feed:DWF": {use: water, source: "demineralised water for the 1 wt% caustic by mass: the shared entry is water, deionised (D-005)"}
+  "feed:HPS": {use: steam-heat, source: "HP steam 2000 kPa(a) to the seven reboilers, counted as heat delivered (kWh), D-009"}
+  "product:BRINE": {use: chilled-water, source: "cold of the ammonia column's vent condenser from brine at -30 C: chilled-water picks the brine level that serves the exchange's carrier (ADR 0049)"}
+  "consumable:hydrogen-peroxide": {dataset: {path: processes/hydrogen-peroxide-1/lca/dataset.yaml, product: "product:PROD"}, source: "the Atlas producer hydrogen-peroxide-1, hydrogen peroxide 50 wt%, per kg of solution as this exchange counts it (D-011)"}
+  "disposal:consumable.hydrogen-peroxide": {use: wastewater, source: "the solution leaves as water with the treated waste water (ADR 0054, D-011)"}
+  "product:OFFG": {use: thermal-oxidation-c00, source: "thermal oxidation of the purge and the vent; no fossil carbon (ADR 0054)"}
+  "product:LIGHT1": {use: incineration-c45, source: "incineration of the light ends of the nitrile section; 39 wt% fossil carbon by the stream's composition, the nearest level c45 (ADR 0054)"}
+  "product:RES1": {use: incineration-c45, source: "incineration of the nitrile residue; 45 wt% fossil carbon by the stream's composition, the nearest level c45 (ADR 0054)"}
+  "product:LIGHT2": {use: incineration-c60, source: "incineration of the organic low boilers; 62 wt% fossil carbon by the stream's composition, the nearest level c60 (ADR 0054)"}
+  "product:RES2": {use: incineration-c75, source: "incineration of the diamine residue; 70 wt% fossil carbon by the stream's composition, the nearest level c75 (ADR 0054)"}

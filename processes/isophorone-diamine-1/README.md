@@ -1,0 +1,76 @@
+# Isophorone diamine
+
+> **AI-generated research output, not engineering advice.** This design was produced by AI coding
+> agents (Claude Code) under human direction and is checked by automated tools; it has had
+> no independent human review. It is not approved for construction, operation, procurement or
+> safety decisions and comes with no warranty. Check the design maturity and review status in
+> `process.yaml` before relying on any number.
+
+A continuous plant for isophorone diamine (IPDA), the diamine of epoxy hardeners and of isophorone
+diisocyanate, at 20 kt/a (ASSUMED):
+
+1. Hydrogen cyanide adds to excess isophorone over sodium methoxide at 150 C and gives isophorone
+   nitrile (US 5 254 711 A). The base is neutralised, the excess isophorone distilled off and
+   recycled, and the nitrile distilled.
+2. The nitrile reacts with excess liquid ammonia to the imine, which is hydrogenated over cobalt
+   at 23 MPa (US 8 884 063 B2). Hydrogen and ammonia are recovered and recycled; two vacuum
+   columns take off the water and low boilers and distil the diamine (US 10 343 975 B2,
+   US 12 829 525 B2).
+
+**Hazards.** The plant handles liquid hydrogen cyanide, ammonia, and hydrogen at 23 MPa. Cyanide
+forms again in the ammonia stage, so the waste water holds about 310 ppm(wt) of it and must be
+treated. DESIGN.md D-011 says what is covered and what is not. No safety study exists.
+
+## Headline numbers, per kg of diamine
+
+| | amount | stoichiometric minimum |
+|---|---|---|
+| isophorone | 0.839 kg | 0.812 kg |
+| hydrogen cyanide (100 %) | 0.169 kg | 0.159 kg |
+| ammonia | 0.105 kg | 0.100 kg |
+| hydrogen (99.9 mol%) | 0.0381 kg | 0.0355 kg |
+| HP steam | 1.62 kWh | |
+| cooling water | 2.18 kWh | |
+| electricity (shaft power) | 0.155 kWh | |
+| waste water | 0.131 kg | |
+| organic wastes to incineration | 49 g | |
+
+Product: 99.85 wt% diamine, one component for the cis/trans mixture (72:28 in the source).
+
+## What to be careful with
+
+- The two yields (96.5 % on hydrogen cyanide, 98.0 % on the nitrile) come from laboratory examples
+  in patents. The shares of the minor by-products and every separator split are ASSUMED.
+- Heats of reaction and most properties are estimates (D-008, D-009).
+- The heat of the two diamine columns is 21 to 27 % below the patents' figures; at the upper one
+  the plant's steam would be 11 % higher (D-009, I-03).
+- DWSIM simulates only the hydrogen loop and its compressors (D-010).
+- The LCI is preliminary: both catalysts are gaps, fugitive emissions are not estimated.
+
+## Files
+
+| path | what |
+|---|---|
+| `process/design-basis.yaml` | capacity, feeds, products, utilities, site |
+| `process/materials.yaml`, `process/reactions.yaml`, `process/flowsheet.yaml` | components, reactions, steps, streams, specifications and recycles: the source of the BFD and PFD (`process/*.xml`) |
+| `process/simulation.yaml`, `process/simulation-run.json` | the DWSIM model of the hydrogen loop and its recorded run |
+| `scripts/balance.py` | high-pressure flash, adiabatic temperatures, column duties, minimum reflux, plant energy balance |
+| `equipment/equipment-list.yaml` | equipment of the PFD |
+| `lca/` | the preliminary LCI (`lca.yaml`, `mappings.yaml`; the rest written by `cheme assess lca --write`) |
+| `DESIGN.md`, `PROGRESS.md`, `STAGES.md` | decisions with the source register, change log, stage definitions |
+
+The tools come from [`cheme-as-code`](https://github.com/ChemE-as-Code/core) (1.17.0 or later).
+The skills in `.claude/skills/` are not in git: run `cheme skills update` once after cloning.
+Data and designs are under CC BY 4.0, skills and scripts under AGPL-3.0-or-later.
+
+## Working here
+
+```sh
+cheme validate                  # after every change
+cheme check                     # engineering-step gates
+cheme process propagate --fill  # the material balance, recycles, R-101's duty, the machines
+cheme run scripts/balance.py    # the other duties and temperatures; copy them, then propagate again
+cheme process simulate --fill   # the DWSIM run
+cheme process build             # BFD and PFD
+cheme assess lca --write        # the preliminary LCI
+```

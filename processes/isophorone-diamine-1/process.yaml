@@ -1,0 +1,96 @@
+# Process Atlas manifest of isophorone-diamine-1. Schema: schemas/process.schema.json
+# (cheme-as-code/process/v1). plant.yaml stays the engineering manifest; sheets and results are
+# derived from the ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: isophorone-diamine-1
+title: Isophorone diamine from isophorone, hydrogen cyanide, ammonia and hydrogen (20 kt/a)
+summary: >-
+  Hydrogen cyanide adds to excess isophorone over sodium methoxide at 150 C; the distilled
+  isophorone nitrile is iminated in excess liquid ammonia and hydrogenated over cobalt at 23 MPa;
+  hydrogen and ammonia are recycled and the diamine is distilled under vacuum. Concept stage,
+  20 kt/a, preliminary gate-to-gate LCI.
+description: |
+  Two stages, each on a continuous example of an open patent. Stage 1 (US 5 254 711 A): isophorone
+  and hydrogen cyanide at 2 mol/mol react over sodium methoxide at 423 K in a stirred tank and a
+  tube to isophorone nitrile, 96.5 % on hydrogen cyanide; the base is neutralised with phosphoric
+  acid, and three columns take off the light ends, recycle the isophorone and distil the nitrile.
+  Stage 2 (US 8 884 063 B2): the nitrile in 30.5 mol/mol of liquid ammonia is iminated over
+  titanium dioxide at 353 K and hydrogenated over cobalt trickle beds at 23 MPa, 98.0 % to the
+  diamine (cis/trans 72:28); amino alcohol, aminonitrile, amidine, bicyclic amine,
+  trimethylcyclohexylamine and methylamine are the by-products. The hydrogen is recirculated with a
+  purge, the ammonia recovered in a pressure column and a stripper, and two vacuum columns take off
+  the water and low boilers and distil 99.85 wt% diamine.
+
+  The balance is solved by cheme-as-code: five design specifications and five recycles; core writes
+  the cooling duty of the addition reactor and the power of the machines. scripts/balance.py gives
+  the high-pressure flash (Peng-Robinson with ammonia-1's fitted parameters), the adiabatic
+  temperatures and the column duties. DWSIM simulates the hydrogen loop. Isophorone diisocyanate is
+  out of scope.
+families: [nitrogen-organics]
+keywords: [isophorone diamine, IPDA, isophorone nitrile, "3-cyano-3,5,5-trimethylcyclohexanone", "3-aminomethyl-3,5,5-trimethylcyclohexylamine", isophorone, hydrogen cyanide, cyanide addition, sodium methoxide, reductive amination, imination, nitrile hydrogenation, cobalt catalyst, titanium dioxide, liquid ammonia, trickle bed, ammonia recovery, vacuum distillation, epoxy hardener, isophorone diisocyanate precursor]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, distillation, compression]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest. The capacity, the minor by-products,
+# the separator splits and most properties are assumed or estimated; the conditions, ratios and
+# main yields are the patents' (DESIGN.md).
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances (cheme validate: 4 blocks and 36
+    steps within tolerance). Conditions, feed ratios and the two main yields are from patent
+    examples at laboratory scale; the by-product shares, separator splits and reflux ratios are
+    ASSUMED, the vacuum columns' reflux being above Underwood's minimum. Heats of reaction by
+    analogy; heat capacities and the nitrile's vapour pressure estimated. The plant's energy balance
+    closes within 1.6 %; the heat of the two diamine columns is 21 to 27 % below the patents'
+    figures (DESIGN.md D-009). DWSIM simulates the hydrogen loop and the make-up compressor only
+    and agrees with the flowsheet's powers within 6 %. Per kg of diamine: 0.839 kg isophorone, 0.169 kg
+    hydrogen cyanide 99.5 wt%, 0.105 kg ammonia, 0.0381 kg hydrogen; 1.62 kWh HP steam, 2.18 kWh to
+    cooling water, 0.155 kWh power. The waste water holds about 310 ppm(wt) hydrogen cyanide, which
+    is oxidised with hydrogen peroxide outside the flowsheet. Preliminary gate-to-gate LCI; both
+    catalysts are gaps. Not reviewed.
+chemistry:
+  inputs:
+    - {chemical: isophorone, role: feedstock, inventory_key: "feed:IPPF", note: "Isophorone from isophorone-1, 0.839 kg/kg"}
+    - {chemical: hydrogen-cyanide, role: feedstock, inventory_key: "feed:HCNF", note: "Liquid hydrogen cyanide 99.5 wt% from hydrogen-cyanide-1, 0.169 kg/kg"}
+    - {chemical: ammonia, role: feedstock, inventory_key: "feed:NH3F", note: "Liquid ammonia from ammonia-1, 0.105 kg/kg"}
+    - {chemical: hydrogen, role: feedstock, inventory_key: "feed:H2F", note: "Hydrogen 99.9 mol% from hydrogen-1 at 2850 kPa(a), 0.0381 kg/kg"}
+    - {chemical: sodium-methoxide, role: feedstock, inventory_key: "feed:CATF", note: "Sodium methoxide 30 wt% in methanol from sodium-methoxide-1, the addition's catalyst, 7.0 g/kg of solution"}
+    - {chemical: phosphoric-acid, role: feedstock, inventory_key: "feed:ACIDF", note: "Phosphoric acid 85 wt% for the neutralisation, 4.7 g/kg of solution"}
+    - {chemical: sodium-hydroxide, role: feedstock, inventory_key: "feed:NAOHF", note: "Caustic soda 50 wt% from chlor-alkali-1, promoter of the hydrogenation, 0.4 g/kg of solution"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DWF", note: "Demineralised water diluting the caustic soda, 0.020 kg/kg"}
+    - {chemical: hydrogen-peroxide, role: feedstock, inventory_key: "consumable:hydrogen-peroxide", note: "Hydrogen peroxide 50 wt% from hydrogen-peroxide-1 for the residual cyanide, 0.2 g/kg of solution, ASSUMED"}
+  outputs:
+    - {chemical: isophorone-diamine, role: main-product, inventory_key: "product:IPDAP", note: "Isophorone diamine 99.85 wt%, cis/trans mixture, 2.5 t/h"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WW", note: "Reaction water with ammonia, amines and residual cyanide, 0.131 kg/kg, to cyanide oxidation and biological treatment"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.155 kWh/kg of shaft power: ammonia pump, compressors, other pumps and vacuum systems"}
+    - {chemical: steam, role: utility, inventory_key: "feed:HPS", note: "1.62 kWh/kg of HP steam 2000 kPa(a) to the seven reboilers, counted as heat delivered"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "2.18 kWh/kg removed: condensers, coolers and the addition reactor"}
+basis:
+  capacity: "20 kt/a isophorone diamine: 2.5 t/h in 8000 h, ASSUMED (DESIGN.md D-002)"
+  operating_hours_per_year: 8000
+  location: generic site beside a hydrogen cyanide plant (not chosen)
+references:
+  - {title: "US 5 254 711 A (BASF, priority 1992-02-07): continuous preparation of 3-cyano-3,5,5-trimethyl-1-cyclohexanone (Example 1: ratio, temperature, methoxide, yields). Facts only", url: "https://patents.google.com/patent/US5254711A/en"}
+  - {title: "US 8 884 063 B2 (BASF, priority 2006-12-22): process for preparing isophoronediamine (Example 4: ammonia and hydrogen ratios, 230 bar, titanium dioxide, cobalt, caustic, 98.0 %, cis/trans 72:28). Facts only", url: "https://patents.google.com/patent/US8884063B2/en"}
+  - {title: "US 8 877 976 B2 (Evonik): isophoronediamine with cyanide present in the hydrogenation (by-products, cyanide range, adiabatic temperatures). Facts only", url: "https://patents.google.com/patent/US8877976B2/en"}
+  - {title: "US 10 343 975 B2 (Evonik): purification of isophoronediamine in two vacuum columns (pressures, temperatures, reflux, heat). Facts only", url: "https://patents.google.com/patent/US10343975B2/en"}
+  - {title: "US 12 829 525 B2 (BASF): purification of isophoronediamine (ammonia recovery pressures, sump limit, product limits, reflux, heat). Facts only", url: "https://patents.google.com/patent/US12829525B2/en"}
+  - {title: "US 7 652 165 B2 (BASF): neutralisation of the crude isophorone nitrile before distillation. Facts only", url: "https://patents.google.com/patent/US7652165B2/en"}
+  - {title: "US 5 235 089 A (Hampshire Chemical): isophorone nitrile over a lithium cyanide catalyst (by-products, caustic scrubbing of the vents). Facts only", url: "https://patents.google.com/patent/US5235089A/en"}
+  - {title: "The chemicals 1.5.2, thermo 0.6.1 and CoolProp packages, open-source packages queried for single values (facts only, the underlying works not read; library ADR 0037)", url: "https://github.com/CalebBell/chemicals"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/isophorone-diamine-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

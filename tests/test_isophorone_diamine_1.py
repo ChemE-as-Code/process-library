@@ -1,0 +1,177 @@
+"""isophorone-diamine-1 (#1440): the folder's stated numbers against its own flowsheet.
+
+Fast and without core: the flowsheet's streams (propagated by core and given by
+scripts/balance.py) are read as YAML, and the statements the folder makes in DESIGN.md,
+README.md and process.yaml are checked against them:
+
+- the reactions balance their elements, and the plant's elements close over its boundary;
+- the two yields and the feed ratios are the patents' (US 5 254 711 A, US 8 884 063 B2);
+- every feed is above its stoichiometric minimum, and the recycles and the purge are there;
+- the specific consumptions and the energy totals per kg are the stated ones;
+- the residual cyanide of the waste water is counted, not zero;
+- the feeds link to the library's producers, and both catalysts stay gaps.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+import pytest
+import yaml
+
+KIT = Path(__file__).resolve().parents[1]
+PROCESS = KIT / "processes" / "isophorone-diamine-1"
+ATOMS = {"C": 12.011, "H": 1.008, "N": 14.007, "O": 15.999, "Na": 22.990, "P": 30.974}
+FEEDS = ("S1", "S3", "S4", "S6", "S14", "S21", "S22", "S36")
+OUTLETS = ("S8", "S12", "S50", "S51", "S54", "S55", "S56")
+
+
+def _load(rel: str) -> dict:
+    return yaml.safe_load((PROCESS / rel).read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def streams() -> dict[str, dict]:
+    return {s["id"]: s["state"]["design"] for s in _load("process/flowsheet.yaml")["streams"] if "state" in s}
+
+
+@pytest.fixture(scope="module")
+def materials() -> dict[str, dict]:
+    return {c["id"]: c for c in _load("process/materials.yaml")["components"]}
+
+
+def _flow(streams: dict, sid: str) -> float:
+    return float(streams[sid]["flow"]["value"])
+
+
+def _kg(streams: dict, materials: dict, sid: str) -> dict[str, float]:
+    comp = streams[sid]["composition"]
+    x = {k: float(v) for k, v in comp["values"].items()}
+    if comp["basis"] == "mole_fraction":
+        mass = {k: v * materials[k]["molar_mass"] for k, v in x.items()}
+        total = sum(mass.values())
+        x = {k: v / total for k, v in mass.items()}
+    return {k: _flow(streams, sid) * v for k, v in x.items()}
+
+
+def _kmol(streams: dict, materials: dict, sid: str) -> dict[str, float]:
+    return {k: v / materials[k]["molar_mass"] for k, v in _kg(streams, materials, sid).items()}
+
+
+def _duty(streams: dict, *sids: str) -> float:
+    return sum(float(streams[s]["duty"]["value"]) for s in sids)
+
+
+def _atoms(formula: str) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for el, n in re.findall(r"([A-Z][a-z]?)(\d*)", formula):
+        out[el] = out.get(el, 0) + (int(n) if n else 1)
+    return out
+
+
+def test_reactions_balance_their_elements(materials):
+    for r in _load("process/reactions.yaml")["reactions"]:
+        total: dict[str, float] = {}
+        for comp, nu in r["stoichiometry"].items():
+            for el, n in _atoms(materials[comp]["formula"]).items():
+                total[el] = total.get(el, 0.0) + nu * n
+        assert all(abs(v) < 1e-9 for v in total.values()), r["id"]
+
+
+def test_molar_masses_follow_the_formulas(materials):
+    for c in materials.values():
+        mw = sum(ATOMS[el] * n for el, n in _atoms(c["formula"]).items())
+        assert c["molar_mass"] == pytest.approx(mw, abs=0.02), c["id"]
+
+
+def test_mass_and_elements_close_over_the_plant(streams, materials):
+    def elements(sids) -> dict[str, float]:
+        out: dict[str, float] = {}
+        for sid in sids:
+            for comp, n in _kmol(streams, materials, sid).items():
+                for el, k in _atoms(materials[comp]["formula"]).items():
+                    out[el] = out.get(el, 0.0) + n * k
+        return out
+
+    assert sum(_flow(streams, s) for s in FEEDS) == pytest.approx(sum(_flow(streams, s) for s in OUTLETS), rel=1e-4)
+    fed, left = elements(FEEDS), elements(OUTLETS)
+    for el in ("C", "H", "N", "O"):
+        assert left[el] == pytest.approx(fed[el], rel=1e-3), el
+
+
+def test_stage_1_follows_us5254711(streams, materials):
+    fresh = _kmol(streams, materials, "S1")["IPH"]
+    feed = _kmol(streams, materials, "S2")  # fresh and recycled isophorone
+    hcn = _kmol(streams, materials, "S3")["HCN"]
+    assert fresh < feed["IPH"]
+    assert feed["IPH"] / hcn == pytest.approx(2.0, rel=2e-3)
+    formed = _kmol(streams, materials, "S5")["IPN"] - feed["IPN"]
+    assert formed / hcn == pytest.approx(0.965, rel=2e-3)
+    effluent = _kg(streams, materials, "S5")
+    assert 0 < effluent["HCN"] / sum(effluent.values()) * 1e6 < 50
+
+
+def test_stage_2_follows_us8884063(streams, materials):
+    ipn = _kmol(streams, materials, "S13")["IPN"]
+    assert _kmol(streams, materials, "S17")["NH3"] / ipn == pytest.approx(30.5, rel=2e-3)
+    assert _kmol(streams, materials, "S23")["H2"] / ipn == pytest.approx(17.7, rel=2e-3)
+    assert _kmol(streams, materials, "S25")["IPDA"] / ipn == pytest.approx(0.980, rel=2e-3)
+
+
+def test_recycles_and_purge_are_explicit(streams, materials):
+    assert _kg(streams, materials, "S15")["NH3"] > 20 * _kg(streams, materials, "S14")["NH3"]
+    assert _kg(streams, materials, "S32")["H2"] > 4 * _kg(streams, materials, "S36")["H2"]
+    assert _kg(streams, materials, "S30")["N2"] > 0
+    nitrogen = _kmol(streams, materials, "S36")["N2"]
+    left = _kmol(streams, materials, "S30")["N2"] + _kmol(streams, materials, "S44")["N2"]
+    assert left == pytest.approx(nitrogen, rel=5e-3)
+
+
+def test_product_purity(streams, materials):
+    kg = _kg(streams, materials, "S54")
+    total = sum(kg.values())
+    assert kg["IPDA"] / total == pytest.approx(0.9985, abs=1e-4)
+    assert kg["IPAN"] / total * 1e6 < 500  # US 12 829 525 B2's limit on the aminonitrile
+
+
+def test_feeds_per_kg_are_above_the_stoichiometric_minimum(streams, materials):
+    product = _flow(streams, "S54")
+    m = {k: v["molar_mass"] for k, v in materials.items()}
+    minimum = {"IPH": 1, "HCN": 1, "NH3": 1, "H2": 3}
+    stated = {"IPH": ("S1", 0.839), "HCN": ("S3", 0.1686), "NH3": ("S14", 0.105), "H2": ("S36", 0.0376)}
+    for comp, (sid, value) in stated.items():
+        use = _kg(streams, materials, sid)[comp] / product
+        assert use > minimum[comp] * m[comp] / m["IPDA"], comp
+        assert use == pytest.approx(value, rel=5e-3), comp
+
+
+def test_energy_per_kg(streams):
+    product = _flow(streams, "S54")
+    steam = _duty(streams, "Q2", "Q4", "Q6", "Q13", "Q16", "Q18", "Q20")
+    assert steam / product == pytest.approx(1.62, abs=0.005)
+    assert _duty(streams, "Q18", "Q20") / product == pytest.approx(0.46, abs=0.005)
+    power = _duty(streams, *(s for s in streams if re.fullmatch(r"P\d+", s)))
+    assert power / product == pytest.approx(0.155, abs=0.001)
+
+
+def test_residual_cyanide_is_counted(streams, materials):
+    water = _kg(streams, materials, "S51")
+    assert water["HCN"] / sum(water.values()) * 1e6 == pytest.approx(311, abs=5)
+
+
+def test_lci_links_the_library_producers_and_leaves_the_catalysts_as_gaps():
+    exchanges = _load("lca/mappings.yaml")["exchanges"]
+    linked = {k: v["dataset"]["path"].split("/")[1] for k, v in exchanges.items() if "dataset" in v}
+    assert linked["feed:IPPF"] == "isophorone-1"
+    assert linked["feed:HCNF"] == "hydrogen-cyanide-1"
+    assert linked["feed:NH3F"] == "ammonia-1"
+    assert linked["feed:H2F"] == "hydrogen-1"
+    assert not {"consumable:cobalt-catalyst", "consumable:titania-catalyst"} & set(exchanges)
+
+
+def test_claims_stay_honest():
+    manifest = _load("process.yaml")
+    assert manifest["maturity"] == "concept"
+    assert manifest["validation"]["status"] == "unreviewed"
+    assert manifest["publication"] == {"status": "public", "license": "CC-BY-4.0"}
