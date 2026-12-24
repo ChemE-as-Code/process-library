@@ -1,7 +1,7 @@
 """What core cannot calculate in the isophorone diamine plant (DESIGN.md D-006 to D-009).
 
 `cheme process propagate --fill` solves the material balance of process/flowsheet.yaml (feeds,
-conversions, component separators, five recycles), R101's duty from the heats of reaction, the
+conversions, component separators, six recycles), R101's duty from the heats of reaction, the
 machines' power and the liquid and gas mixers' temperatures. This script reads the streams
 propagate wrote and gives what core has no model for:
 
@@ -13,9 +13,11 @@ propagate wrote and gives what core has no model for:
 - the ammonia dissolved in the bottoms of C-201 and C-202, by a Henry's constant from the same
   equation of state (453 K is above ammonia's critical temperature); it checks their splits;
 - the boiling points of the vacuum columns' bottoms at their pressures (Raoult's law) and their
-  distance from the steam temperature;
-- the overhead of C-203 at its condenser's 313 K and 11 kPa(a): water, ammonia and an organic phase in
-  equilibrium; it checks the split of V204 and gives the vacuum pump's power and cooling;
+  distance from the temperature of the steam or, for C-103, of the thermal oil, with the fuel and the
+  power of the oil circuit;
+- C-203's overhead loop on the gross overhead, reflux included: the splits of C203, V203 and X203 that
+  close it, checked component by component; the condenser's equilibrium at 313 K and 11 kPa(a) (water,
+  ammonia and an organic phase), the split of V204, and the vacuum pump's power and cooling;
 - the duties of the seven columns from reflux ratios (sources in DESIGN.md D-004, D-006, D-007),
   the molar reflux of the five vacuum columns compared with Underwood's minimum for the key pair,
   with a margin of at least 10 %;
@@ -93,15 +95,33 @@ R_C102 = 0.3
 R_C103 = 0.3
 R_C201 = 0.2
 T_CW_C201 = 311.15           # K: the inert gas leaves C-201's water-cooled condenser
-REFLUX_FEED_C203 = 1.1       # US 10 343 975 B2, reflux to feed, kg/kg, organic reflux
+REFLUX_FEED_C203 = 1.1       # US 10 343 975 B2, reflux to feed, kg/kg, wet organic phase of V-203
 R_C204 = 1.8                 # US 12 829 525 B2, Example 6
-T_TOP = {"C101": 351.7, "C102": 373.15, "C103": 413.1, "C204": 432.15}  # K
+T_TOP = {"C101": 351.7, "C102": 373.15, "C103": 429.5, "C204": 432.15}  # K; C-103: 1 kPa(a)
 ALPHA_C103 = 10.0            # nitrile over diisophorone, ASSUMED (no boiling point found)
 ETA_PUMP = 0.6
 IPN_DENSITY = 950.0          # kg/m3, ASSUMED
 OTHER_PUMPS_KW = 60.0        # the vacuum systems but K-206, column and metering pumps, ASSUMED
 STEAM_T = 485.5              # K
-STEAM_APPROACH = 15.0        # K, least distance of a bottoms from the steam, ASSUMED
+STEAM_APPROACH = 15.0        # K, least distance of a bottoms from its heating medium, ASSUMED
+
+# C-103's reboiler on thermal oil from the natural-gas-fired heater H-101 (D-004), all ASSUMED
+OIL_SUPPLY, OIL_RETURN = 573.15, 553.15  # K
+OIL_CP, OIL_DENSITY = 2.4, 800.0         # kJ/(kg K), kg/m3
+OIL_HEAD = 400.0                         # kPa, circulation pump
+ETA_HEATER = 0.87            # on the LHV: the efficiency inside the library's heat-natural-gas entry
+LHV_GAS = 50.0               # MJ/kg, natural gas as methane
+AIR_PER_GAS = 19.8           # kg/kg, combustion air: 17.2 stoichiometric with 15 % excess
+FAN_HEAD, AIR_DENSITY = 3.0, 1.2         # kPa, kg/m3
+REBOILERS = {"S9": "steam", "S11": "steam", "S12": "oil", "S52": "steam"}  # bottoms: medium
+
+# C-203, net of the reflux: the share of the feed (S48) that leaves overhead for good, and the share
+# of that which leaves in the organic phase (S50), ASSUMED (D-007). With the reflux ratio they give
+# the splits of C203, V203 and X203 on the gross overhead (gross_splits).
+NET_TOP_C203 = {"NH3": 1.0, "MMA": 1.0, "H2O": 0.9999, "HCN": 1.0, "TMCA": 0.99, "BIC": 0.95, "IPDA": 0.002}
+NET_ORGANIC_V203 = {"TMCA": 0.97, "BIC": 0.95, "IPDA": 0.3, "H2O": 0.01}
+P_REFLUX = 300.0             # kPa(a), delivery of C-203's reflux pump, ASSUMED
+OVERHEAD_DENSITY = 900.0     # kg/m3, C-203's condensate and reflux, ASSUMED
 
 
 def load():
@@ -363,10 +383,30 @@ def overhead_pressures(comps, t):
     return out
 
 
-def condense(flows, comps, t, p):
-    """Vapour left, kmol/h by component, when C-203's overhead *flows* reaches equilibrium with an
-    aqueous and an organic liquid at *t*, *p*; and the pressure of complete condensation, kPa."""
+def gross_splits(feed, comps):
+    """C-203's overhead loop closed on the gross overhead. *feed* (S48, kmol/h) and the net splits
+    give the organic phase's composition; the reflux is that organic phase, 1.1 kg per kg of feed.
+    Returns the gross overhead and the reflux (kmol/h) and the fractions of C203 (top), V203
+    (organic) and X203 (reflux)."""
+    net = {c: NET_TOP_C203[c] * n for c, n in feed.items() if c in NET_TOP_C203}
+    organic = {c: NET_ORGANIC_V203.get(c, 0.0) * n for c, n in net.items()}
+
+    def mass(flows):
+        return sum(n * comps[c]["molar_mass"] for c, n in flows.items())
+    k = REFLUX_FEED_C203 * mass(feed) / mass(organic)
+    reflux = {c: k * n for c, n in organic.items()}
+    gross = {c: n + reflux[c] for c, n in net.items()}
+    return (gross, reflux, {c: gross[c] / (feed[c] + reflux[c]) for c in net},
+            {c: (organic[c] + reflux[c]) / gross[c] for c in net}, k / (1 + k))
+
+
+def condense(gross, comps, t, p, dissolved=0.0):
+    """Vapour left, kmol/h by component, when C-203's gross overhead *gross* reaches equilibrium with
+    an aqueous and an organic liquid at *t*, *p*; and the pressure of complete condensation, kPa.
+    *dissolved* kmol/h of the water stays in the organic phase; the amines' mole fractions there are
+    taken water-free (ASSUMED, the higher vapour pressure)."""
     k = overhead_pressures(comps, t)
+    flows = {c: n - (dissolved if c == "H2O" else 0.0) for c, n in gross.items()}
 
     def liquids(vap):
         left = {"aq": 0.0, "org": 0.0}
@@ -396,12 +436,20 @@ def condense(flows, comps, t, p):
     return split(lo), bubble
 
 
-def molar_reflux(mass, organic, distillate, comps):
-    """Reflux ratio, kmol/kmol, of *mass* kg/h of reflux with the composition of *organic*
-    (kmol/h, water left out) to *distillate* (kmol/h): the basis of Underwood's minimum."""
-    dry = {c: n for c, n in organic.items() if c not in ("H2O", "NH3", "MMA", "HCN")}
-    molar_mass = sum(n * comps[c]["molar_mass"] for c, n in dry.items()) / sum(dry.values())
-    return mass / molar_mass / sum(distillate.values())
+def molar_reflux(reflux, distillate):
+    """Reflux ratio, kmol/kmol, of the organics of *reflux* to the net *distillate* (both kmol/h): the
+    basis of Underwood's minimum. The reflux's water flashes off at the top and is not counted."""
+    return sum(n for c, n in reflux.items() if c not in ("H2O", "NH3", "MMA", "HCN")) / sum(distillate.values())
+
+
+def thermal_oil(duty):
+    """kW of fuel (LHV) and of electricity (oil pump, burner fan), and kg/h of natural gas, that
+    *duty* kW in C-103's reboiler takes."""
+    fuel = duty / ETA_HEATER
+    pump = duty / (OIL_CP * (OIL_SUPPLY - OIL_RETURN)) / OIL_DENSITY * OIL_HEAD / ETA_PUMP
+    gas = fuel / (LHV_GAS * 1000.0)  # kg/s
+    fan = gas * AIR_PER_GAS / AIR_DENSITY * FAN_HEAD / ETA_PUMP
+    return fuel, pump + fan, gas * 3600.0
 
 
 def rmin(feed, dist, lk, hk, a):
@@ -436,13 +484,14 @@ def main() -> None:
             f"{c} {gas[c] / f[inlet][c]:.4f}/{given[c]}" for c in given))
 
     # ---- the vacuum columns' bottoms boil at their pressure
-    for sid in ("S9", "S11", "S12", "S52"):
+    for sid, medium in REBOILERS.items():
         t_given, p_given = t[sid], bubble_pressure(f[sid], comps, t[sid])
         t[sid] = round(boiling_point(f[sid], comps, p[sid]), 2)
         out[sid] = {"temperature": t[sid]}
-        print(f"{sid}: boils at {t[sid]:.1f} K at {p[sid]} kPa(a), {STEAM_T - t[sid]:.1f} K below the steam; "
+        coldest = OIL_RETURN if medium == "oil" else STEAM_T
+        print(f"{sid}: boils at {t[sid]:.1f} K at {p[sid]} kPa(a), {coldest - t[sid]:.1f} K below the {medium}; "
               f"flowsheet {t_given} K, {p_given:.2f} kPa(a)")
-        assert t[sid] <= STEAM_T - STEAM_APPROACH, f"{sid}: the steam cannot boil it"
+        assert t[sid] <= coldest - STEAM_APPROACH, f"{sid}: the {medium} cannot boil it"
     # C-204's bottoms hold the aminonitrile and the amidine, less volatile than the diamine
     least = bubble_pressure(f["S55"], comps, t["S55"])
     most = least + (f["S55"]["IPAN"] + f["S55"]["AMD"]) / sum(f["S55"].values()) * psat(comps["IPDA"], t["S55"])
@@ -512,6 +561,11 @@ def main() -> None:
     q6 = q7 + pl.liquid(d, t["S13"]) + pl.liquid(f["S12"], t["S12"]) - pl.liquid(f["S11"], t["S11"])
     for k, q in (("Q2", q2), ("Q3", q3), ("Q4", q4), ("Q5", q5), ("Q6", q6), ("Q7", q7)):
         out[k] = {"duty": round(q, 1)}
+    fuel, p9, gas_kg = thermal_oil(q6)
+    out["P9"] = {"duty": round(p9, 1)}
+    print(f"H-101: {q6:.1f} kW into C-103 take {fuel:.1f} kW of natural gas (LHV, {gas_kg:.1f} kg/h) and "
+          f"{p9:.1f} kW of power; per kg of diamine {fuel / kg['S54']:.4f} kWh, {gas_kg / kg['S54']:.4f} kg "
+          f"and {p9 / kg['S54']:.4f} kWh")
 
     # ---- C-201: ammonia column
     d = f["S15"]
@@ -540,34 +594,44 @@ def main() -> None:
               f"{henry / 1000:.2f} MPa {held:.2f} kmol/h, in the flowsheet {n['NH3']:.2f}")
         assert abs(n["NH3"] / held - 1) < 0.03, f"{sid}: the split does not hold the dissolved ammonia"
 
-    # ---- C-203: low boilers and water; organic reflux 1.1 kg per kg of feed
-    d, d_kg = f["S49"], kg["S49"]
-    water = d["H2O"] * HVAP["H2O"] + d.get("NH3", 0.0) * HVAP["NH3"] + d.get("MMA", 0.0) * HVAP["MMA"]
-    org_kg = d_kg - sum(d.get(c, 0.0) * comps[c]["molar_mass"] for c in ("H2O", "NH3", "MMA", "HCN"))
-    refl = REFLUX_FEED_C203 * kg["S48"]
-    cp_org = comps["IPDA"]["liquid_heat_capacity"] / comps["IPDA"]["molar_mass"]
+    # ---- C-203: low boilers and water. S49 is the gross overhead: the net overhead and the reflux
+    # S61, 1.1 kg per kg of feed, which X203 takes off V-203's organic phase S60, as it does S50
+    d, reflux = f["S49"], f["S61"]
+    gross, refl, top, organic, share = gross_splits(f["S48"], comps)
+    for node, port, want in (("C203", "top", top), ("V203", "org", organic)):
+        given = steps[node]["recovery"]["outlets"][port]
+        print(f"{node} {port} on the gross overhead: " + ", ".join(f"{k} {v:.8f}" for k, v in want.items()))
+        for k, v in want.items():
+            # within 1 % of the smaller of the two outlets
+            assert abs(given.get(k, 0.0) - v) < 0.01 * min(v, 1 - v) + 1e-7, f"{node}: split of {k}"
+    print(f"X203 reflux {share:.6f}")
+    assert p["S61"] == P_REFLUX, "S61: not at the reflux pump's delivery pressure"
+    for k in gross:
+        assert abs(d[k] - gross[k]) < 2e-3 * gross[k] + 1e-5, f"S49: {k}"
+        assert abs(reflux.get(k, 0.0) - refl[k]) < 2e-3 * refl[k] + 1e-5, f"S61: {k}"
+        net = f["S50"].get(k, 0.0) + f["S51"].get(k, 0.0)
+        assert abs(d[k] - net - reflux.get(k, 0.0)) < 1e-4 * d[k] + 1e-5, f"C-203's overhead does not close: {k}"
     # the condenser's outlet: vapour S57 and liquid S59, checked against the split of V204
-    vap, bubble = condense(d, comps, t["S49"], p["S49"])
-    print(f"C-203 overhead: complete condensation at {t['S49']} K needs {bubble:.1f} kPa(a), the condenser "
-          f"has {p['S49']}; vapour left {sum(vap.values()):.3f} kmol/h, recoveries "
-          + ", ".join(f"{k} {n / d[k]:.4f}" for k, n in vap.items()))
+    held = f["S60"]["H2O"]
+    vap, bubble = condense(d, comps, t["S49"], p["S49"], held)
+    print(f"C-203 gross overhead {kg['S49']:.0f} kg/h: complete condensation at {t['S49']} K needs {bubble:.1f} "
+          f"kPa(a), the condenser has {p['S49']}; vapour left {sum(vap.values()):.3f} kmol/h, recoveries "
+          + ", ".join(f"{k} {n / d[k]:.6f}" for k, n in vap.items()))
     for k, n in vap.items():
         assert abs(f["S57"].get(k, 0.0) - n) < 0.01 * sum(vap.values()), f"V204: split of {k}"
-    after = condense({k: f["S50"].get(k, 0.0) + f["S51"].get(k, 0.0) for k in d}, comps, t["S51"], P_K206)[1]
+    after = condense(d, comps, t["S51"], P_K206, held)[1]
     print(f"decanter V-203: complete condensation needs {after:.1f} kPa(a), it has {P_K206}")
     assert after < P_K206
     h49 = pl.gas(f["S57"], t["S57"]) + pl.liquid(f["S59"], t["S59"])
     p8 = sum(f["S57"].values()) / 3600.0 * R * t["S57"] * math.log(P_K206 / p["S57"]) / ETA_VACUUM
     out["P8"] = {"duty": round(p8, 1)}
     out["Q23"] = {"duty": round(pl.gas(f["S57"], t["S57"]) + p8 - pl.liquid(f["S58"], t["S58"]), 1)}
-    dry = {k: f["S50"][k] for k in ("TMCA", "BIC", "IPDA")}
-    scale = refl / sum(n * comps[k]["molar_mass"] for k, n in dry.items())
-    t_top = dew_point({k: n + scale * dry.get(k, 0.0) for k, n in d.items()}, comps, p["S49"])
+    t_top = dew_point(d, comps, p["S49"])
     print(f"C-203 top: the vapour's dew point {t_top:.1f} K at {p['S49']} kPa(a)")
-    q19 = ((water + (org_kg + refl) * HVAP_KG_ORGANIC
-            + refl * cp_org * (t_top - t["S49"])) / 3600.0
-           + pl.liquid(d, t_top) - h49)
-    q18 = q19 + h49 + pl.liquid(f["S52"], t["S52"]) - pl.liquid(f["S48"], t["S48"])
+    latent = {k: HVAP[k] if k in ("H2O", "NH3", "MMA", "HCN") else HVAP_KG_ORGANIC * comps[k]["molar_mass"] for k in d}
+    h_top = sum(n * latent[k] for k, n in d.items()) / 3600.0 + pl.liquid(d, t_top)
+    q19 = h_top - h49
+    q18 = h_top + pl.liquid(f["S52"], t["S52"]) - pl.liquid(f["S48"], t["S48"]) - pl.liquid(reflux, t["S61"])
     # ---- C-204: diamine
     q21 = kg["S53"] * (1 + R_C204) * HVAP_KG_ORGANIC / 3600.0
     q20 = q21 + pl.liquid(f["S53"], t["S53"]) + pl.liquid(f["S55"], t["S55"]) - pl.liquid(f["S52"], t["S52"])
@@ -576,7 +640,10 @@ def main() -> None:
         out[k] = {"duty": round(q, 1)}
 
     p_ipn = kg["S13"] / IPN_DENSITY / 3600.0 * (p["S13"] - 1.0) / ETA_PUMP
-    out["P7"] = {"duty": round(p_ipn + OTHER_PUMPS_KW, 1)}
+    # C-203's condensate from V-204 to V-203 and its reflux
+    p_203 = (kg["S59"] * (p["S59"] - p["S49"]) + kg["S61"] * (p["S61"] - p["S60"])) / OVERHEAD_DENSITY / 3600.0 / ETA_PUMP
+    print(f"C-203 condensate and reflux pumps {p_203:.2f} kW")
+    out["P7"] = {"duty": round(p_ipn + p_203 + OTHER_PUMPS_KW, 1)}
 
     # ---- minimum reflux of the vacuum columns
     c = comps
@@ -593,17 +660,15 @@ def main() -> None:
     a102 = psat_isophorone(t_mid) / psat(c["IPN"], t_mid)
     a203 = math.exp(HVAP["IPDA"] / R * (1 / c["TMCA"]["normal_boiling_point"] - 1 / c["IPDA"]["normal_boiling_point"]))
     a204 = math.exp(HVAP["IPDA"] / R * (1 / c["IPDA"]["normal_boiling_point"] - 1 / c["IPAA"]["normal_boiling_point"]))
-    r203 = molar_reflux(refl, f["S50"], f["S49"], c)
-    print(f"C-203 reflux: {REFLUX_FEED_C203} kg per kg of feed is {refl / d_kg:.2f} kg/kg or "
-          f"{r203:.2f} kmol/kmol of the overhead (water-free organic reflux)")
-    x_w50 = f["S50"]["H2O"] * c["H2O"]["molar_mass"] / kg["S50"]
-    wet = refl * x_w50 * (HVAP["H2O"] / c["H2O"]["molar_mass"] - HVAP_KG_ORGANIC) / 3600.0
-    print(f"C-203 heat not counted if the reflux holds S50's {100 * x_w50:.0f} wt% water: {wet:.0f} kW")
+    net203 = {k: f["S50"].get(k, 0.0) + f["S51"].get(k, 0.0) for k in d}
+    r203 = molar_reflux(reflux, net203)
+    print(f"C-203 reflux: {kg['S61']:.0f} kg/h, {100 * reflux['H2O'] * c['H2O']['molar_mass'] / kg['S61']:.0f} wt% "
+          f"water, {kg['S61'] / (kg['S50'] + kg['S51']):.2f} kg/kg or, water-free, {r203:.2f} kmol/kmol of the net overhead")
     for name, a, m, used in (
             ("C-101 water/isophorone", a101, rmin(f["S7"], f["S8"], "H2O", "IPH", a101), R_C101),
             ("C-102 isophorone/nitrile", a102, rmin(f["S9"], f["S10"], "IPH", "IPN", a102), R_C102),
             ("C-103 nitrile/diisophorone", ALPHA_C103, rmin(f["S11"], f["S13"], "IPN", "DIP", ALPHA_C103), R_C103),
-            ("C-203 trimethylcyclohexylamine/diamine", a203, rmin(f["S48"], f["S49"], "TMCA", "IPDA", a203), r203),
+            ("C-203 trimethylcyclohexylamine/diamine", a203, rmin(f["S48"], net203, "TMCA", "IPDA", a203), r203),
             ("C-204 diamine/amino alcohol", a204, rmin(f["S52"], f["S53"], "IPDA", "IPAA", a204), R_C204)):
         print(f"{name}: relative volatility {a:.2f}, minimum reflux {m:.2f}, used {used:.2f} kmol/kmol, "
               f"{used / m:.2f} times the minimum")
@@ -619,16 +684,19 @@ def main() -> None:
     product = kg["S54"]
     en = {k: v["state"]["design"].get("duty", {}).get("value", 0.0) for k, v in energy.items()}
     en.update({k: v["duty"] for k, v in out.items() if "duty" in v})
-    steam = sum(en[k] for k in ("Q2", "Q4", "Q6", "Q13", "Q16", "Q18", "Q20"))
+    steam = sum(en[k] for k in ("Q2", "Q4", "Q13", "Q16", "Q18", "Q20"))
     cw = sum(en[k] for k in ("Q1", "Q3", "Q5", "Q7", "Q10", "Q11", "Q14", "Q17", "Q19", "Q21", "Q22", "Q12", "Q23"))
     power = sum(v for k, v in en.items() if k.startswith("P"))
-    print(f"per kg diamine: HP steam {steam / product:.3f} kWh, cooling water {cw / product:.3f} kWh, "
+    print(f"per kg diamine: HP steam {steam / product:.3f} kWh, thermal oil {en['Q6'] / product:.4f} kWh, "
+          f"cooling water {cw / product:.3f} kWh, "
           f"power {power / product:.4f} kWh, brine {en['Q15'] / product:.4f} kWh")
     print(f"C-203 and C-204: {(q18 + q20) / kg['S48']:.3f} kWh per kg of crude, "
           f"{(q18 + q20) / product:.3f} kWh per kg of diamine")
-    # ---- the whole plant: feeds, reaction heats, steam and power against products and coolants
+    # ---- the whole plant: feeds, reaction heats, steam, thermal oil and power against products and
+    # coolants; the power of the oil circuit, C-203's pumps and the allowance is not in the streams
     liquid_in = sum(pl.liquid(f[s], t[s]) for s in ("S1", "S3", "S4", "S6", "S14", "S21", "S22"))
-    h_in = liquid_in + pl.gas(f["S36"], t["S36"]) + steam + power - OTHER_PUMPS_KW
+    h_in = (liquid_in + pl.gas(f["S36"], t["S36"]) + steam + en["Q6"] + power
+            - OTHER_PUMPS_KW - p_203 - en["P9"])
     r1 = {"ADD": f["S3"]["HCN"], "POL": f["S3"]["HCN"], "DIM": f["S2"]["IPH"], "NEU": f["S4"]["NAOME"]}
     q_1 = -sum(rx[r]["heat_of_reaction"]["value"] * rx[r]["conversion"]["value"] * n
                / -rx[r]["stoichiometry"][rx[r]["conversion"]["key"]] for r, n in r1.items()) / 3600.0

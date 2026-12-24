@@ -10,9 +10,13 @@ README.md and process.yaml are checked against them:
 - the specific consumptions and the energy totals per kg are the stated ones;
 - ammonia above its critical temperature follows Henry's law, and the bottoms of C-201 and C-202
   hold what scripts/balance.py calculates; C-203's reflux and its minimum are both molar;
-- C-203's overhead condenses only partly at 313 K and 11 kPa(a), and V-204 holds that equilibrium;
+- C-203's overhead loop closes component by component on the gross overhead, reflux included, with
+  one reflux composition and one withdrawal point;
+- that overhead condenses only partly at 313 K and 11 kPa(a), and V-204 holds that equilibrium;
 - C-101 runs above its minimum reflux;
-- the vacuum columns' bottoms boil at their stated pressure, below the steam temperature;
+- the vacuum columns' bottoms boil at their stated pressure, and the utility of each reboiler, steam
+  or thermal oil, is hotter than its bottoms;
+- C-103's thermal oil is counted as heat from natural gas and electricity, not as steam;
 - the residual cyanide of the waste water is counted, not zero;
 - the feeds link to the library's producers, and both catalysts stay gaps.
 """
@@ -153,7 +157,7 @@ def test_feeds_per_kg_are_above_the_stoichiometric_minimum(streams, materials):
     product = _flow(streams, "S54")
     m = {k: v["molar_mass"] for k, v in materials.items()}
     minimum = {"IPH": 1, "HCN": 1, "NH3": 1, "H2": 3}
-    stated = {"IPH": ("S1", 0.841), "HCN": ("S3", 0.1690), "NH3": ("S14", 0.108), "H2": ("S36", 0.0376)}
+    stated = {"IPH": ("S1", 0.839), "HCN": ("S3", 0.1686),"NH3": ("S14", 0.108), "H2": ("S36", 0.0376)}
     for comp, (sid, value) in stated.items():
         use = _kg(streams, materials, sid)[comp] / product
         assert use > minimum[comp] * m[comp] / m["IPDA"], comp
@@ -162,11 +166,39 @@ def test_feeds_per_kg_are_above_the_stoichiometric_minimum(streams, materials):
 
 def test_energy_per_kg(streams):
     product = _flow(streams, "S54")
-    steam = _duty(streams, "Q2", "Q4", "Q6", "Q13", "Q16", "Q18", "Q20")
-    assert steam / product == pytest.approx(1.68, abs=0.005)
-    assert _duty(streams, "Q18", "Q20") / product == pytest.approx(0.477, abs=0.005)
+    steam = _duty(streams, "Q2", "Q4", "Q13", "Q16", "Q18", "Q20")  # Q6 is on thermal oil
+    assert steam / product == pytest.approx(1.706, abs=0.005)
+    assert _duty(streams, "Q6") / product == pytest.approx(0.114, abs=0.0005)
+    # the two diamine columns: inside US 12 829 525 B2's range
+    assert _duty(streams, "Q18", "Q20") / product == pytest.approx(0.603, abs=0.005)
+    assert 0.587 < _duty(streams, "Q18", "Q20") / product < 0.635
     power = _duty(streams, *(s for s in streams if re.fullmatch(r"P\d+", s)))
-    assert power / product == pytest.approx(0.161, abs=0.001)
+    assert power / product == pytest.approx(0.163, abs=0.001)
+
+
+def test_c103_thermal_oil_takes_fuel_and_power(balance, streams):
+    duty = _duty(streams, "Q6")
+    fuel, power, gas = balance.thermal_oil(duty)
+    assert fuel == pytest.approx(duty / 0.87) and fuel == pytest.approx(328, abs=1)
+    assert gas == pytest.approx(fuel * 3.6 / 50.0)  # kg/h at 50 MJ/kg
+    assert power == pytest.approx(_duty(streams, "P9"), abs=0.05) and power > 0
+    assert fuel / _flow(streams, "S54") == pytest.approx(0.131, abs=0.0005)
+
+
+def test_lci_counts_c103_as_heat_from_gas_and_not_as_steam(streams):
+    product = _flow(streams, "S54")
+    ends = {s["id"]: s for s in _load("process/flowsheet.yaml")["streams"]}
+    assert ends["Q6"]["from"].split(".")[0] == "HOIL"
+    assert ends["P9"]["from"].split(".")[0] == "POWER"
+    # the generated dataset, not only its inputs: a stale LCA file fails here
+    amounts = {e["key"]: e["amount"] for e in _load("lca/dataset.yaml")["exchanges"]}
+    power = [s for s in streams if re.fullmatch(r"P\d+", s)]
+    assert "P9" in power
+    for key, sids in (("feed:HOIL", ["Q6"]), ("feed:HPS", ["Q2", "Q4", "Q13", "Q16", "Q18", "Q20"]),
+                      ("feed:POWER", power)):
+        assert amounts[key] / amounts["product:IPDAP"] == pytest.approx(_duty(streams, *sids) / product, rel=1e-4), key
+    # the shared entry holds the heater's fuel and combustion emissions
+    assert _load("lca/mappings.yaml")["exchanges"]["feed:HOIL"]["use"] == "heat-natural-gas"
 
 
 def test_ammonia_has_no_saturation_pressure_above_its_critical_temperature(balance):
@@ -199,15 +231,48 @@ def test_bottoms_hold_the_dissolved_ammonia(balance, streams, materials, sid, st
 
 
 def test_c203_reflux_is_compared_in_moles(balance, streams, materials):
-    feed, overhead, organic = (_kmol(streams, materials, s) for s in ("S48", "S49", "S50"))
-    mass = balance.REFLUX_FEED_C203 * _flow(streams, "S48")
-    molar = balance.molar_reflux(mass, organic, overhead, materials)
+    feed, reflux, organic, aqueous = (_kmol(streams, materials, s) for s in ("S48", "S61", "S50", "S51"))
+    net = {c: organic[c] + aqueous[c] for c in organic}  # what leaves for good, the reflux not counted
+    molar = balance.molar_reflux(reflux, net)
     boil = {c: materials[c]["normal_boiling_point"] for c in ("TMCA", "IPDA")}
     alpha = balance.math.exp(balance.HVAP["IPDA"] / balance.R * (1 / boil["TMCA"] - 1 / boil["IPDA"]))
-    minimum = balance.rmin(feed, overhead, "TMCA", "IPDA", alpha)
-    assert molar == pytest.approx(1.17, abs=0.01)
+    minimum = balance.rmin(feed, net, "TMCA", "IPDA", alpha)
+    assert molar == pytest.approx(0.95, abs=0.01)  # water-free organics of the reflux
     assert minimum == pytest.approx(0.33, abs=0.01)
-    assert mass / _flow(streams, "S49") == pytest.approx(9.04, abs=0.02)  # the mass ratio: another basis
+    assert molar >= balance.REFLUX_MARGIN * minimum
+    mass = _flow(streams, "S61")
+    assert mass / _flow(streams, "S48") == pytest.approx(balance.REFLUX_FEED_C203, rel=1e-4)
+    # the mass ratio: another basis
+    assert mass / (_flow(streams, "S50") + _flow(streams, "S51")) == pytest.approx(9.04, abs=0.02)
+
+
+@pytest.mark.parametrize("node, inlets, outlets", [
+    ("C-203", ("S48", "S61"), ("S49", "S52")),
+    ("condenser and V-204", ("S49",), ("S57", "S59")),
+    ("K-206", ("S57",), ("S58",)),
+    ("V-203", ("S58", "S59"), ("S60", "S51")),
+    ("X203", ("S60",), ("S61", "S50")),
+    ("overhead loop", ("S49",), ("S50", "S51", "S61")),
+])
+def test_c203_gross_overhead_closes_by_component(streams, materials, node, inlets, outlets):
+    fed, left = ([_kg(streams, materials, s) for s in sids] for sids in (inlets, outlets))
+    for c in materials:
+        into, out = (sum(kg.get(c, 0.0) for kg in side) for side in (fed, left))
+        assert out == pytest.approx(into, rel=1e-4, abs=0.005), f"{node}: {c}"
+
+
+def test_c203_reflux_has_one_composition_and_one_withdrawal_point(streams, materials):
+    ends = {s["id"]: (s["from"], s["to"]) for s in _load("process/flowsheet.yaml")["streams"]}
+    assert ends["S60"] == ("V203.org", "X203.in")
+    assert ends["S61"] == ("X203.refl", "C203.refl")
+    assert ends["S50"][0] == "X203.out"
+    assert [s for s, (_, to) in ends.items() if to == "C203.refl"] == ["S61"]
+    # the reflux, the draw-off and the decanter's organic phase are the same liquid
+    x = {s: {c: kg / _flow(streams, s) for c, kg in _kg(streams, materials, s).items()} for s in ("S50", "S60", "S61")}
+    for c in x["S60"]:
+        assert x["S61"][c] == pytest.approx(x["S60"][c], abs=1e-5), c
+        assert x["S50"][c] == pytest.approx(x["S60"][c], abs=1e-5), c
+    assert x["S61"]["H2O"] == pytest.approx(0.188, abs=0.001)
 
 
 def test_c203_overhead_condenses_only_partly(balance, streams, materials):
@@ -215,18 +280,20 @@ def test_c203_overhead_condenses_only_partly(balance, streams, materials):
     t, p = (float(streams["S49"][k]["value"]) for k in ("temperature", "pressure"))
     assert (t, p) == (313.15, 11)
     assert streams["S49"]["phase"]["value"] == "two-phase"
-    vapour, bubble = balance.condense(overhead, materials, t, p)
-    assert bubble == pytest.approx(15.8, abs=0.1) and bubble > p
+    dissolved = _kmol(streams, materials, "S60")["H2O"]  # water in the organic phase
+    vapour, bubble = balance.condense(overhead, materials, t, p, dissolved)
+    assert bubble == pytest.approx(16.0, abs=0.1) and bubble > p
     # the flowsheet's vapour is the calculated one, and its partial pressures add up to the 11 kPa
     s57 = _kmol(streams, materials, "S57")
     for c, n in vapour.items():
         assert s57[c] == pytest.approx(n, abs=0.002), c
     k = balance.overhead_pressures(materials, t)
     liquid = _kmol(streams, materials, "S59")
+    liquid["H2O"] -= dissolved  # the aqueous phase's own water
     phase = {a: sum(n for c, n in liquid.items() if c in k and k[c][0] == a) for a in ("aq", "org")}
     assert sum(liquid[c] / phase[k[c][0]] * k[c][1] for c in overhead) == pytest.approx(p, rel=2e-3)
     assert s57["H2O"] / sum(s57.values()) * p == pytest.approx(liquid["H2O"] / phase["aq"] * k["H2O"][1], rel=5e-3)
-    assert s57["NH3"] / overhead["NH3"] == pytest.approx(0.62, abs=0.01)
+    assert s57["NH3"] / overhead["NH3"] == pytest.approx(0.65, abs=0.01)
     # without ammonia and the other gases the water alone would condense
     assert balance.condense({"H2O": 1.0}, materials, t, p) == ({"H2O": 0.0}, pytest.approx(7.385))
 
@@ -234,11 +301,9 @@ def test_c203_overhead_condenses_only_partly(balance, streams, materials):
 def test_c203_vapour_is_absorbed_at_the_decanters_pressure(balance, streams, materials):
     overhead = {c: n for c, n in _kmol(streams, materials, "S49").items() if n > 0}
     assert float(streams["S58"]["pressure"]["value"]) == balance.P_K206
-    vapour, _ = balance.condense(overhead, materials, 313.15, balance.P_K206)
+    dissolved = _kmol(streams, materials, "S60")["H2O"]
+    vapour, _ = balance.condense(overhead, materials, 313.15, balance.P_K206, dissolved)
     assert sum(vapour.values()) == 0.0
-    out = {s: _kg(streams, materials, s) for s in ("S50", "S51")}
-    for c, kg in _kg(streams, materials, "S49").items():
-        assert out["S50"].get(c, 0.0) + out["S51"].get(c, 0.0) == pytest.approx(kg, abs=1e-2), c
 
 
 def test_c101_reflux_is_above_its_minimum(balance, streams, materials):
@@ -252,33 +317,47 @@ def test_c101_reflux_is_above_its_minimum(balance, streams, materials):
 
 
 @pytest.mark.parametrize("sid", ["S9", "S11", "S12", "S52"])
-def test_vacuum_bottoms_boil_at_their_pressure_below_the_steam(balance, streams, materials, sid):
+def test_vacuum_bottoms_boil_at_their_pressure(balance, streams, materials, sid):
     flows = {c: n for c, n in _kmol(streams, materials, sid).items() if n > 0}
     t, p = (float(streams[sid][k]["value"]) for k in ("temperature", "pressure"))
     assert balance.bubble_pressure(flows, materials, t) == pytest.approx(p, rel=2e-3)
-    assert balance.STEAM_T - t >= balance.STEAM_APPROACH
 
 
-def test_steam_temperature_is_the_design_basis_level(balance):
-    # saturated steam at 2000 kPa(a): 485.5 K, the only heating utility of the reboilers
-    supply = [u for u in _load("process/flowsheet.yaml")["feeds"] if u["id"] == "HPS"]
-    assert supply and "2000 kPa(a)" in supply[0]["title"]
-    assert balance.STEAM_T == 485.5
+@pytest.mark.parametrize("duty, sid, utility", [
+    ("Q2", "S9", "HPS"), ("Q4", "S11", "HPS"), ("Q6", "S12", "HOIL"), ("Q13", "S45", "HPS"),
+    ("Q16", "S48", "HPS"), ("Q18", "S52", "HPS"), ("Q20", "S55", "HPS")])
+def test_each_reboilers_utility_is_hotter_than_its_bottoms(balance, streams, duty, sid, utility):
+    flowsheet = _load("process/flowsheet.yaml")
+    source = {s["id"]: s["from"].split(".")[0] for s in flowsheet["streams"]}[duty]
+    assert source == utility
+    level = {u["id"]: u.get("utility") for u in flowsheet["feeds"]}[source]
+    # the coldest the utility gets: the oil's return, or the steam's condensing temperature
+    coldest = float(level.get("return_temperature", level["supply_temperature"])["value"])
+    assert float(level["supply_temperature"]["value"]) >= coldest
+    assert coldest - float(streams[sid]["temperature"]["value"]) >= balance.STEAM_APPROACH
+
+
+def test_utility_temperatures_are_the_flowsheets(balance):
+    level = {u["id"]: u.get("utility") for u in _load("process/flowsheet.yaml")["feeds"]}
+    # saturated steam at 2000 kPa(a): 485.5 K
+    assert level["HPS"]["pressure"]["value"] == 2000
+    assert level["HPS"]["supply_temperature"]["value"] == balance.STEAM_T == 485.5
+    assert level["HOIL"]["supply_temperature"]["value"] == balance.OIL_SUPPLY
+    assert level["HOIL"]["return_temperature"]["value"] == balance.OIL_RETURN
 
 
 def test_c103_residue(balance, streams, materials):
     residue = {c: n for c, n in _kmol(streams, materials, "S12").items() if n > 0}
     fed = _kmol(streams, materials, "S11")["IPN"]
-    assert residue["IPN"] / fed == pytest.approx(0.0046, abs=1e-5)
-    assert float(streams["S12"]["pressure"]["value"]) == 0.8
-    assert float(streams["S12"]["temperature"]["value"]) < 473.15  # the sump of US 7 652 165 B2
-    # the first version: 0.2 % of the nitrile left, 463.15 K and 3 kPa(a), which cannot boil
-    first = {**residue, "IPN": 0.002 * fed}
-    assert balance.bubble_pressure(first, materials, 463.15) == pytest.approx(0.40, abs=0.01)
-    assert balance.boiling_point(first, materials, 3.0) == pytest.approx(529, abs=1)
-    assert balance.boiling_point(first, materials, 3.0) > balance.STEAM_T
+    assert residue["IPN"] / fed == pytest.approx(0.002, abs=1e-5)
+    assert float(streams["S12"]["pressure"]["value"]) == 3
+    boils = float(streams["S12"]["temperature"]["value"])
+    assert boils == pytest.approx(529.1, abs=0.1)
+    assert boils > balance.STEAM_T  # the steam cannot boil it: hence the thermal oil
+    # the first version's 463.15 K is far below the bubble point at 3 kPa(a)
+    assert balance.bubble_pressure(residue, materials, 463.15) == pytest.approx(0.40, abs=0.01)
     # the nitrile condenses above its melting point at the column's top pressure
-    assert balance.psat(materials["IPN"], balance.T_TOP["C103"]) == pytest.approx(0.5, abs=0.005)
+    assert balance.psat(materials["IPN"], balance.T_TOP["C103"]) == pytest.approx(1.0, abs=0.01)
     assert balance.T_TOP["C103"] > materials["IPN"]["melting_point"]
 
 

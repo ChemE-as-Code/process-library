@@ -30,10 +30,10 @@ flows:
   # --- raw materials
   - key: feed:IPPF
     missing: "linked to processes/isophorone-1 (lca/mappings.yaml): isophorone by self-condensation of acetone"
-    source: "flowsheet stream S1, 0.841 kg/kg (D-003)"
+    source: "flowsheet stream S1, 0.839 kg/kg (D-003)"
   - key: feed:HCNF
     missing: "linked to processes/hydrogen-cyanide-1 (lca/mappings.yaml): liquid hydrogen cyanide 99.5 wt%, per kg of the product with its water"
-    source: "flowsheet stream S3, 0.170 kg/kg (D-003)"
+    source: "flowsheet stream S3, 0.169 kg/kg (D-003)"
   - key: feed:CATF
     missing: "linked to processes/sodium-methoxide-1 (lca/mappings.yaml): sodium methoxide 30 wt% in methanol, per kg of solution"
     source: "flowsheet stream S4, 7.0 g/kg (D-003)"
@@ -55,13 +55,16 @@ flows:
   # --- utilities
   - key: feed:POWER
     missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage)"
-    source: "flowsheet energy streams P1 to P8, 0.161 kWh/kg of shaft power; motor and gear losses not counted (D-009)"
+    source: "flowsheet energy streams P1 to P9, 0.163 kWh/kg of shaft power, of which 0.0022 kWh/kg (P9) for the oil pump and the burner fan of the thermal-oil heater H-101 (D-004); motor and gear losses not counted (D-009)"
   - key: feed:HPS
     missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 2000 kPa(a), per kWh of condensing heat"
-    source: "flowsheet energy streams Q2, Q4, Q6, Q13, Q16, Q18 and Q20: the seven reboilers, 1.68 kWh/kg (D-009)"
+    source: "flowsheet energy streams Q2, Q4, Q13, Q16, Q18 and Q20: the six steam reboilers, 1.71 kWh/kg (D-009); C-103's is on thermal oil (feed:HOIL)"
+  - key: feed:HOIL
+    missing: "linked as heat from natural gas (lca/mappings.yaml), which holds the heater's fuel and combustion emissions; connect to: heat, natural gas, industrial furnace, per kWh of heat absorbed"
+    source: "flowsheet energy stream Q6, C-103's reboiler on thermal oil from the natural-gas-fired heater H-101: 0.114 kWh/kg of heat absorbed, for which the heater burns 0.131 kWh/kg of natural gas (LHV; 9.4 g/kg) at an ASSUMED efficiency of 0.87 (D-004); the fuel is not a second exchange, which would count it twice"
   - key: product:CW
     missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy)"
-    source: "flowsheet energy streams Q1, Q3, Q5, Q7, Q10 to Q12, Q14, Q17, Q19 and Q21 to Q23, 2.25 kWh/kg (D-009)"
+    source: "flowsheet energy streams Q1, Q3, Q5, Q7, Q10 to Q12, Q14, Q17, Q19 and Q21 to Q23, 2.39 kWh/kg (D-009)"
   - key: product:BRINE
     missing: "linked in the Atlas LCI to the brine at -30 C (lca/mappings.yaml), per kWh of cold"
     source: "flowsheet energy stream Q15, the ammonia column's vent condenser, 0.013 kWh/kg (D-006)"
@@ -79,9 +82,9 @@ flows:
     missing: "linked in the Atlas LCI to incineration by its fossil carbon (lca/mappings.yaml)"
     source: "flowsheet stream S8, 9.5 g/kg (D-004)"
   - key: product:RES1
-    treatment: {kind: waste, route: "incineration of the nitrile residue (diisophorone, cyanide polymer, nitrile, 24 wt% sodium dihydrogen phosphate and phosphoric acid)", hazardous: true}
+    treatment: {kind: waste, route: "incineration of the nitrile residue (diisophorone, cyanide polymer, nitrile, 27 wt% sodium dihydrogen phosphate and phosphoric acid)", hazardous: true}
     missing: "linked in the Atlas LCI to incineration by its fossil carbon (lca/mappings.yaml)"
-    source: "flowsheet stream S12, 20 g/kg (D-004)"
+    source: "flowsheet stream S12, 18 g/kg (D-004)"
   - key: product:LIGHT2
     treatment: {kind: waste, route: "incineration of the organic low boilers (trimethylcyclohexylamine, bicyclic amine, diamine, water)", hazardous: true}
     missing: "linked in the Atlas LCI to incineration by its fossil carbon (lca/mappings.yaml)"
@@ -91,6 +94,7 @@ flows:
     missing: "linked in the Atlas LCI to incineration by its fossil carbon (lca/mappings.yaml)"
     source: "flowsheet stream S55, 15 g/kg (D-007)"
 emission_exclusions:
+  - {id: heater-combustion, method: combustion, equipment: [H-101], reason: "The thermal-oil heater's combustion emissions are in the background heat of feed:HOIL (heat from natural gas, per kWh absorbed); counting them here too would count them twice (D-004).", source: "D-004"}
   - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of hydrogen cyanide, ammonia, hydrogen and the amines are not estimated at the concept stage (D-011)."}
   - {id: storage-breathing, method: storage-tank, reason: "Tank breathing and the vacuum systems' vents go to the caustic scrubber or the thermal oxidiser (ASSUMED) and are not estimated (D-011)."}
   - {id: oxidiser-nox, method: non-routine, reason: "The NOx and N2O that incineration and thermal oxidation form from the ammonia, the amines and the nitriles belong to the treatment activities; not estimated here (D-011)."}

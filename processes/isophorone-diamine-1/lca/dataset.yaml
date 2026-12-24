@@ -20,6 +20,12 @@ technology: Isophorone nitrile by sodium methoxide catalysed addition of hydroge
   B2, US 12 829 525 B2)
 rights: 'CC-BY-4.0: the ChemE-as-Code process library''s own concept design (LICENSE-DATA)'
 cutoff:
+- key: emission-excluded:heater-combustion
+  title: combustion emissions of H-101
+  direction: output
+  reason: The thermal-oil heater's combustion emissions are in the background heat of feed:HOIL (heat
+    from natural gas, per kWh absorbed); counting them here too would count them twice (D-004).
+  source: D-004
 - key: emission-excluded:fugitive-losses
   title: equipment-leaks emissions of the plant
   direction: output
@@ -45,7 +51,7 @@ valid_until: 2031
 system_model: cutoff
 technology_level: current
 production_volume:
-  amount: 20030880.0
+  amount: 20030640.0
   unit: kg/a
   source: product:IPDAP per hour x operation.hours_per_year (8000 h/a)
 classification:
@@ -59,15 +65,15 @@ exchanges:
 - key: feed:IPPF
   title: Isophorone (isophorone-1)
   type: input
-  amount: 2105.24
+  amount: 2099.76
   unit: kg
   link:
-    source: flowsheet stream S1, 0.841 kg/kg (D-003)
+    source: flowsheet stream S1, 0.839 kg/kg (D-003)
     missing: 'linked to processes/isophorone-1 (lca/mappings.yaml): isophorone by self-condensation of
       acetone'
   streams:
   - S1
-  source: flowsheet stream S1, 0.841 kg/kg (D-003)
+  source: flowsheet stream S1, 0.839 kg/kg (D-003)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -81,15 +87,15 @@ exchanges:
 - key: feed:HCNF
   title: Hydrogen cyanide 99.5 wt% (hydrogen-cyanide-1)
   type: input
-  amount: 425.273
+  amount: 424.165
   unit: kg
   link:
-    source: flowsheet stream S3, 0.170 kg/kg (D-003)
+    source: flowsheet stream S3, 0.169 kg/kg (D-003)
     missing: 'linked to processes/hydrogen-cyanide-1 (lca/mappings.yaml): liquid hydrogen cyanide 99.5
       wt%, per kg of the product with its water'
   streams:
   - S3
-  source: flowsheet stream S3, 0.170 kg/kg (D-003)
+  source: flowsheet stream S3, 0.169 kg/kg (D-003)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -105,7 +111,7 @@ exchanges:
 - key: feed:CATF
   title: Sodium methoxide 30 wt% in methanol (sodium-methoxide-1)
   type: input
-  amount: 17.4532
+  amount: 17.4077
   unit: kg
   link:
     source: flowsheet stream S4, 7.0 g/kg (D-003)
@@ -129,7 +135,7 @@ exchanges:
 - key: feed:ACIDF
   title: Phosphoric acid 85 wt%
   type: input
-  amount: 11.695
+  amount: 11.6645
   unit: kg
   link:
     source: flowsheet stream S6, 4.7 g/kg (D-003)
@@ -174,7 +180,7 @@ exchanges:
 - key: feed:H2F
   title: Hydrogen 99.9 mol% (hydrogen-1)
   type: input
-  amount: 95.3958
+  amount: 95.3954
   unit: kg
   link:
     source: flowsheet stream S36, 0.0381 kg/kg (D-005, D-006)
@@ -197,7 +203,7 @@ exchanges:
 - key: feed:NAOHF
   title: Caustic soda 50 wt% (chlor-alkali-1)
   type: input
-  amount: 1.0164
+  amount: 1.01375
   unit: kg
   link:
     source: flowsheet stream S21, 0.4 g/kg (D-005)
@@ -220,7 +226,7 @@ exchanges:
 - key: feed:DWF
   title: Demineralised water for the caustic
   type: input
-  amount: 49.2891
+  amount: 49.1607
   unit: kg
   link:
     source: flowsheet stream S22, 0.020 kg/kg (D-005)
@@ -241,23 +247,22 @@ exchanges:
 - key: feed:HPS
   title: HP steam 2000 kPa(a)
   type: input
-  amount: 4216.3
+  amount: 4271.8
   unit: kWh
   link:
-    source: 'flowsheet energy streams Q2, Q4, Q6, Q13, Q16, Q18 and Q20: the seven reboilers, 1.68 kWh/kg
-      (D-009)'
+    source: 'flowsheet energy streams Q2, Q4, Q13, Q16, Q18 and Q20: the six steam reboilers, 1.71 kWh/kg
+      (D-009); C-103''s is on thermal oil (feed:HOIL)'
     missing: 'linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry,
       2000 kPa(a), per kWh of condensing heat'
   streams:
   - Q2
   - Q4
-  - Q6
   - Q13
   - Q16
   - Q18
   - Q20
-  source: 'flowsheet energy streams Q2, Q4, Q6, Q13, Q16, Q18 and Q20: the seven reboilers, 1.68 kWh/kg
-    (D-009)'
+  source: 'flowsheet energy streams Q2, Q4, Q13, Q16, Q18 and Q20: the six steam reboilers, 1.71 kWh/kg
+    (D-009); C-103''s is on thermal oil (feed:HOIL)'
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -268,14 +273,42 @@ exchanges:
     pressure: 20.0
     level: HP
     source: utility of HPS in process/flowsheet.yaml
+- key: feed:HOIL
+  title: Thermal oil 573/553 K (natural-gas-fired heater H-101)
+  type: input
+  amount: 285.3
+  unit: kWh
+  link:
+    source: 'flowsheet energy stream Q6, C-103''s reboiler on thermal oil from the natural-gas-fired heater
+      H-101: 0.114 kWh/kg of heat absorbed, for which the heater burns 0.131 kWh/kg of natural gas (LHV;
+      9.4 g/kg) at an ASSUMED efficiency of 0.87 (D-004); the fuel is not a second exchange, which would
+      count it twice'
+    missing: 'linked as heat from natural gas (lca/mappings.yaml), which holds the heater''s fuel and
+      combustion emissions; connect to: heat, natural gas, industrial furnace, per kWh of heat absorbed'
+  streams:
+  - Q6
+  source: 'flowsheet energy stream Q6, C-103''s reboiler on thermal oil from the natural-gas-fired heater
+    H-101: 0.114 kWh/kg of heat absorbed, for which the heater burns 0.131 kWh/kg of natural gas (LHV;
+    9.4 g/kg) at an ASSUMED efficiency of 0.87 (D-004); the fuel is not a second exchange, which would
+    count it twice'
+  pedigree:
+    scores: [4, 4, 1, 3, 3]
+    rule: cheme default pedigree v1 (assumed, design maturity concept)
+  basic_uncertainty: 1.05
+  carrier:
+    kind: heat
+    temperature: 300.0
+    level: thermal-oil circuit 573/553 K
+    source: utility of HOIL in process/flowsheet.yaml
 - key: feed:POWER
   title: Electric power
   type: input
-  amount: 402.03309
+  amount: 408.83252
   unit: kWh
   link:
-    source: flowsheet energy streams P1 to P8, 0.161 kWh/kg of shaft power; motor and gear losses not
-      counted (D-009)
+    source: flowsheet energy streams P1 to P9, 0.163 kWh/kg of shaft power, of which 0.0022 kWh/kg (P9)
+      for the oil pump and the burner fan of the thermal-oil heater H-101 (D-004); motor and gear losses
+      not counted (D-009)
     missing: linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage)
   streams:
   - P1
@@ -286,8 +319,10 @@ exchanges:
   - P6
   - P7
   - P8
-  source: flowsheet energy streams P1 to P8, 0.161 kWh/kg of shaft power; motor and gear losses not counted
-    (D-009)
+  - P9
+  source: flowsheet energy streams P1 to P9, 0.163 kWh/kg of shaft power, of which 0.0022 kWh/kg (P9)
+    for the oil pump and the burner fan of the thermal-oil heater H-101 (D-004); motor and gear losses
+    not counted (D-009)
   pedigree:
     scores: [4, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (assumed, design maturity concept)
@@ -298,7 +333,7 @@ exchanges:
 - key: product:IPDAP
   title: Isophorone diamine to storage
   type: product
-  amount: 2503.86
+  amount: 2503.83
   unit: kg
   provenance: calculated
   streams:
@@ -316,13 +351,13 @@ exchanges:
     component: IPDA
   composition:
     fractions:
-      H2O: 1.2723e-05
-      IPDA: 0.998471696
-      IPAN: 0.000399487
+      H2O: 1.2717e-05
+      IPDA: 0.998471704
+      IPAN: 0.000399485
       IPAA: 0.00098769
-      BIC: 4.6031e-05
-      AMD: 3.9948e-05
-      TMCA: 4.2424e-05
+      BIC: 4.6033e-05
+      AMD: 3.9949e-05
+      TMCA: 4.2422e-05
     formulas:
       H2O: H2O
       IPDA: C10H22N2
@@ -335,7 +370,7 @@ exchanges:
 - key: product:LIGHT1
   title: Light ends of the nitrile section to incineration
   type: output
-  amount: 23.8649
+  amount: 23.8027
   unit: kg
   provenance: calculated
   link:
@@ -368,31 +403,31 @@ exchanges:
 - key: product:RES1
   title: Nitrile residue to incineration
   type: output
-  amount: 50.7051
+  amount: 44.0987
   unit: kg
   provenance: calculated
   link:
-    source: flowsheet stream S12, 20 g/kg (D-004)
+    source: flowsheet stream S12, 18 g/kg (D-004)
     missing: linked in the Atlas LCI to incineration by its fossil carbon (lca/mappings.yaml)
   streams:
   - S12
-  source: flowsheet stream S12, 20 g/kg (D-004)
+  source: flowsheet stream S12, 18 g/kg (D-004)
   pedigree:
     scores: [3, 4, 1, 3, 3]
     rule: cheme default pedigree v1 (calculated, design maturity concept)
   basic_uncertainty: 1.05
   treatment:
     kind: waste
-    route: incineration of the nitrile residue (diisophorone, cyanide polymer, nitrile, 24 wt% sodium
+    route: incineration of the nitrile residue (diisophorone, cyanide polymer, nitrile, 27 wt% sodium
       dihydrogen phosphate and phosphoric acid)
     hazardous: true
   composition:
     fractions:
-      H3PO4: 0.008741651
-      NAH2PO4: 0.22932526
-      IPN: 0.226491761
-      DIP: 0.247527584
-      HCNP: 0.287913744
+      H3PO4: 0.010024764
+      NAH2PO4: 0.262993057
+      IPN: 0.112931992
+      DIP: 0.283867786
+      HCNP: 0.330182401
     formulas:
       H3PO4: H3PO4
       NAH2PO4: NaH2PO4
@@ -403,7 +438,7 @@ exchanges:
 - key: product:LIGHT2
   title: Organic low boilers of the amine section to incineration
   type: output
-  amount: 16.9725
+  amount: 16.97
   unit: kg
   provenance: calculated
   link:
@@ -423,10 +458,10 @@ exchanges:
     hazardous: true
   composition:
     fractions:
-      H2O: 0.187680138
-      IPDA: 0.088733993
-      BIC: 0.122573566
-      TMCA: 0.601012303
+      H2O: 0.187613618
+      IPDA: 0.088737811
+      BIC: 0.122584038
+      TMCA: 0.601064533
     formulas:
       H2O: H2O
       IPDA: C10H22N2
@@ -436,7 +471,7 @@ exchanges:
 - key: product:RES2
   title: Diamine residue to incineration
   type: output
-  amount: 37.5575
+  amount: 37.5557
   unit: kg
   provenance: calculated
   link:
@@ -456,15 +491,13 @@ exchanges:
     hazardous: true
   composition:
     fractions:
-      NAOH: 0.013531384
-      IPN: 0.0
-      IPDA: 0.13339791
-      IPAN: 0.239694963
-      IPAA: 0.482876712
-      AMD: 0.13049903
+      NAOH: 0.013496656
+      IPDA: 0.133402459
+      IPAN: 0.239701981
+      IPAA: 0.482893409
+      AMD: 0.130505494
     formulas:
       NAOH: NaOH
-      IPN: C10H15NO
       IPDA: C10H22N2
       IPAN: C10H18N2
       IPAA: C10H21NO
@@ -473,7 +506,7 @@ exchanges:
 - key: product:OFFG
   title: Off-gas (loop purge and ammonia column vent) to the thermal oxidiser
   type: output
-  amount: 7.73645
+  amount: 7.73546
   unit: kg
   provenance: calculated
   link:
@@ -493,9 +526,9 @@ exchanges:
       ammonia, 17 wt% nitrogen); the ammonia's NOx not estimated
   composition:
     fractions:
-      H2: 0.433606293
-      N2: 0.169211751
-      NH3: 0.397181955
+      H2: 0.43360921
+      N2: 0.169214559
+      NH3: 0.397176231
     formulas:
       H2: H2
       N2: N2
@@ -504,7 +537,7 @@ exchanges:
 - key: product:WW
   title: Aqueous phase to cyanide destruction and biological treatment
   type: output
-  amount: 335.02
+  amount: 334.891
   unit: kg
   provenance: calculated
   link:
@@ -526,13 +559,13 @@ exchanges:
       higher amines (D-011)
   composition:
     fractions:
-      NH3: 0.040018355
-      H2O: 0.941297968
-      HCN: 0.000303312
-      MMA: 0.006622722
-      IPDA: 0.010489128
-      BIC: 0.000326827
-      TMCA: 0.000941688
+      NH3: 0.040033535
+      H2O: 0.941275567
+      HCN: 0.000303428
+      MMA: 0.006625288
+      IPDA: 0.010493108
+      BIC: 0.000326963
+      TMCA: 0.000942111
     formulas:
       NH3: NH3
       H2O: H2O
@@ -545,10 +578,10 @@ exchanges:
 - key: product:CW
   title: Cooling water return
   type: output
-  amount: 5639.284
+  amount: 5979.218
   unit: kWh
   link:
-    source: flowsheet energy streams Q1, Q3, Q5, Q7, Q10 to Q12, Q14, Q17, Q19 and Q21 to Q23, 2.25 kWh/kg
+    source: flowsheet energy streams Q1, Q3, Q5, Q7, Q10 to Q12, Q14, Q17, Q19 and Q21 to Q23, 2.39 kWh/kg
       (D-009)
     missing: linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a
       screening proxy)
@@ -566,7 +599,7 @@ exchanges:
   - Q21
   - Q22
   - Q23
-  source: flowsheet energy streams Q1, Q3, Q5, Q7, Q10 to Q12, Q14, Q17, Q19 and Q21 to Q23, 2.25 kWh/kg
+  source: flowsheet energy streams Q1, Q3, Q5, Q7, Q10 to Q12, Q14, Q17, Q19 and Q21 to Q23, 2.39 kWh/kg
     (D-009)
   pedigree:
     scores: [4, 4, 1, 3, 3]
@@ -709,9 +742,9 @@ provenance:
   plant: Isophorone diamine from isophorone, hydrogen cyanide, ammonia and hydrogen (20 kt/a)
   case: design
   files:
-    equipment/equipment-list.yaml: sha256:d3441681522447c4ba3ecfc3f6a23d846b5d82843ab8734f60915b628ae88563
-    lca/lca.yaml: sha256:a47882882ca3b4942c2418e2b30c16c57678ca8a8507329505efdd5faaf57156
-    process.yaml: sha256:b6cfe25a83674ae5bca4882b3ca3adf3713c33e841d707461a04a83c5eae7027
-    process/flowsheet.yaml: sha256:1d86de99d1447fdfa89752129a3a1c53e8b958ab05a71209ff9e1f7f654d4c8e
+    equipment/equipment-list.yaml: sha256:d758cb336f42f6a0794b942423c78c5fa221e9b637865db89e214a5987cce703
+    lca/lca.yaml: sha256:5ae9bd1356f24398dbb36ff82adbc69f6ac8df4a92671fce0292f640e2ac85fe
+    process.yaml: sha256:d13c806055b8ec4776bcdf2fa79082ac51f351428a41b78b0dd7b691ccb136f9
+    process/flowsheet.yaml: sha256:dd89562a030787f58776ffe048dd8e4e8157733ed4b5c7be1f411315d6cb2ba6
     process/materials.yaml: sha256:dc7283dc2a4f3c35a604eba898dd7bca538bcfca787be86e24ee0ea0fb806dd1
-    process/simulation.yaml: sha256:c756aa9944272c649af6ad81b14d36b6d5880bc676176bd239b3f6f936f4138f
+    process/simulation.yaml: sha256:6e7e1d3d90ec6e864666563a989f296aeef0685cd938db94a4a61f1d0c6098c6

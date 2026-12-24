@@ -55,7 +55,7 @@ products:
     use: "methanol, water, isophorone and 0.9 wt% hydrogen cyanide, to incineration (D-004)"
   - name: Nitrile residue
     terminal: RES1
-    use: "diisophorone, cyanide polymer, phosphate and 23 wt% nitrile, which keeps it boiling below 466 K, to incineration (D-004)"
+    use: "diisophorone, cyanide polymer, phosphate and 11 wt% nitrile, boiling at 529 K at 3 kPa(a), to incineration (D-004)"
   - name: Organic low boilers
     terminal: LIGHT2
     use: "trimethylcyclohexylamine and the bicyclic amine, to incineration (D-007)"
@@ -69,10 +69,12 @@ products:
     terminal: WW
     use: "reaction water with ammonia, methylamine, diamine and about 300 ppm(wt) residual cyanide: oxidation of the cyanide with hydrogen peroxide, then biological treatment (D-011)"
 utilities:
-  - {name: HP steam, pressure: {value: 2000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 485.5, unit: K, provenance: assumed}, use: "the seven column reboilers (bottoms up to 466 K)", note: "ASSUMED single level (D-009)"}
+  - {name: HP steam, pressure: {value: 2000, unit: "kPa{a}", provenance: assumed}, saturation_temperature: {value: 485.5, unit: K, provenance: assumed}, use: "six column reboilers (bottoms up to 467 K)", note: "ASSUMED single level (D-009)"}
+  - {name: Thermal oil, supply_temperature: {value: 573.15, unit: K, provenance: assumed}, return_temperature: {value: 553.15, unit: K, provenance: assumed}, use: "C-103's reboiler (bottoms at 529 K)", note: "ASSUMED, from the natural-gas-fired heater H-101 (D-004)"}
+  - {name: Natural gas, use: "fuel of the thermal-oil heater H-101, ASSUMED efficiency 0.87 on the lower heating value (D-004)"}
   - {name: Cooling water, supply_temperature: {value: 298.15, unit: K, provenance: assumed}, return_temperature: {value: 308.15, unit: K, provenance: assumed}, use: "R-101, condensers and coolers; C-103 through a tempered circuit above the nitrile's 340 K melting point", note: ASSUMED}
   - {name: Brine -30 C, supply_temperature: {value: 243.15, unit: K, provenance: assumed}, return_temperature: {value: 246.15, unit: K, provenance: assumed}, use: "the ammonia column's vent condenser", note: ASSUMED}
-  - {name: Electric power, use: "ammonia pump, hydrogen make-up compressor, circulator, stripper vapour compressor, other pumps and vacuum systems"}
+  - {name: Electric power, use: "ammonia pump, hydrogen make-up compressor, circulator, stripper vapour compressor, other pumps, vacuum systems, the thermal-oil heater's pump and fan"}
   - {name: Nitrogen, use: "blanketing and inerting; not modelled (D-011)"}
 site:
   location: ASSUMED generic site beside a hydrogen cyanide plant (no transport of hydrogen cyanide), not chosen

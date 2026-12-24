@@ -60,7 +60,7 @@ the base case used it (I-04).
 
 ## D-004 Nitrile distillation (2026-12-24)
 Decision: three columns. C-101 (20 kPa(a)) takes off methanol, water and 98 % of the residual HCN;
-C-102 (3 kPa(a)) returns the excess isophorone; C-103 (0.5 kPa(a)) distils IPN off the dimer, the
+C-102 (3 kPa(a)) returns the excess isophorone; C-103 (1 kPa(a)) distils IPN off the dimer, the
 polymer and the phosphate. Splits ASSUMED.
 C-101: water, the least volatile of the light ends, over isophorone has a relative volatility of 23
 at the feed's 423 K (ideal; the ratio is higher at the top). Underwood's minimum for this pair is
@@ -70,24 +70,28 @@ overhead needs 16.8 kPa(a) to condense completely at 303 K and has 20 (ideal), a
 scripts/balance.py requires every vacuum column to run at least 10 % above its minimum (ASSUMED).
 Reflux 0.3 in C-102 and C-103 against calculated minima
 of 0.07 and 0.11 (Underwood). The volatility of IPN over diisophorone, 10, is ASSUMED.
-C-103's bottoms: what lowers the residue's boiling point is the nitrile left in it, because the
-dimer is ten times less volatile and polymer, salt and acid do not boil. By Raoult's law, with the
-salt counted as dissolved (the unfavourable case) and the polymer as its tetramer, the residue at
-0.8 kPa(a) boils at 464.9 K with 11.5 kg/h of nitrile (24 mol%, 23 wt%). That is 20.6 K below the
-steam of 2000 kPa(a) and under the 473 K sump of SRC-6, so the plant's one steam level stays.
-The first version had 1 kPa(a) at the top, 3 kPa(a) and 463 K at the bottom and 5.0 kg/h of nitrile
-in the residue. That residue has a bubble pressure of 0.40 kPa(a) at 463 K and would need 529 K at
-3 kPa(a), above the steam (485.5 K).
-Consequences: a top at 0.5 kPa(a) (the nitrile condenses at 413 K, above its melting point), an
-ASSUMED 0.3 kPa over a short structured packing, and 0.46 % instead of 0.2 % of the nitrile lost.
-Isophorone and hydrogen cyanide rise by 0.26 % and the residue from 44 to 51 kg/h.
-This loss comes on top of SRC-1's yield, which is of distilled IPN.
-Rejected: hot oil or higher-pressure steam for 529 K (56 K over SRC-6's sump); keeping the pressure
-and leaving nitrile until 3 kPa(a) boils at 465 K (7 % of it lost); an extra thin-film
-evaporator for the last 0.2 % (I-09).
-Other bottoms: the same check on C-101, C-102 and C-203 (D-007) set S9 to 447.7 K at 24 kPa(a), not
-432 K, and S11 to 467.0 K at 4 kPa(a). scripts/balance.py calculates these temperatures and requires
-15 K to the steam (ASSUMED).
+C-103's bottoms: 1 kPa(a) at the top, 3 kPa(a) at the bottom and 0.2 % of the nitrile (5.0 kg/h)
+left in the residue. The dimer is ten times less volatile than the nitrile, and polymer, salt and
+acid do not boil. By Raoult's law, with the salt counted as dissolved (the unfavourable case) and
+the polymer as its tetramer, this residue boils at 529 K, above the steam (485.5 K).
+Decision (maintainer, review of issue #1440): keep 3 kPa(a) and heat the reboiler with thermal oil
+from a natural-gas-fired heater, H-101. ASSUMED: oil at 573 K out and 553 K back, so 24 K above the
+bottoms at its coldest; 2.4 kJ/(kg K), 800 kg/m3, 400 kPa of pump head; efficiency 0.87 on the lower
+heating value (50 MJ/kg); 15 % excess air against 3 kPa; pump and fan efficiency 0.6.
+Result: 285 kW into the column take 328 kW of natural gas (23.6 kg/h; 0.131 kWh/kg of IPDA) and
+5.5 kW of electricity (P9). The LCI exchange `feed:HOIL` counts the heat absorbed, 0.114 kWh/kg,
+because the shared heat entry already holds the heater's efficiency and its combustion emissions;
+counting the gas too would count them twice.
+Concern: 529 K is 56 K over SRC-6's sump of 473 K, and the oil film is hotter still. The thermal
+stability of the nitrile and its polymer there is unknown (I-09), so the reboiler is a film type
+with a short residence time.
+Rejected: 0.5 kPa(a) at the top and 0.8 kPa(a) at the bottom, which boils at 465 K on steam but
+needs 0.3 kPa over the whole packing and leaves 0.46 % of the nitrile (the second version of this
+design); keeping 3 kPa(a) and leaving nitrile until it boils at 465 K (7 % of it lost).
+The loss comes on top of SRC-1's yield, which is of distilled IPN.
+Other bottoms: S9 boils at 447.7 K at 24 kPa(a) and S11 at 467.0 K at 4 kPa(a), on steam.
+scripts/balance.py calculates these temperatures and requires every bottoms to be 15 K (ASSUMED)
+below its own heating medium, for the oil below its return temperature.
 
 ## D-005 Stage 2, amination and hydrogenation (2026-12-24)
 Decision: SRC-2's Example 4: 30.5 mol NH3 and 17.7 mol H2 per mol of IPN, 230 bar, imination at
@@ -137,29 +141,38 @@ Rejected: two stages (464 K discharge); condensing the ammonia by refrigeration.
 ## D-007 Diamine distillation (2026-12-24)
 Decision: C-203 at 11 kPa(a) takes water and low boilers overhead to a decanter, with 1.1 kg of
 organic reflux per kg of feed (SRC-4); C-204 at 8 kPa(a) distils IPDA at reflux 1.8 (SRC-5).
-C-203's reflux on the molar basis of Underwood's equation: 1.1 kg/kg of feed is 3183 kg/h, or 21.8
-kmol/h of water-free organics (146 kg/kmol, the make-up of S50), 1.17 kmol per kmol of overhead,
-against a calculated minimum of 0.33: 3.5 times. The mass ratio, 9.0 kg per kg of overhead, is not
-comparable with the minimum, because the overhead is 95 mol% water; the first version compared it.
-Overhead condensation: with 13.4 kg/h of ammonia the overhead needs 15.8 kPa(a) to condense
-completely at 313 K, but the condenser has 11. scripts/balance.py calculates the equilibrium with
-an aqueous phase (water by Raoult's law; ammonia, methylamine and hydrogen cyanide by Henry's law,
-SRC-11) and an organic phase (Raoult's law, vapour pressures by Clausius-Clapeyron from the boiling
-point). 1.69 kmol/h (36.4 kg/h) stay vapour: 20.0 kg/h of water, 8.4 of ammonia, 7.0 of amines,
-1.0 of methylamine and 0.09 of hydrogen cyanide, or 6 % of the water, 62 % of the ammonia and 91 %
-of the cyanide. The first version called the whole overhead liquid.
+Overhead loop: everything is balanced on the gross overhead S49, reflux included: 3534 kg/h, of which
+352 kg/h leave for good and 3183 kg/h return. The reflux (S61, 1.1 kg/kg of feed) has one composition
+and one withdrawal point: X203 divides V-203's organic phase S60 into S61 and the purge S50, so
+S60, S61 and S50 are the same liquid. S49 = S50 + S51 + S61 holds for every component.
+Splits: ASSUMED on the net overhead (scripts/balance.py, NET_TOP_C203 and NET_ORGANIC_V203: which
+share of the feed leaves, and which share of that in the organic phase). With the reflux ratio they
+give the splits of C-203, V-203 and X203 on the gross flows. The organic phase then holds 19 wt% water
+(1 % of the net water) and, ASSUMED, no ammonia, methylamine or hydrogen cyanide.
+Reflux on the molar basis of Underwood's equation: 0.95 kmol of water-free organics per kmol of net
+overhead against a calculated minimum of 0.33, 2.9 times. The reflux's water flashes off at the top
+and does not count. The mass ratio, 9.0 kg per kg of net overhead, is not comparable with the minimum.
+Overhead condensation: the gross overhead needs 16.0 kPa(a) to condense completely at 313 K, but the
+condenser has 11. scripts/balance.py calculates the equilibrium with an aqueous phase (water by
+Raoult's law; ammonia, methylamine and hydrogen cyanide by Henry's law, SRC-11) and an organic phase
+(Raoult's law, vapour pressures by Clausius-Clapeyron from the boiling point; the amines' mole
+fractions water-free, ASSUMED, the higher vapour pressure). 1.83 kmol/h (42.6 kg/h) stay vapour:
+21.7 kg/h of water, 8.7 of ammonia, 11.0 of amines, 1.1 of methylamine and 0.09 of hydrogen cyanide,
+or 2.4 % of the gross water, 65 % of the ammonia and 92 % of the cyanide.
 Decision: V-204 separates this vapour (S57) and a liquid-ring vacuum pump, K-206, delivers it at
-110 kPa(a) into the decanter V-203, where 15.8 kPa(a) is enough to hold everything in the liquid.
-Its seal liquid is the decanter's aqueous phase, cooled. So the aqueous and the organic phase leave
-with the flows they had, now by a route that can work. K-206 takes 9.3 kW at an ASSUMED isothermal
-efficiency of 0.3 and its cooler 26 kW, 17 kW of which C-203's condenser no longer takes.
-Rejected: burning the vapour with the off-gas (ammonia to NOx, 20 kg/h of water in the header);
-colder condensation (chilled water for a 0.6 MW condenser); a higher column pressure (hotter bottoms,
+110 kPa(a) into the decanter V-203, where 16.0 kPa(a) is enough to hold everything in the liquid.
+Its seal liquid is the decanter's aqueous phase, cooled. K-206 takes 10.2 kW at an ASSUMED isothermal
+efficiency of 0.3 and its cooler 28.8 kW. The condensate and reflux pumps (to 300 kPa(a), ASSUMED)
+take 0.5 kW, inside P7.
+Correction: earlier versions condensed and decanted the net overhead only and added a water-free
+reflux to the duties. Counting the wet reflux raises C-203's reboiler from 608 to 925 kW and its
+condenser from 652 to 967 kW.
+Rejected: burning the vapour with the off-gas (ammonia to NOx, 22 kg/h of water in the header);
+colder condensation (chilled water for a 1 MW condenser); a higher column pressure (hotter bottoms,
 away from SRC-4). Not counted: air leaking in, which raises the vapour load and
 carries about 0.05 kg of ammonia per kg of air out of V-203 to the oxidiser (I-08).
 Bottoms: S52 boils at 451 K at the ASSUMED 15 kPa(a), not at SRC-4's 441 K, which fits 11 kPa(a),
-no pressure drop. The top's dew point with the organic reflux is 382 K, not 368 K. Together with
-C-101's and C-103's changes this gives the duties of 608 kW (C-203) and 586 kW (C-204). C-204's bottoms
+no pressure drop. The top is at the gross overhead's dew point, 364 K. C-204 takes 586 kW. Its bottoms
 (460 K, 12 kPa(a)) lie between 8.5 and 15.7 kPa(a), the bubble pressures with the aminonitrile and
 the amidine involatile and as volatile as the diamine.
 The amino alcohol is the critical impurity: with the two boiling points the relative volatility is
@@ -178,21 +191,20 @@ would need about 80 kW of heat. No feed figure depends on it.
 No property package of core covers these amines with ammonia, water and hydrogen. Estimation
 methods: liquid heat capacities by Dadgostar-Shaw; vapour pressures of IPN and IPDA through two
 points each (materials.yaml); critical constants of IPDA by Joback. One HP steam level of
-2000 kPa(a) (485.5 K), 18.5 K above the hottest bottoms (C-102, 467 K). Machine power is shaft power.
+2000 kPa(a) (485.5 K) for six reboilers, 18.5 K above the hottest bottoms on it (C-102, 467 K);
+thermal oil for C-103 alone (D-004). Machine power is shaft power.
 Independent checks of the main duties:
 
 | duty | this plant | independent figure | difference |
 |---|---|---|---|
-| whole plant, energy in against out | 5805 kW | 5713 kW | -1.6 % |
+| whole plant, energy in against out | 6146 kW | 6053 kW | -1.5 % |
 | C-201 condenser | 2.72 MW | hand: 443 kmol/h x 1.2 x 18.3 MJ/kmol = 2.70 MW | under 1 % |
-| C-203 and C-204 heat | 0.48 kWh/kg IPDA | SRC-5: 0.587 to 0.635; SRC-4: 0.548 per kg of crude (here 0.41) | 19 to 25 % lower |
+| C-203 and C-204 heat | 0.603 kWh/kg IPDA | SRC-5: 0.587 to 0.635 | inside the range |
+| the same, per kg of crude | 0.522 kWh/kg | SRC-4: 0.548 | 5 % lower |
 
-The distillation heat is therefore probably too low: the patents' figures may include heat losses,
-a higher internal reflux or a higher heat of vaporization than the 317 kJ/kg used. At SRC-5's upper
-figure the plant's steam would rise by 0.16 kWh/kg, 9 % (I-03).
-One possible reason: C-203's reflux is counted as water-free. If it held the 19 wt% water that
-S50's ASSUMED split gives, C-203 would need about 340 kW more, and both columns together 0.61
-kWh/kg, inside SRC-5's range. The water's solubility in this organic phase is not known.
+The distillation heat agrees with the patents since the reflux is counted with its water (D-007). The
+agreement rests on the ASSUMED 19 wt% of water in the organic phase, whose solubility is not known:
+with a dry reflux the two columns would take 0.48 kWh/kg (I-03).
 
 ## D-010 DWSIM run (2026-12-24)
 Decision: DWSIM (Peng-Robinson) simulates the hydrogen loop and the make-up compressor, whose
@@ -232,14 +244,19 @@ tank breathing, NOx from burning nitrogen compounds.
 
 - I-01 Full conversion at a 380 K outlet: kinetics or a last bed heated to 145 C as in SRC-2.
 - I-02 cis/trans ratio of 72:28, below the commercial range SRC-2 gives.
-- I-03 Distillation heat 19 to 25 % under the patents' figures: rigorous columns with measured
-  vapour pressures and a measured heat of vaporization of IPDA, and the water that C-203's organic reflux dissolves.
+- I-03 Heat of the two diamine columns: rigorous columns with measured vapour pressures and a measured
+  heat of vaporization of IPDA, and the water that C-203's organic reflux dissolves (ASSUMED 19 wt%).
 - I-04 Phosphate crystallising in the nitrile columns; sulfonic acid as the alternative (SRC-6).
 - I-05 Caustic scrubber for stage 1's vents, and its liquor.
 - I-06 Reaction heat of stage 1 and the 380 K effluent could raise low-pressure steam.
 - I-07 Ammonia dissolved in water and diamine at 453 K: a measured solubility instead of the
   Peng-Robinson Henry's constant.
-- I-08 K-206: air leakage, its vent, and the hydrogen cyanide passing through the pump; the
-  equilibrium of C-203's overhead rests on ideal liquids and an estimated amine vapour pressure.
-- I-09 C-103's residue: measured boiling point, viscosity and thermal stability with the polymer and
-  the phosphate; a thin-film evaporator to recover part of its nitrile.
+- I-08 Rigorous ammonia-water equilibrium in C-203's overhead at 313 K and 11 kPa(a), with the amines:
+  the present one rests on Henry's law, ideal liquids and an estimated amine vapour pressure. Also
+  K-206's air leakage, its vent and the hydrogen cyanide passing through the pump.
+- I-09 C-103's residue at 529 K: measured boiling point, viscosity and thermal stability with the
+  polymer and the phosphate, at the oil's film temperature; a thin-film evaporator or a deeper vacuum
+  if it decomposes.
+- I-10 C-101's minimum reflux: 1.89 by the shortcut on an ideal key pair (D-004); a rigorous column with
+  measured water-isophorone equilibrium to confirm that the reflux of 3 is enough.
+- I-11 H-101: oil grade, film temperature and stack emissions; heat recovery from its flue gas.
