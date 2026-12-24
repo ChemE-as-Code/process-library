@@ -149,19 +149,24 @@ Combustion is complete in the model. Measured CO, CH4 and NOx are estimates (D-0
   degrees; that chilling is not counted.
 - *Enthalpies* from SRC-5: coke as graphite and silica, its bound hydrogen and nitrogen as gases.
 
-**Process water (2026-12-24).** 0.459 m3/t of make-up, 73.5 t/h, counted in the LCI (`consumable:process-water`):
+**Process water (2026-12-24).** 0.107 m3/t of make-up, 17.1 t/h, counted in the LCI (`consumable:process-water`):
 
 | m3/t of coke | |
 |---|---|
-| effluent of four plants (BREF Table 5.24: 0.59, 0.44, 0.69, 0.65), mean (our choice) | 0.593 |
+| total process water, lower bound of the BREF's range (Table 5.2: 0.24 to 1.5) | 0.240 |
 | of which this plant's own condensate (S25) | 0.133 |
-| **make-up** | **0.459** |
+| **make-up** | **0.107** |
 
-The BREF's process water (Table 5.2, 0.24 to 1.5 m3/t) is not a purchase: its note 10 and section 5.2.2.2
-define it as the total flow from the ammonia still, which contains the coal water. The condensate is
-therefore deducted. That all of the rest is bought water is ASSUMED; at the four plants part of it is
-condensed steam and other waste waters. The make-up leaves with the condensate to waste water treatment,
-which counts it too. At 12 % of the input mass it could not be cut off. It is not a stream (L-3).
+The BREF's process water is not a purchase: note 10 of Table 5.2 and section 5.2.2.2 define it as the total
+flow from the ammonia still, which contains the coal water. The condensate is therefore deducted, or it
+would be counted twice. The lower bound is the maintainer's choice (review of #970), so the make-up is a
+**low estimate**. That all of it is bought water is ASSUMED. The make-up leaves with the condensate to
+waste water treatment, which counts it too. At 3 % of the input mass it is not cut off. It is not a stream
+(L-3).
+
+**Rejected.** The mean effluent of four plants (BREF Table 5.24: 0.59, 0.44, 0.69, 0.65), 0.593 m3/t, used
+here first: it would give a make-up of 0.459 m3/t, but part of that flow is condensed steam and other
+waste waters.
 
 **Unknown inputs (2026-12-24).** No open figure was found for wash oil, the still's alkali, the Claus
 catalyst and the refractories. They are reported gaps with a placeholder amount of 0. Before, they were
@@ -266,7 +271,7 @@ averages. Per t of coke, before allocation:
 | 16 PAH | 0.60 g | 0.115 to 1.091 g | midpoint of Table 5.2 |
 | H2S | 88 g | 12 to 100 g | quenching BREF Table 5.7 |
 | NH3 | 12.5 g | 0.5 to 24.7 g | pushing AP-42, quenching BREF Table 5.7 |
-| waste water | 0.593 m3 | 0.24 to 1.5 m3 (process water) | condensate 0.133 from the flowsheet, make-up 0.459 (D-008); its pollutants not counted |
+| waste water | 0.240 m3 | 0.24 to 1.5 m3 (process water) | set to the lower bound: condensate 0.133 from the flowsheet, make-up 0.107 (D-008); its pollutants not counted |
 
 - Dust and benzene lie above the BREF because it leaves out uncaptured and by-product plant emissions,
   which AP-42's factors and Table 5.8 include. CH4 lies above a range that rests on one plant.

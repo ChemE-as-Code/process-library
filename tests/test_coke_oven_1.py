@@ -137,12 +137,15 @@ def test_soda_ash_counts_dry_coke():
 
 
 def test_process_water_follows_from_its_source(kg):
-    """Mean effluent of the four plants of BREF Table 5.24, less the plant's own condensate."""
+    """Lower bound of the BREF's total process water (Table 5.2), less the plant's own condensate."""
     exchanges = {e["key"]: e for e in _load("lca/dataset.yaml")["exchanges"]}
-    effluent = (0.59 + 0.44 + 0.69 + 0.65) / 4 * kg["S8"]  # m3/t of coke = kg/kg
+    total = 0.24 * kg["S8"]  # m3/t of coke = kg/kg
     water = exchanges["consumable:process-water"]["amount"]
-    assert water == pytest.approx(effluent - kg["S25"], rel=1e-3)
+    assert water == pytest.approx(total - kg["S25"], rel=1e-3)
     assert exchanges["disposal:consumable.process-water"]["amount"] == pytest.approx(water)
+    # the condensate is counted once: the two waste water exchanges add up to the BREF's total
+    waste = exchanges["product:WW"]["amount"] + exchanges["disposal:consumable.process-water"]["amount"]
+    assert waste == pytest.approx(total, rel=1e-3)
 
 
 def test_unknown_inputs_are_gaps_not_zero_cutoffs():
