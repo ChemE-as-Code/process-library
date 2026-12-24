@@ -1,0 +1,22 @@
+# Reactions of peracetic-acid-1 (DESIGN.md D-004 to D-006). Schema cheme/reactions/v1.
+schema: cheme/reactions/v1
+kind: reactions
+reactions:
+  - id: PER
+    title: Perhydrolysis of acetic acid (equilibrium, sulfuric acid catalyst)
+    equation: C2H4O2 + H2O2 <-> C2H4O3 + H2O
+    stoichiometry: {HAC: -1.0, H2O2: -1.0, PAA: 1.0, H2O: 1.0}
+    phase: liquid
+    reversible: true
+    conversion: {key: HAC, value: 0.403450, provenance: assumed, source: "scripts/balance.py: the conversion that gives the 14.5 wt% peracetic acid US 9,573,893 B2 analysed for the recipe of its Example 8 (D-002, D-004)"}
+    heat_of_reaction: {value: -13700, provenance: given, source: "Dul'neva and Moskvin (2005), Russ. J. Gen. Chem. 75, 1125, abstract: -13.7 kJ/mol; the temperature dependence of their three equilibrium constants gives the same (scripts/balance.py)"}
+    sources: ["US 9,573,893 B2 (Evonik Degussa): recipe, analysed equilibrium composition and time to equilibrium at 20 C", "Dul'neva and Moskvin (2005), doi:10.1007/s11176-005-0378-8, abstract: K = 2.10 (20 C), 1.46 (40 C), 1.07 (60 C); forward and reverse rates rise with sulfuric acid up to 5 wt%"]
+  - id: DEC
+    title: Decomposition of active oxygen, written on hydrogen peroxide
+    equation: 2 H2O2 -> 2 H2O + O2
+    stoichiometry: {H2O2: -2.0, H2O: 2.0, O2: 1.0}
+    phase: liquid
+    reversible: false
+    conversion: {key: H2O2, value: 3.233491e-4, provenance: assumed, source: "scripts/balance.py: the mean loss of active oxygen in 86 weeks of storage at room temperature (US 9,573,893 B2 Table 2, Example 8: 13.2 to 12.2 wt%), taken over the ageing time (D-006, ASSUMED)"}
+    heat_of_reaction: {value: -196060, provenance: assumed, source: "scripts/balance.py: 2 x (H2O(l), CODATA Key Values 1989, less H2O2(l), chemicals 1.5.2), pure liquids at 298.15 K (D-006)"}
+    sources: ["US 9,573,893 B2, Table 2 (storage at room temperature)"]

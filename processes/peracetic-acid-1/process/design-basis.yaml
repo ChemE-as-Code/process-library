@@ -1,0 +1,58 @@
+# What the plant must do. Schema: `cheme schema design_basis`.
+# Peracetic acid, 15 % equilibrium grade, library issue ChemE-as-Code/process-library#1448. Values
+# marked ASSUMED are engineering choices of this concept study, not client or producer data; every
+# decision is in DESIGN.md. Built from open sources only (a patent, a journal abstract, two supplier
+# documents, the US transport rule, the chemicals package).
+schema: cheme/design_basis/v1
+provenance: specified  # the owner's requirements; a value marked otherwise says so
+capacity:
+  basis: Peracetic acid equilibrium solution, 14.5 wt% peracetic acid (sold as the 15 % grade), liquid, to filling
+  product: {value: 5000, unit: t/a, provenance: assumed}            # ASSUMED (D-002): of the solution, 725 t/a of peracetic acid contained
+  product_kg_per_h: 625              # = 5000 t/a / 8000 h/a
+  operating_time: {value: 8000, unit: h/a, provenance: assumed}     # ASSUMED (D-002)
+  turndown: {value: 50, unit: "%", provenance: assumed}               # ASSUMED, not checked; a lower rate only ages longer
+feeds:
+  - name: Hydrogen peroxide
+    composition: "50 wt% H2O2 in water (hydrogen-peroxide-1's product)"
+    origin: "hydrogen-peroxide-1 of this library (D-003)"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: "0.564 kg of solution per kg of product (scripts/balance.py)"
+  - name: Acetic acid
+    composition: "Glacial, taken as pure"
+    origin: "acetic-acid-1 of this library (D-003)"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: "0.284 kg per kg of product"
+  - name: Sulfuric acid
+    composition: "98.5 wt% H2SO4"
+    origin: "sulfuric-acid-1 of this library (D-003)"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: "0.0098 kg per kg of product; the catalyst stays in the product"
+  - name: Demineralised water
+    composition: "Below 1 uS/cm: metal ions catalyse the decomposition (D-009)"
+    origin: "site utility"
+    conditions: {pressure: {value: 300, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: "0.142 kg per kg of product"
+  - name: Stabilisers
+    composition: "1-hydroxyethane-1,1-diphosphonic acid (HEDP) and pyridine-2,6-dicarboxylic acid, counted as pure"
+    origin: "bought in; no library producer (D-010)"
+    conditions: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 298.15, unit: K, provenance: assumed}}
+    flow: "0.80 g and 0.12 g per kg of product"
+products:
+  - name: Peracetic acid, 15 % equilibrium grade
+    purity: "14.5 wt% peracetic acid (US 9,573,893 B2 Example 8), 21.7 wt% hydrogen peroxide, 16.9 wt% acetic acid, 45.8 wt% water, 1.0 wt% sulfuric acid by balance (D-002)"
+    delivery: {pressure: {value: 101.325, unit: "kPa{a}", provenance: assumed}, temperature: {value: 293.15, unit: K, provenance: assumed}, battery_limit: "outlet of the product tank T-201; filling and vented packagings outside"}
+  - name: Oxygen vent
+    use: "about 27 g/h of oxygen from slow decomposition, to a safe place outdoors through the tank vents (D-006); its acid vapour is not estimated"
+utilities:
+  - {name: Chilled water, supply_temperature: {value: 280.15, unit: K, provenance: assumed}, return_temperature: {value: 285.15, unit: K, provenance: assumed}, use: "ageing tanks at 20 C, which cooling water cannot hold", note: ASSUMED (D-007)}
+  - {name: Electric power, use: "dosing and transfer pumps, agitators", note: ASSUMED electric drives (D-008)}
+site:
+  location: ASSUMED generic site, not chosen
+  design_ambient_temperature: {value: 303.15, unit: K, provenance: assumed}            # ASSUMED
+  atmospheric_pressure_kPa: 101.325   # ASSUMED
+assumptions:
+  - "Continuous plant: inline dosing and ageing in stirred tanks in series; not a batch plant, so no process/recipe.yaml (D-001)."
+  - "One grade; distilled and high-strength grades, solvent-extracted and acetaldehyde-based peracetic acid and formulated disinfectants are out of scope (D-001)."
+  - "The grade is the analysed peracetic acid of one patent example; the published equilibrium constant gives 12 % less (D-004)."
+  - "Reaction written to full equilibrium in the ageing tanks, which leave at 97 %; the rest forms in the product tank and afterwards (D-005)."
+  - "Decomposition as in 86 weeks of storage at room temperature, all of it as oxygen from hydrogen peroxide (D-006)."

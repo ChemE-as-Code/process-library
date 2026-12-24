@@ -1,0 +1,23 @@
+# Equipment list, in the format shared with Plant as Code (ADR 0095 of cheme-as-code).
+# Schema: `cheme schema equipment`; the fields: skill lists-sync.
+# Concept stage: tags, types and services of the flowsheet steps with the sizes of
+# scripts/balance.py. All values ASSUMED unless a source is named (DESIGN.md). Wetted parts:
+# passivated 304L/316L stainless steel, 99.5 % aluminium or approved HDPE are the materials one
+# producer names for the 15 % grade (National Peroxide MSD E-164, 7.4); the sulfuric acid's corrosion
+# of the chosen one is an open item (I-04).
+schema: pac/equipment-list/0.2
+provenance: assumed
+equipment:
+  - {id: t_101, TagName: T-101, type: Tank, EquipmentDescription: "Stabiliser solution tank: HEDP and dipicolinic acid in demineralised water", note: "Size not set (D-003)."}
+  - {id: p_101, TagName: P-101, type: Pump, EquipmentDescription: "Hydrogen peroxide dosing pump", note: "The four dosing pumps take 0.20 kW together (W1, D-008)."}
+  - {id: p_102, TagName: P-102, type: Pump, EquipmentDescription: "Acetic acid dosing pump", note: "Ratio to P-101 (D-009)."}
+  - {id: p_103, TagName: P-103, type: Pump, EquipmentDescription: "Sulfuric acid dosing pump", note: "6.2 kg/h; doses last, into the diluted mixture (D-003)."}
+  - {id: p_104, TagName: P-104, type: Pump, EquipmentDescription: "Stabilised water dosing pump", note: "Doses first, with the peroxide (D-003)."}
+  - {id: x_101, TagName: X-101, type: Vessel, EquipmentDescription: "Static mixer of the four dosed liquids", note: "Continuous mixing through a static mixer is described by US 9,573,893 B2 (D-001)."}
+  - {id: r_101, TagName: R-101, type: Vessel, EquipmentDescription: "Ageing tank 1 of 4, stirred, chilled-water cooled, 20 C, vented", note: "8.4 m3 of liquid, 9.9 m3 (scripts/balance.py, D-005). Emergency vent for a decomposition not sized (I-01)."}
+  - {id: r_102, TagName: R-102, type: Vessel, EquipmentDescription: "Ageing tank 2 of 4", note: "As R-101."}
+  - {id: r_103, TagName: R-103, type: Vessel, EquipmentDescription: "Ageing tank 3 of 4", note: "As R-101."}
+  - {id: r_104, TagName: R-104, type: Vessel, EquipmentDescription: "Ageing tank 4 of 4", note: "As R-101; leaves at 97 % of the equilibrium peracetic acid."}
+  - {id: p_201, TagName: P-201, type: Pump, EquipmentDescription: "Transfer pump to the filter and the product tank", note: "0.15 kW (W3, D-008). Never blocked in with product between closed valves (D-009)."}
+  - {id: f_201, TagName: F-201, type: Vessel, EquipmentDescription: "Cartridge filter, vented housing", note: "Holds back fines, which would catalyse decomposition; cartridges not counted (D-008)."}
+  - {id: t_201, TagName: T-201, type: Tank, EquipmentDescription: "Product tank, vented and bunded, one day of product", note: "15.4 m3, below the 17.5 m3 of the tank whose SADT is known (scripts/balance.py, D-009)."}
