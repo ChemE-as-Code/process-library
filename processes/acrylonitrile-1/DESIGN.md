@@ -232,17 +232,18 @@ fuel 0.014).
 - The exported HP steam (product:HPS) has no mapping on purpose: the build writes every linked
   non-product exchange as a positive technosphere amount, i.e. a consumption, so linking it as
   steam heat would book the export as 71 MWh/h of steam bought in. Until 2026-12-13 it was a gap.
-- Allocation by exergy between acrylonitrile (78.0 %), HCN (2.0 %), acetonitrile (2.8 %) and the
-  exported HP steam (17.2 %) (amended 2026-12-13, library ADR 0056; before, by mass between the
+- Allocation by exergy between acrylonitrile (78.8 %), HCN (2.1 %), acetonitrile (2.8 %) and the
+  exported HP steam (16.3 %) (amended 2026-12-13, library ADR 0056; before, by mass between the
   three nitriles, 93.0 %, 3.4 % and 3.6 %). One reactor fixes the nitrile split and its heat
   leaves as steam at 252 C; exported steam is a co-product allocated by exergy and never credited
   (docs/system-model.md section 2). Energy content would weigh the heat like the nitriles'
   chemical energy and give the steam 33 %. Each nitrile's standard chemical exergy (kJ/kg) is
   computed from its stream composition with the chemicals package 1.5.2 and the element exergies
   of Szargut, Morris and Steward (1988, model II): acrylonitrile 33 407, HCN 23 987, acetonitrile
-  30 708; the steam's is core's Carnot factor at 251.85 C. The steam has no `inventory_key` in
+  30 708; the steam's is the Carnot factor at the mean temperature of raising steam from feed
+  water (D-012). The steam has no `inventory_key` in
   process.yaml, so it does not become an Atlas supplier of `steam` to other plants. All burdens to
-  acrylonitrile is the conservative bound (+28 %).
+  acrylonitrile is the conservative bound (+27 %).
 - Benchmarks (`benchmarks/nitrogen-organics.yaml`): propylene 0.999 against SRC-4's 1.09 t/t and
   process CO2 0.46 against 0.79 t/t (HCN and acetonitrile recovered): both below, recorded with
   the reason (a newer catalyst than the 2003 plants). HCN 36 kg/t and acetonitrile 39 kg/t
@@ -310,3 +311,25 @@ with the absorber water rate (D-006); the HCN and product stabilisers and an HCN
 (D-007);
 plant steam, power and catalyst figures; the HCN user; the ammonium sulfate recovery; prices for
 an economic allocation; the start-up and flare emissions.
+
+## D-012 Feed water for steam exergy (2026-12-23)
+
+Neither the balance scripts nor the design basis specifies boiler feed water temperature. Use
+378.15 K (ASSUMED), the deaerator outlet used by core by default. Set the steam utility's
+`return_temperature` explicitly so the allocation basis survives changes to defaults. The
+supply-temperature Carnot factor overstates the value of the heat absorbed below saturation.
+Keep exergy allocation and the existing steam duty.
+
+At 4100 kPa(a), core gives Tm = Δh/Δs = 501.60 K and 1460.17 kJ/kWh (`lca/dataset.yaml`).
+Independent check with CoolProp (Water, liquid feed to saturated vapour at that pressure) gives
+Δh = 2357.104 kJ/kg and Δs = 4.699122 kJ/(kg K), hence Tm = 501.61 K and 3600 × (1 − 298.15
+K/Tm) = 1460.19 kJ/kWh. Both agree within 0.5 %.
+
+The previous prose gave 78.0 % to acrylonitrile, 2.0 % to HCN and 17.2 % to steam. HCN now
+reads 2.1 % and acetonitrile remains at 2.8 %. The generated shares remain 78.8 % for
+acrylonitrile and 16.3 % for steam before and after the explicit feed temperature (one decimal
+place).
+
+Per kg of acrylonitrile, the allocated inventory includes 0.787 kg propylene, 0.382 kg ammonia,
+0.344 kWh electricity, 1.75 kWh LP steam and 0.365 kg fossil CO2. The 4.73 kWh of exported
+HP steam is a co-product quantity and stays at its gross value (`lca/inventory.csv`).

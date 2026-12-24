@@ -1,0 +1,159 @@
+# Goal and scope of the chloroacetic-acid-1 LCI. Schema: `cheme schema lca`. Outputs: `cheme
+# assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json, results); never
+# edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-011): every exchange of the plant with
+# its amount per kg of the 75 wt% solution from the design case of process/flowsheet.yaml. This
+# study links no background, so every feed, utility and waste carries `missing:` with the
+# activity it should connect to, never zero, and no values from licensed databases. In the Atlas
+# LCI (scripts/build_lci.py) lca/mappings.yaml links the acetic acid, the chlorine, the hydrogen and
+# the acetic anhydride to their library producers, and the utilities, wastes and consumables to
+# the shared entries of lci/mappings.yaml.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary gate-to-gate life cycle inventory of monochloroacetic acid, sold as a 75 wt% aqueous
+  solution, made by liquid-phase chlorination of acetic acid with acetyl chloride as catalyst,
+  hydrodechlorination of the dichloroacetic acid and vacuum distillation, at the concept stage:
+  which raw materials, utilities, wastes and co-products the plant exchanges per kg of solution,
+  as the foreground for a cradle-to-gate study with the library's acetic acid, chlorine,
+  hydrogen and acetic anhydride, and as the producer of glycine-1's feed.
+functional_unit: {product: MCAP, amount: 1, unit: kg, source: "1 kg of aqueous solution with 75 wt% monochloroacetic acid (0.75 kg of 100 % acid) at the plant gate, stream S38 (D-002)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Continuous chlorination of acetic acid with chlorine at 392 K and 130 kPa(a) in a boiling bubble column, acid chlorides (4 mol%, made up from acetic anhydride) as catalyst; off-gas scrubbed with cold acetic acid; catalyst recovered at 50 kPa(a) and its rest hydrolysed; dichloroacetic acid hydrodechlorinated in a trickle bed on 1 wt% palladium on carbon at 418 K and 0.35 MPa(a) with hydrogen recycle; acetic acid (10 kPa(a)) and heavies (6 kPa(a)) distilled off; HCl absorbed to 32 wt% hydrochloric acid; product diluted to 75 wt%; 30 kt/a of 100 % acid in 8000 h"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: shares
+  coproducts: [MCAP, HCLAQ]
+  shares: {MCAP: 1.0, HCLAQ: 0.0}
+  source: >-
+    D-011 (agent proposal, for the LCA practitioner to confirm): the monochloroacetic acid solution
+    (S38, 5000 kg/h) carries all burdens; the 32 wt% hydrochloric acid (S30, 5196 kg/h, 1.039 kg
+    per kg of solution) is a co-product with no burden.
+  deviation: >-
+    The library hierarchy (docs/system-model.md section 2) has no physical relationship here: one
+    reaction makes both, the acid carries no energy content, and no property package covers
+    aqueous HCl for an exergy. The WBCSD rule (step 3) compares prices: merchant hydrochloric acid
+    is priced well over five times below monochloroacetic acid per kg, so it gives economic
+    allocation, under which the acid's share is a few per cent. No prices are sourced at the
+    concept stage (the registry holds none), so the acid is given 0, as benzoyl-chloride-1,
+    benzyl-chloride-1 and allyl-chloride-1 give theirs: conservative for the monochloroacetic
+    acid. Allocation by mass would give the acid 51 % and is not meaningful for a by-product acid
+    that is two thirds water. Revisit once open prices are in the registry.
+flows:
+  # --- raw materials
+  - key: feed:HACF
+    missing: "linked to processes/acetic-acid-1 (lca/mappings.yaml): acetic acid by methanol carbonylation, kg for kg"
+    source: "flowsheet stream S1, 0.478 kg per kg of solution, 0.638 per kg of 100 % acid (D-003, D-004)"
+  - key: feed:AANF
+    missing: "linked to processes/acetic-anhydride-1 (lca/mappings.yaml): acetic anhydride 99.5 wt%, kg for kg"
+    source: "flowsheet stream S2, the catalyst make-up, 0.0102 kg per kg of solution (D-005)"
+  - key: feed:CL2F
+    missing: "linked to processes/chlor-alkali-1 (lca/mappings.yaml): dry chlorine gas 400 kPa(a) from membrane electrolysis"
+    source: "flowsheet stream S4, 0.613 kg per kg of solution with its 0.81 wt% oxygen (D-003, D-004)"
+  - key: feed:H2F
+    missing: "linked to processes/hydrogen-1 (lca/mappings.yaml): hydrogen by steam methane reforming, kg for kg"
+    source: "flowsheet stream S17, 0.00118 kg per kg of solution (D-007)"
+  - key: feed:DMW1
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water, per kg"
+    source: "flowsheet stream S14, the hydrolysis water, 0.0015 kg per kg of solution (D-006)"
+  - key: feed:DMW2
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water, per kg"
+    source: "flowsheet stream S25, the water of the hydrochloric acid, 0.699 kg per kg of solution (D-008)"
+  - key: feed:DMW3
+    missing: "linked in the Atlas LCI to deionised water (lca/mappings.yaml); connect to: demineralised water, per kg"
+    source: "flowsheet stream S36, the water of the product solution, 0.248 kg per kg of solution (D-009)"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "flowsheet energy streams P1 (hydrogen compressor) and P2 (vacuum and liquid pumps), 0.0104 kWh per kg of solution, a lower bound (D-010)"
+  - key: feed:LPS
+    missing: "linked as heat from steam (lca/mappings.yaml); connect to: steam in the chemical industry, 450 kPa(a), from a natural-gas-fired site boiler (e.g. processes/utility-steam-ng-boiler), per kWh of condensing heat"
+    source: "flowsheet energy streams Q4, Q9 and Q11, the three column reboilers, 0.197 kWh per kg of solution, a lower bound (D-009, D-010)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "flowsheet energy streams Q1, Q2, Q5, Q7, Q8, Q10, Q12 and Q13, 0.587 kWh per kg of solution (D-010)"
+  - key: product:CHW
+    missing: "linked in the Atlas LCI by the shared mapping to the chilled-water treatment entry (the Atlas processes/utility-chiller, library ADR 0048); connect to: chilled water at 280 K from a compression chiller, per kWh removed"
+    source: "flowsheet energy stream Q3, the off-gas scrubber's cooler, 0.0126 kWh per kg of solution (D-005, D-010)"
+  # --- wastes to treatment
+  - key: product:HEAVY
+    treatment: {kind: waste, route: "the heavy ends (52 wt% monochloroacetic acid, 48 wt% heavy esters; 28.3 wt% carbon) to incineration with flue-gas scrubbing for the HCl (D-009)", hazardous: true}
+    missing: "linked in the Atlas LCI to incineration at 30 wt% fossil carbon (lca/mappings.yaml); connect to: incineration of a chlorinated organic residue, per kg"
+    source: "flowsheet stream S35, 0.0058 kg per kg of solution (D-009)"
+  - key: product:PURGE
+    treatment: {kind: waste, route: "the purge of the hydrogen loop (98.5 wt% hydrogen, 1.5 wt% HCl) to the site's thermal oxidiser (D-007)"}
+    missing: "linked in the Atlas LCI to thermal oxidation without fossil carbon (lca/mappings.yaml); connect to: thermal oxidation of a hydrogen vent, per kg"
+    source: "flowsheet stream S28, 0.000086 kg per kg of solution (D-007)"
+  - key: product:VENT
+    treatment: {kind: waste, route: "the absorber's tail gas (86.5 wt% oxygen, 10.6 wt% chlorine, 2.9 wt% HCl) to the caustic vent scrubber, which takes the chlorine and the HCl, then to the site's thermal oxidiser (D-008)"}
+    missing: "linked in the Atlas LCI to thermal oxidation without fossil carbon (lca/mappings.yaml), its caustic counted as a consumable; connect to: scrubbing of a chlorine-bearing vent gas, per kg"
+    source: "flowsheet stream S31, 0.0058 kg per kg of solution (D-008)"
+consumables:
+  - id: vent-caustic
+    title: "Caustic soda of the vent scrubber, as 100 % NaOH"
+    unit: kg
+    per_year: 38240
+    missing: "linked in the Atlas LCI to sodium hydroxide (lca/mappings.yaml); connect to: sodium hydroxide, per kg of NaOH"
+    source: "scripts/balance.py: 4.78 kg/h, one mol per mol of HCl and two per mol of chlorine in S31, 10 % excess ASSUMED, 8000 h (D-008)"
+    disposal:
+      kind: waste
+      route: "the scrubber's bleed (sodium chloride and hypochlorite, reduced before discharge) to the site's wastewater treatment"
+      missing: "linked in the Atlas LCI to wastewater treatment (lca/mappings.yaml), per kg of the caustic only: the bleed's water is not modelled"
+      source: "ASSUMED: all of it leaves with the bleed (D-008)"
+  # The catalyst is counted as its two materials, because the shared entry pd-on-carbon-catalyst holds
+  # 0.5 wt% palladium and this one 1 wt%.
+  - id: catalyst-palladium
+    title: "Palladium of the 1 wt% Pd on carbon catalyst of R-201"
+    unit: kg
+    per_replacement: 69
+    every_years: 2
+    catalyst: true
+    metals: {Pd: 1.0}
+    missing: "linked in the Atlas LCI to palladium (lca/mappings.yaml); the palladium recovered from the spent charge is not credited (cut-off)"
+    source: "ASSUMED (D-007): 13.8 m3 of catalyst at the loading of US 9,505,693 B2 Example 2 (1620 kg/h of feed on 4.5 m3), 0.5 t/m3 of bed ASSUMED, 1 wt% palladium (the same patent), a life of 2 years ASSUMED: no open catalyst life read"
+    disposal:
+      kind: recyclable
+      route: "precious-metal recovery of the spent palladium catalyst (refiner)"
+      missing: "cut off at the point of recycling in the Atlas LCI (lca/mappings.yaml)"
+      source: "ASSUMED: the spent charge goes to a precious-metal refiner, as is usual for palladium catalysts"
+  - id: catalyst-carbon
+    title: "Activated carbon support of the catalyst of R-201"
+    unit: kg
+    per_replacement: 6831
+    every_years: 2
+    catalyst: true
+    missing: "linked in the Atlas LCI to activated carbon (lca/mappings.yaml); the impregnation is not counted"
+    source: "ASSUMED (D-007): the other 99 wt% of the 6.9 t charge"
+    disposal:
+      kind: recyclable
+      route: "with its palladium to the precious-metal refiner"
+      missing: "cut off at the point of recycling in the Atlas LCI (lca/mappings.yaml)"
+      source: "ASSUMED: as the palladium"
+emission_exclusions:
+  - {id: fugitive-losses, method: equipment-leaks, reason: "No P&ID yet: fugitive losses of chlorine, HCl, acetyl chloride and the acids from flanges, seals and valves are not estimated at the concept stage (D-011)."}
+  - {id: vacuum-vents, method: storage-tank, equipment: [C-102, C-301, C-302], reason: "The vacuum pumps' exhaust (air in-leakage with traces of HCl and acetic acid) goes to the caustic vent scrubber; not estimated at the concept stage (D-010, D-011)."}
+  - {id: storage-breathing, method: storage-tank, reason: "The breathing of the acetic acid, anhydride, product and hydrochloric acid tanks (nitrogen-blanketed, vented to the vent scrubber, ASSUMED) is not estimated (D-011)."}
+  - {id: scrubbed-vent, method: effluent, equipment: [A-301], reason: "The traces of chlorine and HCl left after the caustic vent scrubber are not estimated (no scrubber model); the oxygen of S31 returns to the air (D-008)."}
+  - {id: catalyst-change, method: non-routine, equipment: [R-201], reason: "Releases while the palladium catalyst is changed are not estimated (D-011)."}
+cutoff:
+  - {id: nitrogen-blanket, title: "Nitrogen for blanketing and catalyst changes", unit: kg, reason: "Not sized at the concept stage (D-011)"}
+operation:
+  hours_per_year: 8000
+  life_years: 20
+  source: "design basis operating_hours_per_year 8000 (ASSUMED); 20 a service life ASSUMED"
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011"}   # ISIC Rev.4 2011 Manufacture of basic chemicals
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with acetic acid, chlorine and hydrogen supply, not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: current
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #911, unreviewed"
