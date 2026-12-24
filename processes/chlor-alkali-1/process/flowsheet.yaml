@@ -4,8 +4,8 @@
 # Membrane-cell chlor-alkali plant, 100 kt/a dry chlorine gas with 50 wt-% caustic soda and
 # hydrogen (DESIGN.md D-001, D-002). Where the values come from:
 # - flows, compositions and duties: the independent balance scripts/balance.py (D-006), run with
-#   `cheme run scripts/balance.py`, given here as ASSUMED; its inputs are sourced (EU BREF 2014)
-#   or ASSUMED in DESIGN.md D-002..D-012;
+#   `cheme run scripts/balance.py`, with inputs sourced (EU BREF 2014) or ASSUMED (D-002..D-012).
+#   D-014 documents the 15 streams with given flow and composition.
 # - the electrolysers EL301 are checked by `cheme process cell` (process/cells.yaml, D-004):
 #   Faraday, charge, element and energy balance from the specified voltage and efficiency;
 # - temperatures and pressures are design choices (D-007, D-008, D-010), ASSUMED;
@@ -413,8 +413,8 @@ steps:
       - {id: cw, direction: out, kind: energy, delegates: cw2}
 
 # Material streams: flow (kg/h) and composition (mass fractions) from scripts/balance.py
-# (D-006); temperatures and pressures D-007/D-008/D-010. All ASSUMED until core qualifies
-# electrolyte balances.
+# (D-006); temperatures and pressures D-007/D-008/D-010. Flow and composition are given for
+# 15 streams (DESIGN.md D-014) and ASSUMED for the rest.
 streams:
   - {id: S1, title: Rock salt, from: SALT.out, to: D101.salt, template: salt, state: {design: {temperature: {value: 288.15, provenance: assumed, source: D-007}, pressure: {value: 101.325, provenance: assumed, source: D-007}, flow: {value: 21390.37, basis: mass, provenance: given, source: "scripts/balance.py: design specification of this study (D-014), ASSUMED salt assay D-003"}, composition: {basis: mass_fraction, values: {NaCl: 0.988, CaSO4: 0.0015, MgCl2: 0.0005, SiO2: 0.005, H2O: 0.005}, provenance: given, source: "scripts/balance.py: design specification of this study (D-014), ASSUMED salt assay D-003"}}}}
   - {id: S2, title: Make-up process water, from: WATER.out, to: D101.water, template: aqueous, state: {design: {temperature: {value: 288.15, provenance: assumed, source: D-007}, pressure: {value: 300, provenance: assumed, source: D-007}, flow: {value: 11623.03, basis: mass, provenance: given, source: "scripts/balance.py: design specification of this study (D-014)"}, composition: {basis: mass_fraction, values: {H2O: 1.0}, provenance: given, source: "scripts/balance.py: design specification of this study (D-014)"}}}}

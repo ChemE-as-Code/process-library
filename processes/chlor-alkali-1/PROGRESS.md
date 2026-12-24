@@ -3,6 +3,7 @@
 Newest first. One line per change: date, sheet or file, what, why.
 
 | date | where | what | why |
+| 2026-12-24 | process.yaml, process/flowsheet.yaml | Corrected the maturity and stream provenance notes to match D-014. | #121 review |
 |---|---|---|---|
 | 2026-12-24 | DESIGN.md D-014, flowsheet, BFD/PFD, PAC, LCA, checks/maturity.json | #121 documented ten feed specifications and stoichiometric or mass-balance outlets for R202, R402 and EV701. Core 1.17.0 reports sourced. All 34 inventory rows retain their quantities and D-013 allocation. | Five unit bases still need evidence. The salt assay remains ASSUMED. |
 | 2026-10-27 | lca/lca.yaml, lca/ outputs, DESIGN.md D-013 | LCI exchange fix for the library build: emission:NaCl and emission:Na2SO4 are `elementary` to fresh surface water instead of `missing:` (the dataset labelled them as air emissions); amounts unchanged | The strict library build could not link them; lci/mappings.yaml now maps both to dissolved solids in surface water |
