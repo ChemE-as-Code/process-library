@@ -14,15 +14,15 @@ goal: >-
   acid and hydrogen peroxide with a sulfuric acid catalyst, at the concept stage: the foreground
   exchanges per kg of solution at the plant gate with their provenance, ready to be linked to the
   library's acetic acid, hydrogen peroxide and sulfuric acid datasets and the site utilities. One kg
-  of solution contains 0.145 kg of peracetic acid: divide by 0.145 for the result per kg of peracetic
+  of solution contains 0.1436 kg of peracetic acid: divide by 0.1436 for the result per kg of peracetic
   acid contained. The unreacted acetic acid and hydrogen peroxide are part of the product, not losses
   (D-002).
-functional_unit: {product: PAAP, amount: 1, unit: kg, source: "1 kg of the 15 % equilibrium grade (14.5 wt% peracetic acid) at the plant gate, stream S14 (D-002)"}
+functional_unit: {product: PAAP, amount: 1, unit: kg, source: "1 kg of the 15 % equilibrium grade (14.4 wt% peracetic acid as dispatched) at the plant gate, stream S14 (D-002)"}
 boundary: gate-to-gate   # the foreground only; the Atlas build links the backgrounds it can (D-010)
 case: design
 location: GLO   # generic site, country not chosen
 year: 2026
-technology: "Acetic acid, 50 wt% hydrogen peroxide, stabilised demineralised water and about 1 wt% sulfuric acid dosed through a static mixer, aged to equilibrium at 20 C in four chilled, vented tanks in series, filtered and stored; no distillation"
+technology: "Acetic acid, 50 wt% hydrogen peroxide, stabilised demineralised water and about 1 wt% sulfuric acid dosed through a static mixer, aged at 20 C in four chilled, vented tanks in series to 97 % of the equilibrium, filtered and held one day in a chilled product tank; no distillation"
 rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
 flows:
   # ---- raw materials
@@ -33,11 +33,11 @@ flows:
   - {key: feed:HEDPF, missing: "no library producer and no background entry: a gap in the Atlas build too (D-010); connect to: 1-hydroxyethane-1,1-diphosphonic acid (etidronic acid), counted as the pure acid, per kg", source: "stream S5 (D-003)"}
   - {key: feed:DPAF, missing: "no library producer and no background entry: a gap in the Atlas build too (D-010); connect to: pyridine-2,6-dicarboxylic acid (dipicolinic acid), per kg", source: "stream S6 (D-003)"}
   # ---- utilities
-  - {key: feed:POWER, missing: "no background in core's study; the Atlas build links it as medium-voltage electricity through the shared lci/mappings.yaml; connect to: electricity, medium voltage, grid mix of the (undecided) site country, per kWh", source: "energy streams W1 to W3 (D-008)"}
-  - {key: product:CHW, missing: "no background in core's study; the Atlas build links it to the chilled-water treatment entry of the shared lci/mappings.yaml (processes/utility-chiller, 6 C supply); connect to: refrigeration at 280/285 K from an electric vapour-compression unit, per kWh of heat removed", source: "energy stream Q1 (ageing tanks), D-007"}
+  - {key: feed:POWER, missing: "no background in core's study; the Atlas build links it as medium-voltage electricity through the shared lci/mappings.yaml; connect to: electricity, medium voltage, grid mix of the (undecided) site country, per kWh", source: "energy streams W1 to W4 (D-008)"}
+  - {key: product:CHW, missing: "no background in core's study; the Atlas build links it to the chilled-water treatment entry of the shared lci/mappings.yaml (processes/utility-chiller, 6 C supply); connect to: refrigeration at 280/285 K from an electric vapour-compression unit, per kWh of heat removed", source: "energy streams Q1 (ageing tanks) and Q2 (product tank), D-007"}
   # ---- emissions
-  - {key: product:VENT, emission: true, source: "S10: oxygen of the slow decomposition, vented to air (D-006)"}
-  - {key: emission:O2, free: true, source: "S10: oxygen to the atmosphere, no burden"}
+  - {key: product:VENT, emission: true, source: "S10 and S16: oxygen of the slow decomposition, vented to air (D-006)"}
+  - {key: emission:O2, free: true, source: "S10 and S16: oxygen to the atmosphere, no burden"}
 
 emission_exclusions:
   - id: tank-vent-vapour

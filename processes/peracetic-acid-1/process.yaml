@@ -6,37 +6,39 @@ id: peracetic-acid-1
 title: Peracetic acid, 15 % equilibrium grade, from acetic acid and hydrogen peroxide (5 kt/a, concept)
 summary: >-
   Acetic acid, 50 wt% hydrogen peroxide, stabilised water and about 1 wt% sulfuric acid are dosed
-  through a static mixer and aged to equilibrium at 20 C in four chilled, vented tanks in series,
-  then filtered and stored. 5 kt/a of solution with 14.5 wt% peracetic acid. Concept from open
+  through a static mixer and aged at 20 C in four chilled, vented tanks in series, then filtered and
+  held for a day. 5 kt/a of solution with 14.4 wt% peracetic acid. Concept from open
   sources; balance script, no simulation; preliminary LCI.
 description: |
   Peracetic acid for disinfection, water treatment and bleaching is sold as an equilibrium solution:
   acetic acid and hydrogen peroxide react reversibly to peracetic acid and water, and the product
   still holds all four with the acid catalyst. This plant makes one such grade, sold as 15 %. The
-  recipe and the analysed 14.5 wt% peracetic acid are those of the sulfuric acid example of
+  recipe and the 14.5 wt% peracetic acid analysed at equilibrium are those of the sulfuric acid example of
   US 9,573,893 B2 (Evonik Degussa), restated on the library's 50 wt% peroxide and 98.5 wt% acid.
   The stabilisers are HEDP (0.08 wt%) and dipicolinic acid (0.012 wt%).
 
   The plant is continuous. The liquids are mixed in line and pass four stirred tanks of about 10 m3
   each, held at 20 C with chilled water. At the patent's measured rate they leave at 97 % of the
-  equilibrium peracetic acid after 62 h; the rest forms in storage. The cooling duty is 10 kW, of
-  which the reaction is 4.5 kW.
+  equilibrium peracetic acid after 62 h, and a stirred, chilled product tank at 99.1 % after one more
+  day: 14.4 wt%. The rest forms after dispatch. The cooling duty is 11.2 kW, of which the reaction is
+  4.5 kW.
 
   Per kg of solution: 0.564 kg of 50 wt% hydrogen peroxide, 0.284 kg of acetic acid, 9.8 g of
   98.5 wt% sulfuric acid, 0.142 kg of demineralised water, 0.8 g of HEDP, 0.12 g of dipicolinic acid,
-  0.0033 kWh of electricity and 0.0164 kWh to chilled water. Per kg of peracetic acid contained
-  (divide by 0.145): 3.89 kg of 50 wt% peroxide, 1.96 kg of acetic acid, 0.023 kWh and 0.113 kWh.
+  0.0043 kWh of electricity and 0.0179 kWh to chilled water. Per kg of peracetic acid contained
+  (divide by 0.1436): 3.92 kg of 50 wt% peroxide, 1.98 kg of acetic acid, 0.030 kWh and 0.125 kWh.
   The reaction itself consumes 0.790 kg of acetic acid and 0.447 kg of hydrogen peroxide per kg of
   peracetic acid; the unreacted rest is part of the product, not a loss.
 
   Check: the published equilibrium constant (2.10 at 20 C, Dul'neva and Moskvin 2005) gives
   12.8 wt% peracetic acid for this recipe, 12 % less than analysed (DESIGN.md D-004).
 
-  Hazards: the solution is an organic peroxide (type F, UN 3109), oxidising, corrosive and toxic to
-  aquatic life. It decomposes exothermically with oxygen when hot or contaminated with metals,
-  alkali or organic matter; a similar grade has a self-accelerating decomposition temperature of
-  50 C in a 17.5 m3 tank. No vessel here is larger than that, every one is vented, and nothing is
-  distilled. The emergency vents are not sized and there is no HAZOP at the concept stage.
+  Hazards: the solution is an organic peroxide (suppliers class their 15 % grades as type F, UN 3109),
+  oxidising, corrosive and toxic to aquatic life. It decomposes exothermically with oxygen when hot or
+  contaminated with metals, alkali or organic matter. The thermal stability of this formulation is not
+  established: published self-accelerating decomposition temperatures belong to other formulations or
+  packages, and no margin is derived from them. Every vessel is vented, and nothing is distilled. The
+  emergency vents are not sized and there is no HAZOP at the concept stage.
 
   Not covered: distilled and high-strength grades, peracetic acid by solvent extraction or from
   acetaldehyde, and formulated disinfectants.
@@ -57,9 +59,9 @@ validation:
     is simulated, because no property package of the toolchain covers a peroxide solution with
     sulfuric acid (DESIGN.md D-007). The peracetic acid content is the analysis of one patent example,
     not a calculated equilibrium: a published constant gives 12 % less (12.8 against 14.5 wt%). The
-    hydrogen peroxide follows by balance as 21.7 wt% against 21.4 wt% analysed. The composition agrees
+    hydrogen peroxide at equilibrium follows by balance as 21.7 wt% against 21.4 wt% analysed. The composition agrees
     with two suppliers' 15 % grades. The ageing time rests on one laboratory rate at 20 C, the oxygen vent
-    on one storage test, the cooling duty on ASSUMED heat capacities and an infinite-dilution heat for
+    on one storage test, the thermal stability of the formulation is not known (I-03), the cooling duty on ASSUMED heat capacities and an infinite-dilution heat for
     the acid, the electricity on ASSUMED pump and agitator data. Capacity, tank number, approach to
     equilibrium and storage time are ASSUMED. Acid vapour in the vents, rinses and the
     emergency vent size are left out. Preliminary gate-to-gate LCI with the acetic acid, hydrogen
@@ -74,11 +76,11 @@ chemistry:
     - {chemical: etidronic-acid, role: feedstock, inventory_key: "feed:HEDPF", note: "HEDP, stabiliser, 0.8 g/kg counted as the pure acid; a gap: no library producer"}
     - {chemical: dipicolinic-acid, role: feedstock, inventory_key: "feed:DPAF", note: "Pyridine-2,6-dicarboxylic acid, stabiliser, 0.12 g/kg; a gap: no library producer"}
   outputs:
-    - {chemical: peracetic-acid/equilibrium-15, role: main-product, inventory_key: "product:PAAP", note: "Peracetic acid, 15 % equilibrium grade: 14.5 wt% peracetic acid, 21.7 wt% hydrogen peroxide, 16.9 wt% acetic acid, 45.8 wt% water, 1.0 wt% sulfuric acid; 293 K, counted by mass of the solution (0.145 kg peracetic acid per kg)"}
-    - {chemical: oxygen, role: emission, inventory_key: "product:VENT", note: "Oxygen of the slow decomposition, 0.04 g/kg, vented to air (D-006)"}
+    - {chemical: peracetic-acid/equilibrium-15, role: main-product, inventory_key: "product:PAAP", note: "Peracetic acid, 15 % equilibrium grade: 14.4 wt% peracetic acid, 21.7 wt% hydrogen peroxide, 17.0 wt% acetic acid, 45.8 wt% water, 1.0 wt% sulfuric acid; 293 K, counted by mass of the solution (0.1436 kg peracetic acid per kg)"}
+    - {chemical: oxygen, role: emission, inventory_key: "product:VENT", note: "Oxygen of the slow decomposition, 0.06 g/kg, vented to air (D-006)"}
   utilities:
-    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0033 kWh/kg: agitators, dosing and transfer pumps (ASSUMED, D-008)"}
-    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "0.0164 kWh/kg removed at 280/285 K: the ageing tanks at 20 C (D-007)"}
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "0.0043 kWh/kg: agitators, dosing and transfer pumps (ASSUMED, D-008)"}
+    - {chemical: chilled-water, role: utility, inventory_key: "product:CHW", note: "0.0179 kWh/kg removed at 280/285 K: the ageing and product tanks at 20 C (D-007)"}
 basis:
   capacity: "5 kt/a of solution (625 kg/h; 725 t/a peracetic acid contained), ASSUMED: no open plant capacity read"
   operating_hours_per_year: 8000

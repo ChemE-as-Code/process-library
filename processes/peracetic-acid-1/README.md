@@ -7,16 +7,21 @@
 > `process.yaml` before relying on any number.
 
 Concept design (#1448) of a continuous 5 kt/a plant for the 15 % equilibrium grade of peracetic acid
-(14.5 wt%): acetic acid, 50 wt% hydrogen peroxide, stabilised water and about 1 wt% sulfuric acid
-are mixed in line and aged to equilibrium at 20 C in four chilled tanks, then filtered and stored
-(recipe of US 9,573,893 B2, Example 8). Route choice in `DESIGN.md` D-001, every assumption listed near
+(14.4 wt% as dispatched): acetic acid, 50 wt% hydrogen peroxide, stabilised water and about 1 wt% sulfuric acid
+are mixed in line and aged at 20 C in four chilled tanks to 97 % of the equilibrium, then filtered and
+held for a day in a chilled product tank, which they leave at 99.1 % (recipe of US 9,573,893 B2, Example 8). Route choice in `DESIGN.md` D-001, every assumption listed near
 its end; the balance is `process/flowsheet.yaml` with `scripts/balance.py`; the LCA is in `lca/`.
 No P&IDs at this stage.
 
-**Hazards.** The product is an organic peroxide (type F, UN 3109), oxidising and corrosive.
+**Hazards.** The product is an organic peroxide, oxidising and corrosive; suppliers class their 15 % grades
+as type F, UN 3109.
 
-- *Self-accelerating decomposition:* measured at 50 C for a similar grade in a 17.5 m3 tank
-  (US 9,573,893 B2, Example 6). Ageing and storage are at 20 C, and no vessel is larger than that tank.
+- *Self-accelerating decomposition:* **the thermal stability of this formulation is not established.**
+  Published decomposition temperatures (50 C in US 9,573,893 B2, Example 6; 55 C or more from National
+  Peroxide) belong to other formulations or packages. No safe temperature, margin or vessel size is
+  derived from them; this formulation needs its own test (`DESIGN.md` I-03).
+- *Storage temperature:* ageing and storage are held at 20 C, an operating choice, not a limit shown to
+  be safe. One supplier asks for a shaded, ventilated store away from heat (Lab Alley specification sheet).
 - *Contamination:* metals, metal salts, alkali, reducing agents and organic matter start the
   decomposition, which releases heat and oxygen (National Peroxide safety data sheet).
 - *Venting:* every vessel is vented, and product is never shut in between closed valves.
@@ -25,7 +30,7 @@ No P&IDs at this stage.
 
 Details, figures and sources: `DESIGN.md` D-009.
 
-**Check on the grade.** The peracetic acid content is an analysed value. A published equilibrium constant
+**Check on the grade.** The equilibrium content, 14.5 wt%, is an analysed value. A published equilibrium constant
 gives 12.8 wt% for the same recipe, 12 % less; the gap is open (`DESIGN.md` D-004).
 
 <p align="center">

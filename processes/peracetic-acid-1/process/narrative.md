@@ -44,19 +44,23 @@ X-101 mixes them in line.
 
 ## AGE Ageing
 
-**Purpose.** Let the reaction approach its equilibrium at a safe temperature (D-004, D-005).
+**Purpose.** Let the reaction approach its equilibrium at 20 C (D-004, D-005).
 
 **Normal operation.** The mixture overflows through R-101 to R-104, each stirred, cooled with chilled
-water and open to a vent, through which the oxygen of the slow decomposition leaves.
+water and open to a vent, through which the oxygen of the slow decomposition leaves. R-104 leaves at 97 % of the equilibrium.
 
-**Assumptions and open points.** The emergency vents are not sized (I-01); vapour in the vents is
+**Assumptions and open points.** No limit temperature is set: the thermal
+stability of this formulation is not known (I-03). The emergency vents are not sized (I-01); vapour in the vents is
 not estimated (I-05).
 
 ## FIN Filtration and storage
 
-**Purpose.** Remove fines, which would catalyse decomposition, and hold one day of product.
+**Purpose.** Remove fines, which would catalyse decomposition, and hold one day of product while the
+reaction goes on.
 
-**Normal operation.** P-201 sends the solution through F-201 to the vented, bunded tank T-201, from
-which it goes to filling outside the boundary. The last of the reaction finishes here (D-005).
+**Normal operation.** P-201 sends the solution through F-201 to T-201, a stirred, chilled, vented
+and bunded tank at 20 C. It leaves there at 99.1 % of the equilibrium, 14.4 wt% peracetic acid, for filling
+outside the boundary; the rest of the reaction follows in the container (D-005).
 
-**Assumptions and open points.** Filter cartridges and rinses are not counted (I-06).
+**Assumptions and open points.** Filter cartridges and rinses are not counted (I-06). A low level in
+T-201 shortens the hold and lowers the grade (D-005).

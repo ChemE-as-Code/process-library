@@ -7,7 +7,8 @@ estimate is marked ASSUMED here and in the YAML; the list of them is near the en
 ## D-001 Route and boundary: continuous dosing and ageing of one equilibrium grade (2026-12-24)
 Decision: acetic acid and hydrogen peroxide react over about 1 wt% sulfuric acid to a solution near
 its equilibrium, which is the product. The plant is **continuous**: four liquids dosed through a static
-mixer, ageing in stirred, cooled, vented tanks in series, a cartridge filter and a product tank.
+mixer, ageing in stirred, cooled, vented tanks in series, a cartridge filter and a stirred, cooled
+product tank.
 Reason: the equilibrium route is the one that gives the commercial disinfectant and bleaching
 solutions, and it needs no separation. US 9,573,893 B2 describes the continuous mixing of the
 reagents through a static mixer. A steady flow keeps the unreacted charge small.
@@ -19,21 +20,25 @@ extraction and the oxidation of acetaldehyde: other products with other co-produ
 disinfectants are issue #952.
 
 ## D-002 Grade, capacity and what counts as product (2026-12-24)
-Decision: 5 kt/a of solution (625 kg/h, 8000 h/a) with 14.5 wt% peracetic acid, the grade sold as
-15 %. The peracetic acid content is the analysis of US 9,573,893 B2 Example 8. The other contents
-follow from the recipe and the stoichiometry. All of the solution is product: the acetic acid, the
+Decision: 5 kt/a of solution (625 kg/h, 8000 h/a) with 14.4 wt% peracetic acid as dispatched, the
+grade sold as 15 %. The equilibrium content of 14.5 wt% is the analysis of US 9,573,893 B2 Example 8;
+the plant dispatches at 99.1 % of it (D-005). The other contents follow from the recipe and the
+stoichiometry. All of the solution is product: the acetic acid, the
 hydrogen peroxide and the catalyst in it are not losses.
 Reason: the example states the whole charge, the catalyst, the stabilisers and the analysis. The
 grade agrees with two suppliers' 15 % products:
 
-| wt% | this design | patent analysis | Lab Alley specification | National Peroxide MSDS |
-|---|---|---|---|---|
-| peracetic acid | 14.5 | 14.5 | 15.0 (14.3 to 15.8) | about 15 |
-| hydrogen peroxide | 21.7 | 21.4 | 22.0 (21.3 to 22.7) | about 23 |
-| acetic acid | 16.9 | not stated | 16.0 | about 17 |
+| wt% | leaving R-104 | dispatched (S14) | at equilibrium | patent analysis | Lab Alley specification | National Peroxide MSDS |
+|---|---|---|---|---|---|---|
+| peracetic acid | 14.07 | 14.36 | 14.50 | 14.5 | 15.0 (14.3 to 15.8) | about 15 |
+| hydrogen peroxide | 21.88 | 21.75 | 21.70 | 21.4 | 22.0 (21.3 to 22.7) | about 23 |
+| acetic acid | 17.27 | 17.04 | 16.93 | not stated | 16.0 | about 17 |
 
-It also stays inside the US transport entry for type F, UN 3109: at most 17 % peracetic acid and
-26 % hydrogen peroxide (49 CFR 173.225).
+The solution leaving R-104 is below the lower limit of the Lab Alley specification (14.3 wt%) and the
+dispatched one just above it. The day in T-201 is therefore part of making the grade, not only storage.
+The concentrations are inside the limits of the US transport entry for type F, UN 3109: at most 17 %
+peracetic acid and 26 % hydrogen peroxide (49 CFR 173.225). Whether this formulation meets the entry
+is for a classification test.
 Rejected: a 5 % grade, whose sulfuric acid example (Example 10) needs 15 wt% catalyst.
 Assumptions: capacity and operating time ASSUMED; no open plant capacity was read.
 
@@ -54,8 +59,8 @@ Assumptions: acetic acid counted as pure; stabilisers counted as pure solids, al
 usually sold as a solution (ASSUMED).
 
 ## D-004 Equilibrium: analysed composition against a published constant (2026-12-24)
-Decision: the flowsheet takes the analysed 14.5 wt%. `scripts/balance.py` also calculates the
-equilibrium of the same charge and reports the difference.
+Decision: the flowsheet takes the analysed 14.5 wt% as the equilibrium the tanks approach (D-005).
+`scripts/balance.py` also calculates the equilibrium of the same charge and reports the difference.
 The constant is K = [peracetic acid][water] / ([acetic acid][hydrogen peroxide]). The reaction
 does not change the number of moles, so K is the same on moles, mole fractions and concentrations.
 Dul'neva and Moskvin (2005, abstract) give 2.10 at 20 C, 1.46 at 40 C and 1.07 at 60 C and
@@ -66,7 +71,7 @@ Dul'neva and Moskvin (2005, abstract) give 2.10 at 20 C, 1.46 at 40 C and 1.07 a
 | analysed (patent) | 14.5 |
 | calculated with K = 2.10 | 12.8 (12 % less) |
 
-The analysed product implies an apparent K of 2.70. The gap is not resolved: K is a concentration
+The analysed composition implies an apparent K of 2.70. The gap is not resolved: K is a concentration
 quotient without activity coefficients, the abstract does not tie its constants to one sulfuric acid
 content, and the patent says only "room temperature" for this example. A mix at a lower temperature
 would hold more. A plant that reached only 12.8 wt% would miss the grade and need a stronger
@@ -82,21 +87,36 @@ Reason: the patent's Example 1 (the same peroxide and acetic acid contents, 1.0 
 method underestimates the time by a factor of about 1.3, which is applied. The approach is first
 order, so k = 0.0906 1/h, and four stirred tanks need 61.9 h against 38.7 h in plug flow. At 20 C
 nothing is extrapolated in temperature, and a warmer tank would give less peracetic acid (D-004) and
-less margin to decomposition.
-The balance writes the reaction to its end in these tanks. In fact 3 % of the peracetic acid
-(0.4 wt% of the solution) is still to form; after the day in T-201 0.3 % is (as if in plug flow).
-Rejected: more catalyst, which speeds up the reaction but stays in the product and corrodes steel.
-Assumptions: four tanks, 97 % and 85 % fill ASSUMED; density 1148 kg/m3 from a supplier's sheet.
+faster decomposition.
+Decision, product tank: T-201 holds one day of product (13.1 m3 of liquid, 15.4 m3), stirred and
+chilled at 20 C. It is fed and drawn continuously, so it counts as one more stirred tank in series and
+brings the approach to 1 - 0.03 / (1 + k x 24 h) = 99.1 %. Plug flow would give 99.7 %; a tank run at
+a low level gives less.
 
-## D-006 Decomposition and the oxygen vent (2026-12-24)
-Decision: 0.043 g of oxygen per kg of solution (27 g/h) leaves the ageing tanks through their vents.
+| | share of the equilibrium peracetic acid | formed there, kmol/h | reaction heat, kW |
+|---|---|---|---|
+| R-101 to R-104 | 97 % at the outlet | 1.156 | 4.40 |
+| T-201 | 99.1 % at the outlet | 0.0245 | 0.093 |
+| after dispatch | 100 % | 0.0113, not in the balance | 0.043, not in the balance |
+
+Every stream carries the composition of its own point: S9 and S11 to S13 at 97 %, S14 to S16 at
+99.1 %. Each step has its own conversions in the flowsheet. The rest forms in the customer's
+container and releases 0.25 kJ per kg of solution there, or 0.08 K.
+Rejected: more catalyst, which speeds up the reaction but stays in the product and corrodes steel.
+Assumptions: four tanks, 97 %, one day of ideally mixed product and 85 % fill ASSUMED; the first-order
+approach is taken to hold up to 99 %, beyond the patent's first 8 h (ASSUMED); density 1148 kg/m3 from a supplier's sheet.
+
+## D-006 Decomposition and the oxygen vents (2026-12-24)
+Decision: 0.059 g of oxygen per kg of solution leaves through the vents: 27 g/h from the ageing tanks
+and 10 g/h from the product tank.
 Reason: in the patent's Table 2 the active oxygen of Example 8 falls from 13.2 to 12.2 wt% in 86
-weeks at room temperature. The mean rate over the ageing time gives this amount. It is written on
+weeks at room temperature. The mean rate over the time in each vessel (62 h and 24 h) gives these amounts. It is written on
 hydrogen peroxide (2 H2O2 -> 2 H2O + O2); a loss of peracetic acid gives the same net change once
 the equilibrium has followed.
 Assumptions: the loss is steady and all of it is oxygen gas (ASSUMED). Most of the loss was
-measured late in the test, so the figure is probably high for a fresh product. Decomposition in
-T-201 and the acid vapour in the vents are left out (I-05).
+measured late in the test, so the figure is probably high for a fresh product. The
+acid vapour in the vents is left out (I-05). This rate is a loss of strength at room temperature; it says
+nothing about stability at a higher temperature (D-009).
 
 ## D-007 No simulation; heat balance by script (2026-12-24)
 Decision: no unit is simulated in DWSIM and no stream property is calculated. The table lists each unit.
@@ -104,46 +124,64 @@ Decision: no unit is simulated in DWSIM and no stream property is calculated. Th
 | unit | why it is outside the DWSIM route | what stands in |
 |---|---|---|
 | T-101, X-101 | stabilisers and sulfuric acid in peroxide solution, no parameters | component balance, heat of dilution of the acid |
-| R-101 to R-104 | reactive peroxide solution with an electrolyte, no property package (`cheme process methods`) | patent analysis, equilibrium check, rate, heat balance |
-| P-201, F-201, T-201 | the same mixture | pass-through, pump formula |
+| R-101 to R-104, T-201 | reactive peroxide solution with an electrolyte, no property package (`cheme process methods`) | patent analysis, equilibrium check, rate, heat balance |
+| P-201, F-201 | the same mixture | pass-through, pump formula |
 
-Duty of the ageing tanks, with a hand check:
+Duties, with a hand check:
 
 | part | script, kW | by hand |
 |---|---|---|
-| reaction | 4.54 | 90.6 kg/h / 76.05 = 1.19 kmol/h; x 13.7 MJ/kmol = 16.3 MJ/h |
+| reaction in R-101 to R-104 | 4.40 | 87.9 kg/h / 76.05 = 1.156 kmol/h; x 13.7 MJ/kmol = 15.8 MJ/h |
 | dilution of the sulfuric acid | 1.25 | 6.06 kg/h / 98.07 = 0.0618 kmol/h; x 72.9 MJ/kmol = 4.5 MJ/h |
 | feeds from 25 to 20 C | 2.72 | 625 kg/h x 3.13 kJ/(kg K) x 5 K = 9.8 MJ/h |
 | agitators | 1.69 | 33.7 m3 x 0.05 kW/m3 |
+| dosing pumps | 0.20 | W1 |
 | decomposition | 0.05 | 0.00167 kmol/h x 98 MJ/kmol = 0.16 MJ/h |
-| **chilled water** | **10.2** | 36.9 MJ/h |
+| **R-101 to R-104, Q1** | **10.3** | 37.1 MJ/h |
+| reaction in T-201 | 0.093 | 0.0245 kmol/h x 13.7 MJ/kmol = 0.34 MJ/h |
+| decomposition in T-201 | 0.018 | 0.00065 kmol/h x 98 MJ/kmol = 0.06 MJ/h |
+| agitator of T-201 | 0.65 | 13.1 m3 x 0.05 kW/m3 |
+| transfer pump | 0.15 | W3 |
+| **T-201, Q2** | **0.92** | 3.3 MJ/h |
 
+All shaft power ends as heat in the liquid: that of the dosing pumps goes to R-101, that of P-201 to
+T-201 (S12 is 0.3 K warmer than S11).
 The dilution heat is that of the first dissociation at infinite dilution, HSO4-(aq) from CODATA less
 H2SO4(l) from `chemicals` 1.5.2.
 Assumptions: round heat capacities by component, chilled water at 7/12 C and feeds at 25 C ASSUMED;
 heats of mixing of acetic acid, peroxide and water and the heat gained from the surroundings left
-out (I-03). Cooling water at 25 C could not hold 20 C.
+out (I-08). Cooling water at 25 C could not hold 20 C.
 
 ## D-008 Pumps, agitators and filter (2026-12-24)
 Decision: dosing pumps 400 kPa, transfer pump 300 kPa, both at 30 % efficiency; agitators at
-0.05 kW per m3. Together 2.0 kW, most of it agitation. One cartridge filter before the product tank.
+0.05 kW per m3, the one in T-201 included. Together 2.7 kW, most of it agitation. One cartridge filter before the product tank.
 Reason: small pumps are inefficient; gentle blending is enough for one liquid phase.
 Assumptions: all ASSUMED. The filter cartridges and the fines they hold are not counted.
 
 ## D-009 Hazards: self-accelerating decomposition, contamination, venting, storage (2026-12-24)
 Decision, as constraints for the next stage:
-- **Temperature.** Ageing and storage at 20 C. The patent measured a self-accelerating decomposition
-  temperature (SADT) of 50 C for a 15.2 wt% grade in an uninsulated 17.5 m3 steel tank (Example 6, with
-  methanesulfonic acid instead of sulfuric acid). National Peroxide states 55 C or more for its 15 %
-  product without naming a package. An SADT falls as the vessel grows, so **no vessel exceeds
-  17.5 m3**: 9.9 m3 per ageing tank and 15.4 m3 for one day of product.
-- **Loss of cooling.** Without any cooling the reaction and mixing heat bring the feeds from 25 C to
-  36 C, 14 K below that SADT. The reaction alone therefore does not start a runaway. A hot day,
-  a fire or contamination can.
+- **Thermal stability is not established.** No calorimetry or self-accelerating decomposition
+  temperature (SADT) of this formulation in these vessels was found. An SADT belongs to one formulation in
+  one package. The published ones are listed for orientation and **nothing here is based on them**:
+  the patent's 50 C is for a 15.2 wt% grade made with methanesulfonic acid, not sulfuric acid, in an
+  uninsulated 17.5 m3 steel tank (Example 6); National Peroxide's 55 C or more is for its own 15 %
+  product, the package not named. No safe temperature, margin or vessel size follows from them for
+  this plant. It needs its own test before the basic stage (I-03).
+- **Temperature.** Ageing and storage at 20 C, the temperature of the patent's rate measurements: an
+  operating choice, not a limit shown to be safe. One supplier asks for a shaded, ventilated
+  store away from heat (Lab Alley).
+- **Loss of cooling.** The heat of mixing and of the reaction to equilibrium alone would warm the
+  feeds from 25 C by 10.6 K. This is a heat balance, not a stability criterion: it leaves out the
+  decomposition, which speeds up with temperature, the agitators and the surroundings. Whether a loss
+  of cooling can lead to a runaway is **open** (I-03), and until it is answered the
+  design has to treat it as credible.
+- **Inventory.** 34 m3 ageing and 13 m3 of product. The vessel sizes follow from the ageing time and one day of
+  product (D-005), not from a safety limit.
 - **Severity.** If all active oxygen were lost, the solution would release about 0.8 MJ/kg, a rise of
   about 260 K at constant heat capacity, and 100 L of oxygen per kg. Vianello et al. (2016) measured
   1.7 to 1.9 MJ/kg on a charge of acetic acid and 35 wt% peroxide, with an onset of 108 to 117 C at
-  2 K/min in a small cell; that includes oxidation of the acetic acid. Those onsets are no safe limits.
+  2 K/min in a small cell; another mixture and method, so neither the heat nor the onset is a
+  design value here.
 - **Contamination.** Metals, metal salts, alkali, reducing agents and organic matter start the
   decomposition (National Peroxide MSDS, Lab Alley sheet). Demineralised water, chelating
   stabilisers, passivated and dedicated equipment, the filter, and no return of drawn product.
@@ -158,7 +196,7 @@ Decision, as constraints for the next stage:
   water for dilution and separation from combustible material.
 
 ## D-010 LCI (2026-12-24)
-Decision: gate-to-gate per kg of solution; divide by 0.145 for one kg of peracetic acid contained.
+Decision: gate-to-gate per kg of solution; divide by 0.1436 for one kg of peracetic acid contained.
 Hydrogen peroxide links to hydrogen-peroxide-1 by mass of the 50 wt% solution, acetic acid to
 acetic-acid-1, sulfuric acid to sulfuric-acid-1, water to the shared entry. HEDP and dipicolinic
 acid have no library producer and no background entry: they are gaps (0.92 g per kg together), not
@@ -166,14 +204,14 @@ guessed. One product, so no allocation.
 
 | per kg of | solution | peracetic acid contained |
 |---|---|---|
-| hydrogen peroxide 50 wt%, kg | 0.5636 | 3.887 |
-| acetic acid, kg | 0.2838 | 1.957 |
-| sulfuric acid 98.5 wt%, kg | 0.00985 | 0.0679 |
-| demineralised water, kg | 0.1418 | 0.978 |
-| HEDP, g | 0.800 | 5.52 |
-| dipicolinic acid, g | 0.120 | 0.83 |
-| electricity, kWh | 0.00326 | 0.0225 |
-| heat to chilled water, kWh | 0.0164 | 0.1130 |
+| hydrogen peroxide 50 wt%, kg | 0.5636 | 3.924 |
+| acetic acid, kg | 0.2838 | 1.976 |
+| sulfuric acid 98.5 wt%, kg | 0.00985 | 0.0686 |
+| demineralised water, kg | 0.1418 | 0.988 |
+| HEDP, g | 0.800 | 5.57 |
+| dipicolinic acid, g | 0.120 | 0.835 |
+| electricity, kWh | 0.00431 | 0.0300 |
+| heat to chilled water, kWh | 0.0179 | 0.1249 |
 
 Per kg of peracetic acid contained, all of the solution's burden falls on the peracetic acid, although
 the hydrogen peroxide beside it also disinfects and bleaches.
@@ -185,10 +223,10 @@ without water must link this product with a `content` (ADR 0043).
 | # | value | decision |
 |---|---|---|
 | A-01 | capacity 5 kt/a, 8000 h/a | D-002 |
-| A-02 | the analysis of one patent example stands for the plant's product | D-002, D-004 |
+| A-02 | the analysis of one patent example stands for the equilibrium of the plant's product | D-002, D-004 |
 | A-03 | acetic acid and stabilisers pure; dosing order | D-003 |
 | A-04 | feeds at 25 C, delivery pressures | D-003 |
-| A-05 | four tanks, 97 % approach, 85 % fill, one day of product | D-005, D-009 |
+| A-05 | four tanks, 97 % approach, 85 % fill, one day of ideally mixed product, first-order approach up to 99 % | D-005 |
 | A-06 | steady decomposition, all as oxygen gas | D-006 |
 | A-07 | component heat capacities; no heat of mixing beyond the sulfuric acid's | D-007 |
 | A-08 | chilled water 7/12 C | D-007 |
@@ -200,8 +238,11 @@ without water must link this product with a `content` (ADR 0043).
 - I-01 Emergency vent size, dosing trips and a HAZOP, from calorimetry of this very composition.
 - I-02 The 12 % gap between the analysed grade and the published constant: read the full paper of
   Dul'neva and Moskvin, or measure the equilibrium at 20 C with 1 wt% sulfuric acid.
-- I-03 Heats of mixing and heat gain of the tanks; a hot-weather case.
+- I-03 Thermal stability of this formulation: calorimetry and an SADT for the vessels R-101 to R-104 and
+  T-201, and from them the temperature limits, the largest vessel and the time to act after a loss of
+  cooling.
 - I-04 Material of construction: the patent finds steel corroding in diluted sulfuric acid grades.
-- I-05 Acetic acid, peracetic acid and peroxide vapour in the vents; decomposition in T-201.
+- I-05 Acetic acid, peracetic acid and peroxide vapour in the vents.
 - I-06 Rinse and passivation liquors, filter cartridges, off-specification product.
 - I-07 A producer for HEDP and dipicolinic acid.
+- I-08 Heats of mixing and heat gain of the tanks; a hot-weather case.
