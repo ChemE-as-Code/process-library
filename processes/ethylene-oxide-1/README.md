@@ -34,18 +34,18 @@ shell. Needs cheme-as-code 1.13.0. DESIGN.md lists the core features used and th
 Headline numbers and their caveats:
 - Capacity 160 kt/a of ethylene oxide (20 t/h), ASSUMED.
 - Per kg of ethylene oxide: 0.770 kg ethylene, 0.761 kg oxygen (inside the BREF's 0.70-0.85 and
-  0.60-1.10 kg/kg), 0.015 kg methane; 0.430 kWh (1.55 GJ/t) of imported MP steam, 0.234 kWh of electricity,
-  3.08 kWh to cooling water; 0.352 kg of CO2 vented (inside the BREF's 0.22-0.86 kg/kg); 35 g of
+  0.60-1.10 kg/kg), 0.015 kg methane; 0.441 kWh (1.59 GJ/t) of imported MP steam, 0.234 kWh of electricity,
+  3.07 kWh to cooling water; 0.352 kg of CO2 vented (inside the BREF's 0.22-0.86 kg/kg); 35 g of
   purge to fuel gas, 21 g of crude glycols to incineration, 0.14 kg of condensate to treatment.
 - The reactor's steam (4.8 GJ/t) covers the CO2 regenerator, the EO column, the bleed concentrator
-  and 12.3 MW of the EO stripper's 20.9 MW reboiler; the rest, 8.6 MW, is imported. The stripper
+  and 12.3 MW of the EO stripper's 21.1 MW reboiler; the rest, 8.8 MW, is imported. The stripper
   has a rectifying section and a reflux at 1.2 times the minimum that an activity coefficient of
-  ethylene oxide in water of 6.5 gives (ASSUMED central value; the open measured 5.9 gives 0.45
-  instead of 0.43 kWh/kg imported; D-015, which replaced a reboiler below its minimum
+  ethylene oxide in water of 6.5 gives (ASSUMED central value; the open measured 5.9 gives 0.46
+  instead of 0.44 kWh/kg imported; D-015, which replaced a reboiler below its minimum
   and an import of 0.136 kWh/kg). The chilled overhead condensation and the light-ends
   reabsorber of D-019 (which made the condenser's split consistent with the measured EO-water
-  equilibrium) add 0.45 MW of refrigeration power and 0.7 MW to the steam import. The steam
-  balance depends on the selectivity: steam-neutral at about 80 %, a surplus below it, 0.77
+  equilibrium) add 0.45 MW of refrigeration power and 0.9 MW to the steam import. The steam
+  balance depends on the selectivity: steam-neutral at about 80 %, a surplus below it, 0.78
   kWh/kg imported at 90 % (D-016, the BREF's 75-90 % range).
 - The separators' splits, the purge, the hydrolysis share, the reflux ratio and the regeneration
   heat are ASSUMED (D-005 to D-008); no property package of core covers the loop gas or the
