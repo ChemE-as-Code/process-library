@@ -1,0 +1,99 @@
+# Process Atlas manifest of ethylene-odh-1. Schema: schemas/process.schema.json (cheme-as-code/process/v1).
+# plant.yaml stays the engineering manifest; sheets and results are derived from the
+# ChemE-as-Code files by the catalog builder and not repeated here.
+schema: cheme-as-code/process/v1
+id: ethylene-odh-1
+title: Ethylene and acetic acid by oxidative dehydrogenation of ethane (400 kt/a ethylene, concept)
+summary: >-
+  Ethane oxidised with oxygen and steam over a MoVNbTe mixed oxide in a salt-cooled multitubular
+  reactor; acetic acid by condensation, extraction and distillation, catalytic removal of
+  acetylene and oxygen, CO2 wash, cold separation and ethane recycle to polymer-grade ethylene.
+  Concept stage, one open pilot run as the reactor model, preliminary gate-to-gate LCI.
+description: |
+  Fresh and recycled ethane are preheated by the reactor effluent, mixed with steam and, last, with
+  oxygen from asu-1 (59:24:17 ethane:oxygen:steam by moles) and converted over a MoVNbTe mixed
+  oxide in tubes cooled by molten salt at 316 C: 52.5 % of the ethane per pass, 82.5 % of it to
+  ethylene and 12 % to acetic acid, the values of one pilot run in an open patent (US 12 829 514
+  B2). The reactor is a conversion model, not kinetics; the split of the remaining carbon between
+  CO and CO2 comes from a sister patent's run. The salt raises HP steam.
+
+  Water and acetic acid condense from the effluent; the acid is extracted with ethyl acetate and
+  distilled to 99.8 wt%. The gas is compressed to 2.65 MPa(a); a catalytic bed removes the
+  acetylene and the residual oxygen by oxidation, chiefly of the CO; amine and caustic washes
+  remove the CO2. After drying, a demethaniser takes the CO, methane and argon to a tail gas
+  boiler and a C2 splitter gives 99.97 mol% ethylene and the ethane recycle, purged by 0.5 %.
+
+  The recycles and design specifications are solved together by cheme process propagate; the
+  separations are specified recoveries and the duties shortcut estimates of scripts/balance.py,
+  cross-checked with DWSIM for the units one DWSIM model can represent. The mixed reactor feed is
+  not shown to lie outside the flammable range at its temperature and pressure: an open
+  engineering hold (DESIGN.md D-014). See DESIGN.md for every assumption and gated step.
+families: [olefins]
+keywords: [ethylene, acetic acid, oxidative dehydrogenation, ODH, ethane, MoVNbTe, M1 phase, mixed oxide, molten salt, multitubular reactor, ethyl acetate extraction, oxygen removal, C2 splitter]
+facets:
+  feedstock_basis: [fossil]
+  product_classes: [chemicals]
+  unit_operations: [reaction, compression, cryogenic-distillation, distillation, absorption, adsorption, extraction, heat-exchange]
+  region: generic
+# Honest claim: concept is the lowest level of the manifest; see validation.notes and DESIGN.md.
+maturity: concept
+validation:
+  status: unreviewed
+  notes: >-
+    Concept PFD with closed mass, component and element balances (cheme validate: 0 errors, 0
+    warnings; total mass and C, H and O of the plant within 0.001 %). The reactor is calculated by
+    cheme from the conversion and selectivities of one pilot run (US 12 829 514 B2 Table 3); the CO
+    to CO2 ratio is another run's, the acetylene ASSUMED. The ethane, solvent, wash water and
+    stripped solvent recycles converge together with six design specifications. The reactor's heat
+    recomputed from formation enthalpies agrees with the flowsheet's duty within 0.001 %. Every
+    separator outlet follows from ASSUMED recoveries; the other duties are shortcut estimates of
+    scripts/balance.py, whose first-law balance over the plant closes within 0.8 MW of about 216 MW
+    rejected and exported. DWSIM 9.0.5 (Peng-Robinson) converged as a cross-check of the exchangers,
+    the compressor, the raw gas treatment and the C2 splitter only (D-012). Not shown: that the mixed
+    reactor feed is outside the flammable range at 495 K and 381 kPa(a) (D-014, hold H-1); the
+    catalyst's life; minor acids and C3+ by-products. The preliminary gate-to-gate LCI leaves the
+    catalyst a gap. Not reviewed. cheme maturity reaches no calculation level (capacity and
+    recoveries are ASSUMED); concept is claimed as the lowest level of the manifest.
+chemistry:
+  inputs:
+    - {chemical: ethane, role: feedstock, inventory_key: "feed:ETH", note: "Purity ethane, propane-free (99 mol%, ASSUMED), 1.327 kg per kg of ethylene, unallocated"}
+    - {chemical: oxygen, role: feedstock, inventory_key: "feed:OXY", note: "Gaseous oxygen 99.7 mol% of asu-1, 1.087 kg per kg of ethylene, unallocated"}
+    - {chemical: water, role: feedstock, inventory_key: "feed:DMW", note: "Demineralised water for the dilution steam, 0.432 kg per kg of ethylene, unallocated"}
+    - {chemical: sodium-hydroxide, role: feedstock, note: "feed:CAUSTIC: fresh caustic soda solution 10 wt%, counted by mass of the solution, 3 mol NaOH per mol CO2 left by the amine wash (ASSUMED)"}
+    - {chemical: ethyl-acetate, role: solvent, inventory_key: "feed:SOLV", note: "Make-up of the extraction solvent, 0.23 g per kg of ethylene; hydrolysis not modelled, a lower bound"}
+    - {chemical: air, role: feedstock, inventory_key: "feed:AIR", note: "Combustion air of the tail gas boiler"}
+  outputs:
+    - {chemical: ethylene, role: main-product, inventory_key: "product:ETHYLENE", note: "Polymer-grade ethylene, 99.97 mol%, 50.0 t/h (400 kt/a)"}
+    - {chemical: acetic-acid, role: co-product, inventory_key: "product:ACETIC", note: "Glacial acetic acid, 99.8 wt%, 15.7 t/h (126 kt/a)"}
+    - {chemical: carbon-dioxide, role: emission, inventory_key: "emission:CO2", note: "Fossil CO2, unallocated: process CO2 of the amine unit 7.00 t/h (0.140 kg/kg ethylene) and fired CO2 of the tail gas boiler 7.12 t/h (0.142 kg/kg); together 0.246 kg/kg with the exergy allocation"}
+    - {chemical: wastewater, role: waste, inventory_key: "product:WATER", note: "Stripped process water, 65.4 t/h, 0.05 wt% acetic acid; the spent caustic (product:SPENT) is a second wastewater"}
+    - {chemical: steam, role: co-product, note: "HP steam 4000 kPa(a), 78.9 MW, the surplus of the reactor cooling and the tail gas boiler (ASSUMED export), lca key product:HPS; a co-product of the exergy allocation, 4.1 % of the burdens (DESIGN.md D-013); no inventory_key on purpose: with the slug steam the export would become an Atlas supplier of steam to other plants (library ADR 0056)"}
+  utilities:
+    - {chemical: electricity, role: utility, inventory_key: "feed:POWER", note: "27.3 MW: product gas compressor 9.7 MW, refrigeration 17.6 MW (ASSUMED electric, D-010)"}
+    - {chemical: cooling-water, role: utility, inventory_key: "product:CW", note: "25/35 C (ASSUMED), 137.6 MW"}
+basis:
+  capacity: "400 kt/a polymer-grade ethylene (ASSUMED)"
+  operating_hours_per_year: 8000
+  location: generic (not chosen)
+references:
+  - {title: "Zellhuber, M. et al. (Clariant International Ltd, Linde GmbH) (2026) US 12 829 514 B2: Process and system for producing a target compound (example 5, Table 3: pilot run of the ethane ODH)", url: "https://patents.google.com/patent/US12829514B2/en"}
+  - {title: "Zellhuber, M. et al. (Clariant International Ltd, Linde GmbH) (2026) US 12 780 763 B2: Method and plant for producing a target compound (Table 3: CO and CO2 selectivities)", url: "https://patents.google.com/patent/US12780763B2/en"}
+  - {title: "Meiswinkel, A. et al. (Linde GmbH) EP 4 778 909 A1: Process and plant for the oxidative dehydrogenation of ethane (raw gas treatment, acetylene and oxygen removal)", url: "https://patents.google.com/patent/EP4778909A1/en"}
+  - {title: "Zellhuber, M. et al. (Linde GmbH) (2025) US 12 454 500 B2: Process and system for producing a product hydrocarbon (residual oxygen)", url: "https://patents.google.com/patent/US12454500B2/en"}
+  - {title: "Weis, Y. et al. (2026) Impact of Reaction Conditions on Product Distribution in Oxidative Dehydrogenation of Ethane over MoVNbTeOx Catalysts. Ind. Eng. Chem. Res. 65(40):21525-21541 (CC BY)", doi: 10.1021/acs.iecr.6c02345}
+  - {title: "Weis, Y. et al. (2026) Hybrid Modeling of Multi-Tubular Reactors for Oxidative Dehydrogenation of Ethane over MoVNbTeOx Catalysts. Ind. Eng. Chem. Res. 65(48):24965-24984 (CC BY)", doi: 10.1021/acs.iecr.6c04872}
+  - {title: "WO 2017/072086 A1: acetic acid recovery from the condensate of an ethane ODH by solvent extraction", url: "https://patents.google.com/patent/WO2017072086A1/en"}
+  - {title: "Baroi, C., Gaffney, A. M., Fushimi, R. (2017) Process economics and safety considerations for the oxidative dehydrogenation of ethane using the M1 catalyst. Catalysis Today 298:138-144", doi: 10.1016/j.cattod.2017.05.041}
+  - {title: "Coward, H. F., Jones, G. W. (1952) Limits of flammability of gases and vapors. US Bureau of Mines Bulletin 503", url: "https://www.osti.gov/biblio/7355338"}
+  - {title: "Zabetakis, M. G. (1965) Flammability characteristics of combustible gases and vapors. US Bureau of Mines Bulletin 627", url: "https://digital.library.unt.edu/ark:/67531/metadc1444558/"}
+lca:
+  source: auto
+maintainers:
+  - {name: Artur Schweidtmann}
+repository:
+  url: https://github.com/ChemE-as-Code/process-library
+  path: processes/ethylene-odh-1
+  access: public
+publication:
+  status: public
+  license: CC-BY-4.0

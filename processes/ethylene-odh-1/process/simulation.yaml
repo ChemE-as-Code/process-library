@@ -1,0 +1,80 @@
+# The DWSIM cross-check of ethylene-odh-1 (`cheme process simulate --check`; schema `cheme schema
+# process-simulation`), DESIGN.md D-012.
+#
+# A CROSS-CHECK, NOT A SOURCE OF VALUES: the plant's values come from `cheme process propagate` and
+# scripts/balance.py (D-010). Do not run `--fill`; where DWSIM and the flowsheet differ, D-012
+# records both numbers. One value was taken over: the C2 splitter's reflux ratio.
+#
+# Simulated: the ethane mixer, the feed/effluent exchanger (E101 + E103), the intercooled product
+# gas compressor, the interchanger (E201 + E203), both model steps of the raw gas treatment, the
+# trim cooler, and the C2 splitter as a shortcut column with the purge splitter behind it.
+# Excluded, with the reason (each is a hole in the cross-check):
+#   R101  a `selectivity:`, which core does not translate to DWSIM's conversion reactor;
+#   M101, E102, U701  the steam side: M101 mixes water, outside the PR gas model; U701 has
+#         energy ports only;
+#   T201, V301, V202, D320, V310, T401  component separators by ASSUMED recoveries: DWSIM would
+#         return the recoveries, not predict them;
+#   M301 to M304, T301, T302, T303, V303, X301  the aqueous acid section: two liquid phases and
+#         an associating acid, not represented by Peng-Robinson;
+#   A301, R310  amine and caustic: electrolytes;
+#   E401, E402, K701  multi-stream and refrigeration duties with several energy streams;
+#   F401, M401  the tail gas boiler, whose duty core calculates from the formation enthalpies.
+schema: cheme/simulation/v1
+kind: simulation
+simulator: dwsim
+property_package: Peng-Robinson (PR)
+min_approach: {value: 10, unit: K, provenance: assumed, source: "gas-gas screening value, ASSUMED (D-012)"}
+exclude: [R101, E102, M101, T201, M301, T301, T302, V303, M303, T303, X301, M304, V301, V202, A301, R310, V310, D320, E401, T401, E402, M401, K701, F401, U701]
+method_selection:
+  facts:
+    pressure_value: 26.5          # the compressor discharge, the highest pressure simulated
+    pressure_unit: bar(a)
+    is_polar: false               # the simulated units hold light hydrocarbons, CO, CO2 and O2; the water of S8 is superheated, S10 holds 2.5 mol%
+    is_electrolyte: false         # the amine wash and the caustic tower are excluded
+    has_pseudocomponents: false   # pure compounds with CAS numbers
+    interaction_parameters_available: false   # stated conservatively: not checked pair by pair in DWSIM's set
+    liquid_liquid_expected: false # none in the simulated units
+    vapor_association_expected: false   # the acetic acid of S8 (3.3 mol% at 443 K and above) is taken as the monomer
+specs:
+  M100: {}
+  E101:
+    outlet_temperature: {value: 533.15, provenance: assumed, source: "the flowsheet's S3, D-005"}
+    pressure_drop: {value: 30, unit: kPa, provenance: assumed, source: "S2 and S3, D-005"}
+  E103:
+    pressure_drop: {value: 20, unit: kPa, provenance: assumed, source: "S8 and S9, D-005"}
+  K301:
+    unit: compressor
+    stages: 3
+    outlet_pressure: {value: 2650, provenance: assumed, source: "the flowsheet's S12, D-007"}
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "the flowsheet's S12, D-007"}
+    efficiency: {value: 0.78, provenance: assumed, source: "D-010"}
+    drive_efficiency: {value: 0.95, provenance: assumed, source: "D-010"}
+  E201:
+    outlet_temperature: {value: 503.15, provenance: assumed, source: "the flowsheet's S15, D-007"}
+    pressure_drop: {value: 50, unit: kPa, provenance: assumed, source: "S14 and S15, D-007"}
+  E203:
+    pressure_drop: {value: 30, unit: kPa, provenance: assumed, source: "S17 and S18, D-007"}
+  R201A:
+    mode: adiabatic
+    pressure_drop: {value: 0, unit: kPa, provenance: assumed, source: "D-007"}
+  R201B:
+    mode: adiabatic
+    pressure_drop: {value: 40, unit: kPa, provenance: assumed, source: "D-007"}
+  E202:
+    outlet_temperature: {value: 313.15, provenance: assumed, source: "the flowsheet's S19, D-007"}
+    pressure_drop: {value: 20, unit: kPa, provenance: assumed, source: "S18 and S19, D-007"}
+  T402:
+    unit: shortcut_column
+    light_key: C2H4
+    heavy_key: C2H6
+    light_key_in_bottoms: 0.0046      # the flowsheet's S34 (D-009)
+    heavy_key_in_distillate: 0.00033  # the flowsheet's S33 (D-009)
+    reflux_ratio: 6.1                 # ASSUMED, 1.15 times the DWSIM minimum 5.32 (D-009)
+    condenser: partial
+    condenser_pressure: {value: 1900, provenance: assumed, source: "D-009"}
+    reboiler_pressure: {value: 1950, provenance: assumed, source: "D-009"}
+    outlets: {top: distillate, bot: bottoms}
+  # Excluded from the run; its heat mode is declared so that the boundary check knows that it
+  # exchanges no heat with a utility: the neutralisation of 21 kg/h of CO2, about 0.01 MW, warms
+  # the liquor (D-008).
+  R310: {mode: adiabatic}

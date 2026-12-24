@@ -1,0 +1,134 @@
+# Goal and scope of the ethylene-odh-1 preliminary LCI. Schema: `cheme schema lca`. Outputs:
+# `cheme assess lca --write` (lca/inventory.csv, gaps.csv, dataset.yaml, manifest.json,
+# results); never edit those by hand.
+#
+# Preliminary gate-to-gate foreground inventory (DESIGN.md D-013): every exchange of the plant with
+# its amount per kg of ethylene from the balanced flowsheet. This study links no background, so
+# every feed, utility, waste and consumable carries `missing:` with the activity it should connect
+# to, never zero, and no values from licensed databases. In the Atlas LCI (scripts/build_lci.py)
+# lca/mappings.yaml and the shared lci/mappings.yaml link them; the catalyst stays a gap there.
+schema: cheme/lca/v1
+kind: lca
+goal: >-
+  Preliminary life cycle inventory of polymer-grade ethylene with glacial acetic acid from ethane by
+  oxidative dehydrogenation with oxygen over a MoVNbTe mixed oxide, at the concept stage: which raw
+  materials, utilities, emissions and wastes the plant exchanges per kg of ethylene, as the
+  foreground for a cradle-to-gate study beside the library's steam crackers. Not an impact
+  assessment, and not plant data: the route has no commercial plant with open figures (D-001,
+  D-013).
+functional_unit: {product: ETHYLENE, amount: 1, unit: kg, source: "1 kg of polymer-grade ethylene (modelled 99.97 mol%) at the C2 splitter top, stream S33 (D-002, D-009)"}
+# The boundary key stays cradle-to-gate so that the purchased inputs remain open gaps or links
+# instead of being mapped free (the schema's gate-to-gate maps every feed free).
+boundary: cradle-to-gate
+case: design
+year: 2026
+location: GLO
+technology: "Oxidative dehydrogenation of ethane with 99.7 mol% oxygen and steam (59:24:17 ethane:oxygen:steam) over MoVNbTe mixed oxide in a salt-cooled multitubular reactor, 316 C salt, 3.81 bar(a) inlet (52.5 % ethane conversion, 82.5 % ethylene and 12 % acetic acid selectivity, US 12 829 514 B2); acetic acid by condensation, ethyl acetate extraction and distillation; three-stage compression, catalytic removal of acetylene and oxygen, amine and caustic wash, drying, demethaniser, C2 splitter with ethane recycle; tail gas boiler, surplus HP steam exported; 400 kt/a ethylene, 126 kt/a acetic acid"
+rights: "CC-BY-4.0: the ChemE-as-Code process library's own concept design (LICENSE-DATA)"
+system_model: cutoff
+allocation:
+  method: exergy
+  coproducts: [ETHYLENE, ACETIC, HPS]
+  properties:
+    ETHYLENE: {exergy: 48524, source: "standard chemical exergy, kJ/kg, gas (D-013); the value ethylene-1 uses"}
+    ACETIC: {exergy: 15350, source: "standard chemical exergy of the stream composition, kJ/kg, on the ideal gas (D-013)"}
+  source: >-
+    D-013: exergy allocation over ethylene, acetic acid and the exported HP steam (product:HPS), the
+    library's rule for exported steam beside material products (docs/system-model.md section 2,
+    library ADR 0056): the products leave in different thermodynamic qualities, chemical energy and
+    heat at 250 C, which energy content would weigh alike. The chemical exergies follow from the
+    ideal-gas formation enthalpies and absolute entropies of the components (chemicals 1.5.2) with
+    the element exergies of Szargut, Morris and Steward (1988), reference environment model II,
+    298.15 K, on the gas; mixing and condensation neglected (about 1 % for ethylene, below 2 % for
+    acetic acid). The steam's exergy per kWh is core's Carnot factor of its carrier. lca/README.md
+    states the shares, and D-013 compares them with mass allocation.
+flows:
+  # --- raw materials
+  - key: feed:ETH
+    missing: "linked in the Atlas LCI by the shared mapping `ethane`; connect to: purity ethane from natural gas liquids fractionation, per kg"
+    source: "fresh ethane S1 (D-003)"
+  - key: feed:OXY
+    missing: "linked to processes/asu-1 (lca/mappings.yaml): GOX from cryogenic air separation"
+    source: "oxygen S6 (D-003, D-004)"
+  - key: feed:DMW
+    missing: "linked in the Atlas LCI by the shared mapping `water` (processes/demineralised-water-1); connect to: demineralised water, per kg"
+    source: "dilution steam S4 (D-004, D-005)"
+  - key: feed:CAUSTIC
+    missing: "linked to the 10 wt% solution proxy (lca/mappings.yaml); connect to: 0.2 kg of 50 wt% caustic soda and 0.8 kg of process water per kg"
+    source: "fresh caustic S24 (D-008): 3 mol NaOH per mol CO2, ASSUMED excess"
+  - key: feed:SOLV
+    missing: "linked in the Atlas LCI by the shared mapping `ethyl-acetate`; connect to: ethyl acetate, per kg"
+    source: "solvent make-up S53 (D-006): the losses with the acid and the process water; hydrolysis of the ester is not modelled, so a lower bound"
+  - key: feed:AIR
+    free: true
+    source: "ambient combustion air: a resource without burden"
+  # --- utilities
+  - key: feed:POWER
+    missing: "linked in the Atlas LCI by the shared mapping; connect to: electricity, medium voltage, grid mix of the (undecided) site country"
+    source: "product gas compressor Q6 and refrigeration Q18 as electric motors (D-010); pumps, the salt circulation and the boiler's fan not counted (cut-off small-drives)"
+  - key: product:CW
+    missing: "linked in the Atlas LCI by the shared mapping; connect to: heat rejected to a recirculating cooling-water system with cooling tower (processes/utility-cooling-tower), per kWh removed"
+    source: "Q5, Q7, Q8, Q10, Q19, Q22, Q24, Q26 (D-010)"
+  # --- emissions to air: the amine unit's CO2 vent (process CO2) and the boiler's flue gas (fired CO2)
+  - key: product:CO2V
+    emission: true
+    source: "process CO2 S22 to atmosphere: CO2 of the reactor and of the raw gas treatment, 7.00 t/h (D-008)"
+  - key: product:FLUE
+    emission: true
+    source: "flue gas S40 of the tail gas boiler: fired CO2 7.12 t/h (D-011)"
+  - {key: emission:CO2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "the sum of the process CO2 (S22, 0.140 kg/kg ethylene) and the fired CO2 (S40, 0.142 kg/kg), unallocated; DESIGN.md D-011 keeps the two apart"}
+  - {key: emission:C2H4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "ethylene lost with the CO2 vent, ASSUMED 0.02 % of the gas (D-008); none in the flue gas (complete combustion, D-011)"}
+  - {key: emission:C2H6, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "ethane lost with the CO2 vent, ASSUMED 0.02 % of the gas (D-008)"}
+  - {key: emission:N2, free: true, source: "atmospheric N2 of the combustion air returned"}
+  - {key: emission:O2, free: true, source: "excess O2 of the combustion air returned"}
+  - {key: emission:AR, free: true, source: "argon of the oxygen feed returned"}
+  - {key: emission:H2O, free: true, source: "water vapour of the combustion and of the CO2 vent"}
+  # Components of the two templates at zero in the model, listed so that the inventory names them.
+  - {key: emission:CO, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero after complete combustion (D-011); see the exclusion boiler-nox-co"}
+  - {key: emission:CH4, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero after complete combustion (D-011)"}
+  - {key: emission:C2H2, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero (template component)"}
+  - {key: emission:ACOH, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero (template component)"}
+  - {key: emission:ETAC, elementary: {compartment: air, subcompartment: non-urban-high-stack, origin: fossil}, source: "zero (template component); solvent vents see the exclusion fugitives"}
+  - {key: emission:NAOH, free: true, source: "zero (template component)"}
+  - {key: emission:NA2CO3, free: true, source: "zero (template component)"}
+  # --- wastes
+  - key: product:WATER
+    treatment: {kind: waste, route: wastewater-treatment}
+    missing: "linked in the Atlas LCI by the shared mapping; connect to: industrial wastewater treatment of the stripped process water (0.05 wt% acetic acid) (processes/utility-wwtp)"
+    source: "stripped process water S52 (D-006)"
+  - key: product:SPENT
+    treatment: {kind: waste, route: wastewater-treatment, hazardous: true}
+    missing: "linked to the shared wastewater entry (lca/mappings.yaml); connect to: spent caustic treatment (neutralisation, then biological treatment)"
+    source: "spent caustic S26 (D-008)"
+consumables:
+  - id: odh-catalyst
+    title: MoVNbTe mixed oxide catalyst of R-101
+    unit: t
+    per_year: 33
+    catalyst: true
+    source: "about 146 m3 of catalyst (D-004: GHSV 1088 1/h of SRC-1) at an ASSUMED bulk density of 0.9 t/m3, replaced every 4 years (ASSUMED: no open catalyst life read, the longest open test runs about 1700 h), 131 t / 4 a"
+    missing: "not mapped, a recorded gap (D-013): connect to the hydrothermal production of a molybdenum-vanadium-niobium-tellurium mixed oxide, per kg; no open dataset known, and no entry of lci/mappings.yaml holds niobium and tellurium"
+    disposal: {kind: recyclable, route: "spent catalyst to metal recovery (ASSUMED)", missing: "not mapped, a recorded gap (D-013)", source: "D-013, ASSUMED"}
+operation:
+  hours_per_year: 8000
+  life_years: 25
+  source: "design basis operating time 8000 h/a (ASSUMED, D-002); 25 a service life ASSUMED"
+cutoff:
+  - {id: amine-make-up, title: "Amine make-up of the CO2 wash", unit: kg, per_year: 80000, reason: "not sourced: ASSUMED about 1.5 kg per t of CO2 removed (56 kt/a); about 0.006 % of the input mass", source: "D-008, ASSUMED"}
+emission_exclusions:
+  - {id: boiler-nox-co, method: combustion, equipment: [F-401], reason: "The tail gas burns completely to CO2 in the model (D-011); the boiler's CO and NOx are not estimated: no factor for a CO-rich, nitrogen-free tail gas was read."}
+  - {id: small-drives, method: non-routine, reason: "Pumps (solvent, amine, process water, reflux), the molten-salt circulation and the boiler's fan are not in the electricity; the salt pumps are the largest of them and are not sized (D-010, L-4)."}
+  - {id: fugitives, method: equipment-leaks, reason: "No P&ID take-off at concept stage to count components; diffuse and fugitive VOC of the cold section and the ethyl acetate loop are open (D-013)."}
+  - {id: flare, method: flare, reason: "No continuous flaring in normal operation; start-up, shutdown and upset flaring is not quantified (D-013)."}
+  - {id: water-effluent, method: effluent, exchange: product:WATER, reason: "Goes to treatment outside the boundary; maleic and other minor acids of the condensate are not modelled (D-006)."}
+  - {id: spent-caustic-effluent, method: effluent, exchange: product:SPENT, reason: "Goes to treatment outside the boundary (D-008)."}
+  - {id: steam-system, method: effluent, equipment: [R-101, F-401], reason: "Boiler feedwater make-up for the exported steam (about 0.17 t per MWh if no condensate returns) and blowdown are not modelled (D-011)."}
+dataset:
+  version: 0.1.0
+  classification: {isic: "2011", cpc: "34110"}
+  modelling: {principle: attributional}
+  geography: {description: "Generic site with ethane and oxygen supply, country not chosen (GLO); one design case"}
+  system_model: cutoff
+  technology_level: new
+  review: {type: none}
+  data_generator: "ChemE-as-Code agent session (Claude Opus 5.6) for issue #1479, unreviewed"
