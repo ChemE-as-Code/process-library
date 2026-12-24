@@ -1,0 +1,20 @@
+# coke-oven-1's own exchange overrides for the Atlas LCI build (build_lci.py, ADR 0022).
+# Schema: schemas/lci-process-mappings.schema.json. Keys are the exchange keys of
+# lca/dataset.yaml (<kind>:<id>, generated from the flowsheet).
+#
+# Linked here: the coking coal to the shared hard-coal entry (no coking coal entry exists; a lower
+# bound, reason below) and the steam as heat delivered (kWh). Electricity, cooling water and waste
+# water are linked by the shared lci/mappings.yaml. The sum of 16 PAH (emission:PAH) has no
+# elementary flow in the shared vocabulary and stays a reported gap. None of these entries takes coke
+# from this plant directly (DESIGN.md D-013, Loops).
+schema: cheme-as-code/lci-process-mappings/v1
+exchanges:
+  "feed:COAL":
+    use: hard-coal
+    source: >-
+      coking coal blend counted by mass as charged (8 wt% moisture), linked to the shared hard-coal
+      entry: the supply chain only, no combustion. Fits: bituminous coal bought by mass. Does not
+      fit completely: the open factor behind the entry is DESNZ 2026's industrial coal (about
+      0.418 kg CO2e/kg well to tank); its coking coal has 0.498 kg CO2e/kg (as cited in
+      lci/open/coke.yaml), so the coal supply is about 16 % too low (DESIGN.md D-013)
+  "feed:LPS": {use: steam-heat, source: "LP steam 600 kPa(a) to the ammonia and benzole stills (Q3), counted as the heat it delivers (kWh), as pygas-hydrotreating-1 and hda-1 do (D-008)"}

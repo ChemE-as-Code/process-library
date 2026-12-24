@@ -1,0 +1,42 @@
+key,title,phase,direction,kind,plant,plant_unit,quantity,unit,provenance,mapping,streams
+feed:COAL,"Coking coal blend, as charged (8 wt% moisture)",operation,input,material,213396,kg/h,1.12242,kg,calculated,"missing: linked in the Atlas LCI to the shared hard-coal entry by mass (lca/mappings.yaml), a lower bound for coking coal; connect to: coking coal blend, 8 wt% moisture, at the coke oven plant, per kg, with its mining, mine methane and transport",S1
+feed:PAIR,Air reacting with the hot coke at pushing,operation,input,material,8023.4,kg/h,0.0422015,kg,calculated,free,S5
+feed:QW,Quench water make-up (evaporated),operation,input,material,100341,kg/h,0.527774,kg,assumed,resource,S6
+feed:CAIR,Air to the Claus plant,operation,input,material,3576.6,kg/h,0.0188122,kg,calculated,free,S16
+feed:UAIR,Combustion air of the underfiring,operation,input,material,237339,kg/h,1.24836,kg,calculated,free,S22
+feed:LPS,Steam for the ammonia and benzole stills,operation,input,energy,8355.6,kWh/h,0.0439488,kWh,assumed,"missing: linked as heat from steam (lca/mappings.yaml); connect to: steam, 600 kPa(a), from a site boiler, per kWh of condensing heat",Q3
+feed:POWER,Electric power,operation,input,energy,2800,kWh/h,0.0147275,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (market for electricity, medium voltage); connect to: electricity, medium voltage, grid mix of the (undecided) EU site country",P1 P2
+product:COKE,"Metallurgical coke with its breeze, dry",operation,output,material,160000,kg/h,1,kg,calculated,coproduct,S8
+product:COG,Clean coke oven gas exported to the works,operation,output,material,13540.3,kg/h,0.0846269,kg,calculated,coproduct,S28
+product:TARP,Crude tar,operation,output,material,5874.15,kg/h,0.0367134,kg,calculated,coproduct,S11
+product:BENZ,Crude benzole,operation,output,material,1783.82,kg/h,0.0111489,kg,calculated,coproduct,S26
+product:SULF,Liquid sulfur from the Claus plant,operation,output,material,307.001,kg/h,0.00191876,kg,calculated,coproduct,S18
+product:WW,Surplus gas condensate to the biological waste water treatment,operation,output,material,21308.4,kg/h,0.112078,kg,calculated,"missing: no background in this study; the Atlas build links it to the waste water treatment utility per kg through its registry slug; connect to: treatment of coke oven waste water (nitrification and denitrification), per kg",S25
+product:STACK,Battery stack (underfiring waste gas),operation,output,material,251030,kg/h,1.32037,kg,calculated,emission,S23
+product:PLUME,Pushing fume and quench tower plume,operation,output,material,108832,kg/h,0.572435,kg,calculated,emission,S9
+product:CW,Cooling water return,operation,output,energy,65224,kWh/h,0.343065,kWh,assumed,"missing: linked in the Atlas LCI by the shared mapping (cooling water service per kWh rejected, a screening proxy); connect to: heat rejected to a recirculating cooling-water system with cooling tower, per kWh removed",Q2 Q4
+emission:AR,AR to the environment,operation,output,emission,3185.35,kg/h,0.0167543,kg,calculated,free,S23 S9
+emission:ASH,ASH to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S23 S9
+emission:BZ,BZ to the environment,operation,output,emission,7.74731,kg/h,4.07493e-05,kg,estimated,"elementary:air, fossil",S23 S9 emission_estimates.battery-stack S1 emission_estimates.pushing S1 emission_estimates.battery-leaks S1 emission_estimates.by-product-plant S8
+emission:C,C to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S23 S9
+emission:C2H4,C2H4 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air, fossil",S23 S9
+emission:C2H6,C2H6 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S23 S9
+emission:CH4,CH4 to the environment,operation,output,emission,25.6929,kg/h,0.00013514,kg,estimated,"elementary:air, fossil",S23 S9 emission_estimates.battery-stack S1 emission_estimates.battery-leaks S1
+emission:CO,CO to the environment,operation,output,emission,247.383,kg/h,0.00130119,kg,estimated,"elementary:air, fossil",S23 S9 emission_estimates.battery-stack S1 emission_estimates.pushing S1 emission_estimates.quench-tower S8
+emission:CO2,CO2 to the environment,operation,output,emission,25520.8,kg/h,0.134235,kg,calculated,"elementary:air, fossil",S23 S9
+emission:H2,H2 to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S23 S9
+emission:H2O,H2O to the environment,operation,output,emission,131514,kg/h,0.691739,kg,calculated,free,S23 S9
+emission:H2S,H2S to the environment,operation,output,emission,14,kg/h,7.36373e-05,kg,estimated,"elementary:air, fossil",S23 S9 emission_estimates.quench-tower S8
+emission:N2,N2 to the environment,operation,output,emission,187253,kg/h,0.984915,kg,calculated,free,S23 S9
+emission:NB,NB to the environment,operation,output,emission,0,kg/h,0,kg,calculated,,S23 S9
+emission:NH3,NH3 to the environment,operation,output,emission,2.00038,kg/h,1.05216e-05,kg,estimated,"elementary:air, fossil",S23 S9 emission_estimates.pushing S1 emission_estimates.quench-tower S8
+emission:O2,O2 to the environment,operation,output,emission,12365.6,kg/h,0.0650408,kg,calculated,free,S23 S9
+emission:S,S to the environment,operation,output,emission,0,kg/h,0,kg,calculated,free,S23 S9
+emission:SO2,SO2 to the environment,operation,output,emission,33.242,kg/h,0.000174846,kg,estimated,"elementary:air, fossil",S23 S9 emission_estimates.pushing S1
+emission:TAR,TAR to the environment,operation,output,emission,0,kg/h,0,kg,calculated,"elementary:air, fossil",S23 S9
+resource:H2O,H2O from nature,operation,output,resource,100341,kg/h,0.527774,kg,assumed,"elementary:resource/in-water, fossil, water-unspecified-natural-origin",S6
+emission:PM2.5,PM2.5 to the environment (estimated),operation,output,emission,16.3973,kg/h,8.62464e-05,kg,estimated,,emission_estimates.battery-stack S1 emission_estimates.pushing S1 emission_estimates.quench-tower S8
+emission:PM2.5-10,PM2.5-10 to the environment (estimated),operation,output,emission,9.68194,kg/h,5.09251e-05,kg,estimated,,emission_estimates.battery-stack S1 emission_estimates.pushing S1 emission_estimates.quench-tower S8
+emission:PM10-plus,PM10-plus to the environment (estimated),operation,output,emission,26.5215,kg/h,0.000139498,kg,estimated,,emission_estimates.battery-stack S1 emission_estimates.pushing S1 emission_estimates.quench-tower S8
+emission:NOx,NOx to the environment (estimated),operation,output,emission,63.8203,kg/h,0.000335682,kg,estimated,"elementary:air, fossil",emission_estimates.battery-stack-nox S23 emission_estimates.pushing S1
+emission:PAH,PAH to the environment (estimated),operation,output,emission,0.09648,kg/h,5.07466e-07,kg,estimated,,emission_estimates.battery-pah S8
