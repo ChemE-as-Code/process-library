@@ -545,6 +545,51 @@ kpis:
     title: Fresh methanol consumption per kg of sodium methoxide solution (30 wt%)
     unit: kg/kg
     no_open_reference: "No open source with a plant's methanol use per kg of 30 wt% solution found (searched 2026-12-16 as for naome-specific-caustic). The stoichiometric amount (0.878 kg/kg, the product's methanol plus the methanol consumed) follows from the entry's own assumed product composition and lies within 0.4 % of the dataset, so it discriminates nothing and is no sanity bound."
+  clo2-specific-sulfuric-acid:
+    title: Sulfuric acid (as H2SO4) per kg of chlorine dioxide
+    unit: kg/kg
+    references:
+      - id: bref-pp-2015-clo2-acid
+        range: [1.0, 1.0]
+        basis: unallocated
+        note: "A single rounded value, recorded as a zero-width range. The BREF does not state the strength; read as 100 % acid (ASSUMED)."
+        conditions: {technology: "methanol-based vacuum generator with sesquisulfate salt cake (SVP-LITE, R8)", region: EU, year: 2013}
+        source:
+          citation: "Suhr et al. (2015) Best Available Techniques (BAT) Reference Document for the Production of Pulp, Paper and Board, JRC EUR 27235 EN"
+          url: https://doi.org/10.2791/370629
+          locator: "Section 3.1.12.1, Table 3.2"
+          kind: government
+          accessed: "2026-12-23"
+  clo2-specific-steam:
+    title: Steam per kg of chlorine dioxide
+    unit: kg/kg
+    references:
+      - id: bref-pp-2015-clo2-steam
+        range: [4.2, 4.2]
+        basis: unallocated
+        note: "A single value, recorded as a zero-width range. The BREF does not state the steam pressure or what the figure includes."
+        conditions: {technology: "methanol-based vacuum generator with sesquisulfate salt cake (SVP-LITE, R8)", region: EU, year: 2013}
+        source:
+          citation: "Suhr et al. (2015) Best Available Techniques (BAT) Reference Document for the Production of Pulp, Paper and Board, JRC EUR 27235 EN"
+          url: https://doi.org/10.2791/370629
+          locator: "Section 3.1.12.1, Table 3.2"
+          kind: government
+          accessed: "2026-12-23"
+  clo2-specific-electricity:
+    title: Electricity per kg of chlorine dioxide
+    unit: kWh/kg
+    references:
+      - id: bref-pp-2015-clo2-electricity
+        range: [0.13, 0.13]
+        basis: unallocated
+        note: "130 kWh per t of ClO2, a single value, recorded as a zero-width range. The BREF does not say whether the chilled water is included."
+        conditions: {technology: "methanol-based vacuum generator with sesquisulfate salt cake (SVP-LITE, R8)", region: EU, year: 2013}
+        source:
+          citation: "Suhr et al. (2015) Best Available Techniques (BAT) Reference Document for the Production of Pulp, Paper and Board, JRC EUR 27235 EN"
+          url: https://doi.org/10.2791/370629
+          locator: "Section 3.1.12.1, Table 3.2"
+          kind: government
+          accessed: "2026-12-23"
 
   p2o5-specific-phosphorus:
     title: White phosphorus consumption per kg of phosphorus pentoxide powder
@@ -709,6 +754,36 @@ datasets:
     kpis:
       naome-specific-caustic: {expression: feed:CAUS / product:NAOMEP, per: product:NAOMEP}
       naome-specific-methanol: {expression: feed:MEOHF / product:NAOMEP, per: product:NAOMEP}
+  # Chlorate and methanol use are the BREF's own figures in this dataset (chlorine-dioxide-1 DESIGN.md
+  # D-004, D-005), so binding them would only check the transcription. The three KPIs below
+  # follow from the balance.
+  - process: chlorine-dioxide-1
+    dataset: chlorine-dioxide-water-from-sodium-chlorate-and-methanol-in-a-vacuum-generator-10-t-d-clo2
+    conditions: {technology: "methanol-based vacuum generator-crystalliser with sesquisulfate salt cake, absorption in chilled water to 10 g/kg", basis: "concept balance script (chlorine-dioxide-1 DESIGN.md D-004 to D-007)"}
+    constants:
+      clo2-strength:
+        value: 0.01
+        unit: kg/kg
+        provenance: assumed
+        source: "10 g ClO2 per kg of solution (chlorine-dioxide-1 DESIGN.md D-002)"
+      steam-latent-heat:
+        value: 0.58889
+        unit: kWh/kg
+        provenance: calculated
+        source: "2120 kJ/kg, water at 421 K (450 kPa(a)), thermo 0.6.1 (chlorine-dioxide-1 scripts/balance.py)"
+    kpis:
+      clo2-specific-sulfuric-acid:
+        expression: feed:ACF * 0.985 / (product:CLO2W * const:clo2-strength)
+        reference: bref-pp-2015-clo2-acid
+        out_of_range_reason: "1.02 kg/kg against the BREF's rounded 1: the stoichiometry of the sesquisulfate at the BREF's own chlorate use gives 1.02 (D-004)."
+      clo2-specific-steam:
+        expression: feed:LPS / (product:CLO2W * const:clo2-strength * const:steam-latent-heat)
+        reference: bref-pp-2015-clo2-steam
+        out_of_range_reason: "3.34 kg/kg, 20 % below the BREF's 4.2: only the reboiler and the dissolving tank take steam here, the vacuum comes from an electric pump, and wash and dilution water are ASSUMED low; what the BREF's figure includes is not stated (D-007)."
+      clo2-specific-electricity:
+        expression: feed:POWER / (product:CLO2W * const:clo2-strength)
+        reference: bref-pp-2015-clo2-electricity
+        out_of_range_reason: "0.090 kWh/kg, 31 % below the BREF's 0.13: the drives are an ASSUMED lump, the pumps are not sized from a layout, and the chiller's power is in the ice water, not here (D-007)."
   - process: phosphorus-pentoxide-1
     dataset: phosphorus-pentoxide-by-combustion-of-white-phosphorus-in-dried-air-5-kt-a-concept
     conditions: {technology: "white phosphorus burnt in dried air (2 % O2 in the burnt gas), condensation chamber with cooled walls, tail gas scrubbed with 85 wt% phosphoric acid", basis: "concept balance by scripts/balance.py on the example of US 4,219,533 A (phosphorus-pentoxide-1 DESIGN.md D-003 to D-007)"}

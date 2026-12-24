@@ -39,6 +39,8 @@ UNNAMED_REGISTRY_FLOWS = {
     "bioethanol-1/consumable:sulfuric-acid": "sulfuric-acid",
     "bioethanol-1/consumable:urea": "urea",
     "carbon-tetrabromide-1/consumable:rinse-water": "water",
+    "chloroacetic-acid-1/consumable:catalyst-carbon": "activated-carbon",  # support of the Pd/C catalyst
+    "chloroacetic-acid-1/consumable:vent-caustic": "sodium-hydroxide",
     "co2-electrolysis-bpm-1/feed:AIR": "air",
     "copper-i-chloride-1/consumable:nitrogen": "nitrogen",
     "copper-i-chloride-1/consumable:rinse-water": "water",
@@ -132,6 +134,7 @@ NO_REGISTRY_IDENTITY = {
     "hydrogen-peroxide-1/feed:MKS": "the working-solution solvent make-up, a blend of C9 aromatic solvent and diisobutylcarbinol (process.yaml note), not one substance",
     "hydrogen-peroxide-1/consumable:ion-exchange-resin": SORBENT,
     "hydrogen-peroxide-1/consumable:palladium-catalyst-loss": PRECIOUS_METAL_LOSS,
+    "chloroacetic-acid-1/consumable:catalyst-palladium": PRECIOUS_METAL_LOSS,
     "hydrogen-pem-electrolysis-1/consumable:anode-ir-catalyst": CATALYST,
     "hydrogen-pem-electrolysis-1/consumable:pt-cathode-catalyst": CATALYST,
     "hydrogen-pem-electrolysis-1/consumable:pt-ti-coating": CATALYST,
