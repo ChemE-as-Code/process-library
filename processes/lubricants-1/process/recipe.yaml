@@ -1,0 +1,20 @@
+# The batch recipe of lubricants-1 (schema cheme/recipe/v1, `cheme process recipe`, DESIGN.md
+# D-005). One batch makes 20 t of finished oil (stream S14) in one blending vessel; the flowsheet's
+# rates are the year averages. The heater E-101 runs while the base oil is charged, the filter
+# F-101 and the cooler E-102 while the vessel empties: neither is a batch unit. Only the 45 min of
+# agitation come from a source (SRC-1); every other duration is ASSUMED.
+schema: cheme/recipe/v1
+kind: recipe
+title: Batch blending of an ISO VG 46 hydraulic oil
+batch_size: {value: 20000, unit: kg, stream: S14, provenance: assumed, source: "25 kt/a over 1250 batches, 3125 kg/h x the 6.4 h cycle (D-002, D-005)"}
+hours_per_year: {value: 8000, provenance: assumed, source: D-002}
+unit_procedures:
+  - id: BLEND
+    units: [V101]
+    title: Charge, dose, blend, release and empty (V-101)
+    operations:
+      - {id: charge, kind: charge, title: "Charge the two base oils through E-101, metered one after the other", duration: {value: 1.5, provenance: assumed, source: D-005}}
+      - {id: dose, kind: charge, title: Dose the additives under agitation, duration: {value: 0.5, provenance: assumed, source: D-005}}
+      - {id: blend, kind: hold, title: Agitate at 333 K, duration: {value: 0.75, provenance: given, source: "SRC-1, blend construction: 45 minutes at 60 C (a laboratory blend)"}}
+      - {id: release, kind: hold, title: "Sample, analyse and release the batch, correct if needed", duration: {value: 1.65, provenance: assumed, source: D-005}}
+      - {id: empty, kind: transfer, title: "Empty through the filter F-101 and the cooler E-102 to storage", duration: {value: 2.0, provenance: assumed, source: D-005}}
