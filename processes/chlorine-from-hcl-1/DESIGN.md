@@ -178,8 +178,19 @@ SRC-1 states 165 kWh per t of chlorine without its boundary. The salt and acid c
 pumps, the vacuum set and the cooling-water system are not counted here, so 102 is optimistic.
 Refrigeration power uses the library's utility-chiller (0.2038 kWh/kWh) and utility-brine-minus-30
 (0.532).
-Closure: mass within 0.001 kg/h of 13 983 kg/h; every element (H, Cl, O, Ar, S, Na) within
-0.001 kg/h. Energy: 45 kW in excess of 7484 kW removed (0.6 %), from joining Peng-Robinson
+Closure of the plant's mass (13 983 kg/h), two tolerances:
+
+| balance | tolerance, mass and each element | found | checked by |
+|---|---|---|---|
+| full precision, `scripts/balance.py` | 0.001 kg/h (H, Cl, O, Ar, S, Na) | mass 0.0004, worst element 0.0003 (Ar) | the script, which fails above it |
+| committed `process/flowsheet.yaml` | 0.1 kg/h (also C) | mass 0.0671, worst element 0.0651 (Cl) | `tests/test_chlorine_from_hcl_1.py` |
+
+The committed streams close less tightly because `cheme process propagate` writes six significant
+digits and passes the rounded values on: S2 is 11 019.8 for 11 019.751 kg/h of HCl, and the chlorine
+S26 is 10 700.2 against the script's 10 700.135 kg/h. 0.1 kg/h is one unit of the last digit of those
+flows, 7 ppm of the feed. It is a rounding residual, not a loss.
+
+Energy: 45 kW in excess of 7484 kW removed (0.6 %), from joining Peng-Robinson
 enthalpies in C-401 to ideal-gas enthalpies elsewhere; the drying acid's dilution and the scrubber's
 heat (about 7 kW, an estimate) are outside this balance.
 `cheme process propagate` solves the three recycles by itself from the script's splits and meets the

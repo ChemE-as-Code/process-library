@@ -49,6 +49,7 @@ F_HCL, W_ODCB = 11019.9, 1.3521e-5  # kg/h and mass fraction: the whole HCl by-p
 T_HCL, P_HCL = 258.15, 150.0        # K, kPa(a), tdi-1 S55 (D-002)
 GOX_X = {"O2": 0.997115, "AR": 0.002885}  # asu-1's oxygen purity; the balance taken as argon (D-002)
 HOURS = 8000.0
+TOL_CLOSURE = 0.001  # kg/h, plant mass and each element at full precision; the rounded flowsheet has its own, 0.1 (D-010)
 X_PASS = 0.85        # single-pass HCl conversion, Sumitomo's demonstration target (D-004)
 HCL_O2 = 2.0         # mol HCl per mol O2 at the reactor inlet, a ratio of Sumitomo's equilibrium curves (D-004)
 P_MIX, P_RIN, P_ROUT = 550.0, 520.0, 450.0     # kPa(a), ASSUMED (D-004)
@@ -386,8 +387,12 @@ def main():
     # closure of the plant: elements and energy
     ins = add(b["hcl"], b["gox"], b["acid"], b["caus"], b["scw"])
     outs = add(b["cl2"], b["wat"], b["spent"], b["eff"], b["vent"])
-    print(f"mass in {mass(ins):.3f}, out {mass(outs):.3f} kg/h; elements in - out, kg/h: " + ", ".join(
-        f"{e} {sum((ins.get(k, 0) - outs.get(k, 0)) * f.get(e, 0) for k, f in FORMULA.items()) * AW[e]:.2e}" for e in ("H", "Cl", "O", "Ar", "S", "Na")))
+    gaps = {e: sum((ins.get(k, 0) - outs.get(k, 0)) * f.get(e, 0) for k, f in FORMULA.items()) * AW[e] for e in ("H", "Cl", "O", "Ar", "S", "Na")}
+    print(f"mass in {mass(ins):.3f}, out {mass(outs):.3f} kg/h; in - out, kg/h: mass {mass(ins) - mass(outs):.2e}, "
+          + ", ".join(f"{e} {v:.2e}" for e, v in gaps.items()))
+    gaps["mass"] = mass(ins) - mass(outs)
+    if still_open := {k: v for k, v in gaps.items() if not abs(v) <= TOL_CLOSURE}:
+        raise SystemExit(f"balance open by more than {TOL_CLOSURE} kg/h: {still_open} (D-010)")
     # energy from the HCl, oxygen and power to the liquid chlorine, the water and the purge gas; the
     # sulfuric acid's and the scrubber's heats are outside (D-010)
     d = {k: v["duty"] for k, v in out.items() if k[0] == "Q"}

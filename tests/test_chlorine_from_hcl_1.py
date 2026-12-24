@@ -2,7 +2,7 @@
 
 Fast and without core. The streams of process/flowsheet.yaml are read as YAML and checked against
 what DESIGN.md, process.yaml and lca/ state: the basis (tdi-1's by-product HCl), the reactor, the
-balances of mass, H, Cl and O, the specific consumptions, the LCI links, the market and the registry.
+balances of mass and elements, the specific consumptions, the LCI links, the market and the registry.
 """
 
 from __future__ import annotations
@@ -19,7 +19,15 @@ ATOMS = {
     "H": {"HCL": 1, "H2O": 2, "ODCB": 4, "H2SO4": 2, "NAOH": 1},
     "CL": {"HCL": 1, "CL2": 2, "ODCB": 2, "NACL": 1, "NACLO": 1},
     "O": {"O2": 2, "H2O": 1, "H2SO4": 4, "NAOH": 1, "NACLO": 1},
+    "AR": {"AR": 1},
+    "S": {"H2SO4": 1},
+    "NA": {"NAOH": 1, "NACL": 1, "NACLO": 1},
+    "C": {"ODCB": 6},
 }
+ATOMIC_MASS = {"H": 1.008, "CL": 35.45, "O": 15.999, "AR": 39.948, "S": 32.06, "NA": 22.990, "C": 12.011}
+# D-010: kg/h, for the six-digit flows of the committed flowsheet. The 0.001 kg/h of the
+# full-precision balance is enforced by scripts/balance.py itself (check_balance_scripts.py runs it).
+FLOWSHEET_TOLERANCE = 0.1
 
 
 def _yaml(path: Path) -> dict:
@@ -78,11 +86,12 @@ def test_reactor(kmol, states):
 
 
 def test_plant_balances(states, kmol):
+    """D-010: mass and every element of the rounded flowsheet close within 0.1 kg/h."""
     mass_in, mass_out = (sum(states[s]["flow"]["value"] for s in g) for g in (INS, OUTS))
-    assert mass_in == pytest.approx(mass_out, rel=1e-5)
+    assert mass_in == pytest.approx(mass_out, rel=0, abs=FLOWSHEET_TOLERANCE)
     for element, table in ATOMS.items():
-        a, b = (sum(n * table.get(c, 0) for s in g for c, n in kmol[s].items()) for g in (INS, OUTS))
-        assert a == pytest.approx(b, rel=1e-4), element
+        a, b = (ATOMIC_MASS[element] * sum(n * table.get(c, 0) for s in g for c, n in kmol[s].items()) for g in (INS, OUTS))
+        assert a == pytest.approx(b, rel=0, abs=FLOWSHEET_TOLERANCE), element
 
 
 def test_specific_consumptions(kmol, mw, chlorine):
