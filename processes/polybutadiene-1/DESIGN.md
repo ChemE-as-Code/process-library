@@ -176,7 +176,15 @@ Reason (reproduced 2026-12-24 with the DWSIM worker, Peng-Robinson, S13 at 348.1
 
 The inlet: DWSIM's flash of S13 is all vapour at 348.15 K, but with Peng-Robinson the stream is at the water dew point (the VLLE flash of `thermo` gives a dew point of 350.5 K with k = 0.5, 349 to 350 K without; D-007's IAPWS estimate is 349 K), so at 348.15 K it holds 2 to 4 % condensate (vapour fraction 0.960). DWSIM goes from all liquid at 330 K to all vapour at 335 K (its hexane dew point is 334.3 K) and does not look for the water phase in the vapour region. Taking the inlet as vapour, as DWSIM does, `thermo` gives 8 069 kW (k = 0.5) against DWSIM's 8 051 kW (0.2 %); with the equilibrium inlet 7 711 kW. So the 8.05 MW is the duty for a dry S13 and about 4 % above the equilibrium value; it is the more demanding value (ADR 0113) and S13 is an ASSUMED boundary state, so it stays as the sizing value. A fresh `cheme process simulate` after core#607 changes nothing (S13 is a boundary feed, C-301 is rigorous since D-014).
 
-What is not verified: the Aspen model's flash for E-201 was not rerun (no Aspen session was used); that Aspen's 6.81 MW is a two-phase result is inferred from the hand VLE value (6.51 MW, 4.6 % below it). Open: rerun Aspen's E-201 with a free-water or three-phase flash (expected 7.7 to 8.1 MW), and the DWSIM worker's missing three-phase check in the vapour region (core#586). No flowsheet, equipment, README or LCA number changes.
+Verified in Aspen Plus (2026-12-24, batch engine of V14, `process/aspen/e201-phase-study/e201-phases.inp`: the plant model's components, Peng-Robinson and S13, E-201 as a HEATER at 313.15 K and 10 kPa pressure drop):
+
+| E-201 flash | duty | outlet |
+|---|---|---|
+| two-phase (`NPHASE=2`, as the plant's Aspen model) | 6 812 kW | one liquid |
+| three-phase (`NPHASE=3`), inlet as the stream flash gives it | 7 996 kW | two liquids, first liquid 0.695 of the liquid |
+| inlet first flashed three-phase at 348.15 K and 120 kPa(a), then three-phase | 396 kW + 7 600 kW | inlet vapour fraction 0.956 |
+
+So Aspen's recorded 6.81 MW is the two-phase result (reproduced to 1 kW), Aspen three-phase from the same inlet gives 8.00 MW against DWSIM's 8.05 MW (-0.7 %), and the condensation from the equilibrium inlet is 7.60 MW (`thermo` 7.68 to 7.71 MW), the 4.4 % of S13 that Aspen's three-phase flash finds condensed at its own state being worth 0.40 MW. The decision stands: 8.05 MW sizes E-201, 6 % above the equilibrium duty. The difference in the cross-check record (Q4 -15.4 %) stays listed as model choice: the plant's Aspen model is drafted by `cheme process aspen-input`, which writes no `NPHASE=3`. Open: the DWSIM worker's missing three-phase check in the vapour region (core#586). No flowsheet, equipment, README or LCA number changes.
 
 ## Limitations
 
